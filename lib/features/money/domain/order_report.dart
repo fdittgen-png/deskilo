@@ -2,7 +2,8 @@
 //
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
-// by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, its lines and
+// by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, the
+// discount on the whole order, its lines and
 // what they come to as the issuer froze them at the confirmation, each with its own
 // days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
@@ -40,9 +41,14 @@ Map<String, Object?> orderReportData(
     'client_address': customer.address,
     'purchase_order': revision.buyerReference,
     'origin_quote': order.originQuoteReference ?? '',
+    'order_discount': _orderDiscount(revision.header, format),
     'lines': [
       for (final (i, line) in revision.lines.indexed)
-        {...documentRow(line, i < amounts.length ? amounts[i] : null, format), ..._lineDays(revision, line, format)},
+        {
+          ...documentRow(line, i < amounts.length ? amounts[i] : null, format),
+          ..._lineDays(revision, line, format),
+          ..._lineReduction(line, format),
+        },
     ],
     'net_total': format.money(net),
     'vat_total': format.money(tax),
@@ -57,10 +63,27 @@ Map<String, Object?> orderReportData(
 /// [day] as the print writes it; empty when there is none.
 String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.date(day);
 
+/// The discount on the whole order as the print writes it; empty when [header] names none, or none worth saying (0 %).
+String _orderDiscount(CustomerOrderHeader header, QuoteFormats format) => switch (header.discountRate) {
+  final percent? when percent > 0 => format.percent(percent.toDouble()),
+  _ => '',
+};
+
 /// The days of [line] of [revision], as the server gave them: wanted by and ships on, each empty when there is none.
 Map<String, Object?> _lineDays(OrderRevision revision, StandaloneLine line, QuoteFormats format) {
   final dates = revision.lineDates[line.lineId];
   return {'wanted': _day(dates?.requestedOn, format), 'shipped': _day(dates?.shipOn, format)};
+}
+
+/// What the price of [line] was reduced from, as the server gave it: its list price and the percentage taken off it,
+/// each empty when there is none. A price at or above the list price says nothing of it to the customer.
+Map<String, Object?> _lineReduction(StandaloneLine line, QuoteFormats format) {
+  final list = line.price?.reducedFrom(line.unitPrice);
+  final percent = list == null ? null : line.price?.percent?.toDouble();
+  return {
+    'list_price': list == null ? '' : format.price(list),
+    'discount': percent == null ? '' : format.percent(percent),
+  };
 }
 
 /// The payment clauses an order confirmation prints, from the [clauses] of its terms ([quotePaymentClauseKeys]): the

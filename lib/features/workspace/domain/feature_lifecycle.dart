@@ -142,6 +142,7 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.sessionNotices: _ownerBeta, // #3639
   WorkspaceFeature.sessionAppointments: _ownerBeta, // #3637
   WorkspaceFeature.sessionRequests: _ownerBeta,
+  WorkspaceFeature.sessionRoomReservations: _ownerBeta,
   WorkspaceFeature.clientRecords: _ownerBeta, // #4182
   WorkspaceFeature.oneTimeCustomers: _ownerBeta,
   WorkspaceFeature.mainActivitiesOrder: _ownerBeta, // #4620

@@ -182,5 +182,8 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biChangeVsPrevious": "{change} vs periodo anterior",
-  "biChangeVsYearAgo": "{change} vs año pasado"
+  "biChangeVsYearAgo": "{change} vs año pasado",
+  "biPaceVsPrevious": "A este ritmo {change} vs periodo anterior",
+  "biPaceVsYearAgo": "A este ritmo {change} vs año pasado",
+  "biChangeAtPace": "{change} a este ritmo"
 }

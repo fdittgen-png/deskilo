@@ -4,7 +4,9 @@
 // the label from the desk's width, to a screen reader everywhere, and the
 // row's height does not depend on whether the business has a test side.
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -124,5 +126,28 @@ void main() {
       final detail = tester.widget<Text>(find.textContaining('Germany').first);
       expect(detail.maxLines, 1);
     });
+  }
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    for (final (label, size) in [('390', _phone), ('1440', _desk)]) {
+      testWidgets('$label px, ${locale.languageCode}: the count is written out whole, or the dot says it', (tester) async {
+        tester.platformDispatcher.localesTestValue = [locale];
+        addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+        await _open(tester, size);
+        final count = find.byKey(const ValueKey('me-space-count-ws-2'));
+        final badge = tester.widget<Badge>(find.byKey(const ValueKey('me-space-badge-ws-2')));
+        final l10n = AppLocalizations.of(tester.element(find.byKey(const ValueKey('me-space-ws-2'))))!;
+        expect(l10n.localeName, locale.languageCode);
+        if (count.evaluate().isEmpty) {
+          expect(badge.isLabelVisible, isTrue, reason: 'what waits is never left unsaid');
+          return;
+        }
+        expect(badge.isLabelVisible, isFalse);
+        final words = tester.renderObject<RenderParagraph>(find.descendant(of: count, matching: find.byType(RichText)));
+        expect(words.didExceedMaxLines, isFalse, reason: 'the sentence is there to its last word');
+        expect(words.getMinIntrinsicWidth(double.infinity), lessThanOrEqualTo(words.size.width),
+            reason: 'and no word is broken');
+      });
+    }
   }
 }

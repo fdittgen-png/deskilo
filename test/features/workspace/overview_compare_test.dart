@@ -212,6 +212,14 @@ void main() {
     });
   });
 
+  testWidgets('while the month runs an accumulating figure is worded as an estimate', (
+    tester,
+  ) async {
+    await _pump(tester, _swiss());
+    expect(_change(tester, _invoiced), startsWith('At this pace '));
+    expect(find.textContaining('≈'), findsNothing);
+  });
+
   testWidgets('a month the server could not answer shows no change, never a '
       'drop to zero', (tester) async {
     final finance = _swiss(lastCurrency: null);

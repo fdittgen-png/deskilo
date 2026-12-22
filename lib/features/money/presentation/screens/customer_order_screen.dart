@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -78,7 +79,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       _busy = false;
       _said = switch (outcome) {
         CommandDone() => null,
-        CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => orderRefusalText(l10n, refusal),
+        CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) =>
+          orderRefusalText(l10n, refusal, format: appFormatOf(context)),
         _ => l10n.orderUnreached,
       };
     });

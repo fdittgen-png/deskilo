@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/active_settings.dart';
@@ -36,10 +37,13 @@ import '../../domain/standalone_invoice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/line_price_provider.dart';
+import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../quotes/draft_lines_summary.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
+import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import 'money_view_data.dart';
@@ -151,8 +155,26 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
 
   bool get _isNew => widget.quoteId == newQuoteId;
 
+  /// The configured prices of the lines, asked for the quote's customer and date.
+  LinePricing? _pricing;
+
+  /// What the last save changed in the prices shown, or that they could not be read back; null when nothing did.
+  String? _pricesSaid;
+
+  /// The configured prices of the lines of [workspaceId]'s quote, made once the draft is in the form.
+  LinePricing _pricesOf(String workspaceId) => _pricing ??= LinePricing(
+    read: (question) => ref.read(linePriceReaderProvider).linePrice(workspaceId, question),
+    // a quote is in the business's currency
+    // a quotation has no discount of its own
+    document: () => (memberId: _form.doc.subject, onDate: _form.doc.startDate, currency: null, discount: null),
+    format: () => appFormatOf(context),
+    currency: ref.read(invoicingBusinessProvider).currency,
+    changed: _form.changed,
+  );
+
   @override
   void dispose() {
+    _pricing?.close();
     _form.dispose();
     super.dispose();
   }
@@ -184,12 +206,16 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           ..version = value.version
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.quoteId);
+        if (!mounted) return false;
+        final saved = read?.draft?.lines;
         _form.doc
-          ..takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[])
+          ..takeLineIds(saved ?? const <StandaloneLine>[])
           // only once the server kept them: a refused save leaves each line the day entered for it
           ..giveLinesDay(input.header?.requestedOn);
+        // the server chose the configured prices: they are shown, and said when they are not the ones shown before
+        _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
         // the page's close now leads to the quote it made
-        if (mounted) setState(() => _form.markClean(context));
+        setState(() => _form.markClean(context));
         ref.invalidate(customerQuotesProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
@@ -213,7 +239,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     if (!mounted) return;
     _form
       ..busy = false
-      ..said = ok ? context.l10n.quoteDraftSaved : _form.said
+      ..said = ok ? _pricesSaid ?? context.l10n.quoteDraftSaved : _form.said
       ..changed();
   }
 
@@ -226,10 +252,13 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     final id = _form.quoteId;
     final revision = _form.revision;
     final version = _form.version;
-    if (!ok || id == null || revision == null || version == null) {
+    // a quote is never sent at prices nobody saw: the person looks at them first
+    final unseen = ok ? _pricesSaid : null;
+    if (!ok || unseen != null || id == null || revision == null || version == null) {
       if (mounted) {
         _form
           ..busy = false
+          ..said = unseen ?? _form.said
           ..changed();
       }
       return;
@@ -251,7 +280,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
         _form
           ..busy = false
-          ..said = quoteRefusalText(l10n, refusal)
+          ..said = quoteRefusalText(l10n, refusal, format: appFormatOf(context))
           ..changed();
       case _:
         _form
@@ -407,7 +436,14 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           startShown: doc.startOn(today),
           endShown: doc.endOn(today, validity.defaultEnd),
           locked: locked,
-          onChanged: _form.changed,
+          // the configured prices are asked again when the customer or the date they depend on changed
+          onChanged: () {
+            _pricesOf(workspaceId).documentChanged(doc.lines);
+            _form.changed();
+          },
+          pricing: _pricesOf(workspaceId),
+          lineFacts: (line) =>
+              _pricesOf(workspaceId).facts(l10n, line, key: 'quote-line-${doc.lines.indexOf(line)}-price-source'),
           dateField: AppDateField(
             key: const ValueKey('quote-wanted-by'),
             label: l10n.orderFieldRequestedOn,

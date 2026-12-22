@@ -107,7 +107,7 @@ void main() {
 
   test('every reasoned exception of the database test is a definer routine of the contract', () {
     final listed = listedReaders(File(_listFile).readAsStringSync());
-    expect(listed, hasLength(45)); // #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision
+    expect(listed, hasLength(46)); // #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),
@@ -117,7 +117,7 @@ void main() {
 
   test('every reasoned exception of the members test is a definer routine of the contract', () {
     final listed = listedReaders(File(_memberListFile).readAsStringSync());
-    expect(listed, hasLength(77)); // the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer
+    expect(listed, hasLength(78)); // the configured price of a line checks that its customer is of the business; the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

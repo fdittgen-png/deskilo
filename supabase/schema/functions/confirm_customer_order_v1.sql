@@ -34,6 +34,10 @@ begin
   if v_o.order_type = 'return' then
     perform public.customer_order_return_check(p_workspace_id, v_o, v_rev.lines);
   end if;
+  perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
+  perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
+                                         v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
+                                         (v_rev.header ->> 'discount_percent')::numeric);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
                                          v_rev.lines, v_rev.ordered_on);
   if jsonb_array_length(v_dry -> 'missing') > 0 then

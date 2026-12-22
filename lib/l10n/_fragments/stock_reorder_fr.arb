@@ -3,11 +3,11 @@
   "stockReorderIntro": "Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.",
   "stockReorderLowTitle": "Stock bas",
   "stockReorderLowEmpty": "Rien n’est au niveau de son seuil ou en dessous.",
-  "stockReorderLowRow": "{site} · {onHand} en stock · seuil {point}",
+  "stockReorderLowRow": "{site} · seuil {point}",
   "stockReorderToOrderTitle": "Que commander",
   "stockReorderToOrderEmpty": "Il n’y a rien à commander.",
   "stockReorderGroupLine": "{item} : {quantity} pour {site}",
-  "stockReorderDraftHelp": "Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderDraftHelp": "Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n'est commandé ni envoyé tant que vous ne le confirmez pas.",
   "stockReorderCreateDraft": "Créer un brouillon de commande",
   "stockReorderDraftCreated": "Brouillon de commande {number} créé. Rien n’a été commandé ni envoyé.",
   "stockReorderNoSupplierTitle": "Aucun fournisseur choisi",
@@ -39,5 +39,12 @@
   "eventStockLow": "{item} est bas à {site} : {onHand} en stock, seuil {point}",
   "eventStockLowEnded": "de nouveau au-dessus du seuil",
   "eventStockLowItemFallback": "Un article",
-  "eventStockLowSiteFallback": "un site"
+  "eventStockLowSiteFallback": "un site",
+  "stockReorderFigures": "{onHand} en stock · {onOrder} en commande · {promised} promis",
+  "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
+  "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderOnItsWay": "En route",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
+  "stockReorderOpenDraft": "Ouvrir le brouillon de commande"
 }

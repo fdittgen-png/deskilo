@@ -10,6 +10,7 @@
 // read through demoOrderView, the shape the server answers.
 import 'package:meta/meta.dart';
 
+import 'demo_line_prices.dart' show demoLinePricesJson;
 import 'demo_orders_domain.dart';
 import 'fake_customer_order_dates.dart';
 
@@ -170,13 +171,15 @@ class DemoOrderKind {
 
 /// The order [o] as `customer_order_v1` answers it, read back through the same reader the real repository uses: the
 /// Demo cannot drift from the shape. [currency] is the business's, [delivered] says the goods of the order all left and
-/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day.
+/// [referenceOf] gives another order's number (what a return order names); [late] says goods are left past their day
+/// and [acceptedLines] names the lines of a draft whose price the customer accepted.
 CustomerOrder demoOrderView(
   DemoOrderRow o, {
   required String currency,
   required bool delivered,
   required String? Function(String id) referenceOf,
   bool late = false,
+  List<String> Function(DemoOrderRevision draft)? acceptedLines,
 }) => CustomerOrder.fromJson({
   'order_id': o.id,
   'subject_id': o.subjectId,
@@ -223,9 +226,30 @@ CustomerOrder demoOrderView(
         'header': r.header,
         'line_origins': r.origins,
         'line_dates': demoLineDates(o, r),
+        'line_prices': demoLinePricesJson(r.lines),
+        'accepted_lines': r.confirmed ? const <String>[] : acceptedLines?.call(r) ?? const <String>[],
       },
   ],
 });
 
 /// A day as the server writes it in the order's JSON.
 String _demoDay(DateTime d) => d.toIso8601String().substring(0, 10);
+
+/// The discount [header] leaves on the order [o] in percent, as decimal text (null: none), judged as the server judges
+/// it: a text that is no discount is refused, and one above [most] too, unless [o] is confirmed with it.
+String? demoOrderDiscount(DemoOrderRow o, Map<String, Object?> header, {required int most}) {
+  final asked = CustomerOrderHeader(header);
+  final inForce = o.revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+  final confirmed = inForce == null ? null : CustomerOrderHeader(inForce.header).discountPercent;
+  return switch (orderDiscountProblem(asked.discountText, most: most, confirmed: confirmed)) {
+    OrderDiscountProblem.shape => throw const OrderRefusal(
+      OrderRefusalKind.incomplete,
+      missing: [CustomerOrderHeader.discountKey],
+    ),
+    OrderDiscountProblem.aboveMost => throw OrderRefusal(
+      OrderRefusalKind.discountTooHigh,
+      missing: ['${CustomerOrderHeader.discountKey}:$most'],
+    ),
+    null => asked.discountPercent,
+  };
+}

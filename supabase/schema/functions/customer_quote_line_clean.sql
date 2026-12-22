@@ -58,6 +58,11 @@ begin
   if coalesce(btrim(p_line ->> 'requested_on'), '') <> '' and public.document_day(p_line ->> 'requested_on') is null then
     v_missing := v_missing || (v_pre || 'requested_on');
   end if;
+  -- where the price comes from, as the client says it: document_lines_priced takes only the word manual from it
+  if coalesce(p_line ->> 'price_source', '') not in
+       ('', 'negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none') then
+    v_missing := v_missing || (v_pre || 'price_source');
+  end if;
   if cardinality(v_missing) > 0 then
     return jsonb_build_object('line', null, 'missing', to_jsonb(v_missing));
   end if;
@@ -73,6 +78,7 @@ begin
     'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end,
     -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it
     'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''),
-    'requested_on', public.document_day(p_line ->> 'requested_on'))));
+    'requested_on', public.document_day(p_line ->> 'requested_on'),
+    'price_source', nullif(p_line ->> 'price_source', ''))));
 end
 $function$

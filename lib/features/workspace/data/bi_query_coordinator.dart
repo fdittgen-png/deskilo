@@ -9,6 +9,8 @@
 //  * requests that arrive in the same turn of the event loop leave in ONE
 //    batch (a caller's own requests are never split from each other, so
 //    its total, groups and history still come from one snapshot);
+//  * the whole answers of the server's functions travel one function to a
+//    batch, so a slow one spends its own time and never another's;
 //  * a figure already in flight is awaited, not asked again;
 //  * nothing is kept once the answer is delivered — the providers above
 //    own caching and invalidation, so a revoked right or a changed
@@ -42,6 +44,15 @@ class BiQueryCoordinator implements KpiBatchReader {
     List<BiBatchRequest> requests,
   ) {
     if (requests.isEmpty) return Future.value(const []);
+    // The periods of a windowed figure stand on their own, so a series longer
+    // than a batch leaves in several rather than being refused whole.
+    final max = _batchMax();
+    if (requests.first.figure != null && requests.length > max) {
+      return Future.wait([
+        for (var i = 0; i < requests.length; i += max)
+          read(workspaceId, requests.skip(i).take(max).toList()),
+      ]).then((parts) => [for (final part in parts) ...part]);
+    }
     final call = _Call(workspaceId, requests);
     _waiting.add(call);
     _flush ??= Timer(Duration.zero, _send);
@@ -56,7 +67,10 @@ class BiQueryCoordinator implements KpiBatchReader {
     // into batches of at most [_batchMax] figures not already
     // asked.
     final batchMax = _batchMax();
-    calls.sort((a, b) => a.workspaceId.compareTo(b.workspaceId));
+    calls.sort((a, b) {
+      final byWorkspace = a.workspaceId.compareTo(b.workspaceId);
+      return byWorkspace != 0 ? byWorkspace : a.figureOrder.compareTo(b.figureOrder);
+    });
     var batch = _Batch();
     for (final c in calls) {
       final fresh = {
@@ -66,11 +80,14 @@ class BiQueryCoordinator implements KpiBatchReader {
       final extra = fresh.where((id) => !batch.has(c.workspaceId, id)).length;
       if (batch.size > 0 &&
           (batch.workspaceId != c.workspaceId ||
+              batch.figureOrder != c.figureOrder ||
               batch.size + extra > batchMax)) {
         _dispatch(batch);
         batch = _Batch();
       }
-      batch.workspaceId = c.workspaceId;
+      batch
+        ..workspaceId = c.workspaceId
+        ..figureOrder = c.figureOrder;
       for (final r in c.requests) {
         final key = _key(c.workspaceId, r);
         if (_inflight.containsKey(key)) continue;
@@ -82,6 +99,15 @@ class BiQueryCoordinator implements KpiBatchReader {
     _dispatch(batch);
   }
 
+  /// Drops what has not left yet. The askers watch this reader, so when it is
+  /// replaced (another workspace) they ask again through the new one; a
+  /// batch sent after that would read for a page nobody looks at.
+  void dispose() {
+    _flush?.cancel();
+    _flush = null;
+    _waiting.clear();
+  }
+
   static String _key(String workspaceId, BiBatchRequest r) =>
       '$workspaceId#${r.identity}';
 
@@ -90,7 +116,7 @@ class BiQueryCoordinator implements KpiBatchReader {
     final workspaceId = batch.workspaceId!;
     batchesSent++;
     final outgoing = [
-      for (final (i, a) in batch.asked.indexed) _rekey(a.$1, '$i'),
+      for (final (i, a) in batch.asked.indexed) a.$1.withKey('$i'),
     ];
     unawaited(() async {
       try {
@@ -123,25 +149,13 @@ class BiQueryCoordinator implements KpiBatchReader {
       ),
     );
   }
-
-  static BiBatchRequest _rekey(BiBatchRequest r, String key) =>
-      r.metricId == 'capacity.seat_utilisation'
-      ? BiBatchRequest.capacity(
-          key: key,
-          from: r.from!,
-          to: r.to!,
-          levelId: r.levelId,
-        )
-      : BiBatchRequest.finance(
-          key: key,
-          metricId: r.metricId,
-          fromMonth: r.fromMonth!,
-          toMonth: r.toMonth!,
-        );
 }
 
 class _Batch {
   String? workspaceId;
+
+  /// The [_Call.figureOrder] of the calls it carries.
+  int figureOrder = -1;
   final asked = <(BiBatchRequest, Completer<BiBatchEntry>)>[];
 
   int get size => asked.length;
@@ -156,4 +170,8 @@ class _Call {
   final String workspaceId;
   final List<BiBatchRequest> requests;
   final done = Completer<List<BiBatchEntry>>();
+
+  /// Which function's whole answer is asked, as a sortable number; -1 for
+  /// single metrics, which travel together.
+  int get figureOrder => requests.first.figure?.index ?? -1;
 }

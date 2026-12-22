@@ -21,6 +21,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
+import '../../providers/business_day_provider.dart';
 import '../../providers/lease_site_names_provider.dart';
 import '../../providers/money_providers.dart' show memberLabelsProvider;
 import '../../providers/premises_lease_providers.dart';
@@ -35,6 +36,7 @@ class LeaseDateButton extends StatelessWidget {
     required this.onPicked,
     required this.first,
     required this.last,
+    this.opensAt,
     super.key,
   });
 
@@ -46,6 +48,10 @@ class LeaseDateButton extends StatelessWidget {
   final DateTime first;
   final DateTime last;
 
+  /// The day the calendar opens on while nothing is picked; [first] when null. A range that begins decades back needs
+  /// it, or the person starts a lifetime away from the date they came for.
+  final DateTime? opensAt;
+
   @override
   Widget build(BuildContext context) {
     return OutlinedButton(
@@ -53,7 +59,7 @@ class LeaseDateButton extends StatelessWidget {
       onPressed: () async {
         final d = await showAppDatePicker(
           context: context,
-          initialDate: value ?? first,
+          initialDate: value ?? opensAt ?? first,
           firstDate: first,
           lastDate: last,
         );
@@ -236,6 +242,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
     final locked =
         widget.lease != null && widget.lease!.status != LeaseStatus.draft;
     final now = ref.read(clockProvider).now();
+    final today = ref.read(businessDayProvider);
     return TaskChoice(
       title: l10n.leaseFormTitle,
       content: Column(
@@ -276,6 +283,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
               value: _starts,
               first: DateTime(now.year - 30),
               last: DateTime(now.year + 30),
+              opensAt: today,
               onPicked: locked ? (_) {} : (d) => setState(() => _starts = d),
             ),
             LeaseDateButton(
@@ -284,6 +292,8 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
               value: _until,
               first: _starts ?? DateTime(now.year - 30),
               last: DateTime(now.year + 40),
+              // without a start the range begins decades back; with one the lease's own start is the nearest day
+              opensAt: _starts ?? today,
               onPicked: (d) => setState(() => _until = d),
             ),
             AppTextField(

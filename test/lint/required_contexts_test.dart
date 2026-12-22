@@ -3,51 +3,35 @@
 // #1446 — a required status context that no job emits jams every pull
 // request.
 //
-// `scripts/branch_protection.sh` carries `TARGET_CHECKS`: the contexts
-// master should require. GitHub matches a required context by its
-// STRING, against the `name:` a workflow job publishes. So the two are
-// one coupling with nothing holding it together — rename a job in
-// `quality.yml` and the script goes on naming a context that will never
-// arrive. Nobody finds out until an owner runs `apply`, and then every
-// PR is unmergeable, waiting for a check that cannot report.
+// `docs/ci/master-ruleset.json` holds the contexts master requires. GitHub
+// matches a required context by its STRING, against the `name:` a workflow
+// job publishes. So the two are one coupling with nothing holding it
+// together: rename a job in `quality.yml` and the file goes on naming a
+// context that never arrives, and every pull request waits for it.
 //
-// The script's own header says as much about the first one:
-//
-//   it kept this name when ci.yml folded into `CI · Quality report`,
-//   because the name IS the required context and a rename makes every
-//   pull request unmergeable until protection is updated in lockstep.
-//
-// That is a comment. This is the check.
-//
-// It deliberately does NOT read the live settings: an API call needs a
-// token, and #1446 is explicit that unreadable settings are not green
-// enforcement evidence. What a test can prove offline is that the
-// committed target is internally consistent — which is the half that
-// breaks by accident.
+// It deliberately does NOT read the live settings: that is the daily
+// instance doctor's work (`scripts/branch_protection.sh verify`). What a
+// test can prove offline is that the committed target is consistent, which
+// is the half that breaks by accident.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// The contexts `branch_protection.sh` would require.
+/// The contexts the committed ruleset requires.
 List<String> _targetChecks() {
-  final sh = File('scripts/branch_protection.sh').readAsStringSync();
-  final block = RegExp(
-    r'TARGET_CHECKS=\((.*?)\n\)',
-    dotAll: true,
-  ).firstMatch(sh)?.group(1);
-  expect(
-    block,
-    isNotNull,
-    reason:
-        'TARGET_CHECKS is the list this lint exists to guard; if it '
-        'moved, the guard is measuring nothing',
-  );
-  return RegExp(
-    r'^\s*"([^"]+)"\s*$',
-    multiLine: true,
-  ).allMatches(block!).map((m) => m.group(1)!).toList();
+  final ruleset =
+      jsonDecode(File('docs/ci/master-ruleset.json').readAsStringSync())
+          as Map<String, dynamic>;
+  return [
+    for (final rule in ruleset['rules'] as List)
+      if ((rule as Map)['type'] == 'required_status_checks')
+        for (final check
+            in (rule['parameters'] as Map)['required_status_checks'] as List)
+          (check as Map)['context'] as String,
+  ];
 }
 
 /// Every `name:` a job in [workflow] publishes.
@@ -82,22 +66,13 @@ void main() {
           'publishes them:\n  ${missing.join('\n  ')}\n\n'
           'GitHub matches a required context by its exact string. A '
           'context nothing emits never reports, so every pull request '
-          'waits for it forever. Rename the job and the script in the '
+          'waits for it forever. Rename the job and the ruleset in the '
           'same commit, or do not rename it.',
     );
   });
 
-  test('the one context master requires today is among them', () {
-    // The branch API reports only this one as required (#1446). It is
-    // the one that must never drift, because it is load-bearing right
-    // now rather than aspirationally.
-    expect(
-      _targetChecks(),
-      contains('analyze · l10n gate · test · coverage'),
-      reason:
-          'dropping it from the target list would make `apply` '
-          'REMOVE the only protection master has',
-    );
+  test('the job that runs the suite is among them', () {
+    expect(_targetChecks(), contains('analyze · l10n gate · test · coverage'));
   });
 
   test('the complete quality result is targeted, not just the code half', () {
@@ -115,20 +90,21 @@ void main() {
     );
   });
 
-  test('the required-check list can be applied without resetting the rest', () {
-    // A PUT of the whole protection object sends null reviews and null
-    // restrictions, so applying the check list would silently drop any
-    // other protection. There has to be a command that changes only the
-    // list, or nobody will dare run one.
+  test('the list stands in the ruleset file alone', () {
+    // A second list in the script would be the one nobody updates.
     final sh = File('scripts/branch_protection.sh').readAsStringSync();
-    expect(sh, contains('apply-checks'));
-    expect(
-      sh,
-      contains(r'-X PATCH "${API}/required_status_checks"'),
-      reason:
-          'apply-checks must PATCH the sub-resource; a PUT on the '
-          'protection object is the blunt command it exists to avoid',
-    );
+    expect(sh, contains('docs/ci/master-ruleset.json'));
+    for (final context in _targetChecks()) {
+      expect(sh, isNot(contains('"$context"')));
+    }
+  });
+
+  test('master takes pull requests only, no force push and no deletion', () {
+    final ruleset = File('docs/ci/master-ruleset.json').readAsStringSync();
+    for (final type in ['pull_request', 'non_fast_forward', 'deletion']) {
+      expect(ruleset, contains('"type": "$type"'));
+    }
+    expect(ruleset, contains('"refs/heads/master"'));
   });
 
   test('required contexts run after dependency failure; the database job '

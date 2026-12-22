@@ -2021,6 +2021,7 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
+  "biChangeAtPace": "{change} à ce rythme",
   "biChangePoints": "{value} pts",
   "biChangeVsPrevious": "{change} vs période précédente",
   "biChangeVsYearAgo": "{change} vs l'an dernier",
@@ -3043,6 +3044,8 @@
     "description": "Business analytics dashboard: biOnPace"
   },
   "biOpenSource": "Ouvrir la source",
+  "biPaceVsPrevious": "À ce rythme {change} vs période précédente",
+  "biPaceVsYearAgo": "À ce rythme {change} vs l'an dernier",
   "biPastBasis": "Recalculé à partir des données disponibles aujourd’hui, et non des seules données connues à l’époque.",
   "biPdfEstimateNote": "Les lignes en pointillés et les zones ombrées sont des estimations tirées des périodes passées, pas des mesures.",
   "@biPdfEstimateNote": {
@@ -4295,9 +4298,9 @@
   "bookingOutsideWalkUpError": "En dehors des heures d'ouverture, seul un check-in spontané est possible — pas une réservation à l'avance.",
   "bookingOverlapsAnother": "La place est déjà réservée pendant une partie de ce créneau.",
   "bookingPastError": "Cette réservation est entièrement dans le passé.",
-  "bookingPlaceHoldsClass": "Cet espace accueille un cours à ce moment-là.",
+  "bookingPlaceHoldsClass": "Un cours ou une réservation de la salle occupe cet espace à ce moment-là.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingPriceCarnet": "Carnet",
   "bookingPriceCharge": "Tarif {amount}",
@@ -8955,6 +8958,7 @@
   "eventSessionRequestAcceptedWaiting": "Votre demande est acceptée : vous êtes en liste d’attente",
   "eventSessionRequestDeclined": "Votre demande n’a pas été acceptée",
   "eventSessionRequestDeclinedReason": "Votre demande n’a pas été acceptée : {reason}",
+  "eventSessionRoomReservationLine": "{actor} demande à réserver {room}",
   "eventSessionSubstituteLine": "{actor} demande un remplaçant pour {service}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
@@ -9045,6 +9049,7 @@
   "eventTypeSessionReminder": "Rappel de séance",
   "eventTypeSessionRequestAccepted": "Demande acceptée",
   "eventTypeSessionRequestDeclined": "Demande refusée",
+  "eventTypeSessionRoomReservation": "Réservation de salle",
   "eventTypeSessionSubstitute": "Remplaçant pour une séance",
   "eventTypeSettlementReview": "Versement à vérifier",
   "eventTypeSpaceReservation": "Réservations d'espaces entiers",
@@ -10304,6 +10309,8 @@
   "featureSessionPassesTitle": "Cartes de séances",
   "featureSessionRequestsDesc": "Un cours ou une formation que l’on rejoint sur demande : la personne envoie une demande avec un message facultatif, et vous l’acceptez ou la refusez. Une demande acceptée réserve la place, ses règles et ce qui la paie étant vérifiés de nouveau. Une demande en attente ne retient aucune place. Désactivé : chaque cours se réserve directement.",
   "featureSessionRequestsTitle": "Cours sur demande",
+  "featureSessionRoomReservationsDesc": "Un praticien réserve une salle pour un moment : pour les séances de l’entreprise, ou pour son propre travail là où vous ouvrez la salle à cet usage. La salle est alors prise pour tous les autres. Vous fixez les heures, le délai à l’avance, la durée la plus courte et la plus longue et si vous l’approuvez, pour l’entreprise et par salle. Désactivé : vous seul décidez de ce qui occupe une salle, sur le planning.",
+  "featureSessionRoomReservationsTitle": "Réservations de salles",
   "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
   "featureSessionsTitle": "Cours et rendez-vous",
   "featureSettlementFoldDesc": "Les factures regroupées en une seule disparaissent des listes et se rangent sous la facture de regroupement, qui porte toutes leurs lignes. Sur une facture regroupée, toute opération est désactivée ; il ne reste que son PDF, tamponné du numéro dans lequel elle a été regroupée. Désactivé : les factures regroupées restent listées à côté de la facture de regroupement.",
@@ -15768,6 +15775,158 @@
   "@lineOriginKept": {
     "description": "#5077 what a refused order line breaks: it names another quotation line than the one it came from (shown after 'Line n:')"
   },
+  "linePriceBesideList": "{source} (prix catalogue {list})",
+  "@linePriceBesideList": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price it differs from",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceGone": "ligne {line} : {saved}, plus configuré",
+  "@linePriceGone": {
+    "description": "#5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceLessPercent": "{source} (prix catalogue {list}, moins {percent})",
+  "@linePriceLessPercent": {
+    "description": "#5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceList": "Prix catalogue",
+  "@linePriceList": {
+    "description": "#5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation"
+  },
+  "linePriceManual": "Prix saisi à la main",
+  "@linePriceManual": {
+    "description": "#5077 quotations and orders: a line price typed by hand, which is never replaced"
+  },
+  "linePriceMoved": "ligne {line} : {saved} → {now}",
+  "@linePriceMoved": {
+    "description": "#5077 quotations and orders: one line whose configured price moved, by its position, with both prices",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceNegotiated": "Prix négocié",
+  "@linePriceNegotiated": {
+    "description": "#5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item"
+  },
+  "linePriceNegotiatedDiscount": "Remise négociée",
+  "@linePriceNegotiatedDiscount": {
+    "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
+  },
+  "linePriceNegotiatedWouldBe": "Le prix négocié serait {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceNone": "Aucun prix configuré",
+  "@linePriceNone": {
+    "description": "#5077 quotations and orders: nothing is configured for the item of the line"
+  },
+  "linePriceNothingToTake": "Aucun prix n'est configuré pour cet article dans cette unité et cette devise.",
+  "@linePriceNothingToTake": {
+    "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Remise sur la commande",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
+  },
+  "linePricePromo": "Prix promotionnel",
+  "@linePricePromo": {
+    "description": "#5077 quotations and orders: where a line price comes from: the promotion of the item"
+  },
+  "linePriceReset": "Reprendre le prix configuré",
+  "@linePriceReset": {
+    "description": "#5077 quotations and orders: the button of a line whose price was typed that takes the configured price again"
+  },
+  "linePriceUnread": "Le prix configuré n'a pas pu être lu. Réessayez.",
+  "@linePriceUnread": {
+    "description": "#5077 quotations and orders: the configured price of a line could not be read"
+  },
+  "linePriceWhyList": "Prix catalogue remplacé : {list}",
+  "@linePriceWhyList": {
+    "description": "#5077 quotations and orders: the list price that the price of the line replaced, in the same explanation",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhySince": "Convenu avec le client depuis le {date}",
+  "@linePriceWhySince": {
+    "description": "#5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linePriceWhyUsed": "Prix appliqué : {price}",
+  "@linePriceWhyUsed": {
+    "description": "#5077 quotations and orders: the price of the line, in the explanation of where it comes from",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesChangedRefusal": "Des prix configurés ont changé depuis l'enregistrement du brouillon ({lines}). Ouvrez le brouillon et enregistrez-le pour reprendre les nouveaux prix, puis réessayez.",
+  "@linePricesChangedRefusal": {
+    "description": "#5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesTaken": "Brouillon enregistré avec les prix configurés, qui ont changé : {lines}. Vérifiez-les avant de continuer.",
+  "@linePricesTaken": {
+    "description": "#5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "linePricesUnchecked": "Brouillon enregistré, mais ses prix n'ont pas pu être relus. Enregistrez-le de nouveau avant de continuer.",
+  "@linePricesUnchecked": {
+    "description": "#5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones"
+  },
   "lineUnitAddConversion": "Ajouter une conversion…",
   "@lineUnitAddConversion": {
     "description": "#4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet"
@@ -16004,6 +16163,8 @@
   "mcpConfirmPauseUntil": "Pause du {from} au {to}",
   "mcpConfirmPeriod": "Période : {period}",
   "mcpConfirmRefuse": "Votre réponse : refuser",
+  "mcpConfirmRoomForBusiness": "Pour les séances de l’entreprise",
+  "mcpConfirmRoomOwnWork": "Pour votre propre travail",
   "mcpConfirmShareFrom": "Nouvelle part d'abonnement : {pct} à partir du {date}",
   "mcpConfirmStale": "Cette demande ne correspond plus aux données actuelles ou à vos accès. Rien n'a été fait.",
   "mcpConfirmStepDone": "Elle sera marquée comme faite.",
@@ -16192,6 +16353,7 @@
   "mcpOpRefund": "Rembourser une facture",
   "mcpOpRequestToJoinSession": "Envoyer votre demande pour participer à un cours",
   "mcpOpReservationDeletion": "Demander la suppression d'une réservation commencée",
+  "mcpOpReserveRoom": "Réserver une salle pour vous, après votre confirmation",
   "mcpOpRespond": "Répondre à une demande de validation",
   "mcpOpSchedulePause": "Planifier la pause d'un membre",
   "mcpOpScheduleShare": "Planifier la part d'abonnement d'un membre à partir d'une date",
@@ -17762,6 +17924,49 @@
   "orderCurrencyField": "Devise",
   "orderCurrencyHelper": "Tous les prix de la commande sont dans cette devise. Elle est fixée dès que la commande est confirmée.",
   "orderCurrencyLine": "Devise : {currency}",
+  "orderDiscountAboveMost": "Une commande admet au plus {percent}.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "la remise sur la commande, un pourcentage de 0 à 100 avec deux décimales au plus",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Remise sur la commande",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "À la place des prix convenus avec le client. Elle est déduite de chaque prix catalogue ; les prix saisis à la main restent.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Remise sur la commande : {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Saisissez un pourcentage de 0 à 100 avec deux décimales au plus.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "La remise sur cette commande est trop élevée : au plus {percent} est autorisé.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Commande client",
   "orderEditTitle": "Modifier la commande",
   "orderEventAmended": "Modification {revision} ouverte",
@@ -18063,7 +18268,7 @@
   "overviewOverdueTitle": "Créances échues",
   "overviewPendingActions": "En attente d'une décision",
   "overviewPendingActionsDefinition": "Les demandes que les validateurs de l'espace n'ont pas encore tranchées et les personnes qui demandent à rejoindre, aujourd'hui.",
-  "overviewPendingInSpace": "{count, plural, =0{Rien n'attend de décision dans l'espace.} one{1 demande attend une décision dans l'espace.} other{{count} demandes attendent une décision dans l'espace.}}",
+  "overviewPendingInSpace": "{count, plural, one{{count} demande attend une décision dans l'espace.} other{{count} demandes attendent une décision dans l'espace.}}",
   "overviewPinned": "Vos tuiles épinglées",
   "@overviewPinned": {
     "description": "#2583 C2 overview layout"
@@ -18559,6 +18764,7 @@
   "permAllowsReadClientRecords": "Lire le dossier client d’un client autour de ses propres rendez-vous avec lui, ou quand il vous est attribué.",
   "permAllowsRecordClientConsent": "Enregistrer un consentement qu’un client a donné sur papier ou par e-mail, ou son retrait, en indiquant où il a été donné.",
   "permAllowsRecordOutgoingPayments": "Enregistrer et annuler le paiement versé à un membre pour une demande approuvée.",
+  "permAllowsReserveRooms": "Réserver une salle pour soi-même comme praticien, et annuler sa propre réservation, selon les règles de l’entreprise. La réservation d’une autre personne ne peut être ni faite ni annulée.",
   "permAllowsUseMessages": "Utiliser les conversations, le fil des alertes et les notifications.",
   "permAllowsViewAnalytics": "Consulter les chiffres d'activité de l'espace, comme l'occupation ; ni personnes, ni argent.",
   "permAllowsViewCalendar": "Voir le calendrier.",
@@ -18681,6 +18887,7 @@
   "@permRecordOutgoingPayments": {
     "description": "#2574 purchase payments"
   },
+  "permReserveRooms": "Réserver des salles",
   "permUseMessages": "Utiliser la messagerie",
   "@permUseMessages": {
     "description": "everyday permission"
@@ -19823,6 +20030,7 @@
   "purchaseMatchSkipNotOnOrder": "la commande n'a pas cette ligne (un service, du fret ou un autre frais)",
   "purchaseMatchSkipOtherCurrency": "elle est dans une autre devise que la commande, ce qui n'est pas encore pris en charge",
   "purchaseMatchSkipUnit": "son unité n'a pas de conversion exacte vers celle de la ligne de commande",
+  "purchaseMatchTakeAccepted": "Reprendre la quantité acceptée",
   "purchaseMatchTitle": "Comparaison avec la commande",
   "purchaseMatchUnmatched": "{quantity} non couvert par des marchandises acceptées · {amount} HT d'exposition",
   "purchaseMatchWhole": "Cette facture n'est comparée à aucune commande : {reason}.",
@@ -21183,6 +21391,28 @@
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "Une séance sur place a besoin de sa salle.",
+  "refusalSessionRoomReserveCancelClosed": "{hours, plural, one{Une réservation s’annule au moins {hours} heure avant son début} other{Une réservation s’annule au moins {hours} heures avant son début}}",
+  "refusalSessionRoomReserveHours": "Cette salle se réserve pour son propre travail de {from} à {until}",
+  "refusalSessionRoomReserveNotLive": "Cette réservation ne retient plus la salle",
+  "refusalSessionRoomReserveNotOwn": "Vous réservez une salle uniquement pour vous-même, comme praticien de cette entreprise",
+  "refusalSessionRoomReserveNoteLong": "{max, plural, one{La note contient au plus {max} caractère} other{La note contient au plus {max} caractères}}",
+  "refusalSessionRoomReserveOver": "Cette réservation est terminée",
+  "refusalSessionRoomReserveOwnWorkClosed": "Cette salle n’est pas ouverte au travail propre des praticiens",
+  "refusalSessionRoomReservePast": "Ce moment est passé",
+  "refusalSessionRoomReservePeopleBooked": "{people, plural, one{{people} personne est inscrite — déplacez ou annulez d’abord les séances} other{{people} personnes sont inscrites — déplacez ou annulez d’abord les séances}}",
+  "refusalSessionRoomReserveRefused": "Cette salle ne peut pas être réservée ainsi",
+  "refusalSessionRoomReserveTakenAppointment": "Salle prise de {from} à {until} par un rendez-vous",
+  "refusalSessionRoomReserveTakenBooking": "Salle prise de {from} à {until} par une réservation de son emplacement",
+  "refusalSessionRoomReserveTakenClass": "Salle prise de {from} à {until} par un cours",
+  "refusalSessionRoomReserveTakenReservation": "Salle prise de {from} à {until} par une réservation",
+  "refusalSessionRoomReserveTimes": "Une réservation se termine après son début, dans les 24 heures",
+  "refusalSessionRoomReserveTooEarly": "{days, plural, one{Réservez au plus {days} jour à l’avance} other{Réservez au plus {days} jours à l’avance}}",
+  "refusalSessionRoomReserveTooLateHours": "{hours, plural, one{Réservez au moins {hours} heure à l’avance} other{Réservez au moins {hours} heures à l’avance}}",
+  "refusalSessionRoomReserveTooLateMinutes": "{minutes, plural, one{Réservez au moins {minutes} minute à l’avance} other{Réservez au moins {minutes} minutes à l’avance}}",
+  "refusalSessionRoomReserveTooLong": "{minutes, plural, one{Réservez cette salle pour au plus {minutes} minute} other{Réservez cette salle pour au plus {minutes} minutes}}",
+  "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Réservez cette salle pour au moins {minutes} minute} other{Réservez cette salle pour au moins {minutes} minutes}}",
+  "refusalSessionRoomReserveUnknown": "Cette salle ou cette réservation n’existe plus",
+  "refusalSessionRoomReserved": "La salle est réservée à ce moment",
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRoomTooSmall": "La salle accueille moins de personnes que les places du cours.",
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
@@ -24585,6 +24815,9 @@
   "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "L’équipe, et l’intervenant pour ses séances",
   "settingChoiceSessionsRequestWhenFullRefuse": "Refuser l’acceptation",
   "settingChoiceSessionsRequestWhenFullWaiting": "Mettre la personne en liste d’attente",
+  "settingChoiceSessionsRoomReserveApprovalAlways": "Toutes",
+  "settingChoiceSessionsRoomReserveApprovalNone": "Aucune",
+  "settingChoiceSessionsRoomReserveApprovalOwnWork": "Celles pour leur propre travail",
   "settingChoiceStockRepeatedScanAddOne": "Ajouter un de plus",
   "settingChoiceStockRepeatedScanAskQuantity": "Demander la quantité",
   "settingCouldNotSave": "Le réglage n'a pas pu être enregistré",
@@ -24915,6 +25148,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "Combien de lectures peuvent venir d’un même endroit pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeIdentifyPerTagLimit": "Combien de fois un badge peut être lu pendant la période de verrouillage avant que la lecture ne demande d’attendre. Ce plafond peut seulement être réduit.",
   "settingHintSecurityBadgeLockoutFailures": "Nombre d'essais de code PIN erronés autorisés sur un badge pendant la durée de verrouillage. Peut seulement être diminué.",
@@ -24987,6 +25224,15 @@
   "settingHintSessionsRequestDeciders": "Qui accepte ou refuse une demande : qui réserve pour n’importe qui, et si vous le souhaitez aussi l’intervenant de la séance, pour ses propres séances seulement. Personne ne décide de sa propre demande.",
   "settingHintSessionsRequestMessageMax": "Combien de caractères peut contenir le message envoyé avec une demande. 0 n’envoie aucun message.",
   "settingHintSessionsRequestWhenFull": "Ce que fait l’acceptation d’une demande quand le cours est complet : l’acceptation est refusée et la demande reste en attente, ou la personne passe en liste d’attente.",
+  "settingHintSessionsRoomReserveAheadDays": "Combien de jours à l’avance un praticien peut réserver une salle. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveApproval": "Quelles réservations faites par des praticiens attendent votre approbation. La salle est gardée pendant l’attente. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveCancelHours": "Jusqu’à combien d’heures avant le début un praticien peut annuler sa réservation. Vous pouvez toujours l’annuler. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveFromMinute": "À partir de quand un praticien peut réserver une salle pour son propre travail, en minutes après minuit : 480 correspond à 08:00. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveMaxMinutes": "La durée la plus longue pour laquelle un praticien peut réserver une salle. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveMinMinutes": "La durée la plus courte pour laquelle un praticien peut réserver une salle. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveNoticeMinutes": "Combien de temps avant le début, au plus tard, un praticien réserve une salle. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveOwnWork": "Si les praticiens peuvent réserver des salles pour leur propre travail. Une salle peut fixer sa propre règle.",
+  "settingHintSessionsRoomReserveUntilMinute": "Jusqu’à quand un praticien peut réserver une salle pour son propre travail, en minutes après minuit : 1200 correspond à 20:00. Une salle peut fixer sa propre règle.",
   "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
   "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
   "@settingHintSessionsWaitingList": {
@@ -25274,6 +25520,10 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
+  },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Lectures depuis un même endroit",
   "settingLabelSecurityBadgeIdentifyPerTagLimit": "Lectures d’un même badge",
   "settingLabelSecurityBadgeLockoutFailures": "Essais de code PIN du badge avant verrouillage",
@@ -25346,6 +25596,15 @@
   "settingLabelSessionsRequestDeciders": "Cours : qui décide d’une demande",
   "settingLabelSessionsRequestMessageMax": "Cours : longueur du message d’une demande",
   "settingLabelSessionsRequestWhenFull": "Cours : accepter une demande quand c’est complet",
+  "settingLabelSessionsRoomReserveAheadDays": "Salles : combien de temps à l’avance",
+  "settingLabelSessionsRoomReserveApproval": "Salles : approbation",
+  "settingLabelSessionsRoomReserveCancelHours": "Salles : annulation",
+  "settingLabelSessionsRoomReserveFromMinute": "Salles : travail propre à partir de",
+  "settingLabelSessionsRoomReserveMaxMinutes": "Salles : réservation la plus longue",
+  "settingLabelSessionsRoomReserveMinMinutes": "Salles : réservation la plus courte",
+  "settingLabelSessionsRoomReserveNoticeMinutes": "Salles : délai minimal",
+  "settingLabelSessionsRoomReserveOwnWork": "Salles : ouvertes au travail propre d’un praticien",
+  "settingLabelSessionsRoomReserveUntilMinute": "Salles : travail propre jusqu’à",
   "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
   "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",
   "@settingLabelSessionsWaitingList": {
@@ -28195,15 +28454,20 @@
   "stockRegistrySearch": "Trouver un article par nom, code-barres ou adresse",
   "stockReorderCreateDraft": "Créer un brouillon de commande",
   "stockReorderDraftCreated": "Brouillon de commande {number} créé. Rien n’a été commandé ni envoyé.",
-  "stockReorderDraftHelp": "Un brouillon de commande est créé : rien n’est commandé, chiffré ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderDraftHelp": "Un brouillon de commande est créé avec les prix, les quantités et le délai de votre fournisseur : rien n'est commandé ni envoyé tant que vous ne le confirmez pas.",
+  "stockReorderFigures": "{onHand} en stock · {onOrder} en commande · {promised} promis",
+  "stockReorderFiguresAllPlaces": "{onHand} en stock · pour tous les lieux : {onOrder} en commande, {promised} promis",
   "stockReorderGapRow": "{site} · {quantity} proposé",
   "stockReorderGroupLine": "{item} : {quantity} pour {site}",
+  "stockReorderInDrafts": "{drafted} dans des brouillons de commande",
   "stockReorderIntro": "Ce qui est au niveau de son seuil de réapprovisionnement ou en dessous, par site, et ce qu’il faut commander à qui. Rien n’est commandé ici : un brouillon attend votre confirmation.",
   "stockReorderLowEmpty": "Rien n’est au niveau de son seuil ou en dessous.",
-  "stockReorderLowRow": "{site} · {onHand} en stock · seuil {point}",
+  "stockReorderLowRow": "{site} · seuil {point}",
   "stockReorderLowTitle": "Stock bas",
   "stockReorderNoSupplierHelp": "Ces articles sont bas, mais aucun article fournisseur n’est marqué comme préféré : choisissez-en un dans les articles fournisseur de l’article.",
   "stockReorderNoSupplierTitle": "Aucun fournisseur choisi",
+  "stockReorderOnItsWay": "En route",
+  "stockReorderOpenDraft": "Ouvrir le brouillon de commande",
   "stockReorderPointActive": "Utilisé",
   "stockReorderPointAdd": "Ajouter un seuil",
   "stockReorderPointInactive": "inutilisé",
@@ -28223,6 +28487,8 @@
   "stockReorderTitle": "Réapprovisionnement",
   "stockReorderToOrderEmpty": "Il n’y a rien à commander.",
   "stockReorderToOrderTitle": "Que commander",
+  "stockReorderUnread": "{count, plural, one{{count} ligne de commande n'est pas comptée : son unité n'a pas de conversion} other{{count} lignes de commande ne sont pas comptées : leur unité n'a pas de conversion}}",
+  "stockReorderWithoutPrice": "{count, plural, one{{count} ligne a besoin d’un prix} other{{count} lignes ont besoin d’un prix}}",
   "stockRequiredArticle": "Saisissez la référence d’article du fournisseur.",
   "@stockRequiredArticle": {
     "description": "#4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)"

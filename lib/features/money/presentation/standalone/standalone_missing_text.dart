@@ -31,6 +31,7 @@ String? _lineFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact) 
   StandaloneLineFact.lineNoRange => l.lineNumberOutOfRange,
   StandaloneLineFact.lineNoTaken => l.lineNumberTaken,
   StandaloneLineFact.origin => l.lineOriginKept,
+  StandaloneLineFact.priceSource => l.standaloneFieldPrice,
   StandaloneLineFact.requestedOn => l.orderFieldRequestedOn,
   StandaloneLineFact.shipConfirmedOn => l.orderFieldShipsOn,
   _ => null,

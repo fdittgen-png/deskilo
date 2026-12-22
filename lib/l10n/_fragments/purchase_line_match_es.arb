@@ -18,5 +18,6 @@
   "purchaseMatchBillApproved": "Factura aprobada {reference}",
   "purchaseMatchBillPending": "Factura pendiente de aprobación {reference}",
   "purchaseMatchChanged": "Mientras tanto se aprobó otra factura por la misma mercancía. Revise de nuevo la comparación antes de aprobar.",
-  "purchaseMatchReadFailed": "No se pudo leer la comparación con el pedido."
+  "purchaseMatchReadFailed": "No se pudo leer la comparación con el pedido.",
+  "purchaseMatchTakeAccepted": "Tomar la cantidad aceptada"
 }

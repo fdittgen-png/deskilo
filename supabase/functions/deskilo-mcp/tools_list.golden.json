@@ -721,5 +721,18 @@
     },
     "input": "9e08703c16673165",
     "output": "9b418686f530a24a"
+  },
+  "reserve_room": {
+    "name": "deskilo_reserve_room",
+    "title": "Reserve a room",
+    "annotations": {
+      "title": "Reserve a room",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "bd46a2b72db308f8",
+    "output": "00d8d274cfd8922e"
   }
 }

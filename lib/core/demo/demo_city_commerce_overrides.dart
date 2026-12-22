@@ -3,7 +3,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../features/money/domain/quote_validity.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/asset_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
@@ -13,6 +12,7 @@ import '../../features/money/providers/business_receivables_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
+import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
@@ -26,15 +26,18 @@ import '../../features/workspace/providers/vendor_kpi_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../settings/active_settings.dart';
 import 'data/customer_kpi_repository.dart';
+import 'data/demo_orders_domain.dart' show orderDiscountMost;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
+import 'data/quotes/demo_quotes_domain.dart' show QuoteValidity;
 import 'data/sales_kpi_repository.dart';
 import 'data/vendor_kpi_repository.dart';
 import 'demo_analysis_overrides.dart';
 import 'demo_fixture.dart';
+import 'demo_line_price_sources.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
@@ -113,10 +116,22 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       return demoPickSpace<FakeCustomerQuoteRepository>(
         ref,
         demoMapSpaces(stores, (s) => s.customerQuotes),
-      )..validity = () => QuoteValidity.fromSettings(ref.read(activeSettingsProvider));
+      )
+        ..validity = (() => QuoteValidity.fromSettings(ref.read(activeSettingsProvider)))
+        // each line at the space's configured price, as its order's
+        ..linePrices = ref.watch(linePriceReaderProvider);
     }),
+    // the configured price of a line, from the space's own catalogue, deals and promotions
+    linePriceReaderProvider.overrideWith(
+      (ref) => demoLinePrices(ref, fixture.space(demoOpenSpace(ref)).money),
+    ),
     // #4623 — each space reads its own sales orders.
-    customerOrderRepositoryProvider.overrideWith((ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))),
+    customerOrderRepositoryProvider.overrideWith(
+      (ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))
+        ..linePrices = ref.watch(linePriceReaderProvider)
+        // the largest discount on an order, as the space's settings say
+        ..discountMost = (() => orderDiscountMost(ref.read(activeSettingsProvider))),
+    ),
     // #4178 — each space reads its own engagements.
     serviceFulfilmentRepositoryProvider.overrideWith(
       (ref) => demoServiceFulfilments(fixture, demoOpenSpace(ref)),

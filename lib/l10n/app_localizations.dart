@@ -6708,6 +6708,12 @@ abstract class AppLocalizations {
   /// **'Paid out (recorded)'**
   String get biCashOutflowsTitle;
 
+  /// An estimated change beside the period it is compared with, or in brackets inside a sentence: "+12 % at this pace". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{change} at this pace'**
+  String biChangeAtPace(String change);
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -8504,6 +8510,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the source'**
   String get biOpenSource;
+
+  /// A comparison while the period is still running: the change the period is heading for against the previous one, e.g. "At this pace +12 % vs previous period". The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs previous period'**
+  String biPaceVsPrevious(String change);
+
+  /// A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace {change} vs last year'**
+  String biPaceVsYearAgo(String change);
 
   /// Shown as a text in capacity evidence (workspace).
   ///
@@ -12436,10 +12454,10 @@ abstract class AppLocalizations {
   /// **'This booking lies entirely in the past.'**
   String get bookingPastError;
 
-  /// #4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then
+  /// DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then
   ///
   /// In en, this message translates to:
-  /// **'This place holds a class at that time.'**
+  /// **'A class or a reservation of the room takes this place at that time.'**
   String get bookingPlaceHoldsClass;
 
   /// #3843 A booking paid from a carnet of half-days
@@ -23821,6 +23839,12 @@ abstract class AppLocalizations {
   /// **'Your request was not accepted: {reason}'**
   String eventSessionRequestDeclinedReason(String reason);
 
+  /// a practitioner asks for a room reservation to be approved
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asks to reserve {room}'**
+  String eventSessionRoomReservationLine(String actor, String room);
+
   /// #5255 events feed: which practitioner asks for a substitute for which class
   ///
   /// In en, this message translates to:
@@ -24180,6 +24204,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request declined'**
   String get eventTypeSessionRequestDeclined;
+
+  /// name of the request: a room reservation to approve
+  ///
+  /// In en, this message translates to:
+  /// **'Room reservation'**
+  String get eventTypeSessionRoomReservation;
 
   /// #5255 validation domain: a practitioner asks for a substitute for a session of their own
   ///
@@ -28188,6 +28218,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes on request'**
   String get featureSessionRequestsTitle;
+
+  /// description of the feature: a practitioner reserves a room
+  ///
+  /// In en, this message translates to:
+  /// **'A practitioner reserves a room for a time: for the business’s sessions, or for their own work where you open the room to it. The room is then taken for everyone else. You set the hours, how far ahead, the shortest and longest time and whether you approve it, for the business and per room. Off: only you decide what takes a room, on the timetable.'**
+  String get featureSessionRoomReservationsDesc;
+
+  /// name of the feature: a practitioner reserves a room
+  ///
+  /// In en, this message translates to:
+  /// **'Room reservations'**
+  String get featureSessionRoomReservationsTitle;
 
   /// #3630 what the feature does, on the features screen.
   ///
@@ -41846,6 +41888,132 @@ abstract class AppLocalizations {
   /// **'the quotation line it came from, which cannot change'**
   String get lineOriginKept;
 
+  /// #5077 quotations and orders: where a line price comes from, with the list price it differs from
+  ///
+  /// In en, this message translates to:
+  /// **'{source} (list price {list})'**
+  String linePriceBesideList(String source, String list);
+
+  /// #5077 quotations and orders: one line whose price is not configured any more, by its position, with the price saved
+  ///
+  /// In en, this message translates to:
+  /// **'line {line}: {saved}, no longer configured'**
+  String linePriceGone(String line, String saved);
+
+  /// #5077 quotations and orders: where a line price comes from, with the list price and the percentage taken off it
+  ///
+  /// In en, this message translates to:
+  /// **'{source} (list price {list}, less {percent})'**
+  String linePriceLessPercent(String source, String list, String percent);
+
+  /// #5077 quotations and orders: where a line price comes from: the list price of the item; also printed before that price on the order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'List price'**
+  String get linePriceList;
+
+  /// #5077 quotations and orders: a line price typed by hand, which is never replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Price entered by hand'**
+  String get linePriceManual;
+
+  /// #5077 quotations and orders: one line whose configured price moved, by its position, with both prices
+  ///
+  /// In en, this message translates to:
+  /// **'line {line}: {saved} → {now}'**
+  String linePriceMoved(String line, String saved, String now);
+
+  /// #5077 quotations and orders: where a line price comes from: the price agreed with the customer for the item
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated price'**
+  String get linePriceNegotiated;
+
+  /// #5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated discount'**
+  String get linePriceNegotiatedDiscount;
+
+  /// beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiated price would be {price}'**
+  String linePriceNegotiatedWouldBe(String price);
+
+  /// #5077 quotations and orders: nothing is configured for the item of the line
+  ///
+  /// In en, this message translates to:
+  /// **'No configured price'**
+  String get linePriceNone;
+
+  /// #5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line
+  ///
+  /// In en, this message translates to:
+  /// **'No price is configured for this item in this unit and currency.'**
+  String get linePriceNothingToTake;
+
+  /// where an order line's price comes from: the discount on the whole order taken off the list price
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get linePriceOrderDiscount;
+
+  /// #5077 quotations and orders: where a line price comes from: the promotion of the item
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion price'**
+  String get linePricePromo;
+
+  /// #5077 quotations and orders: the button of a line whose price was typed that takes the configured price again
+  ///
+  /// In en, this message translates to:
+  /// **'Use the configured price'**
+  String get linePriceReset;
+
+  /// #5077 quotations and orders: the configured price of a line could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The configured price could not be read. Try again.'**
+  String get linePriceUnread;
+
+  /// #5077 quotations and orders: the list price that the price of the line replaced, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'List price it replaced: {list}'**
+  String linePriceWhyList(String list);
+
+  /// #5077 quotations and orders: the first day of the agreement with the customer that gave the price, in the same explanation
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed with the customer since {date}'**
+  String linePriceWhySince(String date);
+
+  /// #5077 quotations and orders: the price of the line, in the explanation of where it comes from
+  ///
+  /// In en, this message translates to:
+  /// **'Price used: {price}'**
+  String linePriceWhyUsed(String price);
+
+  /// #5077 quotations and orders: confirming or sending is refused because configured prices moved since the draft was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Configured prices changed since the draft was saved ({lines}). Open the draft and save it to take the new prices, then try again.'**
+  String linePricesChangedRefusal(String lines);
+
+  /// #5077 quotations and orders: the save took configured prices that differ from the ones shown; nothing was confirmed or sent
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved with the configured prices, which changed: {lines}. Check them before you go on.'**
+  String linePricesTaken(String lines);
+
+  /// #5077 quotations and orders: the draft was saved but could not be read back, so the prices shown may not be the saved ones
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved, but its prices could not be read back. Save it again before you go on.'**
+  String get linePricesUnchecked;
+
   /// #4545 the last entry of a line's unit picker: asks the factor of a unit the item does not convert from yet
   ///
   /// In en, this message translates to:
@@ -42535,6 +42703,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your answer: refuse'**
   String get mcpConfirmRefuse;
+
+  /// The purpose of a room reservation an assistant asks for, on the page where the person confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'For the sessions of the business'**
+  String get mcpConfirmRoomForBusiness;
+
+  /// The purpose of a room reservation an assistant asks for, on the page where the person confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'For your own work'**
+  String get mcpConfirmRoomOwnWork;
 
   /// #3937 mcp_confirmation: the share and the day it applies from
   ///
@@ -43663,6 +43843,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask to delete a booking that has started'**
   String get mcpOpReservationDeletion;
+
+  /// #2394 generated from contracts/mcp/operations.json (reserve_room)
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a room for you, after your confirmation'**
+  String get mcpOpReserveRoom;
 
   /// #2394 generated from contracts/mcp/operations.json (respond_to_validation)
   ///
@@ -49640,6 +49826,48 @@ abstract class AppLocalizations {
   /// **'Currency: {currency}'**
   String orderCurrencyLine(String currency);
 
+  /// under the order discount field: the percentage typed is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'At most {percent} is allowed on an order.'**
+  String orderDiscountAboveMost(String percent);
+
+  /// what an order refused for its discount lacks, inside the sentence that says the order is not complete
+  ///
+  /// In en, this message translates to:
+  /// **'the discount on the order, a percentage from 0 to 100 with at most two decimals'**
+  String get orderDiscountFact;
+
+  /// the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount'**
+  String get orderDiscountField;
+
+  /// under the order discount field: what the discount replaces and what it leaves alone
+  ///
+  /// In en, this message translates to:
+  /// **'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.'**
+  String get orderDiscountHelper;
+
+  /// on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%
+  ///
+  /// In en, this message translates to:
+  /// **'Order discount: {percent}'**
+  String orderDiscountLine(String percent);
+
+  /// under the order discount field: what was typed is no such percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percentage from 0 to 100 with at most two decimals.'**
+  String get orderDiscountShape;
+
+  /// an order is not saved or confirmed because its discount is above the largest one the business allows
+  ///
+  /// In en, this message translates to:
+  /// **'The discount on this order is too high: at most {percent} is allowed.'**
+  String orderDiscountTooHigh(String percent);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -50635,10 +50863,10 @@ abstract class AppLocalizations {
   /// **'The requests the space\'s validators have not decided yet and the people asking to join, today.'**
   String get overviewPendingActionsDefinition;
 
-  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person
+  /// #2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Nothing waits on a decision in the space.} one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
+  /// **'{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}'**
   String overviewPendingInSpace(int count);
 
   /// #2583 C2 overview layout
@@ -52158,6 +52386,12 @@ abstract class AppLocalizations {
   /// **'Record and reverse the cash paid out to a member for an approved claim.'**
   String get permAllowsRecordOutgoingPayments;
 
+  /// what the permission reserveRooms allows
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a room for oneself as the practitioner, and cancel one’s own reservation, within the rules of the business. Nobody else’s reservation can be made or cancelled.'**
+  String get permAllowsReserveRooms;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -52493,6 +52727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record payments to members'**
   String get permRecordOutgoingPayments;
+
+  /// name of the permission reserveRooms
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve rooms'**
+  String get permReserveRooms;
 
   /// everyday permission
   ///
@@ -56427,6 +56667,12 @@ abstract class AppLocalizations {
   /// **'its unit has no exact conversion to the order line\'s'**
   String get purchaseMatchSkipUnit;
 
+  /// Bill entry: button beside an order line the bill charges too much of; charges the accepted quantity instead
+  ///
+  /// In en, this message translates to:
+  /// **'Take the accepted quantity'**
+  String get purchaseMatchTakeAccepted;
+
   /// #4964 bill line comparison
   ///
   /// In en, this message translates to:
@@ -60178,6 +60424,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A session on site needs its room.'**
   String get refusalSessionRoomRequired;
+
+  /// cancelling a room reservation refused: too late
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{A reservation is cancelled at least {hours} hour before it starts} other{A reservation is cancelled at least {hours} hours before it starts}}'**
+  String refusalSessionRoomReserveCancelClosed(int hours);
+
+  /// a room reservation refused: outside the times the room is open to own work
+  ///
+  /// In en, this message translates to:
+  /// **'This room may be reserved for one’s own work from {from} to {until}'**
+  String refusalSessionRoomReserveHours(String from, String until);
+
+  /// cancelling a room reservation refused: it no longer holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation no longer holds the room'**
+  String get refusalSessionRoomReserveNotLive;
+
+  /// a room reservation refused: made for somebody else, or by nobody who practises here
+  ///
+  /// In en, this message translates to:
+  /// **'You reserve a room only for yourself, as a practitioner of this business'**
+  String get refusalSessionRoomReserveNotOwn;
+
+  /// a room reservation refused: its note is too long
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{The note holds at most {max} character} other{The note holds at most {max} characters}}'**
+  String refusalSessionRoomReserveNoteLong(int max);
+
+  /// cancelling a room reservation refused: it is over
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is over'**
+  String get refusalSessionRoomReserveOver;
+
+  /// a room reservation refused: the room is not open to own work
+  ///
+  /// In en, this message translates to:
+  /// **'This room is not open to practitioners’ own work'**
+  String get refusalSessionRoomReserveOwnWorkClosed;
+
+  /// a room reservation refused: the time has passed
+  ///
+  /// In en, this message translates to:
+  /// **'This time has passed'**
+  String get refusalSessionRoomReservePast;
+
+  /// cancelling a room reservation refused: people are booked in its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'{people, plural, one{{people} person is booked — move or call off the sessions first} other{{people} people are booked — move or call off the sessions first}}'**
+  String refusalSessionRoomReservePeopleBooked(int people);
+
+  /// a room reservation refused for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'This room cannot be reserved like this'**
+  String get refusalSessionRoomReserveRefused;
+
+  /// a room reservation refused: an appointment holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by an appointment'**
+  String refusalSessionRoomReserveTakenAppointment(String from, String until);
+
+  /// a room reservation refused: the place the room stands on is booked
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a booking of its place'**
+  String refusalSessionRoomReserveTakenBooking(String from, String until);
+
+  /// a room reservation refused: a class holds the room, its times as HH:MM
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a class'**
+  String refusalSessionRoomReserveTakenClass(String from, String until);
+
+  /// a room reservation refused: another reservation holds the room
+  ///
+  /// In en, this message translates to:
+  /// **'Room taken {from}–{until} by a reservation'**
+  String refusalSessionRoomReserveTakenReservation(String from, String until);
+
+  /// a room reservation refused: it does not end after it starts, or is longer than a day
+  ///
+  /// In en, this message translates to:
+  /// **'A reservation ends after it starts, within 24 hours'**
+  String get refusalSessionRoomReserveTimes;
+
+  /// a room reservation refused: too far ahead
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Reserve at most {days} day ahead} other{Reserve at most {days} days ahead}}'**
+  String refusalSessionRoomReserveTooEarly(int days);
+
+  /// a room reservation refused: too short notice, in whole hours
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{Reserve at least {hours} hour ahead} other{Reserve at least {hours} hours ahead}}'**
+  String refusalSessionRoomReserveTooLateHours(int hours);
+
+  /// a room reservation refused: too short notice, in minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve at least {minutes} minute ahead} other{Reserve at least {minutes} minutes ahead}}'**
+  String refusalSessionRoomReserveTooLateMinutes(int minutes);
+
+  /// a room reservation refused: too long a time
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve this room for at most {minutes} minute} other{Reserve this room for at most {minutes} minutes}}'**
+  String refusalSessionRoomReserveTooLong(int minutes);
+
+  /// a room reservation refused: too short a time
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, one{Reserve this room for at least {minutes} minute} other{Reserve this room for at least {minutes} minutes}}'**
+  String refusalSessionRoomReserveTooShort(int minutes);
+
+  /// a room reservation refused: the room, the practitioner or the reservation is not there
+  ///
+  /// In en, this message translates to:
+  /// **'This room or reservation is no longer there'**
+  String get refusalSessionRoomReserveUnknown;
+
+  /// a class refused: the room is reserved then
+  ///
+  /// In en, this message translates to:
+  /// **'The room is reserved then'**
+  String get refusalSessionRoomReserved;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomTaken
   ///
@@ -68204,6 +68582,24 @@ abstract class AppLocalizations {
   /// **'Put the person on the waiting list'**
   String get settingChoiceSessionsRequestWhenFullWaiting;
 
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'All of them'**
+  String get settingChoiceSessionsRoomReserveApprovalAlways;
+
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get settingChoiceSessionsRoomReserveApprovalNone;
+
+  /// choice of sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Those for their own work'**
+  String get settingChoiceSessionsRoomReserveApprovalOwnWork;
+
   /// #5061 stock settings: the choice of a code scanned again that adds one more to the line.
   ///
   /// In en, this message translates to:
@@ -68996,6 +69392,12 @@ abstract class AppLocalizations {
   /// **'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.'**
   String get settingHintRetentionUsYears;
 
+  /// what the setting sales.max_order_discount_percent does
+  ///
+  /// In en, this message translates to:
+  /// **'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.'**
+  String get settingHintSalesMaxOrderDiscount;
+
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
@@ -69211,6 +69613,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.'**
   String get settingHintSessionsRequestWhenFull;
+
+  /// hint of the setting sessions.room_reserve_ahead_days
+  ///
+  /// In en, this message translates to:
+  /// **'How many days ahead a practitioner may reserve a room. A room may set its own.'**
+  String get settingHintSessionsRoomReserveAheadDays;
+
+  /// hint of the setting sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Which reservations made by practitioners wait for your approval. The room is kept while one waits. A room may set its own.'**
+  String get settingHintSessionsRoomReserveApproval;
+
+  /// hint of the setting sessions.room_reserve_cancel_hours
+  ///
+  /// In en, this message translates to:
+  /// **'Until how many hours before the start a practitioner may cancel their reservation. You can always cancel it. A room may set its own.'**
+  String get settingHintSessionsRoomReserveCancelHours;
+
+  /// hint of the setting sessions.room_reserve_from_minute
+  ///
+  /// In en, this message translates to:
+  /// **'From when a practitioner may reserve a room for their own work, in minutes after midnight: 480 is 08:00. A room may set its own.'**
+  String get settingHintSessionsRoomReserveFromMinute;
+
+  /// hint of the setting sessions.room_reserve_max_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The longest time a practitioner may reserve a room for. A room may set its own.'**
+  String get settingHintSessionsRoomReserveMaxMinutes;
+
+  /// hint of the setting sessions.room_reserve_min_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'The shortest time a practitioner may reserve a room for. A room may set its own.'**
+  String get settingHintSessionsRoomReserveMinMinutes;
+
+  /// hint of the setting sessions.room_reserve_notice_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How long before it starts a practitioner reserves a room at the latest. A room may set its own.'**
+  String get settingHintSessionsRoomReserveNoticeMinutes;
+
+  /// hint of the setting sessions.room_reserve_own_work
+  ///
+  /// In en, this message translates to:
+  /// **'Whether practitioners may reserve rooms for their own work. A room may set its own.'**
+  String get settingHintSessionsRoomReserveOwnWork;
+
+  /// hint of the setting sessions.room_reserve_until_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Until when a practitioner may reserve a room for their own work, in minutes after midnight: 1200 is 20:00. A room may set its own.'**
+  String get settingHintSessionsRoomReserveUntilMinute;
 
   /// #3635 settings: hint of sessions.self_check_in_minutes
   ///
@@ -70052,6 +70508,12 @@ abstract class AppLocalizations {
   /// **'Record retention, US state (years)'**
   String get settingLabelRetentionUsYears;
 
+  /// the name of the setting sales.max_order_discount_percent
+  ///
+  /// In en, this message translates to:
+  /// **'Largest discount on an order (%)'**
+  String get settingLabelSalesMaxOrderDiscount;
+
   /// Shown as a text in settings labels (workspace).
   ///
   /// In en, this message translates to:
@@ -70267,6 +70729,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: accepting a request when full'**
   String get settingLabelSessionsRequestWhenFull;
+
+  /// label of the setting sessions.room_reserve_ahead_days
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: how far ahead'**
+  String get settingLabelSessionsRoomReserveAheadDays;
+
+  /// label of the setting sessions.room_reserve_approval
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: approval'**
+  String get settingLabelSessionsRoomReserveApproval;
+
+  /// label of the setting sessions.room_reserve_cancel_hours
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: cancelling'**
+  String get settingLabelSessionsRoomReserveCancelHours;
+
+  /// label of the setting sessions.room_reserve_from_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: own work from'**
+  String get settingLabelSessionsRoomReserveFromMinute;
+
+  /// label of the setting sessions.room_reserve_max_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: longest reservation'**
+  String get settingLabelSessionsRoomReserveMaxMinutes;
+
+  /// label of the setting sessions.room_reserve_min_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: shortest reservation'**
+  String get settingLabelSessionsRoomReserveMinMinutes;
+
+  /// label of the setting sessions.room_reserve_notice_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: notice'**
+  String get settingLabelSessionsRoomReserveNoticeMinutes;
+
+  /// label of the setting sessions.room_reserve_own_work
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: open to a practitioner’s own work'**
+  String get settingLabelSessionsRoomReserveOwnWork;
+
+  /// label of the setting sessions.room_reserve_until_minute
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms: own work until'**
+  String get settingLabelSessionsRoomReserveUntilMinute;
 
   /// #3635 settings: label of sessions.self_check_in_minutes
   ///
@@ -78640,8 +79156,24 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'A draft order is made: nothing is ordered, priced or sent until you confirm it.'**
+  /// **'A draft order is made with your supplier\'s prices, quantities and lead time: nothing is ordered or sent until you confirm it.'**
   String get stockReorderDraftHelp;
+
+  /// Reorder page: what is on hand with its unit, what sent orders bring and what customers were promised, in the same unit
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · {onOrder} on order · {promised} promised'**
+  String stockReorderFigures(String onHand, String onOrder, String promised);
+
+  /// Reorder page: as the three figures, for an item with a reorder point at several sites; the orders are those of the whole business
+  ///
+  /// In en, this message translates to:
+  /// **'{onHand} on hand · for all places: {onOrder} on order, {promised} promised'**
+  String stockReorderFiguresAllPlaces(
+    String onHand,
+    String onOrder,
+    String promised,
+  );
 
   /// #4294 reorder: a label or a message
   ///
@@ -78654,6 +79186,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item}: {quantity} for {site}'**
   String stockReorderGroupLine(String item, String quantity, String site);
+
+  /// Reorder page: a quantity with its unit that stands in draft purchase orders
+  ///
+  /// In en, this message translates to:
+  /// **'{drafted} in draft orders'**
+  String stockReorderInDrafts(String drafted);
 
   /// #4294 reorder: a label or a message
   ///
@@ -78670,8 +79208,8 @@ abstract class AppLocalizations {
   /// #4294 reorder: a label or a message
   ///
   /// In en, this message translates to:
-  /// **'{site} · {onHand} on hand · reorder point {point}'**
-  String stockReorderLowRow(String site, String onHand, String point);
+  /// **'{site} · reorder point {point}'**
+  String stockReorderLowRow(String site, String point);
 
   /// #4294 reorder: a label or a message
   ///
@@ -78690,6 +79228,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No supplier chosen'**
   String get stockReorderNoSupplierTitle;
+
+  /// Reorder page: in place of the order button, a sent order already brings the item
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get stockReorderOnItsWay;
+
+  /// Reorder page: button that opens the draft purchase order just made
+  ///
+  /// In en, this message translates to:
+  /// **'Open the draft order'**
+  String get stockReorderOpenDraft;
 
   /// #4294 reorder points: a label or a message
   ///
@@ -78804,6 +79354,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What to order'**
   String get stockReorderToOrderTitle;
+
+  /// Reorder page: how many open order lines could not be converted to the item unit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order line is not counted: its unit has no conversion} other{{count} order lines are not counted: their unit has no conversion}}'**
+  String stockReorderUnread(int count);
+
+  /// Reorder page: lines of the draft order just made that have no price yet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line needs a price} other{{count} lines need a price}}'**
+  String stockReorderWithoutPrice(int count);
 
   /// #4402 the supplier article sheet: said under the article reference when it is empty (the app's own check)
   ///

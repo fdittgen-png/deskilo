@@ -260,19 +260,6 @@ String _deletedDay(String startsAt, AppFormat? format) => switch ((format, DateT
   _ => startsAt.split('T').first,
 };
 
-/// When: the booked range when the event carries one, and when it was
-/// raised.
-String eventWhen(WorkspaceEvent event, AppFormat format, {required DateTime now}) {
-  final start = event.payloadStart;
-  final end = event.payloadEnd;
-  final created = format.stamp(event.createdAt, now: now);
-  if (start == null || end == null) return created;
-  final range = '${format.dates(DateShape.weekdayMonthDay).format(format.wall(start))} '
-      '${format.time(start)}–'
-      '${format.time(end)}';
-  return '$range · $created';
-}
-
 /// Whether the line ends with who the event is about (see [eventLine]).
 bool _appendsSubject(WorkspaceEvent event) {
   final namesMember = event.type == EventType.roleChange &&
@@ -313,6 +300,8 @@ String _otherLine(
   EventType.sessionLateCheckIn => l10n.eventSessionLateCheckInLine(actor, lateCheckInServiceOf(event)),
   // #5255 -- planners decide on which practitioner asks, for which class; its time is the entry's when.
   EventType.sessionSubstitute => l10n.eventSessionSubstituteLine(actor, lateCheckInServiceOf(event)),
+  // validators decide on which practitioner asks, for which room; its time is the entry's when
+  EventType.sessionRoomReservation => l10n.eventSessionRoomReservationLine(actor, reservedRoomOf(event)),
   EventType.paymentAttemptUnreadable =>
     _paymentAttemptUnreadableLine(l10n, event, names, currency),
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),

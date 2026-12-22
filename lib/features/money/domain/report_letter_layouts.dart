@@ -52,6 +52,8 @@ class LetterStrings {
     this.orderedOn = 'Ordered on',
     this.wantedBy = 'Wanted by',
     this.shipsOn = 'Ships on',
+    this.listPrice = 'List price',
+    this.orderDiscount = 'Order discount',
     this.fromQuote = 'Quote',
     this.deliveryNote = 'Delivery note',
     this.deliveredOn = 'Delivered on',
@@ -72,7 +74,7 @@ class LetterStrings {
       balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
       purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
       // #4623 — the order confirmation
-      order, orderedOn, wantedBy, shipsOn, fromQuote,
+      order, orderedOn, wantedBy, shipsOn, listPrice, orderDiscount, fromQuote,
       // #4892 — what an invoice still owes once something was paid or credited
       invoiceTotal, paidSoFar, credited, remaining,
       // the status report's net figure, never a balance due
@@ -178,7 +180,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
       <col w="18%" align="right"/>
       <row bold="true"><cell>$description</cell><cell>$colQty</cell><cell>$colUnit</cell><cell>$colTotal</cell></row>
       {% for line in lines %}
-      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}</cell><cell>{{ line.amount }}</cell></row>
+      <row><cell>{% if line.no != nil and line.no != "" %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != "" %} ({{ line.track_ids }}){% endif %}</cell><cell>{{ line.qty }}</cell><cell>{{ line.unit_price }}${_listPriceBeside(kindId, s)}</cell><cell>{{ line.amount }}</cell></row>
       {% endfor %}
     </table>''';
   const simpleLines = '''
@@ -382,6 +384,13 @@ String _salesBody(String kindId, LetterStrings s, String title, String lines) =>
   _ => _purchaseOrderBody(s, title, lines),
 };
 
+/// Beside the unit price of an order's line: the list price it was reduced from, with the percentage taken off it.
+/// Nothing in any other kind, whose lines have no such fact.
+String _listPriceBeside(String kindId, LetterStrings s) => kindId != 'order'
+    ? ''
+    : '{% if line.list_price != nil and line.list_price != "" %} (${_esc(s.listPrice)} {{ line.list_price }}'
+    '{% if line.discount != "" %}, −{{ line.discount }}{% endif %}){% endif %}';
+
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''
       <col w="70%"/><col w="30%" align="right"/>''';
@@ -412,15 +421,15 @@ $_quotePaymentClauses
     <text>{{ issued_by }}</text>''';
 
 /// #4623 — the body of an order confirmation: its reference, the day it was taken, the day it is wanted by and the day
-/// it ships, the
-/// customer's own reference and the quote it came from, the lines, the net, the VAT per rate, the total, the notes, the
-/// payment clauses of the terms it names and the regards.
+/// it ships, the customer's own reference and the quote it came from, the discount on the order, the lines, the net, the
+/// VAT per rate, the total, the notes, the payment clauses of the terms it names and the regards.
 String _orderBody(LetterStrings s, String title, String linesTable) =>
     '''
     <text style="heading">$title {{ number }}</text>
     <text style="small">${_esc(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${_esc(s.wantedBy)} {{ wanted }}{% endif %}{% if shipped != "" %} · ${_esc(s.shipsOn)} {{ shipped }}{% endif %}</text>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if origin_quote != "" %}<text style="small">${_esc(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
+    {% if order_discount != nil and order_discount != "" %}<text style="small">${_esc(s.orderDiscount)} {{ order_discount }}</text>{% endif %}
     <spacer size="4mm"/>
 $linesTable
     <rule/>

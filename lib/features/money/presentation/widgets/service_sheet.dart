@@ -28,6 +28,7 @@ import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
+import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
@@ -281,16 +282,16 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               autofocus: widget.service == null,
               maxLength: ServiceLimits.nameMaxLength,
             ),
-            AppTextField(
+            AppAmountField(
               key: const ValueKey('services-price'),
               controller: _price,
               label: l10n.servicesPrice,
               error: _problems.contains(ServiceProblem.price)
                   ? l10n.fieldProblemNotANumber
                   : null,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
+              // The business's own currency, named as the package form names it; nothing stands there while it is unread.
+              currency: ref.watch(spaceCurrencyProvider) ?? '',
+              allowNegative: false,
               // #537 — kill the net-or-gross ambiguity at the input.
               helper: l10n.priceGrossHint,
             ),

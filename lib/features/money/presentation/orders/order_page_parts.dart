@@ -22,6 +22,7 @@ import '../order_print.dart';
 import '../payment_method_labels.dart';
 import '../quotes/quote_text.dart';
 import '../standalone/line_facts.dart';
+import '../standalone/line_pricing.dart' show savedLinePriceFacts;
 import 'order_dates_parts.dart';
 import 'order_text.dart';
 
@@ -80,6 +81,13 @@ class OrderSummaryCard extends StatelessWidget {
               Text(
                 l10n.orderPaymentMethodLine(paymentMethodLabel(l10n, method)),
                 key: const ValueKey('order-payment-method'),
+                style: quiet,
+              ),
+            // the discount on the whole order, which its lines' prices already carry
+            if (shown.header.discountRate case final percent?)
+              Text(
+                l10n.orderDiscountLine(appFormatOf(context).ratePercent(percent)),
+                key: const ValueKey('order-discount'),
                 style: quiet,
               ),
             // the person to talk to at the customer, as the revision shown copied them
@@ -169,11 +177,19 @@ class OrderLinesCard extends StatelessWidget {
     );
   }
 
-  /// What line [i] of [line]s shows under its text: the quote line it came from, by its identity, and its days.
+  /// What line [i] of [line]s shows under its text: the quote line it came from, by its identity, its days and where
+  /// its price comes from.
   List<LineFact> _lineFacts(BuildContext context, StandaloneLine line, int i) => [
     if (shown.lineOrigins[line.lineId] case final origin?)
       orderLineOriginFact(context.l10n, origin, key: 'order-line-$i-from-quote'),
     ...orderLineDateFacts(context, shown.lineDates[line.lineId], keyPrefix: 'order-line-$i'),
+    ...savedLinePriceFacts(
+      context.l10n,
+      appFormatOf(context),
+      line,
+      currency: shown.currency ?? appFormatOf(context).currencyCode,
+      key: 'order-line-$i-price-source',
+    ),
   ];
 }
 
