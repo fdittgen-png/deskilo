@@ -4404,12 +4404,14 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 
 1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
 2. Abra [Tarifas de alquiler](https://fdittgen-png.github.io/deskilo/#/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, y toque el espacio. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
-3. En el plano, toque el espacio y luego **Alquilar**. Elija el inicio, el cliente de facturación y la **Duración**: **Como se eligió**, o un número de una unidad. La tarea muestra dónde termina el alquiler y lo que se cobra según qué línea. Toque **Alquilar**.
+3. En **Tarifas de alquiler**, toque **Alquilar** y otra vez **Alquilar** en la página que se abre; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
+4. Elija el **Cliente**, o toque **Nuevo cliente** para añadir uno, y el **Espacio de alquiler**: un espacio, una planta o una sede completa. La lista muestra lo que tiene tarifa; **Mostrar los espacios sin tarifa** muestra el resto.
+5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)». Toque **Alquilar**.
 
 **Conviene saber**
 
 - Una mesa, una oficina o un puesto sin precios propios no se cobra según los de su espacio superior, salvo que active **Usar los precios de …** en su tarifa.
-- Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.
+- Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler hasta una hora concreta, al total más bajo de las líneas del espacio.
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
 - Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
