@@ -40,19 +40,21 @@ import 'supplier_order_defaults.dart';
 /// has it; a refusal keeps the dialog and every entry, and a retry of the
 /// same entries sends the same request id, so it never saves twice.
 /// #5201 -- [proposal]: a bank debit's amount, day, text, supplier and line; never a reference or a tax.
-Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal}) =>
+/// [order]: the purchase order the bill charges, chosen with its supplier from the start.
+Future<bool?> showPurchaseBillDialog(BuildContext context, String workspaceId, {BankBillProposal? proposal, PurchaseOrder? order}) =>
     showTask<bool>(
       // #3615 — a standard task: a side panel beside the purchases at the desk.
       context,
       size: TaskSize.standard,
-      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal),
+      builder: (_) => _BillDialog(workspaceId: workspaceId, proposal: proposal, order: order),
     );
 
 class _BillDialog extends ConsumerStatefulWidget {
-  const _BillDialog({required this.workspaceId, this.proposal});
+  const _BillDialog({required this.workspaceId, this.proposal, this.order});
 
   final String workspaceId;
   final BankBillProposal? proposal;
+  final PurchaseOrder? order;
 
   @override
   ConsumerState<_BillDialog> createState() => _BillDialogState();
@@ -89,6 +91,10 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
   @override
   void initState() {
     super.initState();
+    if (widget.order case final order?) {
+      // the words of the order's description need the page's language, which is not there yet
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _takeOrder(order) : null);
+    }
     final p = widget.proposal;
     if (p == null) return;
     _gross.text = centsToMajor(p.grossCents);

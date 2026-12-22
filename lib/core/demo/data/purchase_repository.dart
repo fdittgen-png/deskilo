@@ -301,6 +301,7 @@ class FakePurchaseRepository extends DemoPurchaseBook
     approved: d.summary.state == PurchaseState.approved,
     pending: d.summary.state == PurchaseState.pending,
     credit: d.summary.kind == PurchaseKind.creditNote,
+    withdrawn: const {PurchaseState.cancelled, PurchaseState.rejected}.contains(d.summary.state),
     lines: [
       for (final l in d.lines)
         MatchBillLine(

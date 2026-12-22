@@ -5,10 +5,13 @@
 // draft sent and cancels it with a reason; a finance reader sees the same
 // list and its print, nothing else.
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
+import 'package:deskilo/features/money/domain/purchase_match.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/purchase_order_receipt.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_order_record.dart';
@@ -16,6 +19,7 @@ import 'package:deskilo/features/money/providers/item_rates_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_item_terms_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -25,6 +29,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -111,6 +116,38 @@ Future<void> _pick(WidgetTester tester, String key, String option) async {
 Future<void> _settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
+}
+
+/// A desk large enough for the list with an order beside it.
+void _wide(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1600, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// The seeded draft, sent.
+Future<PurchaseOrder> _sent(FakePurchaseOrderRepository orders) {
+  final draft = orders.orders.single;
+  return orders.markSent('ws', draft.id, draft.revision, 'sent');
+}
+
+/// A delivery of all twelve towels of [order].
+Future<void> _accept(FakePurchaseOrderRepository orders, PurchaseOrder order) => orders.recordReceipt(
+  'ws',
+  'arrived',
+  PurchaseOrderReceiptDraft(
+    order: order,
+    receivedOn: DateTime(2026, 11, 4),
+    quantities: {1: ExactQuantity.parse('12')},
+  ),
+);
+
+/// Pumps [app] afresh and opens the order again, so everything is read again.
+Future<void> _reopen(WidgetTester tester, Widget app) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pumpWidget(app);
+  await _settle(tester);
+  await openOrder(tester, '2026-0001');
 }
 
 void main() {
@@ -682,4 +719,77 @@ void main() {
       });
     });
   }
+
+  group('the page of an order', () {
+    testWidgets('a draft shows its lines with prices, its day and what it comes to, and no column that says nothing yet', (tester) async {
+      _wide(tester);
+      final (orders, app) = await _app({WorkspacePermission.managePurchases});
+      await tester.pumpWidget(app);
+      await _settle(tester);
+      expect(find.textContaining('1 line · €18.00'), findsOneWidget, reason: 'the list tells one draft from another');
+      await openOrder(tester, '2026-0001');
+      final line = find.byKey(ValueKey('purchase-order-lines-${orders.orders.single.reference}'));
+      for (final text in ['Paper towels', '12', '€1.50', '€18.00', 'Price before VAT']) {
+        expect(find.descendant(of: line, matching: find.text(text)), findsOneWidget, reason: text);
+      }
+      for (final column in ['Received', 'Rejected', 'In stock']) {
+        expect(find.text(column), findsNothing, reason: 'a draft says nothing about "$column"');
+      }
+      expect(find.textContaining('no day given'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(PurchaseOrderRecord), matching: find.textContaining('1 line · €18.00')),
+        findsNWidgets(2),
+        reason: 'the title and the page name the draft as the list does',
+      );
+    });
+
+    testWidgets('"Record the supplier\'s bill" opens the form with the order; an order with a bill offers none', (tester) async {
+      _wide(tester);
+      final (orders, app) = await _app(
+        {WorkspacePermission.managePurchases},
+        extra: [purchaseRepositoryProvider.overrideWithValue(FakePurchaseRepository())],
+      );
+      var bills = const <MatchBill>[];
+      orders.orderBills = (_, _) => bills;
+      final sent = await _sent(orders);
+      await tester.pumpWidget(app);
+      await _settle(tester);
+      await openOrder(tester, '2026-0001');
+      final button = find.byKey(const ValueKey('purchase-order-bill-2026-0001'));
+      expect(button, findsNothing, reason: 'nothing was accepted yet');
+      await _accept(orders, sent);
+      await _reopen(tester, app);
+      expect(find.descendant(of: button, matching: find.text('Record the supplier\'s bill')), findsOneWidget);
+      await tester.ensureVisible(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final order = find.byKey(const ValueKey('purchase-order-link'));
+      expect(find.descendant(of: order, matching: find.textContaining('· Alpha')), findsOneWidget, reason: 'the order is chosen');
+      expect(find.widgetWithText(EditableText, '18.00'), findsOneWidget, reason: 'the amount starts at what was accepted');
+
+      for (final (withdrawn, offered) in [(false, findsNothing), (true, findsOneWidget)]) {
+        bills = [MatchBill(id: 'b', lines: const [], withdrawn: withdrawn)];
+        await _reopen(tester, app);
+        expect(button, offered, reason: 'withdrawn: $withdrawn');
+      }
+    });
+
+    testWidgets('bills that could not be read are said, with "Try again", and nothing is offered on them', (tester) async {
+      _wide(tester);
+      final (orders, app) = await _app({WorkspacePermission.managePurchases});
+      var broken = true;
+      orders.orderBills = (_, _) => broken ? throw StateError('unread') : const [];
+      await _accept(orders, await _sent(orders));
+      await tester.pumpWidget(app);
+      await _settle(tester);
+      await openOrder(tester, '2026-0001');
+      expect(find.byKey(const ValueKey('purchase-order-bill-2026-0001')), findsNothing);
+      broken = false;
+      final retry = find.byKey(const ValueKey('purchase-order-bill-retry'));
+      await tester.ensureVisible(retry);
+      await tester.tap(retry);
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('purchase-order-bill-2026-0001')), findsOneWidget);
+    });
+  });
 }

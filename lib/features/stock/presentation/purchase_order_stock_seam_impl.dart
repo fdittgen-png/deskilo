@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4171 (B) -- what the stock adds to the order pane (the seam of
-// money/presentation/purchase_order_stock_seam.dart): for a buyer who also
-// manages the stock, with the goods ledger and the receiving asked for, each
-// delivery's lines say what is put away and what is still to put away, with a
-// button for what remains, and the delivery form may also put the goods away
-// in the same command.
+// What the stock adds to an order's page (the seam of money/presentation/purchase_order_stock_seam.dart): what is in
+// stock of each line, for a buyer who also manages the stock the put-away of what remains, and a delivery form that may
+// also put the goods away in the same command.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +20,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_receiving.dart';
 import '../providers/stock_providers.dart';
+import 'order_goods.dart';
 import 'purchase_order_putaway.dart';
 import 'put_away_form.dart';
 import 'put_away_outcome.dart';
@@ -38,6 +36,13 @@ bool _allowed(WidgetRef ref) {
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
 }
 
+/// Whether the reader may see the goods of a document: the goods ledger is on, and the right to view or manage the stock.
+bool _reads(WidgetRef ref) {
+  final held = ref.watch(myPermissionsProvider);
+  return (held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock)) &&
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement);
+}
+
 /// What the put-away reads from the providers.
 PutAwayServices _services(WidgetRef ref) => PutAwayServices(
   commands: ref.read(stockReceivingCommandsProvider),
@@ -51,12 +56,25 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
   const StockPurchaseOrderSeam();
 
   @override
-  Widget? deliveryActions(
+  OrderGoods? orderGoods(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     required PurchaseOrder order,
-  }) => _allowed(ref) ? _DeliveryActions(workspaceId: workspaceId, order: order) : null;
+    required bool canWrite,
+  }) {
+    if (order.state == PurchaseOrderState.draft || !_reads(ref)) return null;
+    return readOrderGoods(
+      context,
+      ref,
+      workspaceId: workspaceId,
+      order: order,
+      onPutAway: canWrite && _allowed(ref)
+          ? (delivery, lines) =>
+                _putAwayRemaining(context, ref, workspaceId: workspaceId, order: order, delivery: delivery, lines: lines)
+          : null,
+    );
+  }
 
   @override
   Widget? goodsOfDocument(
@@ -65,13 +83,7 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
     required String workspaceId,
     required String kind,
     required String id,
-  }) {
-    final held = ref.watch(myPermissionsProvider);
-    final reads = held.contains(WorkspacePermission.viewStock) || held.contains(WorkspacePermission.manageStock);
-    return reads && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement)
-        ? StockDocumentGoodsBlock(workspaceId: workspaceId, kind: kind, id: id)
-        : null;
-  }
+  }) => _reads(ref) ? StockDocumentGoodsBlock(workspaceId: workspaceId, kind: kind, id: id) : null;
 
   @override
   Future<ReceiptPutAway?> receiptPutAway(
@@ -185,30 +197,24 @@ class _ReceiptPutAway implements ReceiptPutAway {
   void dispose() => _draft.dispose();
 }
 
-/// The deliveries of an order with what is put away, and the way to put away what remains.
-class _DeliveryActions extends ConsumerWidget {
-  const _DeliveryActions({required this.workspaceId, required this.order});
-
-  final String workspaceId;
-  final PurchaseOrder order;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => DeliveryPutAwayProgress(
+/// Opens the put-away of what remains of [delivery], and reads again what the order's page shows once it is recorded.
+Future<void> _putAwayRemaining(
+  BuildContext context,
+  WidgetRef ref, {
+  required String workspaceId,
+  required PurchaseOrder order,
+  required PurchaseOrderReceipt delivery,
+  required List<DeliveredLineProgress> lines,
+}) async {
+  // the app's providers: the page under the sheet may be built again while it is open
+  final providers = ProviderScope.containerOf(context, listen: false);
+  final recorded = await showPutAwaySheet(
+    context,
+    _services(ref),
     workspaceId: workspaceId,
     order: order,
-    keyName: 'purchase-order-putaway',
-    onPutAway: (delivery, lines) async {
-      // the app's providers: the page under the sheet may be built again while it is open
-      final providers = ProviderScope.containerOf(context, listen: false);
-      final recorded = await showPutAwaySheet(
-        context,
-        _services(ref),
-        workspaceId: workspaceId,
-        order: order,
-        receipt: delivery,
-        lines: lines,
-      );
-      if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
-    },
+    receipt: delivery,
+    lines: lines,
   );
+  if (recorded) readPutAwayAgain(providers, workspaceId: workspaceId, orderId: order.id);
 }

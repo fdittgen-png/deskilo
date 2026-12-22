@@ -20245,7 +20245,16 @@
   "purchaseOrderBadVatRate": "Ein USt-Satz von 0 bis 99",
   "purchaseOrderCancel": "Bestellung stornieren",
   "purchaseOrderCancelReason": "Warum wird storniert?",
+  "purchaseOrderColumnInStock": "Im Lager",
+  "purchaseOrderColumnItem": "Artikel",
+  "purchaseOrderColumnOrdered": "Bestellt",
+  "purchaseOrderColumnPrice": "Preis vor MwSt.",
+  "purchaseOrderColumnReceived": "Erhalten",
+  "purchaseOrderColumnRejected": "Abgelehnt",
+  "purchaseOrderColumnTotal": "Summe vor MwSt.",
   "purchaseOrderDescription": "Was bestellt wird",
+  "purchaseOrderDraftOf": "Entwurf vom {day} · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
+  "purchaseOrderDraftUndated": "Entwurf · {lines, plural, one{{lines} Zeile} other{{lines} Zeilen}} · {total}",
   "purchaseOrderEdit": "Bestellung bearbeiten",
   "purchaseOrderEmail": "E-Mail-Adresse für den Versand",
   "purchaseOrderExpected": "Erwartete Lieferung",
@@ -20282,8 +20291,10 @@
   "purchaseOrderNeedsQuantity": "Eine Menge über null",
   "purchaseOrderNeedsSupplier": "Wählen Sie den Lieferanten",
   "purchaseOrderNew": "Neue Bestellung",
+  "purchaseOrderNoDay": "kein Tag angegeben",
   "purchaseOrderNote": "Hinweis an den Lieferanten",
   "purchaseOrderPickDate": "Erwartetes Lieferdatum wählen",
+  "purchaseOrderPieces": "{count, plural, one{{shown} Stück} other{{shown} Stück}}",
   "purchaseOrderPriceElsewhere": "Der Preis des Lieferanten ist {price}. Diese Bestellung lautet auf {currency}: Der Preis wird nicht umgerechnet.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -20324,6 +20335,7 @@
       }
     }
   },
+  "purchaseOrderRecordBill": "Lieferantenrechnung erfassen",
   "purchaseOrderRefused": "Die Bestellung wurde nicht geändert. Prüfen Sie die Angaben und versuchen Sie es erneut.",
   "purchaseOrderRemoveLine": "Position entfernen",
   "purchaseOrderSave": "Entwurf speichern",
@@ -28001,10 +28013,11 @@
   "stockFirstRunPlace": "Ersten Ort hinzufügen",
   "stockFirstRunTitle": "Ihr Lager ist leer",
   "stockGoodsMore": "Mehr anzeigen",
-  "stockGoodsNone": "Es ist keine Ware damit verknüpft (nichts erfasst heißt nicht „keine“).",
+  "stockGoodsNone": "Dazu ist keine eingelagerte Ware erfasst.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Eingelagerte Ware",
   "stockGoodsUnavailable": "Die Ware wird Ihnen nicht angezeigt.",
+  "stockInStockAs": "{entered} ({stored} im Lager)",
   "stockItemAddButton": "Artikel hinzufügen",
   "stockItemAddIntro": "Oder führen Sie eine vorhandene Leistung im Lager: Wählen Sie eine, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung.",
   "stockItemAddNone": "Jede Leistung wird bereits im Lager geführt, oder es gibt noch keine. Legen Sie zuerst eine Leistung an und kommen Sie dann zurück.",
@@ -28196,6 +28209,7 @@
   "stockMovementTitle": "Bewegung",
   "stockMovementsEmpty": "Noch keine Bewegungen.",
   "stockNoLot": "Ohne Charge",
+  "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
   "stockPlaceActive": "In Gebrauch",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28400,6 +28414,7 @@
   "@stockPutAwayRemaining": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayRemainingOf": "Rest vom {day} einlagern",
   "stockPutAwayTagAllRead": "{needed, plural, one{Das {needed} Stück dieser Zeile hat schon einen Tag.} other{Alle {needed} Stücke dieser Zeile haben schon einen Tag.}}",
   "stockPutAwayTagField": "Tag des nächsten Stücks",
   "stockPutAwayTagRemove": "Tag {code} entfernen",

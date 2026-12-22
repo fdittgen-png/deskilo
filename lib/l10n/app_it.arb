@@ -20245,7 +20245,16 @@
   "purchaseOrderBadVatRate": "Un’aliquota IVA da 0 a 99",
   "purchaseOrderCancel": "Annulla l’ordine",
   "purchaseOrderCancelReason": "Perché viene annullato?",
+  "purchaseOrderColumnInStock": "A magazzino",
+  "purchaseOrderColumnItem": "Articolo",
+  "purchaseOrderColumnOrdered": "Ordinato",
+  "purchaseOrderColumnPrice": "Prezzo senza IVA",
+  "purchaseOrderColumnReceived": "Ricevuto",
+  "purchaseOrderColumnRejected": "Rifiutato",
+  "purchaseOrderColumnTotal": "Totale senza IVA",
   "purchaseOrderDescription": "Cosa si ordina",
+  "purchaseOrderDraftOf": "Bozza del {day} · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
+  "purchaseOrderDraftUndated": "Bozza · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
   "purchaseOrderEdit": "Modifica l’ordine",
   "purchaseOrderEmail": "Indirizzo e-mail a cui inviarlo",
   "purchaseOrderExpected": "Consegna prevista",
@@ -20282,8 +20291,10 @@
   "purchaseOrderNeedsQuantity": "Una quantità maggiore di zero",
   "purchaseOrderNeedsSupplier": "Scegli il fornitore",
   "purchaseOrderNew": "Nuovo ordine",
+  "purchaseOrderNoDay": "nessun giorno indicato",
   "purchaseOrderNote": "Nota per il fornitore",
   "purchaseOrderPickDate": "Scegli la data di consegna prevista",
+  "purchaseOrderPieces": "{count, plural, one{{shown} pezzo} other{{shown} pezzi}}",
   "purchaseOrderPriceElsewhere": "Il prezzo del fornitore è {price}. Questo ordine è in {currency}: il prezzo non viene convertito.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -20324,6 +20335,7 @@
       }
     }
   },
+  "purchaseOrderRecordBill": "Registrare la fattura del fornitore",
   "purchaseOrderRefused": "L’ordine non è stato modificato. Controlla i dati e riprova.",
   "purchaseOrderRemoveLine": "Rimuovi la riga",
   "purchaseOrderSave": "Salva la bozza",
@@ -28001,10 +28013,11 @@
   "stockFirstRunPlace": "Aggiungi la sua prima posizione",
   "stockFirstRunTitle": "Il suo magazzino è vuoto",
   "stockGoodsMore": "Mostra altro",
-  "stockGoodsNone": "Nessuna merce è collegata (nulla di registrato non equivale a nessuna).",
+  "stockGoodsNone": "Non risulta registrata merce messa a magazzino.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Merce messa a magazzino",
   "stockGoodsUnavailable": "La merce non le viene mostrata.",
+  "stockInStockAs": "{entered} ({stored} a magazzino)",
   "stockItemAddButton": "Aggiungi un articolo",
   "stockItemAddIntro": "Oppure tenga in magazzino un servizio che ha già: ne scelga uno e le sue impostazioni di magazzino si aprono con l’impostazione già attiva.",
   "stockItemAddNone": "Tutti i servizi sono già tenuti in magazzino, oppure non ce n’è ancora nessuno. Aggiunga prima un servizio, poi torni.",
@@ -28196,6 +28209,7 @@
   "stockMovementTitle": "Movimento",
   "stockMovementsEmpty": "Ancora nessun movimento.",
   "stockNoLot": "Senza lotto",
+  "stockOrderNothingInStock": "Nulla di questo ordine è a magazzino.",
   "stockPlaceActive": "In uso",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28400,6 +28414,7 @@
   "@stockPutAwayRemaining": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayRemainingOf": "Collocare il resto del {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{L'unico pezzo di questa riga ({needed}) ha già un tag.} other{Tutti i {needed} pezzi di questa riga hanno già un tag.}}",
   "stockPutAwayTagField": "Tag del pezzo successivo",
   "stockPutAwayTagRemove": "Rimuovere il tag {code}",

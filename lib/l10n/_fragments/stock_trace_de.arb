@@ -30,7 +30,10 @@
   "stockValueNeedsRight": "Um zu sehen, was Ware kostet, braucht es das Recht, den Einkauf zu verwalten oder die Finanzen einzusehen.",
   "stockGoodsTitle": "Eingelagerte Ware",
   "stockGoodsUnavailable": "Die Ware wird Ihnen nicht angezeigt.",
-  "stockGoodsNone": "Es ist keine Ware damit verknüpft (nichts erfasst heißt nicht „keine“).",
+  "stockGoodsNone": "Dazu ist keine eingelagerte Ware erfasst.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
-  "stockGoodsMore": "Mehr anzeigen"
+  "stockGoodsMore": "Mehr anzeigen",
+  "stockOrderNothingInStock": "Von dieser Bestellung ist nichts im Lager.",
+  "stockInStockAs": "{entered} ({stored} im Lager)",
+  "stockPutAwayRemainingOf": "Rest vom {day} einlagern"
 }

@@ -20245,7 +20245,16 @@
   "purchaseOrderBadVatRate": "Un tipo de IVA de 0 a 99",
   "purchaseOrderCancel": "Anular el pedido",
   "purchaseOrderCancelReason": "¿Por qué se anula?",
+  "purchaseOrderColumnInStock": "En existencias",
+  "purchaseOrderColumnItem": "Artículo",
+  "purchaseOrderColumnOrdered": "Pedido",
+  "purchaseOrderColumnPrice": "Precio sin IVA",
+  "purchaseOrderColumnReceived": "Recibido",
+  "purchaseOrderColumnRejected": "Rechazado",
+  "purchaseOrderColumnTotal": "Total sin IVA",
   "purchaseOrderDescription": "Qué se pide",
+  "purchaseOrderDraftOf": "Borrador del {day} · {lines, plural, one{{lines} línea} other{{lines} líneas}} · {total}",
+  "purchaseOrderDraftUndated": "Borrador · {lines, plural, one{{lines} línea} other{{lines} líneas}} · {total}",
   "purchaseOrderEdit": "Editar el pedido",
   "purchaseOrderEmail": "Dirección de correo para enviarlo",
   "purchaseOrderExpected": "Entrega prevista",
@@ -20282,8 +20291,10 @@
   "purchaseOrderNeedsQuantity": "Una cantidad mayor que cero",
   "purchaseOrderNeedsSupplier": "Elija el proveedor",
   "purchaseOrderNew": "Nuevo pedido",
+  "purchaseOrderNoDay": "sin día indicado",
   "purchaseOrderNote": "Nota para el proveedor",
   "purchaseOrderPickDate": "Elegir la fecha de entrega prevista",
+  "purchaseOrderPieces": "{count, plural, one{{shown} pieza} other{{shown} piezas}}",
   "purchaseOrderPriceElsewhere": "El precio del proveedor es {price}. Este pedido está en {currency}: el precio no se convierte.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -20324,6 +20335,7 @@
       }
     }
   },
+  "purchaseOrderRecordBill": "Registrar la factura del proveedor",
   "purchaseOrderRefused": "El pedido no se modificó. Revise los datos e inténtelo de nuevo.",
   "purchaseOrderRemoveLine": "Quitar la línea",
   "purchaseOrderSave": "Guardar el borrador",
@@ -28001,10 +28013,11 @@
   "stockFirstRunPlace": "Añadir su primera ubicación",
   "stockFirstRunTitle": "Sus existencias están vacías",
   "stockGoodsMore": "Mostrar más",
-  "stockGoodsNone": "No hay mercancías vinculadas (nada registrado no es lo mismo que ninguna).",
+  "stockGoodsNone": "No hay mercancías almacenadas registradas para él.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
   "stockGoodsTitle": "Mercancías almacenadas",
   "stockGoodsUnavailable": "No se le muestran las mercancías.",
+  "stockInStockAs": "{entered} ({stored} en existencias)",
   "stockItemAddButton": "Añadir un artículo",
   "stockItemAddIntro": "O mantenga en existencias un servicio que ya tiene: elija uno y sus ajustes de existencias se abren con el ajuste ya activado.",
   "stockItemAddNone": "Todos los servicios ya se mantienen en existencias, o todavía no hay ninguno. Añada primero un servicio y vuelva.",
@@ -28196,6 +28209,7 @@
   "stockMovementTitle": "Movimiento",
   "stockMovementsEmpty": "Todavía no hay movimientos.",
   "stockNoLot": "Sin lote",
+  "stockOrderNothingInStock": "Nada de este pedido está en existencias.",
   "stockPlaceActive": "En uso",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28400,6 +28414,7 @@
   "@stockPutAwayRemaining": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayRemainingOf": "Colocar lo que falta del {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{La {needed} pieza de esta línea ya tiene etiqueta.} other{Las {needed} piezas de esta línea ya tienen etiqueta.}}",
   "stockPutAwayTagField": "Etiqueta de la pieza siguiente",
   "stockPutAwayTagRemove": "Quitar la etiqueta {code}",

@@ -105,7 +105,7 @@ class PurchaseOrderRecord extends ConsumerWidget {
         ?.where((o) => o.id == orderId)
         .firstOrNull; // empty-ok: an order not read yet shows the loading view
     final title = switch (order) {
-      final o? => purchaseOrderNumberText(context.l10n, o),
+      final o? => purchaseOrderHeading(context.l10n, appFormatOf(context), o),
       null => context.l10n.purchaseOrdersTitle,
     };
     return Scaffold(
@@ -238,7 +238,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                purchaseOrderNumberText(context.l10n, order),
+                purchaseOrderHeading(l10n, appFormatOf(context), order),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -254,12 +254,20 @@ class PurchaseOrderDetails extends ConsumerWidget {
           ],
         ),
         Text(l10n.purchaseOrderSummary(order.supplierName, total)),
-        if (order.expectedOn case final d?)
+        Text(
+          l10n.labelWithValue(
+            l10n.purchaseOrderExpected,
+            switch (order.expectedOn) {
+              final d? => appFormatOf(context).dates(DateShape.date).format(d),
+              null => l10n.purchaseOrderNoDay,
+            },
+          ),
+          key: ValueKey('purchase-order-expected-${order.reference}'),
+        ),
+        if (order.note.trim().isNotEmpty)
           Text(
-            l10n.labelWithValue(
-              l10n.purchaseOrderExpected,
-              appFormatOf(context).dates(DateShape.date).format(d),
-            ),
+            l10n.labelWithValue(l10n.purchaseOrderNote, order.note.trim()),
+            key: ValueKey('purchase-order-note-${order.reference}'),
           ),
         const FormGap.small(),
         Wrap(

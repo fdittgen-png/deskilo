@@ -120,5 +120,80 @@
   "purchaseOrderReceiveRejectedTooMany": "More rejected than arrived",
   "@purchaseOrderReceiveRejectedTooMany": {
     "description": "Problem under the field Rejected"
+  },
+  "purchaseOrderDraftOf": "Draft of {day} · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftOf": {
+    "description": "What a purchase order reads before it is sent and numbered: the day it was started, its lines and its formatted total, such as Draft of 22 Dec · 3 lines · €793.43",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderDraftUndated": "Draft · {lines, plural, one{{lines} line} other{{lines} lines}} · {total}",
+  "@purchaseOrderDraftUndated": {
+    "description": "The same for a draft whose day is not known",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderNoDay": "no day given",
+  "@purchaseOrderNoDay": {
+    "description": "Stands after Expected delivery when the order names no day"
+  },
+  "purchaseOrderColumnItem": "Item",
+  "@purchaseOrderColumnItem": {
+    "description": "Column of an order's lines: what is ordered"
+  },
+  "purchaseOrderColumnOrdered": "Ordered",
+  "@purchaseOrderColumnOrdered": {
+    "description": "Column of an order's lines: the quantity ordered"
+  },
+  "purchaseOrderColumnReceived": "Received",
+  "@purchaseOrderColumnReceived": {
+    "description": "Column of an order's lines: the quantity accepted so far"
+  },
+  "purchaseOrderColumnRejected": "Rejected",
+  "@purchaseOrderColumnRejected": {
+    "description": "Column of an order's lines: the quantity rejected so far"
+  },
+  "purchaseOrderColumnInStock": "In stock",
+  "@purchaseOrderColumnInStock": {
+    "description": "Column of an order's lines: the quantity put away into stock"
+  },
+  "purchaseOrderColumnPrice": "Price before VAT",
+  "@purchaseOrderColumnPrice": {
+    "description": "Column of an order's lines: the price of one unit before VAT"
+  },
+  "purchaseOrderColumnTotal": "Total before VAT",
+  "@purchaseOrderColumnTotal": {
+    "description": "Column of an order's lines: the total of the line before VAT"
+  },
+  "purchaseOrderPieces": "{count, plural, one{{shown} piece} other{{shown} pieces}}",
+  "@purchaseOrderPieces": {
+    "description": "A quantity counted in pieces; count picks the word, shown is the formatted quantity",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "purchaseOrderRecordBill": "Record the supplier's bill",
+  "@purchaseOrderRecordBill": {
+    "description": "Button on an order whose goods were accepted and that no bill names yet"
   }
 }

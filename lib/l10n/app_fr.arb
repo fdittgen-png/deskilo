@@ -20245,7 +20245,16 @@
   "purchaseOrderBadVatRate": "Un taux de TVA de 0 à 99",
   "purchaseOrderCancel": "Annuler la commande",
   "purchaseOrderCancelReason": "Pourquoi l’annuler ?",
+  "purchaseOrderColumnInStock": "En stock",
+  "purchaseOrderColumnItem": "Article",
+  "purchaseOrderColumnOrdered": "Commandé",
+  "purchaseOrderColumnPrice": "Prix hors TVA",
+  "purchaseOrderColumnReceived": "Reçu",
+  "purchaseOrderColumnRejected": "Refusé",
+  "purchaseOrderColumnTotal": "Total hors TVA",
   "purchaseOrderDescription": "Ce qui est commandé",
+  "purchaseOrderDraftOf": "Brouillon du {day} · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
+  "purchaseOrderDraftUndated": "Brouillon · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
   "purchaseOrderEdit": "Modifier la commande",
   "purchaseOrderEmail": "Adresse e-mail d’envoi",
   "purchaseOrderExpected": "Livraison prévue",
@@ -20282,8 +20291,10 @@
   "purchaseOrderNeedsQuantity": "Une quantité supérieure à zéro",
   "purchaseOrderNeedsSupplier": "Choisissez le fournisseur",
   "purchaseOrderNew": "Nouvelle commande",
+  "purchaseOrderNoDay": "aucun jour indiqué",
   "purchaseOrderNote": "Note au fournisseur",
   "purchaseOrderPickDate": "Choisir la date de livraison prévue",
+  "purchaseOrderPieces": "{count, plural, one{{shown} pièce} other{{shown} pièces}}",
   "purchaseOrderPriceElsewhere": "Le prix du fournisseur est de {price}. Cette commande est en {currency} : le prix n'est pas converti.",
   "@purchaseOrderPriceElsewhere": {
     "description": "#4521 an order line: the supplier asks a price in another currency than the order's (purchaseOrderPriceElsewhere)",
@@ -20324,6 +20335,7 @@
       }
     }
   },
+  "purchaseOrderRecordBill": "Saisir la facture du fournisseur",
   "purchaseOrderRefused": "La commande n’a pas été modifiée. Vérifiez les saisies et réessayez.",
   "purchaseOrderRemoveLine": "Retirer la ligne",
   "purchaseOrderSave": "Enregistrer le brouillon",
@@ -28001,10 +28013,11 @@
   "stockFirstRunPlace": "Ajouter votre premier emplacement",
   "stockFirstRunTitle": "Votre stock est vide",
   "stockGoodsMore": "Afficher plus",
-  "stockGoodsNone": "Aucune marchandise n’y est liée (rien d’enregistré n’est pas la même chose que aucune).",
+  "stockGoodsNone": "Aucune marchandise mise en stock n’y est enregistrée.",
   "stockGoodsRow": "{item} : {entered} ({stored})",
   "stockGoodsTitle": "Marchandises mises en stock",
   "stockGoodsUnavailable": "Les marchandises ne vous sont pas montrées.",
+  "stockInStockAs": "{entered} ({stored} en stock)",
   "stockItemAddButton": "Ajouter un article",
   "stockItemAddIntro": "Ou tenez en stock un service que vous avez déjà : choisissez-en un et ses réglages de stock s’ouvrent avec le réglage déjà activé.",
   "stockItemAddNone": "Tous les services sont déjà tenus en stock, ou il n’y en a pas encore. Ajoutez d’abord un service, puis revenez.",
@@ -28196,6 +28209,7 @@
   "stockMovementTitle": "Mouvement",
   "stockMovementsEmpty": "Aucun mouvement pour l’instant.",
   "stockNoLot": "Sans lot",
+  "stockOrderNothingInStock": "Rien de cette commande n’est en stock.",
   "stockPlaceActive": "Utilisé",
   "@stockPlaceActive": {
     "description": "#4169 the stock editors: a label or message"
@@ -28400,6 +28414,7 @@
   "@stockPutAwayRemaining": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayRemainingOf": "Ranger le reste du {day}",
   "stockPutAwayTagAllRead": "{needed, plural, one{La {needed} pièce de cette ligne a déjà une puce.} other{Les {needed} pièces de cette ligne ont déjà une puce.}}",
   "stockPutAwayTagField": "Puce de la pièce suivante",
   "stockPutAwayTagRemove": "Retirer la puce {code}",

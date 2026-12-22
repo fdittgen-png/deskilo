@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The lines of an order, each once: what was ordered, what came of it, what is in stock and what it costs, then the VAT
+// and the total. A table where its columns fit, else one card per line.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
+import 'package:flutter/material.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/labeled_rows.dart';
+import '../../domain/purchase_order.dart';
+import 'purchase_labels.dart';
+
+/// The least width of a column of figures, and of the item beside them.
+// content-fit: "Price before VAT" on two lines over an amount, and two words of an item
+const double _figureWidth = 88;
+const double _itemWidth = 160;
+
+/// What stands for a figure a line does not have: goods of no stock item have nothing in stock.
+const String _none = '–';
+
+/// One column: its heading and what it says of a line.
+typedef _Column = ({String label, Widget Function(PurchaseOrderLine line) cell});
+
+/// The lines of [order] with their quantities and prices, its VAT and its total.
+class PurchaseOrderLines extends StatelessWidget {
+  const PurchaseOrderLines({required this.order, this.inStock, super.key});
+
+  final PurchaseOrder order;
+
+  /// What is in stock of each line, by its number; null: the column is not shown (not readable here, or not read).
+  final Map<int, Widget>? inStock;
+
+  /// Whether the order can have brought goods: a draft, and an order cancelled before anything came, say nothing of it.
+  bool get _delivers => switch (order.state) {
+    PurchaseOrderState.draft => false,
+    PurchaseOrderState.cancelled => order.lines.any((l) => l.receivedQuantity > ExactQuantity.zero),
+    _ => true,
+  };
+
+  /// The columns after the item.
+  List<_Column> _columns(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final money = format.moneyIn(order.currency);
+    Widget quantity(PurchaseOrderLine l, ExactQuantity q) => Text(purchaseQuantityInUnit(l10n, format, q, l.unit));
+    return [
+      (label: l10n.purchaseOrderColumnOrdered, cell: (l) => quantity(l, l.ordered)),
+      if (_delivers) ...[
+        (label: l10n.purchaseOrderColumnReceived, cell: (l) => quantity(l, l.receivedQuantity)),
+        (label: l10n.purchaseOrderColumnRejected, cell: (l) => quantity(l, l.rejectedQuantity)),
+        if (inStock case final goods?)
+          (label: l10n.purchaseOrderColumnInStock, cell: (l) => goods[l.lineNo] ?? const Text(_none)),
+      ],
+      (label: l10n.purchaseOrderColumnPrice, cell: (l) => Text(money.formatMinor(l.unitPriceCents))),
+      (label: l10n.purchaseOrderColumnTotal, cell: (l) => Text(money.formatMinor(l.netCents))),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final money = appFormatOf(context).moneyIn(order.currency);
+    final columns = _columns(context);
+    // larger text needs wider columns, so the cards come sooner
+    final least = MediaQuery.textScalerOf(context).scale(_itemWidth + _figureWidth * columns.length);
+    return Column(
+      key: ValueKey('purchase-order-lines-${order.reference}'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LayoutBuilder(
+          builder: (context, box) => box.maxWidth >= least ? _table(context, columns) : _cards(context, columns),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        LabeledRow(label: l10n.purchaseOrderSummaryVat, value: money.formatMinor(order.vatCents)),
+        LabeledRow(label: l10n.purchasesTotal, value: money.formatMinor(order.totalCents)),
+      ],
+    );
+  }
+
+  /// A row per line under the headings, the figures at the end of their columns.
+  Widget _table(BuildContext context, List<_Column> columns) {
+    final theme = Theme.of(context);
+    Widget cell(Widget child, {bool figure = true}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.xs),
+      child: Align(alignment: figure ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: child),
+    );
+    Widget heading(String label, {bool figure = true}) => cell(
+      Text(label, style: theme.textTheme.labelMedium, textAlign: figure ? TextAlign.end : TextAlign.start),
+      figure: figure,
+    );
+    return Table(
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      columnWidths: const {0: FlexColumnWidth(_itemWidth / _figureWidth)},
+      border: TableBorder(horizontalInside: BorderSide(color: theme.colorScheme.outlineVariant)),
+      children: [
+        TableRow(
+          children: [
+            heading(context.l10n.purchaseOrderColumnItem, figure: false),
+            for (final c in columns) heading(c.label),
+          ],
+        ),
+        for (final l in order.lines)
+          TableRow(
+            key: ValueKey('purchase-order-line-${order.reference}-${l.lineNo}'),
+            children: [cell(Text(l.description), figure: false), for (final c in columns) cell(c.cell(l))],
+          ),
+      ],
+    );
+  }
+
+  /// A card per line: its item, then each figure after its heading.
+  Widget _cards(BuildContext context, List<_Column> columns) {
+    final theme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        for (final l in order.lines)
+          Card(
+            key: ValueKey('purchase-order-line-${order.reference}-${l.lineNo}'),
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: AppSpacing.mdAll,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.description, style: theme.titleSmall),
+                  for (final c in columns)
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.xs),
+                      child: Row(
+                        spacing: AppSpacing.sm,
+                        children: [
+                          Expanded(child: Text(c.label, style: theme.bodySmall)),
+                          Flexible(child: c.cell(l)),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}

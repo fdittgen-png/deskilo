@@ -30,7 +30,10 @@
   "stockValueNeedsRight": "Vedere quanto costa la merce richiede il diritto di gestire gli acquisti o di leggere le finanze.",
   "stockGoodsTitle": "Merce messa a magazzino",
   "stockGoodsUnavailable": "La merce non le viene mostrata.",
-  "stockGoodsNone": "Nessuna merce è collegata (nulla di registrato non equivale a nessuna).",
+  "stockGoodsNone": "Non risulta registrata merce messa a magazzino.",
   "stockGoodsRow": "{item}: {entered} ({stored})",
-  "stockGoodsMore": "Mostra altro"
+  "stockGoodsMore": "Mostra altro",
+  "stockOrderNothingInStock": "Nulla di questo ordine è a magazzino.",
+  "stockInStockAs": "{entered} ({stored} a magazzino)",
+  "stockPutAwayRemainingOf": "Collocare il resto del {day}"
 }

@@ -36932,7 +36932,50 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderCancelReason => 'Perché viene annullato?';
 
   @override
+  String get purchaseOrderColumnInStock => 'A magazzino';
+
+  @override
+  String get purchaseOrderColumnItem => 'Articolo';
+
+  @override
+  String get purchaseOrderColumnOrdered => 'Ordinato';
+
+  @override
+  String get purchaseOrderColumnPrice => 'Prezzo senza IVA';
+
+  @override
+  String get purchaseOrderColumnReceived => 'Ricevuto';
+
+  @override
+  String get purchaseOrderColumnRejected => 'Rifiutato';
+
+  @override
+  String get purchaseOrderColumnTotal => 'Totale senza IVA';
+
+  @override
   String get purchaseOrderDescription => 'Cosa si ordina';
+
+  @override
+  String purchaseOrderDraftOf(String day, int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Bozza del $day · $_temp0 · $total';
+  }
+
+  @override
+  String purchaseOrderDraftUndated(int lines, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: '$lines righe',
+      one: '$lines riga',
+    );
+    return 'Bozza · $_temp0 · $total';
+  }
 
   @override
   String get purchaseOrderEdit => 'Modifica l’ordine';
@@ -37023,10 +37066,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderNew => 'Nuovo ordine';
 
   @override
+  String get purchaseOrderNoDay => 'nessun giorno indicato';
+
+  @override
   String get purchaseOrderNote => 'Nota per il fornitore';
 
   @override
   String get purchaseOrderPickDate => 'Scegli la data di consegna prevista';
+
+  @override
+  String purchaseOrderPieces(num count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown pezzi',
+      one: '$shown pezzo',
+    );
+    return '$_temp0';
+  }
 
   @override
   String purchaseOrderPriceElsewhere(String price, String currency) {
@@ -37106,6 +37163,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String purchaseOrderRecipientFromContact(String name) {
     return 'Contatto di acquisto preferito: $name';
   }
+
+  @override
+  String get purchaseOrderRecordBill => 'Registrare la fattura del fornitore';
 
   @override
   String get purchaseOrderRefused =>
@@ -50586,7 +50646,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockGoodsNone =>
-      'Nessuna merce è collegata (nulla di registrato non equivale a nessuna).';
+      'Non risulta registrata merce messa a magazzino.';
 
   @override
   String stockGoodsRow(String item, String entered, String stored) {
@@ -50598,6 +50658,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockGoodsUnavailable => 'La merce non le viene mostrata.';
+
+  @override
+  String stockInStockAs(String entered, String stored) {
+    return '$entered ($stored a magazzino)';
+  }
 
   @override
   String get stockItemAddButton => 'Aggiungi un articolo';
@@ -50907,6 +50972,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockNoLot => 'Senza lotto';
 
   @override
+  String get stockOrderNothingInStock =>
+      'Nulla di questo ordine è a magazzino.';
+
+  @override
   String get stockPlaceActive => 'In uso';
 
   @override
@@ -51090,6 +51159,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPutAwayRemaining => 'Collocare il resto';
+
+  @override
+  String stockPutAwayRemainingOf(String day) {
+    return 'Collocare il resto del $day';
+  }
 
   @override
   String stockPutAwayTagAllRead(int needed) {

@@ -18,5 +18,17 @@
   "purchaseOrderReceiveArrived": "Arrivato",
   "purchaseOrderReceiveRejected": "Rifiutato",
   "purchaseOrderReceiveAccepted": "{accepted} accettato",
-  "purchaseOrderReceiveRejectedTooMany": "Più rifiutato che arrivato"
+  "purchaseOrderReceiveRejectedTooMany": "Più rifiutato che arrivato",
+  "purchaseOrderDraftOf": "Bozza del {day} · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
+  "purchaseOrderDraftUndated": "Bozza · {lines, plural, one{{lines} riga} other{{lines} righe}} · {total}",
+  "purchaseOrderNoDay": "nessun giorno indicato",
+  "purchaseOrderColumnItem": "Articolo",
+  "purchaseOrderColumnOrdered": "Ordinato",
+  "purchaseOrderColumnReceived": "Ricevuto",
+  "purchaseOrderColumnRejected": "Rifiutato",
+  "purchaseOrderColumnInStock": "A magazzino",
+  "purchaseOrderColumnPrice": "Prezzo senza IVA",
+  "purchaseOrderColumnTotal": "Totale senza IVA",
+  "purchaseOrderPieces": "{count, plural, one{{shown} pezzo} other{{shown} pezzi}}",
+  "purchaseOrderRecordBill": "Registrare la fattura del fornitore"
 }

@@ -18,5 +18,17 @@
   "purchaseOrderReceiveArrived": "Arrivé",
   "purchaseOrderReceiveRejected": "Refusé",
   "purchaseOrderReceiveAccepted": "{accepted} accepté",
-  "purchaseOrderReceiveRejectedTooMany": "Plus de refusé que d’arrivé"
+  "purchaseOrderReceiveRejectedTooMany": "Plus de refusé que d’arrivé",
+  "purchaseOrderDraftOf": "Brouillon du {day} · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
+  "purchaseOrderDraftUndated": "Brouillon · {lines, plural, one{{lines} ligne} other{{lines} lignes}} · {total}",
+  "purchaseOrderNoDay": "aucun jour indiqué",
+  "purchaseOrderColumnItem": "Article",
+  "purchaseOrderColumnOrdered": "Commandé",
+  "purchaseOrderColumnReceived": "Reçu",
+  "purchaseOrderColumnRejected": "Refusé",
+  "purchaseOrderColumnInStock": "En stock",
+  "purchaseOrderColumnPrice": "Prix hors TVA",
+  "purchaseOrderColumnTotal": "Total hors TVA",
+  "purchaseOrderPieces": "{count, plural, one{{shown} pièce} other{{shown} pièces}}",
+  "purchaseOrderRecordBill": "Saisir la facture du fournisseur"
 }

@@ -155,7 +155,7 @@ class PurchaseOrderPrint {
     final who = doc.contact;
     return (
       subject: doc.title,
-      text: who.isEmpty ? l10n.purchaseOrderMailText(purchaseOrderNumberText(l10n, order), letterhead.name) : l10n.purchaseOrderMailTextTo(order.reference, letterhead.name, who),
+      text: who.isEmpty ? l10n.purchaseOrderMailText(purchaseOrderNumberText(l10n, order), letterhead.name) : l10n.purchaseOrderMailTextTo(purchaseOrderNumberText(l10n, order), letterhead.name, who),
       pdfBase64: base64Encode(pdf.bytes),
       fileName: pdf.fileName,
     );
