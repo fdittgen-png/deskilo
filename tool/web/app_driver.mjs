@@ -84,14 +84,20 @@ const CONTROLS = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'menuite
 /**
  * The controls among [all] that are named [words], best first: the exact name before one that only holds it, and a
  * control that says what it is before one that can merely be tapped. With [beside] only those on the row that says so:
- * a table repeats "More actions" in every row. With [nth] only the one at that place among those named alike.
+ * a table repeats "More actions" in every row. With [below] only the first of just that name under the control named so:
+ * the menu has a "Setup" in several groups. With [nth] only the one at that place among those named alike.
  */
-export function controlOf(all, words, { beside, nth } = {}) {
+export function controlOf(all, words, { beside, below, nth } = {}) {
   const lc = words.toLowerCase();
   // a field says its name on one line and what is chosen in it on the next
   const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
   const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
-  const found = saying(all, words).filter((n) => CONTROLS.has(n.role) || n.taps).sort((a, b) => rank(a) - rank(b));
+  const found = saying(all, words).filter((n) => CONTROLS.has(n.role) || n.taps)
+    .sort((a, b) => rank(a) - rank(b) || Number(b.shown ?? 0) - Number(a.shown ?? 0));
+  if (below) {
+    const head = controlOf(all, below)[0];
+    return head ? pick(found.filter((n) => match(n) < 2 && n.y > head.y), 0) : [];
+  }
   if (!beside) return nth == null || !found.length ? found : pick(found.filter((n) => rank(n) === rank(found[0])), nth);
   // the row that starts with these words, before one that only speaks of them
   const later = (n) => (n.text.toLowerCase().startsWith(beside.toLowerCase()) ? 0 : 1);
@@ -197,7 +203,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    * Every node with words: its text, box, role and whether it can be used. A name stands on the node (aria-label) or
    * is its text; a field is an input inside its node, and [typed] says that the text is what stands in it. [whole] is
    * false for a node that only gathers the words of the nodes in it. [shown] is false when the middle of the node lies
-   * outside the window, outside the list it scrolls in or under another control.
+   * outside the window, outside the list it scrolls in or under something else.
    */
   function nodes() {
     return current().evaluate((every) => {
@@ -205,8 +211,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
       const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const shown = (e, x, y) => {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
-        // a control of another part of the page may lie over it
-        const top = document.elementFromPoint(x, y)?.closest('[flt-tappable]');
+        // another part of the page may lie over it: the notice that something was saved covers the foot for a while
+        const top = document.elementFromPoint(x, y)?.closest('flt-semantics');
         if (top && !top.contains(e) && !e.contains(top)) return false;
         for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
           if (scrolls(p) && !inside(p.getBoundingClientRect(), x, y)) return false;
@@ -297,11 +303,11 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }, otherwise, timeout);
   }
 
-  /** Waits for the control named [words] to be usable, brings it into view and clicks it; [beside], [nth]: controlOf. */
-  async function tap(words, { timeout = 20000, beside, nth } = {}) {
+  /** Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. */
+  async function tap(words, { timeout = 20000, beside, below, nth } = {}) {
     let seen = false;
     const look = async () => {
-      const named = controlOf(await nodes(), words, { beside, nth });
+      const named = controlOf(await nodes(), words, { beside, below, nth });
       seen ||= named.length > 0;
       return named.find((n) => !n.off);
     };
@@ -327,9 +333,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   /** Whether a control named exactly [words] is there now; a counter behind the name ("Invoices 3") does not matter. */
-  async function has(words) {
+  async function has(words, { below } = {}) {
     const name = new RegExp('^' + esc(words) + '(\\s*\\d+\\+?)?$', 'i');
-    return controlOf(await nodes(), words).some((n) => name.test(n.text));
+    return controlOf(await nodes(), words, { below }).some((n) => name.test(n.text));
   }
 
   /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]. */

@@ -51,15 +51,18 @@ export async function createBusiness(person, t, business, { country } = {}) {
 }
 
 /**
- * Opens a page from the menu at the left. [folds] are the groups it lies in, from the outside in. A group that holds
- * the page one is on stands open already, and a tap would fold it.
+ * Opens a page from the menu at the left, in [group] or in its [fold]. The menu does not say which groups stand open:
+ * the group of the page one is on does, and a tap folds it. So it is tapped until the page is there.
  */
-export async function open(app, folds, page) {
+export async function open(app, [group, fold], page) {
   await app.idle();
-  for (const [i, fold] of folds.entries()) {
-    if (await app.has(page)) break;
-    if (i + 1 < folds.length && await app.has(folds[i + 1])) continue;
-    await app.tap(fold);
+  for (let i = 0; i < 3 && !await app.has(page); i++) {
+    if (fold && (i > 0 || await app.has(fold, { below: group }))) {
+      await app.tap(fold, { below: group, timeout: 5000 }).catch(() => {}); // the group is folded
+      await app.idle();
+      if (await app.has(page)) break;
+    }
+    await app.tap(group);
     await app.idle();
   }
   await app.tap(page);

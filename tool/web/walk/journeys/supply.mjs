@@ -194,7 +194,7 @@ async function recordBill(buyer, t) {
     await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
     await app.tap(t('purchaseEntryAdd'));
     await app.tap(t('purchaseEntryUnpaid'));
-    await app.choose(t('purchasesSupplier'), 'Atelier Boismont');
+    await app.choose(t('purchaseBillOptional', { label: t('purchasesSupplier') }), 'Atelier Boismont');
     await app.fill(t('purchasesGross'), '793.43');
     await app.fill(t('purchasesTaxField'), '73.03');
     await app.fill(t('purchasesDescription'), 'Coffee, tea and carafes');

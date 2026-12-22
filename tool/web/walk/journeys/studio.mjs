@@ -83,9 +83,10 @@ function reference(number) {
 /** What is offered, by whom, where and when. */
 async function openStudio(owner, t) {
   const classes = [t('featureSessionsTitle')];
+  const setup = [...classes, t('navLevelSetup')];
   for (const name of [FIRST, SECOND, LATER]) {
     await owner.step('offers "' + name + '" as a class', async (app) => {
-      await open(app, [t('uxNavSales')], t('servicesTitle'));
+      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
       await app.tap(t('servicesNew'));
       await app.fill(t('servicesName'), name);
       await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // the owner's own practice costs nothing
@@ -97,7 +98,7 @@ async function openStudio(owner, t) {
     });
   }
   await owner.step('adds a teacher', async (app) => {
-    await open(app, classes, t('sessionPractitionersTitle'));
+    await open(app, setup, t('sessionPractitionersTitle'));
     await app.tap(t('sessionPractitionerAdd'));
     await app.fill(t('sessionPractitionerName'), TEACHER);
     for (const name of [FIRST, SECOND, LATER]) await app.tap(name);
@@ -105,7 +106,7 @@ async function openStudio(owner, t) {
     await app.see(TEACHER);
   });
   await owner.step('adds a room', async (app) => {
-    await open(app, classes, t('sessionRoomsTitle'));
+    await open(app, setup, t('sessionRoomsTitle'));
     await app.tap(t('sessionRoomAdd'));
     await app.fill(t('servicesName'), ROOM);
     await app.fill(t('sessionRoomCapacity'), '12');
@@ -134,7 +135,7 @@ async function openStudio(owner, t) {
     { name: TRIAL, kind: 'sessionProductKindTrial', sessions: '1', price: '10.00' },
   ]) {
     await owner.step('sells "' + name + '" from now on', async (app) => {
-      await open(app, classes, t('sessionProductsTitle'));
+      await open(app, setup, t('sessionProductsTitle'));
       await app.tap(t('sessionProductAdd'));
       await app.tap(t(kind));
       await app.fill(t('servicesName'), name);
