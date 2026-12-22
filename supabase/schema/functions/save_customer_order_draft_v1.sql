@@ -11,6 +11,7 @@ declare
   v_o public.customer_orders;
   v_rev public.customer_order_revisions;
   v_lines jsonb;
+  v_stored jsonb;
   v_header jsonb;
   v_on date;
   v_chk text[];
@@ -114,6 +115,7 @@ begin
     if v_rev.draft_version is distinct from p_expected_version then
       raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
     end if;
+    v_stored := v_rev.lines;
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
     -- each line keeps the quote line it came from, by its identity, whatever its number or place
     v_lines := public.customer_order_line_origins_kept(p_lines, v_lines, v_rev.lines);
@@ -153,6 +155,12 @@ begin
   end if;
   -- every save states the draft's currency, so a draft never leaves it to be guessed
   v_rev := public.customer_order_currency_set(p_workspace_id, v_o, v_rev);
+  -- priced only now: the currency the save sent may not be the one the draft is in, and a price is configured in the
+  -- business's currency alone. A new order has no stored lines to compare with.
+  v_lines := public.document_lines_priced(p_workspace_id, p_subject, p_lines, v_lines, v_stored, v_on,
+                                          v_rev.header ->> 'currency',
+                                          coalesce(p_header ->> 'returns_order_id', v_o.returns_order_id::text), v_o.id);
+  update public.customer_order_revisions set lines = v_lines where id = v_rev.id returning * into v_rev;
   -- the kind is the order's own: its keys are written on the order, never kept in the revision's header
   v_o := public.customer_order_type_set(p_workspace_id, v_o, p_header, v_lines);
   -- the answer says the currency the draft is in: a draft never confirmed takes the business's, whatever was sent,

@@ -36,6 +36,12 @@ AS $function$
         'line_origins', public.customer_order_line_origins(o, r.lines),
         -- each line's day wanted and ship day, and where each comes from
         'line_dates', public.customer_order_line_dates(o, r),
+        -- where each line's price comes from, its list price and the percentage taken off it
+        'line_prices', public.document_line_prices(r.lines),
+        -- the draft's lines whose price the customer accepted, which no save works out again
+        'accepted_lines', case when r.status = 'draft'
+          then public.document_lines_accepted(o.workspace_id, r.lines, o.returns_order_id::text, o.id,
+                                              public.customer_order_revision_currency(r)) else '[]'::jsonb end,
         'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
         order by r.revision)
