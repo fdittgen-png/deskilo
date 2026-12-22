@@ -11,7 +11,7 @@ Migrations: `deskilo-supabase-migration`.
 1. Issue first; claim it; one registry-touching branch at a time, in your own worktree.
 2. Every functionality behind a `WorkspaceFeature` — the §1 checklist in ONE commit.
 3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; every parameter has its point in the configurator in the same item.
-4. Gates before push: `dart analyze --fatal-infos`, `flutter test test/lint` + the affected test folders (§3); the full suite runs in CI only.
+4. One check before READY: `check.sh` (a migration, or more than 500 test files) or `preview.sh` (everything else), §3; the full suite runs in CI only.
 5. `Refs #N` unless the whole acceptance is met; no tool/AI mention anywhere; READY = a refs/ready push the merge queue trains (§5).
 
 Lessons by topic, with their incidents: [reference.md](reference.md).
@@ -113,11 +113,18 @@ needs the deployment entity registry (reference.md "Flags").
 
 ## 3. Verify
 ```bash
-python3 scripts/worktree_prepare.py # check-only; do not hide unresolved packages
-dart run tool/preflight.dart --list   # the generators to run (ONLY those, then review their diff) AND the tests to run before the push: analyze + its printed `flutter test` line, lint folder included, on the final head (#3715)
-dart analyze --fatal-infos            # after generation; retain the original exit
-flutter test test/lint <your tests>   # affected suites only; full suite stays in CI
+python3 scripts/worktree_prepare.py          # check-only; do not hide unresolved packages
+~/.claude/lane-tools/tests.sh <your tests>   # while working: only the touched tests (up to 5 files: the guarded runner)
+~/.claude/lane-tools/sql_check.sh            # a migration, before each database preview: seconds, no database
+# done and committed: ONE of these two, on the final head
+~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: about 6 minutes;
+                                             # exit 6: this Mac is busy, the LINT-PREVIEW it names runs the tests
+~/.claude/lane-tools/preview.sh              # every other item: one run in CI, green merges directly
 ```
+Both rebuild the generated files this change makes stale first (`regen.sh`); review that diff, commit it, start again.
+A red answer names everything: fix all of it, then ask once more. On a machine without them:
+`dart run tool/preflight.dart --list`, ONLY the generators it names, `dart analyze --fatal-infos`, and its printed
+`flutter test` line with the lint folder.
 Never run `tool/preflight.dart` in full on this machine: its build_runner step can hang.
 
 **Receipt** (one line in the READY note, not a committed file):
@@ -126,12 +133,7 @@ A source change after it invalidates its affected evidence. PASS, FAIL, NOT RUN 
 
 **The full suite runs in CI only** — never `flutter test` without a path before a
 push (the quality train runs it on every item; local full suites on a shared machine
-starve each other). Run the affected folders, never piped (a pipe masks the exit
-code), and read the verdict line:
-```
-flutter test test/lint test/features/<yours> > scratchpad/<pr>.log 2>&1; echo EXIT=$?
-grep -q "All tests passed!" scratchpad/<pr>.log   # never count [E] lines
-```
+starve each other). Read the verdict line (`CHECK GREEN <sha>`, `tests: exit 0`), never a piped exit code.
 Never `pkill -f flutter` / `flutter_tester` — it kills other agents' runs. A file
 that fails only under load: rerun it alone, and name the flake in the READY note rather
 than skip the gate. Docs-only changes need only the lint/doc tests.
@@ -148,9 +150,9 @@ grep the whole repo (skills, commands, workflow comments) for its old wording.
   and closure"); a partial landing gets an issue comment — what landed, what
   remains, the files, the next step. `Closes #a and #b` closes only `#a`.
 - No tool or AI mention in commits, issues or code; no co-author trailer.
-- READY only on a green verdict (analyze clean AND "All tests passed!" for lint +
-  the affected folders): run the lint preview on the committed sha, then push
-  `refs/ready/<branch>` with the lint-preview run id in the READY note. The merge
+- READY only on a green verdict for the committed sha: push `refs/ready/<branch>` with
+  the evidence in the READY note, `CHECK GREEN <sha>` and the database preview's run id
+  for a migration, the lint-preview run id for any other item. The merge
   queue trains it and autopilot batches it; there is no pull request, watcher or
   auto-merge step. A migration item pushes `refs/mig/N` with it (`deskilo-supabase-migration` §1).
 - **int moved under your item: rebase onto the int tip once before the READY push.**

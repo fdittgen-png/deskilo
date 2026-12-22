@@ -2,7 +2,8 @@
 //
 // #4623 — what an order confirmation prints: the customer in the address
 // window, the order's reference, the day it was taken and the day it is wanted
-// by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, its lines and
+// by, the day it ships when the seller promised one, the customer's own reference and the quote it came from, the
+// discount on the whole order, its lines and
 // what they come to as the issuer froze them at the confirmation, each with its own
 // days, the VAT per rate, the notes. Pure: the words and the formats come in; the amounts are the
 // confirmed revision's own, never worked out again here. The lines and the VAT
@@ -40,6 +41,7 @@ Map<String, Object?> orderReportData(
     'client_address': customer.address,
     'purchase_order': revision.buyerReference,
     'origin_quote': order.originQuoteReference ?? '',
+    'order_discount': _orderDiscount(revision.header, format),
     'lines': [
       for (final (i, line) in revision.lines.indexed)
         {
@@ -60,6 +62,12 @@ Map<String, Object?> orderReportData(
 
 /// [day] as the print writes it; empty when there is none.
 String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.date(day);
+
+/// The discount on the whole order as the print writes it; empty when [header] names none, or none worth saying (0 %).
+String _orderDiscount(CustomerOrderHeader header, QuoteFormats format) => switch (header.discountRate) {
+  final percent? when percent > 0 => format.percent(percent.toDouble()),
+  _ => '',
+};
 
 /// The days of [line] of [revision], as the server gave them: wanted by and ships on, each empty when there is none.
 Map<String, Object?> _lineDays(OrderRevision revision, StandaloneLine line, QuoteFormats format) {

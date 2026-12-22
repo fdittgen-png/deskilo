@@ -15,6 +15,7 @@ import '../../domain/bi_query.dart';
 import '../../domain/bi_report_content.dart';
 import '../../domain/bi_result.dart';
 import '../../domain/kpi_contract.dart';
+import 'bi_comparison_label.dart';
 import 'bi_module_section.dart' show BiModuleView, biChangeLabel;
 import 'bi_toolbar.dart' show biPeriodLabel;
 
@@ -79,13 +80,16 @@ class _DashboardBuilder {
     required this.now,
   }) : agg = module.aggregation {
     // What the present is judged by (biBasis, shared with the overview's tiles).
-    final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg);
+    final judged = biBasis(series.current, from: from, to: to, now: now, aggregation: agg, dateBasis: _dateBasis);
     rate = judged.rate;
     basis = judged.basis;
     provisional = judged.provisional;
   }
 
   static const _need = 4;
+
+  /// What the module's figure is dated by.
+  KpiDateBasis get _dateBasis => kpiDefinitionOf(module.id)!.dateBasis;
 
   final BiModule module;
   final BiModuleView view;
@@ -112,6 +116,11 @@ class _DashboardBuilder {
     BiBarKind.yearAgo => l10n.biKindYearAgo,
   };
 
+  /// The change without the period it is against, which stands beside it: an
+  /// estimate says so.
+  String judgedText(BiChange c) =>
+      provisional ? l10n.biChangeAtPace(changeText(c)) : changeText(c);
+
   BiChange against(BiSeriesPoint? past) =>
       past == null || !past.complete
       ? const BiChange()
@@ -134,13 +143,12 @@ class _DashboardBuilder {
         BiChipContent(
           kind: kind,
           direction: directionOf(against(past)),
-          label: kind == BiBarKind.previous
-              ? l10n.biChangeVsPrevious(
-                  '${provisional ? '≈ ' : ''}${changeText(against(past))}',
-                )
-              : l10n.biChangeVsYearAgo(
-                  '${provisional ? '≈ ' : ''}${changeText(against(past))}',
-                ),
+          label: biComparisonLabel(
+            changeText(against(past)),
+            l10n,
+            provisional: provisional,
+            yearAgo: kind == BiBarKind.yearAgo,
+          ),
         ),
   ];
 
@@ -155,7 +163,7 @@ class _DashboardBuilder {
     ].firstOrNull;
     if (lead == null) return null;
     final label = kindLabel(lead.$1).toLowerCase();
-    final words = changeText(lead.$2);
+    final words = judgedText(lead.$2);
     return switch (directionOf(lead.$2)) {
       BiDirection.up => l10n.biNarrativeUp(label, words),
       BiDirection.down => l10n.biNarrativeDown(label, words),
@@ -175,7 +183,7 @@ class _DashboardBuilder {
                 );
                 return c.undefined
                     ? null
-                    : '${provisional ? '≈ ' : ''}${changeText(c)}';
+                    : judgedText(c);
               })(),
         direction: bar.kind == BiBarKind.current || bar.partial
             ? BiDirection.unknown

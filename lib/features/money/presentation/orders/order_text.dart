@@ -104,14 +104,15 @@ String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch 
   final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
 };
 
-/// What the server names as missing about an order's kind, its currency, its method, its contact or its one-time
-/// customer, worded; null for any other fact.
+/// What the server names as missing about an order's kind, its currency, its method, its discount, its contact or its
+/// one-time customer, worded; null for any other fact.
 String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   OrderTypeKeys.type => l10n.orderTypeFactType,
   OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,
   OrderTypeKeys.project => l10n.orderTypeFactProject,
   CustomerOrderHeader.currencyKey => l10n.orderCurrencyFact,
   CustomerOrderHeader.paymentMethodKey => l10n.orderPaymentMethodFact,
+  CustomerOrderHeader.discountKey => l10n.orderDiscountFact,
   // the contact's shape, or a contact that is another customer's
   CustomerOrderHeader.contactKey || _contactIdKey => l10n.orderContactFact,
   // the customer met once the order carries
@@ -133,13 +134,19 @@ String _missingText(AppLocalizations l10n, List<String> missing) {
 }
 
 /// What to say for a refusal of the server; nothing was written.
-/// [format] writes the prices a refused confirmation names; every other refusal needs none.
+/// [format] writes the prices a refused confirmation names and the largest discount allowed; every other refusal needs
+/// none.
 String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal, {AppFormat format = AppFormat.fallback}) => switch (refusal.kind) {
   OrderRefusalKind.stale => l10n.orderStale,
   OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
   OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : _missingText(l10n, refusal.missing)),
   OrderRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
+  OrderRefusalKind.discountTooHigh => switch (orderDiscountMostRefused(refusal.missing)) {
+    final most? => l10n.orderDiscountTooHigh(format.ratePercent(most)),
+    // a server that does not name the maximum still refused the discount
+    null => l10n.orderIncomplete(l10n.orderDiscountFact),
+  },
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,
   OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
   OrderRefusalKind.returnNotMoved => l10n.orderReturnNotMoved,

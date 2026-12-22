@@ -9,7 +9,7 @@
 //       --changes changes.nul [--repo .] --out report/classification.txt
 //
 // `--scope <scope>` (the quality workflow's QUALITY_SCOPE) may stand the
-// database down on a scoped queue run only (applyScope).
+// database disciplines down on a scoped queue run only (applyScope).
 //
 // Pass `--no-base` when the base commit could not be resolved, and
 // `--diff-problem "<why>"` when git could not write the change list: the
@@ -66,7 +66,7 @@ int run(List<String> args) {
       event: event,
       problem: problem,
       // #3475 -- computed lazily, from the tree being validated
-      closure: () => databaseClosure(repo),
+      closure: (jobs) => databaseClosure(repo, jobs: jobs),
     ),
     ),
     event: event,

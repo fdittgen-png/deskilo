@@ -4467,6 +4467,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biCashOutflowsTitle => 'Paid out (recorded)';
 
   @override
+  String biChangeAtPace(String change) {
+    return '$change at this pace';
+  }
+
+  @override
   String biChangePoints(String value) {
     return '$value pp';
   }
@@ -5650,6 +5655,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biOpenSource => 'Open the source';
+
+  @override
+  String biPaceVsPrevious(String change) {
+    return 'At this pace $change vs previous period';
+  }
+
+  @override
+  String biPaceVsYearAgo(String change) {
+    return 'At this pace $change vs last year';
+  }
 
   @override
   String get biPastBasis =>
@@ -26887,11 +26902,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Negotiated discount';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Negotiated price would be $price';
+  }
+
+  @override
   String get linePriceNone => 'No configured price';
 
   @override
   String get linePriceNothingToTake =>
       'No price is configured for this item in this unit and currency.';
+
+  @override
+  String get linePriceOrderDiscount => 'Order discount';
 
   @override
   String get linePricePromo => 'Promotion price';
@@ -31712,6 +31735,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'At most $percent is allowed on an order.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'the discount on the order, a percentage from 0 to 100 with at most two decimals';
+
+  @override
+  String get orderDiscountField => 'Order discount';
+
+  @override
+  String get orderDiscountHelper =>
+      'In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Order discount: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Enter a percentage from 0 to 100 with at most two decimals.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'The discount on this order is too high: at most $percent is allowed.';
+  }
+
+  @override
   String get orderDocName => 'Sales order';
 
   @override
@@ -32344,7 +32397,6 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count requests wait on a decision in the space.',
       one: '1 request waits on a decision in the space.',
-      zero: 'Nothing waits on a decision in the space.',
     );
     return '$_temp0';
   }
@@ -44442,6 +44494,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Years a US space keeps its records when its state asks for longer than the federal default. A longer period extends every kind of record; a shorter one changes nothing. 0 means the retention rule applies. Never legal advice: confirm the period of your state.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.';
 
@@ -45125,6 +45181,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Record retention, US state (years)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Largest discount on an order (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>

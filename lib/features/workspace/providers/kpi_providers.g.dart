@@ -100,7 +100,7 @@ final class BiBatchReaderProvider
   }
 }
 
-String _$biBatchReaderHash() => r'4cd7ea5a7848bd3f040bb9f25eaf670c33e28351';
+String _$biBatchReaderHash() => r'48b6d6d9e39ff1e040b80e8e8d7f5cd927f1cdb2';
 
 /// #1924 — the finance KPIs.
 

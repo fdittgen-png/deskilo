@@ -80,10 +80,17 @@ not_in_scope_ok() {
 # report/classification.txt. A row claiming it without that evidence fails.
 stood_down=$( [ -f "$DIR/classification.txt" ] && awk -F'|' '$2 == "not_applicable" {print $1}' "$DIR/classification.txt" || true)
 job_of() { grep -vE '^[[:space:]]*(#|$)' "$MANIFEST" | awk -F'|' -v n="$1" '$1 == n {print $2}'; }
-# The classifier discipline whose verdict may stand a row's job down: a job
+# The classifier discipline whose verdict may stand a row's job down. The
+# physical topology has a verdict of its own; any other job
 # `<discipline>-<part>` (database-lifecycle) is one part of that discipline's
-# work and follows its verdict, never a verdict of its own.
-discipline_of() { local j; j=$(job_of "$1"); printf '%s\n' "${j%%-*}"; }
+# work and follows its verdict.
+discipline_of() {
+  local j; j=$(job_of "$1")
+  case "$j" in
+    database-topology) echo topology ;;
+    *) printf '%s\n' "${j%%-*}" ;;
+  esac
+}
 # True when the classifier stood down the discipline of row $1's job. A row
 # the manifest does not know has no discipline and is never stood down.
 stood_down_row() {

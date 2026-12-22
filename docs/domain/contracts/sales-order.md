@@ -22,7 +22,8 @@
 | Contact | The person to talk to at the customer, as a copy {contact_id, name, email, phone}: one of the customer's contacts, or a person typed | the header key `contact`; the customer's contacts in `customer_contacts` |
 | Line origin | The quote line an order line came from: `{kind: 'quote', id, revision, line_id}`, the quote, its accepted revision and the quote line | the line key `origin` of `customer_order_revisions.lines`, by the line's `line_id` |
 | Day wanted | The day the customer wants the order, or one line, by: part of what was ordered, frozen with the revision | `customer_order_revisions.requested_on`; the line key `requested_on`; on a quote, the header key `requested_on` of `customer_quote_revisions.header` |
-| Price source | Where a line's price comes from: `negotiated_price`, `negotiated_discount`, `promo`, `list`, `manual` or `none`, with the list price and the percentage it was chosen from and the first day of the agreement that gave it | the line keys `price_source`, `list_unit_price`, `discount_percent`, `agreed_from` of `customer_order_revisions.lines` and `customer_quote_revisions.lines`; read per revision as `line_prices` by `line_id` |
+| Price source | Where a line's price comes from: `negotiated_price`, `negotiated_discount`, `order_discount`, `promo`, `list`, `manual` or `none`, with the list price and the percentage it was chosen from and the first day of the agreement that gave it | the line keys `price_source`, `list_unit_price`, `discount_percent`, `agreed_from` of `customer_order_revisions.lines` and `customer_quote_revisions.lines`; read per revision as `line_prices` by `line_id` |
+| Order discount | A percentage on the whole order that stands in place of what was negotiated with the customer, 0 to 100 with at most two decimals; none when the key is absent | the header key `discount_percent` of `customer_order_revisions.header`, decimal text; what an agreement would have given is the line key `negotiated_unit_price` |
 | Ship day | The day the seller promises to ship the order, or one line: the seller's, set without a new revision | `customer_order_ship_dates` (`line_id` `''` the order's own), `customer_orders.ship_dates_version` |
 | Event | One step of the order's history, read from the rows the commands write | no row of its own |
 
@@ -120,6 +121,13 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | An amendment keeps the confirmed price and source of each line whose item, variant and unit are those of the revision in force; a new or changed line takes the configured price of the day, and a kept one only when it is asked for | `document_line_agreed`, `document_lines_priced` |
 | An accepted price that a save replaced does not come back: it is kept only while the draft still stores it, and the draft's JSON names the lines that keep theirs (`accepted_lines`) | `document_lines_priced`, `document_lines_accepted` |
 | A document is not confirmed or sent while a configured price differs from the one saved; the refusal names the line with both prices, and a new save takes the new price | `document_prices_current`, called by `confirm_customer_order_v1` and `send_customer_quote_v1` (DKQ13 `line_<n>_unit_price:<saved>:<now>`) |
+| While the order has a discount, a line with a configured price costs its list price less that percentage, rounded to the currency's minor unit, whatever was negotiated or promoted; `manual` lines, lines that sell nothing of the catalogue and items without a configured price keep theirs | `order_line_price`, called by `document_lines_priced`, `document_prices_current` and `order_line_price_v1` |
+| The discount is taken from the list price at every save, never from a reduced price, so it counts once | `order_line_price` |
+| Setting, changing or clearing the discount in a draft prices its lines again, those an amendment or a quote had kept too; an unchanged discount keeps them, and a cleared one gives the configured prices of the day | `document_lines_priced`, told the discount before and after the save |
+| A discount is 0 to 100 with at most two decimals; a save that does not name it keeps the stored one | `customer_order_header_clean` (DKQ06 `discount_percent`), `save_customer_order_draft_v1` |
+| A discount above the setting `sales.max_order_discount_percent` is neither saved nor confirmed, except the one the order's revision in force has | `customer_order_discount_check` (DKQ14 `discount_percent:<maximum>`) |
+| A quote has no discount of its own | `save_customer_quote_draft_v1`, `send_customer_quote_v1` price without one |
+| The order confirmation says the discount on the order when it is above 0 | the order's print |
 | The order confirmation says the list price, and the percentage, only of a price below it | the order's print |
 
 ## Processing
@@ -167,6 +175,8 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
   currency and feature.
 - `supabase/tests/database/894_order_line_prices_kept.sql`: the prices a save takes and keeps, the accepted ones, those an
   amendment keeps, and the confirmation and sending refused when one moved.
+- `supabase/tests/database/896_order_discount.sql`: the discount on the order in place of the negotiated price, taken off
+  once through saves, amendments and confirmations, its rounding, shape and maximum, the totals and the invoice.
 - `supabase/tests/database/717_sales_orders.sql`: drafting, confirming, amending and the rights.
 - `test/features/money/customer_order_status_test.dart`: the words, the counts and the history card.
 - `test/features/money/customer_order_type_test.dart`: the kind picker, the titles and the filter by kind.
@@ -183,6 +193,9 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 - `test/features/money/line_price_test.dart`: the price source read, sent, kept beside frozen lines, refused and printed.
 - `test/features/money/line_price_screens_test.dart`: the source in both editors and pages, a typed price and its reset,
   a price that cannot be read, and a changed price seen before anything is confirmed or sent.
+- `test/features/money/order_discount_test.dart`: the discount read, typed, sent, refused, asked for with the lines'
+  prices and printed, and what the negotiated price would be.
 - `test/core/demo/demo_line_prices_test.dart`: the Demo's prices by the same rules.
+- `test/core/demo/demo_order_discount_test.dart`: the Demo's discount on an order by the same rules.
 - `test/features/money/customer_order_payment_test.dart`: the usual method in the customer's editor, the method a new
   order shows and takes, the payment on the order and the list, and the method in the print.

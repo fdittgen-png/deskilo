@@ -41,6 +41,9 @@ const _board = 'lib/features/money/domain/till_board_bounds.dart';
 const _boardC = 'firmware/till/main/board_layout.h';
 
 const _mirrors = <Mirror>[
+  // The note beside a room's reservation, as its field counts it and as the server refuses it.
+  Mirror('_noteMax (reserve_session_room_once)', 'lib/features/sessions/presentation/session_room_reserve_sheet.dart',
+      '_noteMax', r'if char_length\(v_note\) > (\d+) then\s+perform public\.refuse\(\'DKO17\''),
   // #4448 -- the till layout's bounds, the same in the app's validation and the server's (0959).
   Mirror('tillLayoutMaxGridSide (till_layout_max_grid_side())', 'lib/features/money/domain/till_layout.dart', 'tillLayoutMaxGridSide',
       r'function public\.till_layout_max_grid_side\(\)[^$]*\$fn\$\s*select\s+(\d+)\s*\$fn\$', migration: '0959'),

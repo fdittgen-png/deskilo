@@ -13,6 +13,10 @@ begin
   select o.* into v_org from public.organisations o
     join public.workspaces w on w.organisation_id = o.id
    where w.id = p_business;
+  -- Who asks comes first: an owner of the head, or of the business itself. Anyone else gets one answer for every business.
+  if not (public.organisation_owns(p_business) or public.organisation_owns(v_org.head_workspace_id)) then
+    raise exception 'only an owner of this business may do this' using errcode = 'DKN01';
+  end if;
   if v_org.id is null then
     raise exception 'this business is in no organisation' using errcode = '22023';
   end if;
@@ -29,10 +33,6 @@ begin
     perform public.organisation_place(v_org.head_workspace_id, null);
     delete from public.organisations where id = v_org.id;
     return;
-  end if;
-  -- a house leaves by an owner of the head, or by an owner of the house
-  if not (public.organisation_owns(v_org.head_workspace_id) or public.organisation_owns(p_business)) then
-    raise exception 'only an owner of this business may do this' using errcode = '42501';
   end if;
   perform public.organisation_place(p_business, null);
 end;

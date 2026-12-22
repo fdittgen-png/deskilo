@@ -4517,6 +4517,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get biCashOutflowsTitle => 'Pagato (registrato)';
 
   @override
+  String biChangeAtPace(String change) {
+    return '$change a questo ritmo';
+  }
+
+  @override
   String biChangePoints(String value) {
     return '$value p.p.';
   }
@@ -5705,6 +5710,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get biOpenSource => 'Apri la fonte';
+
+  @override
+  String biPaceVsPrevious(String change) {
+    return 'A questo ritmo $change vs periodo precedente';
+  }
+
+  @override
+  String biPaceVsYearAgo(String change) {
+    return 'A questo ritmo $change vs anno scorso';
+  }
 
   @override
   String get biPastBasis =>
@@ -27121,11 +27136,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linePriceNegotiatedDiscount => 'Sconto negoziato';
 
   @override
+  String linePriceNegotiatedWouldBe(String price) {
+    return 'Il prezzo negoziato sarebbe $price';
+  }
+
+  @override
   String get linePriceNone => 'Nessun prezzo configurato';
 
   @override
   String get linePriceNothingToTake =>
       'Nessun prezzo è configurato per questo articolo in questa unità e valuta.';
+
+  @override
+  String get linePriceOrderDiscount => 'Sconto sull\'ordine';
 
   @override
   String get linePricePromo => 'Prezzo promozionale';
@@ -31998,6 +32021,36 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String orderDiscountAboveMost(String percent) {
+    return 'Su un ordine è consentito al massimo $percent.';
+  }
+
+  @override
+  String get orderDiscountFact =>
+      'lo sconto sull\'ordine, una percentuale da 0 a 100 con al massimo due decimali';
+
+  @override
+  String get orderDiscountField => 'Sconto sull\'ordine';
+
+  @override
+  String get orderDiscountHelper =>
+      'Al posto dei prezzi concordati con il cliente. Viene tolto da ogni prezzo di listino; i prezzi inseriti a mano restano.';
+
+  @override
+  String orderDiscountLine(String percent) {
+    return 'Sconto sull\'ordine: $percent';
+  }
+
+  @override
+  String get orderDiscountShape =>
+      'Inserisci una percentuale da 0 a 100 con al massimo due decimali.';
+
+  @override
+  String orderDiscountTooHigh(String percent) {
+    return 'Lo sconto su questo ordine è troppo alto: è consentito al massimo $percent.';
+  }
+
+  @override
   String get orderDocName => 'Ordine cliente';
 
   @override
@@ -32635,7 +32688,6 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$count richieste attendono una decisione nello spazio.',
       one: '1 richiesta attende una decisione nello spazio.',
-      zero: 'Nulla attende una decisione nello spazio.',
     );
     return '$_temp0';
   }
@@ -44833,6 +44885,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Anni per cui uno spazio statunitense conserva i documenti quando il suo stato chiede più della regola federale. Un periodo più lungo vale per tutti i documenti; uno più breve non cambia nulla. 0 significa che vale la regola di conservazione. Non è consulenza legale: verifichi il termine del Suo stato.';
 
   @override
+  String get settingHintSalesMaxOrderDiscount =>
+      'Lo sconto massimo, in percentuale, che può essere concesso su un intero ordine cliente. 100 non pone limiti; 0 non ne consente alcuno. Uno maggiore viene rifiutato, tranne quello con cui un ordine è già stato confermato.';
+
+  @override
   String get settingHintSecurityBadgeIdentifyPerSourceLimit =>
       'Quante letture possono venire da un luogo nel periodo di blocco prima che la lettura chieda di attendere. Il limite può solo essere ridotto.';
 
@@ -45544,6 +45600,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelRetentionUsYears =>
       'Conservazione negli USA, stato (anni)';
+
+  @override
+  String get settingLabelSalesMaxOrderDiscount =>
+      'Sconto massimo su un ordine (%)';
 
   @override
   String get settingLabelSecurityBadgeIdentifyPerSourceLimit =>

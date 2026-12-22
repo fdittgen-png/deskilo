@@ -5733,6 +5733,15 @@
   "@biCashOutflowsTitle": {
     "description": "#2582 purchase analytics"
   },
+  "biChangeAtPace": "{change} at this pace",
+  "@biChangeAtPace": {
+    "description": "An estimated change beside the period it is compared with, or in brackets inside a sentence: \"+12 % at this pace\". The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "biChangePoints": "{value} pp",
   "@biChangePoints": {
     "description": "#1923 B Web-BI toolbar and module section",
@@ -7320,6 +7329,24 @@
   "biOpenSource": "Open the source",
   "@biOpenSource": {
     "description": "#1923 B Web-BI toolbar and module section"
+  },
+  "biPaceVsPrevious": "At this pace {change} vs previous period",
+  "@biPaceVsPrevious": {
+    "description": "A comparison while the period is still running: the change the period is heading for against the previous one, e.g. \"At this pace +12 % vs previous period\". The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "biPaceVsYearAgo": "At this pace {change} vs last year",
+  "@biPaceVsYearAgo": {
+    "description": "A comparison while the period is still running: the change the period is heading for against the same period last year. The change arrives already formatted.",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
   },
   "biPastBasis": "Recomputed from records available now, not a snapshot of what was known then.",
   "@biPastBasis": {
@@ -35569,6 +35596,15 @@
   "@linePriceNegotiatedDiscount": {
     "description": "#5077 quotations and orders: where a line price comes from: the percentage agreed with the customer taken off the list price"
   },
+  "linePriceNegotiatedWouldBe": "Negotiated price would be {price}",
+  "@linePriceNegotiatedWouldBe": {
+    "description": "beside an order line priced with the discount on the order: the price agreed with the customer, which that discount replaced",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "linePriceNone": "No configured price",
   "@linePriceNone": {
     "description": "#5077 quotations and orders: nothing is configured for the item of the line"
@@ -35576,6 +35612,10 @@
   "linePriceNothingToTake": "No price is configured for this item in this unit and currency.",
   "@linePriceNothingToTake": {
     "description": "#5077 quotations and orders: the configured price was asked for and there is none for the item, unit and currency of the line"
+  },
+  "linePriceOrderDiscount": "Order discount",
+  "@linePriceOrderDiscount": {
+    "description": "where an order line's price comes from: the discount on the whole order taken off the list price"
   },
   "linePricePromo": "Promotion price",
   "@linePricePromo": {
@@ -41915,6 +41955,49 @@
       }
     }
   },
+  "orderDiscountAboveMost": "At most {percent} is allowed on an order.",
+  "@orderDiscountAboveMost": {
+    "description": "under the order discount field: the percentage typed is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountFact": "the discount on the order, a percentage from 0 to 100 with at most two decimals",
+  "@orderDiscountFact": {
+    "description": "what an order refused for its discount lacks, inside the sentence that says the order is not complete"
+  },
+  "orderDiscountField": "Order discount",
+  "@orderDiscountField": {
+    "description": "the label of the order editor's field for the discount in percent on the whole order; also before that percentage on the printed order confirmation"
+  },
+  "orderDiscountHelper": "In place of the prices agreed with the customer. It is taken off each list price; prices entered by hand stay.",
+  "@orderDiscountHelper": {
+    "description": "under the order discount field: what the discount replaces and what it leaves alone"
+  },
+  "orderDiscountLine": "Order discount: {percent}",
+  "@orderDiscountLine": {
+    "description": "on an order's page and its printed confirmation: the discount on the whole order, such as Order discount: 5%",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscountShape": "Enter a percentage from 0 to 100 with at most two decimals.",
+  "@orderDiscountShape": {
+    "description": "under the order discount field: what was typed is no such percentage"
+  },
+  "orderDiscountTooHigh": "The discount on this order is too high: at most {percent} is allowed.",
+  "@orderDiscountTooHigh": {
+    "description": "an order is not saved or confirmed because its discount is above the largest one the business allows",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "orderDocName": "Sales order",
   "@orderDocName": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -42768,9 +42851,9 @@
   "@overviewPendingActionsDefinition": {
     "description": "#2580 overview figure definition"
   },
-  "overviewPendingInSpace": "{count, plural, =0{Nothing waits on a decision in the space.} one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
+  "overviewPendingInSpace": "{count, plural, one{1 request waits on a decision in the space.} other{{count} requests wait on a decision in the space.}}",
   "@overviewPendingInSpace": {
-    "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person",
+    "description": "#2580 overview: how many requests wait in the whole space, beside the list of what waits on this person. Shown only when at least one waits.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -58068,6 +58151,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesMaxOrderDiscount": "The largest discount, in percent, that may be given on a whole sales order. 100 sets no limit; 0 allows none. A larger one is refused, except the one an order was already confirmed with.",
+  "@settingHintSalesMaxOrderDiscount": {
+    "description": "what the setting sales.max_order_discount_percent does"
+  },
   "settingHintSecurityBadgeIdentifyPerSourceLimit": "How many scans may come from one place within the badge lockout window before the scan answers wait. Can only be tightened.",
   "@settingHintSecurityBadgeIdentifyPerSourceLimit": {
     "description": "Shown as a text in settings labels (workspace)."
@@ -58812,6 +58899,10 @@
   "settingLabelRetentionUsYears": "Record retention, US state (years)",
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
+  },
+  "settingLabelSalesMaxOrderDiscount": "Largest discount on an order (%)",
+  "@settingLabelSalesMaxOrderDiscount": {
+    "description": "the name of the setting sales.max_order_discount_percent"
   },
   "settingLabelSecurityBadgeIdentifyPerSourceLimit": "Scans from one place",
   "@settingLabelSecurityBadgeIdentifyPerSourceLimit": {
