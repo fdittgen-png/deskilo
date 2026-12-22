@@ -37,9 +37,9 @@
   "@bookingNoLongerReserved": {
     "description": "#3810 booking refusal DKK36: check-in on a booking no longer reserved"
   },
-  "bookingPlaceHoldsClass": "Cet espace accueille un cours à ce moment-là.",
+  "bookingPlaceHoldsClass": "Un cours ou une réservation de la salle occupe cet espace à ce moment-là.",
   "@bookingPlaceHoldsClass": {
-    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+    "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingStartedKeepsPlace": "Une réservation commencée garde sa place.",
   "bookingAwaitingDecisionKeepsPlace": "Cette réservation attend une décision, sa place ne peut donc pas encore changer.",

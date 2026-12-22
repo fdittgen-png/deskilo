@@ -9,6 +9,22 @@ import 'package:meta/meta.dart';
 
 import 'customer_order.dart';
 
+/// Where an order stands, by the word the server stores. An order that was
+/// confirmed is never deleted. The screens say [draft] as "Open".
+enum OrderStatus {
+  draft,
+  confirmed,
+  invoiced,
+  cancelled;
+
+  static OrderStatus? of(String wire) {
+    for (final s in values) {
+      if (s.name == wire) return s;
+    }
+    return null;
+  }
+}
+
 /// How many orders of the business each stored state holds, over every order
 /// whatever the list is filtered by. The order list's chips say these numbers.
 @immutable

@@ -163,7 +163,7 @@ select set_config('request.jwt.claims',
 set local role authenticated;
 select throws_ok(format($$update public.invoices set site_id = %L where member_id = %L$$,
     (select id from public.sites where workspace_id = pg_temp.id('one') and is_default), pg_temp.id('one_member')),
-  'P0001', 'invoices are immutable', 'a signed-in caller does not choose the book of an invoice');
+  'DKI04', 'invoices are immutable', 'a signed-in caller does not choose the book of an invoice');
 reset role;
 drop policy invoices_update_for_this_test on public.invoices;
 revoke update on public.invoices from authenticated;
@@ -172,7 +172,7 @@ select lives_ok(format($$update public.invoices set site_id = %L where member_id
   'the server stamps the site of an invoice that has none');
 select throws_ok(format($$update public.invoices set site_id = %L where member_id = %L$$,
     pg_temp.id('site_b'), pg_temp.id('one_member')),
-  'P0001', 'invoices are immutable', 'and only once');
+  'DKI04', 'invoices are immutable', 'and only once');
 
 select * from finish();
 rollback;

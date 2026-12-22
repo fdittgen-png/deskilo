@@ -43,6 +43,9 @@ class DemoQuoteBook {
   /// #4291 — how long a quote stays valid: the business's settings, else the default.
   QuoteValidity Function() validity = () => const QuoteValidity();
 
+  /// The configured prices of the space; unset (the widget tests), nothing is configured and a price stays as sent.
+  LinePriceReader? linePrices;
+
   /// The Demo's clock.
   final DateTime Function() now;
 

@@ -91,9 +91,7 @@ class QuoteRevision {
     buyerReference: r.stringOr('buyer_reference'),
     purchaseOrder: r.stringOr('purchase_order'),
     notes: r.stringOr('notes'),
-    lines: sent
-        ? [for (final l in frozen) frozenQuoteLine(l, numbers: lineNumbersOf(r))]
-        : r.objects('lines', StandaloneLine.fromJson),
+    lines: revisionLinesOf(r, sent ? frozen : null),
     // What each frozen line comes to, in the order of [lines]; none for a draft.
     amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
     frozen: frozen,
@@ -362,6 +360,9 @@ enum QuoteRefusalKind {
 
   /// DKQ06 (or DKI01): the quote is not complete; [QuoteRefusal.missing] names what.
   incomplete,
+
+  /// DKQ13: a configured price moved since the draft was saved; [QuoteRefusal.missing] says which ([LinePriceChange]).
+  pricesChanged,
 
   /// DKQ10: quotes are switched off in this business.
   featureOff,

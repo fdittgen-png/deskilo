@@ -148,14 +148,17 @@ List<BiComparisonBar> comparisonBars(BiSeries series) {
 
 /// What a period's figure is judged by: a finished figure, or, for a running period, its pace (an additive figure,
 /// [runRateOf]) or its figure so far (a ratio), which is then [provisional] (#4935: the dashboard and the overview
-/// tile judge it alike).
+/// tile judge it alike). A figure of what falls due in the period ([KpiDateBasis.occurrenceDue]) is known whole from
+/// the first day: it does not accumulate, so its value is judged as it stands.
 ({num? basis, bool provisional, BiRunRate? rate}) biBasis(
   BiSeriesPoint current, {
   required DateTime from,
   required DateTime to,
   required DateTime now,
   required KpiAggregation aggregation,
+  required KpiDateBasis dateBasis,
 }) {
+  if (dateBasis == KpiDateBasis.occurrenceDue) return (basis: current.value, provisional: false, rate: null);
   final rate = runRateOf(current, from: from, to: to, now: now, aggregation: aggregation);
   final basis = !current.partial
       ? current.value
@@ -173,12 +176,13 @@ List<BiComparisonBar> comparisonBars(BiSeries series) {
   required DateTime to,
   required DateTime now,
   required KpiAggregation aggregation,
+  required KpiDateBasis dateBasis,
 }) {
   if (series.isEmpty) return null;
   final past = series.previous;
   if (past == null || !past.complete) return null;
   final (:basis, :provisional, rate: _) =
-      biBasis(series.current, from: from, to: to, now: now, aggregation: aggregation);
+      biBasis(series.current, from: from, to: to, now: now, aggregation: aggregation, dateBasis: dateBasis);
   final change = changeBetween(basis, past.value, aggregation);
   return change.undefined ? null : (change: change, provisional: provisional);
 }

@@ -16,7 +16,6 @@ import 'kpi_providers.dart';
 
 /// #5206 — one bank figure of [k]: the one account's, unknown with none
 /// or several (`several_accounts`), never their sum.
-@visibleForTesting
 BiMeasure bankMeasure(
   BankMovementsKpi k,
   String moduleId, {

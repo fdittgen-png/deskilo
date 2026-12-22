@@ -19,7 +19,7 @@
   "overviewCurrentState": "Cifra de hoy: no se guarda historial para un periodo pasado.",
   "overviewPendingActions": "En espera de una decisión",
   "overviewPendingActionsDefinition": "Las solicitudes que los validadores del espacio aún no han decidido y las personas que piden unirse, hoy.",
-  "overviewPendingInSpace": "{count, plural, =0{Nada espera una decisión en el espacio.} one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
+  "overviewPendingInSpace": "{count, plural, one{1 solicitud espera una decisión en el espacio.} other{{count} solicitudes esperan una decisión en el espacio.}}",
   "overviewToday": "Hoy",
   "overviewTodayBookings": "Reservas de hoy",
   "overviewTodayAll": "Todas",

@@ -13,7 +13,7 @@ import 'bi_providers.dart';
 import 'cost_allocation_providers.dart';
 
 /// [minor] of [k] as a measure; a missing amount is unknown, never 0.
-BiMeasure _allocationMeasure(
+BiMeasure allocationMeasure(
   CostAllocationKpi k,
   int? minor, {
   bool currencyCompatible = true,
@@ -51,7 +51,7 @@ Future<BiResult> biCostAllocationResult(
   final currencies = {current.currency, ?before?.currency};
   final compatible = currencies.length == 1 && current.currency.isNotEmpty;
   BiMeasure measure(CostAllocationKpi k, int? minor) =>
-      _allocationMeasure(k, minor, currencyCompatible: compatible);
+      allocationMeasure(k, minor, currencyCompatible: compatible);
   String key(ResourceAllocation r) => '${r.resourceKind}:${r.resourceId}';
   final earlier = {
     for (final r in before?.resources ?? const <ResourceAllocation>[])

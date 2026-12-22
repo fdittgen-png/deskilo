@@ -131,12 +131,18 @@ final List<Override> featureSheetsFromApp = [
   }),
   // #4479 — an order line of a stocked item is in a unit that converts to its inventory unit (money never imports the stock).
   itemOrderUnitsProvider.overrideWith((ref, key) async {
-    final config = await ref.watch(stockConfigCommandsProvider).item(key.workspaceId, key.itemId);
+    // everything is watched before the first await: a line reads this once with nobody listening, so the provider may be
+    // disposed while the stock answers, and a watch after that throws. A read not awaited in the end fails unheard.
+    final commands = ref.watch(stockConfigCommandsProvider);
+    final unitsRead = ref.watch(stock_units.workspaceUnitListProvider(key.workspaceId).future)..ignore();
+    final generalRead = ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future)..ignore();
+    final groupRead = _groupUnits(ref, key.workspaceId, key.itemId)..ignore();
+    final config = await commands.item(key.workspaceId, key.itemId);
     if (config == null || !config.stockable) return null;
-    final units = await ref.watch(stock_units.workspaceUnitListProvider(key.workspaceId).future);
-    final general = await ref.watch(stock_units.unitConversionListProvider(key.workspaceId).future);
+    final units = await unitsRead;
+    final general = await generalRead;
     // #4479 -- the units its group sells and buys it in count as the item's, as they do on the server (`unit_factor`, 0992)
-    final group = await _groupUnits(ref, key.workspaceId, key.itemId);
+    final group = await groupRead;
     final codes = convertibleUnitCodes(inventoryUnit: config.inventoryUnit, itemUnits: group.unitsWith([...config.units, ...config.ownUnitDrafts]), units: units, general: general);
     final offered = [
       for (final u in units)
@@ -144,7 +150,7 @@ final List<Override> featureSheetsFromApp = [
     ];
     final supplied = key.supplierId == null
         ? null
-        : (await ref.watch(stockConfigCommandsProvider).mappings(key.workspaceId))
+        : (await commands.mappings(key.workspaceId))
               .where((m) => m.active && m.supplierId == key.supplierId && m.itemId == key.itemId && (m.purchaseUnit ?? '').isNotEmpty)
               .map((m) => m.purchaseUnit!)
               .firstOrNull;

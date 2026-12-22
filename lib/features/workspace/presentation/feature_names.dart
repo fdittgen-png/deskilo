@@ -73,6 +73,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.clientRecords => l10n.featureClientRecordsTitle,
       WorkspaceFeature.oneTimeCustomers => l10n.featureOneTimeCustomersTitle,
       WorkspaceFeature.sessionRequests => l10n.featureSessionRequestsTitle,
+      WorkspaceFeature.sessionRoomReservations => l10n.featureSessionRoomReservationsTitle,
       WorkspaceFeature.mainActivitiesOrder => l10n.featureMainActivitiesOrderTitle,
       WorkspaceFeature.validationScopes => l10n.featureValidationScopesTitle,
       WorkspaceFeature.validationChain => l10n.featureValidationChainTitle,
