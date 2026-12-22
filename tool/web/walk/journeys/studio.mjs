@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A yoga studio sells two passes, a membership and a trial, is paid through the bank, reads its VAT, cancels a place too
-// late and checks two clients in to a class that their pass and their trial pay.
+// A yoga studio sells two passes, a membership and a trial, is paid through the bank, reads its VAT, cancels a place
+// too late and checks two clients in to a class that their pass and their trial pay.
 import { fixedWords } from '../guard.mjs';
 import {
-  addBankAccount, becomeStudio, clock, createBusiness, expectVatReturn, invoiceNumber, open, pickTime, readStatement, reference,
-  registerForVat, SAVE, signIn, startOver, switchOn,
+  addBankAccount, becomeStudio, clock, createBusiness, expectVatReturn, invoiceNumber, open, pickTime, readStatement,
+  reference, registerForVat, SAVE, signIn, startOver, switchOn,
 } from '../ways.mjs';
 
 const TEACHER = 'Mila Soler';
@@ -18,6 +18,8 @@ const PASS = 'Pass 10 classes';
 const TRIAL = 'Trial class';
 const MEMBERSHIP = 'Monthly membership';
 
+// The only four invoices are for these sales. A single class costs 20.00, but the first one has begun when it is put on
+// the timetable, and only a class still to come takes the price of its service: walking in to it owes nothing.
 // The prices have 20 % VAT in them, and each sale is rounded by itself:
 // 160.00 = 133.33 + 26.67, twice; 75.00 = 62.50 + 12.50; 10.00 = 8.33 + 1.67.
 const SALES = [
@@ -29,16 +31,17 @@ const SALES = [
 // 133.33 + 133.33 + 62.50 + 8.33 = 337.49 and 26.67 + 26.67 + 12.50 + 1.67 = 67.51; together the 405.00 that were paid.
 const NET = 33749;
 const VAT = 6751;
-// One class each: 10 − 1 = 9 on the pass, 1 − 1 = 0 on the trial.
+// One class each, the second one, which has its price: 10 − 1 = 9 on the pass, 1 − 1 = 0 on the trial.
 const LEFT = { pass: 9, trial: 0 };
-const READS_LEFT = 'reads what the pass and the trial still hold after one class';
 
 const nameOf = (client) => client.first + ' ' + client.last;
 
 /**
  * When the three classes start. People can be checked in from 30 minutes before a class until 30 minutes after its
  * end, and a place given back less than 12 hours before the start is given back late. So the first class is just over,
- * the second starts in some minutes and the third in three hours, tomorrow if need be.
+ * the second starts in some minutes and the third in three hours, tomorrow if need be. When they are put
+ * on the timetable the first has to have begun, or its walk-ins would owe the single price, and the second must not
+ * have begun, or it would have no price for a pass to pay.
  */
 function timetable() {
   const now = clock();
@@ -62,9 +65,12 @@ async function openStudio(owner, t) {
       await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
       await app.tap(t('servicesNew'));
       await app.fill(t('servicesName'), name);
-      await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // the owner's own practice costs nothing
-      await app.fill(t('servicesDuration'), '60');
+      // The fields of a class unfold while the menu still lies over the form, and what stands below them keeps its old
+      // place for whoever reads the page by its nodes: "Save" lay over the new fields. An empty field above them that
+      // takes the cursor moves its label and has the form laid out anew. So price and duration come after the choice.
       await app.choose(t('servicesOfferedAs'), t('servicesOfferedClass'));
+      await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // a class with a price needs a pass to book
+      await app.fill(t('servicesDuration'), '60');
       await app.fill(t('servicesUsualCapacity'), '12');
       await app.tap(t('commonSave'));
       await app.see(name);
@@ -204,14 +210,13 @@ async function cancelLate(owner, t) {
 export default {
   name: 'studio',
   people: ['owner'],
-  // A class of the timetable has no price yet, so nothing is taken from the pass that pays it.
-  expectedToFail: 5459,
-  failsAt: READS_LEFT,
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, 'Yoga Lumen', { country: t('countryNameFR') });
     await becomeStudio(owner, t);
-    await switchOn(owner, t, ['featureStandaloneInvoicingTitle', 'featureVatDeclarationsTitle', 'featureBankImportTitle']);
+    await switchOn(owner, t, [
+      'featureStandaloneInvoicingTitle', 'featureVatDeclarationsTitle', 'featureBankImportTitle',
+    ]);
     await registerForVat(owner, t);
     await openStudio(owner, t);
     await sellPasses(owner, t);
@@ -222,7 +227,7 @@ export default {
     const [camille, , , theo] = SALES;
     await walkIn(owner, t, SECOND, camille, false);
     await walkIn(owner, t, SECOND, theo, false);
-    await owner.step(READS_LEFT, async (app) => {
+    await owner.step('reads what the pass and the trial still hold after one class', async (app) => {
       await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
       await app.see(t('deskCustomersSessionsLeft', { name: PASS, left: LEFT.pass }));
       await app.see(t('deskCustomersSessionsLeft', { name: TRIAL, left: LEFT.trial }));
