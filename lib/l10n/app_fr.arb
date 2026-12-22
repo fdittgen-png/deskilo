@@ -1751,6 +1751,9 @@
   "bankUnattachedTitle": "Relevés sans compte",
   "bankUndoBody": "Le mouvement redevient ouvert et le paiement n'est de nouveau qu'enregistré comme effectué. Le rapprochement et la raison de son annulation restent conservés.",
   "bankUndoConfirm": "Annuler le rapprochement",
+  "bankUndoPartBody": "Seule cette part est annulée : la facture la doit de nouveau, et l'argent est libre pour une autre facture du même client. Les autres factures de ce mouvement restent comme elles sont. La part et la raison de son annulation restent conservées.",
+  "bankUndoPartTitle": "Annuler {amount} sur {number} ?",
+  "bankUndoPartTooltip": "Annuler ce qui a été payé sur {number}",
   "bankUndoReasonLabel": "Pourquoi il est annulé",
   "bankUndoReasonRequired": "Indiquez pourquoi le rapprochement est annulé.",
   "bankUndoRefundBody": "Le mouvement redevient ouvert. Le remboursement de l'avoir reste enregistré. Le rapprochement et la raison de son annulation restent enregistrés.",
@@ -10419,6 +10422,8 @@
   "featureSessionPassesTitle": "Cartes de séances",
   "featureSessionRequestsDesc": "Un cours ou une formation que l’on rejoint sur demande : la personne envoie une demande avec un message facultatif, et vous l’acceptez ou la refusez. Une demande acceptée réserve la place, ses règles et ce qui la paie étant vérifiés de nouveau. Une demande en attente ne retient aucune place. Désactivé : chaque cours se réserve directement.",
   "featureSessionRequestsTitle": "Cours sur demande",
+  "featureSessionRoomHireDesc": "Un praticien paie la salle qu’il réserve pour son propre travail. Vous fixez un prix par salle, ou un prix pour un seul praticien ; il le voit avant de réserver et reçoit une facture par réservation ou par mois. Vous fixez ce que coûte une annulation tardive. Il faut les factures sans réservation. Désactivé : réserver une salle ne coûte rien.",
+  "featureSessionRoomHireTitle": "Location de salles",
   "featureSessionRoomReservationsDesc": "Un praticien réserve une salle pour un moment : pour les séances de l’entreprise, ou pour son propre travail là où vous ouvrez la salle à cet usage. La salle est alors prise pour tous les autres. Vous fixez les heures, le délai à l’avance, la durée la plus courte et la plus longue et si vous l’approuvez, pour l’entreprise et par salle. Désactivé : vous seul décidez de ce qui occupe une salle, sur le planning.",
   "featureSessionRoomReservationsTitle": "Réservations de salles",
   "featureSessionsDesc": "Une prestation se propose en cours collectif, en rendez-vous ou en cycle, donnée par les intervenants de l'entreprise dans ses salles.",
@@ -11615,6 +11620,19 @@
   "handoffTransfersQuoted": "Le rapport reprend la liste des transferts de l'année : {files, plural, one{{files} fichier remis} other{{files} fichiers remis}} et {deliveries, plural, one{{deliveries} document transmis} other{{deliveries} documents transmis}} à une connexion, chacun avec son SHA-256",
   "handoffUnsupportedCurrency": "{number} : sa devise n’a pas de nombre de décimales vérifié",
   "handoffVoided": "Annulées",
+  "handoverAddressCustomer": "L’adresse du client",
+  "handoverAddressField": "Adresse de livraison",
+  "handoverAddressLine": "Adresse de livraison : {address}",
+  "handoverAddressMissing": "Pas encore d’adresse de livraison. Une commande n’est confirmée qu’avec une adresse.",
+  "handoverAddressUnsaid": "Sans choix, l’adresse de livraison par défaut du client est prise, sinon son adresse.",
+  "handoverField": "Remise de la marchandise",
+  "handoverLine": "Marchandise : {mode}",
+  "handoverModeAsIs": "En l’état, là où elles se trouvent",
+  "handoverModeCounter": "Remise au comptoir",
+  "handoverModeDelivered": "Livraison à une adresse",
+  "handoverModePickup": "Retrait par le client",
+  "handoverModeUnsaid": "Sans choix : {mode}",
+  "handoverTaxPlaceWarning": "La marchandise part dans un autre pays que celui du client. La TVA reste celle du client : vérifiez qu’elle est juste.",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
   "heldClassesTitle": "Cours donnés pour ce client",
   "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout",
@@ -16298,6 +16316,7 @@
   "mcpConfirmRefuse": "Votre réponse : refuser",
   "mcpConfirmRoomForBusiness": "Pour les séances de l’entreprise",
   "mcpConfirmRoomOwnWork": "Pour votre propre travail",
+  "mcpConfirmRoomPrice": "Coûte {price}",
   "mcpConfirmShareFrom": "Nouvelle part d'abonnement : {pct} à partir du {date}",
   "mcpConfirmStale": "Cette demande ne correspond plus aux données actuelles ou à vos accès. Rien n'a été fait.",
   "mcpConfirmStepDone": "Elle sera marquée comme faite.",
@@ -18055,6 +18074,7 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
   "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture.",
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
   "orderAdvanceReceived": "{amount} reçus d'avance : un crédit sur le compte du client",
@@ -21180,6 +21200,8 @@
   "quotesNew": "Nouveau devis",
   "quotesNotAllowed": "Vous ne pouvez pas lire les devis de cette activité.",
   "quotesTitle": "Devis",
+  "rateCardFor": "Prix pour",
+  "rateCardForEveryone": "Tous les praticiens",
   "readStateDenied": "Vous n’avez pas accès à cette page. Demandez à un administrateur de l’espace si vous en avez besoin.",
   "@readStateDenied": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
@@ -21610,6 +21632,11 @@
   },
   "refusalSessionRequestWaiting": "Votre demande est déjà en attente",
   "refusalSessionRequestsClosed": "{hours, plural, one{Les demandes se clôturent {hours} heure avant le début} other{Les demandes se clôturent {hours} heures avant le début}}",
+  "refusalSessionRoomCustomerUnknown": "Ce client ne peut pas être facturé ici",
+  "refusalSessionRoomHireNotDue": "Rien n’est dû pour cette réservation, ou pas encore",
+  "refusalSessionRoomNoBillingCustomer": "Liez d’abord un client à facturer",
+  "refusalSessionRoomNoHirePrice": "Aucun prix de location n’est fixé pour cette salle, demandez à l’entreprise",
+  "refusalSessionRoomNoHireService": "L’entreprise n’a pas choisi le service sous lequel la location est facturée",
   "refusalSessionRoomPlaceBooked": "L'espace de la salle est réservé à ce moment-là.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -21637,6 +21664,7 @@
   "refusalSessionRoomReserveTooShort": "{minutes, plural, one{Réservez cette salle pour au moins {minutes} minute} other{Réservez cette salle pour au moins {minutes} minutes}}",
   "refusalSessionRoomReserveUnknown": "Cette salle ou cette réservation n’existe plus",
   "refusalSessionRoomReserved": "La salle est réservée à ce moment",
+  "refusalSessionRoomServiceUnknown": "Ce service n’est pas proposé ici",
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRoomTooSmall": "La salle accueille moins de personnes que les places du cours.",
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
@@ -25098,6 +25126,8 @@
   "settingChoiceSessionsRequestDecidersStaffAndPractitioner": "L’équipe, et l’intervenant pour ses séances",
   "settingChoiceSessionsRequestWhenFullRefuse": "Refuser l’acceptation",
   "settingChoiceSessionsRequestWhenFullWaiting": "Mettre la personne en liste d’attente",
+  "settingChoiceSessionsRoomHireInvoicingMonth": "Une facture par mois",
+  "settingChoiceSessionsRoomHireInvoicingReservation": "Une facture par réservation",
   "settingChoiceSessionsRoomReserveApprovalAlways": "Toutes",
   "settingChoiceSessionsRoomReserveApprovalNone": "Aucune",
   "settingChoiceSessionsRoomReserveApprovalOwnWork": "Celles pour leur propre travail",
@@ -25431,6 +25461,7 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir.",
   "settingHintSalesDeliveryCharges": "Rien n’est encore facturé par ce réglage.",
   "settingHintSalesMaxOrderDiscount": "La remise maximale, en pourcentage, qui peut être accordée sur une commande client entière. 100 ne fixe aucune limite ; 0 n'en autorise aucune. Une remise plus élevée est refusée, sauf celle avec laquelle une commande a déjà été confirmée.",
   "@settingHintSalesMaxOrderDiscount": {
@@ -25509,6 +25540,9 @@
   "settingHintSessionsRequestDeciders": "Qui accepte ou refuse une demande : qui réserve pour n’importe qui, et si vous le souhaitez aussi l’intervenant de la séance, pour ses propres séances seulement. Personne ne décide de sa propre demande.",
   "settingHintSessionsRequestMessageMax": "Combien de caractères peut contenir le message envoyé avec une demande. 0 n’envoie aucun message.",
   "settingHintSessionsRequestWhenFull": "Ce que fait l’acceptation d’une demande quand le cours est complet : l’acceptation est refusée et la demande reste en attente, ou la personne passe en liste d’attente.",
+  "settingHintSessionsRoomHireInvoicing": "Quand une salle louée est facturée : chaque réservation une fois terminée, ou tout un mois sur une seule facture après sa fin.",
+  "settingHintSessionsRoomHireLateShare": "La part du prix que paie un praticien qui annule après le délai. C’est la part annoncée lors de la réservation qui vaut. Rien n’est facturé quand vous annulez, ni quand c’est vous qui avez réservé ou déplacé la salle en dernier pour lui.",
+  "settingHintSessionsRoomHireService": "Le service de votre catalogue sous lequel une salle louée est facturée ; son taux de taxe s’applique. Sans lui, aucune salle ne peut être louée.",
   "settingHintSessionsRoomReserveAheadDays": "Combien de jours à l’avance un praticien peut réserver une salle. Une salle peut fixer sa propre règle.",
   "settingHintSessionsRoomReserveApproval": "Quelles réservations faites par des praticiens attendent votre approbation. La salle est gardée pendant l’attente. Une salle peut fixer sa propre règle.",
   "settingHintSessionsRoomReserveCancelHours": "Jusqu’à combien d’heures avant le début un praticien peut annuler sa réservation. Vous pouvez toujours l’annuler. Une salle peut fixer sa propre règle.",
@@ -25805,6 +25839,7 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "Remise de la marchandise des nouveaux devis et commandes",
   "settingLabelSalesDeliveryCharges": "Facturer la livraison",
   "settingLabelSalesMaxOrderDiscount": "Remise maximale sur une commande (%)",
   "@settingLabelSalesMaxOrderDiscount": {
@@ -25883,6 +25918,9 @@
   "settingLabelSessionsRequestDeciders": "Cours : qui décide d’une demande",
   "settingLabelSessionsRequestMessageMax": "Cours : longueur du message d’une demande",
   "settingLabelSessionsRequestWhenFull": "Cours : accepter une demande quand c’est complet",
+  "settingLabelSessionsRoomHireInvoicing": "Location de salles : facturation",
+  "settingLabelSessionsRoomHireLateShare": "Location de salles : annulation tardive",
+  "settingLabelSessionsRoomHireService": "Location de salles : service sur la facture",
   "settingLabelSessionsRoomReserveAheadDays": "Salles : combien de temps à l’avance",
   "settingLabelSessionsRoomReserveApproval": "Salles : approbation",
   "settingLabelSessionsRoomReserveCancelHours": "Salles : annulation",
@@ -26055,6 +26093,9 @@
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
   },
+  "settingServiceGone": "Le service choisi n’est plus proposé. Choisissez-en un autre.",
+  "settingServiceNone": "Aucun service choisi",
+  "settingServicePick": "Choisir un service",
   "settingUnitAttempts": "essais",
   "@settingUnitAttempts": {
     "description": "#2485 settings: Unit."
@@ -28299,6 +28340,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Vérifier",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Coût de ces marchandises",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -28339,6 +28384,10 @@
   "stockPutAwayLot": "Code du lot",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "La livraison est peut-être enregistrée. Vérifiez la commande avant de réessayer.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line} : pas un article de stock, donc il reste non affecté. Tenez-le en stock depuis le catalogue pour le ranger.",
   "@stockPutAwayNotStock": {

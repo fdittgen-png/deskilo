@@ -6,8 +6,6 @@
 // reload or a link opens the same thing; the keys T, ← →, D / W / M and N come
 // from the registry. Below the large window class the calendar branch draws
 // the phone's hub instead (unchanged).
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +23,6 @@ import '../../core/ui/calendar/calendar_view_bar.dart'
 import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/calendar/presentation/screens/calendar_hub_screen.dart';
-import '../../features/calendar/providers/calendar_view_request.dart';
 import '../../features/events/presentation/widgets/calendar_decisions.dart'
     show pendingAlertCount;
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -58,19 +55,8 @@ class DeskCalendarPage extends ConsumerWidget {
     final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
     if (calendar == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
-    final parsed = DeskCalendarAddress.parse(query, today: today);
+    final address = DeskCalendarAddress.parse(query, today: today);
     void go(DeskCalendarAddress next) => context.go(next.location);
-    // The bell and a link to the alerts ask for the alerts: #4056 — the
-    // desk's own Alerts view, taken once, off the build frame.
-    final alerts = ref.watch(calendarAlertsRequestProvider);
-    final address = alerts ? parsed.copyWith(mode: DeskMode.alerts) : parsed;
-    if (alerts) {
-      scheduleMicrotask(() {
-        if (!context.mounted) return;
-        ref.read(calendarAlertsRequestProvider.notifier).consume();
-        if (parsed.mode != DeskMode.alerts) go(address);
-      });
-    }
     return ShortcutScope(
       handlers: address.mode.isFeed ? const {} : {
         AppShortcutId.today: () => go(address.copyWith(day: today)),

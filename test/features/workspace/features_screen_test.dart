@@ -136,7 +136,8 @@ void main() {
     // oneTimeCustomers: an order for a customer met once is asked for.
     // sessionRequests: a class joined on request is asked for.
     // sessionRoomReservations: a room reserved by a practitioner is asked for.
-    expect(onCount, featureManifest.length - 108);
+    // sessionRoomHire: a price for a room reserved for own work is asked for.
+    expect(onCount, featureManifest.length - 109);
   });
 
   testWidgets(

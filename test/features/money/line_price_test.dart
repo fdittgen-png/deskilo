@@ -195,6 +195,17 @@ void main() {
         ),
       );
     });
+
+    test('goods to deliver without an address refuse the confirmation by a kind of its own', () async {
+      final refused = client(
+        '{"code":"DKQ15","message":"refused","details":"delivery_address","hint":null}',
+        status: 400,
+      );
+      await expectLater(
+        SupabaseCustomerOrderRepository(refused).confirm('w', 'o', revision: 1, version: 1),
+        throwsA(isA<OrderRefusal>().having((r) => r.kind, 'kind', OrderRefusalKind.addressMissing)),
+      );
+    });
   });
 
   group('a revision', () {

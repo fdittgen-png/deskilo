@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -165,6 +166,12 @@ void main() {
     final telephone = (await container.read(customerOrdersProvider(id).future)).orders.singleWhere(
       (o) => o.originQuoteId == null && o.status == OrderStatus.confirmed && o.reference == 'ORD-${o.current!.orderedOn.year}-0001',
     );
+    // its goods go to the customer's warehouse, not to the address it is billed at
+    final handover = telephone.current!.header.handover;
+    final customer = (await container.read(billingCustomerRepositoryProvider).fetch(id))
+        .singleWhere((c) => c.subjectId == telephone.subjectId);
+    expect(handover.mode, DeliveryMode.delivered);
+    expect(handover.delivery?.draft.street, isNot(anyOf(isNull, isEmpty, customer.draft.street)));
     final port = container.read(goodsDeliveryPortProvider);
     var made = const <GoodsDelivery>[];
     // the stock kit seeds the delivery when it is first read

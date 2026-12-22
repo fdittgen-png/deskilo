@@ -10,7 +10,7 @@
 -- the put-away, receipts and allocations are insert-only, and only a buyer who manages
 -- the stock (not a delegated session) writes. Rolled back.
 begin;
-select plan(54);
+select plan(55);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -140,6 +140,11 @@ select is((pg_temp.combined(1, 703, 501,
       || pg_temp.alloc(3, 10, current_setting('t.shelf'), ', "lot": {"code": "Y1", "expires_on": "2020-01-31"}') || ']')::jsonb -> 'allocations' -> 0 ->> 'inventory_quantity'),
   '24.000000', 'two cartons of twelve are 24 pieces, once');
 select set_config('t.receipt', (select id::text from public.purchase_order_receipts where order_id = pg_temp.u(501)), false);
+-- the answer as it is kept for a repeated request, which is the answer given: the type of both quantities of all three parts
+select is((select string_agg(distinct jsonb_typeof(a -> 'entered_quantity') || ' ' || jsonb_typeof(a -> 'inventory_quantity'), ', ')
+             from public.purchase_requests r, jsonb_array_elements(r.result -> 'allocations') a
+            where r.request_id = pg_temp.u(703)),
+  'string string', 'the answer names both quantities as text, never as a JSON number');
 select is(pg_temp.on_hand(301)::text || ' ' || (select count(*) from public.stock_receipt_allocations where receipt_id = current_setting('t.receipt')::uuid)::text
           || ' ' || (select count(*) from public.stock_movements m join public.stock_receipt_allocations a on a.movement_id = m.id where m.receipt_line_id is not null)::text,
   '24.000000 3 3', '24 are on hand at MAIN, three allocations, each linked to its movement and its receipt line');

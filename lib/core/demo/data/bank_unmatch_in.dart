@@ -124,16 +124,23 @@ DemoUnmatchTarget demoUnmatchTarget({
       'money out settles no invoice: undo its reconciliation',
     );
   }
-  final invoiceId = line.invoiceId;
+  return demoUnmatchPart(money: money, invoiceId: line.invoiceId, paymentId: paymentId, closedThrough: closedThrough);
+}
+
+/// What payment [paymentId] paid on [invoiceId], or the refusal the server
+/// would answer: the checks both undoings share, of a whole line and of one
+/// part (bank_line_unmatch_part).
+DemoUnmatchTarget demoUnmatchPart({
+  required DemoMoney money,
+  required String? invoiceId,
+  required String? paymentId,
+  required DateTime? closedThrough,
+}) {
   final match = invoiceId == null ? null : money.invoiceMatchesStore[invoiceId];
-  if (invoiceId == null ||
-      paymentId == null ||
-      match == null ||
-      (line.status != BankLineStatus.matched &&
-          line.status != BankLineStatus.pending)) {
+  if (invoiceId == null || paymentId == null || match == null) {
     throw _refusal(DkCode.dkb01, 'this movement settles no invoice');
   }
-  if (match.pending || line.status == BankLineStatus.pending) {
+  if (match.pending) {
     throw _refusal(
       DkCode.dkb01,
       'this match awaits its validation: reject it there',

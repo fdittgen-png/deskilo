@@ -86,7 +86,9 @@ ReportBands _orderBands(AppLocalizations l10n) {
         "{% if shipped != \"\" %} · ${l10n.orderShipsOn('{{ shipped }}')}{% endif %}"
         "{% if purchase_order != \"\" %}\n> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}{% endif %}"
         "{% if origin_quote != \"\" %}\n> ${l10n.orderFromQuote('{{ origin_quote }}')}{% endif %}"
-        "{% if order_discount != nil and order_discount != \"\" %}\n> ${l10n.orderDiscountLine('{{ order_discount }}')}{% endif %}",
+        "{% if order_discount != nil and order_discount != \"\" %}\n> ${l10n.orderDiscountLine('{{ order_discount }}')}{% endif %}"
+        "{% if handover != nil and handover != \"\" %}\n> {{ handover }}{% endif %}"
+        "{% if ship_to != nil and ship_to != \"\" %}\n> {{ ship_to }}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:
         // #4996 -- each line under its number, with its own days when the order's do not stand for them
