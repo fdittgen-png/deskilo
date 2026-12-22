@@ -312,6 +312,18 @@ const _pdfStrings = InvoicePdfStrings(
   page: 'Page',
 );
 
+/// How a sample's order agreed to pay: the word the server writes, by the name its files carry.
+const _paidBy = {'card': 'card', 'cash': 'cash', 'wallet': 'paypal'};
+
+/// The formats that state the payment means: a sample of each per method.
+const _paidFormats = ['en16931-ubl', 'en16931-cii', 'peppol-bis', 'xrechnung', 'cius-ro'];
+
+/// The samples that state a payment method, validated beside the format ones.
+final _paidSamples = {
+  for (final format in _paidFormats)
+    for (final name in _paidBy.keys) '$format-$name.xml',
+};
+
 /// #4162 — the measured-line samples, validated beside the format ones.
 const _measuredSamples = {
   'en16931-ubl-measured.xml',
@@ -439,6 +451,17 @@ Future<Map<String, Uint8List>> _samples() async {
       ),
     ],
     totalCents: -720,
+  );
+  // the plain sample again, its order paid by the method the server calls [word]
+  EInvoiceInput paidInput(String word) => EInvoiceInput(
+    paymentReferenceRules: installedPaymentReferenceRules,
+    nationalRules: installedNationalInvoiceRules,
+    invoice: invoice.copyWith(paymentMethod: word),
+    seller: _seller,
+    buyer: _buyer,
+    lineText: _line,
+    iban: 'FR7630006000011234567890189',
+    reference: ActiveTaxReference.current,
   );
   EInvoiceInput creditNoteInput() => EInvoiceInput(
     paymentReferenceRules: installedPaymentReferenceRules,
@@ -737,6 +760,22 @@ Future<Map<String, Uint8List>> _samples() async {
         'RO49AAAA1B31007593840000',
       ),
     ),
+    for (final MapEntry(key: name, value: word) in _paidBy.entries) ...{
+      'en16931-ubl-$name.xml': utf8.encode(buildInvoiceUbl(paidInput(word))),
+      'en16931-cii-$name.xml': utf8.encode(buildInvoiceCii(paidInput(word))),
+      'peppol-bis-$name.xml': utf8.encode(profiled(
+        UblProfile.peppolBis,
+        _nationalInvoice(currency: 'EUR', percent: 21, gross: 24200, net: 20000).copyWith(paymentMethod: word),
+        _sellerBe, _buyerBe, 'BE68539007547034')),
+      'xrechnung-$name.xml': utf8.encode(profiled(
+        UblProfile.xrechnung,
+        _nationalInvoice(currency: 'EUR', percent: 19, gross: 23800, net: 20000).copyWith(paymentMethod: word),
+        _sellerDe, _buyerDe, 'DE02120300000000202051')),
+      'cius-ro-$name.xml': utf8.encode(profiled(
+        UblProfile.ciusRo,
+        _nationalInvoice(currency: 'RON', percent: 19, gross: 23800, net: 20000).copyWith(paymentMethod: word),
+        _sellerRo, _buyerRo, 'RO49AAAA1B31007593840000')),
+    },
     'fatturapa.xml': utf8.encode(fatturaPa),
     'ksef-fa3.xml': utf8.encode(ksef),
     'fatturapa-measured.xml': utf8.encode(fatturaPaMeasured),
@@ -767,7 +806,7 @@ void main() {
       }
       expect(
         samples.keys.toSet(),
-        {...eInvoiceSampleFiles.values, ..._measuredSamples},
+        {...eInvoiceSampleFiles.values, ..._measuredSamples, ..._paidSamples},
         reason: 'one sample per format the app claims is validated, and the '
             'measured line of #4162 and its credit note in both EN 16931 syntaxes '
             'and in the national profiles',

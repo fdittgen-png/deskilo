@@ -25,4 +25,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     defaultOn: false,
     since: 1267,
   ),
+  // A room reserved for a practitioner's own work costs them its price, invoiced per reservation or per month. The server
+  // also asks for standaloneInvoicing, whose invoices it makes; without it nothing is charged.
+  WorkspaceFeature.sessionRoomHire: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionRoomHire,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessionRoomReservations,
+    defaultOn: false,
+    since: 1283,
+  ),
 };

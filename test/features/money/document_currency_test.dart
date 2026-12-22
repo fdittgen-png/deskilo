@@ -76,10 +76,10 @@ void main() {
     });
   }
 
-  test('a currency with its own symbol keeps it; the layout prints the code',
+  test('a currency with its own symbol keeps it; the layout says the currency once',
       () {
     expect(_data('EUR', locale: 'fr_FR')['total'], contains('€'));
     final xml = defaultLetterLayoutXml('invoice', const LetterStrings());
-    expect(xml, contains('append: currency'));
+    expect(xml, isNot(contains('append: currency')));
   });
 }

@@ -5426,6 +5426,31 @@
   "@bankUndoConfirm": {
     "description": "#2380 Undo dialog: the button that undoes the reconciliation."
   },
+  "bankUndoPartBody": "Only this part is undone: the invoice owes it again, and the money is free for another invoice of the same customer. The other invoices of this movement stay as they are. The part and why it was undone stay on record.",
+  "@bankUndoPartBody": {
+    "description": "What undoing one part does, in that dialog."
+  },
+  "bankUndoPartTitle": "Undo {amount} on {number}?",
+  "@bankUndoPartTitle": {
+    "description": "Title of the dialog that undoes what a movement paid on one of its invoices. amount is formatted, number is the invoice's number.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankUndoPartTooltip": "Undo what was paid on {number}",
+  "@bankUndoPartTooltip": {
+    "description": "Tooltip of the undo button beside one invoice a movement paid. number is the invoice's own reference, shown as it is.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "bankUndoReasonLabel": "Why it is undone",
   "@bankUndoReasonLabel": {
     "description": "#2380 Undo dialog: the label of the required reason field."
@@ -14817,6 +14842,84 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "customerAddressAdd": "New address",
+  "@customerAddressAdd": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressArchivedRefused": "An archived address is not the default. Take it back first.",
+  "@customerAddressArchivedRefused": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressCountryUnknown": "Choose a country from the list.",
+  "@customerAddressCountryUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefault": "Default for delivery",
+  "@customerAddressDefault": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefaultHint": "It replaces the default this customer has now.",
+  "@customerAddressDefaultHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressEditTitle": "Edit the address",
+  "@customerAddressEditTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabel": "Name of the address",
+  "@customerAddressLabel": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelHint": "Your own word for it, for example Warehouse",
+  "@customerAddressLabelHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelInvalid": "{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}",
+  "@customerAddressLabelInvalid": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "customerAddressNewTitle": "New address of the customer",
+  "@customerAddressNewTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressPlaceMissing": "Give a street, a postal code or a city.",
+  "@customerAddressPlaceMissing": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressRecipient": "Recipient",
+  "@customerAddressRecipient": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressSaveFailed": "The address was not saved. Try again.",
+  "@customerAddressSaveFailed": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressStale": "Someone changed this address meanwhile. Close it and open it again.",
+  "@customerAddressStale": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressTooLong": "This text is too long.",
+  "@customerAddressTooLong": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressUnknown": "This address is no longer one of the customer’s. Nothing was saved.",
+  "@customerAddressUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesNone": "No other address yet.",
+  "@customerAddressesNone": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesTitle": "Other addresses",
+  "@customerAddressesTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
   "customerCapacityBusiness": "Business",
   "@customerCapacityBusiness": {
     "description": "#1916 invoice clauses: customerCapacityBusiness"
@@ -23937,6 +24040,14 @@
   "@featureSessionRequestsTitle": {
     "description": "name of the feature: classes and courses joined on request"
   },
+  "featureSessionRoomHireDesc": "A practitioner pays for a room they reserve for their own work. You set a price per room, or one for a single practitioner; they see it before they reserve and get one invoice per reservation or per month. You set what a late cancellation costs. It needs invoices without a booking. Off: reserving a room costs nothing.",
+  "@featureSessionRoomHireDesc": {
+    "description": "description of the feature: a practitioner pays for a room reserved for their own work"
+  },
+  "featureSessionRoomHireTitle": "Room hire",
+  "@featureSessionRoomHireTitle": {
+    "description": "name of the feature: a practitioner pays for a room"
+  },
   "featureSessionRoomReservationsDesc": "A practitioner reserves a room for a time: for the business’s sessions, or for their own work where you open the room to it. The room is then taken for everyone else. You set the hours, how far ahead, the shortest and longest time and whether you approve it, for the business and per room. Off: only you decide what takes a room, on the timetable.",
   "@featureSessionRoomReservationsDesc": {
     "description": "description of the feature: a practitioner reserves a room"
@@ -26840,6 +26951,76 @@
   "handoffVoided": "Voided",
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
+  },
+  "handoverAddressCustomer": "The customer’s own address",
+  "@handoverAddressCustomer": {
+    "description": "The choice of the address the customer is billed at."
+  },
+  "handoverAddressField": "Delivery address",
+  "@handoverAddressField": {
+    "description": "Label of the choice of the address the goods go to; also names that field in a refusal."
+  },
+  "handoverAddressLine": "Delivery address: {address}",
+  "@handoverAddressLine": {
+    "description": "On the page and the printed confirmation: the address the goods go to, in one line.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "description": "the address, its parts separated by commas"
+      }
+    }
+  },
+  "handoverAddressMissing": "No delivery address yet. An order is confirmed only with one.",
+  "@handoverAddressMissing": {
+    "description": "On the page of a draft whose goods are delivered and that has no address."
+  },
+  "handoverAddressUnsaid": "Without a choice, the customer’s default delivery address is taken, else its own address.",
+  "@handoverAddressUnsaid": {
+    "description": "Under the choice of the address while none is chosen."
+  },
+  "handoverField": "How the goods change hands",
+  "@handoverField": {
+    "description": "Label of the choice how the goods of a quote or an order change hands."
+  },
+  "handoverLine": "Goods: {mode}",
+  "@handoverLine": {
+    "description": "On the page and the printed confirmation: how the goods change hands.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverModeAsIs": "As they stand, where they are",
+  "@handoverModeAsIs": {
+    "description": "The goods stay where they are; the customer takes them over there as they stand."
+  },
+  "handoverModeCounter": "Handed over at the counter",
+  "@handoverModeCounter": {
+    "description": "The goods are handed over at the counter."
+  },
+  "handoverModeDelivered": "Delivered to an address",
+  "@handoverModeDelivered": {
+    "description": "The goods are brought to an address."
+  },
+  "handoverModePickup": "Collected by the customer",
+  "@handoverModePickup": {
+    "description": "The customer collects the goods."
+  },
+  "handoverModeUnsaid": "Without a choice: {mode}",
+  "@handoverModeUnsaid": {
+    "description": "Under the choice while nothing is chosen for a new document: what the document takes then.",
+    "placeholders": {
+      "mode": {
+        "type": "String",
+        "description": "how the goods change hands, one of the handoverMode words"
+      }
+    }
+  },
+  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
+  "@handoverTaxPlaceWarning": {
+    "description": "A warning on the page: the delivery address is in another country than the customer."
   },
   "heldClassesNone": "No class held in this month.",
   "@heldClassesNone": {
@@ -31461,6 +31642,15 @@
   "invoicePdfIssuedOnDate": "Issued on {date}",
   "@invoicePdfIssuedOnDate": {
     "description": "#3652 The issue date line of an invoice, e.g. \"Issued on 3 March 2026\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePdfOnDate": "on {date}",
+  "@invoicePdfOnDate": {
+    "description": "A sale's day on a printed invoice, in place of the month: on 22 Dec 2026",
     "placeholders": {
       "date": {
         "type": "String"
@@ -36536,6 +36726,15 @@
   "mcpConfirmRoomOwnWork": "For your own work",
   "@mcpConfirmRoomOwnWork": {
     "description": "The purpose of a room reservation an assistant asks for, on the page where the person confirms it"
+  },
+  "mcpConfirmRoomPrice": "Costs {price}",
+  "@mcpConfirmRoomPrice": {
+    "description": "a room an assistant asks to reserve: what it costs the person who confirms",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "mcpConfirmShareFrom": "New subscription share: {pct} from {date}",
   "@mcpConfirmShareFrom": {
@@ -42236,6 +42435,10 @@
   "onboardingWithTwinHint": "Two workspaces with the same name: one to try things out, one that is real. You own both.",
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
+  },
+  "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
+  "@orderAddressRefused": {
+    "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
   },
   "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
   "@orderAdvanceHint": {
@@ -50013,6 +50216,14 @@
   "@quotesTitle": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "rateCardFor": "Price for",
+  "@rateCardFor": {
+    "description": "rate card of a studio room: the field that says whose price it is"
+  },
+  "rateCardForEveryone": "Every practitioner",
+  "@rateCardForEveryone": {
+    "description": "rate card of a studio room: the price of everyone without one of their own"
+  },
   "readStateDenied": "You do not have access to this. Ask a workspace administrator if you need it.",
   "@readStateDenied": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
@@ -51165,6 +51376,26 @@
       }
     }
   },
+  "refusalSessionRoomCustomerUnknown": "This customer cannot be invoiced here",
+  "@refusalSessionRoomCustomerUnknown": {
+    "description": "linking a customer to a practitioner refused"
+  },
+  "refusalSessionRoomHireNotDue": "Nothing is owed for this reservation, or not yet",
+  "@refusalSessionRoomHireNotDue": {
+    "description": "invoicing a room reservation refused: nothing is owed"
+  },
+  "refusalSessionRoomNoBillingCustomer": "Link a billing customer first",
+  "@refusalSessionRoomNoBillingCustomer": {
+    "description": "a room reservation refused: nobody to invoice it to"
+  },
+  "refusalSessionRoomNoHirePrice": "No hire price is set for this room, ask the business",
+  "@refusalSessionRoomNoHirePrice": {
+    "description": "a room reservation refused: the room has no price"
+  },
+  "refusalSessionRoomNoHireService": "The business has not chosen the service room hire is invoiced as",
+  "@refusalSessionRoomNoHireService": {
+    "description": "a room reservation refused: no service to invoice it as"
+  },
   "refusalSessionRoomPlaceBooked": "The room's place is booked at that time.",
   "@refusalSessionRoomPlaceBooked": {
     "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
@@ -51340,6 +51571,10 @@
   "refusalSessionRoomReserved": "The room is reserved then",
   "@refusalSessionRoomReserved": {
     "description": "a class refused: the room is reserved then"
+  },
+  "refusalSessionRoomServiceUnknown": "This service is not on offer here",
+  "@refusalSessionRoomServiceUnknown": {
+    "description": "choosing the service room hire is invoiced as refused"
   },
   "refusalSessionRoomTaken": "The room is already taken at that time.",
   "@refusalSessionRoomTaken": {
@@ -58167,6 +58402,14 @@
   "@settingChoiceSessionsRequestWhenFullWaiting": {
     "description": "choice of sessions.request_when_full: the person goes on the waiting list"
   },
+  "settingChoiceSessionsRoomHireInvoicingMonth": "One invoice per month",
+  "@settingChoiceSessionsRoomHireInvoicingMonth": {
+    "description": "choice of sessions.room_hire_invoicing"
+  },
+  "settingChoiceSessionsRoomHireInvoicingReservation": "One invoice per reservation",
+  "@settingChoiceSessionsRoomHireInvoicingReservation": {
+    "description": "choice of sessions.room_hire_invoicing"
+  },
   "settingChoiceSessionsRoomReserveApprovalAlways": "All of them",
   "@settingChoiceSessionsRoomReserveApprovalAlways": {
     "description": "choice of sessions.room_reserve_approval"
@@ -58733,6 +58976,10 @@
   "@settingHintRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingHintSalesDefaultDeliveryMode": "Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.",
+  "@settingHintSalesDefaultDeliveryMode": {
+    "description": "Hint of that setting."
+  },
   "settingHintSalesDeliveryCharges": "Nothing is charged by it yet.",
   "@settingHintSalesDeliveryCharges": {
     "description": "what the setting sales.delivery_charges does"
@@ -58888,6 +59135,18 @@
   "settingHintSessionsRequestWhenFull": "What accepting a request does when the class is full: the acceptance is refused and the request keeps waiting, or the person goes on the waiting list.",
   "@settingHintSessionsRequestWhenFull": {
     "description": "hint of the setting sessions.request_when_full"
+  },
+  "settingHintSessionsRoomHireInvoicing": "When a hired room is invoiced: each reservation once it is over, or everything of a month on one invoice after its end.",
+  "@settingHintSessionsRoomHireInvoicing": {
+    "description": "hint of the setting sessions.room_hire_invoicing"
+  },
+  "settingHintSessionsRoomHireLateShare": "The share of the price a practitioner pays who cancels after the deadline. The share told when the room was reserved applies. Nothing is charged when you cancel, or when you reserved or last moved the room for them.",
+  "@settingHintSessionsRoomHireLateShare": {
+    "description": "hint of the setting sessions.room_hire_late_share"
+  },
+  "settingHintSessionsRoomHireService": "The service of your catalogue a hired room is invoiced as; its tax rate applies. Without one no room can be hired.",
+  "@settingHintSessionsRoomHireService": {
+    "description": "hint of the setting sessions.room_hire_service"
   },
   "settingHintSessionsRoomReserveAheadDays": "How many days ahead a practitioner may reserve a room. A room may set its own.",
   "@settingHintSessionsRoomReserveAheadDays": {
@@ -59490,6 +59749,10 @@
   "@settingLabelRetentionUsYears": {
     "description": "#2571 retention settings"
   },
+  "settingLabelSalesDefaultDeliveryMode": "How goods of new quotes and orders change hands",
+  "@settingLabelSalesDefaultDeliveryMode": {
+    "description": "Name of the setting: how the goods of a new quote or order change hands."
+  },
   "settingLabelSalesDeliveryCharges": "Charge for delivery",
   "@settingLabelSalesDeliveryCharges": {
     "description": "the name of the setting sales.delivery_charges"
@@ -59645,6 +59908,18 @@
   "settingLabelSessionsRequestWhenFull": "Classes: accepting a request when full",
   "@settingLabelSessionsRequestWhenFull": {
     "description": "label of the setting sessions.request_when_full"
+  },
+  "settingLabelSessionsRoomHireInvoicing": "Room hire: invoicing",
+  "@settingLabelSessionsRoomHireInvoicing": {
+    "description": "label of the setting sessions.room_hire_invoicing"
+  },
+  "settingLabelSessionsRoomHireLateShare": "Room hire: late cancellation",
+  "@settingLabelSessionsRoomHireLateShare": {
+    "description": "label of the setting sessions.room_hire_late_share"
+  },
+  "settingLabelSessionsRoomHireService": "Room hire: service on the invoice",
+  "@settingLabelSessionsRoomHireService": {
+    "description": "label of the setting sessions.room_hire_service"
   },
   "settingLabelSessionsRoomReserveAheadDays": "Rooms: how far ahead",
   "@settingLabelSessionsRoomReserveAheadDays": {
@@ -59910,6 +60185,18 @@
   "settingSaved": "Setting saved",
   "@settingSaved": {
     "description": "#2484 settings: Snackbar."
+  },
+  "settingServiceGone": "The service chosen is no longer on offer. Choose another.",
+  "@settingServiceGone": {
+    "description": "a setting that names a service: the one chosen is gone"
+  },
+  "settingServiceNone": "No service chosen",
+  "@settingServiceNone": {
+    "description": "a setting that names a service: none is chosen"
+  },
+  "settingServicePick": "Choose a service",
+  "@settingServicePick": {
+    "description": "a setting that names a service: the field to pick it"
   },
   "settingUnitAttempts": "attempts",
   "@settingUnitAttempts": {
@@ -65711,6 +65998,10 @@
   "@stockPutAwayAlso": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayCheck": "Check",
+  "@stockPutAwayCheck": {
+    "description": "Button beside stockPutAwayMayBeSaved: reads the order again and shows what the server holds"
+  },
   "stockPutAwayCost": "Cost of these goods",
   "@stockPutAwayCost": {
     "description": "#4171 receiving into stock: a label or message"
@@ -65751,6 +66042,10 @@
   "stockPutAwayLot": "Lot code",
   "@stockPutAwayLot": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayMayBeSaved": "The delivery may be saved. Check the order before you try again.",
+  "@stockPutAwayMayBeSaved": {
+    "description": "Under a delivery or put-away form whose answer was lost or could not be read: it may be saved"
   },
   "stockPutAwayNotStock": "{line}: not a stock item, so it stays unallocated. Keep it in stock from the catalogue to put it away.",
   "@stockPutAwayNotStock": {
@@ -78140,6 +78435,10 @@
   "workspaceAddressLabel": "Workspace address",
   "@workspaceAddressLabel": {
     "description": "Workspace-settings field: postal address printed on invoices"
+  },
+  "workspaceAddressMissing": "No address yet. The owner enters it under Legal identity.",
+  "@workspaceAddressMissing": {
+    "description": "Workspace settings: in place of the address printed on documents, when the business gave none"
   },
   "workspaceCodeCopied": "Copied",
   "@workspaceCodeCopied": {

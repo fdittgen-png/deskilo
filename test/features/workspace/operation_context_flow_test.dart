@@ -128,6 +128,8 @@ class _Host {
         ]);
       case '/rest/v1/rpc/tax_reference_history':
         if (taxDown) return http.Response('{}', 503, request: request);
+        // read page by page until an empty page: the one row is the first page
+        if ((int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0) > 0) return _json(request, <Object>[]);
         return _json(request, [
           {
             'id': 'gate-$installationId',

@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/cache/cache_store.dart';
+import '../../../core/instance/data/installation_tax_reference.dart';
 import '../../../core/instance/tax_reference_bundle_asset.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../application/tax_reference_commands.dart';
@@ -25,11 +26,15 @@ TaxReferenceCommands taxReferenceCommands(Ref ref) =>
     TaxReferenceCommands(ref.watch(taxReferenceRepositoryProvider));
 
 /// The store, falling back to the copy bundled with the app when the
-/// installation cannot answer.
+/// installation cannot answer, and completed from it where a country's rule of
+/// when the tax falls due is missing.
 @Riverpod(keepAlive: true)
 TaxReferenceSource taxReferenceSource(Ref ref) =>
-    BundledFallbackTaxReferenceSource(
-      ref.watch(taxReferenceRepositoryProvider),
+    TaxPointCompletedSource(
+      BundledFallbackTaxReferenceSource(
+        ref.watch(taxReferenceRepositoryProvider),
+        ref.watch(taxReferenceBundleLoaderProvider),
+      ),
       ref.watch(taxReferenceBundleLoaderProvider),
     );
 

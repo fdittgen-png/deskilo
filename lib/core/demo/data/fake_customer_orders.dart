@@ -14,6 +14,7 @@ import '../../failure/app_failure.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'demo_document_dates.dart';
+import 'demo_document_handover.dart';
 import 'demo_line_prices.dart';
 import 'demo_order_delivery.dart';
 import 'demo_orders_domain.dart';
@@ -114,6 +115,40 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
   PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
+
+  /// How the goods of the space's documents change hands; unset (the widget tests), a header is kept as it is sent.
+  DemoDocumentHandover? handover;
+
+  /// How the goods of an accepted quote change hands, which its order takes over; unset, the quote says nothing of it.
+  Map<String, Object?> Function(String workspaceId, String quoteId) handoverOfQuote = (_, _) => const {};
+
+  /// The header a save of [o] leaves on [rev]: what was sent ([sent]) merged key by key, a new order's defaults under it,
+  /// and the addresses it keeps. With [partyTyped] the customer's own address was typed with the order: the copy of it is
+  /// taken again.
+  Map<String, Object?> _headerOf(
+    String workspaceId,
+    DemoOrderRow o,
+    DemoOrderRevision rev,
+    CustomerOrderHeader? sent, {
+    required bool isNew,
+    required bool partyTyped,
+  }) {
+    final wire = demoHandoverSent(sent?.toWire() ?? const {});
+    final own = switch (rev.header[DocumentHandover.addressesKey]) {
+      {'delivery': {'source': 'customer'}} => true,
+      _ => false,
+    };
+    final merged = {
+      ...rev.header,
+      if (partyTyped && own) DocumentHandover.addressesKey: const {'delivery': {'source': 'customer'}},
+      if (isNew) ...?handover?.defaults(sent?.type ?? OrderType.sales),
+      ...wire,
+    };
+    return handover?.stored(workspaceId, o.subjectId, merged, refuse: _refuseHandover) ?? merged;
+  }
+
+  /// The refusal of a header that says what it may not of the handover.
+  static Never _refuseHandover(String fact) => throw OrderRefusal(OrderRefusalKind.incomplete, missing: [fact]);
 
   /// Whether no goods of [o] are left to deliver: all were delivered, or they left with its invoice.
   bool _settled(DemoOrderRow o) =>
@@ -243,6 +278,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..kind = kind;
     _of(workspaceId).add(o);
     _story..note(o.id, OrderEventKind.created, revision: 1)..note(o.id, OrderEventKind.confirmed, revision: 1);
+  }
+
+  /// The last order of [workspaceId], seeded and then delivered to the customer's default delivery address: its revision
+  /// is frozen again with the copy of it, as [rules] take it.
+  void seedDeliveredLast(String workspaceId, DemoDocumentHandover rules) {
+    final o = _of(workspaceId).last;
+    final rev = o.revisions.last;
+    final header = {...rev.header, DocumentHandover.modeKey: DeliveryMode.delivered.wire};
+    _freeze(rev..header = rules.stored(workspaceId, o.subjectId, header, refuse: _refuseHandover));
   }
 
   /// The last order of [workspaceId], seeded and then stated in [currency]: its revision is frozen again in it, as
@@ -407,7 +451,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     }
     // as the server: a header sent is merged key by key, and the discount it leaves is judged before anything
     // is written
-    final header = {...rev.header, ...?input.header?.toWire()};
+    final header = _headerOf(workspaceId, o, rev, input.header, isNew: orderId == null, partyTyped: party != null);
     final discount = demoOrderDiscount(o, header, most: discountMost());
     // as the server: the kind is the order's own, a return order naming a confirmed or invoiced order of its customer
     o.kind = o.kind.after(input.header, fixed: o.revisions.any((r) => r.confirmed), returnable: (id) => switch (
@@ -433,11 +477,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..keepOrigins();
     if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     // as the server: a header sent is merged key by key, a key sent as null is removed, none sent keeps the stored one
-    if (input.header != null) {
-      rev.header = header
-        ..removeWhere((k, v) => v == null || k == OrderTypeKeys.type || k == OrderTypeKeys.returnsOrder ||
-            k == OrderTypeKeys.project);
-    }
+    rev.header = header
+      ..removeWhere((k, v) => v == null || k == OrderTypeKeys.type || k == OrderTypeKeys.returnsOrder ||
+          k == OrderTypeKeys.project);
     if (orderId == null) {
       _of(workspaceId).add(o);
       _story.note(o.id, OrderEventKind.created, revision: 1);
@@ -523,6 +565,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       document: _priced(workspaceId, o, rev, discount: discount),
     );
     if (moved.isNotEmpty) throw OrderRefusal(OrderRefusalKind.pricesChanged, missing: moved);
+    // as the server: goods to deliver need an address while the space delivers goods
+    if (o.kind.type != OrderType.returnOrder &&
+        (handover?.goodsDelivered() ?? false) &&
+        demoDeliveryAddressMissing(rev.header, rev.lines)) {
+      throw const OrderRefusal(OrderRefusalKind.addressMissing, missing: [DocumentHandover.addressFact]);
+    }
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }
@@ -687,6 +735,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..notes = quote.notes
       ..termsProfileId = quote.termsProfileId
       ..takeUsualMethod(usualMethodOf(workspaceId, quote.subjectId), named: false);
+    // as the server: the quote's way of handing over and its addresses, else those of a new order
+    final said = handoverOfQuote(workspaceId, quoteId);
+    if (handover case final rules?) {
+      rev.header = rules.stored(workspaceId, quote.subjectId, {
+        ...rev.header,
+        if (!said.containsKey(DocumentHandover.modeKey)) ...rules.defaults(),
+        ...said,
+      }, refuse: _refuseHandover);
+    }
     final o = DemoOrderRow('order-${_next++}', quote.subjectId)
       ..quoteId = quoteId
       ..quoteReference = quote.reference
@@ -717,12 +774,15 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final o = _find(workspaceId, orderId);
     final rev = _inForce(o);
     if (invoicing case final commands?) {
-      final draft = StandaloneDraft(draftId: o.draft, subjectMemberId: o.subjectId, serviceDate: serviceDate,
-          dueOn: dueOn, buyerReference: rev.buyerReference, lines: rev.lines, terms: DocumentTerms(rev.termsProfileId));
+      final draft = StandaloneDraft(draftId: o.draft, revision: o.draftRevision, subjectMemberId: o.subjectId,
+          serviceDate: serviceDate, dueOn: dueOn, buyerReference: rev.buyerReference, lines: rev.lines,
+          terms: DocumentTerms(rev.termsProfileId),
+          paymentMethod: rev.header[CustomerOrderHeader.paymentMethodKey] as String? ?? '');
       final prepared = await demoPrepareInvoice(
           commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id));
       o
         ..draft = prepared.draftId
+        ..draftRevision = prepared.prep.draftRevision
         ..digest = prepared.digest;
       return prepared.prep;
     }

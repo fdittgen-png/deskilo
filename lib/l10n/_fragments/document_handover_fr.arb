@@ -1,0 +1,19 @@
+{
+  "@@locale": "fr",
+  "handoverField": "Remise de la marchandise",
+  "handoverModeAsIs": "En l’état, là où elles se trouvent",
+  "handoverModeCounter": "Remise au comptoir",
+  "handoverModePickup": "Retrait par le client",
+  "handoverModeDelivered": "Livraison à une adresse",
+  "handoverModeUnsaid": "Sans choix : {mode}",
+  "handoverAddressField": "Adresse de livraison",
+  "handoverAddressCustomer": "L’adresse du client",
+  "handoverAddressUnsaid": "Sans choix, l’adresse de livraison par défaut du client est prise, sinon son adresse.",
+  "handoverLine": "Marchandise : {mode}",
+  "handoverAddressLine": "Adresse de livraison : {address}",
+  "handoverAddressMissing": "Pas encore d’adresse de livraison. Une commande n’est confirmée qu’avec une adresse.",
+  "handoverTaxPlaceWarning": "La marchandise part dans un autre pays que celui du client. La TVA reste celle du client : vérifiez qu’elle est juste.",
+  "orderAddressRefused": "La marchandise est livrée, mais la commande n’a pas d’adresse de livraison. Choisissez-en une dans la commande, ou un autre mode de remise.",
+  "settingLabelSalesDefaultDeliveryMode": "Remise de la marchandise des nouveaux devis et commandes",
+  "settingHintSalesDefaultDeliveryMode": "Repris par un nouveau devis ou une nouvelle commande qui ne le précise pas. La marchandise d’une commande comptoir est remise au comptoir."
+}

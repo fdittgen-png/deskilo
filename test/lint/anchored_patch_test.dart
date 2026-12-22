@@ -664,15 +664,12 @@ const _overPatchCeiling = <String, int>{
   'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
   'cancel_reservation': 3,
-  'compute_postings': 5,
   // #5158/1204 patched it once more (one call to assert_place_free); #5247 restates it with named exceptions.
   'create_sample_data': 3,
-  'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,
-  'import_workspace_configuration': 21,
   'item_group_check_value': 5,
   'item_group_params': 3,
   'item_group_save_core': 3,
@@ -682,9 +679,11 @@ const _overPatchCeiling = <String, int>{
   'save_purchase_order_v1': 3,
   'set_role_permissions': 3,
   'settle_invoices': 3,
-  'stock_put_away_apply': 4,
   'sweep_billing_invoices': 3,
   'template_publication_rules': 5,
+  // Step 2 of #5386 moves its body for one invoice into the core both undos share, its answers unchanged for installed
+  // apps; #5457 restates it with coded refusals and removes this entry.
+  'unmatch_bank_line_in_v1': 3,
 };
 
 /// For each patched function, the in-place patches it has taken since its last whole definition. [sources] maps a migration's

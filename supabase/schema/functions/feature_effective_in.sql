@@ -13,6 +13,10 @@ declare
   v_key text := p_key;
   v_depth int := 0;
 begin
+  -- no key names no feature: off, like an unknown one
+  if p_key is null then
+    return false;
+  end if;
   while v_key is not null loop
     select e.parent, e.default_on and e.core into v_parent, v_default
       from public.feature_registry_entries e where e.feature_key = v_key;

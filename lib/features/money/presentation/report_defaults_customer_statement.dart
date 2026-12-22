@@ -10,6 +10,7 @@ import 'package:meta/meta.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/invoice_pdf_template.dart';
 import '../domain/report_kind.dart';
+import 'report_letter_blocks.dart';
 
 @visibleForTesting
 ReportBands customerStatementBands(AppLocalizations l10n) {
@@ -20,6 +21,7 @@ ReportBands customerStatementBands(AppLocalizations l10n) {
     header: [
       '# {{ workspace }}',
       '> {{ workspace_address }}',
+      reportSellerNumbers(l10n),
       '---',
       '{{ client_name }}',
       '> {{ client_address }}',
@@ -51,7 +53,7 @@ ReportBands customerStatementBands(AppLocalizations l10n) {
           '{% endif %}{% if balance_owed_by == "none" %}**${l10n.customerStatementBalanceNone}**'
           '{% endif %} | **{{ balance }}**',
     ].join('\n'),
-    footer: '> {{ workspace }} · {{ issued_by }} · {{ issued }}',
+    footer: '> {{ workspace }}{% if issued_by != "" %} · {{ issued_by }}{% endif %} · {{ issued }}',
   );
 }
 
@@ -95,6 +97,7 @@ ReportBands customerStatementPeriodBands(AppLocalizations l10n) {
     header: [
       '# {{ workspace }}',
       '> {{ workspace_address }}',
+      reportSellerNumbers(l10n),
       '---',
       '{{ client_name }}',
       '> {{ client_address }}',
@@ -116,6 +119,6 @@ ReportBands customerStatementPeriodBands(AppLocalizations l10n) {
           ' | {{ row.amount }}\n{% endfor %}---',
       '**${l10n.customerStatementClosing}** | **{% if closing_owed_by == "business" %}− {% endif %}{{ closing }}**',
     ].join('\n'),
-    footer: '> {{ workspace }} · {{ issued_by }} · {{ issued }}',
+    footer: '> {{ workspace }}{% if issued_by != "" %} · {{ issued_by }}{% endif %} · {{ issued }}',
   );
 }

@@ -13,19 +13,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/app_format.dart';
-import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/purchase_order.dart';
-import '../../money/domain/purchase_order_receipt.dart';
 import '../../money/presentation/widgets/line_unit_picker.dart';
+import '../application/put_away_saved.dart';
 import '../domain/item_group_params.dart';
 import '../domain/put_away_progress.dart';
 import '../domain/stock_code_resolver.dart';
@@ -35,6 +33,7 @@ import '../domain/stock_refusal.dart';
 import '../domain/stock_scan_session.dart';
 import '../providers/stock_providers.dart';
 import 'put_away_context.dart';
+import 'put_away_outcome.dart';
 import 'put_away_tags.dart';
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
@@ -113,6 +112,15 @@ class PutAwayDraft {
 
   /// One per form: a retry of the same put-away answers once.
   final String requestId = newRequestId();
+
+  /// The last answer was lost or could not be read: the put-away may be saved, and the form offers to check.
+  bool _mayBeSaved = false;
+
+  /// What the failure [e] of this put-away says; the form offers the check while it may be saved all the same.
+  String problemOf(AppLocalizations l10n, Object e) {
+    _mayBeSaved = putAwayMayBeSaved(e);
+    return putAwayProblem(l10n, e);
+  }
 
   bool get isEmpty => _parts.isEmpty;
 
@@ -195,7 +203,7 @@ class PutAwayDraft {
         domain: 'stock',
         message: 'a put-away was not recorded',
         action: () => services.commands.putAway(workspaceId, receiptId, toAllocations(), requestId),
-        problem: (e) => putAwayProblem(l10n, e),
+        problem: (e) => problemOf(l10n, e),
       );
     } finally {
       scanner?.resume();
@@ -325,6 +333,7 @@ class PutAwayDraft {
             ),
           ),
       for (final p in _parts) ..._part(context, l10n, p, refresh),
+      if (_mayBeSaved) PutAwayOutcomeCheck(workspaceId: this.context.workspaceId, order: order),
     ];
   }
 
@@ -456,40 +465,4 @@ void _openItems(BuildContext context) {
   final router = GoRouter.of(context);
   Navigator.of(context).pop();
   router.go('/stock/items');
-}
-
-/// "Put away what remains" of one delivery, in its own sheet; [onDone] is
-/// called after a put-away that was recorded.
-Future<bool> showPutAwaySheet(
-  BuildContext context,
-  PutAwayServices services, {
-  required String workspaceId,
-  required PurchaseOrder order,
-  required PurchaseOrderReceipt receipt,
-  required List<DeliveredLineProgress> lines,
-  required VoidCallback onDone,
-}) async {
-  final l10n = context.l10n;
-  final loaded = await loadPutAwayContext(context, services, workspaceId: workspaceId, lines: lines);
-  if (loaded == null || !context.mounted) return false;
-  final draft = PutAwayDraft(loaded, order, lines, format: appFormatOf(context));
-  if (draft.isEmpty) {
-    AppSnack.info(context, l10n.stockPutAwayNothing);
-    return false;
-  }
-  draft.listen(ProviderScope.containerOf(context), workspaceId: workspaceId, places: loaded.places);
-  final saved = await showAppFormSheet(
-    context,
-    AppFormSheet(
-      title: l10n.stockPutAwayTitle(order.reference),
-      submitLabel: l10n.stockPutAwayAction,
-      submitKey: const ValueKey('putaway-confirm'),
-      onDispose: draft.dispose,
-      validate: () => draft.validate(l10n),
-      onSubmit: () => draft.submit(l10n, services, workspaceId: workspaceId, receiptId: receipt.id),
-      builder: draft.build,
-    ),
-  );
-  if (saved) onDone();
-  return saved;
 }

@@ -6,13 +6,8 @@ CREATE OR REPLACE FUNCTION public.bank_line_money_in(l bank_statement_lines)
  STABLE
  SET search_path TO 'public'
 AS $function$
-  with recursive credits(ledger_id) as (
-    -- the line's payment, then every credit a part of it made; `union` drops a repeated id, so the walk always ends
-    select l.payment_ledger_id where l.amount_cents > 0 and l.payment_ledger_id is not null
-    union
-    select p.credit_ledger_id
-      from credits c join public.invoice_match_payments p on p.payment_ledger_id = c.ledger_id
-     where p.credit_ledger_id is not null
+  with credits as (
+    select c.ledger_id from public.bank_receipt_credits(case when l.amount_cents > 0 then l.payment_ledger_id end) c
   ), parts as (
     select p.id, p.workspace_id, p.invoice_id, p.matched_at,
            p.amount_cents - coalesce(made.amount_cents, 0) as amount_cents,
@@ -25,7 +20,7 @@ AS $function$
   select case when l.amount_cents > 0 then jsonb_build_object(
     'allocations', coalesce((
       select jsonb_agg(jsonb_build_object(
-               'invoice_id', i.id, 'number', i.number, 'amount_cents', p.amount_cents,
+               'invoice_id', i.id, 'number', i.number, 'member_id', i.member_id, 'amount_cents', p.amount_cents,
                -- nothing is owed any more on an invoice voided, replaced by a settlement or written off
                'still_due_cents', case
                   when i.voided_at is not null or i.settled_by_invoice_id is not null

@@ -8,6 +8,8 @@
 // reconciled movement out is undone by the person who may reconcile, with a
 // reason. While a decision is sent nothing else can be pressed; a reader
 // who may not match or reconcile sees the list and no door.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -301,7 +303,11 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         onTap: !open
             ? null
             : widget.panes && _matchable(item.line)
-            ? () => setState(() => _chosen = item.line.id)
+            ? () {
+                setState(() => _chosen = item.line.id);
+                // What a movement partly used paid already, and its undo, are in its breakdown.
+                if (item.line.allocations.isNotEmpty) unawaited(_decide(list, item));
+              }
             : () => _decide(list, item),
       );
     },

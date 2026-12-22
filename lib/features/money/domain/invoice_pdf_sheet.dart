@@ -175,7 +175,8 @@ class InvoiceSheet {
                   pw.SizedBox(height: 3),
                   PdfText(issuedOnLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-                  PdfText(issuedByLine,
+                  if (invoice.issuerName.isNotEmpty)
+                    PdfText(issuedByLine,
                       style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
                   if (invoice.replacesNumber.isNotEmpty)
                     PdfText(replacesLine,
@@ -364,7 +365,8 @@ class InvoiceSheet {
             pw.SizedBox(height: 3),
             PdfText(issuedOnLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
-            PdfText(issuedByLine,
+            if (invoice.issuerName.isNotEmpty)
+              PdfText(issuedByLine,
                 style: const pw.TextStyle(fontSize: 9, color: pdfMuted)),
             if (invoice.replacesNumber.isNotEmpty)
               PdfText(replacesLine,
