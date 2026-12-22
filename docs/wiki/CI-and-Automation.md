@@ -198,7 +198,7 @@ Path filters are literal YAML rules, not transitive dependency analysis. An appa
 
 ## Previews of a branch
 
-Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one that reaches more than 500 test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before.
+Two dispatched workflows answer before a branch is handed in. They gate nothing; the Quality run stays the gate. A branch with a migration, or one with more than 500 picked test files, needs no lint preview: its merge run repeats all of it, and the [local check](#local-preparation-and-maintenance) finds the same faults before. Only when the development machine is busy does that check hand its tests to a lint preview.
 
 | Workflow | What it runs |
 | --- | --- |
@@ -239,6 +239,8 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 22 December 2026 | A branch with a migration was checked three times: on the development machine, in a lint preview and in its merge run | The local check stands in for the lint preview wherever a merge run follows |
 | 22 December 2026 | A trigger function that called a helper only the server may call cost an item two database previews | The SQL check, which needs no database and takes seconds, names it |
 | 22 December 2026 | A lint preview started one job per shard and compiled every picked test file on its own | The picked tests run bundled in one or a few jobs: the same 325 files took 11.7 job-minutes instead of 20.6 |
+| 22 December 2026 | The longest jobs of a merge run ended minutes after the others: the test files were divided by their number, and one database job restored every old archive after its installation tests | The files are divided by their measured seconds, and the archives have a job of their own |
+| 22 December 2026 | Three checks waited for the one long test slot of the development machine, a single test file for ten minutes; a run that the memory guard had stopped began again with every file alone, 30 minutes instead of 6 | Smaller bundles, no lone second start, short runs first, and a check that finds the slot taken sends its tests to CI |
 
 ## Scheduled health and maintenance
 
@@ -372,12 +374,12 @@ Use the repository's pinned Flutter version and an isolated branch. On the share
 | --- | --- | --- | --- |
 | While working | `guarded-flutter-test.sh` with up to five touched test files, `tests.sh` with more files or a folder | Runs only those tests; `tests.sh` bundles them into a few processes, and a file that fails in a bundle is judged by a run of its own | seconds to minutes |
 | A migration, before each database preview | `sql_check.sh` | Parses every changed statement and compares the snapshots, digests and migrations with each other, without a database | seconds |
-| Done, with a migration or more than 500 picked test files | `check.sh` | Rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the secret scan and the suites of touched packages, all to their end | about 6 minutes |
+| Done, with a migration or more than 500 picked test files | `check.sh` | Rebuilds stale generated files, then runs the analyzer, `test/lint`, `test/i18n`, the changed tests and those that read a changed tool, the secret scan and the suites of touched packages, all to their end. When the machine's long test slot is taken, or the list is longer than 450 files, the analyzer and the tests run as a lint preview instead, and the command names that run | about 6 minutes, or 2 here and then the run |
 | Done, any other branch | `preview.sh` | Rebuilds stale generated files, then starts one lint preview with the tests of the touched areas | about 2 minutes here, then the run |
 
 A red answer names everything it found: fix all of it, then ask once more. Without these commands, start with `dart run tool/preflight.dart --list`; run only the generators it selects, inspect their output, and run fatal-info analysis plus lint and affected tests. The complete suite belongs in CI.
 
-The test guard lets one long and one short run work at a time, ends a run that grows past its memory limits, and refuses more than 40 separately started files.
+The test guard lets one long and one short run work at a time, ends a run that grows past its memory limits, and refuses more than 40 separately started files. A run of up to five files takes the short slot, and goes to the head of the line when that slot has no room. `tests.sh` puts about forty files into a bundle; a run the guard has stopped starts once more in smaller bundles and never file by file.
 
 For database changes, prove the actual RLS/RPC/trigger behavior with pgTAP or the relevant real-database harness. A mocked adapter does not prove a database authorization rule. Live-project health inspection and deployments are separate from ephemeral CI verification.
 

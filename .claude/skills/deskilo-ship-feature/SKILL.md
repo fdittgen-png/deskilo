@@ -117,7 +117,8 @@ python3 scripts/worktree_prepare.py          # check-only; do not hide unresolve
 ~/.claude/lane-tools/tests.sh <your tests>   # while working: only the touched tests (up to 5 files: the guarded runner)
 ~/.claude/lane-tools/sql_check.sh            # a migration, before each database preview: seconds, no database
 # done and committed: ONE of these two, on the final head
-~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: about 6 minutes
+~/.claude/lane-tools/check.sh                # with a migration, or more than 500 picked test files: about 6 minutes;
+                                             # exit 6: this Mac is busy, the LINT-PREVIEW it names runs the tests
 ~/.claude/lane-tools/preview.sh              # every other item: one run in CI, green merges directly
 ```
 Both rebuild the generated files this change makes stale first (`regen.sh`); review that diff, commit it, start again.

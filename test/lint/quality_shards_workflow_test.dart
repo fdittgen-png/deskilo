@@ -526,7 +526,7 @@ void main() {
     // run would be green.
     test('every number of parts it offers starts all of them', () {
       final tests = jobs['tests'] as YamlMap;
-      final matrix = ((tests['strategy'] as YamlMap)['matrix'] as YamlMap);
+      final matrix = (tests['strategy'] as YamlMap)['matrix'] as YamlMap;
       final lists = jsonDecode(
         RegExp(r"fromJSON\('([^']+)'\)\[inputs\.parts\]")
             .firstMatch('${matrix['part']}')![1]!,

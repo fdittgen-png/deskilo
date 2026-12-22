@@ -10,7 +10,8 @@
 #   a changed test file -> that file        tool/** or scripts/** -> the tests that import or name the file (tool_picks.py)
 #   what lane_map.txt adds, e.g. the five flag-ritual tests for a new feature flag
 # Usage, in the lane's worktree, work committed:   ~/.claude/lane-tools/preview.sh        (one to three minutes; timeout 5)
-#   PREVIEW_DRY=1 prints the picks only.   PREVIEW_NOREGEN=1 skips the generators.   PREVIEW_FORCE=1 previews any item.
+#   PREVIEW_DRY=1 prints the picks only.   PREVIEW_NOREGEN=1 skips the generators.   PREVIEW_FORCE=1 previews any item
+#   (check.sh does both when this Mac's test slot is taken).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
 T=$HOME/.claude/lane-tools
@@ -38,6 +39,12 @@ cross=false; also=""
 if git diff --name-only "$mb" HEAD | grep -qE '^(lib/.+/presentation/|lib/app/|lib/core/ui/|lib/.*route[^/]*[.]dart$)'; then
   cross=true; also="test/a11y test/app test/tool test/features/task_recorder test/ux test/desktop
     test/core/ui test/core/demo test/core/navigation test/core/theme"
+fi
+# A migration handed in behind others leaves a gap in the numbers until those merge, and one test counts that as an error.
+if grep -q '^supabase/migrations/' "$work/changed"; then
+  areas=$(for p in $areas $also; do
+    if [ -e "$p/project_scale_test.dart" ]; then find "$p" -name '*_test.dart'; else echo "$p"; fi
+  done | grep -v '^test/tool/project_scale_test.dart$' | sort -u); cross=false; also=""
 fi
 count() { # test files under the given paths, each once
   local p; for p in "$@"; do if [ -d "$p" ]; then find "$p" -name '*_test.dart'; else echo "$p"; fi; done | sort -u | awk 'NF' | wc -l | tr -d ' '

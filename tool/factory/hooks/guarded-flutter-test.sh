@@ -46,7 +46,7 @@ LOCK_DIR=${GUARD_LOCK_DIR:-/tmp/deskilo-guarded-test.lock}
 for a in "$@"; do
   if [[ "$a" == *_test.dart && ! -e "$a" ]]; then echo "guarded-flutter-test: no such test file: $a (nothing queued)" >&2; exit 2; fi
 done
-# 21 Dec: an option that changes only what is printed, named or waited for no longer sends a small run into
+# 21 Dec (Coordinator): an option that changes only what is printed, named or waited for no longer sends a small run into
 # the long queue ("--reporter compact" did); it is kept. `unbundled` counts the test files that would each get a process.
 small=0; nfiles=0; skip_next=0; keep_next=0; small_args=(); small_opts=(); unbundled=0
 for a in "$@"; do
@@ -63,7 +63,7 @@ for a in "$@"; do
 done
 # no path at all means the whole suite of the folder this runs in
 if (( nfiles == 0 && unbundled == 0 )) && [[ -d test ]]; then unbundled=$(find test -name '*_test.dart' | wc -l | tr -d ' '); fi
-# 21 Dec: 59 runs of 100 files or more took 1,037 of a day's 1,728 test minutes, and the lanes waited 709
+# 21 Dec (Coordinator): 59 runs of 100 files or more took 1,037 of a day's 1,728 test minutes, and the lanes waited 709
 # minutes for the lock. The same files in a few bundled entry files need a fifth of the time, so a long list goes there.
 if (( unbundled > ${GUARD_MAX_FILES:-40} )) && [[ ${GUARD_BUNDLED:-0} != 1 ]]; then
   echo "guarded-flutter-test: $unbundled test files, one process each, is too slow for the shared Mac (limit ${GUARD_MAX_FILES:-40}). Nothing was run." >&2
@@ -105,16 +105,18 @@ elif [[ ${GUARD_NO_LOCK:-0} != 1 ]]; then
   # while free memory >= SLOT2_MIN_FREE % (60) and disk >= 10 GB; in slot 2 it is killed earlier (level < 40 %,
   # tree > SLOT2_TOTAL_MB, 5120), so under pressure the second run dies first, never the first run or the Mac.
   LOCK2_DIR=${GUARD_LOCK2_DIR:-/tmp/deskilo-guarded-test-2.lock}
-  # 14 Dec: waiting long runs are served in order: GUARD_PRIORITY=1 (a blocked item's fix)
+  # 14 Dec (Fable, owner-delegated): waiting long runs are served in order: GUARD_PRIORITY=1 (a blocked item's fix)
   # first, then oldest first. Tickets of dead waiters are dropped.
   QDIR=/tmp/deskilo-guard-queue; mkdir -p "$QDIR"
-  TICKET="$QDIR/$([[ ${GUARD_PRIORITY:-0} == 1 ]] && echo 0 || echo 1)-$(date +%s)-$$"; : > "$TICKET"
+  # 22 Dec (Coordinator): a run of 1-5 files that found no room in the small lane is served first as well: it needs half a
+  # minute, and a single test file waited ten minutes behind three long lists.
+  TICKET="$QDIR/$([[ ${GUARD_PRIORITY:-0} == 1 || $small == 1 ]] && echo 0 || echo 1)-$(date +%s)-$$"; : > "$TICKET"
   trap 'rm -f "$TICKET"' EXIT
   head_of_queue() { local t p; for t in $(ls "$QDIR" | sort); do p=${t##*-}; kill -0 "$p" 2>/dev/null || { rm -f "$QDIR/$t"; continue; }; [[ "$QDIR/$t" == "$TICKET" ]]; return; done; return 0; }
   until head_of_queue && mkdir "$LOCK_DIR" 2>/dev/null; do
     free_pct=$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 0)
     disk_gb=$(df -g / | awk 'NR==2 {print $4}')
-    # 14 Dec: slot 2 also takes LONG runs (a whole test/lint), when >= 5 GB memory is free at its start.
+    # 14 Dec (Fable): slot 2 also takes LONG runs (a whole test/lint), when >= 5 GB memory is free at its start.
     free_mb=$(vm_stat | awk -v pg="$(sysctl -n hw.pagesize)" '/Pages free|Pages inactive|Pages speculative/ {gsub(/\./,"",$NF); s+=$NF} END{printf "%d", s*pg/1048576}')
     if [[ ${GUARD_NO_SLOT2:-0} != 1 ]] && head_of_queue && (( free_mb >= ${SLOT2_MIN_FREE_MB:-5120} && disk_gb >= 10 )); then
       h2=$(cat "$LOCK2_DIR/pid" 2>/dev/null)
@@ -152,7 +154,7 @@ for a in "${args[@]+"${args[@]}"}"; do
 done
 # 6 Dec: the second slot runs one file at a time (it killed itself at 37 % free with -j 3 beside a first run).
 if [[ ${SLOT2:-0} == 1 ]]; then
-  # 22 Dec: a value written as a word of its own ("--concurrency 3") goes with its option; left behind, it
+  # 22 Dec (Coordinator): a value written as a word of its own ("--concurrency 3") goes with its option; left behind, it
   # was read as a test path and turned the run red.
   kept=(); drop_next=0
   for a in "${args[@]+"${args[@]}"}"; do
@@ -245,7 +247,7 @@ kill $tailer 2>/dev/null
 wait $tailer 2>/dev/null
 
 if [[ -n $verdict && ${SLOT2:-0} == 1 && ${pressure:-0} == 1 ]]; then
-  # 14 Dec: the younger (slot-2) run stopped under memory pressure is re-queued, never lost: it frees its
+  # 14 Dec (Fable): the younger (slot-2) run stopped under memory pressure is re-queued, never lost: it frees its
   # slot and waits again for the main lock (slot 2 barred for this retry).
   echo; echo "GUARD: slot 2 stopped under memory pressure ($verdict); re-queued for the main lock"
   rm -rf "$LOCK_DIR"; kill "$tailer" 2>/dev/null

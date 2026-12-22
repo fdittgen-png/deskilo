@@ -5,7 +5,8 @@
 # Why (21 Dec 2026): 59 local runs of 100 files or more took 1,037 of the 1,728 test minutes of a day and the lanes waited
 # 709 minutes for the shared lock. Every file on its own compiles its test, starts a process and loads the app again.
 # A file red in a bundle runs again alone, and that lone run is the verdict. Prints the counts and the failing tests only.
-# Exit: 0 green, 1 red, 2 wrong use, 99 stopped by the memory guard.
+# A run stopped by the memory guard is tried once more in smaller bundles; its files are never started one by one.
+# Exit: 0 green, 1 red, 2 wrong use, 99 stopped twice by the memory guard (no verdict).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
 set -u
 [[ -f scripts/test_shard_run.sh && -f tool/test_bundles.dart ]] || { echo "tests: run it from a DesKilo worktree" >&2; exit 2; }
@@ -19,12 +20,38 @@ find "$@" -name '*_test.dart' -not -path 'test/browser/*' | sort -u > "$out/file
 n=$(wc -l < "$out/files.txt" | tr -d ' ')
 [[ "$n" -gt 0 ]] || { echo "tests: no test file under: $*" >&2; exit 2; }
 jobs=3
-log=$(mktemp -t deskilo-tests)
 start=$SECONDS
-GUARD_BUNDLED=1 TEST_COVERAGE=off TEST_BUNDLES=on TEST_CONCURRENCY=$jobs TEST_BUNDLES_PER_CORE=${TEST_BUNDLES_PER_CORE:-2} \
-  FLUTTER_TEST="$HOME/.claude/hooks/guarded-flutter-test.sh" bash scripts/test_shard_run.sh "$label" >"$log" 2>&1
-code=$?
-grep -hE 'BUNDLE LEAK|^GUARD: killed' "$log" | sort -u | head -5
+# About forty files to a bundle: a process keeps what its files loaded, and with a hundred files in each the run passes
+# the guard's limit (22 Dec: 625 files in 6 bundles took 5.1 GB and were stopped).
+per=${TEST_BUNDLES_PER_CORE:-$(( (n + jobs * 40 - 1) / (jobs * 40) ))}; [[ "$per" -ge 2 ]] || per=2
+# A stopped run says nothing about the tests, but the shard script reads it as "red without a red file" and would start
+# every file alone (30 minutes for 625 files). This stand-in refuses that second start.
+export GUARD_KILLED=$out/killed
+cat > "$out/tester.sh" <<'SH'
+#!/usr/bin/env bash
+[[ -e "$GUARD_KILLED" ]] && exit 99
+"$HOME/.claude/hooks/guarded-flutter-test.sh" "$@"; code=$?
+[[ $code == 99 ]] && : > "$GUARD_KILLED"
+exit $code
+SH
+chmod +x "$out/tester.sh"
+# Five files or fewer: nothing to bundle. The guard's small lane takes them beside a long run instead of behind it.
+if [[ "$n" -le 5 ]]; then
+  log=$(mktemp -t deskilo-tests); files=(); while IFS= read -r f; do files+=("$f"); done < "$out/files.txt"
+  "$HOME/.claude/hooks/guarded-flutter-test.sh" --file-reporter "json:$out/tests.jsonl" "${files[@]}" > "$log" 2>&1; code=$?
+else
+for try in 1 2; do
+  rm -f "$GUARD_KILLED"; log=$(mktemp -t deskilo-tests)
+  GUARD_BUNDLED=1 TEST_COVERAGE=off TEST_BUNDLES=on TEST_CONCURRENCY=$jobs TEST_BUNDLES_PER_CORE=$per \
+    FLUTTER_TEST="$out/tester.sh" bash scripts/test_shard_run.sh "$label" >"$log" 2>&1
+  code=$?
+  [[ -e "$GUARD_KILLED" ]] || break
+  echo "tests: try $try stopped by the memory guard ($(sed -n 's/^GUARD: killed the test run . //p' "$log" | head -1)), $((per * jobs)) bundles; log $log"
+  per=$((per * 2)); export GUARD_NO_SLOT2=1
+done
+[[ -e "$GUARD_KILLED" ]] && { echo "tests: exit 99, no verdict: stopped twice by the memory guard"; exit 99; }
+fi
+grep -hE 'BUNDLE LEAK' "$log" | sort -u | head -5
 python3 -I - "$out/tests.jsonl" <<'PY'
 import json, sys
 suites, tests, bad, passed, skipped, errors = {}, {}, [], 0, 0, {}
@@ -56,4 +83,4 @@ PY
 keep=$log
 waited=$(grep -aoE 'waiting for the shared test lock.* [0-9]+s$' "$log" | tail -1 | grep -oE '[0-9]+s$')
 echo "tests: exit $code, $n files in $((SECONDS - start)) s${waited:+, about $waited of it waiting for the lock}; log $keep"
-exit $code
+exit "$code"
