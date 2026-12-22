@@ -3137,6 +3137,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Good to know**
 
+- A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3330,6 +3331,8 @@ Choose **Add a customer** and give a company or a name, the postal address, the 
 A customer added by mistake is never deleted: open it and choose **Archive**. After a question, it is marked **Archived** and is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it, and **Take back** offers it again. A member who chose a billing identity appears in the same list, marked **Member**; their billing identity is changed with the member, not archived here. Whoever may only read the customers opens each one and reads every field.
 
 **Customer groups.** Sort your customers into groups of your own: open **Settings**, then **Master data**, then **Customer groups**, tap **New group** and give a **Code** (at most 20 characters, no two alike) and a **Name**. Once there is a group, the form of a customer offers **Customer group**, and the list has a chip per group that keeps only its customers. A group that is no longer needed is archived: it stays on the customers that have it and is given to no other, until **Take back** offers it again. Creating and changing groups needs the right to manage billing customers.
+
+**Other addresses.** A customer's record lists, under **Other addresses**, the places you keep beside the address it is billed at, such as a warehouse or a second shop. Choose **New address** and give the **Name of the address**, the **Recipient**, the postal address, the country and, if useful, a phone and a note. Turn on **Default for delivery** on the one goods usually go to: a customer has one default at most, and a new one replaces it. **Archive** keeps an address in the record, marked **Archived**; an archived default leaves the customer without one, and **Take back** brings the address back without making it the default again. These addresses never change an invoice: it names the address the customer is billed at. Adding and changing them needs the right to manage billing customers.
 
 A customer can also be one of your suppliers. If you may manage purchases and billing customers, its record asks **Is this customer also one of your suppliers?**: choose **Link to a supplier** and pick it; a supplier of the customer's name is offered first. The record then reads **Also a supplier**, with what you owe that supplier, a line per currency; it is never taken off what the customer owes you. Choose the line to open the supplier, and go back to return to the customer. Only someone who may open suppliers sees any of this.
 
@@ -5195,7 +5198,7 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
@@ -5213,6 +5216,34 @@ The people booked into a class, who came and who did not: check them in as they 
 - A walk-in takes a place of the session and pays as any booking does: a priced class takes what the person holds, and nothing is sold from the roster. If nothing they hold pays for it, you are told so and nobody is added.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
+
+<!-- anchor: user.sessions.reserve-room -->
+### Reserve a room
+
+**Audience:** Administrator · Owner
+
+A practitioner holds a room for a time, and nobody else is given a class, an appointment or a booking there.
+
+**Steps**
+
+1. Open **Roster** or the **Week planner**, go to the day, and tap **Reserve a room**.
+2. Say what the room is for: **Sessions of the business**, or **The practitioner’s own clients**. Nothing is chosen for you. Whoever manages the services also chooses the practitioner, or **Cleaning or maintenance** to block the room for nobody.
+3. Set the day and the hours. Every room is listed: the free ones can be chosen, the others are greyed with the reason (what takes the room and until when, or a rule of the business).
+4. Choose a room and tap **Reserve**. It then stands under **Rooms reserved** on that day, in the **Week planner**, and for the practitioner under **My rooms this week** in **Mine**.
+5. Tap a reservation to open it. **Move the reservation** gives it another room, day or time; **Cancel the reservation** frees the room.
+6. In a reservation for the sessions of the business, a planner taps **Plan a class here**: the class form opens with the room, the day, the time and the practitioner filled in.
+
+**Good to know**
+
+- The right **Reserve rooms** lets a practitioner reserve for themselves only; it needs their own practitioner record. Whoever has **Manage services & packages** reserves for anyone and is not bound by the rules below.
+- The hours, the notice, the shortest and longest time, whether own clients are allowed and whether a reservation waits for an approval are set for the business and for each room (**Rooms: approval** and the settings beside it).
+- A reservation that waits for an approval already holds its room. If a manager moves it, somebody else decides on it.
+- Whoever may only see the roster reads that a room is **Taken** and when, never by whom or what for.
+- A class planned in a reservation is a draft until you tap **Publish**: customers see nothing before that. The planner refuses a class on a room somebody else holds.
+- A reservation in which people are already booked is neither moved nor cancelled; you are told how many they are. Move or call off those sessions first.
+- If the connection drops, tap **Reserve** again: the room is reserved only once.
+
+**See also:** [Roster](#roster) · [Timetable](#timetable)
 
 <!-- anchor: user.sessions.requests.decide -->
 ### Requests to join

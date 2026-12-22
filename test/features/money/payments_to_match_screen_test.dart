@@ -282,7 +282,7 @@ void main() {
     expect(_key('payment-match-used-p1'), findsNothing);
     await tester.tap(_key('payment-match-assign-p1'));
     await tester.pumpAndSettle();
-    expect(find.text('Record a payment'), findsOneWidget);
+    expect(find.text('Allocate existing payment'), findsOneWidget);
     expect(_key('assign-payment-confirm'), findsOneWidget);
   });
 

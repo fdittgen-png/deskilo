@@ -30,6 +30,7 @@ import '../../../../core/ui/task_surface.dart';
 import '../../application/assign_payment_plan.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
+import 'assign_payment_days.dart';
 import 'assign_payment_lines.dart';
 import 'invoicing_home.dart' show InvoicingSource;
 import 'invoicing_reads.dart';
@@ -205,7 +206,7 @@ class _AssignPaymentBodyState extends ConsumerState<_AssignPaymentBody> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SheetShell(
-      title: l10n.moneyRecordPayment,
+      title: l10n.assignPaymentTitle,
       children: [
         const SizedBox(height: AppSpacing.md),
         if (_outcome case final done?)
@@ -277,10 +278,7 @@ class _AssignPaymentBodyState extends ConsumerState<_AssignPaymentBody> {
                 moneyIn.formatMinor(payment.receivedCents),
               ),
       ),
-      Text(
-        format.date(payment.entry.on),
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      AssignPaymentDays(payment.entry),
       const FormGap(),
     ];
     if (rows.isEmpty) {

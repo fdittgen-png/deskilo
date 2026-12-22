@@ -2095,6 +2095,24 @@
       }
     }
   },
+  "assignPaymentCreditOn": "Credit of {day}",
+  "@assignPaymentCreditOn": {
+    "description": "The day the account credit being allocated was made.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentCreditReceipt": "From the payment received on {day}",
+  "@assignPaymentCreditReceipt": {
+    "description": "Below the day of a credit: the day of the payment it came from.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "assignPaymentFull": "{count, plural, one{1 invoice paid in full} other{{count} invoices paid in full}}",
   "@assignPaymentFull": {
     "description": "#3671: assign a payment to invoices (assignPaymentFull)",
@@ -2146,6 +2164,15 @@
     "description": "#3671: assign a payment to invoices (assignPaymentReceived)",
     "placeholders": {
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "assignPaymentReceivedOn": "Received on {day}",
+  "@assignPaymentReceivedOn": {
+    "description": "The day the payment being allocated was received.",
+    "placeholders": {
+      "day": {
         "type": "String"
       }
     }
@@ -2205,6 +2232,10 @@
         "type": "String"
       }
     }
+  },
+  "assignPaymentTitle": "Allocate existing payment",
+  "@assignPaymentTitle": {
+    "description": "Title of the sheet that allocates a payment already recorded, or a credit, to invoices."
   },
   "assignPaymentUsedHead": "Received {received} · already assigned {assigned} · left {left}",
   "@assignPaymentUsedHead": {
@@ -4010,6 +4041,31 @@
   "@bankAccountsTitle": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
   },
+  "bankAllocationsElsewhere": "{amount} is no longer credit: a later invoice deducted it, or it was moved to another customer.",
+  "@bankAllocationsElsewhere": {
+    "description": "Line of that dialog for money that is on none of the listed invoices and is not credit any more. amount is formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsReceived": "{amount} received on {day}",
+  "@bankAllocationsReceived": {
+    "description": "First line of that dialog: the amount of the movement, already formatted with its currency, and its value day.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankAllocationsTitle": "Where the money went",
+  "@bankAllocationsTitle": {
+    "description": "Title of the dialog that lists the invoices money in paid."
+  },
   "bankBasisAmount": "same amount and payer",
   "@bankBasisAmount": {
     "description": "#2380 Why suggested: same amount, same payer, recent."
@@ -4372,6 +4428,30 @@
     "description": "#5136 Result of an import whose statement is imported while its file could not be stored. The placeholder imported is the whole sentence of what the import added, with its full stop.",
     "placeholders": {
       "imported": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocated": "{count, plural, one{{count} invoice} other{{count} invoices}} · {allocated} allocated · {credit} credit",
+  "@bankLineAllocated": {
+    "description": "Movement status: money in that paid several invoices, or left a credit. count is the number of invoices, allocated what they took together, credit what is still credit; both are formatted amounts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "allocated": {
+        "type": "String"
+      },
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "bankLineAllocatedPending": "{allocation}: awaiting approval",
+  "@bankLineAllocatedPending": {
+    "description": "Movement status when a part of the money awaits approval. allocation is the text of bankLineAllocated.",
+    "placeholders": {
+      "allocation": {
         "type": "String"
       }
     }
@@ -14736,6 +14816,84 @@
   "creditMoveTitle": "Move this payment",
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
+  },
+  "customerAddressAdd": "New address",
+  "@customerAddressAdd": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressArchivedRefused": "An archived address is not the default. Take it back first.",
+  "@customerAddressArchivedRefused": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressCountryUnknown": "Choose a country from the list.",
+  "@customerAddressCountryUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefault": "Default for delivery",
+  "@customerAddressDefault": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressDefaultHint": "It replaces the default this customer has now.",
+  "@customerAddressDefaultHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressEditTitle": "Edit the address",
+  "@customerAddressEditTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabel": "Name of the address",
+  "@customerAddressLabel": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelHint": "Your own word for it, for example Warehouse",
+  "@customerAddressLabelHint": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressLabelInvalid": "{max, plural, one{Give the address a name of at most {max} character.} other{Give the address a name of at most {max} characters.}}",
+  "@customerAddressLabelInvalid": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "80"
+      }
+    }
+  },
+  "customerAddressNewTitle": "New address of the customer",
+  "@customerAddressNewTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressPlaceMissing": "Give a street, a postal code or a city.",
+  "@customerAddressPlaceMissing": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressRecipient": "Recipient",
+  "@customerAddressRecipient": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressSaveFailed": "The address was not saved. Try again.",
+  "@customerAddressSaveFailed": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressStale": "Someone changed this address meanwhile. Close it and open it again.",
+  "@customerAddressStale": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressTooLong": "This text is too long.",
+  "@customerAddressTooLong": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressUnknown": "This address is no longer one of the customer’s. Nothing was saved.",
+  "@customerAddressUnknown": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesNone": "No other address yet.",
+  "@customerAddressesNone": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
+  },
+  "customerAddressesTitle": "Other addresses",
+  "@customerAddressesTitle": {
+    "description": "the other addresses in a customer's record: a label, a hint or a refusal"
   },
   "customerCapacityBusiness": "Business",
   "@customerCapacityBusiness": {
@@ -57153,6 +57311,49 @@
   "@sessionRoomAdd": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomAdd"
   },
+  "sessionRoomCancelAction": "Cancel the reservation",
+  "@sessionRoomCancelAction": {
+    "description": "the button that cancels a room reservation, on the reservation and in the question"
+  },
+  "sessionRoomCancelBody": "{room}, {when}. The room is free again for everyone.",
+  "@sessionRoomCancelBody": {
+    "description": "the question before a room reservation is cancelled: which one",
+    "placeholders": {
+      "room": {
+        "type": "String",
+        "description": "the name of the room"
+      },
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
+  "sessionRoomCancelKeep": "Keep it",
+  "@sessionRoomCancelKeep": {
+    "description": "the question before a room reservation is cancelled: leaves it as it is"
+  },
+  "sessionRoomCancelLost": "No answer came. Cancel it again: nothing is cancelled twice.",
+  "@sessionRoomCancelLost": {
+    "description": "no answer came to the cancelling of a room reservation: asking again is safe"
+  },
+  "sessionRoomCancelTitle": "Cancel this reservation?",
+  "@sessionRoomCancelTitle": {
+    "description": "the question before a room reservation is cancelled"
+  },
+  "sessionRoomCancelled": "The reservation is cancelled. The room is free again.",
+  "@sessionRoomCancelled": {
+    "description": "said once a room reservation is cancelled"
+  },
+  "sessionRoomCancelledLeft": "{count, plural, one{The reservation is cancelled. {count} session planned in it stays on the timetable.} other{The reservation is cancelled. {count} sessions planned in it stay on the timetable.}}",
+  "@sessionRoomCancelledLeft": {
+    "description": "said once a room reservation is cancelled: the sessions given inside it stay",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionRoomCapacity": "Capacity",
   "@sessionRoomCapacity": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomCapacity"
@@ -57193,6 +57394,15 @@
       }
     }
   },
+  "sessionRoomClashReserved": "{when}, while the room is reserved",
+  "@sessionRoomClashReserved": {
+    "description": "one clash under a class room: when the booking is, while a reservation holds the room",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRoomClashWhen": "{when}, during {className}",
   "@sessionRoomClashWhen": {
     "description": "#4719 one clash under a class room: when the booking is, and the class it meets",
@@ -57205,13 +57415,22 @@
       }
     }
   },
-  "sessionRoomClashesHint": "Move or cancel each booking, or the class.",
+  "sessionRoomClashesHint": "Move or cancel each booking, or the class or reservation it meets.",
   "@sessionRoomClashesHint": {
     "description": "#4719 the rooms list, under the clashes of a class room: what the owner does about them"
   },
-  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}",
+  "sessionRoomClashesTitle": "{count, plural, one{1 booking meets its classes or reservations} other{{count} bookings meet its classes or reservations}}",
   "@sessionRoomClashesTitle": {
     "description": "#4719 the rooms list, under a class room: how many bookings of its place meet its planned classes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionRoomCopyHeld": "{count, plural, one{{count} class was not copied: its room is reserved then.} other{{count} classes were not copied: their room is reserved then.}}",
+  "@sessionRoomCopyHeld": {
+    "description": "copying last week in the planner: the classes left out because somebody holds their room then",
     "placeholders": {
       "count": {
         "type": "int"
@@ -57222,6 +57441,22 @@
   "@sessionRoomEdit": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomEdit"
   },
+  "sessionRoomHoldTaken": "Taken",
+  "@sessionRoomHoldTaken": {
+    "description": "a room held, for a reader who may not know by whom or what for"
+  },
+  "sessionRoomHoldWaits": "Waits for an approval",
+  "@sessionRoomHoldWaits": {
+    "description": "a reservation, or a free room in the sheet, that waits for an approval"
+  },
+  "sessionRoomHoldsMine": "My rooms this week",
+  "@sessionRoomHoldsMine": {
+    "description": "the day page, one’s own: the heading over the rooms the reader holds this week"
+  },
+  "sessionRoomHoldsTitle": "Rooms reserved",
+  "@sessionRoomHoldsTitle": {
+    "description": "the day page and the planner: the heading over the rooms held that day"
+  },
   "sessionRoomKind": "Kind of room",
   "@sessionRoomKind": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomKind"
@@ -57230,9 +57465,45 @@
   "@sessionRoomKindHint": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomKindHint"
   },
+  "sessionRoomMoveAction": "Move the reservation",
+  "@sessionRoomMoveAction": {
+    "description": "the button that moves a room reservation, and the title of its sheet"
+  },
+  "sessionRoomMoveSubmit": "Move",
+  "@sessionRoomMoveSubmit": {
+    "description": "the button that moves the reservation"
+  },
+  "sessionRoomMoveWaits": "This reservation waits for an approval. Once you move it, somebody else than you decides on it.",
+  "@sessionRoomMoveWaits": {
+    "description": "moving a reservation that waits for an approval: whoever moves it does not decide it"
+  },
+  "sessionRoomMoved": "The reservation is moved: {when}.",
+  "@sessionRoomMoved": {
+    "description": "said once a reservation is moved",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
+  "sessionRoomMovedWaits": "The reservation is moved: {when}. Somebody else now decides on it.",
+  "@sessionRoomMovedWaits": {
+    "description": "said once a reservation is moved and waits for an approval",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
   "sessionRoomNameTaken": "Another room in use already has this name.",
   "@sessionRoomNameTaken": {
     "description": "#3630 a room's name is unique among the rooms in use"
+  },
+  "sessionRoomNeeded": "Choose a room that is free.",
+  "@sessionRoomNeeded": {
+    "description": "the sheet that reserves a room: no room was chosen"
   },
   "sessionRoomNew": "New room",
   "@sessionRoomNew": {
@@ -57249,6 +57520,128 @@
   "sessionRoomPlaceNotice": "A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words"
+  },
+  "sessionRoomPlanClass": "Plan a class here",
+  "@sessionRoomPlanClass": {
+    "description": "the button on a reservation for the sessions of the business: opens the class form inside it"
+  },
+  "sessionRoomPlanClassHint": "It goes into the planner’s draft: customers see nothing until you publish it.",
+  "@sessionRoomPlanClassHint": {
+    "description": "under the button that plans a class in a reservation: who sees what until it is published"
+  },
+  "sessionRoomPurposeBusiness": "Sessions of the business",
+  "@sessionRoomPurposeBusiness": {
+    "description": "a purpose of a room reservation: the sessions of the business, given by the practitioner"
+  },
+  "sessionRoomPurposeNeeded": "Choose what the room is for.",
+  "@sessionRoomPurposeNeeded": {
+    "description": "the sheet that reserves a room: nothing was chosen under the purpose"
+  },
+  "sessionRoomPurposeNotBookable": "Cleaning or maintenance",
+  "@sessionRoomPurposeNotBookable": {
+    "description": "a purpose of a room reservation that blocks the room for nobody, and what such a block is called in the planner"
+  },
+  "sessionRoomPurposeOwnWork": "The practitioner’s own clients",
+  "@sessionRoomPurposeOwnWork": {
+    "description": "a purpose of a room reservation: the practitioner’s own clients"
+  },
+  "sessionRoomPurposeTitle": "What is the room for?",
+  "@sessionRoomPurposeTitle": {
+    "description": "the sheet that reserves a room: the question what the room is for"
+  },
+  "sessionRoomRequested": "Asked for: {when}. The room is kept for you until it is decided.",
+  "@sessionRoomRequested": {
+    "description": "said once a reservation that waits for an approval was asked for",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
+  "sessionRoomReserveAction": "Reserve a room",
+  "@sessionRoomReserveAction": {
+    "description": "the button that opens the sheet to reserve a room, and the title of that sheet"
+  },
+  "sessionRoomReserveDay": "Day",
+  "@sessionRoomReserveDay": {
+    "description": "the sheet that reserves a room: the label of the day"
+  },
+  "sessionRoomReserveEarlier": "Your reservation from before was made after all: {when}. Tap Reserve again if you want this one too.",
+  "@sessionRoomReserveEarlier": {
+    "description": "before another reservation is sent: the one confirmed before, whose answer was lost, had been made",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
+  "sessionRoomReserveFailed": "That did not work. Nothing was changed.",
+  "@sessionRoomReserveFailed": {
+    "description": "a room could not be reserved, moved or cancelled, for a reason the app has no words for"
+  },
+  "sessionRoomReserveFrom": "From {time}",
+  "@sessionRoomReserveFrom": {
+    "description": "the button with the start of a room reservation; a tap changes it",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "the start, already formatted"
+      }
+    }
+  },
+  "sessionRoomReserveLead": "While it is reserved, the room is taken: nobody else is given a class, an appointment or a booking there.",
+  "@sessionRoomReserveLead": {
+    "description": "the sheet that reserves a room: what a reservation does"
+  },
+  "sessionRoomReserveLost": "No answer came. Tap the button again: it is made only once.",
+  "@sessionRoomReserveLost": {
+    "description": "no answer came to a reservation or a move: sending it again is safe"
+  },
+  "sessionRoomReserveNoRooms": "There is no room yet: add one under Session rooms.",
+  "@sessionRoomReserveNoRooms": {
+    "description": "the sheet that reserves a room: the business has no room in use"
+  },
+  "sessionRoomReserveNote": "Note (optional)",
+  "@sessionRoomReserveNote": {
+    "description": "the sheet that reserves a room: the label of the note"
+  },
+  "sessionRoomReserveNoteHelper": "Read by the practitioner it is for and by whoever manages the services.",
+  "@sessionRoomReserveNoteHelper": {
+    "description": "the sheet that reserves a room: who reads the note"
+  },
+  "sessionRoomReserveRoomsLater": "Choose what the room is for and the time to see which rooms are free.",
+  "@sessionRoomReserveRoomsLater": {
+    "description": "the sheet that reserves a room: the rooms are listed once the purpose and the time are known"
+  },
+  "sessionRoomReserveSubmit": "Reserve",
+  "@sessionRoomReserveSubmit": {
+    "description": "the button that reserves the room"
+  },
+  "sessionRoomReserveUntil": "Until {time}",
+  "@sessionRoomReserveUntil": {
+    "description": "the button with the end of a room reservation; a tap changes it",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "the end, already formatted"
+      }
+    }
+  },
+  "sessionRoomReserved": "The room is reserved: {when}.",
+  "@sessionRoomReserved": {
+    "description": "said once a room is reserved",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "description": "when it is, already formatted: a day and hours"
+      }
+    }
+  },
+  "sessionRoomTimesOrder": "The end comes after the start.",
+  "@sessionRoomTimesOrder": {
+    "description": "the sheet that reserves a room: the end is not after the start"
   },
   "sessionRoomsEmpty": "No room yet.",
   "@sessionRoomsEmpty": {

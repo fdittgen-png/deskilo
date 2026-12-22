@@ -25,7 +25,7 @@ class InvoiceOrderPayment extends ConsumerWidget {
 
   /// Whether an order can stand behind [invoice]: one issued line by line. The orders are not read for a month's invoice
   /// nor for a credit note, which are never an order's.
-  bool get _canBeAnOrders => invoice.source == 'standalone' && !invoice.isCreditNote;
+  bool get _canBeAnOrders => invoice.isStandalone && !invoice.isCreditNote;
 
   Future<void> _record(BuildContext context, WidgetRef ref, CustomerOrder order) async {
     final done = await showRegisterPaymentSheet(

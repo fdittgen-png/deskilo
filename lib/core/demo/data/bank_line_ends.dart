@@ -19,6 +19,7 @@ import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'bank_unmatch_in.dart' show DemoLinePart, DemoReportedPayment, demoRequireIssueRight;
 import 'demo_money.dart';
+import 'money/demo_payment_apply.dart' show demoStillDue;
 import 'purchase_repository.dart';
 import 'purchases/demo_purchases_domain.dart';
 
@@ -463,4 +464,68 @@ mixin DemoBankLineCloses implements BankStatementRepository {
     reopenings[requestId] = (lineId: lineId, reason: reason.trim());
     return setLine(lineId, BankLineStatus.open, end: (payout: null, setAside: null));
   }
+}
+
+/// [line] with where its money went, by the server's rules (bank_line_money_in and payment_left_cents of 1281): the
+/// parts of its payment, then the parts paid from each credit a part made, and what of them all is still free. Read
+/// now from [money]; [paymentId] is the payment the line became, null for none.
+StoredBankLine demoWithAllocations(DemoMoney money, StoredBankLine line, String? paymentId) {
+  if (!line.isMoneyIn) return line;
+  final parts = <BankAllocation>[];
+  var left = 0;
+  // The line follows a payment moved to another customer, as the server points it at the new credit.
+  var received = paymentId;
+  while (money.movedCredits.containsKey(received)) {
+    received = money.movedCredits[received];
+  }
+  final ledgers = [?received];
+  for (var i = 0; i < ledgers.length; i++) {
+    final id = ledgers[i];
+    for (final MapEntry(key: invoiceId, value: match) in money.invoiceMatchesStore.entries) {
+      // A match without rows of its own is its one payment.
+      final rows = money.invoiceMatchPaymentsStore[invoiceId] ?? [match];
+      for (final row in rows.where((r) => r.paymentLedgerId == id)) {
+        final invoice = money.invoices.where((x) => x.id == invoiceId).firstOrNull;
+        if (invoice == null) continue;
+        final made = _creditMadeBy(money, id, invoiceId);
+        if (made != null) ledgers.add(made.id);
+        parts.add(_part(money, invoice, match, row, row.paidCents - (made?.amountCents ?? 0)));
+      }
+    }
+    left += _left(money, id);
+  }
+  return line.copyWith(allocated: (parts: parts, creditLeft: left));
+}
+
+/// The credit the match of [invoiceId] by [paymentId] made, if it made one.
+LedgerEntry? _creditMadeBy(DemoMoney money, String paymentId, String invoiceId) => money.ledger
+    .where((e) => money.creditsMade[e.id] == (paymentId: paymentId, invoiceId: invoiceId))
+    .firstOrNull;
+
+/// The part [row] of [invoice] as the server says it; [cents] is without the credit it made.
+BankAllocation _part(DemoMoney money, Invoice invoice, InvoiceMatch match, InvoiceMatch row, int cents) {
+  final due = demoStillDue(money, invoice);
+  final closed = invoice.isVoided || invoice.settledByInvoiceId != null || match.writeoffAt != null;
+  return BankAllocation(
+    invoiceId: invoice.id,
+    number: invoice.number,
+    amountCents: cents,
+    stillDueCents: closed || due < 0 ? 0 : due,
+    pending: match.pending,
+    day: DateTime.utc(row.matchedAt.year, row.matchedAt.month, row.matchedAt.day),
+  );
+}
+
+/// What is free of ledger credit [id]: nothing once moved, or once a later invoice of its month deducted it.
+int _left(DemoMoney money, String id) {
+  final entry = money.ledger.where((e) => e.id == id).firstOrNull;
+  if (entry == null || money.movedCredits.containsKey(id)) return 0;
+  final deducted = money.invoices.any(
+    (i) =>
+        i.memberId == entry.memberId &&
+        !i.isVoided &&
+        i.period == entry.period &&
+        i.issuedAt.isAfter(entry.createdAt),
+  );
+  return deducted ? 0 : money.remainingOf(entry);
 }
