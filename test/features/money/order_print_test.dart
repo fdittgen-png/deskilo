@@ -7,6 +7,9 @@
 // them (the net, the VAT per rate, the total) — and no invoice number: nothing
 // was invoiced. A draft has no document. Quick view, save or share like every
 // report.
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/share/file_sharer.dart';
@@ -14,20 +17,29 @@ import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
+import 'package:deskilo/features/money/domain/invoice_report.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
+import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
+import 'package:deskilo/features/money/presentation/report_layout_actions.dart';
+import 'package:deskilo/features/money/presentation/report_layout_defaults.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:pdf/widgets.dart' as pw;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pdf_text.dart';
 import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
@@ -152,6 +164,38 @@ String _previewText(WidgetTester tester) => tester
     .map((t) => t.data ?? t.textSpan?.toPlainText() ?? '')
     .join('\n');
 
+const _write = bool.fromEnvironment('WRITE_GOLDEN');
+
+/// The words the bands print of an order with [data], one block per line.
+String _bandWords(Map<String, Object?> data, AppLocalizations l10n) {
+  final report = renderReportBands(bands: tradingDocumentBands('order', l10n), data: data)!;
+  return [
+    for (final b in [...report.header, ...report.body, ...report.footer])
+      switch (b) {
+        ReportHeading(:final text) || ReportSubheading(:final text) || ReportText(:final text) || ReportMuted(:final text) => text,
+        ReportTableRow(:final cells) => cells.join(' | '),
+        _ => '',
+      },
+  ].join('\n');
+}
+
+/// The words the letter standard's PDF prints of an order with [data], one page per line.
+Future<String> _letterWords(Map<String, Object?> data, AppLocalizations l10n) async {
+  final bytes = await tryLayoutPdf(
+    layoutXml: resolveLayoutXmlFor(
+      template: const InvoicePdfTemplate(),
+      kindId: 'order',
+      letterStandard: true,
+      l10n: l10n,
+    )!,
+    data: data,
+    what: 'order',
+    print: LayoutPrint(documentTitle: 'order', pageLabel: l10n.invoicePdfPage),
+    font: (asset) async => pw.Font.ttf(ByteData.sublistView(File(asset).readAsBytesSync())),
+  );
+  return pdfPageLines(bytes!).join('\n');
+}
+
 void main() {
   testWidgets(
     'a confirmed order opens as its confirmation: its reference, the customer, the days it was taken and is '
@@ -214,7 +258,7 @@ void main() {
       unitQuantity: (_, _) => null,
     );
 
-    CustomerOrder orderOf({String? requestedOn}) {
+    CustomerOrder orderOf({String? requestedOn, String type = 'sales'}) {
       Map<String, Object?> line(
         String label,
         String net,
@@ -250,6 +294,7 @@ void main() {
         'subject_id': 's',
         'reference': 'ORD-2026-0007',
         'status': 'confirmed',
+        'order_type': type,
         'origin_quote_id': 'q',
         'origin_quote_reference': 'QUO-0004',
         'revisions': [
@@ -302,6 +347,36 @@ void main() {
         issuedBy: '',
       );
       expect(data['wanted'], '');
+    });
+
+    /// What an order of the kind [type] prints with, in the language of [l10n].
+    Map<String, Object?> printed(AppLocalizations l10n, {String type = 'sales'}) {
+      final order = orderOf(requestedOn: '2026-11-19', type: type);
+      return orderReportData(
+        order,
+        order.current!,
+        customer: (name: 'Atelier Lumi', address: '3 rue des Arts'),
+        format: quoteFormatsFor(language: l10n.localeName, formatLocale: l10n.localeName, currency: 'EUR'),
+        issuedBy: 'Camille',
+        letterhead: const {'workspace': 'Atelier du Marché', 'workspace_address': '4 avenue de Castelnau'},
+      );
+    }
+
+    test('a sales order prints as it always did, in five languages, in the bands and in the letter', () async {
+      await initializeDateFormatting();
+      final said = StringBuffer();
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        final data = printed(l10n);
+        said
+          ..writeln('== ${l10n.localeName} bands')
+          ..writeln(_bandWords(data, l10n))
+          ..writeln('== ${l10n.localeName} letter')
+          ..writeln(await _letterWords(data, l10n));
+      }
+      final file = File('test/features/money/goldens/order_confirmation_printed.txt');
+      if (_write) file.writeAsStringSync('$said');
+      expect('$said', file.readAsStringSync(), reason: 'regenerate with --dart-define=WRITE_GOLDEN=true');
     });
   });
 }

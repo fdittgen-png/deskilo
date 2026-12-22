@@ -4,9 +4,11 @@
 -- delivery, the invoicing with its invoice number, the cancellation with its reason -- in time order, each with the
 -- member who acted. No table holds them. Two issuers share the work here: the owner drafts, confirms and delivers, an
 -- administrator who may issue amends, confirms the change, invoices and cancels. A coworker, an assistant session and
--- a reader of another order read nothing. Rolled back.
+-- a reader of another order read nothing. The cancellation names the member the cancel recorded, whoever writes the order
+-- later; an order cancelled before the column takes that member once, its audit columns kept. Asked by page the history
+-- comes newest first with a cursor; asked as the last release asks it is the whole array. Rolled back.
 begin;
-select plan(16);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00050782' || lpad(n::text, 4, '0'))::uuid;
@@ -139,6 +141,73 @@ select set_config('h.b', pg_temp.history(2, current_setting('o.b')::uuid), false
 select is(pg_temp.field(current_setting('h.b'), 'kind') || '|' || pg_temp.who(current_setting('h.b')),
   'created,confirmed,cancelled|owner,owner,admin', 'created, confirmed, cancelled, each by who acted');
 select is(current_setting('h.b')::jsonb -> 2 ->> 'reason', 'changed plans', 'the cancellation carries its reason');
+
+-- a later write to the order, by the owner, names nobody else
+do $later$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  update public.customer_orders set ship_dates_version = ship_dates_version + 1 where id = current_setting('o.b')::uuid;
+end
+$later$;
+select is((select modified_by_user from public.customer_orders where id = current_setting('o.b')::uuid), pg_temp.u(1),
+  'fixture: the owner wrote the cancelled order last');
+select is(pg_temp.who(pg_temp.history(2, current_setting('o.b')::uuid)), 'owner,owner,admin',
+  'the cancellation still names the administrator who cancelled');
+
+-- an order cancelled before the column: the account that wrote it last cancelled it
+alter table public.customer_orders disable trigger zz_system_columns_stamp;
+update public.customer_orders
+   set cancelled_by_member_id = null, modified_by_user = pg_temp.u(2), modified_datetime = now() + interval '1 day'
+ where id = current_setting('o.b')::uuid;
+update public.customer_orders o
+   set cancelled_by_member_id = (select m.id from public.members m
+                                  where m.workspace_id = o.workspace_id and m.user_id = o.modified_by_user limit 1)
+ where o.status = 'cancelled' and o.cancelled_by_member_id is null;
+alter table public.customer_orders enable trigger zz_system_columns_stamp;
+select is((select concat_ws('|', cancelled_by_member_id = pg_temp.u(202), modified_by_user = pg_temp.u(2),
+                            modified_datetime = now() + interval '1 day')
+             from public.customer_orders where id = current_setting('o.b')::uuid), 't|t|t',
+  'an order cancelled before takes the person once, and its audit columns stay as they were');
+
+-- ── by page ──
+-- a third order with 45 deliveries, five of them at each instant, the first five at the instant of its confirmation
+select set_config('o.c', pg_temp.draft()::text, false);
+do $many$
+begin
+  perform pg_temp.act(1, format('select public.confirm_customer_order_v1(%%L, %L, 1, 1)::text', current_setting('o.c')));
+  insert into public.goods_deliveries (workspace_id, source_kind, source_id, request_id, delivered_by_member_id, delivered_at)
+  select pg_temp.u(101), 'order', current_setting('o.c')::uuid, gen_random_uuid(), pg_temp.u(201), now() - make_interval(mins => n / 5)
+    from generate_series(0, 44) n;
+end
+$many$;
+-- a page of p_o's history as user n reads it
+create function pg_temp.page(n int, p_o uuid, p_limit int, p_before jsonb) returns text language sql as $$
+  select pg_temp.run_as(n, format('select public.customer_order_history_v1(%L, %L, %L::integer, %L::jsonb)::text',
+    pg_temp.u(101), p_o, p_limit, p_before))
+$$;
+select set_config('p.1', pg_temp.page(1, current_setting('o.c')::uuid, 20, null), false);
+select set_config('p.2', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('p.1')::jsonb -> 'next'), false);
+select set_config('p.3', pg_temp.page(1, current_setting('o.c')::uuid, 20, current_setting('p.2')::jsonb -> 'next'), false);
+select is((select string_agg(jsonb_array_length(current_setting('p.' || n)::jsonb -> 'events')::text
+                               || case when jsonb_typeof(current_setting('p.' || n)::jsonb -> 'next') = 'object' then '+' else '.' end,
+                             ',' order by n) from generate_series(1, 3) n), '20+,20+,7.',
+  '47 events by pages of 20: twenty, twenty and the rest, and only the last page names no next');
+select is((select jsonb_agg(e order by n desc, i desc)
+             from generate_series(1, 3) n, jsonb_array_elements(current_setting('p.' || n)::jsonb -> 'events') with ordinality t(e, i)),
+  pg_temp.history(1, current_setting('o.c')::uuid)::jsonb,
+  'the pages turned round are the whole history asked without a page: nothing twice, nothing missing, also at one instant');
+select is(jsonb_typeof(pg_temp.page(1, current_setting('o.c')::uuid, null, null)::jsonb), 'array',
+  'asked without a page it answers the array the last release reads');
+insert into public.goods_deliveries (workspace_id, source_kind, source_id, request_id, delivered_by_member_id)
+select pg_temp.u(101), 'order', current_setting('o.c')::uuid, gen_random_uuid(), pg_temp.u(201) from generate_series(1, 10);
+select is((select string_agg(jsonb_array_length(p::jsonb -> 'events')::text, ',' order by i)
+             from (values (1, pg_temp.page(1, current_setting('o.c')::uuid, 500, null)),
+                          (2, pg_temp.page(1, current_setting('o.c')::uuid, null, current_setting('p.2')::jsonb -> 'next'))) t(i, p)),
+  '50,7', 'a page holds fifty at most, also when only the cursor is given');
+select is(pg_temp.page(1, current_setting('o.c')::uuid, 20, '{"at": "yesterday", "rank": 1}'::jsonb), 'ERR DKQ06 before',
+  'a cursor the server did not give is refused');
+select is(pg_temp.code(pg_temp.page(3, current_setting('o.c')::uuid, 20, null)), 'DKN01',
+  'a coworker reads no page either');
 
 -- ── who may read it ──
 select is(pg_temp.code(pg_temp.history(3, current_setting('o.a')::uuid)), 'DKN01',
