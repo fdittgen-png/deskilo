@@ -2,16 +2,26 @@
 import '../../../core/codes/pg_code.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/bi_batch.dart';
+import '../domain/bi_windowed_figure.dart';
 import '../domain/kpi_contract.dart';
+
+/// Reads the whole answer of one function for whole months, on its own.
+typedef WindowedFigureReader = Future<Object> Function(
+  BiWindowedFigure figure,
+  String workspaceId, {
+  required String fromMonth,
+  required String toMonth,
+});
 
 /// The batch for readers that only know one figure at a time: each request
 /// is asked on its own, a failure is that request's alone, a refusal refuses
 /// the batch. No snapshot guarantee — only the server's batch has one.
 class FanOutBatchReader implements KpiBatchReader {
-  const FanOutBatchReader(this._seat, [this._finance]);
+  const FanOutBatchReader(this._seat, [this._finance, this._windowed]);
 
   final KpiRepository _seat;
   final FinanceKpiRepository? _finance;
+  final WindowedFigureReader? _windowed;
 
   @override
   Future<List<BiBatchEntry>> read(
@@ -30,12 +40,21 @@ class FanOutBatchReader implements KpiBatchReader {
         );
         return BiBatchEntry.seat(r.key, k);
       }
+      if ((r.figure, _windowed) case (final figure?, final windowed?)) {
+        final k = await windowed(
+          figure,
+          workspaceId,
+          fromMonth: r.fromMonth!,
+          toMonth: r.toMonth!,
+        );
+        return BiBatchEntry.windowed(r.key, k);
+      }
       final finance = _finance;
-      if (finance == null) {
+      if (r.figure != null || finance == null) {
         return BiBatchEntry.failed(
           r.key,
           code: PgCode.featureNotSupported,
-          message: 'no finance reader',
+          message: 'no reader for ${r.metricId}',
         );
       }
       final k = await finance.summary(

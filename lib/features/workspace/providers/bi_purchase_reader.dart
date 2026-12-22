@@ -3,7 +3,6 @@
 // #2582 C1 — the purchase figures of the analytics page, read from
 // `kpi_purchases_summary` (0527): one read per workspace and months, shared
 // by the four cards, turned into the page's measure.
-import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../domain/bi_query.dart';
@@ -15,7 +14,6 @@ import 'kpi_providers.dart';
 
 /// #2582 — one purchase figure of [k]; a missing amount is unknown, never
 /// 0. The review queue is a count, in no currency.
-@visibleForTesting
 BiMeasure purchaseMeasure(
   PurchaseSummaryKpi k,
   String moduleId, {
@@ -88,7 +86,6 @@ Future<BiResult> biPurchaseResult(
 
 /// #2582 C2 — one cost figure of [k]; a missing amount (an equipment
 /// register switched off, an inexact amount) is unknown, never 0.
-@visibleForTesting
 BiMeasure costMeasure(
   CostSummaryKpi k,
   String moduleId, {

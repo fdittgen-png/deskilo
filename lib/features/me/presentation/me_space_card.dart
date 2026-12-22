@@ -47,6 +47,12 @@ class MeSpaceCard extends ConsumerWidget {
   static const double labelExtras =
       AppSpacing.md * 2 + 8 + AppSpacing.sm + AppSpacing.sm;
 
+  /// The least height of a button.
+  static const double buttonHeight = 52;
+
+  /// The most lines the label takes, and the count in words.
+  static const int textLines = 2;
+
   final Workspace space;
   final Member? member;
   final bool lastUsed;
@@ -78,8 +84,45 @@ class MeSpaceCard extends ConsumerWidget {
     if (waiting > 0) l10n.meSpaceNotifications(waiting),
   ].join(' · ');
 
+  /// Whether the [count] in words stands whole next to [label], or under it,
+  /// in a button [width] wide: no word broken, and within the button's own
+  /// height, so a row with a count is as tall as one without.
+  static bool countFits(
+    BuildContext context, {
+    required String label,
+    required String count,
+    required double width,
+    required bool lastUsed,
+  }) {
+    final theme = Theme.of(context).textTheme;
+    final room =
+        width - AppSpacing.md * 2 - AppSpacing.sm - (lastUsed ? 16 + AppSpacing.xs : 8 + AppSpacing.sm);
+    if (room <= 0) return false;
+    TextPainter laidOut(String text, TextStyle? style) => TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: textLines,
+    )..layout(maxWidth: room);
+    final said = laidOut(label, theme.labelLarge?.strong);
+    final counted = laidOut(count, theme.labelSmall);
+    final oneRow = said.width + AppSpacing.sm + counted.width <= room;
+    final fits =
+        !counted.didExceedMaxLines &&
+        counted.minIntrinsicWidth <= room &&
+        (oneRow || said.height + counted.height <= buttonHeight);
+    said.dispose();
+    counted.dispose();
+    return fits;
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) => LayoutBuilder(
+    builder: (context, constraints) => _button(context, ref, constraints.maxWidth),
+  );
+
+  /// The button of this side, in the [width] its row gives it.
+  Widget _button(BuildContext context, WidgetRef ref, double width) {
     final l10n = context.l10n;
     final role = member == null ? null : memberRoleLabel(l10n, member!);
     final demo = DemoEnvironment.maybeOf(context) != null;
@@ -101,7 +144,14 @@ class MeSpaceCard extends ConsumerWidget {
     // a block, so the list stays calm.
     final openLabel = openLabelOf(l10n, space);
     final named = waiting > 0 &&
-        WindowClass.of(context).index >= WindowClass.expanded.index;
+        WindowClass.of(context).index >= WindowClass.expanded.index &&
+        countFits(
+          context,
+          label: openLabel,
+          count: l10n.meSpaceNotifications(waiting),
+          width: width,
+          lastUsed: lastUsed,
+        );
     final tone = isProd
         ? AppEnvironmentColors.productionOf(brightness)
         : AppEnvironmentColors.developmentOf(brightness);
@@ -123,7 +173,7 @@ class MeSpaceCard extends ConsumerWidget {
                 key: ValueKey('me-space-${space.id}'),
                 style: FilledButton.styleFrom(
                   padding: AppSpacing.mdH,
-                  minimumSize: const Size(48, 52),
+                  minimumSize: const Size(48, buttonHeight),
                   shape: const RoundedRectangleBorder(
                     borderRadius: AppRadius.lgAll,
                   ),
@@ -168,8 +218,8 @@ class MeSpaceCard extends ConsumerWidget {
 }
 
 /// What the button of one side says: its label, the dot or the "last used"
-/// mark, and (from the desk's width) the count in words (#4071). A screen
-/// reader gets the label and the named count as one phrase.
+/// mark, and (from the desk's width, where it fits whole) the count in words
+/// (#4071); where it does not fit, the badge shows the number. A screen reader gets the label and the named count as one phrase.
 class _SpaceButtonLabel extends StatelessWidget {
   const _SpaceButtonLabel({
     required this.spaceId,
@@ -216,25 +266,29 @@ class _SpaceButtonLabel extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
           ],
           Flexible(
-            child: Text(
-              openLabel,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-              style: text.labelLarge?.strong,
+            // Beside the label while one line holds both, else under it.
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.sm,
+              children: [
+                Text(
+                  openLabel,
+                  maxLines: MeSpaceCard.textLines,
+                  textAlign: TextAlign.center,
+                  style: text.labelLarge?.strong,
+                ),
+                if (named)
+                  Text(
+                    l10n.meSpaceNotifications(waiting),
+                    key: ValueKey('me-space-count-$spaceId'),
+                    maxLines: MeSpaceCard.textLines,
+                    textAlign: TextAlign.center,
+                    style: text.labelSmall,
+                  ),
+              ],
             ),
           ),
-          if (named) ...[
-            const SizedBox(width: AppSpacing.sm),
-            Flexible(
-              child: Text(
-                l10n.meSpaceNotifications(waiting),
-                key: ValueKey('me-space-count-$spaceId'),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                style: text.labelSmall,
-              ),
-            ),
-          ],
         ],
       ),
     );
