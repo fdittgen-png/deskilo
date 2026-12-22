@@ -30,8 +30,6 @@ const VAT = 6751;
 const LEFT = { pass: 9, trial: 0 };
 const READS_LEFT = 'reads what the pass and the trial still hold after one class';
 
-const BUSINESS = 'Yoga Lumen';
-
 const nameOf = (client) => client.first + ' ' + client.last;
 
 /** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
@@ -207,11 +205,8 @@ async function bePaid(owner, t) {
     await app.tap(SAVE);
     await app.see('Current account');
   });
+  await startOver(owner, t); // the page of the bank does not know the invoices of the desk yet
   await owner.step('reads the bank statement in', async (app) => {
-    // the page of the bank hears of the invoices of the desk by a live update, and the local server sends none
-    await app.reload();
-    await app.click(BUSINESS + ' · '); // the app starts over at the person's own page: "Yoga Lumen · Test business"
-    await app.idle();
     await open(app, money, t('bankStatementsTitle'));
     await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...lines, ''].join('\n'));
     await app.tap(t('bankFormatCsv'));
@@ -273,7 +268,7 @@ export default {
   failsAt: READS_LEFT,
   async run({ owner, t }) {
     await signIn(owner, t);
-    await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
+    await createBusiness(owner, t, 'Yoga Lumen', { country: t('countryNameFR') });
     await becomeStudio(owner, t);
     await switchOn(owner, t, ['featureStandaloneInvoicingTitle', 'featureVatDeclarationsTitle', 'featureBankImportTitle']);
     await registerForVat(owner, t);

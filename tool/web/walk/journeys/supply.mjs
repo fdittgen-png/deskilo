@@ -4,7 +4,7 @@
 // back and the credit note. A second invoice has two VAT rates and is corrected too. The customer, a business of its
 // own, records that second invoice as its supplier's bill.
 import { fixedWords } from '../guard.mjs';
-import { createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
+import { createBusiness, MORE, open, registerForVat, SAVE, signIn, startOver, switchOn } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
 
@@ -40,7 +40,7 @@ const PANTRY_OWED = 69584;
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
 async function credit(seller, t, { text, quantity, credited, owed }) {
   await seller.step('credits ' + quantity + ' of "' + text + '"', async (app) => {
-    await app.tap(MORE);
+    await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
     await app.tap(t('invoiceCreditNoteAction'));
     await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
     await app.tap(t('invoiceCreditNoteSubmit'));
@@ -158,6 +158,7 @@ async function sell(seller, t) {
 
 /** An invoice typed line by line, with two VAT rates and no goods of the stock. */
 async function invoicePantry(seller, t) {
+  await startOver(seller, t); // the form does not know the customer yet
   await seller.step('starts an invoice by hand', async (app) => {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.tap(MORE);

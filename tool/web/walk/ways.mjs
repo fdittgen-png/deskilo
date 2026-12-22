@@ -69,6 +69,18 @@ export async function open(app, [group, fold], page) {
   await app.idle();
 }
 
+/**
+ * Loads the page again and goes back into the business. A page hears of what was made on another one by a live update,
+ * and the local server sends none, so it would go on without it. The app starts over at the person's own page.
+ */
+export async function startOver(person, t) {
+  await person.step('loads the page again and enters the business', async (app) => {
+    await app.reload();
+    await app.tap(t('meTestBusiness')); // each of these businesses is one for practice
+    await app.see(t('uxNavSales'));
+  });
+}
+
 /** Opens [page] from the settings of the business. */
 async function openSetting(app, t, page) {
   await app.tap(t('settingsTitle'));
