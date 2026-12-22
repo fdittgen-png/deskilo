@@ -5,6 +5,7 @@
 // the save fails, and is not offered to a person who may not change the business.
 import 'package:deskilo/features/money/domain/invoice_issue_readiness.dart';
 import 'package:deskilo/features/money/presentation/widgets/invoice_missing_banner.dart';
+import 'package:deskilo/features/money/presentation/widgets/master_data_pickers.dart';
 import 'package:deskilo/features/money/presentation/widgets/seller_facts_sheet.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -91,6 +92,8 @@ void main() {
           missing: missing,
           onFilled: () => filled++,
         ),
+        // the field a purchase order's line picks its VAT rate in
+        bottomNavigationBar: VatRatePicker(rateId: null, percent: null, undecided: true, label: _en.purchaseOrderVatRate, onChanged: (_) {}),
       ),
       size: size,
       overrides: [
@@ -161,6 +164,12 @@ void main() {
     final saved = workspaces.workspaces.first;
     expect((saved.vatRegime, saved.vatId), ('vat_registered', 'FR12812345678'));
     expect(money.vatRates.where((rate) => rate.isDefault).single.percent, 20);
+    // a purchase order's line offers them at once
+    await tester.tap(find.byType(VatRatePicker));
+    await tester.pumpAndSettle();
+    for (final percent in ['20', '10', '5.5', '2.1']) {
+      expect(find.textContaining('$percent%'), findsWidgets, reason: percent);
+    }
   });
 
   testWidgets('a small French business reads art. 293 B and gives its SIREN', (tester) async {

@@ -12,6 +12,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
+import '../../parity/parity_golden.dart';
 
 /// A French small business under article 293 B, with its SIREN as people write it and no VAT number.
 const _seller = InvoiceParty(
@@ -132,6 +133,16 @@ void main() {
       expect(doc.findAllElements('cac:TaxRepresentativeParty'), isEmpty);
       expect(doc.findAllElements('ram:SellerTaxRepresentativeTradeParty'), isEmpty);
     }
+  });
+
+  test('the file of a small business stays the committed one, in both syntaxes', () {
+    expectParity(
+      dir: 'test/parity/golden/e_invoice_exempt_seller',
+      text: {
+        'exempt_seller_ubl.xml': buildInvoiceUbl(_input(_seller)),
+        'exempt_seller_cii.xml': buildInvoiceCii(_input(_seller)),
+      },
+    );
   });
 
   group('a tax representative', () {

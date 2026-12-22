@@ -16,6 +16,8 @@ import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
+import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -182,6 +184,50 @@ void main() {
     expect(street(), '4 rue des Lilas');
     expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
     expect(find.byKey(const ValueKey('standalone-missing')), findsNothing);
+  });
+
+  testWidgets('after "We charge VAT" a line offers the usual rates of the country, the standard one by default', (tester) async {
+    await open(tester, const Size(1440, 900));
+    // the business as it starts: no answer, no rate
+    final spaces = fixture.workspaces.workspaces;
+    final mine = spaces.indexWhere((w) => w.id == container.read(currentWorkspaceProvider).value!.id);
+    spaces[mine] = spaces[mine].copyWith(countryCode: 'FR', vatRegime: 'not_subject', vatRegimeConfirmedAt: null, vatId: '');
+    fixture.money
+      ..vatRates = []
+      ..invoiceMissing = const ['seller_regime_unconfirmed'];
+    container
+      ..invalidate(myWorkspacesProvider)
+      ..invalidate(vatRatesProvider);
+    // the Demo answers on real timers
+    Future<void> until(bool Function() done) async {
+      for (var i = 0; i < 40 && !done(); i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 25)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(done(), isTrue);
+    }
+
+    await until(() => container.read(currentWorkspaceProvider).value?.vatRegime == 'not_subject');
+    await tester.runAsync(() => container.read(myMemberProvider.future));
+    await chooseCustomer(tester);
+    await fillLine(tester, quantity: '1');
+    expect(find.byKey(const ValueKey('standalone-line-0-rate')), findsNothing);
+    await tapVisible(tester, 'standalone-check');
+    final banner = await reveal(tester, 'standalone-missing');
+    await tester.tap(find.descendant(of: banner, matching: find.byKey(const ValueKey('inline-banner-action'))));
+    await settle(tester);
+    await tester.tap(find.byKey(const ValueKey('seller-facts-regime-vat_registered')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('seller-facts-vat-id')), 'FR12812345678');
+    fixture.money.invoiceMissing = const [];
+    await tester.tap(find.byKey(const ValueKey('seller-facts-save')));
+    await until(() => fixture.money.vatRates.isNotEmpty && container.read(businessChargesVatProvider));
+    await until(() => find.byKey(const ValueKey('standalone-preview')).evaluate().isNotEmpty);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('standalone-line-0-rate')), -200, scrollable: find.byType(Scrollable).first);
+    final rate = tester.widget<AppDropdownField<String?>>(find.byKey(const ValueKey('standalone-line-0-rate')));
+    expect(rate.items, hasLength(5), reason: 'the default and the four rates of France');
+    expect(rate.value, isNull, reason: "the business's default rate, without a choice");
+    expect(fixture.money.defaultVatPercent, 20);
   });
 
   testWidgets('an edit after the check withdraws the preview: the checked revision is the issued one', (tester) async {
