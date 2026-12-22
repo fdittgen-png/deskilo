@@ -28,7 +28,7 @@ XlsxSheet workspaceInvoicesSheet({
         'voided_at', 'replaces', 'detailed', 'last_sent_at', 'kind', 'title',
         'net', 'vat', 'vat_by_rate', 'due_on', 'issued_by',
         'document_language', 'format_locale', 'paper',
-        'credits',
+        'credits', 'payment_method',
       ],
       for (final i in invoices)
         [
@@ -44,6 +44,7 @@ XlsxSheet workspaceInvoicesSheet({
           day(i.dueOn), i.issuerName,
           i.documentLanguage, i.formatLocale, i.paper,
           numberOf[i.creditOfInvoiceId],
+          if (i.paymentMethod.isEmpty) null else i.paymentMethod,
         ],
     ],
   );

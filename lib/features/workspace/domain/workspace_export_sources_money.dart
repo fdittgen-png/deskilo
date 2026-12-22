@@ -44,6 +44,8 @@ const List<ExportSource> workspaceMoneyExportSources = [
       'issuer_name',
       // #4558 — the invoice a credit note credits, by its number.
       'credit_of_invoice_id',
+      // How the order behind the invoice will be paid; empty when none is known.
+      'payment_method',
     },
   ),
   ExportSource(
