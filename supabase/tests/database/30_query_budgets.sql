@@ -43,6 +43,9 @@ select has_index('public', 'events', 'events_pending_idx',
   'the bell badge — what is waiting on me — has its index');
 
 -- --------------------------------------------------- at realistic scale
+-- Fires in the seed's trigger-free part too; the transaction rolls it back.
+alter table public.reservations enable always trigger zz_system_columns_stamp;
+
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
   u uuid := '00000000-0000-4000-8000-0000000000e9';
@@ -57,10 +60,11 @@ begin
   insert into public.members (workspace_id, user_id, is_owner, is_admin)
   values (ws, u, true, true) returning id into m;
 
-  -- The bulk rows go in without their row triggers. This file measures plans
-  -- and reads, and the triggers (one place at a time, usage, credits, the
-  -- event log) look at all earlier rows for every new one: they took 160 of
-  -- the 164 seconds this file ran for, with every other file already done.
+  -- The bookings go in without their row triggers, except the stamp of the
+  -- system columns (made to fire always, above). This file measures plans and
+  -- reads, and those triggers (one place at a time, credits, the event log)
+  -- look at all earlier bookings for every new one: they took most of the 164
+  -- seconds this file ran for, with every other file already done.
   set local session_replication_role = replica;
 
   -- Five-hour spacing so the blocks do not overlap: `enforce_one_place`
@@ -73,6 +77,8 @@ begin
          now() - (i * 5 || ' hours')::interval + interval '4 hours',
          'seat ' || i
     from generate_series(1, 5000) i;
+
+  set local session_replication_role = origin;
 
   -- Twelve rows is not a scale. The planner seq scans a one-page table
   -- and is RIGHT to — this file says so three paragraphs up, and then
@@ -95,8 +101,6 @@ begin
   select ws, 'payment', 'created', m, m, 'applied',
          now() - (i || ' minutes')::interval
     from generate_series(1, 5000) i;
-
-  set local session_replication_role = origin;
 
   analyze public.reservations;
   analyze public.ledger_entries;
