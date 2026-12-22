@@ -31871,7 +31871,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderDiscountShape =>
-      'Introduce un porcentaje de 0 a 100 con dos decimales como máximo.';
+      'Introduzca un porcentaje de 0 a 100 con dos decimales como máximo.';
 
   @override
   String orderDiscountTooHigh(String percent) {

@@ -17,7 +17,7 @@
       }
     }
   },
-  "orderDiscountShape": "Introduce un porcentaje de 0 a 100 con dos decimales como máximo.",
+  "orderDiscountShape": "Introduzca un porcentaje de 0 a 100 con dos decimales como máximo.",
   "@orderDiscountShape": {
     "description": "under the order discount field: what was typed is no such percentage"
   },

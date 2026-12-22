@@ -227,7 +227,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     referenceOf: _referenceOf,
     late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it
-    acceptedLines: (r) => demoAcceptedLines(r.lines, _priced(_spaceOf(o), o, r, discount: CustomerOrderHeader(r.header).discountPercent)),
+    acceptedLines: (r) => demoAcceptedLines(
+      r.lines,
+      _priced(_spaceOf(o), o, r, discount: CustomerOrderHeader(r.header).discountPercent),
+    ),
   );
 
   @override

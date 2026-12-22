@@ -34,6 +34,7 @@ export 'customer_order_status.dart';
 export 'customer_order_type.dart';
 // the quote line each order line came from, and the days of an order and its lines
 export 'order_dates.dart';
+export 'order_discount.dart';
 export 'order_line_origin.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';

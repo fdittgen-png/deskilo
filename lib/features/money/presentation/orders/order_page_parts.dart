@@ -84,7 +84,7 @@ class OrderSummaryCard extends StatelessWidget {
                 style: quiet,
               ),
             // the discount on the whole order, which its lines' prices already carry
-            if (num.tryParse(shown.header.discountPercent ?? '') case final percent?)
+            if (shown.header.discountRate case final percent?)
               Text(
                 l10n.orderDiscountLine(appFormatOf(context).ratePercent(percent)),
                 key: const ValueKey('order-discount'),

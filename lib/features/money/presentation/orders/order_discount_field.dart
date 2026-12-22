@@ -4,6 +4,7 @@
 // with the customer; the server takes it off each line's list price and the lines above show the answer. What is typed
 // goes into the header as it is, so a mistake is said here and refused by the server, and never lost.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/format/decimal_input.dart';
@@ -83,6 +84,8 @@ class _OrderDiscountInputState extends ConsumerState<OrderDiscountInput> {
         },
         readOnly: widget.locked,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        // either separator is a decimal point to somebody; what the number means is judged above
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
         suffixText: '%',
         onChanged: _typed,
       ),

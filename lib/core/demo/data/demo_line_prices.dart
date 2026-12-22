@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The configured prices of the Demo's quote and order lines, by the server's rules (1262, and 1271 for the discount on an
-// order, which is taken off the list price in place of all of them): the customer's negotiated
-// price, else the lower of the promotion (or the list price) and the list price less the negotiated percentage; a price
-// typed by hand is kept, and one the customer accepted is not worked out again. The reader answers the editors as the
-// server's RPC does; the two repositories price their saves and check their confirmations through the functions here.
+// The configured prices of the Demo's quote and order lines, by the server's rules: on an order with a discount, the
+// list price less that discount; else the customer's negotiated price, else the lower of the promotion (or the list
+// price) and the list price less the negotiated percentage; a price typed by hand is kept, and one the customer accepted
+// is not worked out again. The reader answers the editors as the server's RPC does; the two repositories price their
+// saves and check their confirmations through the functions here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../format/amount_input.dart' show amountInputText;

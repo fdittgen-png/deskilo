@@ -60,6 +60,7 @@ revoke execute on function public.order_line_price(uuid, uuid, uuid, uuid, text,
 -- for whoever writes those documents, with the order's discount [p_discount_percent] (null: none, and on a quote).
 -- [p_quantity] is part of the question and changes no price: the business configures none by quantity.
 drop function if exists public.order_line_price_v1(uuid, uuid, uuid, uuid, text, numeric, date, text);
+-- restates 1262
 create or replace function public.order_line_price_v1(p_workspace_id uuid, p_member_id uuid, p_item_id uuid,
   p_variant_id uuid, p_unit text, p_quantity numeric, p_on_date date, p_currency text,
   p_discount_percent numeric default null)
@@ -114,8 +115,9 @@ revoke execute on function public.customer_order_discount_check(uuid, uuid, json
 -- The price keys of the line order line [p_line] repeats, as the customer accepted them: the quote line its origin
 -- names, or the line of the same identity in force in the order itself ([p_order], when it is amended) or, on a return
 -- order, in the order [p_returns] it takes back from. Null when there is none, when the line's item, variant, unit,
--- price, source or, when it states one, percentage is no longer that line's, or when it was accepted in another currency than [p_currency] (null: the
--- business's).
+-- price, source or, when it states one, percentage is no longer that line's, or when it was accepted in another currency
+-- than [p_currency] (null: the business's).
+-- restates 1262
 create or replace function public.document_line_agreed(p_workspace_id uuid, p_line jsonb, p_source text, p_returns text,
   p_order uuid, p_currency text)
 returns jsonb language sql stable security definer set search_path = public as $fn$
@@ -155,6 +157,7 @@ drop function if exists public.document_lines_priced(uuid, uuid, jsonb, jsonb, j
 -- [p_discount] is the discount on the order (null: none, and always none on a quote) and [p_discount_was] the one the
 -- draft had before this save. While they are the same, accepted prices are kept as ever; when they differ, the seller
 -- asked for other prices, so every line but a typed one is priced again, always from its list price.
+-- restates 1262
 create or replace function public.document_lines_priced(p_workspace_id uuid, p_member_id uuid, p_sent jsonb, p_lines jsonb,
   p_stored jsonb, p_on date, p_currency text, p_returns text, p_order uuid,
   p_discount numeric default null, p_discount_was numeric default null)
@@ -231,6 +234,7 @@ drop function if exists public.document_prices_current(uuid, uuid, jsonb, date, 
 -- when nothing is configured any more. Typed prices and those the customer accepted, the confirmed ones of the order
 -- [p_order] among them, are not judged; the others are priced with the order's discount [p_discount] (null: none). Nor
 -- is a document in another currency than the business's, which its own rule refuses.
+-- restates 1262
 create or replace function public.document_prices_current(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_on date,
   p_currency text, p_returns text, p_order uuid, p_discount numeric default null)
 returns void language plpgsql stable security definer set search_path = public as $fn$
@@ -276,6 +280,7 @@ revoke execute on function public.document_prices_current(uuid, uuid, jsonb, dat
 -- Where the price of each line of [p_lines] comes from, by the line's identity: {source, list_unit_price,
 -- discount_percent, agreed_from, negotiated_unit_price}, the last on a line under the order's discount only. A line saved
 -- before the sources were kept has a typed price when it names an item, else none.
+-- restates 1262
 create or replace function public.document_line_prices(p_lines jsonb)
 returns jsonb language sql immutable set search_path = public as $fn$
   select coalesce(jsonb_object_agg(e ->> 'line_id', jsonb_strip_nulls(jsonb_build_object(
@@ -287,6 +292,185 @@ returns jsonb language sql immutable set search_path = public as $fn$
    where jsonb_typeof(e) = 'object' and e ->> 'line_id' is not null;
 $fn$;
 revoke execute on function public.document_line_prices(jsonb) from public, anon, authenticated;
+
+-- ── two functions written whole ──────────────────────────────────────────────────────────────────────────────────────
+-- The line cleaner: a line may also say that its price is the order's discount; the document's save decides what it is
+-- worth.
+-- restates 1161: 12 of 82 lines change
+CREATE OR REPLACE FUNCTION public.customer_quote_line_clean(p_line jsonb, p_index integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_missing text[] := '{}';
+  v_pre text := 'line_' || p_index || '_';
+  v_dec constant text := '^[0-9]{1,12}(\.[0-9]{1,6})?$';
+  v_desc text := btrim(coalesce(p_line ->> 'description', ''));
+  v_qty text := btrim(coalesce(p_line ->> 'quantity', ''));
+  v_price text := btrim(coalesce(p_line ->> 'unit_price', ''));
+  v_base text := btrim(coalesce(nullif(p_line ->> 'base_quantity', ''), '1'));
+  v_basis text := coalesce(nullif(p_line ->> 'basis', ''), 'net');
+  v_supply text := coalesce(p_line ->> 'supply', '');
+  v_unit jsonb := coalesce(p_line -> 'unit', '{}'::jsonb);
+  v_line_id uuid;
+  v_rate uuid;
+  v_service uuid;
+begin
+  if p_line is null or jsonb_typeof(p_line) <> 'object' then
+    return jsonb_build_object('line', null, 'missing', to_jsonb(array[v_pre || 'shape']));
+  end if;
+  if v_desc = '' or char_length(v_desc) > 300 then v_missing := v_missing || (v_pre || 'description'); end if;
+  if v_qty !~ v_dec or v_qty::numeric <= 0 then v_missing := v_missing || (v_pre || 'quantity'); end if;
+  if v_price !~ v_dec then v_missing := v_missing || (v_pre || 'unit_price'); end if;
+  if v_base !~ v_dec or v_base::numeric <= 0 then v_missing := v_missing || (v_pre || 'base_quantity'); end if;
+  if v_basis not in ('net', 'gross') then v_missing := v_missing || (v_pre || 'basis'); end if;
+  if v_supply not in ('general', 'property', 'goods') then v_missing := v_missing || (v_pre || 'supply'); end if;
+  -- #4433: a goods line names its stock item (and its variant); what is on hand is read when it is invoiced
+  if v_supply = 'goods' and coalesce(p_line ->> 'item_id', '') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then
+    v_missing := v_missing || (v_pre || 'item');
+  end if;
+  if v_supply = 'goods' and nullif(p_line ->> 'variant_id', '') is not null
+     and (p_line ->> 'variant_id') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then
+    v_missing := v_missing || (v_pre || 'variant');
+  end if;
+  if btrim(coalesce(v_unit ->> 'code', '')) = '' or char_length(v_unit ->> 'code') > 20
+     or btrim(coalesce(v_unit ->> 'label', '')) = '' or char_length(v_unit ->> 'label') > 20
+     or (coalesce(v_unit ->> 'un_ece_code', '') <> '' and (v_unit ->> 'un_ece_code') !~ '^[A-Z0-9]{2,3}$') then
+    v_missing := v_missing || (v_pre || 'unit');
+  end if;
+  if p_line ->> 'line_id' is null then v_line_id := gen_random_uuid();
+  elsif (p_line ->> 'line_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_line_id := (p_line ->> 'line_id')::uuid;
+  else v_line_id := null; v_missing := v_missing || (v_pre || 'line_id'); end if;
+  if nullif(p_line ->> 'vat_rate_id', '') is null then v_rate := null;
+  elsif (p_line ->> 'vat_rate_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_rate := (p_line ->> 'vat_rate_id')::uuid;
+  else v_missing := v_missing || (v_pre || 'vat_rate'); end if;
+  -- #4510: a line may name the catalogue service it was picked from (its own, never goods); the business's catalogue is read when the draft is saved
+  if nullif(p_line ->> 'service_id', '') is null then v_service := null;
+  elsif (p_line ->> 'service_id') ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then v_service := (p_line ->> 'service_id')::uuid;
+  else v_missing := v_missing || (v_pre || 'service'); end if;
+  if v_service is not null and v_supply = 'goods' then v_missing := v_missing || (v_pre || 'service'); end if;
+  -- the day the line is wanted by, a calendar day; the document's save judges it against the document's date
+  if coalesce(btrim(p_line ->> 'requested_on'), '') <> '' and public.document_day(p_line ->> 'requested_on') is null then
+    v_missing := v_missing || (v_pre || 'requested_on');
+  end if;
+  -- where the price comes from, as the client says it: document_lines_priced takes only the word manual from it
+  if coalesce(p_line ->> 'price_source', '') not in
+       ('', 'negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none') then
+    v_missing := v_missing || (v_pre || 'price_source');
+  end if;
+  if cardinality(v_missing) > 0 then
+    return jsonb_build_object('line', null, 'missing', to_jsonb(v_missing));
+  end if;
+  return jsonb_build_object('missing', '[]'::jsonb, 'line', jsonb_strip_nulls(jsonb_build_object(
+    'line_id', v_line_id, 'description', v_desc, 'quantity', trim_scale(v_qty::numeric)::text,
+    'unit_price', trim_scale(v_price::numeric)::text, 'base_quantity', trim_scale(v_base::numeric)::text,
+    'basis', v_basis, 'supply', v_supply,
+    'unit', jsonb_build_object('code', btrim(v_unit ->> 'code'), 'label', btrim(v_unit ->> 'label'),
+                               'un_ece_code', coalesce(v_unit ->> 'un_ece_code', '')),
+    'vat_rate_id', v_rate,
+    'service_id', v_service,
+    'item_id', case when v_supply = 'goods' then p_line ->> 'item_id' end,
+    'variant_id', case when v_supply = 'goods' then nullif(p_line ->> 'variant_id', '') end,
+    -- #4996: the line number as typed or given, kept as text; document_lines_numbered judges it
+    'line_no', nullif(btrim(coalesce(p_line ->> 'line_no', '')), ''),
+    'requested_on', public.document_day(p_line ->> 'requested_on'),
+    'price_source', nullif(p_line ->> 'price_source', ''))));
+end
+$function$;
+
+-- The confirmation: the business may have lowered its maximum since the save, and the prices are judged with the
+-- discount.
+-- restates 1243: 8 of 88 lines change
+CREATE OR REPLACE FUNCTION public.confirm_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_expected_version integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_actor public.members;
+  v_o public.customer_orders;
+  v_rev public.customer_order_revisions;
+  v_dry jsonb;
+  v_frozen jsonb;
+  v_currency text;
+begin
+  v_actor := public.customer_order_actor(p_workspace_id);
+  select * into v_o from public.customer_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  select * into v_rev from public.customer_order_revisions r
+   where r.order_id = v_o.id and r.revision = p_revision for update;
+  if v_rev.id is null then raise exception 'unknown revision' using errcode = 'DKQ01'; end if;
+  if v_rev.status = 'confirmed' then
+    return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
+                              'revision', v_rev.revision, 'replayed', true);
+  end if;
+  if v_o.status not in ('draft', 'confirmed') then
+    raise exception 'this order can no longer be confirmed' using errcode = 'DKQ03';
+  end if;
+  if v_rev.draft_version is distinct from p_expected_version then
+    raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
+  end if;
+  if v_o.order_type = 'return' then
+    perform public.customer_order_return_check(p_workspace_id, v_o, v_rev.lines);
+  end if;
+  perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
+  perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
+                                         v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
+                                         (v_rev.header ->> 'discount_percent')::numeric);
+  v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
+                                         v_rev.lines, v_rev.ordered_on);
+  if jsonb_array_length(v_dry -> 'missing') > 0 then
+    raise exception 'the order is not complete' using errcode = 'DKQ06',
+      detail = array_to_string(array(select jsonb_array_elements_text(v_dry -> 'missing')), ',');
+  end if;
+  if v_o.reference is null then
+    update public.customer_orders
+       set reference = public.next_document_number(p_workspace_id, 'order')
+     where id = v_o.id returning * into v_o;
+  end if;
+  -- the totals are priced in the business's currency: an order stated in another one is not confirmed, so the
+  -- frozen totals are always in the order's currency. A draft saved before the currency was stated is in the one the
+  -- order was confirmed in, else the business's.
+  v_currency := coalesce(v_rev.header ->> 'currency',
+    (select public.customer_order_revision_currency(r) from public.customer_order_revisions r
+      where r.order_id = v_o.id and r.status = 'confirmed' order by r.revision desc limit 1),
+    (select w.currency_code from public.workspaces w where w.id = p_workspace_id));
+  if v_currency is distinct from (v_dry #>> '{result,currency}') then
+    raise exception 'the order is in another currency than the business prices in' using errcode = 'DKQ06',
+      detail = 'currency';
+  end if;
+  v_rev.header := v_rev.header || jsonb_build_object('currency', v_currency);
+  v_frozen := jsonb_build_object(
+    'reference', v_o.reference, 'revision', v_rev.revision, 'subject_id', v_o.subject_member_id,
+    'ordered_on', v_rev.ordered_on, 'requested_on', v_rev.requested_on,
+    'buyer_reference', v_rev.buyer_reference, 'notes', v_rev.notes,
+    'lines_input', v_rev.lines,
+    'header', v_rev.header,
+    'lines', v_dry #> '{result,lines}',
+    'totals', jsonb_build_object('total_cents', v_dry #> '{result,total_cents}',
+                                 'currency', v_dry #> '{result,currency}',
+                                 'vat_totals', v_dry #> '{result,vat_totals}'));
+  update public.customer_order_revisions r
+     set superseded_at = now()
+   where r.order_id = v_o.id and r.status = 'confirmed' and r.superseded_at is null;
+  update public.customer_order_revisions set
+    status = 'confirmed', frozen = v_frozen, header = v_rev.header,
+    confirmed_at = now(), confirmed_by_member_id = v_actor.id,
+    content_digest = encode(sha256(convert_to(v_frozen::text, 'UTF8')), 'hex')
+   where id = v_rev.id returning * into v_rev;
+  update public.customer_orders set status = 'confirmed' where id = v_o.id;
+  -- the ship days of lines the confirmed revision no longer has are gone; the order's own day stays
+  delete from public.customer_order_ship_dates s
+   where s.order_id = v_o.id and s.line_id <> ''
+     and not exists (select 1 from jsonb_array_elements(v_rev.lines) e where e ->> 'line_id' = s.line_id);
+  return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
+                            'revision', v_rev.revision, 'digest', v_rev.content_digest, 'replayed', false);
+end;
+$function$;
 
 -- ── the anchored changes ────────────────────────────────────────────────────────────────────────────────────────────
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
@@ -302,14 +486,6 @@ do $patch$
 declare
   v_def text;
 begin
-  -- the line cleaner: an app sends back the source it was given
-  v_def := pg_temp.anchor_replace(
-    pg_get_functiondef('public.customer_quote_line_clean(jsonb, integer)'::regprocedure),
-    $o$('', 'negotiated_price', 'negotiated_discount', 'promo', 'list', 'manual', 'none')$o$,
-    $n$('', 'negotiated_price', 'negotiated_discount', 'order_discount', 'promo', 'list', 'manual', 'none')$n$);
-  if v_def is null then raise exception '1271: customer_quote_line_clean anchor is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
-
   -- the header cleaner: the discount, a number or its decimal text, kept as text without trailing zeros
   v_def := pg_get_functiondef('public.customer_order_header_clean(uuid, jsonb)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def,
@@ -350,19 +526,6 @@ $n$);
   if v_def is null then raise exception '1271: save_customer_order_draft_v1 anchors are not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 
-  -- the confirmation: the maximum may have been lowered since the save, and the prices are judged with the discount
-  v_def := pg_temp.anchor_replace(
-    pg_get_functiondef('public.confirm_customer_order_v1(uuid, uuid, integer, integer)'::regprocedure),
-    $o$  perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
-                                         v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id);
-$o$,
-    $n$  perform public.customer_order_discount_check(p_workspace_id, v_o.id, v_rev.header);
-  perform public.document_prices_current(p_workspace_id, v_o.subject_member_id, v_rev.lines, v_rev.ordered_on,
-                                         v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
-                                         (v_rev.header ->> 'discount_percent')::numeric);
-$n$);
-  if v_def is null then raise exception '1271: confirm_customer_order_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
-  execute v_def;
 end;
 $patch$;
 

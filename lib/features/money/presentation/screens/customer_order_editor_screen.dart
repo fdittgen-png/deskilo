@@ -230,7 +230,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form.doc.takeLineIds(saved ?? const <StandaloneLine>[]);
         // the server chose the configured prices: they are shown, and said when they are not the ones shown before
         _pricesSaid = _pricesOf(workspaceId).afterSave(l10n, _form.doc.lines, saved);
-        if (read?.draft case final draft?) acceptPrices(_form.doc.lines, draft.acceptedLines, discount: draft.header.discountPercent);
+        if (read?.draft case final draft?) {
+          acceptPrices(_form.doc.lines, draft.acceptedLines, discount: draft.header.discountPercent);
+        }
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         _form.dates = read?.draft?.lineDates ?? _form.dates;

@@ -64,7 +64,7 @@ Map<String, Object?> orderReportData(
 String _day(DateTime? day, QuoteFormats format) => day == null ? '' : format.date(day);
 
 /// The discount on the whole order as the print writes it; empty when [header] names none, or none worth saying (0 %).
-String _orderDiscount(CustomerOrderHeader header, QuoteFormats format) => switch (num.tryParse(header.discountPercent ?? '')) {
+String _orderDiscount(CustomerOrderHeader header, QuoteFormats format) => switch (header.discountRate) {
   final percent? when percent > 0 => format.percent(percent.toDouble()),
   _ => '',
 };

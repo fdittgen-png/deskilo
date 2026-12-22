@@ -8,13 +8,12 @@ import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 
 /// The setting that holds the largest discount an order may have.
-@visibleForTesting
-const orderDiscountMostKey = 'sales.max_order_discount_percent';
+const _mostKey = 'sales.max_order_discount_percent';
 
 /// The largest discount, in percent, the business allows on an order; the registry's default until it sets one.
 int orderDiscountMost(SettingsSet? settings) =>
-    settings != null && settings.definitions.containsKey(orderDiscountMostKey)
-    ? settings.read<int>(orderDiscountMostKey)
+    settings != null && settings.definitions.containsKey(_mostKey)
+    ? settings.read<int>(_mostKey)
     : SettingDefaults.salesMaxOrderDiscountPercent;
 
 /// Zero to a hundred with at most two decimals, as the server reads it.

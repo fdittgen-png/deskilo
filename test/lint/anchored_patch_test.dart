@@ -566,6 +566,12 @@ const _reviewed = {
   // #4397: restated whole from the live definition on dev (0133 + the anchored patches of 0137, 0139 and 0161 as dev holds them);
   // pgTAP 475 and 640 prove the body.
   'who_can_access_me@1034',
+  // 1271 restates confirm_customer_order_v1 and customer_quote_line_clean from their function snapshots of
+  // supabase/schema/functions with the anchored patches of 1262 applied, every earlier patch with them; they add only the
+  // order's discount: its check and its argument in the confirmation, its word in the line's price sources. pgTAP 717,
+  // 755, 894 and 896 prove the bodies.
+  'confirm_customer_order_v1@1271',
+  'customer_quote_line_clean@1271',
 };
 
 /// #4397 -- what the guard found when it learned to see a patch written as `pg_get_functiondef('public.<name>(…)'`

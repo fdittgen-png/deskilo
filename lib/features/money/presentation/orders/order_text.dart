@@ -105,8 +105,8 @@ String orderDocumentTitle(AppLocalizations l10n, CustomerOrder order) => switch 
   final type => l10n.orderTypedTitle(orderTypeLabel(l10n, type), order.reference ?? ''),
 };
 
-/// What the server names as missing about an order's kind, its currency, its method, its discount, its contact or its one-time
-/// customer, worded; null for any other fact.
+/// What the server names as missing about an order's kind, its currency, its method, its discount, its contact or its
+/// one-time customer, worded; null for any other fact.
 String? _typeFact(AppLocalizations l10n, String key) => switch (key) {
   OrderTypeKeys.type => l10n.orderTypeFactType,
   OrderTypeKeys.returnsOrder => l10n.orderTypeFactReturns,

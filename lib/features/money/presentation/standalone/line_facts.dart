@@ -88,6 +88,9 @@ class _ExplainedFact extends StatefulWidget {
 }
 
 class _ExplainedFactState extends State<_ExplainedFact> {
+  /// How long the explanation stays open: time to read its few sentences.
+  static const _readingTime = Duration(seconds: 10);
+
   final _bubble = GlobalKey<TooltipState>();
 
   @override
@@ -96,10 +99,11 @@ class _ExplainedFactState extends State<_ExplainedFact> {
     message: widget.explanation,
     // shown by the button below, which the keyboard and a screen reader reach too
     triggerMode: TooltipTriggerMode.manual,
-    showDuration: const Duration(seconds: 10),
+    showDuration: _readingTime,
     child: Semantics(
       button: true,
       child: InkWell(
+        key: ValueKey('${widget.fact.key}-why'),
         onTap: () => _bubble.currentState?.ensureTooltipVisible(),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),

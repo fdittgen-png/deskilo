@@ -8674,6 +8674,7 @@ const List<String> uiKeyPatterns = [
   '{}-vat-rate',
   '{}-vat-stated-percent',
   '{}-vat-stated-tax',
+  '{}-why',
   '{}-{}-reason',
 ];
 

@@ -86,6 +86,9 @@ class CustomerOrderHeader {
   /// The discount on the order in percent, as decimal text; null when there is none or the text is not one.
   String? get discountPercent => orderDiscountOf(discountText);
 
+  /// [discountPercent] as a number, for the page and the print to write in the reader's format.
+  num? get discountRate => num.tryParse(discountPercent ?? '');
+
   /// This header with the discount [text], decimal text as typed; empty names none, which the server reads as the
   /// discount taken away. The other keys stay.
   CustomerOrderHeader withDiscount(String text) => CustomerOrderHeader({
