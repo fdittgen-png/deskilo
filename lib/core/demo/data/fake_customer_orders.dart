@@ -122,6 +122,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           customer: partialDeliveryOf(_spaceOf(o), o.subjectId),
         );
 
+  /// Whether the goods of [o] all left, whether some are left past their day, and what was delivered line by line.
+  ({bool allLeft, bool late, OrderDelivery? delivery}) _goods(DemoOrderRow o) {
+    final delivery = _delivery(o);
+    final allLeft = _settled(o) || delivery?.state == OrderDeliveryState.complete;
+    return (allLeft: allLeft, late: demoOrderLate(o, today: _today, delivered: allLeft), delivery: delivery);
+  }
+
   /// What the order [orderId] delivered and what is left: what its next delivery is held to.
   OrderDelivery? deliveryOf(String workspaceId, String orderId) => _delivery(_find(workspaceId, orderId));
 
@@ -268,10 +275,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
     o,
     currency: currency,
-    delivered: _settled(o) || _delivery(o)?.state == OrderDeliveryState.complete,
-    delivery: _delivery(o),
     referenceOf: _referenceOf,
-    late: demoOrderLate(o, today: _today, delivered: _delivered.contains(o.id)),
+    goods: _goods(o),
     // the order names no space of its own: a line's quote and the order returned are read in the space that holds it
     acceptedLines: (r) => demoAcceptedLines(
       r.lines,

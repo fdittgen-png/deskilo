@@ -104,9 +104,10 @@ Future<void> seedDemoOrderDelivery(
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
-  for (final order in (await orders.orders(key.id)).orders) {
+  // the rows themselves: the first read of the deliveries may still seed after its screen closed
+  for (final order in orders.owing(key.id).toList()) {
     // the telephone order: confirmed, taken without a quote, with goods
-    if (order.status.name != 'confirmed' || order.originQuoteId != null) continue;
+    if (order.status.name != 'confirmed' || order.quoteId != null) continue;
     if (!orders.linesInForce(key.id, order.id).any((l) => l.supply == 'goods')) continue;
     await port.deliverOrderGoods(key.id, order.id,
         quantities: {DemoNames.of(DemoName.mugs): _mugsDelivered},

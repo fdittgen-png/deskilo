@@ -28,6 +28,7 @@ import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/view_toggle.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart' show QuoteTotals;
 import '../../providers/billing_customer_providers.dart';
@@ -230,6 +231,40 @@ class _OrdersTable extends StatelessWidget {
   /// #4623 SO4 -- goods leave on deliveries: what is ordered and not delivered is a filter.
   final bool deliveriesOn;
 
+  /// One chip per stored state with the count the server answered; the chip ids are the stored words an address names.
+  /// Beside them the orders with goods left to deliver, those delivered in part, and the late ones.
+  List<RecordChip<CustomerOrder>> _chips(AppLocalizations l10n) => [
+    for (final status in OrderStatus.values)
+      RecordChip(
+        id: status.name,
+        label: orderStatusLabel(l10n, status),
+        keeps: (o) => o.status == status,
+        total: counts?.of(status),
+      ),
+    if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
+    if (deliveriesOn)
+      RecordChip(
+        id: 'part-delivered',
+        label: l10n.orderDeliveryPartial,
+        keeps: (o) => o.delivery?.state == OrderDeliveryState.partial,
+      ),
+    // goods left to deliver past their day, as the server reads it for each order
+    RecordChip(id: 'late', label: l10n.ordersLate, keeps: (o) => o.ship.late),
+  ];
+
+  /// How much of an order's goods left; empty for an order that delivers none.
+  RecordColumn<CustomerOrder> _deliveryColumn(AppLocalizations l10n) => RecordColumn(
+      id: 'delivery',
+      label: l10n.orderDeliveryColumn,
+      staysBeside: false,
+      flex: 3,
+      sortKey: (o) => o.delivery?.state.index ?? -1,
+      cell: (_, o) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: orderDeliveryChip(l10n, o) ?? const SizedBox.shrink(),
+      ),
+    );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -248,25 +283,7 @@ class _OrdersTable extends StatelessWidget {
       searchText: (o) => '${o.reference ?? ''} ${customer(o)}',
       onOpen: (o) => openRecord(context, Routes.moneyOrders, o.id),
       empty: EmptyState(key: const ValueKey('orders-empty'), icon: Icons.shopping_bag_outlined, title: l10n.ordersEmpty),
-      // one chip per stored state with the count the server answered; the chip ids are the stored words an address names
-      chips: [
-        for (final status in OrderStatus.values)
-          RecordChip(
-            id: status.name,
-            label: orderStatusLabel(l10n, status),
-            keeps: (o) => o.status == status,
-            total: counts?.of(status),
-          ),
-        if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
-        if (deliveriesOn)
-          RecordChip(
-            id: 'part-delivered',
-            label: l10n.orderDeliveryPartial,
-            keeps: (o) => o.delivery?.state == OrderDeliveryState.partial,
-          ),
-        // goods left to deliver past their day, as the server reads it for each order
-        RecordChip(id: 'late', label: l10n.ordersLate, keeps: (o) => o.ship.late),
-      ],
+      chips: _chips(l10n),
       amountOf: (o) => switch (o.shown?.totals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),
         null => null,
@@ -304,19 +321,7 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.status.index,
           cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o)),
         ),
-        // how much of its goods left; empty for an order that delivers none
-        if (deliveriesOn)
-          RecordColumn(
-            id: 'delivery',
-            label: l10n.orderDeliveryColumn,
-            staysBeside: false,
-            flex: 3,
-            sortKey: (o) => o.delivery?.state.index ?? -1,
-            cell: (_, o) => Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: orderDeliveryChip(l10n, o) ?? const SizedBox.shrink(),
-            ),
-          ),
+        if (deliveriesOn) _deliveryColumn(l10n),
         // whether the order's invoice was paid, read from the invoice; empty before there is one
         RecordColumn(
           id: 'payment',
