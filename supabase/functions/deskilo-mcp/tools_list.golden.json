@@ -695,5 +695,31 @@
     },
     "input": "8f054a5f29003846",
     "output": "4a53344158a66c83"
+  },
+  "request_to_join_session": {
+    "name": "deskilo_request_to_join_session",
+    "title": "Send a request to join a class",
+    "annotations": {
+      "title": "Send a request to join a class",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "657068fc015f9759",
+    "output": "5b2f10eb8fb87e8a"
+  },
+  "withdraw_join_request": {
+    "name": "deskilo_withdraw_join_request",
+    "title": "Withdraw a request to join a class",
+    "annotations": {
+      "title": "Withdraw a request to join a class",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "9e08703c16673165",
+    "output": "9b418686f530a24a"
   }
 }

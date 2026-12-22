@@ -4702,9 +4702,13 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 #### Engagements
 
-How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone.
+How the person works for the business, each with its dates; several can run at once. Tap **Add an engagement**, choose **How they work here** — **Owner**, **Employee** (linked to a member of the business), **Independent contractor** or **Supplied by another business** (each linked to one of your suppliers) — and the day it starts **From**; **End** ends one today. Two engagements of one kind never overlap, while one ending on a day and the next starting that day do. A contractor or a supplied practitioner needs **Purchases**: while it is off, those two are shown greyed with the reason. **Also an employee** opens the member and **Also a supplier** opens the supplier, for whoever may read them: the member with the pay right, the supplier with the purchases right. A practitioner from before, or one with no engagement, reads **Not stated**. Nothing here bills or pays anyone. Under **Services under this engagement** an engagement may name the services the person gives under it — employed for the classes, contracted for the private lessons; none chosen covers every service they give. To change them, end the engagement and add another that day.
 
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
+
+#### Sessions waiting for an engagement
+
+Under the practitioners, the sessions still to come whose engagement is to be chosen. A session is given under its practitioner's engagement in force on its day that covers its service, and takes it by itself when there is exactly one; **Not stated** counts only when no stated engagement covers it. A session waits when **Several engagements could be chosen** — choose one under **Given as** —, when its engagement has ended by then (ending an engagement lists its sessions still to come), or when **No engagement covers this service on that day**: then change the practitioner's engagements. A choice made over someone else's is refused and the list is read again. A completed session keeps the engagement it was given under, even when that engagement ends later. The seller of a session is always the business; nothing here bills or pays anyone.
 
 ### Timetable
 
@@ -7407,6 +7411,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**.
+- **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
 **See also:** [Share the reminders](help:user.invoicing.reminders) · [Match a payment received](help:user.invoicing.payments)
 
@@ -8118,7 +8123,7 @@ You want your assistant to work with your own bookings and account.
 - Connecting needs the **MCP interface** feature in the workspace. If it is off, the screen sends you to Assistants.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
-- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
+- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason. Where a class is joined on request, your assistant can send your request, with a short message if you wish, and withdraw it while it waits; only the business accepts or declines it, never an assistant.
 - If you may read the roster or check people in, your assistant can do it for you too: list the classes and appointments of your day, read who is booked in one, check a person in, mark a person as not come and add a walk-in. If you book appointments for clients, it can find a client of yours by name and book an appointment for them. It asks the same rights as the app and gives the same reasons when it refuses. A new client is only made after you confirm it in the app.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)

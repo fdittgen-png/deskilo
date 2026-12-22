@@ -14570,6 +14570,18 @@ abstract class AppLocalizations {
   /// **'Buy for this class'**
   String get classBuyAction;
 
+  /// Under that form, and as a refusal: what the invoice still needs before the place is held.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice still needs: {fields}.'**
+  String classBuyBuyerMissing(String fields);
+
+  /// One of the things the invoice may still need, in a list of field names.
+  ///
+  /// In en, this message translates to:
+  /// **'name or company'**
+  String get classBuyBuyerName;
+
   /// The cancellation policy of the class, in hours before it starts.
   ///
   /// In en, this message translates to:
@@ -14587,6 +14599,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A pass you hold already pays for this class.'**
   String get classBuyCovered;
+
+  /// Above that form: whose invoice it is and what the person becomes.
+  ///
+  /// In en, this message translates to:
+  /// **'The business invoices you with these details. You become its customer, not a member.'**
+  String get classBuyDetailsIntro;
+
+  /// Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details for the invoice'**
+  String get classBuyDetailsTitle;
 
   /// Until when a bought place is held and how many minutes are left; 0 once the hold has ended.
   ///
@@ -14629,6 +14653,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pass that pays for this class is on sale here.'**
   String get classBuyNoPass;
+
+  /// A purchase refused: the business cannot issue an invoice to this person with these details.
+  ///
+  /// In en, this message translates to:
+  /// **'This business cannot invoice you with these details. Check your address and tax number, or ask the business.'**
+  String get classBuyNotInvoiceable;
 
   /// Label over the choice of the pass to buy.
   ///
@@ -37451,6 +37481,48 @@ abstract class AppLocalizations {
   /// **'To invoice'**
   String get invoiceTabToInvoice;
 
+  /// As invoiceTaxRuleVersion, for a rule that has had one version only.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, first version, read on {on}'**
+  String invoiceTaxRuleFirstVersion(String rule, String on);
+
+  /// As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, first version, read on {on}, the tax point of the corrected invoice'**
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on);
+
+  /// Name of a tax rule: the conditions a country sets for issuing an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoicing rules for {country}'**
+  String invoiceTaxRuleIssuing(String country);
+
+  /// Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {rate} for {country}'**
+  String invoiceTaxRuleRate(String rate, String country);
+
+  /// Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, version from {from}, read on {on}'**
+  String invoiceTaxRuleVersion(String rule, String from, String on);
+
+  /// As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}, version from {from}, read on {on}, the tax point of the corrected invoice'**
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on);
+
+  /// Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax rules applied'**
+  String get invoiceTaxRulesTitle;
+
   /// Invoice report editor (#470)
   ///
   /// In en, this message translates to:
@@ -43580,6 +43652,12 @@ abstract class AppLocalizations {
   /// **'Refund an invoice'**
   String get mcpOpRefund;
 
+  /// #2394 generated from contracts/mcp/operations.json (request_to_join_session)
+  ///
+  /// In en, this message translates to:
+  /// **'Send your request to join a class'**
+  String get mcpOpRequestToJoinSession;
+
   /// #2394 generated from contracts/mcp/operations.json (request_reservation_deletion)
   ///
   /// In en, this message translates to:
@@ -43699,6 +43777,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change your reservations'**
   String get mcpOpUpdateReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (withdraw_join_request)
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request to join a class'**
+  String get mcpOpWithdrawJoinRequest;
 
   /// #1625 MCP status: mcpOverviewTitle
   ///
@@ -59855,11 +59939,23 @@ abstract class AppLocalizations {
   /// **'An engagement ends after it starts'**
   String get refusalSessionEngagementDates;
 
+  /// refusal: a completed session keeps its engagement
+  ///
+  /// In en, this message translates to:
+  /// **'A completed session keeps the engagement it was given under'**
+  String get refusalSessionEngagementFrozen;
+
   /// #4352 practitioner engagements: the server refused an engagement without its member or supplier
   ///
   /// In en, this message translates to:
   /// **'An employee is linked to a member, a contractor or a supplied practitioner to a supplier'**
   String get refusalSessionEngagementLink;
+
+  /// refusal: a session given an engagement that has ended or is another practitioner's
+  ///
+  /// In en, this message translates to:
+  /// **'This engagement has ended or is not this practitioner\'s'**
+  String get refusalSessionEngagementNotInForce;
 
   /// #4352 practitioner engagements: the server refused two engagements of one kind at once
   ///
@@ -62326,6 +62422,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The status period\'s last day'**
   String get reportFieldMeaningStatusTo;
+
+  /// Report guide: meaning of tax_rules
+  ///
+  /// In en, this message translates to:
+  /// **'The dated tax rules frozen at issue, one line for each rule'**
+  String get reportFieldMeaningTaxRules;
 
   /// #966 report guide: meaning of total
   ///
@@ -66171,6 +66273,18 @@ abstract class AppLocalizations {
   /// **'Also a supplier'**
   String get sessionEngagementAlsoSupplier;
 
+  /// session engagements: the label of the engagement chosen for a session
+  ///
+  /// In en, this message translates to:
+  /// **'Given as'**
+  String get sessionEngagementChoice;
+
+  /// session engagements: the engagement chosen for a session was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement saved'**
+  String get sessionEngagementChosen;
+
   /// #4352 practitioner engagements: the button that ends an engagement today
   ///
   /// In en, this message translates to:
@@ -66261,11 +66375,59 @@ abstract class AppLocalizations {
   /// **'It meets another engagement of the same kind'**
   String get sessionEngagementOverlap;
 
+  /// practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one
+  ///
+  /// In en, this message translates to:
+  /// **'Services under this engagement'**
+  String get sessionEngagementServices;
+
+  /// practitioner engagements: an engagement that names no service covers them all
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen: every service the practitioner gives.'**
+  String get sessionEngagementServicesHint;
+
   /// #4352 practitioner engagements: an engagement that goes on
   ///
   /// In en, this message translates to:
   /// **'since {from}'**
   String sessionEngagementSince(String from);
+
+  /// session engagements: a session several engagements could be given under
+  ///
+  /// In en, this message translates to:
+  /// **'Several engagements could be chosen'**
+  String get sessionEngagementWaitingChoose;
+
+  /// session engagements: a session whose engagement has ended by its day; kind is the engagement word
+  ///
+  /// In en, this message translates to:
+  /// **'Its engagement ({kind}) has ended by then'**
+  String sessionEngagementWaitingEnded(String kind);
+
+  /// session engagements: what the list of waiting sessions says
+  ///
+  /// In en, this message translates to:
+  /// **'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.'**
+  String get sessionEngagementWaitingHint;
+
+  /// session engagements: no session waits
+  ///
+  /// In en, this message translates to:
+  /// **'No session waits for an engagement.'**
+  String get sessionEngagementWaitingNone;
+
+  /// session engagements: a session no engagement covers
+  ///
+  /// In en, this message translates to:
+  /// **'No engagement covers this service on that day: change the practitioner\'s engagements'**
+  String get sessionEngagementWaitingNoneCovers;
+
+  /// session engagements: the heading of the sessions waiting for their engagement on the practitioners page
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions waiting for an engagement'**
+  String get sessionEngagementWaitingTitle;
 
   /// #4352 practitioner engagements: what the engagements say
   ///
@@ -68960,6 +69122,12 @@ abstract class AppLocalizations {
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
 
+  /// The hint of that setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.'**
+  String get settingHintSessionsGuestPurchases;
+
   /// hint of the setting sessions.join_mode
   ///
   /// In en, this message translates to:
@@ -70009,6 +70177,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// The setting: whether people who are no members may buy a pass for a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: sell passes to people who are not members'**
+  String get settingLabelSessionsGuestPurchases;
 
   /// label of the setting sessions.join_mode
   ///

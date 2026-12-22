@@ -30,6 +30,11 @@ const _sampleTillReceipt = ReceiptPrint(
   footer: 'Thank you',
 );
 
+/// The tax rules a sample invoice names: one invented version of one rule.
+List<Map<String, String>> _sampleTaxRules(AppLocalizations l10n) => [
+      {'line': l10n.invoiceTaxRuleVersion(l10n.invoiceTaxRuleIssuing(l10n.countryNameFR), '2026-01-01', '2026-07-31')},
+    ];
+
 /// Simulated-execution data (#474): a plausible invoice with lines and
 /// VAT, plus the reminder and legal-mention fields (#480) — the quick
 /// preview runs on it when no real invoice exists yet. Everything is
@@ -112,6 +117,7 @@ Map<String, Object?> sampleReportData(AppLocalizations l10n) => {
       'account_holder': 'Demo Coworking',
       'payment_reference': 'INV-2026-0007',
       'invoice_reference': 'RF48INV20260007',
+      'tax_rules': _sampleTaxRules(l10n),
       'seller_vat_id': 'FR 39 680 357 910',
       'seller_legal_id': '680 357 910',
       'exemption_reason': '',

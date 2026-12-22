@@ -9725,6 +9725,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get classBuyAction => 'Comprar para esta clase';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'A la factura aún le falta: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'nombre o empresa';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9740,6 +9748,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get classBuyCovered => 'Un bono que usted tiene ya paga esta clase.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'El negocio le factura con estos datos. Usted pasa a ser su cliente, no un miembro.';
+
+  @override
+  String get classBuyDetailsTitle => 'Sus datos para la factura';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9782,6 +9797,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'Aquí no se vende ningún bono que pague esta clase.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'Este negocio no puede facturarle con estos datos. Compruebe su dirección y su número de IVA, o pregunte al negocio.';
 
   @override
   String get classBuyPass => 'Bono';
@@ -24193,6 +24212,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoiceTabToInvoice => 'Por facturar';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule, primera versión, leída a fecha de $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule, primera versión, leída a fecha de $on, devengo de la factura corregida';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Reglas de facturación ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Tipo del $rate ($country)';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule, versión del $from, leída a fecha de $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule, versión del $from, leída a fecha de $on, devengo de la factura corregida';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Reglas fiscales aplicadas';
+
+  @override
   String get invoiceTemplateBodyLabel =>
       'Banda de cuerpo (las líneas de la factura)';
 
@@ -28106,6 +28158,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcpOpRefund => 'Reembolsar una factura';
 
   @override
+  String get mcpOpRequestToJoinSession =>
+      'Enviar su solicitud para participar en una clase';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Pedir la eliminación de una reserva ya iniciada';
 
@@ -28169,6 +28225,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Cambiar sus reservas';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Retirar su solicitud para participar en una clase';
 
   @override
   String get mcpOverviewTitle => 'Otras bases de datos conectadas';
@@ -38324,8 +38384,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un vínculo termina después de empezar';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'Una sesión completada conserva el vínculo bajo el que se impartió';
+
+  @override
   String get refusalSessionEngagementLink =>
       'Un empleado se vincula a un miembro; un autónomo o una persona cedida, a un proveedor';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'Este vínculo ha terminado o no es de este profesional';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -39900,6 +39968,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportFieldMeaningStatusTo =>
       'El último día del periodo de situación';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'Las reglas fiscales fechadas fijadas al emitir, una línea por regla';
 
   @override
   String get reportFieldMeaningTotal => 'El importe debido, todo incluido';
@@ -42388,6 +42460,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'También proveedor';
 
   @override
+  String get sessionEngagementChoice => 'Impartida como';
+
+  @override
+  String get sessionEngagementChosen => 'Vínculo guardado';
+
+  @override
   String get sessionEngagementEnd => 'Terminar';
 
   @override
@@ -42439,9 +42517,40 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se solapa con otro vínculo del mismo tipo';
 
   @override
+  String get sessionEngagementServices => 'Servicios de este vínculo';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'Ninguno elegido: todos los servicios que imparte el profesional.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'desde el $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose => 'Varios vínculos sirven';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Su vínculo ($kind) habrá terminado para entonces';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'Una sesión se imparte bajo el vínculo de su profesional vigente ese día que cubre su servicio. Elija uno aquí cuando varios sirvan, o cuando haya terminado.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'Ninguna sesión espera un vínculo.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'Ningún vínculo cubre este servicio ese día: cambie los vínculos del profesional';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sesiones a la espera de un vínculo';
 
   @override
   String get sessionEngagementsHint =>
@@ -44301,6 +44410,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuánto espera una persona antes de reservar de nuevo una clase después de que una de sus reservas sin pagar haya vencido o se haya liberado. 0 lo permite de inmediato.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Permite que cualquier persona con sesión iniciada compre un bono para una clase abierta a todas las cuentas. Confirma sus datos para la factura y pasa a ser cliente del negocio, nunca miembro. Desactivado: solo miembros.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'Cómo se une una persona a una clase o un curso cuyo servicio no fija su propia forma: reservando una plaza o enviando una solicitud que usted acepta o rechaza. Una sesión puede fijar la suya.';
 
@@ -44973,6 +45086,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Clases: espera antes de reservar de nuevo una clase';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Clases: vender bonos a personas que no son miembros';
 
   @override
   String get settingLabelSessionsJoinMode => 'Clases: forma de participar';

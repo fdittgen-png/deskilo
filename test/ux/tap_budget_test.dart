@@ -23,6 +23,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_guide_screen.dart';
@@ -378,7 +379,7 @@ class _PaidClass implements ClassDirectory {
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('this journey books, it does not buy');
 
   @override
-  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId}) =>
+  Future<ClassBuyOutcome> buy(String workspace, String session, String? product, {required String requestId, PersonalInfo? buyer}) =>
       throw UnimplementedError('this journey books, it does not buy');
 
   @override

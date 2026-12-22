@@ -103,6 +103,7 @@ final _meanings = <ReportPlaceholder, String Function(AppLocalizations)>{
   ReportPlaceholder.accountHolder: (l) => l.reportFieldMeaningAccountHolder,
   ReportPlaceholder.paymentReference: (l) => l.reportFieldMeaningPaymentReference,
   ReportPlaceholder.invoiceReference: (l) => l.reportFieldMeaningInvoiceReference,
+  ReportPlaceholder.taxRules: (l) => l.reportFieldMeaningTaxRules,
   ReportPlaceholder.sellerLegalForm: (l) => l.reportFieldMeaningSellerLegalForm,
   ReportPlaceholder.sellerRegistration: (l) => l.reportFieldMeaningSellerRegistration,
   ReportPlaceholder.sellerVatId: (l) => l.reportFieldMeaningSellerVatId,
@@ -205,6 +206,8 @@ const _loopMarkup = <ReportPlaceholder, String>{
       '{% for row in book_rows %}{{ row.label }} | {{ row.debit }} | {{ row.credit }} | {{ row.balance }}{% endfor %}',
   ReportPlaceholder.receiptTenders:
       '{% for t in receipt_tenders %}{{ t.label }} | {{ t.amount }}{% endfor %}',
+  ReportPlaceholder.taxRules:
+      '{% for rule in tax_rules %}{{ rule.line }}\n{% endfor %}',
   ReportPlaceholder.receiptTaxSplit:
       '{% for t in receipt_tax_split %}{{ t.label }} | {{ t.amount }}{% endfor %}',
 };

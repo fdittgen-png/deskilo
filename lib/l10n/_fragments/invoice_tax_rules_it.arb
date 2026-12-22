@@ -1,0 +1,9 @@
+{
+  "invoiceTaxRulesTitle": "Regole fiscali applicate",
+  "invoiceTaxRuleIssuing": "Regole di fatturazione ({country})",
+  "invoiceTaxRuleRate": "Aliquota del {rate} ({country})",
+  "invoiceTaxRuleVersion": "{rule}, versione del {from}, letta al {on}",
+  "invoiceTaxRuleFirstVersion": "{rule}, prima versione, letta al {on}",
+  "invoiceTaxRuleVersionCorrected": "{rule}, versione del {from}, letta al {on}, momento impositivo della fattura corretta",
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, prima versione, letta al {on}, momento impositivo della fattura corretta"
+}

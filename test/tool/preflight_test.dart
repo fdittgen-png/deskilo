@@ -47,10 +47,30 @@ void main() {
     );
   });
 
-  test('a wiki guide selects the help assets it is compiled into', () {
+  test('a wiki guide selects the help assets and the site it is compiled into', () {
+    expect(_commands(['docs/wiki/User-Guide.md']), [
+      'dart run tool/build_help.dart',
+      'dart run tool/build_guide_site.dart',
+    ]);
+  });
+
+  test('a chapter selects the wiki guide it belongs to, then what is compiled '
+      'from that guide', () {
+    expect(_commands(['docs/guide/user/03-booking.en.md']), [
+      'dart run tool/build_user_guide.dart',
+      'dart run tool/build_help.dart',
+      'dart run tool/build_guide_site.dart',
+    ]);
+  });
+
+  test('a key or a message can change the names the recorder knows', () {
+    const recorder = 'dart run tool/recorder_vocabulary.dart';
+    expect(_commands(['lib/core/ui/app_text_field.dart']), contains(recorder));
+    final arb = _commands(['lib/l10n/_fragments/custom_roles_fr.arb']);
     expect(
-      _commands(['docs/wiki/User-Guide.md']),
-      ['dart run tool/build_help.dart'],
+      arb.indexOf('dart run tool/build_arb.dart'),
+      lessThan(arb.indexOf(recorder)),
+      reason: 'the labels are read from the built ARB file',
     );
   });
 
@@ -173,6 +193,10 @@ void main() {
       'lib/l10n/_fragments/a_fr.arb',
       'lib/l10n/_fragments/b_de.arb',
     ]);
-    expect(commands, ['dart run tool/build_arb.dart', 'flutter gen-l10n']);
+    expect(commands, [
+        'dart run tool/build_arb.dart',
+        'flutter gen-l10n',
+        'dart run tool/recorder_vocabulary.dart',
+      ]);
   });
 }

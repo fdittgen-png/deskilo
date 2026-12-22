@@ -169,6 +169,8 @@ void main() {
         'paid_so_far', 'credited', 'remaining_to_pay',
         // #5209 — the invoice's own payment reference, frozen at issue.
         'invoice_reference',
+        // The dated tax rules a reprint names.
+        'tax_rules',
       ]);
     });
 

@@ -12573,6 +12573,20 @@
   "@classBuyAction": {
     "description": "On a priced class in the class directory: opens the purchase of a pass that pays for it."
   },
+  "classBuyBuyerMissing": "The invoice still needs: {fields}.",
+  "@classBuyBuyerMissing": {
+    "description": "Under that form, and as a refusal: what the invoice still needs before the place is held.",
+    "placeholders": {
+      "fields": {
+        "type": "String",
+        "example": "City, Country"
+      }
+    }
+  },
+  "classBuyBuyerName": "name or company",
+  "@classBuyBuyerName": {
+    "description": "One of the things the invoice may still need, in a list of field names."
+  },
   "classBuyCancelPolicy": "{hours, plural, one{Free cancellation until {hours} hour before the class} other{Free cancellation until {hours} hours before the class}}",
   "@classBuyCancelPolicy": {
     "description": "The cancellation policy of the class, in hours before it starts.",
@@ -12589,6 +12603,14 @@
   "classBuyCovered": "A pass you hold already pays for this class.",
   "@classBuyCovered": {
     "description": "In the purchase dialog: nothing needs buying, the class is booked with what the person holds."
+  },
+  "classBuyDetailsIntro": "The business invoices you with these details. You become its customer, not a member.",
+  "@classBuyDetailsIntro": {
+    "description": "Above that form: whose invoice it is and what the person becomes."
+  },
+  "classBuyDetailsTitle": "Your details for the invoice",
+  "@classBuyDetailsTitle": {
+    "description": "Title of the form, and the action opening it, in which a person who is no member confirms who the invoice of a class pass names."
   },
   "classBuyHeldUntil": "{minutes, plural, =0{Your hold has ended} one{Place held until {time} ({minutes} minute left)} other{Place held until {time} ({minutes} minutes left)}}",
   "@classBuyHeldUntil": {
@@ -12638,6 +12660,10 @@
   "classBuyNoPass": "No pass that pays for this class is on sale here.",
   "@classBuyNoPass": {
     "description": "In the purchase dialog: the business sells no pass that pays for the class."
+  },
+  "classBuyNotInvoiceable": "This business cannot invoice you with these details. Check your address and tax number, or ask the business.",
+  "@classBuyNotInvoiceable": {
+    "description": "A purchase refused: the business cannot issue an invoice to this person with these details."
   },
   "classBuyPass": "Pass",
   "@classBuyPass": {
@@ -31566,6 +31592,85 @@
   "@invoiceTabToInvoice": {
     "description": "Invoicing hub tab: uninvoiced members of the previous month"
   },
+  "invoiceTaxRuleFirstVersion": "{rule}, first version, read on {on}",
+  "@invoiceTaxRuleFirstVersion": {
+    "description": "As invoiceTaxRuleVersion, for a rule that has had one version only.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleFirstVersionCorrected": "{rule}, first version, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleFirstVersionCorrected": {
+    "description": "As invoiceTaxRuleFirstVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleIssuing": "Invoicing rules for {country}",
+  "@invoiceTaxRuleIssuing": {
+    "description": "Name of a tax rule: the conditions a country sets for issuing an invoice.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleRate": "Rate {rate} for {country}",
+  "@invoiceTaxRuleRate": {
+    "description": "Name of a tax rule: the one behind a tax rate. rate arrives formatted with its percent sign.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersion": "{rule}, version from {from}, read on {on}",
+  "@invoiceTaxRuleVersion": {
+    "description": "Which version of a tax rule a document read. rule is the rule name, from the first day of the version, on the day it was looked up for.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRuleVersionCorrected": "{rule}, version from {from}, read on {on}, the tax point of the corrected invoice",
+  "@invoiceTaxRuleVersionCorrected": {
+    "description": "As invoiceTaxRuleVersion on a credit note: on is the tax point of the invoice it corrects.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "invoiceTaxRulesTitle": "Tax rules applied",
+  "@invoiceTaxRulesTitle": {
+    "description": "Title above the dated tax rules an issued invoice or credit note was made under, on its detail sheet."
+  },
   "invoiceTemplateBodyLabel": "Body band (the invoice lines)",
   "@invoiceTemplateBodyLabel": {
     "description": "Invoice report editor (#470)"
@@ -36775,6 +36880,10 @@
   "@mcpOpRefund": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_refund)"
   },
+  "mcpOpRequestToJoinSession": "Send your request to join a class",
+  "@mcpOpRequestToJoinSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (request_to_join_session)"
+  },
   "mcpOpReservationDeletion": "Ask to delete a booking that has started",
   "@mcpOpReservationDeletion": {
     "description": "#2394 generated from contracts/mcp/operations.json (request_reservation_deletion)"
@@ -36854,6 +36963,10 @@
   "mcpOpUpdateReservation": "Change your reservations",
   "@mcpOpUpdateReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (update_reservation)"
+  },
+  "mcpOpWithdrawJoinRequest": "Withdraw your request to join a class",
+  "@mcpOpWithdrawJoinRequest": {
+    "description": "#2394 generated from contracts/mcp/operations.json (withdraw_join_request)"
   },
   "mcpOverviewTitle": "Other connected databases",
   "@mcpOverviewTitle": {
@@ -50076,9 +50189,17 @@
   "@refusalSessionEngagementDates": {
     "description": "#4352 practitioner engagements: the server refused an engagement that ends before it starts"
   },
+  "refusalSessionEngagementFrozen": "A completed session keeps the engagement it was given under",
+  "@refusalSessionEngagementFrozen": {
+    "description": "refusal: a completed session keeps its engagement"
+  },
   "refusalSessionEngagementLink": "An employee is linked to a member, a contractor or a supplied practitioner to a supplier",
   "@refusalSessionEngagementLink": {
     "description": "#4352 practitioner engagements: the server refused an engagement without its member or supplier"
+  },
+  "refusalSessionEngagementNotInForce": "This engagement has ended or is not this practitioner's",
+  "@refusalSessionEngagementNotInForce": {
+    "description": "refusal: a session given an engagement that has ended or is another practitioner's"
   },
   "refusalSessionEngagementOverlap": "This practitioner already has an engagement of this kind on those dates",
   "@refusalSessionEngagementOverlap": {
@@ -51893,6 +52014,10 @@
   "reportFieldMeaningStatusTo": "The status period's last day",
   "@reportFieldMeaningStatusTo": {
     "description": "#966 report guide: meaning of status_to"
+  },
+  "reportFieldMeaningTaxRules": "The dated tax rules frozen at issue, one line for each rule",
+  "@reportFieldMeaningTaxRules": {
+    "description": "Report guide: meaning of tax_rules"
   },
   "reportFieldMeaningTotal": "The amount due, everything included",
   "@reportFieldMeaningTotal": {
@@ -55034,6 +55159,14 @@
   "@sessionEngagementAlsoSupplier": {
     "description": "#4352 practitioner engagements: the chip that opens the supplier a contractor is"
   },
+  "sessionEngagementChoice": "Given as",
+  "@sessionEngagementChoice": {
+    "description": "session engagements: the label of the engagement chosen for a session"
+  },
+  "sessionEngagementChosen": "Engagement saved",
+  "@sessionEngagementChosen": {
+    "description": "session engagements: the engagement chosen for a session was saved"
+  },
   "sessionEngagementEnd": "End",
   "@sessionEngagementEnd": {
     "description": "#4352 practitioner engagements: the button that ends an engagement today"
@@ -55107,6 +55240,14 @@
   "@sessionEngagementOverlap": {
     "description": "#4352 practitioner engagements: an engagement added over another of the same kind"
   },
+  "sessionEngagementServices": "Services under this engagement",
+  "@sessionEngagementServices": {
+    "description": "practitioner engagements: the heading of the services an engagement covers, in the dialog that adds one"
+  },
+  "sessionEngagementServicesHint": "None chosen: every service the practitioner gives.",
+  "@sessionEngagementServicesHint": {
+    "description": "practitioner engagements: an engagement that names no service covers them all"
+  },
   "sessionEngagementSince": "since {from}",
   "@sessionEngagementSince": {
     "description": "#4352 practitioner engagements: an engagement that goes on",
@@ -55115,6 +55256,35 @@
         "type": "String"
       }
     }
+  },
+  "sessionEngagementWaitingChoose": "Several engagements could be chosen",
+  "@sessionEngagementWaitingChoose": {
+    "description": "session engagements: a session several engagements could be given under"
+  },
+  "sessionEngagementWaitingEnded": "Its engagement ({kind}) has ended by then",
+  "@sessionEngagementWaitingEnded": {
+    "description": "session engagements: a session whose engagement has ended by its day; kind is the engagement word",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionEngagementWaitingHint": "A session is given under its practitioner's engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.",
+  "@sessionEngagementWaitingHint": {
+    "description": "session engagements: what the list of waiting sessions says"
+  },
+  "sessionEngagementWaitingNone": "No session waits for an engagement.",
+  "@sessionEngagementWaitingNone": {
+    "description": "session engagements: no session waits"
+  },
+  "sessionEngagementWaitingNoneCovers": "No engagement covers this service on that day: change the practitioner's engagements",
+  "@sessionEngagementWaitingNoneCovers": {
+    "description": "session engagements: a session no engagement covers"
+  },
+  "sessionEngagementWaitingTitle": "Sessions waiting for an engagement",
+  "@sessionEngagementWaitingTitle": {
+    "description": "session engagements: the heading of the sessions waiting for their engagement on the practitioners page"
   },
   "sessionEngagementsHint": "How this person works for the business. Several can run at once, each with its dates.",
   "@sessionEngagementsHint": {
@@ -57409,6 +57579,10 @@
   "@settingHintSessionsClassReholdCooldownMinutes": {
     "description": "The hint of the wait before the same class is held again."
   },
+  "settingHintSessionsGuestPurchases": "Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.",
+  "@settingHintSessionsGuestPurchases": {
+    "description": "The hint of that setting."
+  },
   "settingHintSessionsJoinMode": "How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.",
   "@settingHintSessionsJoinMode": {
     "description": "hint of the setting sessions.join_mode"
@@ -58113,6 +58287,10 @@
   "settingLabelSessionsClassReholdCooldownMinutes": "Classes: wait before holding a class again",
   "@settingLabelSessionsClassReholdCooldownMinutes": {
     "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
+  },
+  "settingLabelSessionsGuestPurchases": "Classes: sell passes to people who are not members",
+  "@settingLabelSessionsGuestPurchases": {
+    "description": "The setting: whether people who are no members may buy a pass for a class."
   },
   "settingLabelSessionsJoinMode": "Classes: way to join",
   "@settingLabelSessionsJoinMode": {

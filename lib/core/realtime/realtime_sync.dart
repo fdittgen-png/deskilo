@@ -203,6 +203,20 @@ class ChannelSupervisor<C extends Object> {
   }
 }
 
+/// A feed that never says anything and opens no channel: the feed of a
+/// workspace whose installation cannot be used right now. When the
+/// installation can be used again, its client changes and with it the feed.
+class SilentRealtimeSync implements RealtimeSync {
+  /// The one silent feed; it has no state.
+  const SilentRealtimeSync();
+
+  @override
+  Stream<String> watch(String workspaceId) => const Stream.empty();
+
+  @override
+  Stream<String> watchAccount() => const Stream.empty();
+}
+
 class SupabaseRealtimeSync implements RealtimeSync {
   SupabaseRealtimeSync(this._client, {void Function(String)? trace})
       : _trace = trace ?? _debugTrace;

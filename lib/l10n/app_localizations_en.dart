@@ -9661,6 +9661,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classBuyAction => 'Buy for this class';
 
   @override
+  String classBuyBuyerMissing(String fields) {
+    return 'The invoice still needs: $fields.';
+  }
+
+  @override
+  String get classBuyBuyerName => 'name or company';
+
+  @override
   String classBuyCancelPolicy(int hours) {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
@@ -9676,6 +9684,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classBuyCovered => 'A pass you hold already pays for this class.';
+
+  @override
+  String get classBuyDetailsIntro =>
+      'The business invoices you with these details. You become its customer, not a member.';
+
+  @override
+  String get classBuyDetailsTitle => 'Your details for the invoice';
 
   @override
   String classBuyHeldUntil(int minutes, String time) {
@@ -9718,6 +9733,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classBuyNoPass =>
       'No pass that pays for this class is on sale here.';
+
+  @override
+  String get classBuyNotInvoiceable =>
+      'This business cannot invoice you with these details. Check your address and tax number, or ask the business.';
 
   @override
   String get classBuyPass => 'Pass';
@@ -24023,6 +24042,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoiceTabToInvoice => 'To invoice';
 
   @override
+  String invoiceTaxRuleFirstVersion(String rule, String on) {
+    return '$rule, first version, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleFirstVersionCorrected(String rule, String on) {
+    return '$rule, first version, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String invoiceTaxRuleIssuing(String country) {
+    return 'Invoicing rules for $country';
+  }
+
+  @override
+  String invoiceTaxRuleRate(String rate, String country) {
+    return 'Rate $rate for $country';
+  }
+
+  @override
+  String invoiceTaxRuleVersion(String rule, String from, String on) {
+    return '$rule, version from $from, read on $on';
+  }
+
+  @override
+  String invoiceTaxRuleVersionCorrected(String rule, String from, String on) {
+    return '$rule, version from $from, read on $on, the tax point of the corrected invoice';
+  }
+
+  @override
+  String get invoiceTaxRulesTitle => 'Tax rules applied';
+
+  @override
   String get invoiceTemplateBodyLabel => 'Body band (the invoice lines)';
 
   @override
@@ -27908,6 +27960,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpRefund => 'Refund an invoice';
 
   @override
+  String get mcpOpRequestToJoinSession => 'Send your request to join a class';
+
+  @override
   String get mcpOpReservationDeletion =>
       'Ask to delete a booking that has started';
 
@@ -27968,6 +28023,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpUpdateReservation => 'Change your reservations';
+
+  @override
+  String get mcpOpWithdrawJoinRequest =>
+      'Withdraw your request to join a class';
 
   @override
   String get mcpOverviewTitle => 'Other connected databases';
@@ -38052,8 +38111,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'An engagement ends after it starts';
 
   @override
+  String get refusalSessionEngagementFrozen =>
+      'A completed session keeps the engagement it was given under';
+
+  @override
   String get refusalSessionEngagementLink =>
       'An employee is linked to a member, a contractor or a supplied practitioner to a supplier';
+
+  @override
+  String get refusalSessionEngagementNotInForce =>
+      'This engagement has ended or is not this practitioner\'s';
 
   @override
   String get refusalSessionEngagementOverlap =>
@@ -39621,6 +39688,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningStatusTo => 'The status period\'s last day';
+
+  @override
+  String get reportFieldMeaningTaxRules =>
+      'The dated tax rules frozen at issue, one line for each rule';
 
   @override
   String get reportFieldMeaningTotal => 'The amount due, everything included';
@@ -42084,6 +42155,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionEngagementAlsoSupplier => 'Also a supplier';
 
   @override
+  String get sessionEngagementChoice => 'Given as';
+
+  @override
+  String get sessionEngagementChosen => 'Engagement saved';
+
+  @override
   String get sessionEngagementEnd => 'End';
 
   @override
@@ -42135,9 +42212,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'It meets another engagement of the same kind';
 
   @override
+  String get sessionEngagementServices => 'Services under this engagement';
+
+  @override
+  String get sessionEngagementServicesHint =>
+      'None chosen: every service the practitioner gives.';
+
+  @override
   String sessionEngagementSince(String from) {
     return 'since $from';
   }
+
+  @override
+  String get sessionEngagementWaitingChoose =>
+      'Several engagements could be chosen';
+
+  @override
+  String sessionEngagementWaitingEnded(String kind) {
+    return 'Its engagement ($kind) has ended by then';
+  }
+
+  @override
+  String get sessionEngagementWaitingHint =>
+      'A session is given under its practitioner\'s engagement in force on its day that covers its service. Choose one here where several could be, or where it has ended.';
+
+  @override
+  String get sessionEngagementWaitingNone =>
+      'No session waits for an engagement.';
+
+  @override
+  String get sessionEngagementWaitingNoneCovers =>
+      'No engagement covers this service on that day: change the practitioner\'s engagements';
+
+  @override
+  String get sessionEngagementWaitingTitle =>
+      'Sessions waiting for an engagement';
 
   @override
   String get sessionEngagementsHint =>
@@ -43995,6 +44104,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
 
   @override
+  String get settingHintSessionsGuestPurchases =>
+      'Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.';
+
+  @override
   String get settingHintSessionsJoinMode =>
       'How a person joins a class or a course whose service sets no way of its own: by booking a place, or by sending a request you accept or decline. A session may set its own.';
 
@@ -44634,6 +44747,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsGuestPurchases =>
+      'Classes: sell passes to people who are not members';
 
   @override
   String get settingLabelSessionsJoinMode => 'Classes: way to join';
