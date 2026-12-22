@@ -1,0 +1,106 @@
+{
+  "decideAloneAction": "{action} (you are the only one who can)",
+  "@decideAloneAction": {
+    "description": "A decision on what is one's own that nobody else can take; action is the button's word (Approve, Release)",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "decideWaitingFor": "Waiting for: {who}",
+  "@decideWaitingFor": {
+    "description": "For whom a decision waits",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "decidePeopleAnd": "{names} and {count, plural, one{1 more person} other{{count} more people}}",
+  "@decidePeopleAnd": {
+    "description": "Names, and how many more people",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decidePeopleUnnamed": "{count, plural, one{1 other person} other{{count} other people}}",
+  "@decidePeopleUnnamed": {
+    "description": "People without a name",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "decideNobody": "Nobody can decide this at the moment. The owner gives the right under Roles and permissions.",
+  "@decideNobody": {
+    "description": "No member holds the right"
+  },
+  "decideAllowLimit": "Allow yourself up to an amount",
+  "@decideAllowLimit": {
+    "description": "Opens the amount below which one person decides their own"
+  },
+  "decideHistoryTitle": "Decided by the only person who could",
+  "@decideHistoryTitle": {
+    "description": "Heading of the decisions taken alone on a document"
+  },
+  "decideHistoryLine": "{what} · {amount}",
+  "@decideHistoryLine": {
+    "description": "What was decided alone, for how much",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "soleDecisionWhat": "{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own claim offset} claimPaid{Own claim paid} paymentReversed{Payment of own claim reversed} billPaid{Bill paid} other{Decided}}",
+  "@soleDecisionWhat": {
+    "description": "What was decided alone",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTypeSoleDecision": "Decided alone",
+  "@eventTypeSoleDecision": {
+    "description": "Event type: a decision on one's own by the only person who can"
+  },
+  "eventSoleDecision": "{actor} decided as the only person who could: {what} · {amount}",
+  "@eventSoleDecision": {
+    "description": "Line of that event",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalDecideOwn": "Another person has to do this: the document or the claim is your own, or you approved it yourself.",
+  "@refusalDecideOwn": {
+    "description": "A decision on one's own refused, nobody named"
+  },
+  "refusalDecideOwnWho": "Another person has to do this: the document or the claim is your own, or you approved it yourself. Who can: {who}.",
+  "@refusalDecideOwnWho": {
+    "description": "A decision on one's own refused, with who can take it",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
+}

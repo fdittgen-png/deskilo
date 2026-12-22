@@ -5,6 +5,7 @@
 import '../../../core/realtime/invalidation_registry.dart';
 import 'money_providers.dart';
 import 'purchase_approval_provider.dart';
+import 'purchase_decision_provider.dart';
 import 'use_catalogue_providers.dart';
 
 final moneyInvalidations = [
@@ -13,6 +14,8 @@ final moneyInvalidations = [
   InvalidationContribution(const ['members', 'workspaces'], [
     purchaseApprovalPageProvider,
     purchaseApprovalDetailProvider,
+    // somebody who joins, leaves or gets a right changes who decides
+    purchaseDecisionProvider,
   ]),
   InvalidationContribution(
     const ['ledger_entries', 'payment_intents', 'quota_extensions'],

@@ -17,6 +17,7 @@ import '../domain/workspace_event.dart';
 import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
 import 'event_session_request_line.dart';
+import 'event_sole_decision_line.dart';
 import 'event_stock_low_line.dart';
 
 // #1306 — the sentences a pending decision is shown with, shared by the
@@ -277,6 +278,7 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.einvoiceOutcomeUnknown ||
       event.type == EventType.billingPartyLinkRequested ||
       event.type == EventType.supplierPartyLink ||
+      event.type == EventType.soleDecision ||
       event.type == EventType.memberRolesLeft ||
       event.type == EventType.partyLinkRequested) {
     return false;
@@ -312,6 +314,7 @@ String _otherLine(
       ? l10n.eventSupplierPartyLinked(actor)
       : l10n.eventSupplierPartyUnlinked(actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
+  EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
   EventType.partyLinkRequested => _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   EventType.sessionBooked => l10n.eventSessionBooked,
   EventType.sessionReminder => l10n.eventSessionReminder,

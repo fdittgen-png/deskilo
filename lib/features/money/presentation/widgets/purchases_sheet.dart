@@ -22,7 +22,7 @@ import 'purchase_approval_evidence.dart';
 import 'purchase_bank_lines_section.dart';
 import 'purchase_category_detail.dart';
 import 'purchase_claims.dart';
-import 'purchase_decision_bar.dart';
+import 'purchase_decision_section.dart';
 import 'purchase_dialogs.dart';
 import 'purchase_document_list.dart';
 import 'purchase_exchange_rate.dart';
@@ -349,15 +349,6 @@ class _PurchaseDetailView extends ConsumerWidget {
   final bool canDecide;
   final PurchaseApprovalDetail? approval;
 
-  Widget _decisionBar(PurchaseDetail detail) => PurchaseDecisionBar(
-    workspaceId: workspaceId,
-    detail: detail,
-    canCapture: canCapture,
-    canDecide: canDecide && (approval?.canApprove ?? true),
-    canReject: approval?.canReject ?? true,
-    closeOnDecision: approval != null,
-  );
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -389,7 +380,7 @@ class _PurchaseDetailView extends ConsumerWidget {
           const PurchaseApprovalEvidenceNote(), // #5002
           ApprovalExchangeRateTile(fx: scoped.fx),
         ],
-        _decisionBar(detail),
+        PurchaseDecisionSection(workspaceId: workspaceId, detail: detail, canCapture: canCapture, canDecide: canDecide, closeOnDecision: approval != null),
         PurchaseLineMatchSection(workspaceId: workspaceId, bill: s, canCapture: canCapture, canDecide: canDecide), // #4964
         PurchaseBankLinesSection(workspaceId: workspaceId, purchaseId: purchaseId), // #5201
         PurchaseRecurringOffer(workspaceId: workspaceId, detail: detail), // #5203 -- this comes back every month

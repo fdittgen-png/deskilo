@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/seed/purchasing/demo_purchase_documents.dart';
 import 'package:deskilo/core/demo/seed/purchasing/demo_purchase_suppliers.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/trace/refusal_text.dart';
+import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/money_refusal_words.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_claims.dart';
@@ -94,17 +95,46 @@ void main() {
     expect(paid.remainingCents, 0);
   });
 
-  test('the person who made the held bill releases it only below the single-approval amount', () async {
-    final r = _repo()..billMaker['demo-bill-held'] = 'member-1';
+  test('the person who made the held bill releases it only below the amount one person decides, or alone', () async {
+    var limit = 0;
+    var second = true;
+    final recorded = <DemoSoleRecord>[];
+    final r = _repo()
+      ..billMaker['demo-bill-held'] = 'member-1'
+      ..onSoleDecision = ((_, record) => recorded.add(record))
+      ..decisionFacts = (_) async => (
+        people: [
+          (id: 'member-1', name: 'Olga', rights: {'approveExpenses'}),
+          if (second) (id: 'member-2', name: 'Marc', rights: {'approveExpenses'}),
+        ],
+        limitUnits: limit,
+        checkerUnits: 0,
+        settingsOn: true,
+        now: DateTime(2026, 11, 2),
+      );
     await expectLater(
       r.releaseHold('ws', obligationId: _held, revision: _claim(r).revision, reason: 'mine', requestId: 's1'),
       throwsA(_code(DkCode.dkx11)),
     );
     expect(_claim(r).state, ObligationState.held);
-    r.singleApprovalBelowUnits = 100;
+    limit = 100;
     final released = await r.releaseHold(
       'ws', obligationId: _held, revision: _claim(r).revision, reason: 'small, mine', requestId: 's2');
     expect(released.state, ObligationState.open);
+    expect(recorded, isEmpty, reason: 'the business allows it: no decision taken alone');
+
+    // alone, above any amount: done, recorded once however often the request is sent
+    limit = 0;
+    second = false;
+    final again = _repo()
+      ..billMaker['demo-bill-held'] = 'member-1'
+      ..onSoleDecision = r.onSoleDecision
+      ..decisionFacts = r.decisionFacts;
+    final revision = _claim(again).revision;
+    for (var i = 0; i < 2; i++) {
+      await again.releaseHold('ws', obligationId: _held, revision: revision, reason: 'agreed', requestId: 's3');
+    }
+    expect(recorded.single.what, SoleDecisionKind.holdReleased);
   });
 
   test('a supplier invoice reference is recorded once per supplier', () async {
@@ -127,7 +157,10 @@ void main() {
     expect(words(DkCode.dkx09), en.refusalSupplierReferenceTaken);
     expect(words(DkCode.dkx10), en.refusalPayableHeld);
     expect(words(DkCode.dkx11), en.refusalPayableRelease);
-    expect(words(DkCode.dkx11, '{"problem": "self"}'), en.refusalPayableReleaseSelf);
+    expect(words(DkCode.dkx11, '{"problem": "self"}'), en.refusalDecideOwn);
+    expect(words(DkCode.dkx11, '{"problem": "self", "who": ["Marc"], "more": 2, "limit": 0}'),
+        en.refusalDecideOwnWho('Marc and 2 more people'));
+    expect(words(DkCode.dkx11, '{"problem": "self", "who": [], "more": 1}'), en.refusalDecideOwnWho('1 other person'));
     expect(words(DkCode.dkx12, '{"line_no": 2, "problem": "reason"}'), en.refusalReceiptRejectionReason('2'));
     expect(words(DkCode.dkx12, '{"line_no": 1, "problem": "more_than_ordered"}'), en.refusalReceiptQuantities('1'));
     expect(words(DkCode.dkx12, 'not json'), en.refusalReceiptQuantities(''));

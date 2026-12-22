@@ -169,6 +169,7 @@ const Map<EventType, _Event> _eventTypes = {
   ),
   EventType.billingPartyLinkRequested: _Condition('linkRequests'),
   EventType.supplierPartyLink: _notice,
+  EventType.soleDecision: _notice,
   EventType.partyLinkRequested: _Condition('linkRequests'),
   EventType.memberRolesLeft: _notice,
   EventType.sessionBooked: _notice,

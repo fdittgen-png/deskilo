@@ -2,6 +2,7 @@
 
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'data/company_lookup_repository.dart';
 import 'data/purchase_approval_reads.dart';
 import 'data/supplier_balance_repository.dart';
+import 'demo_decision_facts.dart';
 import 'demo_space_ids.dart' show demoFreelancerSpaceId;
 import 'demo_space_pick.dart';
 import 'seed/demo_purchase_seed.dart';
@@ -66,6 +68,9 @@ List<Override> demoPurchasingOverrides(
       final purchases = demoPickSpace(ref, all).purchases
         ..mayDecide = ((workspaceId) =>
             ref.read(purchaseApprovalAccessProvider(workspaceId)))
+        // who can decide is read at the decision, so a right given or taken meanwhile counts
+        ..decisionFacts = ((workspaceId) => demoDecisionFacts(ref, workspaceId))
+        ..onSoleDecision = ((actorId, record) => demoRecordSoleDecision(ref, actorId, record))
         // #4857 -- as the server's policy: all of them for finances or purchases rights, else the viewer's own (all
         // until the viewer is known; the repository is built again once they are)
         ..ownOnlyFor = (() => seesAll || me == null ? null : me)
@@ -79,6 +84,11 @@ List<Override> demoPurchasingOverrides(
             (id: c.id, code: c.code, filed: c.filedText, retired: c.retired),
         ]);
       return purchases;
+    }),
+    // the documents' own store answers what can be decided, from every page
+    purchaseDecisionReadsProvider.overrideWith((ref) {
+      ref.watch(purchaseRepositoryProvider);
+      return demoPickSpace(ref, all).purchases;
     }),
     purchaseApprovalReadsProvider.overrideWith(
       (ref) => FakePurchaseApprovalReads(

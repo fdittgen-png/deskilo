@@ -3,10 +3,12 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
+import 'package:deskilo/features/money/domain/own_decision.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
+import 'package:deskilo/features/money/providers/purchase_decision_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -19,7 +21,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _Reads implements PurchaseApprovalReads {
+import 'decide_alone_kit.dart';
+
+class _Reads implements PurchaseApprovalReads, PurchaseDecisionReads {
   int calls = 0;
   int pages = 0;
   bool deny = false;
@@ -49,6 +53,16 @@ class _Reads implements PurchaseApprovalReads {
       canApprove: true,
       canReject: false,
     );
+  }
+
+  /// What the page may offer is read beside the document, and refused with it.
+  @override
+  Future<PurchaseDecisionState> decision(String workspaceId, String purchaseId) async {
+    final pending = gate;
+    if (pending != null) await pending.future;
+    if (deny) throw StateError('denied');
+    calls++;
+    return const PurchaseDecisionState(revision: 1, canApprove: true);
   }
 
   @override
@@ -92,6 +106,7 @@ void main() {
         overrides: [
           purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
           purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -117,7 +132,8 @@ void main() {
     expect(find.byKey(const ValueKey('approval-detail-retry')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-approve')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('approval-detail-retry')));
-    await tester.pump();
+    await tester.pump(); // the document
+    await tester.pump(); // what can be done with it
     await tester.pump();
     expect(find.byKey(const ValueKey('purchase-approve')), findsOneWidget);
     expect(find.byKey(const ValueKey('purchase-reject')), findsNothing);
@@ -132,6 +148,7 @@ void main() {
           (ref, id) => ref.watch(_canApprove),
         ),
         purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
       ],
     );
     addTearDown(container.dispose);
@@ -175,6 +192,7 @@ void main() {
       overrides: [
         purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
         purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
       ],
     );
     addTearDown(container.dispose);
@@ -222,6 +240,7 @@ void main() {
         overrides: [
           purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
           purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
           purchaseRepositoryProvider.overrideWithValue(purchases),
         ],
         child: MaterialApp(
@@ -289,6 +308,7 @@ void main() {
               ref.watch(_purchasesEnabled) ? {WorkspaceFeature.purchases} : {},
         ),
         purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
         purchaseRepositoryProvider.overrideWithValue(purchases),
       ],
     );
@@ -343,6 +363,7 @@ void main() {
         overrides: [
           purchaseApprovalAccessProvider.overrideWith((ref, id) => true),
           purchaseApprovalReadsProvider.overrideWithValue(reads),
+        purchaseDecisionReadsProvider.overrideWithValue(reads),
           purchaseRepositoryProvider.overrideWithValue(purchases),
         ],
         child: MaterialApp(
@@ -369,11 +390,52 @@ void main() {
     final previousPages = reads.pages;
     final previousDetails = reads.calls;
     await tester.tap(find.byKey(const ValueKey('purchase-approve')));
-    await tester.pump();
-    await tester.pump();
+    // the document, then what can be done with it, read again after the refusal
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
     expect(purchases.decisions, 1);
     expect(reads.pages, greaterThan(previousPages));
     expect(reads.calls, greaterThan(previousDetails + 1));
     expect(find.byKey(const ValueKey('purchase-approve')), findsOneWidget);
+  });
+
+  for (final entrance in Entrance.values) {
+    testWidgets('alone, the reader approves their own bill, opened from the ${entrance.name}', (tester) async {
+      final business = OwnBusiness();
+      await business.open(tester, entrance);
+      expect(find.text('Approve (you are the only one who can)'), findsOneWidget);
+      expect(rejectButton, findsOneWidget);
+      expect(waitingFor, findsNothing);
+      await tester.tap(approveButton);
+      await tester.pumpAndSettle();
+      expect(business.state, PurchaseState.approved);
+      final done = await business.purchases.decision('ws', 'own');
+      expect(done.history.single.what, SoleDecisionKind.billApproved.wire);
+    });
+
+    testWidgets('below the amount the business allows, opened from the ${entrance.name}', (tester) async {
+      final business = OwnBusiness()..others = ['Marc'];
+      await business.settings.setValue(workspaceId: 'ws', key: ownLimit.key, value: 3000);
+      await business.open(tester, entrance);
+      expect(find.descendant(of: approveButton, matching: find.text('Approve')), findsOneWidget);
+      expect(rejectButton, findsNothing, reason: 'no amount lets anybody reject their own');
+      await tester.tap(approveButton);
+      await tester.pumpAndSettle();
+      expect(business.state, PurchaseState.approved);
+      expect((await business.purchases.decision('ws', 'own')).history, isEmpty);
+    });
+  }
+
+  testWidgets('with another person the bill waits for them and offers no decision', (tester) async {
+    final business = OwnBusiness()..others = ['Marc'];
+    await business.open(tester, Entrance.page);
+    expect(find.text('Waiting for: Marc'), findsOneWidget);
+    expect(approveButton, findsNothing);
+    expect(rejectButton, findsNothing);
+    // and the queue, which lists what the reader can decide, does not open it for a decision
+    await business.open(tester, Entrance.queue);
+    expect(approveButton, findsNothing);
+    expect(find.byKey(const ValueKey('approval-detail-retry')), findsOneWidget);
   });
 }

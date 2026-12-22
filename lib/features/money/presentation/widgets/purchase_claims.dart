@@ -5,11 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
+import '../../providers/purchase_decision_provider.dart';
 import '../../providers/purchase_providers.dart';
+import '../own_decision_words.dart';
 import 'purchase_payables.dart';
 import 'purchase_payment_dialogs.dart';
 import 'purchase_release_dialog.dart';
@@ -38,6 +41,7 @@ class PurchaseClaimsSection extends ConsumerWidget {
     final done = await showReleaseDialog(context, workspaceId, claim);
     // Released or not, the claim is read again: a lost answer may have landed.
     ref
+      ..invalidate(purchaseDecisionProvider)
       ..invalidate(purchaseDetailProvider)
       ..invalidate(payablesProvider(workspaceId));
     if (done != true || !context.mounted) return;
@@ -53,13 +57,15 @@ class PurchaseClaimsSection extends ConsumerWidget {
     final done = await showReverseDialog(context, workspaceId, claim, payment);
     // Saved or not, the claim is read again: a lost answer may have landed.
     ref
+      ..invalidate(purchaseDecisionProvider)
       ..invalidate(purchaseDetailProvider)
       ..invalidate(payablesProvider(workspaceId));
     if (done != true || !context.mounted) return;
     AppSnack.success(context, context.l10n.purchasesReverseSaved);
   }
 
-  /// The claim's state, why it was released, and for an approver the release of a held one (#4968).
+  /// The claim's state, why it was released, for an approver the release of a held one (#4968), and for whom the next
+  /// step waits when it is a decision on the reader's own.
   List<Widget> _claimHead(BuildContext context, WidgetRef ref, PurchaseObligation o) {
     final l10n = context.l10n;
     return [
@@ -70,14 +76,19 @@ class PurchaseClaimsSection extends ConsumerWidget {
         subtitle: o.hold.releaseReason.isEmpty ? null : Text(l10n.purchasesReleasedBecause(o.hold.releaseReason)),
         trailing: Text(appFormatOf(context).moneyIn(o.currency).formatMinor(o.amountCents)),
       ),
-      if (canRelease && o.releasable)
+      if (payableWaits(o))
+        Text(
+          decisionWaitingText(l10n, o.own!.waits, filming: ref.watch(recordingPrivacyProvider)),
+          key: ValueKey('purchase-claim-waiting-${o.id}'),
+        ),
+      if (canRelease && o.releasable && o.stepAllowed)
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             key: ValueKey('purchase-claim-release-${o.id}'),
             onPressed: () => _release(context, ref, o),
             icon: const Icon(Icons.lock_open_outlined),
-            label: Text(l10n.purchasesReleaseAction),
+            label: Text(ownActionLabel(l10n, l10n.purchasesReleaseAction, o.own?.rule)),
           ),
         ),
     ];
@@ -128,11 +139,11 @@ class PurchaseClaimsSection extends ConsumerWidget {
               ),
               subtitle: a.reversed ? Text(l10n.purchasesPaymentReversed) : null,
               trailing:
-                  canPay && a.reversible && !o.mine && o.appliedInvoice == null
+                  canPay && a.reversible && o.reversalAllowed && o.appliedInvoice == null
                   ? TextButton(
                       key: ValueKey('allocation-reverse-${a.id}'),
                       onPressed: () => _reverse(context, ref, o, a),
-                      child: Text(l10n.purchasesReverseAction),
+                      child: Text(ownActionLabel(l10n, l10n.purchasesReverseAction, o.mine ? o.own?.rule : null)),
                     )
                   : null,
             ),
