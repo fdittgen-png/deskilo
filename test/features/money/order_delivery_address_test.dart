@@ -4,6 +4,7 @@
 // there in 'delivered' only and offers the customer's own addresses, what is chosen is saved and copied, a confirmation
 // without an address is refused and says why, the page and the paper say the address, and a delivery to another country is
 // warned of. With goods deliveries switched off nothing of it is there.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_document_handover.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
@@ -13,7 +14,11 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/order_report.dart';
+import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
+import 'package:deskilo/features/money/presentation/delivery_note_print.dart';
+import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/presentation/orders/order_text.dart';
+import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
@@ -21,12 +26,15 @@ import 'package:deskilo/features/money/presentation/widgets/document_handover_li
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -126,6 +134,78 @@ class _Space {
     );
     return (await orders.orderById(_ws, saved.orderId)).draft!;
   }
+}
+
+/// The deliveries of one document: what was asked of it, and the refusal its next delivery to a line gets.
+class _Port implements GoodsDeliveryPort {
+  final made = <GoodsDelivery>[];
+  final asked = <(List<String>, String)>[];
+  final said = <(String, String, String)>[];
+
+  /// The line whose delivery is refused, with [code]; null refuses none.
+  String? refusedLine;
+  String code = DkCode.dkj07;
+
+  @override
+  Future<List<GoodsDelivery>> deliveries(String workspaceId, GoodsDeliverySource source, String sourceId) async =>
+      [...made];
+
+  @override
+  Future<DeliveryMade> deliver(
+    String workspaceId,
+    GoodsDeliverySource source,
+    String sourceId, {
+    required Map<String, ExactQuantity> lines,
+    required String requestId,
+  }) async {
+    asked.add((lines.keys.toList(), requestId));
+    if (lines.containsKey(refusedLine)) throw PostgrestException(message: 'refused', code: code);
+    made.add(GoodsDelivery(id: 'd-${made.length + 1}', deliveredAt: _now, lines: lines));
+    return DeliveryMade(deliveryId: made.last.id, replayed: false);
+  }
+
+  @override
+  Future<void> track(String workspaceId, String deliveryId, DeliveryCarriage carriage) async {
+    if (carriage.carrier == 'Refused') throw PostgrestException(message: 'refused', code: DkCode.dkj08);
+    said.add((deliveryId, carriage.carrier, carriage.trackingCode));
+  }
+}
+
+const _berlin = HandoverAddress(
+  addressId: 'a-berlin',
+  draft: CustomerAddressDraft(label: 'Berlin', street: 'Hafenweg 3', postalCode: '10115', city: 'Berlin', countryCode: 'DE'),
+);
+const _port34 = HandoverAddress(
+  draft: CustomerAddressDraft(street: '1 rue du Port', postalCode: '34120', city: 'Pezenas', countryCode: 'FR'),
+);
+
+/// The goods section of an order of beans, cups and mugs over [port], with the address each line goes to.
+Future<void> _pumpGoods(WidgetTester tester, _Port port, Map<String, HandoverAddress> to) async {
+  tester.view.physicalSize = const Size(900, 1800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await pumpApp(
+    tester,
+    Scaffold(
+      body: SingleChildScrollView(
+        child: GoodsDeliverySection(
+          workspaceId: _ws,
+          source: GoodsDeliverySource.order,
+          sourceId: 'order-1',
+          lines: [
+            (lineId: 'beans', label: 'Beans', quantity: ExactQuantity.parse('5')),
+            (lineId: 'cups', label: 'Cups', quantity: ExactQuantity.parse('2')),
+            (lineId: 'mugs', label: 'Mugs', quantity: ExactQuantity.parse('3')),
+          ],
+          canDeliver: true,
+          canTrack: true,
+          destinations: to,
+        ),
+      ),
+    ),
+    overrides: [...standardTestOverrides(), goodsDeliveryPortProvider.overrideWithValue(port)],
+  );
+  await tester.pumpAndSettle();
 }
 
 /// Opens [page] at desk width, with goods deliveries on or off.
@@ -322,5 +402,166 @@ void main() {
     space.orders.seedConfirmed(_ws, subjectId: 'c-1', lines: const [_day], orderedOn: _now);
     final workshop = (await space.orders.orderById(_ws, 'order-2')).current!;
     expect(orderHandoverData(workshop, words), {'handover': '', 'ship_to': ''});
+  });
+
+  testWidgets('a line goes to an address of its own, chosen like the order’s and there in delivered only', (tester) async {
+    final space = _Space();
+    await space.order('c-1');
+    await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-1'), space);
+    const own = ValueKey('line-0-delivery-address');
+    await _tap(tester, own);
+    expect(find.byKey(const ValueKey('line-0-delivery-address-a-old')), findsNothing, reason: 'it is archived');
+    await _tap(tester, const ValueKey('line-0-delivery-address-a-shed'));
+    await _tap(tester, const ValueKey('order-save-draft'));
+    final line = (await space.orders.orderById(_ws, 'order-1')).draft!.lines.single;
+    expect((line.deliveryAddress?.addressId, line.deliveryAddress?.draft.street), ('a-shed', '9 quai Vieux'));
+
+    await _pump(tester, const CustomerOrderEditorScreen(orderId: 'order-1'), space);
+    expect(find.textContaining('9 quai Vieux'), findsOneWidget, reason: 'the line says the copy it holds');
+    await _tap(tester, _mode);
+    await _tap(tester, const ValueKey('document-delivery-mode-pickup'));
+    expect(find.byKey(own), findsNothing);
+    await _tap(tester, const ValueKey('order-save-draft'));
+    expect((await space.orders.orderById(_ws, 'order-1')).draft!.lines.single.deliveryAddress, isNull);
+  });
+
+  testWidgets('a line of a quote chooses its address too, and its order takes it over', (tester) async {
+    final space = _Space();
+    final saved = await space.quotes.saveDraft(_ws, input: const QuoteDraftInput(subjectId: 'c-1', lines: [_beans]));
+    await _pump(tester, CustomerQuoteEditorScreen(quoteId: saved.quoteId), space);
+    await _tap(tester, const ValueKey('line-0-delivery-address'));
+    await _tap(tester, const ValueKey('line-0-delivery-address-customer'));
+    await _tap(tester, const ValueKey('quote-save-draft'));
+    final draft = (await space.quotes.quote(_ws, saved.quoteId)).draft!;
+    expect(draft.lines.single.deliveryAddress?.draft.street, '1 rue du Port');
+  });
+
+  test('a copy sent back changes nothing, a line that is no longer delivered elsewhere goes with the order', () async {
+    final space = _Space();
+    final first = await space.orders.saveDraft(
+      _ws,
+      input: OrderDraftInput(
+        subjectId: 'c-1',
+        lines: [_beans.withDeliveryAddress(const HandoverAddress(addressId: 'a-shed'))],
+      ),
+    );
+    final held = (await space.orders.orderById(_ws, first.orderId)).draft!;
+    expect(held.taxPlaceWarning, isFalse, reason: 'the only goods stay in the country, whatever the order says');
+    expect(lineDestinations(held.header.handover, held.lines).values.single.draft.street, '9 quai Vieux');
+    final wire = held.lines.single.toDatedWire()[DocumentHandover.addressFact];
+    expect(wire, {'source': 'saved', 'address_id': 'a-shed', 'street': '9 quai Vieux'});
+    await space.orders.saveDraft(
+      _ws,
+      orderId: first.orderId,
+      expectedVersion: 1,
+      input: OrderDraftInput(subjectId: 'c-1', lines: [held.lines.single.withDeliveryAddress(null)]),
+    );
+    expect((await space.orders.orderById(_ws, first.orderId)).draft!.lines.single.deliveryAddress, isNull);
+    await expectLater(
+      space.orders.saveDraft(
+        _ws,
+        input: OrderDraftInput(
+          subjectId: 'c-2',
+          lines: [_beans.withDeliveryAddress(const HandoverAddress(addressId: 'a-shed'))],
+        ),
+      ),
+      throwsA(isA<OrderRefusal>().having((r) => r.missing, 'missing', ['line_1_delivery_address'])),
+    );
+  });
+
+  testWidgets('the sheet groups the lines by address and records one delivery per address', (tester) async {
+    final port = _Port();
+    await _pumpGoods(tester, port, {'beans': _berlin, 'cups': _port34, 'mugs': _berlin});
+    await _tap(tester, const ValueKey('goods-deliver'));
+    expect(find.byKey(const ValueKey('goods-deliver-several')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('goods-deliver-to-0'))).data, contains('Hafenweg 3'));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('goods-deliver-to-1'))).data, contains('1 rue du Port'));
+    await _tap(tester, const ValueKey('goods-deliver-submit'));
+    expect([for (final (lines, _) in port.asked) lines], [
+      ['beans', 'mugs'],
+      ['cups'],
+    ]);
+    expect({for (final (_, request) in port.asked) request}, hasLength(2));
+  });
+
+  testWidgets('when the second address is refused the first is not delivered again', (tester) async {
+    final port = _Port()..refusedLine = 'cups';
+    await _pumpGoods(tester, port, {'beans': _berlin, 'cups': _port34, 'mugs': _berlin});
+    await _tap(tester, const ValueKey('goods-deliver'));
+    await _tap(tester, const ValueKey('goods-deliver-submit'));
+    expect(find.text(_en.goodsDeliveryRefusalSeveralAddresses), findsOneWidget);
+    expect(find.byKey(const ValueKey('goods-deliver-made-0')), findsOneWidget);
+    port.refusedLine = null;
+    await _tap(tester, const ValueKey('goods-deliver-submit'));
+    expect([for (final (lines, _) in port.asked) lines], [
+      ['beans', 'mugs'],
+      ['cups'],
+      ['cups'],
+    ]);
+  });
+
+  testWidgets('lines to one address stand together without a heading', (tester) async {
+    final port = _Port();
+    await _pumpGoods(tester, port, const {});
+    await _tap(tester, const ValueKey('goods-deliver'));
+    expect(find.byKey(const ValueKey('goods-deliver-several')), findsNothing);
+    await _tap(tester, const ValueKey('goods-deliver-submit'));
+    expect(port.asked.single.$1, ['beans', 'cups', 'mugs']);
+  });
+
+  testWidgets('a delivery says where it went; its carrier and code are typed later, a refusal is worded', (tester) async {
+    final port = _Port()
+      ..made.add(
+        GoodsDelivery(
+          id: 'd-9',
+          deliveredAt: _now,
+          lines: {'beans': ExactQuantity.parse('1')},
+          handover: DocumentHandover({
+            DocumentHandover.modeKey: DeliveryMode.delivered.wire,
+            DocumentHandover.addressesKey: {'delivery': demoAddressJson(_berlin)},
+          }),
+          carriage: const DeliveryCarriage(carrier: 'Colis Sud'),
+        ),
+      );
+    await _pumpGoods(tester, port, const {});
+    final facts = tester.widget<Text>(find.byKey(const ValueKey('goods-delivery-facts-d-9'))).data;
+    expect(facts, allOf(contains('Hafenweg 3'), contains(_en.deliveryCarrierLine('Colis Sud'))));
+    await _tap(tester, const ValueKey('goods-delivery-track-d-9'));
+    await tester.enterText(find.byKey(const ValueKey('delivery-tracking-carrier')), 'Refused');
+    await _tap(tester, const ValueKey('delivery-tracking-submit'));
+    expect(find.text(_en.goodsDeliveryRefusalTracking), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('delivery-tracking-carrier')), 'Colis Nord');
+    await tester.enterText(find.byKey(const ValueKey('delivery-tracking-code')), ' CN-0002 ');
+    await _tap(tester, const ValueKey('delivery-tracking-submit'));
+    expect(port.said, [('d-9', 'Colis Nord', 'CN-0002')]);
+  });
+
+  test('the note says the address, the carrier and the code; a delivery from before says none', () {
+    GoodsDelivery delivery({DocumentHandover handover = const DocumentHandover(), DeliveryCarriage? carriage}) =>
+        GoodsDelivery(
+          id: 'd-1',
+          deliveredAt: _now,
+          lines: const {},
+          handover: handover,
+          carriage: carriage ?? const DeliveryCarriage(),
+        );
+    final words = deliveryNoteWords(
+      _en,
+      delivery(
+        handover: DocumentHandover({
+          DocumentHandover.modeKey: DeliveryMode.delivered.wire,
+          DocumentHandover.addressesKey: {'delivery': demoAddressJson(_berlin)},
+        }),
+        carriage: const DeliveryCarriage(carrier: 'Colis Sud', trackingCode: 'CS-0001'),
+      ),
+    );
+    expect(words.shipTo, contains('Hafenweg 3'));
+    expect((words.carrier, words.trackingCode), ('Carrier: Colis Sud', 'Tracking code: CS-0001'));
+    expect(deliveryNoteWords(_en, delivery()), (shipTo: '', carrier: '', trackingCode: ''));
+    final layout = defaultLetterLayoutXml('delivery_note', const LetterStrings());
+    for (final key in const ['ship_to', 'carrier', 'tracking_code']) {
+      expect(layout, contains('{{ $key }}'));
+      expect(tradingDocumentBands('delivery_note', _en).header, contains('{{ $key }}'));
+    }
   });
 }
