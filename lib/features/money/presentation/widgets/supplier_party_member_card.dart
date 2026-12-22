@@ -68,21 +68,26 @@ class SupplierPartyMemberCard extends ConsumerWidget {
         leading: const Icon(Icons.person_outline),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [for (final line in lines) Text(line)],
         ),
-        subtitle: Text(l10n.supplierPartyNoNetting),
-        trailing: mayLink ? _unlinkButton(context, ref, workspaceId, mine.first) : null,
+        subtitle: _wordsOverAction(
+          Text(l10n.supplierPartyNoNetting),
+          mayLink ? _unlinkButton(context, ref, workspaceId, mine.first) : null,
+        ),
       );
     } else if (mayLink) {
       tile = ListTile(
         key: const ValueKey('supplier-party-none'),
         leading: const Icon(Icons.person_add_alt_outlined),
         title: Text(l10n.supplierPartyQuestion),
-        subtitle: Text(l10n.supplierPartyNoNetting),
-        trailing: TextButton(
-          key: const ValueKey('supplier-party-link'),
-          onPressed: () => _pick(context, ref, names, customers),
-          child: Text(l10n.supplierPartyLink),
+        subtitle: _wordsOverAction(
+          Text(l10n.supplierPartyNoNetting),
+          TextButton(
+            key: const ValueKey('supplier-party-link'),
+            onPressed: () => _pick(context, ref, names, customers),
+            child: Text(l10n.supplierPartyLink),
+          ),
         ),
       );
     } else {
@@ -186,11 +191,13 @@ class SupplierRoleTile extends ConsumerWidget {
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.local_shipping_outlined),
         title: Text(l10n.customerSupplierQuestion),
-        subtitle: Text(l10n.supplierPartyNoNetting),
-        trailing: TextButton(
-          key: const ValueKey('customer-supplier-link'),
-          onPressed: () => _pick(context, ref, party, free),
-          child: Text(l10n.customerSupplierLink),
+        subtitle: _wordsOverAction(
+          Text(l10n.supplierPartyNoNetting),
+          TextButton(
+            key: const ValueKey('customer-supplier-link'),
+            onPressed: () => _pick(context, ref, party, free),
+            child: Text(l10n.customerSupplierLink),
+          ),
         ),
       );
     }
@@ -202,12 +209,13 @@ class SupplierRoleTile extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.local_shipping_outlined),
             title: Text(l10n.memberRoleSupplier(supplier.name)),
-            subtitle: party != null && gates.purchasesOn
-                ? _OwedToSupplier(workspaceId: workspaceId, supplierId: supplier.id)
-                : null,
-            trailing: mayLink
-                ? _unlinkButton(context, ref, workspaceId, mine[supplier.id]!)
-                : const Icon(Icons.chevron_right),
+            subtitle: _wordsOverAction(
+              party != null && gates.purchasesOn
+                  ? _OwedToSupplier(workspaceId: workspaceId, supplierId: supplier.id)
+                  : null,
+              mayLink ? _unlinkButton(context, ref, workspaceId, mine[supplier.id]!) : null,
+            ),
+            trailing: const Icon(Icons.chevron_right),
             // over the record: a customer's has no address to come back to
             onTap: () => openRecordOver(context, '${Routes.moneySuppliers}/${Uri.encodeComponent(supplier.id)}'),
           ),
@@ -265,6 +273,7 @@ class _OwedToSupplier extends ConsumerWidget {
     final format = appFormatOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         for (final b in read.value ?? const <SupplierBalance>[]) // empty-ok: no amount is shown while it is read
           if (b.supplierId == supplierId && b.remainingCents != 0)
@@ -317,6 +326,13 @@ bool _sameName(String name, List<String> others) {
   final n = name.trim().toLowerCase();
   return n.isNotEmpty && !n.contains('@') && others.any((o) => o.trim().toLowerCase() == n);
 }
+
+/// The second part of a tile: its [words], and under them the [action] it offers; null when there is neither. The button
+/// is not put at the tile's end: in the narrow panel beside a table a long label takes the whole width there and leaves
+/// none for the words.
+Widget? _wordsOverAction(Widget? words, Widget? action) => words == null && action == null
+    ? null
+    : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [?words, ?action]);
 
 /// The button that ends [link], over the link the person sees.
 Widget _unlinkButton(BuildContext context, WidgetRef ref, String workspaceId, SupplierPartyMember link) => TextButton(
