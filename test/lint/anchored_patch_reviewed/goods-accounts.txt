@@ -1,4 +1,4 @@
 # restates compute_postings (1287) from its snapshot (supabase/schema/functions), which carries every earlier patch: the
 # net and the tax of a rate group go through posting_sale_lines, goods for resale through posting_goods_role, the rest is
 # unchanged. pgTAP 869 runs both, with and without the two kinds mapped.
-compute_postings@1291
+compute_postings@1294

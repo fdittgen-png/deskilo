@@ -392,7 +392,7 @@ Future<void> openWalkPage(
         FakePurchaseApprovalReads(purchases),
       ),
       // #4645 — a site with its chart, so the chart of accounts has rows.
-      if (path == '/money/accounting/chart')
+      if (path.startsWith('/money/accounting/chart'))
         bookProfileRepositoryProvider.overrideWithValue(_chartBooks()),
       // #2833 — the installation offers the availability search, as the Demo does.
       if (path == '/discover-availability')
@@ -453,7 +453,7 @@ Future<void> openWalkPage(
               )
               ..memberEmails = {'member-2': 'bob@example.test'}
               ..sites.addAll([
-                if (path == '/money/accounting/chart')
+                if (path.startsWith('/money/accounting/chart'))
                   const Site(id: 'site-1', workspaceId: 'ws-1', name: 'Atelier', legalId: '111', countryCode: 'FR', isDefault: true),
               ])
               ..conversations.addAll([

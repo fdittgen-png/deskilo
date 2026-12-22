@@ -28,6 +28,7 @@ class BookStepsLayout extends StatelessWidget {
   final Widget child;
 
   /// From this width on the steps stand beside the body.
+  // content-fit: the steps, the gap and a body wide enough for a field
   static const _twoColumns = 600.0;
 
   /// The width of the steps beside the body.

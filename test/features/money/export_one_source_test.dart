@@ -169,20 +169,15 @@ class _Books implements BookProfileRepository {
     DateTime t,
   ) async {
     reads.once('postings', '${isoDay(f)}..${isoDay(t)}');
-    // One entry: a year without any is refused while the register has documents.
-    final zero = AccountingAmount('EUR', 0);
-    final amount = AccountingAmount('EUR', 100);
+    // A year that holds documents and posts nothing is refused, so one is here.
     return PostingSet([
       Posting(
-        journal: PostingJournal.other,
+        journal: PostingJournal.sales,
         date: f,
-        kind: PostingKind.writeOff,
-        documentId: 'w1',
-        documentNumber: 'W-1',
-        lines: [
-          PostingLine(role: BookRole.writeOff, accountCode: '654000', debit: amount, credit: zero),
-          PostingLine(role: BookRole.customers, accountCode: '411000', debit: zero, credit: amount),
-        ],
+        kind: PostingKind.invoice,
+        documentId: 'doc-1',
+        documentNumber: 'F-1',
+        lines: const [],
       ),
     ], const []);
   }
@@ -372,11 +367,15 @@ void main() {
     final fec = _source(
       'lib/features/money/presentation/accounting_export_fec.dart',
     );
-    // The one reader: it reads once, and once more only says which formats
-    // the books stop, before one is picked.
+    // The one reader: once for the file, once before the formats are offered,
+    // to say which of them the books refuse.
+    expect(
+      [
+        for (final m in RegExp(r'accountingExportSourceProvider\)\s*\.(\w+)\(').allMatches(run)) m.group(1),
+      ],
+      ['read', 'check'],
+    );
     expect('accountingExportSourceProvider'.allMatches(run), hasLength(2));
-    expect(RegExp(r'accountingExportSourceProvider\)\s*\.read\(').allMatches(run), hasLength(1));
-    expect(RegExp(r'accountingExportSourceProvider\)\s*\.check\(').allMatches(run), hasLength(1));
     for (final text in [run, journal, fec]) {
       for (final forbidden in [
         'invoiceMatchesProvider',
