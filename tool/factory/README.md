@@ -14,7 +14,7 @@ These scripts run DesKilo's parallel development: a Coordinator, a Lead and thre
 | `lane/red.py`, `lane/merge_int.sh`, `lane/contract_merge.py`, `lane/anchor_check.py` | `~/.claude/lane-tools/` | What a red run found, in one answer; the merge of the newest integration branch with its generated files; the check of patch anchors on old functions. |
 | `lane/sql_check.sh` | `~/.claude/lane-tools/` | Parses each changed migration and pgTAP file with the real Postgres parser (`sql_parse_check.py`, in a virtual environment `sqlparse-venv` with the package `pglast`) and compares snapshots, digests and migrations (`snapshot_check.py`). No database. |
 | `lane/regen.sh`, `lane/analyze.sh`, `lane/tool_picks.py`, `lane/lane_map_picks.py`, `lane/lane_map.txt` | `~/.claude/lane-tools/` | Their parts: the generators a change makes stale, the analyzer one run at a time, the tests that import or name a changed tool, and the tests a changed path adds. |
-| `lead/` | `~/.claude/lead-tools/` | `autopilot.sh` (watch the batch PR, merge on green, after-merge, open the next PR; it merges only a same-repository PR whose head is the batch's own int head), `after_merge.sh` (applies only the migrations that are in the batch head), `watch_pr.sh`, and the batch gates `pre_pr4.sh` / `pre_pr5.sh`. |
+| `lead/` | `~/.claude/lead-tools/` | `autopilot.sh` (watch the batch PR, merge on green, after-merge, open the next PR; it merges only a same-repository PR whose head is the batch's own int head), `after_merge.sh` (applies only the migrations that are in the batch head), `dictionary_pickup.sh` (puts the refreshed data dictionary on the next batch), `watch_pr.sh`, and the batch gates `pre_pr4.sh` / `pre_pr5.sh`. |
 
 Install or refresh them from a checkout:
 

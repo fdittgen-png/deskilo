@@ -72,7 +72,7 @@ A background script runs the pipeline without waiting for anyone:
 
 1. It watches the open batch PR (`milestone/v3-rN`) until every required check finishes.
 2. On green, it squash-merges at the checked head.
-3. It runs the after-merge steps: the batch's migrations go to the dev project in number order, Pages publish, the batch's branches are deleted, and the next int branch is bridged onto master.
+3. It runs the after-merge steps: the batch's migrations go to the dev project in number order, Pages publish, the batch's branches are deleted, the next int branch is bridged onto master, and it takes the refreshed data dictionary if it already holds something.
 4. It immediately opens the next batch's PR from `int/v3-r(N+1)` if that holds anything, and starts `int/v3-r(N+2)` at the same sha for later READYs.
 5. If a job only hit its time limit, it reruns that job once. On a real red, a failed merge or an incomplete after-merge, it stops and reports. The Lead routes the red to its owner, puts the fix on the PR head, and restarts the autopilot at the same batch.
 
