@@ -6481,6 +6481,7 @@ routine public.session_check_in_core(p_workspace_id uuid, p_request_id uuid, p_b
 routine public.session_check_in_door_v1(p_workspace_id uuid, p_request_id uuid, p_badge_token text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:07449176bf1f
 routine public.session_check_in_me_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a80566e0dd8e
 routine public.session_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2260095c807b
+routine public.session_class_prices_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(session_id uuid, price_minor bigint, currency text, vat_charged boolean, vat_percent numeric, covered boolean) | function | definer | stable | exec:authenticated,service_role | body:95f560f6ac0c
 routine public.session_client_create(p_workspace_id uuid, p_client jsonb) -> uuid | function | definer | volatile | exec:service_role | body:c906b3d500b0
 routine public.session_client_is_mine(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:2a801bf821bc
 routine public.session_client_of(p_workspace_id uuid, p_member_id uuid, p_client jsonb) -> uuid | function | definer | volatile | exec:service_role | body:0857136b6168
@@ -6566,6 +6567,7 @@ routine public.session_notice_push(p_delivery_id uuid) -> void | function | defi
 routine public.session_notice_reconcile() -> integer | function | definer | volatile | exec:service_role | body:fbe87db40a22
 routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:f87f12b6847e
 routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:002c367e335e
+routine public.session_open_places_v1(p_workspace_id uuid) -> TABLE(currency text, places integer, open_minor bigint, oldest_session_id uuid, oldest_starts_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:62e03cec475c
 routine public.session_pass_ending_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:cf091c970e86
 routine public.session_pass_endings_queue(p_limit integer) -> integer | function | definer | volatile | exec:service_role | body:58cd358a6321
 routine public.session_pass_renewed(p_e session_entitlements) -> boolean | function | definer | stable | exec:service_role | body:d74bbc64804d
