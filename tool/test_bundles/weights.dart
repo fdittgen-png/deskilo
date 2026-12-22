@@ -42,6 +42,17 @@ class TestWeights {
   }
 }
 
+/// The names of [expected] by their expected milliseconds, the longest first;
+/// equal ones in the order they came in.
+List<String> longestFirst(Map<String, int> expected) {
+  final order = expected.keys.toList();
+  final place = {for (final (i, name) in order.indexed) name: i};
+  return order..sort((a, b) {
+    final byTime = expected[b]!.compareTo(expected[a]!);
+    return byTime != 0 ? byTime : place[a]!.compareTo(place[b]!);
+  });
+}
+
 /// The seconds each file's own tests took in [streams], the per-file streams
 /// scripts/test_shard_run.sh leaves. The load of a file is not counted: a
 /// bundle is compiled once, whatever it holds.

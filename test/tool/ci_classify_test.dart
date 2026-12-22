@@ -211,7 +211,7 @@ void main() {
             'a classifier that died builds');
     for (final discipline in ['database', 'topology']) {
       expect(quality,
-          contains("needs.classify.outputs.$discipline != 'not_applicable'"));
+          contains("needs.scope.outputs.$discipline != 'not_applicable'"));
     }
   });
 

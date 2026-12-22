@@ -22,9 +22,9 @@ begin
   if not exists (
     select 1 from public.members
     where id = p_subject_member_id and workspace_id = p_workspace_id and status = 'active'
-  ) then raise exception 'unknown subject member'; end if;
+  ) then raise exception 'unknown subject member' using errcode = 'DKN04'; end if;
   if (p_seat_id is null) = (p_level_id is null) then
-    raise exception 'exactly one of seat or level required';
+    raise exception 'exactly one of seat or level required' using errcode = 'DKK41';
   end if;
   perform public.enforce_booking_rules(p_workspace_id, p_starts_at, p_ends_at, false, 
         case when public.booking_place_hidden(p_subject_member_id, p_seat_id, null, null, null) then null else p_seat_id end);
@@ -51,7 +51,7 @@ begin
   else
     -- #4148 -- a seat the member may not see is an unknown seat
     if public.booking_place_hidden(p_subject_member_id, p_seat_id, null, null, null) then
-      raise exception 'unknown seat' using errcode = 'P0001';
+      raise exception 'unknown seat' using errcode = 'DKK41';
     end if;
     -- #5158: a blocked seat, its desk, office or level taken: one helper, one code (DKK07, DKK26)
     perform public.assert_place_free(p_seat_id, null, null, p_starts_at, p_ends_at);

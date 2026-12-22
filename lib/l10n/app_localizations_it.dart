@@ -11598,6 +11598,24 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get customerSupplierLink => 'Collega a un fornitore';
+
+  @override
+  String customerSupplierOwed(String amount) {
+    return 'Lei deve a questo fornitore: $amount';
+  }
+
+  @override
+  String get customerSupplierPickTitle => 'Quale fornitore è questo cliente?';
+
+  @override
+  String get customerSupplierQuestion =>
+      'Questo cliente è anche uno dei suoi fornitori?';
+
+  @override
+  String get customerSupplierSuggested => 'Stesso nome del cliente';
+
+  @override
   String get dashboardTrendDown => 'In calo';
 
   @override
@@ -52489,11 +52507,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualcuno ha cambiato questo collegamento nel frattempo; è mostrato com\'è ora.';
 
   @override
+  String get supplierPartyCustomerTag => 'Cliente fatturato';
+
+  @override
   String get supplierPartyFailed =>
       'Il collegamento non è stato modificato. Riprovi.';
 
   @override
-  String get supplierPartyGone => 'Questo fornitore o membro non è più qui.';
+  String get supplierPartyGone =>
+      'Questo fornitore, membro o cliente non è più qui.';
+
+  @override
+  String supplierPartyIsCustomer(String name) {
+    return 'Anche cliente fatturato: $name';
+  }
 
   @override
   String supplierPartyIsMember(Object name) {
@@ -52501,7 +52528,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get supplierPartyLink => 'Collega a un membro';
+  String get supplierPartyLink => 'Collega a un membro o cliente';
 
   @override
   String get supplierPartyNoMember =>
@@ -52513,14 +52540,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierPartyNotAllowed =>
-      'Collegare un fornitore a un membro richiede i permessi acquisti e clienti fatturati.';
+      'Collegare un fornitore a un membro o a un cliente fatturato richiede i permessi acquisti e clienti fatturati.';
 
   @override
-  String get supplierPartyPickTitle => 'Quale membro è questo fornitore?';
+  String get supplierPartyPickTitle =>
+      'Quale membro o cliente fatturato è questo fornitore?';
 
   @override
   String get supplierPartyQuestion =>
-      'Questo fornitore è anche uno dei suoi membri?';
+      'Questo fornitore è anche uno dei suoi membri o clienti fatturati?';
 
   @override
   String get supplierPartySuggested => 'Stesso nome del fornitore';

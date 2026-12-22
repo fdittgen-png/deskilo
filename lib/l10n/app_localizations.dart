@@ -17503,6 +17503,36 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Reminder shared for {number}} other{{count} reminders shared for {number}}}'**
   String customerStoryReminders(int count, String number);
 
+  /// the billing customer record: the button that links the customer to a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Link to a supplier'**
+  String get customerSupplierLink;
+
+  /// the billing customer record: what the business owes the supplier the customer also is, one line per currency; amount arrives formatted (AppFormat money)
+  ///
+  /// In en, this message translates to:
+  /// **'You owe this supplier: {amount}'**
+  String customerSupplierOwed(String amount);
+
+  /// the billing customer record: the title of the choice of supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Which supplier is this customer?'**
+  String get customerSupplierPickTitle;
+
+  /// the billing customer record: asks whether the customer is also a supplier
+  ///
+  /// In en, this message translates to:
+  /// **'Is this customer also one of your suppliers?'**
+  String get customerSupplierQuestion;
+
+  /// the billing customer record: why a supplier is offered first
+  ///
+  /// In en, this message translates to:
+  /// **'Same name as the customer'**
+  String get customerSupplierSuggested;
+
   /// Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with.
   ///
   /// In en, this message translates to:
@@ -81634,6 +81664,12 @@ abstract class AppLocalizations {
   /// **'Someone changed this link meanwhile; it is shown again as it is now.'**
   String get supplierPartyChanged;
 
+  /// the choice of whom a supplier is: the row is a billing customer, not a member
+  ///
+  /// In en, this message translates to:
+  /// **'Billing customer'**
+  String get supplierPartyCustomerTag;
+
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
@@ -81643,8 +81679,14 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'This supplier or member is no longer here.'**
+  /// **'This supplier, member or customer is no longer here.'**
   String get supplierPartyGone;
+
+  /// the supplier record: the billing customer it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a billing customer: {name}'**
+  String supplierPartyIsCustomer(String name);
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
@@ -81655,7 +81697,7 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Link to a member'**
+  /// **'Link to a member or customer'**
   String get supplierPartyLink;
 
   /// #3855/#4690 the supplier record: the member it also is
@@ -81673,19 +81715,19 @@ abstract class AppLocalizations {
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Linking a supplier to a member needs the purchases and billing customers rights.'**
+  /// **'Linking a supplier to a member or a billing customer needs the purchases and billing customers rights.'**
   String get supplierPartyNotAllowed;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Which member is this supplier?'**
+  /// **'Which member or billing customer is this supplier?'**
   String get supplierPartyPickTitle;
 
   /// #3855/#4690 the supplier record: the member it also is
   ///
   /// In en, this message translates to:
-  /// **'Is this supplier also one of your members?'**
+  /// **'Is this supplier also one of your members or billing customers?'**
   String get supplierPartyQuestion;
 
   /// #3855/#4690 the supplier record: the member it also is

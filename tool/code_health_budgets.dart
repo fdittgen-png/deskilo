@@ -399,7 +399,13 @@ final RegExp _rawSpinnerCall = RegExp(r'\bCircularProgressIndicator\(');
 
 /// Measures the tree under lib/ (run from the repository root); the file
 /// lengths also read the lib/ of every package.
-BudgetActuals measureBudgetActuals() {
+BudgetActuals measureBudgetActuals() => _measured ??= _measureBudgetActuals();
+
+/// The measure of this process: a dozen tests ask for it, and reading every
+/// file under lib/ takes seconds. Nothing changes the tree while they run.
+BudgetActuals? _measured;
+
+BudgetActuals _measureBudgetActuals() {
   final files = layering.handWrittenDartFiles('lib').toList()
     ..sort((a, b) => a.path.compareTo(b.path));
   final partOf = RegExp(r'^part of ', multiLine: true);

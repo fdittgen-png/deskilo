@@ -22,7 +22,9 @@ begin
   if not public.feature_operation_allowed(p_workspace_id, 'onlinePayments', 'accept_new') then
     perform public.refuse('DKC17', jsonb_build_object('reason', 'online_payments_off'), 'online payments are off in this workspace');
   end if;
-  if p_financial_subject_id is distinct from v_me.id and not public.has_permission(p_workspace_id, 'issueInvoices')
+  -- a payment without a subject is nobody's own: two empty values are not the same person
+  if (p_financial_subject_id is null or p_financial_subject_id is distinct from v_me.id)
+     and not public.has_permission(p_workspace_id, 'issueInvoices')
      and not public.billing_grant_live(p_workspace_id, p_financial_subject_id) then
     perform public.refuse('DKC02', jsonb_build_object('reason', 'not_your_subject'),
       'a payment is opened for yourself, through a billing access, or by whoever issues the invoices');
