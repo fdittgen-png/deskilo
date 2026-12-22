@@ -903,7 +903,7 @@ grant execute on function public.cancel_session_room_reservation_v1(uuid, uuid, 
 
 -- For a purpose and a time, which rooms are free and why each other one is not, as before; a room that cannot be hired for
 -- the practitioner's own work says so in the words of the refusal.
--- restates 1278
+-- restates 1282
 CREATE OR REPLACE FUNCTION public.session_room_reserve_check_v1(p_workspace_id uuid, p_purpose text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_reservation_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql

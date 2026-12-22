@@ -126,4 +126,4 @@ grant execute on function public.session_room_place_clashes_v1(uuid, uuid) to au
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1278);
+select public.set_deskilo_schema_version(1282);
