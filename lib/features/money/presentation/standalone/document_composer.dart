@@ -11,6 +11,7 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
@@ -222,7 +223,10 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    final customer = customers.isEmpty && words.noCustomers != null ?
+    // a new document starts at its customer
+    final customer = LongTaskStart(
+          active: draft.subject == null,
+          child: customers.isEmpty && words.noCustomers != null ?
           Text(words.noCustomers!, key: ValueKey('$p-no-customers'))
         :
           AppDropdownField<String>(
@@ -237,7 +241,8 @@ class DocumentComposer extends ConsumerWidget {
                     draft.subject = v;
                     onChanged();
                   },
-          );
+          ),
+        );
     final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,
