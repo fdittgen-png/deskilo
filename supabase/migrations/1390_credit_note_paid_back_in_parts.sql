@@ -115,6 +115,7 @@ create trigger credit_note_refund_guard before insert or update on public.credit
 
 -- An assistant's request to pay a credit note back. A day in a closed period is answered as the conflict it is, with its
 -- reason, like the other refusals of a payout.
+-- restates 0412
 create or replace function public.mcp_op_request_refund(c public.mcp_call_context, p_args jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
