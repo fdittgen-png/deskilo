@@ -18,7 +18,7 @@
   "organisationRefusedAlreadyInOne": "Questa attività fa già parte di un’organizzazione.",
   "organisationRefusedInNone": "Questa attività non fa parte di alcuna organizzazione.",
   "organisationRefusedHeadLeavesLast": "La sede esce per ultima: tolga prima le altre case.",
-  "organisationRefusedOther": "Non è stato possibile modificare l’organizzazione. Riprovi.",
+  "organisationRefusedOther": "L’organizzazione non è stata modificata.",
   "organisationMakeHead": "Renderla sede",
   "organisationLeave": "Lasciare l’organizzazione",
   "organisationRefusedNotAHouse": "La nuova sede deve essere una casa di questa organizzazione.",

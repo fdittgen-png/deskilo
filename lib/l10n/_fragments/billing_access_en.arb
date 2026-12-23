@@ -235,5 +235,9 @@
   "@billingAccessDeclare": {"description": "#4165: the button on a billed customer's card in Me > Finances that declares its open invoices paid."},
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
+  },
+  "billingAccessNotChanged": "That did not work. Nothing was changed.",
+  "@billingAccessNotChanged": {
+    "description": "The server refused an act on the online access of a customer, or the look at it, for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

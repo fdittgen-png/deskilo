@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -287,7 +288,7 @@ class _HmrcSubmitSheetState extends ConsumerState<_HmrcSubmitSheet> {
         l10n.hmrcAcceptedNotRecorded(receipt.formBundleNumber),
       ),
       null when refused != null =>
-        (Icons.block, _refusalText(l10n, refused.refusal)),
+        (Icons.block, hmrcRefusalText(l10n, refused.refusal)),
       null => (Icons.help_outline, l10n.hmrcUnconfirmed),
     };
     return InlineBanner(
@@ -310,7 +311,10 @@ String _boxLabel(AppLocalizations l10n, int n) => switch (n) {
   _ => l10n.hmrcBox9,
 };
 
-String _refusalText(AppLocalizations l10n, HmrcRefusal r) => switch (r) {
+/// What a refused submission says. Only a refusal that came as an answer gets here; a submission whose end is not known
+/// is told apart before.
+@visibleForTesting
+String hmrcRefusalText(AppLocalizations l10n, HmrcRefusal r) => switch (r) {
   HmrcRefusal.notAllowed => l10n.hmrcRefusalNotAllowed,
   HmrcRefusal.notConfigured => l10n.hmrcRefusalNotConfigured,
   HmrcRefusal.notConnected => l10n.hmrcRefusalNotConnected,
@@ -327,5 +331,5 @@ String _refusalText(AppLocalizations l10n, HmrcRefusal r) => switch (r) {
   HmrcRefusal.acceptedForOtherFigures => l10n.hmrcRefusalAcceptedForOtherFigures,
   HmrcRefusal.fraudHeadersMissing => l10n.hmrcRefusalFraudHeadersMissing,
   HmrcRefusal.unreachable => l10n.hmrcRefusalUnreachable,
-  HmrcRefusal.other => l10n.hmrcRefusalOther,
+  HmrcRefusal.other => causeUnknown(l10n, l10n.hmrcRefusalOther),
 };

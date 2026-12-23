@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -26,6 +27,10 @@ import 'stock_config_text.dart';
 
 /// The UN/ECE codes the form offers (#4479): the Recommendation 20 / 21 list.
 final _eceOptions = [for (final e in uneceUnitCodes.entries) MasterDataOption(code: e.key, name: e.value)];
+
+/// Saves [draft] under [requestId], so that a repeat the server stopped does not claim that nothing was saved.
+Future<void> _send(WorkspaceUnits port, String workspaceId, String requestId, MeasureUnitDraft draft) =>
+    sentRequests.send(requestId, () => port.save(workspaceId, requestId: requestId, draft: draft));
 
 /// Opens the form of [unit] (null: a new unit) over the business's [all] units. [onDone] runs once it is saved.
 Future<void> showMeasureUnitSheet(
@@ -74,10 +79,11 @@ Future<void> showMeasureUnitSheet(
         final exact = factor();
         final fraction = exact == null ? null : factorOfQuantity(exact);
         try {
-          await port.save(
+          await _send(
+            port,
             workspaceId,
-            requestId: requestId,
-            draft: MeasureUnitDraft(
+            requestId,
+            MeasureUnitDraft(
               code: fields['code'].text.trim(),
               label: fields['name'].text.trim().isEmpty ? null : fields['name'].text.trim(),
               clearLabel: !isNew && fields['name'].text.trim().isEmpty && unit.label != null,

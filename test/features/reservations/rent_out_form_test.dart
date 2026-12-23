@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:deskilo/app/space_rental/rentable_places.dart' show rentOutPlacesFromApp;
 import 'package:deskilo/app/space_rental/space_rental_screen.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
@@ -47,12 +48,26 @@ final _en = AppLocalizationsEn();
 /// The price of two hours of the studio, as the form says it.
 const _twoHours = '2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)';
 
-/// Rentals that book whole sites too: what was asked is kept, and [refuseSite] is raised once when set.
+/// Rentals that book whole sites too: what was asked is kept, and [refuseSite] is raised once when set, as is [stopSeries]
+/// by a booking of several dates.
 class _SiteRentals extends FakeRentalSeriesRepository implements SiteRentalRepository {
   _SiteRentals() : super(space: (taken: null, vatPercent: () => 20));
 
   final sites = <SiteRental>[];
   PostgrestException? refuseSite;
+  PostgrestException? stopSeries;
+
+  @override
+  Future<RentalSeriesBooked> rentSeries(
+    RentalSeriesAsk ask, {
+    required String requestId,
+    required String customerId,
+  }) async {
+    final stopped = stopSeries;
+    stopSeries = null;
+    if (stopped != null) throw stopped;
+    return super.rentSeries(ask, requestId: requestId, customerId: customerId);
+  }
 
   @override
   Future<void> rentSite(SiteRental ask) async {
@@ -273,6 +288,18 @@ void main() {
     await _taken(page, 5, 27);
     await _tap(tester, 'space-rent-out-confirm');
     expect(find.textContaining('Not booked, the place is taken: May 27, 2026'), findsOneWidget);
+  });
+
+  testWidgets('a server too slow to book several dates says that nothing was saved; the next tap books them', (tester) async {
+    final page = await _pump(tester);
+    await _fill(tester);
+    await _weeklyUntil(tester, '06/03/2026');
+    page.rentals.stopSeries = const PostgrestException(message: 'statement timeout', code: PgCode.queryCanceled);
+    await _tap(tester, 'space-rent-out-confirm');
+    expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+    expect(page.rentals.rentals, isEmpty);
+    await _tap(tester, 'space-rent-out-confirm');
+    expect(page.rentals.rentals, hasLength(3));
   });
 
   testWidgets('a repeat needs a last day, not before the first and within sixty dates', (tester) async {

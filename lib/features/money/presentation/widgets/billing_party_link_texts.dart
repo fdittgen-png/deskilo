@@ -3,6 +3,8 @@
 // #4168 -- the words of a link's state and of a link refusal, shared by the
 // seller's dialog and the screen of the business asked.
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_party_link_commands.dart';
 import '../../domain/billing_party_link.dart';
@@ -17,7 +19,8 @@ String billingPartyLinkStateText(
   BillingPartyLinkState.revoked => l10n.businessLinkStateRevoked,
 };
 
-/// The sentence of an outcome that did not succeed; null when it did.
+/// The sentence of an outcome that did not succeed; null when it did. A lost answer is not a refusal: the link may be
+/// saved.
 String? billingPartyLinkProblemText<T>(
   AppLocalizations l10n,
   CommandOutcome<T> outcome,
@@ -33,9 +36,10 @@ String? billingPartyLinkProblemText<T>(
     BillingPartyLinkRefusalKind.alreadyDecided =>
       l10n.businessLinkAlreadyDecided,
     BillingPartyLinkRefusalKind.conflict => l10n.billingCustomerLinkConflict,
-    null => l10n.businessLinkFailed,
+    null => causeUnknown(l10n, l10n.businessLinkFailed),
   },
-  _ => l10n.businessLinkFailed,
+  CommandHeld<T>() => causeUnknown(l10n, l10n.businessLinkFailed),
+  CommandUnreached<T>(:final failure) => serverAnswerText(l10n, failure) ?? l10n.failureServerNoAnswer,
 };
 
 /// The words of a read that was refused, for [AsyncReadBody.refusal]; null

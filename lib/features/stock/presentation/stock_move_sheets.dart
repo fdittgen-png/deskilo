@@ -227,6 +227,7 @@ class _MoveDraft {
       return await guardSave(
         domain: 'stock',
         message: 'goods were not moved',
+        requestId: requestId,
         action: () async {
           if (takeOut) {
             await operations.takeOut(workspaceId, reason, [line], requestId, loss: _isLoss ? StockLoss(cause: cause!, note: fields.text(_noteField)) : null);

@@ -7580,26 +7580,33 @@ Factura un mes a un miembro.
 
 **Véase también:** [Asistente de cierre mensual](help:user.invoicing.wizard)
 
-### Agrupar un proyecto en una categoría de servicios
+### Llevar un proyecto de cliente
 
 **Público:** Propietario · Administrador/a de facturación
 
-Clasifica un proyecto de cliente en una de sus categorías de servicios, para que proyectos y servicios se agrupen igual.
+Usted crea un proyecto para un cliente, registra el trabajo hecho y ve lo que aporta y lo que cuesta.
 
 **Pasos**
 
 1. En **Ventas y cobros**, abra [Proyectos](app:/money/projects) y toque **Nuevo proyecto**.
-2. Elija la **Categoría** entre sus categorías de servicios, luego el cliente y las fechas.
+2. Escriba el **Nombre** y elija el **Cliente**. Un cliente que aún no está en la lista se crea con **Nuevo cliente**, al final de ella. Lo demás es opcional.
 3. Toque **Guardar**.
 
 **Conviene saber**
 
+- El **Inicio** es hoy hasta que lo cambie. Indique el **Fin** o una **Duración** en días, semanas o meses: cuenta lo último que escribió y calcula lo otro. Un nuevo inicio deja el fin donde está; un fin anterior al inicio se indica bajo su campo.
+- Con las **Horas previstas** y el **Presupuesto sin IVA** se mide el proyecto.
+- La categoría está en **Más**. **Nueva categoría** crea una desde allí, para quien puede cambiar los ajustes de la empresa. Sin categoría, el proyecto simplemente no se agrupa.
+- En el proyecto abierto toque **+ Tiempo**, **+ Venta**, **+ Compra**, **+ Persona** o **+ Evento**. El proyecto ya está elegido.
+- Escriba un tiempo como lo dice: «2 d», «7,5 h», «1:30» o «90 min». Un día son ocho horas, y el campo muestra cómo lo leyó, por ejemplo «2 días = 16 h». Un número solo son horas.
+- Cuando el trabajo lo hace un autónomo, elija el proveedor y escriba el **Coste sin IVA / h** junto a su precio. Empieza con lo último que pidió ese proveedor en este proyecto o, si no, en otro. La entrada muestra después de dónde sale cada importe: «16 h × 80,00 € = 1280,00 € · coste 840,00 € (Atelier Plume)».
+- La factura del proveedor hecha a partir de una entrada añade el IVA, al tipo de la última factura de ese proveedor o, si no, a su propio tipo general. Compárela con el documento antes de enviarla. Una entrada anterior que dice «con IVA» conserva su importe.
 - La lista es la suya: abra **Ajustes**, luego **Datos maestros**, luego **Categorías de servicios** para añadir o renombrar una. Un nuevo nombre aparece en todos los proyectos agrupados en ella.
 - Una categoría retirada no se ofrece para un proyecto nuevo.
 - Un proyecto creado antes de elegir categorías conserva las palabras que se le dieron. Cuando esas palabras son el nombre de una de sus categorías, el proyecto se agrupa en ella; si no, muestra sus palabras seguidas de «no es una categoría».
 - Para cambiar un proyecto, ábralo y toque **Editar proyecto**: se abre el formulario con el que se creó, con su nombre, cliente, categoría, fechas y límites. Unas palabras que no son una categoría se muestran bajo el selector seguidas de «no es una categoría» hasta que elija una; guardado sin elegir, el proyecto conserva sus palabras.
 - Si el cambio se rechaza, por ejemplo porque un nuevo periodo dejaría trabajo registrado fuera, el formulario sigue abierto con lo que escribió y lo indica.
-- Si las categorías no se pueden leer, el selector lo indica y el proyecto no se puede guardar hasta que se lean.
+- Si las categorías, los clientes o los proveedores no se pueden leer, el formulario indica por qué y ofrece **Reintentar**; lo que escribió se conserva.
 - Los proyectos están en **Ventas y cobros**, junto a los presupuestos y los pedidos. En una pantalla ancha, un proyecto se abre junto a la lista.
 - Para facturar un proyecto, ábralo y toque **Facturar tiempo y ventas**. Su tiempo registrado (las horas a la tarifa por hora) y sus ventas (una unidad cada una a su precio) van a un borrador de factura, cada línea con el nombre del proyecto, el tiempo primero. El borrador se abre para revisarlo y emitirlo como cualquier factura. Cada entrada nombra después ese borrador, así que nada se factura dos veces; un evento programado no se factura. El botón aparece mientras el proyecto tenga tiempo o ventas sin facturar.
 

@@ -4,6 +4,7 @@
 // same badge presented again after a dropped connection resends the same id, and the server replays its first answer,
 // so nobody is checked in twice. An answer or a refusal ends the intent: the next presentation is a new one.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -90,6 +91,7 @@ class SessionDoorCommands {
     String workspaceId, {
     required String badgeToken,
   }) async {
+    final again = _pending.containsKey(badgeToken);
     final id = _pending[badgeToken] ??= _newId();
     try {
       final done = await _port.checkIn(
@@ -100,7 +102,7 @@ class SessionDoorCommands {
       _pending.remove(badgeToken);
       return DoorCheckedIn(done);
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         // the id stays: the same badge again asks the server what it did the first time
         TraceLogger.instance.warn(
           'sessions',

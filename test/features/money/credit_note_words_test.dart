@@ -5,6 +5,7 @@
 // line its document prints.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/invoice_national_mentions.dart';
@@ -77,7 +78,14 @@ void main() {
     test('each refusal has a sentence of its own in $language', () {
       final said = {for (final r in _refusals) creditNoteRefusalText(l, r)};
       expect(said, hasLength(_refusals.length));
-      expect(said, isNot(contains(l.invoiceCreditNoteRefusedOther)));
+      expect(said, isNot(contains(causeUnknown(l, l.invoiceCreditNoteRefusedOther))));
+    });
+
+    test('a refusal without a name says that its cause is not known in $language', () {
+      expect(
+        creditNoteRefusalText(l, const Refusal(code: 'XX999', message: 'of a newer server')),
+        causeUnknown(l, l.invoiceCreditNoteRefusedOther),
+      );
     });
 
     test('a credit note prints its reason in words in $language', () {

@@ -2,6 +2,9 @@
 //
 // The passes a person bought online: until when a notice can be sent, the confirmation naming what is cancelled, and the
 // acknowledgement with what was credited and what is open. A dropped answer is sent again as the same request.
+import 'dart:async' show TimeoutException;
+
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/features/sessions/domain/class_purchase.dart';
 import 'package:deskilo/features/sessions/presentation/bought_passes_card.dart';
@@ -9,6 +12,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 BoughtPass _pass({WithdrawalTerms? terms, bool canSend = true}) => BoughtPass(
   purchaseId: 'p-1', workspace: 'ws-1', seller: 'Studio Place', pass: 'Cinq cours', number: 'F-7',
@@ -16,6 +20,9 @@ BoughtPass _pass({WithdrawalTerms? terms, bool canSend = true}) => BoughtPass(
 
 class _Port implements WithdrawalPort {
   _Port(this.pass, {this.fails = 0});
+
+  /// What the next requests throw, first to last, before [fails] counts.
+  final List<Exception> throws = [];
 
   final BoughtPass pass;
   int fails;
@@ -28,6 +35,7 @@ class _Port implements WithdrawalPort {
   Future<WithdrawalNotice> send(String workspace,
       {required String requestId, required String purchase, String statement = ''}) async {
     requests.add((requestId, statement));
+    if (throws.isNotEmpty) throw throws.removeAt(0);
     if (fails-- > 0) throw StateError('the answer was lost');
     return WithdrawalNotice(
       id: 'n-1', invoiceId: 'i-1', pass: 'Cinq cours', number: 'F-7', memberName: 'Clara Dubois',
@@ -76,6 +84,21 @@ void main() {
     expect(find.text('Notice received'), findsOneWidget);
     expect(find.textContaining('credit note A-1'), findsOneWidget);
     expect(find.text('Still open: the business settles the credited money.'), findsOneWidget);
+  });
+
+  testWidgets('a notice stopped after a lost answer may still be there', (tester) async {
+    final port = _Port(_pass())
+      ..throws.addAll([TimeoutException('no answer'), const PostgrestException(message: 'stopped', code: PgCode.queryCanceled)]);
+    await _pump(tester, port);
+    await tester.tap(_key('bought-pass-withdraw-p-1'));
+    await tester.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(_key('withdraw-send'));
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(port.requests.map((r) => r.$1).toSet(), hasLength(1));
+    expect(find.textContaining('We do not know whether it was saved'), findsOneWidget);
+    expect(find.textContaining('Nothing was saved'), findsNothing);
   });
 
   testWidgets('without a recorded period the confirmation says who decides', (tester) async {

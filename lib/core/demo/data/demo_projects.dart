@@ -21,12 +21,14 @@ typedef _Row = Map<String, Object?>;
 typedef _Book = ({List<_Row> projects, List<_Row> entries});
 
 /// The Demo's projects door, in memory for this demo scope; its drafts go
-/// through Money's own [sales] and [purchases], as the server's do.
+/// through Money's own [sales] and [purchases], as the server's do. [vatPercent] is the business's own rate, which the
+/// bill of a cost before VAT states.
 Future<Map<String, Object?>> Function(String, String, Map<String, Object?>)
 demoProjects(
   StandaloneInvoiceCommands Function() sales,
-  PurchaseRepository Function() purchases,
-) {
+  PurchaseRepository Function() purchases, {
+  double Function()? vatPercent,
+}) {
   final books = <String, _Book>{};
   return (w, op, data) async {
     final book = books.putIfAbsent(
@@ -59,7 +61,7 @@ demoProjects(
     if (op == 'invoice') {
       final commands = sales();
       if (commands is! DemoStandaloneInvoiceCommands) throw StateError('Unknown action');
-      return _invoice(commands, purchases(), w, book, project);
+      return _invoice(commands, purchases(), w, book, project, vatPercent?.call() ?? 0);
     }
     final e = book.entries.singleWhere((r) => r['id'] == data['id']);
     if (op == 'remove' && e['invoice'] == null && e['bill'] == null) {
@@ -71,7 +73,7 @@ demoProjects(
       return _draft(commands, e);
     }
     if (op != 'bill') throw StateError('Unknown action');
-    await _bill(commands, purchases(), w, project, e);
+    await _bill(commands, purchases(), w, project, e, vatPercent?.call() ?? 0);
     return {};
   };
 }
@@ -158,7 +160,7 @@ void _file(_Book book, _Row project, _Row data, {required bool converting}) {
   }
   book.entries.insert(0, {
     ...data,
-    for (final k in ['sell', 'cost'])
+    for (final k in ['sell', 'cost', 'cost_net'])
       if (data[k] != null) k: num.parse(data[k] as String),
   });
 }
@@ -187,6 +189,7 @@ Future<_Row> _invoice(
   String w,
   _Book book,
   _Row project,
+  double vatPercent,
 ) async {
   final open = [
     for (final e in book.entries)
@@ -226,18 +229,20 @@ Future<_Row> _invoice(
   );
   for (final e in open) {
     e['invoice'] = saved.draftId;
-    await _bill(sales, purchases, w, project, e);
+    await _bill(sales, purchases, w, project, e, vatPercent);
   }
   return _draft(sales, open.first);
 }
 
-/// Makes the sales draft and, with a supplier, the supplier bill of [e].
+/// Makes the sales draft and, with a supplier, the supplier bill of [e]: a cost before VAT makes a bill that states its
+/// VAT at [vatPercent], a cost with VAT is the bill's own amount.
 Future<void> _bill(
   StandaloneInvoiceCommands sales,
   PurchaseRepository purchases,
   String w,
   _Row project,
   _Row e,
+  double vatPercent,
 ) async {
   final entryId = '${e['id']}';
   final timed = e['kind'] == 'Time';
@@ -267,11 +272,15 @@ Future<void> _bill(
     e['invoice'] = saved.draftId;
   }
   if (e['supplier'] != null && e['bill'] == null) {
+    final net = e['cost_net'] as num?;
+    final asked = ((net ?? e['cost'] as num) * quantity * 100).round();
+    final tax = net == null || vatPercent == 0 ? null : (asked * vatPercent / 100).round();
     e['bill'] = await purchases.saveDraft(
       w,
       entryId,
       PurchaseBillDraft(
-        grossCents: ((e['cost'] as num) * quantity * 100).round(),
+        grossCents: asked + (tax ?? 0),
+        taxCents: tax,
         supplierId: e['supplier'] as String,
         description: description,
       ),

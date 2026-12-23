@@ -3,6 +3,7 @@
 // #4185 -- the till's card payment: the terminal is asked for the total (the server records the authorization under a
 // request id of its own), and the terminal's answer is recorded; an accepted card makes the sale. A retry after a lost
 // answer goes under the same request id, so nothing is recorded twice. The session runs each act in its own queue.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_book.dart' show TenderKind, TenderState;
@@ -35,6 +36,9 @@ class TillCardFlow {
   final TillCardHost _host;
   TillAttempt? _cardAttempt;
   TillAttempt? _answerAttempt;
+
+  /// Which calls had an answer that did not come.
+  final _sent = SentRequests();
 
   /// The next customer: no attempt is kept.
   void clear() {
@@ -70,8 +74,9 @@ class TillCardFlow {
         error: e,
         stackTrace: st,
       );
-      if (serverAnswered(e)) _cardAttempt = null;
-      _host.show(_host.current.copyWith(problem: () => e));
+      final said = _sent.answer(attempt.requestId, e);
+      if (serverAnswered(said)) _cardAttempt = null;
+      _host.show(_host.current.copyWith(problem: () => said));
     }
   }
 
@@ -131,8 +136,9 @@ class TillCardFlow {
         error: e,
         stackTrace: st,
       );
-      if (serverAnswered(e)) _answerAttempt = null;
-      _host.show(_host.current.copyWith(problem: () => e));
+      final said = _sent.answer(attempt.requestId, e);
+      if (serverAnswered(said)) _answerAttempt = null;
+      _host.show(_host.current.copyWith(problem: () => said));
     }
   }
 }

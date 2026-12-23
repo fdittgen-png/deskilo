@@ -3,6 +3,7 @@
 // #4690, #4720 -- the one door for pricing and renting out a place: the server decides (who may, the customer, the
 // price, the place's other bookings); the answer is a closed outcome the screen words. A rental is never retried here:
 // a lost answer is [CommandUnreached], and the screen retries with the SAME request id, which the server answers once.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/space_rental.dart';
@@ -22,7 +23,9 @@ class SpaceRentals {
     String? practitionerId,
   }) => runCommand(() async {
     await _repository.setLines(workspaceId, place, lines, practitionerId: practitionerId);
-    if (place.kind.hasParent) await _repository.setFallback(workspaceId, place, on: fallback);
+    if (!place.kind.hasParent) return;
+    // the lines are saved by now
+    await afterFirstWrite(() => _repository.setFallback(workspaceId, place, on: fallback));
   }, what: 'the rental prices were not answered');
 
   /// Rents one place to a billing customer.

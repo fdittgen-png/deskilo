@@ -127,6 +127,7 @@ class _PointDraft {
     return guardSave(
       domain: 'stock',
       message: 'a reorder point was not saved',
+      requestId: requestId,
       action: () async {
         await reorder.savePoint(
           workspaceId,

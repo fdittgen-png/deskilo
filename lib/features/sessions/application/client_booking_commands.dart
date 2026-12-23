@@ -2,6 +2,7 @@
 //
 // Booking a client into a class, with recovery after a lost answer: one request id per intent (this client, this class),
 // kept until the server has answered. Sent again, the server answers the first booking instead of booking twice.
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/client_booking.dart';
@@ -52,13 +53,14 @@ class ClientBookingCommands {
     required ClientChoice client,
   }) async {
     final intent = '$workspaceId:$sessionId:${client.intent}';
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       final answer = await _port.book(workspaceId, requestId: id, sessionId: sessionId, client: client);
       _pending.remove(intent);
       return ClientBookingDone(answer);
     } on Object catch (e, st) {
-      final lost = _isLost(e);
+      final lost = _isLost(e) || staysUnknown(e, earlier: again);
       TraceLogger.instance.warn(
         'sessions',
         lost ? 'a booking for a client lost its answer' : 'a booking for a client was refused',

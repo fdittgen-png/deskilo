@@ -78,6 +78,7 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
       context,
       domain: 'money',
       message: 'equipment registration failed',
+      requestId: _requestId,
       errorText: context.l10n.equipmentRegisterRefused,
       action: () async {
         final done = await ref

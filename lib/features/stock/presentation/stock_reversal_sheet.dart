@@ -115,6 +115,7 @@ class _ReversalDraft {
     return guardSave(
       domain: 'stock',
       message: 'goods were not reversed',
+      requestId: requestId,
       action: () async {
         await reversals.makeReturn(
           workspaceId,

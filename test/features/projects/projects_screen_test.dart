@@ -19,6 +19,9 @@ Future<void> _openProject(WidgetTester tester) async {
   await settle(tester);
 }
 
+/// The card of the entry [id].
+Finder _card(String id) => find.byKey(ValueKey('project-entry-$id'));
+
 void main() {
   testWidgets('the table reads the projects; an open one shows its figures '
       'and entries, and Back returns to the table', (tester) async {
@@ -40,7 +43,7 @@ void main() {
     );
     expect(find.text(en.projectsEntryTitle('Time', 'Design')), findsOneWidget);
     expect(
-      find.text(en.projectsAddKind(en.projectsKindPartner)),
+      find.text(en.projectsAddKind(en.refFacetPerson)),
       findsOneWidget,
     );
 
@@ -50,10 +53,68 @@ void main() {
     expect(find.text('Website'), findsOneWidget);
   });
 
+  testWidgets('a project offers a time, a sale, a purchase, a person and an event; the event is on this project', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor(projects: [project(), project(id: 'p-2', title: 'Shop')]);
+    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    for (final chip in ['+ Time', '+ Sale', '+ Purchase', '+ Person', '+ Event']) {
+      expect(find.text(chip), findsOneWidget);
+    }
+    await tester.tap(find.text('+ Event'));
+    await settle(tester);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('project-field-project')), matching: find.text('Website')),
+      findsOneWidget,
+    );
+  });
+
+  for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
+    testWidgets('a new event is offered in words at ${size.width.round()} px', (tester) async {
+      await pumpProjects(tester, FakeProjectDoor(), size: size);
+      expect(find.text('New event').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('New event'));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('project-field-project')), findsOneWidget);
+    });
+  }
+
+  testWidgets('an entry says its time in hours; a sale has none', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(entries: [entry('t-1', 'Time', minutes: 960), entry('s-1', 'Sale', minutes: 1, sell: 50)]),
+      at: '/money/projects/p-1',
+    );
+    expect(find.descendant(of: _card('t-1'), matching: find.textContaining('16 h')), findsOneWidget);
+    expect(find.descendant(of: _card('s-1'), matching: find.textContaining(RegExp(r'\b1 min|\bh\b'))), findsNothing);
+  });
+
+  testWidgets('an entry says how its price and its cost come about; an old cost says it holds the VAT', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(
+        entries: [
+          {...entry('t-1', 'Time', minutes: 960, supplier: 's-1'), 'cost': null, 'cost_net': 52.5},
+          entry('t-2', 'Time', minutes: 960, supplier: 's-1'),
+          {...entry('b-1', 'Purchase', minutes: 1, sell: null, supplier: 's-1'), 'cost': null, 'cost_net': 30},
+          {...entry('w-1', 'Partner', label: 'Architect', minutes: 1, sell: null, supplier: 's-1'), 'cost': null},
+        ],
+      ),
+      at: '/money/projects/p-1',
+    );
+    Finder on(String id, String text) => find.descendant(of: _card(id), matching: find.text(text));
+    expect(on('t-1', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Studio Nord)'), findsOneWidget);
+    expect(on('t-2', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €640.00 incl. VAT (Studio Nord)'), findsOneWidget);
+    expect(on('b-1', '2026-12-12 · cost €30.00 (Studio Nord)'), findsOneWidget);
+    // a person on the team: the name and the role, nothing else
+    final said = tester.widgetList<Text>(find.descendant(of: _card('w-1'), matching: find.byType(Text)));
+    expect(said.map((t) => t.data), ['Studio Nord', 'Architect']);
+  });
+
   testWidgets('on a phone each project is a card with its line', (tester) async {
     await pumpProjects(tester, FakeProjectDoor(), size: const Size(390, 844));
     expect(
-      find.text(en.projectsListLine('Design', 'Atelier Lumi', '2026-11-01', '…')),
+      find.text('Atelier Lumi · Design · 2026-11-01 → …'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('project-p-1')));
@@ -93,7 +154,7 @@ void main() {
     expect(find.text(shown), findsOneWidget);
     await _openProject(tester);
     expect(
-      find.text(en.projectsHeaderLine('Atelier Lumi', shown, '2026-11-01', '…')),
+      find.text('Atelier Lumi · $shown · 2026-11-01 → …'),
       findsOneWidget,
     );
   });
@@ -203,4 +264,15 @@ void main() {
     await settle(tester);
     expect(find.text('bill-b-1'), findsOneWidget);
   });
+
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    testWidgets('Review supplier bill shows the bill at ${size.width.round()} px', (tester) async {
+      final door = FakeProjectDoor(entries: [entry('e-1', 'Purchase', sell: null, supplier: 's-1', bill: 'b-1')]);
+      await pumpProjects(tester, door, at: '/money/projects/p-1', size: size);
+      await tester.ensureVisible(find.byKey(const ValueKey('project-entry-bill-e-1')));
+      await tester.tap(find.byKey(const ValueKey('project-entry-bill-e-1')));
+      await settle(tester);
+      expect(find.text('bill-b-1'), findsOneWidget);
+    });
+  }
 }

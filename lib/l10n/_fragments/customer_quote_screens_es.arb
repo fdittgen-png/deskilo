@@ -48,5 +48,6 @@
   "quoteDecisionByIssuer": "Registrado por usted, como emisor: {source}, el {date}. Es su registro de la respuesta, no la firma del cliente.",
   "quoteReferenceLine": "Referencia del cliente: {value}",
   "quoteOrderLine": "Número de pedido: {value}",
-  "quoteRevisionLine": "Revisión {revision} · {status}"
+  "quoteRevisionLine": "Revisión {revision} · {status}",
+  "quoteNotChanged": "El presupuesto no se ha modificado."
 }

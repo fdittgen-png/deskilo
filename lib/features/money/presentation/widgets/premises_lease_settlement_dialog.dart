@@ -79,6 +79,7 @@ class _SettlementDialogState extends ConsumerState<_SettlementDialog> {
       context,
       domain: 'money',
       message: 'lease settlement failed',
+      requestId: _requestId,
       errorText: context.l10n.leaseSettleRefused,
       action: () async {
         final done = await ref

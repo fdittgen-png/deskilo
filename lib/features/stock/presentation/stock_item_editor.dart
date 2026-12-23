@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/format/amount_input.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -229,17 +230,22 @@ class _ItemDraft {
   };
 
   Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId) async {
+    var itemSaved = false;
     return guardSave(
       domain: 'stock',
       message: 'the stock settings of an item were not saved',
+      requestId: requestId,
       action: () async {
         final saved = await commands.saveItem(workspaceId, current, requestId);
+        itemSaved = true;
         final change = unitsDraft.change;
         if (!change.isEmpty) {
-          await commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', change: change);
+          await afterFirstWrite(
+            () => commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', change: change),
+          );
         }
       },
-      problem: (e) => stockProblemText(l10n, e),
+      problem: (e) => stockProblemText(l10n, e, notDone: itemSaved ? l10n.stockEditUnitsNotSaved : null),
     );
   }
 

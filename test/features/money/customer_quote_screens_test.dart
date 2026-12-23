@@ -8,6 +8,7 @@
 // incomplete quote names what is missing.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
@@ -42,6 +43,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -286,6 +288,34 @@ class _LostAnswer extends FakeCustomerQuoteRepository {
       _readFails = false;
       throw Exception('the read failed too');
     }
+    return super.quote(workspaceId, quoteId);
+  }
+}
+
+/// A server too slow for the first conversion: it stops and undoes everything. A read of the quote after it fails, so a
+/// look for the invoice is noticed.
+class _TooSlow extends FakeCustomerQuoteRepository {
+  _TooSlow({required super.clock});
+
+  /// The request ids received, in order.
+  final sent = <String>[];
+
+  @override
+  Future<QuoteConverted> convert(
+    String workspaceId,
+    String quoteId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    sent.add(requestId);
+    if (sent.length == 1) throw const PostgrestException(message: 'statement timeout', code: PgCode.queryCanceled);
+    return super.convert(workspaceId, quoteId, draftRevision: draftRevision, requestId: requestId, reviewedDigest: reviewedDigest);
+  }
+
+  @override
+  Future<CustomerQuote> quote(String workspaceId, String quoteId) async {
+    if (sent.length == 1) throw StateError('nothing was issued: there is nothing to look for');
     return super.quote(workspaceId, quoteId);
   }
 }
@@ -843,6 +873,40 @@ void main() {
       await _settle(tester);
       expect(find.byKey(const ValueKey('quote-convert-done')), findsOneWidget, reason: 'the quote records its invoice');
       expect(find.byKey(const ValueKey('quote-convert-unknown')), findsNothing);
+    });
+  }
+
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('${width.toInt()} wide: a server too slow to invoice the quote is said, and Issue sends the same request again', (tester) async {
+      late _TooSlow quotes;
+      final setup = await _open(
+        tester,
+        const CustomerQuoteScreen(quoteId: 'quote-1'),
+        quotesOf: (clock) => quotes = _TooSlow(clock: clock),
+        size: Size(width, 900),
+      );
+      await setup.quotes.recordDecision(
+        setup.workspaceId,
+        'quote-1',
+        QuoteDecisionInput(accepted: true, revision: 1, decidedOn: setup.today, source: 'email'),
+      );
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerQuoteProvider((workspaceId: setup.workspaceId, quoteId: 'quote-1')));
+      await _settle(tester);
+      for (final step in ['quote-convert', 'quote-convert-check', 'quote-convert-issue']) {
+        await tester.tap(find.byKey(ValueKey(step)));
+        await _settle(tester);
+      }
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('quote-convert-unknown')), findsNothing);
+      expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+      expect(quotes.sent, hasLength(1));
+      await tester.ensureVisible(find.byKey(const ValueKey('quote-convert-issue')));
+      await tester.tap(find.byKey(const ValueKey('quote-convert-issue')));
+      await _settle(tester);
+      expect(quotes.sent, hasLength(2));
+      expect(quotes.sent.last, quotes.sent.first);
+      expect(find.byKey(const ValueKey('quote-convert-done')), findsOneWidget);
     });
   }
 

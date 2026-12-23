@@ -3,6 +3,7 @@
 // The desk's reassignment of an appointment, sent with recovery after a lost answer: one request id per intent (the
 // appointment, the practitioner and the room), kept until the server has answered, so a resend gets the first answer
 // and never reassigns twice. An answer or a refusal ends the intent: the same choice sent again later is a new request.
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/appointment_reassign.dart';
@@ -24,6 +25,7 @@ class AppointmentReassignCommands {
   /// error, for the form to word; after a lost answer the same draft keeps its request id.
   Future<Object?> send(String workspaceId, ReassignDraft draft) async {
     final intent = [workspaceId, draft.sessionId, draft.practitionerId, draft.roomId].join('|');
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       await _port.reassign(
@@ -36,9 +38,9 @@ class AppointmentReassignCommands {
       _pending.remove(intent);
       return null;
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         TraceLogger.instance.warn('sessions', 'a reassignment lost its answer', error: e, stackTrace: st);
-        return e;
+        return afterUnknown(e, earlier: again);
       }
       TraceLogger.instance.warn('sessions', 'a reassignment was refused', error: e, stackTrace: st);
       _pending.remove(intent);

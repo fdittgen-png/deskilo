@@ -115,6 +115,8 @@ class CustomerOrderCommands {
     final known = switch (outcome) {
       CommandDone() => true,
       CommandRefused(refusal: Refusal(cause: OrderRefusal())) => true,
+      // the server undid it: there is no invoice to look for
+      CommandUnreached(nothingDone: true) => true,
       _ => false,
     };
     return known ? outcome : lookInvoiced(workspaceId, orderId, outcome);

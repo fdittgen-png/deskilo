@@ -2,6 +2,7 @@
 //
 // A refused room reservation says why, with the values the server names, and never throws on a detail it cannot read.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/core/trace/feature_refusals.dart';
 import 'package:deskilo/features/sessions/domain/session_room_refusal.dart';
 import 'package:deskilo/features/sessions/presentation/session_refusal_words.dart';
@@ -46,7 +47,7 @@ void main() {
       expect(words('{"reason": "${r.wire}"}'), isNotEmpty, reason: r.name);
     }
     for (final detail in [null, '', 'room', '[]', '{"reason": "later"}']) {
-      expect(words(detail), 'This room cannot be reserved like this', reason: '$detail');
+      expect(words(detail), causeUnknown(l10n, l10n.refusalSessionRoomReserveOther), reason: '$detail');
     }
   });
 
