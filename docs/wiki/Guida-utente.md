@@ -4408,12 +4408,14 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 
 1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
 2. Apra [Tariffe d’affitto](https://fdittgen-png.github.io/deskilo/#/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, e tocchi lo spazio. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
-3. Sulla pianta, tocchi lo spazio, poi **Affitta**. Scelga l’inizio, il cliente di fatturazione e la **Durata**: **Come scelto**, o un numero di un’unità. L’attività mostra quando finisce l’affitto e quanto è addebitato secondo quale riga. Tocchi **Affitta**.
+3. In **Tariffe d’affitto**, tocchi **Affitta**, poi ancora **Affitta** nella pagina che si apre; oppure sulla pianta tocchi lo spazio, poi **Affitta**. Entrambi aprono lo stesso modulo.
+4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
+5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)». Tocchi **Affitta**.
 
 **Da sapere**
 
 - Un tavolo, un ufficio o un posto senza prezzi propri non è addebitato ai prezzi dello spazio superiore, a meno che non attivi **Usare i prezzi di …** nel suo listino.
-- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.
+- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
 - L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
