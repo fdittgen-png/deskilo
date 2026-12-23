@@ -38237,6 +38237,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{The original of 1 invoice was not kept yet. The invoice is issued; its original is kept later.} other{The originals of {count} invoices were not kept yet. The invoices are issued; their originals are kept later.}}'**
   String invoiceOriginalsNotKeptNow(int count);
 
+  /// Invoice page, above the lines: the amounts shown include the sales tax of the United States
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts include sales tax'**
+  String get invoicePageAmountsWithSalesTax;
+
+  /// Invoice page, above the lines: the amounts shown include the VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts include VAT'**
+  String get invoicePageAmountsWithVat;
+
   /// #3587 message after Confirm when the declared payment still waits for other approvers
   ///
   /// In en, this message translates to:
@@ -38555,6 +38567,12 @@ abstract class AppLocalizations {
   /// **'Share reminder {level}'**
   String invoicePageShareReminder(int level);
 
+  /// Invoice page, story line: the customer has an account and finds the invoice there
+  ///
+  /// In en, this message translates to:
+  /// **'In the account of {name}'**
+  String invoicePageStoryAccount(String name);
+
   /// #3587 R1-d story line
   ///
   /// In en, this message translates to:
@@ -38567,11 +38585,23 @@ abstract class AppLocalizations {
   /// **'Due date'**
   String get invoicePageStoryDue;
 
-  /// #3587 R1-d story line; no e-mail is sent in release 1
+  /// Invoice page, story line: the first e-mail with the invoice left
   ///
   /// In en, this message translates to:
-  /// **'Issued · the customer sees it in their account'**
-  String get invoicePageStoryIssued;
+  /// **'Sent by e-mail'**
+  String get invoicePageStoryMailed;
+
+  /// Invoice page, story line: the last e-mail with the invoice left, after an earlier one
+  ///
+  /// In en, this message translates to:
+  /// **'Sent again by e-mail'**
+  String get invoicePageStoryMailedAgain;
+
+  /// Invoice page, first line of the story: issued, and no e-mail left for a customer without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Issued, not sent by e-mail yet'**
+  String get invoicePageStoryNotMailed;
 
   /// #3587 R1-d story line
   ///
@@ -62495,6 +62525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More actions for {name}'**
   String recordsMoreActionsFor(String name);
+
+  /// a list in the place of its count, while something its rows are read from has not answered
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything is read yet.'**
+  String get recordsNotAllRead;
 
   /// #3606 records table
   ///

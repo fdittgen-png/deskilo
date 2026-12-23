@@ -27,6 +27,7 @@ class InvoicingHomeData {
     this.failed = const {},
     this.holdsUnassigned = const {},
     this.creditsKnown = true,
+    this.listRead = true,
     this.originalsToKeep = 0,
     this.rentals = const [],
   });
@@ -57,6 +58,9 @@ class InvoicingHomeData {
   /// to hold money, so no reminder is offered and "Share reminders by
   /// hand" says it is checking the received payments.
   final bool creditsKnown;
+
+  /// Whether everything the list is read from has answered: only then are its customers and invoices counted.
+  final bool listRead;
 
   /// #3853 — how many issued invoices wait for their original to be kept,
   /// for someone who may keep them.

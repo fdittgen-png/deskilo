@@ -30,7 +30,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 0,
-          lastReminderAt: null,
+          lastReminderOn: null,
           rules: rules,
           at: (now: issued.add(const Duration(days: 13)), today: _day(issued.add(const Duration(days: 13)))),
         ),
@@ -43,7 +43,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 0,
-          lastReminderAt: null,
+          lastReminderOn: null,
           rules: rules,
           at: (now: issued.add(const Duration(days: 15)), today: _day(issued.add(const Duration(days: 15)))),
         ),
@@ -56,7 +56,7 @@ void main() {
       int? level(DateTime today) => dueReminderLevel(
         issuedAt: issued,
         reminderCount: 0,
-        lastReminderAt: null,
+        lastReminderOn: null,
         rules: rules,
         dueOn: due,
         at: (now: today, today: today),
@@ -71,7 +71,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 1,
-          lastReminderAt: last,
+          lastReminderOn: last,
           rules: rules,
           at: (now: last.add(const Duration(days: 6)), today: _day(last.add(const Duration(days: 6)))),
         ),
@@ -81,7 +81,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 1,
-          lastReminderAt: last,
+          lastReminderOn: last,
           rules: rules,
           at: (now: last.add(const Duration(days: 7)), today: _day(last.add(const Duration(days: 7)))),
         ),
@@ -95,7 +95,7 @@ void main() {
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 2,
-          lastReminderAt: issued.add(const Duration(days: 60)),
+          lastReminderOn: issued.add(const Duration(days: 60)),
           rules: rules,
           at: (now: issued.add(const Duration(days: 365)), today: _day(issued.add(const Duration(days: 365)))),
         ),

@@ -37,7 +37,7 @@ Receivable _sold(DateTime today, {int open = 10000}) => Receivable(
   reminderDueLevel: dueReminderLevel(
     issuedAt: _dueDay,
     reminderCount: 0,
-    lastReminderAt: null,
+    lastReminderOn: null,
     rules: DunningRules.defaults,
     at: (now: today, today: today),
     dueOn: _dueDay,

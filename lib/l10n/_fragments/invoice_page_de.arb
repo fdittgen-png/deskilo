@@ -57,10 +57,6 @@
   "@invoicePageToday": {
     "description": "#3587 R1-d the story's last line's day"
   },
-  "invoicePageStoryIssued": "Ausgestellt · der Kunde sieht sie in seinem Konto",
-  "@invoicePageStoryIssued": {
-    "description": "#3587 R1-d story line; no e-mail is sent in release 1"
-  },
   "invoicePageStoryDue": "Fälligkeit",
   "@invoicePageStoryDue": {
     "description": "#3587 R1-d story line"
@@ -301,5 +297,34 @@
         "type": "String"
       }
     }
+  },
+  "invoicePageStoryNotMailed": "Ausgestellt, noch nicht per E-Mail gesendet",
+  "@invoicePageStoryNotMailed": {
+    "description": "Invoice page, first line of the story: issued, and no e-mail left for a customer without an account"
+  },
+  "invoicePageStoryAccount": "Im Konto von {name}",
+  "@invoicePageStoryAccount": {
+    "description": "Invoice page, story line: the customer has an account and finds the invoice there",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePageStoryMailed": "Per E-Mail gesendet",
+  "@invoicePageStoryMailed": {
+    "description": "Invoice page, story line: the first e-mail with the invoice left"
+  },
+  "invoicePageStoryMailedAgain": "Erneut per E-Mail gesendet",
+  "@invoicePageStoryMailedAgain": {
+    "description": "Invoice page, story line: the last e-mail with the invoice left, after an earlier one"
+  },
+  "invoicePageAmountsWithVat": "Beträge inkl. MwSt.",
+  "@invoicePageAmountsWithVat": {
+    "description": "Invoice page, above the lines: the amounts shown include the VAT"
+  },
+  "invoicePageAmountsWithSalesTax": "Beträge inkl. Sales Tax",
+  "@invoicePageAmountsWithSalesTax": {
+    "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
   }
 }

@@ -94,7 +94,7 @@ InvoiceJourney? _journey(
   return InvoiceJourney.of(
     invoice: invoice,
     match: match,
-    reminder: reminder,
+    reminder: reminderOnDay(reminder, dayOf),
     rules: rules,
     at: (now: now, today: dayOf(now)),
     facts: withCredits(

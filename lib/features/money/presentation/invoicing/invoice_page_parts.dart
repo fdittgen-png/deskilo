@@ -160,6 +160,19 @@ class InvoiceLinesCard extends StatelessWidget {
 
   final Invoice invoice;
 
+  /// Says that the amounts shown include the tax, in the word of the invoice's
+  /// own tax; null when no line shows more than its price before tax.
+  String? _taxInside(AppLocalizations l) {
+    final inside = invoice.lines.any(
+      (line) => line.amountCents != (line.netCents ?? line.authoritativeNetCents),
+    );
+    if (!inside) return null;
+    // Only a sales-tax document keeps the price before tax on its lines.
+    return invoice.lines.any((line) => line.netCents != null)
+        ? l.invoicePageAmountsWithSalesTax
+        : l.invoicePageAmountsWithVat;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -173,6 +186,12 @@ class InvoiceLinesCard extends StatelessWidget {
         spacing: AppSpacing.sm,
         children: [
           KitLabel(l.invoicePageInvoiced),
+          if (_taxInside(l) case final words?)
+            Text(
+              words,
+              key: const ValueKey('invoice-page-tax-inside'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           for (final line in invoice.lines)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
