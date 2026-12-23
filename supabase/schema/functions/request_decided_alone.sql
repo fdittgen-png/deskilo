@@ -10,8 +10,9 @@ AS $function$
      and p_event.actor_member_id = p_member_id
      and exists (select 1 from public.members m
                   where m.id = p_member_id and m.workspace_id = p_event.workspace_id and m.status = 'active' and m.is_owner)
-     -- on the test side the owner is every second person their own request would wait for
-     and (public.is_test_side(p_event.workspace_id)
+     -- on a side that only ever was a test side the owner is every second person their own request would wait for; the
+     -- request was then made there too, so nothing on it has to say when
+     and (public.practises_alone(p_event.workspace_id)
           or (coalesce((select vp.required_count from public.effective_validation_policy(p_event.workspace_id, p_event.type) vp), 1) <= 1
               and not exists (select 1 from public.request_deciders(p_event))
               and not (public.request_subject_decides(p_event)

@@ -8,7 +8,7 @@
 -- given again for the same request id and read back by session_request_outcome; each decision is audited once and
 -- told to the person once. With the feature off every class is booked directly. Rolled back.
 begin;
-select plan(49);
+select plan(50);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009471' || lpad(n::text, 4, '0'))::uuid;
@@ -219,8 +219,14 @@ select ok(pg_temp.book(3, 9071, 712, 203) like '{%', 'and the class is booked di
 
 -- ── on the test side the owner answers their own ──────────────────────────────────────────────────────────────────
 update public.workspaces set environment = 'dev', feature_flags = feature_flags || '{"sessions": true, "sessionRequests": true}' where id = pg_temp.u(101);
+select is(pg_temp.f(pg_temp.decide(1, 9098, pg_temp.jr(201, 716), true), 'x'), 'DKO08 own_request',
+  'a business that was live keeps asking its second person after the switch to test');
+-- the business of this file is a live one: without the day it went live it is a side that only ever was a test side
+alter table public.workspaces disable trigger workspaces_keep_live_since;
+update public.workspaces set live_since = null where id = pg_temp.u(101);
+alter table public.workspaces enable trigger workspaces_keep_live_since;
 select is(pg_temp.f(pg_temp.decide(1, 9099, pg_temp.jr(201, 716), true), 'state'), 'accepted',
-  'the owner accepts their own request where the business practises');
+  'the owner accepts their own request where the business only ever practised');
 select is((select e.payload ->> 'what' || ' ' || (e.payload ->> 'test_side') from public.events e
             where e.workspace_id = pg_temp.u(101) and e.type = 'sole_decision'), 'request_accepted true',
   'and the history says that it was decided alone on the test side');

@@ -10,9 +10,10 @@
 --   * outgoing_recipient: from the test side a mail goes to the sign-in address of whoever sends it, never to the customer
 --     or the supplier. The attempt stores the address and that it was replaced, so a repeated call answers both as they
 --     were, also when the business changed its side meanwhile. A missing address of the customer is refused as before.
---   * may_decide_own answers 'test_side' for the owner of a business on its test side, when neither 'sole' nor 'limit' does.
---     Everything that decides one's own purchase takes it and keeps it in the history.
---   * request_decided_alone and request_has_its_yeses: on the test side the owner's own request needs their yes alone.
+--   * may_decide_own answers 'test_side' for the owner of a business that only ever was a test side, when neither 'sole'
+--     nor 'limit' does. Everything that decides one's own purchase takes it and keeps it in the history.
+--   * request_decided_alone and request_has_its_yeses: there the owner's own request needs their yes alone.
+--   * workspaces.live_since: a business that was live keeps asking its second person, also after it was switched to test.
 --   * record_sole_decision writes that it was the test side.
 --   * the directory of the messenger says which side a business is, and lists a pair once.
 --
@@ -27,6 +28,40 @@ $function$;
 revoke execute on function public.is_test_side(uuid) from public, anon, authenticated;
 comment on function public.is_test_side(uuid) is
   'Whether the business is a test side: what is done there is practice and reaches nobody outside.';
+
+-- ── a business that was live ────────────────────────────────────────────────────────────────────────────────────────
+-- A business that was live keeps asking its second person, also after it was switched to test.
+alter table public.workspaces add column if not exists live_since timestamptz;
+comment on column public.workspaces.live_since is
+  'Since when the business was live for the first time; empty for a side that only ever was a test side. Kept by a trigger, never emptied.';
+update public.workspaces set live_since = created_at where environment = 'prod' and live_since is null;
+
+create or replace function public.workspaces_keep_live_since()
+returns trigger language plpgsql set search_path to 'public'
+as $function$
+begin
+  -- only the side itself says it: a value somebody writes is never taken over, on an insert neither
+  new.live_since := case when tg_op = 'UPDATE' then old.live_since end;
+  if new.live_since is null and new.environment = 'prod' then
+    new.live_since := now();
+  end if;
+  return new;
+end;
+$function$;
+revoke execute on function public.workspaces_keep_live_since() from public, anon, authenticated;
+comment on function public.workspaces_keep_live_since() is
+  'Keeps since when a business was live: set the first time it is, and never changed after that.';
+create trigger workspaces_keep_live_since before insert or update on public.workspaces
+  for each row execute function public.workspaces_keep_live_since();
+
+create or replace function public.practises_alone(p_workspace_id uuid)
+returns boolean language sql stable security definer set search_path to 'public'
+as $function$
+  select exists (select 1 from public.workspaces w where w.id = p_workspace_id and w.environment = 'dev' and w.live_since is null);
+$function$;
+revoke execute on function public.practises_alone(uuid) from public, anon, authenticated;
+comment on function public.practises_alone(uuid) is
+  'Whether the business only ever was a test side: there its owner takes the second decision too.';
 
 create or replace function public.outgoing_recipient(p_workspace_id uuid, p_recipient text, out address text, out replaced boolean)
 language plpgsql stable security definer set search_path to 'public'
@@ -175,8 +210,8 @@ begin
      and p_gross_minor < public.purchase_own_limit_units(p_workspace_id) * power(10, public.currency_minor_digits(v_currency))::bigint then
     return 'limit';
   end if;
-  -- somebody else would decide it live; where one practises, the owner takes that second decision too
-  if public.is_test_side(p_workspace_id)
+  -- somebody else would decide it live; where one only ever practised, the owner takes that second decision too
+  if public.practises_alone(p_workspace_id)
      and exists (select 1 from public.members m where m.id = p_member_id and m.is_owner) then
     return 'test_side';
   end if;
@@ -372,8 +407,9 @@ AS $function$
      and p_event.actor_member_id = p_member_id
      and exists (select 1 from public.members m
                   where m.id = p_member_id and m.workspace_id = p_event.workspace_id and m.status = 'active' and m.is_owner)
-     -- on the test side the owner is every second person their own request would wait for
-     and (public.is_test_side(p_event.workspace_id)
+     -- on a side that only ever was a test side the owner is every second person their own request would wait for; the
+     -- request was then made there too, so nothing on it has to say when
+     and (public.practises_alone(p_event.workspace_id)
           or (coalesce((select vp.required_count from public.effective_validation_policy(p_event.workspace_id, p_event.type) vp), 1) <= 1
               and not exists (select 1 from public.request_deciders(p_event))
               and not (public.request_subject_decides(p_event)
@@ -389,8 +425,8 @@ create or replace function public.request_has_its_yeses(p_event events)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  -- on the test side the owner's own yes is all their own request needs, whatever its rule asks for
-  select (public.is_test_side(p_event.workspace_id) and public.request_decided_alone(p_event, p_event.actor_member_id)
+  -- on a side that only ever was a test side, and so was when the request was made, the owner's own yes is all it needs
+  select (public.practises_alone(p_event.workspace_id) and public.request_decided_alone(p_event, p_event.actor_member_id)
           and exists (select 1 from public.event_decisions d
                        where d.event_id = p_event.id and d.decision = 'accept' and d.member_id = p_event.actor_member_id))
       or ((select count(*) from public.event_decisions d where d.event_id = p_event.id and d.decision = 'accept')
@@ -450,7 +486,7 @@ begin
     E'  -- nobody approves their own request: neither the person it is for nor who sent it; only the owner, on the test side\n'
     '  v_own := v_me.id = v_r.member_id or v_me.id is not distinct from v_r.requested_by;');
   v_def := pg_temp.anchor_replace(v_def, '  if v_me.id = v_r.member_id or v_me.id is not distinct from v_r.requested_by then',
-    '  if v_own and not (v_me.is_owner and public.is_test_side(p_workspace_id)) then');
+    '  if v_own and not (v_me.is_owner and public.practises_alone(p_workspace_id)) then');
   v_def := pg_temp.anchor_replace(v_def, '  perform public.session_join_notice(v_r);',
     E'  if v_own then\n'
     '    perform public.record_sole_decision(p_workspace_id, v_me.id,\n'

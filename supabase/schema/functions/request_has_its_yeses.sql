@@ -6,8 +6,8 @@ CREATE OR REPLACE FUNCTION public.request_has_its_yeses(p_event events)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  -- on the test side the owner's own yes is all their own request needs, whatever its rule asks for
-  select (public.is_test_side(p_event.workspace_id) and public.request_decided_alone(p_event, p_event.actor_member_id)
+  -- on a side that only ever was a test side, and so was when the request was made, the owner's own yes is all it needs
+  select (public.practises_alone(p_event.workspace_id) and public.request_decided_alone(p_event, p_event.actor_member_id)
           and exists (select 1 from public.event_decisions d
                        where d.event_id = p_event.id and d.decision = 'accept' and d.member_id = p_event.actor_member_id))
       or ((select count(*) from public.event_decisions d where d.event_id = p_event.id and d.decision = 'accept')

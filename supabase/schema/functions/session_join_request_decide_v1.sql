@@ -31,7 +31,7 @@ begin
   end if;
   -- nobody approves their own request: neither the person it is for nor who sent it; only the owner, on the test side
   v_own := v_me.id = v_r.member_id or v_me.id is not distinct from v_r.requested_by;
-  if v_own and not (v_me.is_owner and public.is_test_side(p_workspace_id)) then
+  if v_own and not (v_me.is_owner and public.practises_alone(p_workspace_id)) then
     perform public.refuse('DKO08', '{"reason": "own_request"}'::jsonb, 'nobody decides their own request');
   end if;
   if char_length(v_reason) > 500 then

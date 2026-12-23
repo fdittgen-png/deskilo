@@ -3,7 +3,7 @@
 -- says that it was the test side. The same people and the same steps stand in two businesses, one live and one test: what
 -- the test side takes, the live side refuses. Nobody but the owner gets this, and no assistant acting for them.
 begin;
-select plan(42);
+select plan(54);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000543590' || p)::uuid;
@@ -157,11 +157,11 @@ select is(pg_temp.does('a1', pg_temp.reimburse('1')), 'done', 'the owner pays ba
 select is(pg_temp.does('a1', pg_temp.reimburse('2')), 'DKX11', 'and is refused on the live side');
 
 -- ── 4. requests ─────────────────────────────────────────────────────────
--- a deal of 180.00 the owner proposes for Ben, as its request
-create function pg_temp.deal(p_n text, p_user text default 'a1') returns text language plpgsql as $$
+-- a deal of 180.00 the owner proposes for Ben, or for the member [p_for], as its request
+create function pg_temp.deal(p_n text, p_user text default 'a1', p_for text default 'e') returns text language plpgsql as $$
 declare v_id uuid;
 begin
-  v_id := (pg_temp.as_user(p_user, format('select to_jsonb(public.propose_price_negotiation(%L, 18000))', pg_temp.u('e' || p_n))) #>> '{}')::uuid;
+  v_id := (pg_temp.as_user(p_user, format('select to_jsonb(public.propose_price_negotiation(%L, 18000))', pg_temp.u(p_for || p_n))) #>> '{}')::uuid;
   return (select event_id::text from public.price_negotiations where id = v_id);
 end;
 $$;
@@ -206,6 +206,48 @@ select ok(not has_function_privilege('authenticated', 'public.is_test_side(uuid)
 -- the business goes live: from then on the second person decides
 update public.workspaces set environment = 'prod' where id = pg_temp.u('b1');
 select is(pg_temp.rule('c1', 'a1'), 'nobody lifts it', 'a business that goes live asks for the second person from then on');
+
+-- ── 6. a business that was live ─────────────────────────────────────────
+-- since when the side is or was live: empty for one that only ever was a test side
+create function pg_temp.was_live(p_workspace uuid) returns boolean language sql security definer as $$
+  select to_jsonb(w) ->> 'live_since' is not null from public.workspaces w where w.id = p_workspace;
+$$;
+-- writes [p_value] into it as the server, and says what stands there afterwards
+create function pg_temp.writes_live_since(p_workspace uuid, p_value text) returns text language plpgsql as $$
+begin
+  execute format('update public.workspaces set live_since = %L where id = %L', p_value, p_workspace);
+  return (select to_jsonb(w) ->> 'live_since' from public.workspaces w where w.id = p_workspace);
+exception when undefined_column then
+  return 'no such column';
+end;
+$$;
+update public.workspaces set environment = 'dev' where id = pg_temp.u('b1');
+select is(pg_temp.rule('c1', 'a1'), 'nobody lifts it', 'and still does after it was switched back to test');
+select set_config('t.b6', pg_temp.bill('2'), true);
+select is(pg_temp.does('a1', format('select to_jsonb(true) from (select public.set_workspace_environment(%L, ''dev'')) x', pg_temp.u('b2'))), 'done',
+  'the owner switches the live business to test');
+select is(pg_temp.does('a1', pg_temp.decide('2', current_setting('t.b6'))), 'DKX11', 'their own bill still waits for the second person');
+select is(pg_temp.as_user('a1', pg_temp.asks('2', current_setting('t.b6'))) - array['purchase_id', 'revision', 'history', 'limit', 'may_set_limit'],
+  '{"own": true, "rule": null, "can_approve": false, "can_reject": false, "who": ["Marc"], "more": 0}'::jsonb,
+  'and its page says for whom');
+select is(pg_temp.does('a1', pg_temp.answer(current_setting('t.r2'))) || ' ' || pg_temp.status_of(current_setting('t.r2')), 'DKN01 pending',
+  'so does their own request');
+select set_config('t.b7', pg_temp.bill('2'), true), set_config('t.r6', pg_temp.deal('2', 'a1', 'd'), true);
+select is(pg_temp.does('a1', pg_temp.decide('2', current_setting('t.b7'))) || ' ' || pg_temp.does('a1', pg_temp.answer(current_setting('t.r6'))), 'DKX11 DKN01',
+  'and what is made after the switch');
+select is((pg_temp.waits('2', current_setting('t.r6')) ->> 'alone') || ' ' || pg_temp.alone('2'), 'false ', 'nothing is offered or kept as decided alone');
+select ok(pg_temp.writes_live_since(pg_temp.u('b2'), null) is distinct from 'no such column' and pg_temp.was_live(pg_temp.u('b2')),
+  'nobody empties since when it was live');
+select is(pg_temp.writes_live_since(pg_temp.u('b2'), '2001-01-01'), pg_temp.writes_live_since(pg_temp.u('b2'), null), 'nor moves it');
+-- a pair: made at once, and as the twin of a business that exists
+select set_config('t.p1', pg_temp.as_user('a1', $q$select to_jsonb(public.create_workspace('Pair', 'FR', 'EUR', 'Europe/Paris', 'dev', true))$q$) #>> '{}', true);
+select set_config('t.p2', pg_temp.as_user('a1', $q$select to_jsonb(public.create_workspace('Single', 'FR', 'EUR', 'Europe/Paris', 'prod', false))$q$) #>> '{}', true);
+select is(pg_temp.does('a1', format('select to_jsonb(public.create_workspace_twin(%L))', current_setting('t.p2'))), 'done', 'a live business gets its test side');
+select is((select string_agg(w.name || ' ' || w.environment || ' ' || pg_temp.was_live(w.id)::text, ', ' order by w.name, w.environment)
+             from public.workspaces w where w.pair_id in (select s.pair_id from public.workspaces s where s.id in (current_setting('t.p1')::uuid, current_setting('t.p2')::uuid))),
+  'Pair dev false, Pair prod true, Single dev false, Single prod true', 'the live side of a pair carries the day, the test side none');
+select ok(not has_function_privilege('authenticated', to_regprocedure('public.practises_alone(uuid)'), 'execute')
+      and not has_function_privilege('anon', to_regprocedure('public.practises_alone(uuid)'), 'execute'), 'and no client asks for it itself');
 
 select * from finish();
 rollback;
