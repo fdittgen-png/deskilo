@@ -72,20 +72,20 @@ $fn$;
 revoke execute on function public.event_ledger_entry(public.events) from public, anon, authenticated;
 
 -- ── 3. recorded for a person without a login ────────────────────────────────────────────────────────────────────────
--- Whether nobody but whoever recorded it has to decide the charge or payment [p_event]: the person it is about has no
--- login, and the business has no rule for it or a rule that finds nobody else.
+-- Whether the charge or payment [p_event] waits for nobody but whoever recorded it: the person it is about has no login,
+-- and the business has no rule for it, or its rule lets whoever recorded it decide alone (request_decided_alone).
 create or replace function public.recorded_event_settles(p_event public.events)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select p_event.type in ('payment', 'service_charge')
      and exists (select 1 from public.members m where m.id = p_event.subject_member_id and m.user_id is null)
      and (not exists (select 1 from public.effective_validation_policy(p_event.workspace_id, p_event.type))
-          or not exists (select 1 from public.request_deciders(p_event)));
+          or public.request_decided_alone(p_event, p_event.actor_member_id));
 $fn$;
 revoke execute on function public.recorded_event_settles(public.events) from public, anon, authenticated;
 
--- Confirms the charge or payment [p_event_id] just recorded, when it has nobody to wait for, and says whether it did. An
--- assistant's recording always waits for a person. Where a rule exists and finds nobody else, it is on record that whoever
--- recorded it decided alone.
+-- Confirms the charge or payment [p_event_id] just recorded, when it has nobody to wait for, and says whether it did. The
+-- recording functions call it after they checked the right of whoever records; it is on record that it was their decision,
+-- and, where a rule exists, that they decided alone. An assistant's recording always waits for a person.
 create or replace function public.settle_recorded_event(p_event_id uuid)
 returns boolean language plpgsql security definer set search_path = public as $fn$
 declare
@@ -95,6 +95,7 @@ begin
   if v_event.id is null or public.mcp_is_delegated() or not public.recorded_event_settles(v_event) then
     return false;
   end if;
+  insert into public.event_decisions (event_id, member_id, decision) values (v_event.id, v_event.actor_member_id, 'accept');
   update public.events set status = 'confirmed', decided_at = now() where id = p_event_id;
   perform public.event_ledger_entry(v_event);
   if exists (select 1 from public.effective_validation_policy(v_event.workspace_id, v_event.type)) then
@@ -107,6 +108,20 @@ $fn$;
 revoke execute on function public.settle_recorded_event(uuid) from public, anon, authenticated;
 
 -- ── 4. the functions that decide and record ─────────────────────────────────────────────────────────────────────────
+-- Whether the answers given to [p_event] are all its rule asks for: as many yeses as it names, the owner's among them
+-- where it asks for that. The say of the person it is about is not part of it.
+create or replace function public.request_has_its_yeses(p_event public.events)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select (select count(*) from public.event_decisions d where d.event_id = p_event.id and d.decision = 'accept')
+           >= greatest(1, coalesce(vp.required_count, 1))
+     and (not coalesce(vp.owner_required, false) or exists (
+           select 1 from public.event_decisions d join public.members o on o.id = d.member_id
+            where d.event_id = p_event.id and d.decision = 'accept' and o.is_owner))
+    from (values (1)) one(n)
+    left join public.effective_validation_policy(p_event.workspace_id, p_event.type) vp on true;
+$fn$;
+revoke execute on function public.request_has_its_yeses(public.events) from public, anon, authenticated;
+
 -- Decides the waiting request [p_event_id] for the caller, and applies it once it has every yes it needs.
 -- restates 1301
 CREATE OR REPLACE FUNCTION public.respond_to_event(p_event_id uuid, p_accept boolean)
@@ -122,10 +137,8 @@ declare
   v_subject_decides boolean;
   v_in_pool boolean;
   v_pool_size int;
-  v_required int;
   v_accepts int;
   v_subject_ok boolean;
-  v_owner_ok boolean;
   v_sole boolean;
 begin
   select e.* into v_event from public.events e where e.id = p_event_id for update;
@@ -257,18 +270,12 @@ begin
       || jsonb_build_object('validation_stage', v_accepts + 1)
      where id = p_event_id;
   end if;
-  -- #840 — the configured number holds.
-  v_required := greatest(1, v_policy.required_count);
   v_subject_ok := not v_subject_decides or v_sole or exists (
     select 1 from public.event_decisions d
     where d.event_id = p_event_id and d.decision = 'accept'
       and d.member_id = v_event.subject_member_id);
-  v_owner_ok := not v_policy.owner_required or exists (
-    select 1 from public.event_decisions d
-    join public.members m on m.id = d.member_id
-    where d.event_id = p_event_id and d.decision = 'accept' and m.is_owner);
 
-  if v_accepts >= v_required and v_subject_ok and v_owner_ok then
+  if v_subject_ok and public.request_has_its_yeses(v_event) then
     update public.events set status = 'confirmed', decided_at = now()
       where id = p_event_id;
 
@@ -378,7 +385,7 @@ revoke execute on function public.record_payment(uuid, uuid, integer, text, text
 
 -- ── 5. what waits for nobody ────────────────────────────────────────────────────────────────────────────────────────
 -- The waiting charges and payments of people without a login that nobody else is going to answer: the business has no rule
--- for them, its rule finds nobody else, or everybody it asks has said yes. mine says whether the member [p_me] may decide
+-- for them, its rule lets whoever recorded it decide alone, or it has every yes the rule asks for. mine says whether the member [p_me] may decide
 -- it, by the rule that decides such a request. A customer who is no member is left out: their payments stand on their
 -- invoices.
 create or replace function public.stuck_decision_events(p_workspace_id uuid, p_me uuid)
@@ -393,12 +400,7 @@ language sql stable security definer set search_path = public as $fn$
     join public.members m on m.id = e.subject_member_id and m.user_id is null and m.status <> 'customer'
     left join public.effective_validation_policy(e.workspace_id, e.type) vp on true
    where e.workspace_id = p_workspace_id and e.status = 'pending' and e.type in ('payment', 'service_charge')
-     and (public.recorded_event_settles(e)
-          or ((select count(*) from public.event_decisions d where d.event_id = e.id and d.decision = 'accept')
-                >= greatest(1, vp.required_count)
-              and (not vp.owner_required or exists (
-                    select 1 from public.event_decisions d join public.members o on o.id = d.member_id
-                     where d.event_id = e.id and d.decision = 'accept' and o.is_owner))));
+     and (public.recorded_event_settles(e) or public.request_has_its_yeses(e));
 $fn$;
 revoke execute on function public.stuck_decision_events(uuid, uuid) from public, anon, authenticated;
 
@@ -443,8 +445,10 @@ alter table public.command_request drop constraint command_request_command_check
                        'space_rental_book', 'service_charge', 'move_reservation', 'withdraw_event', 'stuck_decisions'));
 
 -- Books ([p_book]) or drops what the caller read for the person [p_member_id]: [p_revision] names it. It is refused when it
--- is something else by now. Each request is decided as respond_to_event decides it, by the caller; one the caller already
--- said yes to is finished. The same request id again answers the first outcome.
+-- is something else by now. Each request is decided as respond_to_event decides it, by the caller. One the caller already
+-- said yes to is booked when it has every yes its rule asks for; it is not dropped, an answer given stands. The answer
+-- says what was decided, how many of this person's charges and payments stay and whom they wait for, as far as the caller
+-- may read them. The same request id again answers the first outcome.
 create or replace function public.stuck_decisions_settle_v1(
   p_workspace_id uuid, p_request_id uuid, p_member_id uuid, p_revision text, p_book boolean)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
@@ -453,6 +457,9 @@ declare
   v_done jsonb;
   v_seen jsonb;
   v_event public.events;
+  v_ids uuid[] := '{}';
+  v_names boolean;
+  v_stayed jsonb;
 begin
   perform public.mcp_require_native();
   select m.id into v_me from public.members m
@@ -485,18 +492,27 @@ begin
   loop
     if not exists (select 1 from public.event_decisions d where d.event_id = v_event.id and d.member_id = v_me) then
       perform public.respond_to_event(v_event.id, p_book);
-    elsif p_book then
+    elsif p_book and public.request_has_its_yeses(v_event) then
       update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
       perform public.event_ledger_entry(v_event);
-    else
-      update public.events set status = 'rejected', decided_at = now() where id = v_event.id;
     end if;
-    if not exists (select 1 from public.events e
-                    where e.id = v_event.id and e.status = case when p_book then 'confirmed' else 'rejected' end) then
-      raise exception 'what waits for this person changed since it was read' using errcode = 'DK409';
-    end if;
+    v_ids := v_ids || v_event.id;
   end loop;
-  return public.command_request_end(p_workspace_id, p_request_id, (v_seen - 'revision') || jsonb_build_object('booked', p_book));
+  v_names := public.has_permission(p_workspace_id, 'viewDirectory') or public.has_permission(p_workspace_id, 'manageMembers');
+  select jsonb_build_object('stayed', count(distinct e.id), 'who', coalesce(jsonb_agg(distinct w.name) filter (where w.name is not null), '[]'::jsonb))
+    into v_stayed
+    from public.events e
+    left join lateral jsonb_array_elements_text(public.request_waits_json(e, v_me, v_names) -> 'who') w(name) on true
+   where e.workspace_id = p_workspace_id and e.subject_member_id = p_member_id and e.status = 'pending'
+     and e.type in ('payment', 'service_charge')
+     and public.event_readable(e.workspace_id, e.type, e.actor_member_id, e.subject_member_id);
+  return public.command_request_end(p_workspace_id, p_request_id, v_stayed || (
+    select jsonb_build_object('member_id', p_member_id, 'booked', p_book,
+             'charges', count(*) filter (where e.type = 'service_charge'),
+             'charges_minor', coalesce(sum((e.payload ->> 'amount_cents')::bigint) filter (where e.type = 'service_charge'), 0),
+             'payments', count(*) filter (where e.type = 'payment'),
+             'payments_minor', coalesce(sum((e.payload ->> 'amount_cents')::bigint) filter (where e.type = 'payment'), 0))
+      from public.events e where e.id = any(v_ids) and e.status <> 'pending'));
 end
 $fn$;
 revoke execute on function public.stuck_decisions_settle_v1(uuid, uuid, uuid, text, boolean) from public, anon;

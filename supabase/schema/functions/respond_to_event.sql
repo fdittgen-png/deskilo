@@ -13,10 +13,8 @@ declare
   v_subject_decides boolean;
   v_in_pool boolean;
   v_pool_size int;
-  v_required int;
   v_accepts int;
   v_subject_ok boolean;
-  v_owner_ok boolean;
   v_sole boolean;
 begin
   select e.* into v_event from public.events e where e.id = p_event_id for update;
@@ -148,18 +146,12 @@ begin
       || jsonb_build_object('validation_stage', v_accepts + 1)
      where id = p_event_id;
   end if;
-  -- #840 — the configured number holds.
-  v_required := greatest(1, v_policy.required_count);
   v_subject_ok := not v_subject_decides or v_sole or exists (
     select 1 from public.event_decisions d
     where d.event_id = p_event_id and d.decision = 'accept'
       and d.member_id = v_event.subject_member_id);
-  v_owner_ok := not v_policy.owner_required or exists (
-    select 1 from public.event_decisions d
-    join public.members m on m.id = d.member_id
-    where d.event_id = p_event_id and d.decision = 'accept' and m.is_owner);
 
-  if v_accepts >= v_required and v_subject_ok and v_owner_ok then
+  if v_subject_ok and public.request_has_its_yeses(v_event) then
     update public.events set status = 'confirmed', decided_at = now()
       where id = p_event_id;
 

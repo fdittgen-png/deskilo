@@ -11,6 +11,9 @@ declare
   v_done jsonb;
   v_seen jsonb;
   v_event public.events;
+  v_ids uuid[] := '{}';
+  v_names boolean;
+  v_stayed jsonb;
 begin
   perform public.mcp_require_native();
   select m.id into v_me from public.members m
@@ -43,17 +46,26 @@ begin
   loop
     if not exists (select 1 from public.event_decisions d where d.event_id = v_event.id and d.member_id = v_me) then
       perform public.respond_to_event(v_event.id, p_book);
-    elsif p_book then
+    elsif p_book and public.request_has_its_yeses(v_event) then
       update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
       perform public.event_ledger_entry(v_event);
-    else
-      update public.events set status = 'rejected', decided_at = now() where id = v_event.id;
     end if;
-    if not exists (select 1 from public.events e
-                    where e.id = v_event.id and e.status = case when p_book then 'confirmed' else 'rejected' end) then
-      raise exception 'what waits for this person changed since it was read' using errcode = 'DK409';
-    end if;
+    v_ids := v_ids || v_event.id;
   end loop;
-  return public.command_request_end(p_workspace_id, p_request_id, (v_seen - 'revision') || jsonb_build_object('booked', p_book));
+  v_names := public.has_permission(p_workspace_id, 'viewDirectory') or public.has_permission(p_workspace_id, 'manageMembers');
+  select jsonb_build_object('stayed', count(distinct e.id), 'who', coalesce(jsonb_agg(distinct w.name) filter (where w.name is not null), '[]'::jsonb))
+    into v_stayed
+    from public.events e
+    left join lateral jsonb_array_elements_text(public.request_waits_json(e, v_me, v_names) -> 'who') w(name) on true
+   where e.workspace_id = p_workspace_id and e.subject_member_id = p_member_id and e.status = 'pending'
+     and e.type in ('payment', 'service_charge')
+     and public.event_readable(e.workspace_id, e.type, e.actor_member_id, e.subject_member_id);
+  return public.command_request_end(p_workspace_id, p_request_id, v_stayed || (
+    select jsonb_build_object('member_id', p_member_id, 'booked', p_book,
+             'charges', count(*) filter (where e.type = 'service_charge'),
+             'charges_minor', coalesce(sum((e.payload ->> 'amount_cents')::bigint) filter (where e.type = 'service_charge'), 0),
+             'payments', count(*) filter (where e.type = 'payment'),
+             'payments_minor', coalesce(sum((e.payload ->> 'amount_cents')::bigint) filter (where e.type = 'payment'), 0))
+      from public.events e where e.id = any(v_ids) and e.status <> 'pending'));
 end
 $function$

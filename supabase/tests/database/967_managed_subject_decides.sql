@@ -3,7 +3,7 @@
 -- person who cannot answer, a rule that finds somebody else still asks them, and what waited before is booked or dropped by
 -- one tap on exactly what was shown.
 begin;
-select plan(71);
+select plan(93);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000546102' || p)::uuid;
@@ -30,10 +30,11 @@ insert into public.seats(id,workspace_id,desk_id,x,y) values (pg_temp.u('d4'),pg
 insert into public.services(id,workspace_id,name,price_cents) values
  (pg_temp.u('51'),pg_temp.u('b1'),'Tea',380), (pg_temp.u('52'),pg_temp.u('b1'),'Mat',1690);
 
-create function pg_temp.as_user(p_user text, p_sql text) returns jsonb language plpgsql as $$
+create function pg_temp.as_user(p_user text, p_sql text, p_delegated boolean default false) returns jsonb language plpgsql as $$
 declare v jsonb;
 begin
-  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p_user), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  perform set_config('request.jwt.claims', (jsonb_build_object('sub', pg_temp.u(p_user), 'role', 'authenticated', 'aal', 'aal2')
+    || case when p_delegated then '{"client_id": "assistant"}'::jsonb else '{}'::jsonb end)::text, true);
   execute 'set local role authenticated';
   execute p_sql into v;
   execute 'reset role';
@@ -201,6 +202,56 @@ update public.members set status = 'paused' where id = pg_temp.u('c2');
 select is(pg_temp.waits(pg_temp.last_event('c6', k)) - 'who' - 'more' - 'required' - 'able', '{"alone": true, "short": false}'::jsonb,
   format('%s: with nobody else the owner decides alone, and nobody reads that it cannot be answered', k)) from pg_temp.kinds() k;
 select is(pg_temp.does('a1', pg_temp.answer(pg_temp.last_event('c6', k))), 'done', format('%s: and does', k)) from pg_temp.kinds() k;
+
+-- ── 8. a rule is not passed by ──────────────────────────────────────────────────────────────────────────────────────
+delete from public.events where subject_member_id = pg_temp.u('c6') and status = 'pending';
+-- how a request was decided: its status and who said yes
+create function pg_temp.decided(p_event uuid) returns text language sql as $$
+  select e.status || ' ' || coalesce((select string_agg(right(d.member_id::text, 2) || ' ' || d.decision, ',') from public.event_decisions d
+                                       where d.event_id = e.id), '-') from public.events e where e.id = p_event;
+$$;
+create function pg_temp.newest(p_type text) returns uuid language sql as $$
+  select id from public.events where subject_member_id = pg_temp.u('c6') and type = p_type order by (status = 'pending') desc, decided_at desc limit 1;
+$$;
+create temp table was as select pg_temp.ledger('c6') as charges, pg_temp.ledger('c6', 'credit') as credits;
+insert into public.validation_policies(workspace_id, event_type, required_count, admins_may_validate) values (pg_temp.u('b1'), 'service_charge', 2, true);
+select is(pg_temp.as_user('a1', pg_temp.charge('c6','51',1,380,'e7')) ->> 'booked', 'false', 'a rule for two answers is not met by the owner alone: it waits');
+select is(pg_temp.stuck('a1','c6'), null, 'and is not offered to be booked');
+select is(pg_temp.does('a1', pg_temp.answer(pg_temp.last_event('c6','service_charge'))), 'DKN01', 'nor does the owner decide it alone');
+select pg_temp.old('c6', 'payment', 300);
+create temp table told as select pg_temp.as_user('a1', pg_temp.settle('c6', pg_temp.stuck('a1','c6') ->> 'revision', true, 'f6')) as j;
+select is((select (j ->> 'payments_minor') || ' ' || (j ->> 'charges') || ' ' || (j ->> 'stayed') from told), '300 0 1',
+  'Book them books the payment without a rule and says that one request stays');
+select is(pg_temp.ledger('c6'), (select charges from was), 'which is not booked');
+update public.members set status = 'active' where id = pg_temp.u('c2');
+insert into public.event_decisions(event_id, member_id, decision) values (pg_temp.last_event('c6','service_charge'), pg_temp.u('c2'), 'accept');
+select is(pg_temp.stuck('a2','c6'), null, 'one yes of two does not finish it');
+delete from public.events where subject_member_id = pg_temp.u('c6') and status = 'pending';
+
+update public.validation_policies set required_count = 1, owner_required = true where workspace_id = pg_temp.u('b1');
+select is(pg_temp.as_user('a2', pg_temp.charge('c6','51',1,380,'e8')) ->> 'booked', 'false', 'a rule that asks for the owner makes what Marc records wait');
+select is(pg_temp.stuck('a2','c6'), null, 'and offers him nothing to book');
+select pg_temp.old('c6', 'payment', 200);
+select is(pg_temp.as_user('a2', pg_temp.settle('c6', pg_temp.stuck('a2','c6') ->> 'revision', true, 'f7')) ->> 'stayed', '1', 'his Book them leaves it');
+select is(pg_temp.deciders(pg_temp.last_event('c6','service_charge','c2')), 'c1', 'it waits for the owner');
+select is(pg_temp.does('a1', pg_temp.answer(pg_temp.last_event('c6','service_charge','c2'))), 'done', 'whose yes');
+select is(pg_temp.ledger('c6'), '6 6280', 'books it');
+insert into public.event_decisions(event_id, member_id, decision)
+  select e.id, pg_temp.u('c2'), 'accept' from (select pg_temp.old('c6', 'service_charge', 100)) o, lateral (select pg_temp.last_event('c6','service_charge') as id) e;
+select is(pg_temp.stuck('a2','c6'), null, 'a yes that is not the owner''s does not finish what asks for the owner');
+delete from public.events where subject_member_id = pg_temp.u('c6') and status = 'pending';
+
+delete from public.validation_policies where workspace_id = pg_temp.u('b1');
+select is(pg_temp.as_user('a2', pg_temp.charge('c6','51',1,380,'e9')) ->> 'booked', 'true', 'without a rule what Marc records is booked');
+select is(pg_temp.decided((pg_temp.as_user('a2', pg_temp.charge('c6','51',1,380,'e9')) ->> 'id')::uuid), 'confirmed c2 accept', 'and the decision has his name');
+select is(pg_temp.does('a3', pg_temp.charge('c6','51',1,380,'ea')), 'DKN01', 'somebody without the right is refused');
+select is(pg_temp.does('a3', format('select to_jsonb(public.record_payment(%L,%L,500))', pg_temp.u('b1'), pg_temp.u('c6'))), 'P0001', 'for a payment too');
+update public.members set status = 'paused' where id = pg_temp.u('c2');
+select is(pg_temp.does('a2', pg_temp.charge('c6','51',1,380,'eb')), 'DKN01', 'and so is an administrator who is not active');
+select is(pg_temp.waiting('c6') || ', ' || pg_temp.ledger('c6'), '0, 7 6660', 'and nothing is written');
+select is(pg_temp.as_user('a1', pg_temp.charge('c6','51',1,380,'ec'), true) ->> 'booked', 'false', 'an assistant settles nothing alone');
+select is(pg_temp.decided(pg_temp.newest('service_charge')) || ', ' || pg_temp.ledger('c6'), 'pending -, 7 6660', 'it waits for a person');
+select is(pg_temp.does('a1', format('select to_jsonb(public.settle_recorded_event(%L))', pg_temp.newest('service_charge'))), '42501', 'nobody calls the settling function themselves');
 
 select * from finish();
 rollback;

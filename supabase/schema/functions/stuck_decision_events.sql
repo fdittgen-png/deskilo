@@ -15,10 +15,5 @@ AS $function$
     join public.members m on m.id = e.subject_member_id and m.user_id is null and m.status <> 'customer'
     left join public.effective_validation_policy(e.workspace_id, e.type) vp on true
    where e.workspace_id = p_workspace_id and e.status = 'pending' and e.type in ('payment', 'service_charge')
-     and (public.recorded_event_settles(e)
-          or ((select count(*) from public.event_decisions d where d.event_id = e.id and d.decision = 'accept')
-                >= greatest(1, vp.required_count)
-              and (not vp.owner_required or exists (
-                    select 1 from public.event_decisions d join public.members o on o.id = d.member_id
-                     where d.event_id = e.id and d.decision = 'accept' and o.is_owner))));
+     and (public.recorded_event_settles(e) or public.request_has_its_yeses(e));
 $function$

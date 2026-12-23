@@ -114,8 +114,6 @@ insert into listed (sig, reason) values
    'callable by the service role only: confirms the request a command just recorded, and says whether it did'),
   ('stuck_decision_events(uuid,uuid)',
    'callable by the service role only: the requests of people without a login, each with whether the given member may decide it'),
-  ('stuck_decisions_settle_v1(uuid,uuid,uuid,text,boolean)',
-   'writes: decides the requests the caller may decide, as respond_to_event, and answers the counts and amounts the caller sent back'),
   ('unchosen_plan_people(uuid)',
    'callable by the service role only: whether a change of somebody''s share is on record; no event is returned'),
   ('unchosen_plans_clear_v1(uuid,text,uuid[])',
@@ -149,7 +147,7 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
   || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
-  || 'session_late_check_in_v1(uuid,uuid,uuid)',
+  || 'session_late_check_in_v1(uuid,uuid,uuid), stuck_decisions_settle_v1(uuid,uuid,uuid,text,boolean)',
   'the readers that apply the rule');
 
 -- a reader under a quoted, schema-less name, made definer afterwards, is
