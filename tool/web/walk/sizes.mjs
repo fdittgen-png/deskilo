@@ -17,7 +17,11 @@ export const SIZES = [
  * Faults with an open issue: { form, kind, what, issue }, the name the journey gives the form ('*' is any form), the kind of
  * the fault and words of the control it is about. A mark is only for the fault it names, and goes with it.
  */
-export const KNOWN = [];
+export const KNOWN = [
+  // the sheet closes when the window goes from beside the list to over it, and what was typed goes with it
+  { form: 'Credit note', kind: 'button', what: 'Issue the credit note', issue: 5452 },
+  { form: 'Credit note', kind: 'lost', what: 'Ergonomic chair', issue: 5452 },
+];
 
 const isControl = (n) => CONTROLS.has(n.role) || n.role === 'field' || n.taps;
 const named = (n) => '"' + (n.text.replace(/\s+/g, ' ').slice(0, 60) || 'a ' + (n.role || 'control') + ' without a name') + '"';
