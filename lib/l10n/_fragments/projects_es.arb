@@ -68,5 +68,6 @@
   "projectsSuppliersLoading": "Cargando proveedores…",
   "projectsCustomersLoading": "Cargando clientes…",
   "projectsNewSupplier": "Nuevo proveedor",
-  "projectsPeriod": "{starts} → {ends}"
+  "projectsPeriod": "{starts} → {ends}",
+  "projectsEndBeforeStart": "El fin es anterior al inicio"
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
+import '../../../core/ui/date_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
@@ -16,6 +17,7 @@ import 'project_words.dart';
 /// The keys of the editor's fields, under which each one's problem is said.
 abstract final class ProjectField {
   static const label = 'label', category = 'category', customer = 'customer';
+  static const start = 'start', end = 'end';
   static const budget = 'budget', duration = 'duration', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
   static const supplier = 'supplier', cost = 'cost';
@@ -82,7 +84,13 @@ class ProjectEditorState {
   final WorkspaceCalendar? calendar;
   final fields = FormControllers();
   DateTime day;
+
+  /// The project's last day; it stays when the start changes.
   DateTime? end;
+
+  /// What is wrong with the text typed as the start and as the end; the day read last is kept beside it.
+  DateInputProblem? startProblem, endProblem;
+  bool startMissing = false;
   TimeOfDay? at;
   String? project, supplier, customer;
 
@@ -131,6 +139,9 @@ class ProjectEditorState {
   /// The supplier's price is asked once one is chosen, except of a partner.
   bool get costed => supplier != null && kind != ProjectKind.partner;
 
+  /// Whether the last day lies before the first.
+  bool get endsBeforeStart => end?.isBefore(day) ?? false;
+
   /// The start the chosen day and time make in the workspace's zone.
   DateTime? get start => switch (at) {
     final t? => projectAt(calendar, day, t.hour, t.minute),
@@ -166,7 +177,17 @@ class ProjectEditorState {
     }
 
     check(ProjectField.label);
+    if (startProblem case final p?) {
+      errors[ProjectField.start] = dateInputProblemText(l10n, p);
+    } else if (startMissing) {
+      errors[ProjectField.start] = l10n.dateFieldRequired;
+    }
     if (kind == ProjectKind.project) {
+      if (endProblem case final p?) {
+        errors[ProjectField.end] = dateInputProblemText(l10n, p);
+      } else if (endsBeforeStart) {
+        errors[ProjectField.end] = l10n.projectsEndBeforeStart;
+      }
       if (customer == null || customers?.contains(customer) == false) {
         errors[ProjectField.customer] = l10n.projectsChooseCustomer;
       }

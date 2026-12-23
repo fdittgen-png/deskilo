@@ -356,5 +356,9 @@
         "type": "String"
       }
     }
+  },
+  "projectsEndBeforeStart": "The end is before the start",
+  "@projectsEndBeforeStart": {
+    "description": "Said under the end of a project when it lies before its start"
   }
 }

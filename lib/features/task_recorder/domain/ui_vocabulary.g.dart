@@ -17538,6 +17538,7 @@ const Set<String> uiLabelKeys = {
   'projectsDraftUnavailable',
   'projectsEditProject',
   'projectsEmpty',
+  'projectsEndBeforeStart',
   'projectsEndHelper',
   'projectsFieldBudget',
   'projectsFieldCost',

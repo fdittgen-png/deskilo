@@ -68,5 +68,6 @@
   "projectsSuppliersLoading": "Chargement des fournisseurs…",
   "projectsCustomersLoading": "Chargement des clients…",
   "projectsNewSupplier": "Nouveau fournisseur",
-  "projectsPeriod": "{starts} → {ends}"
+  "projectsPeriod": "{starts} → {ends}",
+  "projectsEndBeforeStart": "La fin est avant le début"
 }

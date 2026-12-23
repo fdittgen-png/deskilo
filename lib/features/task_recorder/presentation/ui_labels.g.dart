@@ -12324,6 +12324,7 @@ Map<String, _Getter> _part21() => {
   'privacyPushOnDeviceFailed': (l) => l.privacyPushOnDeviceFailed,
   'processSectionSwitchedOff': (l) => l.processSectionSwitchedOff,
   'profilePhotoSaved': (l) => l.profilePhotoSaved,
+  'projectsEndBeforeStart': (l) => l.projectsEndBeforeStart,
   'projectsFieldRole': (l) => l.projectsFieldRole,
   'projectsRemoveEntry': (l) => l.projectsRemoveEntry,
   'publicProfileCopied': (l) => l.publicProfileCopied,

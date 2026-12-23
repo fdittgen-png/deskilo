@@ -155,8 +155,8 @@ Widget _projectPicker(
   },
 );
 
-/// The day ([last] false) or a project's last day: a later start forgets
-/// the last day chosen before it.
+/// The day ([last] false) or a project's last day. A start that moves behind the end leaves it as it was, and the end
+/// says so at once.
 Widget _dayButton(
   BuildContext context,
   ProjectEditorState editor,
@@ -166,22 +166,25 @@ Widget _dayButton(
   final l10n = context.l10n;
   return AppDateField(
     key: ValueKey(last ? 'project-field-end' : 'project-field-day'),
+    fieldKey: last ? ProjectField.end : ProjectField.start,
     label: last ? l10n.projectsFieldEnd : l10n.sessionHoursExceptionDate,
     helper: last ? l10n.projectsEndHelper : null,
     value: last ? editor.end : editor.day,
-    first: last ? editor.day : DateTime(1900),
+    error: last && editor.endsBeforeStart ? l10n.projectsEndBeforeStart : null,
+    first: DateTime(1900),
     last: DateTime(2200),
     isRequired: !last,
     onChanged: (read) {
       final d = read.date;
       if (last) {
-        editor.end = d;
-      } else if (d != null && d != editor.day) {
         editor
-          ..day = d
-          ..end = null;
+          ..endProblem = read.problem
+          ..end = d;
       } else {
-        return;
+        editor
+          ..startProblem = read.problem
+          ..startMissing = d == null
+          ..day = d ?? editor.day;
       }
       refresh();
     },

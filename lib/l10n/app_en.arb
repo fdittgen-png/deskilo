@@ -48777,6 +48777,10 @@
   "@projectsEmpty": {
     "description": "Shown in the projects table when the business has no project."
   },
+  "projectsEndBeforeStart": "The end is before the start",
+  "@projectsEndBeforeStart": {
+    "description": "Said under the end of a project when it lies before its start"
+  },
   "projectsEndHelper": "Optional: a duration, when given, takes priority.",
   "@projectsEndHelper": {
     "description": "Line under a project's last-day field: the field is optional and a duration wins over it."

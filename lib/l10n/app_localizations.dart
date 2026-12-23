@@ -57654,6 +57654,12 @@ abstract class AppLocalizations {
   /// **'No projects yet.'**
   String get projectsEmpty;
 
+  /// Said under the end of a project when it lies before its start
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start'**
+  String get projectsEndBeforeStart;
+
   /// Line under a project's last-day field: the field is optional and a duration wins over it.
   ///
   /// In en, this message translates to:

@@ -20345,6 +20345,7 @@
   "projectsDraftUnavailable": "Entwurf nicht verfügbar. Prüfen Sie die ausgestellten Rechnungen.",
   "projectsEditProject": "Projekt bearbeiten",
   "projectsEmpty": "Noch keine Projekte.",
+  "projectsEndBeforeStart": "Das Ende liegt vor dem Beginn",
   "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
   "projectsEntriesOutside": "{count, plural, one{1 Eintrag liegt außerhalb der neuen Daten} other{{count} Einträge liegen außerhalb der neuen Daten}}: Verschieben Sie sie zuerst.",
   "projectsEntryLine": "{day} {clock} · {minutes} Min.  {supplier}\nNettoverkauf {sale} · Bruttokosten {cost}",

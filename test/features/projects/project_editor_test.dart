@@ -37,6 +37,14 @@ Future<void> _type(WidgetTester tester, String field, String text) =>
       text,
     );
 
+/// The text [field] shows.
+String _text(WidgetTester tester, String field) => tester
+    .widget<TextField>(
+      find.descendant(of: find.byKey(ValueKey('project-field-$field')), matching: find.byType(TextField)),
+    )
+    .controller!
+    .text;
+
 /// Unfolds the fields that are rarely needed.
 Future<void> _more(WidgetTester tester) async {
   await tester.tap(find.text('More'));
@@ -121,6 +129,44 @@ void main() {
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     await _tap(tester, 'project-field-category');
     expect(find.text('Review'), findsWidgets);
+  });
+
+  testWidgets('a later start keeps the end; an end before it is said under the end and not filed', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(tester, door, clock: _on(7));
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'Audit');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _type(tester, 'end', '12/20/2026');
+    await _type(tester, 'day', '12/10/2026');
+    await settle(tester);
+    expect(_text(tester, 'end'), '12/20/2026');
+    expect(find.text('The end is before the start'), findsNothing);
+
+    await _type(tester, 'day', '12/24/2026');
+    await settle(tester);
+    expect(_text(tester, 'end'), '12/20/2026');
+    expect(find.text('The end is before the start'), findsOneWidget);
+    await _tap(tester, 'project-editor-save');
+    expect(door.callsOf('create'), isEmpty);
+
+    await _type(tester, 'end', '12/31/2026');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('create').single.$2;
+    expect(filed['starts'], '2026-12-24');
+    expect(filed['ends'], '2026-12-31');
+  });
+
+  testWidgets('a start that cannot be read is refused under its field, not replaced by the one before', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(tester, door, clock: _on(7));
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'Audit');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _type(tester, 'day', '12/99/2026');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.dateFieldImpossible), findsOneWidget);
+    expect(door.callsOf('create'), isEmpty);
   });
 
   testWidgets('a length in weeks gives the project its last day', (

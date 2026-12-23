@@ -37156,6 +37156,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsEmpty => 'Todavía no hay proyectos.';
 
   @override
+  String get projectsEndBeforeStart => 'El fin es anterior al inicio';
+
+  @override
   String get projectsEndHelper =>
       'Opcional: una duración indicada tiene prioridad.';
 
