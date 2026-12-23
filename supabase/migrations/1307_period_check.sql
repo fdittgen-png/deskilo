@@ -26,6 +26,7 @@ revoke execute on function public.period_check_takes_unassigned(uuid, uuid) from
 -- The check asks for them twice for every customer. As SQL functions they were planned again on every call, and the parts
 -- were looked for among those of the whole business; as plpgsql their plans are kept, and `= any (array(...))` has the
 -- index answer whatever the planner expects. 2 000 customers took three times as long before.
+-- restates 0751
 create or replace function public.invoice_member_match_payments_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
 returns setof public.invoice_match_payments language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -48,7 +49,9 @@ begin
    where h.op <> 'delete';
 end
 $fn$;
+revoke execute on function public.invoice_member_match_payments_at(uuid, uuid, timestamptz) from public, anon, authenticated;
 
+-- restates 0751
 create or replace function public.invoice_member_matches_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
 returns setof public.invoice_matches language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -64,6 +67,7 @@ begin
            order by x.invoice_id, x.at desc, x.seq desc) h;
 end
 $fn$;
+revoke execute on function public.invoice_member_matches_at(uuid, uuid, timestamptz) from public, anon, authenticated;
 
 -- A customer's statement finds the parts of a payment by the payment that each kept image names. Without an index it reads
 -- the image of every part of the business for every customer, and the check reads every customer twice.
