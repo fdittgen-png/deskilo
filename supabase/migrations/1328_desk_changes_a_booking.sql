@@ -481,4 +481,4 @@ revoke execute on function public.update_reservation(uuid, timestamp with time z
 revoke execute on function public.notify_pending_event() from public, anon, authenticated;
 revoke execute on function public.mcp_op_cancel_reservation(public.mcp_call_context, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1327);
+select public.set_deskilo_schema_version(1328);
