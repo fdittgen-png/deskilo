@@ -45867,6 +45867,40 @@
   "@payBackWayCredit": {
     "description": "A way of paying back: no money goes out, the amount can pay the customer's next invoice"
   },
+  "payCodeCopied": "Payment details copied",
+  "@payCodeCopied": {
+    "description": "Notice after the payment details were copied."
+  },
+  "payCodeCopy": "Copy payment details",
+  "@payCodeCopy": {
+    "description": "Button on an open invoice in Me: copies who to pay, the account, the amount and the invoice number."
+  },
+  "payCodeDetails": "Pay to: {name}\nAccount: {account}\nAmount: {amount}\nReference: {number}",
+  "@payCodeDetails": {
+    "description": "The copied payment details, one per line. The amount arrives formatted; number is the invoice number.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payCodeScan": "Scan with your bank app",
+  "@payCodeScan": {
+    "description": "Under the payment code of an invoice, on paper and in the app: what the customer does with it."
+  },
+  "payCodeShow": "Show the code for your bank app",
+  "@payCodeShow": {
+    "description": "On a narrow screen: unfolds the payment code of an open invoice."
+  },
   "payConfigConfigured": "Configured",
   "@payConfigConfigured": {
     "description": "Chip: provider is configured"

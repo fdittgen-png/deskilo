@@ -53827,6 +53827,41 @@ abstract class AppLocalizations {
   /// **'Keep as credit for the next invoice'**
   String get payBackWayCredit;
 
+  /// Notice after the payment details were copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details copied'**
+  String get payCodeCopied;
+
+  /// Button on an open invoice in Me: copies who to pay, the account, the amount and the invoice number.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy payment details'**
+  String get payCodeCopy;
+
+  /// The copied payment details, one per line. The amount arrives formatted; number is the invoice number.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay to: {name}\nAccount: {account}\nAmount: {amount}\nReference: {number}'**
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  );
+
+  /// Under the payment code of an invoice, on paper and in the app: what the customer does with it.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with your bank app'**
+  String get payCodeScan;
+
+  /// On a narrow screen: unfolds the payment code of an open invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the code for your bank app'**
+  String get payCodeShow;
+
   /// Chip: provider is configured
   ///
   /// In en, this message translates to:
