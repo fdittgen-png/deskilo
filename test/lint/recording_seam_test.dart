@@ -27,6 +27,7 @@ const List<String> _seamMarkers = [
   'recordingName',
   'recordingIdentity',
   'recordingProfile',
+  'recordingPractitioner',
   'recordingPrivacyProvider',
   '_recordingOn',
   'shownWithSuppliers',
