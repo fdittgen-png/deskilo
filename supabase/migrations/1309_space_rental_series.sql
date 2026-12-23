@@ -306,4 +306,4 @@ revoke execute on function public.space_rental_series_preview_v1(uuid, text, uui
 grant execute on function public.space_rental_series_preview_v1(uuid, text, uuid, timestamptz, text, int, timestamptz, text, date)
   to authenticated;
 
-select public.set_deskilo_schema_version(1308);
+select public.set_deskilo_schema_version(1309);
