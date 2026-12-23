@@ -47,12 +47,13 @@ final billingCustomersProvider = FutureProvider.autoDispose
 /// The customers of [read] as a page may show them: each under its invented name while the app is being filmed.
 Future<List<BillingParty>> _shownCustomers(Ref ref, Future<List<BillingParty>> read) =>
     ref.watch(recordingPrivacyProvider)
-    ? read.then((all) => InventedParties([for (final p in all) recordingBillingParty(p)]))
+    ? read.then((all) => _InventedParties([for (final p in all) recordingBillingParty(p)]))
     : read;
 
 /// Customers under their invented names: the list says itself that it is no list of true ones.
-class InventedParties extends UnmodifiableListView<BillingParty> {
-  InventedParties(super.source);
+class _InventedParties extends UnmodifiableListView<BillingParty> {
+  /// The customers of the source, already under their invented names.
+  _InventedParties(super.source);
 }
 
 /// The billing customers of one workspace with its one-time customers too:
@@ -73,7 +74,7 @@ final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
 /// [filming] or not. While a read runs, or after it failed, the list before it is still there, and it is of the other
 /// kind when recording was just switched: then the form waits, or is told that the customers cannot be read.
 AsyncValue<List<BillingParty>> partiesForForm(AsyncValue<List<BillingParty>> read, {required bool filming}) {
-  if (read.hasValue && (read.requireValue is InventedParties) == filming) return read;
+  if (read.hasValue && (read.requireValue is _InventedParties) == filming) return read;
   return switch (read) {
     AsyncValue(isLoading: false, :final error?, :final stackTrace) => AsyncError(error, stackTrace ?? StackTrace.empty),
     _ => const AsyncLoading(),

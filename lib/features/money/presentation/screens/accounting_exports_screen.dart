@@ -19,7 +19,6 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../accounting_export.dart';
 
 /// `/money/accounting/exports`.

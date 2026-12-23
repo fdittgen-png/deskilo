@@ -30,7 +30,6 @@ import '../../domain/seller_address.dart' show StoredSeller, storedSellerOf;
 import '../../domain/statement.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_status.dart';
 import '../widgets/online_payment_status_card.dart';
 

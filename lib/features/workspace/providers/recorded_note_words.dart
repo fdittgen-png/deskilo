@@ -9,10 +9,23 @@ import '../../../core/privacy/recording_providers.dart';
 import '../domain/member_note_refs.dart';
 
 /// The words a page shows a message in: null, the stored ones, unless the app is being filmed.
-final noteWordsShownProvider = Provider<NoteWords?>((ref) => ref.watch(recordingPrivacyProvider) ? recordingNoteWords : null);
+final noteWordsShownProvider = Provider<NoteWords?>((ref) => ref.watch(recordingPrivacyProvider) ? _recordingNoteWords : null);
+
+/// The whole text of a message as a row of another feature shows it: the row hands over the stored body and needs to
+/// know neither the tokens in it nor whether the app is being filmed.
+final notePlainTextShownProvider = Provider<String Function(String body)>((ref) {
+  final words = ref.watch(noteWordsShownProvider);
+  return (body) => notePlainText(body, words: words);
+});
+
+/// The same for a list that shows only how a message begins.
+final notePreviewShownProvider = Provider<String Function(String body)>((ref) {
+  final words = ref.watch(noteWordsShownProvider);
+  return (body) => notePreview(body, words: words);
+});
 
 /// The words of [segment] without a true name.
-String recordingNoteWords(NoteSegment segment) => switch (segment) {
+String _recordingNoteWords(NoteSegment segment) => switch (segment) {
   NoteText(:final text) => text.replaceAll(_plainMention, '@…'),
   NoteReservationRef(:final label) => _withoutPerson(label, at: 0),
   NoteSpaceRef(:final label) => label,

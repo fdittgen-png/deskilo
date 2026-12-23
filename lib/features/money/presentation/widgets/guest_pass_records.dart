@@ -26,7 +26,6 @@ import '../../domain/guest_pass.dart';
 import '../../domain/guest_pass_invoice.dart';
 import '../../providers/guest_pass_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import 'guest_pass_invoice_line.dart';
 import 'guest_pass_revoke.dart';
 

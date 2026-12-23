@@ -11,7 +11,6 @@ import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../workspace/domain/member_note.dart';
-import '../../../workspace/domain/member_note_refs.dart';
 import '../../../workspace/presentation/widgets/member_note_actions.dart';
 import '../../../workspace/presentation/widgets/member_note_sheet.dart';
 import '../../../workspace/presentation/widgets/note_check.dart';
@@ -131,7 +130,7 @@ class NoteRow extends ConsumerWidget {
         children: [
           // #523 — the list carries only the first 64 characters; the
           // full message (emojis, reference links) lives in the sheet.
-          Text(notePreview(note.body, words: ref.watch(noteWordsShownProvider))),
+          Text(ref.watch(notePreviewShownProvider)(note.body)),
           Row(
             children: [
               Text(

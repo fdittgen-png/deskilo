@@ -8,6 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/failure/app_failure.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
 import 'invoice_book_providers.dart';
@@ -25,8 +26,9 @@ final shownInvoicesReadProvider = Provider<Future<List<Invoice>>>((ref) {
   return ref.watch(recordingPrivacyProvider) ? read.then(_recordingInvoices) : read;
 }, name: 'shownInvoicesReadProvider');
 
-/// The invoice [id] a page showed is not among those the server sent.
-class InvoiceNotInArchive implements Exception {
+/// The invoice [id] a page showed is not among those the server sent: the action on it is refused before anything is
+/// printed, sent or stored.
+class InvoiceNotInArchive implements TypedRefusal {
   /// Names the invoice by its [id] only: the text may reach a log.
   const InvoiceNotInArchive(this.id);
 

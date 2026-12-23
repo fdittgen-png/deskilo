@@ -11,7 +11,6 @@ import '../../domain/money_face.dart';
 import '../../providers/finance_overview_provider.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart' show workspaceIsEu;
 import 'invoice_detail_sheet.dart';
 

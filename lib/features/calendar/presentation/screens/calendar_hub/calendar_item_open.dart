@@ -19,7 +19,6 @@ import '../../../../money/presentation/widgets/invoice_detail_sheet.dart';
 import '../../../../money/providers/money_face_controller.dart';
 import '../../../../money/providers/money_focus_controller.dart';
 import '../../../../money/providers/money_providers.dart';
-import '../../../../money/providers/recorded_invoices.dart';
 import '../../../../workspace/presentation/widgets/conversation_thread.dart';
 import '../../../../workspace/presentation/widgets/note_record_open.dart';
 

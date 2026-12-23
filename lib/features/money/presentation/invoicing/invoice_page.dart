@@ -33,7 +33,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../dunning_hold_actions.dart';
 import '../invoice_email_actions.dart';
 import '../invoice_status.dart';

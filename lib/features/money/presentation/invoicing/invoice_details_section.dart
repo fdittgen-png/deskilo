@@ -14,7 +14,6 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
 import '../widgets/invoice_detail_sections.dart';

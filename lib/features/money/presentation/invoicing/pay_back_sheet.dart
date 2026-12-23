@@ -29,7 +29,6 @@ import '../../domain/invoice_balance.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../widgets/command_unknown_dialog.dart';
 import 'credit_note_held.dart';
 import 'credit_note_words.dart';

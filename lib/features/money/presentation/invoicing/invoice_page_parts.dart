@@ -22,7 +22,6 @@ import '../../domain/invoice_line_text.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';

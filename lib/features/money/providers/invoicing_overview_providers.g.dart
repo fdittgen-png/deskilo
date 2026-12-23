@@ -82,7 +82,7 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'fe9184a8d1b67b7580a8e048bc3617e650f28b7f';
+String _$invoicingOverviewHash() => r'a6165c5ba84b4e5989ba7155d2ac78cda84f18ea';
 
 /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
 /// it: keyed by the workspace, so a read of another workspace never answers this one.

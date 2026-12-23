@@ -16,7 +16,6 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../invoicing/receivables_adapter.dart';

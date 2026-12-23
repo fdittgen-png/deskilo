@@ -15,7 +15,6 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
-import '../../providers/recorded_invoices.dart';
 
 /// An open invoice of the claimant and what it still owes.
 typedef OpenInvoice = ({Invoice invoice, int dueCents});

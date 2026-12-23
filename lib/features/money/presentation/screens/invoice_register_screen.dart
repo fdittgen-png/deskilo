@@ -23,7 +23,6 @@ import '../../domain/accounting_view.dart';
 import '../../domain/register_csv.dart';
 import '../../domain/register_period.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../accounting_export.dart';
 import '../invoice_actions.dart' show workspaceIsEu;
 import '../invoice_status.dart';

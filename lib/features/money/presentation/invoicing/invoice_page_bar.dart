@@ -20,7 +20,6 @@ import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';

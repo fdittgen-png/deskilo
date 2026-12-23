@@ -22,7 +22,6 @@ import '../../domain/billing_rules.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoicing/invoicing_reads.dart';
 import '../screens/invoicing_wizard_screen.dart';
 

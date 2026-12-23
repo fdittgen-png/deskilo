@@ -14,7 +14,6 @@ import '../../application/generic_journal_export.dart';
 import '../../providers/book_profile_providers.dart';
 import '../../providers/books_page_providers.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../accounting_export.dart';
 import '../accounting_export_fec.dart' show exportFormatsOf;
 import '../accounting_export_refusals.dart';

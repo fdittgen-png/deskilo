@@ -21,7 +21,6 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart';
 import 'invoicing_live_pages.dart';
 import 'invoicing_reads.dart';
