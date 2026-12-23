@@ -10,12 +10,11 @@ import '../../../core/files/file_names.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
-import '../application/accounting_export_source.dart';
 import '../domain/accountant_csv.dart';
 import '../domain/accountant_handoff.dart';
 import '../domain/period_check_handover.dart';
 import '../providers/book_period_providers.dart';
-import '../providers/money_queries_providers.dart' show accountingSourceQueriesProvider;
+import '../providers/book_profile_providers.dart' show accountingExportSourceProvider;
 import '../providers/money_workspace_seam.dart';
 import '../providers/period_check_providers.dart';
 import 'accounting_export_run.dart';
@@ -122,14 +121,15 @@ extension AccountantAccountingExports on AccountingExportRun {
   /// year's.
   Future<bool> _stillTheReviewedBooks() async {
     final ids = {for (final i in invoices) i.id};
-    final source = ref.read(accountingSourceQueriesProvider);
+    // taken before the first wait: the screen may be gone after it
+    final source = ref.read(accountingExportSourceProvider);
     final now = [
       for (final i in await invoiceQueries.fetchInvoices(workspace.id))
         if (ids.contains(i.id)) i,
     ];
-    // Read the way the export was: the plain list of matches lacks the amounts given up, the kept credits, the refunds
-    // and the receipts, so it would look like a change. A source that refuses no longer holds the reviewed invoices.
-    final fresh = await exportYearBooks(source, workspace.id, year, now, loaded: now);
+    // Read the way the export was, else what one reading leaves out would look like a change. A source that refuses no
+    // longer holds the reviewed invoices.
+    final fresh = await source.readAgain(workspaceId: workspace.id, year: year, invoices: now);
     if (!context.mounted) return false;
     final kept = {for (final i in exported) i.id};
     if (fresh == null ||

@@ -113,6 +113,15 @@ class AccountingExportSource {
     invoices,
   );
 
+  /// The books of [year] read once more, to see whether a reviewed file still describes them; no file is written from
+  /// this answer. The source also holds the amounts given up, the kept credits, the refunds and the receipts, which
+  /// the plain list of matches lacks. Null when the source no longer agrees with [invoices].
+  Future<ExportSourceBooks?> readAgain({
+    required String workspaceId,
+    required int year,
+    required List<Invoice> invoices,
+  }) => exportYearBooks(_source, workspaceId, year, invoices, loaded: invoices);
+
   /// The input of [formatId]'s export of [year] from [invoices] (the list
   /// the person holds) in a workspace of [country]: the one snapshot, then
   /// for a posted format the one postings read. Null when the source was

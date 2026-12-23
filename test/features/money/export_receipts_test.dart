@@ -224,7 +224,6 @@ _Bank _bankRows(String file, String pattern) => [
   for (final m in RegExp(
     pattern,
     multiLine: true,
-    dotAll: false,
   ).allMatches(file))
     (
       int.parse(m.namedGroup('month')!),

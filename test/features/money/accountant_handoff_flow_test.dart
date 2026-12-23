@@ -6,20 +6,18 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
-import 'package:deskilo/features/money/domain/accountant_handoff.dart';
-import 'package:deskilo/core/demo/data/money/demo_invoice_queries.dart';
 import 'package:archive/archive.dart';
-
 import 'package:crypto/crypto.dart';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/features/money/domain/accountant_handoff.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -114,7 +112,7 @@ _openPreflight(
 /// The list of matches as the server gives it: without the amount given up, the credit kept and the refunds, which
 /// only the accounting source holds.
 class _PlainMatchList extends DemoInvoiceQueries {
-  _PlainMatchList(super.money);
+  _PlainMatchList(super._m);
 
   @override
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
@@ -132,8 +130,10 @@ class _PlainMatchList extends DemoInvoiceQueries {
 
 /// The Demo's money whose list of matches is the plain one.
 class _PlainListMoney extends DemoMoney {
+  late final _plain = _PlainMatchList(this);
+
   @override
-  late final invoiceQueries = _PlainMatchList(this);
+  DemoInvoiceQueries get invoiceQueries => _plain;
 }
 
 /// Pays the first invoice in part from a kept credit and gives up the rest.
