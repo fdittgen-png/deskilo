@@ -358,6 +358,10 @@ class PurchaseOrderForm {
       vatRateIds[j] = vatRateIds[j + 1];
     }
     lines--;
+    // the next line that is added starts empty
+    for (final k in ['desc', 'qty', 'unit', 'price']) {
+      fields['$k-$lines'].clear();
+    }
     itemIds.removeLast();
     starts.removeLast();
     vatPercents.removeLast();

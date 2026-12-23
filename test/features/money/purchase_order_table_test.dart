@@ -209,6 +209,15 @@ void main() {
     expect(last, allOf(contains('215.00'), contains('22 Dec')));
   });
 
+  testWidgets('a line added after one was removed starts empty', (tester) async {
+    await _open(tester, const Size(1440, 900), remembered: []);
+    await _typeOrder(tester, {'Beer': '6', 'Coffee': '2'});
+    await _tap(tester, 'purchase-order-remove-1');
+    await _tap(tester, 'purchase-order-add-line');
+    expect([for (final field in ['desc', 'qty', 'price']) _text(tester, 'purchase-order-$field-1')], ['', '', '']);
+    expect(_text(tester, 'purchase-order-qty-0'), '6');
+  });
+
   group('goods that are already here', () {
     testWidgets('three items: their quantities and new prices are typed, the delivery is confirmed, the prices are remembered', (tester) async {
       final remembered = <AgreedArticle>[];
