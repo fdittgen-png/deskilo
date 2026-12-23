@@ -150,7 +150,7 @@ void main() {
     expect(header.withPaymentMethod(null).toWire(), containsPair('payment_method', null));
     expect(header.withPaymentMethod(PaymentMethod.cash).paymentMethod, PaymentMethod.cash);
     expect(const CustomerOrderHeader().statesPaymentMethod, isFalse);
-    expect(const CustomerOrderHeader({'payment_method': 'cheque'}).paymentMethod, isNull, reason: 'no word of ours');
+    expect(const CustomerOrderHeader({'payment_method': 'barter'}).paymentMethod, isNull, reason: 'no word of ours');
   });
 
   test('the payment reads its states; an unknown word reads as none', () {

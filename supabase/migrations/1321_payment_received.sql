@@ -17,6 +17,7 @@
 
 -- ── the ways a payment is made ────────────────────────────────────────────
 -- The words of a payment method, as the app's PaymentMethod writes them.
+-- restates 1248: the cheque
 create or replace function public.payment_method_ids()
 returns text[] language sql immutable set search_path to 'public' as $function$
   select array['bank_transfer', 'cash', 'paypal', 'twint', 'card', 'other', 'wero', 'lydia', 'wise', 'cheque'];

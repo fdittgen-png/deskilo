@@ -103,7 +103,7 @@ select is(pg_temp.paid('Cash'), 'ERR P0001', 'record_payment refuses a method no
 
 -- ── a declared payment of standalone invoices takes the same list ──
 select is(pg_temp.refusal(pg_temp.run_as(1, format(
-  $s$select public.record_standalone_payment_v1(%L, %L, 1000, '', 'cheque', null, null, %L)::text$s$,
+  $s$select public.record_standalone_payment_v1(%L, %L, 1000, '', 'barter', null, null, %L)::text$s$,
   pg_temp.u(101), current_setting('pm.customer'), gen_random_uuid()))), 'DKC17 {"reason": "method_unknown"}',
   'record_standalone_payment_v1 refuses a method that is not on the list, with its own reason');
 
@@ -111,10 +111,10 @@ select is(pg_temp.refusal(pg_temp.run_as(1, format(
 select is((select count(*)::int from unnest(public.payment_method_ids()) m
             where pg_temp.code(pg_temp.set_usual(1, pg_temp.u(101), current_setting('pm.customer')::uuid, m)) = 'ok'), 10,
   'a customer takes every method of the list as its usual one');
-select is(pg_temp.usual(current_setting('pm.customer')::uuid), 'wise', 'the last one set is the customer''s');
+select is(pg_temp.usual(current_setting('pm.customer')::uuid), 'cheque', 'the last one set is the customer''s');
 select is(pg_temp.refusal(pg_temp.set_usual(1, pg_temp.u(101), current_setting('pm.customer')::uuid, 'transfer')),
   'DKQ06 payment_method', 'a customer refuses a method that is not on the list');
-select is(pg_temp.usual(current_setting('pm.customer')::uuid), 'wise', 'and keeps the one it had');
+select is(pg_temp.usual(current_setting('pm.customer')::uuid), 'cheque', 'and keeps the one it had');
 select is(pg_temp.set_usual(1, pg_temp.u(101), current_setting('pm.customer')::uuid, '')::jsonb ->> 'payment_method', null,
   'an empty method takes the customer''s usual method away');
 select is(pg_temp.usual(current_setting('pm.customer')::uuid), '(none)', 'the customer has no usual method now');
