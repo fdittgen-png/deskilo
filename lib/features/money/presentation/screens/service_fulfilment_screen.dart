@@ -21,6 +21,8 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -217,7 +219,7 @@ class _Content extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the engagement
+      ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the name only labels the engagement
     );
     // #4795 -- a sectioned page: what the engagement is and where it stands above, its history and what it is billed
     // on as its sections

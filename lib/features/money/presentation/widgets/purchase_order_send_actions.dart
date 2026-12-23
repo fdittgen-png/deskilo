@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -128,7 +130,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
         .value;
     final waiting = [
       for (final s
-          in ref.watch(purchaseOrderSendsProvider(workspaceId)).value ??
+          in ref.watch(purchaseOrderSendsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <PurchaseOrderSend>[])
         // #3774 — a pending one listed here has no outcome recorded either.
         if (s.orderId == order.id &&

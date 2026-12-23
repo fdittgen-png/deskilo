@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -128,7 +130,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
     final money = format.moneyIn(_doc.currency);
     final suppliers = [
       for (final s
-          in ref.watch(suppliersProvider(widget.workspaceId)).value ??
+          in ref.watch(suppliersProvider(widget.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <Supplier>[])
         if (s.isActive) s,
     ];

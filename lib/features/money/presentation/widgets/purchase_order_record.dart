@@ -14,6 +14,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -102,7 +104,7 @@ class PurchaseOrderRecord extends ConsumerWidget {
         .contains(purchaseManagePermission);
     final orders = workspace == null
         ? null
-        : ref.watch(purchaseOrdersProvider(workspace.id));
+        : ref.watch(purchaseOrdersProvider(workspace.id)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final order = orders?.value
         ?.where((o) => o.id == orderId)
         .firstOrNull; // empty-ok: an order not read yet shows the loading view

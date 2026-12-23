@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -188,7 +190,7 @@ class SuppliersView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final allRead = ref.watch(suppliersProvider(workspaceId));
+    final allRead = ref.watch(suppliersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     // #3680 — the list as read, or its failure: never "no supplier".
     final standIn = ReadsAnswer.of([allRead]).standIn(
       onRetry: () => ref.invalidate(suppliersProvider(workspaceId)),
@@ -211,7 +213,7 @@ class SuppliersView extends ConsumerWidget {
       year: ref.watch(clockProvider).now().year,
     );
     final reviews =
-        ref.watch(supplierReviewsProvider(workspaceId)).value ??
+        ref.watch(supplierReviewsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
         const <SupplierReview>[];
     final children = <Widget>[
         const SizedBox(height: AppSpacing.sm),
