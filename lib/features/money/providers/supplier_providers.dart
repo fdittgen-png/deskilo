@@ -71,20 +71,26 @@ final supplierPartyMembersProvider = FutureProvider.autoDispose.family<List<Supp
   (ref, workspaceId) => ref.watch(supplierRepositoryProvider).fetchPartyMembers(workspaceId),
 );
 
-/// The source records waiting for a person to pick their supplier.
+/// The source records waiting for a person to pick their supplier, named by invented people while the app is filmed.
 final supplierReviewsProvider = FutureProvider.autoDispose
     .family<List<SupplierReview>, String>(
-      (ref, workspaceId) =>
-          ref.watch(supplierRepositoryProvider).fetchReviews(workspaceId),
+      (ref, workspaceId) {
+        final read = ref.watch(supplierRepositoryProvider).fetchReviews(workspaceId);
+        if (!ref.watch(recordingPrivacyProvider)) return read;
+        return read.then((reviews) => [for (final r in reviews) recordingSupplierReview(r)]);
+      },
     );
 
-/// One supplier's bank-detail revisions, newest first (managers only).
+/// One supplier's bank-detail revisions, newest first (managers only); while the app is filmed, of the invented supplier.
 final supplierBankHistoryProvider = FutureProvider.autoDispose
     .family<
       List<SupplierBankRevision>,
       ({String workspaceId, String supplierId})
     >(
-      (ref, key) => ref
-          .watch(supplierRepositoryProvider)
-          .fetchBankHistory(key.workspaceId, key.supplierId),
+      (ref, key) => shownWithSuppliers(
+        ref,
+        key.workspaceId,
+        ref.watch(supplierRepositoryProvider).fetchBankHistory(key.workspaceId, key.supplierId),
+        (history, keys) => [for (final r in history) recordingSupplierBank(r, key.supplierId, keys)],
+      ),
     );

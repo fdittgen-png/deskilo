@@ -37,6 +37,31 @@ SupplierContact recordingSupplierContact(SupplierContact contact, Map<String, St
   );
 }
 
+/// The source record [review] waits on, its name and number invented under its own id: whose supplier it is, is what a
+/// person still decides. The decision names the record by its id, so it works on the true one.
+SupplierReview recordingSupplierReview(SupplierReview review) => SupplierReview(
+  id: review.id,
+  reason: review.reason,
+  sourceName: recordingName(review.id, review.sourceName),
+  sourceIdentifier: recordingRegistration(review.id, vatId: review.sourceIdentifier, legalId: '').vatId,
+  candidateIds: review.candidateIds,
+);
+
+/// The bank details [revision] of the supplier [supplierId], holder and account invented under its key in [keys]; the
+/// bank's code and what the check said about the account are references.
+SupplierBankRevision recordingSupplierBank(SupplierBankRevision revision, String supplierId, Map<String, String> keys) {
+  final key = keys[supplierId] ?? supplierId;
+  return SupplierBankRevision(
+    revision: revision.revision,
+    accountHolder: recordingName(key, revision.accountHolder),
+    iban: recordingAccount(key, revision.iban),
+    bic: recordingReference(revision.bic),
+    validation: revision.validation,
+    detail: recordingReference(revision.detail),
+    changedAt: revision.changedAt,
+  );
+}
+
 /// [supplier] with everything it could be found by replaced, under the invented name of [keys]. Its number, country,
 /// region and state stay; an empty field stays empty.
 Supplier recordingSupplier(Supplier supplier, Map<String, String> keys) {

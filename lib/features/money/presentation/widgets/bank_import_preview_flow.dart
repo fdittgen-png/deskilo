@@ -65,6 +65,8 @@ class BankImportPreviewFlow {
     }
     final BankImportPreview preview;
     final List<BankAccount> active;
+    // while filming the sheet shows invented texts; the import below sends the file itself
+    final BankImportPreview shown;
     try {
       final accounts = await _ref.read(
         bankAccountsProvider(workspaceId).future,
@@ -85,6 +87,9 @@ class BankImportPreviewFlow {
             ),
             windowDays: settings.matchWindowDays,
           );
+      shown = _ref.read(recordingPrivacyProvider)
+          ? recordingBankPreview(preview, suppliers: await _ref.read(recordedSupplierPartiesProvider(workspaceId).future))
+          : preview;
     } on Object catch (e, st) {
       TraceLogger.instance.log(
         TraceLevel.info,
@@ -105,8 +110,7 @@ class BankImportPreviewFlow {
       context,
       (sheetRef) => bankImportPreviewSheet(
         l10n,
-        // while filming the sheet shows invented texts; the import below sends the file itself
-        preview: sheetRef.read(recordingPrivacyProvider) ? recordingBankPreview(preview) : preview,
+        preview: shown,
         accounts: active,
         onImport: (target) async {
           final result = await _import(sheetRef, l10n, (

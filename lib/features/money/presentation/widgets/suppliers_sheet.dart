@@ -23,6 +23,7 @@ import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
+import 'new_supplier.dart' show suppliersToCompare;
 import 'supplier_balance_line.dart';
 import 'supplier_bank_dialog.dart';
 import 'supplier_contacts_dialog.dart';
@@ -88,7 +89,7 @@ class SuppliersView extends ConsumerWidget {
     }
     final command = ref.read(supplierCommandProvider);
     // compared with what is typed, never shown as a list: the true suppliers, filmed or not
-    final existing = await ref.read(suppliersAsSentProvider(workspaceId).future);
+    final compared = await suppliersToCompare(ref, workspaceId);
     if (!context.mounted) return;
     final result = await showSupplierDialog(
       context,
@@ -98,7 +99,8 @@ class SuppliersView extends ConsumerWidget {
         country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
       ),
-      existing: existing,
+      existing: compared.existing,
+      labelOf: compared.labelOf,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (result == null || !context.mounted) return;

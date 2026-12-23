@@ -16,6 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/company_lookup.dart';
 import '../../domain/party_prefill.dart';
 import 'supplier_lookup_dialog.dart';
+import 'supplier_save_step.dart' show SupplierLabel, supplierOwnLabel;
 
 /// Fills a business's fields from the registry and remembers which of them it filled, until the form changes them.
 class PartyLookup {
@@ -65,16 +66,17 @@ class PartyLookup {
   }
 
   /// Asks the registry from [context] for [workspaceId] and puts its answer, or what was typed to go on by hand, into
-  /// the fields; [redraw] draws the form again. Answers the supplier of [existing] that already carries the number when
+  /// the fields; [redraw] draws the form again, [labelOf] names a supplier already there. Answers the supplier of [existing] that already carries the number when
   /// the person chose to open that one, else null.
   Future<Supplier?> ask(
     BuildContext context, {
     required String workspaceId,
     required VoidCallback redraw,
     List<Supplier> existing = const [],
+    SupplierLabel labelOf = supplierOwnLabel,
   }) async {
     final typed = _party.read();
-    final outcome = await showPartyLookupDialog(context, workspaceId: workspaceId, typed: typed, existing: existing);
+    final outcome = await showPartyLookupDialog(context, workspaceId: workspaceId, typed: typed, existing: existing, labelOf: labelOf);
     if (outcome == null || !context.mounted) return null;
     _redraw = redraw;
     switch (outcome) {
