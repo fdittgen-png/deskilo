@@ -134,7 +134,7 @@ Hace la primera factura, en dos idiomas, en el espacio de prueba, con su gestor 
 
 **Conviene saber**
 
-- Hoy la aplicación emite facturas solo en Francia y Alemania. Se niega a emitir cuando falta un dato esencial y dice cuál falta.
+- La aplicación emite facturas en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá; en otros países, conserve aquí los extractos y emita las facturas fuera de la aplicación. Se niega a emitir cuando falta un dato esencial y dice cuál falta.
 - Las facturas de un espacio de prueba llevan una marca de agua que lo indica.
 
 > **Atención** Tras la primera factura emitida en el espacio real, la factura queda congelada, su número no puede reutilizarse y ese mes queda bloqueado para el miembro. Las correcciones se hacen mediante una anulación, una factura rectificativa o un reembolso.

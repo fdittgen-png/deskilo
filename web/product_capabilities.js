@@ -368,7 +368,7 @@ export const CAPABILITIES = [
       "personalShell"
     ],
     "prerequisites": "A configured personal-home installation and workspace registrations with valid sessions; personalShell enables the new Me presentation, while the underlying identity and installation boundaries remain enforced independently.",
-    "limitations": "CI exercises seeded identities on three separate local stacks, including signed HTTP, database readback, cross-target refusal, outages and account epochs. This does not prove the complete one-registration onboarding and external identity-provider flow, or the Android/iPhone/desktop acceptance of the wider personal rework; #2560 remains open. Workspace operational data remains on its own installation.",
+    "limitations": "CI exercises seeded identities on three separate local stacks, including signed HTTP, database readback, cross-target refusal, outages and account epochs. This does not prove the complete one-registration onboarding and external identity-provider flow, or the Android/iPhone/desktop acceptance of the wider personal rework; #3518 remains open. Workspace operational data remains on its own installation.",
     "evidence": [
       "unit:gated",
       "local_integration:gated"
