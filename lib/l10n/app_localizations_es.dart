@@ -11262,6 +11262,104 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get courseAsk => 'Pedir el curso';
+
+  @override
+  String get courseAskNote =>
+      'El negocio acepta o rechaza su solicitud. Una vez aceptada, tiene plaza en todas las fechas.';
+
+  @override
+  String get courseBook => 'Reservar el curso';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Reservar el curso: $amount';
+  }
+
+  @override
+  String get courseBooked => 'El curso está reservado.';
+
+  @override
+  String get courseCancel => 'Cancelar el curso';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Se dejan todas las fechas por venir de $course.';
+  }
+
+  @override
+  String get courseCancelInTime => 'No se debe nada por él.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'Según las reglas del negocio, el importe de $amount puede seguir debiéndose. Una vez empezado el curso, se sigue debiendo.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'Según las reglas del negocio, los $amount pagados pueden quedarse en él. Una vez empezado el curso, se quedan.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'El plazo para cancelar sin deber nada terminó: $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Hasta $date el curso se puede cancelar sin deber nada.';
+  }
+
+  @override
+  String get courseCancelled => 'El curso está cancelado.';
+
+  @override
+  String get courseCancelledCredit =>
+      'El curso está cancelado. El negocio aún debe devolver lo pagado.';
+
+  @override
+  String get courseCancelledKept =>
+      'El curso está cancelado. Lo pagado se queda en el negocio.';
+
+  @override
+  String get courseCancelledNothing =>
+      'El curso está cancelado. No se debe nada por él.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'El curso está cancelado. Quedan pendientes $amount hasta que se liquiden en recepción.';
+  }
+
+  @override
+  String get courseCovered =>
+      'Lo pagado por fechas sueltas cubre el curso. No se debe nada más.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fechas por venir',
+      one: '$count fecha por venir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Ya pagado por fechas sueltas: $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Solo se deja esta fecha. El importe del curso no cambia.';
+
+  @override
+  String courseForClient(String name) {
+    return 'Para $name';
+  }
+
+  @override
   String get courseFormOccurrences => 'Número de sesiones';
 
   @override
@@ -11281,6 +11379,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get courseFormTitleMissing => 'Dé un título al curso.';
+
+  @override
+  String get courseFree => 'Este curso no cuesta nada.';
+
+  @override
+  String get courseGivenUp => 'Cancelado, con un importe pendiente';
+
+  @override
+  String get courseJoined => 'Ya hay una plaza en este curso.';
+
+  @override
+  String get courseKeep => 'Conservar el curso';
+
+  @override
+  String get courseLook => 'Ver el curso';
+
+  @override
+  String courseNext(String date) {
+    return 'Próxima: $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'Este curso no tiene fechas por venir.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount pendiente';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Queda por pagar: $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'El importe se debe al negocio y queda pendiente hasta que se liquida en recepción.';
+
+  @override
+  String get coursePaid => 'Pagado';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Precio del curso: $amount';
+  }
 
   @override
   String get courtesyHint =>

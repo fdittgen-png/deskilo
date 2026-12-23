@@ -11278,6 +11278,104 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get courseAsk => 'Richiedi il corso';
+
+  @override
+  String get courseAskNote =>
+      'L\'attività accetta o rifiuta la richiesta. Una volta accettata, ha un posto in ogni data.';
+
+  @override
+  String get courseBook => 'Prenota il corso';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Prenota il corso: $amount';
+  }
+
+  @override
+  String get courseBooked => 'Il corso è prenotato.';
+
+  @override
+  String get courseCancel => 'Annulla il corso';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Si rinuncia a tutte le date in arrivo di $course.';
+  }
+
+  @override
+  String get courseCancelInTime => 'Non è dovuto nulla.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'Secondo le regole dell\'attività, l\'importo di $amount può restare dovuto. Una volta iniziato il corso, resta dovuto.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'Secondo le regole dell\'attività, i $amount pagati possono restarle. Una volta iniziato il corso, le restano.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'Il termine per annullare senza dovere nulla è passato: $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Fino a $date il corso può essere annullato senza dovere nulla.';
+  }
+
+  @override
+  String get courseCancelled => 'Il corso è annullato.';
+
+  @override
+  String get courseCancelledCredit =>
+      'Il corso è annullato. L\'attività deve ancora restituire quanto pagato.';
+
+  @override
+  String get courseCancelledKept =>
+      'Il corso è annullato. Quanto pagato resta all\'attività.';
+
+  @override
+  String get courseCancelledNothing =>
+      'Il corso è annullato. Non è dovuto nulla.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'Il corso è annullato. $amount resta da saldare alla reception.';
+  }
+
+  @override
+  String get courseCovered =>
+      'Quanto pagato per singole date copre il corso. Non è dovuto altro.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count date in arrivo',
+      one: '$count data in arrivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Già pagato per singole date: $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Si rinuncia solo a questa data. L\'importo del corso non cambia.';
+
+  @override
+  String courseForClient(String name) {
+    return 'Per $name';
+  }
+
+  @override
   String get courseFormOccurrences => 'Numero di sessioni';
 
   @override
@@ -11297,6 +11395,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get courseFormTitleMissing => 'Dia un titolo al corso.';
+
+  @override
+  String get courseFree => 'Questo corso è gratuito.';
+
+  @override
+  String get courseGivenUp => 'Annullato, con un importo da pagare';
+
+  @override
+  String get courseJoined => 'C\'è già un posto in questo corso.';
+
+  @override
+  String get courseKeep => 'Mantieni il corso';
+
+  @override
+  String get courseLook => 'Vedi il corso';
+
+  @override
+  String courseNext(String date) {
+    return 'Prossima: $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'Questo corso non ha date in arrivo.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount da pagare';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Resta da pagare: $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'L\'importo è dovuto all\'attività e resta aperto finché non viene saldato alla reception.';
+
+  @override
+  String get coursePaid => 'Pagato';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Prezzo del corso: $amount';
+  }
 
   @override
   String get courtesyHint =>
@@ -40325,7 +40468,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalCourseNoPass =>
-      'Un corso si salda con una fattura, non con un abbonamento.';
+      'Un corso si salda con una fattura, non con una tessera.';
 
   @override
   String get refusalCourseNotOffered =>

@@ -179,6 +179,9 @@ class SessionCourse {
   /// What booking the course now makes the person owe.
   int get owedMinor => priceMinor > deductMinor ? priceMinor - deductMinor : 0;
 
+  /// Whether [sessionId] is one of the dates still to come.
+  bool hasDate(String sessionId) => dates.any((d) => d.sessionId == sessionId);
+
   /// The person is in this course.
   bool get joined => enrolment?.active ?? false;
 

@@ -969,6 +969,8 @@ List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberI
   )),
   // a place waited for is given back or taken in the same book the class page uses
   mySessionBookingPortProvider.overrideWith((ref, source) => _demoSessionBookingOf(money, money.clock)),
+  // and a course is one entry there, given up in the book of the studio
+  mySessionCoursePortProvider.overrideWith((ref, source) => ref.watch(sessionCoursePortProvider)),
 ];
 
 /// #3634 -- [memberId]'s bookings in the Demo business [workspaceId] whose money is [money], for Me.

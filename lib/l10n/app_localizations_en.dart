@@ -11193,6 +11193,104 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get courseAsk => 'Ask for the course';
+
+  @override
+  String get courseAskNote =>
+      'The business accepts or declines your request. Once it is accepted, you have a place on every date.';
+
+  @override
+  String get courseBook => 'Book the course';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Book the course: $amount';
+  }
+
+  @override
+  String get courseBooked => 'The course is booked.';
+
+  @override
+  String get courseCancel => 'Cancel the course';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Every date still to come of $course is given up.';
+  }
+
+  @override
+  String get courseCancelInTime => 'Nothing is owed for it.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'By the rules of the business, the amount of $amount may stay owed. Once the course has begun, it stays owed.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'By the rules of the business, the $amount paid may stay with it. Once the course has begun, they stay with it.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'The time to cancel and owe nothing ended: $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Until $date the course can be cancelled and nothing is owed.';
+  }
+
+  @override
+  String get courseCancelled => 'The course is cancelled.';
+
+  @override
+  String get courseCancelledCredit =>
+      'The course is cancelled. The business still has to give back what was paid.';
+
+  @override
+  String get courseCancelledKept =>
+      'The course is cancelled. What was paid stays with the business.';
+
+  @override
+  String get courseCancelledNothing =>
+      'The course is cancelled. Nothing is owed for it.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'The course is cancelled. $amount stays open until it is settled at the desk.';
+  }
+
+  @override
+  String get courseCovered =>
+      'What was paid for single dates covers the course. Nothing more is owed.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates to come',
+      one: '$count date to come',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Paid already for single dates: $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Only this date is given up. The amount of the course does not change.';
+
+  @override
+  String courseForClient(String name) {
+    return 'For $name';
+  }
+
+  @override
   String get courseFormOccurrences => 'Number of sessions';
 
   @override
@@ -11212,6 +11310,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courseFormTitleMissing => 'Give the course a title.';
+
+  @override
+  String get courseFree => 'This course costs nothing.';
+
+  @override
+  String get courseGivenUp => 'Cancelled, with an open amount';
+
+  @override
+  String get courseJoined => 'There is a place in this course already.';
+
+  @override
+  String get courseKeep => 'Keep the course';
+
+  @override
+  String get courseLook => 'See the course';
+
+  @override
+  String courseNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'This course has no dates to come.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Then owed: $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'The amount is owed to the business and stays open until it is settled at the desk.';
+
+  @override
+  String get coursePaid => 'Paid';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Price of the course: $amount';
+  }
 
   @override
   String get courtesyHint =>

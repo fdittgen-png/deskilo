@@ -4,12 +4,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
+import '../../../core/settings/setting_defaults.g.dart';
+import '../../money/providers/money_providers.dart' show servicesProvider;
 import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider;
+import '../../workspace/providers/settings_providers.dart'
+    show settingsSetProvider;
 import '../application/session_course_commands.dart';
 import '../data/supabase_session_courses.dart';
 import '../domain/session_courses.dart';
 import 'class_price_providers.dart' show classPricesProvider;
+import 'my_course_providers.dart' show myCoursesProvider;
 import 'my_sessions_providers.dart' show mySessionsComposerProvider;
 import 'open_places_providers.dart' show openPlacesProvider;
 import 'session_booking_providers.dart'
@@ -36,6 +41,26 @@ final sessionCoursesProvider = FutureProvider.autoDispose
           .courses(key.workspaceId, memberId: key.memberId),
     );
 
+/// How many hours before its first date a course of a service can be given up without owing it: the service's own rule, else
+/// the business's. Null until both were read, so that no wrong time is said.
+final courseCancelHoursProvider = Provider.autoDispose
+    .family<int?, ({String workspaceId, String serviceId})>((ref, key) {
+      final service = ref
+          .watch(servicesProvider)
+          .value
+          ?.where((s) => s.id == key.serviceId)
+          .firstOrNull;
+      final rules = ref.watch(settingsSetProvider(key.workspaceId)).value;
+      if (service == null || rules == null) return null;
+      final hours =
+          service.session.ruleOverrides['session_cancel_hours'] ??
+          rules.effective['sessions.cancel_deadline_hours'];
+      return hours is num
+          ? hours.toInt()
+          : int.tryParse('${hours ?? ''}') ??
+                SettingDefaults.sessionsCancelDeadlineHours;
+    });
+
 /// Reads again, through [invalidate], what a course booked, given up or settled in [workspaceId] changes: the courses, the
 /// classes and their places, the person's bookings, what their passes cover, the rosters and the open places.
 void refreshCourses(
@@ -43,6 +68,7 @@ void refreshCourses(
   String workspaceId,
 ) => <ProviderOrFamily>[
   sessionCoursesProvider,
+  myCoursesProvider,
   upcomingSessionsProvider(workspaceId),
   memberSessionBookingsProvider,
   mySessionsComposerProvider,

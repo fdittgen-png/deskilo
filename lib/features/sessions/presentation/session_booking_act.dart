@@ -12,6 +12,11 @@
 //
 // A class joined on request is asked for instead of booked; while the request waits the class says so and offers to
 // withdraw it (session_join_request_acts.dart).
+//
+// A session of a course is booked, or asked for, with its course (session_course_sheet.dart); a person who is in the course
+// may still give up one date of it, which changes no amount.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +30,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/session_booking_commands.dart';
+import '../application/session_refusal_reads.dart' show courseToBookOf;
 import '../domain/session_booking.dart';
 import '../domain/session_join_requests.dart';
 import '../providers/class_price_providers.dart' show classPricesProvider;
@@ -32,6 +38,9 @@ import '../providers/session_booking_providers.dart';
 import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
 import 'class_unpaid_booking.dart';
 import 'roster_refusal_text.dart';
+import 'session_course_refusal_words.dart';
+import 'session_course_sheet.dart';
+import 'session_course_strip.dart' show joinedCourseOf;
 import 'session_join_request_acts.dart';
 
 /// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
@@ -70,6 +79,10 @@ enum SessionActKind {
   cancel,
   leaveList,
 
+  /// A session of a course: its course is booked whole, or asked for where it is joined on request.
+  bookCourse,
+  askCourse,
+
   /// A class joined on request: a request is sent; while it waits, it is withdrawn.
   ask,
   withdraw;
@@ -82,6 +95,7 @@ enum SessionActKind {
     SessionBookingState.waiting => leaveList,
     SessionBookingState.offered => takePlace,
     _ when request?.waits ?? false => withdraw,
+    _ when session.courseSeriesId != null => onRequest ? askCourse : bookCourse,
     _ when onRequest => ask,
     _ => session.placesLeft > 0 ? book : joinList,
   };
@@ -93,6 +107,8 @@ enum SessionActKind {
     takePlace => l10n.sessionBookingTakePlace,
     cancel => l10n.sessionBookingCancel,
     leaveList => l10n.sessionBookingLeaveList,
+    bookCourse => l10n.courseBook,
+    askCourse => l10n.courseAsk,
     ask => l10n.sessionRequestAsk,
     withdraw => l10n.sessionRequestWithdraw,
   };
@@ -107,6 +123,7 @@ enum SessionActKind {
     book || joinList => 'book',
     takePlace => 'take',
     cancel || leaveList => 'cancel',
+    bookCourse || askCourse => 'course',
     ask => 'ask',
     withdraw => 'withdraw',
   };
@@ -126,7 +143,8 @@ class SessionActs {
   /// class in a question.
   Future<void> run(SessionActKind kind, BookableSession session, MySessionBooking? mine, String spoken,
       {JoinRequest? request}) => switch (kind) {
-    SessionActKind.cancel || SessionActKind.leaveList => _cancel(mine!, spoken),
+    SessionActKind.cancel || SessionActKind.leaveList => _cancel(session, mine!, spoken),
+    SessionActKind.bookCourse || SessionActKind.askCourse => _openCourse(session.courseSeriesId!),
     SessionActKind.ask => JoinRequestActs.ask(context, workspaceId: workspaceId, memberId: memberId, session: session),
     SessionActKind.withdraw => JoinRequestActs.withdraw(context, ref, workspaceId: workspaceId, memberId: memberId,
         request: request!, spoken: spoken),
@@ -137,11 +155,13 @@ class SessionActs {
   };
 
   /// #4816 -- asked first: a late cancellation says what it may cost, an in-time one which class it frees, leaving the
-  /// list that the person's turn is given up.
-  Future<void> _cancel(MySessionBooking booking, String spoken) async {
+  /// list that the person's turn is given up. One date of a course the person is in never costs anything by itself.
+  Future<void> _cancel(BookableSession session, MySessionBooking booking, String spoken) async {
     final l10n = context.l10n;
     final waiting = booking.state == SessionBookingState.waiting;
-    final late = !waiting && booking.lateAt(ref.read(clockProvider).now());
+    final inCourse = !waiting &&
+        joinedCourseOf(ref, workspaceId: workspaceId, memberId: memberId, session: session) != null;
+    final late = !waiting && !inCourse && booking.lateAt(ref.read(clockProvider).now());
     final go = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -151,7 +171,10 @@ class SessionActs {
         content: Text(
           late
               ? '$spoken\n\n${l10n.sessionBookingLateBody}'
-              : (waiting ? l10n.sessionBookingLeaveBody(spoken) : l10n.sessionBookingCancelBody(spoken)),
+              : (waiting ? l10n.sessionBookingLeaveBody(spoken) : [
+                  l10n.sessionBookingCancelBody(spoken),
+                  if (inCourse) l10n.courseEvening,
+                ].join('\n\n')),
         ),
         actions: [
           TextButton(
@@ -170,6 +193,10 @@ class SessionActs {
     if (go != true || !context.mounted) return;
     await _run(() => ref.read(sessionBookingCommandsProvider).cancel(workspaceId, bookingId: booking.id));
   }
+
+  /// Opens the course [courseSeriesId], booked or asked for as one thing.
+  Future<void> _openCourse(String courseSeriesId) =>
+      showCourseSheet(context, workspaceId: workspaceId, courseSeriesId: courseSeriesId, memberId: memberId);
 
   /// Sends the command and says its outcome; a refused booking of [booked] that nothing pays for also says what the class
   /// costs and how to buy the place.
@@ -191,6 +218,16 @@ class SessionActs {
         });
       case SessionCommandRefused(:final error) when booked != null && UnpaidBooking.refuses(error):
         await UnpaidBooking(context, ref, workspaceId: workspaceId, session: booked).say(error);
+      case SessionCommandRefused(:final error) when courseToBookOf(error) != null:
+        AppSnack.error(
+          context,
+          courseRefusedText(context, error),
+          action: SnackBarAction(
+            key: const ValueKey('session-see-course'),
+            label: l10n.courseLook,
+            onPressed: () => unawaited(_openCourse(courseToBookOf(error)!)),
+          ),
+        );
       case SessionCommandRefused(:final error):
         AppSnack.error(context, rosterRefusalText(context, error) ?? l10n.sessionBookingFailed);
       case SessionCommandLost():
@@ -267,6 +304,7 @@ class _SessionBookingActState extends ConsumerState<SessionBookingAct> {
       SessionActKind.book || SessionActKind.joinList => ValueKey('session-book-${session.id}'),
       SessionActKind.takePlace => ValueKey('session-take-${session.id}'),
       SessionActKind.cancel || SessionActKind.leaveList => ValueKey('session-cancel-${session.id}'),
+      SessionActKind.bookCourse || SessionActKind.askCourse => ValueKey('session-course-${session.id}'),
       SessionActKind.ask => ValueKey('session-ask-${session.id}'),
       SessionActKind.withdraw => ValueKey('session-withdraw-${session.id}'),
     };

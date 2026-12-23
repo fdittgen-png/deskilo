@@ -16939,6 +16939,138 @@ abstract class AppLocalizations {
   /// **'This workspace\'s country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.'**
   String countryUnsupportedRecovery(String code);
 
+  /// the button that asks for a course joined on request
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the course'**
+  String get courseAsk;
+
+  /// the sheet that asks for a course joined on request
+  ///
+  /// In en, this message translates to:
+  /// **'The business accepts or declines your request. Once it is accepted, you have a place on every date.'**
+  String get courseAskNote;
+
+  /// the button that books a course whole
+  ///
+  /// In en, this message translates to:
+  /// **'Book the course'**
+  String get courseBook;
+
+  /// the button that books a course whole, with what is then owed; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Book the course: {amount}'**
+  String courseBookFor(String amount);
+
+  /// said once a course was booked whole
+  ///
+  /// In en, this message translates to:
+  /// **'The course is booked.'**
+  String get courseBooked;
+
+  /// the button that gives up every date to come of a course
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the course'**
+  String get courseCancel;
+
+  /// the question before a course is given up; course is its title
+  ///
+  /// In en, this message translates to:
+  /// **'Every date still to come of {course} is given up.'**
+  String courseCancelBody(String course);
+
+  /// the question before a course is given up in time
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is owed for it.'**
+  String get courseCancelInTime;
+
+  /// the question before a course is given up late; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'By the rules of the business, the amount of {amount} may stay owed. Once the course has begun, it stays owed.'**
+  String courseCancelLate(String amount);
+
+  /// the question before a paid course is given up late; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'By the rules of the business, the {amount} paid may stay with it. Once the course has begun, they stay with it.'**
+  String courseCancelLatePaid(String amount);
+
+  /// the time to give a course up without owing its amount is over; date arrives formatted with its time
+  ///
+  /// In en, this message translates to:
+  /// **'The time to cancel and owe nothing ended: {date}.'**
+  String courseCancelPassed(String date);
+
+  /// until when a course is given up without owing its amount; date arrives formatted with its time
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date} the course can be cancelled and nothing is owed.'**
+  String courseCancelUntil(String date);
+
+  /// a course without an amount was given up
+  ///
+  /// In en, this message translates to:
+  /// **'The course is cancelled.'**
+  String get courseCancelled;
+
+  /// a paid course was given up in time
+  ///
+  /// In en, this message translates to:
+  /// **'The course is cancelled. The business still has to give back what was paid.'**
+  String get courseCancelledCredit;
+
+  /// a paid course was given up late
+  ///
+  /// In en, this message translates to:
+  /// **'The course is cancelled. What was paid stays with the business.'**
+  String get courseCancelledKept;
+
+  /// a course was given up and nothing is owed
+  ///
+  /// In en, this message translates to:
+  /// **'The course is cancelled. Nothing is owed for it.'**
+  String get courseCancelledNothing;
+
+  /// a course was given up and its amount stays owed; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The course is cancelled. {amount} stays open until it is settled at the desk.'**
+  String courseCancelledOpen(String amount);
+
+  /// single dates paid before cover the whole price
+  ///
+  /// In en, this message translates to:
+  /// **'What was paid for single dates covers the course. Nothing more is owed.'**
+  String get courseCovered;
+
+  /// how many dates of a course are still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} date to come} other{{count} dates to come}}'**
+  String courseDatesToCome(int count);
+
+  /// taken off the price of a course: single dates paid before
+  ///
+  /// In en, this message translates to:
+  /// **'Paid already for single dates: {amount}'**
+  String courseDeducted(String amount);
+
+  /// the question before one date of a course is given up
+  ///
+  /// In en, this message translates to:
+  /// **'Only this date is given up. The amount of the course does not change.'**
+  String get courseEvening;
+
+  /// the sheet books the course for a client; name is the client
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String courseForClient(String name);
+
   /// the timetable form: how many sessions a course has
   ///
   /// In en, this message translates to:
@@ -16974,6 +17106,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give the course a title.'**
   String get courseFormTitleMissing;
+
+  /// a course without a price
+  ///
+  /// In en, this message translates to:
+  /// **'This course costs nothing.'**
+  String get courseFree;
+
+  /// a course given up whose amount is still open
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled, with an open amount'**
+  String get courseGivenUp;
+
+  /// the sheet of a course the person is in already
+  ///
+  /// In en, this message translates to:
+  /// **'There is a place in this course already.'**
+  String get courseJoined;
+
+  /// the question before a course is given up: keeps it
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the course'**
+  String get courseKeep;
+
+  /// a session of a course was tapped alone: leads to the course
+  ///
+  /// In en, this message translates to:
+  /// **'See the course'**
+  String get courseLook;
+
+  /// the next date of a course the person is in; date arrives formatted with its time
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String courseNext(String date);
+
+  /// a course without a date to come
+  ///
+  /// In en, this message translates to:
+  /// **'This course has no dates to come.'**
+  String get courseNoneToCome;
+
+  /// what a person still owes for a course; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} open'**
+  String courseOpen(String amount);
+
+  /// what booking the course makes owed, once single dates paid are taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Then owed: {amount}'**
+  String courseOwed(String amount);
+
+  /// under the price of a course
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is owed to the business and stays open until it is settled at the desk.'**
+  String get courseOwedNote;
+
+  /// the amount of a course is settled
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get coursePaid;
+
+  /// the price of a whole course; amount arrives formatted, with its VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Price of the course: {amount}'**
+  String coursePriceLine(String amount);
 
   /// #912 courtesy title: courtesyHint
   ///

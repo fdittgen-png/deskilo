@@ -54,6 +54,7 @@ import 'class_day_chips.dart';
 import 'class_price_words.dart';
 import 'column_samples.dart';
 import 'session_booking_act.dart';
+import 'session_course_strip.dart';
 import 'session_join_request_acts.dart';
 import 'session_notices_dialog.dart';
 
@@ -239,6 +240,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
           ActionChip(key: const ValueKey('session-booking-all'), label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
         else if (weeks != null)
           Text(l10n.sessionBookingSubtitle(weeks)),
+        SessionCourseStrip(workspaceId: workspaceId, memberId: memberId, sessions: sessions, mine: mine),
         if (days.length > 1 && exact.isEmpty)
           ClassDayChips(
             key: const ValueKey('session-booking-days'),

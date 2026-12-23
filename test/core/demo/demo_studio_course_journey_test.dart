@@ -6,6 +6,7 @@
 // calls an evening off; a course put on the timetable is booked like it; and two starts of the Demo give the same totals.
 import 'dart:convert' show jsonDecode;
 
+import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_session_courses.dart';
@@ -15,6 +16,7 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_facts.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_course.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart'
     show workspaceLocationOf;
 import 'package:deskilo/features/sessions/application/session_course_commands.dart';
@@ -39,6 +41,7 @@ import 'package:deskilo/features/sessions/providers/session_roster_providers.dar
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart'
     show myMemberProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -571,6 +574,36 @@ void main() {
             .where((o) => o.currency == 'GBP'),
         isEmpty,
       );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'on Classes Ada opens an evening, books the whole course and cancels it in time',
+    (tester) async {
+      final outer = await enterDemoStudio(tester);
+      final demo = await pumpDemoStudio(tester, outer);
+      final course = (await demo.read(sessionCoursePortProvider).courses(_ws))
+          .single;
+      final evening = course.dates[1].sessionId;
+      demo.read(routerProvider).go('${Routes.sessionBooking}?session=$evening');
+      await tester.pumpAndSettle();
+      Future<void> tap(String key) async {
+        await tester.tap(find.byKey(ValueKey(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await tap('session-course-$evening');
+      expect(find.text('Book the course: £90.00'), findsOneWidget);
+      await tap('course-submit');
+      expect(find.byKey(ValueKey('session-cancel-$evening')), findsOneWidget);
+      await tap('course-line-${course.id}');
+      expect(find.text('6 dates to come'), findsOneWidget);
+      expect(find.text('£90.00 open'), findsOneWidget);
+      await tap('course-cancel-${course.id}');
+      await tap('course-cancel-confirm');
+      expect(find.byKey(ValueKey('course-line-${course.id}')), findsNothing);
+      expect(find.byKey(ValueKey('session-course-$evening')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

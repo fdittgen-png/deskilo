@@ -71,6 +71,7 @@ export '../domain/timetable_course.dart' show TimetableCourse;
 export 'class_directory_provider.dart';
 export 'class_price_providers.dart' show ClassPrice, ClassPricePort, InMemoryClassPrices, classPricePortProvider;
 export 'client_booking_providers.dart' show clientBookingPortProvider;
+export 'my_course_providers.dart' show mySessionCoursePortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;

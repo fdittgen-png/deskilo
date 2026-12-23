@@ -27,6 +27,7 @@ import '../../../core/ui/form_commit_controls.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_join_request_commands.dart' show refusedForRequest;
+import '../application/session_refusal_reads.dart' show courseToBookOf;
 import '../domain/class_calendar_file.dart';
 import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
@@ -135,7 +136,9 @@ class _DirectoryState extends ConsumerState<_Directory> {
       if (mounted) {
         final l = context.l10n;
         final router = GoRouter.maybeOf(context);
-        final ask = row != null && router != null && refusedForRequest(error) &&
+        // asked for, or booked with its course: both are done on Classes, at this session
+        final course = courseToBookOf(error) != null;
+        final ask = row != null && router != null && (course || refusedForRequest(error)) &&
             row.workspace == ref.read(currentWorkspaceProvider).value?.id;
         AppSnack.error(
           context,
@@ -143,7 +146,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
           action: ask
               ? SnackBarAction(
                   key: ValueKey('class-ask-${row.id}'),
-                  label: l.sessionRequestAsk,
+                  label: course ? l.courseLook : l.sessionRequestAsk,
                   onPressed: () => router.go(Uri(path: Routes.sessionBooking, queryParameters: {'session': row.id}).toString()),
                 )
               : null,

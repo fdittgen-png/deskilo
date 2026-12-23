@@ -14722,6 +14722,144 @@
       }
     }
   },
+  "courseAsk": "Ask for the course",
+  "@courseAsk": {
+    "description": "the button that asks for a course joined on request"
+  },
+  "courseAskNote": "The business accepts or declines your request. Once it is accepted, you have a place on every date.",
+  "@courseAskNote": {
+    "description": "the sheet that asks for a course joined on request"
+  },
+  "courseBook": "Book the course",
+  "@courseBook": {
+    "description": "the button that books a course whole"
+  },
+  "courseBookFor": "Book the course: {amount}",
+  "@courseBookFor": {
+    "description": "the button that books a course whole, with what is then owed; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseBooked": "The course is booked.",
+  "@courseBooked": {
+    "description": "said once a course was booked whole"
+  },
+  "courseCancel": "Cancel the course",
+  "@courseCancel": {
+    "description": "the button that gives up every date to come of a course"
+  },
+  "courseCancelBody": "Every date still to come of {course} is given up.",
+  "@courseCancelBody": {
+    "description": "the question before a course is given up; course is its title",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCancelInTime": "Nothing is owed for it.",
+  "@courseCancelInTime": {
+    "description": "the question before a course is given up in time"
+  },
+  "courseCancelLate": "By the rules of the business, the amount of {amount} may stay owed. Once the course has begun, it stays owed.",
+  "@courseCancelLate": {
+    "description": "the question before a course is given up late; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCancelLatePaid": "By the rules of the business, the {amount} paid may stay with it. Once the course has begun, they stay with it.",
+  "@courseCancelLatePaid": {
+    "description": "the question before a paid course is given up late; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCancelPassed": "The time to cancel and owe nothing ended: {date}.",
+  "@courseCancelPassed": {
+    "description": "the time to give a course up without owing its amount is over; date arrives formatted with its time",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCancelUntil": "Until {date} the course can be cancelled and nothing is owed.",
+  "@courseCancelUntil": {
+    "description": "until when a course is given up without owing its amount; date arrives formatted with its time",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCancelled": "The course is cancelled.",
+  "@courseCancelled": {
+    "description": "a course without an amount was given up"
+  },
+  "courseCancelledCredit": "The course is cancelled. The business still has to give back what was paid.",
+  "@courseCancelledCredit": {
+    "description": "a paid course was given up in time"
+  },
+  "courseCancelledKept": "The course is cancelled. What was paid stays with the business.",
+  "@courseCancelledKept": {
+    "description": "a paid course was given up late"
+  },
+  "courseCancelledNothing": "The course is cancelled. Nothing is owed for it.",
+  "@courseCancelledNothing": {
+    "description": "a course was given up and nothing is owed"
+  },
+  "courseCancelledOpen": "The course is cancelled. {amount} stays open until it is settled at the desk.",
+  "@courseCancelledOpen": {
+    "description": "a course was given up and its amount stays owed; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseCovered": "What was paid for single dates covers the course. Nothing more is owed.",
+  "@courseCovered": {
+    "description": "single dates paid before cover the whole price"
+  },
+  "courseDatesToCome": "{count, plural, one{{count} date to come} other{{count} dates to come}}",
+  "@courseDatesToCome": {
+    "description": "how many dates of a course are still to come",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "courseDeducted": "Paid already for single dates: {amount}",
+  "@courseDeducted": {
+    "description": "taken off the price of a course: single dates paid before",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseEvening": "Only this date is given up. The amount of the course does not change.",
+  "@courseEvening": {
+    "description": "the question before one date of a course is given up"
+  },
+  "courseForClient": "For {name}",
+  "@courseForClient": {
+    "description": "the sheet books the course for a client; name is the client",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "courseFormOccurrences": "Number of sessions",
   "@courseFormOccurrences": {
     "description": "the timetable form: how many sessions a course has"
@@ -14750,6 +14888,74 @@
   "courseFormTitleMissing": "Give the course a title.",
   "@courseFormTitleMissing": {
     "description": "the timetable form: a course without a title"
+  },
+  "courseFree": "This course costs nothing.",
+  "@courseFree": {
+    "description": "a course without a price"
+  },
+  "courseGivenUp": "Cancelled, with an open amount",
+  "@courseGivenUp": {
+    "description": "a course given up whose amount is still open"
+  },
+  "courseJoined": "There is a place in this course already.",
+  "@courseJoined": {
+    "description": "the sheet of a course the person is in already"
+  },
+  "courseKeep": "Keep the course",
+  "@courseKeep": {
+    "description": "the question before a course is given up: keeps it"
+  },
+  "courseLook": "See the course",
+  "@courseLook": {
+    "description": "a session of a course was tapped alone: leads to the course"
+  },
+  "courseNext": "Next: {date}",
+  "@courseNext": {
+    "description": "the next date of a course the person is in; date arrives formatted with its time",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "courseNoneToCome": "This course has no dates to come.",
+  "@courseNoneToCome": {
+    "description": "a course without a date to come"
+  },
+  "courseOpen": "{amount} open",
+  "@courseOpen": {
+    "description": "what a person still owes for a course; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseOwed": "Then owed: {amount}",
+  "@courseOwed": {
+    "description": "what booking the course makes owed, once single dates paid are taken off",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "courseOwedNote": "The amount is owed to the business and stays open until it is settled at the desk.",
+  "@courseOwedNote": {
+    "description": "under the price of a course"
+  },
+  "coursePaid": "Paid",
+  "@coursePaid": {
+    "description": "the amount of a course is settled"
+  },
+  "coursePriceLine": "Price of the course: {amount}",
+  "@coursePriceLine": {
+    "description": "the price of a whole course; amount arrives formatted, with its VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "courtesyHint": "Printed before your name on documents. \"None\" prints the name alone.",
   "@courtesyHint": {
