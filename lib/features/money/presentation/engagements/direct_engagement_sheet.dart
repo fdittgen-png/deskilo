@@ -13,6 +13,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/service_fulfilment_commands.dart';
@@ -79,7 +80,7 @@ Future<String?> showDirectEngagementSheet(
           label: l10n.invoicingColCustomer,
           hint: l10n.quoteChooseCustomer,
           value: customer,
-          items: [for (final c in customers) (c.subjectId, c.displayName)],
+          items: [for (final c in customers) (c.subjectId, customerNameText(l10n, c.displayName))],
           onChanged: (v) {
             customer = v;
             refresh();

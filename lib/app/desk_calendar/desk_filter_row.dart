@@ -13,6 +13,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/l10n/customer_name_text.dart';
 import '../../core/text/collation.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/adaptive/task_choice.dart';
@@ -84,7 +85,7 @@ class _DeskFilters {
   Map<String, String> get _members {
     final byName = members.entries.toList()
       ..sort((a, b) => compareNames(a.value, b.value));
-    return {for (final e in byName) e.key: e.value};
+    return {for (final e in byName) e.key: customerNameText(l10n, e.value)};
   }
 
   Map<ReservationStatus, String> get _states => {
@@ -173,7 +174,7 @@ class _DeskFilters {
     if (f.memberId case final id?)
       (
         name: 'member',
-        words: l10n.calendarDeskFilterChip(l10n.calendarDeskColumnMember, members[id] ?? ''),
+        words: l10n.calendarDeskFilterChip(l10n.calendarDeskColumnMember, customerNameText(l10n, members[id])),
         cleared: f.withMember(null),
       ),
     if (f.status case final status?)

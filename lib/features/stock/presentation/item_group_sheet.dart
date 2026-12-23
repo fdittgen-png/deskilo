@@ -379,7 +379,7 @@ class _GroupDraft {
         key: const ValueKey('item-group-home-zone'),
         label: l10n.itemGroupHomeZone,
         value: zone,
-        items: [(null, l10n.itemGroupNotSet), for (final p in places) (p.id, p.name)],
+        items: [(null, l10n.itemGroupNotSet), for (final p in places) (p.id, stockPlaceCodeTitle(p))],
         onChanged: (v) => edit(() => zone = v),
       ),
   ];

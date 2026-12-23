@@ -12,6 +12,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -396,7 +397,7 @@ class _InvoiceFormState extends State<_InvoiceForm> {
           key: const ValueKey('invoice-member-dropdown'),
           label: l10n.invoiceMemberLabel,
           value: _memberId,
-          items: [for (final member in widget.members) (member.id, member.name)],
+          items: [for (final member in widget.members) (member.id, customerNameText(l10n, member.name))],
           onChanged: (value) {
             _changed();
             setState(() {

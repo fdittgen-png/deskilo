@@ -22,6 +22,7 @@ import '../../domain/credit_move.dart';
 import '../../providers/bank_statement_providers.dart' show WorkspaceFeature;
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
+import '../customer_name_text.dart';
 
 /// Moves [credit] to the member who actually paid, with the bank import
 /// on (0688 asks its flag); nothing for any other entry.
@@ -161,7 +162,7 @@ class _MoveCreditDialogState extends ConsumerState<_MoveCreditDialog> {
               label: l10n.creditMoveMemberLabel,
               error: _memberError,
               value: _to,
-              items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+              items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
               onChanged: (id) => setState(() => _to = id),
             ),
             const FormGap.small(),

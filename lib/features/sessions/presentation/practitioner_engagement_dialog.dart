@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/customer_name_text.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
@@ -217,7 +218,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
       label: context.l10n.sessionEngagementMember,
       value: _member,
       error: _linkError,
-      items: [for (final m in members) (m.key, m.value)],
+      items: [for (final m in members) (m.key, customerNameText(context.l10n, m.value))],
       itemKey: (id) => ValueKey('practitioner-engagement-member-$id'),
       onChanged: (id) => _change(() => _member = id),
     );

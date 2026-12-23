@@ -6285,6 +6285,7 @@
   "customerSupplierPickTitle": "Quale fornitore è questo cliente?",
   "customerSupplierQuestion": "Questo cliente è anche uno dei suoi fornitori?",
   "customerSupplierSuggested": "Stesso nome del cliente",
+  "customerWithoutName": "Cliente senza nome",
   "dashboardTrendDown": "In calo",
   "dashboardTrendFlat": "Invariato",
   "dashboardTrendUp": "In aumento",
@@ -7377,10 +7378,15 @@
   "discoveryStartBody": "Digiti una città, un servizio o un nome.",
   "discoveryStartTitle": "Che cosa cerca?",
   "discoveryView": "Vedi",
+  "documentBuyerChange": "Modifica",
+  "documentBuyerNoAddress": "Ancora nessun indirizzo",
+  "documentCustomerNew": "Nuovo cliente",
+  "documentCustomersNoneFound": "Nessun risultato.",
   "documentLanguageFollows": "Segue la lingua dell'app",
   "documentLanguageHint": "Promemoria, documenti e messaggi push sono redatti in questa lingua. Una volta che ne sceglie una, cambiare la lingua dell'app non la modifica più.",
   "documentLanguageTitle": "Lingua di lettere e notifiche",
   "documentLineIncomplete": "la riga {number} non è completa",
+  "documentMembersHeading": "Membri",
   "documentNoVatExempt": "la vendita è esente",
   "@documentNoVatExempt": {
     "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
@@ -8993,6 +8999,7 @@
       }
     }
   },
+  "eventPersonUnknown": "Persona sconosciuta",
   "eventPriceNegotiationItems": "{count, plural, one{1 articolo} other{{count} articoli}}",
   "eventPriceNegotiationLine": "{actor} propone condizioni per {member}: {terms}",
   "eventPrivacyIncident": "È stato registrato un incidente sulla privacy: {kind, select, data_breach{una violazione dei dati} wrong_invoice{una fattura errata} other{un altro incidente}}. {note}",

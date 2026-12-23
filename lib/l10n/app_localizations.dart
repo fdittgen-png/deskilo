@@ -17905,6 +17905,12 @@ abstract class AppLocalizations {
   /// **'Same name as the customer'**
   String get customerSupplierSuggested;
 
+  /// Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer without a name'**
+  String get customerWithoutName;
+
   /// Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with.
   ///
   /// In en, this message translates to:
@@ -21162,6 +21168,30 @@ abstract class AppLocalizations {
   /// **'View'**
   String get discoveryView;
 
+  /// Button beside the buyer of an invoice, quote or order: opens the record the name, address and VAT number come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get documentBuyerChange;
+
+  /// Said under the chosen customer when its record has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'No address yet'**
+  String get documentBuyerNoAddress;
+
+  /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get documentCustomerNew;
+
+  /// Said in the list of the customer field when nobody matches the search or there is nobody to choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found.'**
+  String get documentCustomersNoneFound;
+
   /// Option and value of the letters-and-notifications language: it follows the interface language
   ///
   /// In en, this message translates to:
@@ -21185,6 +21215,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'line {number} is not complete'**
   String documentLineIncomplete(String number);
+
+  /// Heading of the members in the list that opens from the customer field, after the customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get documentMembersHeading;
 
   /// reason in documentNoVatLine: an exempt sale without a frozen legal wording
   ///
@@ -24252,6 +24288,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{actor} asks to set payment conditions: {terms}'**
   String eventPaymentTermsChangeLine(String actor, String terms);
+
+  /// Stands in a notice for a person whose name could not be read, so that no sentence ends without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown person'**
+  String get eventPersonUnknown;
 
   /// Shown as a text in event lines (events). Placeholders: {count} (int).
   ///

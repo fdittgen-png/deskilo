@@ -248,5 +248,12 @@
   "standaloneFieldLineId": "enregistrer à nouveau le brouillon",
   "@standaloneFieldLineId": {
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
-  }
+  },
+  "customerWithoutName": "Client sans nom",
+  "documentMembersHeading": "Membres",
+  "documentCustomersNoneFound": "Aucun résultat.",
+  "documentCustomerNew": "Nouveau client",
+  "documentBuyerChange": "Modifier",
+  "documentBuyerNoAddress": "Pas encore d’adresse",
+  "eventPersonUnknown": "Personne inconnue"
 }

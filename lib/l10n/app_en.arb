@@ -15570,6 +15570,10 @@
   "@customerSupplierSuggested": {
     "description": "the billing customer record: why a supplier is offered first"
   },
+  "customerWithoutName": "Customer without a name",
+  "@customerWithoutName": {
+    "description": "Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record."
+  },
   "dashboardTrendDown": "Down",
   "@dashboardTrendDown": {
     "description": "Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with."
@@ -18330,6 +18334,22 @@
   "@discoveryView": {
     "description": "Shown as a text in demo scope (core), and 1 other place."
   },
+  "documentBuyerChange": "Change",
+  "@documentBuyerChange": {
+    "description": "Button beside the buyer of an invoice, quote or order: opens the record the name, address and VAT number come from."
+  },
+  "documentBuyerNoAddress": "No address yet",
+  "@documentBuyerNoAddress": {
+    "description": "Said under the chosen customer when its record has no address."
+  },
+  "documentCustomerNew": "New customer",
+  "@documentCustomerNew": {
+    "description": "Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen."
+  },
+  "documentCustomersNoneFound": "Nobody found.",
+  "@documentCustomersNoneFound": {
+    "description": "Said in the list of the customer field when nobody matches the search or there is nobody to choose."
+  },
   "documentLanguageFollows": "Follows the app's language",
   "@documentLanguageFollows": {
     "description": "Option and value of the letters-and-notifications language: it follows the interface language"
@@ -18350,6 +18370,10 @@
         "type": "String"
       }
     }
+  },
+  "documentMembersHeading": "Members",
+  "@documentMembersHeading": {
+    "description": "Heading of the members in the list that opens from the customer field, after the customers."
   },
   "documentNoVatExempt": "the sale is exempt",
   "@documentNoVatExempt": {
@@ -20880,6 +20904,10 @@
         "type": "String"
       }
     }
+  },
+  "eventPersonUnknown": "Unknown person",
+  "@eventPersonUnknown": {
+    "description": "Stands in a notice for a person whose name could not be read, so that no sentence ends without a name."
   },
   "eventPriceNegotiationItems": "{count, plural, one{1 item} other{{count} items}}",
   "@eventPriceNegotiationItems": {
