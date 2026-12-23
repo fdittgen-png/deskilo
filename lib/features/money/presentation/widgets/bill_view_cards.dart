@@ -281,6 +281,26 @@ class BillEntitlementCard extends StatelessWidget {
   }
 }
 
+/// Says that the reader has no plan, where the plan and its half-days would
+/// stand.
+class BillNoPlanCard extends StatelessWidget {
+  const BillNoPlanCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => Card(
+    key: const Key('no-plan-card'),
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Text(
+        context.l10n.billNoPlan,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+    ),
+  );
+}
+
+/// The month's plan fee with what was used beyond it; without a plan, only
+/// what was used and is charged for itself.
 class BillSubscriptionCard extends StatelessWidget {
   const BillSubscriptionCard({
     super.key,
@@ -294,6 +314,15 @@ class BillSubscriptionCard extends StatelessWidget {
   final Statement statement;
   final String Function(int cents) money;
 
+  /// Whether [statement] charges anything besides a plan: half-days beyond
+  /// it, or a priced place or accessory.
+  static bool hasExtras(Statement statement) =>
+      statement.extraHalfDays > 0 ||
+      statement.accessorySupplementCents > 0 ||
+      statement.levelSupplementCents > 0 ||
+      statement.officeSupplementCents > 0 ||
+      statement.deskSupplementCents > 0;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -303,7 +332,7 @@ class BillSubscriptionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BillLine(
+            if (statement.hasPlan) BillLine(
               label: subscriptionLabel(
                 reportStringsOf(l10n, formatLocale: appFormatOf(context).locale),
                 statement.subscriptionPct,
@@ -313,7 +342,7 @@ class BillSubscriptionCard extends StatelessWidget {
               value: '−${money(statement.feeCents)}',
               emphasized: true,
             ),
-            BillLine(
+            if (statement.hasPlan) BillLine(
               label: l10n.billEntitlement(
                 statement.usedHalfDays,
                 statement.includedHalfDays,

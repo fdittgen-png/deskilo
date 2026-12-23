@@ -90,6 +90,8 @@ class NewMemberDefaultsTiles extends StatelessWidget {
         Text(
           defaults.configured
               ? (l10n.newMemberDefaultsConfigured)
+              : defaults.subscriptionPct == 0
+              ? l10n.newMemberDefaultsUnsetNoPlan
               : (l10n.newMemberDefaultsUnset),
           style: theme.textTheme.bodySmall,
         ),
@@ -103,15 +105,18 @@ class NewMemberDefaultsTiles extends StatelessWidget {
             key: const ValueKey('new-member-pct-down'),
             tooltip: l10n.newMemberSubscriptionLess,
             icon: const Icon(Icons.remove),
-            onPressed: enabled && defaults.subscriptionPct > 1
-                ? () => onSubscriptionChanged(defaults.subscriptionPct - 5 < 1
-                    ? 1
+            onPressed: enabled && defaults.subscriptionPct > 0
+                ? () => onSubscriptionChanged(defaults.subscriptionPct - 5 < 0
+                    ? 0
                     : defaults.subscriptionPct - 5)
                 : null,
           ),
           Text(
-            l10n.newMemberSubscriptionValue(
-                appFormatOf(context).ratePercent(defaults.subscriptionPct)),
+            defaults.subscriptionPct == 0
+                ? l10n.planNone
+                : l10n.newMemberSubscriptionValue(
+                    appFormatOf(context).ratePercent(defaults.subscriptionPct)),
+            key: const ValueKey('new-member-pct'),
             style: theme.textTheme.titleMedium,
           ),
           IconButton(
@@ -144,6 +149,9 @@ class NewMemberDefaultsTiles extends StatelessWidget {
                 RadioListTile<OveragePolicy>(
                   key: ValueKey('new-member-overage-${policy.name}'),
                   dense: true,
+                  // pay as you go comes on top of a plan
+                  enabled: defaults.subscriptionPct > 0 ||
+                      policy != OveragePolicy.payg,
                   value: policy,
                   title: Text(newMemberOverageLabel(l10n, policy)),
                 ),

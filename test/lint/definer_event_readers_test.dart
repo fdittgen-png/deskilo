@@ -107,7 +107,7 @@ void main() {
 
   test('every reasoned exception of the database test is a definer routine of the contract', () {
     final listed = listedReaders(File(_listFile).readAsStringSync());
-    expect(listed, hasLength(50)); // the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
+    expect(listed, hasLength(54)); // the check of a period reads when payments were decided, in two service-only parts; the plans nobody chose: whether a change of share is on record, and the command that ends them; the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),
@@ -117,7 +117,7 @@ void main() {
 
   test('every reasoned exception of the members test is a definer routine of the contract', () {
     final listed = listedReaders(File(_memberListFile).readAsStringSync());
-    expect(listed, hasLength(85)); // a customer's addresses are listed, saved and archived under its rights; the group command puts one customer in a group under the manage right; the configured price of a line checks that its customer is of the business; the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer; the passes the caller bought are found by their own member or guest row
+    expect(listed, hasLength(86)); // the command that ends the plans nobody chose reads the people of the list it was shown; a customer's addresses are listed, saved and archived under its rights; the group command puts one customer in a group under the manage right; the configured price of a line checks that its customer is of the business; the requests to join a class name their people; #4993 the class feed names a class's teacher, the class booking reads the caller's own member or guest row; #5136 the bank line names whose payment it is; #5256 the walk-in, the roster and the appointment for a client read their people through service-only cores; the order history names the member who acted; the customer list and the keep action read customers under the manage right, the order save names its one-time customer; the passes the caller bought are found by their own member or guest row
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

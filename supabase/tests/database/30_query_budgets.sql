@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(15);
+select plan(18);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -294,6 +294,85 @@ select cmp_ok(current_setting('deskilo.scale.split_ms')::int, '<', 1000,
   'a receipt is split over two invoices well inside its budget (the ceiling is loose on purpose)');
 select cmp_ok(current_setting('deskilo.scale.undo_ms')::int, '<', 1000,
   'and one part is undone well inside its budget (the ceiling is loose on purpose)');
+
+-- ------------------------------------------- a period of 2 000 customers
+-- The month before it is handed to the accountant: every customer owes an invoice of September, pays it on some day of
+-- October and is billed again, all on one day. The check reads each customer's statement at both ends of the month, the books and the exports. A
+-- signed-in person's statement is stopped after 8 seconds.
+alter table public.members enable always trigger zz_system_columns_stamp;
+alter table public.invoice_match_history enable always trigger zz_system_columns_stamp;
+alter table public.invoice_matches enable always trigger invoice_matches_history;
+alter table public.invoice_match_payments enable always trigger invoice_match_payments_history;
+
+create or replace function pg_temp.seed_period() returns void language plpgsql as $period$
+declare
+  u uuid := '00000000-0000-4000-8000-0000000000e9';
+  ws uuid := '00000000-0000-4000-8000-0000000000f0';
+  site uuid := '00000000-0000-4000-8000-0000000000f1';
+  me uuid := '00000000-0000-4000-8000-0000000000f2';
+  r record;
+begin
+  insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+  values (ws, 'Period', 'FR', 'EUR', 'Europe/Paris', u, '{"moneyTab": true, "invoicing": true, "accountingBook": true, "accountingPeriods": true}');
+  insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values (me, ws, u, true, true, 'active');
+  insert into public.sites (id, workspace_id, name, legal_id, country_code, is_default) values (site, ws, 'Main', '111', 'FR', true);
+  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('revenue', '706', 'income')) x(role, code, kind) loop
+    perform public.save_book_mapping(ws, site, r.role,
+      (public.save_book_account(ws, site, null, r.code, r.code, r.kind, true, 'manual', 0) ->> 'id')::uuid, '2020-01-01', 0);
+  end loop;
+  set local session_replication_role = replica;
+  insert into public.members (id, workspace_id, status, person_id)
+  select md5('customer ' || i)::uuid, ws, 'customer', md5('person ' || i)::uuid from generate_series(1, 2000) i;
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                               workspace_name, issuer_name, signature, period, kind, issued_at)
+  select md5(k.n || ' of ' || i)::uuid, ws, md5('customer ' || i)::uuid, me, k.n || '-' || i, 'T', '[]'::jsonb, 10000, 'EUR', 'C', 'P', 'O', 'sig', null, 'full', k.at
+    from generate_series(1, 2000) i cross join (values ('SEP', '2026-09-15 10:00+02'::timestamptz), ('OCT', '2026-10-15 10:00+02')) k(n, at);
+  insert into public.ledger_entries (id, workspace_id, member_id, kind, category, amount_cents, description, period, created_at, allocation_mode)
+  select md5('paid by ' || i)::uuid, ws, md5('customer ' || i)::uuid, 'credit', 'payment', 10000, 'P', '2026-10', '2026-10-01 10:00+02'::timestamptz + i % 25 * interval '1 day', 'explicit'
+    from generate_series(1, 2000) i;
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, payment_ledger_id, by_name, matched_at)
+  select ws, md5('SEP of ' || i)::uuid, 10000, 'exact', '', 'confirmed', md5('paid by ' || i)::uuid, 'O', '2026-10-01 10:00+02'::timestamptz + i % 25 * interval '1 day' from generate_series(1, 2000) i;
+  insert into public.invoice_match_payments (workspace_id, invoice_id, payment_ledger_id, amount_cents, resolution, note, by_name, matched_at)
+  select ws, md5('SEP of ' || i)::uuid, md5('paid by ' || i)::uuid, 10000, 'exact', '', 'O', '2026-10-01 10:00+02'::timestamptz + i % 25 * interval '1 day' from generate_series(1, 2000) i;
+  update public.invoice_match_history set at = (image ->> 'matched_at')::timestamptz where workspace_id = ws;
+  set local session_replication_role = origin;
+  analyze public.members;
+  analyze public.invoices;
+  analyze public.ledger_entries;
+  analyze public.invoice_matches;
+  analyze public.invoice_match_payments;
+  analyze public.invoice_match_history;
+end;
+$period$;
+do $s$ begin perform pg_temp.seed_period(); end $s$;
+do $check$
+declare
+  ws uuid := '00000000-0000-4000-8000-0000000000f0';
+  site uuid := '00000000-0000-4000-8000-0000000000f1';
+  t0 timestamptz := clock_timestamp();
+  v jsonb := public.period_check_v1(ws, site, '2026-10-01', '2026-10-31');
+begin
+  perform set_config('deskilo.scale.period_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  perform set_config('deskilo.scale.period', concat_ws(' ', v #>> '{receivables,state}', v #>> '{postings,state}', v #>> '{provider,state}',
+    v #>> '{checks,state}', v #>> '{receivables,currencies,0,opening_cents}', v #>> '{receivables,currencies,0,closing_cents}',
+    jsonb_array_length(v #> '{exports,differences}')), false);
+  t0 := clock_timestamp();
+  perform public.period_check_receivables(ws, site, '2026-10-01 00:00+02', '2026-11-01 00:00+01'),
+          public.period_check_provider(ws, '2026-10-01 00:00+02', '2026-11-01 00:00+01'),
+          public.period_check_checks(ws, '2026-10-01 00:00+02', '2026-11-01 00:00+01'),
+          public.period_check_exports(ws, site, '2026-10-01', '2026-10-31', 'Europe/Paris', '{}');
+  perform set_config('deskilo.scale.own_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+end;
+$check$;
+select is(current_setting('deskilo.scale.period'), 'clean clean clean clean 20000000 20000000 4000',
+  'a month of 2 000 customers adds up, each of its 4 000 documents still to be exported');
+select cmp_ok(current_setting('deskilo.scale.own_ms')::int, '<', 8000,
+  'its receivables, provider money, checks and exports are read within the time a statement of a signed-in person has');
+-- The fifth section is compute_postings itself, whose time grows with the square of the documents of one day: 2 000
+-- invoices issued on one day take it about 5 seconds alone. The whole is measured here and has no ceiling yet.
+select ok(current_setting('deskilo.scale.period_ms')::int > 0,
+  format('the whole check of 2 000 customers took %s ms, %s ms of it without the postings',
+         current_setting('deskilo.scale.period_ms'), current_setting('deskilo.scale.own_ms')));
 
 select * from finish();
 rollback;

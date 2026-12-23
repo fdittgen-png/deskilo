@@ -72,9 +72,9 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 select pg_temp.seed();
 
 -- ----------------------------------------------- the founder is not one
-select is(pg_temp.member('ws', 'owner'), '100/blocked',
+select is(pg_temp.member('ws', 'owner'), '0/blocked',
   'the founder of a workspace does not take the new-member defaults — '
-  'they are not a joining member');
+  'they are not a joining member, and start without a plan');
 
 -- ------------------------------------------------------ a genuine join
 select pg_temp.act_as('joiner');
@@ -105,8 +105,9 @@ select is(
   (select subscription_pct || '/' || overage_policy from public.members
     where workspace_id = current_setting('deskilo.def.ws')::uuid
       and managed_name <> '' limit 1),
-  '50/payg',
-  'a managed profile an admin creates starts the same way');
+  '0/blocked',
+  'a managed profile an admin creates has no plan until the desk picks one: '
+  'the default is for people who join by themselves');
 
 -- ------------------------- changing the rule touches no existing member
 select public.set_billing_rules(current_setting('deskilo.def.ws')::uuid,
@@ -136,16 +137,16 @@ select public.set_billing_rule(current_setting('deskilo.def.ws')::uuid,
 
 -- -------------------------------------------------------- the refusals
 select throws_matching(
-  format($$ select public.set_billing_rules(%L, '{"new_member_defaults": {"subscription_pct": 0}}'::jsonb) $$,
+  format($$ select public.set_billing_rules(%L, '{"new_member_defaults": {"subscription_pct": -1}}'::jsonb) $$,
          current_setting('deskilo.def.ws')),
-  'between 1 and 100',
-  'zero is refused: members_subscription_pct_check is 1..100, so a stored '
-  'zero could never be applied to anybody (#1279 S1 makes it legal)');
+  'between 0 and 100',
+  'less than no plan is refused: a stored value outside '
+  'members_subscription_pct_check could never be applied to anybody');
 
 select throws_matching(
   format($$ select public.set_billing_rules(%L, '{"new_member_defaults": {"subscription_pct": 250}}'::jsonb) $$,
          current_setting('deskilo.def.ws')),
-  'between 1 and 100',
+  'between 0 and 100',
   'and so is a percentage above one hundred');
 
 -- ------------------------------------------ the keyed writer (#1089)
