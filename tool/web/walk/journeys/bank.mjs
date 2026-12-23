@@ -6,8 +6,8 @@
 import { amountText } from '../../app_driver.mjs';
 import { fixedWords } from '../guard.mjs';
 import {
-  addBankAccount, addCustomer, createBusiness, invoiceByQuote, invoiceNumber, MORE, nameColumns, open, readStatement,
-  reference, registerForVat, SAVE, signIn, startOver, switchOn, typeBankAccount,
+  addBankAccount, addCustomer, createBusiness, creditInvoice, invoiceByQuote, invoiceNumber, MORE, nameColumns, open,
+  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeBankAccount,
 } from '../ways.mjs';
 
 const RIVOLI = 'Coworking Rivoli';
@@ -176,22 +176,19 @@ async function refund(owner, t) {
     await app.tap(WHOLE);
     await app.see(t('invoicePagePaidInFull'));
   });
-  await owner.step('credits one "' + text + '"', async (app) => {
-    await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
-    await app.tap(t('invoiceCreditNoteAction'));
-    await app.fill(text + ':', '1'); // "Sit-stand desk: up to 2"
-    await app.tap(t('invoiceCreditNoteSubmit'));
-    await app.see(t('invoiceCreditNoteIssued', { number: CREDIT_NOTE }));
+  await creditInvoice(owner, t, {
+    text, quantity: '1', label: t('creditCheckPayBack'), cents: REFUND,
+    issued: t('invoiceCreditNoteIssued', { number: CREDIT_NOTE }),
   });
-  await owner.step('records that the customer got the money back', async (app) => {
+  await owner.step('pays the customer back, the whole amount today', async (app) => {
     await app.tap(CREDIT_NOTE);
     await app.see(t('invoicePageNowRefund'));
-    await app.tap(t('invoicePageRefund'));
-    await app.see(t('invoiceRefundExplain').split('{amount}')[0] + euros(REFUND));
-    await app.tap(t('invoiceRefundButton')); // the question's own button says the same
-    await app.see(t('invoiceRefunded'));
+    await app.tap(t('payBackAction'));
+    await app.see(t('payBackIntro', { amount: euros(REFUND) }));
+    await app.tap(t('payBackAction')); // the form's own button says the same
+    await app.see(t('payBackDone', { amount: euros(REFUND) }));
+    await app.tap('Back'); // the credit note was opened over its invoice, and the menu rests until it is closed
   });
-  await startOver(owner, t); // the credit note lies over the whole page, the menu too
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {
     await openMovement(app, REFUND);
