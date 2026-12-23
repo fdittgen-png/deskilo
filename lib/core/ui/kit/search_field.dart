@@ -12,6 +12,10 @@ import '../../theme/app_radius.dart';
 ///
 /// An empty field is named by its hint; the hint goes away with the first
 /// letter, and the field would then be an edit field without a name.
+///
+/// The name comes and goes on a node that is there from the start. A node that
+/// came with the first letter would be another field to the browser: with a
+/// screen reader it opens that one empty, and what was typed is gone.
 class NamedByHint extends StatelessWidget {
   const NamedByHint({
     required this.controller,
@@ -30,6 +34,7 @@ class NamedByHint extends StatelessWidget {
         valueListenable: controller,
         child: child,
         builder: (context, value, child) => Semantics(
+          container: true,
           label: value.text.isEmpty ? null : name,
           child: child,
         ),
