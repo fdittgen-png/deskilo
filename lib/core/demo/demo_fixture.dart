@@ -414,6 +414,9 @@ class DemoFixture implements DemoSpaceParts {
   /// #3631 — Studio Brighton appears, for the persona: the Demo link that names it opens it.
   void revealStudio() => _spaces.listings.studio.reveal(actor.memberId);
 
+  /// Emil's own business appears, for the persona: the Demo link that names it opens it.
+  void revealPilates() => _spaces.listings.pilates.reveal(actor.memberId);
+
   /// Whether the house has been added in this session.
   bool get houseRevealed => !_spaces.listings.house.dormant;
 

@@ -716,7 +716,7 @@ InMemoryPlacePayments demoRosterPayments() => InMemoryPlacePayments(
 
 const _emilsId = 'demo-studio-emil';
 const _treatmentHired = 'demo-room-hired-treatment', _studioHired = 'demo-room-hired-studio';
-const _invoiceNumber = 'SB-2026-0001';
+const _hireInvoiceId = 'demo-studio-room-hire-invoice', demoStudioHireInvoiceNumber = 'SB-2026-0001';
 
 /// The terms a Demo business hires its rooms out on, in its [currency] and on the clock of [zone]: the product's own
 /// settings.
@@ -794,7 +794,8 @@ RoomHireStore demoStudioHire(DateTime now) {
       late: false,
       amountMinor: store.prices[id]!.single.amountMinor,
       currency: 'GBP',
-      invoiceNumber: _invoiceNumber,
+      invoiceId: _hireInvoiceId,
+      invoiceNumber: demoStudioHireInvoiceNumber,
     );
   }
   return store;
@@ -809,10 +810,10 @@ void seedStudioRoomHire(DemoMoney money, DateTime today) {
   ];
   money.invoices.add(
     Invoice(
-      id: 'demo-studio-room-hire-invoice',
+      id: _hireInvoiceId,
       workspaceId: demoStudioSpaceId,
       memberId: demoStudioEmilMemberId,
-      number: _invoiceNumber,
+      number: demoStudioHireInvoiceNumber,
       issuedAt: DateTime(today.year, today.month),
       title: demoBrightonRoomHire.name,
       lines: lines,

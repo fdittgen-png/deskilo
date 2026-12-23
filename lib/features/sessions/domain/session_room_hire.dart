@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import '../../money/domain/space_rental.dart' show PriceLineMode, PriceUnit;
+import '../../money/domain/standalone_invoice.dart' show StandaloneIssued;
 
 /// The terms a room is hired at: what is counted, what one of them costs, the amount, and until when cancelling is free.
 @immutable
@@ -91,6 +92,24 @@ final class RoomHirePriced extends RoomHireQuote {
   final RoomHireTerms terms;
 }
 
+/// What a hire's invoice lacks, of the facts the hire itself settles; [unknown] is anything else, worded from the
+/// server's own facts.
+enum RoomHireLack {
+  customer('unknown_subject'),
+  currency('currency'),
+  service('no_hire_service'),
+  unknown(null);
+
+  const RoomHireLack(this.wire);
+
+  /// The server's name of it.
+  final String? wire;
+
+  /// What the server's [facts] name.
+  static RoomHireLack of(String facts) =>
+      values.firstWhere((lack) => lack.wire == facts, orElse: () => unknown);
+}
+
 /// What is charged for a reservation: its hire, or the share of it a late cancellation costs.
 @immutable
 class RoomHireCharge {
@@ -98,19 +117,23 @@ class RoomHireCharge {
     required this.late,
     required this.amountMinor,
     required this.currency,
+    this.invoiceId,
     this.invoiceNumber,
-    this.held = false,
+    this.heldReason,
   });
 
   final bool late;
   final int amountMinor;
   final String currency;
 
-  /// The invoice it is on; null while it is on none.
-  final String? invoiceNumber;
+  /// The invoice it is on, and its number; null while it is on none.
+  final String? invoiceId, invoiceNumber;
+
+  /// What its invoice lacks, in the server's words (facts, comma-separated); null while nothing is known to be missing.
+  final String? heldReason;
 
   /// Whether its invoice lacks something the business has to put right.
-  final bool held;
+  bool get held => heldReason != null;
 }
 
 /// The prices kept with one reservation, and what became of them.
@@ -136,8 +159,9 @@ class RoomHireRecord {
           late: c.stringOrNull('kind') == 'late_cancellation',
           amountMinor: c.integer('amount_minor'),
           currency: c.string('currency'),
+          invoiceId: c.stringOrNull('invoice_id'),
           invoiceNumber: c.stringOrNull('invoice_number'),
-          held: c.stringOrNull('held_reason') != null,
+          heldReason: c.stringOrNull('held_reason'),
         ),
         null => null,
       },
@@ -183,4 +207,8 @@ abstract interface class SessionRoomHirePort {
 
   /// Invoices [practitionerId]'s hire to the customer [memberId]; null links them to nobody.
   Future<void> linkCustomer(String workspaceId, String practitionerId, String? memberId);
+
+  /// Invoices what [reservationId] owes, once per [requestId]; one that is on an invoice already answers that invoice.
+  /// Refused with what the invoice lacks (DKI01, the facts in its details).
+  Future<StandaloneIssued> invoice(String workspaceId, {required String reservationId, required String requestId});
 }
