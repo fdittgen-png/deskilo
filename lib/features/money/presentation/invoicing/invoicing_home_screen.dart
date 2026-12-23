@@ -30,6 +30,7 @@ import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
@@ -369,7 +370,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   /// Full screen, with its own messenger, so what it says is said there.
   Future<void> _fullScreen(Widget child) => showAppDialog<void>(
     context: context,
-    builder: (_) => Dialog.fullscreen(child: ScopedMessenger(child: child)),
+    builder: (_) => AppDialog.fullscreen(child: ScopedMessenger(child: child)),
   );
 
   /// The reminders shared by hand, the customers holding money we have not
@@ -405,7 +406,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     if (overview == null || workspace == null) return;
     await showAppDialog<void>(
       context: context,
-      builder: (_) => Dialog.fullscreen(
+      builder: (_) => AppDialog.fullscreen(
         // Its own messenger: what the month says is said once, here, not
         // also on the home under it.
         child: ScopedMessenger(

@@ -15,7 +15,6 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/open_modal.dart';
@@ -25,6 +24,7 @@ import '../domain/my_sessions.dart';
 import '../domain/my_sessions_list.dart';
 import '../domain/session_booking.dart' show SessionBookingState;
 import '../providers/my_sessions_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// Where the person stands in the class of [item].
 String _stateWords(AppLocalizations l10n, AppFormat format, HostEntry<MySessionItem> entry) {
@@ -195,7 +195,7 @@ class _MySessionListRowState extends ConsumerState<MySessionListRow> {
                 icon: Icons.error_outline,
                 text: switch (outcome) {
                   SessionCommandLost() => l10n.sessionBookingLost,
-                  SessionCommandRefused(:final error) => knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed,
+                  SessionCommandRefused(:final error) => rosterRefusalText(context, error) ?? l10n.sessionBookingFailed,
                   SessionCommandDone() => l10n.sessionBookingFailed,
                 },
                 actionLabel: outcome is SessionCommandLost ? l10n.sessionBookingSendAgain : l10n.commonRetry,

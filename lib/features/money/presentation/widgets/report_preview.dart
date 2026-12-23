@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_report.dart';
@@ -140,7 +141,7 @@ Future<void> showReportQuickPreview(
       context: context,
       builder: (context) {
         final l10n = context.l10n;
-        return Dialog(
+        return AppDialog(
           child: ConstrainedBox(
             // content-fit: a dialog holding the document's pages drawn at a size their text is read at
             constraints: const BoxConstraints(maxWidth: 640),

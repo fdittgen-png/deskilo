@@ -47522,11 +47522,29 @@ abstract class AppLocalizations {
   /// **'Nothing outstanding.'**
   String get memberMoneySettled;
 
+  /// Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in credit'**
+  String memberMonthInCredit(String amount);
+
   /// #704 - the money section of a member profile
   ///
   /// In en, this message translates to:
   /// **'This month'**
   String get memberMonthInProgress;
+
+  /// Member page, the running month: the person owes nothing and has no credit
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pay'**
+  String get memberMonthNothingToPay;
+
+  /// Member page, the running month: what the person owes so far; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to pay'**
+  String memberMonthToPay(String amount);
 
   /// #704 - the money section of a member profile
   ///
@@ -47749,6 +47767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whole-space bookings'**
   String get memberPageLevelTitle;
+
+  /// Member page: read aloud while the person is read and grey shapes stand for the name and the picture
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the person…'**
+  String get memberPageLoading;
 
   /// Shown as a text in member page (members).
   ///
@@ -68841,6 +68865,12 @@ abstract class AppLocalizations {
   /// **'Cancel this late?'**
   String get sessionBookingLateTitle;
 
+  /// the last day chip of the class list: every class after the next two weeks
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get sessionBookingLater;
+
   /// #4816 the booking page: the class (name, day, time, room) and what leaving the list does
   ///
   /// In en, this message translates to:
@@ -68868,8 +68898,8 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'No class is planned in the next two weeks.'**
-  String get sessionBookingNone;
+  /// **'{weeks, plural, one{No class is planned in the next week.} other{No class is planned in the next {weeks} weeks.}}'**
+  String sessionBookingNone(int weeks);
 
   /// #3632 the booking page
   ///
@@ -68886,8 +68916,8 @@ abstract class AppLocalizations {
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
-  /// **'The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.'**
-  String get sessionBookingSubtitle;
+  /// **'{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.'**
+  String sessionBookingSubtitle(int weeks);
 
   /// #3632 the booking page
   ///
@@ -68898,7 +68928,7 @@ abstract class AppLocalizations {
   /// #5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)
   ///
   /// In en, this message translates to:
-  /// **'Not named'**
+  /// **'Teacher not named'**
   String get sessionBookingTeacherNotNamed;
 
   /// #3632 the booking page
@@ -70022,6 +70052,24 @@ abstract class AppLocalizations {
   /// **'New pass or membership'**
   String get sessionProductNew;
 
+  /// under the price field of a pass or membership: the amount without the VAT inside it; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} without VAT'**
+  String sessionProductPriceNet(String amount);
+
+  /// the price field of a pass or membership in a business that charges VAT; {rate} is a formatted percent
+  ///
+  /// In en, this message translates to:
+  /// **'Price, VAT included ({rate})'**
+  String sessionProductPriceVat(String rate);
+
+  /// the price field of a pass or membership in a business that charges VAT while its rate is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Price, VAT included'**
+  String get sessionProductPriceVatAny;
+
   /// #3633 the session products editor
   ///
   /// In en, this message translates to:
@@ -70958,6 +71006,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} change not sent yet} other{{count} changes not sent yet}}'**
   String sessionRosterNotSentCount(int count);
 
+  /// a check-in refused because it is too early, on the day of the class; {time} is a time of day
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in opens at {time}.'**
+  String sessionRosterOpensAt(String time);
+
+  /// a check-in refused because it is too early, on another day than today; {when} is a day and a time
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in opens on {when}.'**
+  String sessionRosterOpensOn(String when);
+
   /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
   ///
   /// In en, this message translates to:
@@ -70993,6 +71053,17 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send again'**
   String get sessionRosterSendAgain;
+
+  /// the name a screen reader says for a class of the roster: its service, its start and how many places are booked
+  ///
+  /// In en, this message translates to:
+  /// **'{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}'**
+  String sessionRosterSpoken(
+    String service,
+    String time,
+    int booked,
+    int capacity,
+  );
 
   /// #3635 the roster: state of a place
   ///
@@ -71041,6 +71112,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked in from the app'**
   String get sessionRosterViaMe;
+
+  /// under the search of the sheet that sells a pass when no client is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the client.'**
+  String get sessionSaleClientNeeded;
+
+  /// a sale refused because the business has invoices to customers switched off
+  ///
+  /// In en, this message translates to:
+  /// **'A sale writes an invoice, and invoices to customers are switched off.'**
+  String get sessionSaleInvoicesOff;
+
+  /// the sheet that sells a pass, under the search for the client
+  ///
+  /// In en, this message translates to:
+  /// **'Someone new becomes a client with their first booking. Then you can sell them a pass.'**
+  String get sessionSaleNewClientNote;
+
+  /// the link under the refused sale, for whoever may change the features
+  ///
+  /// In en, this message translates to:
+  /// **'Open Features to switch them on'**
+  String get sessionSaleOpenFeatures;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
@@ -71137,6 +71232,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.'**
   String get sessionSubstituteSent;
+
+  /// said after a teacher agreed to be named
+  ///
+  /// In en, this message translates to:
+  /// **'Clients now see your name.'**
+  String get sessionTeacherNameShown;
+
+  /// the class form, asked once of a person who gives the class themselves and has not agreed to be named
+  ///
+  /// In en, this message translates to:
+  /// **'Show my name to clients'**
+  String get sessionTeacherShowName;
+
+  /// under "Show my name to clients" in the class form
+  ///
+  /// In en, this message translates to:
+  /// **'Until then, clients read that the teacher is not named.'**
+  String get sessionTeacherShowNameNote;
 
   /// #3631 the timetable: sessionTimetableAdd
   ///

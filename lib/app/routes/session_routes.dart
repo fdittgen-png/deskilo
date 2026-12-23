@@ -17,7 +17,7 @@ import '../../features/sessions/presentation/session_my_rooms_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
 import '../../features/sessions/presentation/session_roster_day_screen.dart';
-import '../../features/sessions/presentation/session_roster_screen.dart';
+import '../../features/sessions/presentation/session_roster_one_page.dart';
 import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
@@ -30,9 +30,6 @@ import '../route_env.dart';
 
 /// The path parameter of [Routes.sessionRosterOne].
 const _sessionIdParam = 'sessionId';
-
-/// The day a session page opens on, from its address.
-const _dayParam = 'day';
 
 /// Routes of the sessions feature.
 List<RouteBase> sessionRoutes(RouteEnv env) => [
@@ -112,7 +109,8 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     path: Routes.sessionRoster,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
     builder: (context, state) => SessionRosterDayScreen(
-      initialDay: plannerDayOf(state.uri.queryParameters[_dayParam]),
+      initialDay: plannerDayOf(state.uri.queryParameters[SessionRosterDayScreen.dayQuery]),
+      mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
     ),
   ),
   // a practitioner's own rooms: the server answers each reader their own reservations and refuses who has none to read
@@ -138,6 +136,10 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
   GoRoute(
     path: Routes.sessionRosterOne,
     redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
-    builder: (context, state) => SessionRosterScreen(sessionId: state.pathParameters[_sessionIdParam] ?? ''),
+    builder: (context, state) => SessionRosterOnePage(
+      sessionId: state.pathParameters[_sessionIdParam] ?? '',
+      day: plannerDayOf(state.uri.queryParameters[SessionRosterDayScreen.dayQuery]),
+      mine: bool.tryParse(state.uri.queryParameters[SessionRosterDayScreen.mineQuery] ?? ''),
+    ),
   ),
 ];

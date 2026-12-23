@@ -4811,6 +4811,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
 - On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+- When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
@@ -4824,8 +4825,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 1. Open **Master data** and tap **Passes and memberships**.
 2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
-3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month).
-4. Fill in its **Price**, choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month). The numbers start filled in: a pass like the first one on sale, by name, or 10 sessions and 180 days; a trial or a single session 1 session and 30 days. A number you typed stays when you change the kind.
+4. Fill in its **Price**, VAT included; the amount without VAT stands under it. Choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
 
 **Good to know**
 
@@ -4842,13 +4843,13 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 **Audience:** Member · Administrator · Owner
 
-You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
+You book a place in the business's classes of the coming weeks (8 unless the business sets another number), join the waiting list of a full class, and cancel.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner who has not agreed to be shown reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
@@ -5012,7 +5013,7 @@ The people booked into a class, who came and who did not: check them in as they 
 **Good to know**
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
-- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
@@ -5137,13 +5138,15 @@ The people who come to your sessions, as a table: what each holds and until when
 1. Open **Clients** from the menu, in the studio's group.
 2. Type part of a name in the filter to find someone, or tap **Holding something** to keep those who hold a pass or a membership now.
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
+4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
+5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
 
 **Good to know**
 
 - Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
-- The table changes nothing: a pass is sold, granted or frozen where it is today.
+- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
 
 ### Privacy records
 
@@ -9861,6 +9864,8 @@ You want each role to hold what it needs and nothing else. That is the principle
 | People | **Manage members**, **Read members' personal data** |
 | Bookings and the place | **Manage reservations of others**, **Operate the kiosk and badges**, **Manage sites and edit the floor plan** |
 | Money, read and approve | **View workspace finances**, **Approve expenses**, **Manage services & packages**, **View commercial agreements**, **Manage commercial agreements**, **Request payment-condition changes**, **Export accounting and data** |
+| The till | **Lay out the tills**, **Change a price at the till**, **Approve a discount above the limit at the till** |
+| Classes | **See the rosters of classes**, **Check people in to classes** |
 | Documents and figures | **Manage the document library**, **Read the workspace figures** |
 | Two sides of a space | **Deploy to development**, **Enter the production workspace** |
 

@@ -47,5 +47,8 @@
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
   },
-  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets"
+  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets",
+  "sessionProductPriceVat": "Prix, TVA comprise ({rate})",
+  "sessionProductPriceVatAny": "Prix, TVA comprise",
+  "sessionProductPriceNet": "{amount} hors TVA"
 }

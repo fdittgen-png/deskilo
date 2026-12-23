@@ -143,6 +143,29 @@ Map<String, List<Reservation>> reservationsByMemberOf(
   return byMember;
 }
 
+/// What the member page says of [memberId]'s bookings: the sentence about
+/// now or the next one, and the list from now on. Both come from the same
+/// still-active bookings, so the sentence never says "none" above a list.
+({ReservationInfo? info, List<Reservation> upcoming}) memberBookingsOf(
+  String memberId,
+  List<Reservation> reservations,
+  DateTime now,
+) {
+  final upcoming = upcomingReservationsFor(memberId, reservations, now);
+  final info = resolveReservationInfo(
+    memberId: memberId,
+    reservations: upcoming,
+    now: now,
+  );
+  return (
+    // The months read reach past the directory's window: the next booking
+    // is named here even when it lies beyond it.
+    info: info ??
+        (upcoming.isEmpty ? null : UpcomingReservation(upcoming.first)),
+    upcoming: upcoming,
+  );
+}
+
 /// This member's still-active bookings from [now] onward, soonest first
 /// — what the detail sheet lists (#237's [directoryReservations] window,
 /// i.e. up to two weeks out). A booking already running (checked in or

@@ -10,6 +10,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'bar_title.dart';
+import 'skeleton.dart';
 
 /// The label of the entry the desk's navigation selects, provided by the
 /// desk around its pages; absent off the desk.
@@ -107,7 +108,13 @@ class _PageNameInherited extends InheritedNotifier<_PageName> {
 /// A page bar's title: silent on the desk when it repeats the place's name.
 /// The top route's title is also the page's name for the crumbs.
 class PageTitle extends StatelessWidget {
-  const PageTitle(this.text, {this.overflow, this.whenCut, super.key});
+  const PageTitle(
+    this.text, {
+    this.overflow,
+    this.whenCut,
+    this.loading = false,
+    super.key,
+  });
 
   final String text;
   final TextOverflow? overflow;
@@ -117,6 +124,10 @@ class PageTitle extends StatelessWidget {
   /// another (an invoice's number). The full [text] stays the name a screen
   /// reader gets and the name the crumbs hold.
   final String? whenCut;
+
+  /// Whether the page's name is still read: a grey line stands for it here,
+  /// and the empty [text] told to the crumbs has them draw one too.
+  final bool loading;
 
   /// Whether this title names the page the app shows: its page is on top
   /// ([_pageOnTop]), or drawn beside the page under it for the address shown.
@@ -145,6 +156,7 @@ class PageTitle extends StatelessWidget {
       }
     }
     if (repeatsPlace(context, text)) return const SizedBox.shrink();
+    if (loading) return const SkeletonLine();
     final short = whenCut;
     // #4618 -- a title that does not fit beside the bar's way back and actions is drawn smaller, never cut
     if (short == null) {

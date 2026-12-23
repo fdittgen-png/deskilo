@@ -174,7 +174,7 @@ insert into public.reservations (workspace_id, member_id, office_id, starts_at, 
 values ('$ws', '$tenant', '$office', '2027-06-01 10:00+02', '2027-06-01 12:00+02', 'reserved', true);
 SQL
 charge=$(q "select id from public.reservation_charges where member_id = '$tenant'")
-draft() { q "$as_owner select public.save_standalone_invoice_draft_v1('$ws', null, null, '$tenant', public.workspace_today('$ws'), public.workspace_today('$ws') + 30, '', '', '[{\"reservation_charge_id\": \"$charge\"}]') ->> 'draft_id';" | tail -1; }
+draft() { q "$as_owner select public.save_standalone_invoice_draft_v1('$ws', null, null, '$tenant', current_date, current_date + 30, '', '', '[{\"reservation_charge_id\": \"$charge\"}]') ->> 'draft_id';" | tail -1; }
 first=$(draft); second=$(draft)
 race rental "select public.issue_standalone_invoice_v1('$ws', '$first', 1, '$da');" "select public.issue_standalone_invoice_v1('$ws', '$second', 1, '$db');"
 grep -q 'the rental is on an invoice' "$scratch/rental.b" || { echo "::error::the second invoice was refused for another reason" >&2; cat "$scratch/rental.b" >&2; exit 1; }

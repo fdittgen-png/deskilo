@@ -409,7 +409,7 @@
   "@sessionTimetableOpenCalendar": {
     "description": "#5216 the timetable: the tooltip of the button that opens the calendar on its classes board"
   },
-  "sessionBookingTeacherNotNamed": "Not named",
+  "sessionBookingTeacherNotNamed": "Teacher not named",
   "@sessionBookingTeacherNotNamed": {
     "description": "#5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)"
   },
@@ -670,13 +670,23 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.",
+  "sessionBookingSubtitle": "{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.",
   "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page"
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
   },
-  "sessionBookingNone": "No class is planned in the next two weeks.",
+  "sessionBookingNone": "{weeks, plural, one{No class is planned in the next week.} other{No class is planned in the next {weeks} weeks.}}",
   "@sessionBookingNone": {
-    "description": "#3632 the booking page"
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
   },
   "sessionBookingYouAreIn": "You have a place",
   "@sessionBookingYouAreIn": {

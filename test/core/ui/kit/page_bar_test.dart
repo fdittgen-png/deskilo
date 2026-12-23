@@ -11,6 +11,7 @@ import 'package:deskilo/core/ui/kit/page_bar.dart';
 import 'package:deskilo/core/ui/kit/page_more_menu.dart';
 import 'package:deskilo/core/ui/kit/page_title.dart';
 import 'package:deskilo/core/ui/kit/record_pane_bar.dart';
+import 'package:deskilo/core/ui/kit/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,6 +52,28 @@ void main() {
     expect(find.text('Colours'), findsNothing);
     expect(tester.getTopLeft(find.text('body')).dy, 0);
     expect(name, 'Colours');
+  });
+
+  testWidgets('a name still read is a grey line in the bar of a page and of a '
+      'record beside its list', (tester) async {
+    for (final bar in [titledPageBar, titledRecordPaneBar]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) =>
+                Scaffold(appBar: bar(context, title: const BarTitle.loading())),
+          ),
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.byType(SkeletonLine),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(''), findsNothing);
+    }
   });
 
   testWidgets('on the desk, with an action: a bar', (tester) async {

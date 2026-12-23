@@ -13,5 +13,7 @@ AS $function$
      and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null
      and i.issued_at >= le.created_at and i.issued_at < p_at
      and (i.voided_at is null or i.voided_at >= p_at)
+     and (i.lines @> jsonb_build_array(jsonb_build_object('reservation_charge_id', p_charge.id))
+          or not public.reservation_charge_had_own_invoice(p_charge))
    order by i.issued_at desc, i.id limit 1;
 $function$

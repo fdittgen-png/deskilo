@@ -31,8 +31,8 @@ begin
       v_charge := null;
       if v_ref ~ v_uuid then
         select c.* into v_charge from public.reservation_charges c
-          join public.members m on m.id = c.member_id and m.status = 'customer'
-         where c.id = v_ref::uuid and c.workspace_id = p_workspace_id and c.member_id = p_member_id;
+         where c.id = v_ref::uuid and c.workspace_id = p_workspace_id and c.member_id = p_member_id
+           and (c.invoice_id is not null or public.reservation_charge_by_itself(c));
       end if;
       if v_charge.id is null then
         v_missing := v_missing || ('line_' || v_idx || '_rental');

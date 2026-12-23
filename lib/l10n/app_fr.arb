@@ -17272,9 +17272,31 @@
   "@memberMoneySettled": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthInCredit": "{amount} en crédit",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberMonthInProgress": "Ce mois-ci",
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
+  },
+  "memberMonthNothingToPay": "Rien à payer",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthToPay": "{amount} à payer",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "memberMoreInvoices": "{count, plural, one{+{count} autre} other{+{count} autres}}",
   "@memberMoreInvoices": {
@@ -17343,6 +17365,10 @@
   "memberPageGroupBooking": "Règles de réservation",
   "memberPageGroupMembership": "Adhésion",
   "memberPageLevelTitle": "Réservations d'un espace entier",
+  "memberPageLoading": "Chargement de la personne…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageManageHeading": "Gérer",
   "memberPageNeverSeen": "Jamais vu",
   "memberPageNext": "Prochaine : {label}",
@@ -24845,6 +24871,7 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLater": "Plus tard",
   "sessionBookingLeaveBody": "{session}\n\nVous renoncez à votre tour sur la liste.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -24866,7 +24893,7 @@
   "@sessionBookingLost": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "Aucun cours n'est prévu dans les deux prochaines semaines.",
+  "sessionBookingNone": "{weeks, plural, one{Aucun cours n'est prévu sur {weeks} semaine à venir.} other{Aucun cours n'est prévu dans les {weeks} prochaines semaines.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },
@@ -24883,7 +24910,7 @@
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "Les cours des deux prochaines semaines. Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Les cours sur {weeks} semaine à venir.} other{Les cours des {weeks} prochaines semaines.}} Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
@@ -24891,7 +24918,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingTeacherNotNamed": "Non communiqué",
+  "sessionBookingTeacherNotNamed": "Intervenant non communiqué",
   "sessionBookingTitle": "Cours",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -25188,6 +25215,9 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Quelqu’un a modifié ce produit depuis que vous l’avez ouvert : il a été relu.",
   "sessionProductNew": "Nouvelle carte ou abonnement",
+  "sessionProductPriceNet": "{amount} hors TVA",
+  "sessionProductPriceVat": "Prix, TVA comprise ({rate})",
+  "sessionProductPriceVatAny": "Prix, TVA comprise",
   "sessionProductQuota": "Séances par période",
   "sessionProductQuotaLabel": "Séances permises",
   "sessionProductQuotaMonth": "Par mois",
@@ -25536,12 +25566,15 @@
   "sessionRosterNone": "Aucun cours ce jour-là.",
   "sessionRosterNotSent": "Pas encore envoyé",
   "sessionRosterNotSentCount": "{count, plural, one{{count} modification pas encore envoyée} other{{count} modifications pas encore envoyées}}",
+  "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
+  "sessionRosterOpensOn": "Le pointage ouvre le {when}.",
   "sessionRosterParticipants": "Participants",
   "sessionRosterPeopleNone": "Personne n'est encore inscrit à cette séance.",
   "sessionRosterPreviousDay": "Jour précédent",
   "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
   "sessionRosterReportLate": "Signaler un pointage tardif",
   "sessionRosterSendAgain": "Renvoyer",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterStateAttended": "Présent",
   "sessionRosterStateBooked": "Inscrit",
   "sessionRosterStateHeld": "Place réservée",
@@ -25550,6 +25583,10 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionSaleClientNeeded": "Choisissez le client.",
+  "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
+  "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
+  "sessionSaleOpenFeatures": "Ouvrir Fonctionnalités pour les activer",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -25615,6 +25652,9 @@
   "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
   "sessionSubstituteSend": "Envoyer la demande",
   "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
+  "sessionTeacherNameShown": "Les clients voient maintenant votre nom.",
+  "sessionTeacherShowName": "Montrer mon nom aux clients",
+  "sessionTeacherShowNameNote": "D'ici là, les clients lisent que l'intervenant n'est pas communiqué.",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionTimetableAddShort": "Ajouter",
