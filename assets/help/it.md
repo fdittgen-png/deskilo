@@ -9864,6 +9864,8 @@ Vuole che ogni ruolo detenga ciò che gli serve e nient’altro. È il principio
 | Persone | **Gestire i membri**, **Consultare i dati personali dei membri** |
 | Prenotazioni e luogo | **Gestire le prenotazioni degli altri**, **Operare il chiosco e i badge**, **Gestire sedi e modificare la planimetria** |
 | Denaro, lettura e approvazione | **Consultare le finanze dello spazio**, **Approvare le spese**, **Gestire servizi e pacchetti**, **Consultare gli accordi commerciali**, **Gestire gli accordi commerciali**, **Richiedere modifiche alle condizioni di pagamento**, **Esportare contabilità e dati** |
+| La cassa | **Organizzare le casse**, **Modificare un prezzo alla cassa**, **Approvare uno sconto oltre il limite alla cassa** |
+| Lezioni | **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** |
 | Documenti e dati | **Gestire la libreria dei documenti**, **Consultare i dati dello spazio** |
 | I due lati di uno spazio | **Distribuire in sviluppo**, **Entrare nello spazio di produzione** |
 

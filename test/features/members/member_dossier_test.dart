@@ -163,9 +163,19 @@ void main() {
     expect(find.byKey(const ValueKey('member-money-settled')), findsNothing);
   });
 
-  for (final (share, line) in [(0, '€0.00'), (100, '0/20 · €0.00')]) {
-    testWidgets('the month in progress of a share of $share% reads $line',
-        (tester) async {
+  group('the running month reads in words', () {
+    /// Pumps the card over a month of [share] percent with [balance] and
+    /// [granted] half-days, in a window [width] wide.
+    Future<void> pumpMonth(
+      WidgetTester tester, {
+      int share = 100,
+      int balance = 0,
+      int granted = 0,
+      double width = 390,
+    }) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final money = DemoMoney()
         ..invoices.add(_invoice(id: 'inv-1', number: 'F-2026-07'));
       await pumpApp(tester, const Scaffold(
@@ -179,24 +189,60 @@ void main() {
                   period: currentPeriod(kTestNow),
                   subscriptionPct: share,
                   feeCents: 0,
-                  includedHalfDays: share ~/ 5,
-                  openDays: 20,
+                  includedHalfDays: share == 0 ? 0 : 46,
+                  openDays: 23,
                   usedHalfDays: 0,
                   extraHalfDays: 0,
                   overageCents: 0,
                   creditsCents: 0,
-                  balanceCents: 0,
+                  balanceCents: balance,
+                  grantedHalfDays: granted,
                 )),
       ]);
       await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<Text>(find.byKey(const ValueKey('member-money-statement')))
-            .data,
-        line,
-      );
+    }
+
+    final halfDays = find.byKey(const ValueKey('member-month-half-days'));
+    final balanceLine = find.byKey(const ValueKey('member-month-balance'));
+
+    for (final (balance, words) in [
+      (-10000, '€100.00 to pay'),
+      (0, 'Nothing to pay'),
+      (1250, '€12.50 in credit'),
+    ]) {
+      testWidgets('a balance of $balance is "$words"', (tester) async {
+        await pumpMonth(tester, balance: balance);
+        expect(tester.widget<Text>(halfDays).data, '0 of 46 half-days used');
+        expect(tester.widget<Text>(balanceLine).data, words);
+      });
+    }
+
+    testWidgets('without a plan there are no half-days to speak of',
+        (tester) async {
+      await pumpMonth(tester, share: 0);
+      expect(halfDays, findsNothing);
+      expect(tester.widget<Text>(balanceLine).data, 'Nothing to pay');
     });
-  }
+
+    testWidgets('a single half-day granted without a plan is one',
+        (tester) async {
+      await pumpMonth(tester, share: 0, granted: 1);
+      expect(tester.widget<Text>(halfDays).data, '0 of 1 half-day used');
+    });
+
+    testWidgets('one line each on a phone, two columns from 768',
+        (tester) async {
+      await pumpMonth(tester, balance: -10000);
+      expect(tester.getTopLeft(balanceLine).dy,
+          greaterThanOrEqualTo(tester.getBottomLeft(halfDays).dy));
+      expect(tester.getTopLeft(balanceLine).dx, tester.getTopLeft(halfDays).dx);
+
+      await pumpMonth(tester, balance: -10000, width: 768);
+      expect(tester.getTopLeft(balanceLine).dy, tester.getTopLeft(halfDays).dy);
+      expect(tester.getTopLeft(balanceLine).dx,
+          greaterThan(tester.getTopRight(halfDays).dx));
+    });
+  });
 
   group('the server applies the SAME rule (#709)', () {
     // The card's gate is a courtesy. What makes it safe to hide a

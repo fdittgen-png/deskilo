@@ -9864,6 +9864,8 @@ You want each role to hold what it needs and nothing else. That is the principle
 | People | **Manage members**, **Read members' personal data** |
 | Bookings and the place | **Manage reservations of others**, **Operate the kiosk and badges**, **Manage sites and edit the floor plan** |
 | Money, read and approve | **View workspace finances**, **Approve expenses**, **Manage services & packages**, **View commercial agreements**, **Manage commercial agreements**, **Request payment-condition changes**, **Export accounting and data** |
+| The till | **Lay out the tills**, **Change a price at the till**, **Approve a discount above the limit at the till** |
+| Classes | **See the rosters of classes**, **Check people in to classes** |
 | Documents and figures | **Manage the document library**, **Read the workspace figures** |
 | Two sides of a space | **Deploy to development**, **Enter the production workspace** |
 

@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/ui/kit/kit_metrics.dart';
+import '../../core/ui/kit/skeleton.dart';
 import 'shell_menu.dart';
 
 /// The horizontal padding of a crumb's text button, both sides.
@@ -24,12 +25,14 @@ const double _crumbButtonPadding = 24;
 /// The chevron between two crumbs: an icon's width.
 const double _chevronWidth = 24;
 
-/// How wide [crumb] is on one line, in its style, a button with its padding.
+/// How wide [crumb] is on one line, in its style, a button with its padding;
+/// a page's name still read is as wide as the grey line that stands for it.
 double _crumbWidth(
   BuildContext context,
   DeskCrumb crumb, {
   required bool last,
 }) {
+  if (crumb.label.isEmpty) return SkeletonLine.nameWidth;
   final theme = Theme.of(context);
   final painter = TextPainter(
     text: TextSpan(
@@ -127,7 +130,8 @@ class DeskBreadcrumb extends StatelessWidget {
   final bool wraps;
 
   /// One part: its name, a button to the entry's page, a tooltip when it is
-  /// shortened so it still says where it leads.
+  /// shortened so it still says where it leads. A grey line stands for the
+  /// name of a page whose record is still read.
   Widget _part(
     BuildContext context,
     DeskCrumb crumb, {
@@ -135,6 +139,12 @@ class DeskBreadcrumb extends StatelessWidget {
     required bool shortened,
   }) {
     final theme = Theme.of(context);
+    if (crumb.label.isEmpty) {
+      return SkeletonLine(
+        key: const ValueKey('desk-crumb-loading'),
+        style: theme.textTheme.titleLarge,
+      );
+    }
     final muted = theme.colorScheme.onSurfaceVariant;
     final text = Text(
       crumb.label,
