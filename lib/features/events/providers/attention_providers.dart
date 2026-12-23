@@ -11,7 +11,6 @@ import '../../../core/storage/prefs_stores.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/notification_feed.dart';
 import '../domain/workspace_event.dart';
@@ -159,7 +158,7 @@ AttentionReading _readAttention(Ref ref, {required bool duringVisit}) {
   final unread = (messages ? sources.read(ref.watch(unreadNoteIdsProvider)) : null) ?? const {};
   final notes = (messages ? sources.read(ref.watch(myNotesProvider)) : null) ?? const [];
   return sources.reading(_countsIn(workspace,
-    elsewhere: _onInvoices(ref, features),
+    elsewhere: _onInvoices(ref),
     seenFor: switch (sources.read(ref.watch(updatesSeenProvider(scope)))) {
       final state? => duringVisit ? state.visitFor : state.seenFor,
       null => null,
@@ -176,9 +175,8 @@ const _invoiceEvents = {EventType.invoicePayment, EventType.invoicePaymentRevers
 
 /// Tells the events a person finds under Invoices instead of My finances: the ones about somebody else's invoice, for
 /// whoever has the invoicing pages. What is about their own invoice stays at My finances, as everything does for the rest.
-bool Function(WorkspaceEvent) _onInvoices(Ref ref, Set<WorkspaceFeature> features) {
-  final invoices = features.contains(WorkspaceFeature.invoicing) &&
-      ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+bool Function(WorkspaceEvent) _onInvoices(Ref ref) {
+  final invoices = ref.watch(issuesInvoicesProvider);
   final me = ref.watch(myMemberProvider).value?.id;
   return (e) => invoices && _invoiceEvents.contains(e.type) && e.subjectMemberId != me;
 }

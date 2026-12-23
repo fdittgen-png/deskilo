@@ -398,3 +398,11 @@ Future<List<WorkspaceOverview>> allWorkspaces(Ref ref) async {
   if (!(await ref.watch(isPlatformOwnerProvider.future))) return const [];
   return repository.fetchAllWorkspaces();
 }
+
+/// Whether this person has the invoicing pages to work on: invoicing is on
+/// and they may issue invoices.
+final issuesInvoicesProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
+);
