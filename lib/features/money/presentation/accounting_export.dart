@@ -35,7 +35,8 @@ Future<void> exportAccountingFile(
   // an export is a file, not a page: it carries the true customers while the app is being filmed too
   final invoices = await SentInvoice(context, ref).all(shown);
   if (invoices == null || !context.mounted) return;
-  final run = AccountingExportRun(context, ref, invoices, label: label, asked: format);
-  return printOrRetry(context, 'accounting export', run.start,
-      refresh: run.refreshSources);
+  // each try is a run of its own: a run keeps what it read, and reads it once
+  return printOrRetry(context, 'accounting export',
+      () => AccountingExportRun(context, ref, invoices, label: label, asked: format).start(),
+      refresh: () => AccountingExportRun.refreshSources(ref));
 }

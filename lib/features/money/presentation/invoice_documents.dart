@@ -173,7 +173,7 @@ Future<void> warmLetterDocProviders(WidgetRef ref, String docId) async {
 void refreshLetterDocSources(WidgetRef ref, String docId) {
   final document = ReportDocument.fromId(docId);
   <ProviderOrFamily>[
-    invoicePdfTemplateProvider, memberNamesProvider,
+    invoicePdfTemplateProvider, ...memberNameReads,
     if (document == ReportDocument.agreement ||
         document == ReportDocument.workspace) ...[
       feeBandsProvider, servicesProvider, levelsProvider, floorPlanProvider],

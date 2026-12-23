@@ -3,6 +3,7 @@
 // The members as the server sent them, for what is no page: a printed document, an export, a note that is stored. While
 // the app is not being filmed these are the very reads the pages use, so nothing is asked twice.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../../../core/privacy/recording_providers.dart';
 import '../../profile/domain/profile.dart';
@@ -21,6 +22,13 @@ final _filmedProfilesProvider = FutureProvider.autoDispose<Map<String, Profile>>
   if (ref.watch(recordingPrivacyProvider)) ref.keepAlive();
   return readMemberProfiles(ref);
 });
+
+/// The reads of the members' names, those of the pages and those as sent. An action that asks for the names again, a
+/// Retry or a member just added, invalidates them all: each keeps its answer, a failure too.
+final memberNameReads = <ProviderOrFamily>[memberNamesProvider, _filmedNamesProvider];
+
+/// The same for the members' profiles.
+final memberProfileReads = <ProviderOrFamily>[memberProfilesProvider, _filmedProfilesProvider];
 
 /// member id -> true name, for a document, an export or a stored note.
 final memberNamesAsSentProvider = Provider.autoDispose<Future<Map<String, String>>>(

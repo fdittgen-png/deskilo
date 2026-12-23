@@ -130,7 +130,7 @@ class AccountingExportRun {
   InvoiceQueries get invoiceQueries => ref.read(invoiceQueriesProvider);
   DocumentNumbering get repo => ref.read(documentNumberingProvider);
 
-  void refreshSources() => ref.invalidate(memberNamesProvider); // #3680 Retry
+  static void refreshSources(WidgetRef ref) => memberNameReads.forEach(ref.invalidate); // what Retry asks again
 
   /// True while the space this run exports is still the selected one.
   bool get stillTheSelectedSpace => ref.read(currentWorkspaceProvider).value?.id == workspace.id;

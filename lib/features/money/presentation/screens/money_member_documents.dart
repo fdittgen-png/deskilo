@@ -168,7 +168,8 @@ class MoneyMemberDocuments {
     required String nowPeriod,
   }) =>
       printOrRetry(_context, 'bill',
-          () => _exportBill(statement, month: month, nowPeriod: nowPeriod));
+          () => _exportBill(statement, month: month, nowPeriod: nowPeriod),
+          refresh: () => memberNameReads.forEach(_ref.invalidate));
 
   Future<void> _exportBill(
     Statement statement, {

@@ -24,6 +24,8 @@ Future<void> readDocumentPolicies(WidgetRef ref) async {
     await ref.read(workspaceMembersProvider.future);
     await ref.read(memberProfilesAsSentProvider);
   } on Object catch (e, st) {
+    // the next document asks for them again
+    memberProfileReads.forEach(ref.invalidate);
     TraceLogger.instance.warn('money', 'the people of a document were not read', error: e, stackTrace: st);
   }
 }
