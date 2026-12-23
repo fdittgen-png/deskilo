@@ -9,18 +9,18 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
-import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
-import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_studio_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
-import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceQueriesProvider;
 import 'package:deskilo/features/sessions/domain/session_room_hire.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -60,51 +60,13 @@ InMemorySessionRoomHire _emilsRooms() => demoRoomHire(
 KeptRoomReservation _hired(String id) =>
     demoStudioHiredRooms(demoSeedNow).singleWhere((k) => k.details.reservationId == id);
 
-/// Emil's own business: a class of ten people at 25.00 each, and the studio's rent of 60.00 entered by hand.
-({DemoMoney money, FakePurchaseRepository purchases}) _emilsBusiness() {
-  final money = DemoMoney(clock: () => demoSeedNow)..invoices.clear();
-  for (var i = 1; i <= 10; i++) {
-    money.invoices.add(Invoice(
-      id: 'emil-sale-$i',
-      workspaceId: 'emils-business',
-      memberId: 'emils-client-$i',
-      number: 'EB-$i',
-      issuedAt: demoSeedNow,
-      title: 'Morning class',
-      lines: const [InvoiceLine(label: 'Morning class', amountCents: 2500)],
-      totalCents: 2500,
-      currency: 'GBP',
-      memberName: 'Client $i of Emil',
-      memberAddress: '',
-      workspaceName: 'Emil Brandt',
-      workspaceAddress: '',
-      issuerName: 'Emil Brandt',
-      signature: 'b' * 64,
-    ));
-  }
-  final purchases = FakePurchaseRepository(workspaceId: 'emils-business', functionalCurrency: 'GBP')
-    ..addApprovedBill(
-      const PurchaseDetail(
-        summary: PurchaseSummary(
-          id: 'emil-rent',
-          kind: PurchaseKind.bill,
-          state: PurchaseState.draft,
-          category: 'Rent',
-          reference: 'SB-2026-0001',
-          currency: 'GBP',
-          grossCents: 6000,
-        ),
-        revision: 1,
-        lines: [PurchaseLine(lineNo: 1, description: 'Studio A, two hours', grossCents: 6000, recognitionKind: 'operating')],
-        sources: [],
-        supplierName: 'Studio Brighton',
-      ),
-      'emil-supplier-studio',
-    );
-  return (money: money, purchases: purchases);
-}
+/// The Demo as it starts, with both sides of the hire opened, looked at as [persona].
+DemoFixture _bothSides(DemoPersona persona) => DemoFixture.build()
+  ..revealStudio()
+  ..revealPilates()
+  ..becomePersona(persona);
 
-/// What the invoices of [money] come to.
+/// What [invoices] come to.
 int _total(Iterable<Invoice> invoices) => invoices.fold(0, (sum, i) => sum + i.totalCents);
 
 void _size(WidgetTester tester, Size size) {
@@ -209,16 +171,16 @@ void main() {
       ));
       expect(quote, isA<RoomHirePriced>().having((q) => q.terms.amountMinor, 'amount', 5400));
 
-      final studio = DemoMoney(clock: () => demoSeedNow)..invoices.clear();
-      seedStudioRoomHire(studio, demoSeedNow);
-      expect(_total(studio.invoices), 11400);
-      expect(studio.invoices.map((i) => i.memberId), {demoStudioEmilMemberId});
+      final fixture = _bothSides(DemoPersona.member);
+      final studio = fixture.space(DemoSpaceKey.studio).money;
+      expect(_total(studio.invoices.where((i) => i.memberId == demoStudioEmilMemberId)), 11400);
 
-      final own = _emilsBusiness();
-      expect(_total(own.money.invoices), 25000);
-      expect(own.money.invoices, hasLength(10));
-      final bills = await own.purchases.fetchPurchases('emils-business');
-      expect(bills.map((b) => b.grossCents), [6000]);
+      final own = fixture.space(DemoSpaceKey.pilates).money;
+      expect(own.invoices, hasLength(10));
+      expect(own.invoices.map((i) => i.totalCents), everyElement(2500));
+      expect(_total(own.invoices), 25000);
+      final bills = await fixture.stores.at(DemoSpaceKey.pilates).buying.purchases.fetchPurchases(demoPilatesSpaceId);
+      expect(bills.map((b) => (b.grossCents, b.currency)), [(6000, 'GBP')]);
 
       // Emil reads nothing of anybody else's room, and no customer or client of one side is known to the other
       final day = demoStudioMovedSaturday(demoSeedNow);
@@ -226,9 +188,61 @@ void main() {
       expect([for (final h in seen) if (!h.mine) h.details], everyElement(isNull));
       await expectLater(rooms.record(demoStudioSpaceId, 'demo-room-reservation-dalia'), throwsA(isA<PostgrestException>()));
       expect(
-        {for (final i in studio.invoices) i.memberId}.intersection({for (final i in own.money.invoices) i.memberId}),
+        {for (final i in studio.invoices) i.memberId}.intersection({for (final i in own.invoices) i.memberId}),
         isEmpty,
       );
     }
+  });
+
+  test('neither side reads anything of the other, whoever looks', () async {
+    final fixture = _bothSides(DemoPersona.member);
+    List<String> listed() => [for (final w in fixture.workspaces.workspaces) w.id];
+    expect(listed(), contains(demoPilatesSpaceId));
+    expect(listed(), isNot(contains(demoStudioSpaceId)), reason: 'who keeps Emil\'s books is nobody in the studio');
+
+    final studio = fixture.space(DemoSpaceKey.studio);
+    final own = fixture.space(DemoSpaceKey.pilates);
+    expect({for (final i in own.money.invoices) i.workspaceId}, {demoPilatesSpaceId});
+    expect({for (final i in studio.money.invoices) i.workspaceId}, isNot(contains(demoPilatesSpaceId)));
+    expect(own.money.ledger.where((e) => !e.memberId.startsWith('pilates-')), isEmpty);
+    expect(studio.money.ledger.where((e) => e.memberId.startsWith('pilates-')), isEmpty);
+    expect(own.money.services, isEmpty, reason: 'no catalogue of another business');
+    final studioBills = await fixture.stores.at(DemoSpaceKey.studio).buying.purchases.fetchPurchases(demoStudioSpaceId);
+    expect(studioBills.where((b) => b.id.startsWith('pilates-')), isEmpty);
+    final ownPeople = {own.workspaces.myMember.id, for (final m in own.workspaces.otherMembers) m.id};
+    final studioPeople = {studio.workspaces.myMember.id, for (final m in studio.workspaces.otherMembers) m.id};
+    expect(ownPeople.intersection(studioPeople), isEmpty);
+
+    fixture.becomePersona(DemoPersona.owner);
+    expect(listed(), contains(demoStudioSpaceId));
+    expect(listed(), isNot(contains(demoPilatesSpaceId)), reason: 'the studio\'s owner is nobody in Emil\'s business');
+  });
+
+  testWidgets('Ada invoices an open hire now: a real invoice of the Demo stands in the studio\'s books', (tester) async {
+    _size(tester, const Size(390, 844));
+    final outer = await enterDemoStudio(tester);
+    final ada = await pumpDemoStudio(tester, outer);
+    // the Demo starts with both hires invoiced: here Studio A's is open again
+    final hired = demoStudioHiredRooms(ada.read(clockProvider).now()).last.details;
+    final rooms = ada.read(sessionRoomReservationPortProvider) as InMemorySessionRoomHire;
+    rooms.store.charges.remove(hired.reservationId);
+    Future<List<Invoice>> books() => ada.read(invoiceQueriesProvider).fetchInvoices(demoStudioSpaceId);
+    final before = {for (final i in await books()) i.id};
+
+    final day = _wall(hired.startsAt).toIso8601String().substring(0, 10);
+    ada.read(routerProvider).go('${Routes.sessionRoster}?day=$day');
+    await tester.pumpAndSettle();
+    await _tap(tester, _key('roster-scope-all'));
+    await _tap(tester, find.text('Studio A · Emil Brandt'));
+    await _tap(tester, _key('room-hold-invoice-now'));
+
+    final made = (await books()).where((i) => !before.contains(i.id)).single;
+    expect((made.memberId, made.totalCents, made.currency), (demoStudioEmilMemberId, 6000, 'GBP'));
+    expect(made.number, isNotEmpty);
+    expect(_price('On invoice ${made.number}'), findsOneWidget);
+    expect(_key('room-hold-invoice-now'), findsNothing);
+    await _tap(tester, _key('room-hold-invoice-open'));
+    expect(ada.read(routerProvider).routerDelegate.currentConfiguration.last.matchedLocation, Routes.invoice(made.id));
+    expect(tester.takeException(), isNull);
   });
 }

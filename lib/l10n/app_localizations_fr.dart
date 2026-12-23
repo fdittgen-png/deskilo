@@ -12384,6 +12384,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'En tant que membre de plusieurs entreprises';
 
   @override
+  String get demoExamplePilates =>
+      'Voir ce que rapporte et coûte une salle louée';
+
+  @override
+  String get demoExamplePilatesWho =>
+      'En tant que comptable d\'un professeur de Pilates';
+
+  @override
   String get demoExamplePractice => 'Voir les rendez-vous du jour';
 
   @override

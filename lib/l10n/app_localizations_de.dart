@@ -12366,6 +12366,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoExamplePersonalWho => 'Als Mitglied mehrerer Betriebe';
 
   @override
+  String get demoExamplePilates =>
+      'Sehen, was ein gemieteter Raum einbringt und kostet';
+
+  @override
+  String get demoExamplePilatesWho => 'Als Buchhalter eines Pilateslehrers';
+
+  @override
   String get demoExamplePractice => 'Die Termine des Tages sehen';
 
   @override

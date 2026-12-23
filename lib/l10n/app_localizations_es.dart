@@ -12318,6 +12318,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get demoExamplePersonalWho => 'Como miembro de varios negocios';
 
   @override
+  String get demoExamplePilates =>
+      'Ver lo que ingresa y cuesta una sala alquilada';
+
+  @override
+  String get demoExamplePilatesWho => 'Como contable de un profesor de pilates';
+
+  @override
   String get demoExamplePractice => 'Ver las citas del día';
 
   @override

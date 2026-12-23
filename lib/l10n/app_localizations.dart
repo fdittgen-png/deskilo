@@ -18631,6 +18631,18 @@ abstract class AppLocalizations {
   /// **'As a member of several businesses'**
   String get demoExamplePersonalWho;
 
+  /// the Demo entry's examples: the business of a practitioner who hires a room
+  ///
+  /// In en, this message translates to:
+  /// **'See what a hired room earns and costs'**
+  String get demoExamplePilates;
+
+  /// the Demo entry's examples: who looks at the business of a practitioner who hires a room
+  ///
+  /// In en, this message translates to:
+  /// **'As the bookkeeper of a Pilates teacher'**
+  String get demoExamplePilatesWho;
+
   /// #4952 the Demo entry's examples: demoExamplePractice
   ///
   /// In en, this message translates to:

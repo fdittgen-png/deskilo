@@ -12339,6 +12339,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get demoExamplePersonalWho => 'Come membro di più attività';
 
   @override
+  String get demoExamplePilates =>
+      'Vedere quanto rende e quanto costa una sala a noleggio';
+
+  @override
+  String get demoExamplePilatesWho =>
+      'Come contabile di un insegnante di pilates';
+
+  @override
   String get demoExamplePractice => 'Vedere gli appuntamenti del giorno';
 
   @override

@@ -12246,6 +12246,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get demoExamplePersonalWho => 'As a member of several businesses';
 
   @override
+  String get demoExamplePilates => 'See what a hired room earns and costs';
+
+  @override
+  String get demoExamplePilatesWho => 'As the bookkeeper of a Pilates teacher';
+
+  @override
   String get demoExamplePractice => 'See the day\'s appointments';
 
   @override
