@@ -260,6 +260,8 @@ class MoneyMemberDocuments {
         credited: l10n.billInvoiceCredited,
         unverified: l10n.invoiceStatusUnverified,
         incomplete: l10n.billBalanceIncomplete,
+        invoicedSeparately: l10n.billInvoicedSeparately,
+        onInvoice: l10n.billOnInvoiceNumber('{number}'),
         continuationLine: l10n.billPdfContinuation('{workspace}', '{title}', '{member}', '{period}'),
       );
 

@@ -2,15 +2,18 @@
 import 'dart:collection';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:intl/intl.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import 'period_label.dart';
 
 /// #3809 (part of #3657) — what a line says, printed from the facts the
 /// server froze with it, in the document's language (`room_day`: the room
-/// and its day; `cancelled`: what was taken back). Null for a kind or a
+/// and its day; `rental`: the place, the day and the hours; `cancelled`: what
+/// was taken back). Null for a kind or a
 /// version this reader does not know, or values it cannot read: the caller
 /// prints the frozen label instead, never an empty or invented text.
 String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
@@ -25,6 +28,14 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
       final date = DateFormat.yMMMd(strings.dateLocale ?? strings.localeName)
           .format(day);
       return room.isEmpty ? date : '$room · $date';
+    case 'rental':
+      final rental = JsonReader.of(values, context: 'rental line');
+      final place = rental.stringOrNull('place');
+      final from = DateTime.tryParse(rental.stringOrNull('from') ?? '');
+      final until = DateTime.tryParse(rental.stringOrNull('until') ?? '');
+      if (place == null || from == null || until == null) return null;
+      final span = _rentalSpanText(strings.documentDateLocale ?? strings.localeName, from, until);
+      return [if (place.isNotEmpty) place, span].join(', ');
     case 'cancelled':
       final of = values['of'];
       final what = _lineFactsText(
@@ -32,6 +43,22 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
       return what == null ? null : strings.cancelledLine(what);
   }
   return null;
+}
+
+/// What the facts [facts] of a rental's line say in the language of [strings]: the place, the day and the hours; null for
+/// facts that cannot be read.
+String? rentalLineText(ReportStrings strings, Map<String, Object?>? facts) => _lineFactsText(strings, facts);
+
+/// When a rental was, in the date and clock format of [locale]: its day once and both hours, or both days with their
+/// hours when it ends on another day.
+String _rentalSpanText(String? locale, DateTime from, DateTime until) {
+  final day = DateFormat.yMMMd(locale);
+  // the clock the format locale itself uses: 14:00 in most of Europe, 2:00 PM in the United States
+  final clock = AppFormat(locale: day.locale, currencyCode: '');
+  final start = '${day.format(from)}, ${clock.wallTime(from)}';
+  return (from.year, from.month, from.day) == (until.year, until.month, until.day)
+      ? '$start–${clock.wallTime(until)}'
+      : '$start – ${day.format(until)}, ${clock.wallTime(until)}';
 }
 
 /// Localized wording for one DERIVED invoice position (0062): the kind

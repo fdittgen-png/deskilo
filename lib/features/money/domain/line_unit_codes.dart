@@ -22,3 +22,6 @@ const lineUnitWeek = 'week';
 const lineUnitMonth = 'month';
 const lineUnitYear = 'year';
 const lineUnitFlatRate = 'flat';
+
+/// Half a day of a rental; no UN/ECE code names it.
+const lineUnitHalfDay = 'half_day';

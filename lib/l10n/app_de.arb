@@ -3644,6 +3644,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Separat in Rechnung gestellt",
+  "billInvoicedSeparatelyHint": "Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.",
   "billMonthDocuments": "Belege dieses Monats",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3656,6 +3658,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Auf Rechnung {number}",
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
@@ -22452,6 +22455,14 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Bald einchecken",
+  "rentalCancelCredit": "Rechnung gutschreiben",
+  "rentalCancelCreditHint": "Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.",
+  "rentalCancelOnInvoice": "Diese Reservierung steht auf Rechnung {number}. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.",
+  "rentalCancelledOnInvoice": "Storniert, auf Rechnung {number}",
+  "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
+  "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
+  "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",
+  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.",
   "repartitionAction": "Ausgabe verteilen",
   "repartitionAmount": "Gesamtbetrag",
   "repartitionAmountLabel": "Betrag",
@@ -28044,6 +28055,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile",
+  "standaloneFieldRentalCancelled": "diese Vermietung wurde storniert. Entfernen Sie die Zeile",
+  "standaloneFieldRentalTwice": "diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden",
   "standaloneFieldService": "eine Leistung des Katalogs, die angeboten wird",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28360,6 +28374,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} Halbtag} other{{count} Halbtage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

@@ -18,6 +18,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -28,6 +29,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/payment_term_profile.dart';
+import '../../domain/rental_invoiced_refusal_from_json.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
@@ -36,9 +38,11 @@ import '../../providers/money_providers.dart'
     show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
+import '../../providers/rental_charge_providers.dart' show mayOpenCustomerInvoiceProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
+import '../rental/rental_invoiced_words.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
@@ -367,41 +371,62 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     );
   }
 
-  /// The banner (unknown answer, or what is missing) and the checked invoice.
-  List<Widget> _status(BuildContext context, String workspaceId) {
+  /// What stands in the way: an answer that did not come, a rental another invoice bills, a server too slow, or what is
+  /// missing. Null when nothing does.
+  Widget? _trouble(BuildContext context, String workspaceId) {
     final l = context.l10n;
-    final preview = _attempt.document;
     // Once the business's facts are entered, the same draft is checked again.
     final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
       if (mounted) unawaited(_check(workspaceId));
     });
+    final mayOpen = ref.watch(mayOpenCustomerInvoiceProvider);
+    if (_attempt.isUnknown) {
+      return InlineBanner(
+        key: const ValueKey('standalone-unknown'),
+        icon: Icons.help_outline,
+        text: l.standaloneInvoiceUnknown,
+        actionLabel: l.standaloneInvoiceLookAgain,
+        onAction: _attempt.busy ? null : _look,
+      );
+    }
+    if (_attempt.refusal case final refusal?) {
+      if (rentalInvoicedRefusalOf(refusal) case final billed?) {
+        return InlineBanner(
+          key: const ValueKey('standalone-rental-invoiced'),
+          icon: Icons.error_outline,
+          text: rentalInvoicedText(context, billed),
+          actionLabel: mayOpen ? l.standaloneInvoiceOpen : null,
+          // over the draft, so that the way back leads to it
+          onAction: mayOpen ? () => openRecordOver(context, Routes.invoice(billed.invoiceId)) : null,
+        );
+      }
+    }
+    if (_attempt.stopped) {
+      return InlineBanner(
+        key: const ValueKey('standalone-stopped'),
+        icon: Icons.error_outline,
+        text: l.failureServerTooSlow,
+      );
+    }
+    if (!_attempt.refused && !_attempt.checkUnreached) return null;
+    return InlineBanner(
+      key: const ValueKey('standalone-missing'),
+      icon: Icons.error_outline,
+      text: [
+        if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
+        ?way.note,
+      ].join('\n'),
+      actionLabel: way.label,
+      onAction: way.open,
+    );
+  }
+
+  /// The banner about the attempt, if there is something to say, and the checked invoice.
+  List<Widget> _status(BuildContext context, String workspaceId) {
+    final preview = _attempt.document;
     return [
       const FormGap(),
-      if (_attempt.isUnknown)
-        InlineBanner(
-          key: const ValueKey('standalone-unknown'),
-          icon: Icons.help_outline,
-          text: l.standaloneInvoiceUnknown,
-          actionLabel: l.standaloneInvoiceLookAgain,
-          onAction: _attempt.busy ? null : _look,
-        )
-      else if (_attempt.stopped)
-        InlineBanner(
-          key: const ValueKey('standalone-stopped'),
-          icon: Icons.error_outline,
-          text: l.failureServerTooSlow,
-        )
-      else if (_attempt.refused || _attempt.checkUnreached)
-        InlineBanner(
-          key: const ValueKey('standalone-missing'),
-          icon: Icons.error_outline,
-          text: [
-            if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
-            ?way.note,
-          ].join('\n'),
-          actionLabel: way.label,
-          onAction: way.open,
-        ),
+      ?_trouble(context, workspaceId),
       if (preview != null && preview.ready)
         PreviewedDocumentCard(
           key: const ValueKey('standalone-preview'),

@@ -232,7 +232,7 @@ class _CiiWriter {
       });
       builder.element('ram:SpecifiedLineTradeDelivery', nest: () {
         ram('BilledQuantity', exact?.quantity ?? '$quantity',
-            {'unitCode': exact?.unitCode ?? 'C62'});
+            {'unitCode': exact?.unitCode ?? pieceUnitCode});
       });
       builder.element('ram:SpecifiedLineTradeSettlement', nest: () {
         builder

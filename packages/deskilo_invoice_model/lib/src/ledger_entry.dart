@@ -50,6 +50,11 @@ sealed class LedgerEntry with _$LedgerEntry implements SystemStamped {
     /// `explicit` only by the allocations that name it (a payment of invoices
     /// without a month, posted in the month it arrived).
     @Default('legacy') String allocationMode,
+
+    /// The number of the invoice of its own that bills this charge, such as a
+    /// rental invoiced for itself: the month then does not count it. Null for
+    /// every charge that is on none.
+    String? ownInvoiceNumber,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _LedgerEntry;

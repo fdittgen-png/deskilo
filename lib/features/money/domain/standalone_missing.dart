@@ -40,6 +40,11 @@ enum StandaloneLineFact {
   /// A quotation's or an order's line: the address its goods go to is none of the customer's.
   deliveryAddress('delivery_address'),
 
+  // The rental a line bills: not one of this customer's, cancelled since, or on another line too.
+  rental('rental'),
+  rentalCancelled('rental_cancelled'),
+  rentalTwice('rental_twice'),
+
   // #4433 -- a goods line: what it sells, and what the stock says when it would leave.
   item('item'),
   variant('variant'),

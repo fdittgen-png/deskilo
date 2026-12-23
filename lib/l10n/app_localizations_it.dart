@@ -6667,6 +6667,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billInvoiceTotal => 'Totale fattura';
 
   @override
+  String get billInvoicedSeparately => 'Fatturato separatamente';
+
+  @override
+  String get billInvoicedSeparatelyHint =>
+      'Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.';
+
+  @override
   String get billMonthDocuments => 'I documenti del mese';
 
   @override
@@ -6674,6 +6681,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billNoPlan => 'Non ha alcun piano';
+
+  @override
+  String billOnInvoiceNumber(String number) {
+    return 'Sulla fattura $number';
+  }
 
   @override
   String get billOpenPositions => 'Voci in sospeso';
@@ -41413,6 +41425,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reminderTitle => 'Check-in a breve';
 
   @override
+  String get rentalCancelCredit => 'Stornare la fattura';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Questa prenotazione è sulla fattura $number. Annullarla non cambia la fattura.';
+  }
+
+  @override
+  String rentalCancelledOnInvoice(String number) {
+    return 'Annullato, sulla fattura $number';
+  }
+
+  @override
+  String get rentalLineHint =>
+      'Questa riga viene dal noleggio e non si può modificare qui.';
+
+  @override
+  String rentalLinesTakenOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count noleggi sono stati tolti dal documento: appartengono al cliente precedente.',
+      one: 'Il noleggio è stato tolto dal documento: appartiene al cliente precedente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rentalOnInvoiceRefused(String place, String day, String number) {
+    return '$place del $day è sulla fattura $number.';
+  }
+
+  @override
+  String get rentalsCancelledUnread =>
+      'Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura.';
+
+  @override
   String get repartitionAction => 'Ripartisci una spesa';
 
   @override
@@ -51579,6 +51633,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'una quantità superiore a zero con al massimo sei decimali';
 
   @override
+  String get standaloneFieldRental =>
+      'questo noleggio non è di questo cliente. Rimuova la riga';
+
+  @override
+  String get standaloneFieldRentalCancelled =>
+      'questo noleggio è stato annullato. Rimuova la riga';
+
+  @override
+  String get standaloneFieldRentalTwice =>
+      'questo noleggio è anche su un’altra riga. Rimuova una delle due';
+
+  @override
   String get standaloneFieldService =>
       'un servizio del catalogo che è in offerta';
 
@@ -51817,6 +51883,21 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$countString forfait',
       one: '$countString forfait',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitHalfDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString mezze giornate',
+      one: '$countString mezza giornata',
     );
     return '$_temp0';
   }

@@ -14,6 +14,7 @@ import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
+import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/service_fulfilment_providers.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -191,6 +192,10 @@ List<Override> _contractOverrides(
   // #4690 — the places each space rents out, and their prices.
   spaceRentalRepositoryProvider.overrideWith(
     (ref) => demoSpaceRentals(fixture, demoOpenSpace(ref)),
+  ),
+  // which of these rentals are on an invoice, read from the space's own invoices
+  rentalChargeRepositoryProvider.overrideWith(
+    (ref) => demoRentalCharges(fixture, demoOpenSpace(ref)),
   ),
   // #3294 step 3 — the sales figures of each space, from its own invoices and
   // the rooms it rents (Leipzig rents none).
