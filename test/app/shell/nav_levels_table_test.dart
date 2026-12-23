@@ -58,6 +58,7 @@ const _keysBefore = <String>{
   'drawer-payment-config',
   'drawer-purchases',
   'drawer-suppliers',
+  'drawer-fee-statements', // the freelance teachers' fees
   'drawer-purchase-orders',
   'drawer-purchase-approvals',
   'drawer-purchases-to-pay',
