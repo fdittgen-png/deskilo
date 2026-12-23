@@ -84,7 +84,7 @@ class PurchaseOrderForm {
   String? recipientFrom;
 
   /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
-  late final PurchaseOrderStarts starts = PurchaseOrderStarts(lines, stored: order != null);
+  late final PurchaseOrderStarts starts = PurchaseOrderStarts.of(order, lines);
   DateTime? expectedOn;
   DateInputProblem? expectedProblem;
   int lines;
@@ -122,6 +122,9 @@ class PurchaseOrderForm {
     }
   }
 
+  /// The address the order is to be mailed to, as it stands in the form.
+  String get typedAddress => fields.values['email'] ?? '';
+
   /// #4518, #4521 -- what the order and its lines start from (see `startFromSupplier`); the order's own part is put in here.
   Future<void> _propose(BuildContext context, WidgetRef ref, VoidCallback refresh, {bool order = false}) async {
     final supplier = supplierId;
@@ -136,7 +139,7 @@ class PurchaseOrderForm {
       expectedOn: expectedOn,
     );
     final started = await scope.start(context, ref, order: order, stillCurrent: () => supplierId == supplier);
-    if (started?.contactName case final name?) recipientFrom = name;
+    if (started?.contactName != null || typedAddress.isEmpty) recipientFrom = started?.contactName;
     if (started?.expectedOn case final day?) expectedOn = day;
     refresh();
   }
@@ -162,7 +165,7 @@ class PurchaseOrderForm {
     supplierId: supplierId,
     expectedOn: expectedOn,
     note: fields.values['note'] ?? '',
-    recipientEmail: fields.values['email'] ?? '',
+    recipientEmail: starts.recipientOf(typedAddress),
     lines: [
       for (var i = 0; i < lines; i++)
         PurchaseOrderLineDraft(
@@ -325,6 +328,7 @@ class PurchaseOrderForm {
         controller: fields['email'],
         fieldKey: 'email',
         label: l10n.purchaseOrderEmail,
+        readOnly: starts.standIn != null, // half an invented address would be saved as it stands
         helper: recipientFrom == null ? null : l10n.purchaseOrderRecipientFromContact(recipientFrom!),
         keyboardType: TextInputType.emailAddress,
         autofillHints: const [AutofillHints.email],

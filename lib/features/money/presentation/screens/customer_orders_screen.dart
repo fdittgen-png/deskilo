@@ -18,6 +18,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -104,7 +105,7 @@ class _Body extends ConsumerWidget {
     final remaining = deliveriesOn && ref.watch(orderListViewProvider) == OrderListView.remaining;
     final names = quoteCustomerNames(
       // an order may be of a customer met once, whom the customer list leaves out
-      ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
+      partiesForForm(ref.watch(billingCustomersWithOneTimeProvider(workspaceId)), filming: ref.watch(recordingPrivacyProvider)).value ?? const [], // empty-ok: the names only label the rows
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

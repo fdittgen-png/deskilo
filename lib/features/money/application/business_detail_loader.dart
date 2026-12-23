@@ -10,7 +10,11 @@ import '../domain/supplier_payables_page.dart';
 class BusinessDetailLoader {
   /// The repositories are asked for when a page is read: a sheet of one
   /// direction never builds the other direction's repository.
-  const BusinessDetailLoader(this._receivables, this._payables);
+  const BusinessDetailLoader(
+    BusinessReceivablesRepository Function() receivables,
+    BusinessPayablesRepository Function() payables,
+  ) : _receivables = receivables,
+      _payables = payables;
 
   final BusinessReceivablesRepository Function() _receivables;
   final BusinessPayablesRepository Function() _payables;

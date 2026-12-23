@@ -179,7 +179,7 @@ class _NextBody extends ConsumerWidget {
           : const SectionLoading(key: ValueKey('me-overview-next-loading'));
     }
     // #3634 -- the classes the person holds a place in, from the same hosts and window.
-    final sessions = ref.watch(mySessionsComposerProvider(query)).value;
+    final sessions = ref.watch(shownMySessionsProvider(query));
     final next = nextCommitmentOf(composition, ref.watch(clockProvider).now(), sessions: sessions);
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);

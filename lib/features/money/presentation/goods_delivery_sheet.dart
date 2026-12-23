@@ -23,7 +23,7 @@ import '../domain/document_handover.dart' show HandoverAddress;
 import '../domain/order_delivery.dart';
 import '../providers/goods_delivery_providers.dart';
 import 'orders/partial_delivery_field.dart' show partialDeliverySourceText;
-import 'widgets/document_handover_lines.dart' show handoverAddressText;
+import 'widgets/document_handover_lines.dart' show handoverAddressText, shownHandoverAddress;
 
 /// Opens the sheet over the lines [open] of [document]; [delivery] is what the server says of an order's lines (null for an
 /// invoice and a quote); [destinations] is the address each line goes to.
@@ -127,10 +127,12 @@ class _DeliveryForm {
     ],
     for (final (i, group) in groups.indexed) ...[
       if (groups.length > 1) ...[
-        Text(
-          _groupTitle(l10n, group.to),
-          key: ValueKey('goods-deliver-to-$i'),
-          style: Theme.of(context).textTheme.titleSmall,
+        Consumer(
+          builder: (context, ref, _) => Text(
+            _groupTitle(ref, l10n, group.to),
+            key: ValueKey('goods-deliver-to-$i'),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
         ),
         const FormGap.small(),
       ],
@@ -142,8 +144,9 @@ class _DeliveryForm {
   ];
 
   /// The address a group of lines goes to, in words.
-  String _groupTitle(AppLocalizations l10n, HandoverAddress? to) =>
-      to == null ? l10n.goodsDeliverNoAddress : l10n.handoverAddressLine(handoverAddressText(l10n, to.draft));
+  String _groupTitle(WidgetRef ref, AppLocalizations l10n, HandoverAddress? to) => to == null
+      ? l10n.goodsDeliverNoAddress
+      : l10n.handoverAddressLine(handoverAddressText(l10n, shownHandoverAddress(ref)(to)));
 
   /// The quantity of [r], locked when no part of the line may leave, with the choice to leave it for later when the rest
   /// of the order may go without it.

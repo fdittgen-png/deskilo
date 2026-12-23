@@ -114,6 +114,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
           issuedAt: i.issuedAt,
           dueOn: null,
           memberName: i.memberName,
+          memberId: i.memberId,
           currency: i.currency,
           totalCents: i.totalCents,
           stillDueCents: cents,

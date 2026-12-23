@@ -311,7 +311,7 @@ final class BankWorkListProvider
   }
 }
 
-String _$bankWorkListHash() => r'e37dbb26786a6722552304d8210c3c11e34367a8';
+String _$bankWorkListHash() => r'9263203ccda8455daeb09703cac53fed6efcdd90';
 
 /// The work list of one statement: its movements with what each may
 /// settle, matched once per load against the space's open invoices.

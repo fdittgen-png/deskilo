@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -86,7 +88,7 @@ class _LinkInboxDialogState extends ConsumerState<_LinkInboxDialog> {
       for (final s in widget.detail.sources)
         if (s.fromInbox) s.id,
     };
-    final inbox = ref.watch(eInvoiceInboxProvider(widget.workspaceId));
+    final inbox = ref.watch(eInvoiceInboxProvider(widget.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     // #3680 — the inbox is offered as read, or its failure is said.
     final standIn = ReadsAnswer.of([inbox]).standIn(
       onRetry: () => ref.invalidate(eInvoiceInboxProvider(widget.workspaceId)),

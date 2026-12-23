@@ -94,7 +94,7 @@ Future<(InMemorySessionTimetable, List<String>)> _pump(
           sessionTimetable: timetable,
         ),
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet(),
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
       ],
       child: const DeskiloApp(),

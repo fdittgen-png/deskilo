@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/customer_name_text.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/billing_customer.dart';
@@ -40,7 +42,7 @@ class RentalCustomerField extends ConsumerWidget {
       workspaceId: workspaceId,
       onMade: onChanged,
       builder: (add) => AsyncReadBody<List<BillingParty>>.part(
-        value: ref.watch(billingCustomersProvider(workspaceId)),
+        value: ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
         onRetry: () => ref.invalidate(billingCustomersProvider(workspaceId)),
         data: (all) {
           final offered = {
