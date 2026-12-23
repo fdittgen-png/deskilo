@@ -39792,6 +39792,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le mode tournage est actif : chaque nom, adresse électronique, numéro de téléphone, adresse postale et photo affiché appartient à une personne inventée. Le plan, les réservations et les montants sont bien ceux de cet espace. Désactivez-le dans les Réglages une fois le tournage terminé.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'Impossible tant que le mode tournage est actif : le document montre les vraies coordonnées de la personne. Téléchargez-le ou partagez-le, ou désactivez d\'abord le mode tournage.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'Impossible tant que le mode tournage est actif : ce formulaire affiche une personne inventée, et l\'enregistrer écraserait les vraies coordonnées de quelqu\'un. Désactivez d\'abord le mode tournage.';
 

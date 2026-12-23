@@ -58,6 +58,7 @@ const Map<String, String> _exempt = {
 
 /// The files of the pages' folders that read the invoices as the server sent them, each with what it makes of them.
 const Map<String, String> _trueInvoices = {
+  'note_money_records_of_money.dart': 'the customer a stored note names',
   'sent_invoice.dart': 'the start of every action: finds the true invoice behind the shown one',
   'recapitulative_actions.dart': 'the statement to the tax office',
   'document_policies.dart': 'waits for the archive a document is made from',

@@ -67,7 +67,8 @@ class MoneyMemberDocuments {
     await warmLetterDocProviders(_ref, docId);
     if (!_context.mounted) return;
     final me = _ref.read(myMemberProvider).value;
-    final names = await _ref.read(memberNamesProvider.future);
+    // the letter names the true person, whatever the pages show
+    final names = await _ref.read(memberNamesAsSentProvider);
     if (me == null || !_context.mounted) return;
     // #496 — MY documents print in MY language chain.
     final language = resolveMemberReportLanguage(_ref,
@@ -189,9 +190,8 @@ class MoneyMemberDocuments {
     final settlement = settlementOfPeriod(statement.period, member.id,
         await _ref.read(invoicesProvider.future),
         await _ref.read(invoiceMatchesProvider.future), currency: workspace.currencyCode);
+    final memberName = (await _ref.read(memberNamesAsSentProvider))[member.id] ?? '';
     if (!context.mounted) return;
-    final memberName =
-        _ref.read(memberNamesProvider).value?[member.id] ?? '';
     final monthLabel = appFormatOf(context).dates(DateShape.monthYear).format(month);
 
     final strings = _billStrings(l10n, statement, locale, month);

@@ -204,7 +204,7 @@ class AccountingExportRun {
     reference: taxReference, dayOf: workspaceDayOf,
   );
   // #3680 — an export waits for every name; a failed read fails the run.
-  memberNames = await ref.read(memberNamesProvider.future);
+  memberNames = await ref.read(memberNamesAsSentProvider);
   if (!context.mounted) return;
   noteDevelopmentBooks(context, development: development);
   await _perform();

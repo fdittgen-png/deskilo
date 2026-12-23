@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_banner.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
@@ -71,6 +72,8 @@ Future<void> runReportActions(
   );
   if (choice == null || !context.mounted) return;
   if (choice == _ReportOutput.quick) {
+    // the view shows the document itself, with the true people
+    if (documentRefusedWhileRecording(context, ref)) return;
     final InvoiceReport? report;
     try {
       report = render!();

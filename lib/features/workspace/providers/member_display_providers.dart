@@ -64,6 +64,17 @@ Future<Map<String, String>> memberNames(Ref ref) async {
   // and the kiosk print comes through here, so while filming mode is on
   // none of them can print a real one. Watched BEFORE the gap (#1218).
   final recording = ref.watch(recordingPrivacyProvider);
+  final names = await readMemberNames(ref);
+  if (!recording) return names;
+  return {
+    for (final entry in names.entries)
+      entry.key: recordingName(entry.key, entry.value),
+  };
+}
+
+/// The names of the active workspace's members as the server and the wired sources send them. A page reads
+/// [memberNamesProvider]; what is printed, exported or stored reads memberNamesAsSentProvider.
+Future<Map<String, String>> readMemberNames(Ref ref) async {
   final readers = [for (final source in ref.watch(memberNameSourcesProvider)) source(ref)];
   final repository = ref.watch(workspaceRepositoryProvider);
   final workspaceId = await currentWorkspaceId(ref);
@@ -79,11 +90,7 @@ Future<Map<String, String>> memberNames(Ref ref) async {
       if ((names[key] ?? '').trim().isEmpty && value.trim().isNotEmpty) names[key] = value;
     }
   }
-  if (!recording) return names;
-  return {
-    for (final entry in names.entries)
-      entry.key: recordingName(entry.key, entry.value),
-  };
+  return names;
 }
 
 /// user id → profile for the active workspace's members (#224): the
@@ -106,6 +113,14 @@ Future<Map<String, Profile>> memberProfiles(Ref ref) async {
     final refresh = Timer(PresenceRules.heartbeatInterval, ref.invalidateSelf);
     ref.onDispose(refresh.cancel);
   }
+  final profiles = await readMemberProfiles(ref);
+  // Filming mode replaces the people and keeps the page.
+  return {for (final MapEntry(:key, :value) in profiles.entries) key: recording ? recordingProfile(value) : value};
+}
+
+/// The profiles of the active workspace's members by user id, as the server sends them. A page reads
+/// [memberProfilesProvider]; what is printed or sent reads memberProfilesAsSentProvider.
+Future<Map<String, Profile>> readMemberProfiles(Ref ref) async {
   final members = await ref.watch(workspaceMembersProvider.future);
   // A managed member (#962) has no account and therefore no profile;
   // its empty user id must never reach the query, where PostgREST
@@ -117,8 +132,7 @@ Future<Map<String, Profile>> memberProfiles(Ref ref) async {
   final profiles = await ref
       .watch(memberProfileRepositoryProvider)
       .fetchProfiles(members.first.workspaceId, ids);
-  // Filming mode replaces the people and keeps the page.
-  return {for (final p in profiles) p.id: recording ? recordingProfile(p) : p};
+  return {for (final p in profiles) p.id: p};
 }
 
 /// One member's profile, read once: for a page that names a person and has no use for the refresh [memberProfiles]

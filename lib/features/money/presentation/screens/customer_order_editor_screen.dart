@@ -21,6 +21,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
@@ -122,8 +123,10 @@ class _OrderForm extends ChangeNotifier {
   /// business keeps payment-term profiles (#4712).
   OrderDraftInput? input(BuildContext context, {required bool namesTerms}) {
     final subject = doc.subject;
-    final party = oneTime.on ? oneTime.check(context.l10n) : null;
-    if (oneTime.on && party == null) return null;
+    // an invented customer is not sent: the order keeps the one it names
+    final entered = oneTime.on && !oneTime.filmed;
+    final party = entered ? oneTime.check(context.l10n) : null;
+    if (entered && party == null) return null;
     if (subject == null && party == null) return null;
     // the order's day replaces its lines' days, as the server stores them: cleared later, the lines keep it
     doc.giveLinesDay(doc.endDate);
@@ -393,7 +396,9 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final oneTime = _form.oneTime;
     final own = customers.where((c) => c.subjectId == doc.subject).firstOrNull;
     // a draft of a one-time customer never confirmed opens on its form, as it was entered
-    if (own != null && own.oneTime && !_form.typeFixed) oneTime.takeFrom(own);
+    if (own != null && own.oneTime && !_form.typeFixed) {
+      oneTime.takeFrom(own, filming: ref.watch(recordingPrivacyProvider));
+    }
     // the switch is offered while the order has no customer of the list: before its first save, or for its own
     // one-time customer until the first confirmation
     final offersOneTime = MoneyViewData.gates(ref).oneTimeCustomersOn && !_form.typeFixed &&

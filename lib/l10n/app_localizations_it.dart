@@ -39687,6 +39687,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La modalità ripresa è attiva: ogni nome, indirizzo e-mail, numero di telefono, indirizzo e fotografia sullo schermo appartiene a una persona inventata. La piantina, le prenotazioni e gli importi sono davvero quelli di questo spazio. La disattivi nelle Impostazioni quando ha finito di riprendere.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'Non mentre la modalità ripresa è attiva: il documento mostra i dati reali della persona. Lo scarichi o lo condivida, oppure disattivi prima la modalità ripresa.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'Non mentre la modalità ripresa è attiva: questo modulo mostra una persona inventata, e salvarlo sovrascriverebbe i dati reali di qualcuno. Disattivi prima la modalità ripresa.';
 

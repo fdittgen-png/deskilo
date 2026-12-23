@@ -9,6 +9,7 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
@@ -52,6 +53,7 @@ Future<({FakeCustomerOrderRepository orders, FakeBillingCustomerRepository custo
   WidgetTester tester,
   Widget screen, {
   Set<WorkspaceFeature> features = _on,
+  bool recording = false,
   Future<void> Function(FakeCustomerOrderRepository orders, String workspaceId)? before,
 }) async {
   tester.view.physicalSize = const Size(900, 2400);
@@ -72,6 +74,7 @@ Future<({FakeCustomerOrderRepository orders, FakeBillingCustomerRepository custo
     router: router,
     overrides: [
       ...standardTestOverrides(),
+      recordingPrivacyProvider.overrideWithValue(recording),
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       // these pages are reached with the customers' feature on
@@ -181,6 +184,33 @@ void main() {
     );
     expect(find.byKey(const ValueKey('order-one-time-switch')), findsNothing);
     expect(find.byKey(const ValueKey('order-customer')), findsOneWidget);
+  });
+
+  testWidgets('a draft saved while the app is being filmed keeps its one-time customer', (tester) async {
+    final setup = await _open(
+      tester,
+      const CustomerOrderEditorScreen(orderId: 'order-1'),
+      recording: true,
+      before: (orders, workspaceId) => orders.saveDraft(
+        workspaceId,
+        input: const OrderDraftInput(
+          subjectId: null,
+          lines: [],
+          oneTimeParty: BillingPartyDraft(firstName: 'Jeanne', lastName: 'Martin', city: 'Pezenas'),
+          requestId: 'req-1',
+        ),
+      ),
+    );
+    expect(find.byKey(const ValueKey('order-one-time-form')), findsOneWidget);
+    expect(find.textContaining('Martin'), findsNothing);
+    int saves() => setup.orders.calls.where((c) => c == 'saveDraft').length;
+    final before = saves();
+    await _tap(tester, 'order-save-draft');
+    expect(saves(), before + 1, reason: 'the draft was saved');
+    final stored = (await setup.customers.fetch(setup.workspaceId, includeOneTime: true))
+        .where((c) => c.oneTime)
+        .single;
+    expect((stored.draft.firstName, stored.draft.lastName, stored.draft.city), ('Jeanne', 'Martin', 'Pezenas'));
   });
 
   testWidgets('the order\'s page says the customer was met once, and keeps it in the list', (tester) async {

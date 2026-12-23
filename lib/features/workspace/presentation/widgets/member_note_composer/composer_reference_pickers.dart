@@ -11,6 +11,8 @@ import '../../../../../core/i18n/app_format.dart';
 import '../../../../../core/i18n/format_controller.dart';
 import '../../../../../core/i18n/reference_when.dart';
 import '../../../../../core/l10n/context_l10n.dart';
+import '../../../../../core/privacy/recording_privacy.dart';
+import '../../../../../core/privacy/recording_providers.dart';
 import '../../../../../core/time/calendar_days.dart';
 import '../../../../../core/time/clock.dart';
 import '../../../../../core/trace/trace_logger.dart';
@@ -29,8 +31,8 @@ import '../note_record_open.dart';
 import '../ref_picker_sheet.dart';
 
 mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
-  /// Inserts [token] at the caret, as the composer does.
-  void insertToken(String token);
+  /// Inserts [token] at the caret, as the composer does; [sent] is what the stored note carries in its place.
+  void insertToken(String token, {String? sent});
 
   /// The label a reservation reference carries: who · space · when —
   /// the name matters because ANY participant's booking or check-in can
@@ -51,6 +53,21 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
     return [who, space, when].where((p) => p.isNotEmpty).join(' · ');
   }
 
+  /// The name a stored mention of [picked] carries: the page's own, and while the app is being filmed the true one. The
+  /// id is a member's in a conversation of the business and an account's in a group across businesses. Null when the page
+  /// invents the name and the true one is not known.
+  Future<String?> _trueNameOf(({String id, String name}) picked) async {
+    if (!ref.read(recordingPrivacyProvider)) return picked.name;
+    final names = await ref.read(memberNamesAsSentProvider);
+    if (names[picked.id] case final name?) return name;
+    final members = await ref.read(workspaceMembersProvider.future);
+    final memberId = members.where((m) => m.userId == picked.id).firstOrNull?.id;
+    if (names[memberId] case final name?) return name;
+    // a group across businesses may name its people itself, untouched by the recording
+    final invented = {for (final id in [picked.id, ?memberId]) recordingName(id, picked.name)};
+    return invented.contains(picked.name) ? null : picked.name;
+  }
+
   Future<void> pickMention() async {
     final picked = await showAppSheet<({String id, String name})>(
       context: context,
@@ -69,10 +86,13 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
         ),
       ),
     );
-    if (picked == null) return;
-    insertToken(widget.mentionTokens
-        ? mentionToken(picked.id, picked.name)
-        : '@${picked.name}');
+    if (picked == null || !mounted) return;
+    final name = await _trueNameOf(picked);
+    if (!mounted) return;
+    // nobody is mentioned under an invented name
+    if (name == null) return AppSnack.error(context, context.l10n.readStateFailed);
+    String token(String name) => widget.mentionTokens ? mentionToken(picked.id, name) : '@$name';
+    insertToken(token(picked.name), sent: token(name));
   }
 
   Future<void> pickReservation() async {
@@ -93,6 +113,7 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
             );
     final spaceNames = await ref.read(targetNamesProvider.future);
     final memberNames = await ref.read(memberNamesProvider.future);
+    final trueNames = await ref.read(memberNamesAsSentProvider);
     if (!mounted) return;
     final reservations = window
         .where((r) =>
@@ -137,11 +158,11 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
     final picked =
         reservations.where((r) => r.id == pickedId).firstOrNull;
     if (picked == null || !mounted) return;
-    insertToken(reservationToken(
-        picked.id,
-        // #1179 — baked in the WORKSPACE's language, not this phone's.
-        _reservationLabel(picked, spaceNames, memberNames,
-            referenceLocale(ref, context))));
+    // #1179 — baked in the WORKSPACE's language, not this phone's.
+    final locale = referenceLocale(ref, context);
+    String token(Map<String, String> names) =>
+        reservationToken(picked.id, _reservationLabel(picked, spaceNames, names, locale));
+    insertToken(token(memberNames), sent: token(trueNames));
   }
 
   Future<void> pickSpace() async {
@@ -225,7 +246,7 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       if (mounted) showRecordReadFailed(context, e, () => pickRecord(kind));
       return;
     }
-    final (:candidates, :baked, :facets, :formatAmount) = choices;
+    final (:candidates, :baked, :shown, :facets, :formatAmount) = choices;
 
     if (!mounted) return;
     if (candidates.isEmpty) {
@@ -249,6 +270,9 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       formatAmount: formatAmount,
     );
     if (picked == null || !mounted) return;
-    insertToken(recordToken(kind, picked, baked[picked] ?? picked));
+    insertToken(
+      recordToken(kind, picked, shown[picked] ?? baked[picked] ?? picked),
+      sent: recordToken(kind, picked, baked[picked] ?? picked),
+    );
   }
 }

@@ -39339,6 +39339,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Filming mode is on: every name, e-mail, telephone number, address and photograph on screen belongs to an invented person. The plan, the bookings and the figures are this workspace\'s own. Switch it off in Settings when you have finished filming.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'Not while filming mode is on: the document shows the person\'s real details. Download or share it, or switch filming mode off first.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'Not while filming mode is on: this form is showing an invented person, and saving it would write that over somebody\'s real details. Switch filming mode off first.';
 

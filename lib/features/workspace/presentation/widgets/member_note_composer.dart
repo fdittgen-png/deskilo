@@ -86,6 +86,18 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   final _body = TextEditingController();
   bool _sending = false;
 
+  /// What is stored for a token whose label the page invents while the app is being filmed.
+  final Map<String, String> _sentTokens = {};
+
+  /// [text] as it is stored: every reference with its true label.
+  String _asSent(String text) {
+    var sent = text;
+    for (final MapEntry(key: shown, value: stored) in _sentTokens.entries) {
+      sent = sent.replaceAll(shown, stored);
+    }
+    return sent;
+  }
+
   /// How close to the limit the counter appears (#821).
   static const int _counterFrom = 100;
 
@@ -121,7 +133,8 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   /// Inserts [token] at the caret (or the end), padded with spaces so
   /// the link never glues to a word.
   @override
-  void insertToken(String token) {
+  void insertToken(String token, {String? sent}) {
+    if (sent != null && sent != token) _sentTokens[token] = sent;
     final selection = _body.selection;
     final next = textWithToken(_body.text,
         start: selection.isValid ? selection.start : null, end: selection.isValid ? selection.end : null, token: token);
@@ -153,7 +166,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
       };
 
   Future<void> _send() async {
-    final typed = _body.text.trim();
+    final typed = _asSent(_body.text.trim());
     if (typed.isEmpty || _sending) return;
     final quoted = widget.quoted;
     // The quote leads the body: the bubble splits it back off and
@@ -194,7 +207,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
           autofocus: widget.autofocus,
           maxLength: MemberNoteRules.maxLength,
           onChanged: (text) {
-            widget.onChanged?.call(text);
+            widget.onChanged?.call(_asSent(text)); // a draft is stored too
             if (widget.compact) setState(() {});
           },
           label: l10n.memberNoteHint,

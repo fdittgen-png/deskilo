@@ -28,11 +28,14 @@ class MoneyNoteRecords implements NoteMoneyRecords {
   @override
   Future<List<NoteInvoice>> invoices(WidgetRef ref) async {
     final invoices = await ref.read(shownInvoicesReadProvider);
+    // a stored note names the true customer
+    final customers = {for (final i in await ref.read(invoicesProvider.future)) i.id: i.memberName};
     final matches = await ref.read(invoiceMatchesProvider.future);
     return [
       for (final invoice in invoices)
         (
           invoice: invoice,
+          customer: customers[invoice.id] ?? (throw InvoiceNotInArchive(invoice.id)),
           standing: _standingOf(invoiceLifecycleOf(invoice, matches[invoice.id], all: invoices, matches: matches)),
         ),
     ];

@@ -46,10 +46,22 @@ class OrderOneTimeCustomer {
   /// Whether the fields were taken already (from a draft read, or typed).
   bool get started => _party != null;
 
-  /// Takes the one-time customer [customer] of a draft read back into the fields, once, with the switch on.
-  void takeFrom(BillingParty customer) {
-    if (_party != null) return;
+  /// Whether the fields came from a draft read back, not from the seller.
+  bool _read = false;
+
+  /// Whether the fields show an invented customer: they are read only then, and a save leaves the stored one alone.
+  bool get filmed => _filmed;
+  bool _filmed = false;
+
+  /// Takes the one-time customer [customer] of a draft read back into the fields, once, with the switch on. While
+  /// [filming] the customer is the invented one; the fields are taken again when filming starts or ends, so that a
+  /// true customer does not stay on the page and an invented one is never saved.
+  void takeFrom(BillingParty customer, {required bool filming}) {
+    if (_party != null && (!_read || filming == _filmed)) return;
+    _party?.dispose();
     _party = BillingPartyFields(customer.draft);
+    _read = true;
+    _filmed = filming;
     on = true;
   }
 
@@ -118,8 +130,8 @@ class OrderOneTimeCustomerFields extends ConsumerWidget {
         children: state.party.widgets(
           context.l10n,
           onChanged,
-          enabled: !locked,
-          lookupWorkspaceId: gates.customerLookupOn ? business?.id : null,
+          enabled: !locked && !state.filmed,
+          lookupWorkspaceId: gates.customerLookupOn && !state.filmed ? business?.id : null,
         ),
       ),
     );
