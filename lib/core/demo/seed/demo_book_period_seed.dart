@@ -3,12 +3,15 @@
 // #2365 — the demo space's books: last year closed by its owner and exported
 // once to the accountant; #2370 the studio connected to Pennylane.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../features/money/domain/accounting_connection.dart';
 import '../../../features/money/domain/accounting_target.dart';
 import '../data/accounting_connection_repository.dart';
 import '../data/book_period_repository.dart';
 
+/// Last year closed by its owner and exported once; the studio's own periods start from it.
+@visibleForTesting
 FakeBookPeriodRepository seedDemoBookPeriods(DateTime now, {String? actor}) =>
     FakeBookPeriodRepository(
       today: now,
@@ -38,6 +41,28 @@ FakeBookPeriodRepository seedDemoBookPeriods(DateTime now, {String? actor}) =>
           exportedByMemberId: actor,
         ),
       ],
+    );
+
+/// The studio's periods: last year as above, and the month before last handed
+/// to the accountant on the first morning after it. That month then adds up.
+/// The credit note issued for it a few days later belongs to the month after,
+/// which nobody has sent yet (in January the file of last year holds it).
+FakeBookPeriodRepository seedDemoStudioPeriods(DateTime now, {String? actor}) =>
+    seedDemoBookPeriods(now, actor: actor)..exports.insert(
+      0,
+      BookExport(
+        id: 'demo-export-month',
+        formatId: 'accountant_csv',
+        from: DateTime(now.year, now.month - 2),
+        to: DateTime(now.year, now.month - 1, 0),
+        sha256: 'd' * 64,
+        byteCount: 2417,
+        rowCount: 9,
+        documentCount: 9,
+        closedPeriod: false,
+        exportedAt: DateTime(now.year, now.month - 1, 1, 8),
+        exportedByMemberId: actor,
+      ),
     );
 
 /// The studio's books handed to Pennylane through a token connection: the

@@ -5,8 +5,10 @@
 // day, day, week, month, year, or one flat price) for a band of counts. A place without lines takes its parent's only
 // when the owner says so. The server quotes and charges (price_rule_quote); these are the shapes it answers with.
 import 'price_units.dart';
+import 'rental_series.dart';
 
 export 'price_units.dart' show PriceUnit;
+export 'rental_series.dart';
 
 /// What a rate card prices: the four kinds of place a rental applies to, and a room of the studio, hired by the
 /// practitioners who reserve it for their own work.
@@ -153,6 +155,15 @@ abstract interface class SpaceRentalRepository {
 
   /// Rents a place as [ask] says.
   Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask);
+}
+
+/// A place rented out every week or month in one request, and its dates before that.
+abstract interface class RentalSeriesRepository {
+  /// The dates [ask] falls on, each free or taken, with its amount; nothing is booked.
+  Future<RentalSeriesDates> seriesDates(RentalSeriesAsk ask);
+
+  /// Rents every free date of [ask] to [customerId], once per [requestId]; a refusal books none.
+  Future<RentalSeriesBooked> rentSeries(RentalSeriesAsk ask, {required String requestId, required String customerId});
 }
 
 /// A site is booked in a single transaction, using the amounts displayed for every level.

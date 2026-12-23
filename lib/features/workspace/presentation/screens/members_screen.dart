@@ -33,7 +33,16 @@ import '../widgets/members_list_table.dart';
 /// Owner-only member management: role overview, subscription percentage
 /// assignment (#128, ADR 0008), pause/reactivate (spec §7.2).
 class MembersScreen extends ConsumerWidget {
-  const MembersScreen({super.key, this.desk, this.deskActions = const []});
+  const MembersScreen({
+    super.key,
+    this.desk,
+    this.deskActions = const [],
+    this.notice = const SizedBox.shrink(),
+  });
+
+  /// What the business has to know about its members, above the list at every
+  /// width; nothing while there is nothing to say.
+  final Widget notice;
 
   /// #3618 — what a large window shows instead of the list (the members'
   /// records table), with [deskActions] before the list's own actions.
@@ -150,7 +159,7 @@ class MembersScreen extends ConsumerWidget {
             ..._appBarActions(context, ref, me, features, desk: true),
           ],
         ),
-        body: body,
+        body: Column(children: [notice, Expanded(child: body)]),
       );
     }
 
@@ -167,6 +176,7 @@ class MembersScreen extends ConsumerWidget {
                 children: [
                   // #606 — contextual how-to; gated inside the widget.
                   const HelpHint(HelpHintId.members),
+                  notice,
                   Expanded(
                     child: MembersListTable(
                       members: members,

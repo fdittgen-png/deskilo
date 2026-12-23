@@ -182,12 +182,12 @@ select public.create_workspace_once('00000000-0000-4000-8000-0000000040e3', 'HOU
   'Europe/Berlin', 'prod', false, null, null);
 select throws_ok(format('select public.create_organisation_house_once(%L, %L, %L, %L, %L, %L, %L)',
     pg_temp.id('org'), 'HOUSE-Y', 'DE', 'EUR', 'Europe/Berlin', 'de', '00000000-0000-4000-8000-0000000040e3'),
-  '22023', 'this request id already created another business',
+  'DKN02', 'this request id already created another business',
   'a request id used for another business is refused');
 
 select throws_ok(format('select public.create_organisation_house_once(%L, %L, %L, %L, %L, %L, %L)',
     pg_temp.id('org'), 'HOUSE-Z', 'DE', 'EUR', 'Europe/Berlin', 'xx', gen_random_uuid()),
-  '22023', 'the language is one of en, fr, de, es, it', 'a language the documents do not speak is refused');
+  'DKN02', 'the language is one of en, fr, de, es, it', 'a language the documents do not speak is refused');
 
 -- ── the prices are named ──
 select lives_ok(format('select public.clear_house_prices_pending(%L)', pg_temp.id('milan')),

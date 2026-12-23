@@ -37,6 +37,7 @@ import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
 import 'package:deskilo/core/demo/data/money/demo_invoice_mail.dart';
 import 'package:deskilo/core/demo/data/money/demo_outbox.dart';
+import 'package:deskilo/core/demo/data/money/demo_period_check.dart';
 import 'package:deskilo/core/demo/data/money/demo_reminder_mail.dart';
 import 'package:deskilo/core/demo/data/money/demo_vies_repository.dart';
 import 'package:deskilo/core/demo/data/offline_identity_connector.dart';
@@ -293,7 +294,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // holds answers per space (demo_space_routing.dart).
       workspaceListRepositoryProvider.overrideWithValue(fixture.workspaces),
       ...demoSpaceOverrides(fixture),
-      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
+      ...demoGuestPassOverrides(fixture), demoCustomerStatementOverride(fixture), demoPeriodCheckOverride(fixture), ...demoTillLayoutOverrides(), ...demoReceiptPrinterOverrides(), ...demoTillJournalOverrides(fixture.seededAt), // #3308, #3673, #4448, #4368, #4371
       placeFeedbackRepositoryProvider.overrideWithValue(FakePlaceFeedbackRepository()),
       usagePreparationProvider.overrideWithValue(const FakeUsagePreparation()), // #2590
       viesRepositoryProvider.overrideWithValue(DemoViesRepository(vatIdOf: (memberId) => demoVatIdOf(fixture.profiles, memberId), now: () => fixture.seededAt)), // #2354 #3963

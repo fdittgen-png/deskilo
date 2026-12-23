@@ -214,7 +214,7 @@ Vuole prenotare, fatturare e gestire per conto di qualcuno che non ha ancora un 
 **Passaggi**
 
 1. Attivi **Profili gestiti** in [Funzionalità](app:/features).
-2. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito** e compili l’identità.
+2. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito** e compili l’identità. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
 3. Quando la persona è pronta, apra la sua pagina e scelga **Consegna alla persona**. Crea un codice personale legato al profilo.
 
 **Da sapere**

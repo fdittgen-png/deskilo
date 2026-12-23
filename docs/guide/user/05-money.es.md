@@ -33,6 +33,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
 - Pulse el icono PDF junto al mes para exportar la factura.
@@ -580,7 +581,7 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Pasos**
 
-1. En el plano, marque la planta como alquilada: en **Plantas** aparece «Planta alquilada: sus salas solo se reservan dentro de un alquiler».
+1. En el plano, abra **Reservable en su totalidad** en la planta y active **Otra persona nos alquila esta planta**; o actívelo en **Salas alquiladas**, en **Plantas**. Sus salas solo se reservan entonces dentro de un alquiler.
 2. Abra [Compras](app:/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.

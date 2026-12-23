@@ -158,7 +158,7 @@ class _StatementDeskState extends State<StatementDesk> {
     final settlement = widget.settlement;
     final account = widget.account;
     // #5222 -- no included days and none used: the member has no quota to show; no fee: no subscription
-    final hasQuota = allowance != 0 || s.usedHalfDays != 0;
+    final hasQuota = allowance != 0 || (s.hasPlan && s.usedHalfDays != 0);
     final hasSubscription = s.feeCents != 0;
     final openInvoices = account?.openInvoices.isNotEmpty ?? false;
     final top = <Widget>[
@@ -205,6 +205,7 @@ class _StatementDeskState extends State<StatementDesk> {
             ),
           ],
         ),
+        if (!s.hasPlan) const BillNoPlanCard(),
         if (settlement != null)
           BillInvoiceCard(settlement: settlement, money: money.formatMinor),
         ...widget.cards,

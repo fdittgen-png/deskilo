@@ -220,10 +220,12 @@ class _Preview extends StatelessWidget {
         if (defaults != null) ...[
           const SizedBox(height: AppSpacing.md),
           Text(
-            l10n.setupNewMembersPreviewStart(
-              appFormatOf(context).ratePercent(defaults.subscriptionPct),
-              newMemberOverageLabel(l10n, defaults.overagePolicy),
-            ),
+            defaults.subscriptionPct == 0
+                ? l10n.newMembersStartWithoutPlan
+                : l10n.setupNewMembersPreviewStart(
+                    appFormatOf(context).ratePercent(defaults.subscriptionPct),
+                    newMemberOverageLabel(l10n, defaults.overagePolicy),
+                  ),
             key: const ValueKey('setup-new-members-preview-start'),
           ),
         ],

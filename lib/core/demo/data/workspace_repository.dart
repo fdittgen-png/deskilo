@@ -17,6 +17,7 @@ import 'fake_managed_identity.dart';
 import 'fake_member_terms.dart';
 import 'fake_role_permissions.dart';
 import 'fake_sites.dart';
+import 'fake_unchosen_plans.dart';
 import 'fake_workspace_identity.dart';
 import 'fake_workspace_lifecycle.dart';
 import 'fake_workspace_members.dart';
@@ -32,6 +33,7 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
         FakeWorkspaceMembers,
         FakeMemberTerms,
         FakeManagedIdentity,
+        FakeUnchosenPlans,
         FakeBadges,
         FakeRolePermissions,
         FakeSites,
@@ -69,6 +71,17 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
          // #1823: the fixture opens in ws-1, not on Me
          serverDefaultWorkspaceId: 'ws-1',
        );
+}
+
+/// What a space records about the files it hands out.
+extension FakeWorkspaceFileLog on FakeWorkspaceRepository {
+  /// Whether the files the space [workspaceId] hands out are recorded: they are when it keeps accounting periods or
+  /// connects an accounting system.
+  bool keepsFileLog(String workspaceId) {
+    final space = workspaces.where((w) => w.id == workspaceId).firstOrNull;
+    final on = effectiveFeatures(resolveEnabledFeatures(space?.featureFlags ?? const {}));
+    return on.contains(WorkspaceFeature.accountingPeriods) || on.contains(WorkspaceFeature.accountingConnectors);
+  }
 }
 
 /// #3293 — who a decision or a booking in this space is checked against.

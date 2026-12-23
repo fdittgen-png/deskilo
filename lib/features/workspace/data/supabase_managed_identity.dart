@@ -10,7 +10,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/enum_wire.dart';
 import '../../profile/domain/personal_info.dart';
-import '../domain/managed_access.dart';
 import '../domain/managed_identity_repository.dart';
 import '../domain/member.dart';
 import '../domain/overage_policy.dart';
@@ -24,6 +23,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
+    int share = 0,
   }) async {
     final result = await client.rpc<dynamic>(
       'create_managed_member',
@@ -31,6 +31,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
         'p_workspace_id': workspaceId,
         'p_identity': identity.normalized().toDb(),
         'p_access': access.toJson(),
+        'p_share': share,
       },
     );
     return result as String;

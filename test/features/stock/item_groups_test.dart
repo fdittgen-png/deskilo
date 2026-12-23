@@ -145,7 +145,7 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('item-group-factor')), '12');
         await tester.enterText(find.byKey(const ValueKey('item-group-reorder-point')), '5.5');
         await tester.enterText(find.byKey(const ValueKey('item-group-reorder-qty')), '20');
-        await _choose(tester, 'item-group-home-zone', 'Back room');
+        await _choose(tester, 'item-group-home-zone', 'BACK · Back room');
         await _tap(tester, 'item-group-save');
         // #4479 the units reach the items of the group: previewed first, the second save applies them
         await _tap(tester, 'item-group-save');

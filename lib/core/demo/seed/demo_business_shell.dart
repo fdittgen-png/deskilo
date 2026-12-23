@@ -75,7 +75,8 @@ void seedDemoBusinessPeople(
       isAdmin: true,
       isOwner: true,
       status: MemberStatus.active,
-      subscriptionPct: owner.subscriptionPct,
+      // nobody chose a plan here, and the business sells no places
+      subscriptionPct: 0,
     )
     ..memberNames[owner.memberId] = owner.name
     ..memberEmails[owner.memberId] = owner.email;
@@ -89,6 +90,7 @@ void seedDemoBusinessPeople(
           isAdmin: false,
           isOwner: false,
           status: MemberStatus.active,
+          subscriptionPct: 0,
         ),
       )
       ..memberNames[id] = name;

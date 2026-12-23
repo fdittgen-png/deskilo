@@ -61,4 +61,5 @@ Reservation reservationFromRow(
       ? null
       : DateTime.parse(row['checked_out_at'] as String),
   spaceLabel: row['space_label'] as String?,
+  rented: row['rented'] == true,
 );

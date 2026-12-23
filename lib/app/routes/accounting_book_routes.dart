@@ -23,12 +23,16 @@ List<RouteBase> accountingBookRoutes(RouteEnv env) => [
       RouteAccess(
         features: const [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
         permission: WorkspacePermission.manageBilling,
-        // the rooms practitioners hire are priced on the same page
-        or: RouteAccess(when: (access) => pricesHiredRooms(access.featureEnabled, access.permissions)),
+        // the rooms practitioners hire are priced on the same page, and what the business rents itself is kept there
+        or: RouteAccess(
+          when: (access) =>
+              pricesHiredRooms(access.featureEnabled, access.permissions) ||
+              seesRentedFromOthers(access.featureEnabled, access.permissions),
+        ),
         to: '/money',
       ),
     ),
-    builder: (context, state) => SpaceRentalScreen(rent: spaceRentalRentsOut(state.uri)),
+    builder: (context, state) => SpaceRentalScreen(part: rentalPartOf(state.uri)),
   ),
   // The books: who keeps them, the accounts, the files.
   GoRoute(

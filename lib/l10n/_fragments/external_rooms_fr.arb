@@ -19,7 +19,7 @@
   "@roomRentLevels": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Étage loué : ses salles ne se réservent que dans une location",
+  "roomRentLevelExternal": "Cet étage nous est loué par quelqu’un d’autre",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },

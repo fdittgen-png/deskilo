@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/domain/space_rental.dart';
 import '../../features/money/providers/space_rental_providers.dart';
+import '../../features/plan/domain/office.dart' show AreaKind;
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/rent_out_places.dart';
 import '../../features/reservations/providers/rent_out_places_provider.dart';
@@ -78,6 +79,13 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((
     }
   }
   return out;
+});
+
+/// The ids of the areas that are for parking.
+final parkingAreasProvider = FutureProvider.autoDispose<Set<String>>((ref) async => {
+  for (final level in await ref.watch(levelsProvider.future))
+    for (final office in (await ref.watch(floorPlanProvider(level.id).future)).offices)
+      if (office.areaKind == AreaKind.parking) office.id,
 });
 
 /// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.

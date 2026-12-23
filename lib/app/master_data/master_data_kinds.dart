@@ -329,12 +329,13 @@ enum MasterDataKind {
   };
 
   /// Whether this kind's screen opens for someone holding [held] where
-  /// [featureOn] answers the business's features: what its route asks.
+  /// [featureOn] answers the business's features: what its route asks. The page of the rental prices also opens to whoever
+  /// keeps the lease or the rented floors; they set no price, so its card is for those who do.
   bool opensFor(
     bool Function(WorkspaceFeature) featureOn,
     Set<WorkspacePermission> held,
   ) => this == spaceRentalFees
-      ? pricesPlaces(featureOn, held) || pricesHiredRooms(featureOn, held)
+      ? seesRentedOut(featureOn, held)
       : features.every(featureOn) && mayOpen(route, held);
 }
 

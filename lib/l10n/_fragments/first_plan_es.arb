@@ -1,0 +1,105 @@
+{
+  "planNone": "Sin plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
+  "firstPlanHelper": "La persona empieza con este plan. Puede cambiarlo más tarde.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
+  "planLevelMonth": "{share} · {amount} al mes",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} al mes, IVA incluido",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billNoPlan": "No tiene ningún plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
+  "newMemberDefaultsUnsetNoPlan": "Nada elegido: los nuevos miembros empiezan sin plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
+  "newMembersStartWithoutPlan": "Empiezan sin plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
+  },
+  "unchosenPlansLine": "{count, plural, one{1 persona tiene un plan que nadie eligió: {amount} al mes} other{{count} personas tienen un plan que nadie eligió: {amount} al mes}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansSee": "Verlos",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansClear": "Quitar estos planes",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansTitle": "Planes que nadie eligió",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansExplain": "Estas personas recibieron un plan al ser añadidas. Si quita los planes, los meses ya facturados no cambian.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, one{1 persona ya no tiene plan.} other{{count} personas ya no tienen plan.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansWaiting": "{count, plural, one{1 cambio espera una decisión.} other{{count} cambios esperan una decisión.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Los planes siguen ahí. Inténtelo de nuevo.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "managedProfilePlanWaits": "Perfil gestionado creado. El plan del {share} espera una aprobación.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  }
+}
