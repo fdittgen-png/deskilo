@@ -28,6 +28,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 **Da sapere**
 
 - Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
+- Quando addebiti o pagamenti di una persona senza account non sono mai stati registrati, una scheda sopra l'elenco dice quanti sono, di chi e l'importo. **Registrali** registra esattamente quell'importo; **Scartali** non registra nulla. Ciò che una delle sue regole di convalida lascia a qualcun altro resta in sospeso, e un messaggio dice chi si attende. Se qualcosa è cambiato da quando ha aperto la pagina, non viene registrato nulla e la scheda mostra il nuovo importo.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.

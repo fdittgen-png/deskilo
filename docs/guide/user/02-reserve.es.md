@@ -320,6 +320,7 @@ Usted quiere reservar una plaza en nombre de un miembro. Los administradores pue
 
 **Conviene saber**
 
+- Para una persona sin cuenta, el botón dice **Reservar**: no puede confirmar, así que la reserva vale enseguida y un mensaje dice para quién es.
 - El miembro tiene que aceptar antes de que la reserva exista. Encuentra la solicitud en su Calendario y en sus notificaciones.
 - Una reserva hecha para otra persona nunca tiene el registro de llegada hecho y no se puede repetir.
 - El campo **Reservar para** solo aparece si el propietario permite que los administradores reserven para los miembros. Para una planta entera, el propietario decide quién puede asignarla.

@@ -178,6 +178,8 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
           createdAt: now,
         ),
       );
+      // for a person without an account it stands at once, unless a rule asks somebody else
+      await events.settleRecorded(id);
     }
     return id;
   }
@@ -256,6 +258,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
           createdAt: events.now(),
         ),
       );
+      await events.settleRecorded(eventId);
     }
     return eventId;
   }

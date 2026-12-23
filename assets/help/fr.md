@@ -831,6 +831,7 @@ Vous voulez réserver une place au nom d'un membre. Les administrateurs peuvent 
 
 **Bon à savoir**
 
+- Pour une personne sans compte, le bouton indique **Réserver** : elle ne peut pas confirmer, la réservation est donc valable aussitôt et un message dit pour qui elle est faite.
 - Le membre doit accepter avant que la réservation existe. Il retrouve la demande dans son Calendrier et dans ses notifications.
 - Une réservation faite pour quelqu'un d'autre n'est jamais pointée et ne peut pas être répétée.
 - Le champ **Réserver pour** n'apparaît que si le propriétaire autorise les administrateurs à réserver pour des membres. Pour un niveau entier, le propriétaire décide qui peut l'attribuer.
@@ -5926,6 +5927,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 **Bon à savoir**
 
 - Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
+- Quand des prestations ou des paiements d'une personne sans compte n'ont jamais été comptabilisés, une carte au-dessus de la liste indique leur nombre, la personne et le montant. **Tout comptabiliser** comptabilise exactement ce montant ; **Tout abandonner** ne comptabilise rien. Ce qu'une de vos règles de validation laisse à quelqu'un d'autre reste en attente, et un message dit de qui. Si quelque chose a changé depuis l'ouverture de la page, rien n'est comptabilisé et la carte affiche le nouveau montant.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -10089,7 +10091,7 @@ Vous voulez que vos premiers membres s’en sortent sans vous solliciter. Ce que
 
 **Bon à savoir**
 
-- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Un paiement que vous enregistrez pour quelqu’un sans compte attend vos valideurs à la place.
+- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Une personne sans compte ne peut pas confirmer : une réservation que vous faites pour elle est valable aussitôt, et une prestation ou un paiement est comptabilisé aussitôt, sauf si une de vos règles de validation demande quelqu’un d’autre.
 - Les membres qui n’utilisent pas les notifications push retrouvent tout sous **Événements**.
 - À la première visite de Réserver, la carte **Premiers pas** montre aux propriétaires ce qui manque encore. Les membres ont leurs propres petites astuces. Voir [La carte Premiers pas et les astuces](help:user.start.get-started).
 

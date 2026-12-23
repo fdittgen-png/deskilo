@@ -34932,6 +34932,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planBookForLabel => 'Reservar para';
 
   @override
+  String planBookedForDone(String name) {
+    return 'Reservado para $name.';
+  }
+
+  @override
   String planBookedForPending(String name) {
     return 'Enviado a $name para confirmación.';
   }
@@ -40200,8 +40205,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pago registrado: el socio lo confirma por su parte.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Pago registrado.';
+
+  @override
   String get registerPaymentHint =>
-      'Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.';
+      'Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.';
 
   @override
   String get registerPaymentMember => 'Socio';
@@ -53516,6 +53524,85 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity de salida';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cargos para $name, $amount, nunca se contabilizaron',
+      one: '1 cargo para $name, $amount, nunca se contabilizó',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Contabilizarlos',
+      one: 'Contabilizarlo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Contabilizado para $name.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Descartarlos',
+      one: 'Descartarlo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Descartado. No se contabilizó nada para $name.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone => 'No se cambió nada. Inténtelo de nuevo.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solicitudes siguen esperando',
+      one: '1 solicitud sigue esperando',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solicitudes siguen esperando',
+      one: '1 solicitud sigue esperando',
+    );
+    return '$_temp0 a $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagos de $name, $amount, nunca se contabilizaron',
+      one: '1 pago de $name, $amount, nunca se contabilizó',
+    );
+    return '$_temp0';
   }
 
   @override

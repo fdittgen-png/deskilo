@@ -19,6 +19,7 @@ import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/reservations/application/book_seat.dart';
 import '../../features/reservations/application/booking_recovery.dart';
+import '../../features/reservations/presentation/booked_for_text.dart';
 import '../../features/reservations/presentation/booking_error_text.dart';
 import '../../features/reservations/presentation/booking_feedback.dart';
 import '../../features/reservations/presentation/widgets/booking_recovery_sheet.dart';
@@ -179,9 +180,7 @@ Future<void> _book(
       case SentForConfirmation(:final subjectMemberId):
         AppSnack.success(
           context,
-          l10n.planBookedForPending(
-            (ref.read(memberNamesProvider).value ?? const {})[subjectMemberId] ?? '', // empty-ok: a missing name is blank, not invented
-          ),
+          bookedForText(l10n, ref, subjectMemberId),
           replace: true,
         );
       case Booked(:final checkedIn, :final start, :final end):

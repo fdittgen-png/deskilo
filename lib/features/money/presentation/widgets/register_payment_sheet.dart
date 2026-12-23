@@ -8,6 +8,7 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
@@ -156,6 +157,9 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     });
     final entry = (amountMinor: cents, method: _method, paidOn: paidOn, note: _note.text.trim());
     final record = widget.target?.record;
+    // somebody without an account is not said to confirm it
+    final noAccount = widget.target == null &&
+        (ref.read(workspaceMembersProvider).settled ?? const <Member>[]).any((m) => m.id == memberId && m.isManaged);
     String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
@@ -193,7 +197,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     Navigator.of(context).pop(true);
     AppSnack.success(
       context,
-      l10n.registerPaymentDone,
+      noAccount ? l10n.registerPaymentDoneNoAccount : l10n.registerPaymentDone,
     );
   }
 

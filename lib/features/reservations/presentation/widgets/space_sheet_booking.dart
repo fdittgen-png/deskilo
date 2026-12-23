@@ -15,6 +15,7 @@ import '../../domain/reservation_repository.dart';
 import '../../domain/series_preview.dart';
 import '../../domain/space_bookability.dart';
 import '../../providers/reservation_providers.dart';
+import '../booked_for_text.dart';
 import '../booking_error_text.dart';
 import 'booking_sheet.dart';
 import 'series_preview_dialog.dart';
@@ -112,9 +113,7 @@ class SpaceSheetBooking {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null || isBusy()) return;
     setBusy(true);
-    final who =
-        (ref.read(memberNamesProvider).value ?? const {})[subjectMemberId] ??
-            '';
+    final booked = bookedForText(l10n, ref, subjectMemberId);
     try {
       await repository.createFor(
             workspaceId: workspace.id,
@@ -145,7 +144,7 @@ class SpaceSheetBooking {
     Navigator.of(context).pop();
     AppSnack.success(
       context,
-      l10n.planBookedForPending(who),
+      booked,
       replace: true,
     );
     invalidateBookingData(ref);

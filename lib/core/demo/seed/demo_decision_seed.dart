@@ -74,6 +74,16 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
       },
       hoursAgo: 8,
     ),
+    // Recorded for a customer without an account and never booked: the card
+    // above the members offers it.
+    event(
+      'demo-charge-no-account',
+      EventType.serviceCharge,
+      'member-3',
+      {'name': 'Coffee', 'quantity': 4, 'price_cents': 150, 'amount_cents': 600, 'period': period},
+      subject: 'member-6',
+      hoursAgo: 40,
+    ),
     // Bruno's whole meeting room, held until a validator decides.
     event(
       'demo-room-request-event',

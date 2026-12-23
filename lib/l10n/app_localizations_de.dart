@@ -35045,6 +35045,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planBookForLabel => 'Buchen für';
 
   @override
+  String planBookedForDone(String name) {
+    return 'Reserviert für $name.';
+  }
+
+  @override
   String planBookedForPending(String name) {
     return 'Zur Bestätigung an $name gesendet.';
   }
@@ -40333,8 +40338,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Zahlung erfasst.';
+
+  @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -53678,6 +53686,86 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity hinausgegangen';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Leistungen für $name, $amount, wurden nie gebucht',
+      one: '1 Leistung für $name, $amount, wurde nie gebucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle buchen',
+      one: 'Buchen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Für $name gebucht.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle verwerfen',
+      one: 'Verwerfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Verworfen. Für $name wurde nichts gebucht.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone =>
+      'Es wurde nichts geändert. Versuchen Sie es erneut.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen warten noch',
+      one: '1 Anfrage wartet noch',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen warten noch',
+      one: '1 Anfrage wartet noch',
+    );
+    return '$_temp0 auf $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zahlungen von $name, $amount, wurden nie gebucht',
+      one: '1 Zahlung von $name, $amount, wurde nie gebucht',
+    );
+    return '$_temp0';
   }
 
   @override

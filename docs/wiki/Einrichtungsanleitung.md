@@ -1408,7 +1408,7 @@ Sie möchten, dass Ihre ersten Mitglieder zurechtkommen, ohne Sie zu fragen. Was
 
 **Gut zu wissen**
 
-- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Zahlung, die Sie für jemanden ohne Konto erfassen, wartet stattdessen auf Ihre Prüfer.
+- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Person ohne Konto kann nicht bestätigen: Eine Buchung, die Sie für sie machen, gilt sofort, und eine Leistung oder Zahlung wird sofort gebucht, außer eine Ihrer Prüfregeln fragt eine andere Person.
 - Mitglieder, die keine Push-Benachrichtigungen nutzen, finden trotzdem alles unter **Ereignisse**.
 - Beim ersten Besuch von Reservieren zeigt die Karte **Erste Schritte** den Inhabern, was noch fehlt. Mitglieder haben ihre eigenen kurzen Tipps. Siehe [Die Karte „Erste Schritte“ und die Tipps](Benutzerhandbuch#die-karte-erste-schritte-und-die-tipps).
 
