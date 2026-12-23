@@ -29,6 +29,7 @@ import 'active_tax_reference.dart';
 import 'boot_splash.dart';
 import 'closed_page_notice.dart';
 import 'notification_tap_routing.dart';
+import 'open_pages.dart';
 import 'page_frame.dart';
 import 'route_classes.dart';
 import 'routed_builder.dart';
@@ -202,7 +203,7 @@ class DeskiloApp extends ConsumerWidget {
           ),
         ),
       ),
-      routerConfig: router,
+      routerConfig: ref.watch(appRouterConfigProvider),
     );
   }
 }

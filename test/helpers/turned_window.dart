@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A form that stays open while its window changes size. From 1000 px on another
-// shell of the app holds the page, so a window that crosses that width builds
-// the page anew under the open form.
+// A form that stays open while its window changes size. Some pages of the app lay
+// themselves out anew for a wide window (the booking hub, the calendar, the
+// members, the cards of the tills, a record beside its list), and what stood on
+// them is built again under the open form. The tests take the hardest case: the
+// whole page is built anew.
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

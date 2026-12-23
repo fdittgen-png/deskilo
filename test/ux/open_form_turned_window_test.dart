@@ -215,6 +215,8 @@ void main() {
       },
     );
     expect(server.sent, 1);
+    // the page laid its cards out anew: the figures of the close still come up
+    expect(_key('drawer-closed-counts'), findsOneWidget);
     final day = await drawer.closeDay('ws-1', requestId: 'day', businessDate: '2026-12-12');
     expect((day.sessions.single.expectedMinor, day.sessions.single.countedMinor), (6000, 6000));
   });
