@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/price_units.dart';
 import '../domain/rental_charges.dart';
 
@@ -78,8 +79,9 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
     final space = {'p_workspace_id': workspaceId};
     try {
       return await _client.rpc<Object?>(rentalChargesInvoicedRpc, params: {...space, 'p_reservation_ids': ?reservationIds});
-    } on Object catch (e) {
+    } on Object catch (e, st) {
       if (reservationIds == null || serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
+      TraceLogger.instance.warn('invoicing', 'this server names the invoices of one booking at a time', error: e, stackTrace: st);
       if (reservationIds.length != 1) return const {'charges': <Object?>[]};
       return _client.rpc<Object?>(rentalChargesInvoicedRpc, params: {...space, 'p_reservation_id': reservationIds.single});
     }
