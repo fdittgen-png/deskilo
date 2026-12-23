@@ -34872,6 +34872,22 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tutto ciò che si può controllare quadra. Ciò che è stato inviato al commercialista non viene registrato qui.';
 
   @override
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  ) {
+    return '$number: il periodo chiuso dal $from al $to contiene $booked incassati; i pagamenti di quei giorni ammontano a $paid.';
+  }
+
+  @override
+  String periodCheckClosedReceiptHelp(String amount) {
+    return 'Riapra quel periodo e lo esporti di nuovo, oppure faccia registrare la differenza di $amount dal Suo commercialista.';
+  }
+
+  @override
   String get periodCheckClosing => 'Dovuto alla fine';
 
   @override

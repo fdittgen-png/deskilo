@@ -34800,6 +34800,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todo lo que se puede comprobar cuadra. Lo que se envió al contable no se registra aquí.';
 
   @override
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  ) {
+    return '$number: el periodo cerrado del $from al $to contiene $booked cobrados; los pagos de esos días suman $paid.';
+  }
+
+  @override
+  String periodCheckClosedReceiptHelp(String amount) {
+    return 'Vuelva a abrir ese periodo y expórtelo de nuevo, o pida a su contable que registre la diferencia de $amount.';
+  }
+
+  @override
   String get periodCheckClosing => 'Pendiente al final';
 
   @override

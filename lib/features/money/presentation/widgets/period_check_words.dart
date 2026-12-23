@@ -121,9 +121,23 @@ PeriodCheckLine periodCheckLine(
         number,
         day(),
       ),
+      PeriodCheckReason.closedReceipt => switch (f.closed) {
+        null => l.periodCheckUnknown,
+        final c => l.periodCheckClosedReceipt(
+          number,
+          format.date(c.from),
+          format.date(c.to),
+          money.formatMinor(c.bookedCents),
+          money.formatMinor(c.paidCents),
+        ),
+      },
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
-    why: _whyOf(l, f, number),
+    why: f.reason == PeriodCheckReason.closedReceipt
+        ? l.periodCheckClosedReceiptHelp(
+            money.formatMinor((f.amountCents ?? 0).abs()),
+          )
+        : _whyOf(l, f, number),
     path: _pathOf(f),
   );
 }

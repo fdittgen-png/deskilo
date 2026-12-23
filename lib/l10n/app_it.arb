@@ -19181,6 +19181,8 @@
   "periodCheckChangedAfterSent": "{number} è cambiato il {date}, dopo l’invio.",
   "periodCheckClean": "Il periodo quadra.",
   "periodCheckCleanNotLogged": "Tutto ciò che si può controllare quadra. Ciò che è stato inviato al commercialista non viene registrato qui.",
+  "periodCheckClosedReceipt": "{number}: il periodo chiuso dal {from} al {to} contiene {booked} incassati; i pagamenti di quei giorni ammontano a {paid}.",
+  "periodCheckClosedReceiptHelp": "Riapra quel periodo e lo esporti di nuovo, oppure faccia registrare la differenza di {amount} dal Suo commercialista.",
   "periodCheckClosing": "Dovuto alla fine",
   "periodCheckCreditDoesNotAddUp": "Denaro ricevuto da un cliente: i movimenti non spiegano quanto ne resta. {amount} resta senza spiegazione.",
   "periodCheckDifferences": "{count, plural, one{1 differenza da esaminare} other{{count} differenze da esaminare}}",

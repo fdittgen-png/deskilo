@@ -45833,6 +45833,36 @@
   "@periodCheckCleanNotLogged": {
     "description": "the result when all is clean but the business keeps no record of the files it hands out"
   },
+  "periodCheckClosedReceipt": "{number}: the closed period {from} to {to} holds {booked} received; the payments of those days come to {paid}.",
+  "@periodCheckClosedReceipt": {
+    "description": "a closed period keeps another amount received for an invoice than the payments of its days come to; the number is the invoice, from and to are the days of the closed period, both amounts arrive formatted with their currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "booked": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckClosedReceiptHelp": "Reopen that period and export it again, or have your accountant book the difference of {amount}.",
+  "@periodCheckClosedReceiptHelp": {
+    "description": "second sentence under periodCheckClosedReceipt: the two things a person can do; the amount is the difference without its sign, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "periodCheckClosing": "Owed at the end",
   "@periodCheckClosing": {
     "description": "last row of the table: what customers owe on the last evening of the period"

@@ -19181,6 +19181,8 @@
   "periodCheckChangedAfterSent": "{number} a été modifié le {date}, après son envoi.",
   "periodCheckClean": "La période est juste.",
   "periodCheckCleanNotLogged": "Tout ce qui peut être vérifié est juste. Ce qui a été envoyé au comptable n’est pas enregistré ici.",
+  "periodCheckClosedReceipt": "{number} : la période clôturée du {from} au {to} contient {booked} encaissés, les paiements de ces jours s’élèvent à {paid}.",
+  "periodCheckClosedReceiptHelp": "Rouvrez cette période et exportez-la à nouveau, ou faites enregistrer l’écart de {amount} par votre comptable.",
   "periodCheckClosing": "Dû à la fin",
   "periodCheckCreditDoesNotAddUp": "Argent reçu d’un client : les mouvements n’expliquent pas ce qu’il en reste. {amount} reste inexpliqué.",
   "periodCheckDifferences": "{count, plural, one{{count} écart à examiner} other{{count} écarts à examiner}}",

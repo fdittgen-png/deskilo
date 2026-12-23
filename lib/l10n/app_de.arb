@@ -19181,6 +19181,8 @@
   "periodCheckChangedAfterSent": "{number} wurde am {date} geändert, nachdem es gesendet war.",
   "periodCheckClean": "Der Zeitraum geht auf.",
   "periodCheckCleanNotLogged": "Alles, was geprüft werden kann, geht auf. Was an die Buchhaltung ging, wird hier nicht festgehalten.",
+  "periodCheckClosedReceipt": "{number}: Im abgeschlossenen Zeitraum {from} bis {to} stehen {booked} als Zahlungseingang, die Zahlungen dieser Tage ergeben {paid}.",
+  "periodCheckClosedReceiptHelp": "Öffnen Sie diesen Zeitraum wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von {amount} von Ihrer Buchhaltung buchen.",
   "periodCheckClosing": "Offen am Ende",
   "periodCheckCreditDoesNotAddUp": "Geld eines Kunden: Die Bewegungen erklären nicht, was davon übrig ist. {amount} sind ungeklärt.",
   "periodCheckDifferences": "{count, plural, one{1 Abweichung zu klären} other{{count} Abweichungen zu klären}}",
