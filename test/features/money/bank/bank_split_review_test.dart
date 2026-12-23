@@ -50,8 +50,12 @@ class _Bank extends FakeBankStatementRepository {
   /// A server that lists no parts: the movement names its one invoice alone.
   bool older = false;
 
+  /// Holds back what is read until it is completed.
+  Completer<void>? quietReads;
+
   @override
   Future<List<StoredBankLine>> fetchLines(String statementId) async => [
+    if (quietReads case final quiet?) ...await quiet.future.then((_) => const <StoredBankLine>[]),
     for (final l in await super.fetchLines(statementId)) if (older) l.copyWith(allocated: (parts: const [], creditLeft: null)) else l,
   ];
 
@@ -396,6 +400,29 @@ void main() {
     await tap(tester, find.text('Check again'));
     expect(key('bank-review'), findsNothing);
     expect(find.text('Paid on A, €50.00 still due'), findsOneWidget);
+    bank.silence!.complete();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a check that gets no answer either is offered again', (tester) async {
+    await open(tester, [_invoice('A', 20000)]);
+    bank.silence = Completer<void>();
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tester.tap(confirm);
+    await tester.pump(const Duration(seconds: 4));
+    final quiet = bank.quietReads = Completer<void>();
+    await tester.tap(find.text('Check again'));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(find.text('No answer yet.'), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('No answer yet.'), findsOneWidget);
+    bank.quietReads = null;
+    await tap(tester, find.text('Check again'));
+    expect(find.text('Paid on A, €50.00 still due'), findsOneWidget);
+    quiet.complete();
     bank.silence!.complete();
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

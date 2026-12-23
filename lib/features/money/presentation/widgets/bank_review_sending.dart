@@ -84,7 +84,10 @@ mixin BankReviewSending<W extends StatefulWidget> on State<W> {
     if (sending != BankSending.no) return;
     startWaiting();
     BankLineStatus? status;
-    final failure = await guarded('bank review not saved', () async => status = await book());
+    final failure = await guarded('bank review not saved', () async {
+      // No status is also the answer of a newer server with a word this version does not know: the movement tells.
+      status = await book() ?? await bookedStatus();
+    });
     if (!mounted) return page.onSettled(null);
     if (failure != null) return failed(failure);
     final booked = status;
@@ -152,7 +155,8 @@ mixin BankReviewSending<W extends StatefulWidget> on State<W> {
   Future<void> _check() async {
     final nothing = context.l10n.bankReviewNotThere;
     BankLineStatus? found;
-    setState(() => sending = BankSending.yes);
+    // The check may stay without an answer too: then it is offered again.
+    startWaiting();
     final failure = await guarded('bank review check failed', () async => found = await bookedStatus());
     if (!mounted || _closed) return;
     final status = found;
