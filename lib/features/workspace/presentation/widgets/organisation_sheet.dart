@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/house/house_prices.dart';
 import '../../../../app/shell/space_entry.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/country_names.dart';
@@ -61,7 +62,7 @@ String organisationRefusalText(
   OrganisationRefusal.notAMember => l10n.organisationRefusedNotAMember,
   OrganisationRefusal.onlyAPerson => l10n.organisationRefusedOnlyAPerson,
   OrganisationRefusal.noHouse => l10n.organisationRefusedNoHouse,
-  OrganisationRefusal.other => l10n.organisationRefusedOther,
+  OrganisationRefusal.other => causeUnknown(l10n, l10n.organisationRefusedOther),
 };
 
 /// The organisation of [workspace], as a sheet over Settings.

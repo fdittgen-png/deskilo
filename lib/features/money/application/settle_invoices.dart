@@ -98,7 +98,12 @@ class Settlements {
         invoiceIds: attempt.invoiceIds,
         requestId: attempt.requestId,
       );
-      return _numberOf(attempt.workspaceId, id);
+      try {
+        return await _numberOf(attempt.workspaceId, id);
+      } on Object catch (e, st) {
+        // the regrouping stands by now: a server that stopped this read undid the read alone
+        Error.throwWithStackTrace(lookUnreached<String>(e).failure, st);
+      }
     },
     what: 'settle invoices failed',
   );
@@ -122,7 +127,7 @@ class Settlements {
       };
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'settlement receipt unreadable', error: e, stackTrace: st);
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 

@@ -6,6 +6,20 @@ import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
 import '../domain/project.dart';
 
+/// The active billing customers of a workspace, name by subject id.
+final projectCustomerNamesProvider = Provider.autoDispose.family<AsyncValue<Map<String, String>>, String>(
+  (ref, workspace) => ref.watch(billingCustomersProvider(workspace)).whenData(
+    (all) => {for (final c in all) if (!c.archived) c.subjectId: c.displayName},
+  ),
+);
+
+/// The active suppliers of a workspace, name by supplier id.
+final projectSupplierNamesProvider = Provider.autoDispose.family<AsyncValue<Map<String, String>>, String>(
+  (ref, workspace) => ref.watch(suppliersProvider(workspace)).whenData(
+    (all) => {for (final s in all) if (s.isActive) s.id: s.name},
+  ),
+);
+
 /// The names the projects show for the ids they hold: the active billing
 /// customers and the active suppliers. [partial] when one of the two reads
 /// failed, so a missing name is not taken for a missing contact.
@@ -27,17 +41,11 @@ class ProjectContacts {
 /// The names the projects of [workspaceId] show, watched by [ref]: the list
 /// and an open project read them the same way.
 ProjectContacts watchProjectContacts(WidgetRef ref, String workspaceId) {
-  final customers = ref.watch(billingCustomersProvider(workspaceId));
-  final vendors = ref.watch(suppliersProvider(workspaceId));
+  final customers = ref.watch(projectCustomerNamesProvider(workspaceId));
+  final vendors = ref.watch(projectSupplierNamesProvider(workspaceId));
   return ProjectContacts(
-    customers: {
-      for (final c in [...?customers.value])
-        if (!c.archived) c.subjectId: c.displayName,
-    },
-    suppliers: {
-      for (final s in [...?vendors.value])
-        if (s.isActive) s.id: s.name,
-    },
+    customers: {...?customers.value},
+    suppliers: {...?vendors.value},
     // #4414 kept: names are optional on these pages; they say some are missing
     partial: customers.hasError || vendors.hasError,
   );

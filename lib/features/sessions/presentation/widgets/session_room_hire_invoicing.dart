@@ -3,15 +3,15 @@
 // In the details of a room hired for own clients, for whoever issues invoices: the customer who pays, and the invoice made
 // now instead of at its usual time. What holds the invoice back is said with the way to put it right; once it is made its
 // number stands here and opens it.
-import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -159,9 +159,8 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
 
   /// Leaves the reservation for its invoice.
   void _openInvoice(String invoiceId) {
-    final router = GoRouter.of(context);
-    Navigator.of(context).pop();
-    unawaited(router.push<void>(Routes.invoice(invoiceId)));
+    final under = Navigator.of(context)..pop();
+    openRecordOver(under.context, Routes.invoice(invoiceId));
   }
 
   /// Makes the invoice; an answer that was lost is looked for before anything else is offered.
@@ -206,6 +205,6 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
   /// Why the server made no invoice: what it lacks, or the refusal's own words.
   static String _refusedWords(AppLocalizations l10n, Refusal refusal) => switch (refusal) {
     Refusal(code: DkCode.dki01, details: final facts?) when facts.isNotEmpty => roomHireHeldWords(l10n, facts),
-    _ => knownRefusalText(l10n, refusal) ?? l10n.sessionRoomHireInvoiceFailed,
+    _ => knownRefusalText(l10n, refusal) ?? causeUnknown(l10n, l10n.sessionRoomHireInvoiceFailed),
   };
 }

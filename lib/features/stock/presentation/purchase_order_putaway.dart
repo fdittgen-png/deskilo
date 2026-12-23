@@ -174,6 +174,7 @@ class PutAwayDraft {
       return await guardSave(
         domain: 'stock',
         message: 'a put-away was not recorded',
+        requestId: requestId,
         action: () => services.commands.putAway(workspaceId, receiptId, toAllocations(), requestId),
         problem: (e) => problemOf(l10n, e),
       );

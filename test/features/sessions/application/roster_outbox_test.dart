@@ -6,6 +6,7 @@
 // one; another account's queue is never sent; what waits survives a restart; a cancelled place or a right taken away
 // wins over the queued command.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/sessions/application/roster_outbox.dart';
 import 'package:deskilo/features/sessions/application/session_roster_commands.dart';
 import 'package:deskilo/features/sessions/domain/roster_outbox.dart';
@@ -28,6 +29,9 @@ class _FakeServer implements SessionRosterPort {
 
   final Map<String, RosterPlaceState> places;
   bool offline = false;
+
+  /// The server is too slow: it stops every command and undoes it.
+  bool slow = false;
   bool closed = false;
   bool mayCheckIn = true;
 
@@ -55,6 +59,7 @@ class _FakeServer implements SessionRosterPort {
   Future<RosterAnswer> _once(String op, String requestId, RosterAnswer Function() act) async {
     calls.add((op, requestId));
     if (offline) throw _Dropped();
+    if (slow) throw const PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
     return _answers[requestId] ??= act();
   }
 
@@ -179,6 +184,21 @@ void main() {
     expect(server.calls.where((c) => c.$1 == 'late'), hasLength(2));
     await w.outbox.dismiss(_anna, marked.requestId);
     expect(await w.outbox.entries(_anna), isEmpty);
+  });
+
+  test('a delivery the server was too slow for keeps the command: its first answer was lost, so nothing refused it', () async {
+    final server = _FakeServer({'b-1': RosterPlaceState.booked})..offline = true;
+    final w = _wire(server, InMemoryRosterOutboxStore(), _anna);
+    await w.commands.checkIn('ws-1', bookingId: 'b-1', sessionId: 's-1');
+    server
+      ..offline = false
+      ..slow = true;
+    final stopped = await w.outbox.deliver(_anna);
+    expect((stopped.refused, stopped.waiting), (0, 1));
+    server.slow = false;
+    final delivered = await w.outbox.deliver(_anna);
+    expect((delivered.sent, delivered.waiting), (1, 0));
+    expect(server.calls.map((c) => c.$2).toSet(), hasLength(1));
   });
 
   test('switching account never sends the other account\'s queue, and keeps it for its owner', () async {

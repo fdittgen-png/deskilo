@@ -402,6 +402,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           // pushed, so that the way back leads to the draft
           onAction: mayOpen ? () => unawaited(context.push(Routes.invoice(billed.invoiceId))) : null,
         )
+      else if (_attempt.stopped)
+        InlineBanner(
+          key: const ValueKey('standalone-stopped'),
+          icon: Icons.error_outline,
+          text: l.failureServerTooSlow,
+        )
       else if (_attempt.refused || _attempt.checkUnreached)
         InlineBanner(
           key: const ValueKey('standalone-missing'),

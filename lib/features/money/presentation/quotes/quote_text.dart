@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -68,7 +69,7 @@ String quoteRefusalText(AppLocalizations l10n, QuoteRefusal refusal, {AppFormat 
       QuoteRefusalKind.pricesChanged => linePricesRefusalText(l10n, refusal.missing, format),
       QuoteRefusalKind.featureOff => l10n.quoteFeatureOff,
       QuoteRefusalKind.notAllowed => l10n.quoteNotAllowedAction,
-      QuoteRefusalKind.other => l10n.quoteUnreached,
+      QuoteRefusalKind.other => causeUnknown(l10n, l10n.quoteNotChanged),
     };
 
 /// The facts an incomplete quote lacks, as the server's stable keys; empty for any other refusal.

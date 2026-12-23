@@ -8,6 +8,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -75,6 +76,9 @@ class TillSession {
 
   TillAttempt? _draftAttempt;
   TillAttempt? _finalAttempt;
+
+  /// Which sales had an answer that did not come.
+  final _sent = SentRequests();
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
@@ -366,8 +370,10 @@ class TillSession {
       }
       lastSold = sold.receiptId;
       _set(_now.copyWith(sold: () => sold, change: () => _givenMinor - total).withCard(null).withUnconfirmed(value: false).withSoldCash(value: sent.any((t) => TenderKind.of(t.kind) == TenderKind.cash)));
-    } on Object catch (e, st) {
-      TraceLogger.instance.error('money', 'till sale not confirmed', error: e, stackTrace: st);
+    } on Object catch (caught, st) {
+      TraceLogger.instance.error('money', 'till sale not confirmed', error: caught, stackTrace: st);
+      // a sale that waits to be confirmed still does when the server only stopped this attempt
+      final e = _sent.answer(attempt.requestId, caught);
       final refusal = knownRefusalOf(e);
       if (!serverAnswered(e) || requestHeldElsewhere(e)) {
         // No answer (a timeout, a lost connection), or #4456 a request id that already holds a request whose answer

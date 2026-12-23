@@ -62,6 +62,7 @@ class MoveCreditButton extends ConsumerWidget {
       context,
       domain: 'money',
       message: 'credit move failed',
+      requestId: requestId,
       errorText: l10n.creditMoveFailed,
       action: () => ref
           .read(creditMoveCommandsProvider)

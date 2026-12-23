@@ -9,7 +9,9 @@
 // the screen saves. A missing choice the app sees itself has its own words
 // (`stockRequired...`), never a server reason.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/failure/problem_report.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/server_answer_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
 
@@ -31,14 +33,17 @@ enum StockSubject {
   measureUnit,
 }
 
-/// The sentence of [reason] under its field.
-String stockRefusalText(AppLocalizations l10n, StockRefusal reason, {StockSubject subject = StockSubject.stock}) =>
+/// The sentence of [reason] under its field. [notDone] says what did not happen, for a reason this build does not know;
+/// without it that nothing was saved.
+String stockRefusalText(AppLocalizations l10n, StockRefusal reason, {StockSubject subject = StockSubject.stock, String? notDone}) =>
     switch ((subject, reason)) {
       (StockSubject.group, StockRefusal.nameDuplicate) => l10n.stockReasonGroupNameDuplicate,
       (StockSubject.measureUnit, StockRefusal.unitInUse) => l10n.measureReasonInUse,
+      (_, StockRefusal.unknown || StockRefusal.other) when notDone != null => causeUnknown(l10n, notDone),
       _ => _reasonText(l10n, reason),
     };
 
+/// The sentence of [reason], whatever is saved.
 String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason) {
   StockRefusal.codeDuplicate => l10n.stockReasonCodeDuplicate,
   StockRefusal.codeMalformed => l10n.stockReasonCodeMalformed,
@@ -148,19 +153,18 @@ String _reasonText(AppLocalizations l10n, StockRefusal reason) => switch (reason
   StockRefusal.variantValuesMissing => l10n.stockReasonValuesMissing,
   StockRefusal.vatRateUnknown => l10n.stockReasonGroupVatRateUnknown,
   StockRefusal.wrongSite => l10n.stockReasonWrongSite,
-  // no words of their own yet: the generic refusal
-  StockRefusal.oneSubject ||
-  StockRefusal.preferredTwice ||
-  StockRefusal.tagsOff ||
-  StockRefusal.unknown ||
-  StockRefusal.other => l10n.stockReasonOther,
+  // no words of their own yet: the generic refusal of what was entered
+  StockRefusal.oneSubject || StockRefusal.preferredTwice || StockRefusal.tagsOff => l10n.stockReasonOther,
+  StockRefusal.unknown || StockRefusal.other => causeUnknown(l10n, l10n.failureNothingSaved),
 };
 
 /// What a failed stock command says: a stale read, a unit the first movement
 /// fixed, too little on hand, a tag or a handling unit refused, a refusal with
-/// its reason, a refusal the app knows everywhere (who may, who you are), or
-/// (anything else) that nothing was saved.
-String stockProblemText(AppLocalizations l10n, Object error, {StockSubject subject = StockSubject.stock}) =>
+/// its reason, a refusal the app knows everywhere (who may, who you are), an
+/// answer that was lost (it may be saved), or (anything else) that nothing was
+/// saved and the cause is not known. [notDone] replaces "nothing was saved"
+/// where a first write of the same action is already done.
+String stockProblemText(AppLocalizations l10n, Object error, {StockSubject subject = StockSubject.stock, String? notDone}) =>
     switch (error) {
       StockConfigStale() => l10n.stockEditStale,
       StockConfigInUse() => l10n.stockEditInUse,
@@ -174,6 +178,9 @@ String stockProblemText(AppLocalizations l10n, Object error, {StockSubject subje
       StockTagRefused(code: DkCode.dkg25) => l10n.refusalStockNamePieces,
       StockTagRefused(code: DkCode.dkg26) => l10n.refusalStockPieceWhere,
       StockTagRefused(code: DkCode.dkg04) when subject == StockSubject.tag => l10n.stockTagNotInForce,
-      StockConfigRefused(:final reason) => stockRefusalText(l10n, reason, subject: subject),
-      _ => knownRefusalText(l10n, error) ?? l10n.stockEditNotSaved,
+      StockConfigRefused(:final reason) => stockRefusalText(l10n, reason, subject: subject, notDone: notDone),
+      _ =>
+        knownRefusalText(l10n, error) ??
+            unansweredWriteText(l10n, error) ??
+            causeUnknown(l10n, notDone ?? l10n.failureNothingSaved),
     };

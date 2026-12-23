@@ -4,6 +4,7 @@
 // everything that changes its outcome), kept until the server has answered, so a resend gets the first answer and never
 // sells, grants, freezes or gives back twice. An answer or a refusal ends the intent: the same content sent again later
 // is a new sale or a new give-back, as the person meant it.
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/session_desk_tasks.dart';
@@ -33,15 +34,16 @@ class DeskTaskCommands {
       draft.from,
       draft.to,
     ].join('|');
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       await _sendOnce(workspaceId, id, draft);
       _pending.remove(intent);
       return null;
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         TraceLogger.instance.warn('sessions', 'a desk task lost its answer', error: e, stackTrace: st);
-        return e;
+        return afterUnknown(e, earlier: again);
       }
       TraceLogger.instance.warn('sessions', 'a desk task was refused', error: e, stackTrace: st);
       _pending.remove(intent);

@@ -487,5 +487,13 @@
         "example": "Phone width"
       }
     }
+  },
+  "tillLayoutNotSaved": "The layout was not saved.",
+  "@tillLayoutNotSaved": {
+    "description": "A till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "tillLayoutNotPublished": "The layout was not published.",
+  "@tillLayoutNotPublished": {
+    "description": "The publishing of a till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

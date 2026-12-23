@@ -40,5 +40,6 @@
   "billingAccessGroupOpen": "Reste dû : {amounts}",
   "billingAccessGroupSettled": "Rien d'ouvert",
   "billingAccessPaymentSoon": "Payez ces factures en ligne, ou déclarez un paiement déjà effectué : l'entreprise le confirme.",
-  "billingAccessDeclare": "Déclarer comme payé"
+  "billingAccessDeclare": "Déclarer comme payé",
+  "billingAccessNotChanged": "Cela n'a pas fonctionné. Rien n'a été modifié."
 }

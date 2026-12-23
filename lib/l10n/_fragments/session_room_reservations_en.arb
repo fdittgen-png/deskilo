@@ -277,7 +277,7 @@
   },
   "refusalSessionRoomReserveRefused": "This room cannot be reserved like this",
   "@refusalSessionRoomReserveRefused": {
-    "description": "a room reservation refused for a reason this app does not know"
+    "description": "A room reservation the server cannot read, or for a purpose this room does not take."
   },
   "refusalSessionRoomReserved": "The room is reserved then",
   "@refusalSessionRoomReserved": {
@@ -299,5 +299,9 @@
         "type": "String"
       }
     }
+  },
+  "refusalSessionRoomReserveOther": "This is not possible for this room or this reservation.",
+  "@refusalSessionRoomReserveOther": {
+    "description": "A room reservation, its move or its cancelling refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

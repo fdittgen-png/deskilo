@@ -7,8 +7,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -20,16 +22,17 @@ import '../../domain/client_record_repository.dart';
 import '../../providers/client_record_providers.dart';
 
 /// The sentence for a command that did not complete; null when it did.
-String? _outcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
+@visibleForTesting
+String? clientRecordOutcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
   CommandDone() || CommandHeld() => null,
-  CommandUnreached() => l10n.clientRecordNotReached,
+  CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? l10n.clientRecordNotReached,
   CommandRefused() => switch (ClientRecordCommands.refusalOf(outcome)) {
     ClientRecordRefusal.closed => l10n.clientRecordsClosed,
     ClientRecordRefusal.changed => l10n.clientRecordChanged,
     ClientRecordRefusal.policyRequired => l10n.clientRecordPolicyRequired,
     ClientRecordRefusal.archived => l10n.clientRecordArchivedRefusal,
     ClientRecordRefusal.nothingToWithdraw => l10n.clientConsentNothingToWithdraw,
-    _ => l10n.clientRecordNotReached,
+    _ => causeUnknown(l10n, l10n.failureNothingSaved),
   },
 };
 
@@ -53,7 +56,7 @@ Future<void> showClientRecordCreate(BuildContext context, String workspaceId, St
             memberId: memberId, purpose: fields.text('clientRecordPurpose'),
             category: ClientRecordCategory.operational, attempt: attempt);
         ref.invalidate(clientRecordsOfProvider(workspaceId, memberId));
-        return _outcomeText(l10n, outcome);
+        return clientRecordOutcomeText(l10n, outcome);
       },
       builder: (context, _) => [
         AppTextField(
@@ -92,7 +95,7 @@ Future<void> showClientNoteSheet(BuildContext context, String workspaceId, Clien
       onSubmit: () async {
         final outcome = await ref.read(clientRecordCommandsProvider).writeNote(workspaceId, draft(), attempt: attempt);
         ref.invalidate(clientRecordProvider(workspaceId, record.summary.id));
-        return _outcomeText(l10n, outcome);
+        return clientRecordOutcomeText(l10n, outcome);
       },
       builder: (context, refresh) => [
         AppTextField(
@@ -160,7 +163,7 @@ Future<void> showClientConsentSheet(
         final outcome = await ref.read(clientRecordCommandsProvider).recordConsent(
             workspaceId, memberId, draft(), byStaff: byStaff, consents: consents, attempt: attempt);
         ref.invalidate(clientConsentsOfProvider(workspaceId, memberId));
-        return _outcomeText(l10n, outcome);
+        return clientRecordOutcomeText(l10n, outcome);
       },
       builder: (context, refresh) => [
         AppTextField(key: const ValueKey('client-consent-purpose'), controller: fields['consentPurpose'],

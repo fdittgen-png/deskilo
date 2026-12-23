@@ -5,6 +5,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/credit_note_check.dart';
 import '../../domain/credit_note_refusal.dart';
@@ -57,5 +58,8 @@ String creditNoteRefusalText(AppLocalizations l10n, Refusal refusal) =>
       CreditNoteRefusal.closedPeriod => l10n.creditRefusedClosed,
       CreditNoteRefusal.nothingToRefund => l10n.refusalNothingToRefund,
       CreditNoteRefusal.noRight => l10n.refusalPermission,
-      CreditNoteRefusal.other => l10n.invoiceCreditNoteRefusedOther,
+      CreditNoteRefusal.other => causeUnknown(
+        l10n,
+        l10n.invoiceCreditNoteRefusedOther,
+      ),
     };

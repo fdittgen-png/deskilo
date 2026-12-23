@@ -70,7 +70,7 @@ void main() {
     await _type(tester, 'Nordlicht GmbH');
     repo.loseNextAnswer = const SocketException('the answer was lost');
     await _pressSave(tester);
-    expect(find.text(_en.billingCustomerSaveFailed), findsOneWidget);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
     expect(find.byKey(_save), findsOneWidget, reason: 'the editor stays open');
 
     await _pressSave(tester);
@@ -86,7 +86,7 @@ void main() {
     await _type(tester, 'Nordlicht GmbH');
     repo.failNext = const SocketException('no connection');
     await _pressSave(tester);
-    expect(find.text(_en.billingCustomerSaveFailed), findsOneWidget);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
     expect(repo.of(ws), isEmpty);
 
     await _pressSave(tester);
@@ -123,7 +123,7 @@ void main() {
     await _pressSave(tester);
 
     expect(repo.of(ws), hasLength(1));
-    expect(find.text(_en.billingCustomerSaveFailed), findsOneWidget);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
     expect(find.byKey(_save), findsOneWidget);
 
     await _pressSave(tester);
