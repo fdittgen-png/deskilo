@@ -4,7 +4,7 @@
 -- respond_to_event would take from them and nothing else, never a business they are paused in, have left or do not belong
 -- to; a list they may not open is absent, one that could not be read is absent and named. Rolled back.
 begin;
-select plan(37);
+select plan(38);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005449' || lpad(n::text, 4, '0'))::uuid;
@@ -213,6 +213,8 @@ select is(pg_temp.row_of(1, 101) -> 'failed', '["requests", "joins"]'::jsonb, 'r
 select is(pg_temp.row_of(1, 101) ? 'requests' or pg_temp.row_of(1, 101) ? 'joins', false, 'and absent, never 0');
 select is(pg_temp.n_of(1, 101, 'links'), 2, 'the rest is read all the same');
 select is(pg_temp.row_of(5, 1001) ->> 'failed', '["requests", "joins"]', 'in every business it was to be read in');
+select is(pg_get_functiondef('public.my_waiting_v1()'::regprocedure) ~* '57014|query_canceled', false,
+  'a call that is cancelled ends as a whole: only a refused read is answered around');
 
 select * from finish();
 rollback;

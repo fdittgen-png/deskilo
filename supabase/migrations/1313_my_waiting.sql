@@ -13,7 +13,8 @@
 --   * invoices: the supplier invoices received and not looked at, for whoever may open their page (manageIntegrations) and
 --     read them (viewFinances), where they are switched on.
 -- Each is a count with the time the oldest began to wait, and nothing else: no name, no amount. A list the caller may not
--- open is absent. One that could not be read is absent too and named in 'failed', so it is never taken for nothing.
+-- open is absent. One whose read is refused is absent too and named in 'failed', so it is never taken for nothing. A call
+-- that is cancelled or runs out of time gives no answer at all.
 -- A paused membership, one that has ended and a delegated assistant read nothing.
 
 create or replace function public.my_waiting_v1()
@@ -32,7 +33,7 @@ begin
     return '[]'::jsonb;
   end if;
 
-  -- each kind is one statement over all the businesses; one that fails leaves its variable null and the others stand
+  -- each kind is one statement over all the businesses; one that is refused leaves its variable null and the others stand
   begin
     select coalesce(jsonb_object_agg(x.ws, x.said) filter (where not x.joining), '{}'::jsonb),
            coalesce(jsonb_object_agg(x.ws, x.said) filter (where x.joining), '{}'::jsonb)
@@ -54,7 +55,7 @@ begin
                         and coalesce((select vp.owner_may_self_validate
                                         from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
              group by 1, 2) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_requests := null;
     v_joins := null;
   end;
@@ -68,7 +69,7 @@ begin
               join public.members me on me.workspace_id = l.target_workspace_id
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_links := null;
   end;
 
@@ -79,7 +80,7 @@ begin
               join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_invoices := null;
   end;
 

@@ -20,7 +20,7 @@ begin
     return '[]'::jsonb;
   end if;
 
-  -- each kind is one statement over all the businesses; one that fails leaves its variable null and the others stand
+  -- each kind is one statement over all the businesses; one that is refused leaves its variable null and the others stand
   begin
     select coalesce(jsonb_object_agg(x.ws, x.said) filter (where not x.joining), '{}'::jsonb),
            coalesce(jsonb_object_agg(x.ws, x.said) filter (where x.joining), '{}'::jsonb)
@@ -42,7 +42,7 @@ begin
                         and coalesce((select vp.owner_may_self_validate
                                         from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
              group by 1, 2) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_requests := null;
     v_joins := null;
   end;
@@ -56,7 +56,7 @@ begin
               join public.members me on me.workspace_id = l.target_workspace_id
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_links := null;
   end;
 
@@ -67,7 +67,7 @@ begin
               join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
     v_invoices := null;
   end;
 
