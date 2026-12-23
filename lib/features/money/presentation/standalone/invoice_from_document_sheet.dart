@@ -27,6 +27,7 @@ import '../../domain/payment_term_profile.dart';
 import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
 import '../../providers/business_day_provider.dart';
+import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import 'previewed_document_card.dart';
@@ -269,6 +270,8 @@ class _InvoiceFromDocumentState
     _source.settled(ref);
     switch (outcome) {
       case CommandDone(:final value):
+        // The page that opens next looks the invoice up in this list, which the menu's count keeps from before.
+        ref.invalidate(invoicesProvider);
         // the invoice exists: nothing entered here is lost any more
         TaskSession.maybeOf(context)?.completed();
         _set(_state.value.copy(issued: value));
