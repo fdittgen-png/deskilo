@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -9,7 +8,6 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
@@ -18,6 +16,7 @@ import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
 import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
+import '../../providers/booking_use_provider.dart';
 import '../booked_for_text.dart';
 import 'booking_review_summary.dart';
 import 'booking_sheet/booking_choice.dart';
@@ -331,6 +330,9 @@ class _BookingSheetState extends State<BookingSheet> {
           style: Theme.of(context).textTheme.bodySmall)
       : const SizedBox.shrink();
 
+  /// Whether a repeat is chosen whose dates are shown before the button.
+  bool get _repeats => _showRepeat && _pattern != null && widget.previewSeries != null;
+
   /// #5232 — what the chosen repeat commits to, before the Reserve button.
   Widget _seriesPreview() {
     final pattern = _pattern;
@@ -338,7 +340,7 @@ class _BookingSheetState extends State<BookingSheet> {
     if (!_showRepeat || pattern == null || preview == null) return const SizedBox.shrink();
     return BookingSeriesConsequences(preview: preview, dateOf: WorkspaceTime.dateOf,
         draft: (start: _start, end: _end, pattern: pattern, until: _until),
-        allowanceMemberId: _hasProviderScope(context) ? _forMemberId : null);
+        memberId: hasProviderScope(context) ? _forMemberId : null, seatId: widget.seatId);
   }
 
   void _slideEnd(DateTime end) {
@@ -374,7 +376,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 ),
               ),
               child: _forOther
-                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: _hasProviderScope(context))
+                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: hasProviderScope(context))
                   : Text(
                       _walkUp
                           ? (lexiconText(context, key: 'planCheckInButton', fallback: l10n.planCheckInButton))
@@ -395,16 +397,20 @@ class _BookingSheetState extends State<BookingSheet> {
               // The kiosk never opens this sheet (its wall flow is
               // SpaceActForm), and pure-widget tests pump it without a
               // ProviderScope: no scope, no dot.
-              BookingSheetActions(helpDot: _hasProviderScope(context)),
+              BookingSheetActions(helpDot: hasProviderScope(context)),
             ]);
+
+  /// The name of the person the booking is for; null when the list does not hold them.
+  String? get _subjectName => widget.members.where((m) => m.id == _forMemberId).firstOrNull?.name;
 
   Widget _summary(AppLocalizations l10n) => BookingReviewSummary(
               resource: [...widget.resourceContext, widget.seatName],
               resourcePriceLabel: widget.resourcePriceLabel,
-              allowance: _forMemberId == null || !_hasProviderScope(context) ? null
-                  : (memberId: _forMemberId!, period: _day.toIso8601String().substring(0, 7)),
-              person: widget.members.where((m) => m.id == _forMemberId)
-                  .firstOrNull?.name ?? l10n.levelAssignMyself,
+              saidBelow: _repeats,
+              use: _repeats || _forMemberId == null || !hasProviderScope(context) ? null
+                  : (ask: BookingUseAsk(memberId: _forMemberId!, seatId: widget.seatId, windows: [(start: _start, end: _end)]),
+                      name: _forOther ? _subjectName : null),
+              person: _subjectName ?? l10n.levelAssignMyself,
               window: (start: _start, end: _end), timezone: widget.timezone, walkUp: _walkUp,
               today: WorkspaceTime.dateOf(widget.now ?? widget.start),
               recurrence: _pattern == null || _forOther
@@ -456,7 +462,8 @@ class _BookingSheetState extends State<BookingSheet> {
                 label: lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
                 value: _start,
                 onPicked: (t) {
-                  final next = windowAfterFromPick(_snap(pickedInstantAt(_day, t.hour, t.minute)), end: _end, slot: _slot);
+                  final next = windowAfterFromPick(_snap(pickedInstantAt(_day, t.hour, t.minute)),
+                      window: (start: _start, end: _end), cap: _cap, lastSlot: _lastSlot, slot: _slot);
                   setState(() {
                     _start = next.start;
                     _end = next.end;
@@ -465,22 +472,12 @@ class _BookingSheetState extends State<BookingSheet> {
                 },
               );
 
-  /// Whether a Riverpod scope is above this sheet (#763): the scope's
-  /// inherited widget is private, so probing means asking for the
-  /// container and treating the StateError as "none".
-  bool _hasProviderScope(BuildContext context) {
-    try {
-      ProviderScope.containerOf(context, listen: false);
-      return true;
-    } on StateError catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'reservations', 'booking_sheet: StateError handled', error: e, stackTrace: st);
-      return false;
-    }
-  }
-
   /// The longest grid-aligned duration from [_start] (#574), up to the day's last slot on the workspace clock.
   int _maxDurationMinutes(int step) => longestGridMinutes(_start,
-      cap: _cap, lastSlot: WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45), step: step);
+      cap: _cap, lastSlot: _lastSlot, step: step);
+
+  /// The last slot of the day on the workspace clock.
+  DateTime get _lastSlot => WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45);
 
   Duration get _slot => Duration(
         minutes: widget.granularity.stepMinutes ?? 15,

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #5440 / 1330: the VAT of a supplier's bill. Each case has a quarter of its own, so a sum of the return is the case:
+-- #5440 / 1331: the VAT of a supplier's bill. Each case has a quarter of its own, so a sum of the return is the case:
 -- A two bills by the commands, 444.00 + 256.00; B 20.00 against 68.00; C a share of 50 %; D a credit note on goods;
 -- E a service paid in two parts; F a bill approved after its quarter was filed; G what an expense carries; H the date;
 -- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services.

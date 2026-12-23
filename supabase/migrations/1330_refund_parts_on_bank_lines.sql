@@ -820,4 +820,4 @@ revoke execute on function public.compute_postings(uuid, uuid, date, date) from 
 grant execute on function public.compute_postings(uuid, uuid, date, date) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1329);
+select public.set_deskilo_schema_version(1330);

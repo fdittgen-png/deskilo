@@ -319,7 +319,7 @@ language sql stable security definer set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.invoice_payment_numbers(uuid, jsonb) from public, anon, authenticated;
 
--- restates 1329: 101 of 530 lines change
+-- restates 1330: 101 of 530 lines change
 CREATE OR REPLACE FUNCTION public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1399,4 +1399,4 @@ revoke execute on function public.vat_input_left_out_v1(uuid, date, date) from p
 grant execute on function public.vat_input_left_out_v1(uuid, date, date) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1330);
+select public.set_deskilo_schema_version(1331);

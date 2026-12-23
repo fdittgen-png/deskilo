@@ -788,7 +788,7 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 **Étapes**
 
 1. Lisez le résumé : l'espace, le niveau, le bureau et la place, la personne pour qui la réservation est faite, le jour, les heures et la répétition.
-2. Ajustez la période. En demi-journées, touchez **Matin**, **Après-midi** ou **Journée entière**. Sur une grille horaire, définissez **De** et **Jusqu'à** ; sur une grille à la minute, un curseur nommé **Durée** règle la longueur.
+2. Ajustez la période. En demi-journées, touchez **Matin**, **Après-midi** ou **Journée entière**. Sur une grille horaire, définissez **De** et **Jusqu'à** ; sur une grille à la minute, un curseur nommé **Durée** règle la longueur. Quand vous déplacez **De**, la durée reste et **Jusqu'à** suit, jusqu'à la réservation suivante ou la fin de la journée.
 3. Ouvrez **Plus d'options** pour répéter la réservation.
 4. Si vous le souhaitez, ajoutez la place à vos favoris avec le cœur, ou notez-la avec les étoiles.
 5. Touchez **Réserver**.
@@ -796,6 +796,8 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 **Bon à savoir**
 
 - Si la période choisie n'est pas autorisée, une ligne rouge sous la période en donne la raison et **Réserver** reste grisé.
+- Sous votre choix figure ce que cette réservation utilise : des demi-journées du plan, par exemple « Dans le plan : 13 sur 46 demi-journées », des demi-journées d'un carnet, ou le montant de ce qui est hors plan. Quand le plan n'en accepte plus, c'est dit au même endroit, avec ce qu'il faut faire. Si vous réservez pour quelqu'un d'autre, son nom est placé devant. Une répétition le dit pour chaque mois.
+- Lorsqu'un chiffre manque, par exemple parce que vous ne pouvez pas voir les carnets du membre, la feuille indique que le montant figure sur le relevé.
 - Si une autre réservation suit sur la même place, la feuille indique que la place est réservée à partir de cette heure et arrête votre réservation là.
 - Les administrateurs voient **Réserver pour** et, pour bloquer une place, **Gérer la ressource**.
 - Quand la période choisie inclut l'instant présent, un interrupteur **Pointer tout de suite** apparaît, désactivé par défaut.
@@ -916,7 +918,7 @@ Vous avez essayé de réserver et l'application a refusé, ou vous vous demandez
 | Limites | Une réservation a un horizon maximal (**Trop loin**, 90 jours par défaut), une durée minimale et une durée maximale (**Trop court**, **Trop long**) et se termine le jour où elle commence. |
 | Une place à la fois | Par défaut, vous pouvez détenir une seule réservation sur une période donnée : **Vous avez déjà une réservation sur cette période**. Un administrateur peut vous en autoriser davantage. |
 | Limite de réservations | **Limite de réservations atteinte** quand vous détenez le maximum de réservations ouvertes autorisé. |
-| Jours de votre formule | Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés. |
+| Jours de votre formule | Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés. La feuille de réservation le dit avant que vous ne touchiez **Réserver**. |
 
 **Étapes**
 
@@ -6033,6 +6035,7 @@ Vous voulez une tablette près de la porte où l'on pointe avec un badge.
 - En mode borne, la tablette n'affiche que le plan. Pour en sortir, vous redémarrez la tablette. Pour redonner au compte son statut de membre ordinaire, utilisez **Appareil borne** sous **Réglages** sur l'appareil ou **Rétablir comme membre** dans **Membres et forfaits**.
 - La feuille qui s'ouvre nomme la règle qu'elle suit. Un jour de fermeture, la borne indique d'emblée que l'espace est fermé aujourd'hui.
 - Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.
+- Là où l'entreprise décide des espaces entiers, un niveau réservé sur la tablette attend cette décision, comme dans l'application. La tablette affiche alors **Réservé. L'entreprise doit encore en décider.**
 - Les badges ont leurs propres fonctionnalités, **Badges RFID / NFC** et badges QR, toutes deux sous **Mode borne**.
 - Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.
 - Avec **Cours et rendez-vous** activés, la tablette enregistre aussi l’arrivée aux séances. Une entreprise avec des places garde son plan et propose **Pointage des séances** dans le coin ; un studio sans places affiche le pointage seul. La personne présente son badge et son arrivée est enregistrée sur sa place dans la séance ouverte en ce moment. Un badge inconnu ou retiré, une personne sans séance ouverte et une tablette qui n’est plus une borne sont refusés, chacun avec sa raison. Si la réponse n’arrive pas, présenter à nouveau le badge est sans risque : personne n’est enregistré deux fois.
@@ -6608,13 +6611,13 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 **Étapes**
 
 1. Ouvrez la page du membre, allez à **Facturation** et touchez **Négociation tarifaire**.
-2. Ne remplissez que ce qui diffère : **Occupation**, **Abonnement mensuel**, **Dépassement par demi-journée**, **Remise sur les suppléments**, ou un prix unitaire sous **Services et forfaits**.
+2. Lisez le tableau : la première ligne est l'**Abonnement mensuel**, avec ce que le membre paie actuellement et le nouveau prix à côté. **Ajouter un service** apporte une ligne pour un service ou un forfait, et **Ajouter** une ligne pour **Dépassement par demi-journée** ou **Remise sur les suppléments**. Ne changez que les prix qui diffèrent ; l'**Occupation** se trouve au-dessus du tableau.
 3. Ajoutez une **Note** si c'est utile.
 4. Touchez **Proposer pour validation**.
 
 **Bon à savoir**
 
-- Un champ laissé vide conserve le tarif.
+- Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](#règles-de-validation-domaine-par-domaine).
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
@@ -6759,6 +6762,7 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 
 - Le forfait est en vente dès qu'il apparaît, activé.
 - Lorsque la fonctionnalité des carnets est activée, un tableau **Carnets** se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.
+- Pour vendre un carnet, ouvrez la page du membre et touchez **Vendre un carnet**. Choisissez-le dans la liste, qui montre son prix TTC et sa durée de validité ; le bouton nomme le montant avant que vous ne le touchiez.
 
 **Voir aussi:** [Forfaits de jours](#forfaits-de-jours)
 
@@ -6820,7 +6824,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
-- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page.
+- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 

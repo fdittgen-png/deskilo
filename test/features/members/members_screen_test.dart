@@ -17,6 +17,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/members_screen.dart' show openSheet, pumpMembers;
+import '../../helpers/screens/money_screen.dart' show chooseService;
 import '../../helpers/settings_sections.dart';
 
 
@@ -203,7 +204,8 @@ void main() {
     await openSheet(tester, 'Ana');
     await tester.tap(find.text('Add service for Ana'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Submit for confirmation'));
+    await chooseService(tester, 'Coffee — €1.50');
+    await tester.tap(find.byKey(const ValueKey('consumption-submit')));
     await tester.pumpAndSettle();
 
     final recorded = money.recordedServiceCharges.single;

@@ -33,7 +33,8 @@ class DemoReservationKiosk {
     );
   }
 
-  String act(DemoKioskAsk ask) {
+  /// Performs what the badge asks and answers with the booking; nothing booked at the demo's tablet waits for a decision.
+  KioskAnswer act(DemoKioskAsk ask) {
     _refuseUnknown(ask.badgeToken);
     // #430: the one-place trigger refusing a kiosk walk-up while the badge member is active elsewhere -- pinned
     // substring.
@@ -57,7 +58,7 @@ class DemoReservationKiosk {
       startsAt: startsAt,
       endsAt: endsAt,
     ));
-    return 'res-kiosk-${_b.kioskActs.length}';
+    return (reservationId: 'res-kiosk-${_b.kioskActs.length}', pending: false);
   }
 
   /// The sentinel token models an unknown/revoked badge (the refusal of kiosk_act and kiosk_identify).

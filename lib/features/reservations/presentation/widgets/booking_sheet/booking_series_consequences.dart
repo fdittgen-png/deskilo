@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #5232 — what a repeat commits to, shown BEFORE the Reserve button: how many
-// dates book and which, month by month, which would not book, and the
-// allowance each affected month still has. The dates come from the same
+// dates book and which, month by month, which would not book, and what
+// each affected month uses. The dates come from the same
 // server run the booking itself makes (`preview_series`, rolled back), so the
 // conflicts, closures and the simultaneous-booking cap are the submission's
-// own. Nothing is guessed: an unread preview or allowance says so.
+// own. Nothing is guessed: an unread preview or month says so.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/i18n/app_format.dart';
 import '../../../../../core/i18n/format_controller.dart';
 import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/theme/app_spacing.dart';
-import '../../../../money/providers/money_providers.dart';
 import '../../../domain/reservation_repository.dart';
+import '../../../providers/booking_use_provider.dart';
+import '../booking_use_lines.dart';
 
 /// The repeat as the sheet holds it: the first window, the pattern and the
 /// last day.
@@ -49,7 +49,8 @@ class BookingSeriesConsequences extends StatefulWidget {
     required this.draft,
     required this.preview,
     required this.dateOf,
-    this.allowanceMemberId,
+    this.memberId,
+    this.seatId,
   });
 
   final SeriesDraft draft;
@@ -58,8 +59,11 @@ class BookingSeriesConsequences extends StatefulWidget {
   /// The workspace's calendar day of an instant.
   final DateTime Function(DateTime at) dateOf;
 
-  /// Whose month allowances to show; null where none can be read.
-  final String? allowanceMemberId;
+  /// Whose months to say the use of; null where none can be read.
+  final String? memberId;
+
+  /// The seat or room of the repeat; null for a whole space.
+  final String? seatId;
 
   @override
   State<BookingSeriesConsequences> createState() =>
@@ -113,7 +117,7 @@ class _BookingSeriesConsequencesState extends State<BookingSeriesConsequences> {
     final dayOf = format.dates(DateShape.weekdayMonthDay);
     final booked = _byMonth(run.booked, widget.dateOf);
     final skipped = _byMonth(run.skipped, widget.dateOf).values.expand((d) => d);
-    final memberId = widget.allowanceMemberId;
+    final memberId = widget.memberId;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -140,12 +144,18 @@ class _BookingSeriesConsequencesState extends State<BookingSeriesConsequences> {
         ],
         if (memberId != null && booked.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xs),
-          for (final MapEntry(key: month, value: days) in booked.entries)
-            _MonthAllowanceLine(
+          BookingUseMonths(
+            ask: BookingUseAsk(
               memberId: memberId,
-              period: month,
-              monthLabel: monthOf.format(days.first),
+              seatId: widget.seatId,
+              windows: [
+                for (final at in run.booked) (start: at, end: at.add(widget.draft.end.difference(widget.draft.start))),
+              ],
             ),
+            monthLabels: {
+              for (final MapEntry(key: month, value: days) in booked.entries) month: monthOf.format(days.first),
+            },
+          ),
         ],
         Text(
           words.seriesPreviewAllowanceBasis,
@@ -155,31 +165,4 @@ class _BookingSeriesConsequencesState extends State<BookingSeriesConsequences> {
       ],
     );
   }
-}
-
-/// The half-days still in one affected month's allowance, as the statement
-/// read them; nothing while unread (the basis sentence stays).
-class _MonthAllowanceLine extends ConsumerWidget {
-  const _MonthAllowanceLine({
-    required this.memberId,
-    required this.period,
-    required this.monthLabel,
-  });
-
-  final String memberId;
-  final String period;
-  final String monthLabel;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      switch (ref.watch(memberStatementProvider(memberId, period))) {
-        AsyncData(value: final s?) when s.hasAllowance => Text(
-          context.l10n.seriesPreviewMonthAllowance(
-            monthLabel,
-            s.remainingHalfDays,
-          ),
-          key: ValueKey('booking-series-allowance-$period'),
-        ),
-        _ => const SizedBox.shrink(),
-      };
 }

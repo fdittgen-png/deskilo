@@ -139,7 +139,7 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
       _kiosk.identify(badgeToken);
 
   @override
-  Future<String> kioskAct({
+  Future<KioskAnswer> kioskAct({
     required String workspaceId,
     required String badgeToken,
     required String action,

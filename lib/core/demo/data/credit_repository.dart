@@ -50,6 +50,7 @@ class FakeCreditRepository implements CreditRepository {
         priceCents: priceCents,
         validityMonths: validityMonths,
         active: p.active,
+        vatRateId: p.vatRateId,
       );
     }
   }
@@ -65,6 +66,7 @@ class FakeCreditRepository implements CreditRepository {
       priceCents: p.priceCents,
       validityMonths: p.validityMonths,
       active: active,
+      vatRateId: p.vatRateId,
     );
   }
 
@@ -78,6 +80,6 @@ class FakeCreditRepository implements CreditRepository {
   }
 
   @override
-  Future<int> memberCreditBalance(String memberId) async =>
+  Future<int> memberCreditBalance(String memberId, {DateTime? at}) async =>
       balances[memberId] ?? 0;
 }
