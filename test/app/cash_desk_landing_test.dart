@@ -5,18 +5,25 @@
 // otherwise the purchases. Nobody is refused: an administrator lands on a
 // page of theirs. A phone keeps the cash page. The router's golden records
 // the forwarding as a `@desk` line.
+import 'dart:async';
+
+import 'package:deskilo/app/entry_resumption.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/ui/open_modal.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../helpers/router_paths.dart';
 
-Future<String> _cashAsAdmin(
+/// The app of an administrator in a window of [size], with the status page on
+/// or off.
+Future<({GoRouter router, BuildContext context})> _admin(
   WidgetTester tester, {
   required Size size,
-  required bool status,
+  bool status = true,
 }) async {
   tester.view
     ..physicalSize = size
@@ -29,13 +36,40 @@ Future<String> _cashAsAdmin(
     },
   );
   repo.myMember = repo.myMember.copyWith(isAdmin: true, isOwner: false);
-  final app = await bootRouter(
+  return bootRouter(
     tester,
     auth: FakeAuthRepository.signedIn(),
     workspace: repo,
   );
-  return resolveRoute(app, '/money/cash');
 }
+
+/// Where the cash page's address leads an administrator.
+Future<String> _cashAsAdmin(
+  WidgetTester tester, {
+  required Size size,
+  required bool status,
+}) async => resolveRoute(
+  await _admin(tester, size: size, status: status),
+  '/money/cash',
+);
+
+/// The cash page opened on a tablet held upright.
+Future<GoRouter> _openCash(WidgetTester tester) async {
+  final app = await _admin(tester, size: const Size(800, 1280));
+  app.router.go('/money/cash');
+  await tester.pumpAndSettle();
+  return app.router;
+}
+
+/// Turns the tablet: its window is now wide enough for the desk.
+Future<void> _turn(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1280, 800);
+  await tester.pumpAndSettle();
+}
+
+/// The address of the page on top.
+String _on(GoRouter router) =>
+    router.routerDelegate.currentConfiguration.last.matchedLocation;
 
 void main() {
   testWidgets('at the desk an administrator lands on the status page', (
@@ -59,5 +93,49 @@ void main() {
       await _cashAsAdmin(tester, size: const Size(390, 844), status: true),
       '/money/cash',
     );
+  });
+
+  group('a cash page that is open when the tablet is turned', () {
+    testWidgets('stays, and so does the form over it', (tester) async {
+      final router = await _openCash(tester);
+      unawaited(
+        showAppDialog<void>(
+          context: router.routerDelegate.navigatorKey.currentContext!,
+          builder: (_) => const AlertDialog(title: Text('open form')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _turn(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.text('open form'), findsOneWidget);
+      expect(_on(router), '/money/cash');
+    });
+
+    testWidgets('still hears the answer of a page opened from it', (
+      tester,
+    ) async {
+      final router = await _openCash(tester);
+      String? answer;
+      unawaited(
+        router
+            .push<String>('/money/purchases')
+            .then((given) => answer = given),
+      );
+      await tester.pumpAndSettle();
+      await _turn(tester);
+      expect(_on(router), '/money/purchases');
+      router.pop('done');
+      await tester.pumpAndSettle();
+      expect(answer, 'done');
+      expect(_on(router), '/money/cash');
+    });
+
+    testWidgets('stays when the router asks again', (tester) async {
+      final router = await _openCash(tester);
+      await _turn(tester);
+      reaskRedirect(router);
+      await tester.pumpAndSettle();
+      expect(_on(router), '/money/cash');
+    });
   });
 }

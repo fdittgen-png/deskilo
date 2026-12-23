@@ -38,6 +38,7 @@ import '../domain/invoice_balance.dart' show invoiceBalanceOf;
 import '../providers/credit_move_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
+import '../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
@@ -195,7 +196,10 @@ Future<void> voidInvoiceWithConfirm(
   )) {
     return;
   }
-  ref.invalidate(invoicesProvider);
+  // the rentals the invoice billed wait for another one
+  ref
+    ..invalidate(invoicesProvider)
+    ..invalidate(rentalsToInvoiceProvider);
 }
 
 

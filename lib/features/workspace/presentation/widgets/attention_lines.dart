@@ -373,9 +373,14 @@ const _yourParts = {
   'messageRequests',
 };
 
+/// The rentals to invoice, which say what could not be read in a sentence of their own.
+const _rentalParts = {'rentals'};
+
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
-    _moneyParts.contains(part)
+    _rentalParts.contains(part)
+        ? l10n.attentionRentalsUnread
+        : _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
         : _workParts.contains(part)
         ? l10n.attentionUnreadWork(part)
@@ -395,6 +400,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'issueDrafts' => l10n.attentionIssueDrafts(item.count),
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
+      'invoiceRentals' => l10n.attentionInvoiceRentals(item.count),
       // A kind this build does not word still names where it is done.
       _ => l10n.featureInvoicing,
     };

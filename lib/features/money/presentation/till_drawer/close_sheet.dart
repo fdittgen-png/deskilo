@@ -10,6 +10,7 @@
 // sales wait the session is closed only by a manager, who closes it anyway; the sales then stay on the device for a manager.
 // The sheet speaks of this device only: another device of the session keeps its own.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
@@ -64,8 +65,8 @@ class CloseSheetInput {
   /// #4961 -- what this device sold offline in the session and has not sent.
   final UnsentCash unsent;
 
-  /// Sends it; null when this device does not sell offline.
-  final Future<UnsentSent> Function()? sendUnsent;
+  /// Sends it through the scope it is given; null when this device does not sell offline.
+  final Future<UnsentSent> Function(WidgetRef ref)? sendUnsent;
 
   /// Whether this person may close while it waits (a manager).
   final bool mayCloseAnyway;
@@ -86,7 +87,7 @@ class CloseSheetInput {
 /// Opens the sheet over [input]; the figures of the close, or null when it was not closed.
 Future<DrawerClosed?> showCloseTillSheet(BuildContext context, TillDrawerCommands commands, CloseSheetInput input) async {
   final form = _CloseForm(context, commands, input);
-  final done = await showAppFormSheet(context, form.sheet());
+  final done = await showScopedFormSheet(context, form.sheet);
   return done ? form.closed : null;
 }
 
@@ -95,11 +96,12 @@ const _unsentKey = 'unsent';
 
 /// The state and the words of one close: what is typed, what it means, and what the server answered.
 class _CloseForm {
-  _CloseForm(this._context, this._commands, this._input)
-    : _l10n = _context.l10n,
-      _format = appFormatOf(_context);
+  _CloseForm(BuildContext context, this._commands, this._input)
+    : _l10n = context.l10n,
+      _format = appFormatOf(context);
 
-  final BuildContext _context;
+  /// The scope of the open sheet, for what it reads and shows.
+  late WidgetRef _sheet;
   final TillDrawerCommands _commands;
   final CloseSheetInput _input;
   final AppLocalizations _l10n;
@@ -119,7 +121,7 @@ class _CloseForm {
 
   String get _currency => _input.currency;
   int? _read(String key) => _format.readAmount(_fields.text(key), currency: _currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
-  Denominations? _counted() => _input.byDenomination ? _rows.read(_context) : null;
+  Denominations? _counted() => _input.byDenomination ? _rows.read(_sheet.context) : null;
   int? _countedMinor() => _input.byDenomination ? _counted()?.totalMinor : _read('counted');
   int? _bankedMinor() => _fields.text('banked').isEmpty ? null : _read('banked');
   int? get _known => _expected?.expectedMinor;
@@ -129,7 +131,14 @@ class _CloseForm {
     return c != null && e != null && c != e;
   }
 
-  AppFormSheet sheet() => AppFormSheet(
+  /// The sheet itself, in the scope it is opened with.
+  AppFormSheet sheet(WidgetRef ref) {
+    _sheet = ref;
+    return _form();
+  }
+
+  /// What the sheet asks and sends.
+  AppFormSheet _form() => AppFormSheet(
     title: _l10n.tillDrawerCloseTitle(_input.tillName),
     submitLabel: _l10n.tillDrawerCloseSubmit,
     submitKey: const ValueKey('drawer-close-submit'),
@@ -258,7 +267,7 @@ class _CloseForm {
     _sending = true;
     _refreshSheet();
     try {
-      final sent = await _input.sendUnsent!();
+      final sent = await _input.sendUnsent!(_sheet);
       _expected = sent.expected ?? _expected;
       _unsent = sent.unsent;
       _stillWaiting = _unsent.any;
@@ -316,7 +325,7 @@ class _CloseForm {
     const FormGap(),
     Row(
       children: [
-        Expanded(child: Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_context).textTheme.titleSmall)),
+        Expanded(child: Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_sheet.context).textTheme.titleSmall)),
         HelpDot(_l10n.tillDrawerDifferenceReason, anchor: MoneyHelpAnchor.moneyTillDrawerDifference),
       ],
     ),

@@ -47,6 +47,7 @@ class CustomerPage extends StatelessWidget {
     this.onStatementPeriod,
     this.onClose,
     this.notice,
+    this.rentals,
   });
 
   final String customerId;
@@ -85,6 +86,9 @@ class CustomerPage extends StatelessWidget {
 
   /// #3913 — a line above the page's figures (what is not known on it).
   final Widget? notice;
+
+  /// What the customer rented and no invoice has taken yet, under the figures.
+  final Widget? rentals;
 
   final VoidCallback? onStatement;
 
@@ -154,6 +158,7 @@ class CustomerPage extends StatelessWidget {
               children: [
                 ?notice,
                 _owed(context, mine),
+                ?rentals,
                 if (credit case final held? when held.values.any((v) => v > 0))
                   ..._credit(context, held, holds: holds),
                 const SizedBox(height: AppSpacing.md),

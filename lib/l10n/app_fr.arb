@@ -946,6 +946,7 @@
   "@attentionFileVatReturns": {
     "description": "What needs you: the line for VAT returns saved and not filed"
   },
+  "attentionInvoiceRentals": "{count, plural, one{Facturer les locations de {count} client} other{Facturer les locations de {count} clients}}",
   "attentionIssue": "{count, plural, one{Facturer le mois à {count} membre} other{Facturer le mois à {count} membres}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
@@ -1004,6 +1005,7 @@
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
   },
+  "attentionRentalsUnread": "Les locations à facturer n’ont pas pu être lues",
   "attentionReorderStock": "{count, plural, one{Commander {count} article à son seuil de réapprovisionnement} other{Commander {count} articles à leur seuil de réapprovisionnement}}",
   "@attentionReorderStock": {
     "description": "What needs you: the line for goods at or below their reorder point, to order"
@@ -14350,6 +14352,7 @@
   "@invoicingSourceReminders": {
     "description": "#3587 a source name"
   },
+  "invoicingSourceRentals": "Le relevé des locations à facturer",
   "invoicingSourceToInvoice": "Le mois à facturer",
   "@invoicingSourceToInvoice": {
     "description": "#3587 a source name"
@@ -14470,6 +14473,7 @@
     "description": "#3587 status"
   },
   "invoicingSummaryToReview": "{count, plural, =0{rien à vérifier} one{1 à vérifier} other{{count} à vérifier}}",
+  "invoicingSummaryUnread": "lecture incomplète",
   "invoicingTodo": "À faire",
   "@invoicingTodo": {
     "description": "#3587 the To do card's heading"
@@ -22473,6 +22477,7 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Arrivée bientôt",
+  "rentOutAndInvoice": "Louer et facturer",
   "rentalCancelCredit": "Faire un avoir",
   "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
   "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
@@ -22481,6 +22486,13 @@
   "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
   "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
   "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues.",
+  "rentalsDueCount": "{count, plural, one{{count} location} other{{count} locations}}",
+  "rentalsDueInvoice": "Facturer",
+  "rentalsDueWithVat": "{amount} TVA comprise",
+  "rentalsGone": "{count, plural, one{{count} location manque ici : elle a été facturée ou annulée entre-temps.} other{{count} locations manquent ici : elles ont été facturées ou annulées entre-temps.}}",
+  "rentalsNoneLeft": "Aucune location n’attend plus de facture : elles ont été facturées ou annulées entre-temps.",
+  "rentalsTakeOver": "{count, plural, one{{amount} pas encore facturés ({count} location) : reprendre} other{{amount} pas encore facturés ({count} locations) : reprendre}}",
+  "rentalsToInvoiceUnread": "Les locations pas encore facturées n’ont pas pu être lues.",
   "repartitionAction": "Répartir une dépense",
   "repartitionAmount": "Montant total",
   "repartitionAmountLabel": "Montant",

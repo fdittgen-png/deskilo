@@ -39,6 +39,9 @@ import 'till_act.dart';
 import 'till_edit_sheet.dart';
 
 /// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
+///
+/// The page lays its cards out anew when its window is turned, so what follows a sheet (the figures of the close, the word
+/// that cash was recorded) is shown on the navigator that stood under the sheet, not on the card that asked.
 class TillCard extends ConsumerWidget {
   const TillCard({
     super.key,
@@ -83,13 +86,14 @@ class TillCard extends ConsumerWidget {
       reasons: reasons,
       purchases: purchases,
     );
+    final host = Navigator.of(context, rootNavigator: true);
     final done = await showCashEntrySheet(
       context,
       ref.read(tillDrawerCommandsProvider(workspaceId)),
       input,
     );
-    if (done && context.mounted) {
-      AppSnack.success(context, context.l10n.tillDrawerEntryDone);
+    if (done && host.mounted) {
+      AppSnack.success(host.context, host.context.l10n.tillDrawerEntryDone);
     }
   }
 
@@ -145,6 +149,7 @@ class TillCard extends ConsumerWidget {
         : null;
     final unsent = await _unsentOf(offline, session.id);
     if (!context.mounted) return;
+    final host = Navigator.of(context, rootNavigator: true);
     final closed = await showCloseTillSheet(
       context,
       ref.read(tillDrawerCommandsProvider(workspaceId)),
@@ -160,7 +165,7 @@ class TillCard extends ConsumerWidget {
         mayCloseAnyway: canManage,
         sendUnsent: offline == null
             ? null
-            : () async {
+            : (ref) async {
                 await offline.sync(
                   ref.read(tillOfflinePortProvider),
                   workspaceId: workspaceId,
@@ -174,8 +179,8 @@ class TillCard extends ConsumerWidget {
               },
       ),
     );
-    if (closed != null && context.mounted) {
-      await showDrawerClosedDialog(context, closed, currency: currency);
+    if (closed != null && host.mounted) {
+      await showDrawerClosedDialog(host.context, closed, currency: currency);
     }
   }
 

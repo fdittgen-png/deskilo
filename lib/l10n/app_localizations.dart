@@ -3115,6 +3115,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{File 1 VAT return} other{File {count} VAT returns}}'**
   String attentionFileVatReturns(int count);
 
+  /// What needs you: the line for customers whose rentals wait for an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}'**
+  String attentionInvoiceRentals(int count);
+
   /// #2326: attentionIssue
   ///
   /// In en, this message translates to:
@@ -3246,6 +3252,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your assistant access ends soon: ask for it again'**
   String get attentionRenewAssistantAccess;
+
+  /// What needs you: the row that says the rentals to invoice could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rentals to invoice could not be read'**
+  String get attentionRentalsUnread;
 
   /// What needs you: the line for goods at or below their reorder point, to order
   ///
@@ -39473,6 +39485,12 @@ abstract class AppLocalizations {
   /// **'Reminder history'**
   String get invoicingSourceReminders;
 
+  /// Names what could not be read, in the sentence invoicingSourceFailed ('… could not be read.')
+  ///
+  /// In en, this message translates to:
+  /// **'The list of rentals to invoice'**
+  String get invoicingSourceRentals;
+
   /// #3587 a source name
   ///
   /// In en, this message translates to:
@@ -39616,6 +39634,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{nothing to review} one{1 to review} other{{count} to review}}'**
   String invoicingSummaryToReview(int count);
+
+  /// Cell To do of the invoicing summary, in place of the count: a part of the to-dos could not be read and none is known
+  ///
+  /// In en, this message translates to:
+  /// **'not everything was read'**
+  String get invoicingSummaryUnread;
 
   /// #3587 the To do card's heading
   ///
@@ -64206,6 +64230,12 @@ abstract class AppLocalizations {
   /// **'Check in soon'**
   String get reminderTitle;
 
+  /// Button of the form that rents out a place: rents it out, then opens a new invoice with the rental
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out and invoice'**
+  String get rentOutAndInvoice;
+
   /// Button: cancels the reservation, then opens the credit note of its invoice
   ///
   /// In en, this message translates to:
@@ -64253,6 +64283,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cancelled rentals that are still on an invoice could not be read.'**
   String get rentalsCancelledUnread;
+
+  /// To do of the invoicing page and the customer's page: how many rentals of a customer are to be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental} other{{count} rentals}}'**
+  String rentalsDueCount(int count);
+
+  /// Button beside a customer's rentals: opens a new invoice with them. A verb
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get rentalsDueInvoice;
+
+  /// What those rentals come to with their VAT; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String rentalsDueWithVat(String amount);
+
+  /// Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}'**
+  String rentalsGone(int count);
+
+  /// Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.'**
+  String get rentalsNoneLeft;
+
+  /// Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}'**
+  String rentalsTakeOver(int count, String amount);
+
+  /// On a new invoice, above a Try again button: the rentals of the customer could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rentals that are not invoiced yet could not be read.'**
+  String get rentalsToInvoiceUnread;
 
   /// Shown as a text in invoices screen (money).
   ///
