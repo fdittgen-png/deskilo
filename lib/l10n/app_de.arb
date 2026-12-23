@@ -10512,7 +10512,7 @@
   "featureSpaceQrCodesDesc": "Druckbare QR-Karten je Platz, Tisch, Büro und Etage — scannen zum Reservieren oder Einchecken.",
   "featureSpaceRentalDesc": "Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.",
   "featureSpaceRentalTitle": "Vermietung von Räumen",
-  "featureStandaloneInvoicingDesc": "Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.",
+  "featureStandaloneInvoicingDesc": "Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Damit öffnen Sie auch die Projekte: Zeiten, Verkäufe und Einkäufe der Arbeit für einen Kunden. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },

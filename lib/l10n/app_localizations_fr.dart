@@ -18780,7 +18780,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingDesc =>
-      'Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.';
+      'Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Ouvre aussi les projets : le temps, les ventes et les achats du travail pour un client. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.';
 
   @override
   String get featureStandaloneInvoicingTitle => 'Factures ponctuelles';

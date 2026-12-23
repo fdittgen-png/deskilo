@@ -10512,7 +10512,7 @@
   "featureSpaceQrCodesDesc": "Cartes QR imprimables par poste, table, bureau et niveau — scanner pour réserver ou pointer.",
   "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.",
   "featureSpaceRentalTitle": "Location d’espaces",
-  "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
+  "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Ouvre aussi les projets : le temps, les ventes et les achats du travail pour un client. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },

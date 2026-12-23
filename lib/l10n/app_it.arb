@@ -10512,7 +10512,7 @@
   "featureSpaceQrCodesDesc": "Schede QR stampabili per postazione, tavolo, ufficio e piano — da scansionare per prenotare o fare check-in.",
   "featureSpaceRentalDesc": "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente.",
   "featureSpaceRentalTitle": "Affitto di spazi",
-  "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
+  "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Apre anche i progetti: il tempo, le vendite e gli acquisti del lavoro per un cliente. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },

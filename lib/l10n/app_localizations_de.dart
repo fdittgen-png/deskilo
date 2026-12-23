@@ -18742,7 +18742,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingDesc =>
-      'Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.';
+      'Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Damit öffnen Sie auch die Projekte: Zeiten, Verkäufe und Einkäufe der Arbeit für einen Kunden. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.';
 
   @override
   String get featureStandaloneInvoicingTitle => 'Einzelrechnungen';

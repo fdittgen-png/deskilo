@@ -18550,7 +18550,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingDesc =>
-      'Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.';
+      'Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. It also opens Projects: the time, the sales and the purchases of a customer’s work. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.';
 
   @override
   String get featureStandaloneInvoicingTitle => 'Standalone invoices';

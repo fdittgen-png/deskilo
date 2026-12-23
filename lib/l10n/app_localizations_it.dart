@@ -18714,7 +18714,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingDesc =>
-      'Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.';
+      'Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Apre anche i progetti: il tempo, le vendite e gli acquisti del lavoro per un cliente. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.';
 
   @override
   String get featureStandaloneInvoicingTitle => 'Fatture singole';

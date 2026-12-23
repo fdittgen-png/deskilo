@@ -24559,7 +24559,7 @@
   "@featureSpaceRentalTitle": {
     "description": "#4690 renting out a space"
   },
-  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
+  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. It also opens Projects: the time, the sales and the purchases of a customer’s work. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },

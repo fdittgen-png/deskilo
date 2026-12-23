@@ -18684,7 +18684,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureStandaloneInvoicingDesc =>
-      'Facturar hoy a un cliente identificado una prestación realizada o un entregable acordado, con líneas detalladas y fechas explícitas, sin reserva, suscripción ni mes detrás. El servidor calcula cada importe; usted confirma una vista previa y emite la factura. Desactivado: las facturas se emiten por miembro y mes como antes.';
+      'Facturar hoy a un cliente identificado una prestación realizada o un entregable acordado, con líneas detalladas y fechas explícitas, sin reserva, suscripción ni mes detrás. También abre los proyectos: el tiempo, las ventas y las compras del trabajo para un cliente. El servidor calcula cada importe; usted confirma una vista previa y emite la factura. Desactivado: las facturas se emiten por miembro y mes como antes.';
 
   @override
   String get featureStandaloneInvoicingTitle => 'Facturas independientes';
