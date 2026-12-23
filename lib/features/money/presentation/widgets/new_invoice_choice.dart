@@ -29,7 +29,9 @@ Future<void> showNewInvoice(BuildContext context, WidgetRef ref) async {
   if (!itemised) return showInvoiceIssueSheet(context, ref);
   final months = await _billsMonths(ref);
   if (!context.mounted) return;
-  final chosen = months ? await _ask(context) : _NewInvoice.goodsOrServices;
+  final chosen = months
+      ? await showAppDialog<_NewInvoice>(context: context, builder: (_) => const _NewInvoiceChoice())
+      : _NewInvoice.goodsOrServices;
   if (!context.mounted) return;
   switch (chosen) {
     case _NewInvoice.goodsOrServices:
@@ -67,13 +69,14 @@ Future<bool> _billsMonths(WidgetRef ref) async {
   }
 }
 
-/// Asks which kind of invoice to start, the itemised one first; null when the person leaves.
-Future<_NewInvoice?> _ask(BuildContext context) => showAppDialog<_NewInvoice>(
-  context: context,
-  builder: (context) {
+/// The two kinds of a new invoice, the itemised one first; it closes with the one chosen.
+class _NewInvoiceChoice extends StatelessWidget {
+  const _NewInvoiceChoice() : super(key: const ValueKey('new-invoice-choice'));
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SimpleDialog(
-      key: const ValueKey('new-invoice-choice'),
       title: Text(l10n.invoiceCreate),
       children: [
         ListTile(
@@ -90,5 +93,5 @@ Future<_NewInvoice?> _ask(BuildContext context) => showAppDialog<_NewInvoice>(
         ),
       ],
     );
-  },
-);
+  }
+}
