@@ -39,6 +39,7 @@ begin
      and kind = 'credit' and category in ('payment', 'adjustment')
    for update;
   if v_payment.id is null then raise exception 'unknown payment'; end if;
+  perform public.refuse_waiting_match_credit(p_payment_ledger_id);
   select currency_code into v_currency from public.workspaces where id = p_workspace_id;
   v_left := v_payment.amount_cents - public.payment_used_cents(p_payment_ledger_id);
   for v_part in

@@ -77,6 +77,8 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
       use: paymentUseOf(
         junction: await invoices.fetchConsumedPaymentIds(workspaceId),
         moved: const {},
+        // What waits for an approval is part of the balance, and a statement assigns nothing.
+        waiting: const {},
       ),
       invoices: all,
     );

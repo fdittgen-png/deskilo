@@ -2595,6 +2595,7 @@ Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass 
 **Gut zu wissen**
 
 - Ihre Zahlung ist beim Absenden noch nicht endgültig. Sie wartet als „wartet auf Bestätigung“, bis die vom Workspace bestimmten Personen sie bestätigen, wie in den [Validierungsregeln](#validierungsregeln-bereich-für-bereich) festgelegt. Erst dann begleicht sie Ihren Saldo.
+- Haben Sie mehr bezahlt, als eine Rechnung verlangte, kann das Unternehmen den Rest als Ihr Guthaben behalten. Solange das auf eine Freigabe wartet, steht das Guthaben in Ihrem Saldo, bezahlt aber nichts; wird die Zahlung abgelehnt, fällt das Guthaben weg. Nach der Freigabe weist das Unternehmen es einer Ihrer Rechnungen zu.
 - Solange Ihre Zahlung wartet, steht dort **Wartet auf:** mit den Namen. Sind Sie Inhaber und kann sonst niemand entscheiden, bietet sie **Selbst entscheiden** an, und die Entscheidung wird als allein getroffen festgehalten.
 - Ihr Zahlungsdatum darf nicht in der Zukunft liegen. **Gilt für** reicht bis einen Monat voraus, um im Voraus zu bezahlen.
 
@@ -8117,7 +8118,8 @@ Eine Zahlung ist auf dem Konto eingegangen, und Sie sagen, welche Rechnungen sie
 
 - Was von der Zahlung übrig bleibt, bleibt als Guthaben des Kunden, und das Blatt sagt, wie viel.
 - Eine teilweise bezahlte Rechnung braucht eine Notiz.
-- Eine Zuordnung kann auf eine zweite Freigabe warten, wenn eine Regel es verlangt.
+- Eine Zuordnung kann auf eine zweite Freigabe warten, wenn eine Regel es verlangt. Bis dahin steht ein Guthaben, das sie aus einer Überzahlung behalten hat, im Saldo des Kunden, bezahlt aber nichts. Wird die Zahlung abgelehnt, fällt dieses Guthaben weg und die Rechnung ist wieder offen.
+- Nach der Freigabe weist eine Person dieses Guthaben einer Rechnung zu; keine Monatsrechnung zieht es von selbst ab. Eine Zahlung, deren Guthaben schon eine Rechnung bezahlt, lässt sich erst ablehnen, wenn das rückgängig gemacht ist.
 - Hat sich inzwischen etwas geändert, wird nichts erfasst: Die Seite liest die Zahlung neu und sagt, warum.
 
 **Siehe auch:** [Eine Rechnung verfolgen](#eine-rechnung-verfolgen) · [Die Seite eines Kunden und sein Kontoauszug](#die-seite-eines-kunden-und-sein-kontoauszug)

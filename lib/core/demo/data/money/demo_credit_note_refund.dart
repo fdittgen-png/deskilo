@@ -60,7 +60,9 @@ String? demoRefundRequest(
 }) {
   final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final events = m.eventRepository;
-  if (!m.refundPolicyConfigured || events == null) return null;
+  // The limit is on the credit note, not on one payout: else many small ones would never need a second person.
+  final together = amount + (m.invoiceMatchesStore[note.id]?.paidCents.abs() ?? 0);
+  if (!m.refundPolicyConfigured || together < m.refundPolicyMinCents || events == null) return null;
   return events.requestRefund(
     workspaceId: note.workspaceId,
     subjectMemberId: note.memberId,

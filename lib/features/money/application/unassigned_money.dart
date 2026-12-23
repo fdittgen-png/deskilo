@@ -21,29 +21,36 @@ import 'receivables.dart';
 /// from the junction (`invoice_match_payments`, #3671): a payment's used
 /// amount is the sum of its parts, pending rows included. The per-invoice
 /// aggregate's latest payment is NOT counted: it names no part. The credits
-/// moved to another member ([moved]) exclude a whole payment. The Demo's
-/// customer statement reads its use this way too (#3673).
+/// moved to another member ([moved]) exclude a whole payment; the credits in
+/// [waiting] are left but wait for an approval. The Demo's customer statement
+/// reads its use this way too (#3673).
 PaymentUse paymentUseOf({
   required Iterable<(String paymentId, int cents)> junction,
   required Set<String> moved,
+  required Set<String> waiting,
 }) {
   final used = <String, int>{};
   for (final (id, cents) in junction) {
     used[id] = (used[id] ?? 0) + cents;
   }
-  return PaymentUse(usedCents: used, moved: moved);
+  return PaymentUse(usedCents: used, moved: moved, waiting: waiting);
 }
 
 /// Reads the use of the payments of [workspaceId] (`paymentUseOf`): one read
-/// of the junction and one of the moved credits.
+/// of the junction, one of the moved credits and one of the credits that wait
+/// for an approval, all three at the same time.
 Future<PaymentUse> readPaymentUse({
   required InvoiceQueries invoices,
   required CreditMoveCommands moves,
   required String workspaceId,
-}) async => paymentUseOf(
-  junction: await invoices.fetchConsumedPaymentIds(workspaceId),
-  moved: await moves.movedCreditIds(workspaceId),
-);
+}) async {
+  final (junction, moved, waiting) = await (
+    invoices.fetchConsumedPaymentIds(workspaceId),
+    moves.movedCreditIds(workspaceId),
+    invoices.fetchWaitingCreditIds(workspaceId),
+  ).wait;
+  return paymentUseOf(junction: junction, moved: moved, waiting: waiting);
+}
 
 /// The payments of each customer that no invoice has taken
 /// (`unmatchedPaymentsOf`; each a [PaymentLeft]), from one read of the whole [ledger].
@@ -99,19 +106,28 @@ class UnassignedMoney {
     currency: creditMinorOf(paymentsOf[customerId] ?? const []),
   };
 
-  /// The customers of [receivables] who hold money not assigned in a
-  /// currency they owe in (`holdsUnassignedMoney`).
+  /// The payments of [customerId] an invoice can take now: all they hold but
+  /// the credits that wait for an approval.
+  List<PaymentLeft> assignableOf(String customerId) => [
+    for (final p in paymentsOf[customerId] ?? const <PaymentLeft>[])
+      if (!p.waits) p,
+  ];
+
+  /// The customers of [receivables] who hold money they can assign in a
+  /// currency they owe in (`holdsUnassignedMoney`). One whose only money waits
+  /// for an approval is not among them: there is nothing to match yet, and it
+  /// keeps no reminder back.
   Set<String> holdersAmong(List<Receivable> receivables) => {
     for (final c in paymentsOf.keys)
       if (holdsUnassignedMoney(
-        credit: creditOf(c),
+        credit: {currency: creditMinorOf(assignableOf(c))},
         customerInvoices: receivables.where((r) => r.customerId == c),
       ))
         c,
   };
 
-  /// Payments to match: the payments of exactly the customers
-  /// [holdersAmong] selects (only [customerId] when given), each with the
+  /// Payments to match: the payments that can be assigned ([assignableOf]) of
+  /// exactly the customers [holdersAmong] selects (only [customerId] when given), each with the
   /// open invoices in the business's currency it could settle.
   List<PaymentToMatch> toMatch(
     List<Receivable> receivables, {
@@ -133,7 +149,7 @@ class UnassignedMoney {
         );
     for (final c in holders) {
       final theirs = byCustomer[c]!;
-      for (final payment in paymentsOf[c]!) {
+      for (final payment in assignableOf(c)) {
         final candidates = candidatesFor(
           paymentMinor: payment.leftCents,
           currency: currency,

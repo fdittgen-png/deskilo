@@ -92,6 +92,8 @@ begin
      where le.member_id = p_member_id
        and le.period = p_period
        and (le.kind <> 'credit' or le.allocation_mode = 'legacy')
+       -- the credit of a match that waits for its approval pays nothing yet
+       and (le.kind <> 'credit' or not public.match_credit_waits(le.id))
        and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
        and not exists (select 1 from public.ledger_credit_moves mv
                         where le.id in (mv.from_credit_id, mv.reversal_ledger_id))
