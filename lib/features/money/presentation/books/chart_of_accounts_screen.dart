@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
@@ -181,7 +182,9 @@ class _Steps extends ConsumerWidget {
     // the day alone: a time in it would ask again at every build
     final today = DateTime(day.year, day.month, day.day);
     final start = bookStartProvider((workspaceId: scope.workspaceId, today: today));
-    final standIn = readsStandIn(ref, [bookProfilesProvider, start]);
+    // Only the profiles wait for the open business's own: the start is read again
+    // after each answer, and waiting for it would close the form being filled.
+    final standIn = readsStandIn(ref, [bookProfilesProvider], settled: true) ?? readsStandIn(ref, [start]);
     if (standIn != null) return standIn;
     final begin = ref.watch(start).requireValue;
     final own = [for (final a in accounts) if (a.issuerSiteId == scope.siteId) a]
@@ -194,11 +197,11 @@ class _Steps extends ConsumerWidget {
     );
     final missing = missingSuggested(suggested, own, mappings);
     final current = ([
-      for (final p in ref.watch(bookProfilesProvider).requireValue)
+      for (final p in ref.watch(bookProfilesProvider).settled!)
         if (p.issuerSiteId == scope.siteId) p,
     ]..sort((a, b) => b.effectiveFrom.compareTo(a.effectiveFrom))).firstOrNull;
     final elsewhere = current != null && current.authority != BookAuthority.localBook;
-    final check = ref.watch(bookYearCheckProvider(scope.workspaceId)).value;
+    final check = ref.watch(bookYearCheckProvider(scope.workspaceId)).settled;
     final states = {
       BookStep.keeper: current == null ? BookStepState.open : BookStepState.done,
       BookStep.accounts: elsewhere

@@ -2542,7 +2542,7 @@ Vuole sapere di quale cifra fidarsi quando lo spazio Le ha inviato la fattura di
 **Da sapere**
 
 - Quando un mese è fatturato, è la fattura a stabilire se è saldato. Il pagamento che lo salda di solito arriva in un mese successivo, quindi il saldo del mese non è più il riferimento.
-- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare».
+- Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare». Se ha solo ridotto una fattura che non aveva pagato per intero, dice che non c'è nulla da rimborsare.
 
 **Vedi anche:** [Le Sue fatture](#le-sue-fatture)
 
@@ -3468,6 +3468,9 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 - Una nota di credito o segnare come errata. **Segna come errata** dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e **Annulla questa fattura, emessa per errore** non è più proposto.
 - Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.
+- Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
+- Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
+- Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
 - I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
 - La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
 - Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
@@ -4405,15 +4408,18 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 
 1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
 2. Apra [Tariffe d’affitto](https://fdittgen-png.github.io/deskilo/#/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, e tocchi lo spazio. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
-3. Sulla pianta, tocchi lo spazio, poi **Affitta**. Scelga l’inizio, il cliente di fatturazione e la **Durata**: **Come scelto**, o un numero di un’unità. L’attività mostra quando finisce l’affitto e quanto è addebitato secondo quale riga. Tocchi **Affitta**.
+3. In **Tariffe d’affitto**, tocchi **Affitta**, poi ancora **Affitta** nella pagina che si apre; oppure sulla pianta tocchi lo spazio, poi **Affitta**. Entrambi aprono lo stesso modulo.
+4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
+5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)». Tocchi **Affitta**.
 
 **Da sapere**
 
 - Un tavolo, un ufficio o un posto senza prezzi propri non è addebitato ai prezzi dello spazio superiore, a meno che non attivi **Usare i prezzi di …** nel suo listino.
-- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.
+- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto
@@ -7822,7 +7828,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 1. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Legga **Da incassare**: cosa è **Scaduto**, cosa è **Non ancora scaduto**, e le cifre **Fatturato a** e **Incassato a** di questo mese.
 3. Proceda in **Da fare**: ogni voce dice cosa fare e per quanti, e si apre con **Vedi**. Quando non resta niente, indica **È tutto in ordine.**
-4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare** o **Pagate**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
+4. Sotto, scelga **Aperte**, **Scadute**, **Da confermare**, **Pagate** o **Note di credito**, e legga l'elenco per **Clienti** o per **Fatture**. **Cerca** trova un cliente o un numero.
 5. Tocchi **Nuova** per una sola fattura, e **Altro** per **Fatture pagate e chiuse**, **Le mie fatture**, **Registro delle fatture**, **Modello PDF della fattura** e **Come funziona la fatturazione**.
 
 **Da sapere**

@@ -159,8 +159,14 @@ class _CalendarFileDialogState extends State<_CalendarFileDialog> {
     final theme = Theme.of(context);
     final snapshot = _preview.snapshot;
     final start = appFormatOf(context).wall(snapshot.startUtc);
-    final when = '${appFormatOf(context).dates(DateShape.weekdayMonthDay).format(start)} · '
-        '${bookingRangeText(context, appFormatOf(context), l10n, snapshot.startUtc, snapshot.endUtc)}';
+    final when = bookingDayAndRangeText(
+      context,
+      appFormatOf(context),
+      l10n,
+      day: appFormatOf(context).dates(DateShape.weekdayMonthDay).format(start),
+      start: snapshot.startUtc,
+      end: snapshot.endUtc,
+    );
     final status = switch (snapshot.status) {
       CalendarEventStatus.confirmed =>
         l10n.reservationCalendarFileStatusConfirmed,

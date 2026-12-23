@@ -55,9 +55,9 @@ Future<Map<String, dynamic>> lexicon(Ref ref) async {
   if (!features.contains(WorkspaceFeature.workspaceVocabulary)) {
     return const {};
   }
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  return repository.fetchLexicon(workspace.id);
+  final workspaceId = await currentWorkspaceRowId(ref);
+  if (workspaceId == null) return const {};
+  return repository.fetchLexicon(workspaceId);
 }
 
 /// #1289 — the active workspace's brand seed (opaque ARGB), or null for

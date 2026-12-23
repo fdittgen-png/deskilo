@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/work_hours.dart';
 import '../../features/plan/domain/half_day_windows.dart';
@@ -61,11 +62,11 @@ class DeskBookingForm {
   /// booking rules are read: there is nothing to judge a window against.
   static DeskBookingForm? read(WidgetRef ref, DateTime day, DateTime? at) {
     final workspace = ref.read(currentWorkspaceProvider).value;
-    final granularity = ref.read(bookingGranularityProvider).value;
+    final granularity = ref.read(bookingGranularityProvider).settled;
     if (workspace == null || granularity == null) return null;
     final features = ref.read(enabledFeaturesSyncProvider);
-    final names = ref.read(memberNamesProvider).value ?? const {}; // empty-ok: a missing name is blank, not invented
-    final roster = ref.read(workspaceMembersProvider).value ?? const <Member>[]; // empty-ok: no roster, no "book for" choice
+    final names = ref.read(memberNamesProvider).settled ?? const {}; // empty-ok: a missing name is blank, not invented
+    final roster = ref.read(workspaceMembersProvider).settled ?? const <Member>[]; // empty-ok: no roster, no "book for" choice
     final members =
         features.contains(WorkspaceFeature.bookForOthers) &&
             ref.read(actsForReservationsProvider)

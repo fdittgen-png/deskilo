@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../booking_error_text.dart';
@@ -85,8 +86,8 @@ class SeatActionScope {
 
   /// #106 — the members an admin may book FOR; empty = no "Book for" picker.
   List<({String id, String name})> get bookingCandidates => bookingCandidatesOf(
-    ref.read(workspaceMembersProvider).value ?? const <Member>[],
-    ref.read(memberNamesProvider).value ?? const {},
+    ref.read(workspaceMembersProvider).settled ?? const <Member>[],
+    ref.read(memberNamesProvider).settled ?? const {},
     mayActForOthers: actsForOthers,
   );
 }

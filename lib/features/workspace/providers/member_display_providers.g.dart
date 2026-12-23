@@ -52,7 +52,7 @@ final class MemberNamesProvider
   }
 }
 
-String _$memberNamesHash() => r'004c24caf27181af8978ae9eade5c76d7b3a50e3';
+String _$memberNamesHash() => r'35d8b1e18330dd962575e436f8857df80494195d';
 
 /// user id → profile for the active workspace's members (#224): the
 /// directory derives statuses from `last_seen_at` and shows the WhatsApp

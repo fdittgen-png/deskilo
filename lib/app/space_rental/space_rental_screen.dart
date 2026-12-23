@@ -66,16 +66,20 @@ class SpaceRentalScreen extends ConsumerWidget {
       ),
       body: Padding(
         padding: AppSpacing.gutterAll,
-        child: AsyncReadBody<List<RentablePlace>>(
-          value: ref.watch(rentablePlacesProvider),
-          onRetry: () => ref.invalidate(rentablePlacesProvider),
-          retryKey: const ValueKey('space-rental-retry'),
-          data: (places) => rent
-              ? BusinessRental(key: ValueKey(workspace?.id), places: places)
-              : workspace == null
-              ? const SizedBox.shrink()
-              : _RateCards(workspaceId: workspace.id, currency: workspace.currencyCode, places: rentsPlaces ? places : const []),
-        ),
+        child: rent
+            ? BusinessRental(key: ValueKey(workspace?.id))
+            : AsyncReadBody<List<RentablePlace>>(
+                value: ref.watch(rentablePlacesProvider),
+                onRetry: () => ref.invalidate(rentablePlacesProvider),
+                retryKey: const ValueKey('space-rental-retry'),
+                data: (places) => workspace == null
+                    ? const SizedBox.shrink()
+                    : _RateCards(
+                        workspaceId: workspace.id,
+                        currency: workspace.currencyCode,
+                        places: rentsPlaces ? places : const [],
+                      ),
+              ),
       ),
     );
   }

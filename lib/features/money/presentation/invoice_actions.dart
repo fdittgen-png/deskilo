@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
@@ -18,6 +19,7 @@ import '../../events/providers/event_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/invoice_action.dart';
+import '../domain/invoice_balance.dart';
 import '../domain/money_face.dart';
 import '../providers/money_face_controller.dart';
 import '../providers/money_providers.dart';
@@ -42,7 +44,8 @@ export 'invoice_pdf_actions.dart';
 /// #508 — records the REFUND the workspace paid on a NEGATIVE invoice
 /// (a credit note / avoir): books the payout charge and closes the
 /// document — through the invoice_payment validation policy when one
-/// is configured.
+/// is configured. The amount named is what is still to be paid back: what the
+/// credit note took off an invoice still owed is not paid out.
 Future<void> settleCreditInvoiceDialog(
   BuildContext context,
   WidgetRef ref,
@@ -50,6 +53,11 @@ Future<void> settleCreditInvoiceDialog(
 ) async {
   final l10n = context.l10n;
   final currency = appFormatOf(context).moneyIn(invoice.currency);
+  final due = creditNoteRefundDueCents(
+    invoice,
+    all: ref.read(invoicesProvider).settled ?? const [], // empty-ok: unread, the whole credit note is named; the server decides what is paid
+    matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: as the documents
+  );
   final noteController = TextEditingController();
   final confirmed = await showAppDialog<bool>(
     context: context,
@@ -61,7 +69,7 @@ Future<void> settleCreditInvoiceDialog(
         children: [
           Text(
             l10n.invoiceRefundExplain(
-                  currency.formatMinor(-invoice.totalCents),
+                  currency.formatMinor(due),
                 ),
           ),
           const SizedBox(height: AppSpacing.md),

@@ -10,6 +10,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/i18n/reference_when.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/note_money_records.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/event_decision.dart';
 import '../../../events/presentation/event_labels.dart';
@@ -71,7 +72,7 @@ Future<NoteRecordChoices> noteRecordChoices(
     case NoteRecordKind.alert:
     case NoteRecordKind.validation:
       final events = await ref.read(eventsProvider.future);
-      final names = ref.read(memberNamesProvider).value ?? const <String, String>{};
+      final names = ref.read(memberNamesProvider).settled ?? const <String, String>{};
       final decisions = ref.read(eventDecisionsProvider).value ?? const <String, List<EventDecision>>{};
       for (final event in events) {
         // A validation reference is about a decision: an event nobody
@@ -121,7 +122,7 @@ Future<NoteRecordChoices> noteRecordChoices(
     case NoteRecordKind.invoice:
     case NoteRecordKind.refund:
       final invoices = await ref.read(noteMoneyRecordsProvider).invoices(ref);
-      final names = ref.read(memberNamesProvider).value ?? const <String, String>{};
+      final names = ref.read(memberNamesProvider).settled ?? const <String, String>{};
       final moneyOf = moneyFormat(
           ref.read(currentWorkspaceProvider).value?.currencyCode, locale: ref.read(appFormatProvider).locale);
       formatAmount = moneyOf.formatMinor;

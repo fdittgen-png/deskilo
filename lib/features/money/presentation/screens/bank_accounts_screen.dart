@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -74,7 +75,7 @@ class BankAccountsScreen extends ConsumerWidget {
 /// The posting asset accounts of the business's book, when it keeps one: what an account books to.
 List<BookAccount> _ledgerOf(WidgetRef ref) => [
   for (final a
-      in ref.read(bookChartProvider).value?.accounts ??
+      in ref.read(bookChartProvider).settled?.accounts ??
           const <BookAccount>[]) // empty-ok: no book, no ledger account to pick
     if (a.type == AccountType.asset && a.isPosting) a,
 ];

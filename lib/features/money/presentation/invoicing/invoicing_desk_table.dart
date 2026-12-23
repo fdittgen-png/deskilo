@@ -16,6 +16,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/view_toggle.dart';
 import '../../application/receivables.dart';
@@ -37,13 +38,15 @@ typedef _DeskActions = ({
   ValueChanged<Set<String>> shareReminders,
 });
 
-/// The chips, in their order: the owed buckets, then what was paid.
+/// The chips, in their order: the owed buckets, what was paid, then the
+/// credit notes.
 const List<InvoicingFilter> _chips = [
   InvoicingFilter.open,
   InvoicingFilter.notYetDue,
   InvoicingFilter.overdue,
   InvoicingFilter.toConfirm,
   InvoicingFilter.paid,
+  InvoicingFilter.creditNotes,
 ];
 
 class _DeskTable extends StatelessWidget {
@@ -86,13 +89,8 @@ class _DeskTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final format = appFormatOf(context);
-    String label(InvoicingFilter f) => switch (f) {
-      InvoicingFilter.open => l.invoicingFilterOpen,
-      InvoicingFilter.notYetDue => l.invoicingOwedNotYetDue,
-      InvoicingFilter.overdue => l.invoicingFilterOverdue,
-      InvoicingFilter.toConfirm => l.journeyStageConfirm,
-      InvoicingFilter.paid => l.invoicingFilterPaid,
-    };
+    String signed(Receivable r, int minor) =>
+        format.moneyIn(r.currency).formatMinor(minor);
     return RecordsTable<Receivable>(
       key: ValueKey('invoicing-table-${filter.name}'),
       tableId: 'invoicing-home',
@@ -107,12 +105,14 @@ class _DeskTable extends StatelessWidget {
         for (final f in _chips)
           RecordChip(
             id: f.name,
-            label: label(f),
+            label: invoicingFilterLabel(l, f),
             keeps: (r) => f.holds(r, today),
           ),
       ],
-      // What is open, per currency: the footer's total is the open rows.
-      amountOf: (r) => r.amountUnknown ? null : (currency: r.currency, minor: r.openMinor),
+      // What is open, per currency: the footer's total is the open rows, a
+      // refund to pay back below zero.
+      amountOf: (r) => r.amountUnknown ? null : (currency: r.currency, minor: r.signedOpenMinor),
+      amountColumn: 'open',
       formatAmount: (c, m) => format.moneyIn(c).formatMinor(m),
       columns: [
         RecordColumn(
@@ -143,21 +143,34 @@ class _DeskTable extends StatelessWidget {
           flex: 2,
           sortKey: (r) => r.dueOn ?? r.issuedOn,
           cell: (_, r) => Text(
-            r.dueOn == null
+            // Nobody pays a credit note by a day.
+            r.dueOn == null || r.isCreditNote
                 ? ''
                 : format.dates(DateShape.monthDay).format(r.dueOn!),
           ),
+        ),
+        // The document's own amount: what a closed invoice or a credit note
+        // came to is not told by what is still open of it.
+        RecordColumn(
+          id: 'amount',
+          label: l.invoiceRegisterAmount,
+          numeric: true,
+          flex: 3,
+          staysBeside: false,
+          shownFrom: WindowClass.expanded,
+          sortKey: (r) => r.totalMinor,
+          cell: (_, r) => Text(signed(r, r.totalMinor)),
         ),
         RecordColumn(
           id: 'open',
           label: l.invoicingColOpen,
           numeric: true,
           flex: 3,
-          sortKey: (r) => r.openMinor,
+          sortKey: (r) => r.signedOpenMinor,
           // #4959 -- an amount not known is said, never shown as 0.
           cell: (_, r) => Text(r.amountUnknown
               ? l.invoiceStatusUnverified
-              : format.moneyIn(r.currency).formatMinor(r.openMinor)),
+              : signed(r, r.signedOpenMinor)),
         ),
       ],
       rowActions: (r) => [
@@ -186,10 +199,12 @@ class _DeskTable extends StatelessWidget {
       ],
       cardBuilder: (context, r) => ListTile(
         title: Text(r.customerName, overflow: TextOverflow.ellipsis),
-        subtitle: Text(r.number),
+        subtitle: Text(
+          r.isCreditNote ? '${l.acctKindCreditNote} · ${r.number}' : r.number,
+        ),
         trailing: Text(r.amountUnknown
             ? l.invoiceStatusUnverified
-            : format.moneyIn(r.currency).formatMinor(r.openMinor)),
+            : signed(r, r.isCreditNote ? r.totalMinor : r.openMinor)),
       ),
     );
   }

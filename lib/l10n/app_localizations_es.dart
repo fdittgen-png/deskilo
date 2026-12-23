@@ -8462,6 +8462,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'Este lugar está en una planta que la empresa alquila y no está abierto a esta reserva. Elija otro lugar u otro momento.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'Esta reserva es un espacio alquilado: su alquiler está fijado para este lugar, así que la modifica la empresa que lo alquila.';
 
@@ -11417,6 +11421,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditMoveTitle => 'Mover este pago';
 
   @override
+  String creditStoryCredited(String number, String amount) {
+    return 'Rectificativa $number: $amount';
+  }
+
+  @override
+  String creditStoryInvoice(String number) {
+    return 'Para la factura $number';
+  }
+
+  @override
+  String creditStoryPaidBack(String amount) {
+    return '$amount devueltos';
+  }
+
+  @override
+  String creditStoryPayBackWaits(String amount) {
+    return '$amount por devolver, a la espera de la segunda aprobación';
+  }
+
+  @override
+  String creditStoryToPayBack(String amount) {
+    return '$amount por devolver';
+  }
+
+  @override
   String get customerAddressAdd => 'Nueva dirección';
 
   @override
@@ -11659,6 +11688,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get customerPageStory => 'Historial';
+
+  @override
+  String get customerPageYouOwe => 'Usted debe';
 
   @override
   String customerStatementAsOf(String date) {
@@ -24766,6 +24798,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Parcialmente pagada · saldo anulado';
 
   @override
+  String get invoiceStatusSettledWithCredit =>
+      'Saldada con pago y rectificativa';
+
+  @override
   String get invoiceStatusUnverified => 'Pendiente de verificación';
 
   @override
@@ -24981,6 +25017,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoicingCreditNoteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rectificativas',
+      one: '1 rectificativa',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String invoicingCustomerCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25030,6 +25077,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoicingEveryReminderSent => 'todos los recordatorios enviados';
+
+  @override
+  String get invoicingFilterCreditNotes => 'Facturas rectificativas';
 
   @override
   String get invoicingFilterOpen => 'Abiertas';
@@ -25265,6 +25315,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingStatusSecondApproval => 'Espera una segunda aprobación';
 
   @override
+  String invoicingStatusSettled(String paid, String credited) {
+    return 'Saldada: $paid pagados, $credited acreditados';
+  }
+
+  @override
+  String get invoicingStatusTakenOff => 'Descontada de la factura';
+
+  @override
   String get invoicingStatusToMatch => 'Pago recibido · por conciliar';
 
   @override
@@ -25350,6 +25408,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoicingViewCustomers => 'Clientes';
+
+  @override
+  String invoicingYouOwe(String amount) {
+    return 'Usted debe $amount';
+  }
 
   @override
   String get itemGroupAssignNone => 'Sin grupo';
@@ -25745,6 +25808,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get journeyClosedCredited =>
+      'Acreditada por completo — nada que pagar';
+
+  @override
   String journeyClosedPaid(String date) {
     return 'Pagada el $date — cerrada';
   }
@@ -25767,6 +25834,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get journeyClosedSettled =>
       'Reagrupada en otra factura — esa es la que se debe y se reclama';
+
+  @override
+  String get journeyClosedTakenOff =>
+      'Descontada de la factura — nada que devolver';
+
+  @override
+  String get journeyClosedWithCredit =>
+      'Saldada con pago y rectificativa — cerrada';
 
   @override
   String get journeyHowButton => 'Cómo funciona';
@@ -49869,6 +49944,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalAddLine => 'Añadir un precio';
 
   @override
+  String spaceRentalAmount(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String spaceRentalAmountVat(
+    String line,
+    String amount,
+    String rate,
+    String net,
+  ) {
+    return '$line = $amount IVA $rate incluido (neto $net)';
+  }
+
+  @override
   String get spaceRentalBadBand =>
       'Un tramo empieza en 1 o más y termina en su inicio o después.';
 
@@ -49894,14 +49984,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dos tramos de precio de este espacio se solapan para la misma unidad. Haz que cada tramo empiece después de que termine el anterior.';
 
   @override
-  String spaceRentalCharged(String amount, String line) {
-    return 'Cobrado $amount: $line';
-  }
-
-  @override
-  String spaceRentalChargedOf(String amount, String line) {
-    return 'Cobrado $amount: $line, según los precios del espacio al que pertenece';
-  }
+  String get spaceRentalChoosePlace => 'Elija lo que alquila.';
 
   @override
   String get spaceRentalCustomerGone =>
@@ -49911,6 +49994,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String spaceRentalDone(String customer) {
     return 'Alquilado a $customer; el precio se carga en su cuenta.';
   }
+
+  @override
+  String get spaceRentalEndNotAfterStart =>
+      'Elija un final posterior al inicio.';
 
   @override
   String spaceRentalEnds(String when) {
@@ -49933,13 +50020,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Tarifas de alquiler';
 
   @override
+  String spaceRentalFloorNoPrice(String floor) {
+    return '$floor no tiene tarifa de alquiler para esta duración.';
+  }
+
+  @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y no hay ningún contrato activo registrado.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'Usted alquila esta planta a otra persona: ofrezca sus salas una por una, no la planta entera.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Su contrato de alquiler de $place termina el $date. Elija un final como máximo ese día.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Su contrato de alquiler de $place no cubre este alquiler.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Su contrato de alquiler de $place empieza el $date. Elija un inicio a partir de ese día.';
+  }
+
+  @override
   String get spaceRentalLength => 'Duración';
 
   @override
-  String get spaceRentalLengthAsPicked => 'Como se eligió';
+  String get spaceRentalLengthCount => 'Cuántas';
 
   @override
-  String get spaceRentalLengthCount => 'Cuántas';
+  String get spaceRentalLengthInvalid =>
+      'Esta duración no es posible. Introduzca un número entero a partir de 1.';
+
+  @override
+  String get spaceRentalLengthUntil => 'Hasta una hora concreta';
 
   @override
   String spaceRentalLineEach(String unit, String band, String price) {
@@ -49970,18 +50090,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalModeWhole => 'En total';
 
   @override
+  String get spaceRentalNewCustomer => 'Nuevo cliente';
+
+  @override
   String get spaceRentalNoFee =>
       'Este espacio no tiene tarifa de alquiler para esta duración. Fije primero sus tarifas.';
+
+  @override
+  String get spaceRentalNoMatch => 'Ningún espacio con este nombre.';
+
+  @override
+  String get spaceRentalNoPlaces =>
+      'Todavía no tiene ningún espacio para alquilar. Añada primero una planta a su plano.';
 
   @override
   String get spaceRentalOff =>
       'El alquiler de espacios está desactivado en esta empresa.';
 
   @override
+  String get spaceRentalOwnFloor => 'La planta es nuestra';
+
+  @override
+  String get spaceRentalPageHint =>
+      'Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.';
+
+  @override
+  String get spaceRentalPastDay => 'Elija hoy o un día posterior.';
+
+  @override
   String get spaceRentalPerHalfDay => 'Por media jornada';
 
   @override
+  String get spaceRentalPlaceSearch => 'Buscar un espacio';
+
+  @override
   String get spaceRentalPlaceToRent => 'Espacio de alquiler';
+
+  @override
+  String get spaceRentalPriceChanged =>
+      'El precio ha cambiado mientras tanto. Compruebe el nuevo precio y después alquile.';
+
+  @override
+  String get spaceRentalPriceWaits =>
+      'Elija un espacio y un horario para ver el precio.';
 
   @override
   String spaceRentalPrices(String prices) {
@@ -49993,14 +50144,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se cobra el total más bajo de estas tarifas para el tiempo elegido.';
 
   @override
+  String get spaceRentalPricesOfParent =>
+      'Según las tarifas del espacio al que pertenece.';
+
+  @override
   String get spaceRentalRateCardHint =>
-      'Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno como se eligió, al total más bajo.';
+      'Cada línea fija el precio de una cantidad de su unidad, de la primera a la última (vacío: sin fin). Un alquiler por una duración se cobra en esa unidad; uno hasta una hora concreta, al total más bajo.';
+
+  @override
+  String get spaceRentalRecordLease => 'Registrar el contrato';
 
   @override
   String get spaceRentalRemoveLine => 'Quitar este precio';
 
   @override
   String get spaceRentalRentOut => 'Alquilar';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Fijar la tarifa';
+
+  @override
+  String get spaceRentalShowUnpriced => 'Mostrar los espacios sin tarifa';
 
   @override
   String get spaceRentalTaken =>
@@ -50035,7 +50204,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get spaceRentalWholeFloor => 'Toda la planta';
+
+  @override
   String get spaceRentalWholeSite => 'Sede completa';
+
+  @override
+  String get spaceRentalWithoutPrice => 'Sin tarifa';
 
   @override
   String get spaceRunByAssociation => 'Gestionado por una asociación';

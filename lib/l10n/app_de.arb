@@ -4425,6 +4425,7 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit.",
   "bookingRentedKeepsPlace": "Diese Buchung ist ein vermieteter Raum: Die Miete gilt für diesen Platz, deshalb ändert sie das vermietende Unternehmen.",
   "bookingReservedSpaceWhen": "{space} reserviert: {when}.",
   "@bookingReservedSpaceWhen": {
@@ -6092,6 +6093,11 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Gutschrift {number}: {amount}",
+  "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryPaidBack": "{amount} zurückgezahlt",
+  "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
+  "creditStoryToPayBack": "{amount} zurückzuzahlen",
   "customerAddressAdd": "Neue Adresse",
   "customerAddressArchivedRefused": "Eine archivierte Adresse ist kein Standard. Holen Sie sie zuerst zurück.",
   "customerAddressCountryUnknown": "Wählen Sie ein Land aus der Liste.",
@@ -6174,6 +6180,7 @@
   "customerPageNothingOwed": "Nichts offen",
   "customerPageOwes": "Schuldet",
   "customerPageStory": "Verlauf",
+  "customerPageYouOwe": "Sie schulden",
   "customerStatementAsOf": "Offene Posten zum {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -13871,6 +13878,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Durch Zahlung und Gutschrift ausgeglichen",
   "invoiceStatusUnverified": "Wartet auf Prüfung",
   "invoiceSummaryOpen": "{count, plural, one{1 offen} other{{count} offen}} · {amount} ausstehend",
   "@invoiceSummaryOpen": {
@@ -14028,6 +14036,7 @@
     }
   },
   "invoicingCreditAmount": "Guthaben {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 Gutschrift} other{{count} Gutschriften}}",
   "invoicingCustomerCount": "{count, plural, one{1 Kunde} other{{count} Kunden}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14080,6 +14089,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Gutschriften",
   "invoicingFilterOpen": "Offen",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14351,6 +14361,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Ausgeglichen: {paid} bezahlt, {credited} gutgeschrieben",
+  "invoicingStatusTakenOff": "Von der Rechnung abgezogen",
   "invoicingStatusToMatch": "Zahlung eingegangen · zuzuordnen",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14416,6 +14428,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Sie schulden {amount}",
   "itemGroupAssignNone": "Keine Gruppe",
   "itemGroupAssignTitle": "Gruppe von {item}",
   "itemGroupClose": "Schließen",
@@ -14599,6 +14612,7 @@
   "journalSwissTaxCodes": "Für diese Satzgruppen gibt es in den Steuergrundlagen keinen MWST-Code; es wurde nichts geschrieben. Erfassen Sie zuerst ihre Codes: {keys}",
   "journalUnreadableEntries": "{count, plural, one{Die Bücher enthalten 1 Eintrag, den diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.} other{Die Bücher enthalten {count} Einträge, die diese Version der App nicht kennt; deshalb wird nichts exportiert. Aktualisiere zuerst die App.}}",
   "journalWithoutIssuer": "{count, plural, one{1 Beleg gehört zu keiner Adresse Ihres Betriebs: {first}. Es wurde nichts geschrieben.} other{{count} Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist {first}. Es wurde nichts geschrieben.}}",
+  "journeyClosedCredited": "Vollständig gutgeschrieben — nichts zu zahlen",
   "journeyClosedPaid": "Bezahlt am {date} — abgeschlossen",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14632,6 +14646,8 @@
     }
   },
   "journeyClosedSettled": "In eine andere Rechnung zusammengefasst — diese wird geschuldet und angemahnt",
+  "journeyClosedTakenOff": "Von der Rechnung abgezogen — nichts zurückzuzahlen",
+  "journeyClosedWithCredit": "Durch Zahlung und Gutschrift ausgeglichen — abgeschlossen",
   "journeyHowButton": "So funktioniert es",
   "journeyHowClosedMember": "Der Monat gilt als beglichen und die Rechnung bleibt für immer lesbar: Schnellansicht, PDF, Teilen.",
   "journeyHowClosedWorkspace": "Bezahlt, Restbetrag ausgebucht oder erstattet: die Rechnung wandert ins Archiv. Eine falsche Rechnung wird als fehlerhaft markiert und ersetzt — vor der Zahlung, nie danach.",
@@ -27440,24 +27456,33 @@
   "spaceQrSizeLabel": "Größe des QR-Codes",
   "spaceRatingClear": "Keine Bewertung",
   "spaceRentalAddLine": "Preis hinzufügen",
+  "spaceRentalAmount": "{line} = {amount}",
+  "spaceRentalAmountVat": "{line} = {amount} inkl. MwSt. {rate} (netto {net})",
   "spaceRentalBadBand": "Eine Stufe beginnt bei 1 oder mehr und endet bei oder nach ihrem Beginn.",
   "spaceRentalBadPlace": "Wählen Sie einen Platz dieses Unternehmens und ein Ende nach dem Beginn.",
   "spaceRentalBadPrice": "Jeder Preis muss über null liegen.",
   "spaceRentalBandFrom": "ab {from}",
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Zwei Preisstufen dieses Platzes überschneiden sich für dieselbe Einheit. Lassen Sie jede Stufe nach dem Ende der vorherigen beginnen.",
-  "spaceRentalCharged": "Berechnet {amount}: {line}",
-  "spaceRentalChargedOf": "Berechnet {amount}: {line}, nach den Preisen des Platzes, zu dem er gehört",
+  "spaceRentalChoosePlace": "Wählen Sie, was Sie vermieten.",
   "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
   "spaceRentalDone": "An {customer} vermietet; der Preis wird dem Kundenkonto belastet.",
+  "spaceRentalEndNotAfterStart": "Wählen Sie ein Ende nach dem Beginn.",
   "spaceRentalEnds": "Endet {when}",
   "spaceRentalFallback": "Die Preise von {parent} verwenden, solange dieser Platz keine eigenen hat",
   "spaceRentalFeesNone": "Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.",
   "spaceRentalFeesSaved": "Mietpreise gespeichert.",
   "spaceRentalFeesTitle": "Mietpreise",
+  "spaceRentalFloorNoPrice": "{floor} hat keinen Mietpreis für diese Dauer.",
+  "spaceRentalFloorNotLeased": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und es ist kein aktiver Mietvertrag erfasst.",
+  "spaceRentalFloorWhole": "Sie mieten diese Etage von jemand anderem: Vermieten Sie ihre Räume einzeln, nicht die ganze Etage.",
+  "spaceRentalLeaseEnds": "Ihr Mietvertrag für {place} endet am {date}. Wählen Sie ein Ende bis zu diesem Tag.",
+  "spaceRentalLeaseRefuses": "Ihr Mietvertrag für {place} deckt diese Vermietung nicht ab.",
+  "spaceRentalLeaseStarts": "Ihr Mietvertrag für {place} beginnt am {date}. Wählen Sie einen Beginn ab diesem Tag.",
   "spaceRentalLength": "Dauer",
-  "spaceRentalLengthAsPicked": "Wie gewählt",
   "spaceRentalLengthCount": "Wie viele",
+  "spaceRentalLengthInvalid": "Diese Dauer ist nicht möglich. Geben Sie eine ganze Zahl ab 1 ein.",
+  "spaceRentalLengthUntil": "Bis zu einer Uhrzeit",
   "spaceRentalLineEach": "{unit} {band}: je {price}",
   "spaceRentalLineFrom": "Von",
   "spaceRentalLineMode": "Berechnet",
@@ -27466,15 +27491,29 @@
   "spaceRentalLineWhole": "{unit} {band}: {price} insgesamt",
   "spaceRentalModeEach": "Pro Einheit",
   "spaceRentalModeWhole": "Insgesamt",
+  "spaceRentalNewCustomer": "Neuer Kunde",
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
+  "spaceRentalNoMatch": "Kein Mietobjekt mit diesem Namen.",
+  "spaceRentalNoPlaces": "Sie haben noch nichts zu vermieten. Legen Sie zuerst eine Etage in Ihrem Plan an.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
+  "spaceRentalPageHint": "Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.",
+  "spaceRentalPastDay": "Wählen Sie heute oder einen späteren Tag.",
   "spaceRentalPerHalfDay": "Pro Halbtag",
+  "spaceRentalPlaceSearch": "Mietobjekt suchen",
   "spaceRentalPlaceToRent": "Mietobjekt",
+  "spaceRentalPriceChanged": "Der Preis hat sich inzwischen geändert. Prüfen Sie den neuen Preis und vermieten Sie dann.",
+  "spaceRentalPriceWaits": "Wählen Sie Mietobjekt und Zeit, um den Preis zu sehen.",
   "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
-  "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.",
+  "spaceRentalPricesOfParent": "Nach den Preisen des Raums, zu dem es gehört.",
+  "spaceRentalRateCardHint": "Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine bis zu einer Uhrzeit zum niedrigsten Gesamtpreis.",
+  "spaceRentalRecordLease": "Mietvertrag erfassen",
   "spaceRentalRemoveLine": "Diesen Preis entfernen",
   "spaceRentalRentOut": "Vermieten",
+  "spaceRentalRoomMembersOnly": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.",
+  "spaceRentalSetPrice": "Preis festlegen",
+  "spaceRentalShowUnpriced": "Mietobjekte ohne Preis anzeigen",
   "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
   "spaceRentalTaskTitle": "{place} vermieten",
   "spaceRentalUnitFlat": "Buchung",
@@ -27484,7 +27523,9 @@
   "spaceRentalUnitWeek": "Woche",
   "spaceRentalUnitYear": "Jahr",
   "spaceRentalUsesParent": "Übernimmt die Preise von {parent}",
+  "spaceRentalWholeFloor": "Die ganze Etage",
   "spaceRentalWholeSite": "Ganzer Standort",
+  "spaceRentalWithoutPrice": "Ohne Preis",
   "spaceRunByAssociation": "Betrieben von einem Verein",
   "spaceRunByCompany": "Betrieben von einem Unternehmen",
   "spaceRunByPerson": "Betrieben von einer Privatperson",

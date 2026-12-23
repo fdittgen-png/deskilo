@@ -8,11 +8,10 @@ CREATE OR REPLACE FUNCTION public.role_holds(ws uuid, p_role text, perm text)
 AS $function$
   select case p_role
     when 'owner' then true
-    when 'co_owner' then (case when w.role_permissions ? 'co_owner' then w.role_permissions->'co_owner' ? perm else true end)
+    when 'co_owner' then (case when w.role_permissions ? 'co_owner' then w.role_permissions->'co_owner' ? perm
+                               else perm = any(public.role_default_permissions('co_owner')) end)
     when 'admin' then (case when w.role_permissions ? 'admin' then w.role_permissions->'admin' ? perm
-                            else perm in ('manageMembers','manageDocuments','manageServices','approveExpenses','viewFinances',
-                                          'viewNegotiations','manageNegotiations','paymentTermsEdit','manageSites','manageReservations',
-                                          'operateKiosk','exportData','viewPersonalData','deployToDev','accessProd') end)
+                            else perm = any(public.role_default_permissions('admin')) end)
     else (w.role_permissions ? 'member' and w.role_permissions->'member' ? perm) end
   from public.workspaces w where w.id = ws;
 $function$

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -240,7 +241,12 @@ class _InvoiceDetailBody extends ConsumerWidget {
         canIssue: canIssue,
         showMemberName: showMemberName,
         heldReason: heldReason);
-    final status = invoiceLifecycleOf(invoice, match);
+    final status = invoiceLifecycleOf(
+      invoice,
+      match,
+      all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: as the balance below
+      matches: ref.watch(invoiceMatchesProvider).settled ?? const {}, // empty-ok: as the balance below
+    );
     final isEu = _liveIsEu(ref);
 
     final sections = InvoiceDetailSections(
@@ -252,7 +258,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
       transmission: transmission,
       journey: journey,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).value ?? const []), // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
+          matches: ref.watch(invoiceMatchesProvider).settled ?? const {}), // empty-ok: nor anything paid back
     );
     return SafeArea(
       child: ConstrainedBox(

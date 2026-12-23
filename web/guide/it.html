@@ -1883,7 +1883,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Quando un mese è fatturato, è la fattura a stabilire se è saldato. Il pagamento che lo salda di solito arriva in un mese successivo, quindi il saldo del mese non è più il riferimento.</li>
-<li>Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare».</li>
+<li>Una nota di credito riporta «Lo spazio ti deve questo importo: non hai nulla da pagare». Se ha solo ridotto una fattura che non aveva pagato per intero, dice che non c'è nulla da rimborsare.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.invoices">Le Sue fatture</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-statement-invoiced--card.it.b8fa17aa9.jpg" alt="Quando un mese è stato fatturato"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Quando un mese è stato fatturato">⤢</button></figure></div></article><article class="section" id="user.money.payments" data-roles="member"><header><h3>Pagare quanto dovuto <a class="permalink" href="#user.money.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Membro</span></div></header><div class="body"><p>Vuole saldare il Suo saldo e sapere come lo spazio si aspetta di ricevere il denaro.</p>
@@ -2512,6 +2512,9 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li>Una nota di credito o segnare come errata. <strong>Segna come errata</strong> dice che la fattura non avrebbe mai dovuto essere emessa, e segue una fattura sostitutiva. Una nota di credito lascia la fattura com'era e ne corregge una parte o il tutto. Appena una fattura ha una nota di credito, la correggono le sue note di credito: non può più essere anche segnata come errata, e <strong>Annulla questa fattura, emessa per errore</strong> non è più proposto.</li>
 <li>Mai più di quanto fatturato. Una riga può essere accreditata in più note di credito, ma mai oltre la quantità fatturata; la nota di credito che prende l'ultimo di una riga prende esattamente quanto resta del suo importo.</li>
+<li>Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio <strong>Saldata: 3.559,20 € pagati, 177,60 € accreditati</strong>, e la sua nota di credito <strong>Detratta dalla fattura</strong>.</li>
+<li>Si rimborsa solo quanto il cliente ha pagato in più. <strong>Pagare i rimborsi</strong> in <strong>Da fare</strong> cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora <strong>Lei deve</strong> con l'importo.</li>
+<li>Dove trovarla. Il filtro <strong>Note di credito</strong> sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra <strong>Fatturato</strong> del loro mese. In <strong>Cosa è successo</strong> la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.</li>
 <li>I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.</li>
 <li>La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.</li>
 <li>Se la risposta a <strong>Emetta la nota di credito</strong> non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.</li>
@@ -3064,15 +3067,18 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ol>
 <li>Attivi <strong>Affitto di spazi</strong> (con <strong>Clienti fatturati</strong>) nella pagina delle funzioni.</li>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Tariffe d’affitto</a>, in <strong>Vendite e incassi</strong> o dalla sua scheda nella pagina <strong>Dati di base</strong>, e tocchi lo spazio. <strong>Aggiungi un prezzo</strong> per ogni riga del suo listino: un’<strong>Unità</strong>, la fascia che copre (<strong>Da</strong>, <strong>A</strong>; una <strong>A</strong> vuota non ha fine), <strong>Per unità</strong> o <strong>In tutto</strong>, e il suo <strong>Prezzo</strong>. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.</li>
-<li>Sulla pianta, tocchi lo spazio, poi <strong>Affitta</strong>. Scelga l’inizio, il cliente di fatturazione e la <strong>Durata</strong>: <strong>Come scelto</strong>, o un numero di un’unità. L’attività mostra quando finisce l’affitto e quanto è addebitato secondo quale riga. Tocchi <strong>Affitta</strong>.</li>
+<li>In <strong>Tariffe d’affitto</strong>, tocchi <strong>Affitta</strong>, poi ancora <strong>Affitta</strong> nella pagina che si apre; oppure sulla pianta tocchi lo spazio, poi <strong>Affitta</strong>. Entrambi aprono lo stesso modulo.</li>
+<li>Scelga il <strong>Cliente</strong>, o tocchi <strong>Nuovo cliente</strong> per aggiungerne uno, e lo <strong>Spazio da affittare</strong>: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; <strong>Mostrare gli spazi senza tariffa</strong> mostra il resto.</li>
+<li>Scelga il <strong>Giorno</strong>, <strong>Dalle</strong> e <strong>Fino alle</strong>; oppure in <strong>Durata</strong> un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)». Tocchi <strong>Affitta</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Un tavolo, un ufficio o un posto senza prezzi propri non è addebitato ai prezzi dello spazio superiore, a meno che non attivi <strong>Usare i prezzi di …</strong> nel suo listino.</li>
-<li>Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.</li>
+<li>Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.</li>
 <li>Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.</li>
 <li>L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.</li>
-<li>L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato.</li>
+<li>L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e <strong>Fissare la tariffa</strong> apre le sue tariffe d’affitto.</li>
+<li>Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con <strong>Registrare il contratto</strong>, o con <strong>Il piano è nostro</strong> per indicare che il piano è Suo, il che rende lo spazio affittabile.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Configurare un posto <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-admin">Amministratore</span></div></header><div class="body"><p>Vuole che un posto indichi in che direzione guarda la sedia, che cosa lo accompagna e quando è fuori servizio.</p>
 
@@ -5378,7 +5384,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>.</li>
 <li>Legga <strong>Da incassare</strong>: cosa è <strong>Scaduto</strong>, cosa è <strong>Non ancora scaduto</strong>, e le cifre <strong>Fatturato a</strong> e <strong>Incassato a</strong> di questo mese.</li>
 <li>Proceda in <strong>Da fare</strong>: ogni voce dice cosa fare e per quanti, e si apre con <strong>Vedi</strong>. Quando non resta niente, indica <strong>È tutto in ordine.</strong></li>
-<li>Sotto, scelga <strong>Aperte</strong>, <strong>Scadute</strong>, <strong>Da confermare</strong> o <strong>Pagate</strong>, e legga l'elenco per <strong>Clienti</strong> o per <strong>Fatture</strong>. <strong>Cerca</strong> trova un cliente o un numero.</li>
+<li>Sotto, scelga <strong>Aperte</strong>, <strong>Scadute</strong>, <strong>Da confermare</strong>, <strong>Pagate</strong> o <strong>Note di credito</strong>, e legga l'elenco per <strong>Clienti</strong> o per <strong>Fatture</strong>. <strong>Cerca</strong> trova un cliente o un numero.</li>
 <li>Tocchi <strong>Nuova</strong> per una sola fattura, e <strong>Altro</strong> per <strong>Fatture pagate e chiuse</strong>, <strong>Le mie fatture</strong>, <strong>Registro delle fatture</strong>, <strong>Modello PDF della fattura</strong> e <strong>Come funziona la fatturazione</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -79,8 +80,11 @@ InvoiceJourney? _journey(
       : ref.read(eventsProvider).value;
   // #4892 — the archive the invoice's credit notes are read from.
   final invoices = watch
-      ? ref.watch(invoicesProvider).value
-      : ref.read(invoicesProvider).value;
+      ? ref.watch(invoicesProvider).settled
+      : ref.read(invoicesProvider).settled;
+  final matches = watch
+      ? ref.watch(invoiceMatchesProvider).settled
+      : ref.read(invoiceMatchesProvider).settled;
   final withoutLogin = watch
       ? ref.watch(_membersWithoutLoginProvider)
       : ref.read(_membersWithoutLoginProvider);
@@ -102,6 +106,8 @@ InvoiceJourney? _journey(
       ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
+      // empty-ok: until they are read, nothing was paid back on a credit note
+      matches ?? const {},
     ),
     replacedByNumber: replacedByNumber,
   );
@@ -329,6 +335,9 @@ String _closedText(
         ),
     InvoiceLifecycle.refunded =>
       l10n.journeyClosedRefunded(on),
+    InvoiceLifecycle.settledWithCredit => l10n.journeyClosedWithCredit,
+    InvoiceLifecycle.credited => l10n.journeyClosedCredited,
+    InvoiceLifecycle.takenOffInvoice => l10n.journeyClosedTakenOff,
     _ => l10n.journeyClosedReplaced(journey.replacedByNumber),
   };
 }

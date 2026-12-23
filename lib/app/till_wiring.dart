@@ -113,7 +113,11 @@ final Override tillSellingPlaceFromApp = tillSellingPlaceOfferedProvider.overrid
 /// holds when the receipt is final (#3633, 1077); the server refuses a pass sold without a customer.
 final Override tillPassKeysFromApp = tillPassKeysProvider.overrideWith((ref, workspaceId) {
   if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses)) return const [];
-  final items = {for (final s in [...?ref.watch(servicesProvider).value]) s.id: s};
+  // Kept while a re-read fails, as the till's prices (till_route.dart), and only the items of this business.
+  final items = {
+    for (final s in [...?ref.watch(servicesProvider).value])
+      if (s.workspaceId == workspaceId) s.id: s,
+  };
   return [
     for (final p in [...?ref.watch(sessionProductsProvider(workspaceId)).value])
       if (p.catalogueItemId case final itemId? when p.active && (items[itemId]?.active ?? false))

@@ -153,6 +153,8 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
+      // The hub is open and follows the overview, as whenever Try again can be pressed.
+      container.listen(invoicingOverviewProvider, (_, _) {});
       final before = await container.read(invoicingOverviewProvider.future);
       expect(before.unchecked, {'charge-old'});
       // The retry of the first workspace is slow; the person switches before it answers.

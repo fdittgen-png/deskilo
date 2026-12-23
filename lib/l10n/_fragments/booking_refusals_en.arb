@@ -56,5 +56,9 @@
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
+  },
+  "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
+  "@bookingRentedFloorClosed": {
+    "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
   }
 }

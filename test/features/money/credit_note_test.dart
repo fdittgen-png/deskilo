@@ -59,7 +59,7 @@ void main() {
     final match = money.invoiceMatchesStore[invoice.id]!;
     expect(match.resolution, 'refunded');
 
-    // #3587 — the refunded credit note is on the Paid and closed list.
+    // The refunded credit note stays on the list of the credit notes.
     await closeInvoicePage(tester);
     final row = await invoicingRow(tester, invoice.id);
     expect(row, findsOneWidget);

@@ -94,7 +94,7 @@ final class DefaultPeriodProvider
   DefaultPeriod create() => DefaultPeriod();
 }
 
-String _$defaultPeriodHash() => r'8804e738fdf707b2787dfe4cd954fdec541419b7';
+String _$defaultPeriodHash() => r'1f6ce7c672e59184df7634a252eb50e4df0906ff';
 
 /// The active workspace's stored default period, validated against what
 /// the CURRENT booking configuration still offers — a preference saved
