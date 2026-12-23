@@ -89,7 +89,7 @@ class HomeState {
             .value;
   final sessions = window == null
       ? null
-      : ref.watch(mySessionsComposerProvider(MyReservationsQuery(from: window.from, to: window.to))).value;
+      : ref.watch(shownMySessionsProvider(MyReservationsQuery(from: window.from, to: window.to)));
   final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions);
   if (composition == null || next == null || next.reading) {
     return (next: next, fact: null);

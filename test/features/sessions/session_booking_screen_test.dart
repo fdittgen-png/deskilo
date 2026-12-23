@@ -33,7 +33,7 @@ Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(80
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionBooking: book, clock: at),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
       ],
       child: const DeskiloApp(),
     ),
@@ -185,7 +185,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...standardTestOverrides(sessionBooking: _Closing(() => kTestNow)),
-          enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+          enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         ],
         child: const DeskiloApp(),
       ),

@@ -9,6 +9,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -34,7 +35,7 @@ class StockReorderOrderList extends ConsumerWidget {
     final mayBuy = ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases);
     return StockRead(
       keyName: 'stock-reorder-order',
-      value: ref.watch(stockReplenishmentProvider(workspaceId)),
+      value: ref.watch(stockReplenishmentProvider(workspaceId)).settledRead,
       onRetry: () => ref.invalidate(stockReplenishmentProvider(workspaceId)),
       isEmpty: (list) => list.isEmpty,
       empty: l10n.stockReorderToOrderEmpty,

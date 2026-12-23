@@ -68,6 +68,7 @@ class RecordsFooter extends StatelessWidget {
     required this.shown,
     required this.loaded,
     required this.complete,
+    this.counted = true,
     required this.totals,
     required this.scope,
     required this.format,
@@ -90,6 +91,10 @@ class RecordsFooter extends StatelessWidget {
   final int shown;
   final int loaded;
   final bool complete;
+
+  /// Whether the rows may be counted ([RecordsTable.counted]); otherwise the footer says that not everything is read, in
+  /// the place of the count and of the totals.
+  final bool counted;
   final Map<String, int> totals;
   final TotalScope scope;
   final String Function(String currency, int minor) format;
@@ -102,7 +107,12 @@ class RecordsFooter extends StatelessWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final currencies = totals.keys.toList()..sort();
+    final currencies = [if (counted) ...totals.keys]..sort();
+    final uncounted = Text(
+      l10n.recordsNotAllRead,
+      key: const ValueKey('records-not-all-read'),
+      style: muted,
+    );
     return Padding(
       key: const ValueKey('records-footer'),
       // The button is a full touch target and takes the room of the padding
@@ -125,15 +135,21 @@ class RecordsFooter extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (filter.isEmpty)
-            Text(l10n.recordsShown(shown), key: const ValueKey('records-count'))
+            if (counted)
+              Text(l10n.recordsShown(shown), key: const ValueKey('records-count'))
+            else
+              uncounted
           else
             Wrap(
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  l10n.recordsShownFiltered(shown, loaded, filter),
-                  key: const ValueKey('records-count'),
-                ),
+                if (counted)
+                  Text(
+                    l10n.recordsShownFiltered(shown, loaded, filter),
+                    key: const ValueKey('records-count'),
+                  )
+                else
+                  uncounted,
                 TextButton(
                   key: const ValueKey('records-show-all'),
                   style: TextButton.styleFrom(
@@ -145,7 +161,7 @@ class RecordsFooter extends StatelessWidget {
                 ),
               ],
             ),
-          if (!complete)
+          if (counted && !complete)
             Text(
               l10n.recordsPartlyRead(loaded),
               key: const ValueKey('records-partly-read'),

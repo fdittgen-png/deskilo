@@ -27,6 +27,7 @@ import '../../domain/party_prefill.dart';
 import '../../domain/supplier_prefill.dart';
 import '../../providers/company_lookup_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
+import 'supplier_save_step.dart' show SupplierLabel, supplierOwnLabel;
 
 /// What the person decided in the lookup dialog.
 sealed class PartyLookupOutcome {
@@ -79,17 +80,20 @@ String supplierLookupProviderName(AppLocalizations l10n, String providerId) =>
 /// Opens the lookup for [workspaceId]; null when cancelled. [typed] is what
 /// the form already holds: its number and country start the fields, the rest
 /// is kept where the registry returns nothing. [existing] is what the
-/// duplicate check of a supplier reads; a customer has none.
+/// duplicate check of a supplier reads; a customer has none. [labelOf] names
+/// the one it finds.
 Future<PartyLookupOutcome?> showPartyLookupDialog(
   BuildContext context, {
   required String workspaceId,
   required PartyValues typed,
   List<Supplier> existing = const [],
+  SupplierLabel labelOf = supplierOwnLabel,
 }) => showAppDialog<PartyLookupOutcome>(
   context: context,
   builder: (_) => _PartyLookupDialog(
     workspaceId: workspaceId,
     existing: existing,
+    labelOf: labelOf,
     typed: typed,
   ),
 );
@@ -98,11 +102,13 @@ class _PartyLookupDialog extends ConsumerStatefulWidget {
   const _PartyLookupDialog({
     required this.workspaceId,
     required this.existing,
+    required this.labelOf,
     required this.typed,
   });
 
   final String workspaceId;
   final List<Supplier> existing;
+  final SupplierLabel labelOf;
   final PartyValues typed;
 
   @override
@@ -218,7 +224,7 @@ class _PartyLookupDialogState extends ConsumerState<_PartyLookupDialog> {
     if (existing != null) {
       _show(
         problem: _Problem(
-          l10n.supplierLookupDuplicate('${existing.number} · ${existing.name}'),
+          l10n.supplierLookupDuplicate(widget.labelOf(existing)),
           existing: existing,
         ),
       );

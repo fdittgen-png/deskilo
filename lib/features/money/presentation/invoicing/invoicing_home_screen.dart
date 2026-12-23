@@ -309,6 +309,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
+      listRead: ref.watch(invoicingListReadProvider),
     );
     final byId = {for (final i in invoices) i.id: i};
     return InvoicingHome(
@@ -340,14 +341,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         },
         // #3614 — a selection's reminders, one after the other, on the
         // reminder queue and its states.
-        onShareReminders: (ids) => unawaited(
-          _fullScreen(
-            LiveReminderQueue(
-              only: ids,
-              onMatch: CustomerActions(context, ref).paymentsToMatch,
-            ),
-          ),
-        ),
+        onShareReminders: (ids) => unawaited(_openQueue(only: ids)),
       ),
       onDeskOrder: (order) => _deskOrder = order,
     );
@@ -382,16 +376,21 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     }
   }
 
-  /// Full screen, with its own messenger, so what it says is said there.
-  Future<void> _fullScreen(Widget child) => showAppDialog<void>(
+  /// The reminders shared by hand ([only] those selected, when given), the
+  /// customers holding money we have not assigned listed first to match;
+  /// drawn again as the reads change. Full screen, with its own messenger, so
+  /// what it says is said there.
+  Future<void> _openQueue({Set<String>? only}) => showAppDialog<void>(
     context: context,
-    builder: (_) => AppDialog.fullscreen(child: ScopedMessenger(child: child)),
-  );
-
-  /// The reminders shared by hand, the customers holding money we have not
-  /// assigned listed first to match; drawn again as the reads change.
-  Future<void> _openQueue() => _fullScreen(
-    LiveReminderQueue(onMatch: CustomerActions(context, ref).paymentsToMatch),
+    builder: (queue) => AppDialog.fullscreen(
+      child: ScopedMessenger(
+        child: LiveReminderQueue(
+          only: only,
+          onMatch: (id) =>
+              unawaited(CustomerPaymentsToMatch.openOver(queue, id)),
+        ),
+      ),
+    ),
   );
 
   /// The month to invoice, full screen with the list the app has today,

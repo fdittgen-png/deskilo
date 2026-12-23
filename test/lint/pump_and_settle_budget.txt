@@ -73,6 +73,7 @@
 # review {"path":"test/features/money/accountant_handoff_flow_test.dart","before":11,"after":13,"invariant":"a business that keeps a book saves its year: the save reads the check again, writes the folder and records the file, settled once before the folder and the record are read; an export with an amount given up and a kept credit is saved, settled once before the message and the file are read","cost":"two tests, about 1 s each locally"}
 # review {"path":"test/features/members/managed_profile_test.dart","before":15,"after":24,"invariant":"the plan of a new person is picked in its menu, saved, and the message says whether it holds or waits","cost":"one settle for each menu, choice and save; the file runs in a few seconds"}
 # review {"path":"test/features/workspace/workspace_settings_screen_test.dart","before":47,"after":49,"invariant":"a save writes no default nobody chose, and the start goes down to no plan","cost":"one settle for each save"}
+# review {"path":"test/features/money/recorded_order_contact_test.dart","before":0,"after":15,"invariant":"the contact and the delivery addresses of an order are read before and after the filming is switched, on each page that shows them, and after a person was typed in the contact field; each opening, switch and typing settles once before the words are read","cost":"9 tests, about 5 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -236,3 +237,4 @@
 15 test/features/workspace/workspace_xml_import_screen_test.dart
 14 test/ux/first_booking_journey_test.dart
 11 test/ux/journey_contracts_test.dart
+15 test/features/money/recorded_order_contact_test.dart

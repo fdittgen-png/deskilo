@@ -10,6 +10,8 @@ import '../data/supabase_session_desk_customers.dart';
 import '../data/supabase_session_desk_tasks.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// Where the desk's customers are read. The Demo overrides it.
 final deskCustomersPortProvider = Provider<DeskCustomersPort>(
@@ -18,7 +20,8 @@ final deskCustomersPortProvider = Provider<DeskCustomersPort>(
 
 /// The customers of [workspaceId] the caller may read, scoped by the server.
 final deskCustomersProvider = FutureProvider.autoDispose.family<DeskCustomers, String>(
-  (ref, workspaceId) => ref.watch(deskCustomersPortProvider).read(workspaceId),
+  (ref, workspaceId) =>
+      shownWithClients(ref, ref.watch(deskCustomersPortProvider).read(workspaceId), recordingDeskCustomers),
 );
 
 /// Where the desk's tasks on a customer are sent. The Demo and the tests override it.

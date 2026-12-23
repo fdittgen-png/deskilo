@@ -112,6 +112,7 @@ class InvoicingCustomersTable extends StatelessWidget {
     required this.today,
     required this.chip,
     required this.remindersKnown,
+    this.counted = true,
     required this.onOpenCustomer,
     required this.onCustomerAction,
   });
@@ -125,6 +126,9 @@ class InvoicingCustomersTable extends StatelessWidget {
 
   /// False while who holds money is not known: no Remind is offered.
   final bool remindersKnown;
+
+  /// False while the list is not read completely: the customers are not counted.
+  final bool counted;
   final ValueChanged<String> onOpenCustomer;
   final void Function(String customerId, InvoiceAction action) onCustomerAction;
 
@@ -142,6 +146,7 @@ class InvoicingCustomersTable extends StatelessWidget {
       key: ValueKey('invoicing-customers-${chip?.name}'),
       tableId: 'invoicing-customers',
       rows: lines,
+      counted: counted,
       keyOf: _keyOf,
       initialQuery: RecordsQuery(chip: chip?.name),
       searchText: (c) =>

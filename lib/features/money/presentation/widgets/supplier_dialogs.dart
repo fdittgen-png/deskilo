@@ -48,15 +48,15 @@ class SupplierDialogOpenExisting extends SupplierDialogResult {
 /// saved, or null when nothing was sent); null when cancelled. [business] is
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
-/// fields from a registry for review. [existing] is what the duplicate checks
-/// read.
+/// fields from a registry for review. [compared] is what the duplicate checks
+/// read and how a message names one of them.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
   Supplier? supplier, {
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId}) business,
-  List<Supplier> existing = const [],
+  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
@@ -65,7 +65,8 @@ Future<SupplierDialogResult?> showSupplierDialog(
     onSave: onSave,
     homeCountry: business.country,
     lookupWorkspaceId: business.lookupWorkspaceId,
-    existing: existing,
+    existing: compared.existing,
+    labelOf: compared.labelOf,
     reference: reference,
   ),
 );
@@ -99,6 +100,7 @@ class _SupplierDialog extends StatefulWidget {
     required this.homeCountry,
     required this.lookupWorkspaceId,
     required this.existing,
+    required this.labelOf,
     required this.reference,
   });
 
@@ -107,6 +109,7 @@ class _SupplierDialog extends StatefulWidget {
   final String homeCountry;
   final String? lookupWorkspaceId;
   final List<Supplier> existing;
+  final SupplierLabel labelOf;
   final TaxReferenceSet reference;
 
   @override
@@ -148,6 +151,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
   /// What the save step says, and whether it is under way.
   late final SupplierSaveStep _step = SupplierSaveStep(
     existing: widget.existing,
+    labelOf: widget.labelOf,
     onSave: widget.onSave,
     reference: widget.reference,
   );
@@ -207,6 +211,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
       context,
       workspaceId: workspaceId,
       existing: widget.existing,
+      labelOf: widget.labelOf,
       redraw: _changed,
     );
     if (mounted && existing != null) _open(existing);
@@ -311,7 +316,7 @@ class _SupplierDialogState extends State<_SupplierDialog> {
           title: l10n.suppliersFieldGroup,
           onChanged: (v) => setState(() => _group = v),
         ),
-        SupplierSaveStatus(key: _statusKey, state: state, onOpen: _open),
+        SupplierSaveStatus(key: _statusKey, state: state, onOpen: _open, labelOf: widget.labelOf),
       ],
     );
   }

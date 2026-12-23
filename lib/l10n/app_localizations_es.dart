@@ -24923,6 +24923,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get invoicePageAmountsWithSalesTax =>
+      'Importes con impuesto sobre las ventas incluido';
+
+  @override
+  String get invoicePageAmountsWithVat => 'Importes con IVA incluido';
+
+  @override
   String get invoicePageApprovalRecorded =>
       'Su aprobación está registrada; espera a los demás.';
 
@@ -25117,6 +25124,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String invoicePageStoryAccount(String name) {
+    return 'En la cuenta de $name';
+  }
+
+  @override
   String invoicePageStoryDeclared(String customer) {
     return '$customer dice haberla pagado';
   }
@@ -25125,8 +25137,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePageStoryDue => 'Vencimiento';
 
   @override
-  String get invoicePageStoryIssued =>
-      'Emitida · el cliente la ve en su cuenta';
+  String get invoicePageStoryMailed => 'Enviada por correo';
+
+  @override
+  String get invoicePageStoryMailedAgain => 'Enviada de nuevo por correo';
+
+  @override
+  String get invoicePageStoryNotMailed => 'Emitida, aún no enviada por correo';
 
   @override
   String get invoicePageStoryPaid => 'Pagada';
@@ -40245,6 +40262,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String recordsMoreActionsFor(String name) {
     return 'Más acciones para $name';
   }
+
+  @override
+  String get recordsNotAllRead => 'Aún no se ha leído todo.';
 
   @override
   String recordsPartlyRead(int loaded) {
