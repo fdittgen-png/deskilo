@@ -63,6 +63,9 @@ class _InvoiceReads implements InvoiceQueries {
   }) async => const [];
 
   @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async => const {};
+
+  @override
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
     String workspaceId,
   ) async => const {};

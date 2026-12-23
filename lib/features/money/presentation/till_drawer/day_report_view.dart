@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -20,7 +21,7 @@ import 'day_report_print.dart';
 /// one of [reasons] (#4514).
 Future<void> showDayReport(BuildContext context, DayReport report, {required String currency, List<CashReason> reasons = const []}) => showAppDialog<void>(
   context: context,
-  builder: (c) => Dialog.fullscreen(
+  builder: (c) => AppDialog.fullscreen(
     child: Scaffold(
       appBar: pageBar(
         c,

@@ -25,7 +25,7 @@ import 'package:deskilo/features/money/presentation/standalone/document_customer
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
 import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceQueriesProvider, vatRatesProvider;
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceQueriesProvider, invoicesProvider, vatRatesProvider;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -188,6 +188,23 @@ void main() {
       expect(find.textContaining('invoice inv-'), findsOneWidget, reason: 'the stored invoice is opened');
     });
   }
+
+  testWidgets('the invoice issued by hand is in the list of invoices that was read before', (tester) async {
+    await open(tester, const Size(1440, 900));
+    // the menu's count of what waits keeps the list alive for the whole session
+    container.listen(invoicesProvider, (_, _) {});
+    Set<String> listed() => {...?container.read(invoicesProvider).value?.map((invoice) => invoice.id)};
+    await untilRealAndPumped(tester, () => container.read(invoicesProvider).hasValue, what: 'the list of invoices');
+    final before = listed();
+    await chooseCustomer(tester);
+    await fillLine(tester, quantity: '1');
+    await tapVisible(tester, 'standalone-check');
+    await tapVisible(tester, 'standalone-issue');
+    final opened = tester.widget<Text>(find.textContaining('invoice inv-')).data!.substring('invoice '.length);
+    expect(before, isNot(contains(opened)));
+    // the page that opens looks its invoice up in this list
+    await untilRealAndPumped(tester, () => listed().contains(opened), what: 'the new invoice in the list');
+  });
 
   testWidgets('a price that arrives while the invoice is checked makes the answer stale', (tester) async {
     final prices = _HeldPrices();

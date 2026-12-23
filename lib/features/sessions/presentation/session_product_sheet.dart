@@ -4,8 +4,9 @@
 // membership's quota), its price, the service categories it covers and the till item it is sold as. It checks the table's
 // rules before it saves (SessionProductRules); the server checks them again.
 //
-// #4803 -- a new product starts from the business's own catalogue: the sessions and days of its first active pass by name, the
-// quota of its first active membership that has one. A business with none yet starts with the fields empty: the sheet asks.
+// The kind stands first and brings its own start: a pass follows the business's own pass, a trial and a single session are
+// one session for a month, a membership has no numbers and takes the quota of the first active one that has it. Another
+// kind changes only the numbers nobody typed. The price says that VAT is inside, with the amount without it below.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +26,7 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../money/providers/service_category_providers.dart' show serviceCategoriesProvider;
 import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
+import '../providers/session_product_vat_providers.dart';
 import 'session_product_words.dart';
 import 'session_refused_text.dart';
 
@@ -67,22 +69,46 @@ abstract final class SessionProductSheet {
 
 /// What the sheet holds while it is open.
 class _ProductForm {
-  _ProductForm(SessionProduct? product, {required this.currency, required this.locale, required SessionProductLike like})
-    : kind = product?.kind ?? SessionProductKind.sessionPass,
+  /// A form on [product], or on a new pass in [currency] started from [like].
+  _ProductForm(SessionProduct? product, {required String currency, required String locale, required SessionProductLike like})
+    : this._(
+        product,
+        currency: currency,
+        locale: locale,
+        like: like,
+        start: SessionProductRules.startOf(SessionProductKind.sessionPass, like),
+      );
+
+  _ProductForm._(
+    SessionProduct? product, {
+    required this.currency,
+    required this.locale,
+    required this.like,
+    required SessionProductStart start,
+  }) : kind = product?.kind ?? SessionProductKind.sessionPass,
+      // what a saved product says counts as typed: another kind keeps it
+      _typed = {
+        if (product?.sessions != null) SessionProductNumber.sessions,
+        if (product?.validityDays != null) SessionProductNumber.validityDays,
+      },
       period = product?.quotaPeriod,
       categories = {...?product?.categoryIds},
       item = product?.catalogueItemId,
       fields = FormControllers({
         'productName': product?.name ?? '',
-        'productSessions': '${product?.sessions ?? like.sessions ?? ''}',
-        'productValidity': '${product?.validityDays ?? like.validityDays ?? ''}',
+        'productSessions': '${(product == null ? start.sessions : product.sessions) ?? ''}',
+        'productValidity': '${(product == null ? start.validityDays : product.validityDays) ?? ''}',
         'productQuota': '${product?.quota ?? like.quota ?? ''}',
         'productPrice': product == null ? '' : amountInputText(product.priceMinor, currency: product.currency, locale: locale),
       });
 
   final String currency;
   final String locale;
+  final SessionProductLike like;
   final FormControllers fields;
+
+  /// The numbers the person typed: another kind leaves them alone.
+  final Set<SessionProductNumber> _typed;
   SessionProductKind kind;
   SessionQuotaPeriod? period;
   final Set<String> categories;
@@ -139,20 +165,57 @@ class _ProductForm {
       else if (kind.counted)
         _numberField('productValidity', l10n.sessionProductValidity),
       if (kind == SessionProductKind.membership) ..._quota(context, refresh),
-      AppAmountField(
-        key: const ValueKey('session-product-price'),
-        controller: fields['productPrice'],
-        fieldKey: 'productPrice',
-        label: l10n.servicesPrice,
-        currency: currency,
-        allowNegative: false,
-        isRequired: true,
-      ),
+      _priceField(context, refresh),
       const FormGap(),
       ..._categories(context, workspaceId, refresh),
       const FormGap(),
       _item(l10n, refresh),
     ];
+  }
+
+  /// The price, its VAT inside named in the label and the amount without it below; a business that charges no VAT, or a
+  /// rate of zero, reads the price alone.
+  Widget _priceField(BuildContext context, VoidCallback refresh) => Consumer(
+    builder: (context, ref, _) {
+      final l10n = context.l10n;
+      final format = appFormatOf(context);
+      final vat = ref.watch(sessionProductVatProvider);
+      final percent = vat.percentOf(item);
+      final gross = _price().minor;
+      return AppAmountField(
+        key: const ValueKey('session-product-price'),
+        controller: fields['productPrice'],
+        fieldKey: 'productPrice',
+        label: switch (percent) {
+          _ when !vat.charged => l10n.servicesPrice,
+          null => l10n.sessionProductPriceVatAny,
+          0 => l10n.servicesPrice,
+          final rate => l10n.sessionProductPriceVat(format.ratePercent(rate)),
+        },
+        helper: percent == null || percent == 0 || gross == null
+            ? null
+            : l10n.sessionProductPriceNet(format.money(SessionProductVat.netOf(gross, percent), currency: currency)),
+        currency: currency,
+        allowNegative: false,
+        isRequired: true,
+        onChanged: (_) => refresh(),
+      );
+    },
+  );
+
+  /// Makes the product a [next]: the numbers nobody typed take that kind's own start.
+  void _changeKind(SessionProductKind next) {
+    kind = next;
+    final numbers = SessionProductRules.restart(
+      next,
+      like,
+      shown: (sessions: _number('productSessions'), validityDays: _number('productValidity')),
+      typed: _typed,
+    );
+    if (!_typed.contains(SessionProductNumber.sessions)) fields['productSessions'].text = '${numbers.sessions ?? ''}';
+    if (!_typed.contains(SessionProductNumber.validityDays)) {
+      fields['productValidity'].text = '${numbers.validityDays ?? ''}';
+    }
   }
 
   Widget _kindChips(AppLocalizations l10n, VoidCallback refresh) => AppChoiceChips<SessionProductKind>(
@@ -163,7 +226,7 @@ class _ProductForm {
     ],
     selected: kind,
     onSelected: (k) {
-      kind = k;
+      _changeKind(k);
       refresh();
     },
   );
@@ -173,6 +236,11 @@ class _ProductForm {
     controller: fields[key],
     fieldKey: key,
     label: label,
+    onChanged: (_) => switch (key) {
+      'productSessions' => _typed.add(SessionProductNumber.sessions),
+      'productValidity' => _typed.add(SessionProductNumber.validityDays),
+      _ => null,
+    },
     keyboardType: TextInputType.number,
     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
   );

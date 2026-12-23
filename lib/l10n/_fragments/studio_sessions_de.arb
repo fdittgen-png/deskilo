@@ -125,7 +125,7 @@
   "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
   "sessionTimetableOpenCalendar": "Kurskalender öffnen",
-  "sessionBookingTeacherNotNamed": "Nicht genannt",
+  "sessionBookingTeacherNotNamed": "Fachkraft nicht genannt",
   "sessionTimetableNew": "Neuer Eintrag im Stundenplan",
   "sessionTimetableEdit": "Eintrag im Stundenplan bearbeiten",
   "sessionTimetableEmpty": "Noch kein Kurs im Stundenplan.",
@@ -247,11 +247,11 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "Die Kurse der nächsten zwei Wochen. Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Die Kurse der nächsten Woche.} other{Die Kurse der nächsten {weeks} Wochen.}} Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "In den nächsten zwei Wochen ist kein Kurs geplant.",
+  "sessionBookingNone": "{weeks, plural, one{In der nächsten Woche ist kein Kurs geplant.} other{In den nächsten {weeks} Wochen ist kein Kurs geplant.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },

@@ -768,6 +768,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
 - En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
 - **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
+- Cuando planifica una clase que da usted y aún no ha aceptado mostrarse, el formulario de la clase lo pregunta una vez: **Mostrar mi nombre a los clientes**. Solo usted puede aceptarlo.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
@@ -782,8 +783,8 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 1. Abra **Datos maestros** y toque **Bonos y membresías**.
 2. Toque **Añadir un producto** y elija su tipo: **Bono**, **Prueba**, **Sesión suelta** o **Membresía**.
-3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes).
-4. Indique su **Precio**, elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
+3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes). Los números ya vienen puestos: un bono como el primero en venta, por nombre, o 10 sesiones y 180 días; una prueba o una sesión suelta, 1 sesión y 30 días. Un número que usted escribió se conserva al cambiar el tipo.
+4. Indique su **Precio** con IVA; el importe sin IVA aparece debajo. Elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
 
 **Conviene saber**
 
@@ -801,13 +802,13 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
+Reserva una plaza en las clases de las próximas semanas (8, salvo que el negocio fije otro número), se apunta a la lista de espera de una clase completa y cancela.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-class) · Léa reserva una de las doce plazas. Compara su confirmación personal con las once plazas que aún puede ofrecer el estudio.
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Si un profesional no aceptó mostrarse, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -978,7 +979,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 **Conviene saber**
 
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
-- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
+- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente. Quien se registra demasiado pronto lee cuándo se abre: **El registro se abre a las 12:00.**
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
@@ -1108,13 +1109,15 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 1. Abra **Clientes** desde el menú, en el grupo del estudio.
 2. Escriba parte de un nombre en el filtro para encontrar a alguien, o toque **Tiene algo** para quedarse con quienes tienen un bono o una membresía ahora.
 3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
+4. Para vender antes de cualquier reserva, toque **Vender un bono**. Escriba el nombre del cliente y selecciónelo, elija el producto (cada uno muestra su precio con IVA y lo que da) y toque **Vender un bono**. Se emite la factura, y el bono cuenta en cuanto se paga.
+5. Para una persona nueva, toque **Nuevo cliente** (en un teléfono, bajo ⋮) y reserve su primera clase o cita. Después está en la lista y puede venderle un bono.
 
 **Conviene saber**
 
 - El personal con **Gestionar reservas de otros** o **Gestionar servicios y paquetes** ve a todos los clientes: una persona aparece en cuanto está reservada en una sesión o tiene algo. En **Tiene**, un bono muestra las sesiones restantes, uno congelado el día en que termina la congelación, y uno vendido y aún no pagado lo indica.
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
-- La tabla no cambia nada: un bono se vende, se regala o se congela donde se hace hoy.
+- Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad

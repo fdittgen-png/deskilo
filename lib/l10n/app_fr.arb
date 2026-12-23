@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Justificatif de membre",
   "acctKindOther": "Autre écriture",
   "acctKindReceipt": "Encaissement",
-  "acctKindRefund": "Remboursement",
   "acctKindReimbursement": "Remboursement à un membre",
   "acctKindSupplierBill": "Facture fournisseur",
   "acctKindSupplierCreditNote": "Avoir fournisseur",
@@ -6060,6 +6059,22 @@
   "createHostUnreadable": "Cette version ne sait pas lire l'état de cet hébergeur. Mettez l'application à jour, puis choisissez-le à nouveau.",
   "createHostUnverified": "Votre identité ne peut pas y être vérifiée",
   "createOnHostBanner": "Cet espace sera créé sur {host}.",
+  "creditCheckAction": "Vérifier les montants",
+  "creditCheckAgain": "Rien n’a encore été émis. Veuillez vérifier les montants une nouvelle fois.",
+  "creditCheckChange": "Modifier la saisie",
+  "creditCheckChanged": "Les montants ont changé entre-temps et rien n’a été émis. Veuillez les vérifier à nouveau.",
+  "creditCheckFailed": "Les montants n’ont pas pu être lus : rien ne peut encore être émis. Veuillez réessayer.",
+  "creditCheckGoodsBack": "Les marchandises retournent à {places}",
+  "creditCheckGoodsKept": "Le client garde les marchandises",
+  "creditCheckGoodsTo": "Les marchandises vont à {place}",
+  "creditCheckLines": "Ce qui est crédité",
+  "creditCheckPayBack": "À rembourser",
+  "creditCheckStillDue": "Reste à payer ensuite",
+  "creditCheckTitle": "Vérifier l’avoir pour {number}",
+  "creditGoodsCustomer": "Le client les garde",
+  "creditGoodsLabel": "Où vont les marchandises ?",
+  "creditGoodsOrigin": "Retour à leur emplacement",
+  "creditGoodsPlace": "Un autre emplacement",
   "creditMoveAction": "Déplacer vers un autre membre",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6100,8 +6115,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?",
+  "creditOffEntry": "Émettre un avoir (désactivé)",
+  "creditOffSwitch": "Activer et continuer",
+  "creditOffTitle": "Les avoirs sont désactivés",
+  "creditOffWho": "Le propriétaire de l’entreprise peut activer les avoirs, ou une personne ayant le droit « {right} ».",
+  "creditReasonDamaged": "Endommagé",
+  "creditReasonHelper": "Le client le lit sur l’avoir.",
+  "creditReasonHint": "Choisir un motif",
+  "creditReasonLabel": "Motif",
+  "creditReasonNote": "Votre motif",
+  "creditReasonNoteMissing": "Écrivez le motif avec vos propres mots.",
+  "creditReasonOther": "Autre motif",
+  "creditReasonPriceAgreed": "Prix convenu après coup",
+  "creditReasonPrinted": "Motif de l’avoir : {reason}",
+  "creditReasonWrongItem": "Mauvais article",
+  "creditRefusedAmount": "Saisissez un montant supérieur à zéro.",
+  "creditRefusedApproval": "Une seconde personne doit d’abord valider ce remboursement.",
+  "creditRefusedBeyond": "C’est plus que ce qui reste à rembourser. Vérifiez à nouveau le montant.",
+  "creditRefusedClosed": "Ce jour se trouve dans une période clôturée des comptes. Choisissez un jour de la période ouverte.",
+  "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
+  "creditRefusedDayFuture": "Le jour du remboursement ne peut pas être dans le futur.",
+  "creditRefusedGoods": "Choisissez où vont les marchandises.",
+  "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
+  "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
+  "creditRefusedWaits": "Un remboursement de cet avoir attend déjà une validation, ou tout est remboursé.",
+  "creditRefusedWay": "Choisissez comment l’argent est remboursé.",
   "creditStoryCredited": "Avoir {number} : {amount}",
   "creditStoryInvoice": "Pour la facture {number}",
+  "creditStoryKeepWaits": "{amount} à garder en crédit, en attente de la seconde validation",
+  "creditStoryKept": "{amount} gardés en crédit",
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
@@ -9462,6 +9505,8 @@
   "exportColumnNameDetailed": "Détaillée",
   "exportColumnNameDetails": "Détails",
   "exportColumnNameDueOn": "Échéance",
+  "exportColumnNameEinvoiceEndpointId": "Adresse de facturation électronique",
+  "exportColumnNameEinvoiceEndpointScheme": "Schéma de l’adresse de facturation électronique",
   "exportColumnNameEmail": "E-mail",
   "exportColumnNameEnabledFeatures": "Fonctions activées",
   "exportColumnNameEndsAt": "Fin",
@@ -9530,6 +9575,11 @@
   "exportColumnNameVatPercent": "TVA %",
   "exportColumnNameVatRegime": "Régime de TVA",
   "exportColumnNameVatTreatment": "Traitement de la TVA",
+  "exportColumnNameViesCheckedAt": "Vérifié dans VIES le",
+  "exportColumnNameViesConsultation": "Numéro de consultation VIES",
+  "exportColumnNameViesDetail": "Réponse de VIES",
+  "exportColumnNameViesStatus": "Résultat VIES",
+  "exportColumnNameViesVatId": "Numéro de TVA vérifié dans VIES",
   "exportColumnNameVoidedAt": "Annulée le",
   "exportColumnNameWidth": "Largeur",
   "exportColumnNameWorkspaceCode": "Code de l'espace",
@@ -10031,7 +10081,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
+  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent en stock ou restent chez le client, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -11292,6 +11342,27 @@
   "firstPlanHelper": "La personne commence avec cette formule. Vous pourrez la changer plus tard.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "Aucune facture n’a été émise depuis un tel site.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "Ces factures ont été émises depuis un site situé dans un pays dont la monnaie est différente. Rien n’y a été modifié : votre comptable décide s’il y a quelque chose à faire.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Afficher la facture ({count})} other{Afficher les factures ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Factures d’un site à l’étranger",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Aller au premier problème",
   "formErrorSummaryTitle": "{count, plural, one{{count} champ demande votre attention} other{{count} champs demandent votre attention}}",
@@ -12636,7 +12707,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
+  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13614,10 +13685,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Enregistrer le remboursement",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Close · reste de {amount} passé en perte",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13778,27 +13845,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Aperçu — l’original est le PDF téléchargé.",
-  "invoiceRefundButton": "Enregistrer le remboursement",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Cet avoir signifie que L'ESPACE doit {amount} au membre. Enregistrez le remboursement versé — le montant est imputé au solde du membre et le document se clôt comme Remboursée.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "À rembourser",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Remboursement enregistré.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Toutes les années",
   "invoiceRegisterAmount": "Montant",
   "invoiceRegisterCurrency": "Devise",
@@ -16951,6 +16997,13 @@
   "meMoneyToReceive": "À recevoir",
   "meMoneyUnavailable": "Indisponible : {names}",
   "meMySpaces": "Mes lieux",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} à décider} other{{count} à décider}}",
+  "meNeedsBusinessesPartial": "{count, plural, =0{Tout ce qui attend a pu être lu.} one{Tout ce qui attend chez {business} n'a pas pu être lu.} other{Tout ce qui attend n'a pas pu être lu dans {count} de vos entreprises.}}",
+  "meNeedsBusinessesSince": "depuis le {date}",
+  "meNeedsBusinessesToday": "depuis aujourd'hui",
+  "meNeedsBusinessesUnavailable": "Ce qui attend dans vos entreprises n'a pas pu être lu.",
+  "meNeedsBusinessesYesterday": "depuis hier",
+  "meNeedsVerbOpen": "Ouvrir",
   "meNeedsVerbPay": "Payer",
   "meNeedsVerbReply": "Répondre",
   "meNeedsVerbView": "Voir",
@@ -17244,9 +17297,31 @@
   "@memberMoneySettled": {
     "description": "#704 - the money section of a member profile"
   },
+  "memberMonthInCredit": "{amount} en crédit",
+  "@memberMonthInCredit": {
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "memberMonthInProgress": "Ce mois-ci",
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
+  },
+  "memberMonthNothingToPay": "Rien à payer",
+  "@memberMonthNothingToPay": {
+    "description": "Member page, the running month: the person owes nothing and has no credit"
+  },
+  "memberMonthToPay": "{amount} à payer",
+  "@memberMonthToPay": {
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "memberMoreInvoices": "{count, plural, one{+{count} autre} other{+{count} autres}}",
   "@memberMoreInvoices": {
@@ -17315,6 +17390,10 @@
   "memberPageGroupBooking": "Règles de réservation",
   "memberPageGroupMembership": "Adhésion",
   "memberPageLevelTitle": "Réservations d'un espace entier",
+  "memberPageLoading": "Chargement de la personne…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageManageHeading": "Gérer",
   "memberPageNeverSeen": "Jamais vu",
   "memberPageNext": "Prochaine : {label}",
@@ -18000,7 +18079,6 @@
   "noteRefPickInvoice": "Quelle facture ?",
   "noteRefPickPayment": "Quel paiement ?",
   "noteRefPickValidation": "Quelle validation ?",
-  "noteRefRefund": "Remboursement",
   "noteRefReservation": "Lier une réservation",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18670,6 +18748,29 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "partyLinkTitle": "Son entreprise",
   "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "payBackAccountUnconfirmed": "Rien n’a été envoyé : le compte qui a ouvert ce formulaire n’a pas pu être confirmé. Fermez le formulaire et ouvrez-le de nouveau.",
+  "payBackAction": "Rembourser",
+  "payBackAmount": "Montant",
+  "payBackAmountHelp": "La totalité ou une partie",
+  "payBackAtMost": "{amount} au plus peuvent être remboursés.",
+  "payBackDay": "Jour",
+  "payBackDayRange": "Choisissez un jour entre le {day} et aujourd’hui.",
+  "payBackDone": "Remboursé : {amount}",
+  "payBackIntro": "L’entreprise doit {amount} au client pour cet avoir.",
+  "payBackKeepAction": "Garder en crédit",
+  "payBackKeepExplain": "Aucun argent ne sort. Le montant peut payer la prochaine facture du client.",
+  "payBackKept": "Gardé en crédit : {amount}",
+  "payBackLeft": "Il restera ensuite {amount} à rembourser.",
+  "payBackNote": "Note (facultative)",
+  "payBackNothingLeft": "Il ne restera ensuite rien à rembourser.",
+  "payBackReading": "Lecture des remboursements…",
+  "payBackRecorded": "{amount} sont enregistrés. Impossible de lire si une seconde personne doit encore valider.",
+  "payBackTitle": "Rembourser l’avoir {number}",
+  "payBackUnknown": "La réponse n’est pas arrivée : le remboursement est peut-être déjà enregistré. Renvoyez-le tel quel : il n’est enregistré qu’une fois.",
+  "payBackUnread": "Impossible de lire ce qui a été remboursé et si un remboursement attend une seconde personne.",
+  "payBackWaits": "Ce remboursement attend une seconde personne. Il compte dès qu’il est validé.",
+  "payBackWay": "Mode de remboursement",
+  "payBackWayCredit": "Garder en crédit pour la prochaine facture",
   "payConfigConfigured": "Configuré",
   "payConfigIntro": "Saisissez chaque prestataire de paiement à proposer. Les clés sont stockées en sécurité sur le serveur et ne sont plus affichées.",
   "payConfigNotConfigured": "Non configuré",
@@ -24817,6 +24918,7 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLater": "Plus tard",
   "sessionBookingLeaveBody": "{session}\n\nVous renoncez à votre tour sur la liste.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -24838,7 +24940,7 @@
   "@sessionBookingLost": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "Aucun cours n'est prévu dans les deux prochaines semaines.",
+  "sessionBookingNone": "{weeks, plural, one{Aucun cours n'est prévu sur {weeks} semaine à venir.} other{Aucun cours n'est prévu dans les {weeks} prochaines semaines.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },
@@ -24855,7 +24957,7 @@
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "Les cours des deux prochaines semaines. Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Les cours sur {weeks} semaine à venir.} other{Les cours des {weeks} prochaines semaines.}} Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
@@ -24863,7 +24965,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingTeacherNotNamed": "Non communiqué",
+  "sessionBookingTeacherNotNamed": "Intervenant non communiqué",
   "sessionBookingTitle": "Cours",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -25160,6 +25262,9 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Quelqu’un a modifié ce produit depuis que vous l’avez ouvert : il a été relu.",
   "sessionProductNew": "Nouvelle carte ou abonnement",
+  "sessionProductPriceNet": "{amount} hors TVA",
+  "sessionProductPriceVat": "Prix, TVA comprise ({rate})",
+  "sessionProductPriceVatAny": "Prix, TVA comprise",
   "sessionProductQuota": "Séances par période",
   "sessionProductQuotaLabel": "Séances permises",
   "sessionProductQuotaMonth": "Par mois",
@@ -25508,12 +25613,15 @@
   "sessionRosterNone": "Aucun cours ce jour-là.",
   "sessionRosterNotSent": "Pas encore envoyé",
   "sessionRosterNotSentCount": "{count, plural, one{{count} modification pas encore envoyée} other{{count} modifications pas encore envoyées}}",
+  "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
+  "sessionRosterOpensOn": "Le pointage ouvre le {when}.",
   "sessionRosterParticipants": "Participants",
   "sessionRosterPeopleNone": "Personne n'est encore inscrit à cette séance.",
   "sessionRosterPreviousDay": "Jour précédent",
   "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
   "sessionRosterReportLate": "Signaler un pointage tardif",
   "sessionRosterSendAgain": "Renvoyer",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterStateAttended": "Présent",
   "sessionRosterStateBooked": "Inscrit",
   "sessionRosterStateHeld": "Place réservée",
@@ -25522,6 +25630,10 @@
   "sessionRosterUndo": "Annuler",
   "sessionRosterViaDoor": "Pointé à l'accueil",
   "sessionRosterViaMe": "Pointé depuis l'app",
+  "sessionSaleClientNeeded": "Choisissez le client.",
+  "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
+  "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
+  "sessionSaleOpenFeatures": "Ouvrir Fonctionnalités pour les activer",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -25587,6 +25699,9 @@
   "sessionSubstituteNoteHelper": "Facultatif : ce que les personnes qui planifient les séances doivent savoir.",
   "sessionSubstituteSend": "Envoyer la demande",
   "sessionSubstituteSent": "Votre demande de remplaçant a été envoyée. Vous restez l'intervenant de cette séance jusqu'à ce que la planification le change.",
+  "sessionTeacherNameShown": "Les clients voient maintenant votre nom.",
+  "sessionTeacherShowName": "Montrer mon nom aux clients",
+  "sessionTeacherShowNameNote": "D'ici là, les clients lisent que l'intervenant n'est pas communiqué.",
   "sessionTimetableAdd": "Ajouter un cours à la semaine",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",
   "sessionTimetableAddShort": "Ajouter",
@@ -34566,7 +34681,6 @@
       }
     }
   },
-  "wizardRefund": "Rembourser",
   "wizardRemindAll": "{count, plural, one{Envoyer {count} relance} other{Envoyer {count} relances}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -34908,6 +35022,8 @@
   "workspaceXmlImportReservationsError": "Cet espace a déjà des réservations, son plan des locaux ne peut donc pas être remplacé. L'import n'est possible qu'avant la première réservation.",
   "workspaceXmlImportSubtitle": "Restaurer les paramètres et le plan des locaux depuis un fichier exporté. Remplace le plan actuel.",
   "workspaceXmlImportSuccess": "Espace importé.",
+  "writeoffAmountDue": "Reste à payer, à annuler : {amount}",
+  "writeoffAmountUnread": "Le reste à payer n’a pas pu être lu : aucune annulation ne peut encore être demandée. Veuillez réessayer.",
   "xeroInvoiceAccountCode": "Code du compte de ventes",
   "xeroInvoiceAccountsIntro": "Xero importe ces factures en brouillon : validez-les dans Xero. Le compte de ventes et les taux de taxe sont ceux de votre organisation : reprenez leurs noms dans Xero.",
   "xeroInvoiceAccountsTitle": "Export Xero",

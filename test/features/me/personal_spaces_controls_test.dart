@@ -178,6 +178,24 @@ void main() {
       ]);
     });
 
+    test('a group follows Recent until a place is moved; then the default place stands where it was put', () {
+      final refs = _refs([
+        {..._ref(_home, _one, label: 'A'), 'is_default': true},
+        _ref(_home, _two, label: 'B'),
+        _ref(_away, _one, freshness: 'unavailable', status: null, label: 'C'),
+      ]);
+      final local = _spaces().workspaces;
+      List<String?> group(SpacePrefs prefs) =>
+          _labels(personalSpaceGroups(personalSpaceRows(refs, local, prefs: prefs), prefs, keepEmpty: false).single.rows);
+      const recent = SpacePrefs(lastUsed: {'ref:$_away:$_one': 30, 'space:ws-2': 20});
+      expect(group(recent), ['C', 'B', 'A']);
+      final rows = personalSpaceRows(refs, local, prefs: recent);
+      final shown = personalSpaceGroups(rows, recent, keepEmpty: false).single.rows;
+      final scope = personalSpaceMoveScope(shown, shown.last, recent);
+      expect(scope, ['ref:$_away:$_one', 'space:ws-2', 'space:ws-1'], reason: 'the first move starts from what is seen');
+      expect(group(SpacePrefs(order: scope)), ['C', 'B', 'A'], reason: 'and keeps it');
+    });
+
     test('the preview: favourites, then the most recently entered here', () {
       final refs = _refs([
         _ref(_home, _one, label: 'A'),

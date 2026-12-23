@@ -242,7 +242,7 @@ Cela donne 45 − 4 + 4 = 45 fonctionnalités activées. Le modèle ne contient 
 
 **Public:** Propriétaire
 
-Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, en France ou en Allemagne. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
+Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, dans un pays pour lequel l’application émet des factures. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
 
 | N° | Activer | Pourquoi | Nécessite |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Ajoutez ensuite seulement ce qui vous concerne :
 **Bon à savoir**
 
 - Avant la première facture, complétez votre identité légale et la TVA. Voir [Identité légale et facturation](help:setup.money.identity).
-- L’émission ici ne fonctionne que pour les espaces en France et en Allemagne.
+- L’émission ici fonctionne pour les espaces situés dans les États membres de l’Union européenne, au Royaume-Uni, en Suisse et au Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l’application.
 - Activez-les une par une et émettez d’abord une facture d’essai dans un espace de test. Voir [L’ordre d’activation](help:setup.features.order).
 
 **Voir aussi :** [Argent et facturation](help:setup.money.overview) · [Partir d’un modèle ou de rien](help:setup.before.template)
@@ -380,7 +380,7 @@ L’application a des garde-fous pour certaines contradictions et aucun pour d�
 | Si vous avez… | Garde-fou dans l’application | Lacune qui subsiste |
 |---|---|---|
 | **Factures** activées, pas d’identité légale | L’émission est refusée, avec **Complétez ces informations avant d'émettre** qui liste l’adresse, le numéro de TVA, etc. manquants. Le besoin apparaît aussi dans **Mise en place de cet espace**, sous **L'identité légale et l'adresse de l'espace**, **Nécessaire avant de facturer**, et dans Ce qui vous attend. | La fonctionnalité est activée dès le premier jour : rien n’empêche donc d’inviter des membres et de faire tourner un mois avant que l’identité existe. |
-| Un pays autre que la France ou l’Allemagne | L’émission dit que le pays « doit être la France ou l’Allemagne pour émettre ici ». | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
+| Un pays hors de l’Union européenne, du Royaume-Uni, de la Suisse et du Canada | L’émission dit que le pays « doit être un État membre de l’Union européenne, le Royaume-Uni, la Suisse ou le Canada pour émettre ici ». Gardez les relevés ici et émettez les factures en dehors de l’application. | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
 | Assujetti à la TVA, aucun taux en vigueur | L’émission est refusée tant qu’aucun taux par défaut n’est en vigueur. La description de **Gestion de la TVA** et l’avertissement de l’écran d’identité légale le disent. | Avec **Gestion de la TVA** désactivée, la configuration est masquée alors que les taux enregistrés continuent de s’appliquer. Vérifiez les taux après l’avoir désactivée. |
 | **Paiements en ligne** activés, pas de prestataire | Un nouveau paiement en ligne est refusé quand la fonctionnalité est désactivée ; l’absence de prestataire apparaît dans **Mise en place de cet espace**. | Vous pouvez l’activer sans prestataire. Connectez-le d’abord : [Prestataire de paiement](help:user.money.payments.provider). |
 | **Mode borne** activé, pas de badges ni de membre borne | **Badges RFID / NFC**, **Badges QR**, **Photos des membres à la borne** et **Connexion par badge** ne peuvent pas être activés sans lui. | Rien ne vérifie qu’un membre borne existe ni qu’un badge a été émis. Voir [Faire tourner une tablette murale](help:user.kiosk.mode). |

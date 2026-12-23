@@ -125,7 +125,7 @@
   "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
   "sessionTimetableAdd": "Añadir una clase a la semana",
   "sessionTimetableOpenCalendar": "Abrir el calendario de clases",
-  "sessionBookingTeacherNotNamed": "No indicado",
+  "sessionBookingTeacherNotNamed": "Profesional no indicado",
   "sessionTimetableNew": "Nueva entrada del horario",
   "sessionTimetableEdit": "Editar la entrada del horario",
   "sessionTimetableEmpty": "Aún no hay clases en el horario.",
@@ -247,11 +247,11 @@
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "Las clases de las próximas dos semanas. Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Las clases de la próxima semana.} other{Las clases de las próximas {weeks} semanas.}} Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "No hay ninguna clase prevista en las próximas dos semanas.",
+  "sessionBookingNone": "{weeks, plural, one{No hay ninguna clase prevista en la próxima semana.} other{No hay ninguna clase prevista en las próximas {weeks} semanas.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },

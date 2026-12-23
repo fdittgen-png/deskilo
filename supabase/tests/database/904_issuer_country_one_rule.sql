@@ -10,7 +10,7 @@
 -- the member moves to a domestic site and the invoice issues; the site takes the business's country and the readiness
 -- is ready again. A Swiss house's own Swiss site is a site. Rolled back.
 begin;
-select plan(26);
+select plan(36);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005113' || lpad(n::text, 4, '0'))::uuid;
@@ -197,6 +197,65 @@ select is(public.site_needs_house((select s from public.sites s where s.id = pg_
   'the Swiss house''s own Swiss site is a site');
 select is(public.site_needs_house((select s from public.sites s where s.id = pg_temp.u(406))), true,
   'a French site of the house in francs would need a house of its own');
+
+-- ── the invoices already issued from such a site: a list, nothing rewritten ──
+-- [p_sql] of the list as user [n]
+create function pg_temp.foreign_list(n int, p_workspace int, p_args text default '') returns text language sql as $$
+  select pg_temp.as_user(n, format('select public.invoices_from_foreign_sites_v1(%L%s)::text', pg_temp.u(p_workspace), p_args))
+$$;
+select is(pg_temp.foreign_list(1, 101)::jsonb, '{"total": 0, "rows": [], "next": null}'::jsonb,
+  'a business with no such invoice has an empty list, its German site''s invoice in euros included');
+-- An invoice as it was issued before the refusal: the German one with another seller, number and day. The triggers would
+-- refuse it today, so they stay out of this insert.
+create function pg_temp.old_invoice(p_id int, p_number text, p_day date, p_site text, p_site_id uuid, p_country text,
+                                    p_voided boolean default false) returns void language plpgsql as $f$
+begin
+  alter table public.invoices disable trigger user;
+  insert into public.invoices
+  select (jsonb_populate_record(i, jsonb_build_object('id', pg_temp.u(p_id), 'number', p_number, 'period', null,
+           'issued_at', p_day::text || 'T10:00:00Z', 'voided_at', case when p_voided then now() end,
+           'parties', jsonb_set(i.parties, '{seller}', i.parties -> 'seller'
+              || jsonb_build_object('site', p_site, 'site_id', p_site_id, 'country', p_country))))).*
+    from public.invoices i where i.workspace_id = pg_temp.u(101) and i.member_id = pg_temp.u(204)
+     and i.period = '2026-09';
+  alter table public.invoices enable trigger user;
+end $f$;
+select pg_temp.old_invoice(601, 'OLD-1', '2025-02-01', 'Zürich', pg_temp.u(401), 'CH');
+select pg_temp.old_invoice(602, 'OLD-2', '2025-03-01', 'Bruxelles', pg_temp.u(498), 'BE');
+select is(pg_temp.foreign_list(1, 101)::jsonb -> 'rows',
+  (select jsonb_build_array(jsonb_build_object('id', i.id, 'number', 'OLD-1', 'day', '2025-02-01', 'site', 'Zürich',
+     'country', 'CH', 'kind', i.kind, 'amount_cents', i.total_cents, 'currency', 'EUR', 'voided', false))
+     from public.invoices i where i.id = pg_temp.u(601)),
+  'the old invoice of the Swiss site is listed with its facts; the Belgian one, in the same currency, is not');
+select pg_temp.old_invoice(603, 'OLD-3', '2025-04-01', 'Zürich', pg_temp.u(401), 'CH', true);
+select pg_temp.old_invoice(604, 'OLD-4', '2025-05-01', 'Genève', pg_temp.u(499), 'CH');
+select is((select string_agg(r ->> 'number' || ':' || (r ->> 'voided'), ' ' order by o)
+             from jsonb_array_elements(pg_temp.foreign_list(1, 101)::jsonb -> 'rows') with ordinality x(r, o)),
+  'OLD-4:false OLD-3:true OLD-1:false', 'newest first, and a voided one is marked');
+select is((select r ->> 'site' from jsonb_array_elements(pg_temp.foreign_list(1, 101)::jsonb -> 'rows') r
+            where r ->> 'number' = 'OLD-4'), 'Genève', 'a site removed since is named as the invoice froze it');
+select is(pg_temp.foreign_list(1, 101, ', null, 2')::jsonb - 'rows',
+  jsonb_build_object('total', 3, 'next', pg_temp.u(603)), 'a page says how many there are and where the next one starts');
+select is((select jsonb_build_object('numbers', jsonb_agg(r ->> 'number'), 'next', max(l.j ->> 'next'))
+             from (select pg_temp.foreign_list(1, 101, format(', %L, 2', pg_temp.u(603)))::jsonb as j) l,
+                  jsonb_array_elements(l.j -> 'rows') r),
+  '{"numbers": ["OLD-1"], "next": null}'::jsonb, 'the next page continues after it and is the last');
+select is(pg_temp.foreign_list(2, 101), 'ERR DKN01 you may not read the invoices of this business',
+  'a member who reads only their own invoices is refused');
+select is(pg_temp.foreign_list(1, 102), 'ERR DKN01 you may not read the invoices of this business',
+  'and so is somebody of another business');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(301), pg_temp.u(102), pg_temp.u(2), true, true, 'active', '2026-01-01');
+select is(pg_temp.foreign_list(2, 102)::jsonb ->> 'total', '0', 'the house sees none of the other business''s invoices');
+-- the owner's own session, held by an assistant: its token names a client
+create function pg_temp.delegated_list() returns text language plpgsql as $f$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'client_id', 'x')::text, true);
+  return public.invoices_from_foreign_sites_v1(pg_temp.u(101))::text;
+exception when others then
+  return 'ERR ' || sqlstate;
+end $f$;
+select is(pg_temp.delegated_list(), 'ERR DKN01', 'an assistant''s session is refused, the owner''s too');
 
 select * from finish();
 rollback;

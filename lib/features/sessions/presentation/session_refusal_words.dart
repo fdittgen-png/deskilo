@@ -15,13 +15,21 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/session_refusal_reads.dart' show saleInvoicesOffReason;
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 import 'session_room_refusal_words.dart';
 
-void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
+void registerSessionRefusals() {
+  FeatureRefusals.register(_sessionWords);
+  FeatureRefusals.register(_saleWords);
+}
+
+/// A sale refused because the business writes no invoices to customers; any other invoice refusal is not the studio's.
+String? _saleWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dki01 && details == saleInvoicesOffReason ? l10n.sessionSaleInvoicesOff : null;
 
 String? _sessionWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dko01 => _ruleWords(l10n, details),

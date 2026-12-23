@@ -109,7 +109,6 @@ invoicePageRemainderWrittenOff amount
 invoicePageTitle number
 invoicePdfReplacesNumber number
 invoicePdfSettledIn number
-invoiceRefundExplain amount
 invoiceReminderMessage amount
 invoiceReminderMessage number
 invoiceReplacedBy number

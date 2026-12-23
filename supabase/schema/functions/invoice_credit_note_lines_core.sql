@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.invoice_credit_note_lines_core(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb, p_actor members)
+CREATE OR REPLACE FUNCTION public.invoice_credit_note_lines_core(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb, p_actor members, p_reason text DEFAULT NULL::text, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -37,8 +37,9 @@ declare
   v_issued timestamptz := now();
   v_dec constant text := '^[0-9]{1,12}(\.[0-9]{1,6})?$';
 begin
-  v_digest := encode(sha256(convert_to(jsonb_build_object(
-    'invoice_id', p_invoice_id, 'lines', coalesce(p_lines, 'null'::jsonb))::text, 'UTF8')), 'hex');
+  v_digest := encode(sha256(convert_to((jsonb_build_object(
+    'invoice_id', p_invoice_id, 'lines', coalesce(p_lines, 'null'::jsonb))
+    || jsonb_strip_nulls(jsonb_build_object('reason', nullif(btrim(p_reason), ''), 'goods', p_goods)))::text, 'UTF8')), 'hex');
   v_id := public.financial_receipt_replay_v1(p_workspace_id, p_actor.id, p_request_id, 'invoice_credit_note', v_digest);
   if v_id is not null then
     select number into v_number from public.invoices where id = v_id;
@@ -52,6 +53,26 @@ begin
   end if;
   if v_inv.voided_at is not null then
     raise exception 'invoice already voided' using errcode = 'DKI03', detail = '{"reason": "voided"}';
+  end if;
+  if p_goods is not null then
+    if coalesce(p_goods ->> 'to', '') not in ('origin', 'place', 'customer') then
+      raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods';
+    end if;
+    if p_goods ->> 'to' = 'place' and not exists (
+         select 1 from public.stock_locations l
+          where l.workspace_id = p_workspace_id and l.id::text = lower(p_goods ->> 'location_id') and l.active
+            and not public.stock_place_is_virtual(l.id)) then
+      raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'goods_place';
+    end if;
+    p_goods := jsonb_strip_nulls(jsonb_build_object('to', p_goods ->> 'to',
+      'location_id', case when p_goods ->> 'to' = 'place' then lower(p_goods ->> 'location_id') end));
+  end if;
+  p_reason := nullif(btrim(p_reason), '');
+  if char_length(p_reason) > 300 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'reason_too_long';
+  end if;
+  if p_reason is not null then
+    v_inv.parties := coalesce(v_inv.parties, '{}'::jsonb) || jsonb_build_object('correction_reason', p_reason);
   end if;
   if jsonb_typeof(p_lines) is distinct from 'array' or jsonb_array_length(p_lines) = 0 then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'lines';
@@ -183,14 +204,14 @@ begin
      lines, total_cents, currency, member_name, member_address,
      workspace_name, workspace_address, issuer_name, signature,
      replaces_invoice_id, replaces_number, details, parties, vat_totals,
-     kind, signature_algo, source, service_date, due_on, credit_of_invoice_id, issued_at)
+     kind, signature_algo, source, service_date, due_on, credit_of_invoice_id, issued_at, credit_goods)
   values
     (v_id, p_workspace_id, v_inv.member_id, p_actor.id, v_number, null,
      v_inv.title, v_lines, v_total::int, v_inv.currency,
      v_inv.member_name, v_inv.member_address, v_inv.workspace_name,
      v_inv.workspace_address, v_issuer_name, v_signature,
      null, '', null, v_inv.parties, v_vat_totals,
-     'full', 7, 'standalone', v_inv.service_date, v_today, p_invoice_id, v_issued);
+     'full', 7, 'standalone', v_inv.service_date, v_today, p_invoice_id, v_issued, p_goods);
 
   perform public.invoice_credit_goods_return(p_workspace_id, p_actor.id, p_invoice_id, v_id);
 

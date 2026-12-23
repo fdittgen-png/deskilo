@@ -31,6 +31,7 @@ export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractition
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
+export '../data/in_memory_session_desk_tasks.dart' show InMemorySessionDeskTasks;
 export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 export '../data/in_memory_session_room_hire.dart' show InMemorySessionRoomHire, RoomHireRules, RoomHireStore, RoomRates;
@@ -53,6 +54,7 @@ export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 export '../domain/session_change_set.dart' show DateChange, DateMoved;
 export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answer the same port
 export '../domain/session_desk_customers.dart';
+export '../domain/session_desk_tasks.dart' show DeskGiveBackDone, DeskTasksPort; // the Demo's sales answer the same port
 export '../domain/session_join_requests.dart'; // the Demo's requests to join a class answer the same port
 export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
@@ -70,7 +72,7 @@ export 'client_booking_providers.dart' show clientBookingPortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
-export 'session_desk_customer_providers.dart' show deskCustomersPortProvider;
+export 'session_desk_customer_providers.dart' show deskCustomersPortProvider, deskTasksPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253

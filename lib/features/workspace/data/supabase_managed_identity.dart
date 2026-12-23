@@ -142,5 +142,20 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     einvoiceEndpointScheme: JsonReader.of(row)
         .stringOr('einvoice_endpoint_scheme'),
     billingSubdivision: JsonReader.of(row).stringOr('billing_subdivision'),
+    defaultPaymentMethod: JsonReader.of(row).stringOrNull('default_payment_method'),
+    oneTime: row['one_time'] as bool? ?? false,
+    vatCheck: _vatCheckFrom(JsonReader.of(row)),
   );
+
+  /// The last VAT number check a member's row holds; null when there was none.
+  MemberVatCheck? _vatCheckFrom(JsonReader r) => switch (r.stringOr('vies_status')) {
+    '' => null,
+    final status => (
+      vatId: r.stringOr('vies_vat_id'),
+      status: status,
+      consultation: r.stringOr('vies_consultation'),
+      checkedAt: r.dateTimeOrNull('vies_checked_at'),
+      detail: r.stringOr('vies_detail'),
+    ),
+  };
 }

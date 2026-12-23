@@ -330,6 +330,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 - Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
 - Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
 - **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
+- Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise) · [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles)
 
@@ -353,6 +354,7 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 
 **Gut zu wissen**
 
+- Solange Sie keine Karte selbst verschoben haben, stehen die zuletzt genutzten Spaces oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
 - Halten Sie in **Meine Reihenfolge** eine Karte eine Sekunde lang gedrückt, um sie zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten**.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
 - **Diesen Space verlassen** steht im selben Menü. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Space. Inhaber übergeben den Space zuerst.
@@ -3318,7 +3320,10 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen**.
 2. Geben Sie Position für Position an, wie viel gutgeschrieben wird. Jede Position nennt, wie viel noch gutgeschrieben werden kann; **Alles Verbleibende gutschreiben** füllt alle aus.
-3. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
+3. Wählen Sie den **Grund**: **Beschädigt**, **Falscher Artikel**, **Preis nachträglich vereinbart** oder **Anderer Grund**, um ihn in eigenen Worten zu schreiben.
+4. Enthält die Rechnung Waren, wählen Sie unter **Wohin geht die Ware?**: **Zurück an ihren Lagerort**, **Anderer Lagerort** oder **Der Kunde behält sie**.
+5. Tippen Sie auf **Beträge prüfen** und lesen Sie **Netto**, **MwSt.** und **Gesamt**. Darunter steht **Danach noch zu zahlen** oder **Zurückzuzahlen**. **Angaben ändern** führt zurück, und Ihre Eingaben bleiben erhalten.
+6. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
 
 **Gut zu wissen**
 
@@ -3327,11 +3332,58 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
 - Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
-- Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
+- Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
+- Eine Abschreibung nimmt den Betrag, der nach den Gutschriften noch offen ist.
 - Die E-Rechnung nennt die Rechnung. Die E-Rechnung einer Gutschrift (UBL oder das CII im Factur-X) nennt Nummer und Datum der Rechnung, die sie gutschreibt. Kann diese Rechnung nicht gelesen werden, wird die E-Rechnung nicht erstellt, und Sie erfahren es.
-- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
+- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Angaben wie gesendet, und erneutes Senden schreibt nie doppelt gut.
 
-**Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
+**Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
+
+### Eine Gutschrift zurückzahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Das Unternehmen schuldet einem Kunden Geld aus einer Gutschrift. Sie erfassen, wie viel an welchem Tag und auf welche Art zurückgezahlt wird, auf einmal oder in Teilen.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**. Sie finden sie auch unter **Zu tun** in **Erstattungen auszahlen**.
+2. Prüfen Sie den **Betrag**. Vorgeschlagen ist alles, was offen ist; geben Sie weniger ein, um einen Teil zurückzuzahlen.
+3. Wählen Sie den **Tag**: vom Tag der Gutschrift bis heute.
+4. Wählen Sie die **Art der Rückzahlung**: **Bar**, **Überweisung**, **Karte** oder **Sonstiges**. Soll kein Geld hinausgehen, [behalten Sie den Betrag als Guthaben](help:user.money.invoices.keep-credit).
+5. Lesen Sie die Zeile unten: Sie sagt, was danach noch zurückzuzahlen ist. Tippen Sie auf **Zurückzahlen**.
+
+**Gut zu wissen**
+
+- Der Rest bleibt offen. Die Gutschrift bleibt in **Erstattungen auszahlen**, bis alles zurückgezahlt ist. Ihre Seite nennt jeden Teil mit Betrag, Tag und Art.
+- DesKilo erfasst die Rückzahlung, überweist aber kein Geld. Führen Sie die Überweisung bei Ihrer Bank aus.
+- Vielleicht muss eine zweite Person zustimmen, wie für **Erstattung** in den [Validierungsregeln](help:user.validation.overview) festgelegt. Die Rückzahlung zählt, sobald sie freigegeben ist; bis dahin kann für diese Gutschrift keine weitere erfasst werden.
+- Die Grenze **Nur über diesem Betrag** zählt alle Teile einer Gutschrift zusammen. Auch ein kleiner Teil braucht daher die Freigabe, sobald die Teile zusammen die Grenze erreichen.
+
+**Siehe auch:** [Gutschriften](help:user.money.invoices.credit-note) · [Den Betrag als Guthaben behalten](help:user.money.invoices.keep-credit)
+
+### Den Betrag als Guthaben behalten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift für die nächste Rechnung zu verwenden.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**.
+2. Geben Sie den **Betrag** ein: alles oder einen Teil.
+3. Wählen Sie unter **Art der Rückzahlung** **Als Guthaben für die nächste Rechnung behalten** und tippen Sie auf **Als Guthaben behalten**.
+4. Ist die nächste Rechnung ausgestellt, öffnen Sie sie, wählen Sie **Mehr** → **Eine Zahlung zuordnen** und dann das Guthaben.
+
+**Gut zu wissen**
+
+- Es geht kein Geld hinaus. Der Betrag zählt weder als ausgezahlt noch, wenn er die nächste Rechnung bezahlt, als eingegangen.
+- Sie wählen die Rechnung. Das Guthaben wird nicht von selbst von einer Rechnung abgezogen.
+- Für die zweite Person gelten dieselben Regeln wie bei einer Rückzahlung.
+
+**Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine erhaltene Zahlung zuordnen](help:user.invoicing.payments)
 
 ### Angebote
 
@@ -4811,6 +4863,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Berührt eine Änderung im Entwurf einen Kurs, den jemand gebucht hat, fragt sie unter ihrer Zeile im **Entwurf** (und im Formular dieses Termins): **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**. Die Antwort bleibt bei der Änderung und wird beim **Veröffentlichen** angewandt, mit allem anderen oder gar nicht. Verlegen behält jedem seinen Platz und benachrichtigt ihn einmal, im Konto und per Push; Absagen gibt die Gebuchten frei, erstattet, was ihren Platz bezahlt hat (der Kurs kommt auf ihre Karte zurück), und benachrichtigt jede Person einmal. Ein wiederholtes **Veröffentlichen** benachrichtigt niemanden zweimal und erstattet niemandem zweimal. Ein aus dem Stundenplan genommener Termin wird beibehalten oder abgesagt, nie verlegt. Beide Antworten funktionieren immer. Sind die **Hinweise zu Einheiten** ausgeschaltet, wird das Verlegen oder Absagen trotzdem angewandt und niemand benachrichtigt: Die Liste nach dem **Veröffentlichen**, die die unveränderten, verlegten und abgesagten Kurse nennt, sagt dann **Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.**
 - Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
+- Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
@@ -4824,8 +4877,8 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Karten und Mitgliedschaften**.
 2. Tippen Sie auf **Produkt hinzufügen** und wählen Sie die Art: **Mehrfachkarte**, **Probestunde**, **Einzeltermin** oder **Mitgliedschaft**.
-3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat).
-4. Tragen Sie den **Preis** ein, wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
+3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat). Die Zahlen sind schon ausgefüllt: eine Karte wie die nach Namen erste im Verkauf, sonst 10 Termine und 180 Tage; eine Probestunde oder ein Einzeltermin 1 Termin und 30 Tage. Eine Zahl, die Sie eingegeben haben, bleibt, wenn Sie die Art ändern.
+4. Tragen Sie den **Preis** mit MwSt. ein; der Betrag ohne MwSt. steht darunter. Wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
 
 **Gut zu wissen**
 
@@ -4842,13 +4895,13 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf die Warteliste eines vollen Kurses und stornieren.
+Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehmen nichts anderes einstellt), setzen sich auf die Warteliste eines vollen Kurses und stornieren.
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-class) · Léa bucht einen von zwölf Plätzen. Vergleichen Sie ihre persönliche Bestätigung mit den elf freien Plätzen in der Studioansicht.
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Hat eine Fachkraft nicht zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
@@ -5012,7 +5065,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 **Gut zu wissen**
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
-- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
 - Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
 - Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Nach dem Schließen kann eine als nicht erschienen markierte Person, die doch da war, noch zählen: Tippen Sie in ihrer Zeile auf **Verspätetes Einchecken melden**. Das ist eine Anfrage, über die die Validierenden entscheiden (Validierungsregel **Verspätetes Einchecken in einen Kurs**); die Zeile bleibt **Nicht erschienen**, bis sie angenommen ist. Angenommen, gilt die Person als eingecheckt und was ihr Platz verbraucht hat, kommt einmal zurück; abgelehnt, ändert sich nichts. Ein Platz wird einmal geprüft, und für die Anfrage gibt es keine Frist.
@@ -5137,13 +5190,15 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.
 2. Geben Sie einen Teil eines Namens in den Filter ein, um jemanden zu finden, oder tippen Sie auf **Besitzt etwas**, um nur die zu behalten, die gerade eine Karte oder eine Mitgliedschaft besitzen.
 3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
+4. Um vor jeder Buchung zu verkaufen, tippen Sie auf **Karte verkaufen**. Geben Sie den Namen des Kunden ein und wählen Sie ihn, wählen Sie das Produkt (jedes zeigt seinen Preis mit MwSt. und was es enthält) und tippen Sie auf **Karte verkaufen**. Die Rechnung wird geschrieben, und die Karte zählt, sobald sie bezahlt ist.
+5. Für jemand Neues tippen Sie auf **Neuer Kunde** (am Telefon unter ⋮) und buchen den ersten Kurs oder Termin. Danach steht die Person in der Liste, und Sie können ihr eine Karte verkaufen.
 
 **Gut zu wissen**
 
 - Mitarbeitende mit **Reservierungen anderer verwalten** oder **Services & Pakete verwalten** sehen alle Kunden: Eine Person erscheint, sobald sie für einen Termin gebucht ist oder etwas besitzt. Unter **Besitzt** zeigt eine Karte die übrigen Termine, eine pausierte den Tag, an dem die Pause endet, und eine verkaufte, noch nicht bezahlte sagt es.
 - Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
-- Die Tabelle ändert nichts: Eine Karte wird dort verkauft, verschenkt oder pausiert, wo das heute geschieht.
+- Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
 
 ### Datenschutzverzeichnisse
 
@@ -6576,7 +6631,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in Frankreich oder Deutschland, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
@@ -6848,7 +6903,7 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
 - Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada, an inländische Kunden, gleich welche der drei Antworten Sie geben. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
@@ -7515,8 +7570,8 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 - Rechnungen werden aus erfassten Daten abgeleitet und lassen sich nicht von Hand zusammenstellen. Die letzte Zeile ist der **Saldo**.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
-- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das Frankreich oder Deutschland sein muss).
-- In dieser Version ist das Ausstellen in der App für Spaces in Frankreich oder Deutschland möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
+- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
+- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](help:user.invoicing.wizard)
@@ -7561,7 +7616,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
 3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
-4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Erstattung erfassen**.
+4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
 **Gut zu wissen**
@@ -7644,12 +7699,12 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 1. Suchen Sie in der [Rechnungsstellung](app:/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Ansehen**.
 2. Tippen Sie auf den Kunden und dann auf die Gutschrift: Dort steht **Erstattung offen** und **Der Betrieb schuldet diese Erstattung**.
-3. Zahlen Sie dem Kunden den Betrag aus, tippen Sie dann auf **Erstattung erfassen** und bestätigen Sie.
+3. Tippen Sie auf **Zurückzahlen**, prüfen Sie Betrag, Tag und Art, und tippen Sie dann auf **Zurückzahlen**. [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) erklärt das Formular.
 
 **Gut zu wissen**
 
 - Eine Gutschrift zählt nie zu **Offen an Sie**.
-- Einmal erfasst, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
+- Ist alles zurückgezahlt, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month)
 
@@ -8906,7 +8961,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 **Gut zu wissen**
 
 - Die Demo-Praxis zeigt das Ergebnis: drei Jahre monatlicher Rechnungen für ihre eigenen Leistungen, in Euro mit deutscher Umsatzsteuer, und einen leeren Raumplan.
-- Rechnungen in DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland, und die Praxis liegt in Deutschland.
+- Rechnungen in DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada, und die Praxis liegt in Deutschland.
 - Kein Schritt dieser Liste wartet auf einen Platz: Die Praxis kann am ersten Tag Rechnungen stellen.
 
 **Siehe auch:** [Geld und Steuern](help:setup.money.overview) · [Rechnungen von Hand oder automatisch](help:setup.money.invoicing)
@@ -9142,7 +9197,7 @@ Sie möchten, dass der Space weiß, wo er zu Hause ist. Diese vier Angaben besti
 
 **Gut zu wissen**
 
-- Die App listet viele Länder, doch Rechnungen innerhalb von DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland. Anderswo führen Sie Kontoauszüge weiter und stellen Rechnungen außerhalb der App aus.
+- Die App listet viele Länder, doch Rechnungen innerhalb von DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Was jedes Land in diesem Build kann, Vorgang für Vorgang (Umsatzsteuermeldung, E-Rechnungen, die Kasse), steht in der [Länderabdeckung](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Ein Standort in einem anderen Land mit der Währung des Arbeitsbereichs bleibt ein Standort dieses Arbeitsbereichs; eine andere Währung macht ihn zu einem Haus, einem eigenen Unternehmen mit den Regeln seines Landes: nutzen Sie **Ein Haus im Ausland hinzufügen** (siehe [Organisation](help:user.workspace.settings.organisation)).
 - Die Sprache des Arbeitsbereichs ist nicht Ihre eigene App-Sprache; die steht in Ihren persönlichen Einstellungen.
 
@@ -9486,7 +9541,7 @@ Das ergibt 45 − 4 + 4 = 45 eingeschaltete Funktionen. Die Vorlage bringt keine
 
 **Zielgruppe:** Inhaber
 
-Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in Frankreich oder Deutschland. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
+Sie vermieten Tische an Mitglieder und schicken ihnen jeden Monat Rechnungen, in einem Land, für das die App Rechnungen ausstellt. Es gibt keine fertige Vorlage; dieses Profil ist also eine Liste dessen, was Sie zum Kern hinzufügen, in dieser Reihenfolge. Alles daran hängt an **Finanzen-Tab** und **Rechnungen**, die schon an sind.
 
 | # | Einschalten | Warum | Braucht |
 |---|---|---|---|
@@ -9512,7 +9567,7 @@ Fügen Sie dann nur hinzu, was auf Sie zutrifft:
 **Gut zu wissen**
 
 - Vervollständigen Sie vor der ersten Rechnung Ihre rechtliche Identität und die Umsatzsteuer. Siehe [Rechtliche Identität und Rechnungen](help:setup.money.identity).
-- Das Ausstellen funktioniert hier nur für Spaces in Frankreich und Deutschland.
+- Das Ausstellen funktioniert hier für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 - Schalten Sie diese einzeln ein und stellen Sie zuerst in einem Test-Space eine Testrechnung aus. Siehe [Die Reihenfolge beim Einschalten](help:setup.features.order).
 
 **Siehe auch:** [Geld und Rechnungen](help:setup.money.overview) · [Mit einer Vorlage oder bei null beginnen](help:setup.before.template)
@@ -9620,7 +9675,7 @@ Die App hat Schutzvorkehrungen für manche Widersprüche und für andere keine. 
 | Wenn Sie … haben | Schutz in der App | Verbleibende Lücke |
 |---|---|---|
 | **Rechnungen** an, keine rechtliche Identität | Das Ausstellen wird verweigert; **Vor der Ausstellung bitte ergänzen** listet die fehlende Adresse, Umsatzsteuernummer usw. auf. Der Bedarf erscheint auch in **Einrichtung dieses Workspace**, als **Rechtliche Identität und Adresse des Space**, **Vor der Rechnungsstellung nötig**, und in Was auf Sie wartet. | Die Funktion ist ab dem ersten Tag an; nichts hindert Sie also daran, Mitglieder einzuladen und einen Monat laufen zu lassen, bevor die Identität existiert. |
-| Ein anderes Land als Frankreich oder Deutschland | Das Ausstellen sagt, das Land „muss Frankreich oder Deutschland sein, um hier auszustellen“. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
+| Ein Land außerhalb der Europäischen Union, des Vereinigten Königreichs, der Schweiz und Kanadas | Das Ausstellen sagt, das Land „muss ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein, um hier auszustellen“. Führen Sie die Kontoauszüge hier weiter und stellen Sie Rechnungen außerhalb der App aus. | Nichts warnt Sie, wenn Sie das Land wählen oder die Rechnungsstellung einschalten. |
 | Für die Umsatzsteuer registriert, kein gültiger Satz | Das Ausstellen wird verweigert, bis ein Standardsatz gilt. Die Beschreibung von **USt-Verwaltung** und die Warnung auf dem Bildschirm der rechtlichen Identität sagen es. | Bei ausgeschalteter **USt-Verwaltung** ist die Konfiguration verborgen, während die gespeicherten Sätze weiter gelten. Prüfen Sie die Sätze nach dem Ausschalten. |
 | **Online-Zahlungen** an, kein Anbieter | Eine neue Online-Zahlung wird abgelehnt, wenn die Funktion aus ist; der fehlende Anbieter erscheint in **Einrichtung dieses Workspace**. | Sie können sie ohne Anbieter einschalten. Binden Sie ihn zuerst an: [Zahlungsanbieter](help:user.money.payments.provider). |
 | **Kiosk-Modus** an, keine Badges und kein Kiosk-Mitglied | **RFID-/NFC-Badges**, **QR-Badges**, **Mitgliederfotos am Kiosk** und **Mit Ausweis anmelden** können ohne ihn nicht an sein. | Nichts prüft, ob ein Kiosk-Mitglied existiert oder ein Badge ausgegeben wurde. Siehe [Ein Wand-Tablet betreiben](help:user.kiosk.mode). |
@@ -9861,6 +9916,8 @@ Sie möchten, dass jede Rolle hat, was sie braucht, und sonst nichts. Das ist da
 | Personen | **Mitglieder verwalten**, **Persönliche Daten der Mitglieder lesen** |
 | Buchungen und der Ort | **Reservierungen anderer verwalten**, **Kiosk und Badges bedienen**, **Standorte verwalten und den Grundriss bearbeiten** |
 | Geld, lesen und genehmigen | **Workspace-Finanzen einsehen**, **Ausgaben genehmigen**, **Services & Pakete verwalten**, **Geschäftsvereinbarungen einsehen**, **Geschäftsvereinbarungen verwalten**, **Änderung der Zahlungsbedingungen beantragen**, **Buchhaltung und Daten exportieren** |
+| Die Kasse | **Kassen gestalten**, **Preis an der Kasse ändern**, **Rabatt über der Grenze an der Kasse freigeben** |
+| Kurse | **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** |
 | Dokumente und Kennzahlen | **Dokumentbibliothek verwalten**, **Kennzahlen des Arbeitsbereichs lesen** |
 | Zwei Seiten eines Spaces | **In die Entwicklung ausrollen**, **Den Produktionsraum betreten** |
 
@@ -10166,7 +10223,7 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 |---|---|---|
 | 1. Kein Geld | Der Space ist kostenlos, oder die Mitglieder sind Freunde, die die Miete außerhalb der App teilen | Sie lassen die Geldfunktionen aus. Mitglieder buchen; niemand wird abgerechnet. |
 | 2. Kontoauszüge und Zahlungen, Rechnungen außerhalb | Sie haben schon einen Steuerberater oder ein Rechnungsprogramm, oder Sie arbeiten in einem Land, für das DesKilo keine Rechnungen ausstellen kann | Mitglieder haben einen Monatsauszug, Sie erfassen die eingegangenen Zahlungen und exportieren die Zahlen für Ihren Steuerberater. Die rechtsgültigen Rechnungen entstehen anderswo. |
-| 3. Rechnungen von DesKilo | Sie sind in Frankreich oder Deutschland und wissen, ob Sie Umsatzsteuer berechnen | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
+| 3. Rechnungen von DesKilo | Sie sind in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada und wissen, ob Sie Umsatzsteuer berechnen | DesKilo erzeugt aus den Buchungen signierte, fortlaufend nummerierte Rechnungen, auf denen Ihre rechtliche Identität steht. |
 
 **Schritte**
 
@@ -10176,7 +10233,7 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 
 **Gut zu wissen**
 
-- Rechnungen in der App auszustellen ist heute für einen Workspace in **Frankreich** oder **Deutschland** möglich. In jedem anderen Land nehmen Sie Weg 2; die Kontoauszüge bleiben verfügbar.
+- Die App stellt Rechnungen für einen Workspace in einem Mitgliedstaat der **Europäischen Union**, im **Vereinigten Königreich**, in der **Schweiz** oder in **Kanada** aus. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. In jedem anderen Land nehmen Sie Weg 2: Die Kontoauszüge bleiben verfügbar, und Rechnungen stellen Sie außerhalb der App aus.
 - Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge und Ausfuhren müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.
 - Auch ein Kleinunternehmen, das keine Umsatzsteuer berechnet (§ 19 UStG; in Frankreich „franchise en base“), stellt seine Rechnungen hier aus: Statt der Umsatzsteuer steht der gesetzliche Hinweis darauf.
 - Eine Funktion auszuschalten stoppt neue Vorgänge dieser Art; gelöscht wird nichts.
@@ -10602,7 +10659,7 @@ Push gehört nicht von selbst zur App. Betreiben Sie Ihren Space auf der gemeins
 - Ohne die Schritte 1 bis 4 wird nichts gepusht, was die Schalter auch sagen. Der Feed, die Glocke und die Nachrichten funktionieren weiterhin.
 - Die ausführliche Checkliste ist für den Betreiber: siehe [Plattformen](help:user.advanced.platforms) und [Ihr eigener Server](help:user.advanced.own-server).
 - Der Push-Text enthält nie einen Namen oder eine Uhrzeit: Das ist Absicht, aus Datenschutzgründen.
-- Hinterlegen Sie das Push-Geheimnis pro Installation: Speichern Sie denselben privaten Zufallswert zuerst in Vault als `deskilo_push_shared_secret`, danach als `PUSH_SHARED_SECRET` für die Push-Funktion. Testen Sie anschließend eine Nachricht und eine Zahlungserinnerung. Ohne das Geheimnis nimmt die Push-Funktion nur die Dienstzugangsdaten an: Nachrichten und Erinnerungen werden erst versendet, wenn das Geheimnis hinterlegt ist. Kopieren Sie das Geheimnis niemals in die App oder die Setup-XML.
+- Hinterlegen Sie das Push-Geheimnis pro Installation: Speichern Sie denselben privaten Zufallswert zuerst in Vault als `deskilo_push_shared_secret`, danach als `PUSH_SHARED_SECRET` für die Push-Funktion. Testen Sie anschließend eine Nachricht und eine Zahlungserinnerung. Ohne das Geheimnis nimmt die Push-Funktion nur die Dienstzugangsdaten an: Die Push-Kopie einer Nachricht oder Erinnerung wird erst versendet, wenn das Geheimnis hinterlegt ist. Die Nachrichten und Erinnerungen selbst kommen im Feed, in der Glocke und in der Nachrichtenliste an. Kopieren Sie das Geheimnis niemals in die App oder die Setup-XML.
 
 **Siehe auch:** [Push-Benachrichtigungen auf diesem Gerät](help:user.privacy.push)
 
@@ -10928,7 +10985,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
-| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land Frankreich oder Deutschland, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
+| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
 | Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings) |
@@ -10954,7 +11011,7 @@ Sie möchten die ehrliche Liste dessen, was in Ihrer Verantwortung bleibt. Das s
 
 | Fehler | Warum nichts ihn verhindert | Vermeiden Sie ihn durch |
 |---|---|---|
-| Ein anderes Land als Frankreich oder Deutschland wählen und Rechnungen erwarten | Die App bietet viele Länder und Steuersätze an, stellt aber nur für Frankreich und Deutschland Rechnungen aus. Bei der Länderwahl sagt Ihnen das nichts. | Entscheiden, bevor Sie Mitgliedern eine Rechnung versprechen. Anderswo bleiben die Kontoauszüge in der App, und Rechnungen stellen Sie außerhalb aus. |
+| Ein Land außerhalb der Europäischen Union, des Vereinigten Königreichs, der Schweiz und Kanadas wählen und Rechnungen erwarten | Die App bietet mehr Länder und Steuersätze an, als sie Rechnungen ausstellt. In Spanien, Italien, Polen und Rumänien stellt sie aus, sobald die nationale Rechnungsplattform für Ihren Betrieb geöffnet ist. Bei der Länderwahl sagt Ihnen das nichts. | Entscheiden, bevor Sie Mitgliedern eine Rechnung versprechen. Anderswo bleiben die Kontoauszüge in der App, und Rechnungen stellen Sie außerhalb aus. |
 | Umsatzsteuerpflichtig sein, ohne dass ein Satz gilt | Die Ausstellung wird abgelehnt, aber erst bei der ersten Rechnung. Die Beschreibung von **USt-Verwaltung** und die Warnung auf dem Bildschirm der rechtlichen Identität sagen es; vorher hält Sie nichts auf. Ist **USt-Verwaltung** aus, ist die Konfiguration verborgen, die gespeicherten Sätze gelten aber weiter. | Den Satz unter [USt](app:/vat) vor dem ersten Monatsabschluss ergänzen und eine Probe-Rechnung ausstellen. |
 | **Online-Zahlungen** an, ohne Anbieter | Sie können es einschalten; der fehlende Anbieter erscheint nur als Punkt in der Bereitschaftsliste. | Zuerst den Anbieter verbinden, dann einschalten. |
 | **Rechnungen** an, ohne rechtliche Identität | Die Funktion ist vom ersten Tag an an. Die Bereitschaftsliste markiert die Identität mit **Vor der Rechnungsstellung nötig**, und Was auf Sie wartet meldet sie, aber nichts hindert Sie daran, Mitglieder einzuladen und einen Monat laufen zu lassen; die Ablehnung kommt bei der Ausstellung. | Die Identität eintragen, bevor Sie Mitgliedern sagen, dass sie Rechnungen bekommen. |
@@ -11264,7 +11321,7 @@ Sie stellen die erste Rechnung aus, in zwei Sprachen, im Test-Space, mit Ihrem S
 
 **Gut zu wissen**
 
-- Die App stellt heute nur in Frankreich und Deutschland Rechnungen aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
+- Die App stellt Rechnungen in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada aus; anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus. Sie lehnt die Ausstellung ab, wenn etwas Wesentliches fehlt, und nennt, was fehlt.
 - Rechnungen in einem Test-Space tragen ein Wasserzeichen, das darauf hinweist.
 
 > **Achtung** Nach der ersten ausgestellten Rechnung im echten Space ist die Rechnung eingefroren, ihre Nummer kann nicht wiederverwendet werden, und der Monat ist für das Mitglied gesperrt. Korrekturen laufen über eine Stornierung, eine Gutschrift oder eine Erstattung.

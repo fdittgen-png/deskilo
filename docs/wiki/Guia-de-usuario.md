@@ -345,6 +345,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
 - **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
@@ -369,6 +370,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Conviene saber**
 
+- Mientras no haya movido ninguna tarjeta, los espacios usados en último lugar van primero. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
 - En **Mi orden**, mantenga pulsada una tarjeta durante un segundo para arrastrarla, o use **Subir** y **Bajar**.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
 - **Salir de este espacio** está en el mismo menú. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el espacio. Los propietarios transmiten antes el espacio.
@@ -3469,7 +3471,10 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 1. Abra la factura y elija **Más** → **Correcciones** → **Emitir una factura rectificativa**.
 2. Indique, línea por línea, cuánto abonar. Cada línea dice cuánto queda por abonar; **Abonar todo lo que queda** las rellena todas.
-3. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
+3. Elija el **Motivo**: **Dañado**, **Artículo equivocado**, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras.
+4. Si la factura tiene productos, elija en **¿Adónde van los productos?**: **De vuelta a su ubicación**, **Otra ubicación** o **El cliente se los queda**.
+5. Pulse **Comprobar los importes** y lea **Neto**, **IVA** y **Total**. Debajo figura **Queda por pagar después** o **Por devolver**. **Cambiar los datos** lleva atrás, y lo que indicó se conserva.
+6. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
 
 **Conviene saber**
 
@@ -3478,11 +3483,60 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 - Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
 - Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
 - Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
-- Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- Los productos van adonde usted elija. Para productos dañados se propone **El cliente se los queda**; si no, **De vuelta a su ubicación**. Los que vuelven se registran como devolución del cliente de la rectificativa, nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- Qué se imprime. El cliente lee la factura corregida, las líneas abonadas con su IVA y el motivo.
+- Rectificativas desactivadas. **Más** muestra entonces **Emitir una rectificativa (desactivado)**. Púlselo y elija **Activar y continuar**. Para ello necesita el derecho **Editar la configuración del espacio**; sin él, lee quién puede hacerlo.
+- Dar por perdido toma el importe que queda pendiente después de las rectificativas.
 - La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
-- Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
+- Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, los datos quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
 
-**Véase también:** [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Bienes en una factura](#bienes-en-una-factura)
+**Véase también:** [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) · [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Bienes en una factura](#bienes-en-una-factura)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Devolver el importe de una rectificativa
+
+**Público:** Administrador/a · Propietario
+
+La empresa debe dinero a un cliente por una rectificativa. Usted registra cuánto se devuelve, qué día y de qué forma, de una vez o en partes.
+
+**Pasos**
+
+1. Abra la rectificativa y pulse **Devolver**. También la encuentra en **Pendiente**, en **Pagar reembolsos**.
+2. Compruebe el **Importe**. Se propone todo lo que se debe; indique menos para devolver una parte.
+3. Elija el **Día**: desde el día de la rectificativa hasta hoy.
+4. Elija la **Forma de devolución**: **Efectivo**, **Transferencia**, **Tarjeta** u **Otro**. Para no pagar dinero, [guarde el importe como crédito](#guardar-el-importe-como-crédito).
+5. Lea la línea de abajo: dice cuánto queda por devolver después. Pulse **Devolver**.
+
+**Conviene saber**
+
+- El resto sigue abierto. La rectificativa permanece en **Pagar reembolsos** hasta que se haya devuelto todo. Su página muestra cada parte con su importe, su día y su forma.
+- DesKilo registra la devolución, pero no envía el dinero. Haga la transferencia en su banco.
+- Puede que una segunda persona deba aprobar, según la regla para **Reembolso** en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio). La devolución cuenta cuando se aprueba; hasta entonces no se puede indicar otra para esta rectificativa.
+- El límite **Solo por encima de este importe** cuenta juntas todas las partes de una rectificativa. Por eso también una parte pequeña necesita la aprobación en cuanto las partes alcanzan el límite.
+
+**Véase también:** [Facturas rectificativas](#facturas-rectificativas) · [Guardar el importe como crédito](#guardar-el-importe-como-crédito)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Guardar el importe como crédito
+
+**Público:** Administrador/a · Propietario
+
+El cliente volverá a comprar y acepta usar el importe de una rectificativa para la próxima factura.
+
+**Pasos**
+
+1. Abra la rectificativa y pulse **Devolver**.
+2. Indique el **Importe**: todo o una parte.
+3. En **Forma de devolución**, elija **Guardar como crédito para la próxima factura** y pulse **Guardar como crédito**.
+4. Cuando la próxima factura esté emitida, ábrala, elija **Más** → **Conciliar un pago** y después el crédito.
+
+**Conviene saber**
+
+- No sale dinero. El importe no cuenta como pagado ni, cuando paga la próxima factura, como cobrado.
+- Usted elige la factura. El crédito no se descuenta por sí solo de ninguna factura.
+- Para la segunda persona rigen las mismas reglas que para una devolución.
+
+**Véase también:** [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) · [Conciliar un pago recibido](#conciliar-un-pago-recibido)
 
 <!-- anchor: user.money.quotes -->
 ### Presupuestos
@@ -5056,6 +5110,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Cuando un cambio del borrador toca una clase que alguien reservó, pregunta bajo su línea en el **Borrador** (y en el formulario de esa fecha): **Mantener la clase como estaba**, **Moverla con las personas inscritas** o **Cancelarla para las personas inscritas**. La respuesta se guarda con el cambio y se aplica al **Publicar**, con el resto o nada. Mover conserva la plaza de cada persona y la avisa una vez, en su cuenta y por notificación; cancelar libera a las personas, devuelve lo que pagó su plaza (la clase vuelve a su bono) y avisa a cada una una vez. Un **Publicar** repetido no avisa a nadie dos veces ni reembolsa a nadie dos veces. Una fecha retirada del horario se mantiene o se cancela, nunca se mueve. Las dos respuestas funcionan siempre. Con los **Avisos de sesión** desactivados, el cambio o la cancelación se aplica igualmente y nadie recibe aviso: la lista después de **Publicar**, que nombra las clases mantenidas, movidas y canceladas, indica entonces **Los miembros no reciben aviso: los avisos están desactivados.**
 - En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
 - **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
+- Cuando planifica una clase que da usted y aún no ha aceptado mostrarse, el formulario de la clase lo pregunta una vez: **Mostrar mi nombre a los clientes**. Solo usted puede aceptarlo.
 
 **Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 
@@ -5070,8 +5125,8 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 1. Abra **Datos maestros** y toque **Bonos y membresías**.
 2. Toque **Añadir un producto** y elija su tipo: **Bono**, **Prueba**, **Sesión suelta** o **Membresía**.
-3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes).
-4. Indique su **Precio**, elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
+3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes). Los números ya vienen puestos: un bono como el primero en venta, por nombre, o 10 sesiones y 180 días; una prueba o una sesión suelta, 1 sesión y 30 días. Un número que usted escribió se conserva al cambiar el tipo.
+4. Indique su **Precio** con IVA; el importe sin IVA aparece debajo. Elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
 
 **Conviene saber**
 
@@ -5089,13 +5144,13 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
+Reserva una plaza en las clases de las próximas semanas (8, salvo que el negocio fije otro número), se apunta a la lista de espera de una clase completa y cancela.
 
 [Simulación en inglés](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=es-class) · Léa reserva una de las doce plazas. Compara su confirmación personal con las once plazas que aún puede ofrecer el estudio.
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Si un profesional no aceptó mostrarse, se lee **Profesional no indicado**. Los días de las próximas dos semanas tienen un botón cada uno, y **Más tarde** muestra las clases posteriores. Cuando tiene una plaza, las plazas libres siguen mostrándose, con su propia plaza en la línea de debajo. Una clase con precio lo muestra con su IVA, o **Cubierta por su bono** cuando algo que usted tiene la paga; una clase gratuita no dice nada de dinero.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -5266,7 +5321,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 **Conviene saber**
 
 - Necesita los derechos **Ver las listas de asistencia de las clases** para leer una lista y **Registrar la asistencia a las clases** para registrar llegadas. Los administradores los tienen por defecto; los demás los reciben mediante la gestión de roles.
-- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente.
+- El equipo registra llegadas desde 30 minutos antes del inicio por defecto (ajuste **Clases: apertura del registro (minutos antes)**); una persona se registra desde la app desde 15 minutos antes hasta el final (**Clases: registro propio (minutos antes)**, 0 lo desactiva), nunca sobre una plaza que el equipo marcó como ausente. Quien se registra demasiado pronto lee cuándo se abre: **El registro se abre a las 12:00.**
 - Junto a la hora de llegada, la lista dice cómo se registró cuando no fue el equipo: **Registrado desde la app** para una persona que se registró ella misma, **Registrado en la entrada** para una tarjeta en la tableta de la entrada.
 - La asistencia se cierra 30 minutos después del final por defecto (ajuste **Clases: cierre de la asistencia (minutos después)**): después ya no se registra ni se marca a nadie, y quien no ha venido cuenta entonces como ausente según la regla de ausencias del negocio.
 - Tras el cierre, una persona marcada como ausente que sí vino aún puede contar: toque **Comunicar un registro tardío** en su fila. Es una solicitud que deciden los validadores (regla de validación **Registro tardío en una clase**); la fila sigue en **No vino** hasta que se acepte. Aceptada, la persona cuenta como registrada y lo que gastó su plaza vuelve una vez; rechazada, nada cambia. Una plaza se revisa una sola vez, y no hay plazo para pedirlo.
@@ -5396,13 +5451,15 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 1. Abra **Clientes** desde el menú, en el grupo del estudio.
 2. Escriba parte de un nombre en el filtro para encontrar a alguien, o toque **Tiene algo** para quedarse con quienes tienen un bono o una membresía ahora.
 3. Toque el encabezado de una columna para ordenar por ella: **Hasta** pone arriba lo que termina primero.
+4. Para vender antes de cualquier reserva, toque **Vender un bono**. Escriba el nombre del cliente y selecciónelo, elija el producto (cada uno muestra su precio con IVA y lo que da) y toque **Vender un bono**. Se emite la factura, y el bono cuenta en cuanto se paga.
+5. Para una persona nueva, toque **Nuevo cliente** (en un teléfono, bajo ⋮) y reserve su primera clase o cita. Después está en la lista y puede venderle un bono.
 
 **Conviene saber**
 
 - El personal con **Gestionar reservas de otros** o **Gestionar servicios y paquetes** ve a todos los clientes: una persona aparece en cuanto está reservada en una sesión o tiene algo. En **Tiene**, un bono muestra las sesiones restantes, uno congelado el día en que termina la congelación, y uno vendido y aún no pagado lo indica.
 - Un profesional con **Ver las listas de asistencia de las clases**, **Registrar la asistencia a las clases** o **Reservar citas para mis clientes** ve solo a sus propios clientes, con su última visita con él. No ve nada de lo que tiene un cliente, ni cancelaciones tardías ni ausencias.
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
-- La tabla no cambia nada: un bono se vende, se regala o se congela donde se hace hoy.
+- Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
@@ -6920,7 +6977,7 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 | Situación | En la aplicación | Fuera de la aplicación |
 |---|---|---|
-| Un espacio en Francia o Alemania, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
+| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | El régimen exento de IVA | — | Las facturas, con su gestor |
@@ -7204,7 +7261,7 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 - Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.
 - Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.
 - Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.
-- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.
+- En esta versión la aplicación emite facturas por sí misma para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, a clientes nacionales, sea cual sea la respuesta que elija de las tres. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países, conserve aquí los extractos y emita las facturas fuera de la aplicación.
 
 **Véase también:** [Número de IVA](#número-de-iva) · [Número de registro](#número-de-registro)
 
@@ -7915,8 +7972,8 @@ Factura un mes a un miembro.
 
 - Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el **Saldo**.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
-- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser Francia o Alemania).
-- En esta versión, la emisión en la aplicación está disponible para espacios en Francia o Alemania, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
+- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
+- En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.
 
 **Véase también:** [Asistente de cierre mensual](#el-asistente-de-cierre-mensual)
@@ -7970,7 +8027,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
 3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
-4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Registrar el reembolso**.
+4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
 
 **Conviene saber**
@@ -8077,12 +8134,12 @@ La empresa debe dinero a un cliente por una nota de crédito, y usted registra q
 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Pagar reembolsos** en **Pendiente** y pulse **Ver**.
 2. Pulse el cliente y después la nota de crédito: indica **Reembolso pendiente** y **La empresa debe este reembolso**.
-3. Devuelva el dinero al cliente, pulse **Registrar el reembolso** y confirme.
+3. Pulse **Devolver**, compruebe el importe, el día y la forma, y pulse **Devolver**. [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) explica el formulario.
 
 **Conviene saber**
 
 - Una nota de crédito nunca cuenta en **Por cobrar**.
-- Una vez registrada, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
+- Una vez devuelto todo, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
 
 **Véase también:** [Facturar el mes](#facturar-el-mes)
 

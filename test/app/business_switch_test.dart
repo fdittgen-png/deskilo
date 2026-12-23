@@ -96,6 +96,7 @@ final Map<String, ProviderBase<AsyncValue<Object?>>> _followers = {
   'activeWorkspaceIdProvider': activeWorkspaceIdProvider,
   'billingRulesProvider': billingRulesProvider,
   'bookingGranularityProvider': bookingGranularityProvider,
+  'creditNoteRefundsProvider': creditNoteRefundsProvider,
   'currentSettingsCaptureProvider': currentSettingsCaptureProvider,
   'currentSettingsProvider': currentSettingsProvider,
   'currentWorkspaceProvider': currentWorkspaceProvider,

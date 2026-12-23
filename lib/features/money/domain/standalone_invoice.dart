@@ -7,12 +7,15 @@
 // preview is its own answer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'credit_note_check.dart';
 import 'document_handover.dart';
 import 'line_price.dart';
 import 'previewed_document.dart';
 import 'sales_policy.dart';
 
+export 'credit_note_check.dart';
 export 'line_price.dart';
+export 'line_unit_codes.dart';
 
 /// One itemised line as entered. Quantities and prices stay decimal TEXT:
 /// the server reads them exactly and refuses what it cannot keep.
@@ -458,31 +461,22 @@ abstract interface class StandaloneInvoiceCommands {
   });
 
   /// #4558 -- issues a credit note of the issued invoice [invoiceId] for [lines] (each a line of it and the quantity
-  /// credited) under [requestId]; the same id never acts twice. Answers the credit note.
+  /// credited) under [requestId]; the same id never acts twice. [reason] is a code of [CreditNoteReason] or a person's own
+  /// words, [goods] where its goods go (null: back where they came from). Answers the credit note.
   Future<StandaloneIssued> issueCreditNote({
     required String workspaceId,
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
+  });
+
+  /// The figures of that credit note before it is issued; nothing is kept.
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
   });
 }
-
-/// #4418 -- the built-in unit codes a line's unit is read by: a piece, and a square metre.
-const lineUnitPiece = 'piece';
-const lineUnitSquareMetre = 'm2';
-
-/// #4418 -- the business units' hour (0951), which the composer's own hour stands for.
-const lineUnitHour = 'h';
-
-/// #4817 -- the composer's own units by their code: its hour and its job (its piece is [lineUnitPiece]).
-const lineUnitComposerHour = 'hour';
-const lineUnitJob = 'job';
-
-/// #5281 -- the composer's day.
-const lineUnitDay = 'day';
-
-/// The week, the month, the year and the flat rate a free line may be sold in.
-const lineUnitWeek = 'week';
-const lineUnitMonth = 'month';
-const lineUnitYear = 'year';
-const lineUnitFlatRate = 'flat';

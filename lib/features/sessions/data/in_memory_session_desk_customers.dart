@@ -13,13 +13,16 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
   /// [bookings] are each customer's bookings by member id, the latest first.
   /// [made] are the clients made at the desk since, and [rosters] the classes whose places count: a visit from the
   /// check-in on, never from the booking.
-  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters});
+  InMemoryDeskCustomers(this.answer, {this.bookings = const {}, this.made, this.rosters, this.sold});
 
   final DeskCustomers answer;
   final Map<String, List<DeskCustomerBooking>> bookings;
 
   final List<SessionClient> Function()? made;
   final Iterable<SessionRoster> Function()? rosters;
+
+  /// What a customer was sold or granted since, by member id.
+  final List<DeskHolding> Function(String memberId)? sold;
 
   /// The classes [memberId] has a place in, the latest first.
   List<(SessionRoster, RosterPlace)> _placesOf(String memberId) => [
@@ -45,7 +48,11 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
           name: c.name,
           hasAccount: c.hasAccount,
           lastVisit: _lastVisit(c.memberId, c.lastVisit),
-          holdings: c.holdings,
+          holdings: switch (c.holdings) {
+            // a figure the reader is not given stays absent
+            null => null,
+            final held => [...held, ...?sold?.call(c.memberId)],
+          },
           lateCancellations: c.lateCancellations,
           noShows: c.noShows,
         ),
@@ -54,7 +61,7 @@ class InMemoryDeskCustomers implements DeskCustomersPort {
           memberId: c.memberId,
           name: c.name,
           lastVisit: _lastVisit(c.memberId, null),
-          holdings: const [],
+          holdings: sold?.call(c.memberId) ?? const [],
           lateCancellations: 0,
           noShows: 0,
         ),

@@ -8,7 +8,8 @@
 //   * JournalCode is the posting's journal (VE, BQ, HA, OD).
 //   * EcritureNum comes from the DOCUMENT it books (#927), never from a
 //     per-file counter: `<journal>-<document>`, and `-2`, `-3`... for a
-//     second entry of the same document in the same journal. Inside one
+//     second entry of the same document in the same journal
+//     ([postedEntryNumbers]). Inside one
 //     fiscal year a number names one entry; every line of the entry
 //     carries it.
 //   * The dates are three facts: EcritureDate is the day the entry was
@@ -35,6 +36,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'customer_id_rule.dart';
 import 'fec.dart';
 import 'fec_lettering.dart';
+import 'posted_entry_numbers.dart';
 
 // The FEC is a French file: its labels are French, as the arrêté reads them.
 const _kindLabels = {
@@ -221,7 +223,10 @@ class _PostedFec {
     Map<String, FxRate> rates,
   ) {
     final open = _openBalances(postings);
-    final seen = <String, int>{};
+    final numbers = postedEntryNumbers(
+      postings,
+      (p) => '${journalFor(books, p.journal).code}-${_reference(p)}',
+    );
     final rows = <List<String>>[];
     for (final p in postings) {
       final lines = inBookCurrency(p, functional, rates[p.documentId]);
@@ -234,12 +239,8 @@ class _PostedFec {
         );
         continue;
       }
-      final ref = _reference(p);
-      final base = '${journalFor(books, p.journal).code}-$ref';
-      final n = seen[base] = (seen[base] ?? 0) + 1;
-      final number = n == 1 ? base : '$base-$n';
       for (final (line, original) in lines) {
-        rows.add(_row(p, number, line, original, open));
+        rows.add(_row(p, numbers[p]!, line, original, open));
       }
     }
     return rows;

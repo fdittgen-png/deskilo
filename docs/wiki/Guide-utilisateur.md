@@ -345,6 +345,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
 - **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
+- Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](#mettre-de-lordre-dans-vos-espaces) · [Profils : un compte, plusieurs espaces](#profils--un-compte-plusieurs-espaces)
 
@@ -369,6 +370,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Bon à savoir**
 
+- Tant que vous n'avez déplacé aucune carte, les espaces utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez une carte appuyée une seconde pour la faire glisser, ou utilisez **Monter** et **Descendre**.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
 - **Quitter cet espace** se trouve dans le même menu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'espace. Les propriétaires transmettent d'abord l'espace.
@@ -3469,7 +3471,10 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
+5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
+6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
 
 **Bon à savoir**
 
@@ -3478,11 +3483,60 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
 - Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
-- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
+- Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
+- Un passage en perte prend le montant qui reste dû après les avoirs.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
-- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+- Si la réponse à **Émettre l’avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les données restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
 
-**Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Des biens sur une facture](#des-biens-sur-une-facture)
+**Voir aussi:** [Rembourser un avoir au client](#rembourser-un-avoir-au-client) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Des biens sur une facture](#des-biens-sur-une-facture)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Rembourser un avoir au client
+
+**Public:** Administrateur·rice · Propriétaire
+
+L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combien est remboursé, quel jour et de quelle façon, en une fois ou en plusieurs parties.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**. Vous le trouvez aussi sous **À faire**, dans **Rembourser les avoirs**.
+2. Vérifiez le **Montant**. Tout ce qui est dû est proposé ; saisissez moins pour rembourser une partie.
+3. Choisissez le **Jour** : du jour de l'avoir à aujourd'hui.
+4. Choisissez le **Mode de remboursement** : **Espèces**, **Virement**, **Carte** ou **Autre**. Pour ne pas verser d'argent, [gardez le montant en crédit](#garder-le-montant-en-crédit).
+5. Lisez la ligne du bas : elle dit ce qui restera à rembourser. Touchez **Rembourser**.
+
+**Bon à savoir**
+
+- Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
+- DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](#règles-de-validation-domaine-par-domaine). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
+
+**Voir aussi:** [Avoirs](#avoirs) · [Garder le montant en crédit](#garder-le-montant-en-crédit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Garder le montant en crédit
+
+**Public:** Administrateur·rice · Propriétaire
+
+Le client achètera de nouveau et accepte d'utiliser le montant d'un avoir pour la prochaine facture.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**.
+2. Saisissez le **Montant** : la totalité ou une partie.
+3. Sous **Mode de remboursement**, choisissez **Garder en crédit pour la prochaine facture**, puis touchez **Garder en crédit**.
+4. Une fois la prochaine facture émise, ouvrez-la, choisissez **Plus** → **Rapprocher un paiement**, puis le crédit.
+
+**Bon à savoir**
+
+- Aucun argent ne sort. Le montant ne compte ni comme versé ni, quand il paie la prochaine facture, comme encaissé.
+- Vous choisissez la facture. Le crédit n'est pas déduit d'une facture de lui-même.
+- Pour la seconde personne, les règles sont les mêmes que pour un remboursement.
+
+**Voir aussi:** [Rembourser un avoir au client](#rembourser-un-avoir-au-client) · [Rapprocher un paiement reçu](#rapprocher-un-paiement-reçu)
 
 <!-- anchor: user.money.quotes -->
 ### Devis
@@ -5056,6 +5110,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Quand un changement du brouillon touche un cours que quelqu'un a réservé, il pose la question sous sa ligne dans le **Brouillon** (et dans le formulaire de cette date) : **Garder le cours tel quel**, **Le déplacer avec les personnes inscrites** ou **L’annuler pour les personnes inscrites**. La réponse est gardée avec le changement et appliquée à **Publier**, avec le reste ou pas du tout. Déplacer garde la place de chacun et le prévient une fois, dans son compte et par notification ; annuler libère les personnes, rend ce qui a payé leur place (le cours revient sur leur carnet) et prévient chacune une fois. Un **Publier** relancé ne prévient personne deux fois et ne rembourse personne deux fois. Une date retirée du planning est gardée ou annulée, jamais déplacée. Les deux réponses fonctionnent toujours. Avec les **Avis de séance** désactivés, le déplacement ou l’annulation est appliqué quand même et personne n’est prévenu : la liste après **Publier**, qui nomme les cours gardés, déplacés et annulés, indique alors **Les membres ne sont pas prévenus : les avis sont désactivés.**
 - Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
 - **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
+- Quand vous planifiez un cours que vous donnez et que vous n'avez pas encore accepté d'être nommé, le formulaire du cours le demande une fois : **Montrer mon nom aux clients**. Vous seul pouvez accepter.
 
 **Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
 
@@ -5070,8 +5125,8 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 1. Ouvrez **Données de base** et touchez **Cartes et abonnements**.
 2. Touchez **Ajouter un produit** et choisissez son type : **Carte**, **Essai**, **Séance unique** ou **Abonnement**.
-3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois).
-4. Indiquez son **Prix**, choisissez les **Catégories de services couvertes** (aucune : tous les services en séance) et, si la caisse le vend, l'article sous lequel il est **Vendu en caisse**. Enregistrez.
+3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois). Les nombres sont déjà remplis : une carte comme la première en vente, par ordre de nom, sinon 10 séances et 180 jours ; un essai ou une séance unique, 1 séance et 30 jours. Un nombre que vous avez saisi reste quand vous changez le type.
+4. Indiquez son **Prix**, TVA comprise ; le montant hors TVA s'affiche dessous. Choisissez les **Catégories de services couvertes** (aucune : tous les services en séance) et, si la caisse le vend, l'article sous lequel il est **Vendu en caisse**. Enregistrez.
 
 **Bon à savoir**
 
@@ -5089,13 +5144,13 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vous réservez une place dans les cours des deux prochaines semaines, vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
+Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'entreprise fixe un autre nombre), vous inscrivez sur la liste d'attente d'un cours complet, et annulez.
 
 [Simulation en anglais](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=fr-class) · Léa réserve une des douze places. Comparez sa confirmation dans son espace personnel avec les onze places encore disponibles pour le studio.
 
 **Étapes**
 
-1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Un intervenant n'est nommé que s'il a accepté de l'être. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
+1. Ouvrez **Cours**. Chaque cours indique son jour et son heure, et le nombre de places restantes ou de personnes en attente. Sur un ordinateur, ils forment un tableau — le jour, l'heure, le cours, la salle, l'intervenant et les places —, et sur un téléphone chaque cours est une carte. Si un intervenant n'a pas accepté d'être nommé, vous lisez **Intervenant non communiqué**. Les jours des deux prochaines semaines ont chacun leur bouton, et **Plus tard** montre les cours suivants. Une fois votre place prise, les places restantes restent affichées, avec votre propre place sur la ligne en dessous. Un cours payant affiche son prix avec sa TVA, ou **Couvert par votre carte** quand quelque chose que vous possédez le paie ; un cours gratuit ne dit rien sur l'argent.
 2. Touchez **Réserver** pour une place, ou **Liste d'attente** quand le cours est complet.
 3. Pour rendre une place, touchez **Annuler la réservation** ; sur la liste d'attente, **Quitter la liste**.
 
@@ -5266,7 +5321,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 **Bon à savoir**
 
 - Il faut les droits **Voir les listes de présence des cours** pour lire une liste et **Pointer les présences aux cours** pour pointer. Les administrateurs les ont par défaut ; les autres les reçoivent par la gestion des rôles.
-- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente.
+- L'équipe pointe à partir de 30 minutes avant le début par défaut (réglage **Cours : ouverture du pointage (minutes avant)**) ; une personne se pointe depuis l'app à partir de 15 minutes avant et jusqu'à la fin (**Cours : pointage par la personne (minutes avant)**, 0 le désactive), jamais sur une place que l'équipe a marquée comme absente. Qui se pointe trop tôt lit quand le pointage ouvre : **Le pointage ouvre à 12:00.**
 - À côté de l'heure d'arrivée, la feuille de présence dit comment la personne a été pointée quand ce n'est pas par l'équipe : **Pointé depuis l'app** pour une personne qui s'est pointée elle-même, **Pointé à l'accueil** pour un badge présenté à la tablette de l'entrée.
 - Les présences closent 30 minutes après la fin par défaut (réglage **Cours : clôture des présences (minutes après)**) : plus personne n'est pointé ni marqué ensuite, et qui n'est pas venu compte alors comme absent selon la règle d'absence de l'entreprise.
 - Après la clôture, une personne marquée absente qui était bien là peut encore compter : touchez **Signaler un pointage tardif** sur sa ligne. C'est une demande que les validateurs décident (règle de validation **Pointage tardif à un cours**) ; la ligne reste **N'est pas venu** tant qu'elle n'est pas acceptée. Acceptée, la personne compte comme pointée et ce que sa place a consommé revient une fois ; refusée, rien ne change. Une place est examinée une seule fois, et la demande n'a pas de délai.
@@ -5396,13 +5451,15 @@ Les personnes qui viennent à vos séances, en tableau : ce que chacune détient
 1. Ouvrez **Clientèle** depuis le menu, dans le groupe du studio.
 2. Saisissez une partie d'un nom dans le filtre pour trouver quelqu'un, ou touchez **Détient quelque chose** pour garder ceux qui détiennent une carte ou un abonnement en ce moment.
 3. Touchez l'en-tête d'une colonne pour trier : **Jusqu'au** met en haut ce qui finit en premier.
+4. Pour vendre avant toute réservation, touchez **Vendre une carte**. Saisissez le nom du client et choisissez-le, choisissez le produit (chacun montre son prix TVA comprise et ce qu'il donne), puis touchez **Vendre une carte**. La facture est émise, et la carte compte dès qu'elle est payée.
+5. Pour une nouvelle personne, touchez **Nouveau client** (sur un téléphone, sous ⋮) et réservez son premier cours ou rendez-vous. Elle est ensuite dans la liste, et vous pouvez lui vendre une carte.
 
 **Bon à savoir**
 
 - L'équipe qui a **Gérer les réservations des autres** ou **Gérer les services et forfaits** voit tous les clients : une personne apparaît dès qu'elle est inscrite à une séance ou détient quelque chose. Sous **Détient**, une carte montre les séances restantes, une carte suspendue le jour où sa suspension finit, et une carte vendue et pas encore payée le dit.
 - Un praticien avec **Voir les listes de présence des cours**, **Pointer les présences aux cours** ou **Réserver des rendez-vous pour mes clients** ne voit que ses propres clients, avec leur dernière visite avec lui. Il ne voit rien de ce qu'un client détient, ni annulation tardive ni absence.
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
-- Le tableau ne change rien : une carte se vend, s'offre ou se suspend là où elle l'est aujourd'hui.
+- Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité
@@ -6920,7 +6977,7 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace en France ou en Allemagne, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
 | Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
@@ -7204,7 +7261,7 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 - Hors du champ de la TVA : aucun numéro de TVA n'est imprimé ; c'est le numéro d'immatriculation qui vous identifie.
 - Sous le seuil des petites entreprises : votre numéro de TVA si vous en avez un, sinon votre numéro d'immatriculation. Si vous facturez la TVA, votre numéro de TVA est demandé.
 - Choisir le régime est une décision fiscale, pas un réglage logiciel. Confirmez-le avec votre comptable avant d'émettre des factures.
-- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, quelle que soit votre réponse parmi les trois.
+- Dans cette version, l'app émet elle-même les factures pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, à des clients nationaux, quelle que soit votre réponse parmi les trois. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app.
 
 **Voir aussi:** [Numéro de TVA](#numéro-de-tva) · [Numéro d'immatriculation](#numéro-dimmatriculation)
 
@@ -7915,8 +7972,8 @@ Vous facturez un membre pour un mois.
 
 - Les factures sont dérivées des données suivies et ne se composent pas à la main. La dernière ligne est le **Solde**.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
-- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être la France ou l'Allemagne).
-- Dans cette version, l'émission dans l'app est disponible pour les espaces établis en France ou en Allemagne, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
+- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
+- Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.
 
 **Voir aussi:** [Assistant de clôture](#lassistant-de-clôture)
@@ -7970,7 +8027,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
 3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Enregistrer le remboursement**.
+4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
 **Bon à savoir**
@@ -8077,12 +8134,12 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
-3. Remboursez le client, puis touchez **Enregistrer le remboursement** et confirmez.
+3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](#rembourser-un-avoir-au-client) explique le formulaire.
 
 **Bon à savoir**
 
 - Un avoir n'est jamais compté dans **À recevoir**.
-- Une fois enregistré, l'avoir indique **Remboursée** et quitte **À faire**.
+- Une fois tout remboursé, l'avoir indique **Remboursée** et quitte **À faire**.
 
 **Voir aussi:** [Facturer le mois](#facturer-le-mois)
 

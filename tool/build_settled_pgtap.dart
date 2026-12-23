@@ -67,6 +67,9 @@ String buildSettledPgtap(Map<String, Object?> fixture) {
           "select pg_temp.matched($id, ${back['cents']}, 'refunded', ${_at(back['day'])}, ${back['waits'] == true}, 0);",
         );
       }
+      for (final part in ((note['parts'] ?? const <Object?>[]) as List).cast<Map<String, Object?>>()) {
+        rows.writeln("select pg_temp.part($id, ${part['cents']}, ${_at(part['day'])}, ${_q(part['way']! as String)});");
+      }
       plan++;
       checks.writeln(
         'select is(public.credit_note_refund_due_cents(pg_temp.u($id)), ${refunds[i]}::bigint, '
@@ -106,6 +109,17 @@ begin
   end if;
   insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, matched_at, credit_ledger_id, by_name)
   values (pg_temp.u(101), pg_temp.u(p_n), p_cents, p_as, 'note', case when p_waits then 'pending' else 'confirmed' end, p_at, v_credit, 'Owner');
+end
+\$f\$;
+
+-- a part of credit note p_n given back, booked by the function every payout goes through
+create or replace function pg_temp.part(p_n int, p_cents int, p_at timestamptz, p_way text)
+returns void language plpgsql as \$f\$
+declare v_id uuid;
+begin
+  insert into public.credit_note_refunds (workspace_id, invoice_id, member_id, amount_cents, paid_at, way, status, by_name)
+  values (pg_temp.u(101), pg_temp.u(p_n), pg_temp.u(203), p_cents, p_at, p_way, 'pending', 'Owner') returning id into v_id;
+  perform public.credit_note_refund_apply(v_id);
 end
 \$f\$;
 

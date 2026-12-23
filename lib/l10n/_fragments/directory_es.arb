@@ -80,6 +80,10 @@
       }
     }
   },
+  "memberPageLoading": "Cargando la persona…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageNowHeading": "Ahora mismo",
   "memberPageAllBookings": "{count, plural, one{Todas las reservas ({count} próxima)} other{Todas las reservas ({count} próximas)}}",
   "directorySearchLabel": "Buscar por nombre o correo electrónico",

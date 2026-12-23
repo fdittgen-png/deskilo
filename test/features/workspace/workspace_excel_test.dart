@@ -6,6 +6,7 @@
 // PDF's): they get referenced by formulas and importers, so they must
 // not rename themselves with the phone's language.
 
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/workspace_excel.dart';
@@ -289,5 +290,56 @@ void main() {
 
     expect(usersOf({member.id: 'p_45eom'}), ['true', 'p_45eom']);
     expect(usersOf(const {}), ['true', 'null'], reason: 'a member on the business\'s default names none');
+  });
+
+  test('a customer\'s billing facts stand in the Users sheet, and one without them leaves the cells empty', () {
+    final repo = FakeWorkspaceRepository.withWorkspace();
+    final bare = repo.myMember;
+    final full = bare.copyWith(
+      id: 'member-full',
+      defaultPaymentMethod: 'direct_debit',
+      oneTime: true,
+      customerCapacity: 'business',
+      einvoiceEndpointId: '30326504500014',
+      einvoiceEndpointScheme: '0225',
+      vatCheck: (
+        vatId: 'FR40303265045',
+        status: 'valid',
+        consultation: 'WAPIAAAAY',
+        checkedAt: kTestNow,
+        detail: 'answered',
+      ),
+    );
+    final rows = buildWorkspaceExcelExport(
+      workspace: repo.workspaces.single,
+      enabledFeatures: const {},
+      levels: const [],
+      plansByLevel: const {},
+      people: (members: [full, bare], profilesByUserId: const {}, paymentTermProfiles: const {}),
+      reservations: const [],
+      ledger: const [],
+      pendingEvents: const [],
+      paymentIntents: const [],
+      services: const [],
+      invoices: const [],
+      transmissionsByInvoice: const {},
+    ).singleWhere((s) => s.name == 'Users').rows;
+    const columns = [
+      'default_payment_method', 'one_time', 'customer_capacity', 'einvoice_endpoint_id', 'einvoice_endpoint_scheme',
+      'vies_vat_id', 'vies_status', 'vies_consultation', 'vies_checked_at', 'vies_detail',
+    ];
+    final header = rows.first.cast<String>();
+    final first = header.indexOf(columns.first);
+    expect(header.sublist(first, first + columns.length), columns);
+    expect(header[first - 1], 'payment_term_profile', reason: 'they stand after the payment terms');
+    List<Object?> cells(int row) => rows[row].sublist(first, first + columns.length);
+    expect(cells(1), [
+      'direct_debit', true, 'business', '30326504500014', '0225',
+      'FR40303265045', 'valid', 'WAPIAAAAY', WorkspaceTime.wall(kTestNow), 'answered',
+    ]);
+    expect(cells(2), [null, false, null, null, null, null, null, null, null, null]);
+    for (final r in rows) {
+      expect(r, hasLength(header.length));
+    }
   });
 }

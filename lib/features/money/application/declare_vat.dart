@@ -106,6 +106,11 @@ class VatDeclarations {
         periodEnd: periodEnd,
       );
 
+  /// [matches] with the parts in which the credit notes of [workspaceId] were paid back; as they are where no business
+  /// is open.
+  Future<Map<String, InvoiceMatch>> _withRefunds(String workspaceId, Map<String, InvoiceMatch> matches) async =>
+      workspaceId.isEmpty ? matches : matchesWithRefunds(matches, await _invoices.fetchCreditNoteRefunds(workspaceId));
+
   /// #2355 — the VAT report of [start]..[end] on [basis]: the same tax
   /// points, from the same payments, the declaration sums.
   Future<VatReport> report({
@@ -126,7 +131,7 @@ class VatDeclarations {
         start: start,
         end: end,
         zeroCategory: zeroCategory,
-        matches: matches,
+        matches: await _withRefunds(workspaceId, matches),
         instalments: workspaceId.isEmpty
             ? const {}
             : await _invoices.fetchInvoiceInstalments(workspaceId),

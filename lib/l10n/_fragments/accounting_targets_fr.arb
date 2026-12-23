@@ -56,7 +56,6 @@
   "acctMapRemoteName": "Nom dans le système (facultatif)",
   "acctKindCreditNote": "Avoir",
   "acctKindReceipt": "Encaissement",
-  "acctKindRefund": "Remboursement",
   "acctKindWriteOff": "Passage en perte",
   "acctKindExpense": "Dépense",
   "acctKindSupplierBill": "Facture fournisseur",

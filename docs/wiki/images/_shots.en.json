@@ -907,7 +907,7 @@
    "build": "37e2c0fb",
    "version": "1.0.3+4",
    "taken": "2026-11-17",
-   "shows": "The synthetic credit note, the refund owed and Record the refund, before recording it."
+   "shows": "The synthetic credit note, the refund owed and Pay back, before paying it back."
   },
   {
    "id": "user-invoicing-register",

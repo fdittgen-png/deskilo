@@ -44,6 +44,8 @@ insert into listed (sig, reason) values
    'returns only the caller''s own events, none of a restricted type'),
   ('invoice_payment_received(uuid)',
    'callable by the service role only'),
+  ('credit_note_refund_needs_approval(uuid,integer)',
+   'callable by the service role only'),
   ('invoice_still_due_cents(uuid)',
    'callable by the service role only'),
   ('join_workspace(text)',
@@ -150,7 +152,8 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   || 'can_discuss_workspace_application(uuid), decision_waits_v1(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
-  || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
+  || 'my_waiting_v1(), my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), '
+  || 'respond_to_event(uuid,boolean), '
   || 'session_late_check_in_v1(uuid,uuid,uuid), stuck_decisions_settle_v1(uuid,uuid,uuid,text,boolean)',
   'the readers that apply the rule');
 

@@ -142,6 +142,7 @@ class InvoicePdfStrings {
     this.issuedOnDated = _labelValue,
     this.issuedByNamed = _labelValue,
     this.replacesNumbered = _labelValue,
+    this.creditReason = '',
     this.vatRated = _labelValue,
     this.formatLocale,
     this.invoiceTotal = '',
@@ -186,6 +187,9 @@ class InvoicePdfStrings {
 
   /// "Replaces {value}" with the replaced number.
   final String replacesNumbered;
+
+  /// Why a credit note was issued, as a whole line; empty says nothing.
+  final String creditReason;
 
   /// "VAT {value}" with the rate.
   final String vatRated;

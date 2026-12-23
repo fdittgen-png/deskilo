@@ -10,6 +10,8 @@ import '../../directory/domain/messenger.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../events/providers/attention_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../domain/my_waiting.dart';
+import 'my_waiting_provider.dart';
 
 part 'space_attention_provider.g.dart';
 
@@ -18,10 +20,12 @@ part 'space_attention_provider.g.dart';
 /// The space I am in counts exactly what its inbox counts (#5193), which is
 /// also the app icon's number. Every
 /// other space counts its unread conversations, muted and archived ones
-/// staying quiet as they do on the Messages badge.
+/// staying quiet as they do on the Messages badge, and what waits there for my
+/// decision ([waiting]). Something that could not be read adds nothing.
 @visibleForTesting
 Map<String, int> spaceAttention({
   required UnifiedInbox? inbox,
+  List<BusinessWaiting> waiting = const [],
   String? activeId,
   int activeCount = 0,
 }) {
@@ -34,6 +38,10 @@ Map<String, int> spaceAttention({
     if (entry.unread <= 0) continue;
     counts[id] = (counts[id] ?? 0) + entry.unread;
   }
+  for (final w in waiting) {
+    if (w.workspaceId == activeId || w.count <= 0) continue;
+    counts[w.workspaceId] = (counts[w.workspaceId] ?? 0) + w.count;
+  }
   if (activeId != null && activeCount > 0) counts[activeId] = activeCount;
   return counts;
 }
@@ -44,6 +52,7 @@ Map<String, int> spaceAttentionCounts(Ref ref) {
   final active = ref.watch(currentWorkspaceProvider).value;
   return spaceAttention(
     inbox: inbox.isReloading ? null : inbox.value,
+    waiting: ref.watch(myWaitingProvider).value ?? const [], // empty-ok: Needs you says a failed read
     activeId: active?.id,
     activeCount: ref.watch(workspaceAttentionProvider).total,
   );

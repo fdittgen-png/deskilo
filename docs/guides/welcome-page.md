@@ -35,7 +35,8 @@ something, find the screen or the ARB string that does it.
 
 The page says only what the guide documents (#2400):
 
-- **Invoicing** names its scope (France and Germany; reverse charge, export and exempt cases with the accountant)
+- **Invoicing** names its scope (the United Kingdom, Switzerland, Canada and most countries of the European Union: the others wait for their
+  national platform; reverse charge, export and exempt cases with the accountant)
   and links `guide/<lang>.html#user.invoicing.scope`. When that scope changes, change both together.
 - **Messages**: only the people in a conversation can open it in the app; they are not end-to-end encrypted.
 - **Accounts**: one account per server; spaces on other servers ask for a sign-in there.

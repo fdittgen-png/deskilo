@@ -345,6 +345,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
 - **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
+- If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order) · [Profiles: one account, several spaces](#profiles-one-account-several-spaces)
 
@@ -369,6 +370,7 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Good to know**
 
+- Until you move a card yourself, the list shows the spaces you used last first. Your first move keeps the order you see and turns it into **My order**.
 - In **My order**, hold a card for a second to drag it, or use **Move up** and **Move down**.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
 - **Leave this space** is in the same menu. You stop being a member; bookings, invoices and messages stay with the space. Owners hand the space over first.
@@ -3469,7 +3471,10 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
 2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
-3. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
+3. Choose the **Reason**: **Damaged**, **Wrong item**, **Price agreed later**, or **Other reason** to write it in your own words.
+4. If the invoice has goods, choose under **Where do the goods go?**: **Back to their place**, **Another place** or **The customer keeps them**.
+5. Tap **Check the amounts** and read **Net**, **VAT** and **Total**. Below them stands **Still to pay after it** or **To pay back**. **Change the entries** leads back, and what you entered is kept.
+6. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
 
 **Good to know**
 
@@ -3478,11 +3483,60 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
 - Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
-- Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
+- Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
+- What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
+- Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
+- A write-off takes the amount that is still due after the credit notes.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
-- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
+- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the entries stay as they were sent, and sending them again never credits twice.
 
-**See also:** [A customer invoice without a month](#a-customer-invoice-without-a-month) · [Goods on an invoice](#goods-on-an-invoice)
+**See also:** [Pay back a credit note](#pay-back-a-credit-note) · [A customer invoice without a month](#a-customer-invoice-without-a-month) · [Goods on an invoice](#goods-on-an-invoice)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Pay back a credit note
+
+**Audience:** Administrator · Owner
+
+The business owes a customer money on a credit note. You record how much is paid back, on which day and in which way, all at once or in parts.
+
+**Steps**
+
+1. Open the credit note and tap **Pay back**. You also find it under **To do**, in **Pay out refunds**.
+2. Check the **Amount**. All that is due is proposed; enter less to pay back a part.
+3. Choose the **Day**: from the day of the credit note to today.
+4. Choose **How it is paid back**: **Cash**, **Bank transfer**, **Card** or **Other**. To pay no money out, [keep it as credit](#keep-the-amount-as-credit).
+5. Read the line at the bottom: it says what is still to be paid back afterwards. Tap **Pay back**.
+
+**Good to know**
+
+- The rest stays open. The credit note stays in **Pay out refunds** until everything is paid back. Its page lists each part with its amount, its day and its way.
+- DesKilo records the payout; it does not send the money. Make the transfer at your bank.
+- A second person may have to approve, as set for **Refund** in [Validation rules](#validation-rules-domain-by-domain). The payout counts once it is approved, and until then no other one can be entered for this credit note.
+- The limit **Only above this amount** counts all parts of a credit note together. A small part therefore also needs the approval once the parts reach the limit.
+
+**See also:** [Credit notes](#credit-notes) · [Keep the amount as credit](#keep-the-amount-as-credit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Keep the amount as credit
+
+**Audience:** Administrator · Owner
+
+The customer will buy again and agrees to use the amount of a credit note for the next invoice.
+
+**Steps**
+
+1. Open the credit note and tap **Pay back**.
+2. Enter the **Amount**: all of it or a part.
+3. Under **How it is paid back**, choose **Keep as credit for the next invoice**, then tap **Keep as credit**.
+4. When the next invoice is issued, open it, choose **More** → **Match a payment** and pick the credit.
+
+**Good to know**
+
+- No money goes out. The amount is counted neither as paid out nor, when it pays the next invoice, as received.
+- You choose the invoice. The credit is not taken off an invoice by itself.
+- The rules for a second person are the same as for a payout.
+
+**See also:** [Pay back a credit note](#pay-back-a-credit-note) · [Match a payment received](#match-a-payment-received)
 
 <!-- anchor: user.money.quotes -->
 ### Quotes
@@ -5056,6 +5110,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - When a change in the draft touches a class somebody booked, it asks under its line in the **Draft** (and in the form of that date): **Keep the class as it was**, **Move it with the people booked** or **Cancel it for the people booked**. The answer is kept with the change and applied at **Publish**, with the rest or not at all. Moving keeps each person's place and tells them once, in their account and by push; cancelling lets them go, gives back what paid for their place (the class comes back to their pass) and tells each of them once. A retried **Publish** tells nobody twice and pays nobody back twice. A date taken off the timetable is kept or cancelled, never moved. Both answers always work. With **Session notices** off, the move or the cancel is applied all the same and nobody is told: the list after **Publish**, which names the classes kept, moved and cancelled, then says **Members are not notified: notices are off.**
 - On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
+- When you plan a class you give yourself and have not agreed to be named, the class form asks once: **Show my name to clients**. Only you can agree.
 
 **See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
 
@@ -5070,8 +5125,8 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 1. Open **Master data** and tap **Passes and memberships**.
 2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
-3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month).
-4. Fill in its **Price**, choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month). The numbers start filled in: a pass like the first one on sale, by name, or 10 sessions and 180 days; a trial or a single session 1 session and 30 days. A number you typed stays when you change the kind.
+4. Fill in its **Price**, VAT included; the amount without VAT stands under it. Choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
 
 **Good to know**
 
@@ -5089,13 +5144,13 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 **Audience:** Member · Administrator · Owner
 
-You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
+You book a place in the business's classes of the coming weeks (8 unless the business sets another number), join the waiting list of a full class, and cancel.
 
 [Interactive example](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-class) · Léa books one of twelve places. Compare her confirmation in Me Space with the eleven places still available to the studio.
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner who has not agreed to be shown reads **Teacher not named**. The days of the next two weeks have a button each, and **Later** shows the classes after them. Once you hold a place, the places left are still shown, with your own place on the line below. A class with a price shows it with its VAT, or **Covered by your pass** when something you hold pays for it; a free class says nothing about money.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
@@ -5266,7 +5321,7 @@ The people booked into a class, who came and who did not: check them in as they 
 **Good to know**
 
 - You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
-- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come. Who checks in too early reads when it opens: **Check-in opens at 12:00.**
 - Beside the time a person came, the roster says how when it was not staff: **Checked in from the app** for a person who checked themselves in, **Checked in at the door** for a badge at the door tablet.
 - The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
 - After the close, a person marked as not come who did come can still count: tap **Report a late check-in** on their row. It is a request the validators decide (validation rule **Late check-in to a class**); the row stays **Did not come** until it is accepted. Accepted, the person counts as checked in and what their place used comes back once; refused, nothing changes. A place is reviewed once, and there is no time limit for asking.
@@ -5396,13 +5451,15 @@ The people who come to your sessions, as a table: what each holds and until when
 1. Open **Clients** from the menu, in the studio's group.
 2. Type part of a name in the filter to find someone, or tap **Holding something** to keep those who hold a pass or a membership now.
 3. Tap a column's header to sort by it: **Until** puts what ends first at the top.
+4. To sell before any booking, tap **Sell a pass**. Type the client's name and pick them, choose the product (each shows its price with VAT and what it gives), and tap **Sell a pass**. The invoice is written, and the pass counts once it is paid.
+5. For someone new, tap **New client** (on a phone, under the ⋮) and book their first class or appointment. They are then in the list, and you can sell them a pass.
 
 **Good to know**
 
 - Staff who hold **Manage reservations of others** or **Manage services & packages** see every client: a person appears once booked into a session or holding something. Under **Holds**, a pass shows the sessions left, a frozen one the day its freeze ends, and one sold and not yet paid says so.
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
-- The table changes nothing: a pass is sold, granted or frozen where it is today.
+- A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
@@ -6920,7 +6977,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in France or Germany, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | The VAT-exempt regime | — | The invoices, with your accountant |
@@ -7204,7 +7261,7 @@ You declare how your organisation stands with VAT. The choice decides which numb
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
 - Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
+- In this version the app issues invoices itself for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, to domestic customers, whichever of the three answers you give. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 
 **See also:** [VAT number](#vat-number) · [Company registration number](#company-registration-number)
 
@@ -7915,8 +7972,8 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
-- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be France or Germany).
-- In this version, issuing in the app is available for workspaces in France or Germany, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](#the-month-close-wizard)
@@ -7970,7 +8027,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Record the refund**.
+4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
 **Good to know**
@@ -8077,12 +8134,12 @@ The business owes a customer money back on a credit note, and you record that it
 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), find **Pay out refunds** in **To do** and tap **Review**.
 2. Tap the customer, then the credit note: it reads **Refund owed** and **The business owes this refund**.
-3. Pay the customer back, then tap **Record the refund** and confirm.
+3. Tap **Pay back**, check the amount, the day and the way, then tap **Pay back**. [Pay back a credit note](#pay-back-a-credit-note) explains the form.
 
 **Good to know**
 
 - A credit note is never counted in **Owed to you**.
-- Once recorded, the credit note reads **Refunded** and leaves **To do**.
+- Once everything is paid back, the credit note reads **Refunded** and leaves **To do**.
 
 **See also:** [Invoice the month](#invoice-the-month)
 

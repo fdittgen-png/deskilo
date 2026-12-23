@@ -688,9 +688,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindReceipt => 'Incasso';
 
   @override
-  String get acctKindRefund => 'Rimborso';
-
-  @override
   String get acctKindReimbursement => 'Rimborso a un membro';
 
   @override
@@ -11431,6 +11428,63 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get creditCheckAction => 'Controllare gli importi';
+
+  @override
+  String get creditCheckAgain =>
+      'Non è stato ancora emesso nulla. Controlli gli importi ancora una volta.';
+
+  @override
+  String get creditCheckChange => 'Modificare i dati';
+
+  @override
+  String get creditCheckChanged =>
+      'Gli importi sono cambiati nel frattempo e non è stato emesso nulla. Li controlli di nuovo.';
+
+  @override
+  String get creditCheckFailed =>
+      'Non è stato possibile leggere gli importi, quindi non si può ancora emettere nulla. Riprovi.';
+
+  @override
+  String creditCheckGoodsBack(String places) {
+    return 'La merce torna a $places';
+  }
+
+  @override
+  String get creditCheckGoodsKept => 'Il cliente tiene la merce';
+
+  @override
+  String creditCheckGoodsTo(String place) {
+    return 'La merce va a $place';
+  }
+
+  @override
+  String get creditCheckLines => 'Che cosa si accredita';
+
+  @override
+  String get creditCheckPayBack => 'Da rimborsare';
+
+  @override
+  String get creditCheckStillDue => 'Ancora da pagare dopo';
+
+  @override
+  String creditCheckTitle(String number) {
+    return 'Controllare la nota di credito per $number';
+  }
+
+  @override
+  String get creditGoodsCustomer => 'Il cliente la tiene';
+
+  @override
+  String get creditGoodsLabel => 'Dove va la merce?';
+
+  @override
+  String get creditGoodsOrigin => 'Di nuovo alla sua ubicazione';
+
+  @override
+  String get creditGoodsPlace => 'Un’altra ubicazione';
+
+  @override
   String get creditMoveAction => 'Sposta a un altro membro';
 
   @override
@@ -11463,6 +11517,98 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creditMoveTitle => 'Sposta questo pagamento';
 
   @override
+  String get creditOffAsk =>
+      'Una nota di credito corregge una fattura emessa e riduce quanto resta da pagare. Attivare le note di credito per la Sua azienda e continuare?';
+
+  @override
+  String get creditOffEntry => 'Emettere una nota di credito (disattivato)';
+
+  @override
+  String get creditOffSwitch => 'Attivare e continuare';
+
+  @override
+  String get creditOffTitle => 'Le note di credito sono disattivate';
+
+  @override
+  String creditOffWho(String right) {
+    return 'Il titolare dell’azienda può attivare le note di credito, oppure una persona con il diritto «$right».';
+  }
+
+  @override
+  String get creditReasonDamaged => 'Danneggiato';
+
+  @override
+  String get creditReasonHelper => 'Il cliente lo legge sulla nota di credito.';
+
+  @override
+  String get creditReasonHint => 'Scegliere un motivo';
+
+  @override
+  String get creditReasonLabel => 'Motivo';
+
+  @override
+  String get creditReasonNote => 'Il Suo motivo';
+
+  @override
+  String get creditReasonNoteMissing => 'Scriva il motivo con parole Sue.';
+
+  @override
+  String get creditReasonOther => 'Altro motivo';
+
+  @override
+  String get creditReasonPriceAgreed => 'Prezzo concordato in seguito';
+
+  @override
+  String creditReasonPrinted(String reason) {
+    return 'Motivo della nota di credito: $reason';
+  }
+
+  @override
+  String get creditReasonWrongItem => 'Articolo sbagliato';
+
+  @override
+  String get creditRefusedAmount => 'Inserisca un importo maggiore di zero.';
+
+  @override
+  String get creditRefusedApproval =>
+      'Una seconda persona deve prima approvare questo rimborso.';
+
+  @override
+  String get creditRefusedBeyond =>
+      'È più di quanto resta da rimborsare. Controlli di nuovo l’importo.';
+
+  @override
+  String get creditRefusedClosed =>
+      'Questo giorno è in un periodo chiuso della contabilità. Scelga un giorno del periodo aperto.';
+
+  @override
+  String get creditRefusedDayBefore =>
+      'Il giorno del rimborso non può precedere la nota di credito.';
+
+  @override
+  String get creditRefusedDayFuture =>
+      'Il giorno del rimborso non può essere nel futuro.';
+
+  @override
+  String get creditRefusedGoods => 'Scelga dove va la merce.';
+
+  @override
+  String get creditRefusedPlace =>
+      'Questa ubicazione non accetta merce. Scelga un’altra ubicazione attiva del Suo magazzino.';
+
+  @override
+  String creditRefusedReasonLong(int max) {
+    return 'Il motivo è troppo lungo. Usi al massimo $max caratteri.';
+  }
+
+  @override
+  String get creditRefusedWaits =>
+      'Un rimborso di questa nota di credito attende già l’approvazione, oppure tutto è rimborsato.';
+
+  @override
+  String get creditRefusedWay => 'Scelga come viene rimborsato il denaro.';
+
+  @override
   String creditStoryCredited(String number, String amount) {
     return 'Nota di credito $number: $amount';
   }
@@ -11470,6 +11616,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String creditStoryInvoice(String number) {
     return 'Per la fattura $number';
+  }
+
+  @override
+  String creditStoryKeepWaits(String amount) {
+    return '$amount da tenere come credito, in attesa della seconda approvazione';
+  }
+
+  @override
+  String creditStoryKept(String amount) {
+    return '$amount tenuti come credito';
   }
 
   @override
@@ -16736,6 +16892,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportColumnNameDueOn => 'Scadenza';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Indirizzo di fattura elettronica';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema dell’indirizzo di fattura elettronica';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16938,6 +17102,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Trattamento IVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Verificato in VIES il';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Numero di consultazione VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Risposta di VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Esito VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'Partita IVA verificata in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Annullata il';
@@ -17915,7 +18094,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureInvoiceCreditNotesDesc =>
-      'Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.';
+      'Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita tornano in magazzino o restano al cliente, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.';
 
   @override
   String get featureInvoiceCreditNotesTitle => 'Note di credito sulle fatture';
@@ -19877,6 +20056,28 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'Nessuna fattura è stata emessa da una sede di questo tipo.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Queste fatture sono state emesse da una sede in un paese con un’altra valuta. Nulla è stato modificato: il commercialista decide se c’è qualcosa da fare.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra le fatture ($count)',
+      one: 'Mostra la fattura ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Fatture di una sede all’estero';
 
   @override
   String get formErrorSummaryGoTo => 'Vai al primo problema';
@@ -23263,7 +23464,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteIntro =>
-      'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.';
+      'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA.';
 
   @override
   String invoiceCreditNoteIssued(String number) {
@@ -24530,9 +24731,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePagePdfHint => 'come l’ha ricevuto il cliente';
 
   @override
-  String get invoicePageRefund => 'Registra il rimborso';
-
-  @override
   String invoicePageRemainderWrittenOff(String amount) {
     return 'Chiusa · resto di $amount stralciato';
   }
@@ -24734,20 +24932,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceQuickViewIsPreview =>
       'Anteprima: l’originale è il PDF scaricato.';
-
-  @override
-  String get invoiceRefundButton => 'Registra il rimborso';
-
-  @override
-  String invoiceRefundExplain(String amount) {
-    return 'Questa nota di credito significa che lo SPAZIO deve $amount al membro. Registri il rimborso versato — l\'importo viene imputato al saldo del membro e il documento si chiude come Rimborsata.';
-  }
-
-  @override
-  String get invoiceRefundLabel => 'Da rimborsare';
-
-  @override
-  String get invoiceRefunded => 'Rimborso registrato.';
 
   @override
   String get invoiceRegisterAllYears => 'Tutti gli anni';
@@ -30113,6 +30297,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meMySpaces => 'I miei posti';
 
   @override
+  String meNeedsBusinessesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count da decidere',
+      one: '$count da decidere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsBusinessesPartial(int count, String business) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Non è stato possibile leggere tutto ciò che attende in $count delle Sue attività.',
+      one: 'Non è stato possibile leggere tutto ciò che attende in $business.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsBusinessesSince(String date) {
+    return 'dal $date';
+  }
+
+  @override
+  String get meNeedsBusinessesToday => 'da oggi';
+
+  @override
+  String get meNeedsBusinessesUnavailable =>
+      'Non è stato possibile leggere ciò che attende nelle Sue attività.';
+
+  @override
+  String get meNeedsBusinessesYesterday => 'da ieri';
+
+  @override
+  String get meNeedsVerbOpen => 'Apri';
+
+  @override
   String get meNeedsVerbPay => 'Paga';
 
   @override
@@ -30650,7 +30875,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberMoneySettled => 'Nulla in sospeso.';
 
   @override
+  String memberMonthInCredit(String amount) {
+    return '$amount a credito';
+  }
+
+  @override
   String get memberMonthInProgress => 'Questo mese';
+
+  @override
+  String get memberMonthNothingToPay => 'Niente da pagare';
+
+  @override
+  String memberMonthToPay(String amount) {
+    return '$amount da pagare';
+  }
 
   @override
   String memberMoreInvoices(int count) {
@@ -30792,6 +31030,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memberPageLevelTitle => 'Prenotazioni di uno spazio intero';
+
+  @override
+  String get memberPageLoading => 'Caricamento della persona…';
 
   @override
   String get memberPageManageHeading => 'Gestisci';
@@ -32487,9 +32728,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get noteRefPickValidation => 'Quale convalida?';
 
   @override
-  String get noteRefRefund => 'Rimborso';
-
-  @override
   String get noteRefReservation => 'Collega una prenotazione';
 
   @override
@@ -33772,6 +34010,96 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
+
+  @override
+  String get payBackAccountUnconfirmed =>
+      'Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.';
+
+  @override
+  String get payBackAction => 'Rimborsare';
+
+  @override
+  String get payBackAmount => 'Importo';
+
+  @override
+  String get payBackAmountHelp => 'Tutto o una parte';
+
+  @override
+  String payBackAtMost(String amount) {
+    return 'Si possono rimborsare al massimo $amount.';
+  }
+
+  @override
+  String get payBackDay => 'Giorno';
+
+  @override
+  String payBackDayRange(String day) {
+    return 'Scelga un giorno dal $day a oggi.';
+  }
+
+  @override
+  String payBackDone(String amount) {
+    return 'Rimborsato: $amount';
+  }
+
+  @override
+  String payBackIntro(String amount) {
+    return 'L’azienda deve $amount al cliente per questa nota di credito.';
+  }
+
+  @override
+  String get payBackKeepAction => 'Tenere come credito';
+
+  @override
+  String get payBackKeepExplain =>
+      'Non esce denaro. L’importo può pagare la prossima fattura del cliente.';
+
+  @override
+  String payBackKept(String amount) {
+    return 'Tenuto come credito: $amount';
+  }
+
+  @override
+  String payBackLeft(String amount) {
+    return 'Dopo restano $amount da rimborsare.';
+  }
+
+  @override
+  String get payBackNote => 'Nota (facoltativa)';
+
+  @override
+  String get payBackNothingLeft => 'Dopo non resta nulla da rimborsare.';
+
+  @override
+  String get payBackReading => 'Lettura dei rimborsi…';
+
+  @override
+  String payBackRecorded(String amount) {
+    return '$amount sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona.';
+  }
+
+  @override
+  String payBackTitle(String number) {
+    return 'Rimborsare la nota di credito $number';
+  }
+
+  @override
+  String get payBackUnknown =>
+      'La risposta non è arrivata: il rimborso potrebbe essere già registrato. Lo invii di nuovo così com’è: viene registrato una sola volta.';
+
+  @override
+  String get payBackUnread =>
+      'Non è stato possibile leggere che cosa è stato rimborsato né se un rimborso attende una seconda persona.';
+
+  @override
+  String get payBackWaits =>
+      'Questo rimborso attende una seconda persona. Conta quando è approvato.';
+
+  @override
+  String get payBackWay => 'Modalità di rimborso';
+
+  @override
+  String get payBackWayCredit => 'Tenere come credito per la prossima fattura';
 
   @override
   String get payConfigConfigured => 'Configurato';
@@ -44375,6 +44703,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingLateTitle => 'Annullare così tardi?';
 
   @override
+  String get sessionBookingLater => 'Più tardi';
+
+  @override
   String sessionBookingLeaveBody(String session) {
     return '$session\n\nRinuncia al suo turno nella lista.';
   }
@@ -44390,8 +44721,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'La risposta non è arrivata. Inviare di nuovo è sicuro: niente viene prenotato due volte.';
 
   @override
-  String get sessionBookingNone =>
-      'Nessuna lezione è prevista nelle prossime due settimane.';
+  String sessionBookingNone(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Nessuna lezione è prevista nelle prossime $weeks settimane.',
+      one: 'Nessuna lezione è prevista nella prossima settimana.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionBookingPlacesLeft(int count) {
@@ -44408,14 +44746,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingSendAgain => 'Invia di nuovo';
 
   @override
-  String get sessionBookingSubtitle =>
-      'Le lezioni delle prossime due settimane. Prenoti un posto, si iscriva alla lista d\'attesa di una lezione al completo o annulli.';
+  String sessionBookingSubtitle(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Le lezioni delle prossime $weeks settimane.',
+      one: 'Le lezioni della prossima settimana.',
+    );
+    return '$_temp0 Prenoti un posto, si iscriva alla lista d\'attesa di una lezione al completo o annulli.';
+  }
 
   @override
   String get sessionBookingTakePlace => 'Prendere il posto';
 
   @override
-  String get sessionBookingTeacherNotNamed => 'Non indicato';
+  String get sessionBookingTeacherNotNamed => 'Professionista non indicato';
 
   @override
   String get sessionBookingTitle => 'Lezioni';
@@ -45161,6 +45506,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionProductNew => 'Nuovo carnet o abbonamento';
 
   @override
+  String sessionProductPriceNet(String amount) {
+    return '$amount senza IVA';
+  }
+
+  @override
+  String sessionProductPriceVat(String rate) {
+    return 'Prezzo, IVA inclusa ($rate)';
+  }
+
+  @override
+  String get sessionProductPriceVatAny => 'Prezzo, IVA inclusa';
+
+  @override
   String get sessionProductQuota => 'Sessioni per periodo';
 
   @override
@@ -45843,6 +46201,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionRosterOpensAt(String time) {
+    return 'La registrazione si apre alle $time.';
+  }
+
+  @override
+  String sessionRosterOpensOn(String when) {
+    return 'La registrazione si apre $when.';
+  }
+
+  @override
   String get sessionRosterParticipants => 'Partecipanti';
 
   @override
@@ -45862,6 +46230,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRosterSendAgain => 'Invia di nuovo';
+
+  @override
+  String sessionRosterSpoken(
+    String service,
+    String time,
+    int booked,
+    int capacity,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked',
+      one: '$booked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity posti',
+      one: '$capacity posto',
+    );
+    return '$service, $time, $_temp0 di $_temp1';
+  }
 
   @override
   String get sessionRosterStateAttended => 'Presente';
@@ -45886,6 +46276,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRosterViaMe => 'Registrato dall\'app';
+
+  @override
+  String get sessionSaleClientNeeded => 'Scelga il cliente.';
+
+  @override
+  String get sessionSaleInvoicesOff =>
+      'Una vendita emette una fattura, e le fatture ai clienti sono disattivate.';
+
+  @override
+  String get sessionSaleNewClientNote =>
+      'Una persona nuova diventa cliente con la prima prenotazione. Poi può venderle una tessera.';
+
+  @override
+  String get sessionSaleOpenFeatures => 'Aprire Funzioni per attivarle';
 
   @override
   String get sessionSaveFailed => 'Non è stato possibile salvare.';
@@ -45950,6 +46354,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'La Sua richiesta di un sostituto è stata inviata. Lei resta l\'insegnante di questa sessione finché la pianificazione non lo cambia.';
+
+  @override
+  String get sessionTeacherNameShown => 'I clienti ora vedono il Suo nome.';
+
+  @override
+  String get sessionTeacherShowName => 'Mostrare il mio nome ai clienti';
+
+  @override
+  String get sessionTeacherShowNameNote =>
+      'Fino ad allora i clienti leggono che il professionista non è indicato.';
 
   @override
   String get sessionTimetableAdd => 'Aggiungi una lezione alla settimana';
@@ -62220,9 +62634,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get wizardRefund => 'Rimborsa';
-
-  @override
   String wizardRemindAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -62925,6 +63336,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspaceXmlImportSuccess => 'Spazio importato.';
+
+  @override
+  String writeoffAmountDue(String amount) {
+    return 'Ancora da pagare, da stornare: $amount';
+  }
+
+  @override
+  String get writeoffAmountUnread =>
+      'Non è stato possibile leggere quanto resta da pagare, quindi non si può ancora chiedere lo storno. Riprovi.';
 
   @override
   String get xeroInvoiceAccountCode => 'Codice del conto ricavi';

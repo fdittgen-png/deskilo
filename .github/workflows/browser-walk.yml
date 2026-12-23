@@ -44,7 +44,7 @@ jobs:
               exit 1
             fi
           done
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -55,7 +55,7 @@ jobs:
         run: |
           flutter pub get
           flutter build web --profile --no-web-resources-cdn --pwa-strategy=none
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: browser-walk-web
           path: build/web
@@ -93,10 +93,10 @@ jobs:
       ATTEMPT: first
       JOURNEY: ${{ matrix.journey }}
     steps: &walk
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/supabase-cli
       - uses: ./.github/actions/deno
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: browser-walk-web
           path: build/web
@@ -118,7 +118,7 @@ jobs:
             if [ -f "$f" ]; then echo "=== $f"; head -c 6000 "$f"; fi
           done
           exit "$code"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-walk-result-${{ env.ATTEMPT }}-${{ matrix.journey }}
@@ -127,7 +127,7 @@ jobs:
           retention-days: 14
           overwrite: true
       # Only a journey that failed leaves a folder: its traces, pictures, calls and words.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-walk-traces-${{ env.ATTEMPT }}-${{ matrix.journey }}
@@ -147,8 +147,8 @@ jobs:
     env:
       JOURNEYS: ${{ needs.build.outputs.journeys }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: browser-walk-result-first-*
           path: first
@@ -184,13 +184,13 @@ jobs:
     env:
       JOURNEYS: ${{ needs.build.outputs.journeys }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: browser-walk-result-first-*
           path: first
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: browser-walk-result-again-*
           path: again
