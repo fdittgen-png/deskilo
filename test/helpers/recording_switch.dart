@@ -19,8 +19,11 @@ class RecordingSwitch extends Notifier<bool> {
   void turn({required bool on}) => state = on;
 }
 
+/// The switch, and the override that lets the app follow it.
+typedef RecordingOverride = ({NotifierProvider<RecordingSwitch, bool> filming, Override override});
+
 /// The switch a test holds, with the app's own recording flag following it.
-({NotifierProvider<RecordingSwitch, bool> filming, Override override}) recordingSwitch({bool start = false}) {
+RecordingOverride recordingSwitch({bool start = false}) {
   final filming = NotifierProvider<RecordingSwitch, bool>(() => RecordingSwitch(start: start));
   return (filming: filming, override: recordingPrivacyProvider.overrideWith((ref) => ref.watch(filming)));
 }

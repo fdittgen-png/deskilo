@@ -191,6 +191,10 @@ String _said(NoteSegment segment, NoteWords words) => '${segment is NoteMention 
   return (text: text, stored: stored);
 }
 
+/// [body] with the plain text between its tokens [changed]; the tokens stay as they are.
+String noteTextChanged(String body, String Function(String text) changed) =>
+    body.splitMapJoin(_refPattern, onNonMatch: changed);
+
 /// The 64-character list preview (field request): the notification
 /// list shows only the beginning; opening the message shows it all.
 ///

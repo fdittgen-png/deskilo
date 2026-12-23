@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_note.dart';
 import '../../domain/member_note_refs.dart';
 import '../../domain/workspace_feature.dart';
+import '../../providers/recorded_note_words.dart';
 import '../../providers/workspace_providers.dart';
 import 'composer_attach_menu.dart';
 import 'member_note_composer/composer_reference_pickers.dart';
@@ -89,13 +93,16 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   /// What is stored for a token whose label the page invents while the app is being filmed.
   final Map<String, String> _sentTokens = {};
 
-  /// [text] as it is stored: every reference with its true label.
+  /// The people who can be mentioned, as the page shows them and as a message stores them. Null until they are read, and
+  /// read only while the app is being filmed.
+  List<MentionPerson>? _people;
+
+  /// [text] as it is stored: every reference and every mention with its true name.
   String _asSent(String text) {
-    var sent = text;
-    for (final MapEntry(key: shown, value: stored) in _sentTokens.entries) {
-      sent = sent.replaceAll(shown, stored);
-    }
-    return sent;
+    if (_sentTokens.isEmpty) return text;
+    // the longest first and all at once: neither a shorter name nor a true one just put back is taken for another
+    final shown = _sentTokens.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
+    return text.replaceAllMapped(RegExp(shown.map(RegExp.escape).join('|')), (match) => _sentTokens[match.group(0)]!);
   }
 
   /// How close to the limit the counter appears (#821).
@@ -105,11 +112,35 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   void initState() {
     super.initState();
     // recording switched while a message is written: the field follows, and what is sent stays the true text
-    ref.listenManual(noteWordsShownProvider, (_, words) => _write(_asSent(_body.text), words: words));
+    ref.listenManual(noteWordsShownProvider, (_, words) {
+      _people = null;
+      _write(_asSent(_body.text), words: words);
+      unawaited(_readPeople());
+    });
     final seed = widget.seedBody;
     if (seed != null && seed.trim().isNotEmpty) {
       _write(seed, words: ref.read(noteWordsShownProvider));
     }
+    unawaited(_readPeople());
+  }
+
+  @override
+  void didUpdateWidget(MemberNoteComposer old) {
+    super.didUpdateWidget(old);
+    if (!listEquals(old.mentionCandidates, widget.mentionCandidates)) unawaited(_readPeople());
+  }
+
+  /// Reads who can be mentioned while the app is being filmed, and writes the field again when it mentions somebody.
+  Future<void> _readPeople() async {
+    if (ref.read(noteWordsShownProvider) == null) return;
+    final candidates = widget.mentionCandidates;
+    final people = await mentionPeople();
+    final words = mounted ? ref.read(noteWordsShownProvider) : null;
+    // switched off, or other people since: that read writes the field
+    if (words == null || !listEquals(candidates, widget.mentionCandidates)) return;
+    _people = people;
+    final stored = _asSent(_body.text);
+    if (stored.contains('@')) _write(stored, words: words);
   }
 
   /// The words shown of the message [id] answered with this one. They are sent as they are; while the app is being
@@ -119,12 +150,23 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
 
   /// Writes [stored] into the field in [words], the stored ones when null, and keeps what each token stands for.
   void _write(String stored, {required NoteWords? words}) {
-    final shown = words == null ? (text: stored, stored: const <String, String>{}) : noteTokensIn(stored, words);
-    _sentTokens
-      ..clear()
-      ..addAll(shown.stored);
-    _body.text = shown.text;
-    _body.selection = TextSelection.collapsed(offset: shown.text.length);
+    var text = stored;
+    _sentTokens.clear();
+    if (words != null) {
+      final tokens = noteTokensIn(stored, words);
+      final people = _people;
+      final mentions = recordedMentionsIn(
+        tokens.text,
+        people == null ? null : {for (final person in people.reversed) ?person.stored: person.name},
+      );
+      _sentTokens
+        ..addAll(tokens.stored)
+        ..addAll(mentions.stored);
+      text = mentions.text;
+    }
+    if (text == _body.text) return; // the caret stays where it is
+    _body.text = text;
+    _body.selection = TextSelection.collapsed(offset: text.length);
   }
 
   @override

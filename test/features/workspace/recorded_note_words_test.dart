@@ -6,6 +6,7 @@ import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_note_body.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_note_composer.dart';
 import 'package:deskilo/features/workspace/providers/recorded_note_words.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart' show memberNamesAsSentProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,5 +102,100 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('member-note-send')));
     await tester.pumpAndSettle();
     expect(sent, '${quoteToken('0b8e3c1a-5555', 'Ana Lima is late')}\n$draft!');
+  });
+
+  /// The composer of a group that stores a mention as plain text, with [people] as its page names them and [names] as
+  /// they are called. Answers what was sent last.
+  Future<String? Function()> pumpGroup(
+    WidgetTester tester,
+    RecordingOverride recorder, {
+    required List<({String id, String name})> people,
+    required Map<String, String> names,
+    String? draft,
+  }) async {
+    String? sent;
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: MemberNoteComposer(
+          autofocus: false,
+          referencesAllowed: false,
+          mentionCandidates: people,
+          seedBody: draft,
+          onSend: (body) async {
+            sent = body;
+            return false;
+          },
+        ),
+      ),
+      overrides: [
+        ...standardTestOverrides(),
+        recorder.override,
+        memberNamesAsSentProvider.overrideWithValue(Future.value(names)),
+      ],
+    );
+    await tester.pumpAndSettle();
+    return () => sent;
+  }
+
+  testWidgets('a group without tokens: a draft names nobody while filming and is sent as it was written', (tester) async {
+    final recorder = recordingSwitch(start: true);
+    const draft = 'ask @Ana Maria, then @Ana or @Ana Maria and @Bea Ruiz; mail ana@example.test';
+    final sent = await pumpGroup(
+      tester,
+      recorder,
+      draft: draft,
+      // the page may hold a true name still, or an invented one already
+      people: [(id: 'm-1', name: 'Ana'), (id: 'm-2', name: 'Hugo COSTA')],
+      names: {'m-1': 'Ana', 'm-2': 'Ana Maria'},
+    );
+    final field = tester.widget<EditableText>(find.byType(EditableText).first).controller;
+    final film = ProviderScope.containerOf(tester.element(find.byType(MemberNoteComposer))).read(recorder.filming.notifier);
+
+    void namesNobody() {
+      expect(field.text, isNot(matches('Ana|Maria|Bea|Ruiz')));
+      expect('@Hugo COSTA'.allMatches(field.text), hasLength(2));
+      expect(field.text, endsWith('; mail ana@example.test'));
+    }
+
+    Future<void> sendsTheDraft() async {
+      await tester.tap(find.byKey(const ValueKey('member-note-send')));
+      await tester.pumpAndSettle();
+      expect(sent(), draft);
+    }
+
+    namesNobody();
+    await sendsTheDraft();
+
+    film.turn(on: false);
+    await tester.pumpAndSettle();
+    expect(field.text, draft);
+
+    film.turn(on: true);
+    await tester.pump(Duration.zero);
+    expect(field.text, isNot(contains('Maria')), reason: 'not even before the names are read');
+    await tester.pumpAndSettle();
+    namesNobody();
+    await sendsTheDraft();
+  });
+
+  testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {
+    final recorder = recordingSwitch(start: true);
+    final sent = await pumpGroup(
+      tester,
+      recorder,
+      people: [(id: 'm-1', name: 'Hugo COSTA'), (id: 'm-2', name: 'Hugo COSTA')],
+      names: {'m-1': 'Ana Lima', 'm-2': 'Bea Ruiz'},
+    );
+    for (final shown in ['Hugo COSTA (2)', 'Hugo COSTA']) {
+      await tester.tap(find.byKey(const ValueKey('member-note-mention')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey('mention-$shown')));
+      await tester.pumpAndSettle();
+    }
+    expect(find.textContaining('Hugo COSTA (2)'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('member-note-send')));
+    await tester.pumpAndSettle();
+    expect(sent(), '@Bea Ruiz @Ana Lima');
   });
 }

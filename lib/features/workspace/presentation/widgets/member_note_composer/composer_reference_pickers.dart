@@ -23,12 +23,16 @@ import '../../../../reservations/domain/reservation.dart';
 import '../../../../reservations/domain/space_code.dart';
 import '../../../../reservations/providers/reservation_providers.dart';
 import '../../../domain/member_note_refs.dart';
+import '../../../providers/recorded_note_words.dart';
 import '../../../providers/workspace_providers.dart';
 import '../../reference_locale.dart';
 import '../member_note_composer.dart';
 import '../note_record_choices.dart';
 import '../note_record_open.dart';
 import '../ref_picker_sheet.dart';
+
+/// Somebody who can be mentioned: the [name] the page shows and the one a message has [stored], null when it is not known.
+typedef MentionPerson = ({String id, String name, String? stored});
 
 mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
   /// Inserts [token] at the caret, as the composer does; [sent] is what the stored note carries in its place.
@@ -68,14 +72,52 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
     return invented.contains(picked.name) ? null : picked.name;
   }
 
+  /// Everybody who can be mentioned, each under a name of their own: two people may be given one invented name, and a
+  /// mention stored as plain text could not tell them apart. While nobody films, the names are the page's.
+  Future<List<MentionPerson>> mentionPeople() async {
+    final candidates = widget.mentionCandidates;
+    if (!ref.read(recordingPrivacyProvider)) {
+      return [for (final c in candidates) (id: c.id, name: c.name, stored: c.name)];
+    }
+    final stored = <String?>[];
+    for (final candidate in candidates) {
+      String? name;
+      try {
+        name = mounted ? await _trueNameOf(candidate) : null;
+      } on Object catch (e, st) {
+        TraceLogger.instance.error('workspace', 'names for a mention read failed', error: e, stackTrace: st);
+      }
+      stored.add(name);
+    }
+    final taken = {...stored.nonNulls};
+    return [
+      for (final (i, c) in candidates.indexed)
+        (
+          id: c.id,
+          // a candidate the page still holds under the true name is given an invented one here
+          name: _taking(taken, c.name == stored[i] ? recordingName(c.id, c.name) : c.name),
+          stored: stored[i],
+        ),
+    ];
+  }
+
+  /// A name for somebody shown as [name] that nobody in [taken] has; it is taken from then on.
+  String _taking(Set<String> taken, String name) {
+    final free = freeRecordedName(name, taken);
+    taken.add(free);
+    return free;
+  }
+
   Future<void> pickMention() async {
-    final picked = await showAppSheet<({String id, String name})>(
+    final people = await mentionPeople();
+    if (!mounted) return;
+    final picked = await showAppSheet<MentionPerson>(
       context: context,
       builder: (sheet) => SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
-            for (final c in widget.mentionCandidates)
+            for (final c in people)
               ListTile(
                 key: ValueKey('mention-${c.name}'),
                 leading: const Icon(Icons.alternate_email),
@@ -87,8 +129,7 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       ),
     );
     if (picked == null || !mounted) return;
-    final name = await _trueNameOf(picked);
-    if (!mounted) return;
+    final name = picked.stored;
     // nobody is mentioned under an invented name
     if (name == null) return AppSnack.error(context, context.l10n.readStateFailed);
     String token(String name) => widget.mentionTokens ? mentionToken(picked.id, name) : '@$name';
