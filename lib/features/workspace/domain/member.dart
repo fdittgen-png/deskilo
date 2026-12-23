@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../money/domain/vies_check.dart';
 import '../../profile/domain/personal_info.dart';
 import 'overage_policy.dart';
 import 'workspace_permission.dart';
@@ -137,6 +138,17 @@ sealed class Member with _$Member implements SystemStamped {
     @Default('') String einvoiceEndpointId,
     @Default('') String einvoiceEndpointScheme,
     @Default('') String billingSubdivision,
+
+    /// How this customer usually pays: the stored word of the list of payment
+    /// methods; null = not stated.
+    String? defaultPaymentMethod,
+
+    /// Whether an order made this customer for one sale.
+    @Default(false) bool oneTime,
+
+    /// What VIES answered the last time this customer's VAT number was asked.
+    /// Written by the server's check only: no save of a member sends it.
+    @Default(ViesCheck.none) ViesCheck viesCheck,
 
     /// Whether this member may reserve/check into a WHOLE level (0050);
     /// granted by the owner or an admin, never self-set.

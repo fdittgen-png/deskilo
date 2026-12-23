@@ -9,6 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/enum_wire.dart';
+import '../../money/domain/vies_check.dart';
 import '../../profile/domain/personal_info.dart';
 import '../domain/managed_identity_repository.dart';
 import '../domain/member.dart';
@@ -142,5 +143,8 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     einvoiceEndpointScheme: JsonReader.of(row)
         .stringOr('einvoice_endpoint_scheme'),
     billingSubdivision: JsonReader.of(row).stringOr('billing_subdivision'),
+    defaultPaymentMethod: JsonReader.of(row).stringOrNull('default_payment_method'),
+    oneTime: row['one_time'] as bool? ?? false,
+    viesCheck: ViesCheck.fromRow(row),
   );
 }

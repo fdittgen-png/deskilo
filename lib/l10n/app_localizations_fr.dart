@@ -16771,6 +16771,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportColumnNameDueOn => 'Échéance';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Adresse de facturation électronique';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schéma de l’adresse de facturation électronique';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16973,6 +16981,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Traitement de la TVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Vérifié dans VIES le';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Numéro de consultation VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Réponse de VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Résultat VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'Numéro de TVA vérifié dans VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Annulée le';

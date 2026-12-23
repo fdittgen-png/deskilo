@@ -16748,6 +16748,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportColumnNameDueOn => 'Fällig am';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-Rechnungs-Adresse';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema der E-Rechnungs-Adresse';
+
+  @override
   String get exportColumnNameEmail => 'E-Mail';
 
   @override
@@ -16950,6 +16957,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'USt.-Behandlung';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'In VIES geprüft am';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES-Konsultationsnummer';
+
+  @override
+  String get exportColumnNameViesDetail => 'Antwort von VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES-Ergebnis';
+
+  @override
+  String get exportColumnNameViesVatId => 'In VIES geprüfte USt-IdNr.';
 
   @override
   String get exportColumnNameVoidedAt => 'Storniert am';

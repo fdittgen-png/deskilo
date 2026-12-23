@@ -16567,6 +16567,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportColumnNameDueOn => 'Due on';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-invoice address';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'E-invoice address scheme';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16769,6 +16776,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'VAT treatment';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Checked in VIES on';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES consultation number';
+
+  @override
+  String get exportColumnNameViesDetail => 'VIES answer';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES result';
+
+  @override
+  String get exportColumnNameViesVatId => 'VAT number checked in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Cancelled on';

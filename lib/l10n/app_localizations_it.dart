@@ -16716,6 +16716,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportColumnNameDueOn => 'Scadenza';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Indirizzo di fattura elettronica';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema dell’indirizzo di fattura elettronica';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16918,6 +16926,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Trattamento IVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Verificato in VIES il';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Numero di consultazione VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Risposta di VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Esito VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'Partita IVA verificata in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Annullata il';

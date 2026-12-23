@@ -25621,6 +25621,18 @@ abstract class AppLocalizations {
   /// **'Due on'**
   String get exportColumnNameDueOn;
 
+  /// exportColumnName: the label for case 'einvoice_endpoint_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address'**
+  String get exportColumnNameEinvoiceEndpointId;
+
+  /// exportColumnName: the label for case 'einvoice_endpoint_scheme'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address scheme'**
+  String get exportColumnNameEinvoiceEndpointScheme;
+
   /// #3485 exportColumnName: the label for case 'email'.
   ///
   /// In en, this message translates to:
@@ -26028,6 +26040,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT treatment'**
   String get exportColumnNameVatTreatment;
+
+  /// exportColumnName: the label for case 'vies_checked_at'.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in VIES on'**
+  String get exportColumnNameViesCheckedAt;
+
+  /// exportColumnName: the label for case 'vies_consultation'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES consultation number'**
+  String get exportColumnNameViesConsultation;
+
+  /// exportColumnName: the label for case 'vies_detail'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES answer'**
+  String get exportColumnNameViesDetail;
+
+  /// exportColumnName: the label for case 'vies_status'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES result'**
+  String get exportColumnNameViesStatus;
+
+  /// exportColumnName: the label for case 'vies_vat_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number checked in VIES'**
+  String get exportColumnNameViesVatId;
 
   /// #3485 exportColumnName: the label for case 'voided_at'.
   ///

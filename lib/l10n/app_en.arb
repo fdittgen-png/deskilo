@@ -22123,6 +22123,14 @@
   "@exportColumnNameDueOn": {
     "description": "#3485 exportColumnName: the label for case 'due_on'."
   },
+  "exportColumnNameEinvoiceEndpointId": "E-invoice address",
+  "@exportColumnNameEinvoiceEndpointId": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_id'."
+  },
+  "exportColumnNameEinvoiceEndpointScheme": "E-invoice address scheme",
+  "@exportColumnNameEinvoiceEndpointScheme": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_scheme'."
+  },
   "exportColumnNameEmail": "E-mail",
   "@exportColumnNameEmail": {
     "description": "#3485 exportColumnName: the label for case 'email'."
@@ -22394,6 +22402,26 @@
   "exportColumnNameVatTreatment": "VAT treatment",
   "@exportColumnNameVatTreatment": {
     "description": "#3485 exportColumnName: the label for case 'vat_treatment'."
+  },
+  "exportColumnNameViesCheckedAt": "Checked in VIES on",
+  "@exportColumnNameViesCheckedAt": {
+    "description": "exportColumnName: the label for case 'vies_checked_at'."
+  },
+  "exportColumnNameViesConsultation": "VIES consultation number",
+  "@exportColumnNameViesConsultation": {
+    "description": "exportColumnName: the label for case 'vies_consultation'."
+  },
+  "exportColumnNameViesDetail": "VIES answer",
+  "@exportColumnNameViesDetail": {
+    "description": "exportColumnName: the label for case 'vies_detail'."
+  },
+  "exportColumnNameViesStatus": "VIES result",
+  "@exportColumnNameViesStatus": {
+    "description": "exportColumnName: the label for case 'vies_status'."
+  },
+  "exportColumnNameViesVatId": "VAT number checked in VIES",
+  "@exportColumnNameViesVatId": {
+    "description": "exportColumnName: the label for case 'vies_vat_id'."
   },
   "exportColumnNameVoidedAt": "Cancelled on",
   "@exportColumnNameVoidedAt": {
