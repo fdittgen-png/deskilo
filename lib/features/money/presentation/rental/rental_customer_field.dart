@@ -14,7 +14,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/billing_customer.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../screens/money_view_data.dart';
-import '../widgets/billing_customer_sheet.dart';
+import '../widgets/new_billing_customer.dart';
 
 /// The customer [value] of a rental, chosen among those of [workspaceId] that are not archived. "New customer" is shown to
 /// whoever may add one.
@@ -35,30 +35,8 @@ class RentalCustomerField extends ConsumerWidget {
   final ValueChanged<BillingParty> onChanged;
 
   /// Opens the form of a new customer and chooses the one it created.
-  Future<void> _add(BuildContext context, WidgetRef ref, List<BillingParty> before) async {
-    final commands = ref.read(billingCustomerCommandProvider);
-    final groups = await commands.groups.offered(workspaceId);
-    if (!context.mounted) return;
-    final gates = MoneyViewData.gates(ref);
-    final saved = await showBillingCustomerSheet(
-      context,
-      commands: commands,
-      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref)),
-      may: (
-        // a new customer is typed here, so there is nobody to hide while filming
-        change: true,
-        capacity: MoneyViewData.mayIssueInvoices(ref),
-        vatLookup: gates.customerLookupOn,
-        paymentMethod: gates.salesOrdersOn,
-        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
-        groups: groups,
-      ),
-    );
-    if (!saved || !context.mounted) return;
-    ref.invalidate(billingCustomersProvider(workspaceId));
-    final known = {for (final c in before) c.subjectId};
-    final after = await ref.read(billingCustomersProvider(workspaceId).future);
-    final added = after.where((c) => !known.contains(c.subjectId)).firstOrNull;
+  Future<void> _add(BuildContext context, WidgetRef ref) async {
+    final added = await addBillingCustomer(context, ref, workspaceId);
     if (added != null && context.mounted) onChanged(added);
   }
 
@@ -95,7 +73,7 @@ class RentalCustomerField extends ConsumerWidget {
                   key: const ValueKey('space-rent-out-new-customer'),
                   icon: const Icon(Icons.person_add_outlined),
                   label: Text(l10n.spaceRentalNewCustomer),
-                  onPressed: () => unawaited(_add(context, ref, all)),
+                  onPressed: () => unawaited(_add(context, ref)),
                 ),
               ),
           ],

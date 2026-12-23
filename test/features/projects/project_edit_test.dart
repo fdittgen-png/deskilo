@@ -109,7 +109,6 @@ void main() {
       matching: find.text(en.projectsCategoryNotListed('Mentoring')),
     );
     expect(said, findsOneWidget);
-    expect(find.text(en.projectsChooseCategory), findsNothing);
 
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('update').single.$2;

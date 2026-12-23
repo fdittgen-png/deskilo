@@ -44,42 +44,6 @@
   "@projectsColPeriod": {
     "description": "Column of the projects table: the project's start and end."
   },
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "@projectsListLine": {
-    "description": "A project's line in the list: its category, customer and period.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      },
-      "customer": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
-  "@projectsHeaderLine": {
-    "description": "Line under an open project's title: its customer, category and period.",
-    "placeholders": {
-      "customer": {
-        "type": "String"
-      },
-      "category": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
   "projectsNoValue": "—",
   "@projectsNoValue": {
     "description": "Stands for a value a project or entry does not have (no customer, no price)."
@@ -343,10 +307,6 @@
   "@projectsChooseSupplier": {
     "description": "Shown under the supplier picker of a purchase or partner when none is chosen."
   },
-  "projectsChooseCategory": "Select a category",
-  "@projectsChooseCategory": {
-    "description": "Shown under the category picker of a project when none is chosen."
-  },
   "projectsCategoryNotListed": "{category} · not a category",
   "@projectsCategoryNotListed": {
     "description": "A project whose category text, kept from before, names none of the service categories.",
@@ -366,6 +326,34 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "projectsMore": "More",
+  "@projectsMore": {
+    "description": "Opens the fields of a project that are rarely needed"
+  },
+  "projectsSuppliersLoading": "Loading suppliers…",
+  "@projectsSuppliersLoading": {
+    "description": "Under the supplier list while it is read"
+  },
+  "projectsCustomersLoading": "Loading customers…",
+  "@projectsCustomersLoading": {
+    "description": "Under the customer list while it is read"
+  },
+  "projectsNewSupplier": "New supplier",
+  "@projectsNewSupplier": {
+    "description": "Last choice of the supplier list: makes a new supplier"
+  },
+  "projectsPeriod": "{starts} → {ends}",
+  "@projectsPeriod": {
+    "description": "The first and the last day of a project",
+    "placeholders": {
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
       }
     }
   }

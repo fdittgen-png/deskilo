@@ -201,7 +201,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
       );
     }
     final contacts = watchProjectContacts(ref, w);
-    void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, ProjectEditorScope(book: book, contacts: contacts, active: project.id), project, event: event);
+    void edit(ProjectKind kind, {ProjectEntry? event}) => _edit(w, kind, ProjectEditorScope(book: book, active: project.id), project, event: event);
     return AbsorbPointer(
       absorbing: _busy,
       child: ListView(
@@ -215,7 +215,7 @@ class _ProjectRecordScreenState extends ConsumerState<ProjectRecordScreen> {
             contacts: contacts,
             onAdd: edit,
             onInvoice: () => _invoice(w, project),
-            onEdit: () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, contacts: contacts, active: project.id), project, change: true),
+            onEdit: () => _edit(w, ProjectKind.project, ProjectEditorScope(book: book, active: project.id), project, change: true),
             actions: ProjectEntryActions(
               logTime: (e) => edit(ProjectKind.time, event: e),
               bill: (e) => _bill(w, e),

@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What the projects editor works on and holds while it is open: the request it was opened with, the typed fields, the
+// choices, what is wrong with them and the draft they describe. The checks are the domain's (project_rules.dart).
+import 'package:flutter/material.dart';
+
+import '../../../core/ids/request_id.dart';
+import '../../../core/time/workspace_calendar.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/project.dart';
+import '../domain/project_draft.dart';
+import '../domain/project_rules.dart';
+import 'project_words.dart';
+
+/// The keys of the editor's fields, under which each one's problem is said.
+abstract final class ProjectField {
+  static const label = 'label', category = 'category', customer = 'customer';
+  static const budget = 'budget', duration = 'duration', project = 'project';
+  static const minutes = 'minutes', at = 'at', sell = 'sell';
+  static const supplier = 'supplier', cost = 'cost';
+}
+
+/// What the editor works on: the book it adds to and the project open on
+/// the page (null on the list).
+class ProjectEditorScope {
+  const ProjectEditorScope({
+    required this.book,
+    this.active,
+  });
+
+  final ProjectBook book;
+  final String? active;
+}
+
+/// One editor of [kind] in [workspaceId] opening on [day]; with [event], the
+/// time that scheduled event becomes; with [project], the change of that
+/// project.
+class ProjectEditorRequest {
+  ProjectEditorRequest({
+    required this.workspaceId,
+    required this.kind,
+    required this.day,
+    required this.scope,
+    this.event,
+    this.project,
+  }) : id = project?.id ?? event?.id ?? newRequestId();
+
+  final String workspaceId;
+  final ProjectKind kind;
+  final DateTime day;
+  final ProjectEditorScope scope;
+  final ProjectEntry? event;
+
+  /// The project changed; null for a new record.
+  final Project? project;
+
+  /// The id the record is filed under: the event's when converting it, the
+  /// project's when changing it.
+  final String id;
+}
+
+/// What the editor holds while it is open: the typed fields and the choices.
+class ProjectEditorState {
+  ProjectEditorState(this.request, this.calendar)
+    : day = request.day,
+      project = request.scope.active {
+    final changed = request.project;
+    if (changed != null) _fill(changed);
+    final event = request.event;
+    if (event == null) return;
+    day = DateTime.parse(event.day);
+    final at = event.atTime;
+    if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(calendar, at));
+    fields[ProjectField.minutes].text = '${event.minutes}';
+    fields[ProjectField.label].text = event.label;
+  }
+
+  final ProjectEditorRequest request;
+
+  /// The business's calendar, from its context: a start and its wall time are on its clock.
+  final WorkspaceCalendar? calendar;
+  final fields = FormControllers();
+  DateTime day;
+  DateTime? end;
+  TimeOfDay? at;
+  String? project, supplier, customer;
+
+  /// A project's service category, picked: its id and its label.
+  ({String id, String label})? category;
+
+  /// The text a changed project kept from before that names no category:
+  /// said as not a category, and filed again until a category is picked.
+  String? unlinked;
+  ProjectDurationUnit unit = ProjectDurationUnit.hours;
+
+  ProjectKind get kind => request.kind;
+
+  /// The form filled with the values of [p], the project changed.
+  void _fill(Project p) {
+    fields[ProjectField.label].text = p.title;
+    final id = p.categoryId;
+    if (id != null) {
+      category = (id: id, label: p.category);
+    } else if (p.category.isNotEmpty) {
+      unlinked = p.category;
+    }
+    customer = p.customer;
+    day = DateTime.parse(p.starts);
+    end = switch (p.ends) {
+      final e? => DateTime.parse(e),
+      null => null,
+    };
+    if (p.hours case final h?) {
+      fields[ProjectField.duration].text = '${h.round()}';
+    }
+    if (p.budget case final b?) {
+      fields[ProjectField.budget].text = '$b';
+    }
+  }
+
+  /// Time and events take minutes and a start time.
+  bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
+
+  /// Time and sales carry the customer's price; their supplier is optional.
+  bool get sold => kind == ProjectKind.time || kind == ProjectKind.sale;
+
+  /// Every kind but a project and an event names a supplier.
+  bool get supplied => kind != ProjectKind.project && kind != ProjectKind.event;
+
+  /// The supplier's price is asked once one is chosen, except of a partner.
+  bool get costed => supplier != null && kind != ProjectKind.partner;
+
+  /// The start the chosen day and time make in the workspace's zone.
+  DateTime? get start => switch (at) {
+    final t? => projectAt(calendar, day, t.hour, t.minute),
+    null => null,
+  };
+
+  /// An event needs a start; a start must exist on that day in the zone.
+  bool get timeValid {
+    final s = start;
+    if (s == null) return kind != ProjectKind.event;
+    final t = at!;
+    return projectWall(calendar, s) ==
+        DateTime(day.year, day.month, day.day, t.hour, t.minute);
+  }
+
+  /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a project whose
+  /// customer was archived since is given another.
+  FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
+    final errors = <String, String>{};
+    void check(
+      String key, {
+      bool optional = false,
+      bool whole = false,
+      bool money = false,
+    }) {
+      final problem = projectFieldProblem(
+        fields[key].text,
+        optional: optional,
+        whole: whole,
+        money: money,
+      );
+      if (problem != null) errors[key] = projectProblemText(l10n, problem);
+    }
+
+    check(ProjectField.label);
+    if (kind == ProjectKind.project) {
+      if (customer == null || customers?.contains(customer) == false) {
+        errors[ProjectField.customer] = l10n.projectsChooseCustomer;
+      }
+      check(ProjectField.budget, optional: true, money: true);
+      check(ProjectField.duration, optional: true, whole: true);
+    }
+    if (kind == ProjectKind.event && project == null) {
+      errors[ProjectField.project] = l10n.projectsChooseProject;
+    }
+    if (timed) check(ProjectField.minutes, whole: true);
+    if (sold) check(ProjectField.sell, money: true);
+    if (supplied && !sold && supplier == null) {
+      errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
+    }
+    if (supplied && costed) check(ProjectField.cost, money: true);
+    if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
+    return errors;
+  }
+
+  String? _amount(String key) {
+    final v = fields.text(key);
+    return v.isEmpty ? null : projectNumberText(v);
+  }
+
+  /// The project the fields describe.
+  ProjectDraft projectDraft() {
+    final n = int.tryParse(fields.text(ProjectField.duration));
+    return ProjectDraft(
+      id: request.id,
+      title: fields.text(ProjectField.label),
+      category: category?.label ?? unlinked,
+      categoryId: category?.id,
+      customer: customer,
+      starts: day,
+      ends: projectUntil(day, n, unit, end),
+      hours: unit == ProjectDurationUnit.hours ? n : null,
+      budget: _amount(ProjectField.budget),
+    );
+  }
+
+  /// The entry the fields describe.
+  ProjectEntryDraft entryDraft() => ProjectEntryDraft(
+    id: request.id,
+    kind: kind,
+    project: project,
+    label: fields.text(ProjectField.label),
+    day: day,
+    atTime: start,
+    minutes: timed ? int.parse(fields.text(ProjectField.minutes)) : 1,
+    supplier: supplier,
+    sell: _amount(ProjectField.sell),
+    cost: supplier == null ? null : _amount(ProjectField.cost),
+  );
+}

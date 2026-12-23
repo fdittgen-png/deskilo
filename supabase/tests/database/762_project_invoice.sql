@@ -5,7 +5,7 @@
 -- invoice holds only what was added since, and nothing open is refused. A member without the right to issue invoices
 -- and a project of another business are refused. Rolled back.
 begin;
-select plan(11);
+select plan(14);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005012' || lpad(n::text, 4, '0'))::uuid;
@@ -70,6 +70,25 @@ insert into public.project_entries (id, workspace_id, project, kind, label, day,
 do $$ begin insert into drafts values (2, pg_temp.invoice(101, 401)); end $$;
 select is((select jsonb_array_length(answer->'lines') from drafts where n = 2), 1, 'a second invoice holds only the new sale');
 select throws_ok($$select pg_temp.invoice(101, 401)$$, 'DKG11', 'nothing open to invoice', 'nothing open is refused');
+
+-- ── a project without a category is created, changed and invoiced ──
+do $$ begin
+  perform public.project_work_v1(pg_temp.u(101), 'create', jsonb_build_object('id', pg_temp.u(410), 'customer', pg_temp.u(201),
+    'title', 'First project', 'category', null, 'starts', '2026-04-01'));
+end $$;
+select ok((select p.title = 'First project' and p.category is null and p.category_id is null from public.freelance_projects p
+  where p.id = pg_temp.u(410)), 'a project is created without a category');
+do $$ begin
+  perform public.project_work_v1(pg_temp.u(101), 'update', jsonb_build_object('id', pg_temp.u(410), 'customer', pg_temp.u(201),
+    'title', 'First project, changed', 'category', ' ', 'starts', '2026-04-01', 'ends', '2026-04-30'));
+  perform public.project_work_v1(pg_temp.u(101), 'add', jsonb_build_object('id', pg_temp.u(510), 'project', pg_temp.u(410),
+    'kind', 'Time', 'label', 'Drawing', 'day', '2026-04-02', 'minutes', 960, 'sell', 80));
+end $$;
+select ok((select p.title = 'First project, changed' and p.category is null and p.ends = '2026-04-30' from public.freelance_projects p
+  where p.id = pg_temp.u(410)), 'it is changed without one, and an empty text is no category');
+do $$ begin insert into drafts values (3, pg_temp.invoice(101, 410)); end $$;
+select ok((select l ->> 'description' = 'First project, changed · Drawing' and (l ->> 'quantity')::numeric = 16
+  from drafts, jsonb_array_elements(answer -> 'lines') l where n = 3), 'its work is invoiced: two days are sixteen hours');
 
 -- ── refusals ──
 select throws_ok($$select pg_temp.invoice(101, 403)$$, 'P0002', null, 'a project of another business is not found');

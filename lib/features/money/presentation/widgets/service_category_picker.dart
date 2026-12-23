@@ -2,16 +2,19 @@
 //
 // The one picker of a service category: the business's active categories, the one already held when it has been retired since
 // (it stays, marked, and is not offered to another record), and, when asked, a choice of none. A failed read of the categories
-// is shown under the picker by the shared failure view, with Try again; a business with no category yet is told where they
-// are made.
+// is shown under the picker by the shared failure view, with Try again. Whoever may save a category makes a new one from the
+// end of the list.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/dropdown_new_item.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/service_category.dart';
 import '../../providers/service_category_providers.dart';
+import 'service_category_sheet.dart';
 
 /// Picks one of the service categories of [workspaceId].
 class ServiceCategoryPicker extends ConsumerWidget {
@@ -48,6 +51,12 @@ class ServiceCategoryPicker extends ConsumerWidget {
   /// The chosen category, or null for none.
   final ValueChanged<ServiceCategory?> onChanged;
 
+  /// Asks for a new category and chooses it.
+  Future<void> _add(BuildContext context, WidgetRef ref) async {
+    final made = await addServiceCategory(context, ref, workspaceId);
+    if (made != null && context.mounted) onChanged(made);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -61,8 +70,8 @@ class ServiceCategoryPicker extends ConsumerWidget {
     ];
     final none = noneLabel;
     final chosen = options.any((c) => c.id == value) ? value : (none == null ? null : '');
-    final field = AppDropdownField<String>(
-      key: dropdownKey,
+    final field = DropdownWithNew(
+      dropdownKey: dropdownKey,
       fieldKey: fieldKey,
       label: l10n.servicesCategory,
       value: chosen,
@@ -71,6 +80,10 @@ class ServiceCategoryPicker extends ConsumerWidget {
         if (none != null) ('', none),
         for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
       ],
+      newLabel: l10n.servicesCategoryNew,
+      onNew: read.hasValue && ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)
+          ? () => _add(context, ref)
+          : null,
       onChanged: failed ? null : (v) => onChanged(options.where((c) => c.id == v).firstOrNull),
     );
     if (error == null) return field;

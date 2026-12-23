@@ -48729,10 +48729,6 @@
   "@projectsChangeRefused": {
     "description": "Shown when a project change was not confirmed by the server."
   },
-  "projectsChooseCategory": "Select a category",
-  "@projectsChooseCategory": {
-    "description": "Shown under the category picker of a project when none is chosen."
-  },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
     "description": "Shown under the customer picker of a project when none is chosen."
@@ -48764,6 +48760,10 @@
   "projectsCreateDraft": "Create draft",
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsCustomersLoading": "Loading customers…",
+  "@projectsCustomersLoading": {
+    "description": "Under the customer list while it is read"
   },
   "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
   "@projectsDraftUnavailable": {
@@ -48882,24 +48882,6 @@
   "@projectsGone": {
     "description": "Shown on a project's page when the project it names is not among the business's projects."
   },
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
-  "@projectsHeaderLine": {
-    "description": "Line under an open project's title: its customer, category and period.",
-    "placeholders": {
-      "customer": {
-        "type": "String"
-      },
-      "category": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
   "projectsInvoice": "Invoice time and sales",
   "@projectsInvoice": {
     "description": "Button of a project that puts its open recorded time and sales into one invoice draft and opens it."
@@ -48928,24 +48910,6 @@
   "@projectsKindTime": {
     "description": "Kind of project entry: billable working time."
   },
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "@projectsListLine": {
-    "description": "A project's line in the list: its category, customer and period.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      },
-      "customer": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
@@ -48954,9 +48918,17 @@
   "@projectsMenu": {
     "description": "Entry of the Sales menu that opens the freelance projects."
   },
+  "projectsMore": "More",
+  "@projectsMore": {
+    "description": "Opens the fields of a project that are rarely needed"
+  },
   "projectsNew": "New project",
   "@projectsNew": {
     "description": "Button that opens the editor of a new project."
+  },
+  "projectsNewSupplier": "New supplier",
+  "@projectsNewSupplier": {
+    "description": "Last choice of the supplier list: makes a new supplier"
   },
   "projectsNoValue": "—",
   "@projectsNoValue": {
@@ -48969,6 +48941,18 @@
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsPeriod": "{starts} → {ends}",
+  "@projectsPeriod": {
+    "description": "The first and the last day of a project",
+    "placeholders": {
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
   },
   "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
   "@projectsProgress": {
@@ -49035,6 +49019,10 @@
   "projectsShowOnCalendar": "Show on calendar (optional)",
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
+  },
+  "projectsSuppliersLoading": "Loading suppliers…",
+  "@projectsSuppliersLoading": {
+    "description": "Under the supplier list while it is read"
   },
   "projectsTimeInvalid": "Choose a valid local time",
   "@projectsTimeInvalid": {
@@ -57463,6 +57451,10 @@
   "servicesCategory": "Category",
   "@servicesCategory": {
     "description": "#3552 the service editor: the group the service is listed under"
+  },
+  "servicesCategoryNew": "New category",
+  "@servicesCategoryNew": {
+    "description": "Last choice of the category list: makes a new category"
   },
   "servicesCategoryNone": "No category",
   "@servicesCategoryNone": {

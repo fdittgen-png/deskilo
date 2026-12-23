@@ -37239,9 +37239,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Änderungen konnten nicht bestätigt werden. Prüfen Sie Daten, Berechtigungen und Sätze und aktualisieren Sie dann.';
 
   @override
-  String get projectsChooseCategory => 'Wählen Sie eine Kategorie';
-
-  @override
   String get projectsChooseCustomer => 'Wählen Sie einen Kunden';
 
   @override
@@ -37265,6 +37262,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsCreateDraft => 'Entwurf erstellen';
+
+  @override
+  String get projectsCustomersLoading => 'Kunden werden geladen…';
 
   @override
   String get projectsDraftUnavailable =>
@@ -37351,16 +37351,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsGone => 'Dieses Projekt existiert nicht mehr.';
 
   @override
-  String projectsHeaderLine(
-    String customer,
-    String category,
-    String starts,
-    String ends,
-  ) {
-    return '$customer · $category · $starts → $ends';
-  }
-
-  @override
   String get projectsInvoice => 'Zeit und Verkäufe abrechnen';
 
   @override
@@ -37382,23 +37372,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsKindTime => 'Zeit';
 
   @override
-  String projectsListLine(
-    String category,
-    String customer,
-    String starts,
-    String ends,
-  ) {
-    return '$category · $customer · $starts → $ends';
-  }
-
-  @override
   String get projectsLogTime => 'Als abrechenbare Zeit erfassen';
 
   @override
   String get projectsMenu => 'Projekte';
 
   @override
+  String get projectsMore => 'Mehr';
+
+  @override
   String get projectsNew => 'Neues Projekt';
+
+  @override
+  String get projectsNewSupplier => 'Neuer Lieferant';
 
   @override
   String get projectsNoValue => '—';
@@ -37408,6 +37394,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsOwnWork => 'Eigene Arbeit';
+
+  @override
+  String projectsPeriod(String starts, String ends) {
+    return '$starts → $ends';
+  }
 
   @override
   String projectsProgress(
@@ -37450,6 +37441,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsShowOnCalendar => 'Im Kalender zeigen (optional)';
+
+  @override
+  String get projectsSuppliersLoading => 'Lieferanten werden geladen…';
 
   @override
   String get projectsTimeInvalid => 'Wählen Sie eine gültige Ortszeit';
@@ -44202,6 +44196,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Kategorie';
+
+  @override
+  String get servicesCategoryNew => 'Neue Kategorie';
 
   @override
   String get servicesCategoryNone => 'Keine Kategorie';

@@ -57582,12 +57582,6 @@ abstract class AppLocalizations {
   /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
   String get projectsChangeRefused;
 
-  /// Shown under the category picker of a project when none is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a category'**
-  String get projectsChooseCategory;
-
   /// Shown under the customer picker of a project when none is chosen.
   ///
   /// In en, this message translates to:
@@ -57635,6 +57629,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create draft'**
   String get projectsCreateDraft;
+
+  /// Under the customer list while it is read
+  ///
+  /// In en, this message translates to:
+  /// **'Loading customers…'**
+  String get projectsCustomersLoading;
 
   /// Shown when the draft of a project entry could not be opened.
   ///
@@ -57769,17 +57769,6 @@ abstract class AppLocalizations {
   /// **'This project no longer exists.'**
   String get projectsGone;
 
-  /// Line under an open project's title: its customer, category and period.
-  ///
-  /// In en, this message translates to:
-  /// **'{customer} · {category} · {starts} → {ends}'**
-  String projectsHeaderLine(
-    String customer,
-    String category,
-    String starts,
-    String ends,
-  );
-
   /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
   ///
   /// In en, this message translates to:
@@ -57822,17 +57811,6 @@ abstract class AppLocalizations {
   /// **'Time'**
   String get projectsKindTime;
 
-  /// A project's line in the list: its category, customer and period.
-  ///
-  /// In en, this message translates to:
-  /// **'{category} · {customer} · {starts} → {ends}'**
-  String projectsListLine(
-    String category,
-    String customer,
-    String starts,
-    String ends,
-  );
-
   /// Button that turns a scheduled event into billable time.
   ///
   /// In en, this message translates to:
@@ -57845,11 +57823,23 @@ abstract class AppLocalizations {
   /// **'Projects'**
   String get projectsMenu;
 
+  /// Opens the fields of a project that are rarely needed
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get projectsMore;
+
   /// Button that opens the editor of a new project.
   ///
   /// In en, this message translates to:
   /// **'New project'**
   String get projectsNew;
+
+  /// Last choice of the supplier list: makes a new supplier
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier'**
+  String get projectsNewSupplier;
 
   /// Stands for a value a project or entry does not have (no customer, no price).
   ///
@@ -57868,6 +57858,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Own work'**
   String get projectsOwnWork;
+
+  /// The first and the last day of a project
+  ///
+  /// In en, this message translates to:
+  /// **'{starts} → {ends}'**
+  String projectsPeriod(String starts, String ends);
 
   /// An open project's figures: logged hours against planned hours, net sales against the budget.
   ///
@@ -57939,6 +57935,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show on calendar (optional)'**
   String get projectsShowOnCalendar;
+
+  /// Under the supplier list while it is read
+  ///
+  /// In en, this message translates to:
+  /// **'Loading suppliers…'**
+  String get projectsSuppliersLoading;
 
   /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
   ///
@@ -68438,6 +68440,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get servicesCategory;
+
+  /// Last choice of the category list: makes a new category
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get servicesCategoryNew;
 
   /// #4529 service categories: servicesCategoryNone
   ///

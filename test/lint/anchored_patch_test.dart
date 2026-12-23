@@ -160,6 +160,10 @@ const _reviewed = {
   // search_path; its snapshot differs from 1165's only by the 'invoice' action and its two variables (CI's database job
   // confirms the replayed body). pgTAP 760 proves the action.
   'project_work_v1@1168',
+  // 1316 restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
+  // schema), which carries 1295's search for who issues alone; against that body the change is an empty category filed as
+  // none. pgTAP 762 creates, changes and invoices a project without one.
+  'project_work_v1@1316',
   // #4971: 1156 restates counter_offline_sync_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 0957's per-device source and 0965's line prices; against that body the one line that
   // changes is the cash tender naming the cash given (`'cash_given_minor', v_given`). pgTAP 754 asserts it.

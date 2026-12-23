@@ -48,7 +48,10 @@ class Project {
     this.budget,
   });
 
-  final String id, title, category, starts;
+  final String id, title, starts;
+
+  /// The label of the project's category, or the text kept from before; empty when the project has none.
+  final String category;
 
   /// The service category the project is grouped under; null for a text kept from before that names none of them.
   final String? categoryId;

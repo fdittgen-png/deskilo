@@ -26,13 +26,13 @@ begin
       else to_jsonb(b)-'bill'-'cost'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
  elsif op='create' then
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
-  insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',data->>'category',
+  insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',nullif(btrim(data->>'category'),''),
    (data->>'starts')::date,(data->>'ends')::date,(data->>'hours')::numeric,(data->>'budget')::numeric,nullif(data->>'category_id','')::uuid);
   return '{}';
  elsif op='update' then
   perform public.command_actor(w,'issueInvoices','standaloneInvoicing');
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
-  update public.freelance_projects set customer=(data->>'customer')::uuid,title=data->>'title',category=data->>'category',
+  update public.freelance_projects set customer=(data->>'customer')::uuid,title=data->>'title',category=nullif(btrim(data->>'category'),''),
    category_id=nullif(data->>'category_id','')::uuid,starts=(data->>'starts')::date,ends=(data->>'ends')::date,
    hours=(data->>'hours')::numeric,budget=(data->>'budget')::numeric
    where workspace_id=w and id=key_id returning * into p;

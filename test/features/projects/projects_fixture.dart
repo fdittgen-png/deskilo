@@ -129,6 +129,11 @@ Future<void> pumpProjects(
     WorkspacePermission.issueInvoices,
   },
   ServiceCategoryRepository? serviceCategories,
+  Future<List<Supplier>> Function()? suppliers,
+  Set<WorkspaceFeature> features = const {
+    WorkspaceFeature.standaloneInvoicing,
+    WorkspaceFeature.serviceCategories,
+  },
   Clock? clock,
 }) async {
   tester.view.physicalSize = size;
@@ -166,11 +171,9 @@ Future<void> pumpProjects(
         ...standardTestOverrides(serviceCategories: serviceCategories ?? categories(), clock: clock),
         projectCommandProvider.overrideWithValue(door.call),
         billingCustomersProvider.overrideWith((ref, w) async => [customer]),
-        suppliersProvider.overrideWith((ref, w) async => [supplier]),
+        suppliersProvider.overrideWith((ref, w) => suppliers?.call() ?? Future.value([supplier])),
         myPermissionsProvider.overrideWithValue(permissions),
-        enabledFeaturesSyncProvider.overrideWithValue({
-          WorkspaceFeature.standaloneInvoicing,
-        }),
+        enabledFeaturesSyncProvider.overrideWithValue(features),
       ],
       child: MaterialApp.router(
         locale: const Locale('en'),

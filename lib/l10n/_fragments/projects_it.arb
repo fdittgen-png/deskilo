@@ -9,8 +9,6 @@
   "projectsEmpty": "Ancora nessun progetto.",
   "projectsGone": "Questo progetto non esiste più.",
   "projectsColPeriod": "Periodo",
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
   "projectsNoValue": "—",
   "projectsOpenEnd": "…",
   "projectsUnlimited": "∞",
@@ -63,8 +61,12 @@
   "projectsChooseCustomer": "Seleziona un cliente",
   "projectsChooseProject": "Seleziona un progetto",
   "projectsChooseSupplier": "Seleziona un fornitore",
-  "projectsChooseCategory": "Seleziona una categoria",
   "projectsCategoryNotListed": "{category} · non è una categoria",
   "projectsEditProject": "Modifica progetto",
-  "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima."
+  "projectsEntriesOutside": "{count, plural, one{1 voce cade fuori dalle nuove date} other{{count} voci cadono fuori dalle nuove date}}: spostale prima.",
+  "projectsMore": "Altro",
+  "projectsSuppliersLoading": "Caricamento dei fornitori…",
+  "projectsCustomersLoading": "Caricamento dei clienti…",
+  "projectsNewSupplier": "Nuovo fornitore",
+  "projectsPeriod": "{starts} → {ends}"
 }

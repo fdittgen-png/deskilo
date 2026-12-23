@@ -18,10 +18,12 @@ class ProjectDraft {
     this.budget,
   });
 
-  final String id, title, category;
+  final String id, title;
 
-  /// The chosen service category, and [category] its label; null when a
-  /// project's kept text that names no category is saved without a pick.
+  /// The label of the chosen service category, or the text a project kept from before; null for none.
+  final String? category;
+
+  /// The chosen service category; null for none, or for a kept text that names none.
   final String? categoryId;
   final String? customer;
   final DateTime starts;

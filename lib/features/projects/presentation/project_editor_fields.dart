@@ -6,6 +6,7 @@
 // an event its supplier and, once one is chosen, the supplier's price.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -13,9 +14,12 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/widgets/service_category_picker.dart';
+import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_rules.dart';
-import 'project_editor.dart';
+import 'project_editor_state.dart';
+import 'project_people_fields.dart';
 import 'project_words.dart';
 
 
@@ -49,7 +53,19 @@ List<Widget> projectEditorFields(
             ? l10n.projectsFieldSellHourly
             : l10n.projectsFieldSell,
       ),
-    if (editor.supplied) ..._supplierFields(l10n, editor, refresh),
+    if (editor.supplied)
+      ProjectSupplierField(
+        key: const ValueKey('project-field-supplier'),
+        editor: editor,
+        onChosen: refresh,
+      ),
+    if (editor.costed)
+      _number(
+        editor,
+        ProjectField.cost,
+        kind == ProjectKind.time ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
+      ),
+    if (kind == ProjectKind.project) _More(editor: editor, onChosen: refresh),
   ];
 }
 
@@ -94,34 +110,10 @@ List<Widget> _projectFields(
   ProjectEditorState editor,
   VoidCallback refresh,
 ) => [
-  ServiceCategoryPicker(
-    key: const ValueKey('project-field-category'),
-    fieldKey: ProjectField.category,
-    workspaceId: editor.request.workspaceId,
-    value: editor.category?.id,
-    held: editor.request.project?.categoryId,
-    helper: switch ((editor.category, editor.unlinked)) {
-      (null, final text?) => l10n.projectsCategoryNotListed(text),
-      _ => null,
-    },
-    onChanged: (c) {
-      editor.category = c == null ? null : (id: c.id, label: c.label);
-      refresh();
-    },
-  ),
-  AppDropdownField<String>(
+  ProjectCustomerField(
     key: const ValueKey('project-field-customer'),
-    fieldKey: ProjectField.customer,
-    label: l10n.invoicingColCustomer,
-    value: editor.customer,
-    items: [
-      for (final c in editor.request.scope.contacts.customers.entries)
-        (c.key, c.value),
-    ],
-    onChanged: (v) {
-      editor.customer = v;
-      refresh();
-    },
+    editor: editor,
+    onChosen: refresh,
   ),
   _number(
     editor,
@@ -233,39 +225,6 @@ List<Widget> _timeFields(
   ];
 }
 
-List<Widget> _supplierFields(
-  AppLocalizations l10n,
-  ProjectEditorState editor,
-  VoidCallback refresh,
-) {
-  final scope = editor.request.scope;
-  final entries = scope.book.entriesOf(editor.project);
-  final hourly = editor.kind == ProjectKind.time;
-  return [
-    AppDropdownField<String>(
-      key: const ValueKey('project-field-supplier'),
-      fieldKey: ProjectField.supplier,
-      label: l10n.projectsFieldSupplier,
-      value: editor.supplier,
-      items: [
-        if (editor.sold) ('', l10n.projectsOwnWork),
-        for (final s in scope.contacts.suppliers.entries)
-          (s.key, [s.value, ...partnerRoles(entries, s.key)].join(' · ')),
-      ],
-      onChanged: (v) {
-        editor.supplier = v == '' ? null : v;
-        refresh();
-      },
-    ),
-    if (editor.costed)
-      _number(
-        editor,
-        ProjectField.cost,
-        hourly ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
-      ),
-  ];
-}
-
 /// The start time's problem, under its button.
 class _TimeProblem extends StatelessWidget {
   const _TimeProblem();
@@ -278,6 +237,51 @@ class _TimeProblem extends StatelessWidget {
       problem,
       key: const ValueKey('project-time-problem'),
       style: TextStyle(color: Theme.of(context).colorScheme.error),
+    );
+  }
+}
+
+/// The fields of a project that are rarely needed, folded away: its service category, while the business uses them.
+/// Open from the start when the project already has one.
+class _More extends ConsumerWidget {
+  const _More({required this.editor, required this.onChosen});
+
+  final ProjectEditorState editor;
+
+  /// Told after the choice is kept, to draw the form again.
+  final VoidCallback onChosen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.serviceCategories)) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    return ExpansionTile(
+      key: const ValueKey('project-more'),
+      title: Text(l10n.projectsMore),
+      initiallyExpanded: editor.category != null || editor.unlinked != null,
+      tilePadding: EdgeInsets.zero,
+      children: [
+        ServiceCategoryPicker(
+          key: const ValueKey('project-field-category'),
+          fieldKey: ProjectField.category,
+          workspaceId: editor.request.workspaceId,
+          value: editor.category?.id,
+          held: editor.request.project?.categoryId,
+          noneLabel: l10n.servicesCategoryNone,
+          helper: switch ((editor.category, editor.unlinked)) {
+            (null, final text?) => l10n.projectsCategoryNotListed(text),
+            _ => null,
+          },
+          onChanged: (c) {
+            editor
+              ..category = c == null ? null : (id: c.id, label: c.label)
+              ..unlinked = null;
+            onChosen();
+          },
+        ),
+      ],
     );
   }
 }

@@ -7,9 +7,14 @@
 // refusal of the server keeps the sheet open with what was typed. The category
 // is picked from the business's service categories; a failed read says so
 // through the shared failure view, and Try again reads them again.
+import 'dart:async';
+
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/service_category.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,6 +37,12 @@ Future<void> _type(WidgetTester tester, String field, String text) =>
       text,
     );
 
+/// Unfolds the fields that are rarely needed.
+Future<void> _more(WidgetTester tester) async {
+  await tester.tap(find.text('More'));
+  await settle(tester);
+}
+
 Future<void> _pick(WidgetTester tester, String field, String choice) async {
   await _tap(tester, 'project-field-$field');
   await tester.tap(find.text(choice).last);
@@ -47,11 +58,11 @@ void main() {
 
     await _tap(tester, 'project-editor-save');
     expect(find.text(en.projectsRequired), findsOneWidget);
-    expect(find.text(en.projectsChooseCategory), findsOneWidget);
     expect(find.text(en.projectsChooseCustomer), findsOneWidget);
     expect(door.callsOf('create'), isEmpty);
 
     await _type(tester, 'label', 'Website');
+    await _more(tester);
     await _pick(tester, 'category', 'Design');
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _type(tester, 'budget', '12,5');
@@ -80,6 +91,7 @@ void main() {
   ) async {
     await pumpProjects(tester, FakeProjectDoor(projects: []));
     await _tap(tester, 'projects-new');
+    await _more(tester);
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     await _tap(tester, 'project-field-category');
     expect(find.text('Design'), findsWidgets);
@@ -97,6 +109,7 @@ void main() {
       serviceCategories: categories,
     );
     await _tap(tester, 'projects-new');
+    await _more(tester);
     expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
     expect(find.text(en.readStateFailed), findsOneWidget);
 
@@ -121,7 +134,6 @@ void main() {
     );
     await _tap(tester, 'projects-new');
     await _type(tester, 'label', 'Audit');
-    await _pick(tester, 'category', 'Review');
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _pick(tester, 'unit', en.projectsUnitWeeks);
     await _type(tester, 'duration', '2');
@@ -238,6 +250,97 @@ void main() {
     expect(filed['day'], '2026-12-12');
     expect(filed['at_time'], isNotNull);
     expect(door.callsOf('add'), isEmpty);
+  });
+
+  testWidgets('a project needs a title and a customer only; without a category it is filed with none', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(tester, door);
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'House extension');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('create').single.$2;
+    expect((filed['category'], filed['category_id']), (null, null));
+  });
+
+  testWidgets('with the service categories switched off no category is asked', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(projects: []),
+      features: const {WorkspaceFeature.standaloneInvoicing},
+    );
+    await _tap(tester, 'projects-new');
+    expect(find.byKey(const ValueKey('project-editor-save')), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-field-category')), findsNothing);
+    expect(find.text('More'), findsNothing);
+  });
+
+  testWidgets('New category makes one from the project form and picks it', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(
+      tester,
+      door,
+      permissions: const {WorkspacePermission.issueInvoices, WorkspacePermission.workspaceSettings},
+    );
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'House extension');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _more(tester);
+    await _pick(tester, 'category', 'New category');
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('service-category-name')), matching: find.byType(TextField)),
+      'Building',
+    );
+    await _tap(tester, 'service-category-save');
+    await _tap(tester, 'project-editor-save');
+    expect(door.callsOf('create').single.$2['category'], 'Building');
+  });
+
+  testWidgets('suppliers that answer after the form is open fill its list; what was typed stays', (tester) async {
+    final late = Completer<List<Supplier>>();
+    final door = FakeProjectDoor();
+    await pumpProjects(tester, door, at: '/money/projects/p-1', suppliers: () => late.future);
+    await _tap(tester, 'project-add-purchase');
+    await _type(tester, 'label', 'Timber');
+    expect(find.text('Loading suppliers…'), findsOneWidget);
+    late.complete([supplier]);
+    await settle(tester);
+    expect(find.text('Loading suppliers…'), findsNothing);
+    await _pick(tester, 'supplier', 'Studio Nord');
+    await _type(tester, 'cost', '52.50');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('add').single.$2;
+    expect((filed['label'], filed['supplier']), ('Timber', 's-1'));
+  });
+
+  testWidgets('suppliers that could not be read are said in the form, and Try again reads them', (tester) async {
+    var fails = true;
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(),
+      at: '/money/projects/p-1',
+      suppliers: () async => fails ? throw StateError('suppliers unread') : [supplier],
+    );
+    await _tap(tester, 'project-add-purchase');
+    await _type(tester, 'label', 'Timber');
+    expect(find.byKey(const ValueKey('project-suppliers-retry')), findsOneWidget);
+    fails = false;
+    await _tap(tester, 'project-suppliers-retry');
+    expect(find.byKey(const ValueKey('project-suppliers-retry')), findsNothing);
+    expect(find.text('Timber'), findsOneWidget);
+    await _pick(tester, 'supplier', 'Studio Nord');
+  });
+
+  testWidgets('New customer and New supplier stand in their lists for whoever may add one', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(),
+      at: '/money/projects/p-1',
+      permissions: const {WorkspacePermission.issueInvoices, WorkspacePermission.managePurchases},
+    );
+    await _tap(tester, 'project-add-purchase');
+    await _pick(tester, 'supplier', 'New supplier');
+    expect(find.byKey(const ValueKey('supplier-tax-id')), findsOneWidget);
   });
 }
 

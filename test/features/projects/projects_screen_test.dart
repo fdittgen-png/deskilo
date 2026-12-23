@@ -53,7 +53,7 @@ void main() {
   testWidgets('on a phone each project is a card with its line', (tester) async {
     await pumpProjects(tester, FakeProjectDoor(), size: const Size(390, 844));
     expect(
-      find.text(en.projectsListLine('Design', 'Atelier Lumi', '2026-11-01', '…')),
+      find.text('Atelier Lumi · Design · 2026-11-01 → …'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('project-p-1')));
@@ -93,7 +93,7 @@ void main() {
     expect(find.text(shown), findsOneWidget);
     await _openProject(tester);
     expect(
-      find.text(en.projectsHeaderLine('Atelier Lumi', shown, '2026-11-01', '…')),
+      find.text('Atelier Lumi · $shown · 2026-11-01 → …'),
       findsOneWidget,
     );
   });
