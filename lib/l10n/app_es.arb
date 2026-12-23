@@ -3644,6 +3644,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Facturado por separado",
+  "billInvoicedSeparatelyHint": "Estos importes están en una factura propia. No forman parte del saldo de este mes.",
   "billMonthDocuments": "Los documentos del mes",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3656,6 +3658,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "En la factura {number}",
   "billOpenPositions": "Partidas pendientes",
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
@@ -21797,6 +21800,19 @@
   "refusalCounterTenders": "Los cobros no saldan exactamente esta venta, o uno de ellos no se acepta aquí.",
   "refusalCounterTill": "La caja no está lista para esto: ábrala primero, o ya está abierta o cerrada.",
   "refusalCounterUnsupported": "Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.",
+  "refusalCreditAlreadyUsed": "Este pago no se puede rechazar: el crédito que dejó ya paga la factura {number}. Deshaga eso primero.",
+  "@refusalCreditAlreadyUsed": {
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCreditAwaitsApproval": "Este crédito espera la aprobación de su pago. Apruebe o rechace primero ese pago.",
+  "@refusalCreditAwaitsApproval": {
+    "description": "Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet"
+  },
   "refusalCurrencyWithdrawn": "Esta moneda se retiró y ya no tiene curso legal. Elija la moneda en uso hoy.",
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
@@ -22441,6 +22457,14 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Regístrese pronto",
+  "rentalCancelCredit": "Abonar la factura",
+  "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
+  "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
+  "rentalCancelledOnInvoice": "Cancelado, en la factura {number}",
+  "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
+  "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
+  "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
+  "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura.",
   "repartitionAction": "Repartir un gasto",
   "repartitionAmount": "Importe total",
   "repartitionAmountLabel": "Importe",
@@ -28033,6 +28057,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
+  "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
+  "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
   "standaloneFieldService": "un servicio del catálogo que está en oferta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28349,6 +28376,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} medio día} other{{count} medios días}}",
   "standaloneUnitHour": "hora",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

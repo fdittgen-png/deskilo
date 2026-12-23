@@ -17,6 +17,10 @@ import 'workspace_timezone_read.dart';
 /// The payment of a match row, read beside it: the row points at the ledger twice, so the key names which entry.
 const _partPayment = 'ledger_entries!invoice_match_payments_payment_ledger_id_fkey';
 
+/// The request a match row was made with, read beside it: a row without one, or whose request the reader may not see, is
+/// left out.
+const _partRequest = 'events!invoice_match_payments_event_id_fkey!inner';
+
 /// #2591 C1 — the invoice reads, with their own client. The bodies are the
 /// ones that lived in the money repository's part files.
 class SupabaseInvoiceQueries implements InvoiceQueries {
@@ -73,6 +77,22 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       for (final row in rows)
         (row['payment_ledger_id'] as String, (row['amount_cents'] as num).toInt()),
     ];
+  }
+
+  @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async {
+    // Paged to the end: a list cut at the server's cap would offer a credit that waits.
+    final rows = await fetchAllPages(
+      table: 'invoice_match_payments',
+      build: () => _client
+          .from('invoice_match_payments')
+          .select('id, credit_ledger_id, request:$_partRequest(status)')
+          .eq('workspace_id', workspaceId)
+          .not('credit_ledger_id', 'is', null)
+          .eq('request.status', 'pending')
+          .order('id', ascending: true),
+    );
+    return {for (final row in rows) row['credit_ledger_id'] as String};
   }
 
   @override

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:meta/meta.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -52,6 +54,12 @@ enum KnownRefusal {
 
   /// DKI11: nothing is to be paid back on this credit note; it only lowers what its invoice still owes, or was paid back.
   creditNoteNothingToRefund,
+
+  /// DKI12: the credit was left by a payment that still waits for its approval; it pays nothing until then.
+  creditAwaitsApproval,
+
+  /// DKI13: a payment is not rejected while the credit it left already pays an invoice; the details name that invoice.
+  creditAlreadyUsed,
 
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
@@ -147,6 +155,8 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki05: KnownRefusal.changedMeanwhile,
   DkCode.dki06: KnownRefusal.changedMeanwhile,
   DkCode.dki11: KnownRefusal.creditNoteNothingToRefund,
+  DkCode.dki12: KnownRefusal.creditAwaitsApproval,
+  DkCode.dki13: KnownRefusal.creditAlreadyUsed,
   // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
@@ -266,6 +276,12 @@ String? knownRefusalText(AppLocalizations l10n, Object error) =>
         l10n.refusalPersonalHomeHostsNoWorkspace,
       KnownRefusal.currencyWithdrawn => l10n.refusalCurrencyWithdrawn,
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
+      KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
+      // Without the number there is nothing to undo by name: the caller keeps its own words.
+      KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
+        final number? => l10n.refusalCreditAlreadyUsed(number),
+        null => null,
+      },
       final KnownRefusal other => _counterRefusalText(l10n, other),
       null => null,
     };
@@ -303,6 +319,18 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,
       _ => _tillInvoiceRefusalText(l10n, refusal),
     };
+
+/// The invoice number the details of [error] name, as {"number": "INV-7"}; null when they name none.
+String? _invoiceNumberIn(Object error) {
+  try {
+    return switch (jsonDecode(serverErrorDetails(error) ?? '')) {
+      {'number': final String number} when number.isNotEmpty => number,
+      _ => null,
+    };
+  } on FormatException {
+    return null;
+  }
+}
 
 /// #4970, #5031 -- the refusals of an invoice paid at the till, and of its reversal.
 String? _tillInvoiceRefusalText(AppLocalizations l10n, KnownRefusal refusal) => switch (refusal) {

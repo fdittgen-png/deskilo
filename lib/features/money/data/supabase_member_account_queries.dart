@@ -77,7 +77,33 @@ class SupabaseMemberAccountQueries implements MemberAccountQueries {
         .eq('member_id', memberId)
         .order('created_at', ascending: false)
         .order('id', ascending: true));
-    return _counted(rows, ledgerArea(memberId), memberId);
+    // When this read fails, the ledger's fails with it: a rental would else be
+    // shown as still owed, beside a balance that leaves it out.
+    final invoiceOf = await _ownInvoices(memberId);
+    return [
+      for (final e in _counted(rows, ledgerArea(memberId), memberId))
+        if (invoiceOf[e.id] case final number?) e.copyWith(ownInvoiceNumber: number) else e,
+    ];
+  }
+
+  /// The number of the invoice each charge of [memberId] is on by itself, by
+  /// the charge's ledger entry. A voided invoice has let its charges go.
+  Future<Map<String, String>> _ownInvoices(String memberId) async {
+    final rows = await fetchAllPages(
+      table: 'reservation_charges',
+      build: () => _client
+          .from('reservation_charges')
+          .select('id, ledger_charge_id, invoices(number)')
+          .eq('member_id', memberId)
+          .not('invoice_id', 'is', null)
+          .order('id', ascending: true),
+    );
+    return {
+      for (final row in rows)
+        if (JsonReader.of(row, context: 'invoiced rental') case final r)
+          r.string('ledger_charge_id'):
+              JsonReader.of(row['invoices'], context: 'invoice of a rental').string('number'),
+    };
   }
 
   @override

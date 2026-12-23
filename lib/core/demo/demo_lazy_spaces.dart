@@ -19,6 +19,7 @@ import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
 import 'demo_space_listing.dart';
 import 'demo_space_orders.dart' show demoCustomerOrders;
+import 'demo_space_rentals.dart' show demoRentalChargesMade;
 import 'demo_space_stores.dart';
 import 'demo_spaces.dart';
 import 'demo_studio_space.dart';
@@ -222,6 +223,8 @@ class DemoLazySpaces {
         demoCustomerOrders(_home, key);
       };
     }
+    // a draft bills the space's own rentals
+    space.money.standaloneInvoiceCommands.rentals ??= () => demoRentalChargesMade(_home, key);
     return _issuingBusiness(space);
   }
 

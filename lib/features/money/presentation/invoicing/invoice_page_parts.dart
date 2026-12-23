@@ -438,7 +438,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
   }) async {
     if (!on && !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) return;
     if (!context.mounted) return;
-    await InvoiceCreditNoteSheet(context, ref, invoice, all).show();
+    await InvoiceCreditNoteSheet(context, invoice, all).show();
   }
 
   /// The entries in their worded sections; a header has no action.
