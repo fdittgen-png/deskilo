@@ -8,7 +8,7 @@ import '../domain/recording_reference.dart';
 export '../domain/recording_reference.dart';
 
 /// Explicit destinations win. Older guides still resolve from their screen
-/// steps. Record-specific pages open their chooser; no object is guessed.
+/// steps. The page of one record stays its pattern; no record is guessed.
 String? guideStepRoute(List<GuideStep> steps, GuideStep step) {
   if (step.destination case final destination?) return destination;
   final own = guideSurfaceRoutes[recorderRegistry.action(step.action)?.surface];
@@ -21,7 +21,7 @@ String? guideStepRoute(List<GuideStep> steps, GuideStep step) {
     final s = steps[i];
     if (s.destination != null) return s.destination;
     if (s.action == RecorderActions.uiOpenScreen) {
-      return guidePageForTarget(s.target);
+      return guidePageOf(s.target);
     }
     final named =
         guideSurfaceRoutes[recorderRegistry.action(s.action)?.surface];

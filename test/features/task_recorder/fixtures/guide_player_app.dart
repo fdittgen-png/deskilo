@@ -140,6 +140,8 @@ Future<ProviderContainer> pumpPlayer(
   WidgetTester tester, {
   Widget form = const PlayerForm(),
   double width = 900,
+  List<String> pages = const ['/members', '/me'],
+  String start = '/members',
 }) async {
   tester.view.physicalSize = Size(width, 1400);
   tester.view.devicePixelRatio = 1;
@@ -159,10 +161,9 @@ Future<ProviderContainer> pumpPlayer(
   );
   addTearDown(container.dispose);
   final router = GoRouter(
-    initialLocation: '/members',
+    initialLocation: start,
     routes: [
-      GoRoute(path: '/members', builder: (_, _) => form),
-      GoRoute(path: '/me', builder: (_, _) => form),
+      for (final page in pages) GoRoute(path: page, builder: (_, _) => form),
     ],
   );
   addTearDown(router.dispose);

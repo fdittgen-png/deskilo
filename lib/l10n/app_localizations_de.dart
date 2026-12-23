@@ -21200,6 +21200,39 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Öffnen Sie die gemeinte Rechnung.',
+      'booking': 'Öffnen Sie die gemeinte Buchung.',
+      'conversation': 'Öffnen Sie die gemeinte Unterhaltung.',
+      'count': 'Öffnen Sie die gemeinte Zählung.',
+      'customer': 'Öffnen Sie den gemeinten Kunden.',
+      'engagement': 'Öffnen Sie den gemeinten Auftrag.',
+      'invoice': 'Öffnen Sie die gemeinte Rechnung.',
+      'item': 'Öffnen Sie den gemeinten Artikel.',
+      'level': 'Öffnen Sie die gemeinte Etage.',
+      'member': 'Öffnen Sie das gemeinte Mitglied.',
+      'movement': 'Öffnen Sie die gemeinte Bewegung.',
+      'order': 'Öffnen Sie die gemeinte Bestellung.',
+      'organisation': 'Öffnen Sie die gemeinte Organisation.',
+      'place': 'Öffnen Sie den gemeinten Platz.',
+      'plan': 'Öffnen Sie den gemeinten Tarif.',
+      'project': 'Öffnen Sie das gemeinte Projekt.',
+      'purchaseOrder': 'Öffnen Sie die gemeinte Bestellung.',
+      'quote': 'Öffnen Sie das gemeinte Angebot.',
+      'report': 'Öffnen Sie den gemeinten Bericht.',
+      'request': 'Öffnen Sie die gemeinte Anfrage.',
+      'session': 'Öffnen Sie den gemeinten Termin.',
+      'step': 'Öffnen Sie den gemeinten Schritt.',
+      'supplier': 'Öffnen Sie den gemeinten Lieferanten.',
+      'till': 'Öffnen Sie die gemeinte Kasse.',
+      'vatReturn': 'Öffnen Sie die gemeinte Umsatzsteuererklärung.',
+      'other': 'Öffnen Sie den gemeinten Eintrag.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Öffnen Sie den nächsten Bildschirm.';
 
   @override
@@ -21291,6 +21324,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guideHostWaiting => 'Auf das Ergebnis wird gewartet …';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Rechnung',
+      'booking': 'Buchung',
+      'conversation': 'Unterhaltung',
+      'count': 'Zählung',
+      'customer': 'Kunde',
+      'engagement': 'Auftrag',
+      'invoice': 'Rechnung',
+      'item': 'Artikel',
+      'level': 'Etage',
+      'member': 'Mitglied',
+      'movement': 'Bewegung',
+      'order': 'Bestellung',
+      'organisation': 'Organisation',
+      'place': 'Platz',
+      'plan': 'Tarif',
+      'project': 'Projekt',
+      'purchaseOrder': 'Bestellung',
+      'quote': 'Angebot',
+      'report': 'Bericht',
+      'request': 'Anfrage',
+      'session': 'Termin',
+      'step': 'Schritt',
+      'supplier': 'Lieferant',
+      'till': 'Kasse',
+      'vatReturn': 'Umsatzsteuererklärung',
+      'other': 'Eintrag',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Anleitung starten';
 
   @override
@@ -21300,6 +21366,43 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.';
+
+  @override
+  String get guideStepsChooseTitle => 'Schritte auswählen';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen Schritte ausgewählt',
+      one: '$chosen Schritt ausgewählt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'Keine auswählen';
+
+  @override
+  String get guideStepsTake => 'Anleitung erstellen';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Schritte',
+      one: '$count Schritt',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Schritte',
+      one: '$max Schritt',
+    );
+    return 'Diese Aufnahme hat $_temp0, eine Anleitung nimmt höchstens $_temp1 auf. Wählen Sie aus, welche sie enthält. Die Aufnahme behält alle.';
+  }
 
   @override
   String get handoffAcceptDifferences =>

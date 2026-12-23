@@ -19,6 +19,7 @@ import '../../../domain/stored_recording.dart';
 import '../../../guide/guide_compiler.dart';
 import '../../../providers/recorder_providers.dart';
 import '../../recorder_pages.dart';
+import '../../widgets/guide_steps_choice.dart';
 import '../guide_draft_screen.dart';
 import '../task_workbench_screen.dart' show refusalText;
 import 'task_wizard_rules.dart';
@@ -101,7 +102,8 @@ Future<void> makeGuide(
   final store = ref.read(guideStoreProvider);
   if (recording == null || store == null) return;
   try {
-    final guide = compileGuide(recording);
+    final guide = await guideWithinLimit(context, compileGuide(recording));
+    if (guide == null) return;
     final id = await store.add(guide);
     ref.invalidate(myGuidesProvider);
     if (!context.mounted) return;
@@ -182,7 +184,10 @@ Future<void> openGuideFromTaskFile(
     );
     return;
   }
+  guide = await guideWithinLimit(context, guide);
+  if (guide == null || !context.mounted) return;
+  final draft = guide;
   // Opened as a draft first: the person names it and keeps it.
-  await guideDraftPage.open<void>(context, GuideDraftScreen(guide: guide));
+  await guideDraftPage.open<void>(context, GuideDraftScreen(guide: draft));
   ref.invalidate(myGuidesProvider);
 }

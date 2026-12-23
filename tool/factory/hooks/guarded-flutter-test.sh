@@ -15,7 +15,7 @@
 # unless -j/--concurrency is given), samples the whole process tree every 2 s,
 # and SIGKILLs the tree when
 #   - one flutter_tester exceeds GUARD_TESTER_MB (default 3072 MB RSS), or
-#   - the tree together exceeds GUARD_TOTAL_MB (default 7168 MB RSS), or
+#   - the tree together exceeds GUARD_TOTAL_MB (default 5120 MB RSS; 7168 until 22 Dec 2026), or
 #   - the system's free-memory level (kern.memorystatus_level) drops below
 #     GUARD_MIN_LEVEL percent (default 25), or
 #   - the run lasts longer than GUARD_MAX_SECONDS (default 2400).
@@ -27,10 +27,14 @@
 set -u
 
 TESTER_MB=${GUARD_TESTER_MB:-3072}
-TOTAL_MB=${GUARD_TOTAL_MB:-7168}
+TOTAL_MB=${GUARD_TOTAL_MB:-5120}
 MIN_LEVEL=${GUARD_MIN_LEVEL:-25}
 MAX_SECONDS=${GUARD_MAX_SECONDS:-2400}
 LOG=${GUARD_LOG:-$(mktemp -t guarded-flutter-test).log}
+
+# 22 Dec 2026 (Coordinator, after four panics in an hour): the second long slot is off, and every run takes its memory from
+# the one budget of this Mac (~/.claude/lane-tools/ram.py) before it starts. GUARD_NO_SLOT2=0 brings the slot back.
+GUARD_NO_SLOT2=${GUARD_NO_SLOT2:-1}
 
 # Shared lock (owner, 22 Nov 2026): ONE guarded test run at a time on this Mac,
 # across all sessions. Parallel runs only queued behind the memory caps, killed
@@ -71,6 +75,9 @@ if (( unbundled > ${GUARD_MAX_FILES:-40} )) && [[ ${GUARD_BUNDLED:-0} != 1 ]]; t
   exit 2
 fi
 (( nfiles >= 1 && nfiles <= 5 )) && small=1
+# 22 Dec (Dev3): this file opens the whole app in many cases and needs 3.6 GB alone, just over the small lane's limit, so it
+# ended without a verdict. It goes to the long lane, which books more and keeps its own limits. No limit was raised.
+case " $* " in *nested_languages_test.dart*) small=0 ;; esac
 SMALL_LOCK=${GUARD_SMALL_LOCK_DIR:-/tmp/deskilo-guarded-small.lock}
 lane=long
 if [[ ${GUARD_NO_LOCK:-0} != 1 && $small == 1 ]]; then
@@ -147,6 +154,13 @@ elif [[ ${GUARD_NO_LOCK:-0} != 1 ]]; then
   trap 'rm -rf "$LOCK_DIR"' EXIT
 fi
 
+# Last step before the start, after every lock: whoever holds memory must not wait for anything else.
+need=4500; [[ $lane == small ]] && need=3400
+if ! python3 "$HOME/.claude/lane-tools/ram.py" take "tests-$lane" "$need" $$ "${GUARD_RAM_WAIT:-1500}" >&2; then
+  echo "GUARD: killed the test run — no room in memory for $need MB; nothing was run, no verdict."
+  exit 99
+fi
+
 args=("$@")
 has_concurrency=0
 for a in "${args[@]+"${args[@]}"}"; do
@@ -200,10 +214,15 @@ sample() {
 }
 
 kill_tree() {
-  local pids=$1
+  local pids=$1 left name
+  # 23 Dec (Coordinator): a run stopped here cannot remove its own compiled files, 400 to 850 MB each time (eleven of them
+  # took 5.5 GB in twenty minutes). The folders its programs name are remembered before the stop and removed after it.
+  left=$(ps -o args= -p "$(echo $pids | tr ' ' ',')" 2>/dev/null | grep -o 'flutter_tools\.[A-Za-z0-9]*' | sort -u)
   # Stop the parents first so nothing respawns, then everything.
   kill -STOP $pids 2>/dev/null
   kill -KILL $pids 2>/dev/null
+  sleep 1
+  for name in $left; do rm -rf "${TMPDIR:?}/$name"; done
 }
 
 start=$SECONDS
@@ -217,6 +236,10 @@ while kill -0 $root 2>/dev/null; do
   read -r maxT maxP total <<<"${line##*|}"
   level=$(sysctl -n kern.memorystatus_level 2>/dev/null || echo 100)
   eff_total=$TOTAL_MB; eff_level=$MIN_LEVEL
+  # 23 Dec (Coordinator): 87 runs in 15 hours were stopped 5 to 540 MB above their limit, with 40 to 75 % of the memory free,
+  # and had to run again. While at least GUARD_ROOM_LEVEL percent (50) is free, a run may go a fifth above its limit (long
+  # 6144 MB, small 4300 MB). Below that the limit holds as before, and a run that grows without end still stops at once.
+  (( level >= ${GUARD_ROOM_LEVEL:-50} )) && eff_total=$(( TOTAL_MB * 6 / 5 ))
   if [[ ${SLOT2:-0} != 1 && $lane == long && -d /tmp/deskilo-guarded-test-2.lock ]]; then
     (( eff_total > 5120 )) && eff_total=5120; (( eff_level > 10 )) && eff_level=10
   fi

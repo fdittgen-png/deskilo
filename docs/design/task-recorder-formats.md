@@ -7,9 +7,9 @@ a token, a request id or a value somebody typed.
 
 | File | Format id | Version | Reader |
 |---|---|---|---|
-| `*.json` (a recording) | `deskilo.task-recording` | `schema_version` 3 (reads 1 and 2) | `lib/features/task_recorder/domain/task_recording_codec.dart` (`decodeRecording`) |
+| `*.json` (a recording) | `deskilo.task-recording` | `schema_version` 4, or 3 without a page of one record (reads 1 to 3) | `lib/features/task_recorder/domain/task_recording_codec.dart` (`decodeRecording`) |
 | `*.deskilo-task.zip` (a task package) | `deskilo.task-package` | `package_version` 1, or 2 with a storyboard | `lib/features/task_recorder/package/task_package.dart` (`readTaskPackage`) |
-| `deskilo-guide.json` (a guide draft) | `deskilo.task-guide` | `schema_version` 3 (reads 1 and 2) | `lib/features/task_recorder/guide/guide_codec.dart` (`decodeGuideText`) |
+| `deskilo-guide.json` (a guide draft) | `deskilo.task-guide` | `schema_version` 4, or 3 without anything new in 4 (reads 1 to 3) | `lib/features/task_recorder/guide/guide_codec.dart` (`decodeGuideText`) |
 
 ## The recording
 
@@ -45,8 +45,19 @@ Schema-3 imports with missing or invalid page references are refused.
 
 Legacy schema-1 and schema-2 recordings remain readable. Their compiled guides
 must resolve every destination from known context or be repaired in the editor
-before playback. Private record IDs are never exported: record-specific route
-patterns resolve to the corresponding selection page.
+before playback.
+
+### Pages of one record (schema 4)
+
+A `page` may be the route pattern of one record's page, such as
+`/money/quotes/:id`. The rule is the pattern the router matched, when it is one
+of the registered routes (`uiRoutes`); there is no second list of such pages.
+The pattern says that a quote was open and never which one: no id, no query and
+no name of the record is in a recording, a guide, an export or the log.
+
+A recording states the oldest schema that can hold it: 4 with a page of one
+record, else 3. Its digest therefore stays the same. A file that states schema 3
+or older and holds such a page is refused.
 
 ### Values (since schema 2, opt-in)
 
@@ -129,12 +140,29 @@ jumps, loops, expressions or scripts. Limits (`GuideLimits`): 100 steps,
 5 recovery steps, 500 characters of text, 256 KiB.
 
 Schema 3 adds an optional `destination` to every kind of guide step, including
-instructions, manual steps and recovery. It is a registered parameter-free
-page or one of the four `/me?tab=…` destinations. The validator rejects external
+instructions, manual steps and recovery. It is a registered page or one of the four `/me?tab=…` destinations. The validator rejects external
 URLs, arbitrary query parameters and record IDs. Compilation carries each
 recorded step's explicit page, including its Me tab. Existing guides derive their page from their
-preceding navigation or registered screen action. Record-specific routes open
-the appropriate selection page, because exports do not store private IDs.
+preceding navigation or registered screen action.
+
+Schema 4 adds two things. A `destination` may be the pattern of one record's
+page. A perform step for a command may carry an `anchor`: the control that was
+tapped just before the command, which the ring points at while the step waits. A
+guide with neither is written as schema 3; a file that states 4 and has neither
+is read all the same.
+
+The player compares the pattern with the page on top. While a record of the kind
+is open, "Show me" stays on it, and another page of the same record opens for
+that record. While none is open, the pane asks for it ("Open the quote you
+mean.") and its button opens the list. The kind and, where the list does not lie
+above the page's address, the list come from the coverage manifest. Before the
+player leaves a page it asks through `LeaveGuards.leave`, also on a page without
+a guard of its own when somebody typed in a field.
+
+Of a refused command and its repetition (the same action, control and page) the
+compiler keeps the last attempt; the refused one goes, with the taps that led to
+it and were made again. A recording may compile to more than 100 steps: the app
+then asks which ones the guide takes, and the recording keeps them all.
 
 The draft editor lets authors change each destination and preview that step on
 the live form. Starting a draft with missing destinations keeps it in the editor;
