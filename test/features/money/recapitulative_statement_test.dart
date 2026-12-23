@@ -126,4 +126,23 @@ void main() {
       '2026-09,DE,123456789,"Kunde, GmbH",-15.05,1\r\n',
     );
   });
+
+  test('a customer\'s name stays text in the CSV, and the amount a number', () {
+    String row(String customer) => recapitulativeCsv([
+      RecapitulativeLine(
+        period: '2026-09',
+        country: 'DE',
+        vatNumber: '123456789',
+        customer: customer,
+        netCents: -1505,
+        invoices: 1,
+      ),
+    ]).split('\r\n')[1];
+    String written(String cell) => '2026-09,DE,123456789,$cell,-15.05,1';
+    expect(row('=Kunde'), written("'=Kunde"));
+    expect(row('@Kunde'), written("'@Kunde"));
+    expect(row('+Kunde, GmbH'), written('"\'+Kunde, GmbH"'));
+    expect(row('+49 30 123456'), written('+49 30 123456'));
+    expect(row('Kunde'), written('Kunde'));
+  });
 }

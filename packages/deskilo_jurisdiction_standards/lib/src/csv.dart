@@ -26,7 +26,18 @@ enum CsvDialect {
 
 final _control = RegExp(r'[\x00-\x1F\x7F]+');
 final _controlOrSemicolon = RegExp(r'[\x00-\x1F\x7F;]+');
-final _formulaStart = RegExp(r'^[=+\-@]');
+final _formulaStart = RegExp(r'^[=+\-@\t\r]');
+final _signedDigits = RegExp(r'^[+\-][0-9 ./()\-]+$');
+
+/// [text] as a spreadsheet keeps it as text: one whose first character could
+/// start a formula (`=`, `+`, `-`, `@`, a tab, a carriage return) gets a
+/// leading apostrophe. Pass text only, never a number or a date.
+///
+/// With [keepSignedDigits] a sign followed by nothing but digits, spaces,
+/// dots, slashes, hyphens and brackets stays as it is: a phone number such as
+/// `+33 6 12 34 56 78` in a file an importer reads.
+String csvText(String text, {bool keepSignedDigits = false}) =>
+    _formulaStart.hasMatch(text) && !(keepSignedDigits && _signedDigits.hasMatch(text)) ? "'$text" : text;
 
 /// [value] as one quoted CSV cell in [dialect].
 ///
@@ -57,7 +68,7 @@ String csvCell(
   if (maxLength != null && text.length > maxLength) {
     text = '${text.substring(0, maxLength - 1)}…';
   }
-  if (_formulaStart.hasMatch(text)) text = "'$text";
+  text = csvText(text);
   final escaped = switch (dialect) {
     CsvDialect.rfc4180 => text.replaceAll('"', '""'),
     CsvDialect.sage || CsvDialect.datev => text.replaceAll('"', "'"),
