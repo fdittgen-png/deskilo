@@ -35,9 +35,9 @@ update public.profiles set display_name = 'Ana Martin', first_name = 'Ana', last
        postal_code = '75001', city = 'Paris', country_code = 'FR' where id = pg_temp.u(3);
 -- the customers: two here, one of the other business
 insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, customer_capacity) values
-  (pg_temp.u(211), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'business'),
-  (pg_temp.u(212), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'business'),
-  (pg_temp.u(213), pg_temp.u(102), null, 'customer', 'delegated', 0, 'blocked', 'business');
+  (pg_temp.u(211), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'consumer'),
+  (pg_temp.u(212), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'consumer'),
+  (pg_temp.u(213), pg_temp.u(102), null, 'customer', 'delegated', 0, 'blocked', 'consumer');
 insert into public.billing_parties (member_id, workspace_id, company, street, city, postal_code, country_code)
 select pg_temp.u(c.id), pg_temp.u(c.ws), c.name, '2 rue Y', 'Pézenas', '34120', 'FR'
   from (values (211, 101, 'Atelier Plume'), (212, 101, 'Atelier Voisin'), (213, 102, 'Elsewhere')) c(id, ws, name);
