@@ -143,6 +143,6 @@ const personalWorkspaceSeparationAssessment = FeatureAssessment(
       'outages and account epochs. This does not prove the complete '
       'one-registration onboarding and external identity-provider flow, or '
       'the Android/iPhone/desktop acceptance of the wider personal rework; '
-      '#2560 remains open. Workspace operational data remains on its own '
+      '#3518 remains open. Workspace operational data remains on its own '
       'installation.',
 );
