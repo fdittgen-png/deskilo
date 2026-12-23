@@ -414,6 +414,23 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen)
 
+<!-- anchor: user.sessions.my-fees -->
+### Meine Honorare
+
+**Zielgruppe:** Mitglied
+
+Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben, sobald der Betrieb die Abrechnung bestätigt hat.
+
+**Schritte**
+
+1. Öffnen Sie unter **Ich** den **Kalender** und tippen Sie oben auf **Meine Honorare**. Die Schaltfläche erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
+2. Lesen Sie jeden Monat, den neuesten zuerst: jede Stunde mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar, und die Summe. Eine ausgefallene Stunde steht mit 0 da. Bei Anpassungen und Korrekturen steht, wofür sie sind.
+
+**Gut zu wissen**
+
+- Sie lesen nur Ihre eigenen Zeilen: nichts von einer anderen Lehrkraft und keine Zahlen des Betriebs.
+- Stimmt etwas nicht, sagen Sie es dem Betrieb. Ein bestätigter Monat ändert sich nicht: Die Korrektur steht auf der nächsten Abrechnung.
+
 <!-- anchor: user.profile.profiles -->
 ### Profile: ein Konto, mehrere Spaces
 
@@ -5519,6 +5536,32 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 - Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
 - Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
+
+<!-- anchor: user.sessions.fees -->
+### Honorarabrechnungen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde verdient. Eine Abrechnung je Lieferant und Monat sammelt die gegebenen Stunden, sagt, was Sie dafür schulden, und sorgt dafür, dass Sie es nur einmal schulden.
+
+**Schritte**
+
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt.
+2. Öffnen Sie **Honorarabrechnungen** im Menü, wählen Sie Monat und Lieferant und tippen Sie auf **Abrechnung erstellen**. Jede Stunde ist eine Zeile mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar; eine ausgefallene Stunde steht mit 0 da. **Aktualisieren** liest die Stunden und die Honorare neu.
+3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
+4. Tippen Sie auf **Anpassung hinzufügen** für einen Betrag neben den Stunden, etwa Fahrtkosten. Mit einem Minuszeichen wird er abgezogen.
+5. Wenn der Monat vorbei ist, tippen Sie auf **Abrechnung bestätigen**. Die Frage sagt, was geschuldet wird. Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.
+6. Wenn die Rechnung des Lieferanten kommt, erfassen Sie sie unter **Einkäufe** und tippen Sie in der Abrechnung auf **Rechnung des Lieferanten verknüpfen**. Das geht vor und nach dem Bestätigen.
+
+**Gut zu wissen**
+
+- Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
+- Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
+- **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
+- Wurde der Beleg abgelehnt, wird durch ihn nichts geschuldet: Tippen Sie auf **Beleg neu erstellen**, oder verknüpfen Sie eine andere Rechnung.
+- Ein bestätigter Monat bleibt, wie er ist. Tippen Sie in der nächsten Abrechnung auf **Frühere Stunde korrigieren**, wählen Sie die Stunde und geben Sie das richtige Honorar ein: Nur der fehlende oder zu viel gezahlte Betrag kommt dort hinzu.
+- Angestellte erhalten kein Honorar und keine Abrechnung. Ein Honorar, mit dem eine bestätigte Stunde abgerechnet wurde, lässt sich beenden, aber nicht ändern.
+- DesKilo zahlt die Lehrkraft nicht, stellt ihre Rechnung nicht aus und behält keine Steuer ein.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse

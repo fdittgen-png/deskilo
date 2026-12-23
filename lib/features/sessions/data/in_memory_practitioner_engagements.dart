@@ -32,6 +32,9 @@ class InMemoryPractitionerEngagements implements PractitionerEngagementReader {
   final bool purchases;
 
   final Map<String, List<PractitionerEngagement>> _engagements;
+
+  /// Every engagement of [workspaceId], as it stands now.
+  List<PractitionerEngagement> held(String workspaceId) => [...?_engagements[workspaceId]];
   int _next = 0;
 
   static PostgrestException _refused(String detail, String message) =>

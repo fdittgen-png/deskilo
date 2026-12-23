@@ -28,6 +28,8 @@ export 'package:deskilo/features/money/providers/purchase_providers.dart';
 export 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
 export 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 export 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+export 'package:deskilo/features/money/providers/supplier_providers.dart'
+    show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 export 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 export 'package:deskilo/features/money/providers/till_providers.dart';
 export 'package:deskilo/features/plan/providers/accessory_providers.dart';

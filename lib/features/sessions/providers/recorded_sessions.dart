@@ -51,6 +51,9 @@ String _practitioner(PractitionerKeys keys, String name, {String? id}) {
   return recordingName(keys.byId[own] ?? keys.byName[_nameKey(name)] ?? own ?? _nameKey(name), name);
 }
 
+/// The invented name of the practitioner [name] for the records of another file, as [_practitioner] makes it here.
+String recordingPractitionerName(PractitionerKeys keys, String name, {String? id}) => _practitioner(keys, name, id: id);
+
 /// The practitioner [p] under an invented name; the public lines are free text and become a reference.
 SessionPractitioner recordingPractitioner(SessionPractitioner p) => SessionPractitioner(
   id: p.id,

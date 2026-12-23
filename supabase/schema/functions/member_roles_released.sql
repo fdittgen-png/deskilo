@@ -13,7 +13,7 @@ declare
   v_erasure boolean := coalesce(current_setting('deskilo.member_erasure', true), '') = 'on';
 begin
   select coalesce(jsonb_agg(jsonb_build_object('practitioner', p.id, 'name', p.display_name,
-           'future', (select count(*) from public.sessions s where s.practitioner_id = p.id
+           'future', (select count(*) from public.sessions s join public.session_leaders l on l.session_id = s.id where l.practitioner_id = p.id
                         and s.state = 'scheduled' and s.starts_at > now()))), '[]'::jsonb)
     into v_teachers
     from public.session_practitioners p

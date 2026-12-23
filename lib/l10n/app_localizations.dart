@@ -50798,6 +50798,24 @@ abstract class AppLocalizations {
   /// **'View'**
   String get myReservationsView;
 
+  /// sentence above a teacher’s own fee statements
+  ///
+  /// In en, this message translates to:
+  /// **'The statements confirmed for the sessions you gave, the latest month first.'**
+  String get mySessionFeesIntro;
+
+  /// a teacher’s own page while no statement with their sessions was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'No statement of your fees has been confirmed yet.'**
+  String get mySessionFeesNone;
+
+  /// title of a teacher’s own page of fee statements, and the button that opens it from their calendar
+  ///
+  /// In en, this message translates to:
+  /// **'My fees'**
+  String get mySessionFeesTitle;
+
   /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
   ///
   /// In en, this message translates to:
@@ -63953,6 +63971,60 @@ abstract class AppLocalizations {
   /// **'This business sells its passes to its clients only.'**
   String get refusalSessionGuestPurchaseOff;
 
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher
+  ///
+  /// In en, this message translates to:
+  /// **'A class is led by a teacher. Put a teacher first.'**
+  String get refusalSessionLeadTeacher;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is given by one person.'**
+  String get refusalSessionLeaderAppointment;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderNotActive
+  ///
+  /// In en, this message translates to:
+  /// **'One of the people named is not an active practitioner here. Choose someone else.'**
+  String get refusalSessionLeaderNotActive;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderService
+  ///
+  /// In en, this message translates to:
+  /// **'One of the teachers does not give this service. Add the service to them, or make them an organiser.'**
+  String get refusalSessionLeaderService;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTaken
+  ///
+  /// In en, this message translates to:
+  /// **'One of the people who lead this class is already taken at that time.'**
+  String get refusalSessionLeaderTaken;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTwice
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is named twice. Name everyone who leads the class once.'**
+  String get refusalSessionLeaderTwice;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'This person does not teach this session.'**
+  String get refusalSessionLeaderUnknown;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadersFrozen
+  ///
+  /// In en, this message translates to:
+  /// **'This session is over. Who led it stays as it is.'**
+  String get refusalSessionLeadersFrozen;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadersTooMany
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One person leads a class here at most.} other{At most {count} people lead a class here.}}'**
+  String refusalSessionLeadersTooMany(int count);
+
   /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
   ///
   /// In en, this message translates to:
@@ -64006,6 +64078,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}'**
+  String refusalSessionPlacesBooked(int count);
 
   /// a session refusal: the practitioner chosen is not free at that time
   ///
@@ -71121,6 +71199,640 @@ abstract class AppLocalizations {
   /// **'Engagements'**
   String get sessionEngagementsTitle;
 
+  /// button and title: adds an amount beside the sessions of a statement
+  ///
+  /// In en, this message translates to:
+  /// **'Add an adjustment'**
+  String get sessionFeeAddAdjustment;
+
+  /// the mark of a line written by hand beside the sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get sessionFeeAdjustment;
+
+  /// below the amount of an adjustment
+  ///
+  /// In en, this message translates to:
+  /// **'With a minus sign it is taken off.'**
+  String get sessionFeeAdjustmentHelper;
+
+  /// field: an amount of money
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get sessionFeeAmount;
+
+  /// under the field: an adjustment is not zero
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount other than zero.'**
+  String get sessionFeeAmountMissing;
+
+  /// how many of the people booked on a session came
+  ///
+  /// In en, this message translates to:
+  /// **'{attended, plural, one{{attended} person came} other{{attended} people came}} · {booked, plural, one{{booked} place booked} other{{booked} places booked}}'**
+  String sessionFeeAttendance(int attended, int booked);
+
+  /// a choice: the fee is counted per hour
+  ///
+  /// In en, this message translates to:
+  /// **'Per hour'**
+  String get sessionFeeBasisHour;
+
+  /// a choice: the fee is counted per session
+  ///
+  /// In en, this message translates to:
+  /// **'Per session'**
+  String get sessionFeeBasisSession;
+
+  /// button: makes the bill of a confirmed statement again after it was rejected
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill again'**
+  String get sessionFeeBillAgain;
+
+  /// the supplier’s invoice filed beside an approved bill; number is a reference, the invoice's own number as printed on it
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier’s invoice {number} is filed with it.'**
+  String sessionFeeBillEvidence(String number);
+
+  /// a statement is owed by a bill the business made itself; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'By a bill of {amount} the business made itself. It is its own record, not an invoice of the teacher.'**
+  String sessionFeeBillGenerated(String amount);
+
+  /// a statement is owed by the supplier’s invoice; number is its number, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'By the supplier’s invoice {number} of {amount}.'**
+  String sessionFeeBillInvoice(String number, String amount);
+
+  /// a bill without the supplier’s number on it
+  ///
+  /// In en, this message translates to:
+  /// **'Bill without a number'**
+  String get sessionFeeBillNoNumber;
+
+  /// button: opens the bill of a statement
+  ///
+  /// In en, this message translates to:
+  /// **'Open the bill'**
+  String get sessionFeeBillOpen;
+
+  /// why no bill is made again when the business awaits the invoices
+  ///
+  /// In en, this message translates to:
+  /// **'The bill was rejected or withdrawn. Link another invoice.'**
+  String get sessionFeeBillRejectedAwaits;
+
+  /// heading: how a statement is owed
+  ///
+  /// In en, this message translates to:
+  /// **'How it is owed'**
+  String get sessionFeeBillTitle;
+
+  /// a session on a fee statement that did not take place
+  ///
+  /// In en, this message translates to:
+  /// **'Called off'**
+  String get sessionFeeCalledOff;
+
+  /// button and title: changes a fee that paid nothing yet
+  ///
+  /// In en, this message translates to:
+  /// **'Change the fee'**
+  String get sessionFeeChange;
+
+  /// button: confirms a fee statement
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the statement'**
+  String get sessionFeeConfirm;
+
+  /// what confirming does when the invoice is awaited; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'No bill is made. {amount} is owed once the supplier’s invoice is linked.'**
+  String sessionFeeConfirmAwaits(String amount);
+
+  /// the last sentence of the question before a statement is confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'After that the lines no longer change, and each teacher reads their own.'**
+  String get sessionFeeConfirmFinal;
+
+  /// what confirming does when the invoice is linked; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'The linked invoice of {amount} is the bill. No other one is made.'**
+  String sessionFeeConfirmLinked(String amount);
+
+  /// what confirming does; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'A bill of {amount} is made. A second person approves it, and only then it is owed.'**
+  String sessionFeeConfirmMakesBill(String amount);
+
+  /// what confirming does with a total of zero
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is owed, so no bill is made.'**
+  String get sessionFeeConfirmNothing;
+
+  /// how many sessions are left for the next statement
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session stays open and comes on the next statement.} other{{count} sessions stay open and come on the next statement.}}'**
+  String sessionFeeConfirmOpen(int count);
+
+  /// why a statement cannot be confirmed yet; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The month is not over: it can be confirmed from {day}.'**
+  String sessionFeeConfirmRunning(String day);
+
+  /// the title of the question before a statement is confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this fee statement?'**
+  String get sessionFeeConfirmTitle;
+
+  /// button and title: corrects a session of a confirmed statement
+  ///
+  /// In en, this message translates to:
+  /// **'Correct an earlier session'**
+  String get sessionFeeCorrect;
+
+  /// field: what the session should have been paid
+  ///
+  /// In en, this message translates to:
+  /// **'The right fee'**
+  String get sessionFeeCorrectFee;
+
+  /// under the field: a fee is zero or more
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the fee, zero or more.'**
+  String get sessionFeeCorrectFeeMissing;
+
+  /// the sentence at the top of the correction form
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmed statement stays as it is. The amount missing or paid too much comes on this one.'**
+  String get sessionFeeCorrectHint;
+
+  /// field: the confirmed session to correct
+  ///
+  /// In en, this message translates to:
+  /// **'Session'**
+  String get sessionFeeCorrectSession;
+
+  /// under the field: no session was chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the session.'**
+  String get sessionFeeCorrectSessionMissing;
+
+  /// the mark of a line that corrects a session confirmed before; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Correction of {day}'**
+  String sessionFeeCorrection(String day);
+
+  /// button: accepts exactly this difference; amount arrives formatted with its currency and sign
+  ///
+  /// In en, this message translates to:
+  /// **'Accept {amount}'**
+  String sessionFeeDifferenceAccept(String amount);
+
+  /// a line on a statement whose difference to the invoice was accepted; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Difference to the statement accepted: {amount}'**
+  String sessionFeeDifferenceAccepted(String amount);
+
+  /// label: the invoice less the statement
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get sessionFeeDifferenceAmount;
+
+  /// button: leaves a difference undecided
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get sessionFeeDifferenceBack;
+
+  /// below the amounts of a difference
+  ///
+  /// In en, this message translates to:
+  /// **'If you accept it, the invoice is what is owed. Otherwise nothing changes.'**
+  String get sessionFeeDifferenceHint;
+
+  /// label: the amount of the supplier’s invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get sessionFeeDifferenceInvoice;
+
+  /// a warning on a statement whose linked invoice has another amount; amounts arrive formatted with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'The linked invoice is {invoice}, the statement {statement}: a difference of {difference} that nobody accepted.'**
+  String sessionFeeDifferenceOpen(
+    String invoice,
+    String statement,
+    String difference,
+  );
+
+  /// label: the amount of the statement
+  ///
+  /// In en, this message translates to:
+  /// **'Statement'**
+  String get sessionFeeDifferenceStatement;
+
+  /// the title of the question about an invoice of another amount than the statement
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts differ'**
+  String get sessionFeeDifferenceTitle;
+
+  /// below sessionFeeDifferenceOpen on a confirmed statement: the two ways to settle the difference
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.'**
+  String get sessionFeeDifferenceWays;
+
+  /// button and title: ends a fee that paid already
+  ///
+  /// In en, this message translates to:
+  /// **'End the fee'**
+  String get sessionFeeEnd;
+
+  /// why a fee is only ended; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed statement paid with this fee until {day}. It can be ended, and another one set from then on.'**
+  String sessionFeeEndHint(String day);
+
+  /// the services a fee is for: all of them
+  ///
+  /// In en, this message translates to:
+  /// **'Every service'**
+  String get sessionFeeEveryService;
+
+  /// since when a fee applies; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'from {day}'**
+  String sessionFeeFrom(String day);
+
+  /// from when until when a fee applies; days arrive formatted, the last is the last day it applies
+  ///
+  /// In en, this message translates to:
+  /// **'from {from} to {until}'**
+  String sessionFeeFromTo(String from, String until);
+
+  /// field: what an adjustment or a correction is for
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get sessionFeeLabel;
+
+  /// under the field: an adjustment or a correction needs a name
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it is for.'**
+  String get sessionFeeLabelMissing;
+
+  /// below the last day of a fee
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty while the fee goes on.'**
+  String get sessionFeeLastDayHint;
+
+  /// how many people cancelled a session late
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 late cancellation} other{{count} late cancellations}}'**
+  String sessionFeeLateCancelled(int count);
+
+  /// button: links the supplier’s invoice to the statement
+  ///
+  /// In en, this message translates to:
+  /// **'Link the supplier’s invoice'**
+  String get sessionFeeLink;
+
+  /// the choice of the invoice to link, when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'No bill of this supplier is free to link. Enter the invoice on the purchases page first.'**
+  String get sessionFeeLinkNone;
+
+  /// the title of the choice of the invoice to link
+  ///
+  /// In en, this message translates to:
+  /// **'Which invoice is for these fees?'**
+  String get sessionFeeLinkTitle;
+
+  /// how long a session took [not a count: minutes]
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sessionFeeMinutes(int minutes);
+
+  /// the statement changed while a person worked on it; amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The statement changed since you read it. The total was {before} and is now {after}. Look at it, then try again.'**
+  String sessionFeeMoved(String before, String after);
+
+  /// a line that came on the statement since it was read; line names it
+  ///
+  /// In en, this message translates to:
+  /// **'New: {line}'**
+  String sessionFeeMovedAdded(String line);
+
+  /// a line that changed since it was read; line names it
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {line}'**
+  String sessionFeeMovedChanged(String line);
+
+  /// a line that left the statement since it was read; line names it
+  ///
+  /// In en, this message translates to:
+  /// **'Gone: {line}'**
+  String sessionFeeMovedGone(String line);
+
+  /// Said beside a button or in a notice when a fee statement changed since the person read it; what changed is shown on the statement.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement changed. Look at it, then try again.'**
+  String get sessionFeeMovedShort;
+
+  /// what one supplier’s page says before a statement was made; month arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'No statement was made for {month} yet. It lists every session the teachers gave, with its fee.'**
+  String sessionFeeNoneYet(String month);
+
+  /// button: opens the attendance of the session
+  ///
+  /// In en, this message translates to:
+  /// **'Open the attendance'**
+  String get sessionFeeOpenRoster;
+
+  /// button: opens the page of the teachers
+  ///
+  /// In en, this message translates to:
+  /// **'Open the teachers'**
+  String get sessionFeeOpenTeachers;
+
+  /// the rate of a fee; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per hour'**
+  String sessionFeePerHour(String amount);
+
+  /// the rate of a fee; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per session'**
+  String sessionFeePerSession(String amount);
+
+  /// button: makes the fee statement of a supplier for the month
+  ///
+  /// In en, this message translates to:
+  /// **'Make the statement'**
+  String get sessionFeePropose;
+
+  /// under the field: the last day of a fee is too early
+  ///
+  /// In en, this message translates to:
+  /// **'The last day is not before the first one, nor before a day already paid.'**
+  String get sessionFeeRuleEnd;
+
+  /// under the field: a fee has no first day
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the first day.'**
+  String get sessionFeeRuleStart;
+
+  /// beside an engagement without a fee
+  ///
+  /// In en, this message translates to:
+  /// **'No fee is set. The sessions wait on the fee statement until one is.'**
+  String get sessionFeeRulesNone;
+
+  /// heading beside an engagement: what the teacher earns under it
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get sessionFeeRulesTitle;
+
+  /// button and title: sets a fee
+  ///
+  /// In en, this message translates to:
+  /// **'Set a fee'**
+  String get sessionFeeSet;
+
+  /// why a session is to settle
+  ///
+  /// In en, this message translates to:
+  /// **'Its attendance is not closed.'**
+  String get sessionFeeSettleAttendance;
+
+  /// why a session is to settle
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody said under which engagement it was given.'**
+  String get sessionFeeSettleEngagement;
+
+  /// button: names the engagement a session was given under; kind is the word of the engagement, such as Contractor
+  ///
+  /// In en, this message translates to:
+  /// **'Given as: {kind}'**
+  String sessionFeeSettleGivenAs(String kind);
+
+  /// below the heading of the sessions to settle
+  ///
+  /// In en, this message translates to:
+  /// **'They are not on this statement yet. Settle them now, or leave them for the next statement.'**
+  String get sessionFeeSettleHint;
+
+  /// why a session without an engagement offers no choice
+  ///
+  /// In en, this message translates to:
+  /// **'No engagement of this teacher covers that day. Add one in the teacher’s record.'**
+  String get sessionFeeSettleNoChoice;
+
+  /// why a session is to settle, for a reason this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Something is missing that this version of the app cannot name. Update the app.'**
+  String get sessionFeeSettleOther;
+
+  /// why a session is to settle
+  ///
+  /// In en, this message translates to:
+  /// **'No fee is set for that day.'**
+  String get sessionFeeSettleRule;
+
+  /// below a session to settle, for a person without the right to settle it
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever manages the sessions settles this.'**
+  String get sessionFeeSettleStaff;
+
+  /// heading of the sessions that are not on the statement yet
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions to settle'**
+  String get sessionFeeSettleTitle;
+
+  /// the state of a confirmed statement whose bill is approved
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed, bill approved'**
+  String get sessionFeeStandingApproved;
+
+  /// the state of a confirmed statement whose supplier invoice has not come
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed, invoice awaited'**
+  String get sessionFeeStandingAwaiting;
+
+  /// the state of a supplier without a statement for the month
+  ///
+  /// In en, this message translates to:
+  /// **'No statement yet'**
+  String get sessionFeeStandingNone;
+
+  /// the state of a confirmed statement with a total of zero
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed, nothing owed'**
+  String get sessionFeeStandingNothingOwed;
+
+  /// the state of a statement proposed and not confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed'**
+  String get sessionFeeStandingProposed;
+
+  /// the state of a confirmed statement whose bill was rejected or withdrawn
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed, bill rejected'**
+  String get sessionFeeStandingRejected;
+
+  /// the state of a confirmed statement whose bill waits for approval
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed, bill to approve'**
+  String get sessionFeeStandingToApprove;
+
+  /// the title of one fee statement; month arrives formatted, such as November 2026
+  ///
+  /// In en, this message translates to:
+  /// **'{supplier} · {month}'**
+  String sessionFeeStatementTitle(String supplier, String month);
+
+  /// heading of the lines of a statement that are about no single teacher
+  ///
+  /// In en, this message translates to:
+  /// **'About no single teacher'**
+  String get sessionFeeSupplierLines;
+
+  /// tooltip: takes an adjustment or a correction back
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get sessionFeeTakeBack;
+
+  /// field: the teacher an adjustment is about
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get sessionFeeTeacher;
+
+  /// a command about fees whose answer did not come
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Try again: nothing is done twice.'**
+  String get sessionFeeUnanswered;
+
+  /// a warning: the supplier has bills that belong to no fee statement
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 bill of this supplier belongs to no statement. If it is for these fees, link it first, so they are not owed twice.} other{{count} bills of this supplier belong to no statement. If one is for these fees, link it first, so they are not owed twice.}}'**
+  String sessionFeeUnlinked(int count);
+
+  /// a warning in the confirm question: the bills could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The bills of this supplier could not be read. Check on the purchases page that none is for these fees, so they are not owed twice.'**
+  String get sessionFeeUnlinkedUnread;
+
+  /// button: brings a proposed statement to what the sessions and fees say now
+  ///
+  /// In en, this message translates to:
+  /// **'Bring up to date'**
+  String get sessionFeeUpdate;
+
+  /// the empty table of the fee statements: no supplier sends a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher is engaged through a supplier yet. Say so in the teacher’s record, under how the person works for you.'**
+  String get sessionFeesEmpty;
+
+  /// the sentence above the table of the fee statements
+  ///
+  /// In en, this message translates to:
+  /// **'What the business owes its freelance teachers for a month: one statement per supplier.'**
+  String get sessionFeesIntro;
+
+  /// tooltip of the arrow to the month after
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get sessionFeesNextMonth;
+
+  /// tooltip of the arrow to the month before
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get sessionFeesPreviousMonth;
+
+  /// column of the fee statements: how the fees of the month stand
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get sessionFeesState;
+
+  /// column of the fee statements: the teachers a supplier sends
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers'**
+  String get sessionFeesTeachers;
+
+  /// the title of the page of the fee statements of a month, and its menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Fee statements'**
+  String get sessionFeesTitle;
+
+  /// column of the fee statements: how many sessions are still to settle
+  ///
+  /// In en, this message translates to:
+  /// **'To settle'**
+  String get sessionFeesToSettleColumn;
+
   /// #3633 what I hold
   ///
   /// In en, this message translates to:
@@ -74533,6 +75245,12 @@ abstract class AppLocalizations {
   /// **'credit: the session the booking used stays spent; nothing: it comes back.'**
   String get settingHintSessionsLateCancelCost;
 
+  /// what the setting sessions.max_leaders does
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and organisers together. With 1, the teacher leads alone.'**
+  String get settingHintSessionsMaxLeaders;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -75696,6 +76414,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: what a late cancellation costs'**
   String get settingLabelSessionsLateCancelCost;
+
+  /// the name of the setting sessions.max_leaders
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders of one class at most'**
+  String get settingLabelSessionsMaxLeaders;
 
   /// #3632 a booking rule in the settings
   ///

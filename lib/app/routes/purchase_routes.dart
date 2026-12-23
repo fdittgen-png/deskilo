@@ -25,10 +25,14 @@ import '../../features/money/presentation/screens/suppliers_screen.dart';
 import '../../features/money/presentation/screens/use_catalogue_screen.dart';
 import '../../features/money/presentation/widgets/purchase_order_record.dart';
 import '../../features/money/presentation/widgets/purchases_sheet.dart';
+import '../../features/sessions/domain/studio_pages.dart' show feePageFeatures, mayManageFees;
+import '../../features/sessions/presentation/session_fee_statement_screen.dart';
+import '../../features/sessions/presentation/session_fee_statements_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../catalogue_editors.dart';
+import '../desk_planner/desk_planner.dart' show plannerDayOf;
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -121,6 +125,23 @@ List<RouteBase> purchaseRoutes(RouteEnv env) {
                 held: MoneyViewData.purchasePermissionNames(ref),
               ),
             ),
+          ),
+        ),
+      ],
+    ),
+    // what the business owes its freelance teachers, by month, and one supplier's statement
+    GoRoute(
+      path: Routes.moneyFeeStatements,
+      redirect: env.guard(RouteAccess(features: feePageFeatures, when: (c) => mayManageFees(c.permissions))),
+      builder: (context, state) => SessionFeeStatementsScreen(
+        month: plannerDayOf(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery]),
+      ),
+      routes: [
+        GoRoute(
+          path: ':supplierId',
+          builder: (context, state) => SessionFeeStatementScreen(
+            supplierId: state.pathParameters['supplierId'] ?? '',
+            month: plannerDayOf(state.uri.queryParameters[SessionFeeStatementsScreen.monthQuery]),
           ),
         ),
       ],

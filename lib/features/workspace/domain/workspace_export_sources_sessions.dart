@@ -29,6 +29,8 @@ const List<ExportSource> workspaceSessionExportSources = [
   // #3631 -- the timetable: its entries, their exceptions, and how many weeks ahead it makes the sessions
   ExportSource.everyColumn('session_timetable_entries'), ExportSource.everyColumn('session_timetable_exceptions'),
   ExportSource.everyColumn('session_settings'),
+  // who leads each entry and each session, teachers and organisers in their order
+  ExportSource.everyColumn('session_entry_leaders'), ExportSource.everyColumn('session_leaders'),
   // what freelance teachers earn, the statements confirmed for a period and the session or change each line is for
   ExportSource.everyColumn('session_fee_rules'), ExportSource.everyColumn('session_fee_statements'),
   ExportSource.everyColumn('session_fee_lines'),
