@@ -2,5 +2,5 @@
 # their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry both patches. The
 # conditions they had, with the pass sold for a class place that is not paid yet, stand once in
 # session_entitlement_payers, which both read. pgTAP 959, 963 and 968 run them.
-session_entitlement_covers@1312
-session_entitlement_take@1312
+session_entitlement_covers@1311
+session_entitlement_take@1311
