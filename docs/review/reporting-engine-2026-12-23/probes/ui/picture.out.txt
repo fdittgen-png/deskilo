@@ -1,0 +1,4 @@
+PROBE S1 | 130 words: the largest difference in width | 0.000 mm ("null")
+PROBE S2 | written | page.pdf (16151 bytes), page_screen.png
+PROBE S3 | 12 layouts of the app print the same after version 1 -> 2 | yes
+PROBE S4 | one page: fill, read, lay out, picture | [5.2, 1.6, 8.2, 5.7] ms

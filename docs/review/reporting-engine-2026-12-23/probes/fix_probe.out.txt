@@ -1,0 +1,8 @@
+HOLDS  F1  columns as pw.Partitions go on to the next page where a pw.Row fails
+         measured: Row: Exception: Widget won't fit into the page as its height (1406.25) exceed a page height (728.5039370078739). You probably need a SpanningWidget or use a single page layout; Partitions: 2 pages
+HOLDS  E38  a list chosen in the field picker prints all its rows as one row
+         measured: [[20 %, 80, 165 %, 20, 1]]
+HOLDS  E39  a fault in the continuation strip has no message
+         measured: the report is null, the reason too
+HOLDS  F2  values with | # --- ** print as they are when they are guarded before filling and opened after reading
+         measured: [text(A | B), text(# 5), text(---), row[x, 2 ** 3]]

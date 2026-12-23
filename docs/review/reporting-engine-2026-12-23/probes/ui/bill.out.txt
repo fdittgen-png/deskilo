@@ -1,0 +1,25 @@
+exit 0
+00:00 +0: I8
+without an own design:
+           Subscription 50% | −€150.00
+           24 of 22 half-days used
+           Consumed services
+           Coffee | −€5.00
+           Printing | −€4.00
+           Services total | −€9.00
+           Day packages
+           Five days | −€40.00
+           Payments & credits
+           Transfer (Jul 5, 2026) | +€150.00
+           Balance | Outstanding | -€49.00
+
+with an own design (its lines are the shipped ones of the statement):
+           Subscription 50% | €150.00
+           Payments & credits | €101.00
+           Balance | €49.00
+
+HOLDS  I8  the first own design of the statement loses the services, packages and payments of the bill: [Coffee, Printing, Five days, Transfer]
+HOLDS  I8  the same print says 101.00 were paid, and the member paid 150.00
+00:05 +1: All tests passed!
+
+[exited with code 0]

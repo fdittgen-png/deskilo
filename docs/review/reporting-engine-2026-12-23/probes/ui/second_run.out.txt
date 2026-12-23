@@ -1,0 +1,23 @@
+PROBE I5 | nothing designed: line / amount | true / true
+PROBE I5 | one line "Thank you" designed: line / amount / everything it says | false / false / Customer A 1 Test Street 00000 Town Thank you Document fingerprint (SHA-256) aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+PROBE T1 | letterhead: top on screen / baseline on paper, mm | 33.0 / 27.5
+PROBE T1 | bank line in the footer: top on screen / baseline on paper, mm | 246.6 / 278.7
+PROBE T2 | "Page 1" on screen / on paper | 1 / false
+PROBE T3 | recipient on screen: display name / full name | 1 / 0
+PROBE T3 | recipient on paper: display name / full name | false / true
+PROBE T4 | a 1 x 1 picture, w 40 h 12 mm, fit fill: size on screen in mm (on paper 40 x 12) | 0.4 x 0.4
+PROBE T5 | recipient: top on screen / baseline on paper, mm | 45.0 / 93.6
+PROBE T5 | overflow reported while drawing it | A RenderFlex overflowed by 129 pixels on the bottom.
+PROBE T6 | pages shown / pictures on them (the PDF resolves the role "logo" to our-logo-jpg) | 1 / 0
+PROBE T7 | quote | the app prints its body as <markup>: true, with <table>: false; `tool/report.dart default quote` writes <markup>: false, <table>: true
+PROBE T7 | statement | the app prints its body as <markup>: true, with <table>: false; `tool/report.dart default statement` writes <markup>: false, <table>: true
+PROBE T7 | agreement | the app prints its body as <markup>: true, with <table>: false; `tool/report.dart default agreement` writes <markup>: false, <table>: true
+PROBE T7 | r1 | the app prints its body as <markup>: true, with <table>: false; `tool/report.dart default r1` writes <markup>: false, <table>: true
+PROBE D5 | the quick preview says: layout / bands | 0 / 1
+PROBE D5 | the PDF says: layout / bands / the owner's text | false / true / false
+PROBE D9 | the designer of an invoice nobody designed shows | "Empty band" 3 times
+PROBE D9 | stored after adding one line | header "Thank you", body "", footer ""
+PROBE D10 | 60 small lines (about 200 mm on paper) are counted as | 2 pages
+PROBE D11 | {{ total | upcase }} | row
+PROBE D11 | {% if iban != "" %}IBAN {{ iban }}{% endif %} | logic
+PROBE D11 | {{ a }} or | b | row

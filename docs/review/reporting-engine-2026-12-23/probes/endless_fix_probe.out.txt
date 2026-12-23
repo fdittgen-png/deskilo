@@ -1,0 +1,8 @@
+F3 a text of 6,000 words straight on the page, as today: Exception: Widget won't fit into the page as its height (5273.4375) exceed a page height ( (26 ms)
+F3 the same with overflow: span: printed on 8 pages, 322 ms
+F4 columns inside a column, with a limit on the pages: refused after 120 pages without an end (110 ms)
+F4 one row taller than a page, with the same limit: refused after 120 pages without an end (7565 ms)
+F5 the columns given straight to the page as Partitions: printed on 2 pages, 11 ms
+F6 a table of 2,000 rows under the same rule (20 + rows): printed on 40 pages, 2446 ms
+F7 three short columns as partitions stand where they stand today: true, 21 words
+F8 a text aligned right: straight on the page [1:20.00,23.93], inside a stretched column [1:181.45,23.93], straight on the page with span [1:20.00,23.93]

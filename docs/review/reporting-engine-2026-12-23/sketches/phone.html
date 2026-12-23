@@ -1,0 +1,39 @@
+<meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+body{background:#fff;color:#1c2b26;font-size:13px}
+.app{width:1440px;height:940px;display:grid;grid-template-columns:252px 1fr 288px;grid-template-rows:52px 1fr;background:#f3f5f4}
+.bar{grid-column:1/4;background:#fff;border-bottom:1px solid #d9dfdc;display:flex;align-items:center;gap:10px;padding:0 14px}
+.menu{border:1px solid #cfd8d4;border-radius:8px;padding:6px 10px;background:#fff}
+.go{margin-left:auto;display:flex;gap:8px;align-items:center}
+.save{background:#1f6b4a;color:#fff;border-radius:8px;padding:7px 18px;font-weight:600}
+.side{background:#fff;border-right:1px solid #d9dfdc;padding:12px;overflow:hidden}
+.side.r{border-right:0;border-left:1px solid #d9dfdc}
+h4{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#5b6b65;margin:14px 0 8px}h4:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{border:1px solid #d5ddd9;border-radius:8px;padding:8px;display:flex;gap:8px;align-items:center;background:#fafcfb}
+.tile b{width:18px;text-align:center;color:#1f6b4a}
+.f{padding:4px 6px;border-radius:6px;display:flex;justify-content:space-between}.f i{color:#7b8a84;font-style:normal;font-size:11px}
+.f.in{padding-left:22px}.f.on{background:#e3f1ea}
+.canvas{position:relative;overflow:hidden;background:#e4e9e7}
+.ruler{position:absolute;background:#f8faf9;color:#5b6b65;font-size:9px}
+.page{position:absolute;left:44px;top:34px;width:794px;height:1123px;background:#fff url(page.png) 0 0/794px 1123px;box-shadow:0 1px 6px #0003}
+.z{position:absolute;left:0;right:0;border-top:1px dashed #9db3aa}
+.zl{position:absolute;left:4px;font-size:9px;color:#5b6b65;background:#fff;padding:0 3px;letter-spacing:.5px}
+.env{position:absolute;border:1px dashed #b9892b;background:repeating-linear-gradient(45deg,#f6e7c033 0 6px,#fff0 6px 12px)}
+.g{position:absolute;background:#d6336c}
+.d{position:absolute;background:#d6336c;color:#fff;font-size:10px;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.sel{position:absolute;outline:2px solid #1f6b4a}
+.h{position:absolute;width:8px;height:8px;background:#fff;border:2px solid #1f6b4a;margin:-4px 0 0 -4px}
+.logo{background:#1f6b4a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:4px;opacity:.88}
+.cur{position:absolute;font-size:22px;text-shadow:0 0 2px #fff}
+.row{display:flex;justify-content:space-between;align-items:center;margin:7px 0}
+.in2{border:1px solid #cfd8d4;border-radius:6px;padding:4px 8px;min-width:86px;background:#fff}
+.o{padding:3px 6px;border-radius:6px;font-size:12px}.o.on{background:#e3f1ea}
+</style><div style="width:390px;height:844px;position:relative;background:#e4e9e7;overflow:hidden">
+<div style="height:52px;background:#fff;border-bottom:1px solid #d9dfdc;display:flex;align-items:center;gap:8px;padding:0 12px"><span>&#8592;</span><b>Invoice &#9662;</b><span style="margin-left:auto" class="menu">&#8630;</span><span class="menu">&#8943;</span><span class="save">Save</span></div>
+<div style="position:absolute;left:16px;top:66px;width:358px;height:506px;overflow:hidden;box-shadow:0 1px 6px #0003"><div style="transform:scale(0.4508816120906801);transform-origin:0 0;position:relative;width:794px;height:1123px;background:#fff url(page.png) 0 0/794px 1123px">
+<div class="sel" style="outline-width:5px;left:71.8px;top:341.8px;width:291.1px;height:28.0px"></div></div></div>
+<div style="position:absolute;right:20px;top:512px;width:52px;height:52px;border-radius:26px;background:#1f6b4a;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:262px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -2px 10px #0002;padding:14px 16px"><div style="width:36px;height:4px;border-radius:2px;background:#cfd8d4;margin:0 auto 10px"></div>
+<div class="row"><b>Text: Invoice {{ number }}</b><span class="menu">Edit text</span></div><div class="row"><span>Style</span><span class="in2">Heading &#9662;</span></div><div class="row"><span>Position</span><span class="in2">in the text flow &#9662;</span></div>
+<div class="row"><span class="menu">&#8593; Up</span><span class="menu">&#8595; Down</span><span class="menu">Duplicate</span><span class="menu" style="color:#a3322a">Delete</span></div><div style="color:#5b6b65;font-size:12px;margin-top:8px">Hold an element to drag it.</div></div></div>

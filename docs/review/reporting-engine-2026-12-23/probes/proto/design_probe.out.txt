@@ -1,0 +1,108 @@
+HOLDS  P1  15 shipped layouts: read as version 1, written as version 2, read again: same tree, same words at the same places
+         measured: 915 elements, 4660 words compared with three sets of data; differences: []
+
+---- the shipped invoice as version 2 (first 60 lines)
+<report-layout version="2" page="A4" margin="20mm" margin-top="8mm" margin-bottom="8mm">
+  <header height="25mm">
+    <image name="logo" x="0" y="0" h="12mm" fit="contain"/>
+    <text x="0" y="13mm" style="heading">{{ workspace }}</text>
+    <text x="0" y="20mm" style="small">{% if seller_legal_form != &quot;&quot; %}{{ seller_legal_form }} · {% endif %}{{ workspace_address }}{% if site_name != &quot;&quot; %} · {{ site_name }}{% endif %}</text>
+  </header>
+  <continuation height="8mm">
+    <text style="small">{{ workspace }} · Invoice {{ number }}</text>
+    <rule/>
+  </continuation>
+  <recipient window="fr"/>
+  <body y="90mm">
+    <text style="heading">{% if credit_note %}Credit note{% elsif proforma %}Proforma{% else %}Invoice{% endif %} {{ number }}</text>
+    <text style="small">Issued on {{ issued }}</text>
+    <text if="replaces != &quot;&quot;" style="small">Replaces {{ replaces }}</text>
+    <text if="due_date != &quot;&quot;" style="small">Due on {{ due_date }}</text>
+    <text if="usage_sites != &quot;&quot;" style="small">Also at {{ usage_sites }}</text>
+    <text style="small">{{ period }}</text>
+    <text if="client_vat_id != &quot;&quot;" style="small">VAT number: {{ client_vat_id }}</text>
+    <text if="client_legal_id != &quot;&quot;" style="small">{{ client_legal_id }}</text>
+    <text if="purchase_order != &quot;&quot;" style="small">Order {{ purchase_order }}</text>
+    <text if="buyer_reference != &quot;&quot;" style="small">Service {{ buyer_reference }}</text>
+    <spacer size="4mm"/>
+    <table>
+      <col w="55%"/>
+      <col w="10%" align="right"/>
+      <col w="17%" align="right"/>
+      <col w="18%" align="right"/>
+      <row bold="true">
+        <cell>Description</cell>
+        <cell>Qty</cell>
+        <cell>Unit price</cell>
+        <cell>Total</cell>
+      </row>
+      <row repeat="line in lines">
+        <cell>{% if line.no != nil and line.no != &quot;&quot; %}{{ line.no }} {% endif %}{{ line.label }}{% if line.track_ids != nil and line.track_ids != &quot;&quot; %} ({{ line.track_ids }}){% endif %}</cell>
+        <cell>{{ line.qty }}</cell>
+        <cell>{{ line.unit_price }}</cell>
+        <cell>{{ line.amount }}</cell>
+      </row>
+    </table>
+    <rule/>
+    <columns>
+      <column>
+        <text if="exemption_reason != &quot;&quot;" style="small">{{ exemption_reason }}</text>
+      </column>
+      <column>
+        <table>
+          <col w="60%"/>
+          <col w="40%" align="right"/>
+          <row>
+            <cell>Net</cell>
+            <cell>{{ net_total }}</cell>
+          </row>
+          <row if="has_vat">
+            <cell>VAT</cell>
+            <cell>{{ vat_total }}</cell>
+          </row>
+          <row>
+            <cell>Payments</cell>
+----
+
+HOLDS  P8  a condition around half an element becomes a <choose>, and prints the same with and without it
+         measured: same words at the same places: with the code true, without true
+HOLDS  P2  the item table dragged above the title: all five lines still print, above the title
+         measured: mm from the top: [100.58, 106.83, 113.08, 119.33, 125.59], then "Issued on" at 138.39
+HOLDS  P3  conditions with <, else-if, unless, assign, a comment, a loop holding a condition, a placeholder in an attribute
+         measured: [same, same, same, same, same, same]
+<report-layout version="2">
+  <body>
+    <choose>
+      <text if="lines.size &lt; 3">few</text>
+      <text if="lines.size &lt; 10">some</text>
+      <group>
+        <text>many</text>
+        <text>very</text>
+      </group>
+    </choose>
+    <choose>
+      <group if="paid"/>
+      <text bold="{{ strong }}">open &quot;now&quot; &amp; here</text>
+    </choose>
+    <liquid>{% assign greeting = 'Hello' %}</liquid>
+    <text>{{ greeting }} {{ client_name | upcase }}</text>
+    <text repeat="l in lines" if="l.kind == &quot;service&quot;" style="small">{{ l.label }}</text>
+    <group if="has_vat">
+      <text repeat="v in vat">vat {{ v.rate }}</text>
+    </group>
+    <liquid>{% comment %} a note &lt;b&gt; {% endcomment %}</liquid>
+  </body>
+</report-layout>
+
+HOLDS  P4  what cannot become a tree is refused with its place
+         measured: XmlTagException: Expected </body>, but found </box> at 1:22 | report-layout/body: text outside an element: "stray words" | report-layout/body: {% if %} is not closed beside it | report-layout/body: {% case a %} has no matching tag beside it, or stands around half an element
+operators the pages use: BMC BT Do EMC ET Q RG TJ Tc Td Tf Tr W cm f gs n q re rg w
+HOLDS  P5  the picture holds every word of the PDF at its place
+         measured: 330 words on 3 pages
+HOLDS  P6  every element knows its box on every page it reaches
+         measured: 41 boxes; the item table: [page 2 from 8.0 to 11.3 mm, page 3 from 8.0 to 11.3 mm]
+HOLDS  P7  what a page draws is known by element, so an element can follow the mouse exactly as it prints
+         measured: 328 of 340 pieces belong to an element; the rest is the window, the page number and the watermark
+TIME  filling, laying out, writing and reading back: one page 12.2 ms, three pages 57.3 ms
+
+8 hold, 0 do not

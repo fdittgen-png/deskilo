@@ -1,0 +1,28 @@
+invoice: bands only [client_address, client_member_number, insurance, issued_by, member] | letter only [account_holder, bic, iban, invoice_reference, line.no, payments, site_name, usage_sites, v.net, vat_total] | markup false
+proforma: bands only [client_address, client_member_number, insurance, issued_by, member] | letter only [account_holder, bic, iban, invoice_reference, line.no, payments, site_name, usage_sites, v.net, vat_total] | markup false
+statement: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, status_from, status_to, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name, special_mentions] | markup true
+agreement: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, status_from, status_to, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name] | markup true
+payments: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, status_from, status_to, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name, special_mentions] | markup true
+usage: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, status_from, status_to, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name, special_mentions] | markup true
+workspace: no standard letter
+bi_analytics: no standard letter
+workspace_configuration: no standard letter
+status: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name, special_mentions] | markup true
+vat: no standard letter
+vat_declaration: no standard letter
+coa: no standard letter
+general_ledger: no standard letter
+trial_balance: no standard letter
+journals: no standard letter
+bank_reconciliation: no standard letter
+purchase_order: bands only [client_address, coa_chart_code, coa_chart_name, country, issued, status_from, status_to, vat_basis_note, vat_period] | letter only [account_holder, bic, iban, invoice_reference, number, seller_legal_form, site_name, special_mentions] | markup true
+quote: bands only [client_address, client_name, issued, valid_until] | letter only [account_holder, bic, iban, invoice_reference, member, period, seller_legal_form, site_name, special_mentions] | markup true
+order: bands only [client_address, client_name, handover, order_discount, ordered, origin_quote, purchase_order, ship_to, shipped, wanted] | letter only [account_holder, bic, iban, invoice_reference, member, period, seller_legal_form, site_name, special_mentions] | markup true
+delivery_note: bands only [carrier, client_address, client_name, delivered, ship_to, source, tracking_code] | letter only [account_holder, bic, iban, invoice_reference, member, number, period, seller_legal_form, site_name, special_mentions] | markup true
+customer_statement: no standard letter
+customer_statement_period: no standard letter
+stock_expiry: no standard letter
+badges: no standard letter
+space_codes: no standard letter
+till_receipt: bands only [] | letter only [line.track_ids] | markup false
+till_day_report: bands only [] | letter only [line.track_ids] | markup false

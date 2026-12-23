@@ -1,0 +1,84 @@
+HOLDS  E1  export of the shipped invoice layout loses every loop, and every condition around an element
+         measured: for: 2 -> 0; if: 30 -> 5 (what is left sits inside a text or cell)
+HOLDS  E2  the same invoice printed after export + import has one item row instead of five
+         measured: rows incl. heading 6 -> 2; its label cell: ""
+HOLDS  E3  after export + import both branches of an if print
+         measured: before: 0 "Remaining to pay", 1 "Balance due"; after: 1 and 1
+HOLDS  E4  a condition with < makes the export throw
+         measured: LayoutException(malformed: name expected — caused by XmlParserException: name expected at 1:54)
+HOLDS  E5  the same condition prints
+         measured: 1
+HOLDS  E6  a placeholder in an attribute prints but cannot be imported or exported
+         measured: LayoutException(badAttribute: report-layout/body/text/@bold="{{ b }}" is not true|false)
+HOLDS  E7  blank lines of <markup> are dropped, so its spacing is lost
+         measured: spacers in the band 3, in <markup> 0
+HOLDS  E8  writing a layout merges the lines of <markup> into one
+         measured: ["# Title\nFirst paragraph\n:::\nleft\n|||\nright\n:::\nSecond paragraph","# Title First paragraph ::: left ||| right ::: Second paragraph"]
+HOLDS  E9  writing a layout merges the lines of a two-line <text>
+         measured: ["line one\nline two","line one line two"]
+HOLDS  E10  a very small length is written in a spelling the reader refuses
+         measured: "1e-7mm" -> LayoutException(badUnit: length="1e-7mm" is not a length)
+HOLDS  E11  a dragged length is written with every digit
+         measured: 3.3333333333333335mm
+HOLDS  E12  an unknown attribute is ignored in silence
+         measured: no error
+HOLDS  E13  text directly in a zone is ignored in silence
+         measured: no error, "Hello" gone
+HOLDS  E14  a second <body> replaces the first in silence
+         measured: only "two" is left
+HOLDS  E15  a first picture 1 mm too tall removes the whole letterhead, the name too
+         measured: text above 45 mm: 1 with a 12 mm logo, 0 with a 26 mm logo
+HOLDS  E16  a placed text of three lines is counted as one: the next element prints over it
+         measured: baselines in mm: 23.3, 27.4, 28.2, 31.5
+HOLDS  E17  a placed element pushes the flowing ones down, whatever their order in the file
+         measured: 23.3, 28.2, 28.2, 28.2, 28.2
+HOLDS  E18  columns longer than a page make the document fail
+         measured: Exception: Widget won't fit into the page as its height (937.5) exceed a page height (728.5039370078739). You probably need a SpanningWidget or use a single page layout
+HOLDS  E19  a long box, a long table and a tall picture do print
+         measured: printed / printed / printed / printed / printed
+HOLDS  E20  a space taller than the page makes the document fail
+         measured: Exception: Widget won't fit into the page as its height (793.7007874015749) exceed a page height (728.5039370078739). You probably need a SpanningWidget or use a single page layout
+HOLDS  E21  the same lines directly in the body flow over pages
+         measured: pages: 2
+HOLDS  E22  a layout of one page carries no page number, whatever the document asks
+         measured: texts on the page: 1
+HOLDS  E23  50 % in a second column means two places: a table takes it of the column, a placed element of the column and its gutter
+         measured: 20.0, 110.6, 150.3, 153.1
+HOLDS  E25  a roll prints neither the watermark nor the signature
+         measured: texts: 1
+HOLDS  E26  a | in a value turns a text line into a table row
+         measured: Instance of 'ReportTableRow'
+HOLDS  E27  a value that starts with # becomes a title
+         measured: Instance of 'ReportHeading'
+HOLDS  E28  a value --- becomes a red line
+         measured: Instance of 'ReportDivider'
+HOLDS  E29  ** inside a value disappears
+         measured: 2  3
+HOLDS  E30  a value of two lines tears its table row in two
+         measured: text(Room) , row[Tuesday, 10]
+HOLDS  E31  pictures of the continuation are not asked for
+         measured: {}
+HOLDS  E32  a loop written on lines of its own leaves a gap between its rows
+         measured: ReportTableRow,ReportSpacer,ReportTableRow,ReportSpacer,ReportTableRow
+HOLDS  E33  the middle column of two rows below each other does not line up
+         measured: x of the middle cell: 176.9 and 169.0 mm
+HOLDS  E34  a long second cell runs out of the page
+         measured: 20 of 45 words start right of the margin (190 mm), the last at 364 mm
+HOLDS  E35  a banded letter starts left of the 20 mm the designer and the previews draw
+         measured: left edge 16.9 mm
+HOLDS  E36  bands written for one language never print once the document has a layout
+         measured: the French bands are there and the base layout is what prints
+HOLDS  E37  a loop over a list the document does not supply fails when the registry fills it with text
+         measured: list fields filled as text: [status_members]; LayoutException(liquid: type 'String' is not a subtype of type 'List<dynamic>' — caused by type 'String' is not a subtype of type 'List<dynamic>')
+HOLDS  E40  a placed element of the letterhead may stand below it, at the height of the envelope window
+         measured: 51.3, 93.3
+HOLDS  E41  columns of a band longer than a page make the letter fail, and nothing stands in for it
+         measured: Exception: Widget won't fit into the page as its height (937.5) exceed a page height (753.8897637795275). You probably need a SpanningWidget or use a single page layout
+HOLDS  E44  the alignment of a text does nothing straight in the body and in a column, and works in a box
+         measured: left edges 20.0, 20.0, 182.9 mm
+HOLDS  E45  an empty value leaves its marker on the paper
+         measured: [#, >]
+HOLDS  E46  a report whose body is empty is a file without a page
+         measured: 0 pages, with one line 1
+
+41 hold, 0 do not

@@ -1,0 +1,24 @@
+PROBE I1 | bands | factur-x.xml inside: true; colour profile: true; author: true; producer DesKilo: true
+PROBE I1 | letter standard | factur-x.xml inside: false; colour profile: false; author: false; producer DesKilo: false
+PROBE I1 | own layout | factur-x.xml inside: false
+PROBE I2 | bands | the sentence "ERRONEOUS - voided on ..." is printed: true; the stamp across the page: true
+PROBE I2 | letter standard | the sentence "ERRONEOUS - voided on ..." is printed: false; the stamp across the page: true
+PROBE I3 | bands | attendance row printed: true
+PROBE I3 | letter standard | attendance row printed: false
+PROBE I4 | quick view of an invoice with an own layout | preview open: 1; says what the layout says: 0; says what the default bands say ("Billed to"): 1
+PROBE I4 | its PDF | says what the layout says: true
+PROBE D1 | H0 dropped on B2 | {"header":"H0\nH1\nH2","body":"B1\nB0\nB2","footer":""} error: null
+PROBE D1 | H3 dropped on the only line of the body | {"header":"H0\nH1\nH2\nH3","body":"B0","footer":""} error: Null check operator used on a null value
+PROBE D2 | H0 dropped on the last line: the lowest place a drag reaches | "H1\nH0\nH2"
+PROBE D2 | drop places in an empty band | 0
+PROBE D2 | the end of a loop dragged above its start | "{% endfor %}\n{% for l in lines %}\n{{ l.label }} | {{ l.amount }}"
+PROBE D3 | can leave without being asked, before | true
+PROBE D3 | after importing over a stored layout: asked first / can leave without being asked | false / true
+PROBE D3 | after removing the layout: asked first / can leave without being asked | false / true
+PROBE D4 | files saved / notices shown | 0 / 0
+PROBE D5 | share buttons | []
+PROBE D6 | the exported file carries the stored strip | false
+PROBE D6 | a French design imported with a new strip, then saved: default header / default strip / French overlay | NH / STOREDSTRIP / []
+PROBE D6 | the editor after Save is still open | false
+PROBE D7 | error / notices shown | null / 0
+PROBE D8 | what the person reads | [That file carries no readable design.]

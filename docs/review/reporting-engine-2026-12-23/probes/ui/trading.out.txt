@@ -1,0 +1,4 @@
+TRADE quote: the app prints [NOTE, TERMS], not [ISSUEDDATE, VALIDUNTIL, CUSTOMERORDER, BUYERREF]; the letter's own body lacks []
+TRADE order: the app prints [NOTE, TERMS], not [ORDEREDDATE, WANTEDDATE, SHIPDATE, CUSTOMERORDER, FROMQUOTE, DISCOUNT, HANDOVER, SHIPTO]; the letter's own body lacks []
+TRADE delivery_note: the app prints [], not [DELIVEREDDATE, SOURCEDOC, CUSTOMERORDER, SHIPTO, CARRIER, TRACKING]; the letter's own body lacks []
+TRADE purchase_order: the app prints [NOTE], not [ISSUEDDATE, EXPECTEDDATE]; the letter's own body lacks []
