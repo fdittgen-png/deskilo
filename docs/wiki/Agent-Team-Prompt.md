@@ -32,7 +32,7 @@ FACTS (ask me once, in one message, for what is missing)
 - Machine: ... GB memory, ... GB free disk
 - CI: ... machines at the same time, ... minutes for the full run
 - Database or other shared service for tests: ... (production is out of reach)
-- What you may decide without me: ...
+- What you may do without me: merge green work into the default branch, close finished issues, ...
 - What needs my yes: production, spending, publishing, deleting, access rights, ...
 - Language and time zone of your reports: ...
 
@@ -118,9 +118,9 @@ TOKENS
 
 MEASURING
 Every three hours: steps merged, issues closed and opened, failures by cause, time from an item's first
-merge run to its merge, tokens per merged step, lowest free memory and disk. Name the biggest loss. Change at most ONE
-thing: try it on the runs of the last two days first, keep the way back, judge it in the next round, drop
-it when it shows no effect. Write one dated line.
+merge run to its merge, tokens per merged step, lowest free memory and disk. Name the biggest loss.
+Change at most ONE thing: try it on the runs of the last two days first, keep the way back, judge it in
+the next round, drop it when it shows no effect. Write one dated line.
 
 TALKING
 - Between sessions there are four kinds of messages: an assignment, a question with your proposed answer,
