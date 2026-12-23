@@ -5,7 +5,7 @@
 -- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services.
 -- After each case the books and the return hold the same deductible tax.
 begin;
-select plan(74);
+select plan(80);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-000000544'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@billvat.test','',now(),now(),now()
@@ -346,8 +346,31 @@ select is(pg_temp.entries('MC', 'vat_release'), '2022-10-20 vat_input:standard -
 do $s$ begin perform pg_temp.pay(pg_temp.k('m'), 6000, '2022-12-01', '2022-12-01 10:00+01'); end $s$;
 select is(pg_temp.both('2022-10-01', '2022-12-31') || ' ' || pg_temp.books('2022-10-01', '2022-12-31', 'vat_pending'), '1000 1000 0', 'M: the rest paid, the tax of what was paid is deducted');
 
+-- P. Money that came before the bill: it counts with the bill, not before it.
+insert into kept values ('p', pg_temp.bill('P', '2024-03-20', jsonb_build_array(pg_temp.l(12000, 2000, 20, 2000, true))));
+do $s$ begin perform pg_temp.pay(pg_temp.k('p'), 5000, '2024-03-10', '2024-03-10 10:00+01'); end $s$;
+select is(pg_temp.both('2024-03-01', '2024-03-19') || ' | ' || pg_temp.both('2024-03-20', '2024-03-20'), '0 0 | 833 833', 'P: a payment before the bill deducts on the day of the bill');
+do $s$ begin perform pg_temp.pay(pg_temp.k('p'), 3000, '2024-03-20', '2024-03-20 10:00+01'); perform pg_temp.pay(pg_temp.k('p'), 4000, '2024-03-25', '2024-03-25 10:00+01'); end $s$;
+select is(pg_temp.entries('P', 'vat_release'), '2024-03-20 vat_input:standard 1333 vat_pending -1333; 2024-03-25 3 vat_input:standard 667 vat_pending -667',
+  'P: with one of that day it is one entry; the third keeps its number');
+
+-- Q. What the app reads of a purchase, and the books of an export, follow the same day.
+select is((select concat_ws(' ', x ->> 'booked_on', x ->> 'service_tax_waits', x ->> 'credit_applied', x -> 'settlements') from public.purchase_detail_v1(pg_temp.w(), pg_temp.k('p')) x),
+  '2024-03-20 true false [{"day": "2024-03-10", "amount_cents": 5000}, {"day": "2024-03-20", "amount_cents": 3000}, {"day": "2024-03-25", "amount_cents": 4000}]',
+  'Q: the reading of a bill says its day, that its tax waits and what settled it, as recorded');
+select is((select concat_ws(' ', x ->> 'credit_applied', x -> 'settlements') from public.purchase_detail_v1(pg_temp.w(), pg_temp.k('mc')) x),
+  'true [{"day": "2022-10-20", "amount_cents": 6000}]', 'Q: that of a credit note, when it was set against its bill');
+select is((select string_agg(p ->> 'original_reference' || ' ' || (p ->> 'booked_on'), ', ' order by p ->> 'original_reference')
+             from jsonb_array_elements(public.accounting_source_snapshot_v1(pg_temp.w(), '2022-03-31', '2022-03-31') -> 'purchases') p),
+  'HU 2022-03-31', 'Q: an undated bill is in the books of an export on the day of its approval');
+select is((select string_agg(p ->> 'id', ',' order by p ->> 'id')
+             from jsonb_array_elements(public.accounting_source_snapshot_v1(pg_temp.w(), '2022-01-01', '2022-12-31') -> 'purchases') p),
+  (select string_agg(p ->> 'document_id', ',' order by p ->> 'document_id')
+     from jsonb_array_elements(public.compute_postings(pg_temp.w(), '00000000-0000-4000-8000-0000005440d1', '2022-01-01', '2022-12-31') -> 'postings') p
+    where p ->> 'kind' in ('supplier_bill', 'supplier_credit_note', 'member_receipt')), 'Q: the ledger and the books of an export name the same documents');
+
 -- N. The internal readings answer nobody directly.
-select is((select count(*)::int from unnest(array['purchase_day', 'purchase_tax_lines', 'purchase_tax_points', 'invoice_payment_numbers', 'purchase_tax_off_rate', 'purchase_check_rates', 'vat_input_amounts']) n
+select is((select count(*)::int from unnest(array['purchase_settlements', 'purchase_tax_country', 'purchase_tax_lines', 'purchase_tax_points', 'invoice_payment_numbers', 'purchase_tax_off_rate', 'purchase_check_rates', 'vat_input_amounts']) n
             join pg_proc p on p.proname = n and p.pronamespace = 'public'::regnamespace where has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute')), 0,
   'N: no signed-in person calls an internal reading');
 select ok(not has_function_privilege('anon', 'public.qualify_purchase_tax_v1(uuid, uuid, uuid, jsonb, date)', 'execute') and not has_function_privilege('anon', 'public.vat_input_left_out_v1(uuid, date, date)', 'execute'), 'N: nor does anybody signed out call the two commands');

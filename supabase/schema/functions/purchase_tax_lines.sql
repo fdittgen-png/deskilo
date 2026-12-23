@@ -13,9 +13,7 @@ AS $function$
     select d.id, public.purchase_day(d, ws.tz) as day,
            d.original_date is not null or d.received_on is not null as dated,
            case when d.kind = 'credit_note' then -1 else 1 end as sign,
-           -- the supplier's country as it was at the approval, else the supplier's, else the business's own
-           upper(btrim(coalesce(nullif(btrim(d.supplier_snapshot ->> 'country_code'), ''),
-                                nullif(btrim(s.country_code), ''), ws.country_code, ''))) as country,
+           public.purchase_tax_country(d.supplier_snapshot, s.country_code, ws.country_code) as country,
            -- from the document's cents to those of the business; empty where no rate was recorded
            case when d.currency = ws.currency_code then 1::numeric
                 else x.rate * power(10::numeric, public.currency_minor_digits(ws.currency_code)

@@ -58,6 +58,16 @@ begin
                                               order by o.created_datetime, o.id)
         from public.purchase_obligations o
        where o.purchase_id = d.id
-         and (v_wide or o.creditor_member_id = v_me)), '[]'::jsonb));
+         and (v_wide or o.creditor_member_id = v_me)), '[]'::jsonb),
+    'booked_on', public.purchase_day(d, (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = d.workspace_id)),
+    'service_tax_waits', d.kind in ('bill', 'credit_note') and exists (
+        select 1 from public.workspaces w
+          left join public.suppliers s on s.workspace_id = w.id and s.id = d.supplier_id
+         cross join lateral public.vat_tax_point_policy(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code)) p
+         where w.id = d.workspace_id and p.standard = 'receipt'),
+    'credit_applied', d.kind = 'credit_note' and exists (
+        select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id),
+    'settlements', coalesce((select jsonb_agg(jsonb_build_object('day', x.day, 'amount_cents', x.amount_cents) order by x.recorded, x.allocation_id)
+        from public.purchase_settlements(d.workspace_id, d.id) x where v_wide), '[]'::jsonb));
 end;
 $function$

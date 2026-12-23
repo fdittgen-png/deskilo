@@ -69,6 +69,8 @@ returns date language sql stable set search_path to 'public' as $function$
                        then (coalesce(d.decided_at, d.legacy_decided_at) at time zone p_tz)::date end);
 $function$;
 revoke execute on function public.purchase_day(public.purchase_documents, text) from public, anon, authenticated;
+-- audience: all row readers (it reads nothing but the row it is given; the books of an export call it as the reader)
+grant execute on function public.purchase_day(public.purchase_documents, text) to authenticated;
 
 -- Whether a tax is more than one cent away from what the rate gives: a supplier rounds in a way of its own.
 create or replace function public.purchase_tax_off_rate(p_gross bigint, p_rate numeric, p_tax bigint)
@@ -94,6 +96,14 @@ end;
 $function$;
 revoke execute on function public.purchase_check_rates(uuid) from public, anon, authenticated;
 
+-- The country whose rule says when the tax of a bill is due: the supplier's as it was at the approval, else as it is now,
+-- else the business's own.
+create or replace function public.purchase_tax_country(p_supplier_snapshot jsonb, p_supplier text, p_business text)
+returns text language sql immutable set search_path to 'public' as $function$
+  select upper(btrim(coalesce(nullif(btrim(p_supplier_snapshot ->> 'country_code'), ''), nullif(btrim(p_supplier), ''), p_business, '')));
+$function$;
+revoke execute on function public.purchase_tax_country(jsonb, text, text) from public, anon, authenticated;
+
 -- The taxed lines of the approved bills and credit notes of [p_workspace_id] that no expense carries. tax_cents is what
 -- the document says, in its currency; net_cents and deductible_cents are in the currency of the business at the rate
 -- recorded with the document. All three are negative on a credit note. reason is empty for a bill the return counts.
@@ -109,9 +119,7 @@ language sql stable security definer set search_path to 'public' as $function$
     select d.id, public.purchase_day(d, ws.tz) as day,
            d.original_date is not null or d.received_on is not null as dated,
            case when d.kind = 'credit_note' then -1 else 1 end as sign,
-           -- the supplier's country as it was at the approval, else the supplier's, else the business's own
-           upper(btrim(coalesce(nullif(btrim(d.supplier_snapshot ->> 'country_code'), ''),
-                                nullif(btrim(s.country_code), ''), ws.country_code, ''))) as country,
+           public.purchase_tax_country(d.supplier_snapshot, s.country_code, ws.country_code) as country,
            -- from the document's cents to those of the business; empty where no rate was recorded
            case when d.currency = ws.currency_code then 1::numeric
                 else x.rate * power(10::numeric, public.currency_minor_digits(ws.currency_code)
@@ -155,23 +163,14 @@ language sql stable security definer set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.purchase_tax_lines(uuid) from public, anon, authenticated;
 
--- The parts of that tax with the day each counts. A line that waits counts by the share of every settlement of its
--- document that was not reversed, in the order they were recorded and rounded on the sum so far, so that a bill settled
--- whole gives exactly its tax and a later settlement never changes an earlier part. A credit note is settled when it is
--- set against its bill, on the day it settles a part of that bill. part is the lowest number, as recorded, of the
--- settlements of that day.
-create or replace function public.purchase_tax_points(p_workspace_id uuid)
-returns table(purchase_id uuid, tax_point date, percent numeric, category text,
-              net_cents bigint, deductible_cents bigint, part bigint, released boolean)
+-- What settled the bills and credit notes of [p_workspace_id], or [p_purchase_id] alone, and was not reversed: the payments
+-- and credit notes of a bill, and for a credit note each time it was set against a bill. day is the day the payment is
+-- reported for, else the local day it was recorded; recorded and allocation_id give the order.
+create or replace function public.purchase_settlements(p_workspace_id uuid, p_purchase_id uuid default null)
+returns table(purchase_id uuid, allocation_id uuid, day date, amount_cents bigint, recorded timestamptz)
 language sql stable security definer set search_path to 'public' as $function$
   with ws as (
     select coalesce(nullif(w.timezone, ''), 'UTC') as tz from public.workspaces w where w.id = p_workspace_id
-  ), lines as materialized (
-    select t.* from public.purchase_tax_lines(p_workspace_id) t where t.reason is null
-  ), totals as (
-    select l.purchase_id, sum(l.gross_cents)::numeric as gross from public.purchase_lines l
-     where l.purchase_id in (select w.purchase_id from lines w where w.waits)
-     group by l.purchase_id
   ), live as (
     select a.id, a.amount_cents, a.created_datetime, o.purchase_id as settles, a.credit_document_id,
            coalesce(p.reported_paid_on, (a.created_datetime at time zone ws.tz)::date) as day
@@ -179,26 +178,49 @@ language sql stable security definer set search_path to 'public' as $function$
       join public.purchase_settlement_allocations a on a.workspace_id = p_workspace_id and a.amount_cents > 0
       join public.purchase_obligations o on o.id = a.obligation_id
       left join public.outgoing_payments p on p.workspace_id = a.workspace_id and p.id = a.payment_id
-     where not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id)
+     where (p_purchase_id is null or o.purchase_id = p_purchase_id or a.credit_document_id = p_purchase_id)
+       and not exists (select 1 from public.purchase_settlement_allocations r where r.original_allocation_id = a.id)
+  )
+  select x.doc, x.id, x.day, x.amount_cents, x.created_datetime
+    from (select live.settles as doc, live.* from live
+          union all
+          select live.credit_document_id, live.* from live where live.credit_document_id is not null) x
+   where p_purchase_id is null or x.doc = p_purchase_id;
+$function$;
+revoke execute on function public.purchase_settlements(uuid, uuid) from public, anon, authenticated;
+
+-- The parts of that tax with the day each counts. A line that waits counts by the share of every settlement of its
+-- document, in the order they were recorded and rounded on the sum so far, so that a bill settled whole gives exactly its
+-- tax and a later settlement never changes an earlier part. A settlement dated before the document counts on the
+-- document's own day: no tax is deducted before the bill is there. part is the lowest number, as recorded, of the
+-- settlements that count on that day.
+create or replace function public.purchase_tax_points(p_workspace_id uuid)
+returns table(purchase_id uuid, tax_point date, percent numeric, category text,
+              net_cents bigint, deductible_cents bigint, part bigint, released boolean)
+language sql stable security definer set search_path to 'public' as $function$
+  with lines as materialized (
+    select t.* from public.purchase_tax_lines(p_workspace_id) t where t.reason is null
+  ), totals as (
+    select l.purchase_id, sum(l.gross_cents)::numeric as gross from public.purchase_lines l
+     where l.purchase_id in (select w.purchase_id from lines w where w.waits)
+     group by l.purchase_id
   ), settled as (
-    select x.doc, x.day, t.gross,
+    select x.purchase_id, x.day, t.gross,
            row_number() over w as part,
            least(sum(x.amount_cents) over w, t.gross) as upto,
            least(sum(x.amount_cents) over w - x.amount_cents, t.gross) as before
-      from (select live.settles as doc, live.* from live
-            union all
-            select live.credit_document_id, live.* from live where live.credit_document_id is not null) x
-      join totals t on t.purchase_id = x.doc and t.gross > 0
-    window w as (partition by x.doc order by x.created_datetime, x.id)
+      from public.purchase_settlements(p_workspace_id) x
+      join totals t on t.purchase_id = x.purchase_id and t.gross > 0
+    window w as (partition by x.purchase_id order by x.recorded, x.allocation_id)
   )
   select l.purchase_id, l.day, l.percent, l.category, l.net_cents, l.deductible_cents, 1::bigint, false
     from lines l where not l.waits
   union all
-  select l.purchase_id, s.day, l.percent, l.category,
+  select l.purchase_id, greatest(s.day, l.day), l.percent, l.category,
          (round(l.net_cents * s.upto / s.gross) - round(l.net_cents * s.before / s.gross))::bigint,
          (round(l.deductible_cents * s.upto / s.gross) - round(l.deductible_cents * s.before / s.gross))::bigint,
-         min(s.part) over (partition by l.purchase_id, s.day), true
-    from lines l join settled s on s.doc = l.purchase_id
+         min(s.part) over (partition by l.purchase_id, greatest(s.day, l.day)), true
+    from lines l join settled s on s.purchase_id = l.purchase_id
    where l.waits;
 $function$;
 revoke execute on function public.purchase_tax_points(uuid) from public, anon, authenticated;
@@ -1050,6 +1072,19 @@ begin
   end if;
   execute v_new;
 
+  -- the export's books take a purchase by the day the ledger books it, and say that day
+  v_new := pg_temp.anchor_replace(pg_get_functiondef('public.accounting_source_snapshot_v1(uuid, date, date)'::regprocedure),
+    $a$    select d.* from public.purchase_documents d$a$,
+    $b$    select d.*, public.purchase_day(d, ws.tz) as booked_on from ws, public.purchase_documents d$b$);
+  v_new := pg_temp.anchor_replace(v_new, $a$       and coalesce(d.original_date, d.received_on) between p_from and p_to$a$,
+    $b$       and public.purchase_day(d, ws.tz) between p_from and p_to$b$);
+  v_new := pg_temp.anchor_replace(v_new, $a$              'original_date', d.original_date, 'received_on', d.received_on,$a$,
+    $b$              'original_date', d.original_date, 'received_on', d.received_on, 'booked_on', d.booked_on,$b$);
+  if v_new is null then
+    raise exception 'accounting_source_snapshot_v1 is not the function this patch was written for' using errcode = 'P0001';
+  end if;
+  execute v_new;
+
 end
 $patch$;
 
@@ -1158,7 +1193,9 @@ end;
 $function$;
 revoke execute on function public.apply_supplier_credit_note_v1(uuid, uuid, integer, uuid) from public, anon;
 
--- Whoever reads a purchase reads which lines are bought services.
+-- Whoever reads a purchase reads which lines are bought services, and what the books take from it: the day it is booked,
+-- whether the tax of its services waits for the money, what settled it, as recorded, and whether a credit note was set
+-- against a bill.
 -- restates 0587
 CREATE OR REPLACE FUNCTION public.purchase_detail_v1(p_workspace_id uuid, p_purchase_id uuid)
  RETURNS jsonb
@@ -1218,7 +1255,17 @@ begin
                                               order by o.created_datetime, o.id)
         from public.purchase_obligations o
        where o.purchase_id = d.id
-         and (v_wide or o.creditor_member_id = v_me)), '[]'::jsonb));
+         and (v_wide or o.creditor_member_id = v_me)), '[]'::jsonb),
+    'booked_on', public.purchase_day(d, (select coalesce(nullif(w.timezone, ''), 'UTC') from public.workspaces w where w.id = d.workspace_id)),
+    'service_tax_waits', d.kind in ('bill', 'credit_note') and exists (
+        select 1 from public.workspaces w
+          left join public.suppliers s on s.workspace_id = w.id and s.id = d.supplier_id
+         cross join lateral public.vat_tax_point_policy(public.purchase_tax_country(d.supplier_snapshot, s.country_code, w.country_code)) p
+         where w.id = d.workspace_id and p.standard = 'receipt'),
+    'credit_applied', d.kind = 'credit_note' and exists (
+        select 1 from public.purchase_settlement_allocations a where a.workspace_id = d.workspace_id and a.credit_document_id = d.id),
+    'settlements', coalesce((select jsonb_agg(jsonb_build_object('day', x.day, 'amount_cents', x.amount_cents) order by x.recorded, x.allocation_id)
+        from public.purchase_settlements(d.workspace_id, d.id) x where v_wide), '[]'::jsonb));
 end;
 $function$;
 revoke execute on function public.purchase_detail_v1(uuid, uuid) from public, anon;

@@ -74,9 +74,9 @@ begin
     -- #2573/#2587: the approved purchase documents of the period, by the
     -- date the document bears (the only date it knows), in the same
     -- snapshot as the sales side.
-    select d.* from public.purchase_documents d
+    select d.*, public.purchase_day(d, ws.tz) as booked_on from ws, public.purchase_documents d
      where d.workspace_id = p_workspace_id and d.state = 'approved'
-       and coalesce(d.original_date, d.received_on) between p_from and p_to
+       and public.purchase_day(d, ws.tz) between p_from and p_to
   ), pln as (
     select l.* from public.purchase_lines l
      where l.workspace_id = p_workspace_id
@@ -188,7 +188,7 @@ begin
           'purchases', coalesce((select jsonb_agg(jsonb_build_object(
               'id', d.id, 'kind', d.kind, 'supplier_id', d.supplier_id,
               'original_reference', d.original_reference,
-              'original_date', d.original_date, 'received_on', d.received_on,
+              'original_date', d.original_date, 'received_on', d.received_on, 'booked_on', d.booked_on,
               'due_on', d.due_on, 'currency', d.currency, 'category', d.category,
               'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,
               'original_document_id', d.original_document_id,
