@@ -153,6 +153,7 @@ int demoMemberBusy(
     .where(
       (r) =>
           !resources.contains(r.seatId) &&
+          !r.rented && // a place rented is no place taken by the member, as on the server
           r.memberId == memberId &&
           r.isActive &&
           start.isBefore(r.endsAt) &&

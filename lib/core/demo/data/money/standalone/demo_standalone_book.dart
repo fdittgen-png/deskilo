@@ -35,8 +35,9 @@ class DemoStandaloneBook {
   /// The goods ledger the invoices sell from; none refuses a goods line as the server does with the ledger off.
   DemoInvoiceGoods? goods;
 
-  /// The charges of the space's rentals, which a draft line may bill; none refuses such a line as an unknown rental.
-  DemoRentalCharges Function()? rentals;
+  /// The charges of the space's rentals, which a draft line may bill; none refuses such a line as an unknown rental. Null
+  /// while the space has rented nothing out.
+  DemoRentalCharges? Function()? rentals;
 
   /// #4561 -- goods leave on deliveries of their own (goodsDelivery on): the issue takes nothing out of the store.
   bool Function() goodsOnDelivery = _never;

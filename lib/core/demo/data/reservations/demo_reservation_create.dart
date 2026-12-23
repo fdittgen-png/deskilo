@@ -12,7 +12,9 @@ class DemoReservationCreate {
 
   final DemoReservationBook _b;
 
-  String create(DemoBookingAsk ask) {
+  /// Books what [ask] asks for the signed-in member, or as a rental for the billing customer [rentedFor]. A rental is
+  /// not held to the bookings the member or the customer already has then, as the server's is not.
+  String create(DemoBookingAsk ask, {String? rentedFor}) {
     _b.createCalls++;
     final digest = demoBookingDigest(ask);
     final claimed = _claimed(ask.requestId, digest);
@@ -20,7 +22,7 @@ class DemoReservationCreate {
     demoOneTarget(ask);
     // #637: the ONE contract, the same one kioskAct asks.
     _b.enforceBookingRules(ask.startsAt, ask.endsAt, walkUp: ask.checkIn);
-    return _persist(ask, _place(ask), digest);
+    return _persist(ask, _place(ask, rentedFor), digest, rentedFor);
   }
 
   /// #1855 -- the server's claim (0214/0350) mirrored: the same request id with the same payload returns the original
@@ -37,16 +39,16 @@ class DemoReservationCreate {
   /// The start the booking takes once its place is free. #573 -- a day-based walk-up check-in books the SLOT the
   /// chosen end belongs to: the start snaps back; if the early slot part is taken, ONE retry anchors at now()
   /// (mirroring create_reservation v9).
-  DateTime _place(DemoBookingAsk ask) {
+  DateTime _place(DemoBookingAsk ask, String? rentedFor) {
     final canon = ask.checkIn && _b.granularity.isDayBased
         ? demoCanonicalWalkupStart(_b.granularity, ask.startsAt, ask.endsAt)
         : null;
     if (canon == null || !canon.isBefore(ask.startsAt)) {
-      _free(ask, ask.startsAt);
+      _free(ask, ask.startsAt, rentedFor);
       return ask.startsAt;
     }
     try {
-      _free(ask, canon);
+      _free(ask, canon, rentedFor);
       return canon;
       // The retry below IS the handling: the snapped window is one the rules refuse, so it is tried again from now.
       // There is no fault to report.
@@ -55,13 +57,13 @@ class DemoReservationCreate {
       if (!canon.isBefore(now) || !now.isBefore(ask.endsAt)) {
         Error.throwWithStackTrace(e, st);
       }
-      _free(ask, now);
+      _free(ask, now, rentedFor);
       return now;
     }
   }
 
-  /// The target and the member are free from [startsAt] to the asked end.
-  void _free(DemoBookingAsk ask, DateTime startsAt) {
+  /// The target is free from [startsAt] to the asked end, and so is the member unless it is a rental.
+  void _free(DemoBookingAsk ask, DateTime startsAt, String? rentedFor) {
     final end = ask.endsAt;
     final all = _b.reservations;
     if (ask.levelId != null &&
@@ -79,10 +81,11 @@ class DemoReservationCreate {
     if (_b.overlapsActive(ask.seatId, ask.officeId, startsAt, end)) {
       throw StateError('conflict');
     }
-    _b.assertMemberFree(_b.myMemberId, startsAt, end, seatId: ask.seatId);
+    if (rentedFor == null) _b.assertMemberFree(_b.myMemberId, startsAt, end, seatId: ask.seatId);
   }
 
-  String _persist(DemoBookingAsk ask, DateTime startsAt, String digest) {
+  /// Writes the booking down, held by [rentedFor] when it is a rental, and answers its id.
+  String _persist(DemoBookingAsk ask, DateTime startsAt, String digest, String? rentedFor) {
     final reservation = Reservation(
       id: _b.nextId('res'),
       workspaceId: ask.workspaceId,
@@ -90,7 +93,8 @@ class DemoReservationCreate {
       deskId: ask.deskId,
       officeId: ask.officeId,
       levelId: ask.levelId,
-      memberId: _b.myMemberId,
+      memberId: rentedFor ?? _b.myMemberId,
+      rented: rentedFor != null,
       startsAt: startsAt,
       endsAt: ask.endsAt,
       status: ask.checkIn
