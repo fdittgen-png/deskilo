@@ -412,7 +412,7 @@ class BankImportCommands {
     if (line.isMoneyIn || line.status != BankLineStatus.open || refund.amountCents != -line.amountCents) {
       return null;
     }
-    return _repository.reconcileRefund(line.id, invoiceId: refund.invoiceId, requestId: requestId);
+    return _repository.reconcileRefund(line.id, invoiceId: refund.invoiceId, refundId: refund.refundId, requestId: requestId);
   }
 
   /// BK1 (#5204) -- [line]'s refund undone for [reason]; null when nothing was

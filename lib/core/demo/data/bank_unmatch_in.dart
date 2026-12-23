@@ -13,6 +13,7 @@ import '../../../features/money/domain/bank/bank_records.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import 'demo_money.dart';
+import 'money/demo_payment_apply.dart';
 
 /// A match undone, as the server records it.
 typedef DemoUnmatch = ({
@@ -268,7 +269,7 @@ void demoApplyUnmatch(
 // is already recorded. Each is undone with a reason. Every refusal is the
 // server's.
 /// One link of a line, by request id: the line, and the payment or credit note it names.
-typedef DemoBankLink = ({String lineId, String? paymentId, String? invoiceId});
+typedef DemoBankLink = ({String lineId, String? paymentId, String? invoiceId, String? refundId});
 
 /// The refusal of a request id used for another line.
 Never _reused() => throw _refusal(DkCode.dkg30, 'this request id was already used for a different request');
@@ -308,32 +309,60 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     ];
   }
 
-  /// The credit notes refunded for [line]'s amount (money out) and confirmed, that no line paid back yet.
+  /// The confirmed refunds of [line]'s amount (money out) that no line paid back yet: each recorded part of a credit
+  /// note that moved money, and what a credit note paid back before parts were recorded.
   List<RefundCandidate> refundCandidatesOf(StoredBankLine line) {
-    final held = {
-      for (final l in allLines)
-        if (l.isRefund) ?l.invoiceId,
-    };
-    return [
-      for (final i in money.invoices)
-        if (i.totalCents < 0 && !i.isVoided && i.currency == line.currency && !held.contains(i.id))
-          if (money.invoiceMatchesStore[i.id] case final m?
-              when m.settles == MatchResolution.refunded && !m.pending && m.paidCents == -line.amountCents)
-            RefundCandidate(
-              invoiceId: i.id,
-              number: i.number,
-              customer: i.memberName,
-              amountCents: m.paidCents,
-              refundedOn: DateTime.utc(m.matchedAt.year, m.matchedAt.month, m.matchedAt.day),
-            ),
-    ];
+    final heldParts = {for (final l in allLines) if (l.isRefund) ?l.refund?.refundId};
+    final heldWhole = {for (final l in allLines) if (l.isRefund && l.refund?.refundId == null) ?l.invoiceId};
+    final offers = <RefundCandidate>[];
+    for (final i in money.invoices) {
+      final m = money.invoiceMatchesStore[i.id];
+      if (i.totalCents >= 0 || i.isVoided || i.currency != line.currency) continue;
+      if (m == null || m.pending || m.settles != MatchResolution.refunded) continue;
+      final parts = [for (final r in money.creditNoteRefundsStore[i.id] ?? const <CreditNoteRefund>[]) if (!r.pending) r];
+      final unrecorded = m.paidCents - parts.fold(0, (sum, r) => sum + r.amountCents);
+      void offer(DateTime on, [String? refundId]) => offers.add(RefundCandidate(
+        invoiceId: i.id,
+        number: i.number,
+        customer: i.memberName,
+        amountCents: -line.amountCents,
+        refundedOn: DateTime.utc(on.year, on.month, on.day),
+        refundId: refundId,
+        leftCents: refundId == null ? null : demoRefundDue(money, i),
+      ));
+      // a line that names no part of fully recorded parts paid them together
+      if (!heldWhole.contains(i.id) || unrecorded > 0) {
+        for (final r in parts) {
+          if (!r.keptAsCredit && r.amountCents == -line.amountCents && !heldParts.contains(r.id)) offer(r.paidAt, r.id);
+        }
+      }
+      if (unrecorded > 0 && unrecorded == -line.amountCents && !heldWhole.contains(i.id)) offer(m.matchedAt);
+    }
+    return offers;
+  }
+
+  /// [line] with what stays to pay back now on the credit note it names; every other line as it is.
+  StoredBankLine withRefundLeft(StoredBankLine line) {
+    final part = line.refund;
+    final note = money.invoices.where((i) => i.id == line.invoiceId).firstOrNull;
+    if (!line.isRefund || part == null || note == null) return line;
+    return line.copyWith(refunded: (part: BankRefundPart(
+      amountCents: part.amountCents,
+      refundId: part.refundId,
+      refundedOn: part.refundedOn,
+      leftCents: demoRefundDue(money, note),
+    )));
   }
 
   /// The answer to a request already answered; null for a new one.
   BankLineStatus? _replayed(String requestId, DemoBankLink asked) {
     final done = links[requestId];
     if (done == null) return null;
-    if (done != asked) throw _refusal(DkCode.dkg30, 'this request id was already used for a different request');
+    // a request that named no part is the same request, whichever part it was given
+    final same = asked.refundId == null
+        ? done.lineId == asked.lineId && done.paymentId == asked.paymentId && done.invoiceId == asked.invoiceId
+        : done == asked;
+    if (!same) throw _refusal(DkCode.dkg30, 'this request id was already used for a different request');
     return lineOf(asked.lineId).status;
   }
 
@@ -351,7 +380,7 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     required String requestId,
   }) async {
     demoRequireIssueRight(allowed: mayUnmatch());
-    final asked = (lineId: lineId, paymentId: paymentLedgerId, invoiceId: null);
+    final asked = (lineId: lineId, paymentId: paymentLedgerId, invoiceId: null, refundId: null);
     if (_replayed(requestId, asked) case final s?) return s;
     final line = lineOf(lineId);
     if (!line.isMoneyIn) throw _refusal(DkCode.dkb02, 'money out is no customer\'s payment');
@@ -381,18 +410,38 @@ mixin DemoBankLineLinks implements BankStatementRepository {
   }
 
   @override
-  Future<BankLineStatus?> reconcileRefund(String lineId, {required String invoiceId, required String requestId}) async {
-    final asked = (lineId: lineId, paymentId: null, invoiceId: invoiceId);
+  Future<BankLineStatus?> reconcileRefund(
+    String lineId, {
+    required String invoiceId,
+    required String requestId,
+    String? refundId,
+  }) async {
+    final asked = (lineId: lineId, paymentId: null, invoiceId: invoiceId, refundId: refundId);
     if (_replayed(requestId, asked) case final s?) return s;
     final line = lineOf(lineId);
     if (line.isMoneyIn) throw _refusal(DkCode.dkb02, 'money in pays back no refund');
     _requireOpen(line);
-    if (allLines.any((l) => l.isRefund && l.invoiceId == invoiceId)) {
-      throw _refusal(DkCode.dkb01, 'this refund was paid by another movement');
+    final free = [
+      for (final r in refundCandidatesOf(line))
+        if (r.invoiceId == invoiceId && (refundId == null || r.refundId == refundId)) r,
+    ];
+    if (free.isEmpty) {
+      final held = allLines.any((l) =>
+          l.isRefund && l.invoiceId == invoiceId &&
+          (refundId == null
+              ? l.refund?.refundId == null || l.amountCents == line.amountCents
+              : l.refund?.refundId == refundId));
+      if (held) throw _refusal(DkCode.dkb01, 'this refund was paid by another movement');
+      throw _refusal(DkCode.dkb02, 'this credit note was not refunded for this amount');
     }
-    final refund = refundCandidatesOf(line).where((r) => r.invoiceId == invoiceId).firstOrNull;
-    if (refund == null) throw _refusal(DkCode.dkb02, 'this credit note was not refunded for this amount');
-    links[requestId] = asked;
+    if (free.length > 1) throw _refusal(DkCode.dkb02, 'several parts of this credit note have this amount');
+    final refund = free.single;
+    links[requestId] = (lineId: lineId, paymentId: null, invoiceId: invoiceId, refundId: refund.refundId);
+    changeLine(lineId, (l) => l.copyWith(refunded: (part: BankRefundPart(
+      amountCents: refund.amountCents,
+      refundId: refund.refundId,
+      refundedOn: refund.refundedOn,
+    ))));
     return setLine(lineId, BankLineStatus.reconciled, invoice: (id: refund.invoiceId, number: refund.number));
   }
 
@@ -405,6 +454,7 @@ mixin DemoBankLineLinks implements BankStatementRepository {
     if (reason.trim().isEmpty) throw _refusal(DkCode.dkb02, 'state why the movement is reopened');
     if (!lineOf(lineId).isRefund) throw _refusal(DkCode.dkb01, 'this movement paid back no refund');
     unlinks[requestId] = (lineId: lineId, reason: reason.trim());
+    changeLine(lineId, (l) => l.copyWith(refunded: (part: null)));
     return setLine(lineId, BankLineStatus.open, invoice: (id: null, number: null));
   }
 }

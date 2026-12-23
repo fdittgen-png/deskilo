@@ -136,6 +136,7 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     expectedCandidates: [for (final e in line.expectedCandidates) _recordedExpected(e, people)],
     allocations: line.allocations,
     creditLeftCents: line.creditLeftCents,
+    refund: line.refund,
   );
 }
 
