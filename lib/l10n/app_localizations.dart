@@ -36326,7 +36326,7 @@ abstract class AppLocalizations {
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
-  /// **'This invoice can no longer be credited.'**
+  /// **'Nothing was recorded for this credit note.'**
   String get invoiceCreditNoteRefusedOther;
 
   /// #4558 the credit note of an issued invoice

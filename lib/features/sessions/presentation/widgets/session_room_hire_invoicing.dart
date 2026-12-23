@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/time/clock.dart';
@@ -206,6 +207,6 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
   /// Why the server made no invoice: what it lacks, or the refusal's own words.
   static String _refusedWords(AppLocalizations l10n, Refusal refusal) => switch (refusal) {
     Refusal(code: DkCode.dki01, details: final facts?) when facts.isNotEmpty => roomHireHeldWords(l10n, facts),
-    _ => knownRefusalText(l10n, refusal) ?? l10n.sessionRoomHireInvoiceFailed,
+    _ => knownRefusalText(l10n, refusal) ?? causeUnknown(l10n, l10n.sessionRoomHireInvoiceFailed),
   };
 }

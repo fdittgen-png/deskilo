@@ -90,7 +90,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Diese Rechnung kann nicht mehr gutgeschrieben werden.",
+  "invoiceCreditNoteRefusedOther": "Zu dieser Gutschrift wurde nichts gespeichert.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

@@ -90,7 +90,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Esta factura ya no se puede abonar.",
+  "invoiceCreditNoteRefusedOther": "No se ha registrado nada para esta factura rectificativa.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

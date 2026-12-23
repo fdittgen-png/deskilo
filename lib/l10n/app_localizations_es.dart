@@ -23480,7 +23480,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'Esta factura ya no se puede abonar.';
+      'No se ha registrado nada para esta factura rectificativa.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>

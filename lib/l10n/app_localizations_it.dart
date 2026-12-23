@@ -23514,7 +23514,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'Questa fattura non si può più accreditare.';
+      'Per questa nota di credito non è stato registrato nulla.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>

@@ -23563,7 +23563,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'Diese Rechnung kann nicht mehr gutgeschrieben werden.';
+      'Zu dieser Gutschrift wurde nichts gespeichert.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>

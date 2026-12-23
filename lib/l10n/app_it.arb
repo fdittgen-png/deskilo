@@ -12754,7 +12754,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Questa fattura non si può più accreditare.",
+  "invoiceCreditNoteRefusedOther": "Per questa nota di credito non è stato registrato nulla.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

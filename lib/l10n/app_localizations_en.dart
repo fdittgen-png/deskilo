@@ -23313,7 +23313,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'This invoice can no longer be credited.';
+      'Nothing was recorded for this credit note.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>

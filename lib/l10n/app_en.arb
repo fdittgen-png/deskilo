@@ -30729,7 +30729,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "invoiceCreditNoteRefusedOther": "Nothing was recorded for this credit note.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },
