@@ -580,7 +580,7 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 
 **Passaggi**
 
-1. Nella planimetria, segni il piano come in affitto: sotto **Piani** compare «Piano in affitto: le sue sale si prenotano solo all'interno di una locazione».
+1. Nella planimetria, apra **Prenotabile per intero** sul piano e attivi **Questo piano ci è affittato da qualcun altro**; oppure lo attivi in **Sale in affitto**, sotto **Piani**. Le sue sale si prenotano allora solo all'interno di una locazione.
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.

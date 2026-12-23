@@ -152,6 +152,7 @@ begin
 end $$;
 
 -- Rents one place to a customer, once per request; it books and refuses as before.
+-- restates 1118
 create or replace function public.space_rental_book_v2(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_kind text, p_place_id uuid, p_starts_at timestamptz, p_unit text, p_units int, p_ends_at timestamptz)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Who opens the rate cards, said once for the route, the menu and the Master data page: whoever prices the places rented
-// out, or whoever prices the rooms practitioners hire. The server asks the same of every price it saves.
+// Who opens the page of rooms and rentals and which of its parts, said once for the route, the menu and the Master data
+// page: whoever prices the places rented out, whoever prices the rooms practitioners hire, and whoever keeps the lease or
+// the rented floors. The server asks the same of every change.
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 
@@ -20,3 +21,19 @@ bool pricesPlaces(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> h
 bool pricesHiredRooms(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
     on(WorkspaceFeature.sessionRoomHire) &&
     held.containsAll(const [WorkspacePermission.manageServices, WorkspacePermission.viewFinances]);
+
+/// Whether they keep the lease the business holds as tenant.
+bool keepsLease(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
+    on(WorkspaceFeature.premisesLease) && held.contains(WorkspacePermission.manageLease);
+
+/// Whether they say which floors the business rents, and keep the rooms on them.
+bool keepsRentedFloors(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
+    on(WorkspaceFeature.externalRooms) && held.contains(WorkspacePermission.manageSites);
+
+/// Whether the page has the part of what the business rents out, for them.
+bool seesRentedOut(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
+    pricesPlaces(on, held) || pricesHiredRooms(on, held);
+
+/// Whether the page has the part of what the business rents from others, for them.
+bool seesRentedFromOthers(bool Function(WorkspaceFeature) on, Set<WorkspacePermission> held) =>
+    keepsLease(on, held) || keepsRentedFloors(on, held);

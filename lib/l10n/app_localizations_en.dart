@@ -42266,8 +42266,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the lessor and the first day, and enter amounts as numbers.';
 
   @override
-  String get roomRentLevelExternal =>
-      'Rented floor: its rooms are booked only inside a rental';
+  String get roomRentLevelExternal => 'We rent this floor from someone else';
 
   @override
   String get roomRentLevelRefused => 'The floor could not be changed.';
@@ -49569,6 +49568,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalAddLine => 'Add a price';
 
   @override
+  String get spaceRentalAllTaken =>
+      'Every date is taken. Choose another time or another place.';
+
+  @override
   String spaceRentalAmount(String line, String amount) {
     return '$line = $amount';
   }
@@ -49614,6 +49617,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get spaceRentalCustomerGone =>
       'This customer is archived or no longer a billing customer.';
+
+  @override
+  String spaceRentalDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spaceRentalDatesNoPrice(String dates) {
+    return 'No rental price for this length on: $dates';
+  }
+
+  @override
+  String spaceRentalDatesTaken(int taken, String all, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      taken,
+      locale: localeName,
+      other: '$taken of $all dates are taken',
+      one: '$taken of $all dates is taken',
+    );
+    return '$_temp0: $dates';
+  }
+
+  @override
+  String get spaceRentalDatesWait =>
+      'Choose the last day to see the dates and the price.';
 
   @override
   String spaceRentalDone(String customer) {
@@ -49739,16 +49773,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.';
 
   @override
+  String get spaceRentalPageTitle => 'Rooms and rentals';
+
+  @override
   String get spaceRentalPastDay => 'Choose today or a later day.';
 
   @override
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
+  String get spaceRentalPlaceColumn => 'Place';
+
+  @override
   String get spaceRentalPlaceSearch => 'Search for a place';
 
   @override
   String get spaceRentalPlaceToRent => 'Space to rent out';
+
+  @override
+  String get spaceRentalPlacesAndPrices => 'Places and prices';
 
   @override
   String get spaceRentalPriceChanged =>
@@ -49785,8 +49828,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalRentOut => 'Rent out';
 
   @override
+  String get spaceRentalRentedFloors => 'Rented floors';
+
+  @override
+  String get spaceRentalRepeatBeforeStart =>
+      'Choose a last day that is not before the first.';
+
+  @override
+  String get spaceRentalRepeatMonthly => 'Monthly';
+
+  @override
+  String get spaceRentalRepeatOverlap =>
+      'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.';
+
+  @override
+  String spaceRentalRepeatTooMany(int count) {
+    return 'At most $count dates can be rented at once. Choose an earlier last day.';
+  }
+
+  @override
+  String get spaceRentalRepeatUntil => 'Last day';
+
+  @override
+  String get spaceRentalRepeats => 'Repeats';
+
+  @override
   String spaceRentalRoomMembersOnly(String place) {
     return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  }
+
+  @override
+  String spaceRentalSeriesDone(int count, String customer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0 rented to $customer; the price of each is charged to their account.';
+  }
+
+  @override
+  String spaceRentalSeriesLeftOut(String dates) {
+    return 'Not booked, the place is taken: $dates';
+  }
+
+  @override
+  String spaceRentalSeriesRefused(String date, String reason) {
+    return '$date: $reason No date was booked.';
   }
 
   @override
@@ -49803,6 +49892,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
   }
+
+  @override
+  String get spaceRentalToCome => 'Rentals to come';
+
+  @override
+  String get spaceRentalToComeNone => 'No rental to come.';
 
   @override
   String get spaceRentalUnitFlat => 'booking';
@@ -49826,6 +49921,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Takes the prices of $parent';
   }
+
+  @override
+  String get spaceRentalWeRent => 'We rent';
+
+  @override
+  String get spaceRentalWeRentOut => 'We rent out';
 
   @override
   String get spaceRentalWholeFloor => 'The whole floor';
