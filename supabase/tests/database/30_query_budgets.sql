@@ -425,10 +425,9 @@ select is(current_setting('deskilo.scale.period'), 'clean clean clean clean 2000
   'a month of 2 000 customers adds up, each of its 4 000 documents still to be exported');
 select cmp_ok(current_setting('deskilo.scale.own_ms')::int, '<', 8000,
   'its receivables, provider money, checks and exports are read within the time a statement of a signed-in person has');
--- The fifth section is compute_postings itself, whose time grows with the square of the documents of one day: 2 000
--- invoices issued on one day take it about 5 seconds alone. The whole is measured here and has no ceiling yet.
-select ok(current_setting('deskilo.scale.period_ms')::int > 0,
-  format('the whole check of 2 000 customers took %s ms, %s ms of it without the postings',
+-- The fifth section reads the books (compute_postings).
+select cmp_ok(current_setting('deskilo.scale.period_ms')::int, '<', 8000,
+  format('the whole check of 2 000 customers stays within that time too (%s ms, %s ms of it without the postings)',
          current_setting('deskilo.scale.period_ms'), current_setting('deskilo.scale.own_ms')));
 
 select * from finish();

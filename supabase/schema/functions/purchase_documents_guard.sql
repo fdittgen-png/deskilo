@@ -12,7 +12,10 @@ declare
                          'decided_by_member_id', 'decided_at', 'decision_reason'];
 begin
   if old.state in ('approved', 'rejected', 'cancelled') then
-    if o is distinct from n then
+    if o is distinct from n
+       and not (old.state = 'approved' and old.original_date is null
+                and coalesce(current_setting('deskilo.purchase_tax', true), '') = old.id::text
+                and o - 'original_date' = n - 'original_date') then
       raise exception 'a decided purchase is frozen; correct it with a linked reversal';
     end if;
     return new;

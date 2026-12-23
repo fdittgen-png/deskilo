@@ -45,7 +45,7 @@ begin
         'nonrecoverable_tax_cents', l.nonrecoverable_tax_cents,
         'recognition_kind', l.recognition_kind,
         'cost_site_id', l.cost_site_id, 'resource_kind', l.resource_kind,
-        'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l))
+        'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l), 'is_service', l.is_service)
         order by l.line_no)
         from public.purchase_lines l where l.purchase_id = d.id), '[]'::jsonb),
     'sources', coalesce((select jsonb_agg(jsonb_build_object(

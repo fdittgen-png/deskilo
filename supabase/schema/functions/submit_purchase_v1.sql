@@ -60,6 +60,9 @@ begin
     if v_doc.payer_kind <> 'unpaid' then
       raise exception 'only a bill still to be paid goes to approval';
     end if;
+    if v_doc.original_date is null then
+      perform public.refuse('DKG11', '{"field": "original_date", "reason": "missing"}'::jsonb, 'a bill needs its date');
+    end if;
     select count(*), coalesce(sum(gross_cents), 0) into v_lines, v_gross
       from public.purchase_lines where purchase_id = v_doc.id;
     if v_lines = 0 or v_gross <= 0 then raise exception 'a bill needs an amount'; end if;
@@ -99,15 +102,7 @@ begin
       raise exception 'qualify the deductible tax of every line before submitting';
     end if;
     -- Each rate's lines follow from it: line by line, or as a whole.
-    if exists (
-         select 1 from (
-           select l.tax_rate_percent as r, sum(l.gross_cents)::bigint as g,
-                  sum(l.net_cents)::bigint as n,
-                  bool_and(l.net_cents = public.vat_split_net(l.gross_cents, l.tax_rate_percent)) as each_ok
-             from public.purchase_lines l
-            where l.purchase_id = v_doc.id and l.tax_rate_percent > 0
-            group by l.tax_rate_percent) x
-          where not x.each_ok and x.n <> public.vat_split_net(x.g, x.r)) then
+    if not public.purchase_tax_follows_rate(v_doc.id) then
       raise exception 'the tax amounts do not follow from the rate';
     end if;
     if public.feature_effective(p_workspace_id, 'inputVat') then
