@@ -78,6 +78,10 @@ abstract interface class LocalSetupRepository {
   /// #1636 — each setup section of [workspaceId] and its state.
   Future<List<ReadinessSection>> sections(String workspaceId);
 
+  /// The invoices [workspaceId] issued from a site that needs a business of its own: the page after the invoice
+  /// [before], the first one without it. Null when this server has no such list or the reader may not see it.
+  Future<ForeignSiteInvoicePage?> foreignSiteInvoices(String workspaceId, {String? before});
+
   /// 0307 — sets the optional section [section] (the server's name) aside
   /// for later, at its current state. The server refuses a required or a
   /// ready one.

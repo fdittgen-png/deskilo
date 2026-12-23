@@ -11,10 +11,10 @@ declare
   v_limit integer := least(greatest(coalesce(p_limit, 50), 1), 50);
   v_answer jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
-     or not (public.has_permission(p_workspace_id, 'viewFinances') or public.has_permission(p_workspace_id, 'issueInvoices')) then
-    raise exception 'you may not read the invoices of this business' using errcode = 'DKN01';
-  end if;
+  -- either right is enough: the one the reader holds is the one that is asked for
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'viewFinances') then 'viewFinances' else 'issueInvoices' end,
+    p_refusal => 'you may not read the invoices of this business');
   select * into v_w from public.workspaces w where w.id = p_workspace_id;
 
   with frozen as (

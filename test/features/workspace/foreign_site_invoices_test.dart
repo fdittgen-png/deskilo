@@ -4,11 +4,9 @@
 // the button, a full page on a phone and a panel at the desk, a row that opens its invoice, further pages, the empty
 // list and a failed read. A server without the list leaves the notice as it was.
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
-import 'package:deskilo/features/money/domain/foreign_site_invoices.dart';
-import 'package:deskilo/features/money/presentation/widgets/foreign_site_invoices_page.dart';
 import 'package:deskilo/features/workspace/domain/workspace_readiness.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/foreign_site_invoices_page.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/workspace_readiness_card.dart';
-import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,15 +15,27 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
 
-/// Answers the pages it is given, by the invoice they follow; [failing] makes the next read fail.
-class _Invoices implements ForeignSiteInvoicesRepository {
-  _Invoices(this.pages);
+/// A business whose site abroad needs a business of its own. Answers the pages it is given, by the invoice they
+/// follow; [failing] makes the next read fail.
+class _Invoices extends FakeLocalSetupRepository {
+  _Invoices(this.pages)
+    : super(
+        readinessSections: ReadinessSection.listFromJson([
+          {
+            'section': 'legal_identity',
+            'state': 'needs_configuration',
+            'required': true,
+            'route': '/settings/sites',
+            'reason': 'site_needs_house',
+          },
+        ]),
+      );
 
   final Map<String?, ForeignSiteInvoicePage?> pages;
   bool failing = false;
 
   @override
-  Future<ForeignSiteInvoicePage?> fetchPage(String workspaceId, {String? before}) async {
+  Future<ForeignSiteInvoicePage?> foreignSiteInvoices(String workspaceId, {String? before}) async {
     if (failing) throw StateError('no connection');
     return pages[before];
   }
@@ -65,20 +75,7 @@ Future<List<String>> _pump(WidgetTester tester, _Invoices invoices, Widget home,
   await tester.pumpWidget(
     ProviderScope(
       retry: (_, _) => null,
-      overrides: [
-        ...standardTestOverrides(localSetup: FakeLocalSetupRepository(), foreignSiteInvoices: invoices),
-        workspaceReadinessProvider('ws').overrideWith(
-          (ref) async => ReadinessSection.listFromJson([
-            {
-              'section': 'legal_identity',
-              'state': 'needs_configuration',
-              'required': true,
-              'route': '/settings/sites',
-              'reason': 'site_needs_house',
-            },
-          ]),
-        ),
-      ],
+      overrides: standardTestOverrides(localSetup: invoices),
       child: MaterialApp.router(
         routerConfig: router,
         localizationsDelegates: AppLocalizations.localizationsDelegates,

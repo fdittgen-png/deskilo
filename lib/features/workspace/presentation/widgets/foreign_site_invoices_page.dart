@@ -12,18 +12,26 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
-import '../../domain/foreign_site_invoices.dart';
-import '../../providers/foreign_site_invoices_providers.dart';
+import '../../domain/workspace_readiness.dart';
+import '../../providers/local_setup_providers.dart';
 
 /// Opens the invoices issued from a site that needs a business of its own, a full page on a phone and a panel at the
 /// desk, and then the invoice the reader picked.
-Future<void> openForeignSiteInvoices(BuildContext context, String workspaceId) async {
-  Widget page(BuildContext _) => ScopedMessenger(child: ForeignSiteInvoicesPage(workspaceId: workspaceId));
+Future<void> _openForeignSiteInvoices(BuildContext context, String workspaceId) async {
   final picked = WindowClass.of(context) == WindowClass.compact
-      ? await showAppDialog<String>(context: context, builder: (c) => Dialog.fullscreen(child: page(c)))
-      : await showTask<String>(context, size: TaskSize.standard, builder: page);
+      ? await showAppDialog<String>(
+          context: context,
+          builder: (_) =>
+              Dialog.fullscreen(child: ScopedMessenger(child: ForeignSiteInvoicesPage(workspaceId: workspaceId))),
+        )
+      : await showTask<String>(
+          context,
+          size: TaskSize.standard,
+          builder: (_) => ScopedMessenger(child: ForeignSiteInvoicesPage(workspaceId: workspaceId)),
+        );
   // The invoice opens at its own address once the list is closed: a page pushed under the list would not be seen.
   if (picked != null && context.mounted) openRecordFrom(context, '/invoices/$picked');
 }
@@ -41,13 +49,14 @@ class ForeignSiteInvoicesButton extends ConsumerWidget {
     if (total == 0) return const SizedBox.shrink();
     return TextButton(
       key: const ValueKey('foreign-site-invoices-open'),
-      onPressed: () => openForeignSiteInvoices(context, workspaceId),
+      onPressed: () => _openForeignSiteInvoices(context, workspaceId),
       child: Text(context.l10n.foreignSiteInvoicesOpen(total)),
     );
   }
 }
 
 /// The list: what it is and who decides, then the invoices, newest first. A row answers its invoice's id.
+@visibleForTesting
 class ForeignSiteInvoicesPage extends ConsumerWidget {
   const ForeignSiteInvoicesPage({super.key, required this.workspaceId});
 
@@ -66,10 +75,7 @@ class ForeignSiteInvoicesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(
-        leading: const CloseButton(),
-        title: Text(l10n.foreignSiteInvoicesTitle),
-      ),
+      appBar: pageBar(context, title: l10n.foreignSiteInvoicesTitle, leading: const CloseButton()),
       body: AsyncReadBody<ForeignSiteInvoicePage?>(
         value: ref.watch(foreignSiteInvoicesProvider(workspaceId)),
         onRetry: () => ref.invalidate(foreignSiteInvoicesProvider(workspaceId)),

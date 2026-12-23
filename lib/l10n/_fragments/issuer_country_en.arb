@@ -12,7 +12,7 @@
   "@readinessReasonSiteNeedsHouse": {
     "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
   },
-  "foreignSiteInvoicesOpen": "Show the invoices ({count})",
+  "foreignSiteInvoicesOpen": "{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}",
   "@foreignSiteInvoicesOpen": {
     "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
     "placeholders": {"count": {"type": "int"}}

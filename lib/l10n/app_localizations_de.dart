@@ -19920,7 +19920,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String foreignSiteInvoicesOpen(int count) {
-    return 'Rechnungen anzeigen ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rechnungen anzeigen ($count)',
+      one: 'Rechnung anzeigen ($count)',
+    );
+    return '$_temp0';
   }
 
   @override

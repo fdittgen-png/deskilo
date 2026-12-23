@@ -49,7 +49,6 @@ import 'package:deskilo/core/demo/data/mcp_onboarding_repository.dart';
 import 'package:deskilo/core/demo/data/me_repository.dart';
 import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
-import 'package:deskilo/core/demo/data/money/demo_foreign_site_invoices.dart';
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_settlement_reviews.dart';
 import 'package:deskilo/core/demo/data/oauth_consent_repository.dart';
@@ -126,7 +125,6 @@ import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
 import 'package:deskilo/features/money/domain/customer_contact.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
-import 'package:deskilo/features/money/domain/foreign_site_invoices.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart'
@@ -143,7 +141,6 @@ import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
-import 'package:deskilo/features/money/providers/foreign_site_invoices_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -396,7 +393,6 @@ List<Override> standardTestOverrides({
   ItemKpiRepository? itemKpis,
   AccessoryRepository? accessories,
   PlaceFeedbackRepository? placeFeedback,
-  ForeignSiteInvoicesRepository? foreignSiteInvoices,
   ReservationRepository? reservations,
   BookingIntentStore? bookingIntents,
   EventRepository? events,
@@ -692,8 +688,6 @@ List<Override> standardTestOverrides({
     placeFeedbackRepositoryProvider
         .overrideWithValue(placeFeedback ?? FakePlaceFeedbackRepository()),
     viesRepositoryProvider.overrideWithValue(FakeViesRepository()), // #2354
-    foreignSiteInvoicesRepositoryProvider
-        .overrideWithValue(foreignSiteInvoices ?? const DemoForeignSiteInvoicesRepository()),
     companyLookupRepositoryProvider
         .overrideWithValue(FakeCompanyLookupRepository()), // #2863
     // #1855 — the booking-intent ledger and its scope: one fixed account

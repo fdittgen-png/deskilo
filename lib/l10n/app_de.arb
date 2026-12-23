@@ -11305,7 +11305,7 @@
   "@foreignSiteInvoicesIntro": {
     "description": "Above that list: what it is and who decides"
   },
-  "foreignSiteInvoicesOpen": "Rechnungen anzeigen ({count})",
+  "foreignSiteInvoicesOpen": "{count, plural, one{Rechnung anzeigen ({count})} other{Rechnungen anzeigen ({count})}}",
   "@foreignSiteInvoicesOpen": {
     "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
     "placeholders": {

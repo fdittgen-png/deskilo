@@ -30946,7 +30946,7 @@ abstract class AppLocalizations {
   /// The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices
   ///
   /// In en, this message translates to:
-  /// **'Show the invoices ({count})'**
+  /// **'{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}'**
   String foreignSiteInvoicesOpen(int count);
 
   /// Title of the list of invoices issued from a site in a country with another currency

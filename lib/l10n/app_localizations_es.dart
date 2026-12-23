@@ -19856,7 +19856,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String foreignSiteInvoicesOpen(int count) {
-    return 'Mostrar las facturas ($count)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar las facturas ($count)',
+      one: 'Mostrar la factura ($count)',
+    );
+    return '$_temp0';
   }
 
   @override

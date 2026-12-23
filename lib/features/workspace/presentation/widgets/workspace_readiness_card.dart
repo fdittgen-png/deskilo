@@ -9,13 +9,13 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../money/presentation/widgets/foreign_site_invoices_page.dart';
 import '../../application/grant_member_essentials.dart';
 import '../../application/set_readiness_aside.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_readiness.dart';
 import '../../providers/local_setup_providers.dart';
 import '../../providers/workspace_providers.dart';
+import 'foreign_site_invoices_page.dart';
 
 String readinessAreaLabel(
   AppLocalizations l10n,
