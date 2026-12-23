@@ -3,6 +3,7 @@
 // What a bank says about a movement while the app is being filmed: the statement, every decision on a line, the preview
 // of an import and the bank lines of a purchase hold invented people only, one per other party, and the suggestions are
 // those of the real words.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -11,9 +12,11 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart' show BankFileFormat;
+import 'package:deskilo/features/money/presentation/widgets/bank_csv_mapping_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_statements_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
@@ -279,6 +282,55 @@ void main() {
   test('recording: the first row of a spreadsheet is shown when it holds headings, not when it is a movement', () {
     expect(holdsBankMovement(['Date', 'Libelle', 'Montant']), isFalse);
     expect(holdsBankMovement(['20/10/2026', 'Colette Marchand', '250,00']), isTrue);
+  });
+
+  /// What the choices of the date column read in the mapping sheet of the spreadsheet [csv].
+  Future<List<String>> columnChoices(WidgetTester tester, String csv, {required bool filming}) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showBankCsvMapping(
+                context,
+                utf8.encode(csv),
+                account: const BankAccount(id: 'a1', name: 'Compte courant', currency: 'EUR'),
+                filming: filming,
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    final field = tester.widget<AppDropdownField<int?>>(find.byKey(const ValueKey('bank-csv-date')));
+    return [for (final (_, text) in field.items) text];
+  }
+
+  const movements = '20/10/2026;Colette Marchand;250,00\n21/10/2026;Papeterie Verdier;-79,00\n';
+
+  testWidgets('recording: the columns of a spreadsheet without headings are told by their number', (tester) async {
+    final choices = await columnChoices(tester, movements, filming: true);
+    expect(choices, hasLength(3));
+    expect(choices.toSet(), hasLength(3), reason: 'each column can be told from the next');
+    expect(choices.join(), isNot(contains('Marchand')));
+    expect(choices.join(), isNot(contains('250')));
+    _expectNothingReal(tester, 'the mapping sheet');
+  });
+
+  testWidgets('not recording: the columns of a spreadsheet hold what its first row says', (tester) async {
+    final choices = await columnChoices(tester, movements, filming: false);
+    expect(choices.join(), contains('Marchand'));
+  });
+
+  testWidgets('a column whose heading is empty is told by its number', (tester) async {
+    final choices = await columnChoices(tester, 'Date;;Montant\n20/10/2026;x;250,00\n', filming: false);
+    expect(choices.first, 'Date');
+    expect(choices[1].trim(), contains('2'));
   });
 
   test('recording: the bank lines of a purchase name an invented party', () {

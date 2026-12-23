@@ -218,7 +218,8 @@ List<Widget> _columnFields(
             i,
             draft.numbered
                 ? l10n.bankCsvColumn(i + 1, '…')
-                : draft.header
+                // a column without a heading is told by its number
+                : draft.header && draft.columns[i].trim().isNotEmpty
                 ? draft.columns[i]
                 : l10n.bankCsvColumn(i + 1, draft.columns[i]),
           ),
