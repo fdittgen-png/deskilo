@@ -89,4 +89,4 @@ create trigger session_practitioners_first_account after update of member_id on 
   for each row when (new.member_id is not null and not old.had_account)
   execute function public.session_practitioners_first_account();
 
-select public.set_deskilo_schema_version(1332);
+select public.set_deskilo_schema_version(1333);
