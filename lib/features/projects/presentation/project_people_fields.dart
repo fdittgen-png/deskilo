@@ -75,7 +75,7 @@ class ProjectSupplierField extends ConsumerWidget {
 
   /// Keeps [id] as the entry's supplier; empty is the person's own work.
   void _choose(String? id) {
-    editor.supplier = id == '' ? null : id;
+    editor.chooseSupplier(id == '' ? null : id);
     onChosen();
   }
 

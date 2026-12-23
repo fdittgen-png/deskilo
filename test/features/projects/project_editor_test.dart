@@ -247,6 +247,47 @@ void main() {
     expect(door.callsOf('add').single.$2['minutes'], 960);
   });
 
+  testWidgets('a freelancer\'s cost before VAT stands beside the price and is filed as one; without a freelancer it is '
+      'refused', (tester) async {
+    final door = FakeProjectDoor();
+    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await _tap(tester, 'project-add-time');
+    expect(find.text('Cost before VAT / h'), findsOneWidget);
+    await _type(tester, 'label', 'Drawing');
+    await _type(tester, 'minutes', '2 d');
+    await _type(tester, 'sell', '80');
+    await _type(tester, 'cost', '52.50');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text(en.projectsChooseSupplier), findsOneWidget);
+    expect(door.callsOf('add'), isEmpty);
+
+    await _pick(tester, 'supplier', 'Studio Nord');
+    await _tap(tester, 'project-editor-save');
+    final filed = door.callsOf('add').single.$2;
+    expect((filed['cost_net'], filed['cost'], filed['minutes']), ('52.50', null, 960));
+  });
+
+  testWidgets('the cost starts at what the person asked last, on this project before any other, and what was typed '
+      'stays', (tester) async {
+    final door = FakeProjectDoor(
+      projects: [project(), project(id: 'p-2', title: 'Shop')],
+      entries: [
+        {...entry('e-9', 'Time', supplier: 's-1'), 'project': 'p-2', 'cost': null, 'cost_net': 45, 'day': '2026-12-20'},
+        {...entry('e-1', 'Time', supplier: 's-1'), 'cost': null, 'cost_net': 52.5, 'day': '2026-12-01'},
+        {...entry('e-0', 'Time', supplier: 's-1'), 'cost': null, 'cost_net': 40, 'day': '2026-11-02'},
+      ],
+    );
+    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await _tap(tester, 'project-add-time');
+    await _pick(tester, 'supplier', 'Studio Nord');
+    expect(_text(tester, 'cost'), '52.5');
+    await _pick(tester, 'supplier', en.projectsOwnWork);
+    expect(_text(tester, 'cost'), '');
+    await _type(tester, 'cost', '60');
+    await _pick(tester, 'supplier', 'Studio Nord');
+    expect(_text(tester, 'cost'), '60');
+  });
+
   testWidgets('a purchase needs its supplier and the supplier\'s price', (
     tester,
   ) async {
@@ -270,7 +311,7 @@ void main() {
     final filed = door.callsOf('add').single.$2;
     expect(filed['kind'], 'Purchase');
     expect(filed['supplier'], 's-1');
-    expect(filed['cost'], '30');
+    expect((filed['cost_net'], filed['cost']), ('30', null));
     expect(filed['minutes'], 1);
   });
 

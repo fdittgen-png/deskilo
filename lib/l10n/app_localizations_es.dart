@@ -37137,6 +37137,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron cargar algunos contactos.';
 
   @override
+  String get projectsCostHelper => 'La factura del proveedor añade el IVA.';
+
+  @override
   String get projectsCreateBothDrafts => 'Crear ambos borradores';
 
   @override
@@ -37174,8 +37177,23 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String projectsEntryAmounts(String sale, String cost) {
-    return 'Venta neta $sale · Coste bruto $cost';
+  String projectsEntryCost(String amount) {
+    return 'coste $amount';
+  }
+
+  @override
+  String projectsEntryCostGross(String amount) {
+    return 'coste $amount con IVA';
+  }
+
+  @override
+  String projectsEntryCostOf(String cost, String supplier) {
+    return '$cost ($supplier)';
+  }
+
+  @override
+  String projectsEntrySale(String time, String price, String total) {
+    return '$time × $price = $total';
   }
 
   @override
@@ -37187,10 +37205,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldBudget => 'Presupuesto de ventas netas (opcional)';
 
   @override
-  String get projectsFieldCost => 'Bruto proveedor';
+  String get projectsFieldCost => 'Coste sin IVA';
 
   @override
-  String get projectsFieldCostHourly => 'Bruto proveedor / h';
+  String get projectsFieldCostHourly => 'Coste sin IVA / h';
 
   @override
   String get projectsFieldDuration => 'Duración (opcional)';
@@ -37208,10 +37226,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsFieldRole => 'Función';
 
   @override
-  String get projectsFieldSell => 'Neto cliente';
+  String get projectsFieldSell => 'Precio sin IVA';
 
   @override
-  String get projectsFieldSellHourly => 'Neto cliente / h';
+  String get projectsFieldSellHourly => 'Precio sin IVA / h';
 
   @override
   String get projectsFieldSupplier => 'Proveedor · Deskilo o externo';

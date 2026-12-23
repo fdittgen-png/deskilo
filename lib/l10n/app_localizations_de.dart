@@ -37258,6 +37258,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einige Kontakte konnten nicht geladen werden.';
 
   @override
+  String get projectsCostHelper =>
+      'Die Rechnung des Lieferanten rechnet die MwSt. hinzu.';
+
+  @override
   String get projectsCreateBothDrafts => 'Beide Entwürfe erstellen';
 
   @override
@@ -37295,8 +37299,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String projectsEntryAmounts(String sale, String cost) {
-    return 'Netto-Verkauf $sale · Brutto-Kosten $cost';
+  String projectsEntryCost(String amount) {
+    return 'Kosten $amount';
+  }
+
+  @override
+  String projectsEntryCostGross(String amount) {
+    return 'Kosten $amount inkl. MwSt.';
+  }
+
+  @override
+  String projectsEntryCostOf(String cost, String supplier) {
+    return '$cost ($supplier)';
+  }
+
+  @override
+  String projectsEntrySale(String time, String price, String total) {
+    return '$time × $price = $total';
   }
 
   @override
@@ -37308,10 +37327,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldBudget => 'Nettoumsatzbudget (optional)';
 
   @override
-  String get projectsFieldCost => 'Lieferant brutto';
+  String get projectsFieldCost => 'Kosten ohne MwSt.';
 
   @override
-  String get projectsFieldCostHourly => 'Lieferant brutto / h';
+  String get projectsFieldCostHourly => 'Kosten ohne MwSt. / h';
 
   @override
   String get projectsFieldDuration => 'Dauer (optional)';
@@ -37329,10 +37348,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldRole => 'Rolle';
 
   @override
-  String get projectsFieldSell => 'Kunde netto';
+  String get projectsFieldSell => 'Preis ohne MwSt.';
 
   @override
-  String get projectsFieldSellHourly => 'Kunde netto / h';
+  String get projectsFieldSellHourly => 'Preis ohne MwSt. / h';
 
   @override
   String get projectsFieldSupplier => 'Lieferant · Deskilo oder extern';

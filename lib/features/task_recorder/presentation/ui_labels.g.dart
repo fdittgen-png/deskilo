@@ -10594,6 +10594,7 @@ Map<String, _Getter> _part18() => {
   'profilesCopyEmail': (l) => l.profilesCopyEmail,
   'projectsChooseStart': (l) => l.projectsChooseStart,
   'projectsChooseSupplier': (l) => l.projectsChooseSupplier,
+  'projectsCostHelper': (l) => l.projectsCostHelper,
   'projectsKindPurchase': (l) => l.projectsKindPurchase,
   'projectsUnitWeeks': (l) => l.projectsUnitWeeks,
   'projectsUnlimited': (l) => l.projectsUnlimited,

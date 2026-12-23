@@ -57618,6 +57618,12 @@ abstract class AppLocalizations {
   /// **'Some contacts could not be loaded.'**
   String get projectsContactsPartial;
 
+  /// Under the cost before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier’s bill adds the VAT.'**
+  String get projectsCostHelper;
+
   /// Button that makes the sales draft and the supplier bill draft of a project entry.
   ///
   /// In en, this message translates to:
@@ -57672,11 +57678,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
   String projectsEntriesOutside(int count);
 
-  /// An entry on a project: its price and its cost
+  /// What an entry costs, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Net sale {sale} · Gross cost {cost}'**
-  String projectsEntryAmounts(String sale, String cost);
+  /// **'cost {amount}'**
+  String projectsEntryCost(String amount);
+
+  /// What an entry from before costs, with the VAT in it
+  ///
+  /// In en, this message translates to:
+  /// **'cost {amount} incl. VAT'**
+  String projectsEntryCostGross(String amount);
+
+  /// What an entry costs and who does it
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} ({supplier})'**
+  String projectsEntryCostOf(String cost, String supplier);
+
+  /// How the price of a time entry comes about
+  ///
+  /// In en, this message translates to:
+  /// **'{time} × {price} = {total}'**
+  String projectsEntrySale(String time, String price, String total);
 
   /// Title of a project entry: its kind and its name.
   ///
@@ -57690,16 +57714,16 @@ abstract class AppLocalizations {
   /// **'Net sales budget (optional)'**
   String get projectsFieldBudget;
 
-  /// Label of the supplier's gross price of a sale or purchase.
+  /// What a supplier asks for a sale or a purchase, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Supplier gross'**
+  /// **'Cost before VAT'**
   String get projectsFieldCost;
 
-  /// Label of the supplier's gross hourly price of billable time.
+  /// What a supplier asks for an hour, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Supplier gross / h'**
+  /// **'Cost before VAT / h'**
   String get projectsFieldCostHourly;
 
   /// Label of a project's optional length field, in the chosen unit.
@@ -57732,16 +57756,16 @@ abstract class AppLocalizations {
   /// **'Role'**
   String get projectsFieldRole;
 
-  /// Label of the customer's net price of a sale.
+  /// What the customer pays for a sale on a project, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Customer net'**
+  /// **'Price before VAT'**
   String get projectsFieldSell;
 
-  /// Label of the customer's net hourly price of billable time.
+  /// What the customer pays for an hour, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Customer net / h'**
+  /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
 
   /// Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one.

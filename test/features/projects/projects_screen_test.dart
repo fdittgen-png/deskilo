@@ -63,6 +63,28 @@ void main() {
     expect(find.descendant(of: _card('s-1'), matching: find.textContaining(RegExp(r'\b1 min|\bh\b'))), findsNothing);
   });
 
+  testWidgets('an entry says how its price and its cost come about; an old cost says it holds the VAT', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(
+        entries: [
+          {...entry('t-1', 'Time', minutes: 960, supplier: 's-1'), 'cost': null, 'cost_net': 52.5},
+          entry('t-2', 'Time', minutes: 960, supplier: 's-1'),
+          {...entry('b-1', 'Purchase', minutes: 1, sell: null, supplier: 's-1'), 'cost': null, 'cost_net': 30},
+          {...entry('w-1', 'Partner', label: 'Architect', minutes: 1, sell: null, supplier: 's-1'), 'cost': null},
+        ],
+      ),
+      at: '/money/projects/p-1',
+    );
+    Finder on(String id, String text) => find.descendant(of: _card(id), matching: find.text(text));
+    expect(on('t-1', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €840.00 (Studio Nord)'), findsOneWidget);
+    expect(on('t-2', '2026-12-12 · 16 h × €80.00 = €1,280.00 · cost €640.00 incl. VAT (Studio Nord)'), findsOneWidget);
+    expect(on('b-1', '2026-12-12 · cost €30.00 (Studio Nord)'), findsOneWidget);
+    // a person on the team: the name and the role, nothing else
+    final said = tester.widgetList<Text>(find.descendant(of: _card('w-1'), matching: find.byType(Text)));
+    expect(said.map((t) => t.data), ['Studio Nord', 'Architect']);
+  });
+
   testWidgets('on a phone each project is a card with its line', (tester) async {
     await pumpProjects(tester, FakeProjectDoor(), size: const Size(390, 844));
     expect(

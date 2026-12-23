@@ -17533,6 +17533,7 @@ const Set<String> uiLabelKeys = {
   'projectsChooseSupplier',
   'projectsColPeriod',
   'projectsContactsPartial',
+  'projectsCostHelper',
   'projectsCreateBothDrafts',
   'projectsCreateDraft',
   'projectsCustomersLoading',

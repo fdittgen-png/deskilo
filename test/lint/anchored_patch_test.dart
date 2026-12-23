@@ -162,7 +162,8 @@ const _reviewed = {
   'project_work_v1@1168',
   // 1316 restates project_work_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed
   // schema), which carries 1295's search for who issues alone; against that body the change is an empty category filed as
-  // none. pgTAP 762 creates, changes and invoices a project without one.
+  // none, a cost before VAT kept, and the supplier's bill line written by project_bill_line. pgTAP 762 creates, changes
+  // and invoices a project without a category and reads the bills of both costs.
   'project_work_v1@1316',
   // #4971: 1156 restates counter_offline_sync_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the
   // replayed schema), which carries 0957's per-device source and 0965's line prices; against that body the one line that

@@ -45,7 +45,7 @@ class ProjectEntryDraft {
     this.atTime,
     this.supplier,
     this.sell,
-    this.cost,
+    this.costNet,
   });
 
   final String id, label;
@@ -54,7 +54,10 @@ class ProjectEntryDraft {
   final DateTime day;
   final int minutes;
   final DateTime? atTime;
-  final String? supplier, sell, cost;
+  final String? supplier, sell;
+
+  /// What the supplier asks before VAT.
+  final String? costNet;
 }
 
 /// The sales draft of an entry: [issued] is its invoice once it was issued;

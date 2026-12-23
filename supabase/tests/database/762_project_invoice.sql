@@ -5,7 +5,7 @@
 -- invoice holds only what was added since, and nothing open is refused. A member without the right to issue invoices
 -- and a project of another business are refused. Rolled back.
 begin;
-select plan(14);
+select plan(20);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005012' || lpad(n::text, 4, '0'))::uuid;
@@ -89,6 +89,37 @@ select ok((select p.title = 'First project, changed' and p.category is null and 
 do $$ begin insert into drafts values (3, pg_temp.invoice(101, 410)); end $$;
 select ok((select l ->> 'description' = 'First project, changed · Drawing' and (l ->> 'quantity')::numeric = 16
   from drafts, jsonb_array_elements(answer -> 'lines') l where n = 3), 'its work is invoiced: two days are sixteen hours');
+
+-- ── a supplier's cost before VAT: the bill made from it states its VAT; a cost with VAT is billed as before ──
+create function pg_temp.bill_line(n int) returns public.purchase_lines language sql stable as $f$
+  select l.* from public.purchase_lines l where l.purchase_id = (pg_temp.entry(n)).bill
+$f$;
+create function pg_temp.work(n int, costs jsonb) returns void language sql as $f$
+  select public.project_work_v1(pg_temp.u(101), 'add', jsonb_build_object('id', pg_temp.u(n), 'project', pg_temp.u(410), 'kind', 'Time',
+    'label', 'Drawing', 'day', '2026-04-03', 'minutes', 960, 'sell', 80, 'supplier', pg_temp.u(601)) || costs)
+$f$;
+create function pg_temp.bill(n int) returns void language sql as $f$
+  select public.project_work_v1(pg_temp.u(101), 'bill', jsonb_build_object('id', pg_temp.u(n), 'project', pg_temp.u(410)))
+$f$;
+insert into public.vat_rates (workspace_id, label, percent, is_default) values (pg_temp.u(101), 'Standard', 20, true);
+do $$ begin perform pg_temp.work(511, '{"cost_net": "52.50"}'); perform pg_temp.bill(511); end $$;
+select ok((select e.cost_net = 52.50 and e.cost is null from pg_temp.entry(511) e), 'a cost before VAT is kept as one');
+select ok((select l.net_cents = 84000 and l.tax_cents = 16800 and l.gross_cents = 100800 and l.tax_rate_percent = 20 from pg_temp.bill_line(511) l),
+  'the bill of sixteen hours at 52.50 is 840 before VAT and states 20 % of it');
+insert into public.purchase_documents (id, workspace_id, kind, supplier_id, currency, submitter_member_id, payer_kind) values
+  (pg_temp.u(701), pg_temp.u(101), 'bill', pg_temp.u(601), 'EUR', pg_temp.u(201), 'unpaid');
+insert into public.purchase_lines (workspace_id, purchase_id, line_no, description, quantity, gross_cents, net_cents, tax_cents, tax_rate_percent) values
+  (pg_temp.u(101), pg_temp.u(701), 1, 'Earlier work', 1, 11000, 10000, 1000, 10);
+update public.purchase_documents set state = 'pending' where id = pg_temp.u(701);
+do $$ begin perform pg_temp.work(512, '{"cost_net": 50}'); perform pg_temp.bill(512); end $$;
+select ok((select l.net_cents = 80000 and l.tax_cents = 8000 and l.tax_rate_percent = 10 from pg_temp.bill_line(512) l),
+  'the rate the supplier''s last bill stated comes before the business''s own');
+do $$ begin perform pg_temp.work(513, '{"cost": 40}'); perform pg_temp.bill(513); end $$;
+select ok((select l.gross_cents = 64000 and l.net_cents is null and l.tax_cents is null from pg_temp.bill_line(513) l),
+  'a cost with VAT stays the amount of the bill, its VAT not stated');
+select throws_ok($$select pg_temp.work(514, '{"cost": 40, "cost_net": 30}')$$, '23514', null, 'an entry has one cost, before VAT or with it');
+select ok((select bool_and(not has_function_privilege(r, 'public.project_bill_line(text, public.project_entries)', 'execute'))
+  from unnest(array['anon', 'authenticated']) r), 'no client makes a bill line by itself');
 
 -- ── refusals ──
 select throws_ok($$select pg_temp.invoice(101, 403)$$, 'P0002', null, 'a project of another business is not found');

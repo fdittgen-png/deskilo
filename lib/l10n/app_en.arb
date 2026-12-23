@@ -48753,6 +48753,10 @@
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
+  "projectsCostHelper": "The supplier’s bill adds the VAT.",
+  "@projectsCostHelper": {
+    "description": "Under the cost before VAT"
+  },
   "projectsCreateBothDrafts": "Create both drafts",
   "@projectsCreateBothDrafts": {
     "description": "Button that makes the sales draft and the supplier bill draft of a project entry."
@@ -48794,14 +48798,47 @@
       }
     }
   },
-  "projectsEntryAmounts": "Net sale {sale} · Gross cost {cost}",
-  "@projectsEntryAmounts": {
-    "description": "An entry on a project: its price and its cost",
+  "projectsEntryCost": "cost {amount}",
+  "@projectsEntryCost": {
+    "description": "What an entry costs, before VAT",
     "placeholders": {
-      "sale": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostGross": "cost {amount} incl. VAT",
+  "@projectsEntryCostGross": {
+    "description": "What an entry from before costs, with the VAT in it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "@projectsEntryCostOf": {
+    "description": "What an entry costs and who does it",
+    "placeholders": {
+      "cost": {
         "type": "String"
       },
-      "cost": {
+      "supplier": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntrySale": "{time} × {price} = {total}",
+  "@projectsEntrySale": {
+    "description": "How the price of a time entry comes about",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "total": {
         "type": "String"
       }
     }
@@ -48822,13 +48859,13 @@
   "@projectsFieldBudget": {
     "description": "Label of a project's optional net sales budget field."
   },
-  "projectsFieldCost": "Supplier gross",
+  "projectsFieldCost": "Cost before VAT",
   "@projectsFieldCost": {
-    "description": "Label of the supplier's gross price of a sale or purchase."
+    "description": "What a supplier asks for a sale or a purchase, before VAT"
   },
-  "projectsFieldCostHourly": "Supplier gross / h",
+  "projectsFieldCostHourly": "Cost before VAT / h",
   "@projectsFieldCostHourly": {
-    "description": "Label of the supplier's gross hourly price of billable time."
+    "description": "What a supplier asks for an hour, before VAT"
   },
   "projectsFieldDuration": "Duration (optional)",
   "@projectsFieldDuration": {
@@ -48850,13 +48887,13 @@
   "@projectsFieldRole": {
     "description": "Label of the field naming a partner's role on a project."
   },
-  "projectsFieldSell": "Customer net",
+  "projectsFieldSell": "Price before VAT",
   "@projectsFieldSell": {
-    "description": "Label of the customer's net price of a sale."
+    "description": "What the customer pays for a sale on a project, before VAT"
   },
-  "projectsFieldSellHourly": "Customer net / h",
+  "projectsFieldSellHourly": "Price before VAT / h",
   "@projectsFieldSellHourly": {
-    "description": "Label of the customer's net hourly price of billable time."
+    "description": "What the customer pays for an hour, before VAT"
   },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {

@@ -36884,6 +36884,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsContactsPartial => 'Some contacts could not be loaded.';
 
   @override
+  String get projectsCostHelper => 'The supplier’s bill adds the VAT.';
+
+  @override
   String get projectsCreateBothDrafts => 'Create both drafts';
 
   @override
@@ -36921,8 +36924,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String projectsEntryAmounts(String sale, String cost) {
-    return 'Net sale $sale · Gross cost $cost';
+  String projectsEntryCost(String amount) {
+    return 'cost $amount';
+  }
+
+  @override
+  String projectsEntryCostGross(String amount) {
+    return 'cost $amount incl. VAT';
+  }
+
+  @override
+  String projectsEntryCostOf(String cost, String supplier) {
+    return '$cost ($supplier)';
+  }
+
+  @override
+  String projectsEntrySale(String time, String price, String total) {
+    return '$time × $price = $total';
   }
 
   @override
@@ -36934,10 +36952,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldBudget => 'Net sales budget (optional)';
 
   @override
-  String get projectsFieldCost => 'Supplier gross';
+  String get projectsFieldCost => 'Cost before VAT';
 
   @override
-  String get projectsFieldCostHourly => 'Supplier gross / h';
+  String get projectsFieldCostHourly => 'Cost before VAT / h';
 
   @override
   String get projectsFieldDuration => 'Duration (optional)';
@@ -36955,10 +36973,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldRole => 'Role';
 
   @override
-  String get projectsFieldSell => 'Customer net';
+  String get projectsFieldSell => 'Price before VAT';
 
   @override
-  String get projectsFieldSellHourly => 'Customer net / h';
+  String get projectsFieldSellHourly => 'Price before VAT / h';
 
   @override
   String get projectsFieldSupplier => 'Supplier · Deskilo or external';

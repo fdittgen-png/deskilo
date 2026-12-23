@@ -2,8 +2,8 @@
 //
 // The fields of the projects editor, by the kind it files: a project asks
 // its category, customer, budget and length; an event its project and
-// start; time and sales the customer's price; everything but a project and
-// an event its supplier and, once one is chosen, the supplier's price.
+// start; time and sales the customer's price and, beside it, the supplier's
+// cost; everything but a project and an event its supplier.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +12,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/presentation/widgets/service_category_picker.dart';
@@ -47,26 +48,14 @@ List<Widget> projectEditorFields(
     if (kind == ProjectKind.project)
       _dayButton(context, editor, refresh, last: true),
     if (editor.timed) ..._timeFields(context, editor, refresh),
-    if (editor.sold)
-      _number(
-        editor,
-        ProjectField.sell,
-        kind == ProjectKind.time
-            ? l10n.projectsFieldSellHourly
-            : l10n.projectsFieldSell,
-      ),
+    if (editor.sold) FieldPair(first: _price(l10n, editor), second: _cost(l10n, editor)),
     if (editor.supplied)
       ProjectSupplierField(
         key: const ValueKey('project-field-supplier'),
         editor: editor,
         onChosen: refresh,
       ),
-    if (editor.costed)
-      _number(
-        editor,
-        ProjectField.cost,
-        kind == ProjectKind.time ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
-      ),
+    if (kind == ProjectKind.purchase) _cost(l10n, editor),
     if (kind == ProjectKind.project) _More(editor: editor, onChosen: refresh),
   ];
 }
@@ -79,13 +68,29 @@ Widget _text(ProjectEditorState editor, String key, String label) =>
       label: label,
     );
 
+/// What the customer pays, before VAT.
+Widget _price(AppLocalizations l10n, ProjectEditorState editor) => _number(
+  editor,
+  ProjectField.sell,
+  editor.kind == ProjectKind.time ? l10n.projectsFieldSellHourly : l10n.projectsFieldSell,
+);
+
+/// What the supplier asks, before VAT.
+Widget _cost(AppLocalizations l10n, ProjectEditorState editor) => _number(
+  editor,
+  ProjectField.cost,
+  editor.kind == ProjectKind.time ? l10n.projectsFieldCostHourly : l10n.projectsFieldCost,
+  helper: l10n.projectsCostHelper,
+);
+
 /// A number field: digits and a decimal separator only.
-Widget _number(ProjectEditorState editor, String key, String label) =>
+Widget _number(ProjectEditorState editor, String key, String label, {String? helper}) =>
     AppTextField(
       key: ValueKey('project-field-$key'),
       controller: editor.fields[key],
       fieldKey: key,
       label: label,
+      helper: helper,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
     );

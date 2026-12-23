@@ -23,7 +23,7 @@ begin
  if op='list' then
   return jsonb_build_object('projects',(select coalesce(jsonb_agg(a order by starts desc),'[]') from public.freelance_projects a where workspace_id=w),
    'entries',(select coalesce(jsonb_agg(case when public.has_permission(w,'managePurchases') then to_jsonb(b)
-      else to_jsonb(b)-'bill'-'cost'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
+      else to_jsonb(b)-'bill'-'cost'-'cost_net'-'supplier' end order by day desc,at_time),'[]') from public.project_entries b where workspace_id=w and (b.supplier is null or public.has_permission(w,'managePurchases'))));
  elsif op='create' then
   perform public.standalone_invoice_subject(w,(data->>'customer')::uuid);
   insert into public.freelance_projects(id,workspace_id,customer,title,category,starts,ends,hours,budget,category_id) values(key_id,w,(data->>'customer')::uuid,data->>'title',nullif(btrim(data->>'category'),''),
@@ -61,11 +61,8 @@ begin
     and x.invoice is null and x.bill is null and (x.supplier is null or public.has_permission(w,'managePurchases')) loop
    buy:=null;
    if e.supplier is not null then
-    qty:=case when e.kind='Time' then round(e.minutes/60.0,6) else 1 end;
     buy:=public.save_purchase_draft_v1(w,gen_random_uuid(),null,jsonb_build_object('kind','bill','supplier_id',e.supplier,
-     'service_from',e.day,'service_to',e.day,'lines',jsonb_build_array(jsonb_build_object('description',p.title||' · '||e.label,
-      'quantity',qty,'unit',case when e.kind='Time' then 'hour' else 'piece' end,
-      'gross_cents',round(e.cost*power(10, public.currency_minor_digits((select y.currency_code from public.workspaces y where y.id = w)))*qty)))));
+     'service_from',e.day,'service_to',e.day,'lines',jsonb_build_array(public.project_bill_line(p.title,e))));
    end if;
    update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
   end loop;
@@ -81,9 +78,9 @@ begin
   end if;
   if sid is not null and not public.has_permission(w,'managePurchases') then perform public.refuse('DKN01', '{"reason": "purchases"}'::jsonb, 'purchase access required'); end if;
   if sid is not null and not exists(select from public.suppliers where workspace_id=w and id=sid and status='active') then perform public.refuse('DKG11', '{"field": "supplier", "reason": "unknown"}'::jsonb, 'unknown supplier'); end if;
-  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost)
+  insert into public.project_entries(id,workspace_id,project,kind,label,supplier,day,at_time,minutes,sell,cost,cost_net)
    values(key_id,w,p.id,data->>'kind',data->>'label',sid,(data->>'day')::date,(data->>'at_time')::timestamptz,
-    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric) returning * into e;
+    (data->>'minutes')::int,(data->>'sell')::numeric,(data->>'cost')::numeric,(data->>'cost_net')::numeric) returning * into e;
   select timezone into strict zone_name from public.workspaces where id=w;
   if e.day<p.starts or e.day>p.ends or (e.at_time at time zone zone_name)::date<>e.day
     or ((e.at_time+make_interval(mins=>e.minutes)-make_interval(secs=>0.000001)) at time zone zone_name)::date>p.ends then
@@ -114,9 +111,7 @@ begin
  end if;
  if e.supplier is not null then
   buy:=public.save_purchase_draft_v1(w,gen_random_uuid(),null,jsonb_build_object('kind','bill','supplier_id',e.supplier,
-   'service_from',e.day,'service_to',e.day,'lines',jsonb_build_array(jsonb_build_object('description',p.title||' · '||e.label,
-    'quantity',qty,'unit',case when e.kind='Time' then 'hour' else 'piece' end,
-    'gross_cents',round(e.cost*power(10, public.currency_minor_digits((select x.currency_code from public.workspaces x where x.id = w)))*qty)))));
+   'service_from',e.day,'service_to',e.day,'lines',jsonb_build_array(public.project_bill_line(p.title,e))));
  end if;
  update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
  return '{}';

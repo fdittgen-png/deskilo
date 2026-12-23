@@ -136,8 +136,21 @@ class ProjectEditorState {
   /// Every kind but a project and an event names a supplier.
   bool get supplied => kind != ProjectKind.project && kind != ProjectKind.event;
 
-  /// The supplier's price is asked once one is chosen, except of a partner.
-  bool get costed => supplier != null && kind != ProjectKind.partner;
+  /// What the supplier asks has its field on time, sales and purchases; a partner names none.
+  bool get costed => supplied && kind != ProjectKind.partner;
+
+  /// The cost the form put in the field itself, from the supplier's last work.
+  String _suggestedCost = '';
+
+  /// Keeps [id] as the supplier, null for the person's own work. A time's cost then starts at what the supplier asked
+  /// last; one the person typed stays.
+  void chooseSupplier(String? id) {
+    supplier = id;
+    final cost = fields[ProjectField.cost];
+    if (kind != ProjectKind.time || cost.text != _suggestedCost) return;
+    final last = id == null ? null : request.scope.book.lastHourlyCost(id, project: project);
+    cost.text = _suggestedCost = last == null ? '' : '$last';
+  }
 
   /// Whether the last day lies before the first.
   bool get endsBeforeStart => end?.isBefore(day) ?? false;
@@ -201,10 +214,11 @@ class ProjectEditorState {
       errors[ProjectField.minutes] = l10n.projectsTimeUnread;
     }
     if (sold) check(ProjectField.sell, money: true);
-    if (supplied && !sold && supplier == null) {
+    // a cost is somebody's: the person's own work has none
+    if (supplier == null && (kind == ProjectKind.partner || costed && (!sold || _amount(ProjectField.cost) != null))) {
       errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
     }
-    if (supplied && costed) check(ProjectField.cost, money: true);
+    if (costed) check(ProjectField.cost, optional: supplier == null, money: true);
     if (!timeValid) errors[ProjectField.at] = l10n.projectsTimeInvalid;
     return errors;
   }
@@ -241,6 +255,6 @@ class ProjectEditorState {
     minutes: timed ? readProjectMinutes(fields.text(ProjectField.minutes))! : 1,
     supplier: supplier,
     sell: _amount(ProjectField.sell),
-    cost: supplier == null ? null : _amount(ProjectField.cost),
+    costNet: supplier == null ? null : _amount(ProjectField.cost),
   );
 }

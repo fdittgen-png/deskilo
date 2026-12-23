@@ -79,6 +79,7 @@ class ProjectEntry {
     this.supplier,
     this.sell,
     this.cost,
+    this.costNet,
     this.invoice,
     this.bill,
     this.recordedBy,
@@ -95,8 +96,11 @@ class ProjectEntry {
   final DateTime? atTime;
   final String? supplier;
 
-  /// The customer's net price (per hour for time) and the supplier's gross.
-  final num? sell, cost;
+  /// The customer's price before VAT, per hour for time.
+  final num? sell;
+
+  /// What the supplier asks, per hour for time: [costNet] before VAT, or [cost] with VAT on an entry from before.
+  final num? cost, costNet;
 
   /// The sales draft and the supplier bill made from it, once made.
   final String? invoice, bill;
@@ -130,6 +134,15 @@ class ProjectBook {
 
   List<ProjectEntry> entriesOf(String? project) =>
       entries.where((e) => e.project == project).toList();
+
+  /// What [supplier] asked last for an hour before VAT: on [project] when there is such an entry, else on any.
+  num? lastHourlyCost(String supplier, {required String? project}) {
+    final costs = [
+      for (final e in entries)
+        if (e.kind == ProjectKind.time && e.supplier == supplier && e.costNet != null) e,
+    ]..sort((a, b) => b.day.compareTo(a.day));
+    return (costs.where((e) => e.project == project).firstOrNull ?? costs.firstOrNull)?.costNet;
+  }
 
   /// The entries that show on the calendar between [from] and [to] (half-open): the dated work, a recorded time or
   /// a task with its hour. An entry with no time stays off the calendar, and so does the project itself. With

@@ -219,14 +219,6 @@
   "@projectsTimeInvalid": {
     "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
   },
-  "projectsFieldSell": "Customer net",
-  "@projectsFieldSell": {
-    "description": "Label of the customer's net price of a sale."
-  },
-  "projectsFieldSellHourly": "Customer net / h",
-  "@projectsFieldSellHourly": {
-    "description": "Label of the customer's net hourly price of billable time."
-  },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
@@ -234,14 +226,6 @@
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
-  },
-  "projectsFieldCost": "Supplier gross",
-  "@projectsFieldCost": {
-    "description": "Label of the supplier's gross price of a sale or purchase."
-  },
-  "projectsFieldCostHourly": "Supplier gross / h",
-  "@projectsFieldCostHourly": {
-    "description": "Label of the supplier's gross hourly price of billable time."
   },
   "projectsRate": "{label} · {rate}/h",
   "@projectsRate": {
@@ -345,39 +329,45 @@
   "@projectsTimeRead": {
     "description": "Under the time field: how it was read",
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "projectsTimeReadDays": "{count, plural, =1{1 day} other{{days} days}} = {time}",
   "@projectsTimeReadDays": {
     "description": "Under the time field: days typed and the hours they mean",
     "placeholders": {
-      "count": {"type": "num"},
-      "days": {"type": "String"},
-      "time": {"type": "String"}
+      "count": {
+        "type": "num"
+      },
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
     }
   },
   "projectsHours": "{hours} h",
   "@projectsHours": {
     "description": "A length of time in hours",
     "placeholders": {
-      "hours": {"type": "String"}
+      "hours": {
+        "type": "String"
+      }
     }
   },
   "projectsHoursMinutes": "{hours} h {minutes} min",
   "@projectsHoursMinutes": {
     "description": "A length of time in hours and minutes",
     "placeholders": {
-      "hours": {"type": "String"},
-      "minutes": {"type": "String"}
-    }
-  },
-  "projectsEntryAmounts": "Net sale {sale} · Gross cost {cost}",
-  "@projectsEntryAmounts": {
-    "description": "An entry on a project: its price and its cost",
-    "placeholders": {
-      "sale": {"type": "String"},
-      "cost": {"type": "String"}
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
     }
   },
   "projectsWholeNumber": "Enter a positive whole number",
@@ -389,6 +379,71 @@
     "description": "A length of time under an hour",
     "placeholders": {
       "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsFieldSell": "Price before VAT",
+  "@projectsFieldSell": {
+    "description": "What the customer pays for a sale on a project, before VAT"
+  },
+  "projectsFieldSellHourly": "Price before VAT / h",
+  "@projectsFieldSellHourly": {
+    "description": "What the customer pays for an hour, before VAT"
+  },
+  "projectsFieldCost": "Cost before VAT",
+  "@projectsFieldCost": {
+    "description": "What a supplier asks for a sale or a purchase, before VAT"
+  },
+  "projectsFieldCostHourly": "Cost before VAT / h",
+  "@projectsFieldCostHourly": {
+    "description": "What a supplier asks for an hour, before VAT"
+  },
+  "projectsCostHelper": "The supplier’s bill adds the VAT.",
+  "@projectsCostHelper": {
+    "description": "Under the cost before VAT"
+  },
+  "projectsEntrySale": "{time} × {price} = {total}",
+  "@projectsEntrySale": {
+    "description": "How the price of a time entry comes about",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCost": "cost {amount}",
+  "@projectsEntryCost": {
+    "description": "What an entry costs, before VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostGross": "cost {amount} incl. VAT",
+  "@projectsEntryCostGross": {
+    "description": "What an entry from before costs, with the VAT in it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "@projectsEntryCostOf": {
+    "description": "What an entry costs and who does it",
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "supplier": {
         "type": "String"
       }
     }
