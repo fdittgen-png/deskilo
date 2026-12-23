@@ -7,8 +7,10 @@ import 'credit_note_refund.dart';
 import 'invoice.dart';
 import 'invoice_line_cash.dart';
 
-/// Money that moved for a document on one day: [out] is money paid back, everything else money received.
-typedef MoneyMove = ({int cents, DateTime on, bool out});
+/// Money that moved for a document on one day: [out] is money paid back, everything else money received. [part] numbers
+/// the parts of a credit note's refund from 1, in the order in which they were recorded: it names a part in an export,
+/// and stays its number when a later one is given an earlier day. Every other move is part 1.
+typedef MoneyMove = ({int cents, DateTime on, bool out, int part});
 
 /// The money that moved for [invoice] by its [match], in the order of the days. A part of a credit note that was kept
 /// as credit moved none, and neither did the part of an invoice that was paid from such a credit. A match that waits
@@ -18,16 +20,23 @@ List<MoneyMove> moneyMovesOf(Invoice invoice, InvoiceMatch? match) {
   final back = refundedCents(invoice, match);
   if (back > 0) {
     final told = match.refunds.fold(0, (sum, r) => sum + r.amountCents);
+    // what no part explains was paid before any part was told: it is the first
+    final before = back > told ? 1 : 0;
+    final numbers = Map<CreditNoteRefund, int>.identity()
+      ..addEntries([
+        for (final (n, r) in refundsAsRecorded(match.refunds.where((r) => !r.keptAsCredit)).indexed)
+          MapEntry(r, before + n + 1),
+      ]);
     return [
       for (final r in match.refunds)
-        if (!r.keptAsCredit) (cents: r.amountCents, on: r.paidAt, out: true),
-      // what no part explains is dated by the match, as is the whole where no part is known
-      if (back > told) (cents: back - told, on: match.matchedAt, out: true),
+        if (!r.keptAsCredit) (cents: r.amountCents, on: r.paidAt, out: true, part: numbers[r]!),
+      // it is dated by the match, as is the whole where no part is known
+      if (back > told) (cents: back - told, on: match.matchedAt, out: true, part: 1),
     ];
   }
   final received = match.paidCents - match.keptCreditCents;
   if (match.keptCreditCents != 0 && received <= 0) return const [];
-  return [(cents: received, on: match.matchedAt, out: false)];
+  return [(cents: received, on: match.matchedAt, out: false, part: 1)];
 }
 
 /// What was given up of [invoice]: the amount kept with the write-off, else all that [match] left unpaid.

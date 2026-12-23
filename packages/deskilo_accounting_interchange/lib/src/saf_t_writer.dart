@@ -466,10 +466,10 @@ class SafTWriter {
     });
   }
 
-  /// One payment.
+  /// One payment: a further part of a refund adds the suffix of its transaction.
   void payment(({Invoice invoice, String by, MoneyMove money}) entry) {
     builder.element('Payment', nest: () {
-      tag('PaymentRefNo', entry.invoice.number);
+      tag('PaymentRefNo', '${entry.invoice.number}${entry.money.part == 1 ? '' : '-P${entry.money.part}'}');
       tag('TransactionDate', day(entry.money.on));
       tag('CustomerID', entry.invoice.memberId);
       builder.element('DocumentStatus', nest: () {

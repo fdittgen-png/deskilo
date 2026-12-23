@@ -154,7 +154,7 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       table: 'credit_note_refunds',
       build: () => _client
           .from('credit_note_refunds')
-          .select('id, invoice_id, amount_cents, paid_at, way, note, status, by_name')
+          .select('id, invoice_id, amount_cents, paid_at, created_datetime, way, note, status, by_name')
           .eq('workspace_id', workspaceId)
           .order('id', ascending: true),
     ))

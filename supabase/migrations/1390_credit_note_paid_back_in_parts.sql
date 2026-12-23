@@ -576,8 +576,9 @@ begin
   v_def := pg_temp.anchor_replace(v_def,
     $o$  ), led as ($o$,
     $n$  ), ref as (
-    -- the parts in which the in-scope credit notes were paid back, each with its day and its way
-    select r.id, r.invoice_id, r.amount_cents, r.paid_at, r.way
+    -- the parts in which the in-scope credit notes were paid back, each with its day, its way and when it was recorded:
+    -- the export numbers them in that order
+    select r.id, r.invoice_id, r.amount_cents, r.paid_at, r.way, r.created_datetime
       from public.credit_note_refunds r
      where r.workspace_id = p_workspace_id and r.status = 'confirmed'
        and r.invoice_id in (select id from inv)
@@ -630,7 +631,9 @@ begin
     $n$    ), refunds as (
       select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, -r.amount_cents::bigint as paid,
              -r.amount_cents::bigint as bank, null::bigint as writeoff_cents,
-             r.paid_at as matched_at, null::timestamptz as writeoff_at, '[]'::jsonb as clearing
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, '[]'::jsonb as clearing,
+             -- numbered as they were recorded, so a later part with an earlier day leaves the others their numbers
+             row_number() over (partition by r.invoice_id order by r.created_datetime, r.id) as part
         from public.credit_note_refunds r
         join public.invoices inv on inv.id = r.invoice_id
         join public.invoice_matches x on x.invoice_id = inv.id and x.status = 'confirmed' and x.resolution = 'refunded'
@@ -650,7 +653,8 @@ begin
              x.matched_at,$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$select * from own union all select * from alloc where paid > 0$o$,
-    $n$select * from own union all select * from refunds union all select * from alloc where paid > 0$n$);
+    $n$select own.*, 1::bigint as part from own union all select * from refunds
+    union all select alloc.*, 1::bigint from alloc where paid > 0$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$between p_from and p_to and m.paid <> 0 then$o$,
     $n$between p_from and p_to and m.bank <> 0 then$n$);
@@ -661,8 +665,12 @@ begin
     $o$public.provider_clearing_lines(p_issuer_site_id, v_day, m.paid, m.clearing)$o$,
     $n$public.provider_clearing_lines(p_issuer_site_id, v_day, m.bank, m.clearing)$n$);
   v_def := pg_temp.anchor_replace(v_def,
-    $o$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.paid, false)$o$,
-    $n$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)$n$);
+    $o$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.paid, false)));$o$,
+    $n$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)));
+      -- a further part says which one it is; every other entry stays as it was
+      if m.part > 1 then
+        v_postings := jsonb_set(v_postings, '{-1,part}', to_jsonb(m.part));
+      end if;$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$v_rest := m.total_cents - m.paid;$o$,
     $n$v_rest := coalesce(m.writeoff_cents, m.total_cents - m.paid);$n$);

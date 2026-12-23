@@ -202,8 +202,8 @@ Map<String, Object?> _answerWithParts({bool told = true}) {
     ],
     if (told)
       'credit_note_refunds': [
-        {'invoice_id': 'i-n', 'amount_cents': 3000, 'paid_at': '2026-04-05T10:00:00+00:00', 'way': 'credit', 'status': 'confirmed'},
-        {'invoice_id': 'i-n', 'amount_cents': 2000, 'paid_at': '2026-04-02T22:30:00+00:00', 'way': 'cash', 'status': 'confirmed'},
+        {'id': 'r-1', 'invoice_id': 'i-n', 'amount_cents': 3000, 'paid_at': '2026-04-05T10:00:00+00:00', 'way': 'credit', 'created_datetime': '2026-04-05T10:00:01+00:00'},
+        {'id': 'r-2', 'invoice_id': 'i-n', 'amount_cents': 2000, 'paid_at': '2026-04-02T22:30:00+00:00', 'way': 'cash', 'created_datetime': '2026-04-06T08:00:00+00:00'},
       ],
     'totals': {
       ...a['totals']! as Map<String, Object?>,
@@ -219,6 +219,7 @@ void main() {
     final parts = s.matches['i-n']!.refunds;
     // the day is the business's: 22:30 UTC is the next day in Paris
     expect([for (final p in parts) (p.paidAt.day, p.amountCents, p.keptAsCredit)], [(3, 2000, false), (5, 3000, true)]);
+    expect([for (final p in refundsAsRecorded(parts)) p.id], ['r-1', 'r-2'], reason: 'the order of the recording');
     expect(s.matches['i-a']!.keptCreditCents, 3000);
   });
 

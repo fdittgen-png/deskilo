@@ -90,7 +90,8 @@ void bookFecSettlement(
 /// #2365 — the refund of a credit note is money OUT, in the bank journal:
 /// the receivable the note opened is cleared (customers debited, bank
 /// credited), lettered with the note's own letter. Paid back in parts, each
-/// part is an entry on its own day, numbered -R, -R2, -R3.
+/// part is an entry on its own day, numbered -R, -R2, -R3 as the parts were
+/// recorded: a part given an earlier day later on leaves their numbers.
 ///
 /// #927 — an entry number is derived from the DOCUMENT it books, never from
 /// a per-file counter: a counter restarts at 1 on every export, so a
@@ -109,8 +110,7 @@ void bookFecRefund(
   final letter = invoice.replacesNumber.isEmpty
       ? invoice.number
       : invoice.replacesNumber;
-  final parts = moneyMovesOf(invoice, match).where((m) => m.out);
-  for (final (n, money) in parts.indexed) {
+  for (final money in moneyMovesOf(invoice, match).where((m) => m.out)) {
     for (final (account, accountLabel, debit) in [
       (accounts.customers, customersLabel, true),
       (accounts.bank, bankLabel, false),
@@ -118,7 +118,7 @@ void bookFecRefund(
       write(
         journal: accounts.journals.bank.code,
         journalLabel: accounts.journals.bank.label,
-        number: '${accounts.journals.bank.code}-${invoice.number}-R${n == 0 ? '' : n + 1}',
+        number: '${accounts.journals.bank.code}-${invoice.number}-R${money.part == 1 ? '' : money.part}',
         date: money.on,
         account: account,
         accountLabel: accountLabel,

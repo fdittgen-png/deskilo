@@ -85,10 +85,14 @@ void demoRefundPay(DemoMoney m, Invoice note, {String text = '', int? amountCent
   final now = m.clock();
   final trimmed = text.trim();
   final waits = m.matchPolicyConfigured;
+  final before = m.creditNoteRefundsStore[note.id]?.length ?? 0;
   final part = CreditNoteRefund(
+    // counted per credit note, so that parts recorded at one moment keep their order
+    id: '${note.id}-refund-${'${before + 1}'.padLeft(4, '0')}',
     invoiceId: note.id,
     amountCents: amount,
     paidAt: day == null ? now : DateTime(day.year, day.month, day.day, 12),
+    recordedAt: now,
     way: way,
     note: trimmed,
     pending: waits,

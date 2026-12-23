@@ -65,6 +65,21 @@ void main() {
     await expectLater(pay('c', cents: 1), refused(DkCode.dki06));
   });
 
+  test('a part recorded later with an earlier day leaves the others their numbers', () async {
+    Future<List<(int, int)>> numbered() async => [
+      for (final m in moneyMovesOf(note, matchesWithRefunds(
+        money.invoiceMatchesStore,
+        await money.invoiceQueries.fetchCreditNoteRefunds(note.workspaceId),
+      )[note.id]))
+        (m.cents, m.part),
+    ];
+    await pay('a', cents: 1000, day: today.subtract(const Duration(days: 1)), way: RefundWay.cash);
+    await pay('b', cents: 500, day: today, way: RefundWay.transfer);
+    expect(await numbered(), [(1000, 1), (500, 2)]);
+    await pay('c', cents: 700, day: today.subtract(const Duration(days: 2)), way: RefundWay.cash);
+    expect(await numbered(), [(700, 3), (1000, 1), (500, 2)]);
+  });
+
   test('kept as credit: no money goes out, the customer has a credit', () async {
     await pay('a', cents: 3000, day: today, way: RefundWay.credit);
     final entry = money.ledger.last;

@@ -386,12 +386,13 @@ List<Posting> _settled(
   final rest = refundedCents(i, m) > 0 ? 0 : writtenOffCents(i, m);
   return [
     // Money paid back on a credit note leaves the bank: it is signed as such.
-    for (final (:cents, :on, :out) in moneyMovesOf(i, m))
+    for (final (:cents, :on, :out, :part) in moneyMovesOf(i, m))
       if (cents != 0)
       Posting(
         journal: PostingJournal.bank,
         date: on,
         kind: out ? PostingKind.refund : PostingKind.receipt,
+        part: part,
         documentId: i.id,
         documentNumber: i.number,
         lines: [

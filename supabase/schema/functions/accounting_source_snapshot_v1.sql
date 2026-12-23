@@ -49,8 +49,9 @@ begin
      where p.workspace_id = p_workspace_id
        and p.invoice_id in (select id from inv)
   ), ref as (
-    -- the parts in which the in-scope credit notes were paid back, each with its day and its way
-    select r.id, r.invoice_id, r.amount_cents, r.paid_at, r.way
+    -- the parts in which the in-scope credit notes were paid back, each with its day, its way and when it was recorded:
+    -- the export numbers them in that order
+    select r.id, r.invoice_id, r.amount_cents, r.paid_at, r.way, r.created_datetime
       from public.credit_note_refunds r
      where r.workspace_id = p_workspace_id and r.status = 'confirmed'
        and r.invoice_id in (select id from inv)

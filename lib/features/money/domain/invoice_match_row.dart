@@ -33,6 +33,8 @@ CreditNoteRefund creditNoteRefundOf(JsonReader row) => CreditNoteRefund(
   invoiceId: row.string('invoice_id'),
   amountCents: row.integer('amount_cents'),
   paidAt: row.dateTime('paid_at'),
+  id: row.stringOr('id'),
+  recordedAt: row.dateTimeOrNull('created_datetime'),
   way: RefundWay.fromWire(row.stringOrNull('way')),
   note: row.stringOr('note'),
   pending: MatchStatus.fromWire(row.stringOr('status', 'confirmed')) == MatchStatus.pending,

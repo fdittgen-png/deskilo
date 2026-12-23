@@ -25,8 +25,14 @@ final _note = SeededExportYear.creditNote;
 final _inv2 = SeededExportYear.inv2;
 final _inv3 = SeededExportYear.inv3;
 
-CreditNoteRefund _part(int cents, int day, [RefundWay? way]) =>
-    CreditNoteRefund(invoiceId: _note.id, amountCents: cents, paidAt: DateTime(2026, 6, day), way: way);
+CreditNoteRefund _part(int cents, int day, [RefundWay? way, int? recorded, String id = '']) => CreditNoteRefund(
+  id: id,
+  invoiceId: _note.id,
+  amountCents: cents,
+  paidAt: DateTime(2026, 6, day),
+  recordedAt: recorded == null ? null : DateTime(2026, 6, recorded),
+  way: way,
+);
 
 /// The year with CN-1 given back on 12 June, as [refunds] when they are known.
 Map<String, InvoiceMatch> _year({List<CreditNoteRefund> refunds = const [], int kept = 0}) => {
@@ -34,7 +40,7 @@ Map<String, InvoiceMatch> _year({List<CreditNoteRefund> refunds = const [], int 
   _inv2.id: SeededExportYear.matches[_inv2.id]!.copyWith(keptCreditCents: kept),
   _note.id: InvoiceMatch(
     invoiceId: _note.id,
-    paidCents: 5000,
+    paidCents: refunds.isEmpty ? 5000 : refunds.fold(0, (sum, r) => sum + r.amountCents),
     resolution: MatchResolution.refunded.wire,
     matchedAt: DateTime(2026, 6, 12),
     refunds: refunds,
@@ -162,6 +168,43 @@ PostingBook _book() {
   );
 }
 
+/// The entries the book's rules post, in the order of the server: by day, then by journal and by document.
+List<Posting> _entries(Map<String, InvoiceMatch> matches) => [
+  ...postingsOf(
+    invoices: SeededExportYear.invoices,
+    matches: matches,
+    book: _book(),
+    groupOf: (_) => 'standard',
+  ).postings,
+]..sort((a, b) {
+  final byDay = a.date.compareTo(b.date);
+  if (byDay != 0) return byDay;
+  final byJournal = a.journal.index.compareTo(b.journal.index);
+  return byJournal != 0 ? byJournal : a.documentNumber.compareTo(b.documentNumber);
+});
+
+/// The day of each bank entry of CN-1 in the FEC and in the SAF-T file written from [_entries], by its number.
+(Map<String, String>, Map<String, String>) _entryDays(Map<String, InvoiceMatch> matches) {
+  final fec = buildFecFromPostings(
+    _entries(matches),
+    accountNames: const {},
+    parties: {
+      for (final (n, i) in SeededExportYear.invoices.indexed)
+        i.id: PostingParty(kind: 'member', number: 'M${n + 1}', name: i.memberName),
+    },
+    journals: accountingJournalsOf(const {}),
+  );
+  expect(fec.blockers, isEmpty);
+  return (
+    {for (final r in _fecRows(fec.file, 'BQ-CN-1').map((r) => r.split(' '))) r[0]: r[1]},
+    {
+      for (final (_, _, entries) in safTPostedJournals(_entries(matches)))
+        for (final t in entries)
+          if (t.id.startsWith('BQ-CN-1')) t.id: isoDay(t.date).replaceAll('-', ''),
+    },
+  );
+}
+
 /// What the book's rules post for the document [number] beside the document itself: day, then each line.
 List<String> _posted(Map<String, InvoiceMatch> matches, String number, [List<Invoice>? invoices]) {
   final set = postingsOf(
@@ -239,6 +282,66 @@ void main() {
       final events = _trail(m).where((e) => e.kind == 'payment' && e.reference == 'CN-1');
       expect([for (final e in events) (e.at.day, e.amountCents)], [(10, 2000), (12, 3000)]);
       expect(_csv(m), contains('2026-06-10 20.00; 2026-06-12 30.00'));
+    });
+  });
+
+  group('a third part, recorded last with the earliest day', () {
+    final first = _part(2000, 10, RefundWay.transfer, 10), second = _part(1500, 12, RefundWay.cash, 12);
+    final third = _part(1500, 8, RefundWay.cash, 14);
+    final before = _year(refunds: [first, second]);
+    final after = _year(refunds: creditNoteRefundsByNote([first, second, third])[_note.id]!);
+
+    /// The day of each entry of the FEC, by its number.
+    Map<String, String> fec(Map<String, InvoiceMatch> m) => {
+      for (final r in _fecRows(_fec(m), 'BQ-CN-1-R').map((r) => r.split(' '))) r[0]: r[1],
+    };
+
+    /// The day of each transaction of the bank for CN-1, by its id, and every payment reference of the file.
+    (Map<String, String>, List<String>) saft(Map<String, InvoiceMatch> m) {
+      final xml = _saft(m);
+      return (
+        {
+          for (final t in RegExp(
+            r'<TransactionID>(CN-1-P\d*)</TransactionID>.*?<TransactionDate>([^<]*)<',
+            dotAll: true,
+          ).allMatches(xml))
+            t[1]!: t[2]!,
+        },
+        [for (final t in RegExp('<PaymentRefNo>([^<]*)<').allMatches(xml)) t[1]!],
+      );
+    }
+
+    test('FEC: the first two keep their numbers', () {
+      expect(fec(before), {'BQ-CN-1-R': '20260610', 'BQ-CN-1-R2': '20260612'});
+      expect(fec(after), {...fec(before), 'BQ-CN-1-R3': '20260608'});
+    });
+
+    test('SAF-T: the first two keep their numbers, and every payment has a reference of its own', () {
+      expect(saft(before).$1, {'CN-1-P': '2026-06-10', 'CN-1-P2': '2026-06-12'});
+      expect(saft(after).$1, {...saft(before).$1, 'CN-1-P3': '2026-06-08'});
+      expect(saft(before).$2.where((r) => r.startsWith('CN-1')), ['CN-1', 'CN-1-P2']);
+      expect(saft(after).$2.where((r) => r.startsWith('CN-1')), unorderedEquals(['CN-1', 'CN-1-P2', 'CN-1-P3']));
+      expect(saft(after).$2.toSet(), hasLength(saft(after).$2.length));
+    });
+
+    test('the files of a local book: the first two keep their numbers', () {
+      final (fecBefore, saftBefore) = _entryDays(before);
+      final (fecAfter, saftAfter) = _entryDays(after);
+      expect(fecBefore, {'BQ-CN-1': '20260610', 'BQ-CN-1-2': '20260612'});
+      expect(fecAfter, {...fecBefore, 'BQ-CN-1-3': '20260608'});
+      expect(saftBefore, fecBefore);
+      expect(saftAfter, fecAfter);
+    });
+
+    test('a part whose recording is not told comes first, equal ones by their id', () {
+      final m = _year(
+        refunds: [
+          _part(1000, 5, RefundWay.cash, 14, 'b'),
+          _part(1500, 7, RefundWay.cash, 14, 'a'),
+          _part(2500, 12),
+        ],
+      );
+      expect(fec(m), {'BQ-CN-1-R': '20260612', 'BQ-CN-1-R2': '20260607', 'BQ-CN-1-R3': '20260605'});
     });
   });
 

@@ -5,7 +5,7 @@
 -- names its reason and where its goods go, its preview says its figures and leaves nothing behind, and a write-off gives
 -- up what is still due. Two people at once are the race script's: here one session shows the refusals. Rolled back.
 begin;
-select plan(81);
+select plan(83);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -507,6 +507,33 @@ create trigger zz_inner_error before insert on public.invoices for each row exec
 select is(pg_temp.preview(current_setting('t.g'), '1'), 'ERR DKGZZ inner', 'an error of the preview''s own code from inside is not taken for the preview');
 drop trigger zz_inner_error on public.invoices;
 select ok(pg_temp.preview(current_setting('t.g'), '1') like '{%', 'and the same preview answers without it');
+
+-- ── the number of a part: as recorded, not by its day ──
+-- what the books name each payout of credit note 791: days before today, amount and the part where one is told
+create function pg_temp.numbered() returns text language sql as $f$
+  select string_agg(concat_ws(' ', pg_temp.today() - (p ->> 'date')::date, p -> 'lines' -> 0 ->> 'credit_cents', p ->> 'part'), ', ' order by p ->> 'date')
+    from jsonb_array_elements(pg_temp.run_as(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(101),
+           (select s.id from public.sites s where s.workspace_id = pg_temp.u(101) and s.is_default), pg_temp.today() - 60, pg_temp.today()))::jsonb -> 'postings') p
+   where p ->> 'document_number' = 'N-791' and p ->> 'kind' = 'refund'
+$f$;
+-- records a part p_n seconds after the start: one transaction stamps all its rows alike
+create function pg_temp.recorded(p_req int, p_n int, p_cents int, p_age int) returns text language plpgsql as $f$
+declare v text := pg_temp.back_paid(p_req, 791, p_cents, p_age, 'cash');
+begin
+  alter table public.credit_note_refunds disable trigger zz_system_columns_stamp;
+  update public.credit_note_refunds set created_datetime = now() + make_interval(secs => p_n), modified_datetime = now() + make_interval(secs => p_n)
+   where invoice_id = pg_temp.u(791) and amount_cents = p_cents;
+  alter table public.credit_note_refunds enable trigger zz_system_columns_stamp;
+  return v;
+end $f$;
+do $$ begin perform pg_temp.doc(790, 10000, null, 50); perform pg_temp.paid(790, 10000); perform pg_temp.doc(791, -6000, 790, 40);
+  perform pg_temp.recorded(2080, 1, 2000, 20); perform pg_temp.recorded(2081, 2, 1500, 10); end $$;
+select set_config('t.numbered', pg_temp.numbered(), true);
+select is(current_setting('t.numbered') || ' | ' || pg_temp.recorded(2082, 3, 500, 25) || ' | ' || pg_temp.numbered(),
+          '20 2000, 10 1500 2 | applied | 25 500 3, 20 2000, 10 1500 2', 'a part recorded later with an earlier day leaves the others their numbers');
+select is((select string_agg(r ->> 'amount_cents', ', ' order by (r ->> 'created_datetime')::timestamptz)
+             from jsonb_array_elements(pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.today() - 60, pg_temp.today()))::jsonb -> 'credit_note_refunds') r
+            where r ->> 'invoice_id' = pg_temp.u(791)::text), '2000, 1500, 500', 'the export tells when each part was recorded');
 
 -- ── an assistant and a closed period ──
 create function pg_temp.assistant_refund() returns text language plpgsql as $f$

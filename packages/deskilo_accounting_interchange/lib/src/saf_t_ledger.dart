@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'document_booking.dart';
+import 'posted_entry_numbers.dart';
 
 /// The four accounts the derived postings book to (#669).
 ///
@@ -155,15 +156,15 @@ List<SafTLedgerTransaction> safTNettedReceipts(
 /// when it was recorded, or the ledger disagrees with the bank statement it
 /// is reconciled against. #2365 -- a refunded credit note is money OUT: the
 /// receivable it opened is cleared against the bank, the other way round,
-/// one transaction per part paid back.
+/// one transaction per part paid back, numbered as the parts were recorded.
 List<SafTLedgerTransaction> safTSettlements(
   Iterable<({Invoice invoice, InvoiceMatch match})> settled,
   SafTLedgerAccounts accounts,
 ) => [
   for (final e in settled)
-    for (final (n, money) in moneyMovesOf(e.invoice, e.match).indexed)
+    for (final money in moneyMovesOf(e.invoice, e.match))
       SafTLedgerTransaction(
-        id: '${e.invoice.number}-P${n == 0 ? '' : n + 1}',
+        id: '${e.invoice.number}-P${money.part == 1 ? '' : money.part}',
         date: money.on,
         description: '${money.out ? 'Refund' : 'Payment'} ${e.invoice.number}',
         lines: [
@@ -205,14 +206,22 @@ const safTJournalNames = {
 /// #2365 — a local book's postings (`compute_postings`) as SAF-T journals,
 /// in the engine's order: every journal it booked, one transaction per
 /// posting, its lines on the book's own accounts. A transaction is named by
-/// the document it books, `-2`, `-3`... for a second one in the journal.
+/// the document it books, `-2`, `-3`... for a second one in the journal
+/// ([postedEntryNumbers]).
 List<(String id, String name, List<SafTLedgerTransaction> transactions)>
 safTPostedJournals(
   List<Posting> postings, {
   String Function(PostingJournal journal)? journalCode,
 }) {
-  final seen = <String, int>{};
   String code(PostingJournal j) => journalCode?.call(j) ?? j.code;
+  final ids = postedEntryNumbers(
+    [
+      for (final journal in PostingJournal.values)
+        for (final p in postings)
+          if (p.journal == journal) p,
+    ],
+    (p) => '${code(p.journal)}-${p.documentNumber}',
+  );
   return [
     for (final journal in PostingJournal.values)
       if (postings.any((p) => p.journal == journal))
@@ -223,11 +232,7 @@ safTPostedJournals(
             for (final p in postings)
               if (p.journal == journal)
                 SafTLedgerTransaction(
-                  id: () {
-                    final base = '${code(journal)}-${p.documentNumber}';
-                    final n = seen[base] = (seen[base] ?? 0) + 1;
-                    return n == 1 ? base : '$base-$n';
-                  }(),
+                  id: ids[p]!,
                   date: p.date,
                   description: '${p.kind.wire} ${p.documentNumber}',
                   lines: [

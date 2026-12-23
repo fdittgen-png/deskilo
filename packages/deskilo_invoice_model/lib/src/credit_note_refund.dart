@@ -35,11 +35,16 @@ class CreditNoteRefund {
     required this.invoiceId,
     required this.amountCents,
     required this.paidAt,
+    this.id = '',
+    this.recordedAt,
     this.way,
     this.note = '',
     this.pending = false,
     this.byName = '',
   });
+
+  /// The part's own id; empty where none was told.
+  final String id;
 
   /// The credit note.
   final String invoiceId;
@@ -49,6 +54,9 @@ class CreditNoteRefund {
 
   /// The day of the part, as an instant of the business's day.
   final DateTime paidAt;
+
+  /// When the part was recorded, which can be long after its day; null where that is not told.
+  final DateTime? recordedAt;
 
   /// Null on a part whose way is not known.
   final RefundWay? way;
@@ -65,6 +73,8 @@ class CreditNoteRefund {
     invoiceId: invoiceId,
     amountCents: amountCents,
     paidAt: day,
+    id: id,
+    recordedAt: recordedAt,
     way: way,
     note: note,
     pending: pending,
@@ -76,6 +86,8 @@ class CreditNoteRefund {
     invoiceId: invoiceId,
     amountCents: amountCents,
     paidAt: paidAt,
+    id: id,
+    recordedAt: recordedAt,
     way: way,
     note: note,
     byName: byName,
@@ -90,13 +102,34 @@ class CreditNoteRefund {
       other.invoiceId == invoiceId &&
       other.amountCents == amountCents &&
       other.paidAt == paidAt &&
+      other.id == id &&
+      other.recordedAt == recordedAt &&
       other.way == way &&
       other.note == note &&
       other.pending == pending &&
       other.byName == byName;
 
   @override
-  int get hashCode => Object.hash(invoiceId, amountCents, paidAt, way, note, pending, byName);
+  int get hashCode => Object.hash(invoiceId, amountCents, paidAt, id, recordedAt, way, note, pending, byName);
+}
+
+/// [parts] in the order in which they were recorded, whatever their days. One whose recording is not told comes first,
+/// and equal ones follow their ids. A part recorded later is always behind, so the place of a part never changes.
+List<CreditNoteRefund> refundsAsRecorded(Iterable<CreditNoteRefund> parts) {
+  int byRecording(CreditNoteRefund a, CreditNoteRefund b) => switch ((a.recordedAt, b.recordedAt)) {
+    (final x?, final y?) => x.compareTo(y),
+    (null, null) => 0,
+    (null, _) => -1,
+    (_, null) => 1,
+  };
+  final indexed = parts.indexed.toList()
+    ..sort((a, b) {
+      final recorded = byRecording(a.$2, b.$2);
+      if (recorded != 0) return recorded;
+      final id = a.$2.id.compareTo(b.$2.id);
+      return id != 0 ? id : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, part) in indexed) part];
 }
 
 /// [rows] by their credit note, the first day first.
