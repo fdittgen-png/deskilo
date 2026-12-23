@@ -70996,12 +70996,6 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
-  /// Above the people who can be added to the list of who leads the class.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get sessionLeadersAdd;
-
   /// Choice to add somebody who does not give this class: they join as an organiser.
   ///
   /// In en, this message translates to:

@@ -19568,7 +19568,6 @@ const Set<String> uiLabelKeys = {
   'sessionHoursWeekday',
   'sessionHoursWeekly',
   'sessionJoinModeSession',
-  'sessionLeadersAdd',
   'sessionLeadersAsTimetable',
   'sessionLeadersLead',
   'sessionLeadersOrganiser',

@@ -20,7 +20,6 @@
   "sessionLeadersMoveUp": "Subir a {name}",
   "sessionLeadersMoveDown": "Bajar a {name}",
   "sessionLeadersTakeOut": "Quitar a {name}",
-  "sessionLeadersAdd": "Añadir",
   "sessionLeadersAsOrganiser": "{name} como organizador",
   "sessionLeadersAsTimetable": "Usar los docentes y organizadores del horario",
   "sessionDatePlacesBooked": "{count, plural, =0{Aún no hay plazas reservadas.} one{Hay 1 plaza reservada.} other{Hay {count} plazas reservadas.}}",

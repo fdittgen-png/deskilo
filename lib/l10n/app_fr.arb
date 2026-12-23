@@ -25428,7 +25428,6 @@
   "sessionJoinModeFollows": "Comme le prévoit sa prestation ({mode})",
   "sessionJoinModeSaved": "Manière de participer : {mode}",
   "sessionJoinModeSession": "Manière de participer à cette séance",
-  "sessionLeadersAdd": "Ajouter",
   "sessionLeadersAsOrganiser": "{name} comme organisateur",
   "sessionLeadersAsTimetable": "Reprendre les enseignants et organisateurs du planning",
   "sessionLeadersLast": "{before} et {last}",

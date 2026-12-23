@@ -5,8 +5,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
+import '../../../core/data/server_error.dart' show serverErrorCode;
 import '../../../core/trace/trace_logger.dart';
 import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
@@ -70,8 +71,8 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
           },
         ),
       );
-    } on PostgrestException catch (e, st) {
-      if (!isMissingFunction(e)) rethrow;
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
       // a server of before the leaders: the caller goes on with the lead alone
       TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'the server knows no leaders', error: e, stackTrace: st);
       return null;

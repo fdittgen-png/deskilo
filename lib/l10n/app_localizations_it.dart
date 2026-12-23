@@ -46070,9 +46070,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionJoinModeSession => 'Modo di partecipare a questa sessione';
 
   @override
-  String get sessionLeadersAdd => 'Aggiungi';
-
-  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name come organizzatore';
   }

@@ -25428,7 +25428,6 @@
   "sessionJoinModeFollows": "Wie in der Leistung eingestellt ({mode})",
   "sessionJoinModeSaved": "Art der Teilnahme: {mode}",
   "sessionJoinModeSession": "Art der Teilnahme an dieser Einheit",
-  "sessionLeadersAdd": "Hinzufügen",
   "sessionLeadersAsOrganiser": "{name} für die Organisation",
   "sessionLeadersAsTimetable": "Lehrende und Organisierende des Stundenplans übernehmen",
   "sessionLeadersLast": "{before} und {last}",

@@ -114,7 +114,7 @@ class SessionLeadersField extends StatelessWidget {
       children: [
         if (leaders.isNotEmpty) ...[
           const FormGap(),
-          Text(l10n.sessionLeadersAdd, style: Theme.of(context).textTheme.labelLarge),
+          Text(l10n.sessionTimetableAddShort, style: Theme.of(context).textTheme.labelLarge),
         ],
         AppChoiceChips<String>(
           key: ValueKey('$keyPrefix-practitioner-chips'),

@@ -25428,7 +25428,6 @@
   "sessionJoinModeFollows": "Como lo fija su servicio ({mode})",
   "sessionJoinModeSaved": "Forma de participar: {mode}",
   "sessionJoinModeSession": "Forma de participar en esta sesión",
-  "sessionLeadersAdd": "Añadir",
   "sessionLeadersAsOrganiser": "{name} como organizador",
   "sessionLeadersAsTimetable": "Usar los docentes y organizadores del horario",
   "sessionLeadersLast": "{before} y {last}",

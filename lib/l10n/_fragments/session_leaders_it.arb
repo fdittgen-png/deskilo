@@ -20,7 +20,6 @@
   "sessionLeadersMoveUp": "Sposta in su {name}",
   "sessionLeadersMoveDown": "Sposta in giù {name}",
   "sessionLeadersTakeOut": "Togli {name}",
-  "sessionLeadersAdd": "Aggiungi",
   "sessionLeadersAsOrganiser": "{name} come organizzatore",
   "sessionLeadersAsTimetable": "Usa gli insegnanti e gli organizzatori dell’orario",
   "sessionDatePlacesBooked": "{count, plural, =0{Nessun posto è ancora prenotato.} one{1 posto è prenotato.} other{{count} posti sono prenotati.}}",

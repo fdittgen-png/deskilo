@@ -46193,9 +46193,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionJoinModeSession => 'Manière de participer à cette séance';
 
   @override
-  String get sessionLeadersAdd => 'Ajouter';
-
-  @override
   String sessionLeadersAsOrganiser(String name) {
     return '$name comme organisateur';
   }

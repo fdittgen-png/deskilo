@@ -59935,10 +59935,6 @@
   "@sessionJoinModeSession": {
     "description": "label of a session's own way to join"
   },
-  "sessionLeadersAdd": "Add",
-  "@sessionLeadersAdd": {
-    "description": "Above the people who can be added to the list of who leads the class."
-  },
   "sessionLeadersAsOrganiser": "{name} as organiser",
   "@sessionLeadersAsOrganiser": {
     "description": "Choice to add somebody who does not give this class: they join as an organiser.",
