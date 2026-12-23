@@ -165,7 +165,7 @@ void main() {
 
   testWidgets('a setting shows its unit, its bounds, its origin and its value', (tester) async {
     await _pump(tester);
-    expect(find.text('Days before a first reminder'), findsOneWidget);
+    expect(find.text('Days to pay before the first reminder'), findsOneWidget);
     expect(find.textContaining('Between 1 and 365 days'), findsOneWidget);
     expect(find.textContaining('Built-in default'), findsOneWidget);
     expect(find.text('Now: 14 days'), findsOneWidget);
