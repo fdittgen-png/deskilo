@@ -9,10 +9,9 @@ import 'saf_t_line.dart';
 
 /// Which national declaration the file makes about itself (#669).
 ///
-/// One tree, two headers. Every SAF-T variant is a restriction of the
-/// same OECD structure, so a second builder would be a second place for
-/// the invoice mapping to drift — and the mapping is the part that has
-/// to agree with the document the customer holds.
+/// One tree, two headers. Every SAF-T variant is a restriction of the same OECD structure, so a second builder
+/// would be a second place for the invoice mapping to drift — and the mapping is the part that has to agree
+/// with the document the customer holds.
 enum SafTProfile {
   /// The OECD tree with `GeneralLedgerEntries` omitted, saying so in its
   /// own HeaderComment. Claims nothing national.
@@ -20,10 +19,9 @@ enum SafTProfile {
 
   /// Portugal, `TaxAccountingBasis = 'F'` — faturação.
   ///
-  /// This is NOT a partial version of the accounting variant. Portugal
-  /// defines 'F' for systems that issue invoices and keep no books, and
-  /// under 'F' the ledger sections are not merely tolerated as absent —
-  /// they are not part of the declaration at all.
+  /// This is NOT a partial version of the accounting variant. Portugal defines 'F' for systems that issue
+  /// invoices and keep no books, and under 'F' the ledger sections are not merely tolerated as absent — they
+  /// are not part of the declaration at all.
   ///
   /// What this file does NOT do is make its producer certified software.
   /// `SoftwareCertificateNumber` is written as 0, the defined value for
