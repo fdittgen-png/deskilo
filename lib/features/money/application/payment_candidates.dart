@@ -13,11 +13,17 @@ import 'receivables.dart';
 
 /// How much of each payment the matches have used (#3671): the sum of the
 /// parts its junction rows settle, pending rows included, and the credits
-/// moved to another member, which exclude a whole payment. Built in one place
+/// moved to another member, which exclude a whole payment. It also names the
+/// credits that wait for an approval, which are left but cannot be assigned
+/// yet. Built in one place
 /// (`paymentUseOf` in `unassigned_money.dart`).
 @immutable
 class PaymentUse {
-  const PaymentUse({this.usedCents = const {}, this.moved = const {}});
+  const PaymentUse({
+    this.usedCents = const {},
+    this.moved = const {},
+    this.waiting = const {},
+  });
 
   /// Nothing is used: every payment is free with its full amount.
   static const none = PaymentUse();
@@ -27,6 +33,10 @@ class PaymentUse {
 
   /// The credits moved to another member.
   final Set<String> moved;
+
+  /// The credits kept by a match that waits for its approval. They take
+  /// nothing off what is left: the money is on the account.
+  final Set<String> waiting;
 
   /// What is left of [entry]: its amount minus what the matches used, and
   /// zero for a moved credit. Never negative.
@@ -47,9 +57,11 @@ class PaymentLeft {
     required this.receivedCents,
     required this.assignedCents,
     required this.leftCents,
+    this.waits = false,
   });
 
-  /// What [use] says of [entry]: received, assigned to invoices, left.
+  /// What [use] says of [entry]: received, assigned to invoices, left, and
+  /// whether it waits for an approval.
   factory PaymentLeft.of(LedgerEntry entry, PaymentUse use) {
     final left = use.remainingOf(entry);
     return PaymentLeft(
@@ -57,6 +69,7 @@ class PaymentLeft {
       receivedCents: entry.amountCents,
       assignedCents: entry.amountCents - left,
       leftCents: left,
+      waits: use.waiting.contains(entry.id),
     );
   }
 
@@ -72,6 +85,10 @@ class PaymentLeft {
   /// What no invoice has taken.
   final int leftCents;
 
+  /// Whether it is a credit kept by a match that waits for its approval: it
+  /// counts in what the customer holds, and no invoice can take it yet.
+  final bool waits;
+
   /// Whether invoices have already taken a part of it.
   bool get isPartlyUsed => assignedCents > 0;
 
@@ -83,14 +100,17 @@ class PaymentLeft {
 /// avoir's excess settles too), with something left (`PaymentUse`), and not
 /// spent inside an invoice issued after them (a credit baked into an invoice
 /// was spent there, #512). Each is a [PaymentLeft]: the entry as received and
-/// what is left of it. Newest first by the day the money moved.
+/// what is left of it. A credit that waits for an approval stays in, marked
+/// ([PaymentLeft.waits]): it is part of the balance. Newest first by the day
+/// the money moved.
 List<PaymentLeft> unmatchedPaymentsOf({
   required String memberId,
   required List<LedgerEntry> ledger,
   required PaymentUse use,
   required List<Invoice> invoices,
 }) {
-  bool baked(LedgerEntry entry) => invoices.any(
+  // A credit booked to be assigned by a person is a line of no invoice.
+  bool baked(LedgerEntry entry) => entry.allocationMode == 'legacy' && invoices.any(
     (i) =>
         i.memberId == memberId &&
         !i.isVoided &&

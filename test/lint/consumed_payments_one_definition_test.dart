@@ -2,22 +2,22 @@
 //
 // #3587, #3671 -- what is left of a payment is said once (`paymentUseOf` in
 // `unassigned_money.dart`): the parts the junction rows settle (one payment
-// may settle several invoices) and the credits moved to another member. A
-// screen or a flow that reads only one of those offers a payment that is no
-// longer there to give. So the two reads behind the definition are called
-// from that file only.
+// may settle several invoices), the credits moved to another member, and the
+// credits that wait for an approval. A screen or a flow that reads only one of
+// those offers a payment that is not there to give. So the three reads behind
+// the definition are called from that file only.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// The one file that may call the two reads.
+/// The one file that may call the three reads.
 const _definition = 'lib/features/money/application/unassigned_money.dart';
 
-/// A call on a receiver: `.fetchConsumedPaymentIds(` or `.movedCreditIds(`.
+/// A call on a receiver, such as `.fetchConsumedPaymentIds(`.
 /// A repository that implements or forwards the read is not a caller.
-final _call = RegExp(r'\.(fetchConsumedPaymentIds|movedCreditIds)\(');
+final _call = RegExp(r'\.(fetchConsumedPaymentIds|movedCreditIds|fetchWaitingCreditIds)\(');
 
 void main() {
   test('what is left of a payment is read through their one definition', () {
@@ -42,11 +42,12 @@ void main() {
     );
   });
 
-  test('the definition itself still calls both reads', () {
+  test('the definition itself still calls the three reads', () {
     final source = File(_definition).readAsStringSync();
     expect(_call.allMatches(source).map((m) => m.group(1)).toSet(), {
       'fetchConsumedPaymentIds',
       'movedCreditIds',
+      'fetchWaitingCreditIds',
     });
   });
 }
