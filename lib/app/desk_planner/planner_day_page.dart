@@ -15,7 +15,9 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/kept_unless_refused.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/workspace_calendar.dart';
@@ -158,7 +160,7 @@ class _Day extends ConsumerWidget {
     );
     final sessions = keptUnlessRefused(ref.watch(sessionPlanWeekProvider(key)));
     final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
-    final practitioners = keptUnlessRefused(ref.watch(sessionPractitionersProvider(workspaceId)));
+    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final read = (sessions: sessions, rooms: rooms, practitioners: practitioners);
     final reads = <PlannerRead>[
       (value: sessions, again: () => ref.invalidate(sessionPlanWeekProvider(key))),
@@ -196,7 +198,7 @@ class _Day extends ConsumerWidget {
     final byId = {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}; // empty-ok: read only until read
     final week = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
     final heldWeek = roomHoldWeek(workspaceId, week.from);
-    final holds = keptUnlessRefused(ref.watch(sessionRoomHoldsProvider(heldWeek)));
+    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     // The holds say their own failure where they stand. Here they count as something still being read, and as a refusal:
     // their part would keep the rooms of before on the page.
     final holdsAside = !holds.hasValue && (firstRead(holds) || classifyReadFailure(holds.error!) == ReadFailure.denied);

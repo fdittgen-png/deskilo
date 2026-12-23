@@ -63,6 +63,10 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
 
   void _markInvalid() => setState(() => _invalid = true);
 
+  /// The chosen line as [rows] have it now: lines read again are other objects, the purchase and the number say which it is.
+  AssetCandidateLine? _chosenOf(List<AssetCandidateLine> rows) =>
+      rows.where((r) => r.purchaseId == _line?.purchaseId && r.lineNo == _line?.lineNo).firstOrNull;
+
   Future<void> _save() async {
     final line = _line;
     if (line == null) {
@@ -116,7 +120,7 @@ class _RegisterDialogState extends ConsumerState<_RegisterDialog> {
                     const SizedBox(height: AppSpacing.sm),
                     AppDropdownField<AssetCandidateLine>(
                       key: const ValueKey('equipment-line'),
-                      value: _line,
+                      value: _chosenOf(rows),
                       label: l10n.equipmentFieldLine,
                       items: [
                         for (final r in rows)

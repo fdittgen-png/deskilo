@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Pro
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/unreadable_rows.dart';
+import '../../../core/privacy/recording_privacy.dart' show recordingName;
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/settings/active_settings.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
 import '../application/bank_import_preview.dart';
@@ -20,6 +22,8 @@ import '../domain/bank/bank_records.dart';
 import 'credit_providers.dart';
 import 'money_providers.dart';
 import 'recorded_bank_lines.dart';
+import 'recorded_suppliers.dart' show recordingSupplierKeys;
+import 'supplier_providers.dart' show supplierRepositoryProvider;
 
 // Shared workspace context needed by bank report consumers.
 export '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
@@ -73,11 +77,47 @@ Future<BankWorkList> bankWorkList(Ref ref, String statementId) async {
   final invoices = ref.watch(invoicesProvider.future);
   final matches = ref.watch(invoiceMatchesProvider.future);
   final window = ref.watch(bankImportSettingsProvider).matchWindowDays;
+  // the statement is one of the business that is open; its arrival does not match all again
+  final business = recording ? openBusinessId(ref) : null;
+  final suppliers = business == null ? null : ref.watch(recordedSupplierPartiesProvider(business).future);
   final read = await lines;
   final billed = await invoices;
   final work = BankWorkList(read, openInvoices(billed, await matches), windowDays: window);
   // Matched on the bank's own words first: a recording changes what is shown, never what is suggested.
-  return recording ? recordingBankWork(work, memberOfInvoice: {for (final i in billed) i.id: i.memberId}) : work;
+  return recording
+      ? recordingBankWork(work, memberOfInvoice: {for (final i in billed) i.id: i.memberId}, suppliers: await suppliers ?? const {})
+      : work;
+}
+
+/// What the invented name of each supplier of a business is made from while the app is being filmed, by the name the bank
+/// writes. Suppliers that cannot be read, as by whoever may not see them, leave each movement its own invented name.
+final recordedSupplierPartiesProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {
+  try {
+    final repository = ref.watch(supplierRepositoryProvider);
+    final (suppliers, links) = await (repository.fetchSuppliers(workspaceId), repository.fetchPartyMembers(workspaceId)).wait;
+    return recordingSupplierParties(suppliers, recordingSupplierKeys(links));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'suppliers not read for the bank movements while filming', error: e, stackTrace: st);
+    return const {};
+  }
+}, retry: (_, _) => null);
+
+/// [read] as a page of [workspaceId] shows it, for records that know a supplier by its name alone: the server's own words,
+/// and while the app is being filmed what [invent] makes of them. The function handed to [invent] gives each true name the
+/// one the supplier's own page shows, and a name no supplier has one of its own. A read that fails fails here with the
+/// same error.
+Future<T> shownWithSupplierNames<T>(
+  Ref ref,
+  String workspaceId,
+  Future<T> read,
+  T Function(T sent, String Function(String name) named) invent,
+) {
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  final parties = ref.watch(recordedSupplierPartiesProvider(workspaceId).future);
+  return read.then((sent) async {
+    final known = await parties;
+    return invent(sent, (name) => recordingName(recordingPartyKey(known, name), name));
+  });
 }
 
 /// #3913 — whether the last read of [workspaceId]'s statements left one out
@@ -110,8 +150,9 @@ final purchaseBankLinesProvider = FutureProvider.autoDispose
     .family<PurchaseBankLines, ({String workspaceId, String purchaseId})>(
       (ref, key) async {
         final recording = ref.watch(recordingPrivacyProvider);
+        final suppliers = recording ? ref.watch(recordedSupplierPartiesProvider(key.workspaceId).future) : null;
         final lines = await ref.watch(bankStatementRepositoryProvider).fetchPurchaseLines(key.workspaceId, key.purchaseId);
-        return recording ? recordingPurchaseBankLines(lines) : lines;
+        return recording ? recordingPurchaseBankLines(lines, suppliers: await suppliers ?? const {}) : lines;
       },
       retry: (_, _) => null,
     );

@@ -7,8 +7,10 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../../../core/settings/active_settings.dart';
 import '../../../core/settings/setting_defaults.g.dart';
+import '../../money/providers/bank_statement_providers.dart' show shownWithSupplierNames;
 import '../../money/providers/money_providers.dart';
 import '../../money/providers/purchase_order_providers.dart';
+import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/port_stock_labels.dart';
@@ -55,6 +57,7 @@ import '../domain/stock_track_find.dart';
 import '../domain/stock_variants.dart' show SupplierTermsReader;
 import '../domain/stock_where_is.dart';
 import '../presentation/stock_expiry_printer.dart';
+import 'recorded_stock.dart';
 
 /// #4161 -- the stock reads of the selected business. The Demo and the tests
 /// replace it.
@@ -181,9 +184,14 @@ final stockReorderPointsProvider = FutureProvider.autoDispose.family<List<StockR
   retry: (_, _) => null,
 );
 
-/// #4294 -- what to order, by supplier.
+/// #4294 -- what to order, by supplier, with invented suppliers while the app is filmed: an order names its supplier by id.
 final stockReplenishmentProvider = FutureProvider.autoDispose.family<ReplenishmentList, String>(
-  (ref, workspaceId) => ref.watch(stockReorderProvider).replenishment(workspaceId),
+  (ref, workspaceId) => shownWithSuppliers(
+    ref,
+    workspaceId,
+    ref.watch(stockReorderProvider).replenishment(workspaceId),
+    recordingReplenishment,
+  ),
   retry: (_, _) => null,
 );
 
@@ -264,12 +272,18 @@ final stockTraceChainReaderProvider = Provider<StockTraceChainReader>(
 );
 
 /// #4432 -- the chain of the lot (or, without a lot, the pieces) a movement belongs to.
-/// The subject is exactly one of a movement, a lot, a piece or a sold line (#4436).
+/// The subject is exactly one of a movement, a lot, a piece or a sold line (#4436). While the app is filmed, the
+/// deliveries name invented suppliers.
 final stockMovementChainProvider = FutureProvider.autoDispose
     .family<TraceChain, ({String workspaceId, String? movementId, String? lotId, String? pieceId, String? counterLineId})>(
-  (ref, key) => ref
-      .watch(stockTraceChainReaderProvider)
-      .chain(key.workspaceId, movementId: key.movementId, lotId: key.lotId, pieceId: key.pieceId, counterLineId: key.counterLineId),
+  (ref, key) => shownWithSupplierNames(
+    ref,
+    key.workspaceId,
+    ref
+        .watch(stockTraceChainReaderProvider)
+        .chain(key.workspaceId, movementId: key.movementId, lotId: key.lotId, pieceId: key.pieceId, counterLineId: key.counterLineId),
+    recordingStockChain,
+  ),
   retry: (_, _) => null,
 );
 
@@ -284,9 +298,14 @@ final stockTrackFindProvider = FutureProvider.autoDispose.family<TrackFindAnswer
   retry: (_, _) => null,
 );
 
-/// #4173 -- the trace of one movement.
+/// #4173 -- the trace of one movement, its order from an invented supplier while the app is filmed.
 final stockTraceProvider = FutureProvider.autoDispose.family<StockTraceAnswer, ({String workspaceId, String movementId})>(
-  (ref, key) => ref.watch(stockTraceReaderProvider).trace(key.workspaceId, key.movementId),
+  (ref, key) => shownWithSupplierNames(
+    ref,
+    key.workspaceId,
+    ref.watch(stockTraceReaderProvider).trace(key.workspaceId, key.movementId),
+    recordingStockTrace,
+  ),
   retry: (_, _) => null,
 );
 

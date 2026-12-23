@@ -8622,14 +8622,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bookingUseCarnet(int count, int left) {
+  String bookingUseCarnet(int taken, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
       other: '$left demi-journées du carnet',
       one: '$left demi-journée du carnet',
     );
-    return 'Utilise $count sur $_temp0';
+    return 'Utilise $taken sur $_temp0';
   }
 
   @override
@@ -8638,14 +8638,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bookingUseGranted(int count, int left) {
+  String bookingUseGranted(int taken, int left) {
     String _temp0 = intl.Intl.pluralLogic(
       left,
       locale: localeName,
       other: '$left demi-journées supplémentaires',
       one: '$left demi-journée supplémentaire',
     );
-    return 'Utilise $count sur $_temp0';
+    return 'Utilise $taken sur $_temp0';
   }
 
   @override

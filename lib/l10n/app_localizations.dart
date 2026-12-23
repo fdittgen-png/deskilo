@@ -12844,11 +12844,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 half-day beyond the plan} other{{count} half-days beyond the plan}}'**
   String bookingUseBeyond(int count);
 
-  /// under a booking not made yet: what it takes of the half-days left on the carnets; count is the share taken, the noun agrees with left [not a count: count]
+  /// under a booking not made yet: what it takes of the half-days left on the carnets; taken is the share of it, the noun agrees with left [not a count: taken]
   ///
   /// In en, this message translates to:
-  /// **'Uses {count} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}'**
-  String bookingUseCarnet(int count, int left);
+  /// **'Uses {taken} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}'**
+  String bookingUseCarnet(int taken, int left);
 
   /// under a booking not made yet: what the half-days beyond the plan cost; amount arrives formatted, with the word on VAT
   ///
@@ -12856,11 +12856,11 @@ abstract class AppLocalizations {
   /// **'Outside the plan: {amount}'**
   String bookingUseCharged(String amount);
 
-  /// under a booking not made yet: what it takes of the extra half-days granted for the month; count is the share taken, the noun agrees with left [not a count: count]
+  /// under a booking not made yet: what it takes of the extra half-days granted for the month; taken is the share of it, the noun agrees with left [not a count: taken]
   ///
   /// In en, this message translates to:
-  /// **'Uses {count} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}'**
-  String bookingUseGranted(int count, int left);
+  /// **'Uses {taken} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}'**
+  String bookingUseGranted(int taken, int left);
 
   /// under a booking not made yet: its half-day is already used by another booking of the person
   ///

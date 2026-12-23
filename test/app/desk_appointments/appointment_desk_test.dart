@@ -136,7 +136,7 @@ Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bo
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionBooking: book),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         sessionClientsPortProvider.overrideWithValue(clients),
         // no classes: the page is the appointments' grid
         clientBookingPortProvider.overrideWithValue(

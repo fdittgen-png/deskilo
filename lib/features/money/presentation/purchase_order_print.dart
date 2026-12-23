@@ -26,6 +26,7 @@ import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_layout_actions.dart';
 import 'screens/money_view_data.dart';
+import 'sent_purchase_order.dart';
 import 'widgets/purchase_labels.dart';
 
 /// Prints a purchase order of the space.
@@ -41,7 +42,7 @@ class PurchaseOrderPrint {
   Future<SupplierContact?> _contact(String workspaceId, String? supplierId) async {
     if (supplierId == null || !MoneyViewData.gates(ref).supplierContactsOn) return null;
     try {
-      final all = await ref.read(supplierContactsProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
+      final all = await ref.read(supplierContactsAsSentProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
       return all.where((c) => c.preferred && !c.retired).firstOrNull;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the preferred contact was not read', error: e, stackTrace: st);
@@ -120,13 +121,16 @@ class PurchaseOrderPrint {
   }
 
   /// Opens [order]'s document under [letterhead] (the space's name and
-  /// address): quick view, save or share.
+  /// address): quick view, save or share. [order] is the one a page shows;
+  /// the document names the true supplier.
   Future<void> show({
     required String workspaceId,
     required PurchaseOrder order,
     required ({String name, Map<String, Object?> data}) letterhead,
   }) => printOrRetry(context, 'purchase order', () async {
-    final doc = await _document(workspaceId, order, letterhead);
+    final sent = await sentPurchaseOrder(ref, workspaceId, order);
+    if (!context.mounted) return;
+    final doc = await _document(workspaceId, sent, letterhead);
     if (doc == null || !context.mounted) return;
     await runReportActions(
       context,
@@ -134,12 +138,13 @@ class PurchaseOrderPrint {
       keyPrefix: 'purchase-order-print',
       logMessage: 'purchase order pdf failed',
       render: () => doc.rendered,
-      buildPdf: () => _pdf(order, doc),
+      buildPdf: () => _pdf(sent, doc),
     );
   });
 
   /// #3307 — what the e-mail carries: the same document, its subject and
   /// a short text in the reader's language; null once the screen is gone.
+  /// [order] is the true one ([sentPurchaseOrder]), never a page's.
   Future<PurchaseOrderMail?> mail({
     required String workspaceId,
     required PurchaseOrder order,

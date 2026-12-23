@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -214,7 +215,7 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    final suppliers = ref.watch(suppliersProvider(widget.workspaceId));
+    final suppliers = ref.watch(suppliersProvider(widget.workspaceId)).settledRead;
     // #3680 — the lessor is chosen from the suppliers as read; an unread
     // list is not "no supplier yet".
     final standIn = ReadsAnswer.of([suppliers]).standIn(

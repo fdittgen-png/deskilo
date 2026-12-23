@@ -4492,9 +4492,9 @@
     }
   },
   "bookingUseBeyond": "{count, plural, one{{count} demi-journée au-delà du plan} other{{count} demi-journées au-delà du plan}}",
-  "bookingUseCarnet": "Utilise {count} sur {left, plural, one{{left} demi-journée du carnet} other{{left} demi-journées du carnet}}",
+  "bookingUseCarnet": "Utilise {taken} sur {left, plural, one{{left} demi-journée du carnet} other{{left} demi-journées du carnet}}",
   "bookingUseCharged": "Hors plan : {amount}",
-  "bookingUseGranted": "Utilise {count} sur {left, plural, one{{left} demi-journée supplémentaire} other{{left} demi-journées supplémentaires}}",
+  "bookingUseGranted": "Utilise {taken} sur {left, plural, one{{left} demi-journée supplémentaire} other{{left} demi-journées supplémentaires}}",
   "bookingUseNone": "N’utilise pas de demi-journée de plus",
   "bookingUsePlan": "Dans le plan : {used} sur {included, plural, one{{included} demi-journée} other{{included} demi-journées}}",
   "bookingUseRefusedOfMember": "Quota mensuel de demi-journées atteint. D’autres demi-journées viennent d’un carnet ou d’un plan plus grand, sur la page du membre.",

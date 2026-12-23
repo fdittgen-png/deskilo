@@ -16,7 +16,9 @@ import '../domain/appointment_reassign.dart';
 import '../domain/appointments.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
-import 'session_providers.dart' show sessionWeeksAheadProvider;
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
+import 'session_resource_providers.dart' show sessionWeeksAheadProvider;
 
 /// Where bookings are read and made. The Demo overrides it.
 final sessionBookingPortProvider = Provider<SessionBookingPort>(
@@ -49,7 +51,12 @@ final appointmentReassignCommandsProvider = Provider<AppointmentReassignCommands
 
 /// #3637 -- the services of [workspaceId] booked as appointments, with the practitioners the picker names.
 final appointmentServicesProvider = FutureProvider.autoDispose.family<List<AppointmentService>, String>(
-  (ref, workspaceId) => ref.watch(appointmentPortProvider).services(workspaceId),
+  (ref, workspaceId) => shownWithPractitioners(
+    ref,
+    workspaceId,
+    ref.watch(appointmentPortProvider).services(workspaceId),
+    (services, keys) => [for (final s in services) recordingAppointmentService(s, keys)],
+  ),
 );
 
 /// What free times are read by: the business, the service, the practitioner or anyone (null) and the business day.
@@ -72,7 +79,11 @@ final sessionClientsPortProvider = Provider<SessionClientsPort>(
 final sessionClientSearchProvider = FutureProvider.autoDispose.family<List<SessionClient>, ({String workspaceId, String query})>(
   (ref, key) async => key.query.trim().length < clientSearchMinLength
       ? const <SessionClient>[]
-      : ref.watch(sessionClientsPortProvider).find(key.workspaceId, key.query.trim()),
+      : shownWithClients(
+          ref,
+          ref.watch(sessionClientsPortProvider).find(key.workspaceId, key.query.trim()),
+          (found) => [for (final c in found) recordingClient(c)],
+        ),
 );
 
 /// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
@@ -93,7 +104,12 @@ final memberSessionBookingsProvider =
 
 /// #4689 -- the names of [workspaceId]'s practitioners who agreed to be shown, by id: the teacher column of Classes.
 final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, SessionTeacher>, String>(
-  (ref, workspaceId) => ref.watch(sessionBookingPortProvider).teachers(workspaceId),
+  (ref, workspaceId) => shownWithPractitioners(
+    ref,
+    workspaceId,
+    ref.watch(sessionBookingPortProvider).teachers(workspaceId),
+    recordingTeachers,
+  ),
 );
 
 /// The appointments of [workspaceId] starting in a period the desk shows (the instants it spans, half-open): the sessions

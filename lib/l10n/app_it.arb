@@ -4492,9 +4492,9 @@
     }
   },
   "bookingUseBeyond": "{count, plural, one{1 mezza giornata oltre il piano} other{{count} mezze giornate oltre il piano}}",
-  "bookingUseCarnet": "Usa {count} di {left, plural, one{{left} mezza giornata del carnet} other{{left} mezze giornate del carnet}}",
+  "bookingUseCarnet": "Usa {taken} di {left, plural, one{{left} mezza giornata del carnet} other{{left} mezze giornate del carnet}}",
   "bookingUseCharged": "Fuori dal piano: {amount}",
-  "bookingUseGranted": "Usa {count} di {left, plural, one{{left} mezza giornata extra} other{{left} mezze giornate extra}}",
+  "bookingUseGranted": "Usa {taken} di {left, plural, one{{left} mezza giornata extra} other{{left} mezze giornate extra}}",
   "bookingUseNone": "Non usa altre mezze giornate",
   "bookingUsePlan": "Nel piano: {used} di {included, plural, one{{included} mezza giornata usata} other{{included} mezze giornate usate}}",
   "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio.",
