@@ -169,4 +169,4 @@ begin
 end $function$;
 revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
 
-select public.set_deskilo_schema_version(1317);
+select public.set_deskilo_schema_version(1318);
