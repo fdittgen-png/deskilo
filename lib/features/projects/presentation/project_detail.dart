@@ -40,7 +40,6 @@ class ProjectDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final parts = projectLineParts(l10n, project, contacts.customers);
     final minutes = projectMinutes(entries);
     final format = appFormatOf(context);
     return Column(
@@ -48,12 +47,7 @@ class ProjectDetail extends StatelessWidget {
       children: [
         Text(project.title, style: Theme.of(context).textTheme.headlineSmall),
         Text(
-          l10n.projectsHeaderLine(
-            parts.customer,
-            projectCategoryText(l10n, project),
-            project.starts,
-            parts.ends,
-          ),
+          projectSummary(l10n, project, contacts),
         ),
         TextButton.icon(
           key: const ValueKey('project-edit'),

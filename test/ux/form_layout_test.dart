@@ -33,6 +33,7 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dar
 import 'package:deskilo/features/money/presentation/widgets/purchase_offset_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_payment_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_dialogs.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
@@ -40,7 +41,6 @@ import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show invoiceDueDaysProvider;
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
-import 'package:deskilo/features/projects/presentation/project_contacts.dart';
 import 'package:deskilo/features/projects/presentation/project_editor.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/site_edit_dialog.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -112,7 +112,6 @@ final Map<String, void Function(BuildContext context)> _openers = {
         day: _today,
         scope: const ProjectEditorScope(
           book: ProjectBook(projects: [], entries: []),
-          contacts: ProjectContacts(customers: {'c-1': 'Atelier Lumi'}, suppliers: {}),
         ),
       ),
     ),
@@ -201,6 +200,7 @@ Future<Widget> _scope(Locale locale) async {
       testReadyWorkspaceContext(),
       customerQuoteRepositoryProvider.overrideWithValue(_quotes),
       businessDayProvider.overrideWithValue(_today),
+      billingCustomersProvider.overrideWith((ref, w) async => const []),
       invoiceDueDaysProvider.overrideWithValue(30),
       paymentTermProfilesOnProvider.overrideWithValue(false),
     ],

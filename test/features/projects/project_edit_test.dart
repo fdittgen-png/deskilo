@@ -50,7 +50,7 @@ void main() {
       expect(find.text(en.projectsEditProject), findsWidgets);
       expect(tester.widget<TextField>(_field('label')).controller!.text, 'Website');
       expect(tester.widget<TextField>(_field('budget')).controller!.text, '1000');
-      expect(tester.widget<TextField>(_field('duration')).controller!.text, '10');
+      expect(tester.widget<TextField>(_field('hours')).controller!.text, '10');
       expect(find.text(en.projectsCategoryNotListed('Design')), findsNothing);
 
       await tester.enterText(_field('label'), 'Website relaunch');
@@ -109,7 +109,6 @@ void main() {
       matching: find.text(en.projectsCategoryNotListed('Mentoring')),
     );
     expect(said, findsOneWidget);
-    expect(find.text(en.projectsChooseCategory), findsNothing);
 
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('update').single.$2;

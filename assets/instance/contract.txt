@@ -2455,15 +2455,21 @@ constraint profiles.system_columns_order CHECK ((modified_datetime >= created_da
 constraint project_entries.project_entries_bill_fkey FOREIGN KEY (bill) REFERENCES purchase_documents(id)
 constraint project_entries.project_entries_check CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Purchase'::text])) OR (supplier IS NOT NULL)))
 constraint project_entries.project_entries_check1 CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))
-constraint project_entries.project_entries_check2 CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR ((supplier IS NULL) = (cost IS NULL))))
 constraint project_entries.project_entries_check3 CHECK (((kind <> 'Event'::text) OR ((at_time IS NOT NULL) AND (supplier IS NULL))))
 constraint project_entries.project_entries_check4 CHECK (((kind = ANY (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NULL)))
 constraint project_entries.project_entries_check5 CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost IS NULL)))
 constraint project_entries.project_entries_cost_check CHECK ((cost > (0)::numeric))
+constraint project_entries.project_entries_cost_net_check CHECK ((cost_net > (0)::numeric))
 constraint project_entries.project_entries_invoice_fkey FOREIGN KEY (invoice) REFERENCES standalone_invoice_drafts(id)
 constraint project_entries.project_entries_kind_check CHECK ((kind = ANY (ARRAY['Time'::text, 'Sale'::text, 'Purchase'::text, 'Event'::text, 'Partner'::text])))
 constraint project_entries.project_entries_label_check CHECK (((length(TRIM(BOTH FROM label)) >= 1) AND (length(TRIM(BOTH FROM label)) <= 180)))
 constraint project_entries.project_entries_minutes_check CHECK (((minutes >= 1) AND (minutes <= 525600)))
+constraint project_entries.project_entries_no_cost CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))
+constraint project_entries.project_entries_one_cost CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =
+CASE
+    WHEN (supplier IS NULL) THEN 0
+    ELSE 1
+END)))
 constraint project_entries.project_entries_pkey PRIMARY KEY (id)
 constraint project_entries.project_entries_sell_check CHECK ((sell > (0)::numeric))
 constraint project_entries.project_entries_workspace_id_project_fkey FOREIGN KEY (workspace_id, project) REFERENCES freelance_projects(workspace_id, id)
@@ -6135,7 +6141,8 @@ routine public.profile_postal_block(p profiles, p_workspace_country text, p_lang
 routine public.profile_row_readable(p_subject uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:94cb2c4c6d95
 routine public.profiles_auth_locale() -> trigger | function | definer | volatile | exec:service_role | body:7875a9bd8362
 routine public.profiles_default_workspace_ref() -> trigger | function | definer | volatile | exec:service_role | body:8ca04a9d8556
-routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5fdfd3e0c06b
+routine public.project_bill_line(title text, e project_entries) -> jsonb | function | invoker | stable | exec:service_role | body:a217f3c0ad50
+routine public.project_work_v1(w uuid, op text, data jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6bd8696229c9
 routine public.propose_price_negotiation(p_member_id uuid, p_fee_cents integer, p_overage_fee_cents integer, p_discount_percent numeric, p_note text, p_valid_from date, p_subscription_pct integer, p_items jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:629fe93a2903
 routine public.protect_enrolled_installation() -> trigger | function | invoker | volatile | exec: | body:1bfa66ade934
 routine public.protect_federation_history() -> trigger | function | invoker | volatile | exec: | body:c94e1c8518c3

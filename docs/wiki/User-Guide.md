@@ -7982,26 +7982,33 @@ You invoice a member for a month.
 **See also:** [Month-close wizard](#the-month-close-wizard)
 
 <!-- anchor: user.invoicing.projects -->
-### Group a project under a service category
+### Run a customer project
 
 **Audience:** Owner · Billing administrator
 
-You file a customer project under one of your service categories, so projects and services are grouped the same way.
+You make a project for a customer, record the work done on it, and see what it sells for and what it costs.
 
 **Steps**
 
 1. In **Sales & collections**, open [Projects](https://fdittgen-png.github.io/deskilo/#/money/projects) and tap **New project**.
-2. Pick the **Category** among your service categories, then the customer and the dates.
+2. Enter the **Name** and pick the **Customer**. A customer who is not in the list yet is made with **New customer**, at its end. The rest is optional.
 3. Tap **Save**.
 
 **Good to know**
 
+- **Start** is today until you change it. Give the **End** or a **Duration** in days, weeks or months: the one you typed last counts and works out the other. A new start leaves the end where it is; an end before the start is said under its field.
+- **Planned hours** and **Budget before VAT** are what the project is measured against.
+- The category stands under **More**. **New category** makes one from there, for whoever may change the settings of the business. Without a category the project is simply not grouped.
+- On the open project tap **+ Time**, **+ Sale**, **+ Purchase**, **+ Person** or **+ Event**. The project is already chosen.
+- Type a time as you say it: "2 d", "7.5 h", "1:30" or "90 min". A day is eight hours, and the field shows how it was read, for example "2 days = 16 h". A number alone is hours.
+- When a freelancer does the work, pick the supplier and enter the **Cost before VAT / h** beside your price. It starts at what this supplier asked last on this project, else on any. The entry then says how both amounts come about: "16 h × €80.00 = €1,280.00 · cost €840.00 (Atelier Plume)".
+- The supplier's bill made from an entry adds the VAT, at the rate of that supplier's last bill, else at your own standard rate. Check it against the paper before you submit it. An entry from before that says "incl. VAT" keeps its amount.
 - The list is your own: open **Settings**, then **Master data**, then **Service categories** to add or rename one. A rename shows on every project grouped under it.
 - A retired category is not offered for a new project.
 - A project created before categories were picked keeps the words it was given. When those words are the name of one of your categories, the project is grouped under it; otherwise the project shows its words followed by "not a category".
 - To change a project, open it and tap **Edit project**: the form it was created with opens, filled with its name, customer, category, dates and limits. Words that are not a category show under the picker followed by "not a category" until you pick one; saved without a pick, the project keeps its words.
 - If the change is refused, for example because a new period would leave recorded work outside it, the form stays open with what you typed and says so.
-- If the categories cannot be read, the picker says so and the project cannot be saved until they are read.
+- If the categories, the customers or the suppliers cannot be read, the form says why and offers **Try again**; what you typed stays.
 - Projects stand in **Sales & collections**, beside the quotes and the orders. On a wide screen a project opens beside the list.
 - To invoice a project, open it and tap **Invoice time and sales**. Its recorded time (the hours at the hourly rate) and its sales (one each at their price) go into one invoice draft, each line named after the project, the time first. The draft opens to be checked and issued like any invoice. Each entry then names that draft, so nothing is invoiced twice; a scheduled event is not invoiced. The button shows while the project has time or sales not yet invoiced.
 

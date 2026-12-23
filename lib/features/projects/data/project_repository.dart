@@ -65,7 +65,7 @@ class ProjectRepository {
     'minutes': d.minutes,
     'supplier': d.supplier,
     'sell': d.sell,
-    'cost': d.cost,
+    'cost_net': d.costNet,
   });
 
   /// Makes the sales draft (and the supplier bill) of [entry].
@@ -126,6 +126,7 @@ class ProjectRepository {
       supplier: r.stringOrNull('supplier'),
       sell: r.numOrNull('sell'),
       cost: r.numOrNull('cost'),
+      costNet: r.numOrNull('cost_net'),
       invoice: r.stringOrNull('invoice'),
       bill: r.stringOrNull('bill'),
       recordedBy: r.stringOrNull('created_by_user'),

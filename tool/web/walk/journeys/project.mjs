@@ -15,13 +15,13 @@ const PRINTER = 'Imprimerie Dulac';
 
 // Before VAT, as the form asks it. 24 hours are planned.
 const PROJECT = { name: 'New visual identity', budget: '2000', hours: '24' };
-// Two days of 8 hours, 16 × 60 = 960 minutes. The freelancer charges no VAT, so 52.50 is all an hour costs.
-const TIME = { label: 'Illustration', minutes: '960', price: '80.00', cost: '52.50' };
+// Two days of 8 hours, 16 hours. The freelancer charges no VAT, so 52.50 is all an hour costs.
+const TIME = { label: 'Illustration', time: '2 d', price: '80.00', cost: '52.50' };
 const SALE = { label: 'Workshop day', price: '450.00' };
-// 80.00 and 20 % VAT, 16.00. The form asks the sum of the two and has no field for the VAT.
-const PURCHASE = { label: 'Proof prints', cost: '96.00' };
+// Before VAT, like every price and cost the form asks.
+const PURCHASE = { label: 'Proof prints', cost: '80.00' };
 
-// 960 / 60 = 16 hours of the 24.
+// 16 hours of the 24.
 const HOURS_USED = '16.00 / 24';
 // 16 × 80.00 = 1,280.00 and the workshop, 450.00: 1,730.00 of the 2,000. The purchase is not sold on, so not in it.
 const BUDGET_USED = '1,730.00 / 2000';
@@ -29,11 +29,10 @@ const BUDGET_USED = '1,730.00 / 2000';
 const NET = 173000;
 const VAT = 34600;
 const INVOICE = 207600;
-// 16 × 52.50 = 840.00 for the freelancer; the printer's 96.00 as typed.
+// 16 × 52.50 = 840.00 for the freelancer; the printer's 80.00. Both bills are drafted before the business has a VAT rate,
+// so neither states a VAT.
 const FREELANCER_BILL = 84000;
-const PRINTER_BILL = 9600;
-
-const OPENS_BILL = 'opens the freelancer\'s bill from the project';
+const PRINTER_BILL = 8000;
 
 /** The date that lies [days] from today in Paris, "2026-12-22". */
 const dayFromNow = (days) => clock(new Date(Date.now() + days * 86400000)).date;
@@ -63,7 +62,7 @@ async function prepare(owner, t) {
     await app.fill(t('expenseCategoryName'), CATEGORY);
   };
   await owner.measure('Service category', { fill: typeCategory, button: SAVE });
-  // The form of a project asks for a category and has no way to a new one, and a new business has none.
+  // A project may go without a category; this one is grouped under one.
   await owner.step('adds a category', async (app) => {
     await typeCategory(app);
     await app.tap(SAVE);
@@ -96,15 +95,14 @@ async function startProject(owner, t) {
   const typeProject = async (app) => {
     await app.tap(t('projectsNew'));
     await app.fill(t('projectsFieldName'), PROJECT.name);
-    await app.choose(t('servicesCategory'), CATEGORY);
     await app.choose(t('invoicingColCustomer'), CUSTOMER);
-    await app.fill(t('projectsFieldBudget'), PROJECT.budget);
-    await app.fill(t('projectsFieldDuration'), PROJECT.hours); // in hours, unless another unit is chosen
-    // the start before the end: a new start empties the end
-    await app.fill(t('sessionHoursExceptionDate'), typed(starts));
+    await app.fill(t('projectsFieldStart'), typed(starts));
     await app.fill(t('projectsFieldEnd'), typed(ends));
+    await app.fill(t('projectsFieldHours'), PROJECT.hours);
+    await app.fill(t('projectsFieldBudget'), PROJECT.budget);
+    await app.tap(t('projectsMore'));
+    await app.choose(t('servicesCategory'), CATEGORY);
   };
-  // The form offers only the customers that were read when it opens, so it is opened in a step of its own.
   await owner.measure('Project', {
     fill: async (app) => { await openProjects(app); await app.idle(); await typeProject(app); }, button: t('commonSave'),
   });
@@ -112,7 +110,7 @@ async function startProject(owner, t) {
   await owner.step('makes a project with a budget', async (app) => {
     await typeProject(app);
     await app.tap(t('commonSave'));
-    await app.see(t('projectsHeaderLine', { customer: CUSTOMER, category: CATEGORY, starts, ends }));
+    await app.see([CUSTOMER, CATEGORY, t('projectsPeriod', { starts, ends })].join(' · '));
   });
 }
 
@@ -122,7 +120,7 @@ async function recordWork(owner, t) {
   const typeTime = async (app) => {
     await app.tap(add('projectsKindTime'));
     await app.fill(t('projectsFieldWorkType'), TIME.label);
-    await app.fill(t('projectsFieldMinutes'), TIME.minutes);
+    await app.fill(t('projectsFieldTime'), TIME.time);
     await app.fill(t('projectsFieldSellHourly'), TIME.price);
     await app.choose(t('projectsFieldSupplier'), FREELANCER);
     await app.fill(t('projectsFieldCostHourly'), TIME.cost); // asked once a supplier is chosen
@@ -207,9 +205,6 @@ async function compareBills(owner, t) {
 export default {
   name: 'project',
   people: ['owner'],
-  // The button changes the address, and in a wide window nothing of the bill is drawn.
-  expectedToFail: 5445,
-  failsAt: OPENS_BILL,
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, 'Numa Conseil', { country: t('countryNameFR') });
@@ -223,7 +218,7 @@ export default {
       await app.tap(PROJECT.name);
       await app.see(t('projectsReviewInvoice'));
     });
-    await owner.step(OPENS_BILL, async (app) => {
+    await owner.step('opens the freelancer\'s bill from the project', async (app) => {
       await app.tap(t('projectsReviewBill'), { beside: entry(t, 'projectsKindTime', TIME) });
       await app.see(t('purchasesSubmitAction'));
     });

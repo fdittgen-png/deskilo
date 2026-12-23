@@ -24797,7 +24797,7 @@
   "@featureSpaceRentalTitle": {
     "description": "#4690 renting out a space"
   },
-  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
+  "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. It also opens Projects: the time, the sales and the purchases of a customer’s work. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
   },
@@ -49108,10 +49108,6 @@
   "@projectsChangeRefused": {
     "description": "Shown when a project change was not confirmed by the server."
   },
-  "projectsChooseCategory": "Select a category",
-  "@projectsChooseCategory": {
-    "description": "Shown under the category picker of a project when none is chosen."
-  },
   "projectsChooseCustomer": "Select a customer",
   "@projectsChooseCustomer": {
     "description": "Shown under the customer picker of a project when none is chosen."
@@ -49136,6 +49132,10 @@
   "@projectsContactsPartial": {
     "description": "Shown above the projects when the customers or suppliers could not be read."
   },
+  "projectsCostHelper": "The supplier’s bill adds the VAT.",
+  "@projectsCostHelper": {
+    "description": "Under the cost before VAT"
+  },
   "projectsCreateBothDrafts": "Create both drafts",
   "@projectsCreateBothDrafts": {
     "description": "Button that makes the sales draft and the supplier bill draft of a project entry."
@@ -49143,6 +49143,10 @@
   "projectsCreateDraft": "Create draft",
   "@projectsCreateDraft": {
     "description": "Button that makes the draft document of a project entry."
+  },
+  "projectsCustomersLoading": "Loading customers…",
+  "@projectsCustomersLoading": {
+    "description": "Under the customer list while it is read"
   },
   "projectsDraftUnavailable": "Draft unavailable. Check issued invoices.",
   "@projectsDraftUnavailable": {
@@ -49156,9 +49160,9 @@
   "@projectsEmpty": {
     "description": "Shown in the projects table when the business has no project."
   },
-  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
-  "@projectsEndHelper": {
-    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
+  "projectsEndBeforeStart": "The end is before the start",
+  "@projectsEndBeforeStart": {
+    "description": "Said under the end of a project when it lies before its start"
   },
   "projectsEntriesOutside": "{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.",
   "@projectsEntriesOutside": {
@@ -49169,26 +49173,47 @@
       }
     }
   },
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
-  "@projectsEntryLine": {
-    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
+  "projectsEntryCost": "cost {amount}",
+  "@projectsEntryCost": {
+    "description": "What an entry costs, before VAT; the amount arrives formatted",
     "placeholders": {
-      "day": {
+      "amount": {
         "type": "String"
-      },
-      "clock": {
+      }
+    }
+  },
+  "projectsEntryCostGross": "cost {amount} incl. VAT",
+  "@projectsEntryCostGross": {
+    "description": "What an entry from before costs, with the VAT in it; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
         "type": "String"
-      },
-      "minutes": {
+      }
+    }
+  },
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "@projectsEntryCostOf": {
+    "description": "What an entry costs and who does it",
+    "placeholders": {
+      "cost": {
         "type": "String"
       },
       "supplier": {
         "type": "String"
-      },
-      "sale": {
+      }
+    }
+  },
+  "projectsEntrySale": "{time} × {price} = {total}",
+  "@projectsEntrySale": {
+    "description": "How the price of a time entry comes about",
+    "placeholders": {
+      "time": {
         "type": "String"
       },
-      "cost": {
+      "price": {
+        "type": "String"
+      },
+      "total": {
         "type": "String"
       }
     }
@@ -49205,33 +49230,29 @@
       }
     }
   },
-  "projectsFieldBudget": "Net sales budget (optional)",
+  "projectsFieldBudget": "Budget before VAT",
   "@projectsFieldBudget": {
-    "description": "Label of a project's optional net sales budget field."
+    "description": "What a project may come to, before VAT"
   },
-  "projectsFieldCost": "Supplier gross",
+  "projectsFieldCost": "Cost before VAT",
   "@projectsFieldCost": {
-    "description": "Label of the supplier's gross price of a sale or purchase."
+    "description": "What a supplier asks for a sale or a purchase, before VAT"
   },
-  "projectsFieldCostHourly": "Supplier gross / h",
+  "projectsFieldCostHourly": "Cost before VAT / h",
   "@projectsFieldCostHourly": {
-    "description": "Label of the supplier's gross hourly price of billable time."
+    "description": "What a supplier asks for an hour, before VAT"
   },
-  "projectsFieldDuration": "Duration (optional)",
+  "projectsFieldDuration": "Duration",
   "@projectsFieldDuration": {
-    "description": "Label of a project's optional length field, in the chosen unit."
-  },
-  "projectsFieldDurationUnit": "Duration unit",
-  "@projectsFieldDurationUnit": {
-    "description": "Label of the picker of the unit a project's length is given in."
+    "description": "How long a project lasts, a number"
   },
   "projectsFieldEnd": "End",
   "@projectsFieldEnd": {
     "description": "Label of a project's last-day field."
   },
-  "projectsFieldMinutes": "Minutes",
-  "@projectsFieldMinutes": {
-    "description": "Label of the minutes field of time or an event."
+  "projectsFieldHours": "Planned hours",
+  "@projectsFieldHours": {
+    "description": "The hours planned for a project"
   },
   "projectsFieldName": "Name",
   "@projectsFieldName": {
@@ -49241,17 +49262,25 @@
   "@projectsFieldRole": {
     "description": "Label of the field naming a partner's role on a project."
   },
-  "projectsFieldSell": "Customer net",
+  "projectsFieldSell": "Price before VAT",
   "@projectsFieldSell": {
-    "description": "Label of the customer's net price of a sale."
+    "description": "What the customer pays for a sale on a project, before VAT"
   },
-  "projectsFieldSellHourly": "Customer net / h",
+  "projectsFieldSellHourly": "Price before VAT / h",
   "@projectsFieldSellHourly": {
-    "description": "Label of the customer's net hourly price of billable time."
+    "description": "What the customer pays for an hour, before VAT"
+  },
+  "projectsFieldStart": "Start",
+  "@projectsFieldStart": {
+    "description": "The first day of a project"
   },
   "projectsFieldSupplier": "Supplier · Deskilo or external",
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
+  },
+  "projectsFieldTime": "Time",
+  "@projectsFieldTime": {
+    "description": "The label of the field that takes how long a piece of work took"
   },
   "projectsFieldWorkType": "Work type",
   "@projectsFieldWorkType": {
@@ -49261,20 +49290,23 @@
   "@projectsGone": {
     "description": "Shown on a project's page when the project it names is not among the business's projects."
   },
-  "projectsHeaderLine": "{customer} · {category} · {starts} → {ends}",
-  "@projectsHeaderLine": {
-    "description": "Line under an open project's title: its customer, category and period.",
+  "projectsHours": "{hours} h",
+  "@projectsHours": {
+    "description": "A length of time in hours",
     "placeholders": {
-      "customer": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHoursMinutes": "{hours} h {minutes} min",
+  "@projectsHoursMinutes": {
+    "description": "A length of time in hours and minutes",
+    "placeholders": {
+      "hours": {
         "type": "String"
       },
-      "category": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
+      "minutes": {
         "type": "String"
       }
     }
@@ -49286,10 +49318,6 @@
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
     "description": "Kind of project entry: a scheduled event."
-  },
-  "projectsKindPartner": "Partner",
-  "@projectsKindPartner": {
-    "description": "Kind of project entry: a partner (supplier) working on the project."
   },
   "projectsKindProject": "Project",
   "@projectsKindProject": {
@@ -49307,24 +49335,6 @@
   "@projectsKindTime": {
     "description": "Kind of project entry: billable working time."
   },
-  "projectsListLine": "{category} · {customer} · {starts} → {ends}",
-  "@projectsListLine": {
-    "description": "A project's line in the list: its category, customer and period.",
-    "placeholders": {
-      "category": {
-        "type": "String"
-      },
-      "customer": {
-        "type": "String"
-      },
-      "starts": {
-        "type": "String"
-      },
-      "ends": {
-        "type": "String"
-      }
-    }
-  },
   "projectsLogTime": "Log as billable time",
   "@projectsLogTime": {
     "description": "Button that turns a scheduled event into billable time."
@@ -49333,9 +49343,26 @@
   "@projectsMenu": {
     "description": "Entry of the Sales menu that opens the freelance projects."
   },
+  "projectsMinutes": "{minutes} min",
+  "@projectsMinutes": {
+    "description": "A length of time under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsMore": "More",
+  "@projectsMore": {
+    "description": "Opens the fields of a project that are rarely needed"
+  },
   "projectsNew": "New project",
   "@projectsNew": {
     "description": "Button that opens the editor of a new project."
+  },
+  "projectsNewSupplier": "New supplier",
+  "@projectsNewSupplier": {
+    "description": "Last choice of the supplier list: makes a new supplier"
   },
   "projectsNoValue": "—",
   "@projectsNoValue": {
@@ -49348,6 +49375,18 @@
   "projectsOwnWork": "Own work",
   "@projectsOwnWork": {
     "description": "Choice of the supplier picker meaning no supplier: the person's own work."
+  },
+  "projectsPeriod": "{starts} → {ends}",
+  "@projectsPeriod": {
+    "description": "The first and the last day of a project",
+    "placeholders": {
+      "starts": {
+        "type": "String"
+      },
+      "ends": {
+        "type": "String"
+      }
+    }
   },
   "projectsProgress": "Time {hours} / {plannedHours} h     Net sales {sales} / {budget}",
   "@projectsProgress": {
@@ -49407,7 +49446,7 @@
   "@projectsReviewInvoice": {
     "description": "Button that opens the sales invoice made from a project entry."
   },
-  "projectsScheduleEvent": "Schedule event",
+  "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },
@@ -49415,9 +49454,45 @@
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
   },
+  "projectsSuppliersLoading": "Loading suppliers…",
+  "@projectsSuppliersLoading": {
+    "description": "Under the supplier list while it is read"
+  },
+  "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeHint": {
+    "description": "Under the empty time field"
+  },
   "projectsTimeInvalid": "Choose a valid local time",
   "@projectsTimeInvalid": {
     "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+  },
+  "projectsTimeRead": "= {time}",
+  "@projectsTimeRead": {
+    "description": "Under the time field: how it was read",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeReadDays": "{count, plural, one{{days} day} other{{days} days}} = {time}",
+  "@projectsTimeReadDays": {
+    "description": "Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeUnread": {
+    "description": "The time field could not read what was typed"
   },
   "projectsTitle": "Projects · {currency}",
   "@projectsTitle": {
@@ -49431,10 +49506,6 @@
   "projectsUnavailable": "Projects unavailable. Check the workspace update and invoice access.",
   "@projectsUnavailable": {
     "description": "Shown when the projects could not be read for a reason other than the connection."
-  },
-  "projectsUnitHours": "Hours",
-  "@projectsUnitHours": {
-    "description": "Unit of a project's length: hours."
   },
   "projectsUnitMonths": "Months",
   "@projectsUnitMonths": {
@@ -49450,7 +49521,7 @@
   },
   "projectsWholeNumber": "Enter a positive whole number",
   "@projectsWholeNumber": {
-    "description": "Shown under a project field that needs a positive whole number."
+    "description": "The problem under a number that must be whole"
   },
   "provenanceFromTemplate": "From template «{name}»",
   "@provenanceFromTemplate": {
