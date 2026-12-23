@@ -414,6 +414,23 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](#mettre-de-lordre-dans-vos-espaces)
 
+<!-- anchor: user.sessions.my-fees -->
+### Mes honoraires
+
+**Public:** Membre
+
+Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rapporté, dès que l'entreprise a confirmé le relevé.
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez l'**Agenda** et touchez **Mes honoraires** en haut. Le bouton apparaît dès qu'un relevé avec vos séances est confirmé.
+2. Lisez chaque mois, le plus récent en premier : chaque séance avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires, puis le total. Une séance annulée figure à 0. Les ajustements et les corrections indiquent leur raison.
+
+**Bon à savoir**
+
+- Vous ne lisez que vos propres lignes : rien d'un autre intervenant, ni aucun chiffre de l'entreprise.
+- Si quelque chose est inexact, dites-le à l'entreprise. Un mois confirmé ne change pas : la correction figure sur le relevé suivant.
+
 <!-- anchor: user.profile.profiles -->
 ### Profils : un compte, plusieurs espaces
 
@@ -5518,6 +5535,32 @@ Les personnes qui viennent à vos séances, en tableau : ce que chacune détient
 - Un praticien avec **Voir les listes de présence des cours**, **Pointer les présences aux cours** ou **Réserver des rendez-vous pour mes clients** ne voit que ses propres clients, avec leur dernière visite avec lui. Il ne voit rien de ce qu'un client détient, ni annulation tardive ni absence.
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
 - Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
+
+<!-- anchor: user.sessions.fees -->
+### Relevés d'honoraires
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou une heure. Un relevé par fournisseur et par mois réunit les séances données, dit ce que vous devez et fait en sorte que vous ne le deviez qu'une fois.
+
+**Étapes**
+
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent.
+2. Ouvrez **Relevés d’honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**. Chaque séance est une ligne avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires ; une séance annulée y figure à 0. **Mettre à jour** relit les séances et les honoraires.
+3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Réglez-la, ou laissez-la pour le prochain relevé.
+4. Touchez **Ajouter un ajustement** pour un montant à côté des séances, comme un déplacement. Avec un signe moins, il est déduit.
+5. Une fois le mois terminé, touchez **Confirmer le relevé**. La question dit ce qui sera dû. Ensuite les lignes ne changent plus, et chaque intervenant lit les siennes.
+6. Quand la facture du fournisseur arrive, saisissez-la sous **Achats**, puis touchez **Lier la facture du fournisseur** sur le relevé. Vous pouvez la lier avant ou après la confirmation.
+
+**Bon à savoir**
+
+- L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
+- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
+- Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
+- Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
+- Une personne salariée n'a ni honoraires ni relevé. Des honoraires qui ont servi à une séance confirmée peuvent prendre fin, mais pas être modifiés.
+- DesKilo ne paie pas l'intervenant, n'émet pas sa facture et ne retient aucun impôt.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité

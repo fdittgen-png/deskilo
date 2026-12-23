@@ -32748,6 +32748,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myReservationsView => 'View';
 
   @override
+  String get mySessionFeesIntro =>
+      'The statements confirmed for the sessions you gave, the latest month first.';
+
+  @override
+  String get mySessionFeesNone =>
+      'No statement of your fees has been confirmed yet.';
+
+  @override
+  String get mySessionFeesTitle => 'My fees';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'The classes of $source could not be read.';
   }
@@ -45737,6 +45748,430 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionEngagementsTitle => 'Engagements';
+
+  @override
+  String get sessionFeeAddAdjustment => 'Add an adjustment';
+
+  @override
+  String get sessionFeeAdjustment => 'Adjustment';
+
+  @override
+  String get sessionFeeAdjustmentHelper => 'With a minus sign it is taken off.';
+
+  @override
+  String get sessionFeeAmount => 'Amount';
+
+  @override
+  String get sessionFeeAmountMissing => 'Enter an amount other than zero.';
+
+  @override
+  String sessionFeeAttendance(int attended, int booked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended people came',
+      one: '$attended person came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked places booked',
+      one: '$booked place booked',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get sessionFeeBasisHour => 'Per hour';
+
+  @override
+  String get sessionFeeBasisSession => 'Per session';
+
+  @override
+  String get sessionFeeBillAgain => 'Make the bill again';
+
+  @override
+  String sessionFeeBillEvidence(String number) {
+    return 'The supplier’s invoice $number is filed with it.';
+  }
+
+  @override
+  String sessionFeeBillGenerated(String amount) {
+    return 'By a bill of $amount the business made itself. It is its own record, not an invoice of the teacher.';
+  }
+
+  @override
+  String sessionFeeBillInvoice(String number, String amount) {
+    return 'By the supplier’s invoice $number of $amount.';
+  }
+
+  @override
+  String get sessionFeeBillNoNumber => 'Bill without a number';
+
+  @override
+  String get sessionFeeBillOpen => 'Open the bill';
+
+  @override
+  String get sessionFeeBillRejectedAwaits =>
+      'The bill was rejected or withdrawn. Link another invoice.';
+
+  @override
+  String get sessionFeeBillTitle => 'How it is owed';
+
+  @override
+  String get sessionFeeCalledOff => 'Called off';
+
+  @override
+  String get sessionFeeChange => 'Change the fee';
+
+  @override
+  String get sessionFeeConfirm => 'Confirm the statement';
+
+  @override
+  String sessionFeeConfirmAwaits(String amount) {
+    return 'No bill is made. $amount is owed once the supplier’s invoice is linked.';
+  }
+
+  @override
+  String get sessionFeeConfirmFinal =>
+      'After that the lines no longer change, and each teacher reads their own.';
+
+  @override
+  String sessionFeeConfirmLinked(String amount) {
+    return 'The linked invoice of $amount is the bill. No other one is made.';
+  }
+
+  @override
+  String sessionFeeConfirmMakesBill(String amount) {
+    return 'A bill of $amount is made. A second person approves it, and only then it is owed.';
+  }
+
+  @override
+  String get sessionFeeConfirmNothing => 'Nothing is owed, so no bill is made.';
+
+  @override
+  String sessionFeeConfirmOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions stay open and come on the next statement.',
+      one: '1 session stays open and comes on the next statement.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionFeeConfirmRunning(String day) {
+    return 'The month is not over: it can be confirmed from $day.';
+  }
+
+  @override
+  String get sessionFeeConfirmTitle => 'Confirm this fee statement?';
+
+  @override
+  String get sessionFeeCorrect => 'Correct an earlier session';
+
+  @override
+  String get sessionFeeCorrectFee => 'The right fee';
+
+  @override
+  String get sessionFeeCorrectFeeMissing => 'Enter the fee, zero or more.';
+
+  @override
+  String get sessionFeeCorrectHint =>
+      'The confirmed statement stays as it is. The amount missing or paid too much comes on this one.';
+
+  @override
+  String get sessionFeeCorrectSession => 'Session';
+
+  @override
+  String get sessionFeeCorrectSessionMissing => 'Choose the session.';
+
+  @override
+  String sessionFeeCorrection(String day) {
+    return 'Correction of $day';
+  }
+
+  @override
+  String sessionFeeDifferenceAccept(String amount) {
+    return 'Accept $amount';
+  }
+
+  @override
+  String sessionFeeDifferenceAccepted(String amount) {
+    return 'Difference to the statement accepted: $amount';
+  }
+
+  @override
+  String get sessionFeeDifferenceAmount => 'Difference';
+
+  @override
+  String get sessionFeeDifferenceBack => 'Go back';
+
+  @override
+  String get sessionFeeDifferenceHint =>
+      'If you accept it, the invoice is what is owed. Otherwise nothing changes.';
+
+  @override
+  String get sessionFeeDifferenceInvoice => 'Invoice';
+
+  @override
+  String sessionFeeDifferenceOpen(
+    String invoice,
+    String statement,
+    String difference,
+  ) {
+    return 'The linked invoice is $invoice, the statement $statement: a difference of $difference that nobody accepted.';
+  }
+
+  @override
+  String get sessionFeeDifferenceStatement => 'Statement';
+
+  @override
+  String get sessionFeeDifferenceTitle => 'The amounts differ';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.';
+
+  @override
+  String get sessionFeeEnd => 'End the fee';
+
+  @override
+  String sessionFeeEndHint(String day) {
+    return 'A confirmed statement paid with this fee until $day. It can be ended, and another one set from then on.';
+  }
+
+  @override
+  String get sessionFeeEveryService => 'Every service';
+
+  @override
+  String sessionFeeFrom(String day) {
+    return 'from $day';
+  }
+
+  @override
+  String sessionFeeFromTo(String from, String until) {
+    return 'from $from to $until';
+  }
+
+  @override
+  String get sessionFeeLabel => 'What for';
+
+  @override
+  String get sessionFeeLabelMissing => 'Say what it is for.';
+
+  @override
+  String get sessionFeeLastDayHint => 'Leave it empty while the fee goes on.';
+
+  @override
+  String sessionFeeLateCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count late cancellations',
+      one: '1 late cancellation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeLink => 'Link the supplier’s invoice';
+
+  @override
+  String get sessionFeeLinkNone =>
+      'No bill of this supplier is free to link. Enter the invoice on the purchases page first.';
+
+  @override
+  String get sessionFeeLinkTitle => 'Which invoice is for these fees?';
+
+  @override
+  String sessionFeeMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String sessionFeeMoved(String before, String after) {
+    return 'The statement changed since you read it. The total was $before and is now $after. Look at it, then try again.';
+  }
+
+  @override
+  String sessionFeeMovedAdded(String line) {
+    return 'New: $line';
+  }
+
+  @override
+  String sessionFeeMovedChanged(String line) {
+    return 'Changed: $line';
+  }
+
+  @override
+  String sessionFeeMovedGone(String line) {
+    return 'Gone: $line';
+  }
+
+  @override
+  String get sessionFeeMovedShort =>
+      'The statement changed. Look at it, then try again.';
+
+  @override
+  String sessionFeeNoneYet(String month) {
+    return 'No statement was made for $month yet. It lists every session the teachers gave, with its fee.';
+  }
+
+  @override
+  String get sessionFeeOpenRoster => 'Open the attendance';
+
+  @override
+  String get sessionFeeOpenTeachers => 'Open the teachers';
+
+  @override
+  String sessionFeePerHour(String amount) {
+    return '$amount per hour';
+  }
+
+  @override
+  String sessionFeePerSession(String amount) {
+    return '$amount per session';
+  }
+
+  @override
+  String get sessionFeePropose => 'Make the statement';
+
+  @override
+  String get sessionFeeRuleEnd =>
+      'The last day is not before the first one, nor before a day already paid.';
+
+  @override
+  String get sessionFeeRuleStart => 'Choose the first day.';
+
+  @override
+  String get sessionFeeRulesNone =>
+      'No fee is set. The sessions wait on the fee statement until one is.';
+
+  @override
+  String get sessionFeeRulesTitle => 'Fee';
+
+  @override
+  String get sessionFeeSet => 'Set a fee';
+
+  @override
+  String get sessionFeeSettleAttendance => 'Its attendance is not closed.';
+
+  @override
+  String get sessionFeeSettleEngagement =>
+      'Nobody said under which engagement it was given.';
+
+  @override
+  String sessionFeeSettleGivenAs(String kind) {
+    return 'Given as: $kind';
+  }
+
+  @override
+  String get sessionFeeSettleHint =>
+      'They are not on this statement yet. Settle them now, or leave them for the next statement.';
+
+  @override
+  String get sessionFeeSettleNoChoice =>
+      'No engagement of this teacher covers that day. Add one in the teacher’s record.';
+
+  @override
+  String get sessionFeeSettleOther =>
+      'Something is missing that this version of the app cannot name. Update the app.';
+
+  @override
+  String get sessionFeeSettleRule => 'No fee is set for that day.';
+
+  @override
+  String get sessionFeeSettleStaff =>
+      'Whoever manages the sessions settles this.';
+
+  @override
+  String get sessionFeeSettleTitle => 'Sessions to settle';
+
+  @override
+  String get sessionFeeStandingApproved => 'Confirmed, bill approved';
+
+  @override
+  String get sessionFeeStandingAwaiting => 'Confirmed, invoice awaited';
+
+  @override
+  String get sessionFeeStandingNone => 'No statement yet';
+
+  @override
+  String get sessionFeeStandingNothingOwed => 'Confirmed, nothing owed';
+
+  @override
+  String get sessionFeeStandingProposed => 'Proposed';
+
+  @override
+  String get sessionFeeStandingRejected => 'Confirmed, bill rejected';
+
+  @override
+  String get sessionFeeStandingToApprove => 'Confirmed, bill to approve';
+
+  @override
+  String sessionFeeStatementTitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String get sessionFeeSupplierLines => 'About no single teacher';
+
+  @override
+  String get sessionFeeTakeBack => 'Take back';
+
+  @override
+  String get sessionFeeTeacher => 'Teacher';
+
+  @override
+  String get sessionFeeUnanswered =>
+      'No answer came. Try again: nothing is done twice.';
+
+  @override
+  String sessionFeeUnlinked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count bills of this supplier belong to no statement. If one is for these fees, link it first, so they are not owed twice.',
+      one: '1 bill of this supplier belongs to no statement. If it is for these fees, link it first, so they are not owed twice.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeUnlinkedUnread =>
+      'The bills of this supplier could not be read. Check on the purchases page that none is for these fees, so they are not owed twice.';
+
+  @override
+  String get sessionFeeUpdate => 'Bring up to date';
+
+  @override
+  String get sessionFeesEmpty =>
+      'No teacher is engaged through a supplier yet. Say so in the teacher’s record, under how the person works for you.';
+
+  @override
+  String get sessionFeesIntro =>
+      'What the business owes its freelance teachers for a month: one statement per supplier.';
+
+  @override
+  String get sessionFeesNextMonth => 'Next month';
+
+  @override
+  String get sessionFeesPreviousMonth => 'Previous month';
+
+  @override
+  String get sessionFeesState => 'State';
+
+  @override
+  String get sessionFeesTeachers => 'Teachers';
+
+  @override
+  String get sessionFeesTitle => 'Fee statements';
+
+  @override
+  String get sessionFeesToSettleColumn => 'To settle';
 
   @override
   String sessionHeldEnded(String date) {

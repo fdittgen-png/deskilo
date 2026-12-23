@@ -33083,6 +33083,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myReservationsView => 'Ansehen';
 
   @override
+  String get mySessionFeesIntro =>
+      'Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.';
+
+  @override
+  String get mySessionFeesNone =>
+      'Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.';
+
+  @override
+  String get mySessionFeesTitle => 'Meine Honorare';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'Die Kurse von $source konnten nicht gelesen werden.';
   }
@@ -46208,6 +46219,436 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionEngagementsTitle => 'Tätigkeitsverhältnisse';
+
+  @override
+  String get sessionFeeAddAdjustment => 'Anpassung hinzufügen';
+
+  @override
+  String get sessionFeeAdjustment => 'Anpassung';
+
+  @override
+  String get sessionFeeAdjustmentHelper =>
+      'Mit Minuszeichen wird der Betrag abgezogen.';
+
+  @override
+  String get sessionFeeAmount => 'Betrag';
+
+  @override
+  String get sessionFeeAmountMissing =>
+      'Geben Sie einen Betrag ungleich null ein.';
+
+  @override
+  String sessionFeeAttendance(int attended, int booked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended Personen da',
+      one: '$attended Person da',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked Plätze gebucht',
+      one: '$booked Platz gebucht',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get sessionFeeBasisHour => 'Je Stunde';
+
+  @override
+  String get sessionFeeBasisSession => 'Je Termin';
+
+  @override
+  String get sessionFeeBillAgain => 'Beleg neu erstellen';
+
+  @override
+  String sessionFeeBillEvidence(String number) {
+    return 'Die Rechnung $number des Lieferanten liegt bei.';
+  }
+
+  @override
+  String sessionFeeBillGenerated(String amount) {
+    return 'Durch einen eigenen Beleg des Betriebs über $amount. Er ist keine Rechnung der Lehrkraft.';
+  }
+
+  @override
+  String sessionFeeBillInvoice(String number, String amount) {
+    return 'Durch die Rechnung $number des Lieferanten über $amount.';
+  }
+
+  @override
+  String get sessionFeeBillNoNumber => 'Beleg ohne Nummer';
+
+  @override
+  String get sessionFeeBillOpen => 'Beleg öffnen';
+
+  @override
+  String get sessionFeeBillRejectedAwaits =>
+      'Der Beleg wurde abgelehnt oder zurückgezogen. Verknüpfen Sie eine andere Rechnung.';
+
+  @override
+  String get sessionFeeBillTitle => 'Wie es geschuldet ist';
+
+  @override
+  String get sessionFeeCalledOff => 'Ausgefallen';
+
+  @override
+  String get sessionFeeChange => 'Honorar ändern';
+
+  @override
+  String get sessionFeeConfirm => 'Abrechnung bestätigen';
+
+  @override
+  String sessionFeeConfirmAwaits(String amount) {
+    return 'Es entsteht kein Beleg. $amount sind geschuldet, sobald die Rechnung des Lieferanten verknüpft ist.';
+  }
+
+  @override
+  String get sessionFeeConfirmFinal =>
+      'Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.';
+
+  @override
+  String sessionFeeConfirmLinked(String amount) {
+    return 'Die verknüpfte Rechnung über $amount ist der Beleg. Es entsteht kein weiterer.';
+  }
+
+  @override
+  String sessionFeeConfirmMakesBill(String amount) {
+    return 'Es entsteht ein Beleg über $amount. Eine zweite Person genehmigt ihn, erst dann ist er geschuldet.';
+  }
+
+  @override
+  String get sessionFeeConfirmNothing =>
+      'Es ist nichts geschuldet, daher entsteht kein Beleg.';
+
+  @override
+  String sessionFeeConfirmOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Stunden bleiben offen und kommen auf die nächste Abrechnung.',
+      one: '1 Stunde bleibt offen und kommt auf die nächste Abrechnung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionFeeConfirmRunning(String day) {
+    return 'Der Monat läuft noch: Bestätigen geht ab dem $day.';
+  }
+
+  @override
+  String get sessionFeeConfirmTitle => 'Diese Honorarabrechnung bestätigen?';
+
+  @override
+  String get sessionFeeCorrect => 'Frühere Stunde korrigieren';
+
+  @override
+  String get sessionFeeCorrectFee => 'Richtiges Honorar';
+
+  @override
+  String get sessionFeeCorrectFeeMissing =>
+      'Geben Sie das Honorar ein, null oder mehr.';
+
+  @override
+  String get sessionFeeCorrectHint =>
+      'Die bestätigte Abrechnung bleibt, wie sie ist. Der fehlende oder zu viel gezahlte Betrag kommt auf diese.';
+
+  @override
+  String get sessionFeeCorrectSession => 'Stunde';
+
+  @override
+  String get sessionFeeCorrectSessionMissing => 'Wählen Sie die Stunde.';
+
+  @override
+  String sessionFeeCorrection(String day) {
+    return 'Korrektur vom $day';
+  }
+
+  @override
+  String sessionFeeDifferenceAccept(String amount) {
+    return '$amount annehmen';
+  }
+
+  @override
+  String sessionFeeDifferenceAccepted(String amount) {
+    return 'Angenommene Differenz zur Abrechnung: $amount';
+  }
+
+  @override
+  String get sessionFeeDifferenceAmount => 'Differenz';
+
+  @override
+  String get sessionFeeDifferenceBack => 'Zurück';
+
+  @override
+  String get sessionFeeDifferenceHint =>
+      'Wenn Sie sie annehmen, ist die Rechnung geschuldet. Sonst ändert sich nichts.';
+
+  @override
+  String get sessionFeeDifferenceInvoice => 'Rechnung';
+
+  @override
+  String sessionFeeDifferenceOpen(
+    String invoice,
+    String statement,
+    String difference,
+  ) {
+    return 'Die verknüpfte Rechnung beträgt $invoice, die Abrechnung $statement: eine Differenz von $difference, die niemand angenommen hat.';
+  }
+
+  @override
+  String get sessionFeeDifferenceStatement => 'Abrechnung';
+
+  @override
+  String get sessionFeeDifferenceTitle => 'Die Beträge weichen ab';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.';
+
+  @override
+  String get sessionFeeEnd => 'Honorar beenden';
+
+  @override
+  String sessionFeeEndHint(String day) {
+    return 'Eine bestätigte Abrechnung hat dieses Honorar bis $day verwendet. Es kann beendet und danach ein neues festgelegt werden.';
+  }
+
+  @override
+  String get sessionFeeEveryService => 'Alle Leistungen';
+
+  @override
+  String sessionFeeFrom(String day) {
+    return 'ab $day';
+  }
+
+  @override
+  String sessionFeeFromTo(String from, String until) {
+    return 'vom $from bis $until';
+  }
+
+  @override
+  String get sessionFeeLabel => 'Wofür';
+
+  @override
+  String get sessionFeeLabelMissing => 'Geben Sie an, wofür.';
+
+  @override
+  String get sessionFeeLastDayHint => 'Leer lassen, solange das Honorar gilt.';
+
+  @override
+  String sessionFeeLateCancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count späte Absagen',
+      one: '1 späte Absage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeLink => 'Rechnung des Lieferanten verknüpfen';
+
+  @override
+  String get sessionFeeLinkNone =>
+      'Kein Beleg dieses Lieferanten ist frei. Erfassen Sie die Rechnung zuerst bei den Einkäufen.';
+
+  @override
+  String get sessionFeeLinkTitle => 'Welche Rechnung ist für diese Honorare?';
+
+  @override
+  String sessionFeeMinutes(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String sessionFeeMoved(String before, String after) {
+    return 'Die Abrechnung hat sich geändert, seit Sie sie gelesen haben. Die Summe war $before und ist jetzt $after. Sehen Sie sie an und versuchen Sie es erneut.';
+  }
+
+  @override
+  String sessionFeeMovedAdded(String line) {
+    return 'Neu: $line';
+  }
+
+  @override
+  String sessionFeeMovedChanged(String line) {
+    return 'Geändert: $line';
+  }
+
+  @override
+  String sessionFeeMovedGone(String line) {
+    return 'Entfallen: $line';
+  }
+
+  @override
+  String get sessionFeeMovedShort =>
+      'Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen.';
+
+  @override
+  String sessionFeeNoneYet(String month) {
+    return 'Für $month gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.';
+  }
+
+  @override
+  String get sessionFeeOpenRoster => 'Anwesenheit öffnen';
+
+  @override
+  String get sessionFeeOpenTeachers => 'Lehrkräfte öffnen';
+
+  @override
+  String sessionFeePerHour(String amount) {
+    return '$amount je Stunde';
+  }
+
+  @override
+  String sessionFeePerSession(String amount) {
+    return '$amount je Termin';
+  }
+
+  @override
+  String get sessionFeePropose => 'Abrechnung erstellen';
+
+  @override
+  String get sessionFeeRuleEnd =>
+      'Der letzte Tag liegt nicht vor dem ersten und nicht vor einem schon abgerechneten Tag.';
+
+  @override
+  String get sessionFeeRuleStart => 'Wählen Sie den ersten Tag.';
+
+  @override
+  String get sessionFeeRulesNone =>
+      'Kein Honorar festgelegt. Bis dahin bleiben die Stunden auf der Abrechnung offen.';
+
+  @override
+  String get sessionFeeRulesTitle => 'Honorar';
+
+  @override
+  String get sessionFeeSet => 'Honorar festlegen';
+
+  @override
+  String get sessionFeeSettleAttendance =>
+      'Die Anwesenheit ist nicht abgeschlossen.';
+
+  @override
+  String get sessionFeeSettleEngagement =>
+      'Es fehlt die Angabe, in welcher Zusammenarbeit sie gegeben wurde.';
+
+  @override
+  String sessionFeeSettleGivenAs(String kind) {
+    return 'Gegeben als: $kind';
+  }
+
+  @override
+  String get sessionFeeSettleHint =>
+      'Sie stehen noch nicht auf dieser Abrechnung. Klären Sie sie jetzt, oder lassen Sie sie für die nächste.';
+
+  @override
+  String get sessionFeeSettleNoChoice =>
+      'Keine Zusammenarbeit dieser Lehrkraft gilt an diesem Tag. Fügen Sie eine bei der Lehrkraft hinzu.';
+
+  @override
+  String get sessionFeeSettleOther =>
+      'Es fehlt etwas, das diese Version der App nicht benennen kann. Aktualisieren Sie die App.';
+
+  @override
+  String get sessionFeeSettleRule =>
+      'Für diesen Tag ist kein Honorar festgelegt.';
+
+  @override
+  String get sessionFeeSettleStaff => 'Das klärt, wer die Stunden verwaltet.';
+
+  @override
+  String get sessionFeeSettleTitle => 'Zu klärende Stunden';
+
+  @override
+  String get sessionFeeStandingApproved => 'Bestätigt, Beleg genehmigt';
+
+  @override
+  String get sessionFeeStandingAwaiting => 'Bestätigt, Rechnung erwartet';
+
+  @override
+  String get sessionFeeStandingNone => 'Noch keine Abrechnung';
+
+  @override
+  String get sessionFeeStandingNothingOwed => 'Bestätigt, nichts geschuldet';
+
+  @override
+  String get sessionFeeStandingProposed => 'Vorgeschlagen';
+
+  @override
+  String get sessionFeeStandingRejected => 'Bestätigt, Beleg abgelehnt';
+
+  @override
+  String get sessionFeeStandingToApprove => 'Bestätigt, Beleg zu genehmigen';
+
+  @override
+  String sessionFeeStatementTitle(String supplier, String month) {
+    return '$supplier · $month';
+  }
+
+  @override
+  String get sessionFeeSupplierLines => 'Ohne einzelne Lehrkraft';
+
+  @override
+  String get sessionFeeTakeBack => 'Zurücknehmen';
+
+  @override
+  String get sessionFeeTeacher => 'Lehrkraft';
+
+  @override
+  String get sessionFeeUnanswered =>
+      'Es kam keine Antwort. Versuchen Sie es erneut: Nichts wird doppelt ausgeführt.';
+
+  @override
+  String sessionFeeUnlinked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Belege dieses Lieferanten gehören zu keiner Abrechnung. Ist einer für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.',
+      one: '1 Beleg dieses Lieferanten gehört zu keiner Abrechnung. Ist er für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionFeeUnlinkedUnread =>
+      'Die Belege dieses Lieferanten konnten nicht gelesen werden. Prüfen Sie bei den Einkäufen, dass keiner für diese Honorare ist, damit sie nicht doppelt geschuldet sind.';
+
+  @override
+  String get sessionFeeUpdate => 'Aktualisieren';
+
+  @override
+  String get sessionFeesEmpty =>
+      'Noch keine Lehrkraft ist über einen Lieferanten beauftragt. Geben Sie es bei der Lehrkraft an, unter der Art der Zusammenarbeit.';
+
+  @override
+  String get sessionFeesIntro =>
+      'Was der Betrieb seinen freiberuflichen Lehrkräften für einen Monat schuldet: eine Abrechnung je Lieferant.';
+
+  @override
+  String get sessionFeesNextMonth => 'Nächster Monat';
+
+  @override
+  String get sessionFeesPreviousMonth => 'Vorheriger Monat';
+
+  @override
+  String get sessionFeesState => 'Stand';
+
+  @override
+  String get sessionFeesTeachers => 'Lehrkräfte';
+
+  @override
+  String get sessionFeesTitle => 'Honorarabrechnungen';
+
+  @override
+  String get sessionFeesToSettleColumn => 'Zu klären';
 
   @override
   String sessionHeldEnded(String date) {
