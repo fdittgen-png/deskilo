@@ -147,7 +147,10 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
   } catch (e) {
     if (failures.length < ENOUGH) await report(e);
   }
-  const failed = failures.length > 0;
+  const sizes = sizesVerdict(measured);
+  // a form that does not fit needs its picture as much as a step that failed
+  const failed = failures.length > 0 || sizes.faults.length > 0;
+  if (failed) fs.mkdirSync(dir, { recursive: true });
   for (const { person, context } of opened) {
     if (failed) {
       if (person.traces.length) fs.writeFileSync(path.join(dir, person.who + '.errors.txt'), person.traces.join('\n\n') + '\n');
@@ -156,11 +159,7 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
     await context.close();
   }
-  const sizes = sizesVerdict(measured);
-  if (sizes.faults.length || sizes.over.length) {
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
-  }
+  if (failed) fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
   return endOf(journey, failures, sizes, measured.length);
 }
 

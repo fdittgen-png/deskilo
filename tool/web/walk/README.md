@@ -27,6 +27,8 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
 - `--go-on` takes the next steps after one that failed and reports each (`failure-2.txt`, ...). It is for journeys that no
   longer fit the app: one run then shows more than the first difference. The verdict stays that of the first failure.
+- Every night `.github/workflows/browser-walk.yml` walks all journeys, each in a job of its own, a red one twice; the summary
+  of the run has a line for each (`summary.mjs`). A new file in `journeys/` is in it without another change.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.
 
 ## Add a journey

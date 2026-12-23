@@ -256,6 +256,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 
 | Workflow | Schedule / dispatch | Operation and interpretation |
 | --- | --- | --- |
+| [Nightly · Browser walk](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/browser-walk.yml) | **02:10 UTC daily**, or manual (not between midnight in Paris and midnight UTC, when the test businesses are a day ahead of the database; the build job refuses it) | Walks the test businesses of `tool/web/walk` through the built web app, each journey in a job of its own on a local database of its own, with every form measured at three window sizes. A journey that is red is walked once more. The summary has one line for each: green, marked (with the open issue it waits for), unstable (red once, then well) or red, with the step, what was expected and what was seen, and below it the forms that do not fit. The run is red when a journey is red twice. Each job at most 25 min. |
 | [Nightly · Journey latency benchmark](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/perf-bench.yml) | **03:20 UTC daily**, or manual | Runs `flutter test tool/bench`; `scripts/perf_gate.sh` gates shape budgets such as round trips, elements, frames, retry budget, and complete evidence. Wall time is reported, not gated. Headless runner measurements do not establish device cold-start, frame timing, transition latency, or API p95. Timeout 25 min. |
 | [CI · Quality report](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/quality.yml) | **04:30 UTC daily**, plus its PR/master/manual triggers | Full validation, including database replay, detects platform-image or dependency-environment failures between code changes. The nightly code aggregate also publishes the test inventory; PRs test the inventory tool but do not generate that inventory artifact. |
 | [CI · Dictionary refresh](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/dictionary-refresh.yml) | **04:40 UTC daily**, every `master` push, or manual | Replays migrations, regenerates `docs/database/dictionary.json` and its renderings, and maintains one `ci/dictionary-refresh` PR. It attempts auto-merge and explicitly dispatches quality checks, because a workflow-token push/PR does not itself start those checks. Missing repository permission to create the PR is explained in the summary. Timeout 30 min. |
@@ -293,7 +294,7 @@ Validation should be understood separately from delivery configuration. The work
 
 | Operation | Credential/configuration families |
 | --- | --- |
-| Quality database replay / dictionary refresh | Workflow token with `packages: read` for GHCR, plus Docker on the runner; no hosted-project credentials needed for replay |
+| Quality database replay / dictionary refresh / browser walk | Workflow token with `packages: read` for GHCR, plus Docker on the runner; no hosted-project credentials needed for replay |
 | Edge deploy / live instance doctor | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` or the doctor's explicit project-ref input |
 | Edge function drift | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DEV_PROJECT_REF` and the repository variable `EDGE_DRIFT_EXPECTED_REF` (the same dev ref) |
 | Android release | `ANDROID_KEYSTORE_BASE64`, keystore/key passwords and alias; `PLAY_STORE_SERVICE_ACCOUNT_JSON` for actual Play delivery |
@@ -314,6 +315,8 @@ For quality artifacts, `N` below means the **current `github.run_attempt`**. Alw
 | --- | --- | --- |
 | `quality-classification-attempt-N` | Database, topology and web verdicts, reasons, classifier version | Workflow/action default unless specified |
 | `testshard-{gate,money,workspace,rest}-attempt-N` | `envelope.json`, `tests.jsonl`, `lcov.info`; exact evidence consumed by the aggregate | 14 days |
+| `browser-walk-result-{first,again}-<journey>` | The end of one attempt as data, for the summary | 14 days |
+| `browser-walk-traces-{first,again}-<journey>` | Only of a journey that failed: Playwright traces, pictures, server calls, the words of each page, the measured forms | 14 days |
 | `quality-code-attempt-N` | Test discipline rows and coverage result rows | Repository default |
 | `quality-database-attempt-N` | Database rows and diagnostic reports emitted under `report/` | Repository default |
 | `quality-report-attempt-N` | Rendered final quality report | Repository default |

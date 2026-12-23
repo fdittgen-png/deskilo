@@ -9,6 +9,7 @@ import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf,
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
 import { measureForms, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
+import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
 import { enterBusiness } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
@@ -385,6 +386,26 @@ await test('a fault of size is known by its form, its kind and its control; a ma
   assert.deepEqual(seen([mark, { ...mark, what: 'Save' }]), [1, 1, 1]);
   assert.deepEqual(seen([{ ...mark, form: 'Another form' }]), [2, 0, 0]);
   assert.deepEqual(sizeLines(sizesVerdict(measured, []).faults), ['390x844 smaller than 44 pixels: "Close" is 40 by 40 -- in "New customer", "New room"']);
+});
+
+await test('the table of the night tells green, marked, unstable and red apart, and takes a missing result for red', () => {
+  const sizes = { faults: [], open: [], over: [] };
+  const good = { red: false, stepsRed: false, step: '', expected: '', seen: '', sizes, seconds: 90 };
+  const bad = { red: true, stepsRed: true, step: 'reads "Total"', expected: '2.00', seen: '1.00', sizes, seconds: 60 };
+  const none = resultIn('/nowhere', 'start');
+  const said = (first, again) => { const l = lineOf('start', first, again); return [l.state, l.red, l.step, l.expected, l.seen]; };
+  assert.deepEqual(said(good), ['green', false, '', '', '']);
+  assert.deepEqual(said({ ...bad, red: false, stepsRed: false, issue: 7 }), ['marked, issue 7', false, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(bad, good), ['unstable', false, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(bad, bad), ['red', true, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(none, none).slice(0, 2), ['red', true]);
+  const wide = { size: '390x844', kind: 'outside', what: 'Save', says: '"Save" stands from 300 to 426', form: 'New | room' };
+  const small = { ...good, red: true, sizes: { ...sizes, faults: [wide] } };
+  assert.deepEqual(said(small, small), ['red', true, 'size of its forms', 'every form fits', '1 of size, below']);
+  assert.deepEqual(redOf(['a', 'b'], (name) => (name === 'a' ? good : none)), ['b']);
+  const table = tableOf([lineOf('start', small, small)], [small]);
+  assert.match(table, /\| start \| red \| size of its forms \|/);
+  assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

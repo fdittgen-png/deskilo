@@ -65,6 +65,6 @@ void main() {
     final r = Process.runSync('node', ['tool/web/walk/run_test.mjs']);
     final out = '${r.stdout}${r.stderr}'.trim();
     expect(r.exitCode, 0, reason: out);
-    expect(out, contains('browser walk: 36 cases passed'));
+    expect(out, contains('browser walk: 37 cases passed'));
   });
 }
