@@ -20,10 +20,10 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <table><tbody>
 <tr><th>Source</th><td>PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay</td></tr>
 <tr><th>Application schema</th><td>public</td></tr>
-<tr><th>Schema marker (last migration)</th><td>1309</td></tr>
+<tr><th>Schema marker (last migration)</th><td>1311</td></tr>
 <tr><th>PostgreSQL major version</th><td>17</td></tr>
 <tr><th>Counts</th><td>0 enums, 0 views, 439 tables, 7010 columns, 0 domains, 0 partitions, 1189 foreignKeys</td></tr>
-<tr><th>Catalogue checksum (sha-256)</th><td>78645af6901719a63690cadbacc970d068b82819b19ef5125c1d5914851aa673</td></tr>
+<tr><th>Catalogue checksum (sha-256)</th><td>c4c945a2d9f2f08f6ff3116e99300ce567955344731bc7093d9f51ba5fccdbb4</td></tr>
 <tr><th>Not in this document</th><td>pg_catalog; information_schema; pg_toast; objects owned by an extension; managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations; row values, function bodies, view definitions</td></tr>
 </tbody></table>
 <input id="q" type="search" placeholder="Search tables and columns" aria-label="Search tables and columns"></header><main>
@@ -3195,7 +3195,7 @@ a{color:#58a6ff}.kind,.muted{color:#8b949e}}
 <tr id="c-public__command_request__modified_by_user"><td>11</td><td><code>modified_by_user</code></td><td>uuid</td><td>null</td><td><code></code></td><td></td></tr>
 </tbody></table>
 <h3>Constraints</h3><table><tbody>
-<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text])))</code></td></tr>
+<tr><td><code>command_request_command_check</code></td><td>check</td><td><code>CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text])))</code></td></tr>
 <tr><td><code>command_request_pkey</code></td><td>primary key</td><td><code>PRIMARY KEY (workspace_id, request_id)</code></td></tr>
 <tr><td><code>command_request_workspace_id_fkey</code></td><td>foreign key</td><td><code>FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE</code></td></tr>
 <tr><td><code>system_columns_order</code></td><td>check</td><td><code>CHECK ((modified_datetime &gt;= created_datetime))</code></td></tr>
