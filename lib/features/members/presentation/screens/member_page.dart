@@ -35,16 +35,7 @@ import '../widgets/member_header_cards.dart';
 import '../widgets/member_money_card.dart';
 import '../widgets/member_page_context.dart';
 import '../widgets/member_page_skeleton.dart';
-
-/// The name the page of [memberId] shows, or null while it is still read:
-/// right after a new profile was saved, the names read before do not have it.
-/// Somebody whose name is missing or could not be read is called a member.
-String? shownMemberName(BuildContext context, WidgetRef ref, String memberId) {
-  final names = ref.watch(memberNamesProvider);
-  final name = (names.settled?[memberId] ?? '').trim();
-  if (name.isNotEmpty) return name;
-  return names.isLoading ? null : context.l10n.memberRoleMember;
-}
+import '../widgets/shown_member_name.dart';
 
 /// #825 — ONE page per person (`/member/:id`): who they are and whether
 /// they are here, what they have booked, how to reach them, their money

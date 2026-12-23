@@ -19,6 +19,7 @@ import '../../core/ui/kit/bar_title.dart';
 import '../../core/ui/kit/form_scroll.dart';
 import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/members/presentation/screens/member_page.dart';
+import '../../features/members/presentation/widgets/shown_member_name.dart';
 import '../../features/members/presentation/widgets/client_records_tab.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
