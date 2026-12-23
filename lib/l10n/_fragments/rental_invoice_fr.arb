@@ -1,0 +1,17 @@
+{
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} demi-journée} other{{count} demi-journées}}",
+  "rentalLineHint": "Cette ligne vient de la location et ne se modifie pas ici.",
+  "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
+  "standaloneFieldRental": "cette location n’est pas celle de ce client. Retirez la ligne",
+  "standaloneFieldRentalCancelled": "cette location a été annulée. Retirez la ligne",
+  "standaloneFieldRentalTwice": "cette location figure aussi sur une autre ligne. Retirez l’une des deux",
+  "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
+  "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
+  "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
+  "rentalCancelCredit": "Faire un avoir",
+  "billInvoicedSeparately": "Facturé séparément",
+  "billInvoicedSeparatelyHint": "Ces montants figurent sur une facture à part. Ils ne font pas partie du solde de ce mois.",
+  "billOnInvoiceNumber": "Sur la facture {number}",
+  "rentalCancelledOnInvoice": "Annulée, sur la facture {number}",
+  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues."
+}

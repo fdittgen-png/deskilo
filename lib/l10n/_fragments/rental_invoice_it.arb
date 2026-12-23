@@ -1,0 +1,17 @@
+{
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}",
+  "rentalLineHint": "Questa riga viene dal noleggio e non si può modificare qui.",
+  "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
+  "standaloneFieldRental": "questo noleggio non è di questo cliente. Rimuova la riga",
+  "standaloneFieldRentalCancelled": "questo noleggio è stato annullato. Rimuova la riga",
+  "standaloneFieldRentalTwice": "questo noleggio è anche su un’altra riga. Rimuova una delle due",
+  "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
+  "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
+  "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
+  "rentalCancelCredit": "Stornare la fattura",
+  "billInvoicedSeparately": "Fatturato separatamente",
+  "billInvoicedSeparatelyHint": "Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.",
+  "billOnInvoiceNumber": "Sulla fattura {number}",
+  "rentalCancelledOnInvoice": "Annullato, sulla fattura {number}",
+  "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura."
+}

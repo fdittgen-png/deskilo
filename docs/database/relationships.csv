@@ -727,6 +727,7 @@ defined,public.reminder_email_sends,workspace_id actor_member_id,public.members,
 defined,public.reminder_intents,invoice_id,public.invoices,id,reminder_intents_invoice_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_intents,reminder_id,public.invoice_reminders,id,reminder_intents_reminder_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_intents,workspace_id,public.workspaces,id,reminder_intents_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.reservation_charges,invoice_id,public.invoices,id,reservation_charges_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.reservation_charges,price_line_id,public.price_rule_lines,id,reservation_charges_price_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.reservation_charges,rental_id,public.room_rentals,id,reservation_charges_rental_id_fkey,SET NULL,NO ACTION,true
 defined,public.reservation_charges,reservation_id,public.reservations,id,reservation_charges_reservation_id_fkey,SET NULL,NO ACTION,true

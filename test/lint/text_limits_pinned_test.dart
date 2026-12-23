@@ -6,12 +6,12 @@
 // (`left(..., N)`) never silently drops the end of a sentence. The two numbers
 // live in different languages and nothing tied them: change the SQL and the
 // form clips short (or not at all) without a red test. Each pair below names
-// the Dart/TypeScript constant and the LATEST migration definition that holds
+// the Dart/TypeScript constant and the function whose current definition holds
 // the same number; a third place that clips a free-text parameter without
 // being listed is red too, so a new one cannot be forgotten.
 //
 // These are technical transport widths (a column's cut), not business values:
-// no setting, no UI point. The source of each is the migration named below.
+// no setting, no UI point. The source of each is the function named below.
 import 'dart:io';
 
 import 'package:deskilo/core/text/text_limits.dart';
@@ -23,50 +23,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// The text of [function]'s definition in the LAST of [files] (name, text,
-/// in migration order) that defines it. Headers match in any case, since
-/// `pg_get_functiondef` restatements are upper case; a later file that
-/// patches the function through `pg_get_functiondef` changes a body this
-/// test cannot read, so it fails rather than reading the older number.
-String latestDefinitionIn(List<(String, String)> files, String function) {
-  final header = RegExp(
-    'create\\s+or\\s+replace\\s+function\\s+public\\.$function\\s*\\(',
-    caseSensitive: false,
-  );
-  final next = RegExp(
-    r'create\s+or\s+replace\s+function',
-    caseSensitive: false,
-  );
-  final patch = RegExp(
-    "pg_get_functiondef\\([^)]*public\\.$function\\(",
-    caseSensitive: false,
-  );
-  String? found;
-  var foundAt = -1;
-  for (var i = 0; i < files.length; i++) {
-    final text = files[i].$2;
-    final m = header.allMatches(text).toList();
-    if (m.isEmpty) continue;
-    final from = m.last.start;
-    final n = next.firstMatch(text.substring(m.last.end));
-    found = text.substring(
-      from,
-      n == null ? text.length : m.last.end + n.start,
-    );
-    foundAt = i;
-  }
-  if (found == null) throw StateError('no migration defines public.$function');
-  for (var i = foundAt + 1; i < files.length; i++) {
-    if (patch.hasMatch(files[i].$2)) {
-      throw StateError(
-        '${files[i].$1} patches public.$function through pg_get_functiondef '
-        'after its last literal definition: pin the patched width explicitly',
-      );
-    }
-  }
-  return found;
-}
-
 List<(String, String)> _migrations() => [
   for (final f in sqlFiles(
     'supabase/migrations',
@@ -74,8 +30,10 @@ List<(String, String)> _migrations() => [
     (f.path, f.readAsStringSync()),
 ];
 
-String _latestDefinition(String function) =>
-    latestDefinitionIn(_migrations(), function);
+/// What [function] is after every migration, patches included: its snapshot, which CI compares with the database the
+/// migrations build. Read from the migrations alone, a patched function would show an older number.
+String _currentDefinition(String function) =>
+    File('supabase/schema/functions/$function.sql').readAsStringSync();
 
 int _clip(String definition, String parameter) {
   final match = RegExp(
@@ -106,7 +64,7 @@ void main() {
   for (final (function, parameter, width) in pairs) {
     test('$function clips $parameter at the width the form enforces', () {
       expect(
-        _clip(_latestDefinition(function), parameter),
+        _clip(_currentDefinition(function), parameter),
         width,
         reason:
             'the SQL cut of $function($parameter) and the client constant '
@@ -130,31 +88,9 @@ void main() {
       RegExp(r'const DECLARED_WIDTH = (\d+);').firstMatch(ts)!.group(1)!,
     );
     final sql = RegExp(r"left\(e\.value #>> '\{\}', (\d+)\)")
-        .firstMatch(_latestDefinition('provenance_clip_declared'));
+        .firstMatch(_currentDefinition('provenance_clip_declared'));
     expect(sql, isNotNull);
     expect(dart, int.parse(sql!.group(1)!));
-  });
-
-  test('the latest definition wins whatever the header case', () {
-    final files = [
-      (
-        '0001',
-        "create or replace function public.f(a text) as \$\$ left(btrim(p_reason), 300) \$\$;",
-      ),
-      (
-        '0002',
-        "CREATE OR REPLACE FUNCTION public.f(a text) AS \$\$ left(btrim(p_reason), 200) \$\$;",
-      ),
-    ];
-    expect(_clip(latestDefinitionIn(files, 'f'), 'p_reason'), 200);
-  });
-
-  test('a later pg_get_functiondef patch of the function is refused', () {
-    final files = [
-      ('0001', "create or replace function public.f(a text) as \$\$ x \$\$;"),
-      ('0002', "select pg_get_functiondef('public.f(text)'::regprocedure);"),
-    ];
-    expect(() => latestDefinitionIn(files, 'f'), throwsStateError);
   });
 
   test('no other definer function clips a reason or evidence unpinned', () {

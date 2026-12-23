@@ -3644,6 +3644,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Facturé séparément",
+  "billInvoicedSeparatelyHint": "Ces montants figurent sur une facture à part. Ils ne font pas partie du solde de ce mois.",
   "billMonthDocuments": "Les documents du mois",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3656,6 +3658,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Sur la facture {number}",
   "billOpenPositions": "Postes en attente",
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
@@ -21795,6 +21798,19 @@
   "refusalCounterTenders": "Les règlements ne soldent pas exactement cette vente, ou l'un d'eux n'est pas pris en charge ici.",
   "refusalCounterTill": "La caisse n'est pas prête pour cela : ouvrez-la d'abord, ou elle est déjà ouverte ou fermée.",
   "refusalCounterUnsupported": "Cette opération n'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n'a été numéroté et rien n'a été encaissé.",
+  "refusalCreditAlreadyUsed": "Ce paiement ne peut pas être refusé : le crédit qu'il a laissé règle déjà la facture {number}. Annulez d'abord cette affectation.",
+  "@refusalCreditAlreadyUsed": {
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCreditAwaitsApproval": "Ce crédit attend l'approbation de son paiement. Approuvez ou refusez d'abord ce paiement.",
+  "@refusalCreditAwaitsApproval": {
+    "description": "Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet"
+  },
   "refusalCurrencyWithdrawn": "Cette devise a été retirée et n'a plus cours légal. Choisissez la devise en usage aujourd'hui.",
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
@@ -22439,6 +22455,14 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Arrivée bientôt",
+  "rentalCancelCredit": "Faire un avoir",
+  "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
+  "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
+  "rentalCancelledOnInvoice": "Annulée, sur la facture {number}",
+  "rentalLineHint": "Cette ligne vient de la location et ne se modifie pas ici.",
+  "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
+  "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
+  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues.",
   "repartitionAction": "Répartir une dépense",
   "repartitionAmount": "Montant total",
   "repartitionAmountLabel": "Montant",
@@ -28031,6 +28055,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "cette location n’est pas celle de ce client. Retirez la ligne",
+  "standaloneFieldRentalCancelled": "cette location a été annulée. Retirez la ligne",
+  "standaloneFieldRentalTwice": "cette location figure aussi sur une autre ligne. Retirez l’une des deux",
   "standaloneFieldService": "un service du catalogue qui est proposé",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28347,6 +28374,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} demi-journée} other{{count} demi-journées}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

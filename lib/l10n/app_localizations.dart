@@ -9887,6 +9887,18 @@ abstract class AppLocalizations {
   /// **'Invoice total'**
   String get billInvoiceTotal;
 
+  /// My finances and the printed bill: heading over the charges of the month that are on an invoice of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced separately'**
+  String get billInvoicedSeparately;
+
+  /// Under that heading: why these amounts are not in the balance
+  ///
+  /// In en, this message translates to:
+  /// **'These amounts are on an invoice of their own. They are not part of this month’s balance.'**
+  String get billInvoicedSeparatelyHint;
+
   /// Bill invoice card title when several documents charge the month (#4957)
   ///
   /// In en, this message translates to:
@@ -9904,6 +9916,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no plan'**
   String get billNoPlan;
+
+  /// My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'On invoice {number}'**
+  String billOnInvoiceNumber(String number);
 
   /// Bill section header for pending money events that are not on the bill yet
   ///
@@ -62358,6 +62376,18 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
+  /// Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.'**
+  String refusalCreditAlreadyUsed(String number);
+
+  /// Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet
+  ///
+  /// In en, this message translates to:
+  /// **'This credit waits for the approval of its payment. Approve or reject that payment first.'**
+  String get refusalCreditAwaitsApproval;
+
   /// #5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed
   ///
   /// In en, this message translates to:
@@ -64067,6 +64097,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check in soon'**
   String get reminderTitle;
+
+  /// Button: cancels the reservation, then opens the credit note of its invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit the invoice'**
+  String get rentalCancelCredit;
+
+  /// Under the question before an invoiced rental is cancelled: what the button rentalCancelCredit does; its text is quoted here
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.'**
+  String get rentalCancelCreditHint;
+
+  /// Asked before a rental is cancelled that is on an invoice; number is the reference of the invoice, as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is on invoice {number}. Cancelling it does not change the invoice.'**
+  String rentalCancelOnInvoice(String number);
+
+  /// List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled, on invoice {number}'**
+  String rentalCancelledOnInvoice(String number);
+
+  /// Under the line of a rental on a document being composed: it has no fields
+  ///
+  /// In en, this message translates to:
+  /// **'This line comes from the rental and cannot be changed here.'**
+  String get rentalLineHint;
+
+  /// Note in the composer after the customer was changed: the rentals of the previous customer left the document
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}'**
+  String rentalLinesTakenOff(int count);
+
+  /// Why a rental cannot be invoiced again or moved: the place, the day of the rental (it arrives formatted) and the invoice it is on; number is the reference of the invoice, as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'{place} of {day} is on invoice {number}.'**
+  String rentalOnInvoiceRefused(String place, String day, String number);
+
+  /// List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The cancelled rentals that are still on an invoice could not be read.'**
+  String get rentalsCancelledUnread;
 
   /// Shown as a text in invoices screen (money).
   ///
@@ -79674,6 +79752,24 @@ abstract class AppLocalizations {
   /// **'a quantity above zero with at most six decimals'**
   String get standaloneFieldQuantity;
 
+  /// What is wrong with a line, after 'Line 2:': its rental is not this customer's
+  ///
+  /// In en, this message translates to:
+  /// **'this rental is not one of this customer\'s. Remove the line'**
+  String get standaloneFieldRental;
+
+  /// What is wrong with a line, after 'Line 2:': its rental was cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'this rental was cancelled. Remove the line'**
+  String get standaloneFieldRentalCancelled;
+
+  /// What is wrong with a line, after 'Line 2:': its rental is on the document twice
+  ///
+  /// In en, this message translates to:
+  /// **'this rental is on another line too. Remove one of the two'**
+  String get standaloneFieldRentalTwice;
+
   /// #4510 FIN-05 service catalogue as a line source: standaloneFieldService
   ///
   /// In en, this message translates to:
@@ -80039,6 +80135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
   String standaloneUnitFlatRatesCount(num count);
+
+  /// A line's quantity in half days, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  String standaloneUnitHalfDaysCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///

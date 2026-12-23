@@ -428,7 +428,7 @@ class _UblWriter {
       lineNote(exact);
       cbc(creditNote ? 'CreditedQuantity' : 'InvoicedQuantity',
           exact?.quantity ?? '$quantity',
-          {'unitCode': exact?.unitCode ?? 'C62'});
+          {'unitCode': exact?.unitCode ?? pieceUnitCode});
       money('LineExtensionAmount', lineNet);
       builder.element('cac:Item', nest: () {
         cbc('Name', input.lineText(line));

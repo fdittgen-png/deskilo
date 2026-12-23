@@ -28,6 +28,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   /// Called with the id of a booking once it was cancelled: its waiting request ends with it.
   void Function(String reservationId)? onCancelled;
 
+  /// Asked before a booking gets another time or place: throws when something outside the bookings forbids it, as a
+  /// rental that is on an invoice.
+  void Function(String reservationId)? refuseMove;
+
   // ── the reads (reservations/demo_reservation_reads.dart) ──
 
   @override
@@ -101,8 +105,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
   }
 
   @override
-  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async =>
-      _presence.updateTimes(reservationId, startsAt, endsAt);
+  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async {
+    refuseMove?.call(reservationId);
+    _presence.updateTimes(reservationId, startsAt, endsAt);
+  }
 
   @override
   Future<void> movePlace(
@@ -110,12 +116,10 @@ class FakeReservationRepository extends DemoReservationBook with ReadsLeaveNothi
     required String seatId,
     DateTime? startsAt,
     DateTime? endsAt,
-  }) async => _presence.movePlace(
-    reservationId,
-    seatId: seatId,
-    startsAt: startsAt,
-    endsAt: endsAt,
-  );
+  }) async {
+    refuseMove?.call(reservationId);
+    _presence.movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
+  }
 
   // ── the wall device (reservations/demo_reservation_kiosk.dart) ──
 

@@ -267,6 +267,22 @@ void main() {
     expect(repo.applied.single.parts, [(invoiceId: 'newer', amountCents: 9000)]);
   });
 
+  testWidgets('a credit that waits for an approval has nothing to assign', (tester) async {
+    repo.creditsMade['p1'] = (paymentId: 'earlier-payment', invoiceId: 'earlier');
+    repo.invoiceMatchesStore['earlier'] = InvoiceMatch(
+      invoiceId: 'earlier',
+      paidCents: 20000,
+      resolution: MatchResolution.overCreditNote.wire,
+      status: MatchStatus.pending.wire,
+      paymentLedgerId: 'earlier-payment',
+      matchedAt: DateTime(2026, 4),
+    );
+    await open(tester);
+    expect(find.text('Allocate existing payment'), findsOneWidget);
+    expect(_key('assign-payment-tick-older'), findsNothing);
+    expect(_key('assign-payment-confirm'), findsNothing);
+  });
+
   testWidgets('a failed read of what the invoices can take is said at once, '
       'with Try again', (tester) async {
     repo.capacityFails = Exception('offline');
