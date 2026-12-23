@@ -80,6 +80,10 @@ class InvoicePage extends ConsumerWidget {
   /// Set when the page is a panel beside the list: its close button.
   final VoidCallback? onClose;
 
+  /// Whether the list of invoices has its last word. An invoice issued a moment ago is not in the list from before: while
+  /// that is read again, a missing invoice is not yet an unreadable one.
+  static bool _hasAnswered(AsyncValue<List<Invoice>> read) => read.hasError || read.hasValue && !read.isLoading;
+
   /// The page before its invoice is read, or once it cannot be: a way out.
   Widget _waiting(BuildContext context, {required bool unreadable}) => Scaffold(
     key: ValueKey('invoice-page-$invoiceId'),
@@ -133,9 +137,8 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        // #4414 kept: an invoice no longer readable says so on its page; one issued a moment ago is not in the old list
-        // and waits for the one being read
-        unreadable: invoice == null && (read.hasError || invoices != null && !read.isLoading),
+        // #4414 kept: an invoice no longer readable says so on its page
+        unreadable: invoice == null && _hasAnswered(read),
       );
     }
     // #3607 — read among every invoice, so a regrouped source names the
