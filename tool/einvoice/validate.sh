@@ -219,7 +219,7 @@ refused refused-factur-x.pdf "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" BR-CO
 mustang refused-factur-x-buyer.pdf || true
 accepted=yes
 if grep -qE 'ID BR-FR-' "$work/reports/refused-factur-x-buyer.log"; then accepted=no; fi
-refused refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" BR-FR-11 "$accepted" "$work/reports/refused-factur-x-buyer.log"
+refused refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" BR-FR-12 "$accepted" "$work/reports/refused-factur-x-buyer.log"
 
 xsd() { # xsd <sample> <label> <schema>
   if xmllint --noout --schema "$3" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then

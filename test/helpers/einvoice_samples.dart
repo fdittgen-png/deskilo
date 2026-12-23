@@ -29,7 +29,7 @@ const Map<String, String> refusedEInvoiceSamples = {
   'refused-peppol-bis.xml': 'BR-CO-14',
   'refused-cius-ro.xml': 'BR-CO-14',
   'refused-factur-x.pdf': 'BR-CO-14',
-  refusedWithoutBuyerId: 'BR-FR-11',
+  refusedWithoutBuyerId: 'BR-FR-12',
   'refused-fatturapa.xml': 'Imposta',
   'refused-ksef-fa3.xml': 'P_14_1',
 };
