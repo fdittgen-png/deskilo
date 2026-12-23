@@ -40,17 +40,18 @@ class PractitionerFeeRules extends ConsumerWidget {
     SessionFeeRule? rule,
   ) {
     final starts = engagement.validFrom;
+    final month = DateTime(today.year, today.month);
     return showSessionFeeRuleSheet(
       context,
-      workspaceId: workspaceId,
-      engagementId: engagement.id,
-      practitionerId: engagement.practitionerId,
-      currency: appFormatOf(context).currencyCode,
-      // the month is billed as a whole: a fee set today is meant for what the month already holds
-      from: starts != null && starts.isAfter(DateTime(today.year, today.month))
-          ? starts
-          : DateTime(today.year, today.month),
-      services: services,
+      FeeRuleTarget(
+        workspaceId: workspaceId,
+        engagementId: engagement.id,
+        practitionerId: engagement.practitionerId,
+        currency: appFormatOf(context).currencyCode,
+        // the month is billed as a whole: a fee set today is meant for what the month already holds
+        from: starts != null && starts.isAfter(month) ? starts : month,
+        services: services,
+      ),
       rule: rule,
     );
   }

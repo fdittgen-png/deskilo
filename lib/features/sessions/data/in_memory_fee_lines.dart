@@ -51,52 +51,63 @@ List<_Found> _sessionsOf(
       if (x.confirmed && x.supplierId == s.supplierId && x.periodStart.isBefore(s.periodStart)) x,
   ];
   final engagements = books.engagements();
-  final teachers = books.teachersOf(s.supplierId);
-  bool paid(GivenSession g, {required bool ownPeriod}) => all.any(
-    (x) =>
-        (x.id == s.id ? s.confirmed : x.confirmed || !ownPeriod) &&
-        x.lines.any(
-          (l) => l.kind == FeeLineKind.session && l.sessionId == g.id && l.practitionerId == g.practitionerId,
-        ),
-  );
   final found = <_Found>[];
   for (final g in books.sessions()) {
     final own = s.holds(g.day);
     if (!own && !earlier.any((x) => x.holds(g.day))) continue;
-    if (paid(g, ownPeriod: own)) continue;
+    if (_paid(g, s, all, ownPeriod: own)) continue;
     final under = engagements.where((e) => e.id == g.engagementId).firstOrNull;
-    final off = g.state == GivenSessionState.calledOff;
-    if (under == null || !under.kind.stated) {
-      if (!off && teachers.contains(g.practitionerId)) {
-        found.add((session: g, rule: null, settle: FeeSettleReason.noEngagement));
-      }
-      continue;
-    }
-    if (!under.kind.namesSupplier || under.supplierId != s.supplierId) continue;
-    // the rule for the service goes before the one for every service
-    final inForce = [
-      for (final r in rules)
-        if (r.engagementId == under.id &&
-            (r.serviceId == null || r.serviceId == g.serviceId) &&
-            !g.day.isBefore(r.validFrom) &&
-            !r.endedBy(g.day))
-          r,
-    ]..sort((a, b) => (a.serviceId == null ? 1 : 0).compareTo(b.serviceId == null ? 1 : 0));
-    final rule = off ? null : inForce.firstOrNull;
-    found.add((
-      session: g,
-      rule: rule,
-      settle: off
-          ? null
-          : g.state == GivenSessionState.notClosed
-          ? FeeSettleReason.notClosed
-          : rule == null
-          ? FeeSettleReason.noRule
-          : null,
-    ));
+    if (_foundUnder(books, rules, s, g, under) case final one?) found.add(one);
   }
   return found..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
 }
+
+/// Whether [g] is on another statement already: a confirmed one, or any when it is not of the period of [s].
+bool _paid(GivenSession g, KeptFeeStatement s, List<KeptFeeStatement> all, {required bool ownPeriod}) => all.any(
+  (x) =>
+      (x.id == s.id ? s.confirmed : x.confirmed || !ownPeriod) &&
+      x.lines.any(
+        (l) => l.kind == FeeLineKind.session && l.sessionId == g.id && l.practitionerId == g.practitionerId,
+      ),
+);
+
+/// What [g], given under the engagement [under], is for the supplier of [s]; null when it is none of its sessions.
+_Found? _foundUnder(
+  FeeBooks books,
+  List<SessionFeeRule> rules,
+  KeptFeeStatement s,
+  GivenSession g,
+  PractitionerEngagement? under,
+) {
+  final off = g.state == GivenSessionState.calledOff;
+  if (under == null || !under.kind.stated) {
+    return off || !books.teachersOf(s.supplierId).contains(g.practitionerId)
+        ? null
+        : (session: g, rule: null, settle: FeeSettleReason.noEngagement);
+  }
+  if (!under.kind.namesSupplier || under.supplierId != s.supplierId) return null;
+  if (off) return (session: g, rule: null, settle: null);
+  final rule = _ruleFor(rules, under.id, g);
+  return (
+    session: g,
+    rule: rule,
+    settle: g.state == GivenSessionState.notClosed
+        ? FeeSettleReason.notClosed
+        : rule == null
+        ? FeeSettleReason.noRule
+        : null,
+  );
+}
+
+/// The rule in force under [engagementId] on the day of [g]: the one for its service goes before the one for every service.
+SessionFeeRule? _ruleFor(List<SessionFeeRule> rules, String engagementId, GivenSession g) => ([
+  for (final r in rules)
+    if (r.engagementId == engagementId &&
+        (r.serviceId == null || r.serviceId == g.serviceId) &&
+        !g.day.isBefore(r.validFrom) &&
+        !r.endedBy(g.day))
+      r,
+]..sort((a, b) => (a.serviceId == null ? 1 : 0).compareTo(b.serviceId == null ? 1 : 0))).firstOrNull;
 
 /// The sessions still to settle of [s], each with the engagements it may take when one is missing.
 List<FeeSessionToSettle> feeSessionsToSettle(

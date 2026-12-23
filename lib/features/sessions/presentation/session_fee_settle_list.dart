@@ -110,14 +110,16 @@ class _ToSettle extends ConsumerWidget {
   Future<void> _setFee(BuildContext context, String engagementId) async {
     final saved = await showSessionFeeRuleSheet(
       context,
-      workspaceId: workspaceId,
-      engagementId: engagementId,
-      practitionerId: session.practitionerId,
-      currency: currency,
-      from: session.day,
-      services: [
-        if (session.serviceId case final id?) (id, session.serviceName),
-      ],
+      FeeRuleTarget(
+        workspaceId: workspaceId,
+        engagementId: engagementId,
+        practitionerId: session.practitionerId,
+        currency: currency,
+        from: session.day,
+        services: [
+          if (session.serviceId case final id?) (id, session.serviceName),
+        ],
+      ),
     );
     if (saved) await onSettled();
   }

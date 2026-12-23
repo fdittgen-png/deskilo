@@ -112,9 +112,11 @@ class SessionFeeCommands {
       statementId: statement.id,
       revision: sent.revision,
       requestId: sent.id,
-      leaveOpen: leaveOpen,
-      acceptDifferenceMinor: acceptDifferenceMinor,
-      replaceRejected: replaceRejected,
+      how: FeeConfirmation(
+        leaveOpen: leaveOpen,
+        acceptDifferenceMinor: acceptDifferenceMinor,
+        replaceRejected: replaceRejected,
+      ),
     ),
   );
 

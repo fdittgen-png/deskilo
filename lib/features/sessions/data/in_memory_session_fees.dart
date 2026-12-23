@@ -320,14 +320,12 @@ class InMemorySessionFees implements SessionFeePort {
     required String statementId,
     required int revision,
     required String requestId,
-    bool leaveOpen = false,
-    int? acceptDifferenceMinor,
-    bool replaceRejected = false,
+    FeeConfirmation how = const FeeConfirmation(),
   }) => _once(requestId, () async {
     final s = _hold(statementId);
     final document = s.documentId == null ? null : await books.bills.bill(s.documentId!);
     if (s.confirmed) {
-      if (replaceRejected && books.generates() && (document?.dead ?? false)) {
+      if (how.replaceRejected && books.generates() && (document?.dead ?? false)) {
         s
           ..documentId = await _makeBill(s)
           ..generated = true
@@ -338,6 +336,38 @@ class InMemorySessionFees implements SessionFeePort {
       return _done(s);
     }
     _readAt(s, revision);
+    _confirmable(s, leaveOpen: how.leaveOpen);
+    if (document != null) {
+      if (document.dead) throw _refused(SessionFeeRefusalReason.invoiceNotLive);
+      final difference = document.grossMinor - s.totalMinor;
+      if (difference != s.acceptedDifferenceMinor) {
+        if (await _asked(s, document, how.acceptDifferenceMinor) case final question?) return question;
+      }
+      s.acceptedDifferenceMinor = difference == 0 ? null : difference;
+    } else if (books.generates() && s.totalMinor > 0) {
+      s
+        ..documentId = await _makeBill(s)
+        ..generated = true;
+    }
+    s
+      ..confirmed = true
+      ..confirmedAt = books.today()
+      ..revision += 1;
+    return _done(s);
+  });
+
+  /// The question about the difference between [bill] and [s]; null when there is none, or the person [accepted] it.
+  Future<FeeAnswer?> _asked(KeptFeeStatement s, SessionFeeBill bill, int? accepted) async {
+    final difference = bill.grossMinor - s.totalMinor;
+    if (difference == 0 || difference == accepted) return null;
+    return FeeAnswer(
+      statement: await _read(s),
+      difference: FeeDifference(statementMinor: s.totalMinor, invoice: bill, differenceMinor: difference),
+    );
+  }
+
+  /// Refuses a statement that cannot be confirmed as it is.
+  void _confirmable(KeptFeeStatement s, {required bool leaveOpen}) {
     if (s.periodEnd.isAfter(books.today())) {
       throw _refused(SessionFeeRefusalReason.periodRunning, {'period_end': isoDay(s.periodEnd)});
     }
@@ -353,27 +383,34 @@ class InMemorySessionFees implements SessionFeePort {
     if (open > 0 && !leaveOpen) throw _refused(SessionFeeRefusalReason.toSettle, {'count': open});
     final total = s.totalMinor;
     if (total < 0) throw _refused(SessionFeeRefusalReason.negativeTotal, {'total_minor': total});
-    if (document != null) {
-      if (document.dead) throw _refused(SessionFeeRefusalReason.invoiceNotLive);
-      final difference = document.grossMinor - total;
-      if (difference != 0 && difference != s.acceptedDifferenceMinor && difference != acceptDifferenceMinor) {
-        return FeeAnswer(
-          statement: await _read(s),
-          difference: FeeDifference(statementMinor: total, invoice: document, differenceMinor: difference),
-        );
-      }
-      s.acceptedDifferenceMinor = difference == 0 ? null : difference;
-    } else if (books.generates() && total > 0) {
-      s
-        ..documentId = await _makeBill(s)
-        ..generated = true;
+  }
+
+  /// The bill [purchaseId] as an invoice for [s]; refused when it cannot be one.
+  Future<SessionFeeBill> _invoiceFor(KeptFeeStatement s, String purchaseId) async {
+    final invoice = await books.bills.bill(purchaseId);
+    if (invoice == null || (purchaseId == s.documentId && s.generated)) {
+      throw _refused(SessionFeeRefusalReason.invoiceUnknown);
     }
-    s
-      ..confirmed = true
-      ..confirmedAt = books.today()
-      ..revision += 1;
-    return _done(s);
-  });
+    if (await books.bills.supplierOf(purchaseId) != s.supplierId) {
+      throw _refused(SessionFeeRefusalReason.invoiceOtherSupplier);
+    }
+    if (invoice.dead) throw _refused(SessionFeeRefusalReason.invoiceNotLive);
+    if (_statements.any((x) => x.documentId == purchaseId || x.invoiceId == purchaseId)) {
+      throw _refused(SessionFeeRefusalReason.invoiceLinked);
+    }
+    if (invoice.currency != books.currency) throw _refused(SessionFeeRefusalReason.invoiceCurrency);
+    if (invoice.grossMinor <= 0) throw _refused(SessionFeeRefusalReason.amount);
+    return invoice;
+  }
+
+  /// Files [invoice] beside the approved bill [document], which stays what is owed: one of its amount only.
+  Future<void> _fileBeside(KeptFeeStatement s, SessionFeeBill document, SessionFeeBill invoice) async {
+    if (!s.generated) throw _refused(SessionFeeRefusalReason.documentApproved);
+    if (invoice.state == 'approved') throw _refused(SessionFeeRefusalReason.twoPayables);
+    if (await books.bills.statesTax(invoice.purchaseId)) throw _refused(SessionFeeRefusalReason.approvedWithoutTax);
+    if (invoice.grossMinor != document.grossMinor) throw _refused(SessionFeeRefusalReason.approvedOtherAmount);
+    await books.bills.withdraw(invoice.purchaseId);
+  }
 
   @override
   Future<FeeAnswer> linkInvoice(
@@ -384,36 +421,14 @@ class InMemorySessionFees implements SessionFeePort {
     int? acceptDifferenceMinor,
   }) => _once(requestId, () async {
     final s = _hold(statementId);
-    final invoice = await books.bills.bill(purchaseId);
-    if (invoice == null || (purchaseId == s.documentId && s.generated)) {
-      throw _refused(SessionFeeRefusalReason.invoiceUnknown);
-    }
     if (s.invoiceId == purchaseId) return _done(s);
-    if (await books.bills.supplierOf(purchaseId) != s.supplierId) {
-      throw _refused(SessionFeeRefusalReason.invoiceOtherSupplier);
-    }
-    if (invoice.dead) throw _refused(SessionFeeRefusalReason.invoiceNotLive);
-    if (_statements.any((x) => x.documentId == purchaseId || x.invoiceId == purchaseId)) {
-      throw _refused(SessionFeeRefusalReason.invoiceLinked);
-    }
-    if (invoice.currency != books.currency) throw _refused(SessionFeeRefusalReason.invoiceCurrency);
-    if (invoice.grossMinor <= 0) throw _refused(SessionFeeRefusalReason.amount);
+    final invoice = await _invoiceFor(s, purchaseId);
     final document = s.documentId == null ? null : await books.bills.bill(s.documentId!);
     final difference = invoice.grossMinor - s.totalMinor;
-    if (document?.state == 'approved') {
-      // the approved bill stays what is owed: an invoice of its amount is filed beside it, any other cannot be
-      if (!s.generated) throw _refused(SessionFeeRefusalReason.documentApproved);
-      if (invoice.state == 'approved') throw _refused(SessionFeeRefusalReason.twoPayables);
-      if (await books.bills.statesTax(purchaseId)) throw _refused(SessionFeeRefusalReason.approvedWithoutTax);
-      if (invoice.grossMinor != document!.grossMinor) throw _refused(SessionFeeRefusalReason.approvedOtherAmount);
-      await books.bills.withdraw(purchaseId);
+    if (document != null && document.state == 'approved') {
+      await _fileBeside(s, document, invoice);
     } else {
-      if (difference != 0 && difference != acceptDifferenceMinor) {
-        return FeeAnswer(
-          statement: await _read(s),
-          difference: FeeDifference(statementMinor: s.totalMinor, invoice: invoice, differenceMinor: difference),
-        );
-      }
+      if (await _asked(s, invoice, acceptDifferenceMinor) case final question?) return question;
       if (s.generated && document != null && !document.dead) await books.bills.withdraw(document.purchaseId);
       s
         ..documentId = purchaseId

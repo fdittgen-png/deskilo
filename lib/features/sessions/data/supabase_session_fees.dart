@@ -101,9 +101,7 @@ class SupabaseSessionFees implements SessionFeePort {
     required String statementId,
     required int revision,
     required String requestId,
-    bool leaveOpen = false,
-    int? acceptDifferenceMinor,
-    bool replaceRejected = false,
+    FeeConfirmation how = const FeeConfirmation(),
   }) async => FeeAnswer.fromJson(
     await _client.rpc<Object?>(
       'session_fee_statement_confirm_v1',
@@ -112,9 +110,9 @@ class SupabaseSessionFees implements SessionFeePort {
         'p_statement_id': statementId,
         'p_revision': revision,
         'p_request_id': requestId,
-        'p_leave_open': leaveOpen,
-        'p_accept_difference_minor': acceptDifferenceMinor,
-        'p_replace_rejected': replaceRejected,
+        'p_leave_open': how.leaveOpen,
+        'p_accept_difference_minor': how.acceptDifferenceMinor,
+        'p_replace_rejected': how.replaceRejected,
       },
     ),
   );

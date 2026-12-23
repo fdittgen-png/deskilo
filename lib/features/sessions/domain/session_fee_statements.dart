@@ -543,6 +543,21 @@ class MyFeeStatement {
   final List<SessionFeeLine> lines;
 }
 
+/// What a person decided when confirming a statement.
+@immutable
+class FeeConfirmation {
+  const FeeConfirmation({this.leaveOpen = false, this.acceptDifferenceMinor, this.replaceRejected = false});
+
+  /// Leaves the sessions to settle for the next statement.
+  final bool leaveOpen;
+
+  /// The difference to the linked invoice the person accepted.
+  final int? acceptDifferenceMinor;
+
+  /// Makes the bill of a confirmed statement again.
+  final bool replaceRejected;
+}
+
 /// Where fees are set, stated and read: the server, or the Demo.
 abstract interface class SessionFeePort {
   /// The rules of [workspaceId], or of one teacher.
@@ -574,17 +589,13 @@ abstract interface class SessionFeePort {
     required String requestId,
   });
 
-  /// Confirms the statement read at [revision]. [leaveOpen] leaves the sessions to settle for the next one;
-  /// [acceptDifferenceMinor] names the difference to the linked invoice a person accepted; [replaceRejected] makes the bill
-  /// of a confirmed statement again.
+  /// Confirms the statement read at [revision] the way the person decided, [how].
   Future<FeeAnswer> confirm(
     String workspaceId, {
     required String statementId,
     required int revision,
     required String requestId,
-    bool leaveOpen = false,
-    int? acceptDifferenceMinor,
-    bool replaceRejected = false,
+    FeeConfirmation how = const FeeConfirmation(),
   });
 
   /// Makes the captured bill [purchaseId] the document of the statement.
