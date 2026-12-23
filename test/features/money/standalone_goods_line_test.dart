@@ -8,7 +8,6 @@ import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
-import 'package:deskilo/features/money/domain/line_price.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
@@ -181,7 +180,7 @@ Future<void> _pickGoods(WidgetTester tester, String name) async {
 }
 
 String _priceShown(WidgetTester tester) =>
-    tester.widget<AppTextField>(find.byKey(const ValueKey('standalone-line-0-price'))).controller!.text;
+    tester.widget<AppTextField>(find.byKey(const ValueKey('standalone-line-0-price'))).controller.text;
 
 bool _gross(WidgetTester tester) =>
     tester.widget<SwitchListTile>(find.byKey(const ValueKey('standalone-line-0-gross'))).value;
@@ -306,7 +305,7 @@ void main() {
       const line = StandaloneLine(description: 'Garrigue', quantity: '16.000000', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '3.50', vatRateId: 'r-20', itemId: 'item-beer', supply: 'goods', lineId: 'l-1');
       final world = await _openInvoice(tester, draft: line);
       expect(_priceShown(tester), '3.50');
-      expect(tester.widget<AppTextField>(find.byKey(const ValueKey('standalone-line-0-quantity'))).controller!.text, '16');
+      expect(tester.widget<AppTextField>(find.byKey(const ValueKey('standalone-line-0-quantity'))).controller.text, '16');
       _customer(tester, 'm-agreed');
       await _settle(tester);
       expect(_priceShown(tester), '3.50');

@@ -83,8 +83,11 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   /// Whether the engagement is still being read: the composer waits, so its customer field opens on that customer.
   bool _waiting = false;
 
+  /// The prices once a line was shown; null on a screen that never got that far, which has none to close.
+  LinePricing? _pricing;
+
   /// The configured prices of the lines, asked for the invoice's customer and its service date.
-  late final LinePricing _prices = LinePricing(
+  LinePricing get _prices => _pricing ??= LinePricing(
     read: (question) =>
         ref.read(invoiceLinePriceReaderProvider).linePrice(ref.read(invoicingBusinessProvider).id, question),
     document: () => (memberId: _doc.subject, onDate: _doc.startDate, currency: null, discount: null),
@@ -154,7 +157,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
 
   @override
   void dispose() {
-    _prices.close();
+    _pricing?.close();
     _doc.dispose();
     super.dispose();
   }
