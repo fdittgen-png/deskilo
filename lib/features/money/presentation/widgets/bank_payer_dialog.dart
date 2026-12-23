@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -60,7 +62,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final names =
-        ref.watch(memberNamesProvider).value ??
+        ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
         const <String, String>{}; // empty-ok: names are labels; an unread one is left blank, never a figure
     final membersRead = ref.watch(workspaceMembersProvider);
     final partiesRead = _parties();
