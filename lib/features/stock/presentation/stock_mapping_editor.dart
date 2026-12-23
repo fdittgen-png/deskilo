@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
@@ -28,7 +29,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
-import '../providers/stock_item_providers.dart' show ShownStockSuppliers;
+import '../providers/stock_item_providers.dart' show shownStockSuppliersProvider;
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
@@ -36,7 +37,6 @@ import 'stock_quantity_field.dart';
 /// from the button.
 ///
 /// [groups]: where the business has item groups, so an article without a unit of its own can show the one its item's group buys it in (#4479).
-/// [shown]: what the list and the editor call the suppliers read, when that is not what the server calls them.
 Future<void> showStockMappings(
   BuildContext context,
   StockConfigCommands commands, {
@@ -44,11 +44,10 @@ Future<void> showStockMappings(
   required String itemId,
   required String itemName,
   ItemGroups? groups,
-  ShownStockSuppliers? shown,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups, shown: shown),
+  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups),
 );
 
 class _Loaded {
@@ -63,18 +62,15 @@ class _Loaded {
   final String? inheritedUnit;
 }
 
-class _MappingsSheet extends StatefulWidget {
+class _MappingsSheet extends ConsumerStatefulWidget {
   const _MappingsSheet({
     required this.commands,
     required this.workspaceId,
     required this.itemId,
     required this.itemName,
     required this.groups,
-    required this.shown,
   });
 
-  /// Names the suppliers as the page shows them; null: as they were sent.
-  final ShownStockSuppliers? shown;
   final ItemGroups? groups;
   final StockConfigCommands commands;
   final String workspaceId;
@@ -82,16 +78,17 @@ class _MappingsSheet extends StatefulWidget {
   final String itemName;
 
   @override
-  State<_MappingsSheet> createState() => _MappingsSheetState();
+  ConsumerState<_MappingsSheet> createState() => _MappingsSheetState();
 }
 
-class _MappingsSheetState extends State<_MappingsSheet> {
+class _MappingsSheetState extends ConsumerState<_MappingsSheet> {
   late Future<_Loaded> _loaded = _read();
 
+  /// Reads the articles and what their editor chooses from, the suppliers named as the pages show them.
   Future<_Loaded> _read() async {
+    final shown = ref.read(shownStockSuppliersProvider(widget.workspaceId));
     final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
-    final suppliers = await widget.shown?.call(read.suppliers) ?? read.suppliers;
-    return _Loaded(read.item, read.mappings, suppliers, read.variants, read.inheritedUnit);
+    return _Loaded(read.item, read.mappings, await shown(read.suppliers), read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
