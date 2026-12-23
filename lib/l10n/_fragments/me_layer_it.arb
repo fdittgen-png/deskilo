@@ -85,7 +85,7 @@
   "meMeetingMoveNotYours": "Solo chi la organizza può spostare questa riunione",
   "meCalendarUndo": "Annulla",
   "meCalendarNewOn": "Nuova riunione il {day}",
-  "meNeedsBusinessesCount": "{count} da decidere",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} da decidere} other{{count} da decidere}}",
   "meNeedsBusinessesToday": "da oggi",
   "meNeedsBusinessesYesterday": "da ieri",
   "meNeedsBusinessesSince": "dal {date}",

@@ -16943,7 +16943,7 @@
   "meMoneyToReceive": "Da ricevere",
   "meMoneyUnavailable": "Non disponibile: {names}",
   "meMySpaces": "I miei posti",
-  "meNeedsBusinessesCount": "{count} da decidere",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} da decidere} other{{count} da decidere}}",
   "meNeedsBusinessesPartial": "{count, plural, one{Non è stato possibile leggere tutto ciò che attende in {business}.} other{Non è stato possibile leggere tutto ciò che attende in {count} delle Sue attività.}}",
   "meNeedsBusinessesSince": "dal {date}",
   "meNeedsBusinessesToday": "da oggi",

@@ -12,7 +12,11 @@ declare
   v_links jsonb;
   v_invoices jsonb;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
+  if auth.uid() is null then
+    return '[]'::jsonb;
+  end if;
+  if public.mcp_is_delegated() then
     return '[]'::jsonb;
   end if;
 
@@ -27,7 +31,7 @@ begin
               join public.events e on e.workspace_id = me.workspace_id and e.status = 'pending'
              where me.user_id = auth.uid() and me.status = 'active'
                -- an older one is settled by sweep_pending_events the moment its business opens: nobody would find it there
-               and e.created_at >= now() - interval '7 days'
+               and e.created_at >= now() - make_interval(days => 7)
                and public.event_type_waits_for_decision(e.type) is true
                and not exists (select 1 from public.event_decisions d where d.event_id = e.id and d.member_id = me.id)
                and public.booking_event_visible(e.workspace_id, e.reservation_id)
@@ -38,7 +42,7 @@ begin
                         and coalesce((select vp.owner_may_self_validate
                                         from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
              group by 1, 2) x;
-  exception when others then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
     v_requests := null;
     v_joins := null;
   end;
@@ -52,7 +56,7 @@ begin
               join public.members me on me.workspace_id = l.target_workspace_id
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when others then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
     v_links := null;
   end;
 
@@ -63,7 +67,7 @@ begin
               join public.einvoice_inbox i on i.workspace_id = me.workspace_id and i.status = 'received'
              where me.user_id = auth.uid() and me.status = 'active'
              group by 1) x;
-  exception when others then
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
     v_invoices := null;
   end;
 

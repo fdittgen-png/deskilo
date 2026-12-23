@@ -46571,7 +46571,7 @@ abstract class AppLocalizations {
   /// How many things wait for the person in one of their businesses, after its name on a Needs-you row of Me.
   ///
   /// In en, this message translates to:
-  /// **'{count} to decide'**
+  /// **'{count, plural, one{{count} to decide} other{{count} to decide}}'**
   String meNeedsBusinessesCount(int count);
 
   /// Needs you on Me: some lists of one business (named) or of several could not be read. Try again stands beside it.

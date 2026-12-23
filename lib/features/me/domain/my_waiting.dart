@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import '../../../core/text/collation.dart';
 import '../../workspace/domain/workspace.dart';
 import 'space_pairs.dart';
 
@@ -75,7 +76,7 @@ typedef WaitingBusiness = ({Workspace business, BusinessWaiting waiting});
       if (bySide != 0) return bySide;
       final (from, to) = (a.waiting.since, b.waiting.since);
       final byAge = from == null || to == null ? 0 : from.compareTo(to);
-      return byAge != 0 ? byAge : a.business.name.compareTo(b.business.name);
+      return byAge != 0 ? byAge : compareNames(a.business.name, b.business.name);
     });
   return (rows: rows, unread: [for (final b in known) if (b.waiting.partial) b.business]);
 }

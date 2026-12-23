@@ -85,7 +85,7 @@
   "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
   "meCalendarUndo": "Rückgängig",
   "meCalendarNewOn": "Neuer Termin am {day}",
-  "meNeedsBusinessesCount": "{count} zu entscheiden",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} zu entscheiden} other{{count} zu entscheiden}}",
   "meNeedsBusinessesToday": "seit heute",
   "meNeedsBusinessesYesterday": "seit gestern",
   "meNeedsBusinessesSince": "seit {date}",

@@ -112,7 +112,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     required bool empty,
     required bool noMatch,
   }) {
-    final sort = (ref.watch(spacePrefsProvider).value ?? SpacePrefs.empty).shownSort;
+    final sort = ref.watch(spacePrefsProvider).value?.shownSort ?? SpaceSort.recent;
     final l10n = context.l10n;
     return [
       if (localFailure != null) ...[

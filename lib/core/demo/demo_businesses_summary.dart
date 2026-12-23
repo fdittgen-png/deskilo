@@ -4,10 +4,6 @@
 // bookings of each business on the Demo's day, what is owed to it from that business's own overview figure (the one
 // the organisation overview shows, so the two never differ), in its own currency, and why figures are withheld. Beside
 // it, what waits for the persona in each business, as Me lists it.
-import 'package:deskilo/features/events/domain/workspace_event.dart' show eventsAwaitingDecisionBy, mayDecideAlone;
-import 'package:deskilo/features/me/domain/my_waiting.dart';
-import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
-import 'package:deskilo/features/workspace/domain/member.dart' show Member, MemberStatus;
 import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -16,8 +12,10 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../storage/start_page_store.dart';
 import '../text/collation.dart';
 import 'data/demo_overview_kpi_repository.dart';
+import 'dataset/demo_dataset_domain.dart' show Member, MemberStatus, eventsAwaitingDecisionBy, mayDecideAlone;
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
+import 'routing/demo_routing_features.dart' show BusinessWaiting, MyWaitingPort, myWaitingPortProvider;
 
 /// The Demo's summary in place of the server's.
 List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [

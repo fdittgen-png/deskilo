@@ -39,6 +39,7 @@ MeNeedsBusinesses meNeedsBusinessesOf(BuildContext context, WidgetRef ref) {
   if (pairSides(workspaces).length < 2) return (read: null, lines: (_) => const []);
   final read = ref.watch(myWaitingProvider);
   void again() => ref.invalidate(myWaitingProvider);
+  // #4414 kept: one line among the sources of "Needs you", which says it with its own Try again
   final failed = read.hasError && !read.isLoading;
   final (:rows, :unread) = waitingBusinesses(read.value ?? const [], workspaces); // empty-ok: said as unread below
   return (

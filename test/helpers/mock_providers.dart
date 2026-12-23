@@ -120,7 +120,6 @@ import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
-import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';

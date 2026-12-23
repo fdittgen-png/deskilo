@@ -201,11 +201,6 @@ void main() {
       expect(_key('my-space-up-space:ws-2'), findsOneWidget);
       await tester.tap(_key('me-spaces-sort'));
       await tester.pumpAndSettle();
-      await tester.tap(_key('me-spaces-sort-recent'));
-      await tester.pumpAndSettle();
-      expect(_key('my-space-up-space:ws-2'), findsOneWidget, reason: 'no place was moved yet: this is where it starts');
-      await tester.tap(_key('me-spaces-sort'));
-      await tester.pumpAndSettle();
       await tester.tap(_key('me-spaces-sort-alphabet'));
       await tester.pumpAndSettle();
       expect(

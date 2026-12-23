@@ -195,10 +195,11 @@ void main() {
     expect(_top(tester, 'ws-2'), lessThan(_top(tester, 'ws-3')));
     expect(_top(tester, 'ws-3'), lessThan(_top(tester, 'ws-1')), reason: 'never entered here');
 
-    await tester.tap(find.byKey(const ValueKey('space-menu-space:ws-1')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('space-menu-space:ws-1-up')));
-    await tester.pumpAndSettle();
+    for (final step in const ['space-menu-space:ws-1', 'space-menu-space:ws-1-up']) {
+      await tester.tap(find.byKey(ValueKey(step)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500)); // the menu's own opening and closing
+    }
     expect(store.prefs.sort, SpaceSort.byHand);
     expect(store.prefs.order, ['space:ws-2', 'space:ws-1', 'space:ws-3']);
     expect(_top(tester, 'ws-2'), lessThan(_top(tester, 'ws-1')));

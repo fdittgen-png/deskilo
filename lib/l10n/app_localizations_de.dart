@@ -30149,7 +30149,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String meNeedsBusinessesCount(int count) {
-    return '$count zu entscheiden';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zu entscheiden',
+      one: '$count zu entscheiden',
+    );
+    return '$_temp0';
   }
 
   @override

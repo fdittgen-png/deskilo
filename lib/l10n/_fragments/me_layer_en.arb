@@ -413,7 +413,7 @@
       }
     }
   },
-  "meNeedsBusinessesCount": "{count} to decide",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} to decide} other{{count} to decide}}",
   "@meNeedsBusinessesCount": {
     "description": "How many things wait for the person in one of their businesses, after its name on a Needs-you row of Me.",
     "placeholders": {

@@ -85,7 +85,7 @@
   "meMeetingMoveNotYours": "Solo quien la organiza puede mover esta reunión",
   "meCalendarUndo": "Deshacer",
   "meCalendarNewOn": "Nueva reunión el {day}",
-  "meNeedsBusinessesCount": "{count} por decidir",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} por decidir} other{{count} por decidir}}",
   "meNeedsBusinessesToday": "desde hoy",
   "meNeedsBusinessesYesterday": "desde ayer",
   "meNeedsBusinessesSince": "desde el {date}",

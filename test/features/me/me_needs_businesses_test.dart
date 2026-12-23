@@ -6,6 +6,7 @@
 // and a server that cannot say it yet show Me as it was.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/me/data/supabase_my_waiting.dart';
 import 'package:deskilo/features/me/domain/my_waiting.dart';
@@ -188,9 +189,9 @@ void main() {
     });
 
     test('a server without the function says nothing; any other refusal is a failure', () async {
-      expect(await reader(404, {'code': 'PGRST202', 'message': 'Could not find the function'}).read(), isEmpty);
+      expect(await reader(404, {'code': PgCode.pgrstFunctionNotFound, 'message': 'Could not find the function'}).read(), isEmpty);
       await expectLater(
-        reader(403, {'code': '42501', 'message': 'permission denied'}).read(),
+        reader(403, {'code': PgCode.insufficientPrivilege, 'message': 'permission denied'}).read(),
         throwsA(isA<PostgrestException>()),
       );
       await expectLater(reader(200, {'x': 1}).read(), throwsA(isA<JsonShapeException>()));
