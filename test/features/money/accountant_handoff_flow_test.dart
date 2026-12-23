@@ -10,7 +10,13 @@ import 'package:archive/archive.dart';
 
 import 'package:crypto/crypto.dart';
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/book_period_repository.dart';
+import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/features/money/providers/book_period_providers.dart';
+import 'package:deskilo/features/money/providers/book_profile_providers.dart';
+import 'package:deskilo/features/money/providers/period_check_providers.dart';
+import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import 'period_check_answers.dart';
 
 Future<
   ({DemoMoney money, List<({String name, Uint8List bytes})> saved})
@@ -26,8 +33,22 @@ _openPreflight(
   WidgetTester tester, {
   bool failSave = false,
   Future<void> Function(DemoMoney money)? prepare,
+  // a business that keeps a book: the reader behind its check, and where its files are recorded
+  ({ScriptedPeriodCheck check, FakeBookPeriodRepository log})? book,
 }) async {
   final money = DemoMoney();
+  final workspace = book == null
+      ? null
+      : (FakeWorkspaceRepository.withWorkspace(
+          featureFlags: const {'accountingBook': true},
+        )..sites.add(
+          const Site(
+            id: 's1',
+            workspaceId: 'ws-1',
+            name: 'Atelier',
+            isDefault: true,
+          ),
+        ));
   await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
@@ -46,7 +67,14 @@ _openPreflight(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(money: money),
+        ...standardTestOverrides(money: money, workspace: workspace),
+        if (book != null) ...[
+          periodCheckReaderProvider.overrideWithValue(book.check),
+          bookPeriodRepositoryProvider.overrideWithValue(book.log),
+          bookProfileRepositoryProvider.overrideWithValue(
+            FakeBookProfileRepository(),
+          ),
+        ],
         typedFileSaverProvider.overrideWithValue(({
           required bytes,
           required fileName,
@@ -106,6 +134,30 @@ void main() {
       sha256.convert(utf8.encode(csvText)).toString(),
       reason: 'the report names the very bytes beside it',
     );
+  });
+
+  testWidgets('a business that keeps a book sends the result of the check '
+      'along, and the file is recorded', (tester) async {
+    final check = ScriptedPeriodCheck([
+      periodAnswer(exports: differentPart([neverSent('1'), neverSent('2')])),
+    ]);
+    final log = FakeBookPeriodRepository(today: DateTime(2026, 8));
+    final r = await _openPreflight(tester, book: (check: check, log: log));
+    expect(check.asked.single.siteId, 's1');
+    expect(
+      find.text('2 documents go out for the first time.'),
+      findsOneWidget,
+    );
+    expect(r.saved, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('handoff-save')));
+    await tester.pumpAndSettle();
+    final zip = ZipDecoder().decodeBytes(r.saved.single.bytes);
+    final file = zip.files.singleWhere((f) => f.name == 'period-check.json');
+    final said = jsonDecode(utf8.decode(file.content as List<int>)) as Map;
+    expect(said['result'], 'clean_first_export');
+    expect(said['documents_sent_for_the_first_time'], 2);
+    expect(log.exports.single.formatId, 'accountant_csv');
+    expect(log.exports.single.documentCount, 2);
   });
 
   testWidgets('a document voided during the review stops the save', (

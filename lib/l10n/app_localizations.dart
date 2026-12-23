@@ -32226,6 +32226,18 @@ abstract class AppLocalizations {
   /// **'This guide cannot start here: sign in and turn the task recorder on in this workspace.'**
   String get guideStartRefused;
 
+  /// tick before the file may be saved although the check found differences
+  ///
+  /// In en, this message translates to:
+  /// **'I have seen the differences and send the file with them.'**
+  String get handoffAcceptDifferences;
+
+  /// tick offered after the check gave no complete answer twice: the file goes out without it and says so
+  ///
+  /// In en, this message translates to:
+  /// **'Send the file without a complete check. The file says so.'**
+  String get handoffAcceptUnchecked;
+
   /// #1870 accountant handoff blocking finding
   ///
   /// In en, this message translates to:
@@ -32244,6 +32256,24 @@ abstract class AppLocalizations {
   /// **'The invoices changed while you were reviewing. Export again to see the current books.'**
   String get handoffChanged;
 
+  /// in the hand-over when a part has no answer: what to do before saving
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check again before you save the file.'**
+  String get handoffCheckAgain;
+
+  /// in the hand-over when no answer came; the period is the year of the file and cannot be changed there
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be read. Run it again.'**
+  String get handoffCheckFailed;
+
+  /// in the hand-over when the books changed after the shown check: it no longer describes them
+  ///
+  /// In en, this message translates to:
+  /// **'The books have changed since this check. Run it again.'**
+  String get handoffCheckOutdated;
+
   /// #1640 accountant_handoff
   ///
   /// In en, this message translates to:
@@ -32255,6 +32285,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 settlement summary left out: its invoices are already listed} other{{count} settlement summaries left out: their invoices are already listed}}'**
   String handoffExcludedSettlements(int count);
+
+  /// in the hand-over: how many documents the accountant receives for the first time, no difference
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document goes out for the first time.} other{{count} documents go out for the first time.}}'**
+  String handoffFirstTime(int count);
 
   /// #1640 accountant_handoff
   ///
@@ -53405,6 +53441,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Still awaiting approval.'**
   String get pendingStillWaiting;
+
+  /// button that reads the check once more
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check again'**
+  String get periodCheckAgain;
+
+  /// why an entry is missing: the chosen account is gone or of the wrong kind
+  ///
+  /// In en, this message translates to:
+  /// **'The account set for {role} cannot be used.'**
+  String periodCheckBlockAccount(String role);
+
+  /// why entries are missing: documents that belong to no site; the first one is named
+  ///
+  /// In en, this message translates to:
+  /// **'Documents that belong to no site are left out of the books, {subject} first.'**
+  String periodCheckBlockIssuer(String subject);
+
+  /// why an entry is missing: a document in another currency without its rate
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rate is recorded for {subject}.'**
+  String periodCheckBlockRate(String subject);
+
+  /// why an entry is missing: nobody chose an account for this kind of entry
+  ///
+  /// In en, this message translates to:
+  /// **'No account is set for {role}.'**
+  String periodCheckBlockRole(String role);
+
+  /// why an entry is missing: a tax on the document was never given a class
+  ///
+  /// In en, this message translates to:
+  /// **'A tax on {subject} has not been classified.'**
+  String periodCheckBlockTax(String subject);
+
+  /// why an entry is missing: the parts of a document are not its total
+  ///
+  /// In en, this message translates to:
+  /// **'The parts of {subject} do not come to its total.'**
+  String periodCheckBlockUnbalanced(String subject);
+
+  /// a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {amount} of {date} was taken and is not in the customer’s account.'**
+  String periodCheckCaptured(String provider, String amount, String date);
+
+  /// a difference: money taken by a provider is missing from the customer account, without details
+  ///
+  /// In en, this message translates to:
+  /// **'A provider took a payment that is not in the customer’s account.'**
+  String get periodCheckCapturedElsewhere;
+
+  /// after running the check again: the earlier result was out of date, the new one is shown
+  ///
+  /// In en, this message translates to:
+  /// **'The books have changed since the check of {when}. This is the new result.'**
+  String periodCheckChanged(String when);
+
+  /// a line of the exports: the document changed after the accountant received it; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} changed on {date}, after it was sent.'**
+  String periodCheckChangedAfterSent(String number, String date);
+
+  /// the result when all five parts are clean
+  ///
+  /// In en, this message translates to:
+  /// **'The period adds up.'**
+  String get periodCheckClean;
+
+  /// the result when all is clean but the business keeps no record of the files it hands out
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that can be checked adds up. What was sent to the accountant is not recorded here.'**
+  String get periodCheckCleanNotLogged;
+
+  /// last row of the table: what customers owe on the last evening of the period
+  ///
+  /// In en, this message translates to:
+  /// **'Owed at the end'**
+  String get periodCheckClosing;
+
+  /// a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.'**
+  String periodCheckCreditDoesNotAddUp(String amount);
+
+  /// the result when something does not agree: how many differences are listed below
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 difference to look at} other{{count} differences to look at}}'**
+  String periodCheckDifferences(int count);
+
+  /// a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.'**
+  String periodCheckDoesNotAddUp(String number, String amount);
+
+  /// a difference: an entry of a customer account belongs to a customer of another business
+  ///
+  /// In en, this message translates to:
+  /// **'An entry in a customer account belongs to another business.'**
+  String get periodCheckEntryElsewhere;
+
+  /// a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a further payment on it does not agree with the money received.'**
+  String periodCheckExtraPayment(String number);
+
+  /// shown when no answer came, for example because it took too long
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be read. Run it again, or choose a shorter period.'**
+  String get periodCheckFailed;
+
+  /// one line under the heading: what the check compares, and that it changes nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.'**
+  String get periodCheckIntro;
+
+  /// a difference: an invoice and its customer belong to two businesses; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: its customer belongs to another business.'**
+  String periodCheckInvoiceElsewhere(String number);
+
+  /// heading over lines that look unusual and are right
+  ///
+  /// In en, this message translates to:
+  /// **'Known and correct'**
+  String get periodCheckKnown;
+
+  /// known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a VAT correction of {amount} counts in this period.'**
+  String periodCheckLateVat(String number, String amount);
+
+  /// known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'A purchase: a VAT correction of {amount} counts in this period.'**
+  String periodCheckLateVatPurchase(String amount);
+
+  /// a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: the amount marked as paid is not the amount of the payment.'**
+  String periodCheckMatchAmount(String number);
+
+  /// a difference: a payment is attached to an invoice of another business; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: its payment belongs to another business.'**
+  String periodCheckMatchElsewhere(String number);
+
+  /// a row of the table: credit notes lowered what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes'**
+  String get periodCheckMoveCredited;
+
+  /// a row of the table: invoices put together on one collective invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Put on a collective invoice'**
+  String get periodCheckMoveGrouped;
+
+  /// a row of the table: new invoices raised what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get periodCheckMoveInvoiced;
+
+  /// a row of the table: a kind of change this version has no word for
+  ///
+  /// In en, this message translates to:
+  /// **'Other changes'**
+  String get periodCheckMoveOther;
+
+  /// a row of the table: paid beyond the amount of an invoice and accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Overpaid'**
+  String get periodCheckMoveOverpaid;
+
+  /// a row of the table: payments that paid invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get periodCheckMovePaid;
+
+  /// a row of the table: credit notes used up, by money paid back or otherwise
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes settled'**
+  String get periodCheckMoveRefunded;
+
+  /// a row of the table: payments taken off an invoice again
+  ///
+  /// In en, this message translates to:
+  /// **'Payment undone'**
+  String get periodCheckMoveReopened;
+
+  /// a row of the table: cancelled invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Voided'**
+  String get periodCheckMoveVoided;
+
+  /// a row of the table: amounts given up
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get periodCheckMoveWrittenOff;
+
+  /// a line of the exports: the accountant has not received this document; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} has not been sent yet.'**
+  String periodCheckNeverSent(String number);
+
+  /// stands in for the number of a document the server could not name
+  ///
+  /// In en, this message translates to:
+  /// **'A document'**
+  String get periodCheckNoNumber;
+
+  /// a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number} ({amount}) has no entry in the books.'**
+  String periodCheckNoPosting(String number, String amount);
+
+  /// the result when at least one part has no answer: it must not be read as good
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything could be checked. This does not mean that the period adds up.'**
+  String get periodCheckNotChecked;
+
+  /// under the exports when neither accounting periods nor accounting systems are switched on
+  ///
+  /// In en, this message translates to:
+  /// **'This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.'**
+  String get periodCheckNotLogged;
+
+  /// shown instead of a table when no customer owed or paid anything in the period
+  ///
+  /// In en, this message translates to:
+  /// **'No amounts in this period.'**
+  String get periodCheckNothing;
+
+  /// first row of the table: what customers owed on the first morning of the period
+  ///
+  /// In en, this message translates to:
+  /// **'Owed at the start'**
+  String get periodCheckOpening;
+
+  /// known and correct: a document that is in the books of another site; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} is in the books of another site.'**
+  String periodCheckOtherSite(String number);
+
+  /// known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}'**
+  String periodCheckOtherSites(int count, String amount);
+
+  /// name of the fourth part: the checks that always hold for the records
+  ///
+  /// In en, this message translates to:
+  /// **'Standing checks'**
+  String get periodCheckPartChecks;
+
+  /// name of the fifth part: what the accountant has received
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the accountant'**
+  String get periodCheckPartExports;
+
+  /// under a part that has no answer
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be checked. Run the check again.'**
+  String get periodCheckPartFailed;
+
+  /// name of the second part: each document has its entry in the books
+  ///
+  /// In en, this message translates to:
+  /// **'Entries in the books'**
+  String get periodCheckPartPostings;
+
+  /// name of the third part: money taken by a payment provider such as a card service
+  ///
+  /// In en, this message translates to:
+  /// **'Provider payments'**
+  String get periodCheckPartProvider;
+
+  /// name of the first part: what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Customer balances'**
+  String get periodCheckPartReceivables;
+
+  /// name of the button that opens the calendar to choose the period
+  ///
+  /// In en, this message translates to:
+  /// **'Change the period'**
+  String get periodCheckPeriodChange;
+
+  /// when the shown check was read, a date and a time
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on {when}'**
+  String periodCheckReadAt(String when);
+
+  /// a note: the record of changes began later than the period, so earlier figures come from the documents
+  ///
+  /// In en, this message translates to:
+  /// **'Some figures are older than the record of changes. They were worked out from the documents.'**
+  String get periodCheckReconstructed;
+
+  /// button that starts the check of the chosen period
+  ///
+  /// In en, this message translates to:
+  /// **'Check this period'**
+  String get periodCheckRun;
+
+  /// shown while the server works out the check, which can take several seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the period…'**
+  String get periodCheckRunning;
+
+  /// shown when the business has more than one site: which parts cover what
+  ///
+  /// In en, this message translates to:
+  /// **'Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only {site}.'**
+  String periodCheckScope(String site);
+
+  /// under the standing checks: these differences are the payments listed under the provider payments
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 payment is listed under the provider payments.} other{{count} payments are listed under the provider payments.}}'**
+  String periodCheckSeeProvider(int count);
+
+  /// button beside a check that could not be read: opens the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a shorter period'**
+  String get periodCheckShorter;
+
+  /// button under a long list: shows every line
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 line} other{Show all {count} lines}}'**
+  String periodCheckShowAll(int count);
+
+  /// state of one part without a difference
+  ///
+  /// In en, this message translates to:
+  /// **'Adds up'**
+  String get periodCheckStateClean;
+
+  /// state of one part that has no answer
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get periodCheckStateNotChecked;
+
+  /// state of the exports when the business keeps no record of them, which is a setting
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get periodCheckStateNotLogged;
+
+  /// known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: {amount} of tax belongs to another month.'**
+  String periodCheckTaxOtherMonth(String number, String amount);
+
+  /// heading of the check on the accounting page and in the hand-over: whether the figures of a period agree
+  ///
+  /// In en, this message translates to:
+  /// **'Does the period add up?'**
+  String get periodCheckTitle;
+
+  /// after running the check again: the books say the same as before
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed since the check of {when}.'**
+  String periodCheckUnchanged(String when);
+
+  /// a line that a newer server sent and this version has no words for
+  ///
+  /// In en, this message translates to:
+  /// **'Something this version of the app does not know. It counts as not checked; update the app.'**
+  String get periodCheckUnknown;
+
+  /// a line of its own under the table: money received from customers that pays no invoice yet, at the start and at the end
+  ///
+  /// In en, this message translates to:
+  /// **'Received and not used yet: {opening} at the start, {closing} at the end'**
+  String periodCheckUnspent(String opening, String closing);
 
   /// #2578 the bookings behind the capacity figure
   ///

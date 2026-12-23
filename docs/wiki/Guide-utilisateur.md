@@ -8289,16 +8289,41 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 
 1. Ouvrez [Registre des factures](https://fdittgen-png.github.io/deskilo/#/invoice-register) et touchez **Export comptable**.
 2. Dans **Export comptable**, choisissez un format, comme **FEC (France, exigé en cas de contrôle)**, **SAF-T (XML, international)**, **CSV comptable**, **Piste d’audit** ou **Archive de l'exercice (zip)**. La liste dépend de votre pays ; quelques pays ajoutent le leur, comme **DATEV (Buchungsstapel)**.
-3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**.
+3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**. Si vous tenez des livres dans DesKilo, le CSV comptable montre d'abord [si l'année est juste](#la-période-est-elle-juste).
 
 **Bon à savoir**
 
+- Avec le CSV comptable, les écarts ne partent qu'après que vous avez coché que vous les avez vus. Si les livres ont changé depuis la vérification, relancez-la. Son résultat est dans le dossier sous le nom `period-check.json`.
 - Chaque format dit ce qu'il prétend être. « Pour que votre comptable l’importe et le vérifie — ce n’est pas une déclaration » n'est pas une déclaration fiscale.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
 
 **Voir aussi:** [Compte de TVA](#compte-de-tva) · [Le registre des factures](#le-registre-des-factures)
+
+<!-- anchor: user.money.accounting.period-check -->
+### La période est-elle juste ?
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](https://fdittgen-png.github.io/deskilo/#/money/accounting) et allez à **La période est-elle juste ?**.
+2. Touchez les dates pour choisir une autre période, puis touchez **Vérifier cette période**. Une grande entreprise attend quelques secondes.
+3. Lisez la première ligne, puis le tableau de chaque devise, puis les écarts. Touchez une ligne pour ouvrir son document.
+
+**Bon à savoir**
+
+- Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
+- **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
+- **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
+- Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
+
+**Voir aussi:** [Exports comptables](#exports-comptables) · [Transferts](#transferts--le-lien-numérique-vers-votre-système-comptable)
 
 <!-- anchor: user.invoicing.transfers -->
 ### Transferts : le lien numérique vers votre système comptable

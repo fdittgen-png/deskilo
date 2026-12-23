@@ -8289,16 +8289,41 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
 1. Apra [Registro fatture](https://fdittgen-png.github.io/deskilo/#/invoice-register) e tocchi **Esportazione contabile**.
 2. In **Esportazione contabile**, scelga un formato, come **FEC (Francia, richiesto in caso di verifica)**, **SAF-T (XML, internazionale)**, **CSV contabile**, **Pista di controllo** o **Archivio dell'esercizio (zip)**. L'elenco dipende dal Suo Paese; alcuni Paesi aggiungono i propri, come **DATEV (Buchungsstapel)**.
-3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**.
+3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**. Se tiene i libri in DesKilo, il CSV contabile mostra prima [se l'anno quadra](#il-periodo-quadra).
 
 **Da sapere**
 
+- Con il CSV contabile, le differenze partono solo dopo che ha spuntato di averle viste. Se i libri sono cambiati dopo il controllo, lo ripeta. Il risultato è nella cartella come `period-check.json`.
 - Ogni formato dichiara ciò che sostiene. «Perché il tuo commercialista lo importi e lo verifichi — non è una dichiarazione» non è una dichiarazione dei redditi.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 
 **Vedi anche:** [Conto IVA](#conto-iva) · [Il registro fatture](#il-registro-fatture)
+
+<!-- anchor: user.money.accounting.period-check -->
+### Il periodo quadra?
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+**Passaggi**
+
+1. Apra [Contabilità e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting) e vada a **Il periodo quadra?**.
+2. Tocchi le date per scegliere un altro periodo, poi **Controlla questo periodo**. Un'attività grande attende alcuni secondi.
+3. Legga la prima riga, poi la tabella di ogni valuta, poi le differenze. Tocchi una riga per aprire il suo documento.
+
+**Da sapere**
+
+- Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
+- **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
+- **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
+- Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
+
+**Vedi anche:** [Esportazioni contabili](#esportazioni-contabili) · [Trasferimenti](#trasferimenti-il-collegamento-digitale-con-il-suo-sistema-contabile)
 
 <!-- anchor: user.invoicing.transfers -->
 ### Trasferimenti: il collegamento digitale con il Suo sistema contabile

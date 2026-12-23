@@ -174,5 +174,7 @@
     "lib/features/money/presentation/widgets/usage_face.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/vat_change_by_law_task.dart::showAppFormSheet>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
+  }
 }

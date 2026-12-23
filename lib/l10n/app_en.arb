@@ -27241,6 +27241,14 @@
   "@guideStartRefused": {
     "description": "#1867 live guide host"
   },
+  "handoffAcceptDifferences": "I have seen the differences and send the file with them.",
+  "@handoffAcceptDifferences": {
+    "description": "tick before the file may be saved although the check found differences"
+  },
+  "handoffAcceptUnchecked": "Send the file without a complete check. The file says so.",
+  "@handoffAcceptUnchecked": {
+    "description": "tick offered after the check gave no complete answer twice: the file goes out without it and says so"
+  },
   "handoffAmountOutOfRange": "{number}: a total too large to carry exactly",
   "@handoffAmountOutOfRange": {
     "description": "#1870 accountant handoff blocking finding",
@@ -27258,6 +27266,18 @@
   "@handoffChanged": {
     "description": "#1640 accountant_handoff"
   },
+  "handoffCheckAgain": "Run the check again before you save the file.",
+  "@handoffCheckAgain": {
+    "description": "in the hand-over when a part has no answer: what to do before saving"
+  },
+  "handoffCheckFailed": "The check could not be read. Run it again.",
+  "@handoffCheckFailed": {
+    "description": "in the hand-over when no answer came; the period is the year of the file and cannot be changed there"
+  },
+  "handoffCheckOutdated": "The books have changed since this check. Run it again.",
+  "@handoffCheckOutdated": {
+    "description": "in the hand-over when the books changed after the shown check: it no longer describes them"
+  },
   "handoffDuplicate": "{number}: appears twice in the source",
   "@handoffDuplicate": {
     "description": "#1640 accountant_handoff",
@@ -27270,6 +27290,15 @@
   "handoffExcludedSettlements": "{count, plural, one{1 settlement summary left out: its invoices are already listed} other{{count} settlement summaries left out: their invoices are already listed}}",
   "@handoffExcludedSettlements": {
     "description": "#1640 accountant_handoff",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "handoffFirstTime": "{count, plural, one{1 document goes out for the first time.} other{{count} documents go out for the first time.}}",
+  "@handoffFirstTime": {
+    "description": "in the hand-over: how many documents the accountant receives for the first time, no difference",
     "placeholders": {
       "count": {
         "type": "int"
@@ -45218,6 +45247,454 @@
   "pendingStillWaiting": "Still awaiting approval.",
   "@pendingStillWaiting": {
     "description": "Shown as a text in pending approval screen (workspace)."
+  },
+  "periodCheckAgain": "Run the check again",
+  "@periodCheckAgain": {
+    "description": "button that reads the check once more"
+  },
+  "periodCheckBlockAccount": "The account set for {role} cannot be used.",
+  "@periodCheckBlockAccount": {
+    "description": "why an entry is missing: the chosen account is gone or of the wrong kind",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockIssuer": "Documents that belong to no site are left out of the books, {subject} first.",
+  "@periodCheckBlockIssuer": {
+    "description": "why entries are missing: documents that belong to no site; the first one is named",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockRate": "No exchange rate is recorded for {subject}.",
+  "@periodCheckBlockRate": {
+    "description": "why an entry is missing: a document in another currency without its rate",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockRole": "No account is set for {role}.",
+  "@periodCheckBlockRole": {
+    "description": "why an entry is missing: nobody chose an account for this kind of entry",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockTax": "A tax on {subject} has not been classified.",
+  "@periodCheckBlockTax": {
+    "description": "why an entry is missing: a tax on the document was never given a class",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockUnbalanced": "The parts of {subject} do not come to its total.",
+  "@periodCheckBlockUnbalanced": {
+    "description": "why an entry is missing: the parts of a document are not its total",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckCaptured": "{provider}: {amount} of {date} was taken and is not in the customer’s account.",
+  "@periodCheckCaptured": {
+    "description": "a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckCapturedElsewhere": "A provider took a payment that is not in the customer’s account.",
+  "@periodCheckCapturedElsewhere": {
+    "description": "a difference: money taken by a provider is missing from the customer account, without details"
+  },
+  "periodCheckChanged": "The books have changed since the check of {when}. This is the new result.",
+  "@periodCheckChanged": {
+    "description": "after running the check again: the earlier result was out of date, the new one is shown",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckChangedAfterSent": "{number} changed on {date}, after it was sent.",
+  "@periodCheckChangedAfterSent": {
+    "description": "a line of the exports: the document changed after the accountant received it; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckClean": "The period adds up.",
+  "@periodCheckClean": {
+    "description": "the result when all five parts are clean"
+  },
+  "periodCheckCleanNotLogged": "Everything that can be checked adds up. What was sent to the accountant is not recorded here.",
+  "@periodCheckCleanNotLogged": {
+    "description": "the result when all is clean but the business keeps no record of the files it hands out"
+  },
+  "periodCheckClosing": "Owed at the end",
+  "@periodCheckClosing": {
+    "description": "last row of the table: what customers owe on the last evening of the period"
+  },
+  "periodCheckCreditDoesNotAddUp": "Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.",
+  "@periodCheckCreditDoesNotAddUp": {
+    "description": "a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckDifferences": "{count, plural, one{1 difference to look at} other{{count} differences to look at}}",
+  "@periodCheckDifferences": {
+    "description": "the result when something does not agree: how many differences are listed below",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckDoesNotAddUp": "{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.",
+  "@periodCheckDoesNotAddUp": {
+    "description": "a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckEntryElsewhere": "An entry in a customer account belongs to another business.",
+  "@periodCheckEntryElsewhere": {
+    "description": "a difference: an entry of a customer account belongs to a customer of another business"
+  },
+  "periodCheckExtraPayment": "{number}: a further payment on it does not agree with the money received.",
+  "@periodCheckExtraPayment": {
+    "description": "a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFailed": "The check could not be read. Run it again, or choose a shorter period.",
+  "@periodCheckFailed": {
+    "description": "shown when no answer came, for example because it took too long"
+  },
+  "periodCheckIntro": "Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.",
+  "@periodCheckIntro": {
+    "description": "one line under the heading: what the check compares, and that it changes nothing"
+  },
+  "periodCheckInvoiceElsewhere": "{number}: its customer belongs to another business.",
+  "@periodCheckInvoiceElsewhere": {
+    "description": "a difference: an invoice and its customer belong to two businesses; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckKnown": "Known and correct",
+  "@periodCheckKnown": {
+    "description": "heading over lines that look unusual and are right"
+  },
+  "periodCheckLateVat": "{number}: a VAT correction of {amount} counts in this period.",
+  "@periodCheckLateVat": {
+    "description": "known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckLateVatPurchase": "A purchase: a VAT correction of {amount} counts in this period.",
+  "@periodCheckLateVatPurchase": {
+    "description": "known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMatchAmount": "{number}: the amount marked as paid is not the amount of the payment.",
+  "@periodCheckMatchAmount": {
+    "description": "a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMatchElsewhere": "{number}: its payment belongs to another business.",
+  "@periodCheckMatchElsewhere": {
+    "description": "a difference: a payment is attached to an invoice of another business; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMoveCredited": "Credit notes",
+  "@periodCheckMoveCredited": {
+    "description": "a row of the table: credit notes lowered what customers owe"
+  },
+  "periodCheckMoveGrouped": "Put on a collective invoice",
+  "@periodCheckMoveGrouped": {
+    "description": "a row of the table: invoices put together on one collective invoice"
+  },
+  "periodCheckMoveInvoiced": "Invoiced",
+  "@periodCheckMoveInvoiced": {
+    "description": "a row of the table: new invoices raised what customers owe"
+  },
+  "periodCheckMoveOther": "Other changes",
+  "@periodCheckMoveOther": {
+    "description": "a row of the table: a kind of change this version has no word for"
+  },
+  "periodCheckMoveOverpaid": "Overpaid",
+  "@periodCheckMoveOverpaid": {
+    "description": "a row of the table: paid beyond the amount of an invoice and accepted"
+  },
+  "periodCheckMovePaid": "Paid",
+  "@periodCheckMovePaid": {
+    "description": "a row of the table: payments that paid invoices"
+  },
+  "periodCheckMoveRefunded": "Credit notes settled",
+  "@periodCheckMoveRefunded": {
+    "description": "a row of the table: credit notes used up, by money paid back or otherwise"
+  },
+  "periodCheckMoveReopened": "Payment undone",
+  "@periodCheckMoveReopened": {
+    "description": "a row of the table: payments taken off an invoice again"
+  },
+  "periodCheckMoveVoided": "Voided",
+  "@periodCheckMoveVoided": {
+    "description": "a row of the table: cancelled invoices"
+  },
+  "periodCheckMoveWrittenOff": "Written off",
+  "@periodCheckMoveWrittenOff": {
+    "description": "a row of the table: amounts given up"
+  },
+  "periodCheckNeverSent": "{number} has not been sent yet.",
+  "@periodCheckNeverSent": {
+    "description": "a line of the exports: the accountant has not received this document; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckNoNumber": "A document",
+  "@periodCheckNoNumber": {
+    "description": "stands in for the number of a document the server could not name"
+  },
+  "periodCheckNoPosting": "{number} ({amount}) has no entry in the books.",
+  "@periodCheckNoPosting": {
+    "description": "a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckNotChecked": "Not everything could be checked. This does not mean that the period adds up.",
+  "@periodCheckNotChecked": {
+    "description": "the result when at least one part has no answer: it must not be read as good"
+  },
+  "periodCheckNotLogged": "This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.",
+  "@periodCheckNotLogged": {
+    "description": "under the exports when neither accounting periods nor accounting systems are switched on"
+  },
+  "periodCheckNothing": "No amounts in this period.",
+  "@periodCheckNothing": {
+    "description": "shown instead of a table when no customer owed or paid anything in the period"
+  },
+  "periodCheckOpening": "Owed at the start",
+  "@periodCheckOpening": {
+    "description": "first row of the table: what customers owed on the first morning of the period"
+  },
+  "periodCheckOtherSite": "{number} is in the books of another site.",
+  "@periodCheckOtherSite": {
+    "description": "known and correct: a document that is in the books of another site; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckOtherSites": "{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}",
+  "@periodCheckOtherSites": {
+    "description": "known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckPartChecks": "Standing checks",
+  "@periodCheckPartChecks": {
+    "description": "name of the fourth part: the checks that always hold for the records"
+  },
+  "periodCheckPartExports": "Sent to the accountant",
+  "@periodCheckPartExports": {
+    "description": "name of the fifth part: what the accountant has received"
+  },
+  "periodCheckPartFailed": "This part could not be checked. Run the check again.",
+  "@periodCheckPartFailed": {
+    "description": "under a part that has no answer"
+  },
+  "periodCheckPartPostings": "Entries in the books",
+  "@periodCheckPartPostings": {
+    "description": "name of the second part: each document has its entry in the books"
+  },
+  "periodCheckPartProvider": "Provider payments",
+  "@periodCheckPartProvider": {
+    "description": "name of the third part: money taken by a payment provider such as a card service"
+  },
+  "periodCheckPartReceivables": "Customer balances",
+  "@periodCheckPartReceivables": {
+    "description": "name of the first part: what customers owe"
+  },
+  "periodCheckPeriodChange": "Change the period",
+  "@periodCheckPeriodChange": {
+    "description": "name of the button that opens the calendar to choose the period"
+  },
+  "periodCheckReadAt": "Checked on {when}",
+  "@periodCheckReadAt": {
+    "description": "when the shown check was read, a date and a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckReconstructed": "Some figures are older than the record of changes. They were worked out from the documents.",
+  "@periodCheckReconstructed": {
+    "description": "a note: the record of changes began later than the period, so earlier figures come from the documents"
+  },
+  "periodCheckRun": "Check this period",
+  "@periodCheckRun": {
+    "description": "button that starts the check of the chosen period"
+  },
+  "periodCheckRunning": "Checking the period…",
+  "@periodCheckRunning": {
+    "description": "shown while the server works out the check, which can take several seconds"
+  },
+  "periodCheckScope": "Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only {site}.",
+  "@periodCheckScope": {
+    "description": "shown when the business has more than one site: which parts cover what",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckSeeProvider": "{count, plural, one{1 payment is listed under the provider payments.} other{{count} payments are listed under the provider payments.}}",
+  "@periodCheckSeeProvider": {
+    "description": "under the standing checks: these differences are the payments listed under the provider payments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckShorter": "Choose a shorter period",
+  "@periodCheckShorter": {
+    "description": "button beside a check that could not be read: opens the calendar"
+  },
+  "periodCheckShowAll": "{count, plural, one{Show 1 line} other{Show all {count} lines}}",
+  "@periodCheckShowAll": {
+    "description": "button under a long list: shows every line",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckStateClean": "Adds up",
+  "@periodCheckStateClean": {
+    "description": "state of one part without a difference"
+  },
+  "periodCheckStateNotChecked": "Not checked",
+  "@periodCheckStateNotChecked": {
+    "description": "state of one part that has no answer"
+  },
+  "periodCheckStateNotLogged": "Not recorded",
+  "@periodCheckStateNotLogged": {
+    "description": "state of the exports when the business keeps no record of them, which is a setting"
+  },
+  "periodCheckTaxOtherMonth": "{number}: {amount} of tax belongs to another month.",
+  "@periodCheckTaxOtherMonth": {
+    "description": "known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTitle": "Does the period add up?",
+  "@periodCheckTitle": {
+    "description": "heading of the check on the accounting page and in the hand-over: whether the figures of a period agree"
+  },
+  "periodCheckUnchanged": "Nothing has changed since the check of {when}.",
+  "@periodCheckUnchanged": {
+    "description": "after running the check again: the books say the same as before",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckUnknown": "Something this version of the app does not know. It counts as not checked; update the app.",
+  "@periodCheckUnknown": {
+    "description": "a line that a newer server sent and this version has no words for"
+  },
+  "periodCheckUnspent": "Received and not used yet: {opening} at the start, {closing} at the end",
+  "@periodCheckUnspent": {
+    "description": "a line of its own under the table: money received from customers that pays no invoice yet, at the start and at the end",
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
   },
   "periodReservationsEmpty": "No booking in these months.",
   "@periodReservationsEmpty": {
