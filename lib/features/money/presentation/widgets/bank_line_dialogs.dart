@@ -61,32 +61,36 @@ typedef BankOutChoice = ({
 });
 
 /// What a movement out reconciles or pays; null when nothing is chosen.
-/// #5201 -- [canRecordBill]: the person may record a supplier's bill.
-Future<BankOutChoice?> showBankOutDialog(BuildContext context, StoredBankLine line, {bool canRecordBill = false}) =>
+/// #5201 -- [canRecordBill]: the person may record a supplier's bill; [suggested] is the bill found for the movement.
+Future<BankOutChoice?> showBankOutDialog(
+  BuildContext context,
+  StoredBankLine line, {
+  bool canRecordBill = false,
+  ({BillCandidate bill, BillMatchBasis basis})? suggested,
+}) =>
     showAppDialog<BankOutChoice>(
       context: context,
-      builder: (_) => _BankOutDialog(line: line, canRecordBill: canRecordBill),
+      builder: (_) => _BankOutDialog(line: line, canRecordBill: canRecordBill, suggested: suggested),
     );
 
 BankOutChoice _next(BankOutNext next) =>
     (paymentId: null, bill: null, setAside: false, refund: null, next: next, expected: null);
 
 class _BankOutDialog extends StatefulWidget {
-  const _BankOutDialog({required this.line, this.canRecordBill = false});
+  const _BankOutDialog({required this.line, this.canRecordBill = false, this.suggested});
 
   final StoredBankLine line;
   final bool canRecordBill;
+
+  /// The bill found for the movement when its statement was read, and why.
+  final ({BillCandidate bill, BillMatchBasis basis})? suggested;
 
   @override
   State<_BankOutDialog> createState() => _BankOutDialogState();
 }
 
 class _BankOutDialogState extends State<_BankOutDialog> {
-  late final _suggested = suggestedBill(
-    widget.line.billCandidates,
-    amountCents: widget.line.amountCents,
-    counterpartyName: widget.line.counterpartyName,
-  );
+  late final _suggested = widget.suggested;
 
   /// #5201 -- the approved bill recorded from the line, when it is among the bills it may pay.
   late final _ownBill = widget.line.billCandidates
@@ -223,7 +227,7 @@ class _BankOutOptions extends StatelessWidget {
       final what = [
         if (b.reference.isNotEmpty) b.reference,
         if (due != null) l10n.bankOutBillDue(day.format(due)),
-        if (suggested == b && basis != null) bankBillBasisLabel(l10n, basis!),
+        if (suggested?.obligationId == b.obligationId && basis != null) bankBillBasisLabel(l10n, basis!),
       ].join(' · ');
       return l10n.bankOutBillLeft(what, money.formatMinor(b.remainingCents));
     }

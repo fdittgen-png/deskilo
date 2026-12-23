@@ -5,12 +5,15 @@
 import { amountText } from '../app_driver.mjs';
 import { faultsOf, messageIn } from './guard.mjs';
 
-/** A step that went wrong, with who took it and the words of the step. */
+/**
+ * A step that went wrong, with who took it and the words of the step. [found] is what was seen in its place, and the
+ * amount that was expected where the step compares one.
+ */
 export class StepFailure extends Error {
-  constructor(who, step, reason) {
+  constructor(who, step, reason, found = {}) {
     super(who + ' ' + step + ': ' + reason);
     this.name = 'StepFailure';
-    this.step = step;
+    Object.assign(this, { step, expected: found.expected, seen: found.seen ?? reason });
   }
 }
 
@@ -27,6 +30,9 @@ export class Person {
     this.traces = []; // each error whole, for the report of a failed journey
     this.calls = [];
     this.pending = 0;
+    this.staged = new WeakSet(); // the requests that were made to fail on purpose
+    this.place = 'out'; // how far they are: "out", "me" once signed in, "business" once in one
+    this.sizes = null; // measures a form for this person; run.mjs sets it
     this.since = Date.now();
   }
 
@@ -37,6 +43,7 @@ export class Person {
   listen(page, api, { live = true } = {}) {
     const started = new Map();
     const ours = (request) => request.url().startsWith(api);
+    Object.assign(this, { page, api });
     const done = (request, status, says) => {
       if (!started.has(request)) return;
       const from = started.get(request);
@@ -45,6 +52,7 @@ export class Person {
       this.calls.push({
         step: this.step_, at: from - this.since, ms: Date.now() - from, method: request.method(),
         path: new URL(request.url()).pathname, status, ...(says ? { says } : {}),
+        ...(this.staged.has(request) ? { staged: true } : {}),
       });
     };
     page.on('request', (r) => { if (ours(r)) { started.set(r, Date.now()); this.pending++; } });
@@ -73,6 +81,49 @@ export class Person {
   }
 
   /**
+   * Measures the form named [form] at the window sizes of sizes.mjs, in a window of its own that this person has open
+   * beside the one of the journey. There [fill] opens the form and types into it, up to [button], the words on the one
+   * that ends it; that one is looked for and not pressed, so nothing is saved. Other options say which button of those
+   * words is meant (controlOf). What is found never stops the journey: it is told at the end.
+   */
+  async measure(form, { fill, ...button }) {
+    await this.sizes?.(form, { fill, ...button });
+  }
+
+  /**
+   * Has the server fail this person on purpose: every call to [path], a regular expression, is answered [late] ms after
+   * the server has done its work, or refused with [status] and never reaches it. It ends with over(), which fails when
+   * no such call was made: then the step has shown nothing.
+   */
+  async meet(path, { late = 0, status } = {}) {
+    let met = 0;
+    const which = (url) => url.href.startsWith(this.api) && path.test(url.pathname);
+    const answer = async (route) => {
+      const request = route.request();
+      if (request.method() === 'OPTIONS') return route.fallback(); // the browser asks first whether it may call at all
+      met++;
+      this.staged.add(request);
+      if (status) {
+        // what the gateway answers while the server behind it is away; without the header the page could not read it
+        return route.fulfill({
+          status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+          body: JSON.stringify({ message: 'the server is away on purpose' }),
+        });
+      }
+      const real = await route.fetch();
+      await new Promise((done) => { setTimeout(done, late); });
+      return route.fulfill({ response: real }).catch(() => {}); // the page may be gone by now
+    };
+    await this.page.route(which, answer);
+    return {
+      over: async () => {
+        await this.page.unroute(which, answer);
+        if (!met) throw new Error('no call to ' + path + ' was made');
+      },
+    };
+  }
+
+  /**
    * Takes one step, named in the words of the person ("signs in"). [announce] lists refusals the step is about, such
    * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step, but for the few the app
    * counts on everywhere (HANDLED in guard.mjs).
@@ -98,7 +149,7 @@ export class Person {
       if (faults.length) throw new Error([...new Set(faults)].join('; '));
       return result;
     } catch (e) {
-      throw new StepFailure(this.who, words, e.message.split('\n')[0]);
+      throw new StepFailure(this.who, words, e.message.split('\n')[0], e);
     }
   }
 
@@ -106,7 +157,9 @@ export class Person {
   expectAmount(label, cents, where = {}) {
     return this.step('reads "' + label + '"', async (app) => {
       const seen = await app.amount(label, where);
-      if (seen !== cents) throw new Error('expected ' + amountText(cents) + ', seen ' + amountText(seen));
+      if (seen === cents) return;
+      const amounts = { expected: amountText(cents), seen: amountText(seen) };
+      throw Object.assign(new Error('expected ' + amounts.expected + ', seen ' + amounts.seen), amounts);
     });
   }
 }

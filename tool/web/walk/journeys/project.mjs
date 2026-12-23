@@ -5,7 +5,7 @@
 // the bills it expects from the two suppliers. Nothing asks it about VAT before the invoice, and there it answers.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn,
+  addCustomer, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn, typeCustomer,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Librairie Sillage';
@@ -53,23 +53,31 @@ async function prepare(owner, t) {
     'featureBillingCustomersTitle', 'featureStandaloneInvoicingTitle', 'featureServiceCategoriesTitle',
     'featurePurchasesTitle', 'featureSupplyExpensesTitle',
   ]);
-  await addCustomer(owner, t, {
-    name: CUSTOMER, street: '8 quai des Bateliers', postalCode: '67000', city: 'Strasbourg',
-  });
-  // The form of a project asks for a category and has no way to a new one, and a new business has none.
-  await owner.step('adds a category', async (app) => {
+  const customer = { name: CUSTOMER, street: '8 quai des Bateliers', postalCode: '67000', city: 'Strasbourg' };
+  await owner.measure('Customer', { fill: (app) => typeCustomer(app, t, customer), button: t('commonSave') });
+  await addCustomer(owner, t, customer);
+  const typeCategory = async (app) => {
     await open(app, [t('uxNavWorkspace')], t('deploymentKindMasterData'));
     await app.tap(t('serviceCategoriesTitle'));
     await app.tap(t('serviceCategoryAdd'));
     await app.fill(t('expenseCategoryName'), CATEGORY);
+  };
+  await owner.measure('Service category', { fill: typeCategory, button: SAVE });
+  // The form of a project asks for a category and has no way to a new one, and a new business has none.
+  await owner.step('adds a category', async (app) => {
+    await typeCategory(app);
     await app.tap(SAVE);
     await app.see(CATEGORY);
   });
+  const typeSupplier = async (app, name) => {
+    await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
+    await app.tap(t('suppliersAdd'));
+    await app.fill(t('billingCustomerCompany'), name); // the form of a customer asks for it by the same name
+  };
+  await owner.measure('Supplier', { fill: (app) => typeSupplier(app, FREELANCER), button: SAVE });
   for (const name of [FREELANCER, PRINTER]) {
     await owner.step('adds the supplier "' + name + '"', async (app) => {
-      await open(app, [t('navPurchasesGroup')], t('bookRoleSuppliers'));
-      await app.tap(t('suppliersAdd'));
-      await app.fill(t('billingCustomerCompany'), name); // the form of a customer asks for it by the same name
+      await typeSupplier(app, name);
       await app.tap(SAVE);
       await app.see(t('suppliersSaved'));
       await app.see(name);
@@ -81,12 +89,11 @@ async function prepare(owner, t) {
 async function startProject(owner, t) {
   const starts = dayFromNow(-10);
   const ends = dayFromNow(60);
-  // A step of its own: the form offers only the customers that were read when it opens.
-  await owner.step('opens the projects', async (app) => {
+  const openProjects = async (app) => {
     await open(app, [t('uxNavSales')], t('projectsMenu'));
     await app.see(t('projectsEmpty'));
-  });
-  await owner.step('makes a project with a budget', async (app) => {
+  };
+  const typeProject = async (app) => {
     await app.tap(t('projectsNew'));
     await app.fill(t('projectsFieldName'), PROJECT.name);
     await app.choose(t('servicesCategory'), CATEGORY);
@@ -96,6 +103,14 @@ async function startProject(owner, t) {
     // the start before the end: a new start empties the end
     await app.fill(t('sessionHoursExceptionDate'), typed(starts));
     await app.fill(t('projectsFieldEnd'), typed(ends));
+  };
+  // The form offers only the customers that were read when it opens, so it is opened in a step of its own.
+  await owner.measure('Project', {
+    fill: async (app) => { await openProjects(app); await app.idle(); await typeProject(app); }, button: t('commonSave'),
+  });
+  await owner.step('opens the projects', openProjects);
+  await owner.step('makes a project with a budget', async (app) => {
+    await typeProject(app);
     await app.tap(t('commonSave'));
     await app.see(t('projectsHeaderLine', { customer: CUSTOMER, category: CATEGORY, starts, ends }));
   });
@@ -104,31 +119,42 @@ async function startProject(owner, t) {
 /** Records the work, the workshop and the purchase, each of today as the form suggests, and reads the budget. */
 async function recordWork(owner, t) {
   const add = (kind) => t('projectsAddKind', { kind: t(kind) }); // "+ Time"
-  await owner.step('records two days of the freelancer', async (app) => {
+  const typeTime = async (app) => {
     await app.tap(add('projectsKindTime'));
     await app.fill(t('projectsFieldWorkType'), TIME.label);
     await app.fill(t('projectsFieldMinutes'), TIME.minutes);
     await app.fill(t('projectsFieldSellHourly'), TIME.price);
     await app.choose(t('projectsFieldSupplier'), FREELANCER);
     await app.fill(t('projectsFieldCostHourly'), TIME.cost); // asked once a supplier is chosen
-    await app.tap(t('commonSave'));
-    await app.see(entry(t, 'projectsKindTime', TIME));
-  });
-  await owner.step('records the workshop', async (app) => {
+  };
+  const typeSale = async (app) => {
     await app.tap(add('projectsKindSale'));
     await app.fill(t('projectsFieldName'), SALE.label);
     await app.fill(t('projectsFieldSell'), SALE.price);
-    await app.tap(t('commonSave'));
-    await app.see(entry(t, 'projectsKindSale', SALE));
-  });
-  await owner.step('records the purchase', async (app) => {
+  };
+  const typePurchase = async (app) => {
     await app.tap(add('projectsKindPurchase'));
     await app.fill(t('projectsFieldName'), PURCHASE.label);
     await app.choose(t('projectsFieldSupplier'), PRINTER);
     await app.fill(t('projectsFieldCost'), PURCHASE.cost);
-    await app.tap(t('commonSave'));
-    await app.see(entry(t, 'projectsKindPurchase', PURCHASE));
-  });
+  };
+  for (const [kind, one, fill] of [
+    ['projectsKindTime', TIME, typeTime], ['projectsKindSale', SALE, typeSale], ['projectsKindPurchase', PURCHASE, typePurchase],
+  ]) {
+    await owner.measure('Project, ' + t(kind), {
+      fill: async (app) => {
+        await open(app, [t('uxNavSales')], t('projectsMenu'));
+        await app.tap(PROJECT.name);
+        await fill(app);
+      },
+      button: t('commonSave'),
+    });
+    await owner.step('records "' + one.label + '"', async (app) => {
+      await fill(app);
+      await app.tap(t('commonSave'));
+      await app.see(entry(t, kind, one));
+    });
+  }
   // The page shows hours and sales against what was planned; it has no total of the costs.
   await owner.step('reads the hours and the budget against what was used', async (app) => {
     await app.see(HOURS_USED);

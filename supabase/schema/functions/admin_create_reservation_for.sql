@@ -64,7 +64,10 @@ begin
   returning id into v_res_id;
   perform public.assert_member_quota(p_subject_member_id, p_starts_at);
 
-  update public.events set actor_member_id = v_actor.id, status = 'pending'
+  -- a person without a login cannot confirm it: the booking stands as made
+  update public.events set actor_member_id = v_actor.id,
+         status = case when exists (select 1 from public.members m
+                                     where m.id = p_subject_member_id and m.user_id is null) then 'applied' else 'pending' end
     where reservation_id = v_res_id and action = 'created';
 
   select id into v_event_id from public.events

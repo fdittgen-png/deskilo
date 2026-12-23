@@ -4,6 +4,7 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +31,7 @@ Future<
 pumpPlanWithRoster(
   WidgetTester tester, {
   bool viewerIsOwner = true,
+  bool anaHasAccount = true,
   void Function(FakeReservationRepository repo)? seedReservations,
 }) async {
   final plans = FakeFloorPlanRepository()..seedSmallPlan();
@@ -37,7 +39,10 @@ pumpPlanWithRoster(
   seedReservations?.call(reservations);
   final workspace = FakeWorkspaceRepository.withWorkspace()
     ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana Lima'}
-    ..otherMembers.add(ana)
+    ..otherMembers.add(anaHasAccount ? ana : ana.copyWith(
+              userId: '',
+              managedIdentity: const PersonalInfo(firstName: 'Ana Lima'),
+            ))
     // Open every weekday so the closed-day gating (#186) never trips
     // when the suite runs on a weekend.
     ..openWeekdays['ws-1'] = const [1, 2, 3, 4, 5, 6, 7];

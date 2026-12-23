@@ -831,6 +831,7 @@ Vous voulez réserver une place au nom d'un membre. Les administrateurs peuvent 
 
 **Bon à savoir**
 
+- Pour une personne sans compte, le bouton indique **Réserver** : elle ne peut pas confirmer, la réservation est donc valable aussitôt et un message dit pour qui elle est faite.
 - Le membre doit accepter avant que la réservation existe. Il retrouve la demande dans son Calendrier et dans ses notifications.
 - Une réservation faite pour quelqu'un d'autre n'est jamais pointée et ne peut pas être répétée.
 - Le champ **Réserver pour** n'apparaît que si le propriétaire autorise les administrateurs à réserver pour des membres. Pour un niveau entier, le propriétaire décide qui peut l'attribuer.
@@ -5932,6 +5933,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 **Bon à savoir**
 
 - Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
+- Quand des prestations ou des paiements d'une personne sans compte n'ont jamais été comptabilisés, une carte au-dessus de la liste indique leur nombre, la personne et le montant. **Tout comptabiliser** comptabilise exactement ce montant ; **Tout abandonner** ne comptabilise rien. Ce qu'une de vos règles de validation laisse à quelqu'un d'autre reste en attente, et un message dit de qui. Si quelque chose a changé depuis l'ouverture de la page, rien n'est comptabilisé et la carte affiche le nouveau montant.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -7840,16 +7842,40 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 
 1. Ouvrez [Registre des factures](app:/invoice-register) et touchez **Export comptable**.
 2. Dans **Export comptable**, choisissez un format, comme **FEC (France, exigé en cas de contrôle)**, **SAF-T (XML, international)**, **CSV comptable**, **Piste d’audit** ou **Archive de l'exercice (zip)**. La liste dépend de votre pays ; quelques pays ajoutent le leur, comme **DATEV (Buchungsstapel)**.
-3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**.
+3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**. Si vous tenez des livres dans DesKilo, le CSV comptable montre d'abord [si l'année est juste](help:user.money.accounting.period-check).
 
 **Bon à savoir**
 
+- Avec le CSV comptable, les écarts ne partent qu'après que vous avez coché que vous les avez vus. Si les livres ont changé depuis la vérification, relancez-la. Son résultat est dans le dossier sous le nom `period-check.json`.
 - Chaque format dit ce qu'il prétend être. « Pour que votre comptable l’importe et le vérifie — ce n’est pas une déclaration » n'est pas une déclaration fiscale.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
 
 **Voir aussi:** [Compte de TVA](help:user.money.vat.account) · [Le registre des factures](help:user.invoicing.register)
+
+### La période est-elle juste ?
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](app:/money/accounting) et allez à **La période est-elle juste ?**.
+2. Touchez les dates pour choisir une autre période, puis touchez **Vérifier cette période**. Une grande entreprise attend quelques secondes.
+3. Lisez la première ligne, puis le tableau de chaque devise, puis les écarts. Touchez une ligne pour ouvrir son document.
+
+**Bon à savoir**
+
+- Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
+- **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
+- **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
+- Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
+
+**Voir aussi:** [Exports comptables](help:user.invoicing.accounting-export) · [Transferts](help:user.invoicing.transfers)
 
 ### Transferts : le lien numérique vers votre système comptable
 
@@ -10095,7 +10121,7 @@ Vous voulez que vos premiers membres s’en sortent sans vous solliciter. Ce que
 
 **Bon à savoir**
 
-- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Un paiement que vous enregistrez pour quelqu’un sans compte attend vos valideurs à la place.
+- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Une personne sans compte ne peut pas confirmer : une réservation que vous faites pour elle est valable aussitôt, et une prestation ou un paiement est comptabilisé aussitôt, sauf si une de vos règles de validation demande quelqu’un d’autre.
 - Les membres qui n’utilisent pas les notifications push retrouvent tout sous **Événements**.
 - À la première visite de Réserver, la carte **Premiers pas** montre aux propriétaires ce qui manque encore. Les membres ont leurs propres petites astuces. Voir [La carte Premiers pas et les astuces](help:user.start.get-started).
 

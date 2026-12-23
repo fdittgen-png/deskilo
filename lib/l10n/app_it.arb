@@ -11690,11 +11690,17 @@
   "guideStart": "Avvia la guida",
   "guideStartNotRunnable": "Questa guida contiene passi che questa versione dell'app non conosce; può essere letta, non seguita.",
   "guideStartRefused": "Questa guida non può partire qui: acceda e attivi il registratore di attività in questo spazio.",
+  "handoffAcceptDifferences": "Ho visto le differenze e invio il file con esse.",
+  "handoffAcceptUnchecked": "Invia il file senza un controllo completo. Il file lo indica.",
   "handoffAmountOutOfRange": "{number}: un totale troppo grande per essere trasmesso esattamente",
   "handoffBlocked": "Questo file non può essere consegnato finché la fonte non è corretta.",
   "handoffChanged": "Le fatture sono cambiate durante la revisione. Esporti di nuovo per vedere i conti attuali.",
+  "handoffCheckAgain": "Ripeti il controllo prima di salvare il file.",
+  "handoffCheckFailed": "Il controllo non è stato letto. Ripetilo.",
+  "handoffCheckOutdated": "I libri sono cambiati da questo controllo. Ripetilo.",
   "handoffDuplicate": "{number}: compare due volte nella fonte",
   "handoffExcludedSettlements": "{count, plural, one{1 riepilogo di saldo escluso: le sue fatture sono già elencate} other{{count} riepiloghi di saldo esclusi: le loro fatture sono già elencate}}",
+  "handoffFirstTime": "{count, plural, one{1 documento parte per la prima volta.} other{{count} documenti partono per la prima volta.}}",
   "handoffIncluded": "{count, plural, one{1 documento nel file} other{{count} documenti nel file}}",
   "handoffIssued": "Emesse",
   "handoffMissingCurrency": "{number}: nessuna valuta",
@@ -19078,6 +19084,75 @@
   "pendingLastChecked": "Ultimo controllo {time}",
   "pendingNotUpdated": "Stato non aggiornato — server non raggiungibile. La sua richiesta resta invariata.",
   "pendingStillWaiting": "Ancora in attesa di approvazione.",
+  "periodCheckAgain": "Ripeti il controllo",
+  "periodCheckBlockAccount": "Il conto impostato per {role} non può essere usato.",
+  "periodCheckBlockIssuer": "I documenti senza sede restano fuori dai libri, il primo è {subject}.",
+  "periodCheckBlockRate": "Nessun tasso di cambio è registrato per {subject}.",
+  "periodCheckBlockRole": "Nessun conto è impostato per {role}.",
+  "periodCheckBlockTax": "Un’imposta di {subject} non è classificata.",
+  "periodCheckBlockUnbalanced": "Le parti di {subject} non danno il totale.",
+  "periodCheckCaptured": "{provider}: {amount} del {date} sono stati incassati e mancano nel conto del cliente.",
+  "periodCheckCapturedElsewhere": "Un fornitore ha incassato un pagamento che manca nel conto del cliente.",
+  "periodCheckChanged": "I libri sono cambiati dal controllo del {when}. Questo è il nuovo risultato.",
+  "periodCheckChangedAfterSent": "{number} è cambiato il {date}, dopo l’invio.",
+  "periodCheckClean": "Il periodo quadra.",
+  "periodCheckCleanNotLogged": "Tutto ciò che si può controllare quadra. Ciò che è stato inviato al commercialista non viene registrato qui.",
+  "periodCheckClosing": "Dovuto alla fine",
+  "periodCheckCreditDoesNotAddUp": "Denaro ricevuto da un cliente: i movimenti non spiegano quanto ne resta. {amount} resta senza spiegazione.",
+  "periodCheckDifferences": "{count, plural, one{1 differenza da esaminare} other{{count} differenze da esaminare}}",
+  "periodCheckDoesNotAddUp": "{number}: i movimenti non spiegano quanto è dovuto alla fine. {amount} resta senza spiegazione.",
+  "periodCheckEntryElsewhere": "Un movimento di un conto cliente appartiene a un’altra attività.",
+  "periodCheckExtraPayment": "{number}: un ulteriore pagamento non corrisponde al denaro ricevuto.",
+  "periodCheckFailed": "Il controllo non è stato letto. Ripetilo o scegli un periodo più breve.",
+  "periodCheckIntro": "Confronta quanto i clienti dovevano all’inizio, che cosa è cambiato e quanto devono alla fine. Mostra soltanto, non modifica nulla.",
+  "periodCheckInvoiceElsewhere": "{number}: il suo cliente appartiene a un’altra attività.",
+  "periodCheckKnown": "Noto e corretto",
+  "periodCheckLateVat": "{number}: una correzione IVA di {amount} conta in questo periodo.",
+  "periodCheckLateVatPurchase": "Un acquisto: una correzione IVA di {amount} conta in questo periodo.",
+  "periodCheckMatchAmount": "{number}: l’importo segnato come pagato non è quello del pagamento.",
+  "periodCheckMatchElsewhere": "{number}: il suo pagamento appartiene a un’altra attività.",
+  "periodCheckMoveCredited": "Note di credito",
+  "periodCheckMoveGrouped": "Riportato su una fattura riepilogativa",
+  "periodCheckMoveInvoiced": "Fatturato",
+  "periodCheckMoveOther": "Altre variazioni",
+  "periodCheckMoveOverpaid": "Pagato in eccesso",
+  "periodCheckMovePaid": "Pagato",
+  "periodCheckMoveRefunded": "Note di credito saldate",
+  "periodCheckMoveReopened": "Pagamento annullato",
+  "periodCheckMoveVoided": "Annullato",
+  "periodCheckMoveWrittenOff": "Stralciato",
+  "periodCheckNeverSent": "{number} non è ancora stato inviato.",
+  "periodCheckNoNumber": "Un documento",
+  "periodCheckNoPosting": "{number} ({amount}) non ha una registrazione contabile.",
+  "periodCheckNotChecked": "Non è stato possibile controllare tutto. Questo non significa che il periodo quadri.",
+  "periodCheckNotLogged": "Questa attività non registra i file che consegna, perché i periodi contabili e i sistemi contabili sono disattivati. Non si controlla se ogni documento è stato inviato. È un’impostazione, non un errore.",
+  "periodCheckNothing": "Nessun importo in questo periodo.",
+  "periodCheckOpening": "Dovuto all’inizio",
+  "periodCheckOtherSite": "{number} è nei libri di un’altra sede.",
+  "periodCheckOtherSites": "{count, plural, one{È incluso 1 documento di un’altra sede: {amount} alla fine.} other{Sono inclusi {count} documenti di altre sedi: {amount} alla fine.}}",
+  "periodCheckPartChecks": "Controlli permanenti",
+  "periodCheckPartExports": "Inviato al commercialista",
+  "periodCheckPartFailed": "Questa parte non è stata controllata. Ripeti il controllo.",
+  "periodCheckPartPostings": "Registrazioni contabili",
+  "periodCheckPartProvider": "Pagamenti dei fornitori di pagamento",
+  "periodCheckPartReceivables": "Saldi dei clienti",
+  "periodCheckPeriodChange": "Cambia il periodo",
+  "periodCheckReadAt": "Controllato il {when}",
+  "periodCheckReconstructed": "Alcune cifre sono anteriori al registro delle modifiche. Sono state ricavate dai documenti.",
+  "periodCheckRun": "Controlla questo periodo",
+  "periodCheckRunning": "Controllo del periodo in corso…",
+  "periodCheckScope": "I saldi dei clienti, i pagamenti dei fornitori di pagamento e i controlli permanenti riguardano tutta l’attività. Le registrazioni e le esportazioni riguardano solo {site}.",
+  "periodCheckSeeProvider": "{count, plural, one{1 pagamento è elencato tra i pagamenti dei fornitori di pagamento.} other{{count} pagamenti sono elencati tra i pagamenti dei fornitori di pagamento.}}",
+  "periodCheckShorter": "Scegli un periodo più breve",
+  "periodCheckShowAll": "{count, plural, one{Mostra 1 riga} other{Mostra tutte le {count} righe}}",
+  "periodCheckStateClean": "Quadra",
+  "periodCheckStateNotChecked": "Non controllato",
+  "periodCheckStateNotLogged": "Non registrato",
+  "periodCheckTaxOtherMonth": "{number}: {amount} di imposta appartengono a un altro mese.",
+  "periodCheckTitle": "Il periodo quadra?",
+  "periodCheckUnchanged": "Nulla è cambiato dal controllo del {when}.",
+  "periodCheckUnknown": "Un punto che questa versione dell’app non conosce. Vale come non controllato; aggiorna l’app.",
+  "periodCheckUnspent": "Ricevuto e non ancora usato: {opening} all’inizio, {closing} alla fine",
   "periodReservationsEmpty": "Nessuna prenotazione in questi mesi.",
   "periodReservationsLevel": "Solo su {level}",
   "periodReservationsTitle": "Prenotazioni di {period}",
@@ -19419,6 +19494,15 @@
   "planAvailabilityLoading": "Verifica dei giorni di apertura…",
   "planBaseFeeLabel": "Canone mensile base",
   "planBookForLabel": "Prenota per",
+  "planBookedForDone": "Prenotato per {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Inviato a {name} per conferma.",
   "planCancelReservationButton": "Annulla prenotazione",
   "planCappedByNext": "Il posto è prenotato dalle {time}.",
@@ -22008,7 +22092,11 @@
   "registerPaymentAmount": "Importo",
   "registerPaymentDate": "Pagato il",
   "registerPaymentDone": "Pagamento registrato: il membro lo conferma dalla sua parte.",
-  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro, o i validatori se la persona non ha un account; poi può essere abbinato a una fattura.",
+  "registerPaymentDoneNoAccount": "Pagamento registrato.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l'approvazione di qualcun altro. Poi può essere abbinato a una fattura.",
   "registerPaymentMember": "Membro",
   "registerPaymentMethod": "Metodo",
   "registerPaymentSubmit": "Registra",
@@ -29709,6 +29797,97 @@
   "stockWhereIsTransit": "In viaggio",
   "stockWhereIsTransitLine": "Da {from} a {to}",
   "stockWhereIsWentOut": "{quantity} uscito/i",
+  "stuckChargesLine": "{count, plural, one{1 addebito per {name}, {amount}, non è mai stato registrato} other{{count} addebiti per {name}, {amount}, non sono mai stati registrati}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Registralo} other{Registrali}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Registrato per {name}.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Scartalo} other{Scartali}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Scartato. Non è stato registrato nulla per {name}.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Non è cambiato nulla. Riprova.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 richiesta attende ancora} other{{count} richieste attendono ancora}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 richiesta attende ancora} other{{count} richieste attendono ancora}} {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 pagamento di {name}, {amount}, non è mai stato registrato} other{{count} pagamenti di {name}, {amount}, non sono mai stati registrati}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "subprocessAttendance": "Presenze e utilizzo",
   "subprocessAttendanceDesc": "Registrare presenze e chiudere gli ingressi a fine giornata.",
   "subprocessAvailability": "Giorni e orari di apertura",

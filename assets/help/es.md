@@ -831,6 +831,7 @@ Usted quiere reservar una plaza en nombre de un miembro. Los administradores pue
 
 **Conviene saber**
 
+- Para una persona sin cuenta, el botón dice **Reservar**: no puede confirmar, así que la reserva vale enseguida y un mensaje dice para quién es.
 - El miembro tiene que aceptar antes de que la reserva exista. Encuentra la solicitud en su Calendario y en sus notificaciones.
 - Una reserva hecha para otra persona nunca tiene el registro de llegada hecho y no se puede repetir.
 - El campo **Reservar para** solo aparece si el propietario permite que los administradores reserven para los miembros. Para una planta entera, el propietario decide quién puede asignarla.
@@ -5932,6 +5933,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Conviene saber**
 
 - Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
+- Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](help:user.members.reservation-limit) o más de una [reserva simultánea](help:user.members.simultaneous).
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
@@ -7840,16 +7842,40 @@ Entrega a su gestor las facturas y los pagos del año.
 
 1. Abra [Registro de facturas](app:/invoice-register) y pulse **Exportación contable**.
 2. En **Exportación contable**, elija un formato, como **FEC (Francia, exigido en una inspección)**, **SAF-T (XML, internacional)**, **CSV contable**, **Pista de auditoría** o **Archivo del ejercicio (zip)**. La lista depende de su país; algunos países añaden el suyo, como **DATEV (Buchungsstapel)**.
-3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**.
+3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**. Si lleva libros en DesKilo, el CSV contable muestra primero [si el año cuadra](help:user.money.accounting.period-check).
 
 **Conviene saber**
 
+- Con el CSV contable, las diferencias solo salen después de marcar que las ha visto. Si los libros han cambiado desde la comprobación, repítala. Su resultado está en la carpeta como `period-check.json`.
 - Cada formato indica lo que pretende ser. «Para que su gestor lo importe y lo revise — no es una presentación» no es una declaración de impuestos.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
 - Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 
 **Véase también:** [Cuenta de IVA](help:user.money.vat.account) · [El registro de facturas](help:user.invoicing.register)
+
+### ¿Cuadra el periodo?
+
+**Público:** Propietario · Administrador/a de facturación
+
+Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.
+
+**Pasos**
+
+1. Abra [Contabilidad e IVA](app:/money/accounting) y vaya a **¿Cuadra el periodo?**.
+2. Pulse las fechas para elegir otro periodo y luego **Comprobar este periodo**. Un negocio grande espera unos segundos.
+3. Lea la primera línea, luego la tabla de cada moneda y luego las diferencias. Pulse una línea para abrir su documento.
+
+**Conviene saber**
+
+- Se comprueban cinco partes: **Saldos de clientes**, **Asientos contables**, **Pagos de proveedores de pago**, **Controles permanentes** y **Enviado al contable**. El periodo solo cuadra cuando cuadran las cinco.
+- **No comprobado** significa que una parte no se pudo leer. Nunca significa que esté bien. Repita la comprobación o elija un periodo más corto.
+- **Conocido y correcto** muestra lo que parece raro y está bien, como un impuesto que pertenece a otro mes.
+- **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
+- La comprobación solo muestra. No corrige nada ni crea asientos.
+- Con varias sedes, los asientos y las exportaciones se refieren solo a la sede elegida. Las demás partes se refieren a todo el negocio.
+
+**Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Transferencias](help:user.invoicing.transfers)
 
 ### Transferencias: el vínculo digital con su sistema contable
 
@@ -10095,7 +10121,7 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Conviene saber**
 
-- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Un pago que registre para alguien sin cuenta espera en su lugar a sus validadores.
+- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Una persona sin cuenta no puede confirmar: la reserva que haga por ella vale enseguida, y un cargo o un pago se contabiliza enseguida, salvo que una de sus reglas de validación pida a otra persona.
 - Los miembros que no usan notificaciones push encuentran todo igualmente en **Eventos**.
 - En la primera visita a Reservar, la tarjeta **Primeros pasos** muestra a los propietarios lo que aún falta. Los miembros tienen sus propios consejos breves. Véase [La tarjeta Primeros pasos y los consejos](help:user.start.get-started).
 

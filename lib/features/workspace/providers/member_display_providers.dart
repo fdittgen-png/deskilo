@@ -24,6 +24,18 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
+/// The ids of the members without an account, as far as the members are read:
+/// nobody can write to them, and they cannot confirm anything.
+final membersWithoutAccountProvider = Provider.autoDispose<Set<String>>(
+  (ref) => switch (ref.watch(workspaceMembersProvider)) {
+    AsyncData(:final value) => {
+      for (final m in value)
+        if (m.isManaged) m.id,
+    },
+    _ => const {},
+  },
+);
+
 /// Where names come from for members whose own row carries none: the sources the features add, wired by the app; none
 /// until it does. Each is called with the ref before anything is waited for, so what the names depend on is heard from
 /// the start; the reader it gives back answers member id → name for a business.

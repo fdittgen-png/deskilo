@@ -20608,6 +20608,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
 
   @override
+  String get handoffAcceptDifferences =>
+      'I have seen the differences and send the file with them.';
+
+  @override
+  String get handoffAcceptUnchecked =>
+      'Send the file without a complete check. The file says so.';
+
+  @override
   String handoffAmountOutOfRange(String number) {
     return '$number: a total too large to carry exactly';
   }
@@ -20619,6 +20627,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get handoffChanged =>
       'The invoices changed while you were reviewing. Export again to see the current books.';
+
+  @override
+  String get handoffCheckAgain =>
+      'Run the check again before you save the file.';
+
+  @override
+  String get handoffCheckFailed => 'The check could not be read. Run it again.';
+
+  @override
+  String get handoffCheckOutdated =>
+      'The books have changed since this check. Run it again.';
 
   @override
   String handoffDuplicate(String number) {
@@ -20633,6 +20652,17 @@ class AppLocalizationsEn extends AppLocalizations {
       other:
           '$count settlement summaries left out: their invoices are already listed',
       one: '1 settlement summary left out: its invoices are already listed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handoffFirstTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents go out for the first time.',
+      one: '1 document goes out for the first time.',
     );
     return '$_temp0';
   }
@@ -34169,6 +34199,306 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingStillWaiting => 'Still awaiting approval.';
 
   @override
+  String get periodCheckAgain => 'Run the check again';
+
+  @override
+  String periodCheckBlockAccount(String role) {
+    return 'The account set for $role cannot be used.';
+  }
+
+  @override
+  String periodCheckBlockIssuer(String subject) {
+    return 'Documents that belong to no site are left out of the books, $subject first.';
+  }
+
+  @override
+  String periodCheckBlockRate(String subject) {
+    return 'No exchange rate is recorded for $subject.';
+  }
+
+  @override
+  String periodCheckBlockRole(String role) {
+    return 'No account is set for $role.';
+  }
+
+  @override
+  String periodCheckBlockTax(String subject) {
+    return 'A tax on $subject has not been classified.';
+  }
+
+  @override
+  String periodCheckBlockUnbalanced(String subject) {
+    return 'The parts of $subject do not come to its total.';
+  }
+
+  @override
+  String periodCheckCaptured(String provider, String amount, String date) {
+    return '$provider: $amount of $date was taken and is not in the customer’s account.';
+  }
+
+  @override
+  String get periodCheckCapturedElsewhere =>
+      'A provider took a payment that is not in the customer’s account.';
+
+  @override
+  String periodCheckChanged(String when) {
+    return 'The books have changed since the check of $when. This is the new result.';
+  }
+
+  @override
+  String periodCheckChangedAfterSent(String number, String date) {
+    return '$number changed on $date, after it was sent.';
+  }
+
+  @override
+  String get periodCheckClean => 'The period adds up.';
+
+  @override
+  String get periodCheckCleanNotLogged =>
+      'Everything that can be checked adds up. What was sent to the accountant is not recorded here.';
+
+  @override
+  String get periodCheckClosing => 'Owed at the end';
+
+  @override
+  String periodCheckCreditDoesNotAddUp(String amount) {
+    return 'Money received from a customer: what happened to it does not explain what is left. $amount is unexplained.';
+  }
+
+  @override
+  String periodCheckDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count differences to look at',
+      one: '1 difference to look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckDoesNotAddUp(String number, String amount) {
+    return '$number: what happened to it does not explain what is owed at the end. $amount is unexplained.';
+  }
+
+  @override
+  String get periodCheckEntryElsewhere =>
+      'An entry in a customer account belongs to another business.';
+
+  @override
+  String periodCheckExtraPayment(String number) {
+    return '$number: a further payment on it does not agree with the money received.';
+  }
+
+  @override
+  String get periodCheckFailed =>
+      'The check could not be read. Run it again, or choose a shorter period.';
+
+  @override
+  String get periodCheckIntro =>
+      'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.';
+
+  @override
+  String periodCheckInvoiceElsewhere(String number) {
+    return '$number: its customer belongs to another business.';
+  }
+
+  @override
+  String get periodCheckKnown => 'Known and correct';
+
+  @override
+  String periodCheckLateVat(String number, String amount) {
+    return '$number: a VAT correction of $amount counts in this period.';
+  }
+
+  @override
+  String periodCheckLateVatPurchase(String amount) {
+    return 'A purchase: a VAT correction of $amount counts in this period.';
+  }
+
+  @override
+  String periodCheckMatchAmount(String number) {
+    return '$number: the amount marked as paid is not the amount of the payment.';
+  }
+
+  @override
+  String periodCheckMatchElsewhere(String number) {
+    return '$number: its payment belongs to another business.';
+  }
+
+  @override
+  String get periodCheckMoveCredited => 'Credit notes';
+
+  @override
+  String get periodCheckMoveGrouped => 'Put on a collective invoice';
+
+  @override
+  String get periodCheckMoveInvoiced => 'Invoiced';
+
+  @override
+  String get periodCheckMoveOther => 'Other changes';
+
+  @override
+  String get periodCheckMoveOverpaid => 'Overpaid';
+
+  @override
+  String get periodCheckMovePaid => 'Paid';
+
+  @override
+  String get periodCheckMoveRefunded => 'Credit notes settled';
+
+  @override
+  String get periodCheckMoveReopened => 'Payment undone';
+
+  @override
+  String get periodCheckMoveVoided => 'Voided';
+
+  @override
+  String get periodCheckMoveWrittenOff => 'Written off';
+
+  @override
+  String periodCheckNeverSent(String number) {
+    return '$number has not been sent yet.';
+  }
+
+  @override
+  String get periodCheckNoNumber => 'A document';
+
+  @override
+  String periodCheckNoPosting(String number, String amount) {
+    return '$number ($amount) has no entry in the books.';
+  }
+
+  @override
+  String get periodCheckNotChecked =>
+      'Not everything could be checked. This does not mean that the period adds up.';
+
+  @override
+  String get periodCheckNotLogged =>
+      'This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.';
+
+  @override
+  String get periodCheckNothing => 'No amounts in this period.';
+
+  @override
+  String get periodCheckOpening => 'Owed at the start';
+
+  @override
+  String periodCheckOtherSite(String number) {
+    return '$number is in the books of another site.';
+  }
+
+  @override
+  String periodCheckOtherSites(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents of other sites are included: $amount at the end.',
+      one: '1 document of another site is included: $amount at the end.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckPartChecks => 'Standing checks';
+
+  @override
+  String get periodCheckPartExports => 'Sent to the accountant';
+
+  @override
+  String get periodCheckPartFailed =>
+      'This part could not be checked. Run the check again.';
+
+  @override
+  String get periodCheckPartPostings => 'Entries in the books';
+
+  @override
+  String get periodCheckPartProvider => 'Provider payments';
+
+  @override
+  String get periodCheckPartReceivables => 'Customer balances';
+
+  @override
+  String get periodCheckPeriodChange => 'Change the period';
+
+  @override
+  String periodCheckReadAt(String when) {
+    return 'Checked on $when';
+  }
+
+  @override
+  String get periodCheckReconstructed =>
+      'Some figures are older than the record of changes. They were worked out from the documents.';
+
+  @override
+  String get periodCheckRun => 'Check this period';
+
+  @override
+  String get periodCheckRunning => 'Checking the period…';
+
+  @override
+  String periodCheckScope(String site) {
+    return 'Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only $site.';
+  }
+
+  @override
+  String periodCheckSeeProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments are listed under the provider payments.',
+      one: '1 payment is listed under the provider payments.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckShorter => 'Choose a shorter period';
+
+  @override
+  String periodCheckShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all $count lines',
+      one: 'Show 1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckStateClean => 'Adds up';
+
+  @override
+  String get periodCheckStateNotChecked => 'Not checked';
+
+  @override
+  String get periodCheckStateNotLogged => 'Not recorded';
+
+  @override
+  String periodCheckTaxOtherMonth(String number, String amount) {
+    return '$number: $amount of tax belongs to another month.';
+  }
+
+  @override
+  String get periodCheckTitle => 'Does the period add up?';
+
+  @override
+  String periodCheckUnchanged(String when) {
+    return 'Nothing has changed since the check of $when.';
+  }
+
+  @override
+  String get periodCheckUnknown =>
+      'Something this version of the app does not know. It counts as not checked; update the app.';
+
+  @override
+  String periodCheckUnspent(String opening, String closing) {
+    return 'Received and not used yet: $opening at the start, $closing at the end';
+  }
+
+  @override
   String get periodReservationsEmpty => 'No booking in these months.';
 
   @override
@@ -34758,6 +35088,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planBookForLabel => 'Book for';
+
+  @override
+  String planBookedForDone(String name) {
+    return 'Reserved for $name.';
+  }
 
   @override
   String planBookedForPending(String name) {
@@ -39991,8 +40326,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payment registered — the member confirms it from their side.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Payment registered.';
+
+  @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -53276,6 +53614,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity went out';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charges for $name, $amount, were never booked',
+      one: '1 charge for $name, $amount, was never booked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Book them',
+      one: 'Book it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Booked for $name.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Drop them',
+      one: 'Drop it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Dropped. Nothing was booked for $name.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone => 'Nothing was changed. Try again.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests still wait',
+      one: '1 request still waits',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests still wait',
+      one: '1 request still waits',
+    );
+    return '$_temp0 for $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments from $name, $amount, were never booked',
+      one: '1 payment from $name, $amount, was never booked',
+    );
+    return '$_temp0';
   }
 
   @override

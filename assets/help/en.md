@@ -831,6 +831,7 @@ You want to book a place on a member's behalf. Administrators can pick the membe
 
 **Good to know**
 
+- For a person without an account the button says **Reserve**: they cannot confirm, so the booking stands at once and a message says who it is reserved for.
 - The member has to accept before the booking exists. They find the request on their Calendar and in their notifications.
 - A booking made for someone else is never checked in and cannot repeat.
 - The **Book for** field only appears if the owner lets administrators book for members. For a whole level, the owner decides who may assign it.
@@ -5932,6 +5933,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Good to know**
 
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
+- When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -7840,16 +7842,40 @@ You hand the year's invoices and payments to your accountant.
 
 1. Open [Invoice register](app:/invoice-register) and tap **Accounting export**.
 2. In **Export for accounting**, choose a format, such as **FEC (France, required in an audit)**, **SAF-T (XML, international)**, **Accounting CSV**, **Audit trail** or **Year archive (zip)**. The list depends on your country; a few countries add their own, such as **DATEV (Buchungsstapel)**.
-3. In **Before you save**, read the check, then tap **Save file and report**.
+3. In **Before you save**, read the check, then tap **Save file and report**. If you keep a book in DesKilo, the accounting CSV first shows [whether the year adds up](help:user.money.accounting.period-check).
 
 **Good to know**
 
+- With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as `period-check.json`.
 - Each format says what it claims. "For your accountant to import and review — not a filing" is not a tax return.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
+
+### Does the period add up?
+
+**Audience:** Owner · Billing administrator
+
+Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+**Steps**
+
+1. Open [Accounting & VAT](app:/money/accounting) and go to **Does the period add up?**.
+2. Tap the dates to choose another period, then tap **Check this period**. A large business waits a few seconds.
+3. Read the first line, then the table of each currency, then the differences. Tap a line to open its document.
+
+**Good to know**
+
+- Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
+- **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
+- **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check only shows. It repairs nothing and books nothing.
+- With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
+
+**See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Transfers](help:user.invoicing.transfers)
 
 ### Transfers: the digital link to your accounting system
 
@@ -10095,7 +10121,7 @@ You want your first members to succeed without asking you. What you tell them in
 
 **Good to know**
 
-- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. A payment you record for somebody without an account waits for your validators instead.
+- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. Somebody without an account cannot confirm: a booking you make for them stands at once, and a charge or payment is booked at once, unless one of your validation rules asks somebody else.
 - Members who do not use push notifications still find everything under **Events**.
 - On the first Reserve visit the **Get started** card shows owners what is still missing. Members have their own short tips. See [The Get started card and the tips](help:user.start.get-started).
 

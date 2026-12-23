@@ -831,6 +831,7 @@ Sie möchten einen Platz im Namen eines Mitglieds buchen. Administratoren könne
 
 **Gut zu wissen**
 
+- Für eine Person ohne Konto heißt die Schaltfläche **Reservieren**: Sie kann nicht bestätigen, die Buchung gilt also sofort und eine Meldung nennt, für wen reserviert ist.
 - Das Mitglied muss zustimmen, bevor die Buchung besteht. Es findet die Anfrage in seinem Kalender und in seinen Benachrichtigungen.
 - Eine für jemand anderen gemachte Buchung wird nie eingecheckt und kann sich nicht wiederholen.
 - Das Feld **Buchen für** erscheint nur, wenn der Inhaber Administratoren erlaubt, für Mitglieder zu buchen. Für eine ganze Etage entscheidet der Inhaber, wer sie zuweisen darf.
@@ -5932,6 +5933,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 **Gut zu wissen**
 
 - Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
+- Wurden Leistungen oder Zahlungen einer Person ohne Konto nie gebucht, nennt eine Karte über der Liste ihre Zahl, die Person und den Betrag. **Alle buchen** bucht genau diesen Betrag, **Alle verwerfen** bucht nichts. Was eine Ihrer Prüfregeln einer anderen Person überlässt, bleibt offen, und eine Meldung nennt, auf wen es wartet. Hat sich seit dem Öffnen der Seite etwas geändert, wird nichts gebucht und die Karte zeigt den neuen Betrag.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
@@ -7840,16 +7842,40 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 
 1. Öffnen Sie das [Rechnungsregister](app:/invoice-register) und tippen Sie auf **Buchhaltungsexport**.
 2. Wählen Sie im **Buchhaltungs-Export** ein Format, etwa **FEC (Frankreich, im Prüfungsfall verlangt)**, **SAF-T (XML, international)**, **Buchhaltungs-CSV**, **Prüfpfad** oder **Jahresarchiv (zip)**. Die Liste hängt von Ihrem Land ab; einige Länder fügen eigene hinzu, etwa **DATEV (Buchungsstapel)**.
-3. Lesen Sie unter **Vor dem Speichern** die Prüfung und tippen Sie dann auf **Datei und Bericht speichern**.
+3. Lesen Sie unter **Vor dem Speichern** die Prüfung und tippen Sie dann auf **Datei und Bericht speichern**. Wenn Sie in DesKilo Bücher führen, zeigt die Buchhaltungs-CSV zuerst, [ob das Jahr aufgeht](help:user.money.accounting.period-check).
 
 **Gut zu wissen**
 
+- Bei der Buchhaltungs-CSV gehen Abweichungen erst hinaus, wenn Sie angekreuzt haben, dass Sie sie gesehen haben. Haben sich die Bücher seit der Prüfung geändert, führen Sie sie erneut aus. Ihr Ergebnis liegt als `period-check.json` im Ordner.
 - Jedes Format sagt, was es beansprucht. „Zum Import und zur Prüfung durch Ihre Buchhaltung – keine Einreichung“ ist keine Steuererklärung.
 - DesKilo führt kein doppeltes Hauptbuch: Die Dateien werden aus Rechnungen und Zahlungen neu aufgebaut, und Ihre Buchhaltung vervollständigt sie.
 - Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
 
 **Siehe auch:** [Steuerkonto](help:user.money.vat.account) · [Das Rechnungsregister](help:user.invoicing.register)
+
+### Geht der Zeitraum auf?
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden.
+
+**Schritte**
+
+1. Öffnen Sie [Buchhaltung & MwSt](app:/money/accounting) und gehen Sie zu **Geht der Zeitraum auf?**.
+2. Tippen Sie auf die Daten, um einen anderen Zeitraum zu wählen, dann auf **Diesen Zeitraum prüfen**. Ein großer Betrieb wartet einige Sekunden.
+3. Lesen Sie die erste Zeile, dann die Tabelle jeder Währung, dann die Abweichungen. Tippen Sie auf eine Zeile, um ihren Beleg zu öffnen.
+
+**Gut zu wissen**
+
+- Fünf Teile werden geprüft: **Kundensalden**, **Buchungen**, **Zahlungen über Anbieter**, **Laufende Prüfungen** und **An die Buchhaltung gesendet**. Der Zeitraum geht nur auf, wenn alle fünf aufgehen.
+- **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
+- **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
+- **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
+- Die Prüfung zeigt nur. Sie berichtigt nichts und bucht nichts.
+- Bei mehreren Standorten betreffen die Buchungen und die Exporte nur den gewählten Standort. Die übrigen Teile betreffen den ganzen Betrieb.
+
+**Siehe auch:** [Buchhaltungsexporte](help:user.invoicing.accounting-export) · [Übertragungen](help:user.invoicing.transfers)
 
 ### Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem
 
@@ -10095,7 +10121,7 @@ Sie möchten, dass Ihre ersten Mitglieder zurechtkommen, ohne Sie zu fragen. Was
 
 **Gut zu wissen**
 
-- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Zahlung, die Sie für jemanden ohne Konto erfassen, wartet stattdessen auf Ihre Prüfer.
+- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Person ohne Konto kann nicht bestätigen: Eine Buchung, die Sie für sie machen, gilt sofort, und eine Leistung oder Zahlung wird sofort gebucht, außer eine Ihrer Prüfregeln fragt eine andere Person.
 - Mitglieder, die keine Push-Benachrichtigungen nutzen, finden trotzdem alles unter **Ereignisse**.
 - Beim ersten Besuch von Reservieren zeigt die Karte **Erste Schritte** den Inhabern, was noch fehlt. Mitglieder haben ihre eigenen kurzen Tipps. Siehe [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started).
 

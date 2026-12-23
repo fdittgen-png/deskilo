@@ -13,6 +13,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -98,6 +99,8 @@ class BillingCustomerRecord extends ConsumerWidget {
     final l10n = context.l10n;
     final d = customer.draft;
     final id = customer.subjectId;
+    // what is kept under the customer is read, not changed, while its people are invented ones
+    final mayChange = canManage && !ref.watch(recordingPrivacyProvider);
     return ListView(
       key: ValueKey('billing-customer-record-$id'),
       padding: AppSpacing.mdAll,
@@ -149,7 +152,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         ),
         // a member's own identity has none: the server keeps other addresses for a customer alone
         if (customer.isCustomerOnly)
-          CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: canManage),
+          CustomerAddressesSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: mayChange),
         _Section(
           title: l10n.suppliersSectionTax,
           fields: [
@@ -166,7 +169,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         ),
         // the persons known at the customer: only an order names one, so they are kept while sales orders are on
         if (MoneyViewData.gates(ref).salesOrdersOn)
-          CustomerContactsSection(workspaceId: workspaceId, subjectId: id, canManage: canManage),
+          CustomerContactsSection(workspaceId: workspaceId, subjectId: id, canManage: mayChange),
         // #4168 — the link to the business the customer is.
         _Section(
           title: l10n.billingCustomerLinkSection,

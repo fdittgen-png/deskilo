@@ -12,6 +12,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -178,7 +180,7 @@ class SupplierRoleTile extends ConsumerWidget {
     // a failed read draws no role line
     if (links == null || suppliers == null) return const SizedBox.shrink();
     final party = customer;
-    final mayLink = party != null && gates.mayLinkSuppliers;
+    final mayLink = party != null && _mayLink(ref, gates.mayLinkSuppliers);
     final mine = {for (final l in links) if (l.memberId == memberId) l.supplierId: l};
     final roles = [for (final s in suppliers) if (mine.containsKey(s.id)) s];
     if (roles.isEmpty) {
@@ -208,7 +210,7 @@ class SupplierRoleTile extends ConsumerWidget {
             key: ValueKey('member-role-supplier-${supplier.id}'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.local_shipping_outlined),
-            title: Text(l10n.memberRoleSupplier(supplier.name)),
+            title: Text(l10n.memberRoleSupplier(_shownName(ref, supplier))),
             subtitle: _wordsOverAction(
               party != null && gates.purchasesOn
                   ? _OwedToSupplier(workspaceId: workspaceId, supplierId: supplier.id)
@@ -222,6 +224,14 @@ class SupplierRoleTile extends ConsumerWidget {
       ],
     );
   }
+
+  /// Whether a supplier may be chosen or let go here by someone who [holdsRight]: the choice lists real names, so it
+  /// waits until filming is over.
+  bool _mayLink(WidgetRef ref, bool holdsRight) => holdsRight && !ref.watch(recordingPrivacyProvider);
+
+  /// What [supplier] is called here: while filming, the invented name of the person whose record this is.
+  String _shownName(WidgetRef ref, Supplier supplier) =>
+      ref.watch(recordingPrivacyProvider) ? recordingName(memberId, supplier.name) : supplier.name;
 
   /// The suppliers in [free] to choose from, those of the customer's name first.
   Future<void> _pick(BuildContext context, WidgetRef ref, BillingParty party, List<Supplier> free) async {

@@ -831,6 +831,7 @@ Vuole prenotare un posto a nome di un membro. Gli amministratori possono sceglie
 
 **Da sapere**
 
+- Per una persona senza account il pulsante dice **Prenota**: non può confermare, quindi la prenotazione vale subito e un messaggio dice per chi è.
 - Il membro deve accettare prima che la prenotazione esista. Trova la richiesta nel suo Calendario e nelle sue notifiche.
 - Una prenotazione fatta per un'altra persona non ha mai il check-in e non può ripetersi.
 - Il campo **Prenota per** compare solo se il proprietario consente agli amministratori di prenotare per i membri. Per un piano intero, è il proprietario a decidere chi può assegnarlo.
@@ -5932,6 +5933,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 **Da sapere**
 
 - Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
+- Quando addebiti o pagamenti di una persona senza account non sono mai stati registrati, una scheda sopra l'elenco dice quanti sono, di chi e l'importo. **Registrali** registra esattamente quell'importo; **Scartali** non registra nulla. Ciò che una delle sue regole di convalida lascia a qualcun altro resta in sospeso, e un messaggio dice chi si attende. Se qualcosa è cambiato da quando ha aperto la pagina, non viene registrato nulla e la scheda mostra il nuovo importo.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
@@ -7840,16 +7842,40 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
 1. Apra [Registro fatture](app:/invoice-register) e tocchi **Esportazione contabile**.
 2. In **Esportazione contabile**, scelga un formato, come **FEC (Francia, richiesto in caso di verifica)**, **SAF-T (XML, internazionale)**, **CSV contabile**, **Pista di controllo** o **Archivio dell'esercizio (zip)**. L'elenco dipende dal Suo Paese; alcuni Paesi aggiungono i propri, come **DATEV (Buchungsstapel)**.
-3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**.
+3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**. Se tiene i libri in DesKilo, il CSV contabile mostra prima [se l'anno quadra](help:user.money.accounting.period-check).
 
 **Da sapere**
 
+- Con il CSV contabile, le differenze partono solo dopo che ha spuntato di averle viste. Se i libri sono cambiati dopo il controllo, lo ripeta. Il risultato è nella cartella come `period-check.json`.
 - Ogni formato dichiara ciò che sostiene. «Perché il tuo commercialista lo importi e lo verifichi — non è una dichiarazione» non è una dichiarazione dei redditi.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
+
+### Il periodo quadra?
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+**Passaggi**
+
+1. Apra [Contabilità e IVA](app:/money/accounting) e vada a **Il periodo quadra?**.
+2. Tocchi le date per scegliere un altro periodo, poi **Controlla questo periodo**. Un'attività grande attende alcuni secondi.
+3. Legga la prima riga, poi la tabella di ogni valuta, poi le differenze. Tocchi una riga per aprire il suo documento.
+
+**Da sapere**
+
+- Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
+- **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
+- **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
+- Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
+
+**Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Trasferimenti](help:user.invoicing.transfers)
 
 ### Trasferimenti: il collegamento digitale con il Suo sistema contabile
 
@@ -10095,7 +10121,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Da sapere**
 
-- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Un pagamento che registra per qualcuno senza account attende invece i suoi validatori.
+- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Una persona senza account non può confermare: la prenotazione che fa per lei vale subito, e un addebito o un pagamento è registrato subito, a meno che una delle sue regole di convalida chieda a qualcun altro.
 - I membri che non usano le notifiche push trovano comunque tutto sotto **Eventi**.
 - Alla prima visita di Prenota, la scheda **Primi passi** mostra ai proprietari che cosa manca ancora. I membri hanno i loro brevi suggerimenti. Veda [La scheda Primi passi e i suggerimenti](help:user.start.get-started).
 

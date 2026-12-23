@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Who confirms a payment somebody else recorded (respond_to_event). A subject with a login gives their own yes; one without
 -- a login never can, so the business's validation rule decides alone. Whoever recorded the payment does not confirm it,
--- except the owner under a rule that allows it. A charge for somebody without a login still waits for them, as before.
+-- except the owner under a rule that allows it. A charge for somebody without a login is decided the same way.
 -- Rolled back.
 begin;
 select plan(16);
@@ -60,8 +60,10 @@ values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '202
        (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01'),
        (pg_temp.u(204), pg_temp.u(101), null, false, false, 'active', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents) values (pg_temp.u(401), pg_temp.u(101), 'Coffee', 150);
--- no rule of its own: one validation by any admin
+-- the rule for a payment: one validation by any admin
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
+insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)
+values (pg_temp.u(101), 'payment', 1, true);
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- ── a subject without a login: the rule decides alone ──
@@ -81,13 +83,14 @@ select is(pg_temp.state(current_setting('ps.c')), 'pending|0|0', 'it still waits
 select is(pg_temp.decide(3, current_setting('ps.c')), 'ok', 'who accepts it');
 select is(pg_temp.state(current_setting('ps.c')), 'confirmed|1|4000', 'and then it is confirmed with one credit');
 
--- ── a charge goes against the person: it waits for their yes, login or not ──
+-- ── a charge to a person without a login: nobody waits for a yes they cannot give ──
 select set_config('ps.d', pg_temp.must(1, format('select public.record_service_charge(%L, %L, %L, 1)::text',
   pg_temp.u(101), pg_temp.u(204), pg_temp.u(401))), false);
 select is(pg_temp.decide(2, current_setting('ps.d')), 'ok', 'a validator accepts a service charged to the member without a login');
-select is(pg_temp.state(current_setting('ps.d')), 'pending|0|0', 'and it still waits, as before');
+select is(pg_temp.state(current_setting('ps.d')), 'confirmed|1|150', 'and it is booked once');
 
 -- ── the owner whose rule allows it confirms their own entry ──
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.validation_policies (workspace_id, event_type, required_count, owner_may_self_validate)
 values (pg_temp.u(101), 'payment', 1, true);
 select set_config('ps.e', pg_temp.recorded(204, 504), false);

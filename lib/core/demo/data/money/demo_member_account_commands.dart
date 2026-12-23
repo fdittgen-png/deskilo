@@ -159,7 +159,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     final events = _m.eventRepository;
     if (events != null) {
       final now = events.now();
-      events.events.add(
+      await events.record(
         WorkspaceEvent(
           id: id,
           workspaceId: workspaceId,
@@ -232,7 +232,7 @@ class DemoMemberAccountCommands implements MemberAccountCommands {
     // service_charge event — the ledger charge appears on confirmation.
     final events = _m.eventRepository;
     if (events != null) {
-      events.events.add(
+      await events.record(
         WorkspaceEvent(
           id: eventId,
           workspaceId: workspaceId,

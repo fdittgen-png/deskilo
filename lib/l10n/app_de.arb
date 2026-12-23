@@ -11690,11 +11690,17 @@
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
+  "handoffAcceptDifferences": "Ich habe die Abweichungen gesehen und sende die Datei damit.",
+  "handoffAcceptUnchecked": "Die Datei ohne vollständige Prüfung senden. In der Datei steht das.",
   "handoffAmountOutOfRange": "{number}: eine Summe, die zu groß ist, um exakt übertragen zu werden",
   "handoffBlocked": "Diese Datei kann erst übergeben werden, wenn die Quelle korrigiert ist.",
   "handoffChanged": "Die Rechnungen haben sich während Ihrer Prüfung geändert. Exportieren Sie erneut, um den aktuellen Stand zu sehen.",
+  "handoffCheckAgain": "Führen Sie die Prüfung erneut aus, bevor Sie die Datei speichern.",
+  "handoffCheckFailed": "Die Prüfung konnte nicht gelesen werden. Führen Sie sie erneut aus.",
+  "handoffCheckOutdated": "Die Bücher haben sich seit dieser Prüfung geändert. Führen Sie sie erneut aus.",
   "handoffDuplicate": "{number}: erscheint zweimal in der Quelle",
   "handoffExcludedSettlements": "{count, plural, one{1 Sammelabrechnung ausgelassen: ihre Rechnungen stehen bereits in der Datei} other{{count} Sammelabrechnungen ausgelassen: ihre Rechnungen stehen bereits in der Datei}}",
+  "handoffFirstTime": "{count, plural, one{1 Beleg geht zum ersten Mal hinaus.} other{{count} Belege gehen zum ersten Mal hinaus.}}",
   "handoffIncluded": "{count, plural, one{1 Beleg in der Datei} other{{count} Belege in der Datei}}",
   "handoffIssued": "Ausgestellt",
   "handoffMissingCurrency": "{number}: keine Währung",
@@ -19078,6 +19084,75 @@
   "pendingLastChecked": "Zuletzt geprüft {time}",
   "pendingNotUpdated": "Status nicht aktualisiert — der Server ist nicht erreichbar. Ihre Anfrage bleibt unverändert.",
   "pendingStillWaiting": "Wartet weiter auf Freigabe.",
+  "periodCheckAgain": "Prüfung erneut ausführen",
+  "periodCheckBlockAccount": "Das Konto für {role} kann nicht verwendet werden.",
+  "periodCheckBlockIssuer": "Belege ohne Standort fehlen in den Büchern, als erster {subject}.",
+  "periodCheckBlockRate": "Für {subject} ist kein Wechselkurs erfasst.",
+  "periodCheckBlockRole": "Für {role} ist kein Konto festgelegt.",
+  "periodCheckBlockTax": "Eine Steuer auf {subject} ist nicht eingeordnet.",
+  "periodCheckBlockUnbalanced": "Die Teile von {subject} ergeben nicht die Summe.",
+  "periodCheckCaptured": "{provider}: {amount} vom {date} wurden eingezogen und fehlen im Kundenkonto.",
+  "periodCheckCapturedElsewhere": "Ein Anbieter hat eine Zahlung eingezogen, die im Kundenkonto fehlt.",
+  "periodCheckChanged": "Die Bücher haben sich seit der Prüfung vom {when} geändert. Dies ist das neue Ergebnis.",
+  "periodCheckChangedAfterSent": "{number} wurde am {date} geändert, nachdem es gesendet war.",
+  "periodCheckClean": "Der Zeitraum geht auf.",
+  "periodCheckCleanNotLogged": "Alles, was geprüft werden kann, geht auf. Was an die Buchhaltung ging, wird hier nicht festgehalten.",
+  "periodCheckClosing": "Offen am Ende",
+  "periodCheckCreditDoesNotAddUp": "Geld eines Kunden: Die Bewegungen erklären nicht, was davon übrig ist. {amount} sind ungeklärt.",
+  "periodCheckDifferences": "{count, plural, one{1 Abweichung zu klären} other{{count} Abweichungen zu klären}}",
+  "periodCheckDoesNotAddUp": "{number}: Die Bewegungen erklären nicht, was am Ende offen ist. {amount} sind ungeklärt.",
+  "periodCheckEntryElsewhere": "Eine Buchung in einem Kundenkonto gehört zu einem anderen Betrieb.",
+  "periodCheckExtraPayment": "{number}: Eine weitere Zahlung darauf stimmt nicht mit dem eingegangenen Geld überein.",
+  "periodCheckFailed": "Die Prüfung konnte nicht gelesen werden. Führen Sie sie erneut aus oder wählen Sie einen kürzeren Zeitraum.",
+  "periodCheckIntro": "Vergleicht, was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden. Es wird nur angezeigt, nichts geändert.",
+  "periodCheckInvoiceElsewhere": "{number}: Der Kunde gehört zu einem anderen Betrieb.",
+  "periodCheckKnown": "Bekannt und richtig",
+  "periodCheckLateVat": "{number}: Eine Steuerkorrektur von {amount} zählt in diesem Zeitraum.",
+  "periodCheckLateVatPurchase": "Ein Einkauf: Eine Steuerkorrektur von {amount} zählt in diesem Zeitraum.",
+  "periodCheckMatchAmount": "{number}: Der als bezahlt vermerkte Betrag ist nicht der Betrag der Zahlung.",
+  "periodCheckMatchElsewhere": "{number}: Die Zahlung gehört zu einem anderen Betrieb.",
+  "periodCheckMoveCredited": "Gutschriften",
+  "periodCheckMoveGrouped": "Auf Sammelrechnung übernommen",
+  "periodCheckMoveInvoiced": "Berechnet",
+  "periodCheckMoveOther": "Andere Änderungen",
+  "periodCheckMoveOverpaid": "Überzahlt",
+  "periodCheckMovePaid": "Bezahlt",
+  "periodCheckMoveRefunded": "Gutschriften ausgeglichen",
+  "periodCheckMoveReopened": "Zahlung zurückgenommen",
+  "periodCheckMoveVoided": "Storniert",
+  "periodCheckMoveWrittenOff": "Ausgebucht",
+  "periodCheckNeverSent": "{number} wurde noch nicht gesendet.",
+  "periodCheckNoNumber": "Ein Beleg",
+  "periodCheckNoPosting": "{number} ({amount}) hat keine Buchung.",
+  "periodCheckNotChecked": "Nicht alles konnte geprüft werden. Das heißt nicht, dass der Zeitraum aufgeht.",
+  "periodCheckNotLogged": "Dieser Betrieb hält nicht fest, welche Dateien er ausgibt, weil Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Ob jeder Beleg gesendet wurde, wird nicht geprüft. Das ist eine Einstellung, kein Fehler.",
+  "periodCheckNothing": "Keine Beträge in diesem Zeitraum.",
+  "periodCheckOpening": "Offen am Anfang",
+  "periodCheckOtherSite": "{number} steht in den Büchern eines anderen Standorts.",
+  "periodCheckOtherSites": "{count, plural, one{1 Beleg eines anderen Standorts ist enthalten: {amount} am Ende.} other{{count} Belege anderer Standorte sind enthalten: {amount} am Ende.}}",
+  "periodCheckPartChecks": "Laufende Prüfungen",
+  "periodCheckPartExports": "An die Buchhaltung gesendet",
+  "periodCheckPartFailed": "Dieser Teil konnte nicht geprüft werden. Führen Sie die Prüfung erneut aus.",
+  "periodCheckPartPostings": "Buchungen",
+  "periodCheckPartProvider": "Zahlungen über Anbieter",
+  "periodCheckPartReceivables": "Kundensalden",
+  "periodCheckPeriodChange": "Zeitraum ändern",
+  "periodCheckReadAt": "Geprüft am {when}",
+  "periodCheckReconstructed": "Einige Zahlen sind älter als die Aufzeichnung der Änderungen. Sie wurden aus den Belegen ermittelt.",
+  "periodCheckRun": "Diesen Zeitraum prüfen",
+  "periodCheckRunning": "Der Zeitraum wird geprüft …",
+  "periodCheckScope": "Kundensalden, Zahlungen über Anbieter und laufende Prüfungen gelten für den ganzen Betrieb. Die Buchungen und die Exporte gelten nur für {site}.",
+  "periodCheckSeeProvider": "{count, plural, one{1 Zahlung steht unter den Zahlungen über Anbieter.} other{{count} Zahlungen stehen unter den Zahlungen über Anbieter.}}",
+  "periodCheckShorter": "Kürzeren Zeitraum wählen",
+  "periodCheckShowAll": "{count, plural, one{1 Zeile anzeigen} other{Alle {count} Zeilen anzeigen}}",
+  "periodCheckStateClean": "Geht auf",
+  "periodCheckStateNotChecked": "Nicht geprüft",
+  "periodCheckStateNotLogged": "Nicht festgehalten",
+  "periodCheckTaxOtherMonth": "{number}: {amount} Steuer gehören in einen anderen Monat.",
+  "periodCheckTitle": "Geht der Zeitraum auf?",
+  "periodCheckUnchanged": "Seit der Prüfung vom {when} hat sich nichts geändert.",
+  "periodCheckUnknown": "Etwas, das diese Version der App nicht kennt. Es gilt als nicht geprüft; aktualisieren Sie die App.",
+  "periodCheckUnspent": "Eingegangen und noch nicht verwendet: {opening} am Anfang, {closing} am Ende",
   "periodReservationsEmpty": "Keine Buchung in diesen Monaten.",
   "periodReservationsLevel": "Nur auf {level}",
   "periodReservationsTitle": "Buchungen von {period}",
@@ -19419,6 +19494,15 @@
   "planAvailabilityLoading": "Öffnungstage werden geprüft…",
   "planBaseFeeLabel": "Monatliche Grundgebühr",
   "planBookForLabel": "Buchen für",
+  "planBookedForDone": "Reserviert für {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Zur Bestätigung an {name} gesendet.",
   "planCancelReservationButton": "Reservierung stornieren",
   "planCappedByNext": "Der Platz ist ab {time} reserviert.",
@@ -22008,7 +22092,11 @@
   "registerPaymentAmount": "Betrag",
   "registerPaymentDate": "Bezahlt am",
   "registerPaymentDone": "Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.",
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentDoneNoAccount": "Zahlung erfasst.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentMethod": "Zahlungsart",
   "registerPaymentSubmit": "Erfassen",
@@ -29709,6 +29797,97 @@
   "stockWhereIsTransit": "Unterwegs",
   "stockWhereIsTransitLine": "Von {from} nach {to}",
   "stockWhereIsWentOut": "{quantity} hinausgegangen",
+  "stuckChargesLine": "{count, plural, one{1 Leistung für {name}, {amount}, wurde nie gebucht} other{{count} Leistungen für {name}, {amount}, wurden nie gebucht}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Buchen} other{Alle buchen}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Für {name} gebucht.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Verwerfen} other{Alle verwerfen}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Verworfen. Für {name} wurde nichts gebucht.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Es wurde nichts geändert. Versuchen Sie es erneut.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 Anfrage wartet noch} other{{count} Anfragen warten noch}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 Anfrage wartet noch} other{{count} Anfragen warten noch}} auf {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 Zahlung von {name}, {amount}, wurde nie gebucht} other{{count} Zahlungen von {name}, {amount}, wurden nie gebucht}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "subprocessAttendance": "Anwesenheit und Nutzung",
   "subprocessAttendanceDesc": "Anwesenheit erfassen und Check-ins am Tagesende abschließen.",
   "subprocessAvailability": "Öffnungstage und Zeiten",
