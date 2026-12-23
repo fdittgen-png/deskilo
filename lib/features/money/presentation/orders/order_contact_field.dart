@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -20,6 +21,7 @@ import '../../application/customer_contact_commands.dart';
 import '../../domain/customer_contact.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/customer_contact_providers.dart';
+import '../../providers/recorded_billing_customers.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/customer_contacts_section.dart' show customerContactProblemText;
 
@@ -31,6 +33,14 @@ const _typed = 'typed';
 
 /// The choice of the [index]th suggestion from a published card, which has no id of its own.
 String _card(int index) => 'card-$index';
+
+/// The person [contact] an order names as a page shows them: invented while the app is filmed.
+OrderContact? shownOrderContact(WidgetRef ref, OrderContact? contact) =>
+    contact != null && ref.watch(recordingPrivacyProvider) ? recordingOrderContact(contact) : contact;
+
+/// The line that says whom to talk to at the customer: the name and how the person is reached.
+String orderContactLine(AppLocalizations l10n, OrderContact contact) =>
+    l10n.orderContactLine([contact.name, contact.email, contact.phone].where((p) => p.isNotEmpty).join(' · '));
 
 /// The contact picker of the order being edited, and the fields of a person typed. Nothing is shown before the order
 /// has a customer: the suggestions are that customer's.
@@ -67,6 +77,9 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
   late bool _typing = _typedOf(widget.header) != null;
   bool _saving = false;
 
+  /// Whether the person in the fields was typed during the recording, so the fields may be filmed.
+  bool _typedOnFilm = false;
+
   /// The person [header] names when it was typed (no contact id); null otherwise.
   static OrderContact? _typedOf(CustomerOrderHeader header) => switch (header.contact) {
     final contact? when contact.contactId == null => contact,
@@ -97,6 +110,12 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
     return _typed;
   }
 
+  /// Hands on the person as the fields now say them, typed by whoever sees the page.
+  void _typedNow() {
+    if (ref.read(recordingPrivacyProvider)) _typedOnFilm = true;
+    widget.onChanged(widget.header.withContact(_typedContact));
+  }
+
   /// Shows or hides the fields of a person typed.
   void _setTyping(bool typing) => setState(() => _typing = typing);
 
@@ -114,6 +133,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
       _name.text = current?.name ?? '';
       _email.text = current?.email ?? '';
       _phone.text = current?.phone ?? '';
+      _typedOnFilm = current == null && ref.read(recordingPrivacyProvider);
       _setTyping(true);
       widget.onChanged(header.withContact(_typedContact));
       return;
@@ -157,10 +177,13 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
   }
 
   /// The label of suggestion [s] in the picker: a contact with what it does, a card's person said so.
-  static String _label(AppLocalizations l10n, OrderContactSuggestion s) => switch (s.source) {
-    OrderContactSource.card => l10n.orderContactFromCard(s.name),
-    OrderContactSource.contact => [s.name, s.function].where((p) => p.trim().isNotEmpty).join(' · '),
-  };
+  String _label(AppLocalizations l10n, OrderContactSuggestion s) {
+    final name = shownOrderContact(ref, s.toOrderContact())!.name;
+    return switch (s.source) {
+      OrderContactSource.card => l10n.orderContactFromCard(name),
+      OrderContactSource.contact => [name, s.function].where((p) => p.trim().isNotEmpty).join(' · '),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -171,12 +194,14 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
         ref.watch(orderContactSuggestionsProvider((workspaceId: widget.workspaceId, subjectId: subjectId))).value ??
         const <OrderContactSuggestion>[]; // empty-ok: no suggestion read yet leaves "nobody" and "another person"
     final contact = widget.header.contact;
+    // a person typed before the recording is said in invented words; the order and the fields keep them
+    final hidden = ref.watch(recordingPrivacyProvider) && !_typedOnFilm && _typedContact != null;
     final value = _choiceOf(contact, suggestions);
     final items = [
       (_none, l10n.visibilityNobody),
       for (final (i, s) in suggestions.indexed) (s.contactId ?? _card(i), _label(l10n, s)),
       // a contact the order names that is no longer suggested (retired since) stays shown as the order names it
-      if (contact?.contactId case final id? when !suggestions.any((s) => s.contactId == id)) (id, contact!.name),
+      if (contact?.contactId case final id? when !suggestions.any((s) => s.contactId == id)) (id, shownOrderContact(ref, contact)!.name),
       (_typed, l10n.orderContactTyped),
     ];
     final typed = _typedContact;
@@ -206,13 +231,18 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
                     if (v != null && v != value) _choose(v, suggestions);
                   },
           ),
-          if (value == _typed) ...[
+          if (value == _typed && hidden)
+            Text(
+              orderContactLine(l10n, recordingOrderContact(typed!)),
+              key: const ValueKey('order-contact-filmed'),
+            )
+          else if (value == _typed) ...[
             AppTextField(
               key: const ValueKey('order-contact-name'),
               controller: _name,
               label: l10n.orderContactName,
               enabled: !widget.locked,
-              onChanged: (_) => widget.onChanged(widget.header.withContact(_typedContact)),
+              onChanged: (_) => _typedNow(),
             ),
             AppTextField(
               key: const ValueKey('order-contact-email'),
@@ -221,7 +251,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
               enabled: !widget.locked,
-              onChanged: (_) => widget.onChanged(widget.header.withContact(_typedContact)),
+              onChanged: (_) => _typedNow(),
             ),
             AppTextField(
               key: const ValueKey('order-contact-phone'),
@@ -230,7 +260,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
               keyboardType: TextInputType.phone,
               autofillHints: const [AutofillHints.telephoneNumber],
               enabled: !widget.locked,
-              onChanged: (_) => widget.onChanged(widget.header.withContact(_typedContact)),
+              onChanged: (_) => _typedNow(),
             ),
             if (canSave)
               Align(

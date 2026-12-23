@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/customer_address.dart';
 import '../../domain/document_handover.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_address_providers.dart';
+import '../../providers/recorded_billing_customers.dart';
 import 'document_handover_lines.dart';
 
 /// The choice of the customer's own address, beside the ids of the saved ones.
@@ -65,19 +67,26 @@ class CustomerAddressMenu extends ConsumerWidget {
               value: ref.watch(saved),
               onRetry: () => ref.invalidate(saved),
               retryKey: ValueKey('$keyPrefix-address-retry'),
-              data: (addresses) => _menu(context, addresses),
+              data: (addresses) => _menu(context, ref, addresses),
             )
-          : _menu(context, const []),
+          : _menu(context, ref, const []),
     );
   }
 
-  /// The menu over [addresses], the one held kept among them when it is archived by now.
-  Widget _menu(BuildContext context, List<CustomerAddress> addresses) {
+  /// The menu over [addresses], the one held kept among them when it is archived by now. While the app is filmed the
+  /// addresses are named by their invented places; what is chosen stays the address itself.
+  Widget _menu(BuildContext context, WidgetRef ref, List<CustomerAddress> addresses) {
     final l10n = context.l10n;
     final change = onChanged;
     final now = held;
     final heldId = now?.addressId;
-    final open = [for (final a in addresses) if (!a.archived) a];
+    final filming = ref.watch(recordingPrivacyProvider);
+    final shownOf = shownHandoverAddress(ref, subjectId: subjectId);
+    final open = [
+      for (final a in addresses)
+        if (!a.archived)
+          if (filming) recordingCustomerAddress(a) else a,
+    ];
     return AppDropdownField<String>(
       key: ValueKey('$keyPrefix-address'),
       label: label,
@@ -86,13 +95,13 @@ class CustomerAddressMenu extends ConsumerWidget {
         if (noneLabel case final none?) (_none, none),
         (_own, l10n.handoverAddressCustomer),
         for (final a in open) (a.id, a.draft.label),
-        if (heldId != null && !open.any((a) => a.id == heldId)) (heldId, now?.draft.label ?? heldId),
+        if (heldId != null && !open.any((a) => a.id == heldId)) (heldId, now == null ? heldId : shownOf(now).label),
       ],
       itemKey: (id) => ValueKey('$keyPrefix-address-$id'),
       helper: now == null
           ? unsaid
           : now.taken
-          ? handoverAddressText(l10n, now.draft)
+          ? handoverAddressText(l10n, shownOf(now))
           : null,
       onChanged: change == null
           ? null
