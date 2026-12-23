@@ -22,7 +22,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../application/invoice_action.dart';
 import '../../domain/invoice_balance.dart';
 import '../../providers/money_providers.dart';
@@ -59,7 +58,11 @@ Future<bool> payBackCreditNote(
       return false;
     }
   }
-  return PayBackSheet(context, ref, note, due: due ?? 0, sent: sent).show();
+  final sheet = _PayBackSheet(context, ref, note, due: due ?? 0, sent: sent);
+  // The page under the form may be built again (the window changes size), so
+  // the form hangs on the navigator, not on that page.
+  await showScopedFormSheet(sheet.navigator.context, sheet.form);
+  return sheet.applied;
 }
 
 /// What is to be paid back on [note]; null while the documents or what stands
@@ -97,8 +100,8 @@ class _PayBackForm extends AppFormSheet {
 
 /// The form for paying [note] back: what was entered, and the attempt whose
 /// answer did not come, sent again as it was.
-class PayBackSheet {
-  PayBackSheet(
+class _PayBackSheet {
+  _PayBackSheet(
     BuildContext context,
     WidgetRef ref,
     this.note, {
@@ -106,7 +109,7 @@ class PayBackSheet {
     InvoiceActionAttempt? sent,
   }) : l10n = context.l10n,
        _format = appFormatOf(context),
-       _navigator = Navigator.of(context, rootNavigator: true),
+       navigator = Navigator.of(context, rootNavigator: true),
        _outstanding = ref.read(outstandingPayBacksProvider),
        _knownDue = due,
        _attempt = sent,
@@ -133,9 +136,9 @@ class PayBackSheet {
   final AppLocalizations l10n;
   final AppFormat _format;
 
-  /// Opens the form. The page that asked for it may be built again under it (the
-  /// window changes size), so nothing after the opening goes through that page.
-  final NavigatorState _navigator;
+  /// What the form is opened on: nothing after the opening goes through the page
+  /// that asked for it.
+  final NavigatorState navigator;
 
   /// The scope of the open form, for its reads and its messages.
   late WidgetRef _form;
@@ -177,28 +180,27 @@ class PayBackSheet {
     allowNegative: false,
   );
 
-  String _money(int cents) => _format.moneyIn(note.currency).formatMinor(cents);
+  String _amountText(int cents) => _format.moneyIn(note.currency).formatMinor(cents);
 
-  /// Opens the form: answers whether something was paid back or kept.
-  Future<bool> show() async {
-    var done = false;
-    await showScopedFormSheet(_navigator.context, (ref) {
-      _form = ref;
-      return _PayBackForm(
-        title: l10n.payBackTitle(note.number),
-        label: () => _keeps ? l10n.payBackKeepAction : l10n.payBackAction,
-        submitKey: const ValueKey('pay-back-submit'),
-        onDispose: _fields.dispose,
-        validate: validate,
-        onSubmit: () async {
-          final (:problem, :applied) = await _submit();
-          done = applied;
-          return problem;
-        },
-        builder: _build,
-      );
-    });
-    return done;
+  /// Whether something was paid back or kept as credit.
+  bool applied = false;
+
+  /// The form itself, in the scope it is opened with.
+  AppFormSheet form(WidgetRef ref) {
+    _form = ref;
+    return _PayBackForm(
+      title: l10n.payBackTitle(note.number),
+      label: () => _keeps ? l10n.payBackKeepAction : l10n.payBackAction,
+      submitKey: const ValueKey('pay-back-submit'),
+      onDispose: _fields.dispose,
+      validate: validate,
+      onSubmit: () async {
+        final result = await _submit();
+        applied = result.applied;
+        return result.problem;
+      },
+      builder: _build,
+    );
   }
 
   /// What is wrong with the entries, by field.
@@ -211,7 +213,7 @@ class PayBackSheet {
         : minor == null || minor <= 0
         ? l10n.creditRefusedAmount
         : minor > due
-        ? l10n.payBackAtMost(_money(due))
+        ? l10n.payBackAtMost(_amountText(due))
         : null;
     return {
       amountField: ?amount,
@@ -309,18 +311,18 @@ class PayBackSheet {
     final context = _form.context;
     if (outcome == null || outcome is CommandUnreached<void>) {
       _unknown = true;
-      if (context.mounted) _readAgain();
+      if (context.mounted) readAfterPayBack(_form);
       return (problem: l10n.payBackUnknown, applied: false);
     }
     _outstanding.remove(note.id);
     _unknown = false;
-    if (context.mounted) _readAgain();
+    if (context.mounted) readAfterPayBack(_form);
     switch (outcome) {
       case CommandDone():
         // Applied, yet the part may wait where payments need a second person.
         final waits = context.mounted ? await _partWaits() : null;
         if (context.mounted) {
-          final amount = _money(attempt.amountCents!);
+          final amount = _amountText(attempt.amountCents!);
           switch (waits) {
             case true:
               AppSnack.info(context, l10n.payBackWaits);
@@ -374,18 +376,6 @@ class PayBackSheet {
     }
   }
 
-  /// Reads again what a payout changes: the documents, what stands against
-  /// them, the parts, the requests and the customer's account.
-  void _readAgain() {
-    _form
-      ..invalidate(invoicesProvider)
-      ..invalidate(invoiceMatchesProvider)
-      ..invalidate(creditNoteRefundsProvider)
-      ..invalidate(eventsProvider)
-      ..invalidate(myAccountProvider);
-    invalidateBookingData(_form);
-  }
-
   /// The form: at rest while the server is asked, and as it was sent while the
   /// answer is not known.
   List<Widget> _build(BuildContext context, VoidCallback refresh) => [
@@ -405,7 +395,7 @@ class PayBackSheet {
   /// The entries, under what the business owes and above what is left of it.
   List<Widget> _entries(VoidCallback refresh) => [
     _live(
-      (due) => _unknown ? l10n.payBackUnknown : l10n.payBackIntro(_money(due)),
+      (due) => _unknown ? l10n.payBackUnknown : l10n.payBackIntro(_amountText(due)),
       'pay-back-intro',
     ),
     const FormGap(),
@@ -475,7 +465,7 @@ class PayBackSheet {
     final left = due - cents;
     return [
       if (_keeps) l10n.payBackKeepExplain,
-      if (left == 0) l10n.payBackNothingLeft else l10n.payBackLeft(_money(left)),
+      if (left == 0) l10n.payBackNothingLeft else l10n.payBackLeft(_amountText(left)),
     ].join(' ');
   }
 

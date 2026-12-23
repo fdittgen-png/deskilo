@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
   "acctKindOther": "Andere Buchung",
   "acctKindReceipt": "Zahlungseingang",
-  "acctKindRefund": "Erstattung",
   "acctKindReimbursement": "Erstattung an ein Mitglied",
   "acctKindSupplierBill": "Lieferantenrechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
@@ -17968,7 +17967,6 @@
   "noteRefPickInvoice": "Welche Rechnung?",
   "noteRefPickPayment": "Welche Zahlung?",
   "noteRefPickValidation": "Welche Freigabe?",
-  "noteRefRefund": "Erstattung",
   "noteRefReservation": "Reservierung verknüpfen",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"

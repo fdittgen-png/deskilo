@@ -5,8 +5,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../events/domain/workspace_event.dart';
-import '../../events/providers/event_providers.dart';
+import '../../events/providers/asked_refunds_provider.dart';
 import '../application/invoice_action.dart';
 import 'money_providers.dart';
 import 'outstanding_attempts.dart';
@@ -63,38 +62,28 @@ class PayBackRead {
   }
 }
 
-/// The payouts that [events] ask for and nobody decided yet, by credit note. A
-/// request that names no day is told with the day it was made.
-Map<String, CreditNoteRefund> askedPayBacks(
-  Iterable<WorkspaceEvent> events,
-) => {
-  for (final e in events)
-    if (e.type == EventType.refund && e.status == EventStatus.pending)
-      if (e.payload['invoice_id'] case final String noteId)
-        noteId: CreditNoteRefund(
-          invoiceId: noteId,
-          amountCents: switch (e.payload['amount_cents']) {
-            final num cents => cents.toInt().abs(),
-            _ => 0,
-          },
-          paidAt: DateTime.tryParse('${e.payload['day'] ?? ''}') ?? e.createdAt,
-          way: switch (e.payload['way']) {
-            final String way => RefundWay.fromWire(way),
-            _ => null,
-          },
-          pending: true,
-        ),
-};
-
 /// What is known of paying credit notes back, now.
 final payBackReadProvider = Provider.autoDispose<PayBackRead>((ref) {
   final matches = ref.watch(invoiceMatchesProvider);
   final parts = ref.watch(creditNoteRefundsProvider);
-  final events = ref.watch(eventsProvider);
-  final reads = [matches, parts, events];
+  final asked = ref.watch(askedRefundsProvider);
+  final reads = [matches, parts, asked];
   return PayBackRead(
     parts: parts.hasValue ? parts.requireValue : const {},
-    asked: events.hasValue ? askedPayBacks(events.requireValue) : const {},
+    asked: {
+      if (asked.hasValue)
+        for (final a in asked.requireValue)
+          a.documentId: CreditNoteRefund(
+            invoiceId: a.documentId,
+            amountCents: a.amountMinor,
+            paidAt: a.day,
+            way: switch (a.way) {
+              final way? => RefundWay.fromWire(way),
+              null => null,
+            },
+            pending: true,
+          ),
+    },
     matchesWaiting: {
       if (matches.hasValue)
         for (final m in matches.requireValue.values)
@@ -110,3 +99,20 @@ final payBackReadProvider = Provider.autoDispose<PayBackRead>((ref) {
 /// form opened again by the account that sent one goes on with its request.
 final outstandingPayBacksProvider =
     outstandingAttemptsProvider<InvoiceActionAttempt>();
+
+/// Reads the payouts again: the parts, and the requests that wait.
+void readPayBacksAgain(WidgetRef ref) {
+  ref.invalidate(creditNoteRefundsProvider);
+  readAskedRefundsAgain(ref);
+}
+
+/// Reads again what a payout changes: the documents, what stands against them,
+/// the payouts themselves and the customer's account.
+void readAfterPayBack(WidgetRef ref) {
+  ref
+    ..invalidate(invoicesProvider)
+    ..invalidate(invoiceMatchesProvider)
+    ..invalidate(myAccountProvider);
+  readPayBacksAgain(ref);
+  invalidateBookingData(ref);
+}

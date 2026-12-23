@@ -11,9 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../domain/invoice_balance.dart';
-import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
 import 'credit_note_words.dart';
 
@@ -166,9 +164,7 @@ class InvoiceCreditStory extends ConsumerWidget {
             alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               key: ValueKey('invoice-story-refunds-retry-${note.id}'),
-              onPressed: () => ref
-                ..invalidate(creditNoteRefundsProvider)
-                ..invalidate(eventsProvider),
+              onPressed: () => readPayBacksAgain(ref),
               child: Text(l.commonRetry),
             ),
           ),

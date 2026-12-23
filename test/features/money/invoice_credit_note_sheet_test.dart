@@ -626,7 +626,7 @@ void main() {
     await _openSheet(tester);
     await _toCheck(tester);
     session.signIn('user-2');
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await _submit(tester);
     expect(commands.sent, isEmpty);
     expect(find.textContaining('Nothing was sent: the account that opened this form'), findsOneWidget);

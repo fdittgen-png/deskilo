@@ -117,11 +117,15 @@ Future<
   return (money: m, events: e);
 }
 
-Future<void> _goTo(WidgetTester tester, WizardStep step) async {
-  await tester.ensureVisible(find.byKey(ValueKey('wizard-step-${step.name}')));
-  await tester.tap(find.byKey(ValueKey('wizard-step-${step.name}')));
+/// Taps [target] once it is in view, and lets the app settle.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
+
+Future<void> _goTo(WidgetTester tester, WizardStep step) =>
+    _tap(tester, find.byKey(ValueKey('wizard-step-${step.name}')));
 
 /// #3587 — the month-close wizard's door is in the home's More menu.
 Future<void> _openTheMore(WidgetTester tester) async {
@@ -498,14 +502,9 @@ void main() {
     await _goTo(tester, WizardStep.close);
     final payBack = find.byKey(const ValueKey('wizard-refund-cn'));
     Future<void> pay(String amount) async {
-      await tester.ensureVisible(payBack);
-      await tester.tap(payBack);
-      await tester.pumpAndSettle();
+      await _tap(tester, payBack);
       await tester.enterText(find.byKey(const ValueKey('pay-back-amount')), amount);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const ValueKey('pay-back-submit')));
-      await tester.tap(find.byKey(const ValueKey('pay-back-submit')));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const ValueKey('pay-back-submit')));
     }
 
     await pay('4');

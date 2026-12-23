@@ -682,9 +682,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acctKindReceipt => 'Payment received';
 
   @override
-  String get acctKindRefund => 'Refund';
-
-  @override
   String get acctKindReimbursement => 'Paid back to a member';
 
   @override
@@ -32232,9 +32229,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteRefPickValidation => 'Which validation?';
-
-  @override
-  String get noteRefRefund => 'Refund';
 
   @override
   String get noteRefReservation => 'Link a reservation';

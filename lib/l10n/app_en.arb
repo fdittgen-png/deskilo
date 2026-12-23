@@ -900,10 +900,6 @@
   "@acctKindReceipt": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
-  "acctKindRefund": "Refund",
-  "@acctKindRefund": {
-    "description": "#2370 Transfers list: the kind of document event a line carried."
-  },
   "acctKindReimbursement": "Paid back to a member",
   "@acctKindReimbursement": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
@@ -21707,7 +21703,7 @@
   },
   "eventTypeRefund": "Refund",
   "@eventTypeRefund": {
-    "description": "#982 validation domains: eventTypeRefund"
+    "description": "Refund: a kind of request to validate, of note reference and of accounting entry"
   },
   "eventTypeReservation": "Reservation",
   "@eventTypeReservation": {
@@ -42720,10 +42716,6 @@
   "noteRefPickValidation": "Which validation?",
   "@noteRefPickValidation": {
     "description": "#842 - title of the validation picker"
-  },
-  "noteRefRefund": "Refund",
-  "@noteRefRefund": {
-    "description": "#842 - label of a refund reference"
   },
   "noteRefReservation": "Link a reservation",
   "@noteRefReservation": {

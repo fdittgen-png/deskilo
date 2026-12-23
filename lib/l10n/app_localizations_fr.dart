@@ -688,9 +688,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get acctKindReceipt => 'Encaissement';
 
   @override
-  String get acctKindRefund => 'Remboursement';
-
-  @override
   String get acctKindReimbursement => 'Remboursement à un membre';
 
   @override
@@ -32607,9 +32604,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteRefPickValidation => 'Quelle validation ?';
-
-  @override
-  String get noteRefRefund => 'Remboursement';
 
   @override
   String get noteRefReservation => 'Lier une réservation';

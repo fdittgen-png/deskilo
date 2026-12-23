@@ -1193,12 +1193,6 @@ abstract class AppLocalizations {
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
   /// In en, this message translates to:
-  /// **'Refund'**
-  String get acctKindRefund;
-
-  /// #2370 Transfers list: the kind of document event a line carried.
-  ///
-  /// In en, this message translates to:
   /// **'Paid back to a member'**
   String get acctKindReimbursement;
 
@@ -25015,7 +25009,7 @@ abstract class AppLocalizations {
   /// **'Extra half-days'**
   String get eventTypeQuota;
 
-  /// #982 validation domains: eventTypeRefund
+  /// Refund: a kind of request to validate, of note reference and of accounting entry
   ///
   /// In en, this message translates to:
   /// **'Refund'**
@@ -50395,12 +50389,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which validation?'**
   String get noteRefPickValidation;
-
-  /// #842 - label of a refund reference
-  ///
-  /// In en, this message translates to:
-  /// **'Refund'**
-  String get noteRefRefund;
 
   /// Composer chip inserting a reservation reference (#523)
   ///

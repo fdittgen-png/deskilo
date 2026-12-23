@@ -5,11 +5,14 @@
 // one intent whatever happens to the answer or to the page beneath.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoice_page_bar.dart';
+import 'package:deskilo/features/money/presentation/invoicing/pay_back_sheet.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -310,7 +313,7 @@ void main() {
   testWidgets('a refusal is said in the open form, and the corrected entries are a new request', (tester) async {
     await pump(tester);
     await open(tester);
-    commands.refuseWith = const PostgrestException(message: 'x', code: 'DK409');
+    commands.refuseWith = const PostgrestException(message: 'x', code: DkCode.dk409);
     await _submit(tester);
     expect(find.text('This is more than is left to pay back. Check the amount again.'), findsOneWidget);
     commands.refuseWith = null;
@@ -388,6 +391,22 @@ void main() {
     await _submit(tester);
     expect(commands.sent, isEmpty);
     expect(find.textContaining('Nothing was sent: the account that opened this form'), findsOneWidget);
+  });
+
+  testWidgets('every entrance: a payout that waits is said, and no form opens for a second one', (tester) async {
+    money.refundPolicyConfigured = true;
+    await pump(tester);
+    await open(tester);
+    await _amount(tester, '100');
+    await _submit(tester);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    final entrance = tester.element(find.byType(InvoicePageBar));
+    expect(await payBackCreditNote(entrance, entrance as WidgetRef, note), isFalse);
+    await tester.pumpAndSettle();
+    expect(_k('pay-back-amount'), findsNothing);
+    expect(find.text('This payout waits for a second person. It counts once it is approved.'), findsOneWidget);
+    expect(commands.sent, hasLength(1));
   });
 
   testWidgets('a second tap and going back while the answer is outstanding: one command', (tester) async {

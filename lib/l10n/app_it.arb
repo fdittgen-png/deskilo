@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Giustificativo di un membro",
   "acctKindOther": "Altra scrittura",
   "acctKindReceipt": "Incasso",
-  "acctKindRefund": "Rimborso",
   "acctKindReimbursement": "Rimborso a un membro",
   "acctKindSupplierBill": "Fattura fornitore",
   "acctKindSupplierCreditNote": "Nota di credito fornitore",
@@ -17968,7 +17967,6 @@
   "noteRefPickInvoice": "Quale fattura?",
   "noteRefPickPayment": "Quale pagamento?",
   "noteRefPickValidation": "Quale convalida?",
-  "noteRefRefund": "Rimborso",
   "noteRefReservation": "Collega una prenotazione",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
