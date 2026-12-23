@@ -40140,6 +40140,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa operazione non è supportata per il Suo paese nel caso dichiarato nelle impostazioni: non è stato numerato nulla e non è stato incassato nulla.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'Questo pagamento non può essere rifiutato: il credito che ha lasciato paga già la fattura $number. Annulli prima quell\'assegnazione.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'Questo credito attende l\'approvazione del suo pagamento. Approvi o rifiuti prima quel pagamento.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'Questa valuta è stata ritirata e non ha più corso legale. Scelga la valuta in uso oggi.';
 

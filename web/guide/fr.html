@@ -1920,6 +1920,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les <a href="#r%C3%A8gles-de-validation-domaine-par-domaine">Règles de validation</a>. Alors seulement, il règle votre solde.</li>
+<li>Si vous avez payé plus que ce qu'une facture demandait, l'entreprise peut garder le reste comme avoir à votre nom. Tant que cela attend une approbation, l'avoir figure dans votre solde mais ne paie rien ; si le paiement est rejeté, l'avoir est repris. Une fois l'approbation donnée, l'entreprise l'affecte à l'une de vos factures.</li>
 <li>Tant que votre paiement attend, il indique <strong>En attente de :</strong> avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose <strong>Décider vous-même</strong>, et la décision est enregistrée comme prise seul.</li>
 <li>La date de votre paiement ne peut pas être dans le futur. <strong>S’applique à</strong> peut aller jusqu'à un mois plus tard, pour payer d'avance.</li>
 </ul>
@@ -5578,7 +5579,8 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Ce qui reste du paiement reste en avoir pour le client, et la feuille dit combien.</li>
 <li>Une facture payée en partie demande une note.</li>
-<li>Un rapprochement peut attendre une seconde approbation quand une règle le demande.</li>
+<li>Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.</li>
+<li>Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.</li>
 <li>Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.invoicing.open">Suivre une facture</a> · <a href="#la-page-dun-client-et-son-relev%C3%A9">La page d'un client et son relevé</a></p>

@@ -18252,6 +18252,7 @@ const Set<String> uiLabelKeys = {
   'refusalCounterTenders',
   'refusalCounterTill',
   'refusalCounterUnsupported',
+  'refusalCreditAwaitsApproval',
   'refusalCurrencyWithdrawn',
   'refusalDecideOwn',
   'refusalExpenseCategory',

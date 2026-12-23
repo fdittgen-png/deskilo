@@ -74,7 +74,8 @@ class CustomerPage extends StatelessWidget {
         };
 
   /// The payments no invoice has taken, newest first (#3671): each has its
-  /// "Assign to invoices" on the credit line; with [onAssign] null, none.
+  /// "Assign to invoices" on the credit line; with [onAssign] null, none. One
+  /// that waits for an approval has none either: it is only in the amount.
   final List<PaymentLeft> payments;
   final ValueChanged<PaymentLeft>? onAssign;
 
@@ -107,10 +108,16 @@ class CustomerPage extends StatelessWidget {
     ).where((r) => r.customerId == customerId).firstOrNull;
     // We do not chase a customer whose money we hold unassigned: while they
     // do (in a currency they have an open invoice in), the page's action is to
-    // match it; Remind stays on the invoice's own page.
+    // match it; Remind stays on the invoice's own page. What waits for an
+    // approval cannot be matched yet, so it counts in the credit shown and
+    // not here (the payments and the credit are both in the ledger's currency).
+    final waiting = creditMinorOf(payments.where((p) => p.waits));
     final holds =
         credit != null &&
-        holdsUnassignedMoney(credit: credit!, customerInvoices: mine);
+        holdsUnassignedMoney(
+          credit: {for (final c in credit!.entries) c.key: c.value - waiting},
+          customerInvoices: mine,
+        );
     final action = holds
         ? InvoiceAction.match
         // Not read yet: who holds money is unknown, so nobody is reminded.
@@ -328,7 +335,7 @@ class CustomerPage extends StatelessWidget {
               ),
             ),
             if (holds && onAssign != null)
-              for (final p in payments)
+              for (final p in payments.where((p) => !p.waits))
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton(

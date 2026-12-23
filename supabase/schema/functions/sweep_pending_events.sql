@@ -34,7 +34,7 @@ begin
   for v_id in
     select e.id from public.events e
      where e.workspace_id = p_workspace_id and e.status = 'pending'
-       and e.type = 'invoice_payment'
+       and e.type = 'invoice_payment' and public.match_credit_taken_by(e.id) is null
        and e.action not in ('created','modified')
        and e.created_at < now() - interval '7 days'
   loop
@@ -42,13 +42,14 @@ begin
   end loop;
   insert into public.event_decisions (event_id, member_id, decision, decided_by_system)
   select e.id, null, 'reject', true from public.events e
+    join lateral (select public.match_credit_taken_by(e.id) as number) taken on taken.number is null
     where e.workspace_id = p_workspace_id and e.status = 'pending'
       and e.action not in ('created','modified')
       and e.created_at < now() - interval '7 days';
   update public.events
     set status = 'expired', decided_at = now()
     where workspace_id = p_workspace_id and status = 'pending'
-      and action not in ('created','modified')
+      and action not in ('created','modified') and public.match_credit_taken_by(id) is null
       and created_at < now() - interval '7 days';
 end;
 $function$

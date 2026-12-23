@@ -19,14 +19,16 @@ import '../providers/event_providers.dart';
 ///
 /// Returns null when it landed. On a refusal it returns the server's own
 /// reason — an empty string when the failure carried none — because a
-/// hidden reason cost a debug round-trip once already (#107).
+/// hidden reason cost a debug round-trip once already (#107). [onRefused]
+/// gets the refusal itself, for a caller that has a sentence for it.
 Future<String?> decideEvent(WidgetRef ref, String eventId,
-    {required bool accept}) async {
+    {required bool accept, void Function(Object error)? onRefused}) async {
   try {
     await ref.read(eventRepositoryProvider).respond(eventId, accept: accept);
   } on Object catch (e, st) {
     TraceLogger.instance
         .error('events', 'respond failed', error: e, stackTrace: st);
+    onRefused?.call(e);
     return serverErrorMessage(e) ?? '';
   }
   invalidateDecisionData(ref);
