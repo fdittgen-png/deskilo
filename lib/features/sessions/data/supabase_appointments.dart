@@ -50,7 +50,8 @@ class SupabaseAppointments implements AppointmentPort {
     for (final l in links) {
       final r = JsonReader.of(l, context: 'session_practitioner_services');
       final id = r.string('practitioner_id');
-      if (names[id] case final name?) {
+      // a person books only with a practitioner who agreed to be shown
+      if (names[id] case SessionTeacher(:final name, agreed: true)) {
         (byService[r.string('service_id')] ??= []).add(AppointmentPractitioner(id: id, name: name));
       }
     }

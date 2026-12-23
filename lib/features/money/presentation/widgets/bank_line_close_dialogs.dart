@@ -17,6 +17,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
+import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
 
 /// #5136 L6 -- the payout [line] is the arrival of; null when none is chosen.
@@ -237,7 +238,7 @@ class _BankPairDialogState extends State<_BankPairDialog> {
                       contentPadding: EdgeInsets.zero,
                       title: Text(l10n.bankPairLine(p.account, day.format(p.valueDate))),
                       subtitle: Text(
-                        [money.formatMinor(p.amountCents), if (p.counterpartyName.isNotEmpty) p.counterpartyName]
+                        [money.formatMinor(p.amountCents), ...BankMovementWords.ofPair(p)]
                             .join(' · '),
                       ),
                     ),

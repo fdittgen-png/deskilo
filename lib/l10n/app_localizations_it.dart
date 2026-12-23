@@ -1423,10 +1423,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get appointmentForClientNoServices =>
-      'Non c\'è alcun servizio che Lei possa prenotare per un cliente.';
-
-  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Riservato fino alle $time: paghi l’acconto di $amount (fattura $number) per confermarlo.';
   }
@@ -10088,6 +10084,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consenti corsi pubblici per utenti registrati';
 
   @override
+  String clientClassDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count date in arrivo',
+      one: '$count data in arrivo',
+      zero: 'Nessuna data in arrivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientClassNoDates => 'Questa lezione non ha date in arrivo.';
+
+  @override
+  String clientClassTaken(int taken, int capacity) {
+    return 'Posti occupati: $taken su $capacity';
+  }
+
+  @override
   String clientConsentByStaff(String evidence) {
     return 'Registrato dallo staff per il cliente: $evidence';
   }
@@ -10198,6 +10214,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Apri le schede clienti';
+
+  @override
+  String get clientServicesNone =>
+      'Nessun servizio può ancora essere prenotato.';
 
   @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
@@ -35363,6 +35383,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planBookForLabel => 'Prenota per';
 
   @override
+  String planBookedForDone(String name) {
+    return 'Prenotato per $name.';
+  }
+
+  @override
   String planBookedForPending(String name) {
     return 'Inviato a $name per conferma.';
   }
@@ -40632,8 +40657,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Pagamento registrato: il membro lo conferma dalla sua parte.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Pagamento registrato.';
+
+  @override
   String get registerPaymentHint =>
-      'Un pagamento arrivato allo spazio: lo conferma il membro, o i validatori se la persona non ha un account; poi può essere abbinato a una fattura.';
+      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
 
   @override
   String get registerPaymentMember => 'Membro';
@@ -44180,6 +44208,88 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionAddClientAction => 'Aggiungere un cliente';
+
+  @override
+  String get sessionAddClientBook => 'Prenotare';
+
+  @override
+  String sessionAddClientBooked(String name) {
+    return 'La prenotazione di $name è fatta.';
+  }
+
+  @override
+  String sessionAddClientBooks(String name, String when) {
+    return 'Prenota per $name: $when';
+  }
+
+  @override
+  String get sessionAddClientChecksIn => 'Prenota e registra la presenza ora';
+
+  @override
+  String get sessionAddClientFull => 'La lezione è al completo.';
+
+  @override
+  String sessionAddClientHasPlace(String name) {
+    return '$name ha già un posto in questa lezione.';
+  }
+
+  @override
+  String sessionAddClientIsWaiting(String name) {
+    return '$name è in lista d’attesa per questa lezione.';
+  }
+
+  @override
+  String sessionAddClientNeedsPass(String name) {
+    return 'Nulla paga questa lezione: senza una tessera non si può prenotare per $name.';
+  }
+
+  @override
+  String get sessionAddClientNew => 'il nuovo cliente';
+
+  @override
+  String sessionAddClientOpen(String amount) {
+    return 'Ancora nessun pagamento · $amount da saldare';
+  }
+
+  @override
+  String sessionAddClientOpens(String when) {
+    return 'Può aggiungere una persona quando si apre la registrazione delle presenze: $when';
+  }
+
+  @override
+  String sessionAddClientPays(String payer) {
+    return 'Si paga con: $payer';
+  }
+
+  @override
+  String sessionAddClientPaysLeft(int count, String payer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Si paga con: $payer · $count rimasti',
+      one: 'Si paga con: $payer · $count rimasto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionAddClientReading => 'Lettura di ciò che accade ora';
+
+  @override
+  String get sessionAddClientWait => 'Mettere in lista d’attesa';
+
+  @override
+  String sessionAddClientWaiting(String name, int position) {
+    return '$name è in lista d’attesa, posizione: $position';
+  }
+
+  @override
+  String sessionAddClientWaits(String name) {
+    return 'La lezione è al completo: $name va in lista d’attesa';
+  }
+
+  @override
   String get sessionBookingBook => 'Prenotare';
 
   @override
@@ -46038,9 +46148,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Da $min a $max settimane.';
   }
-
-  @override
-  String get sessionWalkInAction => 'Aggiungere una persona senza prenotazione';
 
   @override
   String sessionWalkInDone(String name) {
@@ -54148,6 +54255,87 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity uscito/i';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count addebiti per $name, $amount, non sono mai stati registrati',
+      one: '1 addebito per $name, $amount, non è mai stato registrato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Registrali',
+      one: 'Registralo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Registrato per $name.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Scartali',
+      one: 'Scartalo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Scartato. Non è stato registrato nulla per $name.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone => 'Non è cambiato nulla. Riprova.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count richieste attendono ancora',
+      one: '1 richiesta attende ancora',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count richieste attendono ancora',
+      one: '1 richiesta attende ancora',
+    );
+    return '$_temp0 $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count pagamenti di $name, $amount, non sono mai stati registrati',
+      one: '1 pagamento di $name, $amount, non è mai stato registrato',
+    );
+    return '$_temp0';
   }
 
   @override

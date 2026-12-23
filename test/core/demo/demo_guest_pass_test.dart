@@ -112,9 +112,9 @@ void main() {
     expect(passInvoiceOf(record, fixture.london.money.invoices).state, PassInvoiceState.credited);
     expect(
       fixture.london.money.eventRepository!.events
-          .any((e) => e.id == sale.paymentEventId && e.type == EventType.payment && e.status == EventStatus.pending),
+          .any((e) => e.id == sale.paymentEventId && e.type == EventType.payment && e.status == EventStatus.confirmed),
       isTrue,
-      reason: 'the money taken at the desk is a payment waiting for its decision',
+      reason: 'the guest has no account to confirm the money taken at the desk: it is booked',
     );
     expect(fixture.reservations.reservations.any((r) => r.memberId == sale.memberId), isFalse,
         reason: 'nothing in Pézenas');

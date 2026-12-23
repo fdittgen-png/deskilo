@@ -316,7 +316,7 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
   /// #4881 -- the subject's own say decides (as respond_to_event): a reservation someone else made for them, or a
   /// payment, a service charge or a usage deletion someone else raised against them. Never their own request: the
   /// owner's rule is that nobody approves their own request unless a rule of the business says so. The event does not know
-  /// whether its subject has a login: without one the server waits for no yes on a payment, and nobody is asked for it here.
+  /// whether its subject has a login: without one the server waits for no yes of theirs, and nobody is asked for it here.
   bool get subjectDecides =>
       !actorIsSubject &&
       (type == EventType.reservation ||

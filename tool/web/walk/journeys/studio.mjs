@@ -159,7 +159,7 @@ async function typeWalkIn(app, t, service, client, isNew) {
   await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
   await app.see(service);
   await app.click(service);
-  await app.tap(t('sessionWalkInAction'));
+  await app.tap(t('sessionAddClientAction'));
   await app.fill(t('sessionClientSearch'), client.first);
   if (isNew) {
     await app.tap(t('sessionClientNew'));

@@ -17,6 +17,7 @@ import '../../application/booking_outcome_observation.dart';
 import '../../application/booking_recovery.dart';
 import '../../domain/series_preview.dart';
 import '../../providers/reservation_providers.dart';
+import '../booked_for_text.dart';
 import '../booking_feedback.dart';
 import '../booking_trace_points.dart';
 import '../widgets/booking_recovery_sheet.dart';
@@ -192,11 +193,7 @@ Future<void> _announce(
   final l10n = context.l10n;
   switch (outcome) {
     case SentForConfirmation(:final subjectMemberId):
-      final who =
-          (ref.read(memberNamesProvider).value ??
-              const <String, String>{})[subjectMemberId] ??
-          '';
-      AppSnack.success(context, l10n.planBookedForPending(who), replace: true);
+      AppSnack.success(context, bookedForText(l10n, ref, subjectMemberId), replace: true);
     case Booked(
       :final reservationId,
       :final checkedIn,

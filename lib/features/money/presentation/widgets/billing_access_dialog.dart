@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
@@ -19,6 +20,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -29,6 +31,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../application/billing_access_commands.dart';
 import '../../domain/billing_access.dart';
 import '../../domain/billing_customer.dart';
+import '../../providers/recorded_billing_customers.dart';
 import 'billing_access_texts.dart';
 
 /// Opens the task for [customer] of [workspaceId]; [now] is the clock the
@@ -262,6 +265,7 @@ class _BillingAccessDialogState extends State<_BillingAccessDialog> {
             for (final g in grants)
               _GrantRow(
                 grant: g,
+                subjectId: widget.customer.subjectId,
                 now: now,
                 busy: _busy,
                 onRevoke: () => _revoke(g),
@@ -295,12 +299,16 @@ class _BillingAccessDialogState extends State<_BillingAccessDialog> {
 class _GrantRow extends StatelessWidget {
   const _GrantRow({
     required this.grant,
+    required this.subjectId,
     required this.now,
     required this.busy,
     required this.onRevoke,
   });
 
   final BillingAccessGrant grant;
+
+  /// The customer whose invoices the account reads.
+  final String subjectId;
   final DateTime now;
   final bool busy;
   final VoidCallback onRevoke;
@@ -333,7 +341,12 @@ class _GrantRow extends StatelessWidget {
       // #4640 -- who accepted it (1101); nothing while it waits
       subtitle: grant.account.isEmpty
           ? null
-          : Text(grant.account, key: ValueKey('billing-access-grant-account-${grant.id}')),
+          : Consumer(
+              builder: (context, ref, _) => Text(
+                ref.watch(recordingPrivacyProvider) ? recordingAccessAccount(subjectId, grant.account) : grant.account,
+                key: ValueKey('billing-access-grant-account-${grant.id}'),
+              ),
+            ),
       trailing: live
           ? TextButton(
               key: ValueKey('billing-access-revoke-${grant.id}'),

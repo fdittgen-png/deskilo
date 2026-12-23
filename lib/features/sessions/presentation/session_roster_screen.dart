@@ -4,8 +4,8 @@
 // mark them as not come (after the start), bring a no-show back. Every rule is the server's (1097); a refusal is worded by
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
 // Once the attendance is closed the page says so, and a person left as not come can only be reported as checked in late:
-// a request validators decide (1178), the place unchanged until they do. #3635 -- and someone who walks in is added
-// from here: booked and checked in in one step. #5254 -- a command whose answer was lost waits on the device: its place
+// a request validators decide (1178), the place unchanged until they do. A client is added from here: booked, and
+// checked in as well once the check-in is open. #5254 -- a command whose answer was lost waits on the device: its place
 // says "not sent yet" (and offers nothing else until it is sent), and a check-in delivered after the close says "needs
 // review" until someone has seen it. #5253 -- the session's logistical note stands above its people. A booked place
 // still to come may be cancelled for the business by whoever manages the bookings or the services. The session's way to
@@ -21,9 +21,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
-import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
@@ -36,11 +34,12 @@ import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
 import 'business_cancel_sheet.dart';
+import 'roster_command_notice.dart';
 import 'roster_place_payment.dart';
+import 'session_add_client_sheet.dart';
 import 'session_join_requests_panel.dart';
 import 'session_note_card.dart';
 import 'session_roster_words.dart';
-import 'session_walk_in_sheet.dart';
 
 class SessionRosterScreen extends ConsumerWidget {
   const SessionRosterScreen({required this.sessionId, super.key});
@@ -179,15 +178,15 @@ class _Places extends ConsumerWidget {
               ),
             ],
           ),
-        // #3635 -- someone who walks in: booked and checked in in one step, while the attendance is open
-        if (mayCheckIn && !roster.closed)
+        // a client added to the class: booked, and checked in as well once the check-in is open
+        if (!roster.closed && (mayCheckIn || mayCancel && !started))
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              key: const ValueKey('roster-walk-in'),
+              key: const ValueKey('roster-add-client'),
               icon: const Icon(Icons.person_add_alt_outlined),
-              label: Text(l10n.sessionWalkInAction),
-              onPressed: () => showWalkInSheet(context, workspaceId: workspaceId, sessionId: roster.sessionId),
+              label: Text(l10n.sessionAddClientAction),
+              onPressed: () => showAddClientSheet(context, workspaceId: workspaceId, sessionId: roster.sessionId),
             ),
           ),
         if (roster.places.isEmpty)
@@ -357,44 +356,19 @@ class _PlaceTile extends ConsumerWidget {
         : l10n.sessionRosterMarkedAbsent(place.person),
   );
 
+  /// Sends [send] and says how it ended.
   Future<void> _run(
     BuildContext context,
     WidgetRef ref,
     Future<RosterCommandOutcome> Function() send,
     String Function(AppLocalizations l10n) done,
-  ) async {
-    final l10n = context.l10n;
-    final outcome = await send();
-    if (!context.mounted) return;
-    switch (outcome) {
-      case RosterCommandDone():
-        ref
-          ..invalidate(sessionRosterProvider)
-          ..invalidate(rosterDayProvider);
-        AppSnack.success(context, done(l10n));
-      case RosterCommandRefused(:final error):
-        // a refusal may mean the roster moved (the attendance closed meanwhile): read it again
-        ref.invalidate(sessionRosterProvider);
-        AppSnack.error(
-          context,
-          knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed,
-        );
-      case RosterCommandQueued():
-        // kept on the device: the place says so, and the roster's next read sends it
-        ref.invalidate(rosterOutboxEntriesProvider);
-        AppSnack.info(context, l10n.sessionRosterQueued(place.person));
-      case RosterCommandLost():
-        AppSnack.error(
-          context,
-          l10n.sessionRosterLost,
-          action: SnackBarAction(
-            key: const ValueKey('roster-send-again'),
-            label: l10n.sessionRosterSendAgain,
-            onPressed: () => _run(context, ref, send, done),
-          ),
-        );
-    }
-  }
+  ) => runRosterCommand(
+    context,
+    ProviderScope.containerOf(context, listen: false),
+    person: place.person,
+    send: send,
+    done: done,
+  );
 }
 
 /// #5254 -- a place's command kept on the device: not sent yet, or delivered after the close and waiting for a decision

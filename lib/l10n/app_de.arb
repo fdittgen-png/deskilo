@@ -697,7 +697,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "Es gibt keine Leistung, die Sie für einen Kunden buchen können.",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentMove": "Verschieben",
   "appointmentMoveTitle": "Einen Termin verschieben",
@@ -5257,6 +5256,9 @@
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "clientClassDates": "{count, plural, =0{Kein kommender Termin} one{{count} kommender Termin} other{{count} kommende Termine}}",
+  "clientClassNoDates": "Dieser Kurs hat keinen kommenden Termin.",
+  "clientClassTaken": "Belegte Plätze: {taken} von {capacity}",
   "clientConsentByStaff": "Vom Team für den Kunden erfasst: {evidence}",
   "clientConsentBySubject": "Vom Kunden in seinem Konto erfasst",
   "clientConsentDocumentVersion": "Fassung des Dokuments",
@@ -5290,6 +5292,7 @@
   "clientRecordsEmpty": "Noch keine Kundenakte.",
   "clientRecordsNew": "Neue Akte",
   "clientRecordsOpen": "Kundenakten öffnen",
+  "clientServicesNone": "Es kann noch keine Leistung gebucht werden.",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
   "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
   "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
@@ -19474,6 +19477,15 @@
   "planAvailabilityLoading": "Öffnungstage werden geprüft…",
   "planBaseFeeLabel": "Monatliche Grundgebühr",
   "planBookForLabel": "Buchen für",
+  "planBookedForDone": "Reserviert für {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Zur Bestätigung an {name} gesendet.",
   "planCancelReservationButton": "Reservierung stornieren",
   "planCappedByNext": "Der Platz ist ab {time} reserviert.",
@@ -22063,7 +22075,11 @@
   "registerPaymentAmount": "Betrag",
   "registerPaymentDate": "Bezahlt am",
   "registerPaymentDone": "Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.",
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentDoneNoAccount": "Zahlung erfasst.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentMethod": "Zahlungsart",
   "registerPaymentSubmit": "Erfassen",
@@ -24686,6 +24702,24 @@
       }
     }
   },
+  "sessionAddClientAction": "Kunden hinzufügen",
+  "sessionAddClientBook": "Buchen",
+  "sessionAddClientBooked": "{name} ist gebucht.",
+  "sessionAddClientBooks": "Bucht {name} für {when}",
+  "sessionAddClientChecksIn": "Bucht und erfasst jetzt",
+  "sessionAddClientFull": "Der Kurs ist voll.",
+  "sessionAddClientHasPlace": "{name} hat bereits einen Platz in diesem Kurs.",
+  "sessionAddClientIsWaiting": "{name} steht auf der Warteliste dieses Kurses.",
+  "sessionAddClientNeedsPass": "Nichts bezahlt diesen Kurs: Ohne Karte kann {name} nicht gebucht werden.",
+  "sessionAddClientNew": "den neuen Kunden",
+  "sessionAddClientOpen": "Noch nicht bezahlt · {amount} offen",
+  "sessionAddClientOpens": "Sie können jemanden hinzufügen, sobald die Erfassung öffnet: {when}",
+  "sessionAddClientPays": "Bezahlt mit: {payer}",
+  "sessionAddClientPaysLeft": "{count, plural, one{Bezahlt mit: {payer} · noch {count}} other{Bezahlt mit: {payer} · noch {count}}}",
+  "sessionAddClientReading": "Es wird gelesen, was jetzt geschieht",
+  "sessionAddClientWait": "Auf die Warteliste setzen",
+  "sessionAddClientWaiting": "{name} steht auf der Warteliste, Platz: {position}",
+  "sessionAddClientWaits": "Der Kurs ist voll: {name} kommt auf die Warteliste",
   "sessionBookingBook": "Buchen",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -25612,7 +25646,6 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
-  "sessionWalkInAction": "Spontanen Teilnehmer hinzufügen",
   "sessionWalkInDone": "{name} ist hinzugefügt und erfasst.",
   "sessionWalkInSubmit": "Hinzufügen und erfassen",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
@@ -29844,6 +29877,97 @@
   "stockWhereIsTransit": "Unterwegs",
   "stockWhereIsTransitLine": "Von {from} nach {to}",
   "stockWhereIsWentOut": "{quantity} hinausgegangen",
+  "stuckChargesLine": "{count, plural, one{1 Leistung für {name}, {amount}, wurde nie gebucht} other{{count} Leistungen für {name}, {amount}, wurden nie gebucht}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Buchen} other{Alle buchen}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Für {name} gebucht.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Verwerfen} other{Alle verwerfen}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Verworfen. Für {name} wurde nichts gebucht.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Es wurde nichts geändert. Versuchen Sie es erneut.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 Anfrage wartet noch} other{{count} Anfragen warten noch}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 Anfrage wartet noch} other{{count} Anfragen warten noch}} auf {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 Zahlung von {name}, {amount}, wurde nie gebucht} other{{count} Zahlungen von {name}, {amount}, wurden nie gebucht}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "subprocessAttendance": "Anwesenheit und Nutzung",
   "subprocessAttendanceDesc": "Anwesenheit erfassen und Check-ins am Tagesende abschließen.",
   "subprocessAvailability": "Öffnungstage und Zeiten",

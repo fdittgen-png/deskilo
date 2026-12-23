@@ -44,6 +44,7 @@ class OpenInvoice {
     required this.currency,
     required this.issuedAt,
     required this.dueCents,
+    this.memberId = '',
     this.frozenQrr,
     this.frozenRf,
   });
@@ -57,6 +58,9 @@ class OpenInvoice {
   /// #5209 — the creditor reference frozen at issue; null on an older
   /// invoice, which is found by the one derived from its number.
   final String? frozenRf;
+
+  /// The customer billed, by the id the lists of names know it under.
+  final String memberId;
   final String memberName;
   final String currency;
   final DateTime issuedAt;
@@ -79,6 +83,7 @@ List<OpenInvoice> openInvoices(
         OpenInvoice(
           id: i.id,
           number: i.number,
+          memberId: i.memberId,
           memberName: i.memberName,
           currency: i.currency,
           issuedAt: i.issuedAt,
@@ -213,10 +218,11 @@ BankMatchSuggestion? exactReferenceMatch(
 }
 
 /// One movement of the work list with what it may settle, computed once
-/// per load of its statement.
+/// per load of its statement from the bank's own words. A page that shows
+/// other words changes [line] afterwards, never what was found.
 @immutable
 class BankWorkItem {
-  const BankWorkItem(this.line, this.suggestions, this.referenceMatch);
+  const BankWorkItem(this.line, this.suggestions, this.referenceMatch, {this.suggestedBill, this.billProposal});
 
   final StoredBankLine line;
   final List<BankMatchSuggestion> suggestions;
@@ -224,6 +230,12 @@ class BankWorkItem {
   /// The one invoice its structured reference names for exactly what it
   /// owes, or null.
   final BankMatchSuggestion? referenceMatch;
+
+  /// The bill suggested for money out, and why; null when none or several fit.
+  final ({BillCandidate bill, BillMatchBasis basis})? suggestedBill;
+
+  /// What a supplier's bill recorded from money out starts with; null for money in.
+  final BankBillProposal? billProposal;
 }
 
 /// The work list of a statement: every movement with its suggestions,
@@ -232,6 +244,9 @@ class BankWorkItem {
 class BankWorkList {
   BankWorkList(List<StoredBankLine> lines, this.open, {required int windowDays})
     : items = _items(lines, open, windowDays);
+
+  /// A list matched before: [items] and [open] as a page shows them.
+  const BankWorkList.matched(this.items, this.open);
 
   final List<OpenInvoice> open;
   final List<BankWorkItem> items;
@@ -244,7 +259,13 @@ class BankWorkList {
     final index = _OpenIndex(open);
     BankWorkItem item(StoredBankLine l) {
       final s = index.suggest(l, windowDays);
-      return BankWorkItem(l, s, exactReferenceMatch(l, s));
+      return BankWorkItem(
+        l,
+        s,
+        exactReferenceMatch(l, s),
+        suggestedBill: suggestedBill(l.billCandidates, amountCents: l.amountCents, counterpartyName: l.counterpartyName),
+        billProposal: l.isMoneyIn ? null : BankBillProposal.of(l),
+      );
     }
 
     return [for (final l in lines) item(l)];

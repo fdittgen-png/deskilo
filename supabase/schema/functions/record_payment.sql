@@ -101,6 +101,8 @@ begin
     v_payload,
     'pending'
   ) returning id into v_event_id;
+  -- confirmed at once for a person without a login, unless somebody else has to decide it
+  perform public.settle_recorded_event(v_event_id);
   return v_event_id;
 end;
 $function$

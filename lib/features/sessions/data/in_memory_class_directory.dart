@@ -55,7 +55,11 @@ class InMemoryClassDirectory implements ClassDirectory {
       final mine = bookings.where((b) => b.sessionId == s.id && b.state != SessionBookingState.cancelled).firstOrNull;
       if (booking != null && mine?.id != booking) continue;
       final audience = ClassAudience.of(choices['$ws/${s.id}'] ?? this.audience.wire);
-      final named = teachers[s.practitionerId];
+      // the directory is read by everybody: only a teacher who agreed is named
+      final named = switch (teachers[s.practitionerId]) {
+        SessionTeacher(:final name, agreed: true) => name,
+        _ => null,
+      };
       if (!manager && audience == ClassAudience.off && mine == null) continue;
       rows.add(ClassListing(
         id: s.id, workspace: ws, name: name(ws), service: s.serviceName, start: s.startsAt, end: s.endsAt,
