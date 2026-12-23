@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.save_room_rental_v1(p_workspace_id uuid, p_office_id uuid, p_supplier_id uuid, p_available_from date, p_available_until date, p_cost_kind text, p_cost_cents bigint, p_period text, p_status text, p_document_id uuid, p_revision integer, p_audience_all boolean DEFAULT false)
+CREATE OR REPLACE FUNCTION public.save_room_rental_v1(p_workspace_id uuid, p_office_id uuid, p_supplier_id uuid, p_available_from date, p_available_until date, p_cost_kind text, p_cost_cents bigint, p_period text, p_status text, p_document_id uuid, p_revision integer, p_audience_all boolean DEFAULT false, p_open_to_customers boolean DEFAULT NULL::boolean)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -48,10 +48,11 @@ begin
   if r.id is null then
     insert into public.room_rentals
       (workspace_id, office_id, supplier_id, available_from, available_until, cost_kind, cost_cents,
-       period, currency, status, document_id, audience_all)
+       period, currency, status, document_id, audience_all, open_to_customers)
     values (p_workspace_id, o.id, p_supplier_id, p_available_from, p_available_until,
             coalesce(p_cost_kind, 'fixed_per_period'), coalesce(p_cost_cents, 0), coalesce(p_period, 'month'),
-            v_ws_currency, coalesce(p_status, 'draft'), p_document_id, coalesce(p_audience_all, false))
+            v_ws_currency, coalesce(p_status, 'draft'), p_document_id, coalesce(p_audience_all, false),
+            coalesce(p_open_to_customers, false))
     returning * into r;
   else
     if r.revision <> coalesce(p_revision, 0) then raise exception 'the rental changed meanwhile'; end if;
@@ -59,7 +60,8 @@ begin
        set supplier_id = p_supplier_id, available_from = p_available_from, available_until = p_available_until,
            cost_kind = coalesce(p_cost_kind, cost_kind), cost_cents = coalesce(p_cost_cents, cost_cents),
            period = coalesce(p_period, period), status = coalesce(p_status, status),
-           document_id = p_document_id, audience_all = coalesce(p_audience_all, audience_all), revision = revision + 1
+           document_id = p_document_id, audience_all = coalesce(p_audience_all, audience_all),
+           open_to_customers = coalesce(p_open_to_customers, open_to_customers), revision = revision + 1
      where id = r.id returning * into r;
   end if;
   return public.room_rental_json(r);
