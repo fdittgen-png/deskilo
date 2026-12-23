@@ -2,7 +2,7 @@
 --
 -- Tax due on payment (France): an invoice paid on two days is declared in two months, each with its own part.
 begin;
-select plan(13);
+select plan(14);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -208,5 +208,31 @@ select is(pg_temp.declared('2026-11-01','2026-11-30','{S1,S2}'), 3000::bigint, '
 select is(pg_temp.declared('2026-12-01','2026-12-31','{S1,S2}'), 7000::bigint, 'and December 70.00');
 select is(pg_temp.declared('2026-01-01','2026-12-31','{C}'), 10000::bigint, 'the year: 100.00');
 select is(pg_temp.declared('2026-01-01','2026-12-31','{S1,S2}'), 10000::bigint, 'the year, grouped: 100.00');
+-- Both months filed after the second payment while a grouping's tax was all dated on its last day: November held nothing
+-- of it, December the whole 100.00. The return after them corrects both.
+create or replace function pg_temp.filed_late() returns void language plpgsql as $f$
+declare r record;
+begin
+  update public.workspaces set vat_regime = 'vat_registered' where id = pg_temp.u(10);
+  for r in select * from (values ('2026-11-01'::date, '2026-11-30'::date), ('2026-12-01', '2026-12-31')) x(a, b) loop
+    perform pg_temp.command(format('select public.save_vat_declaration(%L, %L, %L)::text', pg_temp.u(10), r.a, r.b));
+    perform pg_temp.command(format('select public.mark_vat_declaration_submitted(%L, ''manual'', ''N'')::text',
+      (select id from public.vat_declarations where workspace_id = pg_temp.u(10) and period_start = r.a)));
+  end loop;
+  -- the filed lines as the former rule wrote them
+  set local session_replication_role = replica;
+  delete from public.vat_return_entries e where e.workspace_id = pg_temp.u(10) and e.invoice_id in (pg_temp.id('S1'), pg_temp.id('S2'));
+  insert into public.vat_return_entries (workspace_id, company_id, declaration_id, direction, invoice_id, tax_point, percent, category, credit_note, correction, gross_cents, net_cents)
+  select d.workspace_id, d.company_id, d.id, 'output', pg_temp.id(x.n), '2026-12-06', 20, 'S', false, false, x.gross, x.net
+    from public.vat_declarations d cross join (values ('S1', 6000, 5000), ('S2', 4000, 3333)) x(n, gross, net)
+   where d.workspace_id = pg_temp.u(10) and d.period_start = '2026-12-01';
+  set local session_replication_role = origin;
+end
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.after('select pg_temp.filed_late()', $q$ select string_agg(x.day || ' ' || x.cents, ', ' order by x.day) from (
+    select a.tax_point as day, sum(a.gross_cents) as cents from public.vat_return_lines(pg_temp.u(10), '2027-01-01','2027-01-31') a
+     where a.correction and a.invoice_id in (pg_temp.id('S1'), pg_temp.id('S2')) group by 1) x $q$),
+  '2026-11-16 3000, 2026-12-06 -3000', 'both months filed under the former rule: the next return adds 30.00 to November and takes 30.00 from December');
 select * from finish();
 rollback;

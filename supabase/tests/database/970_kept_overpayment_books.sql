@@ -3,7 +3,7 @@
 -- A receipt above its invoice, the rest kept as the customer's credit and used on a second invoice: the bank account shows
 -- the money once, on the day it came in, and each month's entries balance. Rolled back.
 begin;
-select plan(10);
+select plan(29);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -161,8 +161,6 @@ begin
   -- another customer: 60.00 of 100.00 in November, the rest in December, all real money
   perform pg_temp.bill('2026-11-13 11:00+01', 'C', 10000, 13);
   perform pg_temp.pay('2026-11-15 10:00+01', 'C', 6000, 'under_accepted', 13);
-  raise warning 'NOVEMBER BEFORE THE SECOND RECEIPT %', (select string_agg(concat_ws(' ', e->>'kind', e->>'number', e->>'day', (select string_agg(concat_ws(' ', l->>'role', l->>'debit_cents', l->>'credit_cents'), ', ') from jsonb_array_elements(e->'lines') l)), ' ; ')
-    from jsonb_array_elements(pg_temp.run_as(1, format('select public.compute_postings(%L, %L, ''2026-11-01'', ''2026-11-30'')::text', pg_temp.u(10), pg_temp.u(21)))::jsonb -> 'postings') e where e ->> 'document_id' = pg_temp.id('C')::text);
   perform set_config('t.nov', (select sum((l->>'debit_cents')::bigint)::text from jsonb_array_elements(pg_temp.run_as(1, format('select public.compute_postings(%L, %L, ''2026-11-01'', ''2026-11-30'')::text', pg_temp.u(10), pg_temp.u(21)))::jsonb -> 'postings') e, jsonb_array_elements(e->'lines') l where e ->> 'document_id' = pg_temp.id('C')::text and l->>'role'='bank'), false);
   perform pg_temp.receive('2026-12-06 10:00+01', 'P-C2', 4000, 13);
   perform pg_temp.command(format('select public.match_invoice(%L, %L, ''exact'', '''')::text', pg_temp.id('C'), pg_temp.money('P-C2')));
@@ -183,7 +181,6 @@ create or replace function pg_temp.off(p_from date, p_to date) returns bigint la
      from jsonb_array_elements(e -> 'lines') l) as d from jsonb_array_elements(pg_temp.books(p_from, p_to)) e) x
 $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
-do $x$ begin raise warning 'ENTRIES %', (select string_agg(concat_ws(' ', e->>'kind', e->>'day', e->>'number', (select string_agg(concat_ws(' ', l->>'role', l->>'debit_cents', '/', l->>'credit_cents'), ', ') from jsonb_array_elements(e->'lines') l)), E'\n') from jsonb_array_elements(pg_temp.books('2026-11-01','2026-12-31')) e); end $x$;
 select is(pg_temp.acc('2026-11-01','2026-11-30','bank','{A,B}'), 15000::bigint, 'November: the bank account shows the 150.00 that came in');
 select is(pg_temp.acc('2026-12-01','2026-12-31','bank','{A,B}'), 0::bigint, 'December: using the credit moves nothing on the bank account');
 select is(pg_temp.acc('2026-11-01','2026-12-31','bank','{A,B}'), 15000::bigint, 'both months: 150.00 once');
@@ -194,5 +191,101 @@ select is(pg_temp.acc('2026-11-01','2026-11-30','bank','{C}'), 6000::bigint, 'tw
 select is(pg_temp.acc('2026-12-01','2026-12-31','bank','{C}'), 4000::bigint, 'and December its 40.00');
 select is(pg_temp.section('2026-11-01','2026-12-31','postings') ->> 'state', 'clean', 'what the check of the period says of it');
 select is(current_setting('t.nov'), '6000', 'November read before the second receipt: 60.00');
+-- ── a grouping paid above its total ──
+-- a payment of its own name, applied and dated
+create or replace function pg_temp.part(p_at timestamptz, p_number text, p_name text, p_cents int, p_resolution text) returns void language plpgsql as $f$
+begin
+  perform pg_temp.receive(p_at, p_name, p_cents, 13);
+  perform pg_temp.command(format('select public.match_invoice(%L, %L, %L, ''note'')::text', pg_temp.id(p_number), pg_temp.money(p_name), p_resolution));
+  perform pg_temp.dated(p_at);
+end
+$f$;
+do $f$
+begin
+  perform pg_temp.bill('2026-11-03 10:00+01', 'G1', 6000, 13, null, 'EUR', null, '[{"percent": 20, "category": "S", "gross_cents": 6000, "net_cents": 5000, "vat_cents": 1000}]');
+  perform pg_temp.bill('2026-11-03 11:00+01', 'G2', 4000, 13, null, 'EUR', null, '[{"percent": 20, "category": "S", "gross_cents": 4000, "net_cents": 3333, "vat_cents": 667}]');
+  perform pg_temp.bill('2026-11-04 10:00+01', 'G', 10000, 13);
+  set local session_replication_role = replica;
+  update public.invoices set kind = 'settlement', settles = jsonb_build_array(
+    jsonb_build_object('invoice_id', pg_temp.id('G1'), 'number', 'G1', 'total_cents', 6000),
+    jsonb_build_object('invoice_id', pg_temp.id('G2'), 'number', 'G2', 'total_cents', 4000)) where id = pg_temp.id('G');
+  update public.invoices set settled_by_invoice_id = pg_temp.id('G') where id in (pg_temp.id('G1'), pg_temp.id('G2'));
+  set local session_replication_role = origin;
+  perform pg_temp.part('2026-11-17 10:00+01', 'G', 'P-G', 15000, 'over_credit_note');
+end
+$f$;
+select is(pg_temp.acc('2026-11-01','2026-11-30','bank','{G1,G2}'), 15000::bigint, 'a grouping of 100.00 paid with 150.00: the bank account shows the 150.00');
+select is(pg_temp.acc('2026-11-01','2026-11-30','bank','{G2}'), 9000::bigint, 'what is above the total stands with the last invoice');
+select is((select sum(a.gross_cents)::bigint from public.vat_return_amounts(pg_temp.u(10), '2026-01-01', '2026-12-31') a
+            where a.invoice_id in (pg_temp.id('G1'), pg_temp.id('G2'))), 10000::bigint, 'the tax counts the 100.00 that are owed');
+
+-- ── months closed while the books summed the payments ──
+do $f$
+begin
+  -- 30.00 in October, 30.00 in November, 40.00 in December
+  perform pg_temp.bill('2026-10-01 10:00+02', 'D', 10000, 13);
+  perform pg_temp.part('2026-10-10 10:00+02', 'D', 'P-D1', 3000, 'under_accepted');
+  perform pg_temp.part('2026-11-10 10:00+01', 'D', 'P-D2', 3000, 'under_accepted');
+  perform pg_temp.part('2026-12-10 10:00+01', 'D', 'P-D3', 4000, 'exact');
+  -- 30.00 twice in November, 40.00 in December
+  perform pg_temp.bill('2026-10-02 10:00+02', 'E', 10000, 13);
+  perform pg_temp.part('2026-11-10 11:00+01', 'E', 'P-E1', 3000, 'under_accepted');
+  perform pg_temp.part('2026-11-20 10:00+01', 'E', 'P-E2', 3000, 'under_accepted');
+  perform pg_temp.part('2026-12-10 11:00+01', 'E', 'P-E3', 4000, 'exact');
+end
+$f$;
+-- closes the month of p_from at p_at, marked or not, and reopened or not
+create or replace function pg_temp.close(p_from date, p_at timestamptz, p_marked boolean default true, p_reopened boolean default false) returns void language sql as $f$
+  insert into public.book_periods (workspace_id, period_from, period_to, reason, closed_at, receipts_summed, reopened_at, reopened_by_member_id)
+  values (pg_temp.u(10), p_from, (p_from + interval '1 month - 1 day')::date, 'owner', p_at, p_marked,
+          case when p_reopened then p_at + interval '1 hour' end, case when p_reopened then pg_temp.u(11) end)
+$f$;
+-- each month closed before the next payment came in
+create or replace function pg_temp.each_closed(p_december boolean) returns void language plpgsql as $f$
+begin
+  perform pg_temp.close('2026-10-01', '2026-11-05 10:00+01');
+  perform pg_temp.close('2026-11-01', '2026-12-05 10:00+01');
+  if p_december then perform pg_temp.close('2026-12-01', '2026-12-31 23:00+01'); end if;
+end
+$f$;
+-- the bank account in October, November and December
+create or replace function pg_temp.months(p_doc text) returns text language sql as $f$
+  select concat_ws(' ', pg_temp.acc('2026-10-01','2026-10-31','bank',array[p_doc]), pg_temp.acc('2026-11-01','2026-11-30','bank',array[p_doc]),
+                   pg_temp.acc('2026-12-01','2026-12-31','bank',array[p_doc]))
+$f$;
+-- what the check of November names: number, day and difference
+create or replace function pg_temp.named() returns text language sql as $f$
+  select coalesce(string_agg(concat_ws(' ', c ->> 'number', c ->> 'day', c ->> 'difference_cents'), ', ' order by n), 'none')
+    from jsonb_array_elements(pg_temp.section('2026-11-01','2026-11-30','postings') -> 'closed_receipts') with ordinality z(c, n)
+$f$;
+-- the receipts the snapshot tells of a match: null where it tells none
+create or replace function pg_temp.told(p_doc text) returns jsonb language sql as $f$
+  select m -> 'receipts' from jsonb_array_elements(jsonb_path_query_first(
+    pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, ''2026-01-01'', ''2026-12-31'')::text', pg_temp.u(10)))::jsonb, '$.**.matches ? (@.type() == "array")')) m
+   where m ->> 'invoice_id' = pg_temp.id(p_doc)::text
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+select is(pg_temp.months('D'), '3000 3000 4000', 'nothing closed: each payment in its month');
+select is(pg_temp.after('select pg_temp.each_closed(true)', $q$ select pg_temp.months('D') $q$), '3000 6000 10000', 'each month closed before the next payment keeps its sum');
+select is(pg_temp.after('select pg_temp.each_closed(false)', $q$ select pg_temp.months('D') $q$), '3000 6000 4000', 'December open: its own 40.00');
+select is(pg_temp.after('select pg_temp.each_closed(false)', $q$ select pg_temp.months('E') $q$), '0 6000 4000', 'two payments in the closed November: 60.00');
+select is(pg_temp.after('select pg_temp.each_closed(false)', $q$ select count(*) from jsonb_array_elements(pg_temp.books('2026-11-01','2026-11-30')) e
+  where e ->> 'document_id' = pg_temp.id('E')::text and e ->> 'journal' = 'bank' and e ->> 'date' = '2026-11-20' and not e ? 'part' $q$), '1', 'in one entry, on the day of the last');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-15 10:00+01') $q$, $q$ select pg_temp.months('E') $q$), '0 0 4000', 'November closed only after the December payment: nothing');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false) $q$, $q$ select pg_temp.months('E') $q$), '0 6000 4000', 'closed under the present rule: each payment');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', true, true), pg_temp.close('2026-11-01', '2026-12-16 10:00+01', false) $q$,
+  $q$ select pg_temp.months('D') $q$), '3000 3000 4000', 'reopened and closed again: each payment in its month');
+select is(pg_temp.after('select pg_temp.each_closed(false)', 'select pg_temp.named()'), 'D 2026-11-10 3000, G2 2026-11-17 -5000', 'the check names what November shows too much, and what a grouping lacks');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-15 10:00+01') $q$, 'select pg_temp.named()'),
+  'D 2026-11-10 -3000, C 2026-11-15 -6000, G2 2026-11-17 -5000, E 2026-11-20 -6000', 'and what a November closed late lacks');
+select is(pg_temp.section('2026-11-01','2026-11-30','postings') ? 'closed_receipts', false, 'nothing closed: the answer has no such list');
+select ok(pg_temp.told('A') is null, 'the snapshot: one plain payment needs no receipts');
+select is(pg_temp.told('B'), '[]'::jsonb, 'paid from a credit: none');
+select is((select string_agg(concat_ws(' ', r ->> 'day', r ->> 'cents', r ->> 'part'), ', ') from jsonb_array_elements(pg_temp.told('C')) r),
+  '2026-11-15 6000, 2026-12-06 4000 2', 'two payments: two receipts');
+select is((select string_agg(concat_ws(' ', r ->> 'day', r ->> 'cents'), ', ') from jsonb_array_elements(pg_temp.told('G')) r),
+  '2026-11-17 6000, 2026-11-17 9000', 'a grouping: the receipt of each of its invoices');
+select is(pg_temp.run_as(1, format('select count(*)::text from public.invoice_receipts(%L, ''2026-01-01'', ''2026-12-31'')', pg_temp.u(10))), 'ERR 42501', 'the functions behind it answer no person');
 select * from finish();
 rollback;

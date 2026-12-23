@@ -1,0 +1,7 @@
+# patches compute_postings, vat_return_amounts, accounting_source_snapshot_v1 and period_check_postings at asserted
+# anchors: the receipts of the books, the tax of grouped invoices, the receipts of a match and the closed periods that
+# keep a former amount. pgTAP 970 and 971 run every changed branch.
+accounting_source_snapshot_v1@1395
+compute_postings@1395
+period_check_postings@1395
+vat_return_amounts@1395
