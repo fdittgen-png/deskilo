@@ -221,4 +221,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('two parts of one credit note with one amount are two rows, each booked and undone alone', (tester) async {
+    money.invoices.add(
+      Invoice(
+        id: 'id-CN-1',
+        workspaceId: 'ws-1',
+        memberId: 'm1',
+        number: 'CN-1',
+        issuedAt: DateTime.utc(2026, 10),
+        title: 'CN-1',
+        lines: const [],
+        totalCents: -10000,
+        currency: 'EUR',
+        memberName: 'Demo Member',
+        memberAddress: '',
+        workspaceName: 'Space',
+        workspaceAddress: '',
+        issuerName: 'Space',
+        signature: '',
+      ),
+    );
+    money.creditNoteRefundsStore['id-CN-1'] = [
+      for (final (id, day) in const [('p1', 10), ('p2', 12)])
+        CreditNoteRefund(id: id, invoiceId: 'id-CN-1', amountCents: 4000, paidAt: DateTime.utc(2026, 10, day), way: RefundWay.transfer),
+    ];
+    money.invoiceMatchesStore['id-CN-1'] = InvoiceMatch(
+      invoiceId: 'id-CN-1',
+      paidCents: 8000,
+      resolution: 'refunded',
+      matchedAt: DateTime.utc(2026, 10, 12),
+    );
+    await open(tester, cents: 4000, texts: ['first', 'second']);
+    final (first, second) = (key('bank-out-refund-id-CN-1-p1'), key('bank-out-refund-id-CN-1-p2'));
+    await tapLine(tester);
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull, reason: 'two equal parts: the person chooses');
+    await tap(tester, second);
+    expect(tester.widget<Text>(key('bank-out-equation')).data, allOf(contains('Part of €40.00'), contains('12'), contains('€20.00 still')));
+    expect(find.text('Confirm €40.00 refund for CN-1'), findsOneWidget);
+    await tap(tester, confirm);
+    expect((await line()).refund?.refundId, 'p2');
+    expect(
+      find.descendant(of: key('bank-line-tile-${(await line()).id}'), matching: find.textContaining('Part of €40.00 paid back on')),
+      findsOneWidget,
+      reason: 'the movement names the part it paid back',
+    );
+    await tapLine(tester, 1);
+    expect(second, findsNothing);
+    await tap(tester, first);
+    await tap(tester, confirm);
+    expect((await line(1)).refund?.refundId, 'p1');
+    // The undo of the first movement frees its part and leaves the other.
+    await tapLine(tester);
+    await tester.enterText(key('bank-undo-reason'), 'Another transfer');
+    await tap(tester, key('bank-undo-confirm'));
+    expect([for (final r in (await line()).refundCandidates) r.refundId], ['p2']);
+    expect((await line(1)).refund?.refundId, 'p1');
+  });
 }
