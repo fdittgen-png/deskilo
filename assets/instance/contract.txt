@@ -4632,7 +4632,7 @@ routine public.app_availability_v1() -> jsonb | function | definer | stable | ex
 routine public.app_floor_raise_check(p_number integer) -> void | function | definer | stable | exec:service_role | body:5d46e8d8ca34
 routine public.app_floor_raise_earliest(p_number integer) -> date | function | definer | stable | exec:service_role | body:b2a1cab0b46f
 routine public.app_promised_channels() -> text[] | function | definer | stable | exec:service_role | body:fd210957288b
-routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f3b2ae684a68
+routine public.apply_business_kind_v1(p_workspace uuid, p_request_id uuid, p_kind text, p_more_kinds text, p_reviewed_version integer, p_reviewed_digest text, p_flags jsonb, p_expected jsonb, p_shop_type text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:684d64a40468
 routine public.apply_declared_payment_claim() -> trigger | function | definer | volatile | exec:service_role | body:77ed10671be0
 routine public.apply_due_member_term_changes(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:7d7ca9ea50b9
 routine public.apply_expense_occurrence_decision() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:7345bbfc47c5

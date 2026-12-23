@@ -3664,7 +3664,8 @@ const Map<String, String> retiredSettingKeys = {
 /// #5297 -- a later migration's change to the choices of a row it did not create. The row above keeps what its
 /// creating migration wrote (that block never changes); the registry, the compile-time defaults and the editor read
 /// the newest revision, and the migration [since] names carries its block: one idempotent update per revision.
-typedef SettingRevision = ({String key, String since, List<String> choices});
+/// [defaultValue] is the value a business without a stored one reads from then on; null leaves the default as it is.
+typedef SettingRevision = ({String key, String since, List<String> choices, String? defaultValue});
 
 /// Every revision, oldest first.
 const List<SettingRevision> settingRevisions = [
@@ -3673,6 +3674,14 @@ const List<SettingRevision> settingRevisions = [
     key: 'locale.default_currency',
     since: 'default_currency_drops_bgn',
     choices: ['EUR', 'CZK', 'DKK', 'HUF', 'PLN', 'RON', 'SEK', 'CHF', 'NOK', 'GBP', 'USD', 'CAD'],
+    defaultValue: null,
+  ),
+  // A shop that is none of the named types is another shop, and a new one starts as that: no type is guessed for it.
+  (
+    key: 'business.shop_type',
+    since: 'one_yes_for_a_kind',
+    choices: ['grocery', 'bakery', 'butcher', 'florist', 'corner_shop', 'wholesale', 'other'],
+    defaultValue: 'other',
   ),
 ];
 
@@ -3683,7 +3692,7 @@ SettingSeed _revised(SettingSeed r) {
   return (
     key: r.key,
     type: r.type,
-    defaultValue: r.defaultValue,
+    defaultValue: revisions.map((v) => v.defaultValue).nonNulls.lastOrNull ?? r.defaultValue,
     min: r.min,
     max: r.max,
     unit: r.unit,
@@ -3738,10 +3747,15 @@ String settingRevisionSql(String since) => [
   for (final v in settingRevisions)
     if (v.since == since)
       'update public.setting_definitions\n'
-          '   set choices = ${_q(jsonEncode(v.choices))}::jsonb\n'
+          '   set choices = ${_q(jsonEncode(v.choices))}::jsonb${_newDefault(v, ', default_value =')}\n'
           ' where key = ${_q(v.key)}\n'
-          '   and choices is distinct from ${_q(jsonEncode(v.choices))}::jsonb;',
+          '   and ${v.defaultValue == null ? '' : '('}choices is distinct from ${_q(jsonEncode(v.choices))}::jsonb'
+          '${v.defaultValue == null ? '' : '${_newDefault(v, ' or default_value is distinct from')})'};',
 ].join('\n');
+
+/// The default of [v] after [words], or nothing for a revision that leaves the default as it is.
+String _newDefault(SettingRevision v, String words) =>
+    v.defaultValue == null ? '' : '$words ${_q(jsonEncode(v.defaultValue))}::jsonb';
 
 const revisionBegin = '-- BEGIN GENERATED REVISION (dart run tool/build_settings_seed.dart)';
 const revisionEnd = '-- END GENERATED REVISION';

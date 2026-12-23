@@ -36,7 +36,7 @@
   "@settingLabelBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
-  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.",
+  "settingHintBusinessShopType": "Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.",
   "@settingHintBusinessShopType": {
     "description": "#4365 G16 the shop business kind"
   },
@@ -47,5 +47,13 @@
   "settingHintStockWeighedGoods": "On: a new stock item is proposed in kilograms instead of pieces (a butcher, a bakery, a grocery counter). Any item can still be given another unit.",
   "@settingHintStockWeighedGoods": {
     "description": "#4365 G16 the shop business kind"
+  },
+  "shopTypeWholesale": "Wholesale",
+  "@shopTypeWholesale": {
+    "description": "a type of shop: sells to other businesses"
+  },
+  "shopTypeOther": "Another shop",
+  "@shopTypeOther": {
+    "description": "a type of shop: none of the named ones; what a new shop starts with"
   }
 }

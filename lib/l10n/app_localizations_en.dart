@@ -8663,15 +8663,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'For example: your invoices show VAT and you file VAT returns.';
 
   @override
-  String businessKindAndMore(String list, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$list and $count more',
-      one: '$list and 1 more',
-    );
-    return '$_temp0';
+  String get businessKindBetaOnce =>
+      'These functions are in beta: tell us when something is wrong.';
+
+  @override
+  String businessKindBrings(String feature, String features) {
+    return 'Ticked as well, because $feature needs it: $features';
   }
+
+  @override
+  String get businessKindComesOn => 'Comes on';
 
   @override
   String get businessKindConsentLater =>
@@ -8709,12 +8710,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Classes and courses: yoga, dance, music, art.';
 
   @override
+  String businessKindFallsWith(String feature, String features) {
+    return 'Not switched on without $feature: $features';
+  }
+
+  @override
   String get businessKindFlagsMoved =>
       'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.';
 
   @override
+  String get businessKindGoesOff => 'Goes off';
+
+  @override
+  String businessKindGoesWith(String feature, String features) {
+    return 'Goes off together with $feature: $features';
+  }
+
+  @override
   String get businessKindHidesNeverDeletes =>
       'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.';
+
+  @override
+  String businessKindInvoicesWait(String country) {
+    return 'Invoices wait until this app can use the national channel of $country.';
+  }
 
   @override
   String businessKindKeepPlaces(int floors) {
@@ -8726,6 +8745,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'Keep place booking: the floor and its bookings stay as they are',
     );
     return '$_temp0';
+  }
+
+  @override
+  String businessKindListAnd(String list, String last) {
+    return '$list and $last';
   }
 
   @override
@@ -8753,22 +8777,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessKindNameStudio => 'Studio';
 
   @override
-  String get businessKindNoBookingYet =>
-      'Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.';
-
-  @override
   String get businessKindNoChange => 'The features stay as they are.';
 
   @override
-  String businessKindPlacesOff(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'everything about places — seats, floor plan, kiosk, rooms ($count features)',
-      one: 'everything about places — seats, floor plan, kiosk, rooms (1 feature)',
-    );
-    return '$_temp0';
+  String businessKindNoTill(String country) {
+    return 'There is no till for $country yet.';
   }
 
   @override
@@ -8780,20 +8793,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'The kind was saved, but its features were not changed: they changed meanwhile. Review them in Features.';
 
   @override
-  String get businessKindShowAll => 'Show all';
+  String get businessKindShopTypeNotSaved =>
+      'The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.';
 
   @override
-  String businessKindSwitchesOff(String features) {
-    return 'Switches off: $features';
-  }
+  String get businessKindStaysOn => 'Stays on';
 
   @override
-  String businessKindSwitchesOn(String features) {
-    return 'Switches on: $features';
+  String businessKindStaysWith(String feature, String features) {
+    return 'Stays on together with $feature: $features';
   }
 
   @override
   String get businessKindTitle => 'What kind of business is it?';
+
+  @override
+  String get businessKindUse => 'Use this';
+
+  @override
+  String businessKindWorksHere(int count, String features) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$features work here.',
+      one: '$features works here.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get businessLinkAlreadyDecided =>
@@ -19377,6 +19403,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featuresTitle => 'Features';
+
+  @override
+  String get featuresTogetherFind => 'Find a function';
+
+  @override
+  String get featuresTogetherIntro =>
+      'Tick the functions you want. What they need comes on with them.';
+
+  @override
+  String get featuresTogetherNone =>
+      'Every function this business can use is on.';
+
+  @override
+  String get featuresTogetherTitle => 'Switch on together';
 
   @override
   String get featuresViewProcesses => 'Processes';
@@ -47168,7 +47208,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintBusinessShopType =>
-      'Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.';
+      'Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.';
 
   @override
   String get settingHintCalendarRangeDays =>
@@ -50923,6 +50963,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopTypeGrocery => 'Grocery';
+
+  @override
+  String get shopTypeOther => 'Another shop';
+
+  @override
+  String get shopTypeWholesale => 'Wholesale';
 
   @override
   String get shortcutClose => 'Close';

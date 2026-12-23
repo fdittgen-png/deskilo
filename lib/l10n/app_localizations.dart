@@ -13066,11 +13066,23 @@ abstract class AppLocalizations {
   /// **'For example: your invoices show VAT and you file VAT returns.'**
   String get businessExampleVatRegistered;
 
-  /// #3550 a shortened list: {list} is the first names, {count} how many more
+  /// once above the lists of the kind sheet: the functions are in beta
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{list} and 1 more} other{{list} and {count} more}}'**
-  String businessKindAndMore(String list, int count);
+  /// **'These functions are in beta: tell us when something is wrong.'**
+  String get businessKindBetaOnce;
+
+  /// after ticking {feature}: the functions ticked with it because it needs them
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked as well, because {feature} needs it: {features}'**
+  String businessKindBrings(String feature, String features);
+
+  /// heading of the functions that come on with the kind, a box each
+  ///
+  /// In en, this message translates to:
+  /// **'Comes on'**
+  String get businessKindComesOn;
 
   /// #3550 the line under the beta features: they can be switched on later
   ///
@@ -13126,11 +13138,29 @@ abstract class AppLocalizations {
   /// **'Classes and courses: yoga, dance, music, art.'**
   String get businessKindDescStudio;
 
+  /// after unticking {feature} among those that come on: the functions unticked with it
+  ///
+  /// In en, this message translates to:
+  /// **'Not switched on without {feature}: {features}'**
+  String businessKindFallsWith(String feature, String features);
+
   /// #3713 the kind confirmation was refused whole: the features moved meanwhile, nothing saved
   ///
   /// In en, this message translates to:
   /// **'Nothing was saved: the features changed since you opened this. Look at the choice again and confirm it.'**
   String get businessKindFlagsMoved;
+
+  /// heading of the functions that go off with the kind, a box each
+  ///
+  /// In en, this message translates to:
+  /// **'Goes off'**
+  String get businessKindGoesOff;
+
+  /// after ticking {feature} among those that go off: the functions that go off with it
+  ///
+  /// In en, this message translates to:
+  /// **'Goes off together with {feature}: {features}'**
+  String businessKindGoesWith(String feature, String features);
 
   /// #4619 the kind sheet: switching off hides, never deletes
   ///
@@ -13138,11 +13168,23 @@ abstract class AppLocalizations {
   /// **'Switching a feature off hides it; nothing is deleted, and switching it back on shows it as it was.'**
   String get businessKindHidesNeverDeletes;
 
+  /// after what works: invoices of this country wait for its national channel
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices wait until this app can use the national channel of {country}.'**
+  String businessKindInvoicesWait(String country);
+
   /// #4619 the kind sheet: places in use are kept unless unticked
   ///
   /// In en, this message translates to:
   /// **'{floors, plural, one{Keep place booking: the floor and its bookings stay as they are} other{Keep place booking: the {floors} floors and their bookings stay as they are}}'**
   String businessKindKeepPlaces(int floors);
+
+  /// the last joint of a list inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {last}'**
+  String businessKindListAnd(String list, String last);
 
   /// #3550 the optional further kinds below the primary one
   ///
@@ -13192,23 +13234,17 @@ abstract class AppLocalizations {
   /// **'Studio'**
   String get businessKindNameStudio;
 
-  /// #3550 under the proposal of a kind without places: what this version does not do yet, and what it gives today
-  ///
-  /// In en, this message translates to:
-  /// **'Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.'**
-  String get businessKindNoBookingYet;
-
   /// #3550 the proposal of a kind that changes no feature
   ///
   /// In en, this message translates to:
   /// **'The features stay as they are.'**
   String get businessKindNoChange;
 
-  /// #3550 what a kind without places switches off, in one phrase; {count} features in all
+  /// the kind proposes a till and the country has none yet
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{everything about places — seats, floor plan, kiosk, rooms (1 feature)} other{everything about places — seats, floor plan, kiosk, rooms ({count} features)}}'**
-  String businessKindPlacesOff(int count);
+  /// **'There is no till for {country} yet.'**
+  String businessKindNoTill(String country);
 
   /// #4168 the freelancer business kind and its review
   ///
@@ -13222,29 +13258,41 @@ abstract class AppLocalizations {
   /// **'The kind was saved, but its features were not changed: they changed meanwhile. Review them in Features.'**
   String get businessKindSavedFlagsRefused;
 
-  /// #3550 the disclosure that lists every feature name of the proposal
+  /// an older server saved the kind and refused the type of shop
   ///
   /// In en, this message translates to:
-  /// **'Show all'**
-  String get businessKindShowAll;
+  /// **'The kind of business is saved. The type of shop is not: your server is older than this app. Choose the type again once the server is updated.'**
+  String get businessKindShopTypeNotSaved;
 
-  /// #3550 the proposal's sentence of features it switches off; {features} is a list or the places phrase
+  /// heading of the functions that are on today, are not part of the kind and stay on; names only
   ///
   /// In en, this message translates to:
-  /// **'Switches off: {features}'**
-  String businessKindSwitchesOff(String features);
+  /// **'Stays on'**
+  String get businessKindStaysOn;
 
-  /// #3550 the proposal's sentence of features it switches on; {features} is a list of feature names
+  /// after unticking {feature} among those that go off: the functions that stay on with it
   ///
   /// In en, this message translates to:
-  /// **'Switches on: {features}'**
-  String businessKindSwitchesOn(String features);
+  /// **'Stays on together with {feature}: {features}'**
+  String businessKindStaysWith(String feature, String features);
 
   /// #3550 the kind chooser's title, in settings and the setup guide
   ///
   /// In en, this message translates to:
   /// **'What kind of business is it?'**
   String get businessKindTitle;
+
+  /// the one button of the kind sheet: uses the kind with the ticked functions
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get businessKindUse;
+
+  /// the functions of the kind that work in a country whose invoices wait
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{features} works here.} other{{features} work here.}}'**
+  String businessKindWorksHere(int count, String features);
 
   /// #4168 refusal: the link was decided the other way.
   ///
@@ -30408,6 +30456,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Features'**
   String get featuresTitle;
+
+  /// the search field in it
+  ///
+  /// In en, this message translates to:
+  /// **'Find a function'**
+  String get featuresTogetherFind;
+
+  /// under that title
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the functions you want. What they need comes on with them.'**
+  String get featuresTogetherIntro;
+
+  /// its text when no function is off
+  ///
+  /// In en, this message translates to:
+  /// **'Every function this business can use is on.'**
+  String get featuresTogetherNone;
+
+  /// Features page: the button and the title of the task that switches several functions on with one press
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on together'**
+  String get featuresTogetherTitle;
 
   /// #1327 the process-first overview of the Features screen
   ///
@@ -73289,7 +73361,7 @@ abstract class AppLocalizations {
   /// #4365 G16 the shop business kind
   ///
   /// In en, this message translates to:
-  /// **'Grocery, bakery, butcher, florist or corner shop. It changes the words and examples the app shows, never what it does.'**
+  /// **'Grocery, bakery, butcher, florist, corner shop, wholesale or another shop. It changes the words and examples the app shows, never what it does.'**
   String get settingHintBusinessShopType;
 
   /// #2487 settings: Setting hint.
@@ -79164,6 +79236,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grocery'**
   String get shopTypeGrocery;
+
+  /// a type of shop: none of the named ones; what a new shop starts with
+  ///
+  /// In en, this message translates to:
+  /// **'Another shop'**
+  String get shopTypeOther;
+
+  /// a type of shop: sells to other businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Wholesale'**
+  String get shopTypeWholesale;
 
   /// #3610 a line of the keys overlay: what the key does
   ///

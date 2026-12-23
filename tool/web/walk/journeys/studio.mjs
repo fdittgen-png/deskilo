@@ -252,7 +252,7 @@ export default {
     await createBusiness(owner, t, 'Yoga Lumen', { country: t('countryNameFR') });
     await becomeStudio(owner, t);
     await switchOn(owner, t, [
-      'featureStandaloneInvoicingTitle', 'featureVatDeclarationsTitle', 'featureBankImportTitle',
+      'featureVatDeclarationsTitle', 'featureBankImportTitle', // the invoices came on with the studio
     ]);
     await registerForVat(owner, t);
     await openStudio(owner, t);

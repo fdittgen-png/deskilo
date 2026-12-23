@@ -71,13 +71,15 @@ abstract interface class BusinessKindRepository {
   /// #4168 — the confirmation as one recorded request (`apply_business_kind_v1`,
   /// 0835): the server checks the reviewed profile, saves the kind, writes the
   /// features against the read-set and records what each stage did. Throws
-  /// [BusinessKindApplyUnsupported] on a server from before it.
+  /// [BusinessKindApplyUnsupported] on a server from before it. [shopType] is stored in the same write; a server that
+  /// does not take it yet stores the rest and [BusinessKindApplied.shopTypeStored] is false.
   Future<BusinessKindApplied> applyKind(
     String workspaceId, {
     required String requestId,
     required ReviewedKind reviewed,
     required Map<String, bool> flags,
     required Map<String, bool> expected,
+    String? shopType,
   });
 }
 
@@ -107,7 +109,11 @@ class BusinessKindApplied {
     required this.flagsStage,
     this.refusal = '',
     this.moved = const [],
+    this.shopTypeStored = true,
   });
+
+  /// Whether the server took the type of shop with the kind; true when none was sent.
+  final bool shopTypeStored;
 
   /// `applied`, `no_change` or `refused`.
   final String kindStage;
@@ -124,6 +130,15 @@ class BusinessKindApplied {
   /// #3713 -- the whole confirmation was refused because the features moved meanwhile: nothing was written, the kind
   /// included (1170). A server from before writes the kind and refuses only the features ([flagsRefused]).
   bool get flagsMoved => kindRefused && refusal == 'flags_moved';
+
+  /// This answer from a server that did not take the type of shop.
+  BusinessKindApplied withoutShopType() => BusinessKindApplied(
+    kindStage: kindStage,
+    flagsStage: flagsStage,
+    refusal: refusal,
+    moved: moved,
+    shopTypeStored: false,
+  );
 
   /// Whether the server refused the kind itself.
   bool get kindRefused => ApplyStage.fromWire(kindStage) == ApplyStage.refused;

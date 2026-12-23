@@ -224,7 +224,7 @@ DemoSetupBooks _mainSetupBooks(DemoFixture fixture) {
 List<Override> _serverOnlyOverrides(DemoFixture fixture) => [
   // #3550 — the five kinds and their profiles.
   businessKindRepositoryProvider.overrideWith(
-    (ref) => DemoBusinessKindRepository(ref.watch(settingsRepositoryProvider)),
+    (ref) => DemoBusinessKindRepository(ref.watch(settingsRepositoryProvider), ref.watch(workspaceRepositoryProvider)),
   ),
   // #4168 — Me names the kind each business set.
   myBusinessKindsReaderProvider.overrideWith(
