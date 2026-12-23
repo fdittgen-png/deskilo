@@ -32960,6 +32960,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get negotiationAdd => 'Hinzufügen';
+
+  @override
+  String get negotiationAddService => 'Leistung hinzufügen';
+
+  @override
   String get negotiationCardTitle => 'Meine verhandelten Preise';
 
   @override
@@ -32972,21 +32978,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get negotiationFee => 'Monatsbeitrag';
 
   @override
-  String get negotiationItems => 'Leistungen und Pakete';
-
-  @override
-  String get negotiationItemsHint =>
-      'Ein Stückpreis für dieses Mitglied; leer behält den Katalog.';
-
-  @override
   String get negotiationKeepCurrent => 'Aktuelle behalten';
 
   @override
   String get negotiationMineColumn => 'Meine';
 
   @override
+  String get negotiationNewDiscount => 'Neuer Rabatt';
+
+  @override
+  String get negotiationNewPrice => 'Neuer Preis';
+
+  @override
   String get negotiationNotProposed =>
       'Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.';
+
+  @override
+  String get negotiationNothingDiffers => 'Noch weicht nichts vom Tarif ab.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Jetzt $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Auslastung';
@@ -33009,7 +33022,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Ein leeres Feld behält den Tarif. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.';
+      'Vorgeschlagen wird nur, was vom Tarif abweicht. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.';
 
   @override
   String get negotiationProposeTitle => 'Preisverhandlung';
@@ -33023,6 +33036,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Zur Prüfung vorschlagen';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tarif $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Wer das sehen kann';

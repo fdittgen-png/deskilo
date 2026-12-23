@@ -18079,26 +18079,62 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Vos conditions s'appliquent depuis {month}.",
+  "negotiationAdd": "Ajouter",
+  "@negotiationAdd": {
+    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
+  },
+  "negotiationAddService": "Ajouter un service",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "Mes conditions négociées",
   "negotiationDefaultColumn": "Tarif",
   "negotiationDiscount": "Remise sur les suppléments",
   "negotiationFee": "Abonnement mensuel",
-  "negotiationItems": "Services et forfaits",
-  "negotiationItemsHint": "Un prix unitaire pour ce membre ; vide garde le catalogue.",
   "negotiationKeepCurrent": "Garder l'actuelle",
   "negotiationMineColumn": "Les miennes",
+  "negotiationNewDiscount": "Nouvelle remise",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "Nouveau prix",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
+  "negotiationNothingDiffers": "Rien ne diffère encore du tarif.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Actuellement {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationOccupation": "Occupation",
   "negotiationOccupationHint": "La part des jours d'ouverture incluse chaque mois ; appliquée au membre une fois validée.",
   "negotiationOnTariff": "Vous êtes au tarif de l'espace.",
   "negotiationOverage": "Dépassement par demi-journée",
   "negotiationPending": "Des conditions attendent validation.",
   "negotiationPendingBadge": "en attente de validation",
-  "negotiationProposeHint": "Laissez un champ vide pour garder le tarif. Les conditions passent par la validation avant de s'appliquer.",
+  "negotiationProposeHint": "Seul ce qui diffère du tarif est proposé. Les conditions passent par la validation avant de s'appliquer.",
   "negotiationProposeTitle": "Négociation tarifaire",
   "negotiationProposed": "Conditions proposées — en attente de validation.",
   "negotiationReadOnly": "Lecture seule",
   "negotiationSubmit": "Proposer pour validation",
+  "negotiationTariff": "Tarif {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationWhoCanSee": "Qui peut voir",
   "newConversationNoMembers": "Personne d’autre ici pour l’instant.",
   "@newConversationNoMembers": {

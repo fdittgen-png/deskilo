@@ -6,11 +6,17 @@
 // proposes it from the member's sheet; it goes through validation;
 // the feed narrates it. The server side (0137) has its own harness.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/money_face.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/features/money/presentation/widgets/price_negotiation_sheet.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -157,6 +163,10 @@ void main() {
     await tester.tap(tile);
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('negotiation-fee')), '150');
+    await tester.tap(find.byKey(const ValueKey('negotiation-add')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('negotiation-add-discount')));
+    await tester.pumpAndSettle();
     await tester.enterText(
         find.byKey(const ValueKey('negotiation-discount')), '10');
     await tester.enterText(
@@ -274,6 +284,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('75%').last);
     await tester.pumpAndSettle();
+    final addService = find.byKey(const ValueKey('negotiation-add-service'));
+    await tester.ensureVisible(addService);
+    await tester.tap(addService);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('negotiation-add-services-service-coffee')));
+    await tester.pumpAndSettle();
     final coffee =
         find.byKey(const ValueKey('negotiation-item-services-service-coffee'));
     await tester.ensureVisible(coffee);
@@ -306,7 +322,9 @@ void main() {
         scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Add consumption'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Coffee — €1.00'), findsOneWidget);
+    await tester.tap(find.byType(AppDropdownField<ServiceItem>));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Coffee — €1.00'), findsWidgets);
   });
 
   testWidgets('the feed line carries the occupation and the item count',
@@ -341,6 +359,139 @@ void main() {
     await openAlertsTab(tester);
     await openWaitingForOthers(tester);
     expect(find.textContaining('60% · 2 items'), findsOneWidget);
+  });
+
+  // ---- the table of what differs from the tariff
+
+  /// The proposal sheet for Ana, opened from a page of its own at [width]; the business charges VAT.
+  Future<DemoMoney> openTable(WidgetTester tester, {double width = 390, PriceNegotiation? deal}) async {
+    final money = DemoMoney()
+      ..negotiations['member-2'] = deal ?? const PriceNegotiation(defaultFeeCents: 10000, defaultOverageFeeCents: 1200);
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+    workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: 'vat_registered');
+    tester.view.physicalSize = Size(width, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(ProviderScope(
+      overrides: standardTestOverrides(workspace: workspace, money: money),
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Consumer(builder: (context, ref, _) {
+            ref.watch(currentWorkspaceProvider);
+            return TextButton(
+              onPressed: () => showPriceNegotiationSheet(
+                context,
+                ref,
+                member: (id: 'member-2', name: 'Ana'),
+                currency: appFormatOf(context).moneyIn('EUR'),
+                waitingDeal: (_) => const SizedBox.shrink(),
+              ),
+              child: const Text('open'),
+            );
+          }),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    return money;
+  }
+
+  Finder keyed(String key) => find.byKey(ValueKey(key));
+
+  /// Chooses [line] of the menu behind [button].
+  Future<void> add(WidgetTester tester, String button, String line) async {
+    await tester.ensureVisible(keyed(button));
+    await tester.tap(keyed(button));
+    await tester.pumpAndSettle();
+    await tester.tap(keyed(line));
+    await tester.pumpAndSettle();
+  }
+
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('the monthly fee stands with its amount before the tap at ${width.toInt()} px', (tester) async {
+      final money = await openTable(tester, width: width);
+      final now = find.descendant(of: keyed('negotiation-row-form-fee'), matching: find.text('Now €100.00 incl. VAT'));
+      expect(now, findsOneWidget);
+      expect(tester.widget<Text>(keyed('negotiation-new-fee')).data, 'Monthly fee: €100.00 incl. VAT');
+      expect(tester.widget<FilledButton>(keyed('negotiation-submit')).onPressed, isNull,
+          reason: 'nothing differs from the tariff yet');
+      final beside = tester.getTopLeft(keyed('negotiation-fee')).dx > tester.getTopRight(now).dx;
+      expect(beside, width >= 768, reason: 'side by side where there is room, one column on a phone');
+      if (width == 1440) {
+        expect(tester.getTopLeft(keyed('negotiation-fee')).dx, greaterThan(720), reason: 'a task beside the page');
+      }
+
+      await tester.enterText(keyed('negotiation-fee'), '80');
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(keyed('negotiation-new-fee')).data, 'Monthly fee: €80.00 incl. VAT');
+      final amount = tester.getRect(keyed('negotiation-new-fee'));
+      expect(amount.bottom, lessThanOrEqualTo(tester.getRect(keyed('negotiation-submit')).top));
+      await tester.ensureVisible(keyed('negotiation-submit'));
+      await tester.tap(keyed('negotiation-submit'));
+      await tester.pumpAndSettle();
+      expect(money.proposedNegotiations.single.feeCents, 8000);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a row left equal to the tariff sends nothing', (tester) async {
+    final money = await openTable(tester);
+    expect(keyed('negotiation-item-services-service-coffee'), findsNothing, reason: 'a service is a row once it is added');
+    await add(tester, 'negotiation-add-service', 'negotiation-add-services-service-coffee');
+    await add(tester, 'negotiation-add', 'negotiation-add-discount');
+    await add(tester, 'negotiation-add', 'negotiation-add-overage');
+    expect(find.text('Now €1.50 incl. VAT'), findsOneWidget);
+    expect(find.text('Now €12.00 incl. VAT'), findsOneWidget);
+    await tester.ensureVisible(keyed('negotiation-overage'));
+    await tester.enterText(keyed('negotiation-overage'), '9');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(keyed('negotiation-submit'));
+    await tester.tap(keyed('negotiation-submit'));
+    await tester.pumpAndSettle();
+    final p = money.proposedNegotiations.single;
+    expect((p.overageFeeCents, p.feeCents, p.discountPercent, p.items.isEmpty), (900, null, null, true));
+  });
+
+  testWidgets('what a deal holds today comes back as rows, with the tariff beside it', (tester) async {
+    await openTable(
+      tester,
+      deal: PriceNegotiation(
+        defaultFeeCents: 10000,
+        defaultOverageFeeCents: 1200,
+        active: NegotiationDeal(
+          feeCents: 9000,
+          discountPercent: 10,
+          items: {'services': {'service-coffee': 100}},
+          validFrom: DateTime(2026, 5),
+          status: 'active',
+        ),
+      ),
+    );
+    expect(find.text('Now €90.00 incl. VAT'), findsOneWidget);
+    expect(find.text('Tariff €100.00 incl. VAT'), findsOneWidget);
+    expect(keyed('negotiation-discount'), findsOneWidget);
+    expect(find.text('Now €1.00 incl. VAT'), findsOneWidget);
+    expect(keyed('negotiation-overage'), findsNothing, reason: 'the deal says nothing of it');
+    expect(find.textContaining('incl. VAT'), findsWidgets);
+  });
+
+  testWidgets('another occupation brings its own tariff, which is no price of a deal', (tester) async {
+    final money = await openTable(tester);
+    await tester.tap(keyed('negotiation-occupation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('75%').last);
+    await tester.pumpAndSettle();
+    final band = money.feeBands.firstWhere((b) => b.fromPct < 75 && 75 <= b.toPct);
+    expect(tester.widget<Text>(keyed('negotiation-new-fee')).data,
+        'Monthly fee: €${(band.feeCents / 100).toStringAsFixed(2)} incl. VAT');
+    await tester.ensureVisible(keyed('negotiation-submit'));
+    await tester.tap(keyed('negotiation-submit'));
+    await tester.pumpAndSettle();
+    expect((money.proposedNegotiations.single.subscriptionPct, money.proposedNegotiations.single.feeCents), (75, null));
   });
 
   // ---- #749 — the two permissions

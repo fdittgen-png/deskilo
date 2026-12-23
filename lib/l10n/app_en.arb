@@ -43270,6 +43270,14 @@
       }
     }
   },
+  "negotiationAdd": "Add",
+  "@negotiationAdd": {
+    "description": "price table of a proposal: brings a row for the half-day beyond the plan or the discount"
+  },
+  "negotiationAddService": "Add a service",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "My negotiated prices",
   "@negotiationCardTitle": {
     "description": "Shown as a text in negotiation card (money)."
@@ -43286,14 +43294,6 @@
   "@negotiationFee": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."
   },
-  "negotiationItems": "Services and packages",
-  "@negotiationItems": {
-    "description": "Shown as a text in negotiation card (money)."
-  },
-  "negotiationItemsHint": "A unit price for this member; empty keeps the catalogue.",
-  "@negotiationItemsHint": {
-    "description": "Shown as a text in negotiation card (money)."
-  },
   "negotiationKeepCurrent": "Keep current",
   "@negotiationKeepCurrent": {
     "description": "Shown as a text in negotiation card (money)."
@@ -43302,9 +43302,30 @@
   "@negotiationMineColumn": {
     "description": "Shown as a text in negotiation card (money)."
   },
+  "negotiationNewDiscount": "New discount",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "New price",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
   "@negotiationNotProposed": {
     "description": "Shown as a message when a proposed price could not be sent (money)."
+  },
+  "negotiationNothingDiffers": "Nothing differs from the tariff yet.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Now {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "negotiationOccupation": "Occupation",
   "@negotiationOccupation": {
@@ -43330,7 +43351,7 @@
   "@negotiationPendingBadge": {
     "description": "Shown as a button or chip label in negotiation card (money)."
   },
-  "negotiationProposeHint": "Leave a field empty to keep the tariff. The deal goes through validation before it applies.",
+  "negotiationProposeHint": "Only what differs from the tariff is proposed. The deal goes through validation before it applies.",
   "@negotiationProposeHint": {
     "description": "Shown as a text in negotiation card (money)."
   },
@@ -43349,6 +43370,15 @@
   "negotiationSubmit": "Propose for validation",
   "@negotiationSubmit": {
     "description": "Shown as a text in negotiation card (money)."
+  },
+  "negotiationTariff": "Tariff {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "negotiationWhoCanSee": "Who can see this",
   "@negotiationWhoCanSee": {

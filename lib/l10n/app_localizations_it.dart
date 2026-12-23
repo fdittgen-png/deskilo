@@ -32923,6 +32923,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get negotiationAdd => 'Aggiungi';
+
+  @override
+  String get negotiationAddService => 'Aggiungi un servizio';
+
+  @override
   String get negotiationCardTitle => 'I miei prezzi negoziati';
 
   @override
@@ -32935,21 +32941,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String get negotiationFee => 'Quota mensile';
 
   @override
-  String get negotiationItems => 'Servizi e pacchetti';
-
-  @override
-  String get negotiationItemsHint =>
-      'Un prezzo unitario per questo membro; vuoto mantiene il catalogo.';
-
-  @override
   String get negotiationKeepCurrent => 'Mantieni attuale';
 
   @override
   String get negotiationMineColumn => 'Le mie';
 
   @override
+  String get negotiationNewDiscount => 'Nuovo sconto';
+
+  @override
+  String get negotiationNewPrice => 'Nuovo prezzo';
+
+  @override
   String get negotiationNotProposed =>
       'La proposta non è stata inviata. Resta valido quanto concordato.';
+
+  @override
+  String get negotiationNothingDiffers =>
+      'Ancora nulla differisce dalla tariffa.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Ora $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Occupazione';
@@ -32972,7 +32986,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Lasci un campo vuoto per mantenere la tariffa. Le condizioni passano dalla convalida prima di applicarsi.';
+      'Si propone solo ciò che differisce dalla tariffa. Le condizioni passano dalla convalida prima di applicarsi.';
 
   @override
   String get negotiationProposeTitle => 'Negoziazione di prezzo';
@@ -32986,6 +33000,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Proponi per la convalida';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tariffa $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Chi può vederlo';

@@ -32628,6 +32628,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get negotiationAdd => 'Add';
+
+  @override
+  String get negotiationAddService => 'Add a service';
+
+  @override
   String get negotiationCardTitle => 'My negotiated prices';
 
   @override
@@ -32640,21 +32646,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationFee => 'Monthly fee';
 
   @override
-  String get negotiationItems => 'Services and packages';
-
-  @override
-  String get negotiationItemsHint =>
-      'A unit price for this member; empty keeps the catalogue.';
-
-  @override
   String get negotiationKeepCurrent => 'Keep current';
 
   @override
   String get negotiationMineColumn => 'Mine';
 
   @override
+  String get negotiationNewDiscount => 'New discount';
+
+  @override
+  String get negotiationNewPrice => 'New price';
+
+  @override
   String get negotiationNotProposed =>
       'The proposal was not sent. What was agreed before still applies.';
+
+  @override
+  String get negotiationNothingDiffers =>
+      'Nothing differs from the tariff yet.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Now $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Occupation';
@@ -32677,7 +32691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Leave a field empty to keep the tariff. The deal goes through validation before it applies.';
+      'Only what differs from the tariff is proposed. The deal goes through validation before it applies.';
 
   @override
   String get negotiationProposeTitle => 'Price negotiation';
@@ -32690,6 +32704,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Propose for validation';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tariff $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Who can see this';

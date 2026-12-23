@@ -33009,6 +33009,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get negotiationAdd => 'Ajouter';
+
+  @override
+  String get negotiationAddService => 'Ajouter un service';
+
+  @override
   String get negotiationCardTitle => 'Mes conditions négociées';
 
   @override
@@ -33021,21 +33027,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get negotiationFee => 'Abonnement mensuel';
 
   @override
-  String get negotiationItems => 'Services et forfaits';
-
-  @override
-  String get negotiationItemsHint =>
-      'Un prix unitaire pour ce membre ; vide garde le catalogue.';
-
-  @override
   String get negotiationKeepCurrent => 'Garder l\'actuelle';
 
   @override
   String get negotiationMineColumn => 'Les miennes';
 
   @override
+  String get negotiationNewDiscount => 'Nouvelle remise';
+
+  @override
+  String get negotiationNewPrice => 'Nouveau prix';
+
+  @override
   String get negotiationNotProposed =>
       'La proposition n\'a pas été envoyée. Ce qui était convenu reste valable.';
+
+  @override
+  String get negotiationNothingDiffers => 'Rien ne diffère encore du tarif.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Actuellement $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Occupation';
@@ -33058,7 +33071,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Laissez un champ vide pour garder le tarif. Les conditions passent par la validation avant de s\'appliquer.';
+      'Seul ce qui diffère du tarif est proposé. Les conditions passent par la validation avant de s\'appliquer.';
 
   @override
   String get negotiationProposeTitle => 'Négociation tarifaire';
@@ -33072,6 +33085,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Proposer pour validation';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tarif $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Qui peut voir';

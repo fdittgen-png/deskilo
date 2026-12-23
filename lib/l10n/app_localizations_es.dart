@@ -32851,6 +32851,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get negotiationAdd => 'Añadir';
+
+  @override
+  String get negotiationAddService => 'Añadir un servicio';
+
+  @override
   String get negotiationCardTitle => 'Mis precios negociados';
 
   @override
@@ -32863,21 +32869,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get negotiationFee => 'Cuota mensual';
 
   @override
-  String get negotiationItems => 'Servicios y paquetes';
-
-  @override
-  String get negotiationItemsHint =>
-      'Un precio unitario para este miembro; vacío mantiene el catálogo.';
-
-  @override
   String get negotiationKeepCurrent => 'Mantener la actual';
 
   @override
   String get negotiationMineColumn => 'Las mías';
 
   @override
+  String get negotiationNewDiscount => 'Descuento nuevo';
+
+  @override
+  String get negotiationNewPrice => 'Precio nuevo';
+
+  @override
   String get negotiationNotProposed =>
       'La propuesta no se ha enviado. Sigue valiendo lo acordado.';
+
+  @override
+  String get negotiationNothingDiffers => 'Todavía nada difiere de la tarifa.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Ahora $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Ocupación';
@@ -32900,7 +32913,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Deje un campo vacío para mantener la tarifa. Las condiciones pasan por validación antes de aplicarse.';
+      'Solo se propone lo que difiere de la tarifa. Las condiciones pasan por validación antes de aplicarse.';
 
   @override
   String get negotiationProposeTitle => 'Negociación de precios';
@@ -32914,6 +32927,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Proponer para validación';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tarifa $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Quién puede verlo';

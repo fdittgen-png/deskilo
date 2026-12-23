@@ -50822,6 +50822,18 @@ abstract class AppLocalizations {
   /// **'Your deal applies since {month}.'**
   String negotiationActiveSince(String month);
 
+  /// price table of a proposal: brings a row for the half-day beyond the plan or the discount
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get negotiationAdd;
+
+  /// price table of a proposal: brings a row for a service or a package
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service'**
+  String get negotiationAddService;
+
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
@@ -50849,18 +50861,6 @@ abstract class AppLocalizations {
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
-  /// **'Services and packages'**
-  String get negotiationItems;
-
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
-  /// **'A unit price for this member; empty keeps the catalogue.'**
-  String get negotiationItemsHint;
-
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
   /// **'Keep current'**
   String get negotiationKeepCurrent;
 
@@ -50870,11 +50870,35 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get negotiationMineColumn;
 
+  /// price table of a proposal: the field with the proposed discount in percent
+  ///
+  /// In en, this message translates to:
+  /// **'New discount'**
+  String get negotiationNewDiscount;
+
+  /// price table of a proposal: the field with the proposed price; the word on VAT follows it
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get negotiationNewPrice;
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:
   /// **'The proposal was not sent. What was agreed before still applies.'**
   String get negotiationNotProposed;
+
+  /// price table of a proposal: why the button waits
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing differs from the tariff yet.'**
+  String get negotiationNothingDiffers;
+
+  /// price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Now {amount}'**
+  String negotiationNow(String amount);
 
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
@@ -50915,7 +50939,7 @@ abstract class AppLocalizations {
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
-  /// **'Leave a field empty to keep the tariff. The deal goes through validation before it applies.'**
+  /// **'Only what differs from the tariff is proposed. The deal goes through validation before it applies.'**
   String get negotiationProposeHint;
 
   /// Shown as a text in negotiation card (money), and 1 other place.
@@ -50941,6 +50965,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Propose for validation'**
   String get negotiationSubmit;
+
+  /// price table of a proposal: the price of the tariff, where the deal of today has another
+  ///
+  /// In en, this message translates to:
+  /// **'Tariff {amount}'**
+  String negotiationTariff(String amount);
 
   /// Shown as a button or chip label in negotiation card (money).
   ///
