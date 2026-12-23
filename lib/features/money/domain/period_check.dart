@@ -63,6 +63,14 @@ class PeriodCheckCurrency {
   final PeriodCheckBalance? unspent;
 }
 
+/// A receipt as a closed period keeps it, beside what the payments of its days come to.
+typedef ClosedReceipt = ({
+  DateTime from,
+  DateTime to,
+  int bookedCents,
+  int paidCents,
+});
+
 /// One line of a part: a difference, or something known and correct.
 class PeriodCheckFinding {
   const PeriodCheckFinding({
@@ -80,7 +88,30 @@ class PeriodCheckFinding {
     this.reference,
     this.documents,
     this.at,
+    this.closed,
   });
+
+  /// Reads one receipt that a closed period keeps although the payments of those days come to another amount. A line
+  /// that lacks one of its figures is not understood.
+  factory PeriodCheckFinding.closedReceipt(Object? raw) {
+    final r = JsonReader.of(raw, context: 'period_check.closed_receipt');
+    final from = r.dateTimeOrNull('period_from');
+    final to = r.dateTimeOrNull('period_to');
+    final booked = r.intOrNull('booked_cents');
+    final paid = r.intOrNull('paid_cents');
+    if (from == null || to == null || booked == null || paid == null) {
+      return const PeriodCheckFinding(reason: PeriodCheckReason.unknown);
+    }
+    return PeriodCheckFinding(
+      reason: PeriodCheckReason.closedReceipt,
+      documentId: r.stringOrNull('document_id'),
+      number: r.stringOrNull('number'),
+      currency: r.stringOrNull('currency'),
+      amountCents: booked - paid,
+      at: r.dateTimeOrNull('day'),
+      closed: (from: from, to: to, bookedCents: booked, paidCents: paid),
+    );
+  }
 
   /// Reads one line of [raw]. What a reason does not carry stays null; a credit's document is no invoice, so only its
   /// customer can be opened.
@@ -147,6 +178,9 @@ class PeriodCheckFinding {
   /// When the document was changed, or the payment started.
   final DateTime? at;
 
+  /// The closed period a receipt stands in, what it holds and what the payments come to. Null for every other reason.
+  final ClosedReceipt? closed;
+
   /// Whether this build knows what the line says: its reason, and for entries that are held up, by what.
   bool get understood =>
       reason != PeriodCheckReason.unknown &&
@@ -195,10 +229,15 @@ class PeriodCheckSection {
         ),
     ];
     final code = r.stringOr('code');
+    // the server lists these beside its state, which stays "clean": the app counts them, because a person has to decide
+    final closed = [
+      for (final c in r.list('closed_receipts'))
+        PeriodCheckFinding.closedReceipt(c),
+    ];
     return PeriodCheckSection(
       part: part,
-      state: _stateOf(wire, differences, known, currencies),
-      differences: differences,
+      state: _stateOf(wire, differences, known, currencies, closed),
+      differences: [...differences, ...closed],
       known: known,
       currencies: currencies,
       reconstructedBefore: r.boolOr('reconstructed_before', fallback: false),
@@ -213,19 +252,28 @@ class PeriodCheckSection {
   static const String exportsNotLoggedCode = 'exports_not_logged';
 
   /// The state of a part from what it says ([wire]) and what it lists: "clean" with a difference, "differences" without
-  /// one, an unknown reason or a table that does not add up without a difference is not checked.
+  /// one, an unknown reason or a table that does not add up without a difference is not checked. A clean part with
+  /// [closed] receipts has differences.
   static PeriodCheckState _stateOf(
     PeriodCheckState wire,
     List<PeriodCheckFinding> differences,
     List<PeriodCheckFinding> known,
     List<PeriodCheckCurrency> currencies,
+    List<PeriodCheckFinding> closed,
   ) {
-    final unknown = [...differences, ...known].any((f) => !f.understood);
+    final unknown = [
+      ...differences,
+      ...known,
+      ...closed,
+    ].any((f) => !f.understood);
     final contradicts = (wire == PeriodCheckState.clean) != differences.isEmpty;
     final silent =
         wire == PeriodCheckState.clean &&
         currencies.any((c) => !c.owed.addsUp || !(c.unspent?.addsUp ?? true));
-    return unknown || contradicts || silent ? PeriodCheckState.unknown : wire;
+    if (unknown || contradicts || silent) return PeriodCheckState.unknown;
+    return wire == PeriodCheckState.clean && closed.isNotEmpty
+        ? PeriodCheckState.differences
+        : wire;
   }
 
   final PeriodCheckPart part;

@@ -26,6 +26,19 @@ String isoDay(DateTime d) => ymd(d, separator: '-');
 String dmy(DateTime d, {String separator = '/'}) =>
     '${twoDigits(d.day)}$separator${twoDigits(d.month)}$separator${_year(d.year)}';
 
+/// [text] of an entry, then the day the money came in where that is told: the accountant finds it on the bank statement
+/// although the entry stands on another day. [word] says "received" in the language of the file. Only [text] is cut
+/// when the whole is longer than [max] characters, never the day.
+String withReceivedOn(String text, DateTime? receivedOn, String word, {int? max}) {
+  if (receivedOn == null) return text;
+  final told = ', $word ${dmy(receivedOn, separator: '.')}';
+  final chars = text.runes.toList();
+  final kept = max == null || chars.length + told.length <= max
+      ? text
+      : String.fromCharCodes(chars.take(max - told.length));
+  return '$kept$told';
+}
+
 /// `0403` — DATEV's Belegdatum: day and month, the year is the header's.
 String ddmm(DateTime d) => '${twoDigits(d.day)}${twoDigits(d.month)}';
 

@@ -62,7 +62,7 @@ Future<ExportSourceBooks?> exportYearBooks(
   return (
     invoices: cut.invoices,
     matches: view.matches,
-    instalments: books.instalments,
+    instalments: accountingInstalments(invoices, books.matches, books.instalments),
     ledger: books.ledger,
     repartitions: books.repartitions,
     bookProfiles: books.bookProfiles,
@@ -112,6 +112,15 @@ class AccountingExportSource {
     await _journal().read(workspaceId, profiles, year, asOf: _latestDay(invoices)),
     invoices,
   );
+
+  /// The books of [year] read once more, to see whether a reviewed file still describes them; no file is written from
+  /// this answer. The source also holds the amounts given up, the kept credits, the refunds and the receipts, which
+  /// the plain list of matches lacks. Null when the source no longer agrees with [invoices].
+  Future<ExportSourceBooks?> readAgain({
+    required String workspaceId,
+    required int year,
+    required List<Invoice> invoices,
+  }) => exportYearBooks(_source, workspaceId, year, invoices, loaded: invoices);
 
   /// The input of [formatId]'s export of [year] from [invoices] (the list
   /// the person holds) in a workspace of [country]: the one snapshot, then

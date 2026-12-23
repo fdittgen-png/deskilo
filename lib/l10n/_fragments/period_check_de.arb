@@ -67,6 +67,8 @@
   "periodCheckOtherSite": "{number} steht in den Büchern eines anderen Standorts.",
   "periodCheckTaxOtherMonth": "{number}: {amount} Steuer gehören in einen anderen Monat.",
   "periodCheckLateVat": "{number}: Eine Steuerkorrektur von {amount} zählt in diesem Zeitraum.",
+  "periodCheckClosedReceipt": "{number}: Im abgeschlossenen Zeitraum {from} bis {to} stehen {booked} als Zahlungseingang, die Zahlungen dieser Tage ergeben {paid}.",
+  "periodCheckClosedReceiptHelp": "Öffnen Sie diesen Zeitraum wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von {amount} von Ihrer Buchhaltung buchen.",
   "periodCheckLateVatPurchase": "Ein Einkauf: Eine Steuerkorrektur von {amount} zählt in diesem Zeitraum.",
   "periodCheckNoNumber": "Ein Beleg",
   "handoffFirstTime": "{count, plural, one{1 Beleg geht zum ersten Mal hinaus.} other{{count} Belege gehen zum ersten Mal hinaus.}}",

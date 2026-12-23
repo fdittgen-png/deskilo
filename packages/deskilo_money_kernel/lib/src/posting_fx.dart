@@ -29,6 +29,7 @@ Posting postingAtRate(Posting p, FxRate rate) {
     documentId: p.documentId,
     documentNumber: p.documentNumber,
     part: p.part,
+    receivedOn: p.receivedOn,
     lines: converted,
   );
 }

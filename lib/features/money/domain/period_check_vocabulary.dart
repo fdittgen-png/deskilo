@@ -54,6 +54,9 @@ enum PeriodCheckReason {
   neverExported('never_exported'),
   changedAfterExport('changed_after_export'),
 
+  /// A closed period keeps another amount received than the payments of its days come to.
+  closedReceipt('closed_receipt'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 
