@@ -105,9 +105,10 @@ class RecordsFooter extends StatelessWidget {
     final currencies = totals.keys.toList()..sort();
     return Padding(
       key: const ValueKey('records-footer'),
-      // The button takes the room of the padding above and below the line: a
-      // filter must not make the footer taller and hide a row. On a phone the
-      // parts wrap, and the last line keeps its distance from the edge.
+      // The button is a full touch target and takes the room of the padding
+      // above and below the line, so a filter hides no row by making the
+      // footer much taller. On a phone the parts wrap, and the last line keeps
+      // its distance from the edge.
       padding: filter.isEmpty
           ? const EdgeInsets.all(AppSpacing.md)
           : EdgeInsets.fromLTRB(
@@ -136,7 +137,7 @@ class RecordsFooter extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('records-show-all'),
                   style: TextButton.styleFrom(
-                    minimumSize: const Size(44, 44),
+                    minimumSize: const Size(48, 48),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: onShowAll,
