@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -194,7 +195,7 @@ class RoomReserveAsked extends ConsumerWidget {
   }
 
   Widget _practitioner(BuildContext context, WidgetRef ref) => AsyncReadBody.part(
-    value: ref.watch(sessionPractitionersProvider(workspaceId)).settledRead,
+    value: ref.watch(sessionPractitionersProvider(workspaceId)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
     onRetry: () => ref.invalidate(sessionPractitionersProvider(workspaceId)),
     data: (all) {
       final offered = [for (final p in all) if (!p.retired) p]

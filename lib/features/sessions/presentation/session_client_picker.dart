@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_durations.dart';
@@ -168,7 +169,7 @@ class _Found extends ConsumerWidget {
     final key = (workspaceId: workspaceId, query: query);
     final format = businessClockFormatOf(context);
     return AsyncReadBody<List<SessionClient>>.part(
-      value: ref.watch(sessionClientSearchProvider(key)).settledRead,
+      value: ref.watch(sessionClientSearchProvider(key)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
       onRetry: () => ref.invalidate(sessionClientSearchProvider(key)),
       data: (clients) => clients.isEmpty
           ? Padding(

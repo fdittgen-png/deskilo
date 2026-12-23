@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/time/work_hours.dart';
@@ -90,7 +91,7 @@ class _WhoAndWhere extends ConsumerWidget {
         value: ref.watch(allServicesProvider),
         onRetry: () => ref.invalidate(allServicesProvider),
         data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
-          value: ref.watch(sessionPractitionersProvider(f.workspaceId)).settledRead,
+          value: ref.watch(sessionPractitionersProvider(f.workspaceId)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
           onRetry: () =>
               ref.invalidate(sessionPractitionersProvider(f.workspaceId)),
           data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(

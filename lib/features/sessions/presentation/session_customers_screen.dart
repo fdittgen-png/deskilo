@@ -17,6 +17,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/storage/pane_width_store.dart';
 import '../../../core/ui/adaptive/window_class.dart';
@@ -88,7 +89,7 @@ class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    final read = workspaceId == null ? null : ref.watch(deskCustomersProvider(workspaceId)).settledRead;
+    final read = workspaceId == null ? null : ref.watch(deskCustomersProvider(workspaceId)).shownRead(filming: ref.watch(recordingPrivacyProvider));
     final scope = read?.value?.scope;
     final open = scope == DeskCustomerScope.all
         ? read?.value?.customers.where((c) => c.memberId == _open).firstOrNull
