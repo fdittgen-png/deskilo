@@ -38,6 +38,7 @@ import '../invoice_status.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_detail_sheet.dart' show InvoiceApprovals;
 import '../widgets/reminder_evidence_list.dart';
+import 'invoice_credit_story.dart';
 import 'invoice_details_section.dart';
 import 'invoice_order_payment.dart';
 import 'invoice_page_bar.dart';
@@ -144,8 +145,10 @@ class InvoicePage extends ConsumerWidget {
       for (final r in all)
         if (r.invoiceId == invoice.id) r,
     ];
-    final match = (matchRead.value ?? const {})[invoice.id]; // empty-ok: a failed read is a named source; the page offers no action then
-    final lifecycle = invoiceLifecycleOf(invoice, match);
+    final matches = matchRead.value ?? const <String, InvoiceMatch>{}; // empty-ok: a failed read is a named source; the page offers no action then
+    final match = matches[invoice.id];
+    final documents = invoices ?? [invoice];
+    final lifecycle = invoiceLifecycleOf(invoice, match, all: documents, matches: matches);
     final replacement = invoices
         ?.where((i) => i.replacesInvoiceId == invoice.id)
         .firstOrNull;
@@ -198,7 +201,7 @@ class InvoicePage extends ConsumerWidget {
               termNote: facts.showMaturityReview
                   ? l.invoiceMaturityReview
                   : null,
-              closure: _closureOf(context, invoice, match, replacement),
+              closure: _closureOf(context, invoice, match, lifecycle, replacement),
             ),
             const SizedBox(height: AppSpacing.md),
             KitCard(
@@ -215,31 +218,22 @@ class InvoicePage extends ConsumerWidget {
                         : null,
                     replacedBy: replacement?.number,
                   )),
+                  ..._creditStory(context, ref, invoice, documents, matchRead.value),
                   // The reminders sent and their evidence, and who released
                   // the payment: collapsed, so the page stays calm.
                   if (r.remindersSent > 0)
-                    Material(
-                      // Its tile paints on the card, not under it.
-                      type: MaterialType.transparency,
-                      child: ExpansionTile(
-                        key: const ValueKey('invoice-page-reminders'),
-                        tilePadding: EdgeInsets.zero,
-                        title: Text(l.invoicePageReminders(r.remindersSent)),
-                        children: [ReminderEvidenceList(invoiceId: invoice.id)],
-                      ),
+                    _folded(
+                      'invoice-page-reminders',
+                      l.invoicePageReminders(r.remindersSent),
+                      ReminderEvidenceList(invoiceId: invoice.id),
                     ),
                   // #3673 — the invoice by e-mail: what the server recorded.
                   InvoiceEmailPanel(invoice: invoice),
                   if (match?.eventId case final eventId?)
-                    Material(
-                      // Its tile paints on the card, not under it.
-                      type: MaterialType.transparency,
-                      child: ExpansionTile(
-                        key: const ValueKey('invoice-page-approvals'),
-                        tilePadding: EdgeInsets.zero,
-                        title: Text(l.invoicePageApprovals),
-                        children: [InvoiceApprovals(eventId: eventId)],
-                      ),
+                    _folded(
+                      'invoice-page-approvals',
+                      l.invoicePageApprovals,
+                      InvoiceApprovals(eventId: eventId),
                     ),
                   // What the old sheet showed: who issued it, billed to,
                   // the amounts, the settlement trail, the transmission.
@@ -264,6 +258,40 @@ class InvoicePage extends ConsumerWidget {
     ),
     );
   }
+
+  /// The other document of a credit, its reason and its refund; nothing on an
+  /// invoice no credit note was issued for, nor while the payments ([matches])
+  /// are unread: what is to be paid back is not known then.
+  List<Widget> _creditStory(
+    BuildContext context,
+    WidgetRef ref,
+    Invoice invoice,
+    List<Invoice> documents,
+    Map<String, InvoiceMatch>? matches,
+  ) => [
+    if (matches != null &&
+        (invoice.totalCents < 0 || liveCreditNotesOf(invoice, documents).isNotEmpty))
+      InvoiceCreditStory(
+        key: const ValueKey('invoice-page-credit-story'),
+        invoice: invoice,
+        all: documents,
+        matches: matches,
+        dayOf: ref.watch(invoicingBusinessProvider).dayOf,
+        onOpen: (id) => openInvoicePage(context, id),
+      ),
+  ];
+
+  /// A part of the story that opens on demand under [title].
+  static Widget _folded(String key, String title, Widget child) => Material(
+    // Its tile paints on the card, not under it.
+    type: MaterialType.transparency,
+    child: ExpansionTile(
+      key: ValueKey(key),
+      tilePadding: EdgeInsets.zero,
+      title: Text(title),
+      children: [child],
+    ),
+  );
 
   /// The invoice's bar: its header and close beside the invoices, or the bar of a page of its own.
   PreferredSizeWidget _bar(BuildContext context, Invoice invoice, Widget menu) {
@@ -301,12 +329,13 @@ class InvoicePage extends ConsumerWidget {
     BuildContext context,
     Invoice invoice,
     InvoiceMatch? match,
+    InvoiceLifecycle lifecycle,
     Invoice? replacement,
   ) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final quiet = TextStyle(color: theme.colorScheme.onSurfaceVariant);
-    switch (invoiceLifecycleOf(invoice, match)) {
+    switch (lifecycle) {
       case InvoiceLifecycle.erroneous:
         if (replacement == null) {
           return Text(l.invoicePageCancelledNotReplaced, style: quiet);
@@ -389,7 +418,11 @@ class InvoicePage extends ConsumerWidget {
     DateTime today,
     String? heldReason,
   ) {
-    if (r.stage == ReceivableStage.refundOwed) return l.invoicePageNowRefund;
+    if (r.stage == ReceivableStage.refundOwed) {
+      return r.awaitingSecondApproval
+          ? l.invoicePageNowApproval
+          : l.invoicePageNowRefund;
+    }
     if (!r.isOutstanding) return null;
     if (r.eInvoiceRejected) return l.invoicePageNowRejected;
     if (r.paymentDeclared) return l.invoicePageNowDeclared;

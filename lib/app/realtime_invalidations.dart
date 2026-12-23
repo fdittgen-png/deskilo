@@ -33,9 +33,7 @@ final List<Override> realtimeWiringFromApp = [
   realtimeWorkspaceClientProvider.overrideWith(
     (ref) => ref.watch(selectedWorkspaceClientProvider),
   ),
-  realtimeWorkspaceIdProvider.overrideWith(
-    (ref) async => (await ref.watch(currentWorkspaceProvider.future))?.id,
-  ),
+  realtimeWorkspaceIdProvider.overrideWith(currentWorkspaceId),
   planCacheBusterProvider.overrideWith(
     (ref) => ref.read(floorPlanRepositoryProvider).invalidateCache,
   ),

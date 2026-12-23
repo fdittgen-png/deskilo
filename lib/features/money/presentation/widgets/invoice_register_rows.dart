@@ -106,7 +106,7 @@ List<RecordColumn<Invoice>> invoiceRegisterColumns(
       hideable: false,
       cell: (_, i) => invoiceStatusChip(
         context,
-        invoiceLifecycleOf(i, view.matches[i.id]),
+        invoiceLifecycleOf(i, view.matches[i.id], all: view.all, matches: view.matches),
         whole: true,
       ),
     ),
@@ -149,7 +149,7 @@ Widget invoiceRegisterCard(
           InvoiceIntegrityChip(invoiceId: i.id),
           invoiceStatusChip(
             context,
-            invoiceLifecycleOf(i, view.matches[i.id]),
+            invoiceLifecycleOf(i, view.matches[i.id], all: view.all, matches: view.matches),
             whole: true,
           ),
         ],

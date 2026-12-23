@@ -100,7 +100,7 @@ class DemoOutbox {
     final match = money.invoiceMatchesStore[invoiceId];
     return !money.dunningHolds.containsKey(invoiceId) &&
         match?.pending != true &&
-        invoiceBalanceOf(invoice, match, all: money.invoices).remainingCents > 0;
+        invoiceBalanceOf(invoice, match, all: money.invoices, matches: money.invoiceMatchesStore).remainingCents > 0;
   }
 
   /// Already sent when the Demo opens, on the Demo's day: one invoice e-mailed

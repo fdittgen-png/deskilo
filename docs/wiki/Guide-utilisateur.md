@@ -1304,8 +1304,9 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 
 - Quand un administrateur fait quelque chose pour vous (réserve une place, enregistre votre paiement), cela reste en attente jusqu'à ce que vous confirmiez. Ce que vous faites pour vous-même n'a jamais besoin de votre propre confirmation.
 - Personne ne confirme sa propre demande : elle attend une autre personne, ou l'exception prévue par la règle. La seule autre exception : un propriétaire qui est la seule personne à pouvoir décider en décide ([règles de validation](#règles-de-validation-domaine-par-domaine)).
-- Votre propre demande en attente indique ce qui a été proposé et **En attente de :** avec les noms. Si **Retirer** s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation, une dépense ou un paiement se reprend là où vous l'avez fait.
+- Votre propre demande en attente indique ce qui a été proposé et **En attente de :** avec les noms. Si **Retirer** s'affiche, vous pouvez la reprendre tant qu'elle n'est pas décidée : rien ne change, et plus personne n'est sollicité. Une réservation ou une dépense se reprend là où vous l'avez faite ; annuler une réservation retire aussi sa demande.
 - Si vous êtes le propriétaire et que personne d'autre ne peut décider, la demande propose **Décider vous-même**, et la liste de ce qui vous attend la montre. La décision est enregistrée comme prise seul. Une personne invitée qui n'a pas encore rejoint l'espace, un membre en pause et un membre sans compte de connexion ne comptent pas. Dès qu'une deuxième personne peut décider, votre prochaine demande l'attend.
+- Une réservation, un paiement, un service ou la suppression d'un relevé d'utilisation que vous saisissez pour une personne qui a un compte attend cette personne, même si elle est en pause ou partie. La demande le dit, et vous pouvez la reprendre.
 - Après sept jours sans réponse, un acte qui crée ou modifie quelque chose (un administrateur qui réserve pour vous, par exemple) est confirmé automatiquement ; une suppression ou un débit expire à la place.
 - Une ligne peut afficher un avancement comme « 1/2 validations » lorsque la règle en demande plusieurs.
 
@@ -2542,7 +2543,7 @@ Vous voulez savoir quel chiffre croire une fois que l'espace vous a envoyé une 
 **Bon à savoir**
 
 - Dès qu'un mois est facturé, c'est la facture qui dit s'il est réglé. Le paiement qui la solde arrive en général un mois plus tard : le solde du mois lui-même n'est donc plus la référence.
-- Un avoir indique « L'espace vous doit ce montant » : vous n'avez rien à payer.
+- Un avoir indique « L'espace vous doit ce montant » : vous n'avez rien à payer. S'il a seulement réduit une facture que vous n'aviez pas entièrement payée, il indique qu'il n'y a rien à rembourser.
 
 **Voir aussi:** [Vos factures](#vos-factures)
 
@@ -3468,6 +3469,9 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 - Un avoir ou marquer comme erronée. **Marquer comme erronée** dit que la facture n'aurait jamais dû être émise, et une facture de remplacement suit. Un avoir garde la facture telle quelle et en corrige une partie ou la totalité. Dès qu'une facture a un avoir, ce sont ses avoirs qui la corrigent : elle ne peut plus être marquée comme erronée, et **Annuler cette facture, émise par erreur** n'est plus proposé.
 - Jamais plus que ce qui a été facturé. Une ligne peut être créditée en plusieurs avoirs, mais jamais au-delà de sa quantité facturée ; l'avoir qui prend le reste d'une ligne prend exactement ce qui reste de son montant.
+- Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
+- Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
+- Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
 - Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
 - Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
@@ -4405,15 +4409,18 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
 2. Ouvrez [Tarifs de location](https://fdittgen-png.github.io/deskilo/#/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
-3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
+3. Dans **Tarifs de location**, touchez **Louer**, puis encore **Louer** sur la page qui s’ouvre ; ou sur le plan, touchez l’espace, puis **Louer**. Les deux ouvrent le même formulaire.
+4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
+5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ». Touchez **Louer**.
 
 **Bon à savoir**
 
 - Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
-- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location jusqu’à une heure donnée est facturée au total le plus bas des lignes de l’espace.
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
@@ -7826,7 +7833,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lisez **À recevoir** : ce qui est **En retard**, ce qui est **Pas encore échu**, et ce qui a été **Facturé en** et **Encaissé en** ce mois-ci.
 3. Avancez dans **À faire** : chaque entrée dit quoi faire, pour combien, et s'ouvre avec **Voir**. Quand il ne reste rien, elle indique **Tout est à jour.**
-4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer** ou **Payées**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
+4. En dessous, choisissez **Ouvertes**, **En retard**, **À confirmer**, **Payées** ou **Avoirs**, et lisez la liste par **Clients** ou par **Factures**. **Rechercher** trouve un client ou un numéro.
 5. Touchez **Nouvelle** pour une seule facture, et **Plus** pour **Factures payées et closes**, **Mes propres factures**, **Registre des factures**, **Modèle PDF des factures** et **Comment fonctionne la facturation**.
 
 **Bon à savoir**

@@ -82,8 +82,12 @@ void wireDecisionEffects(
 
   _wireShareRequests(events, workspaces, now);
 
-  // a proposal taken back ends as a refused one does
-  events.onWithdrawn = (e) => endDemoDeal(e, money, accepted: false);
+  // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
+  events.onWithdrawn = (e) {
+    endDemoDeal(e, money, accepted: false);
+    money.claims.remove(e.id);
+  };
+  reservations.onCancelled = events.endBookingRequest;
 
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 

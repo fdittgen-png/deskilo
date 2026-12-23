@@ -58,9 +58,10 @@ ProfileRepository memberProfileRepository(Ref ref) =>
 Future<PrivacyNotices> privacyNotices(Ref ref) async {
   final signedIn = ref.watch(authStateProvider).value != null;
   if (!signedIn) return PrivacyNotices.none;
-  final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
   // #2564 — the space's notice is the host's that holds the space; without a
-  // space only the installation notice of the root session is asked.
+  // space, or while it cannot be read, only the installation notice of the
+  // root session is asked.
+  final workspaceId = await currentWorkspaceId(ref).onError((_, _) => null);
   final repository = workspaceId == null
       ? ref.read(profileRepositoryProvider)
       : ref.read(memberProfileRepositoryProvider);
@@ -117,8 +118,8 @@ Future<Uint8List?> memberAvatar(Ref ref, String avatarPath) async {
   return ref.watch(memberProfileRepositoryProvider).fetchAvatarBytes(avatarPath);
 }
 
-/// #793 — the monogram each member's avatar shows, keyed by auth user id
-/// (what [MemberAvatar] holds) rather than member id.
+/// #793 — the monogram each member's avatar shows, keyed by member id: the
+/// auth user id is empty for everybody without an account.
 ///
 /// Computed for the whole workspace at once, because uniqueness is a
 /// property of the SET: no row can pick its own letters without knowing
@@ -136,13 +137,21 @@ Map<String, String> memberMonograms(Ref ref) {
     {
       for (final member in members)
         if ((names[member.id] ?? '').trim().isNotEmpty)
-          member.userId: names[member.id]!,
+          member.id: names[member.id]!,
     },
     // First come, first served: a member's letters never move because
     // somebody else joined later.
-    order: {for (final member in members) member.userId: member.joinedAt},
+    order: {for (final member in members) member.id: member.joinedAt},
   );
 }
+
+/// The member the open business knows as the account given, for whoever holds
+/// an account only (a badge at the kiosk). Null while the member list is not
+/// read, and for an account the business does not count.
+final memberIdOfAccountProvider = Provider.autoDispose.family<String?, String>((ref, userId) {
+  final members = ref.watch(workspaceMembersProvider).value;
+  return userId.isEmpty ? null : members?.where((m) => m.userId == userId).firstOrNull?.id;
+});
 
 /// One account/workspace context for private personal preferences (#1791).
 @Riverpod(keepAlive: true)

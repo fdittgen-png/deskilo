@@ -166,6 +166,7 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
   /// ones that went through, which changes nothing.
   Future<String?> _save() async {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final cards = {for (final MapEntry(key: who, value: drafts) in _cards.entries) who: _lines(drafts)};
     for (final MapEntry(key: who, value: lines) in cards.entries) {
       if (_problem(l10n, lines) case final problem?) {
@@ -179,7 +180,9 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
           .setRateCard(widget.workspaceId, widget.place.place, lines!, fallback: _fallback, practitionerId: who);
       if (outcome is CommandDone) continue;
       _shown = who;
-      return outcome is CommandRefused<void> ? rentalRefusalText(l10n, outcome.refusal) : l10n.bookChartRefused;
+      return outcome is CommandRefused<void>
+          ? rentalRefusalText(l10n, outcome.refusal, place: widget.place.name, format: format)
+          : l10n.bookChartRefused;
     }
     ref
       ..invalidate(spaceRentalLinesProvider(widget.workspaceId))

@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:meta/meta.dart';
 import 'member.dart';
 import 'workspace.dart';
 import 'workspace_feature.dart';
@@ -221,10 +220,10 @@ extension PermissionRoleWire on PermissionRole {
       };
 }
 
-/// The defaults an UNCONFIGURED matrix row grants — exactly today's
-/// behavior, so a workspace that never opens the matrix changes
-/// nothing.
-@visibleForTesting
+/// The usual rights of [role]: what it holds while the workspace stored
+/// nothing for it, and what the first switch of one right starts from.
+/// The server's list is `role_default_permissions`; a test holds the two
+/// equal.
 Set<WorkspacePermission> defaultPermissionsFor(PermissionRole role) =>
     switch (role) {
       PermissionRole.owner => WorkspacePermission.values.toSet(),

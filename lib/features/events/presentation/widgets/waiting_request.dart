@@ -12,6 +12,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/decision_waits_labels.dart';
 import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
 import '../../../../core/trace/guarded.dart';
@@ -124,12 +125,14 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
     if (done) widget.onDone?.call();
   }
 
-  /// The sentences about who decides: alone, for whom it waits, and a rule that asks for more than there are.
+  /// The sentences about who decides: alone, for whom it waits, that this person is not active, and a rule that asks for
+  /// more than there are.
   List<String> _who(AppLocalizations l10n, RequestWaits waits, {required bool ownAlone}) => [
     if (ownAlone)
       l10n.requestDecideYourselfHint
     else if (!widget.decidedHere)
       decisionWaitingText(l10n, waits.waits, filming: ref.watch(recordingPrivacyProvider)),
+    if (waits.away) l10n.requestPersonAway,
     if (waits.short)
       // enough people and still stuck: the yes the rule names (the owner's, the person's own) cannot be given
       if (waits.able < waits.required)
@@ -216,11 +219,11 @@ class WaitingPriceDeal extends ConsumerWidget {
     // the page has said that prices wait: a feed that cannot be read adds nothing to it
     final event = ref
         .watch(eventsProvider)
-        .value
+        .settled
         ?.where((e) => e.isPending && e.type == EventType.priceNegotiation && e.subjectMemberId == memberId)
         .firstOrNull;
     if (event == null) return const SizedBox.shrink();
-    final names = ref.watch(eventNamesProvider).value ?? const {}; // empty-ok: a name not read is said as unknown
+    final names = ref.watch(eventNamesProvider).settled ?? const {}; // empty-ok: a name not read is said as unknown
     return WaitingRequest(
       event: event,
       line: eventLine(context.l10n, event, names, const {}, currency, format: ref.watch(appFormatProvider)),

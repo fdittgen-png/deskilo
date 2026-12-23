@@ -932,7 +932,7 @@ final class CurrentMcpContextProvider
   }
 }
 
-String _$currentMcpContextHash() => r'b0630996eaac086788e9f107c5007aa61ea2be66';
+String _$currentMcpContextHash() => r'74ec94b577a04292f35a690ede6ee71e107bf8e4';
 
 /// #1625 — a read-only overview of the other installations this account
 /// connected. Each is registered and asked through its own client; one

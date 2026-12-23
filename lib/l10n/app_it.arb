@@ -4429,6 +4429,7 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "Questo posto si trova su un piano che l'azienda prende in affitto e non è aperto a questa prenotazione. Scelga un altro posto o un altro momento.",
   "bookingRentedKeepsPlace": "Questa prenotazione è uno spazio in affitto: il canone vale per questo posto, quindi la modifica l'azienda che lo affitta.",
   "bookingReservedSpaceWhen": "{space} prenotato: {when}.",
   "@bookingReservedSpaceWhen": {
@@ -6096,6 +6097,11 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Nota di credito {number}: {amount}",
+  "creditStoryInvoice": "Per la fattura {number}",
+  "creditStoryPaidBack": "{amount} rimborsati",
+  "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
+  "creditStoryToPayBack": "{amount} da rimborsare",
   "customerAddressAdd": "Nuovo indirizzo",
   "customerAddressArchivedRefused": "Un indirizzo archiviato non può essere quello predefinito. Ripristinarlo prima.",
   "customerAddressCountryUnknown": "Scegliere un paese dall’elenco.",
@@ -6178,6 +6184,7 @@
   "customerPageNothingOwed": "Niente da pagare",
   "customerPageOwes": "Deve",
   "customerPageStory": "Storia",
+  "customerPageYouOwe": "Lei deve",
   "customerStatementAsOf": "Partite aperte al {date}",
   "@customerStatementAsOf": {
     "description": "#3673 customer statement: customerStatementAsOf",
@@ -13879,6 +13886,7 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Saldata con pagamento e nota di credito",
   "invoiceStatusUnverified": "In attesa di verifica",
   "invoiceSummaryOpen": "{count, plural, one{1 aperta} other{{count} aperte}} · {amount} in sospeso",
   "@invoiceSummaryOpen": {
@@ -14036,6 +14044,7 @@
     }
   },
   "invoicingCreditAmount": "credito {amount}",
+  "invoicingCreditNoteCount": "{count, plural, one{1 nota di credito} other{{count} note di credito}}",
   "invoicingCustomerCount": "{count, plural, one{1 cliente} other{{count} clienti}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -14088,6 +14097,7 @@
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
   },
+  "invoicingFilterCreditNotes": "Note di credito",
   "invoicingFilterOpen": "Aperte",
   "@invoicingFilterOpen": {
     "description": "#3587 list filter"
@@ -14359,6 +14369,8 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Saldata: {paid} pagati, {credited} accreditati",
+  "invoicingStatusTakenOff": "Detratta dalla fattura",
   "invoicingStatusToMatch": "Pagamento ricevuto · da abbinare",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -14424,6 +14436,7 @@
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
   },
+  "invoicingYouOwe": "Lei deve {amount}",
   "itemGroupAssignNone": "Nessun gruppo",
   "itemGroupAssignTitle": "Gruppo di {item}",
   "itemGroupClose": "Chiudi",
@@ -14607,6 +14620,7 @@
   "journalSwissTaxCodes": "Questi gruppi di aliquote non hanno un codice IVA nel riferimento fiscale; non è stato scritto nulla. Aggiunga prima i loro codici: {keys}",
   "journalUnreadableEntries": "{count, plural, one{I libri contengono 1 registrazione che questa versione dell'app non conosce, quindi non viene esportato nulla. Aggiorna prima l'app.} other{I libri contengono {count} registrazioni che questa versione dell'app non conosce, quindi non viene esportato nulla. Aggiorna prima l'app.}}",
   "journalWithoutIssuer": "{count, plural, one{1 documento non appartiene a nessun indirizzo della sua attività: {first}. Non è stato scritto nulla.} other{{count} documenti non appartengono a nessun indirizzo della sua attività, il primo è {first}. Non è stato scritto nulla.}}",
+  "journeyClosedCredited": "Accreditata per intero — nulla da pagare",
   "journeyClosedPaid": "Pagata il {date} — chiusa",
   "@journeyClosedPaid": {
     "placeholders": {
@@ -14640,6 +14654,8 @@
     }
   },
   "journeyClosedSettled": "Raggruppata in un'altra fattura — è quella a essere dovuta e sollecitata",
+  "journeyClosedTakenOff": "Detratta dalla fattura — nulla da rimborsare",
+  "journeyClosedWithCredit": "Saldata con pagamento e nota di credito — chiusa",
   "journeyHowButton": "Come funziona",
   "journeyHowClosedMember": "Il mese si legge saldato e la fattura resta leggibile per sempre: anteprima, PDF, condivisione.",
   "journeyHowClosedWorkspace": "Pagata, residuo cancellato o rimborsata: la fattura passa in archivio. Una fattura sbagliata è segnata come errata e sostituita — prima del pagamento, mai dopo.",
@@ -23263,6 +23279,7 @@
   "requestFigureShare": "{figure} del tempo pieno",
   "requestFiguresFrom": "{figures}, dal {date}",
   "requestIgnore": "Ignora",
+  "requestPersonAway": "La persona interessata al momento non è attiva. La richiesta attende che lo sia, o che la ritiri chi l'ha fatta.",
   "requestRuleStuck": "Con la sua regola, al momento nessuno può completarla.",
   "requestSince": "In attesa da: {when}",
   "requestWithdraw": "Ritira",
@@ -27492,24 +27509,33 @@
   "spaceQrSizeLabel": "Dimensione del codice QR",
   "spaceRatingClear": "Nessuna valutazione",
   "spaceRentalAddLine": "Aggiungi un prezzo",
+  "spaceRentalAmount": "{line} = {amount}",
+  "spaceRentalAmountVat": "{line} = {amount} IVA {rate} inclusa (netto {net})",
   "spaceRentalBadBand": "Una fascia inizia da 1 o più e finisce al suo inizio o dopo.",
   "spaceRentalBadPlace": "Scegli uno spazio di questa attività e una fine dopo l’inizio.",
   "spaceRentalBadPrice": "Ogni prezzo deve essere maggiore di zero.",
   "spaceRentalBandFrom": "da {from}",
   "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Due fasce di prezzo di questo spazio si sovrappongono per la stessa unità. Fai iniziare ogni fascia dopo la fine della precedente.",
-  "spaceRentalCharged": "Addebitato {amount}: {line}",
-  "spaceRentalChargedOf": "Addebitato {amount}: {line}, ai prezzi dello spazio di cui fa parte",
+  "spaceRentalChoosePlace": "Scelga che cosa affitta.",
   "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
   "spaceRentalDone": "Affittato a {customer}; il prezzo è addebitato sul suo conto.",
+  "spaceRentalEndNotAfterStart": "Scelga una fine successiva all’inizio.",
   "spaceRentalEnds": "Termina {when}",
   "spaceRentalFallback": "Usare i prezzi di {parent} finché questo spazio non ne ha di propri",
   "spaceRentalFeesNone": "Ancora nessuna tariffa d’affitto: ne fissi almeno una per affittare questo spazio.",
   "spaceRentalFeesSaved": "Tariffe d’affitto salvate.",
   "spaceRentalFeesTitle": "Tariffe d’affitto",
+  "spaceRentalFloorNoPrice": "{floor} non ha una tariffa d’affitto per questa durata.",
+  "spaceRentalFloorNotLeased": "{place} si trova su un piano che Lei prende in affitto da altri, e non è registrato alcun contratto attivo.",
+  "spaceRentalFloorWhole": "Lei prende questo piano in affitto da altri: affitti le sue sale una per una, non il piano intero.",
+  "spaceRentalLeaseEnds": "Il Suo contratto per {place} termina il {date}. Scelga una fine entro quel giorno.",
+  "spaceRentalLeaseRefuses": "Il Suo contratto per {place} non copre questo affitto.",
+  "spaceRentalLeaseStarts": "Il Suo contratto per {place} inizia il {date}. Scelga un inizio a partire da quel giorno.",
   "spaceRentalLength": "Durata",
-  "spaceRentalLengthAsPicked": "Come scelto",
   "spaceRentalLengthCount": "Quante",
+  "spaceRentalLengthInvalid": "Questa durata non è possibile. Inserisca un numero intero da 1 in su.",
+  "spaceRentalLengthUntil": "Fino a un orario",
   "spaceRentalLineEach": "{unit} {band}: {price} ciascuna",
   "spaceRentalLineFrom": "Da",
   "spaceRentalLineMode": "Addebitato",
@@ -27518,15 +27544,29 @@
   "spaceRentalLineWhole": "{unit} {band}: {price} in tutto",
   "spaceRentalModeEach": "Per unità",
   "spaceRentalModeWhole": "In tutto",
+  "spaceRentalNewCustomer": "Nuovo cliente",
   "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
+  "spaceRentalNoMatch": "Nessuno spazio con questo nome.",
+  "spaceRentalNoPlaces": "Non ha ancora uno spazio da affittare. Aggiunga prima un piano alla sua pianta.",
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalOwnFloor": "Il piano è nostro",
+  "spaceRentalPageHint": "Affitti uno spazio, un piano o un’intera sede a un cliente e veda il prezzo prima di confermare.",
+  "spaceRentalPastDay": "Scelga oggi o un giorno successivo.",
   "spaceRentalPerHalfDay": "Per mezza giornata",
+  "spaceRentalPlaceSearch": "Cercare uno spazio",
   "spaceRentalPlaceToRent": "Spazio da affittare",
+  "spaceRentalPriceChanged": "Il prezzo nel frattempo è cambiato. Controlli il nuovo prezzo, poi affitti.",
+  "spaceRentalPriceWaits": "Scelga uno spazio e un orario per vedere il prezzo.",
   "spaceRentalPrices": "Addebitato al totale più basso di queste tariffe per il tempo scelto: {prices}",
   "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
-  "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno come scelto, al totale più basso.",
+  "spaceRentalPricesOfParent": "Secondo le tariffe dello spazio a cui appartiene.",
+  "spaceRentalRateCardHint": "Ogni riga prezza un numero della sua unità, dalla prima all’ultima (vuoto: senza fine). Un noleggio per una durata è addebitato in quell’unità; uno fino a un orario, al totale più basso.",
+  "spaceRentalRecordLease": "Registrare il contratto",
   "spaceRentalRemoveLine": "Rimuovi questo prezzo",
   "spaceRentalRentOut": "Affitta",
+  "spaceRentalRoomMembersOnly": "{place} si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.",
+  "spaceRentalSetPrice": "Fissare la tariffa",
+  "spaceRentalShowUnpriced": "Mostrare gli spazi senza tariffa",
   "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo.",
   "spaceRentalTaskTitle": "Affittare {place}",
   "spaceRentalUnitFlat": "prenotazione",
@@ -27536,7 +27576,9 @@
   "spaceRentalUnitWeek": "settimana",
   "spaceRentalUnitYear": "anno",
   "spaceRentalUsesParent": "Prende i prezzi di {parent}",
+  "spaceRentalWholeFloor": "Tutto il piano",
   "spaceRentalWholeSite": "Intera sede",
+  "spaceRentalWithoutPrice": "Senza tariffa",
   "spaceRunByAssociation": "Gestito da un'associazione",
   "spaceRunByCompany": "Gestito da un'azienda",
   "spaceRunByPerson": "Gestito da una persona",

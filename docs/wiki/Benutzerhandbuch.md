@@ -1304,8 +1304,9 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 
 - Wenn ein Administrator etwas für Sie tut (einen Platz bucht, Ihre Zahlung erfasst), bleibt es ausstehend, bis Sie bestätigen. Was Sie für sich selbst tun, braucht nie Ihre eigene Bestätigung.
 - Niemand bestätigt die eigene Anfrage: Sie wartet auf eine andere Person oder auf die Ausnahme der Regel. Die einzige weitere Ausnahme: Ein Inhaber, der als Einziger entscheiden kann, entscheidet sie ([Validierungsregeln](#validierungsregeln-bereich-für-bereich)).
-- Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung, eine Ausgabe oder eine Zahlung nehmen Sie dort zurück, wo Sie sie erfasst haben.
+- Ihre eigene wartende Anfrage nennt, was vorgeschlagen wurde, und **Wartet auf:** mit den Namen. Steht dort **Zurückziehen**, können Sie sie zurücknehmen, solange sie nicht entschieden ist: Nichts ändert sich, und niemand wird mehr gefragt. Eine Buchung oder eine Ausgabe nehmen Sie dort zurück, wo Sie sie erfasst haben; mit einer stornierten Buchung endet auch ihre Anfrage.
 - Sind Sie Inhaber und kann sonst niemand entscheiden, bietet die Anfrage **Selbst entscheiden** an, und die Liste dessen, was Sie braucht, führt sie auf. Die Entscheidung wird als allein getroffen festgehalten. Wer eingeladen, aber noch nicht beigetreten ist, ein pausiertes Mitglied und ein Mitglied ohne Anmeldung zählen nicht. Sobald eine zweite Person entscheiden kann, wartet Ihre nächste Anfrage auf sie.
+- Eine Buchung, eine Zahlung, eine Leistung oder ein gelöschter Nutzungseintrag, den Sie für eine Person mit Konto erfassen, wartet auf diese Person, auch wenn sie pausiert oder ausgetreten ist. Die Anfrage sagt es, und Sie können sie zurücknehmen.
 - Nach sieben Tagen ohne Antwort wird ein Vorgang, der etwas anlegt oder ändert (etwa eine Buchung, die ein Administrator für Sie vornimmt), automatisch bestätigt; eine Löschung oder eine Belastung läuft stattdessen ab.
 - Eine Zeile kann einen Fortschritt wie „1/2 Validierungen“ zeigen, wenn die Regel mehrere verlangt.
 
@@ -2542,7 +2543,7 @@ Sie möchten wissen, welcher Betrag maßgeblich ist, sobald der Workspace Ihnen 
 **Gut zu wissen**
 
 - Sobald ein Monat in Rechnung gestellt ist, entscheidet die Rechnung, ob er beglichen ist. Die Zahlung, die sie ausgleicht, geht meist erst in einem späteren Monat ein; der Saldo des Monats ist daher nicht mehr maßgeblich.
-- Eine Gutschrift lautet „Der Workspace schuldet Ihnen diesen Betrag“: Sie müssen nichts bezahlen.
+- Eine Gutschrift lautet „Der Workspace schuldet Ihnen diesen Betrag“: Sie müssen nichts bezahlen. Hat sie nur eine Rechnung gesenkt, die Sie noch nicht ganz bezahlt hatten, sagt sie, dass nichts zurückzuzahlen ist.
 
 **Siehe auch:** [Ihre Rechnungen](#ihre-rechnungen)
 
@@ -3468,6 +3469,9 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 - Gutschrift oder als fehlerhaft markieren. **Als fehlerhaft markieren** sagt, dass die Rechnung nie hätte ausgestellt werden dürfen, und eine Ersatzrechnung folgt. Eine Gutschrift lässt die Rechnung, wie sie war, und korrigiert sie ganz oder teilweise. Sobald eine Rechnung eine Gutschrift hat, korrigieren ihre Gutschriften sie: Sie kann nicht mehr zusätzlich als fehlerhaft markiert werden, und **Diese Rechnung stornieren, irrtümlich ausgestellt** wird nicht mehr angeboten.
 - Nie mehr als berechnet. Eine Position kann in mehreren Gutschriften gutgeschrieben werden, aber nie über ihre berechnete Menge hinaus; die Gutschrift, die den Rest einer Position nimmt, nimmt genau den Rest ihres Betrags.
+- Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
+- Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
+- Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
 - Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
 - Die E-Rechnung nennt die Rechnung. Die E-Rechnung einer Gutschrift (UBL oder das CII im Factur-X) nennt Nummer und Datum der Rechnung, die sie gutschreibt. Kann diese Rechnung nicht gelesen werden, wird die E-Rechnung nicht erstellt, und Sie erfahren es.
 - Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
@@ -4405,15 +4409,18 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 
 1. Schalten Sie **Vermietung von Räumen** (mit **Rechnungskunden**) auf der Funktionsseite ein.
 2. Öffnen Sie [Mietpreise](https://fdittgen-png.github.io/deskilo/#/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten** und tippen Sie auf den Platz. **Preis hinzufügen** für jede Zeile seiner Preisliste: eine **Einheit**, die Stufe, die sie abdeckt (**Von**, **Bis**; ein leeres **Bis** hat kein Ende), **Pro Einheit** oder **Insgesamt**, und ihr **Preis**. Zum Beispiel: Tag 1–4 je 120 €, Tag ab 5 je 100 €, Woche ab 1 je 450 €.
-3. Tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Wählen Sie den Beginn, den Rechnungskunden und die **Dauer**: **Wie gewählt** oder eine Anzahl einer Einheit. Die Aufgabe zeigt, wann die Vermietung endet und was nach welcher Zeile berechnet wird. Tippen Sie auf **Vermieten**.
+3. Tippen Sie in **Mietpreise** auf **Vermieten** und auf der Seite, die sich öffnet, noch einmal auf **Vermieten**; oder tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Beides öffnet dasselbe Formular.
+4. Wählen Sie den **Kunden**, oder tippen Sie auf **Neuer Kunde**, um einen anzulegen, und das **Mietobjekt**: einen Platz, eine ganze Etage oder einen ganzen Standort. Die Liste zeigt, was einen Preis hat; **Mietobjekte ohne Preis anzeigen** zeigt den Rest.
+5. Wählen Sie den **Tag**, **Von** und **Bis**; oder unter **Dauer** eine Einheit und ihre Anzahl, zum Beispiel 1 Monat. Das Formular zeigt die Zeit und den Preis mit seiner Mehrwertsteuer, zum Beispiel „2 × Stunde · 24,00 € = 48,00 € inkl. MwSt. 20 % (netto 40,00 €)“. Tippen Sie auf **Vermieten**.
 
 **Gut zu wissen**
 
 - Ein Tisch, ein Büro oder ein Platz ohne eigene Preise wird nicht nach den Preisen des übergeordneten Platzes berechnet, außer Sie schalten **Die Preise von … verwenden** in seiner Preisliste ein.
-- Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung wie gewählt zum niedrigsten Gesamtpreis der Zeilen des Platzes.
+- Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung bis zu einer Uhrzeit zum niedrigsten Gesamtpreis der Zeilen des Platzes.
 - Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
-- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden.
+- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
+- Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
@@ -7826,7 +7833,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 1. Öffnen Sie die [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices).
 2. Lesen Sie **Offen an Sie**: was **Überfällig** ist, was **Noch nicht fällig** ist, und die Zahlen **Berechnet im** und **Eingegangen im** dieses Monats.
 3. Arbeiten Sie **Zu tun** ab: Jeder Eintrag sagt, was zu tun ist und für wie viele, und öffnet sich mit **Ansehen**. Ist nichts mehr übrig, steht dort **Alles ist erledigt.**
-4. Wählen Sie darunter **Offen**, **Überfällig**, **Zu bestätigen** oder **Bezahlt**, und lesen Sie die Liste nach **Kunden** oder nach **Rechnungen**. **Suchen** findet einen Kunden oder eine Nummer.
+4. Wählen Sie darunter **Offen**, **Überfällig**, **Zu bestätigen**, **Bezahlt** oder **Gutschriften**, und lesen Sie die Liste nach **Kunden** oder nach **Rechnungen**. **Suchen** findet einen Kunden oder eine Nummer.
 5. Tippen Sie auf **Neu** für eine einzelne Rechnung und auf **Mehr** für **Bezahlte und abgeschlossene Rechnungen**, **Meine eigenen Rechnungen**, **Rechnungsregister**, **PDF-Vorlage der Rechnung** und **So funktioniert die Abrechnung**.
 
 **Gut zu wissen**

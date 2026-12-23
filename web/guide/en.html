@@ -1068,8 +1068,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>When an administrator does something for you (books a place, records your payment), it stays pending until you confirm. What you do for yourself never needs your own confirmation.</li>
 <li>Nobody confirms their own request: it waits for another person, or for the rule's exception. The one other exception: an owner who is the only person able to decide decides it (<a href="#user.validation.overview">validation rules</a>).</li>
-<li>Your own waiting request says what was proposed and <strong>Waiting for:</strong> with the names. Where it shows <strong>Withdraw</strong>, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking, an expense or a payment is taken back where you made it.</li>
+<li>Your own waiting request says what was proposed and <strong>Waiting for:</strong> with the names. Where it shows <strong>Withdraw</strong>, you can take it back as long as it is undecided: nothing changes, and nobody is asked any more. A booking or an expense is taken back where you made it; a booking you cancel takes its request with it.</li>
 <li>If you are the owner and nobody else can decide, the request offers <strong>Decide it yourself</strong>, and <strong>What needs you</strong> lists it. The decision is recorded as taken alone. Somebody who was invited but has not joined, a paused member and a member without a login do not count. As soon as a second person can decide, your next request waits for them.</li>
+<li>A booking, a payment, a service or a removed usage record that you enter for a person with an account waits for that person, also while they are paused or after they left. The request says so, and you can take it back.</li>
 <li>After seven days without an answer, an act that creates or changes something (an administrator booking for you, say) is confirmed automatically; a deletion or a charge expires instead.</li>
 <li>A row can show progress such as &quot;1/2 validations&quot; when the rule asks for several.</li>
 </ul>
@@ -1883,7 +1884,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Once a month is invoiced, the invoice decides whether it is settled. The payment that clears it usually arrives in a later month, so the month's own balance is no longer the reference.</li>
-<li>A credit note reads &quot;The workspace owes you this amount&quot;: there is nothing to pay on your side.</li>
+<li>A credit note reads &quot;The workspace owes you this amount&quot;: there is nothing to pay on your side. One that only lowered an invoice you had not fully paid says there is nothing to pay back.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.invoices">Your invoices</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-statement-invoiced--card.en.b8fa17aa9.jpg" alt="When a month has been invoiced"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: When a month has been invoiced">⤢</button></figure></div></article><article class="section" id="user.money.payments" data-roles="member"><header><h3>Pay what you owe <a class="permalink" href="#user.money.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Member</span></div></header><div class="body"><p>You want to settle your balance and know how the workspace expects the money.</p>
@@ -2512,6 +2513,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A credit note or marking erroneous. <strong>Mark erroneous</strong> says the invoice should never have been issued, and a replacement follows. A credit note keeps the invoice as it was and corrects part or all of it. Once an invoice has a credit note, its credit notes correct it: it can no longer also be marked erroneous, and <strong>Cancel this invoice, issued by mistake</strong> is no longer offered.</li>
 <li>Never more than was invoiced. A line can be credited in several credit notes, but never beyond its invoiced quantity; the credit note that takes the last of a line takes exactly what is left of its amount.</li>
+<li>It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, <strong>Settled: €3,559.20 paid, €177.60 credited</strong>, and its credit note reads <strong>Taken off the invoice</strong>.</li>
+<li>Only what the customer paid too much is paid back. <strong>Pay out refunds</strong> under <strong>To do</strong> lists a credit note only while something is to be paid back on it, and the customer then reads <strong>You owe</strong> with the amount.</li>
+<li>Where to find it. The filter <strong>Credit notes</strong> above the invoice list shows them all, each named and with an amount below zero; they lower the figure <strong>Invoiced</strong> of their month. Under <strong>What happened</strong>, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.</li>
 <li>Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.</li>
 <li>The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.</li>
 <li>If the answer to <strong>Issue the credit note</strong> does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.</li>
@@ -3064,15 +3068,18 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ol>
 <li>Switch on <strong>Renting out spaces</strong> (with <strong>Billing customers</strong>) on the features page.</li>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Rental prices</a>, under <strong>Sales &amp; collections</strong> or from its card on the <strong>Master data</strong> page, and tap the place. <strong>Add a price</strong> for each line of its rate card: a <strong>Unit</strong>, the band of counts it covers (<strong>From</strong>, <strong>To</strong>; an empty <strong>To</strong> has no end), whether it is <strong>Per unit</strong> or <strong>In all</strong>, and its <strong>Price</strong>. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.</li>
-<li>On the plan, tap the place, then <strong>Rent out</strong>. Pick the start, the billing customer and the <strong>Length</strong>: <strong>As picked</strong>, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap <strong>Rent out</strong>.</li>
+<li>In <strong>Rental prices</strong>, tap <strong>Rent out</strong>, then <strong>Rent out</strong> again on the page that opens; or on the plan, tap the place, then <strong>Rent out</strong>. Both open the same form.</li>
+<li>Choose the <strong>Customer</strong>, or tap <strong>New customer</strong> to add one, and the <strong>Space to rent out</strong>: a place, a whole floor or a whole site. The list shows what has a price; <strong>Show places without a price</strong> shows the rest.</li>
+<li>Choose the <strong>Day</strong>, <strong>From</strong> and <strong>Until</strong>; or under <strong>Length</strong> a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap <strong>Rent out</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A table, an office or a seat without prices of its own is not priced by its parent unless you switch on <strong>Use the prices of …</strong> on its rate card.</li>
-<li>A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.</li>
+<li>A length is charged in its unit, by the line whose band holds the count; a rental until a time is charged the lowest total of the place's lines.</li>
 <li>The bands of one unit must not overlap; the rate card says so before it is saved.</li>
 <li>The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.</li>
-<li>The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.</li>
+<li>The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and <strong>Set the price</strong> opens its rental prices.</li>
+<li>A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with <strong>Record the lease</strong>, or with <strong>It is our own floor</strong> to mark the floor as yours, which makes the place rentable.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Set up a seat <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator</span></div></header><div class="body"><p>You want a seat to say which way the chair faces, what comes with it and when it is out of service.</p>
 
@@ -5382,7 +5389,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>.</li>
 <li>Read <strong>Owed to you</strong>: what is <strong>Overdue</strong>, what is <strong>Not yet due</strong>, and what was <strong>Invoiced in</strong> and <strong>Received in</strong> this month.</li>
 <li>Work down <strong>To do</strong>: each entry says what to do, for how many, and opens it with <strong>Review</strong>. When nothing is left it reads <strong>You are all caught up.</strong></li>
-<li>Below, choose <strong>Open</strong>, <strong>Overdue</strong>, <strong>To confirm</strong> or <strong>Paid</strong>, and read the list by <strong>Customers</strong> or by <strong>Invoices</strong>. <strong>Search</strong> finds a customer or a number.</li>
+<li>Below, choose <strong>Open</strong>, <strong>Overdue</strong>, <strong>To confirm</strong>, <strong>Paid</strong> or <strong>Credit notes</strong>, and read the list by <strong>Customers</strong> or by <strong>Invoices</strong>. <strong>Search</strong> finds a customer or a number.</li>
 <li>Tap <strong>New</strong> for a single invoice, and <strong>More</strong> for <strong>Paid and closed invoices</strong>, <strong>My own invoices</strong>, <strong>Invoice register</strong>, <strong>Invoice PDF template</strong> and <strong>How invoicing works</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>

@@ -7,6 +7,7 @@
   "requestFigureDiscount": "{percent} Rabatt",
   "requestFiguresFrom": "{figures}, ab {date}",
   "requestSince": "Wartet seit: {when}",
+  "requestPersonAway": "Die betroffene Person ist im Moment nicht aktiv. Die Anfrage wartet, bis sich das ändert oder bis sie zurückgenommen wird.",
   "requestRuleStuck": "Nach ihrer Regel kann sie im Moment niemand abschließen.",
   "requestWithdraw": "Zurückziehen",
   "requestWithdrawTitle": "Diese Anfrage zurückziehen?",

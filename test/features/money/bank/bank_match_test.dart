@@ -197,6 +197,37 @@ void main() {
     expect(result.single.dueCents, 10000);
   });
 
+  test('a credit note lowers what a movement may settle; an invoice its '
+      'credit notes cover is offered no more', () {
+    Invoice credit(String number, Invoice of, int cents) =>
+        _invoice(number, total: -cents).copyWith(creditOfInvoiceId: of.id);
+    final paidInPart = _invoice('P-1', total: 373680);
+    final unpaid = _invoice('P-2');
+    final covered = _invoice('P-3');
+    final result = openInvoices(
+      [
+        paidInPart,
+        unpaid,
+        covered,
+        credit('C-1', paidInPart, 17760),
+        credit('C-2', unpaid, 2000),
+        credit('C-3', covered, 12000),
+      ],
+      {
+        paidInPart.id: InvoiceMatch(
+          invoiceId: paidInPart.id,
+          paidCents: 200000,
+          resolution: 'under_accepted',
+          matchedAt: DateTime.utc(2026, 10, 2),
+        ),
+      },
+    );
+    expect(
+      {for (final o in result) o.number: o.dueCents},
+      {'P-1': 155920, 'P-2': 10000},
+    );
+  });
+
   test('the window edge: issued exactly windowDays before the movement '
       'counts, a day earlier does not', () {
     final edge = _invoice('E-1', total: 4400, member: 'Studio Lumen', issued: DateTime.utc(2026, 9, 20));

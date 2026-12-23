@@ -188,7 +188,7 @@ List<SearchSource> _sources(BuildContext context, WidgetRef ref) {
   final features = ref.watch(enabledFeaturesSyncProvider);
   final perms = ref.watch(myPermissionsProvider);
   final member = ref.watch(myMemberProvider).value;
-  final wsId = ref.watch(currentWorkspaceProvider).value?.id;
+  final wsId = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
   final money = features.contains(_F.invoicing);
   final readsInvoices = perms.any(
     {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices}.contains,

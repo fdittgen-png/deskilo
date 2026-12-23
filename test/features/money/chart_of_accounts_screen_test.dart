@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookPeriodsOverview;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +60,15 @@ class _Books extends FakeBookProfileRepository {
   }
 }
 
+/// Periods are off in this test's business, and the server then refuses to list them.
+class _PeriodsOff extends FakeBookPeriodRepository {
+  _PeriodsOff() : super(today: DateTime(2026, 12, 22));
+
+  @override
+  Future<BookPeriodsOverview> fetch(String workspaceId) async =>
+      throw StateError('accounting periods are switched off in this space');
+}
+
 BookAccount _account(String ws, String code, String name, AccountType type, {AccountOrigin origin = AccountOrigin.manual}) =>
     BookAccount(
       id: 'acc-$code',
@@ -100,7 +110,7 @@ Future<({_Books books, String ws})> _pump(
       overrides: [
         ...standardTestOverrides(workspace: workspace),
         bookProfileRepositoryProvider.overrideWithValue(books),
-        bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2026, 12, 22))),
+        bookPeriodRepositoryProvider.overrideWithValue(_PeriodsOff()),
       ],
       child: const DeskiloApp(),
     ),

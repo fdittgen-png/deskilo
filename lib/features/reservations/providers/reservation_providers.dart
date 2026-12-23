@@ -85,9 +85,9 @@ Future<List<BookingIntent>> unresolvedBookingIntents(Ref ref) async {
   // Watched before the await: a dependency registered on the far side of
   // the gap meets a disposed Ref (provider_watch_before_await lint).
   final recovery = ref.watch(bookingRecoveryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return recovery.unresolved(workspaceId: workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return recovery.unresolved(workspaceId: workspaceId);
 }
 
 /// Reservations of the active workspace intersecting the given LOCAL day
@@ -95,16 +95,14 @@ Future<List<BookingIntent>> unresolvedBookingIntents(Ref ref) async {
 /// days, and a UTC window shifts the visible day east/west of UTC (#119).
 @riverpod
 Future<List<Reservation>> reservationsForDay(Ref ref, String dayKey) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  final parts = dayKey.split('-').map(int.parse).toList();
-  // #3659 — the key is the business's calendar day: its own midnights.
+  final repository = ref.watch(reservationRepositoryProvider);
   final at = _midnightOf(ref);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  final parts = dayKey.split('-').map(int.parse).toList();
   final from = at(parts[0], parts[1], parts[2]);
   final to = at(parts[0], parts[1], parts[2] + 1);
-  return ref
-      .watch(reservationRepositoryProvider)
-      .fetchWindow(workspace.id, from: from, to: to);
+  return repository.fetchWindow(workspaceId, from: from, to: to);
 }
 
 /// My reserved (not yet checked-in) bookings starting within the reminder
@@ -113,17 +111,20 @@ Future<List<Reservation>> reservationsForDay(Ref ref, String dayKey) async {
 @riverpod
 Future<List<Reservation>> myUpcomingReservations(Ref ref) async {
   final lookahead = ref.watch(bookingWindowsProvider).reminderLookahead;
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  final member = await ref.watch(myMemberProvider.future);
-  if (workspace == null || member == null) return const [];
-  final now = ref.read(clockProvider).now();
+  final repository = ref.watch(reservationRepositoryProvider);
+  final memberAnswer = ref.watch(myMemberProvider.future)..ignore();
+  final clock = ref.read(clockProvider);
+  final workspaceId = await currentWorkspaceId(ref);
+  final member = await memberAnswer;
+  if (workspaceId == null || member == null) return const [];
+  final now = clock.now();
   final horizon = now.add(lookahead);
   // #3102 — whole days, so every read of one day asks for the same window
   // (and the same cache entry); `now` and the horizon are applied to the
   // rows instead. The window ends one day past the horizon's day.
   final day = DateTime.utc(now.toUtc().year, now.toUtc().month, now.toUtc().day);
-  final window = await ref.watch(reservationRepositoryProvider).fetchWindow(
-        workspace.id,
+  final window = await repository.fetchWindow(
+        workspaceId,
         from: day,
         to: addCalendarDays(day.add(lookahead), 1),
       );
@@ -141,15 +142,14 @@ Future<List<Reservation>> myUpcomingReservations(Ref ref) async {
 /// a UTC key turned the July calendar into a June query east of UTC.
 @riverpod
 Future<List<Reservation>> reservationsForMonth(Ref ref, String monthKey) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  final parts = monthKey.split('-').map(int.parse).toList();
+  final repository = ref.watch(reservationRepositoryProvider);
   final at = _midnightOf(ref);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  final parts = monthKey.split('-').map(int.parse).toList();
   final from = at(parts[0], parts[1], 1);
   final to = at(parts[0], parts[1] + 1, 1);
-  return ref
-      .watch(reservationRepositoryProvider)
-      .fetchWindow(workspace.id, from: from, to: to);
+  return repository.fetchWindow(workspaceId, from: from, to: to);
 }
 
 /// Canonical family key for [reservationsForMonth] — the month of the
@@ -162,7 +162,9 @@ String dayKeyOf(DateTime date) => isoDay(date);
 /// #3659 — the midnight of a day on the business's calendar (its context);
 /// the device's only until the context is read.
 DateTime Function(int year, int month, int day) _midnightOf(Ref ref) {
-  final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
+  // The calendar alone, compared by value: a context captured anew for
+  // something else reads no booking again.
+  final calendar = ref.watch(readyWorkspaceContextProvider.select((c) => c?.calendar));
   return calendar == null ? DateTime.new : calendar.at;
 }
 
@@ -306,17 +308,17 @@ Future<List<Reservation>> periodReservations(
   String toMonth,
 ) async {
   final repository = ref.watch(reservationRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  final workspaceId = await currentWorkspaceId(ref);
   final from = _monthStart(fromMonth);
   final last = _monthStart(toMonth);
-  if (workspace == null ||
+  if (workspaceId == null ||
       from == null ||
       last == null ||
       last.isBefore(from)) {
     return const [];
   }
   final to = DateTime(last.year, last.month + 1);
-  final rows = await repository.fetchWindow(workspace.id, from: from, to: to);
+  final rows = await repository.fetchWindow(workspaceId, from: from, to: to);
   return [...rows]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
 }
 

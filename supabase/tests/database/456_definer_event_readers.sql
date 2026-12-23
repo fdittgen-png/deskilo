@@ -108,6 +108,8 @@ insert into listed (sig, reason) values
    'writes or checks: returns the caller''s own movement and the invoices it still pays, or a refusal about it'),
   ('vat_input_amounts(uuid,date,date)',
    'callable by the service role only'),
+  ('cancel_reservation(uuid)',
+   'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
   ('unchosen_plan_people(uuid)',
    'callable by the service role only: whether a change of somebody''s share is on record; no event is returned'),
   ('unchosen_plans_clear_v1(uuid,text,uuid[])',

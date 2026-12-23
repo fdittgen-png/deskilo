@@ -131,6 +131,67 @@ void main() {
     expect(m.received, const Tally(3, {'EUR': 5500, 'CHF': 300}));
   });
 
+  /// What was invoiced in November, in cents.
+  int invoiced(List<Receivable> documents) => monthOf(documents, _today).invoiced.byCurrency['EUR']!;
+  final inMonth = DateTime(2026, 11, 3);
+
+  test('the month: a credit note counts below zero, 4,352.63 is invoiced and received', () {
+    final m = monthOf(
+      [
+        _r(id: 'a', total: 373680, stage: ReceivableStage.paid, issued: inMonth),
+        _r(id: 'b', total: 79343, stage: ReceivableStage.paid, issued: inMonth),
+        _r(id: 'c', total: -17760, open: 0, stage: ReceivableStage.refundOwed, issued: inMonth),
+      ],
+      _today,
+      received: [
+        (currency: 'EUR', minor: 200000, on: DateTime(2026, 11, 4)),
+        (currency: 'EUR', minor: 155920, on: DateTime(2026, 11, 6)),
+        (currency: 'EUR', minor: 79343, on: DateTime(2026, 11, 7)),
+      ],
+    );
+    expect(m.invoiced.byCurrency, {'EUR': 435263});
+    expect(m.received.byCurrency, {'EUR': 435263});
+  });
+
+  test('the month: 5,286.00 less a credit note of 536.00 is 4,750.00, also once it is paid back; a cancelled one '
+      'takes nothing off', () {
+    final invoice = _r(id: 'a', total: 528600, stage: ReceivableStage.paid, issued: inMonth);
+    expect(
+      invoiced([invoice, _r(id: 'c', total: -53600, open: 53600, stage: ReceivableStage.refundOwed, issued: inMonth)]),
+      475000,
+    );
+    expect(
+      invoiced([invoice, _r(id: 'c', total: -53600, open: 0, stage: ReceivableStage.refunded, issued: inMonth)]),
+      475000,
+    );
+    expect(
+      invoiced([invoice, _r(id: 'c', total: -53600, open: 0, stage: ReceivableStage.cancelled, issued: inMonth)]),
+      528600,
+    );
+  });
+
+  test('refunds to pay out: one that awaits its approval or has nothing to pay back is not listed', () {
+    TodoKind? kind({int open = 3000, bool approval = false}) => todoKindOf(
+      _r(total: -3000, open: open, stage: ReceivableStage.refundOwed, approval: approval),
+      ReminderMode.byHand,
+    );
+    expect(kind(), TodoKind.payOutRefunds);
+    expect(kind(open: 0), isNull);
+    expect(kind(approval: true), isNull);
+  });
+
+  test('a customer the business owes money to: the amount is below zero', () {
+    final rows = customerRowsOf(
+      [
+        _r(id: 'a'),
+        _r(id: 'c', total: -19759, stage: ReceivableStage.refundOwed, open: 19759),
+      ],
+      today: _today,
+      mode: ReminderMode.byHand,
+    );
+    expect(rows.single.owes.byCurrency, {'EUR': -9759});
+  });
+
   group('To do', () {
     test('the order: month, reminders by hand, confirm, match, refunds, '
         'rejected e-invoices, due dates, drafts, the originals to keep', () {

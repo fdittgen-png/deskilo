@@ -1,0 +1,6 @@
+# restates has_permission_raw and set_role_permission from their snapshots (supabase/schema/functions, pg_get_functiondef
+# of the replayed schema), which carry the patches (the invoicing right of the administrators, the coded refusal of who
+# may not switch); against them the change is where the usual rights come from, and a code on three refusals. pgTAP 457
+# and 965 run both.
+has_permission_raw@1305
+set_role_permission@1305

@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/auth/providers/auth_providers.dart';
+import '../features/profile/providers/profile_providers.dart';
 import 'entry_intent.dart';
 import 'entry_intents.dart';
 import 'route_classes.dart';
@@ -56,9 +57,13 @@ void captureRequest(Ref ref, Uri requested, EntryIntent? current) {
 /// applied later and can be re-decided from the old location before
 /// it is. Registered on the router delegate; off its notification
 /// frame for the same reason as the capture.
+///
+/// Nobody has arrived while their profile is still being read: it may send
+/// them to the consent first, and the place they asked for comes after it.
 void spendOnArrival(GoRouter router, Ref ref) {
   final intent = ref.read(entryIntentsProvider);
   if (intent == null || ref.read(authStateProvider).value == null) return;
+  if (ref.read(myProfileProvider).isLoading) return;
   final wanted = Uri.parse(intent.destination ?? '').path;
   if (wanted.isEmpty || router.state.uri.path != wanted) return;
   final id = intent.id;

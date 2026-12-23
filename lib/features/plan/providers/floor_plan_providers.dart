@@ -38,9 +38,9 @@ Future<List<Level>> levels(Ref ref) async {
   // provider was disposed while the future was in flight, and it is
   // a dependency registration in any case.
   final repository = ref.watch(floorPlanRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchLevels(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchLevels(workspaceId);
 }
 
 /// Everything drawn on one level. Family-keyed by level id.
@@ -62,11 +62,11 @@ const int _maxBackgroundWidth = 2048;
 
 @Riverpod(keepAlive: true)
 Future<ui.Image?> levelBackground(Ref ref, String levelId) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return null;
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return null;
   final Uint8List? bytes = await ref
       .watch(floorPlanRepositoryProvider)
-      .fetchLevelBackground(workspace.id, levelId);
+      .fetchLevelBackground(workspaceId, levelId);
   if (bytes == null || bytes.isEmpty) return null;
   final image = await _decodeBounded(bytes);
   ref.onDispose(image.dispose);
@@ -95,21 +95,21 @@ Future<ui.Image?> planImage(Ref ref, String imageId) async {
 /// calendar and event feeds without loading every level's plan).
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> targetNames(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   return ref
       .watch(floorPlanRepositoryProvider)
-      .fetchTargetNames(workspace.id);
+      .fetchTargetNames(workspaceId);
 }
 
 /// seat/desk/office id → the id of its level, for the active workspace.
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> targetLevels(Ref ref) async {
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
   return ref
       .watch(floorPlanRepositoryProvider)
-      .fetchTargetLevels(workspace.id);
+      .fetchTargetLevels(workspaceId);
 }
 
 /// #1273 — whether member surfaces name a level's only room by the level.

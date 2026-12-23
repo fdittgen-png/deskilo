@@ -11047,6 +11047,10 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
+  "@bookingRentedFloorClosed": {
+    "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
+  },
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
@@ -14981,6 +14985,60 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditStoryCredited": "Credit note {number}: {amount}",
+  "@creditStoryCredited": {
+    "description": "The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryInvoice": "For invoice {number}",
+  "@creditStoryInvoice": {
+    "description": "The credit note's story: the invoice it credits; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      }
+    }
+  },
+  "creditStoryPaidBack": "{amount} paid back",
+  "@creditStoryPaidBack": {
+    "description": "What was paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryPayBackWaits": "{amount} to pay back, waiting for a second approval",
+  "@creditStoryPayBackWaits": {
+    "description": "A refund recorded that awaits its second approval; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryToPayBack": "{amount} to pay back",
+  "@creditStoryToPayBack": {
+    "description": "What is still to be paid back on a credit note; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
   "customerAddressAdd": "New address",
   "@customerAddressAdd": {
     "description": "the other addresses in a customer's record: a label, a hint or a refusal"
@@ -15269,6 +15327,10 @@
   "customerPageStory": "Story",
   "@customerPageStory": {
     "description": "#3587 R1-g: the customer page (customerPageStory)"
+  },
+  "customerPageYouOwe": "You owe",
+  "@customerPageYouOwe": {
+    "description": "The label above the amount the business owes the customer"
   },
   "customerStatementAsOf": "Open items as of {date}",
   "@customerStatementAsOf": {
@@ -32381,6 +32443,10 @@
   "@invoiceStatusRemainderCancelled": {
     "description": "Partial payments stay open until a validated write-off (#504)"
   },
+  "invoiceStatusSettledWithCredit": "Settled by payment and credit note",
+  "@invoiceStatusSettledWithCredit": {
+    "description": "An invoice settled by its payment and its credit note together"
+  },
   "invoiceStatusUnverified": "Awaiting verification",
   "@invoiceStatusUnverified": {
     "description": "#4959: an invoice matched under a settlement this app does not know: neither paid nor an amount owed"
@@ -32701,6 +32767,15 @@
       }
     }
   },
+  "invoicingCreditNoteCount": "{count, plural, one{1 credit note} other{{count} credit notes}}",
+  "@invoicingCreditNoteCount": {
+    "description": "How many credit notes the list shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invoicingCustomerCount": "{count, plural, one{1 customer} other{{count} customers}}",
   "@invoicingCustomerCount": {
     "description": "#3587 how many customers",
@@ -32752,6 +32827,10 @@
   "invoicingEveryReminderSent": "every reminder sent",
   "@invoicingEveryReminderSent": {
     "description": "#3587 after the lateness on a customer line"
+  },
+  "invoicingFilterCreditNotes": "Credit notes",
+  "@invoicingFilterCreditNotes": {
+    "description": "The filter that shows the credit notes"
   },
   "invoicingFilterOpen": "Open",
   "@invoicingFilterOpen": {
@@ -33057,6 +33136,24 @@
   "@invoicingStatusSecondApproval": {
     "description": "#3587 status"
   },
+  "invoicingStatusSettled": "Settled: {paid} paid, {credited} credited",
+  "@invoicingStatusSettled": {
+    "description": "The status of an invoice settled by payment and credit",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      },
+      "credited": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicingStatusTakenOff": "Taken off the invoice",
+  "@invoicingStatusTakenOff": {
+    "description": "A credit note that lowered what its invoice owes; nothing is paid back on it"
+  },
   "invoicingStatusToMatch": "Payment received · to match",
   "@invoicingStatusToMatch": {
     "description": "#3587 status"
@@ -33157,6 +33254,16 @@
   "invoicingViewCustomers": "Customers",
   "@invoicingViewCustomers": {
     "description": "#3587 list view: one line per customer"
+  },
+  "invoicingYouOwe": "You owe {amount}",
+  "@invoicingYouOwe": {
+    "description": "A customer the business owes money to, in the list of customers; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
   },
   "itemGroupAssignNone": "No group",
   "@itemGroupAssignNone": {
@@ -33666,6 +33773,10 @@
       }
     }
   },
+  "journeyClosedCredited": "Fully credited — nothing to pay",
+  "@journeyClosedCredited": {
+    "description": "The last step of an invoice its credit notes took back whole"
+  },
   "journeyClosedPaid": "Paid on {date} — closed",
   "@journeyClosedPaid": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {date} (String).",
@@ -33705,6 +33816,14 @@
   "journeyClosedSettled": "Regrouped into another invoice — that one is owed and chased",
   "@journeyClosedSettled": {
     "description": "Shown as a text in invoice journey view (money)."
+  },
+  "journeyClosedTakenOff": "Taken off the invoice — nothing to pay back",
+  "@journeyClosedTakenOff": {
+    "description": "A credit note taken off its invoice: no refund"
+  },
+  "journeyClosedWithCredit": "Settled by payment and credit note — closed",
+  "@journeyClosedWithCredit": {
+    "description": "The last step of an invoice settled by payment and credit note"
   },
   "journeyHowButton": "How it works",
   "@journeyHowButton": {
@@ -54365,6 +54484,10 @@
   "@requestIgnore": {
     "description": "Shown as a text in message requests card (directory)."
   },
+  "requestPersonAway": "The person it is about is not active at the moment. It waits until they are, or until whoever asked takes it back.",
+  "@requestPersonAway": {
+    "description": "Under a waiting request about a person with an account who is paused or has left"
+  },
   "requestRuleStuck": "Under its rule nobody can complete it at the moment.",
   "@requestRuleStuck": {
     "description": "The rule of a waiting request asks for a yes nobody can give now"
@@ -64542,6 +64665,36 @@
   "@spaceRentalAddLine": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalAmount": "{line} = {amount}",
+  "@spaceRentalAmount": {
+    "description": "The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalAmountVat": "{line} = {amount} incl. VAT {rate} (net {net})",
+  "@spaceRentalAmountVat": {
+    "description": "The price of a rental, VAT inside, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency, rate the VAT rate, formatted with its percent sign, net the total without VAT, formatted",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalBadBand": "A band starts at 1 or more and ends at or after its start.",
   "@spaceRentalBadBand": {
     "description": "#4720 a place's rate card"
@@ -64579,29 +64732,9 @@
   "@spaceRentalBandsOverlap": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalCharged": "Charged {amount}: {line}",
-  "@spaceRentalCharged": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
-  },
-  "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
-  "@spaceRentalChargedOf": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
+  "spaceRentalChoosePlace": "Choose what you rent out.",
+  "@spaceRentalChoosePlace": {
+    "description": "Problem under the place field of the rent-out form when nothing is chosen"
   },
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
@@ -64615,6 +64748,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalEndNotAfterStart": "Choose an end after the start.",
+  "@spaceRentalEndNotAfterStart": {
+    "description": "Problem under the field Until of the rent-out form"
   },
   "spaceRentalEnds": "Ends {when}",
   "@spaceRentalEnds": {
@@ -64646,17 +64783,76 @@
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalFloorNoPrice": "{floor} has no rental price for this length.",
+  "@spaceRentalFloorNoPrice": {
+    "description": "Renting out a whole site: one of its floors has no price for this length",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
+  "@spaceRentalFloorNotLeased": {
+    "description": "Refusal: the place is on a floor the business rents itself and no active lease is recorded",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorWhole": "You rent this floor from someone else: rent out its rooms one by one, not the whole floor.",
+  "@spaceRentalFloorWhole": {
+    "description": "Refusal: a rented floor cannot be rented out as a whole"
+  },
+  "spaceRentalLeaseEnds": "Your lease of {place} ends on {date}. Choose an end on or before that day.",
+  "@spaceRentalLeaseEnds": {
+    "description": "Refusal: the rental ends after the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseRefuses": "Your lease of {place} does not cover this rental.",
+  "@spaceRentalLeaseRefuses": {
+    "description": "Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseStarts": "Your lease of {place} starts on {date}. Choose a start on or after that day.",
+  "@spaceRentalLeaseStarts": {
+    "description": "Refusal: the rental starts before the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalLength": "Length",
   "@spaceRentalLength": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalLengthAsPicked": "As picked",
-  "@spaceRentalLengthAsPicked": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalLengthCount": "How many",
   "@spaceRentalLengthCount": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLengthInvalid": "This length is not possible. Enter a whole number from 1.",
+  "@spaceRentalLengthInvalid": {
+    "description": "Problem under the field How many of the rent-out form: nothing, zero, or a length that is too long"
+  },
+  "spaceRentalLengthUntil": "Until a time",
+  "@spaceRentalLengthUntil": {
+    "description": "First choice of the field Length in the rent-out form: no length, the rental ends at the time in the field Until"
   },
   "spaceRentalLineEach": "{unit} {band}: {price} each",
   "@spaceRentalLineEach": {
@@ -64712,21 +64908,57 @@
   "@spaceRentalModeWhole": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalNewCustomer": "New customer",
+  "@spaceRentalNewCustomer": {
+    "description": "Button under the customer field of the rent-out form: opens the form of a new billing customer"
+  },
   "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
   "@spaceRentalNoFee": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalNoMatch": "No place with this name.",
+  "@spaceRentalNoMatch": {
+    "description": "Shown when the search finds nothing in the list of places to rent out"
+  },
+  "spaceRentalNoPlaces": "You have no place to rent out yet. Add a floor to your plan first.",
+  "@spaceRentalNoPlaces": {
+    "description": "Shown in the rent-out form when the business has no floor plan yet"
   },
   "spaceRentalOff": "Renting out spaces is switched off in this business.",
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOwnFloor": "It is our own floor",
+  "@spaceRentalOwnFloor": {
+    "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
+  },
+  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer, and see the price before you confirm.",
+  "@spaceRentalPageHint": {
+    "description": "Page of renting out: what its Rent out button does"
+  },
+  "spaceRentalPastDay": "Choose today or a later day.",
+  "@spaceRentalPastDay": {
+    "description": "Problem under the day of the rent-out form when it lies before today"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceSearch": "Search for a place",
+  "@spaceRentalPlaceSearch": {
+    "description": "Label of the search box over the list of places to rent out"
+  },
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalPriceChanged": "The price has changed in the meantime. Check the new price, then rent it out.",
+  "@spaceRentalPriceChanged": {
+    "description": "Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it"
+  },
+  "spaceRentalPriceWaits": "Choose a place and a time to see the price.",
+  "@spaceRentalPriceWaits": {
+    "description": "Shown above the Rent out button while the place or the time is still missing"
   },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
@@ -64741,9 +64973,17 @@
   "@spaceRentalPricesHint": {
     "description": "#4690 renting out a space"
   },
-  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.",
+  "spaceRentalPricesOfParent": "By the prices of the place it belongs to.",
+  "@spaceRentalPricesOfParent": {
+    "description": "Under the price of a rental: the place has no prices of its own and is charged by those of the place it belongs to"
+  },
+  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.",
   "@spaceRentalRateCardHint": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalRecordLease": "Record the lease",
+  "@spaceRentalRecordLease": {
+    "description": "Button after that refusal: opens the rented rooms, where the lease of the room is recorded"
   },
   "spaceRentalRemoveLine": "Remove this price",
   "@spaceRentalRemoveLine": {
@@ -64752,6 +64992,23 @@
   "spaceRentalRentOut": "Rent out",
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
+  "@spaceRentalRoomMembersOnly": {
+    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSetPrice": "Set the price",
+  "@spaceRentalSetPrice": {
+    "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
+  },
+  "spaceRentalShowUnpriced": "Show places without a price",
+  "@spaceRentalShowUnpriced": {
+    "description": "Switch under the list of places to rent out"
   },
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {
@@ -64799,9 +65056,17 @@
       }
     }
   },
+  "spaceRentalWholeFloor": "The whole floor",
+  "@spaceRentalWholeFloor": {
+    "description": "Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself"
+  },
   "spaceRentalWholeSite": "Whole site",
   "@spaceRentalWholeSite": {
     "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
+  },
+  "spaceRentalWithoutPrice": "Without a price",
+  "@spaceRentalWithoutPrice": {
+    "description": "Heading in the list of places to rent out, above those that have no price"
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {
