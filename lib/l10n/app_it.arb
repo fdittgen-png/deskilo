@@ -22371,6 +22371,9 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Check-in a breve",
+  "rentalCancelCredit": "Stornare la fattura",
+  "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
+  "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
   "rentalLineHint": "Questa riga viene dal noleggio e non si può modificare qui.",
   "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
   "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",

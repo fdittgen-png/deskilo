@@ -41164,6 +41164,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminderTitle => 'Arrivée bientôt';
 
   @override
+  String get rentalCancelCredit => 'Faire un avoir';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Cette réservation est sur la facture $number. L’annuler ne change pas la facture.';
+  }
+
+  @override
   String get rentalLineHint =>
       'Cette ligne vient de la location et ne se modifie pas ici.';
 

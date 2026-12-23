@@ -22371,6 +22371,9 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Regístrese pronto",
+  "rentalCancelCredit": "Abonar la factura",
+  "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
+  "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
   "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
   "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
   "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",

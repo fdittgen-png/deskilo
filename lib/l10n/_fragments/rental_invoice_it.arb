@@ -5,5 +5,8 @@
   "standaloneFieldRental": "questo noleggio non è di questo cliente. Rimuova la riga",
   "standaloneFieldRentalCancelled": "questo noleggio è stato annullato. Rimuova la riga",
   "standaloneFieldRentalTwice": "questo noleggio è anche su un’altra riga. Rimuova una delle due",
-  "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}."
+  "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
+  "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
+  "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
+  "rentalCancelCredit": "Stornare la fattura"
 }

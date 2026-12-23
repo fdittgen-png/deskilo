@@ -22371,6 +22371,9 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Bald einchecken",
+  "rentalCancelCredit": "Rechnung gutschreiben",
+  "rentalCancelCreditHint": "Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.",
+  "rentalCancelOnInvoice": "Diese Reservierung steht auf Rechnung {number}. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.",
   "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
   "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
   "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",

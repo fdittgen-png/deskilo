@@ -5,5 +5,8 @@
   "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
   "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
   "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
-  "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}."
+  "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
+  "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
+  "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
+  "rentalCancelCredit": "Abonar la factura"
 }

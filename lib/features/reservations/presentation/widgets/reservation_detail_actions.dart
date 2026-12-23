@@ -26,6 +26,7 @@ import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
 import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows;
+import 'invoiced_rental_cancel.dart';
 import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
@@ -153,11 +154,51 @@ class ReservationDetailActions {
   // ── cancel ──
 
   /// Same choice flow as the calendar's menu (#118): a single booking
-  /// offers one cancel action; a series adds "this and following".
+  /// offers one cancel action; a series adds "this and following". A rental on
+  /// an invoice is asked about once, with the invoice named.
   Future<void> cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final r = reservation;
-    final choice = await _ask<CancelScope>(
+    final goAhead = await askBeforeCancelling(context, r);
+    if (goAhead == null || !context.mounted) return;
+    final choice = goAhead.asked && r.seriesId == null ? CancelScope.thisOne : await _askScope(context);
+    if (choice == null || !context.mounted) return;
+    try {
+      // #1234 — which occurrences a cancellation touches is a decision,
+      // and it lives in application/ where a test can reach it.
+      await _run((repo) => cancelReservation(repo, r, scope: choice));
+    } on Object catch (e, st) {
+      debugPrint('cancel failed: $e\n$st');
+      TraceLogger.instance.error(
+        'reservations',
+        'reservation cancel failed server=${ActTrace.serverAnswer(e)}',
+        error: e,
+        stackTrace: st,
+      );
+      if (!context.mounted) return;
+      _refused(
+        context,
+        e is StaleReservationContext
+            ? l10n.reservationContextChanged
+            : l10n.workspaceGenericError,
+      );
+      return;
+    }
+    // #4157 — a late answer is not the new context's to refresh or announce.
+    if (!await _stillHere()) return;
+    refresh();
+    if (context.mounted) {
+      _close(context);
+      AppSnack.success(context, l10n.reservationCancelledSnack);
+    }
+    goAhead.cancelled();
+  }
+
+  /// Asks what to cancel: this booking, or in a series also those after it.
+  Future<CancelScope?> _askScope(BuildContext context) {
+    final l10n = context.l10n;
+    final r = reservation;
+    return _ask<CancelScope>(
       context,
       (sheetContext) => SafeArea(
         child: Column(
@@ -191,34 +232,6 @@ class ReservationDetailActions {
         ),
       ),
     );
-    if (choice == null || !context.mounted) return;
-    try {
-      // #1234 — which occurrences a cancellation touches is a decision,
-      // and it lives in application/ where a test can reach it.
-      await _run((repo) => cancelReservation(repo, r, scope: choice));
-    } on Object catch (e, st) {
-      debugPrint('cancel failed: $e\n$st');
-      TraceLogger.instance.error(
-        'reservations',
-        'reservation cancel failed server=${ActTrace.serverAnswer(e)}',
-        error: e,
-        stackTrace: st,
-      );
-      if (!context.mounted) return;
-      _refused(
-        context,
-        e is StaleReservationContext
-            ? l10n.reservationContextChanged
-            : l10n.workspaceGenericError,
-      );
-      return;
-    }
-    // #4157 — a late answer is not the new context's to refresh or announce.
-    if (!await _stillHere()) return;
-    refresh();
-    if (!context.mounted) return;
-    _close(context);
-    AppSnack.success(context, l10n.reservationCancelledSnack);
   }
 
   // ── edit ──

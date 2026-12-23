@@ -41120,6 +41120,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reminderTitle => 'Bald einchecken';
 
   @override
+  String get rentalCancelCredit => 'Rechnung gutschreiben';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Diese Reservierung steht auf Rechnung $number. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.';
+  }
+
+  @override
   String get rentalLineHint =>
       'Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.';
 

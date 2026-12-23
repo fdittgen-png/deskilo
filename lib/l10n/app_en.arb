@@ -53580,6 +53580,23 @@
   "@reminderTitle": {
     "description": "Local notification title 15 minutes before a reservation starts"
   },
+  "rentalCancelCredit": "Credit the invoice",
+  "@rentalCancelCredit": {
+    "description": "Button: cancels the reservation, then opens the credit note of its invoice"
+  },
+  "rentalCancelCreditHint": "If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.",
+  "@rentalCancelCreditHint": {
+    "description": "Under the question before an invoiced rental is cancelled: what the button rentalCancelCredit does; its text is quoted here"
+  },
+  "rentalCancelOnInvoice": "This reservation is on invoice {number}. Cancelling it does not change the invoice.",
+  "@rentalCancelOnInvoice": {
+    "description": "Asked before a rental is cancelled that is on an invoice; number is the reference of the invoice, as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "rentalLineHint": "This line comes from the rental and cannot be changed here.",
   "@rentalLineHint": {
     "description": "Under the line of a rental on a document being composed: it has no fields"

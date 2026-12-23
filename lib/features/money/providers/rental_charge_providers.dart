@@ -20,3 +20,11 @@ final mayOpenCustomerInvoiceProvider = Provider<bool>((ref) {
   return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing) &&
       (held.contains(WorkspacePermission.issueInvoices) || held.contains(WorkspacePermission.viewFinances));
 });
+
+/// Whether the person may issue credit notes here: the business uses them, and the person issues invoices. The server asks
+/// the same of every credit note.
+final mayIssueCreditNotesProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
+);

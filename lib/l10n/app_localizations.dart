@@ -63551,6 +63551,24 @@ abstract class AppLocalizations {
   /// **'Check in soon'**
   String get reminderTitle;
 
+  /// Button: cancels the reservation, then opens the credit note of its invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Credit the invoice'**
+  String get rentalCancelCredit;
+
+  /// Under the question before an invoiced rental is cancelled: what the button rentalCancelCredit does; its text is quoted here
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.'**
+  String get rentalCancelCreditHint;
+
+  /// Asked before a rental is cancelled that is on an invoice; number is the reference of the invoice, as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is on invoice {number}. Cancelling it does not change the invoice.'**
+  String rentalCancelOnInvoice(String number);
+
   /// Under the line of a rental on a document being composed: it has no fields
   ///
   /// In en, this message translates to:

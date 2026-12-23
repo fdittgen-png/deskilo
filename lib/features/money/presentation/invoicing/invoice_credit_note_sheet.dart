@@ -65,27 +65,35 @@ String _refusalText(AppLocalizations l10n, Refusal refusal) =>
 
 /// The credit note of [invoice], against the [invoices] already read: the
 /// sheet's lines, what was typed and the attempt whose answer did not come,
-/// sent again as it was, the lines locked until it is known.
+/// sent again as it was, the lines locked until it is known. The line
+/// [wholeLineId], when named, starts with everything left of it; the others
+/// start empty.
 class InvoiceCreditNoteSheet {
   InvoiceCreditNoteSheet(
     this.context,
-    this.ref,
     this.invoice,
-    Iterable<Invoice> invoices,
-  ) : l10n = context.l10n,
-      lines = creditableLines(invoice, invoices) {
-    fields = FormControllers({for (final l in lines) l.lineId: ''});
+    Iterable<Invoice> invoices, {
+    String? wholeLineId,
+  }) : l10n = context.l10n,
+       providers = ProviderScope.containerOf(context, listen: false),
+       lines = creditableLines(invoice, invoices) {
+    fields = FormControllers({
+      for (final l in lines) l.lineId: l.lineId == wholeLineId ? l.left.text : '',
+    });
   }
 
   final BuildContext context;
-  final WidgetRef ref;
+
+  /// Read here, not from the opener's own ref: the opener may be gone while the
+  /// sheet is still open.
+  final ProviderContainer providers;
   final Invoice invoice;
   final AppLocalizations l10n;
   final List<CreditableLine> lines;
   late final FormControllers fields;
   CreditNoteAttempt? pending;
 
-  CreditNoteIssuance get _issuance => ref.read(creditNoteIssuanceProvider);
+  CreditNoteIssuance get _issuance => providers.read(creditNoteIssuanceProvider);
 
   /// Opens the sheet: answers whether a credit note was issued.
   Future<bool> show() => showAppFormSheet(
@@ -157,7 +165,7 @@ class InvoiceCreditNoteSheet {
     pending = null;
     switch (outcome) {
       case CommandDone(:final value):
-        ref.invalidate(invoicesProvider);
+        providers.invalidate(invoicesProvider);
         if (context.mounted) {
           AppSnack.success(
             context,

@@ -40984,6 +40984,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTitle => 'Regístrese pronto';
 
   @override
+  String get rentalCancelCredit => 'Abonar la factura';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Esta reserva está en la factura $number. Cancelarla no cambia la factura.';
+  }
+
+  @override
   String get rentalLineHint =>
       'Esta línea viene del alquiler y no se puede cambiar aquí.';
 

@@ -19,9 +19,8 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_line_text.dart';
-import '../../providers/bank_statement_providers.dart'
-    show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
+import '../../providers/rental_charge_providers.dart' show mayIssueCreditNotesProvider;
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
@@ -387,7 +386,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
     // and Cancel stays as before: the server refuses a credited invoice in words.
     final credit = all != null &&
-        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
+        ref.watch(mayIssueCreditNotesProvider) &&
         creditableLines(invoice, all).isNotEmpty;
     final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
     if (!(open || partly || awaitsReplacement || credit)) return const [];
@@ -403,7 +402,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
         (
           'invoice-more-credit-note',
           l.invoiceCreditNoteAction,
-          () => InvoiceCreditNoteSheet(context, ref, invoice, all).show(),
+          () => InvoiceCreditNoteSheet(context, invoice, all).show(),
         ),
       if (cancel) ...[
         (

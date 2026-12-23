@@ -41058,6 +41058,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reminderTitle => 'Check-in a breve';
 
   @override
+  String get rentalCancelCredit => 'Stornare la fattura';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Questa prenotazione è sulla fattura $number. Annullarla non cambia la fattura.';
+  }
+
+  @override
   String get rentalLineHint =>
       'Questa riga viene dal noleggio e non si può modificare qui.';
 

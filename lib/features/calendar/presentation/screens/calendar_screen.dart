@@ -25,6 +25,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../reservations/domain/reservation.dart';
+import '../../../reservations/presentation/widgets/invoiced_rental_cancel.dart';
 import '../../../reservations/presentation/widgets/reservation_detail_sheet.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../../task_recorder/application/booking_observation.dart';
@@ -126,8 +127,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     ];
   }
 
+  /// Cancels [reservation], or with it those after it in its series, as [choice] says; the menu was the question, unless the
+  /// booking is a rental on an invoice, which is asked about first.
   Future<void> _cancel(Reservation reservation, ReservationCancelScope choice) async {
     final l10n = context.l10n;
+    final goAhead = await askBeforeCancelling(context, reservation);
+    if (goAhead == null || !mounted) return;
     final repo = ref.read(reservationRepositoryProvider);
     // #1881 B — the task recorder: the attempt before, its result after.
     final attempt = recordTaskAttempt(
@@ -158,6 +163,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     }
     attempt?.resolve(RecorderOutcomes.cancelled);
     invalidateBookingData(ref);
+    goAhead.cancelled();
   }
 
   void _setWhose(bool everyone) {

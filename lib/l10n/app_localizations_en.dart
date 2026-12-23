@@ -40705,6 +40705,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTitle => 'Check in soon';
 
   @override
+  String get rentalCancelCredit => 'Credit the invoice';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'This reservation is on invoice $number. Cancelling it does not change the invoice.';
+  }
+
+  @override
   String get rentalLineHint =>
       'This line comes from the rental and cannot be changed here.';
 

@@ -5,5 +5,8 @@
   "standaloneFieldRental": "cette location n’est pas celle de ce client. Retirez la ligne",
   "standaloneFieldRentalCancelled": "cette location a été annulée. Retirez la ligne",
   "standaloneFieldRentalTwice": "cette location figure aussi sur une autre ligne. Retirez l’une des deux",
-  "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}."
+  "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
+  "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
+  "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
+  "rentalCancelCredit": "Faire un avoir"
 }
