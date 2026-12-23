@@ -88,6 +88,8 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('plan_media_orphans(uuid,integer)', 'levels',
    'under the sites right; returns stored file names, no place'),
+  ('preview_invoices_v1(uuid,text,uuid[])', 'reservations',
+   'under viewFinances or issueInvoices: whether a person has a booking near the month, only to decide whether their bill is computed; no place, no booking'),
   ('preview_my_erasure(uuid)', 'reservations',
    'counts of the caller''s own records'),
   ('purchase_place_name(purchase_lines)', 'desks,levels,offices,seats',
@@ -211,7 +213,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
+select ok((select count(*) from listed) = 77, 'the list holds 77 reasoned exceptions');
 
 select * from finish();
 rollback;
