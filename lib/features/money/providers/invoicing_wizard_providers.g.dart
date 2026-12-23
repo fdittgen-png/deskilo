@@ -9,33 +9,35 @@ part of 'invoicing_wizard_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// #827 — what every active member would be invoiced for [period], ALL
-/// kinds (the wizard narrows to its run's kind). A member whose preview
-/// fails is left out and traced, never a blocked run.
+/// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+/// people at a time. A member whose bill failed is left out and traced, never
+/// a blocked run; a request that fails is the failure of the read, which the
+/// wizard says with Try again.
 
 @ProviderFor(wizardPreviews)
 final wizardPreviewsProvider = WizardPreviewsFamily._();
 
 /// #827 — what every active member would be invoiced for [period], ALL
-/// kinds (the wizard narrows to its run's kind). A member whose preview
-/// fails is left out and traced, never a blocked run.
+/// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+/// people at a time. A member whose bill failed is left out and traced, never
+/// a blocked run; a request that fails is the failure of the read, which the
+/// wizard says with Try again.
 
 final class WizardPreviewsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<Map<String, ({List<InvoiceLine> lines, int totalCents})>>,
-          Map<String, ({List<InvoiceLine> lines, int totalCents})>,
-          FutureOr<Map<String, ({List<InvoiceLine> lines, int totalCents})>>
+          AsyncValue<Map<String, InvoicePreview>>,
+          Map<String, InvoicePreview>,
+          FutureOr<Map<String, InvoicePreview>>
         >
     with
-        $FutureModifier<
-          Map<String, ({List<InvoiceLine> lines, int totalCents})>
-        >,
-        $FutureProvider<
-          Map<String, ({List<InvoiceLine> lines, int totalCents})>
-        > {
+        $FutureModifier<Map<String, InvoicePreview>>,
+        $FutureProvider<Map<String, InvoicePreview>> {
   /// #827 — what every active member would be invoiced for [period], ALL
-  /// kinds (the wizard narrows to its run's kind). A member whose preview
-  /// fails is left out and traced, never a blocked run.
+  /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+  /// people at a time. A member whose bill failed is left out and traced, never
+  /// a blocked run; a request that fails is the failure of the read, which the
+  /// wizard says with Try again.
   WizardPreviewsProvider._({
     required WizardPreviewsFamily super.from,
     required String super.argument,
@@ -59,15 +61,12 @@ final class WizardPreviewsProvider
 
   @$internal
   @override
-  $FutureProviderElement<
-    Map<String, ({List<InvoiceLine> lines, int totalCents})>
-  >
-  $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+  $FutureProviderElement<Map<String, InvoicePreview>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<Map<String, ({List<InvoiceLine> lines, int totalCents})>> create(
-    Ref ref,
-  ) {
+  FutureOr<Map<String, InvoicePreview>> create(Ref ref) {
     final argument = this.argument as String;
     return wizardPreviews(ref, argument);
   }
@@ -83,16 +82,18 @@ final class WizardPreviewsProvider
   }
 }
 
-String _$wizardPreviewsHash() => r'5f66b03c2d02ba90f05d2cd731e28252343dfcb3';
+String _$wizardPreviewsHash() => r'2a29c7c06b0e5b8f5ad02add42be26b8dab3201b';
 
 /// #827 — what every active member would be invoiced for [period], ALL
-/// kinds (the wizard narrows to its run's kind). A member whose preview
-/// fails is left out and traced, never a blocked run.
+/// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+/// people at a time. A member whose bill failed is left out and traced, never
+/// a blocked run; a request that fails is the failure of the read, which the
+/// wizard says with Try again.
 
 final class WizardPreviewsFamily extends $Family
     with
         $FunctionalFamilyOverride<
-          FutureOr<Map<String, ({List<InvoiceLine> lines, int totalCents})>>,
+          FutureOr<Map<String, InvoicePreview>>,
           String
         > {
   WizardPreviewsFamily._()
@@ -105,8 +106,10 @@ final class WizardPreviewsFamily extends $Family
       );
 
   /// #827 — what every active member would be invoiced for [period], ALL
-  /// kinds (the wizard narrows to its run's kind). A member whose preview
-  /// fails is left out and traced, never a blocked run.
+  /// kinds (the wizard narrows to its run's kind), asked [monthPreviewBatch]
+  /// people at a time. A member whose bill failed is left out and traced, never
+  /// a blocked run; a request that fails is the failure of the read, which the
+  /// wizard says with Try again.
 
   WizardPreviewsProvider call(String period) =>
       WizardPreviewsProvider._(argument: period, from: this);

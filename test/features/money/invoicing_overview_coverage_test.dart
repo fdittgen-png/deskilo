@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/providers/invoicing_overview_providers.dart';
+import 'package:deskilo/features/money/providers/invoicing_wizard_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -84,10 +85,12 @@ Member _member(String id) => Member(
   status: MemberStatus.active,
 );
 
-Future<InvoicingOverview> _overview(_Money money, List<String> ids) async {
+/// A business with the people [ids], its bills read from [money].
+Future<ProviderContainer> _business(_Money money, List<String> ids) async {
   final spaces = FakeWorkspaceRepository.withWorkspace();
   final space = (await spaces.fetchMyWorkspaces()).first;
   final container = ProviderContainer(
+    retry: (_, _) => null,
     overrides: [
       ...standardTestOverrides(workspace: spaces, money: money),
       currentWorkspaceProvider.overrideWith((ref) async => space),
@@ -95,7 +98,18 @@ Future<InvoicingOverview> _overview(_Money money, List<String> ids) async {
     ],
   );
   addTearDown(container.dispose);
-  return container.read(invoicingOverviewProvider.future);
+  return container;
+}
+
+Future<InvoicingOverview> _overview(_Money money, List<String> ids) async =>
+    (await _business(money, ids)).read(invoicingOverviewProvider.future);
+
+/// The bills the invoicing run reviews for a month.
+Future<Map<String, InvoicePreview>> _run(_Money money, List<String> ids) async {
+  final container = await _business(money, ids);
+  final bills = wizardPreviewsProvider('2026-11');
+  container.listen(bills, (_, _) {});
+  return container.read(bills.future);
 }
 
 void main() {
@@ -111,6 +125,21 @@ void main() {
     final overview = await _overview(money, people);
     expect(overview.toInvoice, hasLength(26));
     expect(money.previews.calls, [people]);
+  });
+
+  test('the invoicing run asks for its month in one request, and a bill that failed is no empty bill', () async {
+    final money = _Money();
+    final people = ['empty-1', 'bad-1', for (var i = 0; i < 24; i++) 'charge-$i'];
+    final bills = await _run(money, people);
+    expect(money.previews.calls, [people]);
+    expect(bills['charge-0']!.totalCents, 1200);
+    expect(bills['empty-1']!.lines, isEmpty);
+    expect(bills.keys, isNot(contains('bad-1')));
+  });
+
+  test('a run whose request is stopped is a failed read, never a month without bills', () async {
+    final money = _Money()..previews.stopping.add('charge-1');
+    await expectLater(_run(money, ['charge-1', 'charge-2']), throwsA(isA<TimeoutException>()));
   });
 
   test('a person whose month is invoiced is not asked for', () async {
