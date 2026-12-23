@@ -6920,7 +6920,7 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 | Situación | En la aplicación | Fuera de la aplicación |
 |---|---|---|
-| Un espacio en Francia o Alemania, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
+| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | El régimen exento de IVA | — | Las facturas, con su gestor |
@@ -7204,7 +7204,7 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 - Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.
 - Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.
 - Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.
-- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.
+- En esta versión la aplicación emite facturas por sí misma para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, a clientes nacionales, sea cual sea la respuesta que elija de las tres. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países, conserve aquí los extractos y emita las facturas fuera de la aplicación.
 
 **Véase también:** [Número de IVA](#número-de-iva) · [Número de registro](#número-de-registro)
 
@@ -7915,8 +7915,8 @@ Factura un mes a un miembro.
 
 - Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el **Saldo**.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
-- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser Francia o Alemania).
-- En esta versión, la emisión en la aplicación está disponible para espacios en Francia o Alemania, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
+- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
+- En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.
 
 **Véase también:** [Asistente de cierre mensual](#el-asistente-de-cierre-mensual)

@@ -134,7 +134,7 @@ You make the first invoice, in two languages, in the test space, with your accou
 
 **Good to know**
 
-- The app issues invoices in France and Germany only today. It refuses to issue when an essential is missing and names what is missing.
+- The app issues invoices in the member states of the European Union, the United Kingdom, Switzerland and Canada; elsewhere, keep statements here and issue invoices outside the app. It refuses to issue when an essential is missing and names what is missing.
 - Invoices in a test space carry a watermark that says so.
 
 > **Careful** After the first issued invoice in the real space, the invoice is frozen, its number cannot be reused and that month is locked for the member. Corrections go through a void, a credit note or a refund.
