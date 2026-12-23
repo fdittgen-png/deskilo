@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -91,6 +92,8 @@ Future<void> _open(WidgetTester tester, Widget screen) async {
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances}),
       enabledFeaturesSyncProvider.overrideWithValue(const {WorkspaceFeature.salesOrders}),
     ],

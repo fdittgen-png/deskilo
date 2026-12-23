@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_missing_text.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -77,6 +78,8 @@ Future<({FakeCustomerOrderRepository orders, String workspaceId, DateTime today}
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(orders),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {
         WorkspacePermission.issueInvoices,
         WorkspacePermission.viewFinances,

@@ -30,6 +30,9 @@ class ScannedPlace {
 
   /// #4495 -- the full path as a person reads it (`Site B › Shop`), said when a code several places carry is asked about.
   final String path;
+
+  /// What a person reads for it: the full path, else the name, else the code, which every place has.
+  String get title => path.isNotEmpty ? path : (name.isNotEmpty ? name : code);
 }
 
 /// An item the code names; an assistant session gets names only, so the id may be empty.

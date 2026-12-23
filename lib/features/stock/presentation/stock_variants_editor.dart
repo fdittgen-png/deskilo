@@ -196,7 +196,7 @@ class _VariantsDraft {
           value: d.values.any((v) => v.id == r.values[d.id]) ? r.values[d.id] : null,
           label: d.name,
           items: [
-            (null, ''),
+            (null, l10n.itemGroupNotSet),
             for (final v in d.values.where((v) => v.active || v.id == r.values[d.id])) (v.id, v.label),
           ],
           onChanged: (value) {

@@ -210,6 +210,16 @@ class DeclaredPayment {
     );
   }
 
+  /// This payment with its customer shown as [payer].
+  DeclaredPayment withPayer(String payer) => DeclaredPayment(
+    id: id,
+    memberId: memberId,
+    payer: payer,
+    amountCents: amountCents,
+    paidOn: paidOn,
+    invoiceNumbers: invoiceNumbers,
+  );
+
   /// The payment's credit (ledger_entries.id).
   final String id;
   final String memberId;
@@ -249,6 +259,15 @@ class RefundCandidate {
       refundedOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
     );
   }
+
+  /// This refund with its customer shown as [customer].
+  RefundCandidate withCustomer(String customer) => RefundCandidate(
+    invoiceId: invoiceId,
+    number: number,
+    customer: customer,
+    amountCents: amountCents,
+    refundedOn: refundedOn,
+  );
 
   /// The credit note (invoices.id).
   final String invoiceId;

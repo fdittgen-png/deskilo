@@ -9,12 +9,17 @@ import { fixedWords } from './guard.mjs';
 export const SAVE = 'Save';
 export const MORE = 'More';
 
+/** Types the address and the password of [person] on the page for signing in. */
+export async function typeLogin(app, t, person) {
+  await app.see(t('authEmailLabel'));
+  await app.fill(t('authEmailLabel'), person.email);
+  await app.fill(t('authPasswordLabel'), person.password);
+}
+
 /** A new person signs in and accepts the privacy notice. */
 export async function signIn(person, t) {
   await person.step('signs in', async (app) => {
-    await app.see(t('authEmailLabel'));
-    await app.fill(t('authEmailLabel'), person.email);
-    await app.fill(t('authPasswordLabel'), person.password);
+    await typeLogin(app, t, person);
     await app.tap(t('authSignInButton'));
     await app.see(t('consentAccept'));
   });
@@ -23,6 +28,45 @@ export async function signIn(person, t) {
     await app.tap(t('consentAccept'));
     await app.see(t('meNoSpaceTitle'));
   });
+  person.place = 'me';
+}
+
+/**
+ * Brings a page that was just opened to where [person] is by now: to the sign-in page, to their own page or into the
+ * business. The person has signed in before, in another window, so the notice about privacy does not come again.
+ */
+export async function arrive(app, t, person, { timeout = 60000 } = {}) {
+  if (person.place === 'out') return void await app.see(t('authEmailLabel'));
+  const says = (words) => app.see(words, { timeout: 0 }).then(() => true, () => false);
+  let typed = false;
+  for (const end = Date.now() + timeout; ; await app.sleep(500)) {
+    if (!typed && await says(t('authEmailLabel'))) {
+      await typeLogin(app, t, person);
+      await app.tap(t('authSignInButton'));
+      typed = true;
+    }
+    if (person.place === 'me' && await says(t('meNoSpaceTitle'))) return;
+    if (person.place === 'business' && (await says(t('spaceBackToMe')) || await says(t('meTestBusiness')))) {
+      await enterBusiness(app, t);
+      return void await app.idle();
+    }
+    if (Date.now() >= end) throw new Error('the page does not come to where ' + person.who + ' is');
+  }
+}
+
+/** Opens the form for a new business and types its name. */
+export async function nameBusiness(app, t, business) {
+  await app.tap(t('meCreateSpace'));
+  await app.see(t('onboardingTitle'));
+  await app.fill(t('workspaceNameLabel'), business);
+}
+
+/** Goes on to the next page of that form and types the country. */
+export async function nameCountry(app, t, country) {
+  await app.tap(t('wizardNext'));
+  await app.fill(t('workspaceCountryLabel'), country);
+  // the field takes the typed name as it is; the currency and the time zone follow it
+  await app.idle();
 }
 
 /**
@@ -31,14 +75,9 @@ export async function signIn(person, t) {
  */
 export async function createBusiness(person, t, business, { country } = {}) {
   await person.step('creates a business', async (app) => {
-    await app.tap(t('meCreateSpace'));
-    await app.see(t('onboardingTitle'));
-    await app.fill(t('workspaceNameLabel'), business);
+    await nameBusiness(app, t, business);
     if (country) {
-      await app.tap(t('wizardNext'));
-      await app.fill(t('workspaceCountryLabel'), country);
-      // the field takes the typed name as it is; the currency and the time zone follow it
-      await app.idle();
+      await nameCountry(app, t, country);
       await app.tap(t('wizardNext'));
       await app.see(t('onboardingStartFrom'));
       await app.idle();
@@ -50,6 +89,7 @@ export async function createBusiness(person, t, business, { country } = {}) {
     await app.tap(t('onboardingCreateButton'));
     await app.see(business, { timeout: 40000 });
   });
+  person.place = 'business';
 }
 
 /**
@@ -105,13 +145,18 @@ async function openSetting(app, t, page) {
   await app.idle();
 }
 
+/** Looks for the feature named [title] on the page of the features. */
+export async function findFeature(app, t, title) {
+  // the page is opened anew each time: the filter is named only by its hint, and has no name once it is filled
+  await openSetting(app, t, t('featuresTitle'));
+  await app.fill(t('recordsFilter'), title);
+}
+
 /** Switches features on, each by the key of its name; what a feature needs is switched on with it. */
 export async function switchOn(person, t, titles) {
   for (const title of titles.map((key) => t(key))) {
     await person.step('switches on "' + title + '"', async (app) => {
-      // the page is opened anew each time: the filter is named only by its hint, and has no name once it is filled
-      await openSetting(app, t, t('featuresTitle'));
-      await app.fill(t('recordsFilter'), title);
+      await findFeature(app, t, title);
       await app.tap(t('recordsMoreActions'), { beside: title });
       await app.tap(t('processSwitchOn'));
       await app.see(t('featureOptInTitle')); // these features are not marked stable, so the app asks
@@ -136,6 +181,12 @@ export async function becomeStudio(person, t) {
 // The identity every French business here states. 44 is the check of this number: (12 + 3 × (n mod 97)) mod 97.
 const IDENTITY = { vatId: 'FR44732829320', street: '12 rue des Ateliers', postalCode: '67000', city: 'Strasbourg' };
 
+/** Opens the page with the legal identity of the business and fills it in. */
+export async function typeIdentity(app, t) {
+  await open(app, [t('uxNavFinance'), t('navLevelSetup')], t('legalIdentityTitle'));
+  await fillIdentity(app, t);
+}
+
 /** Answers that the business charges VAT and fills in its number and its address, on the page or the sheet that asks. */
 async function fillIdentity(app, t) {
   await app.tap(t('vatAnswerCharges'));
@@ -152,8 +203,7 @@ async function fillIdentity(app, t) {
 export async function registerForVat(person, t) {
   const money = [t('uxNavFinance'), t('navLevelSetup')];
   await person.step('states its legal identity', async (app) => {
-    await open(app, money, t('legalIdentityTitle'));
-    await fillIdentity(app, t);
+    await typeIdentity(app, t);
     await app.tap(t('commonSave'));
     await app.see(t('legalIdentitySaved'));
   });
@@ -179,25 +229,30 @@ export async function registerWhileInvoicing(person, t) {
 }
 
 /**
- * Adds a customer, a business named [name] with an address in France and, for one with a VAT number, [vatId]. They are
+ * Types a customer, a business named [name] with an address in France and, for one with a VAT number, [vatId]. They are
  * no member and have no account.
  */
-export async function addCustomer(person, t, { name, street, postalCode, city, vatId }) {
-  await person.step('adds the customer "' + name + '"', async (app) => {
-    await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
-    await app.tap(t('billingCustomersAdd'));
-    await app.fill(t('billingCustomerCompany'), name);
-    await app.fill(t('billingCustomerStreet'), street);
-    await app.fill(t('personalInfoPostalCode'), postalCode);
-    await app.fill(t('billingCustomerCity'), city);
-    // The country is that of the business. What stands in a field can be read only while the cursor is in it, and a
-    // click there would open the list.
-    await app.press('Tab');
-    const country = await app.held();
-    if (!country.startsWith(t('countryNameFR'))) throw new Error('the country is "' + country + '", not that of the business');
-    if (vatId) await app.fill(t('billingCustomerVatId'), vatId);
+export async function typeCustomer(app, t, { name, street, postalCode, city, vatId }) {
+  await open(app, [t('uxNavSales')], t('billingCustomersTitle'));
+  await app.tap(t('billingCustomersAdd'));
+  await app.fill(t('billingCustomerCompany'), name);
+  await app.fill(t('billingCustomerStreet'), street);
+  await app.fill(t('personalInfoPostalCode'), postalCode);
+  await app.fill(t('billingCustomerCity'), city);
+  // The country is that of the business. What stands in a field can be read only while the cursor is in it, and a
+  // click there would open the list.
+  await app.press('Tab');
+  const country = await app.held();
+  if (!country.startsWith(t('countryNameFR'))) throw new Error('the country is "' + country + '", not that of the business');
+  if (vatId) await app.fill(t('billingCustomerVatId'), vatId);
+}
+
+/** Adds the customer that typeCustomer types. */
+export async function addCustomer(person, t, customer) {
+  await person.step('adds the customer "' + customer.name + '"', async (app) => {
+    await typeCustomer(app, t, customer);
     await app.tap(t('commonSave'));
-    await app.see(name);
+    await app.see(customer.name);
   });
 }
 
@@ -275,33 +330,43 @@ export function reference(number) {
 /** The number of the invoice at place [nth] among those a new business issued this year: "INV-2026-0001". */
 export const invoiceNumber = (nth) => 'INV-' + clock().year + '-' + String(nth).padStart(4, '0');
 
+/** Types the bank account of the business. */
+export async function typeBankAccount(app, t) {
+  await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+  await app.tap(t('bankAccountsTitle'));
+  await app.tap(t('bankAccountAdd'));
+  await app.fill(t('bankAccountName'), 'Current account');
+}
+
 /** Adds the bank account of the business, which its statements are read into. */
 export async function addBankAccount(person, t) {
   await person.step('adds the bank account', async (app) => {
-    await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
-    await app.tap(t('bankAccountsTitle'));
-    await app.tap(t('bankAccountAdd'));
-    await app.fill(t('bankAccountName'), 'Current account');
+    await typeBankAccount(app, t);
     await app.tap(SAVE);
     await app.see('Current account');
   });
 }
 
 /**
- * Reads a bank statement in, which comes as a spreadsheet. A line of [lines] is {amount, text} of today; money that
- * left the account has a minus.
+ * Hands over a bank statement, which comes as a spreadsheet, and says what its columns are. A line of [lines] is
+ * {amount, text} of today; money that left the account has a minus.
  */
+export async function nameColumns(app, t, lines) {
+  await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+  const rows = lines.map(({ amount, text }) => [clock().date, amount, text].join(','));
+  await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...rows, ''].join('\n'));
+  await app.tap(t('bankFormatCsv'));
+  await app.tap(t('bankFormatRead'));
+  await app.see(t('bankCsvTitle'));
+  await app.choose(t('bankCsvDate'), 'Date');
+  await app.choose(t('bankCsvAmount'), 'Amount');
+  await app.choose(t('bankCsvRemittance'), 'Text');
+}
+
+/** Reads the bank statement of [lines] in. */
 export async function readStatement(person, t, lines) {
   await person.step('reads the bank statement in', async (app) => {
-    await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
-    const rows = lines.map(({ amount, text }) => [clock().date, amount, text].join(','));
-    await app.upload(t('bankImportAction'), 'statement.csv', ['Date,Amount,Text', ...rows, ''].join('\n'));
-    await app.tap(t('bankFormatCsv'));
-    await app.tap(t('bankFormatRead'));
-    await app.see(t('bankCsvTitle'));
-    await app.choose(t('bankCsvDate'), 'Date');
-    await app.choose(t('bankCsvAmount'), 'Amount');
-    await app.choose(t('bankCsvRemittance'), 'Text');
+    await nameColumns(app, t, lines);
     await app.tap(t('bankFormatRead'));
     await app.see(t('bankImported', { created: lines.length }).split(',')[0]); // "Imported: 4 new entries"
   });

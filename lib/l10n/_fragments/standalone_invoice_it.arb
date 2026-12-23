@@ -248,5 +248,12 @@
   "standaloneFieldLineId": "salvare di nuovo la bozza",
   "@standaloneFieldLineId": {
     "description": "#4165 standalone invoice composer: standaloneFieldLineId"
-  }
+  },
+  "customerWithoutName": "Cliente senza nome",
+  "documentMembersHeading": "Membri",
+  "documentCustomersNoneFound": "Nessun risultato.",
+  "documentCustomerNew": "Nuovo cliente",
+  "documentBuyerChange": "Modifica",
+  "documentBuyerNoAddress": "Ancora nessun indirizzo",
+  "eventPersonUnknown": "Persona sconosciuta"
 }

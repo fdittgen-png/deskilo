@@ -28,14 +28,15 @@ import 'billing_party_fields.dart';
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
 /// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
-/// country of [business], the person's own. Returns true when something was saved.
+/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, and of the subject
+/// id of the customer as soon as the server keeps it. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required ({String id, String country}) business,
   BillingParty? existing,
   required ({bool capacity, bool vatLookup, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
-  VoidCallback? onStale,
+  ({VoidCallback onStale, ValueChanged<String> onSaved})? heard,
 }) {
   final l10n = context.l10n;
   final workspaceId = business.id;
@@ -49,7 +50,8 @@ Future<bool> showBillingCustomerSheet(
     workspaceId: workspaceId,
     offered: may.groups,
     readGroups: () => commands.groups.offered(workspaceId),
-    onStale: onStale,
+    onStale: heard?.onStale,
+    onSaved: heard?.onSaved,
   );
   return showAppFormSheet(
     context,
@@ -70,7 +72,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale})
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved})
     : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
@@ -128,6 +130,9 @@ class _BillingCustomerForm {
   /// the current record, not the one that was refused.
   final VoidCallback? onStale;
 
+  /// Hears the subject id of the customer once the server keeps it.
+  final ValueChanged<String>? onSaved;
+
   /// Sends the draft; null when saved, else the sentence to show.
   Future<String?> submit(
     AppLocalizations l10n,
@@ -146,6 +151,7 @@ class _BillingCustomerForm {
     )) {
       onStale?.call();
     }
+    if (outcome case CommandDone(value: final subjectId)) onSaved?.call(subjectId);
     // the usual method is its own command: sent once the identity is saved, for the customer it was saved as
     if (outcome case CommandDone(value: final subjectId) when canSetPaymentMethod && _paymentMethodChanged) {
       final method = await commands.setPaymentMethod(workspaceId, subjectId, paymentMethod);

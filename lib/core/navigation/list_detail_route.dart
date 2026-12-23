@@ -23,8 +23,13 @@ import '../ui/adaptive/window_class.dart';
 bool recordBesideList(BuildContext context) =>
     WindowClass.of(context).index >= WindowClass.large.index;
 
-/// The record page last built and whether it was drawn beside its list.
-({LocalKey key, bool beside})? _lastRecord;
+/// How many open records keep their kind in [_beside]: far more than anyone opens over one another, few enough that
+/// the records of a long day are not all kept.
+const _besideKept = 32;
+
+/// The record pages built, the latest last, and whether each was drawn beside its list. All of them and not only the
+/// last one: a customer's record and the invoice opened from it stand over one another, and each keeps its own kind.
+final _beside = <LocalKey, bool>{};
 
 /// The page of the record [state] names: nothing drawn beside a list on a
 /// large window, else [page] as a page of its own. #4795 -- while a task is
@@ -36,15 +41,17 @@ Page<void> recordPage(
   Widget Function(String id) page,
 ) {
   final id = state.pathParameters['id'] ?? '';
-  final last = _lastRecord;
   // opened over another page, its list is not under it to draw it beside itself
   final over = state.extra == _overMark;
   final beside =
       !over &&
-      (taskOnScreen && last != null && last.key == state.pageKey
-          ? last.beside
-          : recordBesideList(context));
-  _lastRecord = (key: state.pageKey, beside: beside);
+      ((taskOnScreen ? _beside[state.pageKey] : null) ??
+          recordBesideList(context));
+  // removed first, so that a record built again counts as the latest
+  _beside
+    ..remove(state.pageKey)
+    ..[state.pageKey] = beside;
+  if (_beside.length > _besideKept) _beside.remove(_beside.keys.first);
   if (beside) return besidePage(state);
   return MaterialPage<void>(key: state.pageKey, child: page(id));
 }

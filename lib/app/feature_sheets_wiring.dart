@@ -33,6 +33,7 @@ import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
 import '../features/money/presentation/widgets/invoice_template_sheet.dart';
 import '../features/money/presentation/widgets/money_settings_rows.dart';
+import '../features/money/providers/billing_customer_names.dart';
 import '../features/money/providers/book_profile_providers.dart' show holdRetentionPoliciesProvider;
 import '../features/money/providers/customer_order_providers.dart' show orderProjectChoicesProvider;
 import '../features/money/providers/expense_category_providers.dart';
@@ -278,6 +279,8 @@ final List<Override> featureSheetsFromApp = [
   leaseSiteNamesProvider.overrideWith((ref) => {for (final s in ref.watch(sitesProvider).value ?? const <Site>[]) s.id: s.name}), // empty-ok: no sites read yet means no names to show
   // #4294 — the names the low-stock notice of the inbox reads (events never import the stock).
   eventNameSourcesProvider.overrideWithValue(const [stockEventNames]),
+  // whoever is billed has a name wherever members are named (the workspace never imports money).
+  memberNameSourcesProvider.overrideWithValue(const [billingCustomerNames]),
 ];
 
 /// #4479 -- the units an item reads of its group, for a line that starts in one: none while the groups feature is off.

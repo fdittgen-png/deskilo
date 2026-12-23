@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -7,6 +9,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accountant_handoff.dart';
+import 'handoff_period_check.dart';
+
+/// How wide the hand-over is with the check of the period in it.
+// content-fit: the table of a currency, a movement's name and an amount
+const double _checkWidth = 480;
 
 /// #5002 -- an amount as every money page writes it, in [currency].
 String _amount(BuildContext context, int minor, String currency) =>
@@ -34,10 +41,13 @@ String _handoffFindingLabel(AppLocalizations l10n, HandoffFinding f) =>
 /// left out, its totals per currency, and anything in the source that
 /// disagrees. A blocking finding keeps Save disabled; nothing is
 /// repaired here, only shown. True when the owner chose to save.
+/// With a [check] the period is checked first: Save waits until it adds up,
+/// or until the owner ticked to send the file all the same.
 Future<bool> showAccountantHandoffPreflight(
   BuildContext context,
-  AccountantHandoff report,
-) async {
+  AccountantHandoff report, {
+  HandoffPeriodCheck? check,
+}) async {
   final l10n = context.l10n;
   final textTheme = Theme.of(context).textTheme;
   final lines = <Widget>[
@@ -97,7 +107,13 @@ Future<bool> showAccountantHandoffPreflight(
           color: Theme.of(context).colorScheme.error,
         ),
       ),
+    if (check != null)
+      SizedBox(
+        width: _checkWidth,
+        child: HandoffPeriodCheckSection(check: check),
+      ),
   ];
+  if (check != null) unawaited(check.run());
   final save = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -116,13 +132,35 @@ Future<bool> showAccountantHandoffPreflight(
           onPressed: () => Navigator.pop(context, false),
           child: Text(l10n.commonCancel),
         ),
-        FilledButton(
-          key: const ValueKey('handoff-save'),
-          onPressed: report.clean ? () => Navigator.pop(context, true) : null,
-          child: Text(l10n.handoffSave),
-        ),
+        if (check == null)
+          _save(context, enabled: report.clean)
+        else
+          ListenableBuilder(
+            listenable: check,
+            builder: (context, _) => _save(
+              context,
+              enabled: report.clean && check.ready,
+              confirm: check.confirm,
+            ),
+          ),
       ],
     ),
   );
   return save ?? false;
 }
+
+/// The Save button of the hand-over. It closes the hand-over with yes, after [confirm] agreed where there is one.
+Widget _save(
+  BuildContext context, {
+  required bool enabled,
+  Future<bool> Function()? confirm,
+}) => FilledButton(
+  key: const ValueKey('handoff-save'),
+  onPressed: enabled
+      ? () async {
+          if (confirm != null && !await confirm()) return;
+          if (context.mounted) Navigator.pop(context, true);
+        }
+      : null,
+  child: Text(context.l10n.handoffSave),
+);

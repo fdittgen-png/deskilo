@@ -24,6 +24,7 @@ import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/payment_method.dart';
 import '../../providers/money_providers.dart';
+import '../customer_name_text.dart';
 
 /// What the sheet holds when Register is pressed; two alike are one payment.
 typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn, String note});
@@ -205,7 +206,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
       key: const ValueKey('register-payment-member'),
       value: _memberId,
       label: l10n.registerPaymentMember,
-      items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+      items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
       itemKey: (id) => ValueKey('register-payment-member-$id'),
       onChanged: (v) => setState(() => _memberId = v),
     );

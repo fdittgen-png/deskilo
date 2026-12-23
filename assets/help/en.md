@@ -3271,13 +3271,14 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 **Steps**
 
 1. Open **Invoices** and choose **A customer invoice without a month**.
-2. Choose the customer, then the service date and the due date.
+2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
 3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
 **Good to know**
 
+- The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
@@ -7839,16 +7840,40 @@ You hand the year's invoices and payments to your accountant.
 
 1. Open [Invoice register](app:/invoice-register) and tap **Accounting export**.
 2. In **Export for accounting**, choose a format, such as **FEC (France, required in an audit)**, **SAF-T (XML, international)**, **Accounting CSV**, **Audit trail** or **Year archive (zip)**. The list depends on your country; a few countries add their own, such as **DATEV (Buchungsstapel)**.
-3. In **Before you save**, read the check, then tap **Save file and report**.
+3. In **Before you save**, read the check, then tap **Save file and report**. If you keep a book in DesKilo, the accounting CSV first shows [whether the year adds up](help:user.money.accounting.period-check).
 
 **Good to know**
 
+- With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as `period-check.json`.
 - Each format says what it claims. "For your accountant to import and review — not a filing" is not a tax return.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
+
+### Does the period add up?
+
+**Audience:** Owner · Billing administrator
+
+Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+**Steps**
+
+1. Open [Accounting & VAT](app:/money/accounting) and go to **Does the period add up?**.
+2. Tap the dates to choose another period, then tap **Check this period**. A large business waits a few seconds.
+3. Read the first line, then the table of each currency, then the differences. Tap a line to open its document.
+
+**Good to know**
+
+- Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
+- **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
+- **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check only shows. It repairs nothing and books nothing.
+- With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
+
+**See also:** [Accounting exports](help:user.invoicing.accounting-export) · [Transfers](help:user.invoicing.transfers)
 
 ### Transfers: the digital link to your accounting system
 
