@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/cache/read_failure.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/kept_unless_refused.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/read_failure_words.dart';
@@ -19,23 +19,13 @@ typedef PlannerRead = ({AsyncValue<Object?> value, VoidCallback again});
 /// Whether [value] is still waited for the first time: running, with nothing read before.
 bool firstRead(AsyncValue<Object?> value) => value.isLoading && !value.hasValue;
 
-/// [read] without its earlier answer when the server has refused it since: what a person may no longer see leaves the
-/// page ([ReadFailure.denied]). A read that failed for another reason, or that is running, keeps the answer it had.
-AsyncValue<T> keptUnlessRefused<T>(AsyncValue<T> read) => switch (read.error) {
-  final error? when classifyReadFailure(error) == ReadFailure.denied => read.unwrapPrevious(),
-  _ => read,
-};
-
 /// The calendar of the business [workspaceId], null until it is known.
 ///
 /// The one last read stays while the business is read again after a change of its row: the planner would otherwise
 /// disappear at every such change. A refusal ends it, and another business's calendar never stands in.
 WorkspaceCalendar? plannerCalendarOf(WidgetRef ref, String? workspaceId) {
-  final read = ref.watch(workspaceContextProvider);
-  final context = read.value;
-  if (context == null || context.target.workspaceId != workspaceId) return null;
-  final error = read.error;
-  return error != null && classifyReadFailure(error) == ReadFailure.denied ? null : context.calendar;
+  final context = keptUnlessRefused(ref.watch(workspaceContextProvider)).value;
+  return context == null || context.target.workspaceId != workspaceId ? null : context.calendar;
 }
 
 /// [child], the planner as far as it is read, under the failures of its [reads] and the line that says one is running.

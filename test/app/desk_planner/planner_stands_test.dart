@@ -208,6 +208,15 @@ void main() {
       expect(find.text(_en.readStateDenied), findsOneWidget);
       expect(_firstDay(size, view), findsOneWidget);
       _claimsNothing();
+      reads.error = TimeoutException('no answer');
+      container.read(_touched.notifier).touch();
+      await _answer(tester);
+      expect(find.textContaining('Yoga'), findsNothing, reason: 'a read without an answer does not give the access back');
+      expect(find.text(_en.readStateTooLong), findsOneWidget);
+      reads.failing.clear();
+      container.read(_touched.notifier).touch();
+      await _answer(tester);
+      expect(find.textContaining('Yoga'), findsWidgets, reason: 'the server gave it again');
     });
 
     testWidgets('at ${size.width.round()} the $view keeps what was read when the second read runs out of time', (tester) async {
