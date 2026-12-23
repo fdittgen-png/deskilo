@@ -1054,6 +1054,7 @@ const Set<String> uiKeys = {
   'class-filters',
   'class-filters-row',
   'class-prices-retry',
+  'class-way-on',
   'claude-open',
   'client-1',
   'client-change',

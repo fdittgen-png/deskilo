@@ -52,9 +52,8 @@ final courseCancelHoursProvider = Provider.autoDispose
           .firstOrNull;
       final rules = ref.watch(settingsSetProvider(key.workspaceId)).value;
       if (service == null || rules == null) return null;
-      final hours =
-          service.session.ruleOverrides['session_cancel_hours'] ??
-          rules.effective['sessions.cancel_deadline_hours'];
+      if (service.session.cancelHours case final own?) return own;
+      final hours = rules.effective['sessions.cancel_deadline_hours'];
       return hours is num
           ? hours.toInt()
           : int.tryParse('${hours ?? ''}') ??

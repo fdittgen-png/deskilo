@@ -155,12 +155,13 @@ class _DirectoryState extends ConsumerState<_Directory> {
             row.workspace == ref.read(currentWorkspaceProvider).value?.id;
         final text = knownRefusalText(l, error) ?? l.sessionBookingFailed;
         if (leads) {
-          setState(() => wayOn = (
+          // drawn by the reload that follows every command
+          wayOn = (
             session: row.id,
             text: text,
             label: course ? l.courseLook : l.sessionRequestAsk,
             go: () => leaveFor(router, row.id),
-          ));
+          );
         } else {
           AppSnack.error(context, text);
         }
