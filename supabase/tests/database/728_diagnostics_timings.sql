@@ -3,10 +3,10 @@
 -- the business, never an assistant's session, and only where the business turned `performanceTraces` on (off by
 -- default). What arrives is redacted again by the server: no query, no e-mail, no id, no long number. A span under the
 -- shortest kept is not stored, a form's own time always is; the hourly budget, the batch cap and the retention are the
--- installation's settings and answer, never raise. Nobody reads the table; only the operator reads, per form and for one
+-- installation's settings and answer, never raise. Old spans go once a day, never with a sending. Nobody reads the table; only the operator reads, per form and for one
 -- form. Rolled back.
 begin;
-select plan(25);
+select plan(30);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004731' || lpad(n::text, 4, '0'))::uuid;
@@ -98,15 +98,23 @@ select is(pg_temp.send(1, 101, (select jsonb_agg(pg_temp.span('/calendar', 'scre
 select is(pg_temp.send(1, 101, jsonb_build_array(pg_temp.span('/calendar', 'screen', '', 300))), 'rate_limited',
   'the next is answered over budget, not stored');
 
--- 20. the retention
+-- 21-26. the retention: a sending deletes nothing, the daily run deletes what is past the setting's days
 update public.setting_values set value = '100' where scope = 'platform' and key = 'trace.timings_per_hour';
 insert into public.trace_timings (space_id, device_id, launch_id, app_version, platform, route, kind, started_ms, duration_ms, reported_at)
 values (pg_temp.u(101), 'device-old-0001', 'launch-old-0001', '3.3.0', 'ios', '/old', 'screen', 0, 100, now() - make_interval(days => 15));
 select pg_temp.send(1, 101, jsonb_build_array(pg_temp.span('/calendar', 'screen', '', 250)));
-select is((select count(*)::int from public.trace_timings where route = '/old'), 0,
-  'a span past the retention (14 days) is gone once new ones arrive');
+select is((select count(*)::int from public.trace_timings where route = '/old'), 1, 'a sending leaves the old spans alone');
+select set_config('t.kept', (select count(*)::text from public.trace_timings where route <> '/old'), true);
+insert into public.setting_values (scope, key, value) values ('platform', 'trace.timings_retention_days', '16');
+select is(public.trace_timings_purge(), 0, 'with 16 days kept, a span of 15 days stays');
+delete from public.setting_values where scope = 'platform' and key = 'trace.timings_retention_days';
+select is(public.trace_timings_purge(), 1, 'past the retention (14 days) it is deleted');
+select is((select count(*)::text from public.trace_timings), current_setting('t.kept'), 'and nothing else');
+select ok(not has_function_privilege('authenticated', 'public.trace_timings_purge()', 'execute')
+          and not has_function_privilege('anon', 'public.trace_timings_purge()', 'execute'), 'no person starts it');
+select is((select schedule from cron.job where jobname = 'deskilo-trace-timings-retention'), '50 3 * * *', 'it runs once a day');
 
--- 21-24. who reads, and what
+-- 27-30. who reads, and what
 select ok(pg_temp.as_user(1, $q$select public.instance_trace_timings_v1(now() - interval '1 day', now() + interval '1 day')::text$q$)
   like 'ERR %', 'a member who is no operator reads nothing');
 select is(pg_temp.as_user(2, $q$select public.instance_trace_timings_v1(now() - interval '1 day', now() + interval '1 day')

@@ -409,6 +409,14 @@ void main() {
     await tester.pump(const Duration(minutes: 1));
     money.bills.asked.clear();
 
+    // A charge or a booking may change a bill: the open invoicing page asks for it, the number alone does not.
+    for (final table in mappedTables) {
+      _change(container, table);
+    }
+    await tester.pump(const Duration(minutes: 1));
+    await _settle(tester);
+    expect(money.bills.asked, isEmpty);
+
     for (final table in [...mappedTables, kResyncSignal]) {
       _change(container, table);
     }

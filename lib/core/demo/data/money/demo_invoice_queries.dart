@@ -137,6 +137,21 @@ class DemoInvoiceQueries implements InvoiceQueries {
     );
   }
 
+  /// The bills one by one, as [previewInvoice] derives them: whoever has no line is left out, as the server does.
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    final bills = <String, InvoicePreview>{};
+    for (final id in memberIds) {
+      final bill = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
+      if (bill.lines.isNotEmpty) bills[id] = bill;
+    }
+    return (bills: bills, failed: const <String>{});
+  }
+
   @override
   Future<Map<String, ({int count, DateTime last})>> fetchInvoiceReminders(
     String workspaceId,

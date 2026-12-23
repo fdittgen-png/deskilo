@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/cache/read_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/note_money_records.dart';
 import '../../../../core/navigation/routes.dart';
@@ -16,6 +15,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/read_failure_words.dart';
 import '../../../events/presentation/widgets/event_validation_trail.dart';
 import '../../domain/member_note_refs.dart';
 import '../screens/inbox_screen.dart';
@@ -66,11 +66,7 @@ void showRecordReadFailed(BuildContext context, Object error, VoidCallback retry
   final l10n = context.l10n;
   AppSnack.error(
     context,
-    switch (classifyReadFailure(error)) {
-      ReadFailure.transient => l10n.readStateOffline,
-      ReadFailure.denied => l10n.readStateDenied,
-      ReadFailure.other => l10n.readStateFailed,
-    },
+    readFailureWords(l10n, error).text,
     action: SnackBarAction(key: const ValueKey('note-ref-read-retry'), label: l10n.commonRetry, onPressed: retry),
   );
 }

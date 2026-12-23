@@ -11699,6 +11699,16 @@
   "guideHostDone": "Erledigt",
   "guideHostFillField": "Füllen Sie das hervorgehobene Feld aus und verlassen Sie es.",
   "guideHostFillLabel": "Füllen Sie „{label}“ aus und verlassen Sie dann das Feld.",
+  "guideHostGoOnWithout": "Ohne diesen Schritt weiter",
+  "guideHostGoneThrough": "{count, plural, one{Durchgegangen, {count} Schritt ausgelassen.} other{Durchgegangen, {count} Schritte ausgelassen.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lesen Sie dies und markieren Sie es als erledigt.",
   "guideHostManual": "Erledigen Sie diesen Schritt selbst und markieren Sie ihn als erledigt.",
   "guideHostManualAt": "Führen Sie diesen Schritt auf „{form}“ aus und markieren Sie ihn dann als erledigt.",
@@ -11718,6 +11728,27 @@
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
+  "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Pausiert: Diese Anleitung gehört zu „{business}“, Sie sind jetzt in „{current}“. Gehen Sie zurück zu „{business}“, um fortzufahren.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.",
   "guideHostPausedScope": "Pausiert: Konto oder Workspace hat sich geändert. Die Anleitung geht nur dort weiter, wo sie begann.",
   "guideHostRecovery": "Das wurde abgelehnt. Folgen Sie diesen Schritten und versuchen Sie es dann erneut.",
@@ -11738,6 +11769,7 @@
   "guideHostSkip": "Überspringen",
   "guideHostStatusAcknowledged": "Bestätigt",
   "guideHostStatusDone": "Erledigt",
+  "guideHostStatusPassed": "Nicht gesehen",
   "guideHostStatusPending": "Offen",
   "guideHostStatusSkipped": "Übersprungen",
   "guideHostStatusWaiting": "Wartet",
@@ -17965,6 +17997,7 @@
   "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
@@ -21581,6 +21614,10 @@
   "readStateOffline": "Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Dieser Teil hat zu lange gedauert",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Wer: {who}",
   "readinessActorAdministrator": "Eine Datenbankadministration",
@@ -25322,6 +25359,10 @@
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
+  "sessionPlannerLoading": "Die Kurse werden geladen…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Neuer Kurs",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
@@ -26386,7 +26427,7 @@
   "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
   "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
   "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
-  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden einmal am Tag gelöscht.",
   "settingHintVatViesEvidenceDays": "Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

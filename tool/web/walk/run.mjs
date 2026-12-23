@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appDriver, serve } from '../app_driver.mjs';
+import { askedOf, countOf } from './calls.mjs';
 import { assertLocal, endOf, failureReport, stackOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
 import { measureForm, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
@@ -218,7 +219,7 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     console.log('     form "' + m.form + '" (' + m.seconds + ' s): ' + m.names.length + ' controls, ' + m.faults.length + ' faults' + cut);
   }
   if (failed) fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
-  return endOf(journey, failures, sizes, measured.length);
+  return { ...endOf(journey, failures, sizes, measured.length), asked: askedOf(opened.map((o) => o.person)) };
 }
 
 async function main() {
@@ -254,6 +255,7 @@ async function main() {
     const seconds = Math.round((Date.now() - from) / 1000);
     if (end.red) failed++;
     console.log((end.word + ' ' + journey.name + ' (' + seconds + ' s, ' + end.forms + ' forms measured) ' + end.note).trimEnd());
+    console.log('     server calls: ' + countOf(end.asked) + ', stopped by the time limit: ' + (end.asked.stopped.join('; ') || 'none'));
     for (const text of end.later) console.log('     then: ' + text.split('\n')[0]);
     for (const line of [...sizeLines(end.sizes.faults), ...sizeLines(end.sizes.open)]) console.log('     size: ' + line);
     for (const mark of end.sizes.over) console.log('     size: the fault of issue ' + mark.issue + ' in "' + mark.form + '" is gone: take the mark off');

@@ -20766,6 +20766,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Go on without this';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gone through, $count steps left out.',
+      one: 'Gone through, $count step left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction => 'Read this, then mark it done.';
 
   @override
@@ -20795,6 +20809,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostOpenScreen => 'Open the next screen.';
+
+  @override
+  String guideHostPausedBack(String business) {
+    return 'Paused: you are back in “$business”. The guide can go on.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'Paused: this guide belongs to “$business”, and you are in “$current” now. Go back to “$business” to go on.';
+  }
 
   @override
   String get guideHostPausedFeature =>
@@ -20827,6 +20851,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Done';
+
+  @override
+  String get guideHostStatusPassed => 'Not seen';
 
   @override
   String get guideHostStatusPending => 'To do';
@@ -32344,6 +32371,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationMineColumn => 'Mine';
 
   @override
+  String get negotiationNotProposed =>
+      'The proposal was not sent. What was agreed before still applies.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override
@@ -39305,6 +39336,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection. Check your network and try again.';
 
   @override
+  String get readStateTooLong => 'This part took too long';
+
+  @override
   String readinessActor(String who) {
     return 'Who: $who';
   }
@@ -45356,6 +45390,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerKeptTitle => 'Booked dates kept as they were';
 
   @override
+  String get sessionPlannerLoading => 'Loading the classes…';
+
+  @override
   String get sessionPlannerNew => 'New class';
 
   @override
@@ -47515,7 +47552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.';
+      'How many days this installation keeps form timings. Older timings are deleted once a day.';
 
   @override
   String get settingHintVatViesEvidenceDays =>

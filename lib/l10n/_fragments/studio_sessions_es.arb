@@ -365,6 +365,10 @@
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPlannerOnline": "En línea",
   "sessionPlannerRoomBooked": "Sala reservada",
+  "sessionPlannerLoading": "Cargando las clases…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
   "sessionPlannerCancelled": "Cancelada",
   "calendarBoardPlaces": "Plazas",

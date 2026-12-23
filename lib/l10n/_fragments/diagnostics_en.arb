@@ -27,7 +27,7 @@
   "@settingLabelTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: its name in the settings editor"
   },
-  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted when new ones arrive.",
+  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted once a day.",
   "@settingHintTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: what it decides, under its name"
   },
