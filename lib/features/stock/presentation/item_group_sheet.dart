@@ -33,6 +33,7 @@ import 'item_group_units.dart';
 import 'label_format_field.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
+import 'stock_place_editor.dart' show stockPlaceCodeTitle;
 import 'stock_quantity_field.dart';
 
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the person may see and set what an
@@ -379,7 +380,7 @@ class _GroupDraft {
         key: const ValueKey('item-group-home-zone'),
         label: l10n.itemGroupHomeZone,
         value: zone,
-        items: [(null, l10n.itemGroupNotSet), for (final p in places) (p.id, p.name)],
+        items: [(null, l10n.itemGroupNotSet), for (final p in places) (p.id, stockPlaceCodeTitle(p))],
         onChanged: (v) => edit(() => zone = v),
       ),
   ];
