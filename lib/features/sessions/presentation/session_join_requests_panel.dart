@@ -14,7 +14,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -53,7 +53,7 @@ class SessionJoinRequestsPanel extends ConsumerWidget {
     if (!ref.watch(sessionRequestsOnProvider)) return const SizedBox.shrink();
     final key = (workspaceId: workspaceId, sessionId: sessionId);
     return AsyncReadBody<List<JoinRequest>>.part(
-      value: ref.watch(waitingJoinRequestsProvider(key)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
+      value: ref.watch(waitingJoinRequestsProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(waitingJoinRequestsProvider(key)),
       data: (requests) {
         // the list stands only while a request waits: a class booked directly shows nothing more

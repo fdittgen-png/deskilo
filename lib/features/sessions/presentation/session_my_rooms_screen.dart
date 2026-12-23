@@ -15,7 +15,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/calendar_days.dart';
@@ -109,7 +109,7 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
     final l10n = context.l10n;
     final weekStart = startOfWeek(day, weekStartOf(appFormatOf(context)));
     final week = roomHoldWeek(workspaceId, weekStart);
-    final holds = ref.watch(sessionRoomHoldsProvider(week)).shownRead(filming: ref.watch(recordingPrivacyProvider));
+    final holds = ref.watch(sessionRoomHoldsProvider(week)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final read = holds.value ?? const <RoomHold>[]; // empty-ok: marked once read
     final own = [for (final h in read) if (h.mine) h];
     final invoices = ref.watch(invoicesRoomHireProvider);

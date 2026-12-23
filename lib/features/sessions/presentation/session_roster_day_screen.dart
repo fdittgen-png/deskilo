@@ -20,7 +20,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
-import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/calendar_days.dart';
@@ -157,7 +157,7 @@ class _SessionRosterDayScreenState
   }) {
     // whoever holds a room for their own work without giving a class has something of their own too
     final weekStart = startOfWeek(day, weekStartOf(appFormatOf(context)));
-    final held = ref.watch(sessionRoomHoldsProvider(roomHoldWeek(workspaceId, weekStart))).shownRead(filming: ref.watch(recordingPrivacyProvider)).value;
+    final held = ref.watch(sessionRoomHoldsProvider(roomHoldWeek(workspaceId, weekStart))).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
     final own = [for (final h in held ?? const <RoomHold>[]) if (h.mine) h]; // empty-ok: marked once read
     final ofOwn = teaches || own.isNotEmpty;
     final mine = ofOwn && (_mine ?? teaches);
@@ -361,7 +361,7 @@ class _Day extends ConsumerWidget {
     final key = (workspaceId: workspaceId, day: day, mine: mine);
     final now = ref.watch(clockProvider).now();
     return AsyncReadBody<List<RosterDaySession>>.part(
-      value: ref.watch(rosterDayProvider(key)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
+      value: ref.watch(rosterDayProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(rosterDayProvider(key)),
       data: (sessions) => sessions.isEmpty
           ? Text(

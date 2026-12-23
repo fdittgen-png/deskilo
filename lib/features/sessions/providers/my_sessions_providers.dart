@@ -18,6 +18,8 @@ import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/session/session_source.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../application/session_booking_commands.dart';
 import '../data/host_my_sessions_repository.dart';
 import '../data/host_session_booking.dart';
@@ -62,6 +64,13 @@ final mySessionsComposerProvider =
       MySessionsComposer.new,
       retry: personalReadRetry,
     );
+
+/// The person's sessions as a list of rows shows them, null while there is nothing to show. What a read without a
+/// connection keeps from before is shown only to the account it was composed for.
+final shownMySessionsProvider = Provider.autoDispose.family<MySessionsComposition?, HostQuery>((ref, query) {
+  final kept = ref.watch(mySessionsComposerProvider(query)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value;
+  return kept?.principal == ref.watch(sessionStateProvider.select((s) => s.value)) ? kept : null;
+});
 
 class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
   MySessionsComposer(this.query);

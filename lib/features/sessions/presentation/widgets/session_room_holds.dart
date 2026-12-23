@@ -10,7 +10,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -73,7 +73,7 @@ class SessionRoomHolds extends ConsumerWidget {
     final week = roomHoldWeek(workspaceId, weekStart);
     final dateOf = ref.watch(businessDateOfProvider);
     return AsyncReadBody<List<RoomHold>>.part(
-      value: ref.watch(sessionRoomHoldsProvider(week)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
+      value: ref.watch(sessionRoomHoldsProvider(week)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(sessionRoomHoldsProvider(week)),
       retryKey: const ValueKey('room-holds-retry'),
       data: (holds) {

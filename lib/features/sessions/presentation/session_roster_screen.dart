@@ -19,7 +19,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
-import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
@@ -92,7 +92,7 @@ class SessionRosterView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, sessionId: sessionId);
     return AsyncReadBody<SessionRoster>.part(
-      value: ref.watch(sessionRosterProvider(key)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
+      value: ref.watch(sessionRosterProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(sessionRosterProvider(key)),
       data: (roster) => _Places(roster: roster, workspaceId: workspaceId),
     );

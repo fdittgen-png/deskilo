@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../cache/read_failure.dart';
+
 /// What a page may take from a read as the answer to what it asks NOW.
 extension SettledValue<T> on AsyncValue<T> {
   /// The answer, or null while there is none for the present question.
@@ -19,11 +21,17 @@ extension SettledValue<T> on AsyncValue<T> {
   /// while it reads for another input, and after a failed read, what the read held before is gone.
   AsyncValue<T> get settledRead => isReloading || hasError ? unwrapPrevious() : this;
 
-  /// The read for a page that only shows people, told whether the app is being filmed.
+  /// The read for a page that only shows people; [keep] is `keepsShownPeopleProvider`, false while the app is filmed.
   ///
-  /// While [filming] it is [settledRead]: a name read before filming began never stays on the page. Otherwise a refresh
-  /// that failed keeps the last answer beside the failure, so that who loses the connection can go on working with the
-  /// people read before; only while it reads for another input is the answer of before gone. A page whose form saves a
-  /// name it shows takes [settledRead] at all times.
-  AsyncValue<T> shownRead({required bool filming}) => filming || isReloading ? settledRead : this;
+  /// With [keep], a refresh that failed for lack of a connection keeps the last answer beside the failure, so that a
+  /// person without one goes on working with the people read before. A read the server refused, a read for another input
+  /// and any failure without [keep] leave nothing from before: that is [settledRead]. A page whose form saves a name it
+  /// shows takes [settledRead] at all times.
+  AsyncValue<T> shownRead({required bool keep}) => keep && !isReloading && _offlineOrAnswered ? this : settledRead;
+
+  /// Whether the read answered, or failed only because the server was not reached.
+  bool get _offlineOrAnswered => switch (error) {
+    null => true,
+    final failure => classifyReadFailure(failure) == ReadFailure.transient,
+  };
 }

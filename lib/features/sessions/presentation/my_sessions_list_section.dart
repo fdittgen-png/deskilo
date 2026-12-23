@@ -9,8 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/privacy/recording_providers.dart';
-import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/inline_banner.dart';
@@ -31,7 +29,7 @@ class MySessionsListSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final composed = ref.watch(mySessionsComposerProvider(query)).shownRead(filming: ref.watch(recordingPrivacyProvider)).value;
+    final composed = ref.watch(shownMySessionsProvider(query));
     final now = ref.watch(clockProvider).now();
     if (composed == null) return orElse == null ? const SizedBox.shrink() : const _Reading();
     final shown = MySessionsSelection(composed, tab: tab, now: now, source: source);

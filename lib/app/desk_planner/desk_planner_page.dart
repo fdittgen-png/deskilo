@@ -15,9 +15,9 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
-import '../../core/privacy/recording_providers.dart';
 import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
@@ -233,7 +233,7 @@ class _Week extends ConsumerWidget {
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
     final week = ref.watch(sessionPlanWeekProvider(key));
     final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).shownRead(filming: ref.watch(recordingPrivacyProvider));
+    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     // the default hours draw the week until the business's own are read; the axis widens to hold every session
     final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not an empty list
     final entries = ref.watch(sessionTimetableProvider(workspaceId));
@@ -305,7 +305,7 @@ class _Week extends ConsumerWidget {
     }
     final heldWeek = roomHoldWeek(workspaceId, span.from);
     final heldRead = ref.watch(sessionRoomHoldsProvider(heldWeek));
-    final holds = heldRead.shownRead(filming: ref.watch(recordingPrivacyProvider)).value ?? const <RoomHold>[]; // empty-ok: a failed read is said above
+    final holds = heldRead.shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const <RoomHold>[]; // empty-ok: a failed read is said above
     // Focus one day without narrowing the week available to the move and copy commands.
     final visible = address.view == PlannerView.day ? [address.day] : days;
     Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(

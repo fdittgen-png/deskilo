@@ -14,7 +14,7 @@ import '../../core/help/help_anchors.dart';
 import '../../core/help/help_dot.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
-import '../../core/privacy/recording_providers.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/adaptive/window_class.dart';
@@ -70,7 +70,7 @@ class _BookForClientPageState extends ConsumerState<BookForClientPage> {
       body: workspaceId == null || calendar == null
           ? const LoadingView()
           : AsyncReadBody(
-              value: ref.watch(clientBookingOptionsProvider(workspaceId)).shownRead(filming: ref.watch(recordingPrivacyProvider)),
+              value: ref.watch(clientBookingOptionsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
               onRetry: () => ref.invalidate(clientBookingOptionsProvider(workspaceId)),
               data: (options) => _body(context, workspaceId, calendar, options),
             ),

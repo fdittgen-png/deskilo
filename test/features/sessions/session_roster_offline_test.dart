@@ -20,6 +20,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/in_memory_roster_outbox_store.dart';
 import '../../helpers/mock_providers.dart';
@@ -36,8 +38,8 @@ class _Flaky implements SessionRosterPort {
   final InMemorySessionRoster _inner;
   bool offline = false;
 
-  /// Whether reading the people of a class fails; the last answer is then all the page can still show.
-  bool unread = false;
+  /// What reading the people of a class fails with; null, it answers.
+  Object? failure;
 
   Future<RosterAnswer> _send(Future<RosterAnswer> Function() act) =>
       offline ? Future.error(Exception('ClientException: connection closed')) : act();
@@ -48,7 +50,10 @@ class _Flaky implements SessionRosterPort {
 
   @override
   Future<SessionRoster> roster(String workspaceId, String sessionId) =>
-      unread ? Future.error(Exception('ClientException: connection closed')) : _inner.roster(workspaceId, sessionId);
+      switch (failure) {
+        null => _inner.roster(workspaceId, sessionId),
+        final error => Future.error(error),
+      };
 
   @override
   Future<RosterAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) =>
@@ -162,7 +167,7 @@ void main() {
     expect(find.textContaining('Jade'), findsWidgets);
 
     port
-      ..unread = true
+      ..failure = http.ClientException('connection closed')
       ..offline = true;
     await _readAgain(tester);
     expect(find.byType(ReadFailureBanner), findsWidgets);
@@ -172,11 +177,21 @@ void main() {
     expect(_key('roster-not-sent-$_jade'), findsOneWidget);
   });
 
+  testWidgets('a roster the server refuses to read again shows nobody', (tester) async {
+    final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch());
+    expect(find.textContaining('Jade'), findsWidgets);
+
+    port.failure = const PostgrestException(message: 'permission denied', code: '42501');
+    await _readAgain(tester);
+    expect(find.byType(ReadFailureBanner), findsWidgets);
+    expect(find.textContaining('Jade'), findsNothing);
+  });
+
   testWidgets('while the app is filmed a roster that cannot be read again shows nobody', (tester) async {
     final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch(start: true));
     expect(_key('roster-checkin-$_jade'), findsOneWidget);
 
-    port.unread = true;
+    port.failure = http.ClientException('connection closed');
     await _readAgain(tester);
     expect(find.byType(ReadFailureBanner), findsOneWidget);
     expect(_key('roster-checkin-$_jade'), findsNothing);
