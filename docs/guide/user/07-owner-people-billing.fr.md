@@ -285,13 +285,13 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 **Étapes**
 
 1. Ouvrez la page du membre, allez à **Facturation** et touchez **Négociation tarifaire**.
-2. Ne remplissez que ce qui diffère : **Occupation**, **Abonnement mensuel**, **Dépassement par demi-journée**, **Remise sur les suppléments**, ou un prix unitaire sous **Services et forfaits**.
+2. Lisez le tableau : la première ligne est l'**Abonnement mensuel**, avec ce que le membre paie actuellement et le nouveau prix à côté. **Ajouter un service** apporte une ligne pour un service ou un forfait, et **Ajouter** une ligne pour **Dépassement par demi-journée** ou **Remise sur les suppléments**. Ne changez que les prix qui diffèrent ; l'**Occupation** se trouve au-dessus du tableau.
 3. Ajoutez une **Note** si c'est utile.
 4. Touchez **Proposer pour validation**.
 
 **Bon à savoir**
 
-- Un champ laissé vide conserve le tarif.
+- Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](help:user.validation.overview).
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
@@ -436,6 +436,7 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 
 - Le forfait est en vente dès qu'il apparaît, activé.
 - Lorsque la fonctionnalité des carnets est activée, un tableau **Carnets** se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.
+- Pour vendre un carnet, ouvrez la page du membre et touchez **Vendre un carnet**. Choisissez-le dans la liste, qui montre son prix TTC et sa durée de validité ; le bouton nomme le montant avant que vous ne le touchiez.
 
 **Voir aussi:** [Forfaits de jours](help:user.money.billing.packages)
 
@@ -497,7 +498,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
-- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page.
+- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 

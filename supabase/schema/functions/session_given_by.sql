@@ -6,7 +6,8 @@ CREATE OR REPLACE FUNCTION public.session_given_by(p_session_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select s.practitioner_id, s.engagement_id, 'teacher'::text, 0
-    from public.sessions s
-   where s.id = p_session_id
+  select l.practitioner_id, l.engagement_id, l.role, l.position
+    from public.session_leaders l
+   where l.session_id = p_session_id and l.role = 'teacher'
+   order by l.position
 $function$

@@ -18,7 +18,8 @@ begin
   end if;
   v_me := public.session_caller_member(p_workspace_id);
   select s.* into v_s from public.sessions s
-    join public.session_practitioners p on p.id = s.practitioner_id
+    join public.session_leaders l on l.session_id = s.id
+    join public.session_practitioners p on p.id = l.practitioner_id
    where s.workspace_id = p_workspace_id and s.id = p_session_id and p.member_id = v_me;
   -- anyone else is told there is no such session
   if v_me is null or v_s.id is null or p_request_id is null then
@@ -48,7 +49,7 @@ begin
                              'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'note', v_note,
                              'request_id', p_request_id),
           'pending')
-  on conflict ((payload ->> 'session_id')) where type = 'session_substitute' and status = 'pending' do nothing
+  on conflict ((payload ->> 'session_id'), subject_member_id) where type = 'session_substitute' and status = 'pending' do nothing
   returning id into v_event;
   if v_event is null then
     perform public.refuse('DKO14', '{"reason": "asked"}'::jsonb, 'a substitute is already asked for this session');

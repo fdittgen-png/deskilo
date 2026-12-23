@@ -15,8 +15,14 @@ AS $function$
                    select pay.payment_ledger_id
                      from public.invoice_match_payments pay
                     where pay.workspace_id = p_workspace_id and pay.invoice_id = p_invoice_id))
-            -- BK1 (#5204): the movement out that paid back a refunded credit note names it.
-            or (l.amount_cents < 0 and l.invoice_id = p_invoice_id))
+            -- a movement that paid one part of several says nothing about the credit note as a whole
+            or (l.amount_cents < 0 and l.invoice_id = p_invoice_id
+                and (l.refund_id is null
+                     or -l.amount_cents = (select x.paid_cents - coalesce((select sum(r.amount_cents)
+                                                    from public.credit_note_refunds r
+                                                   where r.invoice_id = x.invoice_id and r.status = 'confirmed'
+                                                     and r.way = 'credit'), 0)
+                                             from public.invoice_matches x where x.invoice_id = p_invoice_id))))
   )
   select case when (select count(*) from lines) = 1 then
     (select jsonb_build_object('value_date', value_date)

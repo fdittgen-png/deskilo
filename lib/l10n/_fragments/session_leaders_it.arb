@@ -1,0 +1,15 @@
+{
+  "@@locale": "it",
+  "settingLabelSessionsMaxLeaders": "Responsabili per corso al massimo",
+  "settingHintSessionsMaxLeaders": "Insegnanti e organizzatori insieme. Con 1, l’insegnante è solo.",
+  "refusalSessionLeadTeacher": "Un corso è guidato da un insegnante. Metta un insegnante al primo posto.",
+  "refusalSessionLeaderTwice": "Una persona è nominata due volte. Nomini una sola volta chi guida il corso.",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Qui una sola persona può guidare un corso.} other{Qui possono guidare un corso al massimo {count} persone.}}",
+  "refusalSessionLeaderNotActive": "Una delle persone nominate non è attiva qui. Scelga qualcun altro.",
+  "refusalSessionLeaderService": "Uno degli insegnanti non offre questo servizio. Glielo aggiunga, oppure lo nomini organizzatore.",
+  "refusalSessionLeaderUnknown": "Questa persona non insegna in questa lezione.",
+  "refusalSessionLeaderAppointment": "Un appuntamento è dato da una sola persona.",
+  "refusalSessionLeadersFrozen": "Questa lezione è terminata. Chi l’ha guidata non cambia più.",
+  "refusalSessionLeaderTaken": "Una delle persone che guidano questo corso è già occupata a quell’ora.",
+  "refusalSessionPlacesBooked": "{count, plural, one{In quella data è già prenotato un posto. Indichi almeno un posto.} other{In quella data sono già prenotati {count} posti. Ne indichi almeno altrettanti.}}"
+}

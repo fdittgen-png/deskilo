@@ -20,6 +20,7 @@
   "kioskBadgeConfirm": "Confirmer",
   "kioskBadgeRejected": "Badge non reconnu.",
   "kioskDone": "C'est fait — tout est en ordre.",
+  "kioskBookedWaits": "Réservé. L'entreprise doit encore en décider.",
   "kioskTapHint": "Touchez une place pour pointer",
   "badgeSavePdf": "Enregistrer en PDF",
   "badgeRegisterCard": "Enregistrer une carte",

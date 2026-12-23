@@ -42,6 +42,18 @@ begin
   if s.revision is distinct from p_expected_revision then
     raise exception 'the draft changed since it was read' using errcode = 'DKO05', detail = s.revision::text;
   end if;
+  perform public.session_timetable_lock(p_workspace_id);
+  perform public.session_entries_lock(
+    array(select (i ->> 'entry_id')::uuid from jsonb_array_elements(s.items) i where i ->> 'entry_id' ~* '^[0-9a-f-]{36}$'),
+    array(select z.id::uuid
+            from jsonb_array_elements(s.items) i
+            cross join lateral (values (i -> 'entry'), (i -> 'change')) c(change)
+            cross join lateral (
+              select c.change ->> 'practitioner_id' as id
+              union all
+              select y ->> 'practitioner_id'
+                from jsonb_array_elements(case when jsonb_typeof(c.change -> 'leaders') = 'array' then c.change -> 'leaders' else '[]' end) y) z
+           where z.id ~* '^[0-9a-f-]{36}$'));
 
   for v_item, v_position in select i.value, i.ordinality from jsonb_array_elements(s.items) with ordinality i loop
     perform public.session_change_item_check(v_item, v_position::int);

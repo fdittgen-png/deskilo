@@ -11,6 +11,7 @@ declare
   v_done int := 0;
   v_state text;
   v_detail text;
+  v_workspace uuid;
 begin
   for e in
     select t.id, t.workspace_id from public.session_timetable_entries t
@@ -18,6 +19,12 @@ begin
      order by t.workspace_id, t.id
   loop
     v_state := null;
+    if e.workspace_id is distinct from v_workspace then
+      v_workspace := e.workspace_id;
+      perform public.session_timetable_lock(v_workspace);
+      perform public.session_entries_lock(array(select t.id from public.session_timetable_entries t
+                                                 where t.workspace_id = v_workspace and t.retired_at is null));
+    end if;
     begin
       perform public.session_generate(e.id, public.session_horizon(e.workspace_id));
       v_done := v_done + 1;

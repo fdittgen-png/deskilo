@@ -348,11 +348,19 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
     String lineId, {
     required String invoiceId,
     required String requestId,
-  }) => _status('reconcile_bank_line_refund_v1', {
-    'p_line_id': lineId,
-    'p_invoice_id': invoiceId,
-    'p_request_id': requestId,
-  });
+    String? refundId,
+  }) => refundId == null
+      ? _status('reconcile_bank_line_refund_v1', {
+          'p_line_id': lineId,
+          'p_invoice_id': invoiceId,
+          'p_request_id': requestId,
+        })
+      : _status('reconcile_bank_line_refund_part_v1', {
+          'p_line_id': lineId,
+          'p_invoice_id': invoiceId,
+          'p_refund_id': refundId,
+          'p_request_id': requestId,
+        });
 
   @override
   Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async =>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show SystemColumns;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -22,7 +23,7 @@ class SupabaseCreditRepository implements CreditRepository {
         .order('id', ascending: true));
     return [
       for (final row in rows)
-        CreditProduct.fromRow(Map<String, dynamic>.from(row as Map)),
+        _creditProduct(Map<String, dynamic>.from(row as Map)),
     ];
   }
 
@@ -80,9 +81,21 @@ class SupabaseCreditRepository implements CreditRepository {
   }
 
   @override
-  Future<int> memberCreditBalance(String memberId) async {
+  Future<int> memberCreditBalance(String memberId, {DateTime? at}) async {
     final value = await _client.rpc<dynamic>('member_credit_balance',
-        params: {'p_member_id': memberId});
+        params: {'p_member_id': memberId, if (at != null) 'p_at': at.toUtc().toIso8601String()});
     return (value as num?)?.toInt() ?? 0;
   }
 }
+
+/// A row of the carnet catalogue as the app reads it.
+CreditProduct _creditProduct(Map<String, dynamic> row) => CreditProduct(
+  system: SystemColumns.fromRow(row),
+  id: row['id'] as String,
+  name: row['name'] as String? ?? '',
+  halfDays: (row['half_days'] as num).toInt(),
+  priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
+  validityMonths: (row['validity_months'] as num?)?.toInt(),
+  active: row['active'] as bool? ?? true,
+  vatRateId: row['vat_rate_id'] as String? ?? '',
+);

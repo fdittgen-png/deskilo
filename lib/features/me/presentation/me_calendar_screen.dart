@@ -21,7 +21,6 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/navigation/routes.dart';
 import '../../../core/shortcuts/app_shortcuts.dart';
 import '../../../core/shortcuts/shortcut_scope.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -38,7 +37,6 @@ import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
-import '../../sessions/providers/session_room_reservation_providers.dart' show mayReserveOwnRoomsProvider;
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
@@ -50,6 +48,7 @@ import 'me_calendar_feed_sheet.dart';
 import 'me_calendar_item_peek.dart';
 import 'me_calendar_rows.dart';
 import 'me_calendar_style.dart';
+import 'me_calendar_teaching.dart';
 import 'me_meeting_form.dart';
 import 'me_meeting_sheet.dart';
 
@@ -143,14 +142,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             icon: const Icon(Icons.group_add_outlined),
             onPressed: () => unawaited(_newMeeting(day)),
           ),
-          // a practitioner reserves rooms from the page they read their own week on
-          if (ref.watch(mayReserveOwnRoomsProvider))
-          IconButton(
-            key: const ValueKey('me-calendar-my-rooms'),
-            tooltip: context.l10n.sessionMyRoomsTitle,
-            icon: const Icon(Icons.meeting_room_outlined),
-            onPressed: () => unawaited(context.push(Routes.sessionMyRooms)),
-          ),
+          const MeCalendarTeaching(),
           if (feed)
           IconButton(
             key: const ValueKey('me-calendar-download'),

@@ -605,7 +605,7 @@
   "@negotiationProposeTitle": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."
   },
-  "negotiationProposeHint": "Leave a field empty to keep the tariff. The deal goes through validation before it applies.",
+  "negotiationProposeHint": "Only what differs from the tariff is proposed. The deal goes through validation before it applies.",
   "@negotiationProposeHint": {
     "description": "Shown as a text in negotiation card (money)."
   },
@@ -643,14 +643,6 @@
   },
   "negotiationKeepCurrent": "Keep current",
   "@negotiationKeepCurrent": {
-    "description": "Shown as a text in negotiation card (money)."
-  },
-  "negotiationItems": "Services and packages",
-  "@negotiationItems": {
-    "description": "Shown as a text in negotiation card (money)."
-  },
-  "negotiationItemsHint": "A unit price for this member; empty keeps the catalogue.",
-  "@negotiationItemsHint": {
     "description": "Shown as a text in negotiation card (money)."
   },
   "negotiationReadOnly": "Read only",
@@ -996,5 +988,39 @@
         "type": "int"
       }
     }
+  },
+  "negotiationNow": "Now {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "negotiationTariff": "Tariff {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "negotiationNewPrice": "New price",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
+  "negotiationNewDiscount": "New discount",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationAddService": "Add a service",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
+  "negotiationNothingDiffers": "Nothing differs from the tariff yet.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
   }
 }

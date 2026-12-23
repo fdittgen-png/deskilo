@@ -10,8 +10,15 @@ declare
   e public.session_timetable_entries;
   v_kind text := p_change ->> 'kind';
   v_result jsonb;
+  x public.session_timetable_exceptions;
+  s public.sessions;
+  v_lead uuid := (p_change ->> 'practitioner_id')::uuid;
+  v_leaders jsonb;
+  v_capacity int;
+  v_booked int;
 begin
   perform public.session_timetable_guard(p_workspace_id);
+  perform public.session_timetable_lock(p_workspace_id);
   -- #3636 what becomes of the booked sessions the change touches: keep, move with it, or cancel (the people booked
   -- are told while the session notices are on)
   if coalesce(p_booked, 'keep') not in ('keep', 'move', 'cancel') then
@@ -34,20 +41,54 @@ begin
     raise exception 'the business is closed that day' using errcode = 'DKO01', detail = 'closed_day';
   end if;
 
+  select * into x from public.session_timetable_exceptions t where t.entry_id = e.id and t.recurrence_date = p_recurrence_date;
+  if p_change is not null and v_kind is distinct from 'cancelled' then
+    v_capacity := case when p_change ? 'capacity' then (p_change ->> 'capacity')::int else x.capacity end;
+    if p_change ? 'leaders' then
+      v_leaders := nullif(p_change -> 'leaders', 'null'::jsonb);
+      if v_leaders is not null then
+        v_leaders := public.session_leaders_given(p_workspace_id, e.service_id, v_leaders, p_change ->> 'practitioner_id');
+      end if;
+    elsif x.leaders is not null then
+      v_leaders := public.session_leaders_led_by(x.leaders, coalesce(v_lead, x.practitioner_id));
+    end if;
+    v_lead := coalesce((v_leaders -> 0 ->> 'practitioner_id')::uuid, v_lead);
+  end if;
+
   if p_change is null then
     delete from public.session_timetable_exceptions t where t.entry_id = e.id and t.recurrence_date = p_recurrence_date;
   else
     insert into public.session_timetable_exceptions (workspace_id, entry_id, recurrence_date, kind, moved_to_date,
-                                                     moved_to_time, practitioner_id, room_id)
+                                                     moved_to_time, practitioner_id, room_id, leaders, capacity)
     values (p_workspace_id, e.id, p_recurrence_date, v_kind, (p_change ->> 'moved_to_date')::date,
-            (p_change ->> 'moved_to_time')::time, (p_change ->> 'practitioner_id')::uuid, (p_change ->> 'room_id')::uuid)
+            (p_change ->> 'moved_to_time')::time, v_lead, (p_change ->> 'room_id')::uuid,
+            v_leaders, v_capacity)
     on conflict (workspace_id, entry_id, recurrence_date) do update
       set kind = excluded.kind, moved_to_date = excluded.moved_to_date, moved_to_time = excluded.moved_to_time,
-          practitioner_id = excluded.practitioner_id, room_id = excluded.room_id;
+          practitioner_id = excluded.practitioner_id, room_id = excluded.room_id,
+          leaders = excluded.leaders, capacity = excluded.capacity;
+  end if;
+  -- The places of the date, never fewer than are taken. They change on a booked date too: everybody booked keeps their
+  -- place, so there is nothing to keep, move or call off.
+  if v_capacity is distinct from x.capacity and v_kind is distinct from 'cancelled' then
+    perform public.session_entries_lock(array[e.id]);
+    select * into s from public.sessions t
+     where t.entry_id = e.id and t.recurrence_date = p_recurrence_date and t.occurrence_index = 0 and t.state = 'scheduled' for update;
+    v_booked := public.session_places_taken(s.id);
+    if coalesce(v_capacity, e.capacity) < v_booked then
+      perform public.refuse('DKO01', jsonb_build_object('reason', 'places_booked', 'booked', v_booked), 'more places are booked that day');
+    end if;
+    update public.sessions set capacity = coalesce(v_capacity, e.capacity), revision = revision + 1
+     where id = s.id and capacity <> coalesce(v_capacity, e.capacity);
   end if;
   update public.session_timetable_entries set revision = revision + 1 where id = e.id returning * into e;
 
   v_result := public.session_generate(e.id, public.session_horizon(p_workspace_id), coalesce(p_booked, 'keep'));
+  -- more places than before go to the people waiting first
+  if coalesce(v_capacity, e.capacity) > s.capacity then
+    while public.session_promote_first(p_workspace_id, s.id) is not null loop
+    end loop;
+  end if;
   return jsonb_build_object('entry_id', e.id, 'revision', e.revision, 'sessions', v_result);
 end;
 $function$
