@@ -8,5 +8,22 @@
  "settingLabelSessionsFeeOnConfirm": "Honorarios: al confirmar una liquidación",
  "settingHintSessionsFeeOnConfirm": "Crear enseguida el documento por aprobar con el importe confirmado, o no crear ninguno y esperar la factura del profesor. En ambos casos los honorarios se deben una sola vez.",
  "settingChoiceSessionsFeeOnConfirmGenerate": "Crear el documento por aprobar",
- "settingChoiceSessionsFeeOnConfirmAwait": "Esperar la factura del profesor"
+ "settingChoiceSessionsFeeOnConfirmAwait": "Esperar la factura del profesor",
+ "refusalSessionFeeUnknown": "Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez",
+ "refusalSessionFeeRuleOverlap": "Otra regla para el mismo trabajo ya se aplica en uno de estos días. Termínela primero",
+ "refusalSessionFeeRuleUsed": "Una liquidación confirmada se hizo con esta regla. Termínela y añada una nueva",
+ "refusalSessionFeeNotFreelance": "Solo un profesor autónomo o cedido cobra honorarios, no un empleado ni el propietario",
+ "refusalSessionFeeEntry": "Compruebe el importe, las fechas y el texto",
+ "refusalSessionFeePeriod": "Este período aún no ha terminado",
+ "refusalSessionFeeNoTeacher": "Ningún profesor autónomo trabaja a través de este proveedor",
+ "refusalSessionFeeSupplierArchived": "Este proveedor está archivado. Restáurelo primero",
+ "refusalSessionFeeConfirmed": "Esta liquidación está confirmada. Corríjala en la siguiente",
+ "refusalSessionFeeToSettle": "Algunas sesiones de este período aún no están cerradas o no tienen contrato ni honorarios. Resuélvalas, o déjelas para una liquidación posterior",
+ "refusalSessionFeeNegative": "Una liquidación no puede ser negativa. Guarde la deducción para una posterior, o pida al proveedor una nota de abono",
+ "refusalSessionFeeCorrectedElsewhere": "Otra liquidación abierta ya corrige esta sesión",
+ "refusalSessionFeeNothingToCorrect": "Esta sesión ya se liquidó con ese importe",
+ "refusalSessionFeeInvoice": "Elija una factura abierta y sin pagar de este proveedor, en la misma moneda, que ninguna otra liquidación use",
+ "refusalSessionFeeInvoiceApproved": "La factura aprobada de esta liquidación no se puede cambiar",
+ "refusalSessionFeeBillApproved": "El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura",
+ "refusalSessionFeeOther": "Los honorarios fueron rechazados"
 }

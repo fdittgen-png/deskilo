@@ -40197,6 +40197,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'This statement is confirmed. Correct it on the next one';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Another open statement already corrects this session';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Check the amount, the dates and the text';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'The approved invoice of this statement cannot be exchanged';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'No freelance teacher works through this supplier';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Only a freelance or supplied teacher earns a fee, not an employee or the owner';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'This session was already stated at that fee';
+
+  @override
+  String get refusalSessionFeeOther => 'The fee was refused';
+
+  @override
+  String get refusalSessionFeePeriod => 'This period is not over yet';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Another rule for the same work already runs on one of these days. End it first';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'A confirmed statement was made with this rule. End it and add a new one';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'This supplier is archived. Restore it first';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'This is no longer here. Open the fees again and choose once more';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'These dates overlap a freeze of the same pass.';
 

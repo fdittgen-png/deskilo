@@ -40656,6 +40656,73 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Ce relevé est confirmé. Corrigez-le sur le suivant';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Un autre relevé ouvert corrige déjà cette séance';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Vérifiez le montant, les dates et le texte';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Choisissez une facture ouverte et impayée de ce fournisseur, dans la même devise, qu’aucun autre relevé n’utilise';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La facture approuvée de ce relevé ne peut pas être échangée';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Un relevé ne peut pas être négatif. Gardez la déduction pour un relevé ultérieur, ou demandez un avoir au fournisseur';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Aucun professeur indépendant ne travaille par ce fournisseur';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Seul un professeur indépendant ou mis à disposition perçoit des honoraires, pas un salarié ni le propriétaire';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Cette séance a déjà été relevée à ce montant';
+
+  @override
+  String get refusalSessionFeeOther => 'Les honoraires ont été refusés';
+
+  @override
+  String get refusalSessionFeePeriod =>
+      'Cette période n’est pas encore terminée';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Une autre règle pour le même travail s’applique déjà un de ces jours. Terminez-la d’abord';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Un relevé confirmé a été fait avec cette règle. Terminez-la et ajoutez-en une nouvelle';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Ce fournisseur est archivé. Rétablissez-le d’abord';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Des séances de cette période ne sont pas encore clôturées, ou n’ont ni contrat ni honoraires. Réglez-les, ou laissez-les pour un relevé ultérieur';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Ces dates chevauchent un gel de la même carte.';
 

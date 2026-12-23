@@ -40550,6 +40550,72 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa voce dell\'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'Il documento di questo rendiconto è già approvato. Registri prima una nota di credito del fornitore, poi colleghi la fattura';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Questo rendiconto è confermato. Lo corregga nel prossimo';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Un altro rendiconto aperto corregge già questa sessione';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Controlli l’importo, le date e il testo';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Scelga una fattura aperta e non pagata di questo fornitore, nella stessa valuta, che nessun altro rendiconto usa';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La fattura approvata di questo rendiconto non può essere sostituita';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Un rendiconto non può essere negativo. Tenga la deduzione per uno successivo, o chieda al fornitore una nota di credito';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Nessun insegnante autonomo lavora tramite questo fornitore';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Solo un insegnante autonomo o messo a disposizione riceve un compenso, non un dipendente né il titolare';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Questa sessione è già stata conteggiata con quel compenso';
+
+  @override
+  String get refusalSessionFeeOther => 'Il compenso è stato rifiutato';
+
+  @override
+  String get refusalSessionFeePeriod => 'Questo periodo non è ancora finito';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Un’altra regola per lo stesso lavoro vale già in uno di questi giorni. La termini prima';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Un rendiconto confermato è stato fatto con questa regola. La termini e ne aggiunga una nuova';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Questo fornitore è archiviato. Lo ripristini prima';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Alcune sessioni di questo periodo non sono ancora chiuse o non hanno contratto né compenso. Le sistemi, o le lasci per un rendiconto successivo';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Questo elemento non è più qui. Riapra i compensi e scelga di nuovo';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Queste date si sovrappongono a una sospensione dello stesso carnet.';
 

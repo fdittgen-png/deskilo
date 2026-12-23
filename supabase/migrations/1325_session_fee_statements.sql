@@ -309,8 +309,8 @@ language sql stable security definer set search_path = public as $function$
       cross join lateral (select (s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date as day) d
       cross join lateral public.session_given_by(s.id) g
      where s.workspace_id = p_statement.workspace_id
-       and s.starts_at < p_statement.period_end + interval '2 days'
-       and s.starts_at >= least(p_statement.period_start, (select min(c.period_start) from confirmed c)) - interval '2 days'
+       and s.starts_at < p_statement.period_end + 2
+       and s.starts_at >= least(p_statement.period_start, (select min(c.period_start) from confirmed c)) - 2
        -- a session the timetable replaced was never called off: the one that took its place is there
        and (s.state = 'completed' or (s.state = 'cancelled' and s.state_reason is distinct from 'entry_changed')
             or (s.state in ('scheduled', 'held_for_payment') and s.ends_at < now()))
@@ -1017,7 +1017,7 @@ begin
                jsonb_agg(public.session_fee_line_json(l) order by l.kind = 'session' desc, l.starts_at, l.created_datetime, l.id) as lines
           from public.session_fee_lines l
           join public.session_practitioners p on p.id = l.practitioner_id
-         where l.statement_id = t.id and p.member_id = v_me
+         where l.statement_id = t.id and coalesce(l.member_id, p.member_id) = v_me
         having count(*) > 0) own on true
      where t.workspace_id = p_workspace_id and t.state = 'confirmed'), '[]'::jsonb);
 end;

@@ -5,7 +5,7 @@
 -- What a race would be: two people proposing or confirming at once. Every command waits for the one before it in the same
 -- business, and the second finds what the first left.
 begin;
-select plan(129);
+select plan(130);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009751' || lpad(n::text, 4, '0'))::uuid;
@@ -381,6 +381,9 @@ select is((select string_agg(distinct l ->> 'practitioner_name', ',') || ' ' || 
 select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.mine(5)::jsonb #> '{s,0}') k), 'confirmed_at,currency,id,lines,period_end,period_start,total_minor',
           'and no figure of the studio');
 select is(pg_temp.f(pg_temp.mine(6), 's'), '[]', 'a customer has none');
+update public.session_practitioners set member_id = pg_temp.u(206) where id = pg_temp.u(302);
+select is(pg_temp.f(pg_temp.mine(6), 's') || jsonb_array_length(pg_temp.mine(5)::jsonb -> 's'), '[]1', 'whoever takes over a teacher''s entry reads nothing stated for the one before');
+update public.session_practitioners set member_id = pg_temp.u(205) where id = pg_temp.u(302);
 select is(pg_temp.mine(4), 'ERR DKN01', 'somebody of another business reads none');
 select is(pg_temp.mine(3, '{"client_id": "assistant"}'), 'ERR DKN01', 'nor does an assistant');
 select is((select string_agg(pg_temp.run_as(3, 'select count(*)::text from public.' || x), ' ') from unnest(array['session_fee_rules', 'session_fee_statements', 'session_fee_lines']) x),

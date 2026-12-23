@@ -40477,6 +40477,72 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta entrada del horario se ha cambiado mientras tanto: vuelva a abrirla.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Esta liquidación está confirmada. Corríjala en la siguiente';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Otra liquidación abierta ya corrige esta sesión';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Compruebe el importe, las fechas y el texto';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Elija una factura abierta y sin pagar de este proveedor, en la misma moneda, que ninguna otra liquidación use';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La factura aprobada de esta liquidación no se puede cambiar';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Una liquidación no puede ser negativa. Guarde la deducción para una posterior, o pida al proveedor una nota de abono';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Ningún profesor autónomo trabaja a través de este proveedor';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Solo un profesor autónomo o cedido cobra honorarios, no un empleado ni el propietario';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Esta sesión ya se liquidó con ese importe';
+
+  @override
+  String get refusalSessionFeeOther => 'Los honorarios fueron rechazados';
+
+  @override
+  String get refusalSessionFeePeriod => 'Este período aún no ha terminado';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Otra regla para el mismo trabajo ya se aplica en uno de estos días. Termínela primero';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Una liquidación confirmada se hizo con esta regla. Termínela y añada una nueva';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Este proveedor está archivado. Restáurelo primero';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Algunas sesiones de este período aún no están cerradas o no tienen contrato ni honorarios. Resuélvalas, o déjelas para una liquidación posterior';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Estas fechas se solapan con una congelación del mismo bono.';
 
