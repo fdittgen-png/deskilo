@@ -3,6 +3,7 @@
 // #4718 -- the invoicing hub's overview: what to invoice for the month before, and what is still open.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show WidgetRef;
 import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -87,10 +88,16 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   };
 
   // #4946 -- each member's month is read once and kept (memberMonthPreview): a retry reads only the failed ones again.
-  // Read, not watched (past the awaits above): the archive both depend on is watched here, and Try again invalidates
-  // this overview with the members it reads again.
-  Future<MemberMonthPreview> previewOf(Member member) =>
-      ref.read(memberMonthPreviewProvider(workspaceId, period, member.id).future);
+  // Read, not watched (past the awaits above): the archive is watched here, and Try again invalidates this overview with
+  // the members it reads again. A kept bill is asked again only when the archive leaves another part of the month to
+  // invoice than the part it is of: a payment matched changes no bill.
+  Future<MemberMonthPreview> previewOf(Member member) async {
+    final kept = memberMonthPreviewProvider(workspaceId, period, member.id);
+    final preview = await ref.read(kept.future);
+    if (preview.kind == remainingKindOf(invoices, member.id, period) || !ref.mounted) return preview;
+    ref.invalidate(kept);
+    return ref.read(kept.future);
+  }
   ToInvoiceEntry entryOf(Member member, ({int totalCents, InvoiceKind kind}) line) =>
       (memberId: member.id, name: names[member.id] ?? '', totalCents: line.totalCents, kind: line.kind);
 
@@ -152,35 +159,41 @@ Future<({List<ToInvoiceEntry> toInvoice, Set<String> unchecked})> _previewAll(
 /// read. Never thrown: a failure is kept as an answer, so it is not retried behind the person's back and a retry reads
 /// it, and only it, again.
 sealed class MemberMonthPreview {
-  const MemberMonthPreview();
+  const MemberMonthPreview(this.kind);
+
+  /// The part of the month that was still to invoice when the bill was asked (null: none); once another part is, the
+  /// bill is asked again.
+  final InvoiceKind? kind;
 }
 
 /// The preview answered: [line] is what of the month is still to invoice, or null when nothing is.
 final class _MonthPreviewRead extends MemberMonthPreview {
-  const _MonthPreviewRead(this.line);
+  const _MonthPreviewRead(super.kind, this.line);
   final ({int totalCents, InvoiceKind kind})? line;
 }
 
 /// The preview failed (a timeout, a malformed answer, a refusal): the member is unchecked, never "nothing to bill".
 final class _MonthPreviewFailed extends MemberMonthPreview {
-  const _MonthPreviewFailed();
+  const _MonthPreviewFailed(super.kind);
 }
 
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-/// it: keyed by the workspace, so a read of another workspace never answers this one.
+/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 @Riverpod(keepAlive: true)
 Future<MemberMonthPreview> memberMonthPreview(Ref ref, String workspaceId, String period, String memberId) async {
-  final invoices = await ref.watch(invoicesProvider.future);
-  final kind = remainingKindOf(invoices, memberId, period);
-  if (kind == null) return const _MonthPreviewRead(null);
+  await currentWorkspaceId(ref);
+  // Read, not watched: the overview compares what is left to invoice each time the archive changes.
+  final kind = remainingKindOf(await ref.read(invoicesProvider.future), memberId, period);
+  if (kind == null) return const _MonthPreviewRead(null, null);
   try {
     final preview =
         await ref.read(invoiceQueriesProvider).previewInvoice(workspaceId: workspaceId, memberId: memberId, period: period);
     final lines = [for (final l in preview.lines) if (lineBelongsTo(l, kind)) l];
-    if (lines.isEmpty) return const _MonthPreviewRead(null);
-    return _MonthPreviewRead((
+    if (lines.isEmpty) return _MonthPreviewRead(kind, null);
+    return _MonthPreviewRead(kind, (
       totalCents: kind == InvoiceKind.full
           ? preview.totalCents
           : lines.fold<int>(0, (sum, l) => sum + l.amountCents + l.taxCents),
@@ -188,15 +201,29 @@ Future<MemberMonthPreview> memberMonthPreview(Ref ref, String workspaceId, Strin
     ));
   } on Object catch (e, st) {
     TraceLogger.instance.warn('invoicing', 'overview: a member\'s preview failed', error: e, stackTrace: st);
-    return const _MonthPreviewFailed();
+    return _MonthPreviewFailed(kind);
   }
 }
 
 /// #4946 -- Try again on an incomplete month: reads again only the members [overview] could not read, in
 /// [workspaceId]; those already read keep their answer.
-void retryUncheckedPreviews(void Function(ProviderOrFamily) invalidate, String workspaceId, InvoicingOverview overview) {
-  for (final id in overview.unchecked) {
-    invalidate(memberMonthPreviewProvider(workspaceId, overview.period, id));
+void retryUncheckedPreviews(void Function(ProviderOrFamily) invalidate, String workspaceId, InvoicingOverview overview) =>
+    _askAgain(invalidate, workspaceId, overview.period, overview.unchecked);
+
+/// The overview as it stands now, with the bills of [memberIds] for [period] asked again although they are kept: at the
+/// moment they are issued, a charge entered since the review must be seen. One of them that cannot be read fails the
+/// whole read, so it never passes for a month that changed.
+Future<InvoicingOverview> overviewAtIssue(WidgetRef ref, String workspaceId, String period, List<String> memberIds) async {
+  _askAgain(ref.invalidate, workspaceId, period, memberIds);
+  final now = await ref.read(invoicingOverviewProvider.future);
+  if (memberIds.any(now.unchecked.contains)) throw StateError('a bill of the month was not read');
+  return now;
+}
+
+/// Drops the kept bills of [memberIds] and the overview made of them, so the next read asks for them.
+void _askAgain(void Function(ProviderOrFamily) invalidate, String workspaceId, String period, Iterable<String> memberIds) {
+  for (final id in memberIds) {
+    invalidate(memberMonthPreviewProvider(workspaceId, period, id));
   }
   invalidate(invoicingOverviewProvider);
 }

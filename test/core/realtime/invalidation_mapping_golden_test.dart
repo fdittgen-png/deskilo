@@ -23,6 +23,7 @@ const _extraTables = [
   'quota_extensions',
   'seat_accessories',
   'no_such_table',
+  kResyncSignal,
 ];
 
 void main() {

@@ -4,7 +4,9 @@
 // entries span workspaces (the person's list, memberships, default
 // workspace, the messenger); a workspace target never applies them.
 // Composed in lib/app/realtime_invalidations.dart.
+import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
+import 'attention_changes.dart';
 import 'attention_providers.dart';
 import 'conversation_providers.dart';
 import 'local_setup_providers.dart';
@@ -62,18 +64,21 @@ final workspaceInvalidations = [
   // keeps the screen alive, so without this it kept its first answer.
   InvalidationContribution(
     const ['events', 'ledger_entries', 'invoices'],
-    [attentionProvider, attentionMenuCountProvider, overviewFigureProvider],
+    [attentionProvider, overviewFigureProvider],
   ),
   // What needs you also follows a payment the provider reversed, and the
   // setup still owed: the setup status and the readiness sections are read
   // again when the workspace row, its places or its services change, and the
   // list, which watches them, with them.
-  // The menu's count is read again with the list: off the pages that keep
-  // the list live, these changes are how it learns of new work.
-  InvalidationContribution(
-    const ['payment_intents'],
-    [attentionProvider, attentionMenuCountProvider],
-  ),
+  InvalidationContribution(const ['payment_intents'], [attentionProvider]),
+  // The menu's count is told which table changed: off the pages that keep the
+  // list live, these signs are how it learns of new work, and it reads only
+  // the sources the table touched. Missed changes may be of any of them.
+  for (final table in attentionTables)
+    InvalidationContribution(
+      {table, kResyncSignal}.toList(),
+      [attentionChangeProvider(table)],
+    ),
   InvalidationContribution(
     const ['workspaces', 'levels', 'services'],
     [workspaceSetupStatusProvider, workspaceReadinessProvider],

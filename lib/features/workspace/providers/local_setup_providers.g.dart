@@ -432,7 +432,7 @@ final class WorkspaceSetupStatusProvider
 }
 
 String _$workspaceSetupStatusHash() =>
-    r'b83e24f8cbdbdf129688253e461d78808a7ce28a';
+    r'bf4fd873e0641583b2a7b89c40bd163af6744dfd';
 
 /// #2869 — the setup guide's status: every step and the four milestones,
 /// each step carrying the range the instance observed for it (9999).
