@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
@@ -26,6 +25,7 @@ import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show mayBookClassForClient;
 import 'client_place_lines.dart';
 import 'roster_command_notice.dart';
+import 'roster_refusal_text.dart';
 import 'session_client_picker.dart';
 
 /// Opens the sheet that adds a client to the class [sessionId]; true when the client was added.
@@ -175,7 +175,7 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
   /// read again, and the choice stays.
   String _refused(AppLocalizations l10n, Object error) {
     ref.invalidate(clientPlaceProvider);
-    return knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed;
+    return rosterRefusalText(context, error) ?? l10n.sessionRosterFailed;
   }
 
   /// Everything that shows who is in a class is read again.

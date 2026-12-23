@@ -34,6 +34,46 @@ void main() {
     );
   });
 
+  test('a trial starts with one session and 30 days', () {
+    const none = (sessions: null, validityDays: null, quota: null);
+    const ten = (sessions: 8, validityDays: 90, quota: null);
+    for (final like in [none, ten]) {
+      expect(SessionProductRules.startOf(SessionProductKind.trial, like), (sessions: 1, validityDays: 30));
+      expect(SessionProductRules.startOf(SessionProductKind.singleSession, like), (sessions: 1, validityDays: 30));
+    }
+  });
+
+  test('a pass follows the last pass, and starts with ten sessions and 180 days without one', () {
+    expect(
+      SessionProductRules.startOf(SessionProductKind.sessionPass, (sessions: 8, validityDays: 90, quota: null)),
+      (sessions: 8, validityDays: 90),
+    );
+    expect(
+      SessionProductRules.startOf(SessionProductKind.sessionPass, (sessions: null, validityDays: null, quota: 3)),
+      (sessions: 10, validityDays: 180),
+    );
+  });
+
+  test('a membership starts with no numbers', () {
+    expect(
+      SessionProductRules.startOf(SessionProductKind.membership, (sessions: 8, validityDays: 90, quota: 3)),
+      (sessions: null, validityDays: null),
+    );
+  });
+
+  test('changing the kind keeps the numbers the person typed', () {
+    const like = (sessions: 8, validityDays: 90, quota: null);
+    const shown = (sessions: 5, validityDays: 90);
+    expect(
+      SessionProductRules.restart(SessionProductKind.trial, like, shown: shown, typed: {SessionProductNumber.sessions}),
+      (sessions: 5, validityDays: 30),
+    );
+    expect(
+      SessionProductRules.restart(SessionProductKind.trial, like, shown: shown, typed: const {}),
+      (sessions: 1, validityDays: 30),
+    );
+  });
+
   test('a pass ignores a period it does not have', () {
     const pass = SessionProductDraft(
       kind: SessionProductKind.sessionPass,

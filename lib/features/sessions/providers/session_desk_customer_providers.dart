@@ -2,7 +2,6 @@
 //
 // The studio's customers at the desk: the port the customers table reads through, its read for the business open, and
 // where the desk's tasks on a customer are sent. The Demo overrides the read.
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
@@ -22,8 +21,7 @@ final deskCustomersProvider = FutureProvider.autoDispose.family<DeskCustomers, S
   (ref, workspaceId) => ref.watch(deskCustomersPortProvider).read(workspaceId),
 );
 
-/// Where the desk's tasks on a customer are sent. The tests override it.
-@visibleForTesting
+/// Where the desk's tasks on a customer are sent. The Demo and the tests override it.
 final deskTasksPortProvider = Provider<DeskTasksPort>(
   (ref) => SupabaseDeskTasks(ref.watch(selectedWorkspaceClientProvider)),
 );

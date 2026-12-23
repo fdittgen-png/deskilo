@@ -9,15 +9,14 @@ import '../../../core/nfc/nfc_uid_reader.dart';
 import '../../../core/scan/badge_capture.dart';
 import '../../../core/scan/qr_scan_widget.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/session_door_commands.dart';
 import '../providers/session_door_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// The door of a business with sessions: the wall tablet reads a person's badge and the server checks them in to
 /// their place in the session open for check-in now. The tablet sends the badge and words the answer; who the badge
@@ -70,7 +69,7 @@ class _SessionDoorScreenState extends ConsumerState<SessionDoorScreen> {
       case DoorRefused(:final reason, :final error):
         AppSnack.error(
           context,
-          _refusalText(l10n, reason, error),
+          _refusalText(context, reason, error),
           replace: true,
         );
       case DoorLost():
@@ -163,13 +162,13 @@ class _SessionDoorScreenState extends ConsumerState<SessionDoorScreen> {
 }
 
 /// The words of a refusal at the door: the tablet's own, the badge's, nothing open, or the server's own sentence.
-String _refusalText(AppLocalizations l10n, DoorRefusal reason, Object error) =>
+String _refusalText(BuildContext context, DoorRefusal reason, Object error) =>
     switch (reason) {
-      DoorRefusal.tabletNotAllowed => l10n.kioskDoorTabletRefused,
-      DoorRefusal.badgeUnknown => l10n.refusalSessionRosterBadgeUnknown,
-      DoorRefusal.nothingOpen => l10n.refusalSessionRosterNoBooking,
+      DoorRefusal.tabletNotAllowed => context.l10n.kioskDoorTabletRefused,
+      DoorRefusal.badgeUnknown => context.l10n.refusalSessionRosterBadgeUnknown,
+      DoorRefusal.nothingOpen => context.l10n.refusalSessionRosterNoBooking,
       DoorRefusal.other =>
-        knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed,
+        rosterRefusalText(context, error) ?? context.l10n.sessionRosterFailed,
     };
 
 /// The greeting after a check-in at the door: who was checked in, big enough to notice a wrong badge, gone by itself

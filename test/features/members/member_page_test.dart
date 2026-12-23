@@ -4,13 +4,18 @@
 // "right now" sentence and the upcoming list, quick actions by right,
 // the admin controls grouped with their current values, and the
 // directory row leading there when the flag is on.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
+import 'package:deskilo/core/ui/kit/skeleton.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
+import 'package:deskilo/features/members/presentation/widgets/member_page_skeleton.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -120,17 +125,21 @@ Member _member(
   );
 }
 
+/// Pumps the page of [memberId] over [_seed]; [more] are bookings added to
+/// the seeded ones.
 Future<void> _pumpPage(
   WidgetTester tester,
   String memberId, {
   bool viewerOwner = true,
   Map<String, dynamic> flags = const {},
   int share = 100,
+  List<Reservation> more = const [],
 }) async {
   tester.view.physicalSize = const Size(800, 2000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final s = _seed(viewerOwner: viewerOwner, flags: flags);
+  s.reservations.reservations.addAll(more);
   final others = s.workspace.otherMembers;
   for (final (i, m) in others.indexed) {
     others[i] = m.copyWith(subscriptionPct: share);
@@ -148,7 +157,149 @@ String _subtitle(WidgetTester tester, String key) =>
     (tester.widget<ListTile>(find.byKey(ValueKey(key))).subtitle as Text)
         .data!;
 
+/// A booking of Cara (member-4) that starts [from] and ends [to] after now.
+Reservation _ofCara(
+  String id,
+  Duration from,
+  Duration to, {
+  ReservationStatus status = ReservationStatus.reserved,
+}) => Reservation(
+  id: id,
+  workspaceId: 'ws-1',
+  seatId: 'seat-of-cara',
+  memberId: 'member-4',
+  startsAt: kTestNow.add(from),
+  endsAt: kTestNow.add(to),
+  status: status,
+);
+
 void main() {
+  testWidgets('a cancelled booking is not shown under right now', (tester) async {
+    await _pumpPage(tester, 'member-4', more: [
+      for (final status in [
+        ReservationStatus.cancelled,
+        ReservationStatus.released,
+        ReservationStatus.completed,
+      ])
+        _ofCara('res-${status.name}', const Duration(minutes: -40),
+            const Duration(hours: 2), status: status),
+    ]);
+    expect(find.text('No upcoming reservations'), findsOneWidget);
+    expect(find.byKey(const ValueKey('member-page-reservation-res-cancelled')), findsNothing);
+    expect(find.byKey(const ValueKey('member-page-reservation-res-released')), findsNothing);
+    expect(find.byKey(const ValueKey('member-page-reservation-res-completed')), findsNothing);
+  });
+
+  testWidgets('the sentence about the next booking and the list under it come '
+      'from the same bookings', (tester) async {
+    // Past the directory's two weeks, but in the months the page has read.
+    await _pumpPage(tester, 'member-4', more: [
+      _ofCara('res-far', const Duration(days: 15), const Duration(days: 15, hours: 2)),
+      _ofCara('res-off', const Duration(days: 1), const Duration(days: 1, hours: 2),
+          status: ReservationStatus.cancelled),
+    ]);
+    expect(find.text('No upcoming reservations'), findsNothing);
+    expect(find.textContaining('Next: '), findsOneWidget);
+    expect(find.byKey(const ValueKey('member-page-reservation-res-far')), findsNothing,
+        reason: 'the sentence has it already');
+    expect(find.byKey(const ValueKey('member-page-reservation-res-off')), findsNothing);
+  });
+
+  testWidgets('the count of all bookings leaves out the cancelled ones', (tester) async {
+    await _pumpPage(tester, 'member-4', more: [
+      for (var hour = 1; hour <= 5; hour++)
+        _ofCara('res-$hour', Duration(hours: hour), Duration(hours: hour + 1)),
+      _ofCara('res-off', const Duration(hours: 7), const Duration(hours: 8),
+          status: ReservationStatus.cancelled),
+    ]);
+    expect(find.text('All bookings (5 upcoming)'), findsOneWidget);
+  });
+
+  group('while the person is read, a skeleton stands for them', () {
+    /// The answered reads and the frames that show them.
+    Future<void> frames(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    /// Pumps Cara's page over names answered by [read], under reduced motion.
+    Future<void> pumpOver(
+      WidgetTester tester,
+      Future<Map<String, String>> Function() read,
+    ) async {
+      final s = _seed();
+      await pumpApp(
+        tester,
+        const MediaQuery(
+          data: MediaQueryData(size: Size(800, 600), disableAnimations: true),
+          child: MemberPage(memberId: 'member-4'),
+        ),
+        overrides: [
+          ...standardTestOverrides(
+            timeZoneMode: TimeZoneMode.device,
+            workspace: s.workspace,
+            reservations: s.reservations,
+            floorPlan: s.floorPlan,
+            profile: s.profile,
+          ),
+          memberNamesProvider.overrideWith((ref) => read()),
+        ],
+      );
+      await frames(tester);
+    }
+
+    /// The skeleton is there, with no picture, no title and no empty text.
+    void expectSkeleton(WidgetTester tester) {
+      expect(find.byType(MemberPageSkeleton), findsOneWidget);
+      expect(find.bySemanticsLabel('Loading the person…'), findsOneWidget);
+      expect(find.byType(CircleAvatar), findsNothing);
+      expect(find.byKey(const ValueKey('member-page-header')), findsNothing);
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.byType(SkeletonLine)),
+        findsOneWidget,
+      );
+      expect(find.text(''), findsNothing);
+      expect(tester.hasRunningAnimations, isFalse, reason: 'it stands still');
+    }
+
+    testWidgets('until the name is read', (tester) async {
+      final names = Completer<Map<String, String>>();
+      await pumpOver(tester, () => names.future);
+      expectSkeleton(tester);
+
+      names.complete({'member-4': 'Cara'});
+      await frames(tester);
+      expect(find.byType(MemberPageSkeleton), findsNothing);
+      expect(find.text('Cara'), findsNWidgets(2), reason: 'the title and the card');
+    });
+
+    testWidgets('right after a new profile was saved, when the names read '
+        'before do not have it', (tester) async {
+      final again = Completer<Map<String, String>>();
+      final reads = [
+        Future.value({'member-3': 'Ben'}),
+        again.future,
+      ];
+      await pumpOver(tester, () => reads.removeAt(0));
+      final page = tester.element(find.byType(MemberPage));
+      ProviderScope.containerOf(page).invalidate(memberNamesProvider);
+      await frames(tester);
+      expectSkeleton(tester);
+
+      again.complete({'member-3': 'Ben', 'member-4': 'Cara'});
+      await frames(tester);
+      expect(find.text('Cara'), findsNWidgets(2));
+    });
+
+    testWidgets('a name that is missing for good is said in a word', (tester) async {
+      await pumpOver(tester, () async => const {});
+      expect(find.byType(MemberPageSkeleton), findsNothing);
+      expect(find.byKey(const ValueKey('member-page-header')), findsOneWidget);
+      expect(find.text('Member'), findsWidgets);
+      expect(find.text(''), findsNothing);
+    });
+  });
+
   testWidgets('a person without a plan has no row for its share',
       (tester) async {
     await _pumpPage(tester, 'member-3');

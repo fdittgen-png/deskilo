@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/report_layout/layout_render.dart';
 import '../../providers/money_providers.dart';
@@ -74,7 +75,7 @@ Future<void> showLayoutQuickPreview(
   if (!context.mounted) return;
   await showAppDialog<void>(
     context: context,
-    builder: (context) => Dialog(
+    builder: (context) => AppDialog(
       child: ConstrainedBox(
         // content-fit: a dialog holding one paper page drawn at a size its text is read at
         constraints: const BoxConstraints(maxWidth: 680, maxHeight: 900),

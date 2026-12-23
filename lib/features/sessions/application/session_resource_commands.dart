@@ -56,6 +56,10 @@ class SessionResourceCommands {
       _do('retire session practitioner failed',
           () => _repository.setPractitionerRetired(workspaceId, id, retiredAt: retired ? _clock.now() : null));
 
+  /// The practitioner [id], who is the person asking, agrees that clients read their name.
+  Future<SessionRefused<SessionResourceProblem>?> agreeToBeNamed(String workspaceId, String id) =>
+      _do('agree to be named failed', () => _repository.agreeToBeNamed(workspaceId, id));
+
   Future<SessionRefused<SessionResourceProblem>?> _do(String message, Future<Object?> Function() action) async {
     Object? refused;
     final problem = await guardSave(
