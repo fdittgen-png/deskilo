@@ -10,20 +10,25 @@
 // and `guardedCommandWatcher`, so there is no second event bus, and
 // nothing is listened to while no guide runs.
 //
-// The run is bound to the scope it was started in (installation, account,
-// workspace). When the scope changes, or the workspace turns the task
-// recorder off, the run pauses with its reason; resuming rechecks both
-// and a command step that was waiting is asked again, never assumed
-// (guide_runner.dart). Nothing here enters a value or starts a command.
+// The run is bound to the installation and account it was started in, and
+// to one business: the one in which its first step on a business page was
+// done. When one of them changes, or the workspace turns the task recorder
+// off, the run pauses with its reason; resuming rechecks them and a command
+// step that was waiting is asked again, never assumed (guide_runner.dart).
+// Nothing here enters a value or starts a command, so whether the person may
+// follow the guide is asked at the start and on resuming, not at each step:
+// the server decides about every command itself.
 
 import 'package:deskilo_task_recording/deskilo_task_recording.dart'
-    show ReplayCoordinator, ReplayRefusal, ReplayRequest, ReplayTicket;
+    show ReplayRequest, ReplayVerdict;
 import 'package:deskilo_task_recording/task_guide.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'
+    show ProviderSubscription;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../app/route_classes.dart' show isPersonalLayer;
 import '../../../core/help/help_arbiter.dart';
 import '../application/recorder_controller.dart' show RecorderScope;
-import '../domain/action_registry.dart';
 import '../providers/recorder_providers.dart';
 import 'guide_destination.dart';
 import 'guide_replay.dart';
@@ -44,8 +49,11 @@ abstract final class GuideEvents {
 
 /// Why a run is paused.
 enum GuidePauseReason {
-  /// The account, workspace or installation changed under the guide.
+  /// The account or installation changed under the guide.
   scopeChanged,
+
+  /// The person went to another business than the one the guide belongs to.
+  businessChanged,
 
   /// The workspace turned the task recorder off.
   featureOff,
@@ -56,16 +64,24 @@ class GuideSessionState {
     this.run,
     this.pauseReason,
     this.revision = 0,
-    this.refusal,
+    this.business,
+    this.elsewhere,
   });
 
   final GuideRun? run;
   final GuidePauseReason? pauseReason;
 
-  /// Why the last command attempt was not counted: the host's current
-  /// authority said no (role, workspace, feature). The command itself still
-  /// answers for itself; the step simply stays where it is.
-  final ReplayRefusal? refusal;
+  /// The name of the business the run belongs to; null until its first step
+  /// on a business page.
+  final String? business;
+
+  /// While paused for it: the name of the other business the person is in.
+  /// Null once they are back in [business], where the guide can go on.
+  final String? elsewhere;
+
+  /// Whether going on is worth offering while the run is paused.
+  bool get canResume =>
+      pauseReason != GuidePauseReason.businessChanged || elsewhere == null;
 
   /// Bumps on every change: the run itself is mutable.
   final int revision;
@@ -78,18 +94,26 @@ class GuideSessionState {
   TaskGuide? get guide => run?.guide;
 }
 
+/// Holds the running guide and feeds it what the person really does.
 @Riverpod(keepAlive: true)
 class GuideSession extends _$GuideSession implements GuideEventSink {
   RecorderScope? _startScope;
-  late ReplayCoordinator _replay;
-  final Map<Object, ReplayTicket> _tickets = {};
+  late DeskiloReplayAuthorizer _authorizer;
+
+  /// Where each command on its way was started.
+  final Map<Object, GuideReplayFacts?> _askedIn = {};
+
+  /// The business the run belongs to, once it does.
+  ({String id, String name})? _home;
+
+  /// A step on a business page was done: the run belongs to the business that
+  /// is open, as soon as that one is known.
+  bool _bound = false;
+  ProviderSubscription<GuideReplayFacts?>? _factsWatch;
 
   @override
   GuideSessionState build() {
-    _replay = ReplayCoordinator(
-      registry: recorderRegistry,
-      authorizer: DeskiloReplayAuthorizer(() => ref.read(guideReplayFactsProvider)),
-    );
+    _authorizer = DeskiloReplayAuthorizer(() => ref.read(guideReplayFactsProvider));
     ref
       ..listen(recorderScopeProvider, (_, next) {
         if (next != _startScope) _pause(GuidePauseReason.scopeChanged);
@@ -108,63 +132,124 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
     final linked = linkedGuide(guide);
     if (linked == null) return false;
     final scope = ref.read(recorderScopeProvider);
-    if (scope == null || !ref.read(taskRecorderAvailableProvider)) {
+    if (scope == null ||
+        !ref.read(taskRecorderAvailableProvider) ||
+        !_mayFollow(linked)) {
       return false;
     }
+    _release();
     _startScope = scope;
+    _home = null;
+    _bound = false;
+    // Only while a guide runs: nothing else needs these facts kept warm.
+    _factsWatch = ref.listen(
+      guideReplayFactsProvider,
+      (_, _) => _checkBusiness(),
+    );
     GuideEvents.sink = this;
     _set(GuideRun(linked), pauseReason: null);
     return true;
+  }
+
+  /// Whether the person may do the commands of [guide] as far as is known
+  /// now. Asked at the start and on resuming only.
+  bool _mayFollow(TaskGuide guide) {
+    final scope = _authorizer.currentScope();
+    if (scope == null) return true;
+    return guide.steps
+        .where((s) => s.isCommand)
+        .every(
+          (s) =>
+              _authorizer
+                  .authorizeNow(
+                    ReplayRequest(action: s.action!, target: s.target),
+                    scope,
+                  )
+                  .verdict ==
+              ReplayVerdict.allowed,
+        );
   }
 
   // ── what really happened ──────────────────────────────────────────────
 
   @override
   Object? action(String actionId, {String? target}) {
+    _checkBusiness();
     Object? token;
-    ReplayRefusal? refusal;
     _change((run) {
-      ReplayTicket? ticket;
-      if (run.wouldAttemptCommand(actionId, target: target)) {
-        // A guide step is not a permission: ask again, now, in the scope
-        // the person is in at this moment.
-        final now = _replay.authorizer.currentScope();
-        final started = now == null
-            ? null
-            : _replay.begin(
-                ReplayRequest(action: actionId, target: target),
-                startedIn: now,
-              );
-        ticket = started?.ticket;
-        if (ticket == null) {
-          refusal = started?.reason ?? ReplayRefusal.noScope;
-          return;
-        }
-      }
       token = run.onAction(actionId, target: target);
-      if (token != null && ticket != null) _tickets[token!] = ticket;
-    }, refusal: () => refusal);
+      if (token != null) _askedIn[token!] = ref.read(guideReplayFactsProvider);
+    });
     return token;
   }
 
   @override
-  void outcome(String outcomeId, {required Object? token}) =>
-      _change((run) {
-        final ticket = token == null ? null : _tickets.remove(token);
-        if (ticket != null && !_replay.stillCurrent(ticket)) {
-          // Asked in one scope, answered in another: the answer belongs to
-          // the first and completes nothing in the second. The step asks
-          // again, never assumed.
-          run.abandonAttempt();
-          return;
-        }
-        run.onOutcome(outcomeId, token: token);
-      });
+  void outcome(String outcomeId, {required Object? token}) {
+    _checkBusiness();
+    _change((run) {
+      if (token == null || !_askedIn.containsKey(token)) return;
+      final asked = _askedIn.remove(token);
+      if (_isElsewhere(asked, ref.read(guideReplayFactsProvider))) {
+        // Asked in one business, answered in another: the answer belongs to
+        // the first and completes nothing in the second. The step asks
+        // again, never assumed.
+        run.abandonAttempt();
+        return;
+      }
+      run.onOutcome(outcomeId, token: token);
+    });
+  }
+
+  /// Whether [now] is known to be another account or business than [asked].
+  bool _isElsewhere(GuideReplayFacts? asked, GuideReplayFacts? now) {
+    if (asked == null) return false;
+    if (now == null || asked.accountDigest != now.accountDigest) return true;
+    final (from, to) = (asked.workspaceId, now.workspaceId);
+    return from != null && to != null && from != to;
+  }
+
+  // ── one business ──────────────────────────────────────────────────────
+
+  /// Ties the run to the open business after its first step on a business
+  /// page, pauses it in another one, and notices the way back.
+  void _checkBusiness() {
+    final run = state.run;
+    if (run == null || !_bound) return;
+    final facts = ref.read(guideReplayFactsProvider);
+    final open = facts?.workspaceId;
+    // Unknown while it is loading: that is not another business.
+    if (open == null) return;
+    final name = facts?.workspaceName ?? '';
+    final home = _home ??= (id: open, name: name);
+    final elsewhere = open == home.id ? null : name;
+    if (elsewhere != null && run.state == GuideRunState.running) {
+      run.pause();
+      _set(
+        run,
+        pauseReason: GuidePauseReason.businessChanged,
+        elsewhere: elsewhere,
+      );
+    } else if (state.pauseReason == GuidePauseReason.businessChanged &&
+        elsewhere != state.elsewhere) {
+      _set(run, pauseReason: state.pauseReason, elsewhere: elsewhere);
+    }
+  }
+
+  /// After the person did a step: the first one on a business page decides
+  /// which business the run belongs to.
+  void _bindBusiness(GuideRun run) {
+    final page = run.lastTouched?.destination;
+    if (_bound || page == null || isPersonalLayer(Uri.parse(page).path)) return;
+    _bound = true;
+    _checkBusiness();
+  }
 
   // ── what the person chose ─────────────────────────────────────────────
 
+  /// The person read or did the current step, which nobody can observe.
   void acknowledge() => _change((run) => run.acknowledge());
 
+  /// The person goes on without the current step.
   void skip() => _change((run) => run.skip());
 
   void back() => _change((run) => run.back());
@@ -175,8 +260,11 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
   bool resume() {
     final run = state.run;
     if (run == null || run.state != GuideRunState.paused) return false;
+    _checkBusiness();
     if (ref.read(recorderScopeProvider) != _startScope ||
-        !ref.read(taskRecorderAvailableProvider)) {
+        !ref.read(taskRecorderAvailableProvider) ||
+        !state.canResume ||
+        !_mayFollow(run.guide)) {
       return false;
     }
     run.resume();
@@ -206,27 +294,26 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
     _set(run, pauseReason: reason);
   }
 
-  void _change(
-    void Function(GuideRun run) apply, {
-    ReplayRefusal? Function()? refusal,
-  }) {
+  void _change(void Function(GuideRun run) apply) {
     final run = state.run;
     if (run == null) return;
     apply(run);
+    if (run.state == GuideRunState.running) _bindBusiness(run);
     if (run.state == GuideRunState.completed) _release();
-    _set(run, pauseReason: state.pauseReason, refusal: refusal?.call());
+    _set(run, pauseReason: state.pauseReason, elsewhere: state.elsewhere);
   }
 
   void _set(
     GuideRun run, {
     required GuidePauseReason? pauseReason,
-    ReplayRefusal? refusal,
+    String? elsewhere,
   }) {
     state = GuideSessionState(
       run: run,
       pauseReason: run.state == GuideRunState.paused ? pauseReason : null,
       revision: state.revision + 1,
-      refusal: refusal,
+      business: _home?.name,
+      elsewhere: run.state == GuideRunState.paused ? elsewhere : null,
     );
     _tellArbiter();
   }
@@ -235,8 +322,11 @@ class GuideSession extends _$GuideSession implements GuideEventSink {
   void _tellArbiter() =>
       ref.read(helpArbiterProvider.notifier).guide(active: state.run != null);
 
+  /// Stops listening: no guide runs any more, or another one starts.
   void _release() {
-    _tickets.clear();
+    _askedIn.clear();
+    _factsWatch?.close();
+    _factsWatch = null;
     if (identical(GuideEvents.sink, this)) GuideEvents.sink = null;
   }
 }

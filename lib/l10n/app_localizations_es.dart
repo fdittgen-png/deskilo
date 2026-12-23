@@ -20860,6 +20860,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Seguir sin este paso';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recorrido, $count pasos sin hacer.',
+      one: 'Recorrido, $count paso sin hacer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction => 'Lea esto y márquelo como hecho.';
 
   @override
@@ -20892,6 +20906,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guideHostOpenScreen => 'Abra la siguiente pantalla.';
 
   @override
+  String guideHostPausedBack(String business) {
+    return 'En pausa: ha vuelto a «$business». La guía puede continuar.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'En pausa: esta guía pertenece a «$business» y ahora está en «$current». Vuelva a «$business» para continuar.';
+  }
+
+  @override
   String get guideHostPausedFeature =>
       'En pausa: la grabadora de tareas está desactivada en este espacio.';
 
@@ -20922,6 +20946,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Hecho';
+
+  @override
+  String get guideHostStatusPassed => 'No visto';
 
   @override
   String get guideHostStatusPending => 'Pendiente';

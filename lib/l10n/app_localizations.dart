@@ -32442,6 +32442,18 @@ abstract class AppLocalizations {
   /// **'Fill in “{label}”, then leave the field.'**
   String guideHostFillLabel(String label);
 
+  /// The button that leaves out a step that is not optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on without this'**
+  String get guideHostGoOnWithout;
+
+  /// The end of a guide of which some steps were left out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Gone through, {count} step left out.} other{Gone through, {count} steps left out.}}'**
+  String guideHostGoneThrough(int count);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32489,6 +32501,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the next screen.'**
   String get guideHostOpenScreen;
+
+  /// A paused guide, back in the business it belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: you are back in “{business}”. The guide can go on.'**
+  String guideHostPausedBack(String business);
+
+  /// A guide is paused because another business was opened; both are named.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: this guide belongs to “{business}”, and you are in “{current}” now. Go back to “{business}” to go on.'**
+  String guideHostPausedBusiness(String business, String current);
 
   /// #1867 live guide host
   ///
@@ -32543,6 +32567,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get guideHostStatusDone;
+
+  /// The state of a guide step the person went past without the app seeing it done.
+  ///
+  /// In en, this message translates to:
+  /// **'Not seen'**
+  String get guideHostStatusPassed;
 
   /// #1867 live guide host
   ///

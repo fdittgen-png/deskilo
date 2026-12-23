@@ -11693,6 +11693,16 @@
   "guideHostDone": "Erledigt",
   "guideHostFillField": "Füllen Sie das hervorgehobene Feld aus und verlassen Sie es.",
   "guideHostFillLabel": "Füllen Sie „{label}“ aus und verlassen Sie dann das Feld.",
+  "guideHostGoOnWithout": "Ohne diesen Schritt weiter",
+  "guideHostGoneThrough": "{count, plural, one{Durchgegangen, {count} Schritt ausgelassen.} other{Durchgegangen, {count} Schritte ausgelassen.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lesen Sie dies und markieren Sie es als erledigt.",
   "guideHostManual": "Erledigen Sie diesen Schritt selbst und markieren Sie ihn als erledigt.",
   "guideHostManualAt": "Führen Sie diesen Schritt auf „{form}“ aus und markieren Sie ihn dann als erledigt.",
@@ -11712,6 +11722,27 @@
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
+  "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Pausiert: Diese Anleitung gehört zu „{business}“, Sie sind jetzt in „{current}“. Gehen Sie zurück zu „{business}“, um fortzufahren.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.",
   "guideHostPausedScope": "Pausiert: Konto oder Workspace hat sich geändert. Die Anleitung geht nur dort weiter, wo sie begann.",
   "guideHostRecovery": "Das wurde abgelehnt. Folgen Sie diesen Schritten und versuchen Sie es dann erneut.",
@@ -11732,6 +11763,7 @@
   "guideHostSkip": "Überspringen",
   "guideHostStatusAcknowledged": "Bestätigt",
   "guideHostStatusDone": "Erledigt",
+  "guideHostStatusPassed": "Nicht gesehen",
   "guideHostStatusPending": "Offen",
   "guideHostStatusSkipped": "Übersprungen",
   "guideHostStatusWaiting": "Wartet",
