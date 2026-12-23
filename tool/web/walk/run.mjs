@@ -80,6 +80,7 @@ async function open(browser, stack, base, { who, login, tablet = false }) {
     ...(tablet ? { userAgent: TABLET.agent(browser.version()) } : {}),
   });
   await context.addInitScript(([api, anon, platform]) => {
+    if (location.protocol === 'about:') return; // the empty page between two loads has no storage
     if (platform) Object.defineProperty(Navigator.prototype, 'platform', { get: () => platform });
     localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
     localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));
