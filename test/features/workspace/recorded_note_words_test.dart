@@ -30,6 +30,24 @@ const Map<String, String> _bodies = {
   'a reference cut short': 'see [res:0b8e3c1a-1111|Ana Lima · De',
 };
 
+/// Sends the message being written, and waits until the composer has its answer.
+Future<void> _send(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('member-note-send')));
+  await tester.pumpAndSettle();
+}
+
+/// Opens the list of the people a message can mention.
+Future<void> _openMentions(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('member-note-mention')));
+  await tester.pumpAndSettle();
+}
+
+/// Leaves that list without a choice, by a tap beside it.
+Future<void> _closeMentions(WidgetTester tester) async {
+  await tester.tapAt(const Offset(10, 10));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final MapEntry(key: what, value: body) in _bodies.entries) {
     testWidgets('$what names nobody while the app is being filmed, and the person otherwise', (tester) async {
@@ -55,7 +73,7 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('row'))))
           .read(recorder.filming.notifier)
           .turn(on: true);
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(named, findsNothing);
       expect(notePlainText(body), contains('Ana Lima'), reason: 'a copy keeps what is stored');
     });
@@ -93,15 +111,14 @@ void main() {
     expect(kept, '$draft!');
 
     film.turn(on: false);
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(field.text, '$draft!');
     expect(find.textContaining('Ana Lima'), findsWidgets);
 
     film.turn(on: true);
     await tester.pumpAndSettle();
     expect(find.textContaining('Ana Lima'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('member-note-send')));
-    await tester.pumpAndSettle();
+    await _send(tester);
     expect(sent, '${quoteToken('0b8e3c1a-5555', 'Ana Lima is late')}\n$draft!');
   });
 
@@ -165,8 +182,7 @@ void main() {
     }
 
     Future<void> sendsTheDraft() async {
-      await tester.tap(find.byKey(const ValueKey('member-note-send')));
-      await tester.pumpAndSettle();
+      await _send(tester);
       expect(sent(), draft);
     }
 
@@ -174,7 +190,7 @@ void main() {
     await sendsTheDraft();
 
     film.turn(on: false);
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(field.text, draft);
 
     film.turn(on: true);
@@ -205,15 +221,12 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, '${field.text}!');
     expect(kept, '$draft!');
 
-    await tester.tap(find.byKey(const ValueKey('member-note-mention')));
-    await tester.pumpAndSettle();
+    await _openMentions(tester);
     expect(find.byIcon(Icons.alternate_email), findsNWidgets(2), reason: 'the button and the one person');
     expect(find.textContaining('lima'), findsNothing);
-    await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
+    await _closeMentions(tester);
 
-    await tester.tap(find.byKey(const ValueKey('member-note-send')));
-    await tester.pumpAndSettle();
+    await _send(tester);
     expect(sent(), '$draft!');
   });
 
@@ -236,15 +249,12 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, '${field.text}!');
     expect(kept, '$draft!');
 
-    await tester.tap(find.byKey(const ValueKey('member-note-mention')));
-    await tester.pumpAndSettle();
+    await _openMentions(tester);
     expect(find.text(recordingName(account.userId, 'Ana Lima')), findsOneWidget);
     expect(spelled, findsNothing);
-    await tester.tapAt(const Offset(10, 10));
-    await tester.pumpAndSettle();
+    await _closeMentions(tester);
 
-    await tester.tap(find.byKey(const ValueKey('member-note-send')));
-    await tester.pumpAndSettle();
+    await _send(tester);
     expect(sent(), '$draft!');
   });
 
@@ -267,8 +277,7 @@ void main() {
     expect(lines.take(2), ['@$shown, please', '@$shown can you come']);
     expect(lines.last, 'thanks');
     expect(lines.sublist(2, lines.length - 1), everyElement(matches(r'^@…+$')));
-    await tester.tap(find.byKey(const ValueKey('member-note-send')));
-    await tester.pumpAndSettle();
+    await _send(tester);
     expect(sent(), draft);
   });
 
@@ -292,14 +301,12 @@ void main() {
       names: {'m-1': 'Ana Lima', other: 'Bea Ruiz'},
     );
     for (final shown in ['$invented (2)', invented]) {
-      await tester.tap(find.byKey(const ValueKey('member-note-mention')));
-      await tester.pumpAndSettle();
+      await _openMentions(tester);
       await tester.tap(find.byKey(ValueKey('mention-$shown')));
       await tester.pumpAndSettle();
     }
     expect(find.textContaining('$invented (2)'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('member-note-send')));
-    await tester.pumpAndSettle();
+    await _send(tester);
     expect(sent(), '@Bea Ruiz @Ana Lima');
   });
 }

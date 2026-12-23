@@ -5,6 +5,7 @@
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/floor_plan_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -33,8 +34,8 @@ final _booking = Reservation(
   workspaceId: 'ws-1',
   seatId: 'seat-4',
   memberId: 'member-1',
-  startsAt: DateTime(kTestNow.year, kTestNow.month, kTestNow.day, 9),
-  endsAt: DateTime(kTestNow.year, kTestNow.month, kTestNow.day, 18),
+  startsAt: WorkspaceTime.at(kTestNow.year, kTestNow.month, kTestNow.day, 9),
+  endsAt: WorkspaceTime.at(kTestNow.year, kTestNow.month, kTestNow.day, 18),
   status: ReservationStatus.checkedIn,
 );
 
