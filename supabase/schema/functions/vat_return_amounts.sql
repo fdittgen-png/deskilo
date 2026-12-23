@@ -71,7 +71,11 @@ begin
     from public.vat_tax_point_basis(v_country, v_option) b;
 
   for inv in
-    with settled as (
+    with shares as materialized (
+      -- each invoice's part of every payment of its grouping, credits included; never what was paid above the total
+      select h.payer_id, h.invoice_id, array_agg(h.paid_at order by h."position") as pay_at, array_agg(h.cents order by h."position") as pay_cents
+        from public.invoice_payment_shares(p_workspace_id) h where h.grouped and h.cents > 0 group by 1, 2
+    ), settled as (
       -- allocateSettlementPayment: a confirmed settlement payment pays
       -- its sources in the snapshot's order, each up to what it owes.
       select s.id as sid, s.issued_at as s_issued, m.matched_at, e.n,
@@ -95,7 +99,7 @@ begin
     ), alloc as (
       -- The oldest settlement wins a source two of them name, as the
       -- view's newest-first walk leaves it.
-      select distinct on (a.src) a.src, a.take, a.matched_at
+      select distinct on (a.src) a.src, a.take, a.matched_at, a.sid
         from allocated a
        where a.src is not null and a.owed > 0 and a.take > 0
        order by a.src, a.s_issued asc, a.sid desc
@@ -106,11 +110,13 @@ begin
            i.legal_snapshot,
            coalesce(al.take, m.paid_cents) as paid,
            coalesce(al.matched_at, m.matched_at) as matched_at,
+           shares.pay_at, shares.pay_cents,
            (al.src is not null or (m.id is not null and m.status <> 'pending'))
              as has_payment
       from public.invoices i
       left join public.invoice_matches m on m.invoice_id = i.id
       left join alloc al on al.src = i.id
+      left join shares on shares.payer_id = al.sid and shares.invoice_id = al.src
      where i.workspace_id = p_workspace_id
        and i.kind <> 'settlement'
        and i.voided_at is null
@@ -180,6 +186,12 @@ begin
         v_pay_on := array[(inv.matched_at at time zone v_tz)::date];
         v_pay_cents := array[inv.paid::bigint];
       end if;
+      -- An invoice of a grouping has no payment of its own: its part of each payment of the grouping, on that day.
+      if i = 0 and inv.pay_at is not null then
+        select array_agg((u.at at time zone v_tz)::date order by u.o), array_agg(u.cents order by u.o)
+          into v_pay_on, v_pay_cents
+          from unnest(inv.pay_at, inv.pay_cents) with ordinality u(at, cents, o);
+      end if;
       -- The payments in day order.
       select coalesce(array_agg(d order by d, o), '{}'),
              coalesce(array_agg(c order by d, o), '{}')
@@ -207,7 +219,7 @@ begin
           v_day := case when v_month is not null
                          and v_month[2]::int between 1 and 12
                         then (make_date(v_month[1]::int, v_month[2]::int, 1)
-                              + interval '1 month' - interval '1 day')::date
+                              + make_interval(months => 1) - make_interval(days => 1))::date
                         else v_issued end;
           v_stop := make_date(extract(year from v_day)::int + 1, 12, 31);
         elsif inv.total_cents >= 0 and v_backstop = 'one_year_after_issue' then
@@ -228,7 +240,7 @@ begin
         v_month := regexp_match(coalesce(inv.period, ''), '^(\d{4})-(\d{2})');
         v_stop := case when v_month is not null and v_month[2]::int between 1 and 12
                        then (make_date(v_month[1]::int, v_month[2]::int, 1)
-                             + interval '1 month' - interval '1 day')::date
+                             + make_interval(months => 1) - make_interval(days => 1))::date
                        else v_issued end;
         for k in 1 .. coalesce(array_length(v_pay_on, 1), 0) loop
           exit when v_pay_on[k] >= v_stop;

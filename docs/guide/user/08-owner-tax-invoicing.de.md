@@ -1440,6 +1440,8 @@ Bevor Zahlen an Ihre Buchhaltung gehen, sehen Sie, ob ein Zeitraum aufgeht: was 
 - **Nicht geprüft** heißt, dass ein Teil nicht gelesen werden konnte. Es heißt nie, dass der Teil stimmt. Führen Sie die Prüfung erneut aus oder wählen Sie einen kürzeren Zeitraum.
 - **Bekannt und richtig** zeigt, was ungewöhnlich aussieht und stimmt, etwa eine Steuer, die zu einem anderen Monat gehört.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
+- Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
+- Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
 - Die Prüfung zeigt nur. Sie berichtigt nichts und bucht nichts.
 - Bei mehreren Standorten betreffen die Buchungen und die Exporte nur den gewählten Standort. Die übrigen Teile betreffen den ganzen Betrieb.
 

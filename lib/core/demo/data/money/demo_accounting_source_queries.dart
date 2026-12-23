@@ -34,8 +34,8 @@ class DemoAccountingSource implements AccountingSourceQueries {
             e.key: e.value,
       },
       instalments: {
-        for (final e in _m.invoiceInstalmentsStore.entries)
-          if (held.contains(e.key)) e.key: List.of(e.value),
+        for (final e in demoInvoiceInstalments(_m).entries)
+          if (held.contains(e.key) || settlements.contains(e.key)) e.key: e.value,
       },
       ledger: [
         for (final e in _m.ledger)

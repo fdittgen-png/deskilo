@@ -67,6 +67,8 @@
   "periodCheckOtherSite": "{number} è nei libri di un’altra sede.",
   "periodCheckTaxOtherMonth": "{number}: {amount} di imposta appartengono a un altro mese.",
   "periodCheckLateVat": "{number}: una correzione IVA di {amount} conta in questo periodo.",
+  "periodCheckClosedReceipt": "{number}: il periodo chiuso dal {from} al {to} contiene {booked} incassati; i pagamenti di quei giorni ammontano a {paid}.",
+  "periodCheckClosedReceiptHelp": "Riapra quel periodo e lo esporti di nuovo, oppure faccia registrare la differenza di {amount} dal Suo commercialista.",
   "periodCheckLateVatPurchase": "Un acquisto: una correzione IVA di {amount} conta in questo periodo.",
   "periodCheckNoNumber": "Un documento",
   "handoffFirstTime": "{count, plural, one{1 documento parte per la prima volta.} other{{count} documenti partono per la prima volta.}}",

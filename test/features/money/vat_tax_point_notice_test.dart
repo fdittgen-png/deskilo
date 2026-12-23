@@ -118,9 +118,10 @@ void main() {
         // fake stands in for it with the same engine.
         money.vatReturnBasis = vatTaxPointBasis('FR', null, reference: ActiveTaxReference.current);
         // Half last month, half this month: this month declares half.
-        money.invoiceInstalmentsStore['a'] = [
-          TaxPointPayment(DateTime(now.year, now.month - 1, 20, 12), 6000),
-          TaxPointPayment(DateTime(now.year, now.month, 2, 12), 6000),
+        final paid = money.invoiceMatchesStore['a']!;
+        money.invoiceMatchPaymentsStore['a'] = [
+          paid.copyWith(paidCents: 6000, matchedAt: DateTime(now.year, now.month - 1, 20, 12)),
+          paid.copyWith(paidCents: 6000),
         ];
       },
     );

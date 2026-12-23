@@ -270,7 +270,7 @@ class _PostedFec {
       // when the entry is reconciled with one (#2380); EcritureDate and
       // ValidDate stay the entry's.
       ymd(p.valueDate ?? p.date),
-      _clean('${_kindLabels[p.kind] ?? p.kind.wire} $ref'),
+      _clean(withReceivedOn('${_kindLabels[p.kind] ?? p.kind.wire} $ref', p.receivedOn, 'reçu le')),
       _amount(l.debit),
       _amount(l.credit),
       if (letter) ref else '',

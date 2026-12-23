@@ -34972,6 +34972,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tout ce qui peut être vérifié est juste. Ce qui a été envoyé au comptable n’est pas enregistré ici.';
 
   @override
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  ) {
+    return '$number : la période clôturée du $from au $to contient $booked encaissés, les paiements de ces jours s’élèvent à $paid.';
+  }
+
+  @override
+  String periodCheckClosedReceiptHelp(String amount) {
+    return 'Rouvrez cette période et exportez-la à nouveau, ou faites enregistrer l’écart de $amount par votre comptable.';
+  }
+
+  @override
   String get periodCheckClosing => 'Dû à la fin';
 
   @override

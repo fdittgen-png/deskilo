@@ -26,6 +26,20 @@ InvoiceMatch invoiceMatchOf(JsonReader row) => InvoiceMatch(
   // What came from a kept credit is told on the accounting source's rows only.
   keptCreditCents: row.intOrNull('kept_credit_cents') ?? 0,
   writeoffCents: row.intOrNull('writeoff_cents'),
+  // Told on the accounting source's rows only, where the match is more than one plain payment: an empty list is an
+  // answer (nothing was received), a missing one is none.
+  receipts: row.raw('receipts') is List ? row.objects('receipts', _receiptOf) : null,
+);
+
+/// One element of a match's `receipts` in `accounting_source_snapshot_v1`. Its days are calendar days of the business.
+InvoiceReceipt _receiptOf(JsonReader row) => InvoiceReceipt(
+  invoiceId: row.string('invoice_id'),
+  day: DateTime.parse(row.string('day')),
+  cents: row.integer('cents'),
+  part: row.intOrNull('part') ?? 1,
+  valueDate: _day(row.stringOrNull('value_date')),
+  bankReference: row.stringOrNull('bank_reference'),
+  receivedOn: _day(row.stringOrNull('received_on')),
 );
 
 /// One `credit_note_refunds` row: a part of a credit note that was given back.
