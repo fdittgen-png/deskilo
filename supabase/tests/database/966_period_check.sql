@@ -8,7 +8,7 @@
 -- is due later. Then each damage prevents a clean answer and names its document: a payment gone from the ledger, one
 -- applied twice, a section that cannot be read, a change after the export. Rolled back.
 begin;
-select plan(49);
+select plan(50);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -362,6 +362,13 @@ select is(pg_temp.after($q$
     language plpgsql stable security definer set search_path = public as 'begin raise exception ''no history''; end';
   $q$, $q$ select pg_temp.states(pg_temp.checked('2026-10-01', '2026-10-31')) $q$),
   'unavailable | unavailable clean clean clean clean', 'the receivables too');
+select is(pg_temp.after($q$
+    create or replace function public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) returns jsonb
+    language plpgsql stable security definer set search_path = public as 'begin raise exception ''no such issuer'' using errcode = ''DKA03''; end';
+    create or replace function public.reconcile_workspace(p_workspace_id uuid) returns table("check" text, subject uuid, detail text)
+    language plpgsql security definer set search_path = public as 'begin perform 1 / 0; perform * from public.gone; end';
+  $q$, $q$ select pg_temp.states(pg_temp.checked('2026-10-01', '2026-10-31')) $q$),
+  'unavailable | clean unavailable clean unavailable clean', 'a refusal by a rule of the business, or a wrong value, is a reason too');
 select is(pg_temp.after($q$
     create or replace function public.reconcile_workspace(p_workspace_id uuid) returns table("check" text, subject uuid, detail text)
     language plpgsql security definer set search_path = public as 'begin raise exception ''not reconciled''; end';

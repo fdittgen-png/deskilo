@@ -43,9 +43,15 @@ begin
         when 'provider' then public.period_check_provider(p_workspace_id, v_a, v_b)
         when 'checks' then public.period_check_checks(p_workspace_id, v_a, v_b)
         else public.period_check_exports(p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz, v_utc_days) end;
-    exception when others then
+    exception
       -- a refusal of access is the answer to the whole question, not the state of one section
-      if sqlstate in ('42501', 'DKN01') then raise; end if;
+      when insufficient_privilege or sqlstate 'DKN01' then raise;
+      -- The failures of a reading, by their class: a rule of the business that refuses (DK), a function that raises, wrong
+      -- data, a missing object, a limit. Anything else, as a statement stopped for its time or a lost connection, fails
+      -- the whole check: that is no answer about one section.
+      when sqlstate 'DK000' or plpgsql_error or data_exception or cardinality_violation or integrity_constraint_violation
+        or syntax_error_or_access_rule_violation or feature_not_supported or program_limit_exceeded or insufficient_resources
+        or internal_error then
       v_section := jsonb_build_object('state', 'unavailable', 'reason', sqlerrm, 'code', sqlstate);
     end;
     -- a section that answers nothing has not been read
