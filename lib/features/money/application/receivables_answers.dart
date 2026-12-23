@@ -226,7 +226,7 @@ class CustomerLine {
   /// never summed across currencies.
   final Tally owes;
 
-  /// Days the most late invoice is late (the due day counts as day 0);
+  /// Days the most late invoice is late (1 on the day after the due day);
   /// null when none is late.
   final int? daysLate;
   final int remindersToShare;

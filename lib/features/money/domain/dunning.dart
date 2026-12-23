@@ -4,6 +4,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/time/calendar_days.dart';
+import 'invoice_due.dart';
 
 /// Mahnwesen (#472): the parameterizable dunning policy of a workspace,
 /// stored in `workspaces.dunning_rules` (migration 0093) — and the pure
@@ -53,7 +54,8 @@ class DunningRules {
   /// Zahlungserinnerung; higher levels read firmer).
   final int levels;
 
-  /// Days after ISSUE before level 1 is suggested.
+  /// Days from issue to the due day, where the invoice froze none; level 1 is
+  /// due the day after.
   final int firstAfterDays;
 
   /// Days after the previous reminder before the next level is
@@ -109,9 +111,10 @@ class DunningRules {
 
 /// The reminder level DUE for an open invoice under [rules], or null
 /// when none is: all levels sent, or the waiting period still runs.
-/// Level 1 is due on the invoice's frozen [dueOn] (#1913) when the server
-/// recorded one, and otherwise [DunningRules.firstAfterDays] after
-/// [issuedAt]; every further level waits [DunningRules.betweenDays]
+/// None is due before the invoice is late (`invoice_due.dart`): level 1
+/// starts the day after its frozen [dueOn] (#1913), or after the term of
+/// [DunningRules.firstAfterDays] where none was recorded; every further
+/// level waits [DunningRules.betweenDays]
 /// after the PREVIOUS reminder. [at] carries the business's calendar day
 /// (#3659): the due day is the issuing business's, never the device's.
 int? dueReminderLevel({
@@ -124,12 +127,17 @@ int? dueReminderLevel({
 }) {
   final (:now, :today) = at;
   if (reminderCount >= rules.levels) return null;
-  if (reminderCount == 0 && dueOn != null) {
-    return today.isBefore(dueOn) ? null : 1;
+  // A reminder sent by hand before the term does not open the next level early.
+  if (!invoiceDue(
+    dueOn: dueOn,
+    issuedAt: issuedAt,
+    termDays: rules.firstAfterDays,
+    now: today,
+  ).overdue) {
+    return null;
   }
-  final since = reminderCount == 0 ? issuedAt : lastReminderAt ?? issuedAt;
-  final waitDays =
-      reminderCount == 0 ? rules.firstAfterDays : rules.betweenDays;
-  if (now.difference(since).inDays < waitDays) return null;
+  if (reminderCount == 0) return 1;
+  final since = lastReminderAt ?? issuedAt;
+  if (now.difference(since).inDays < rules.betweenDays) return null;
   return reminderCount + 1;
 }

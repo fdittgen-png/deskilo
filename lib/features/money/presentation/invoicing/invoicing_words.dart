@@ -23,7 +23,6 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.awaitingCustomer ||
   InvoiceStatusKind.paymentToMatch ||
   InvoiceStatusKind.awaitingSecondApproval => StatusTone.info,
-  InvoiceStatusKind.dueToday ||
   InvoiceStatusKind.onHold ||
   InvoiceStatusKind.refundOwed => StatusTone.warn,
   InvoiceStatusKind.paid ||
@@ -31,6 +30,7 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.refunded => StatusTone.ok,
   InvoiceStatusKind.draft ||
   InvoiceStatusKind.dueIn ||
+  InvoiceStatusKind.dueToday ||
   InvoiceStatusKind.noDueDate ||
   InvoiceStatusKind.partlyPaid ||
   InvoiceStatusKind.cancelled ||
@@ -59,8 +59,22 @@ List<String> statusPartsOf(
     l.invoicingDaysLate(s.number),
     l.invoicingEveryReminderSent,
   ],
+  InvoiceStatusKind.dueToday => _dueTodayParts(l, format, r, s),
   _ => [statusWordsOf(l, format, r, s, today)],
 };
+
+/// The day of an invoice due today, then what is left of it where a part is
+/// paid.
+List<String> _dueTodayParts(
+  AppLocalizations l,
+  AppFormat format,
+  Receivable r,
+  InvoiceStatus s,
+) => [
+  l.invoicingStatusDueToday,
+  if (s.number > 0)
+    l.invoicingStatusPartlyPaid(format.moneyIn(r.currency).formatMinor(s.number)),
+];
 
 /// [dated] with the day of [on], or [undated] where no day was recorded.
 String _onDay(
@@ -82,7 +96,7 @@ String statusWordsOf(
   return switch (s.kind) {
     InvoiceStatusKind.draft => l.invoicingStatusDraft,
     InvoiceStatusKind.dueIn => l.invoicingDueIn(s.number),
-    InvoiceStatusKind.dueToday => l.invoicingStatusDueToday,
+    InvoiceStatusKind.dueToday => _dueTodayParts(l, format, r, s).join(' · '),
     InvoiceStatusKind.late => l.invoicingDaysLate(s.number),
     InvoiceStatusKind.lateReminderSent => l.invoicingStatusReminderSent(
       s.number,

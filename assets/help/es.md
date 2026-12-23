@@ -2512,7 +2512,7 @@ Quiere encontrar una factura, ver si está pagada y obtener su PDF.
 
 **Conviene saber**
 
-- Los estados son **Abierta**, **Pendiente de validación**, **Pagada**, **Parcialmente pagada**, **Parcialmente pagada · saldo anulado** y **Reembolsada**. Una factura abierta indica cuándo vence o cuántos días lleva vencida, y cuántos recordatorios ha recibido.
+- Los estados son **Abierta**, **Pendiente de validación**, **Pagada**, **Parcialmente pagada**, **Parcialmente pagada · saldo anulado** y **Reembolsada**. Una factura abierta indica cuándo vence o cuántos días lleva vencida, y cuántos recordatorios ha recibido. El mismo día del vencimiento indica **Vence hoy**; está vencida a partir del día siguiente.
 - Pulse el icono de pago en una factura abierta para ir a **Pagos**.
 - Si la lista está vacía, el espacio todavía no le ha facturado; factura un mes cuando lo cierra.
 - Las facturas no se pueden editar. Una factura equivocada se marca como **Errónea** y se sustituye por una nueva; la errónea desaparece de su lista. Cuando varias facturas se agrupan en una, la factura agrupada las sustituye en su lista.
@@ -6780,7 +6780,7 @@ Indica cuándo vencen las facturas.
 
 - Si lo deja vacío, las facturas imprimen «Pago a la recepción».
 - Un miembro puede tener sus propias condiciones de pago; estas se imprimen en los documentos de ese miembro en su lugar.
-- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días hasta el primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento.
+- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días para pagar antes del primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento. El primero corresponde al día siguiente.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules)
 
@@ -7522,7 +7522,7 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 **Conviene saber**
 
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
-- Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**.
+- Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
 - Una factura nunca se edita ni se borra: una errónea se corrige con una factura sustitutiva.
 
@@ -7826,7 +7826,7 @@ Decide cuándo y con qué frecuencia se reclama una factura vencida.
 **Pasos**
 
 1. En [Facturación](app:/invoices), pulse **Más** y **Reglas de recordatorio**.
-2. Defina **Número de niveles de recordatorio**, **Días hasta el primer recordatorio** y **Días entre recordatorios**.
+2. Defina **Número de niveles de recordatorio**, **Días para pagar antes del primer recordatorio** y **Días entre recordatorios**.
 3. Pulse **Guardar**.
 
 **Conviene saber**
@@ -10455,7 +10455,7 @@ Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 **Pasos**
 
 1. Active **Recordatorios de pago** en [Funciones](help:user.features.switch). Depende de **Facturas**.
-2. Fije el número de niveles y los plazos en [Reglas de recordatorio](help:user.money.reminders.rules): días hasta el primer recordatorio y días entre recordatorios.
+2. Fije el número de niveles y los plazos en [Reglas de recordatorio](help:user.money.reminders.rules): días para pagar antes del primer recordatorio y días entre recordatorios.
 3. Decida si los recordatorios salen solos: active **Recordatorios automáticos** en el mismo cuadro de diálogo (véase [Recordatorios automáticos](help:user.money.reminders.automatic)); la función **Recordatorios de pago automáticos** también debe estar activada.
 
 **Conviene saber**

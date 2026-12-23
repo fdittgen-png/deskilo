@@ -277,7 +277,7 @@
   "moneyOpenInvoicesTitle": "Fatture aperte",
   "moneyOpenInvoicesSummary": "{count, plural, one{1 aperta} other{{count} aperte}} · {amount} dovuti",
   "moneyDueIn": "{days, plural, one{Scade tra 1 giorno} other{Scade tra {days} giorni}}",
-  "moneyOverdueBy": "{days, plural, =0{Scade oggi} one{Scaduta da 1 giorno} other{Scaduta da {days} giorni}}",
+  "moneyOverdueBy": "{days, plural, one{Scaduta da 1 giorno} other{Scaduta da {days} giorni}}",
   "moneyNothingOpen": "Niente di aperto — è in regola.",
   "moneyStatementPdf": "Estratto del mese (PDF)",
   "moneyRemindedTimes": "Sollecitata ×{count}",

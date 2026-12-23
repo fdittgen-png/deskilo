@@ -12,6 +12,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/invoice_due.dart';
 import '../../domain/money_face.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
@@ -109,7 +110,7 @@ class MyInvoicesList extends ConsumerWidget {
     final now = ref.watch(clockProvider).now();
     final open = status == InvoiceLifecycle.open && invoice.totalCents > 0;
     final days = exposure.daysToTerm(invoice, now);
-    final overdue = open && days <= 0;
+    final overdue = open && dueStateOf(days) == DueState.late;
     // #812 — the journey: the bar and "your move" on the row itself; the
     // facts line keeps its due/overdue count (#726) beside them.
     final journey = watchInvoiceJourney(
@@ -122,6 +123,8 @@ class MyInvoicesList extends ConsumerWidget {
         ? null
         : overdue
             ? (l10n.moneyOverdueBy(-days))
+            : dueStateOf(days) == DueState.dueToday
+            ? l10n.invoicingStatusDueToday
             : (l10n.moneyDueIn(days));
     final facts = Text(
       [

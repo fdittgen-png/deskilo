@@ -85,7 +85,7 @@ class InvoiceExposure {
     open.sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
     final overdue = [
       for (final i in open)
-        // #3285 — the one due rule: the frozen date wins, the due day counts.
+        // #3285 — the one due rule: the frozen date wins, the due day is not late.
         if (invoiceDue(
           dueOn: i.dueOn,
           issuedAt: i.issuedAt,
