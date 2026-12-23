@@ -47,6 +47,21 @@ void main() {
       expect((columns.last.single as ReportMuted).text, 'kept');
     });
 
+    test('a heading whose field was empty is no line at all', () {
+      final blocks = parseReportMarkup('Text\n# \n#\n## \n##\nNext\n\n##\n\nLast\n# kept\n## kept too\n#1');
+      expect(blocks.map((b) => b.runtimeType.toString()), [
+        'ReportText',
+        'ReportText',
+        // the blank lines around the empty one still make one space, not two
+        'ReportSpacer',
+        'ReportText',
+        'ReportHeading',
+        'ReportSubheading',
+        'ReportText',
+      ]);
+      expect((blocks.last as ReportText).text, '#1', reason: 'a line that only begins like a marker stays');
+    });
+
     test('#4861 bold markers are never printed: a wrapped row is a bold row, other markers are dropped', () {
       final blocks = parseReportMarkup(
         '**Total** | **419,99 €**\n**F-2026-0402** — Bruno\n'
