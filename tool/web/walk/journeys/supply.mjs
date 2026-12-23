@@ -4,7 +4,9 @@
 // back and the credit note. The customer, a business of its own, records that invoice as its supplier's bill. A second
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
-import { addCustomer, createBusiness, MORE, open, registerForVat, SAVE, signIn, switchOn } from '../ways.mjs';
+import {
+  addCustomer, createBusiness, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+} from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
 
@@ -38,12 +40,17 @@ const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
 const PICKS_CUSTOMER = 'picks the customer of the second invoice';
 
+/** Opens the form for a credit note on the invoice that is open, and types [quantity] at the line [text]. */
+async function typeCredit(app, t, { text, quantity }) {
+  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
+  await app.tap(t('invoiceCreditNoteAction'));
+  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
+}
+
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
 async function credit(seller, t, { text, quantity, credited, owed }) {
   await seller.step('credits ' + quantity + ' of "' + text + '"', async (app) => {
-    await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
-    await app.tap(t('invoiceCreditNoteAction'));
-    await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
+    await typeCredit(app, t, { text, quantity });
     await app.tap(t('invoiceCreditNoteSubmit'));
     await app.see(t('invoiceCreditNoteIssued').split('{number}')[1].trim()); // "Credit note INV-… issued."
   });
@@ -61,25 +68,33 @@ async function openShop(seller, t) {
   await addCustomer(seller, t, {
     name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
   });
+  const typeItem = async (app, item) => {
+    await open(app, [t('permModuleStock')], t('stockItemsTitle'));
+    await app.tap(t('stockItemAddButton'));
+    await app.tap(t('stockItemNewOption'));
+    await app.fill(t('stockItemNewName'), item.name);
+    await app.fill(t('stockItemNewPrice', { currency: 'EUR' }), item.list);
+  };
+  await seller.measure('Stock item', { fill: (app) => typeItem(app, GOODS[0]), button: t('stockEditSave') });
   for (const item of GOODS) {
     await seller.step('adds the item "' + item.name + '"', async (app) => {
-      await open(app, [t('permModuleStock')], t('stockItemsTitle'));
-      await app.tap(t('stockItemAddButton'));
-      await app.tap(t('stockItemNewOption'));
-      await app.fill(t('stockItemNewName'), item.name);
-      await app.fill(t('stockItemNewPrice', { currency: 'EUR' }), item.list);
+      await typeItem(app, item);
       await app.tap(t('stockEditSave'));
       await app.see(item.name);
     });
   }
   // There is no form for an opening stock: a count of what lies there is the way to it.
+  const typeCount = async (app, item) => {
+    await open(app, [t('permModuleStock')], t('stockCountsTitle'));
+    await app.tap(t('stockCountsOpen'));
+    await app.choose(t('stockCountsItem'), item.name);
+    await app.choose(t('stockCountsPlace'), 'MAIN');
+    await app.fill(fixedWords(t('stockCountsObserved')), item.onHand);
+  };
+  await seller.measure('Stock count', { fill: (app) => typeCount(app, GOODS[0]), button: t('stockCountsSubmit') });
   for (const item of GOODS) {
     await seller.step('counts "' + item.name + '" on the shelf', async (app) => {
-      await open(app, [t('permModuleStock')], t('stockCountsTitle'));
-      await app.tap(t('stockCountsOpen'));
-      await app.choose(t('stockCountsItem'), item.name);
-      await app.choose(t('stockCountsPlace'), 'MAIN');
-      await app.fill(fixedWords(t('stockCountsObserved')), item.onHand);
+      await typeCount(app, item);
       await app.tap(t('stockCountsSubmit'));
     });
     await seller.step('applies the count of "' + item.name + '"', (app) =>
@@ -89,22 +104,29 @@ async function openShop(seller, t) {
 
 /** Quote, answer, order, delivery and invoice, each made from the one before. */
 async function sell(seller, t) {
-  await seller.step('starts a quote', async (app) => {
+  const start = async (app) => {
     await open(app, [t('uxNavSales')], t('quotesTitle'));
     await app.tap(t('quotesNew'));
     await app.choose(t('invoicingColCustomer'), CUSTOMER);
+  };
+  const pick = (app, item) => app.choose(t('standaloneInvoiceLineGoods'), item.name, { nth: -1 });
+  const agree = async (app, item) => {
+    await app.fill(t('standaloneInvoiceLineQuantity'), item.sold, { nth: -1 });
+    await app.fill(t('standaloneInvoiceLinePrice'), item.price, { nth: -1 });
+    await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
+  };
+  await seller.measure('Quote', {
+    fill: async (app) => { await start(app); await pick(app, GOODS[0]); await app.idle(); await agree(app, GOODS[0]); },
+    button: t('quoteSend'),
   });
+  await seller.step('starts a quote', start);
   for (const [i, item] of GOODS.entries()) {
     // The item brings its list price, with VAT in it, a moment after it is picked: what is agreed is typed over it.
     await seller.step('picks "' + item.name + '" for the quote', async (app) => {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
-      await app.choose(t('standaloneInvoiceLineGoods'), item.name, { nth: -1 });
+      await pick(app, item);
     });
-    await seller.step('offers ' + item.sold + ' at ' + item.price + ' before VAT', async (app) => {
-      await app.fill(t('standaloneInvoiceLineQuantity'), item.sold, { nth: -1 });
-      await app.fill(t('standaloneInvoiceLinePrice'), item.price, { nth: -1 });
-      await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
-    });
+    await seller.step('offers ' + item.sold + ' at ' + item.price + ' before VAT', (app) => agree(app, item));
   }
   await seller.step('sends the quote', async (app) => {
     await app.tap(t('quoteSend'));
@@ -143,20 +165,28 @@ async function sell(seller, t) {
 
 /** An invoice typed line by line, with two VAT rates and no goods of the stock. */
 async function invoicePantry(seller, t) {
-  await seller.step('starts an invoice by hand', async (app) => {
+  const start = async (app) => {
     await open(app, [t('uxNavSales')], t('featureInvoicing'));
     await app.tap(MORE);
     await app.tap(t('standaloneInvoiceMore'));
+  };
+  const typeLine = async (app, line) => {
+    await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
+    await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
+    await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
+    await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
+    if (line.rate) await app.choose(t('standaloneInvoiceLineRate'), line.rate, { nth: -1 });
+  };
+  // without the customer, whose choice is what this journey is marked for
+  await seller.measure('Invoice typed by hand', {
+    fill: async (app) => { await start(app); await typeLine(app, PANTRY[0]); }, button: t('standaloneInvoicePreview'),
   });
+  await seller.step('starts an invoice by hand', start);
   await seller.step(PICKS_CUSTOMER, (app) => app.choose(t('invoicingColCustomer'), CUSTOMER));
   for (const [i, line] of PANTRY.entries()) {
     await seller.step('types the line "' + line.text + '"', async (app) => {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
-      await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
-      await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
-      await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
-      await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
-      if (line.rate) await app.choose(t('standaloneInvoiceLineRate'), line.rate, { nth: -1 });
+      await typeLine(app, line);
     });
   }
   await seller.step('checks and issues it', async (app) => {
@@ -176,7 +206,7 @@ async function recordBill(buyer, t) {
     await app.tap(SAVE);
     await app.see(t('suppliersSaved'));
   });
-  await buyer.step('records the supplier\'s bill', async (app) => {
+  const typeBill = async (app) => {
     await open(app, [t('navPurchasesGroup')], t('hubPurchasesTitle'));
     await app.tap(t('purchaseEntryAdd'));
     await app.tap(t('purchaseEntryUnpaid'));
@@ -184,6 +214,10 @@ async function recordBill(buyer, t) {
     await app.fill(t('purchasesGross'), '3736.80');
     await app.fill(t('purchasesTaxField'), '622.80');
     await app.fill(t('purchasesDescription'), 'Chairs, desks and panels');
+  };
+  await buyer.measure('Supplier\'s bill', { fill: typeBill, button: t('purchasesSave') });
+  await buyer.step('records the supplier\'s bill', async (app) => {
+    await typeBill(app);
     await app.tap(t('purchasesSave'));
   });
   await buyer.step('opens the bill', async (app) => {
@@ -213,7 +247,17 @@ export default {
     await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });
     await openShop(seller, t);
     await sell(seller, t);
-    await credit(seller, t, { text: GOODS[0].name, quantity: '2', credited: CREDIT, owed: OWED });
+    const returned = { text: GOODS[0].name, quantity: '2', credited: CREDIT, owed: OWED };
+    await seller.measure('Credit note', {
+      fill: async (app) => {
+        await open(app, [t('uxNavSales')], t('featureInvoicing'));
+        await app.tap(CUSTOMER);
+        await app.tap(invoiceNumber(1));
+        await typeCredit(app, t, returned);
+      },
+      button: t('invoiceCreditNoteSubmit'),
+    });
+    await credit(seller, t, returned);
     await signIn(buyer, t);
     await createBusiness(buyer, t, CUSTOMER, { country: t('countryNameFR') });
     await recordBill(buyer, t);

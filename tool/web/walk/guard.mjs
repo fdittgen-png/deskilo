@@ -43,14 +43,15 @@ export const HANDLED = [
 /**
  * The faults among what a page met during one step: errors of the page, and server answers from 500 on or from 400 on
  * that neither the step announced nor the app counts on (HANDLED). [announced] is a list of {status, path, says}: the
- * path a regular expression, and says, where given, the whole message of the server.
+ * path a regular expression, and says, where given, the whole message of the server. A call that was made to fail on
+ * purpose (Person.meet) is none.
  */
 export function faultsOf({ errors, calls }, announced = []) {
   const expected = (c) => [...HANDLED, ...announced]
     .some((a) => a.status === c.status && a.path.test(c.path) && (a.says == null || a.says === c.says));
   return [
     ...errors,
-    ...calls.filter((c) => c.status >= 400 && !(c.status < 500 && expected(c)))
+    ...calls.filter((c) => !c.staged && c.status >= 400 && !(c.status < 500 && expected(c)))
       .map((c) => c.method + ' ' + c.path + ' answered ' + c.status + (c.says ? ' "' + c.says + '"' : '')),
   ];
 }
@@ -74,6 +75,24 @@ export function verdictOf({ expectedToFail, failsAt }, failure) {
     return { red: true, word: 'FAIL', note: failure.text + ' (not what ' + mark + ' is about)' };
   }
   return { red: false, word: 'open', note: mark + ': ' + failure.text };
+}
+
+/**
+ * The end of a journey as it is printed and kept: verdictOf its first failure, the step with what was expected and
+ * seen, and what the measures of its forms add (sizesVerdict): a fault of size that no open issue names turns it red
+ * as well, however far the journey came.
+ */
+export function endOf(journey, failures, sizes, forms) {
+  const verdict = verdictOf(journey, failures[0] ?? null);
+  const wrong = sizes.faults.length + sizes.over.length;
+  const { step = '', expected = '', seen = '' } = failures[0] ?? {};
+  return {
+    ...verdict,
+    ...(wrong ? { red: true, word: 'FAIL', note: [verdict.note, wrong + ' of size'].filter(Boolean).join('; ') } : {}),
+    // red for its steps, whatever the sizes say: the table tells the two apart
+    stepsRed: verdict.red, issue: journey.expectedToFail ?? null, step, expected, seen, sizes, forms,
+    later: failures.slice(1).map((f) => f.text),
+  };
 }
 
 /**

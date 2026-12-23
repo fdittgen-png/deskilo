@@ -102,6 +102,18 @@ sealed class Statement with _$Statement {
 
   bool get isSettled => balanceCents >= 0;
 
+  /// Whether the month has a plan: at a share of 0 there is no fee and no
+  /// included half-days to speak of.
+  bool get hasPlan => subscriptionPct > 0;
+
+  /// Whether there are half-days to count: a plan's, or ones granted without
+  /// a plan (a package, an accepted request).
+  bool get hasAllowance => hasPlan || capHalfDays > 0;
+
+  /// The half-days used of those there are, as "4/23"; null without any.
+  String? get halfDaysOfCap =>
+      hasAllowance ? '$usedHalfDays/$capHalfDays' : null;
+
   /// The member's monthly cap in half-days (included + confirmed grants).
   int get capHalfDays => includedHalfDays + grantedHalfDays;
 

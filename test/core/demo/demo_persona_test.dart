@@ -10,6 +10,8 @@
 // through the production function and never through the persona.
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_session.dart';
+import 'package:deskilo/features/events/domain/validation_policy.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/plan/domain/half_day_windows.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
@@ -214,6 +216,43 @@ void main() {
     );
     expect(members.singleWhere((m) => m.id == 'member-5').status,
         MemberStatus.active);
+  });
+
+  test('a plan picked at creation follows the rule for plan changes',
+      () async {
+    final space = session().fixture;
+    space.events.policies
+        .removeWhere((p) => p.eventType == EventType.subscriptionChange.dbName);
+    int share(String id) => space.workspaces.otherMembers
+        .singleWhere((m) => m.id == id)
+        .subscriptionPct;
+    Future<String> create() => space.workspaces.createManagedMember(
+      'ws-1',
+      const PersonalInfo(firstName: 'Nino', lastName: 'Bosco'),
+      share: 50,
+    );
+    expect(share(await create()), 50, reason: 'without a rule it holds at once');
+
+    space.events.policies.add(ValidationPolicy.defaults(
+      'ws-1',
+      EventType.subscriptionChange.dbName,
+    ));
+    Future<void> decide(String id, {required bool accept}) async {
+      final request = space.events.events.singleWhere(
+        (e) => e.isPending && e.subjectMemberId == id,
+      );
+      controller().viewAs(DemoPersona.admin);
+      await space.events.respond(request.id, accept: accept);
+      controller().viewAs(DemoPersona.owner);
+    }
+
+    final agreed = await create();
+    expect(share(agreed), 0, reason: 'nobody decided yet');
+    await decide(agreed, accept: true);
+    expect(share(agreed), 50);
+    final declined = await create();
+    await decide(declined, accept: false);
+    expect(share(declined), 0);
   });
 
   test('#1565 — a member created during the session survives a persona '

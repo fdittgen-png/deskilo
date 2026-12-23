@@ -23,7 +23,8 @@ mixin _$Reservation {
 /// (workspace · level · room · table · chair, up to the deleted
 /// target's depth) written when an OWNER deleted the plan object
 /// this reservation pointed at. Null while the target lives.
- String? get spaceLabel;/// #992 — the server's stamp on this row.
+ String? get spaceLabel;/// Rented out to a customer at the rental price, rather than booked by a member.
+ bool get rented;/// #992 — the server's stamp on this row.
  SystemColumns get system;
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
@@ -36,20 +37,20 @@ $ReservationCopyWith<Reservation> get copyWith => _$ReservationCopyWithImpl<Rese
 @override
 bool operator ==(Object other) {
   final _this = this as Reservation;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Reservation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.workspaceId, _this.workspaceId) || other.workspaceId == _this.workspaceId)&&(identical(other.seatId, _this.seatId) || other.seatId == _this.seatId)&&(identical(other.deskId, _this.deskId) || other.deskId == _this.deskId)&&(identical(other.officeId, _this.officeId) || other.officeId == _this.officeId)&&(identical(other.levelId, _this.levelId) || other.levelId == _this.levelId)&&(identical(other.memberId, _this.memberId) || other.memberId == _this.memberId)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.seriesPattern, _this.seriesPattern) || other.seriesPattern == _this.seriesPattern)&&(identical(other.checkedInAt, _this.checkedInAt) || other.checkedInAt == _this.checkedInAt)&&(identical(other.checkedOutAt, _this.checkedOutAt) || other.checkedOutAt == _this.checkedOutAt)&&(identical(other.spaceLabel, _this.spaceLabel) || other.spaceLabel == _this.spaceLabel)&&(identical(other.system, _this.system) || other.system == _this.system));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Reservation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.workspaceId, _this.workspaceId) || other.workspaceId == _this.workspaceId)&&(identical(other.seatId, _this.seatId) || other.seatId == _this.seatId)&&(identical(other.deskId, _this.deskId) || other.deskId == _this.deskId)&&(identical(other.officeId, _this.officeId) || other.officeId == _this.officeId)&&(identical(other.levelId, _this.levelId) || other.levelId == _this.levelId)&&(identical(other.memberId, _this.memberId) || other.memberId == _this.memberId)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.seriesPattern, _this.seriesPattern) || other.seriesPattern == _this.seriesPattern)&&(identical(other.checkedInAt, _this.checkedInAt) || other.checkedInAt == _this.checkedInAt)&&(identical(other.checkedOutAt, _this.checkedOutAt) || other.checkedOutAt == _this.checkedOutAt)&&(identical(other.spaceLabel, _this.spaceLabel) || other.spaceLabel == _this.spaceLabel)&&(identical(other.rented, _this.rented) || other.rented == _this.rented)&&(identical(other.system, _this.system) || other.system == _this.system));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Reservation;
-  return Object.hash(runtimeType,_this.id,_this.workspaceId,_this.seatId,_this.deskId,_this.officeId,_this.levelId,_this.memberId,_this.startsAt,_this.endsAt,_this.status,_this.seriesId,_this.seriesPattern,_this.checkedInAt,_this.checkedOutAt,_this.spaceLabel,_this.system);
+  return Object.hash(runtimeType,_this.id,_this.workspaceId,_this.seatId,_this.deskId,_this.officeId,_this.levelId,_this.memberId,_this.startsAt,_this.endsAt,_this.status,_this.seriesId,_this.seriesPattern,_this.checkedInAt,_this.checkedOutAt,_this.spaceLabel,_this.rented,_this.system);
 }
 
 @override
 String toString() {
   final _this = this as Reservation;
-  return 'Reservation(id: ${_this.id}, workspaceId: ${_this.workspaceId}, seatId: ${_this.seatId}, deskId: ${_this.deskId}, officeId: ${_this.officeId}, levelId: ${_this.levelId}, memberId: ${_this.memberId}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, status: ${_this.status}, seriesId: ${_this.seriesId}, seriesPattern: ${_this.seriesPattern}, checkedInAt: ${_this.checkedInAt}, checkedOutAt: ${_this.checkedOutAt}, spaceLabel: ${_this.spaceLabel}, system: ${_this.system})';
+  return 'Reservation(id: ${_this.id}, workspaceId: ${_this.workspaceId}, seatId: ${_this.seatId}, deskId: ${_this.deskId}, officeId: ${_this.officeId}, levelId: ${_this.levelId}, memberId: ${_this.memberId}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, status: ${_this.status}, seriesId: ${_this.seriesId}, seriesPattern: ${_this.seriesPattern}, checkedInAt: ${_this.checkedInAt}, checkedOutAt: ${_this.checkedOutAt}, spaceLabel: ${_this.spaceLabel}, rented: ${_this.rented}, system: ${_this.system})';
 }
 
 
@@ -60,7 +61,7 @@ abstract mixin class $ReservationCopyWith<$Res>  {
   factory $ReservationCopyWith(Reservation value, $Res Function(Reservation) _then) = _$ReservationCopyWithImpl;
 @useResult
 $Res call({
- String id, String workspaceId, String? seatId, String? deskId, String? officeId, String? levelId, String memberId, DateTime startsAt, DateTime endsAt, ReservationStatus status, String? seriesId, String? seriesPattern, DateTime? checkedInAt, DateTime? checkedOutAt, String? spaceLabel, SystemColumns system
+ String id, String workspaceId, String? seatId, String? deskId, String? officeId, String? levelId, String memberId, DateTime startsAt, DateTime endsAt, ReservationStatus status, String? seriesId, String? seriesPattern, DateTime? checkedInAt, DateTime? checkedOutAt, String? spaceLabel, bool rented, SystemColumns system
 });
 
 
@@ -77,7 +78,7 @@ class _$ReservationCopyWithImpl<$Res>
 
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workspaceId = null,Object? seatId = freezed,Object? deskId = freezed,Object? officeId = freezed,Object? levelId = freezed,Object? memberId = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? seriesId = freezed,Object? seriesPattern = freezed,Object? checkedInAt = freezed,Object? checkedOutAt = freezed,Object? spaceLabel = freezed,Object? system = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workspaceId = null,Object? seatId = freezed,Object? deskId = freezed,Object? officeId = freezed,Object? levelId = freezed,Object? memberId = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? seriesId = freezed,Object? seriesPattern = freezed,Object? checkedInAt = freezed,Object? checkedOutAt = freezed,Object? spaceLabel = freezed,Object? rented = null,Object? system = null,}) {
   return _then(Reservation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
@@ -94,7 +95,8 @@ as String?,seriesPattern: freezed == seriesPattern ? _self.seriesPattern : serie
 as String?,checkedInAt: freezed == checkedInAt ? _self.checkedInAt : checkedInAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,checkedOutAt: freezed == checkedOutAt ? _self.checkedOutAt : checkedOutAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,spaceLabel: freezed == spaceLabel ? _self.spaceLabel : spaceLabel // ignore: cast_nullable_to_non_nullable
-as String?,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
+as String?,rented: null == rented ? _self.rented : rented // ignore: cast_nullable_to_non_nullable
+as bool,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
 as SystemColumns,
   ));
 }
@@ -177,10 +179,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  SystemColumns system)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  bool rented,  SystemColumns system)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.system);case _:
+return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.rented,_that.system);case _:
   return orElse();
 
 }
@@ -198,10 +200,10 @@ return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.offic
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  SystemColumns system)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  bool rented,  SystemColumns system)  $default,) {final _that = this;
 switch (_that) {
 case _Reservation():
-return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.system);}
+return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.rented,_that.system);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -215,10 +217,10 @@ return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.offic
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  SystemColumns system)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String workspaceId,  String? seatId,  String? deskId,  String? officeId,  String? levelId,  String memberId,  DateTime startsAt,  DateTime endsAt,  ReservationStatus status,  String? seriesId,  String? seriesPattern,  DateTime? checkedInAt,  DateTime? checkedOutAt,  String? spaceLabel,  bool rented,  SystemColumns system)?  $default,) {final _that = this;
 switch (_that) {
 case _Reservation() when $default != null:
-return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.system);case _:
+return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.officeId,_that.levelId,_that.memberId,_that.startsAt,_that.endsAt,_that.status,_that.seriesId,_that.seriesPattern,_that.checkedInAt,_that.checkedOutAt,_that.spaceLabel,_that.rented,_that.system);case _:
   return null;
 
 }
@@ -230,7 +232,7 @@ return $default(_that.id,_that.workspaceId,_that.seatId,_that.deskId,_that.offic
 
 
 class _Reservation extends Reservation {
-  const _Reservation({required this.id, required this.workspaceId, this.seatId, this.deskId, this.officeId, this.levelId, required this.memberId, required this.startsAt, required this.endsAt, required this.status, this.seriesId, this.seriesPattern, this.checkedInAt, this.checkedOutAt, this.spaceLabel, this.system = SystemColumns.none}): super._();
+  const _Reservation({required this.id, required this.workspaceId, this.seatId, this.deskId, this.officeId, this.levelId, required this.memberId, required this.startsAt, required this.endsAt, required this.status, this.seriesId, this.seriesPattern, this.checkedInAt, this.checkedOutAt, this.spaceLabel, this.rented = false, this.system = SystemColumns.none}): super._();
   
 
 @override final  String id;
@@ -256,6 +258,8 @@ class _Reservation extends Reservation {
 /// target's depth) written when an OWNER deleted the plan object
 /// this reservation pointed at. Null while the target lives.
 @override final  String? spaceLabel;
+/// Rented out to a customer at the rental price, rather than booked by a member.
+@override@JsonKey() final  bool rented;
 /// #992 — the server's stamp on this row.
 @override@JsonKey() final  SystemColumns system;
 
@@ -269,18 +273,18 @@ _$ReservationCopyWith<_Reservation> get copyWith => __$ReservationCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.deskId, deskId) || other.deskId == deskId)&&(identical(other.officeId, officeId) || other.officeId == officeId)&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.memberId, memberId) || other.memberId == memberId)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.seriesPattern, seriesPattern) || other.seriesPattern == seriesPattern)&&(identical(other.checkedInAt, checkedInAt) || other.checkedInAt == checkedInAt)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.spaceLabel, spaceLabel) || other.spaceLabel == spaceLabel)&&(identical(other.system, system) || other.system == system));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Reservation&&(identical(other.id, id) || other.id == id)&&(identical(other.workspaceId, workspaceId) || other.workspaceId == workspaceId)&&(identical(other.seatId, seatId) || other.seatId == seatId)&&(identical(other.deskId, deskId) || other.deskId == deskId)&&(identical(other.officeId, officeId) || other.officeId == officeId)&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.memberId, memberId) || other.memberId == memberId)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.seriesPattern, seriesPattern) || other.seriesPattern == seriesPattern)&&(identical(other.checkedInAt, checkedInAt) || other.checkedInAt == checkedInAt)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.spaceLabel, spaceLabel) || other.spaceLabel == spaceLabel)&&(identical(other.rented, rented) || other.rented == rented)&&(identical(other.system, system) || other.system == system));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,workspaceId,seatId,deskId,officeId,levelId,memberId,startsAt,endsAt,status,seriesId,seriesPattern,checkedInAt,checkedOutAt,spaceLabel,system);
+    return Object.hash(runtimeType,id,workspaceId,seatId,deskId,officeId,levelId,memberId,startsAt,endsAt,status,seriesId,seriesPattern,checkedInAt,checkedOutAt,spaceLabel,rented,system);
 }
 
 @override
 String toString() {
-    return 'Reservation(id: $id, workspaceId: $workspaceId, seatId: $seatId, deskId: $deskId, officeId: $officeId, levelId: $levelId, memberId: $memberId, startsAt: $startsAt, endsAt: $endsAt, status: $status, seriesId: $seriesId, seriesPattern: $seriesPattern, checkedInAt: $checkedInAt, checkedOutAt: $checkedOutAt, spaceLabel: $spaceLabel, system: $system)';
+    return 'Reservation(id: $id, workspaceId: $workspaceId, seatId: $seatId, deskId: $deskId, officeId: $officeId, levelId: $levelId, memberId: $memberId, startsAt: $startsAt, endsAt: $endsAt, status: $status, seriesId: $seriesId, seriesPattern: $seriesPattern, checkedInAt: $checkedInAt, checkedOutAt: $checkedOutAt, spaceLabel: $spaceLabel, rented: $rented, system: $system)';
 }
 
 
@@ -291,7 +295,7 @@ abstract mixin class _$ReservationCopyWith<$Res> implements $ReservationCopyWith
   factory _$ReservationCopyWith(_Reservation value, $Res Function(_Reservation) _then) = __$ReservationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String workspaceId, String? seatId, String? deskId, String? officeId, String? levelId, String memberId, DateTime startsAt, DateTime endsAt, ReservationStatus status, String? seriesId, String? seriesPattern, DateTime? checkedInAt, DateTime? checkedOutAt, String? spaceLabel, SystemColumns system
+ String id, String workspaceId, String? seatId, String? deskId, String? officeId, String? levelId, String memberId, DateTime startsAt, DateTime endsAt, ReservationStatus status, String? seriesId, String? seriesPattern, DateTime? checkedInAt, DateTime? checkedOutAt, String? spaceLabel, bool rented, SystemColumns system
 });
 
 
@@ -308,7 +312,7 @@ class __$ReservationCopyWithImpl<$Res>
 
 /// Create a copy of Reservation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? workspaceId = null,Object? seatId = freezed,Object? deskId = freezed,Object? officeId = freezed,Object? levelId = freezed,Object? memberId = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? seriesId = freezed,Object? seriesPattern = freezed,Object? checkedInAt = freezed,Object? checkedOutAt = freezed,Object? spaceLabel = freezed,Object? system = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? workspaceId = null,Object? seatId = freezed,Object? deskId = freezed,Object? officeId = freezed,Object? levelId = freezed,Object? memberId = null,Object? startsAt = null,Object? endsAt = null,Object? status = null,Object? seriesId = freezed,Object? seriesPattern = freezed,Object? checkedInAt = freezed,Object? checkedOutAt = freezed,Object? spaceLabel = freezed,Object? rented = null,Object? system = null,}) {
   return _then(_Reservation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,workspaceId: null == workspaceId ? _self.workspaceId : workspaceId // ignore: cast_nullable_to_non_nullable
@@ -325,7 +329,8 @@ as String?,seriesPattern: freezed == seriesPattern ? _self.seriesPattern : serie
 as String?,checkedInAt: freezed == checkedInAt ? _self.checkedInAt : checkedInAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,checkedOutAt: freezed == checkedOutAt ? _self.checkedOutAt : checkedOutAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,spaceLabel: freezed == spaceLabel ? _self.spaceLabel : spaceLabel // ignore: cast_nullable_to_non_nullable
-as String?,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
+as String?,rented: null == rented ? _self.rented : rented // ignore: cast_nullable_to_non_nullable
+as bool,system: null == system ? _self.system : system // ignore: cast_nullable_to_non_nullable
 as SystemColumns,
   ));
 }
