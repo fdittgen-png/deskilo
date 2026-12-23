@@ -190,4 +190,4 @@ revoke execute on function public.reservation_rental_guard() from public, anon, 
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1320);
+select public.set_deskilo_schema_version(1321);

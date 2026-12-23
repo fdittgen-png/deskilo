@@ -66,6 +66,10 @@ class FakeEventRepository implements EventRepository {
   /// the effects respond_to_event applies (0101); none for the suite.
   Future<void> Function(WorkspaceEvent decided, {required bool accepted})? onDecided;
 
+  /// Asked before a rejection is recorded: it throws the server's refusal when
+  /// what the request holds cannot be undone, and the request keeps waiting.
+  void Function(WorkspaceEvent request)? beforeRejecting;
+
   /// What the space's other stores drop when a request is taken back.
   void Function(WorkspaceEvent withdrawn)? onWithdrawn;
   final policies = <ValidationPolicy>[];
@@ -178,6 +182,7 @@ class FakeEventRepository implements EventRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
+    if (!accept) beforeRejecting?.call(event);
     _addDecision(eventId, respondingMemberId, accept: accept);
     if (alone) _recordAlone(event, accept: accept);
     if (!accept) {

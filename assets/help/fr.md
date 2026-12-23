@@ -2487,6 +2487,7 @@ Vous avez payé par virement, en espèces ou autrement, et vous voulez que l'esp
 **Bon à savoir**
 
 - Votre paiement n'est pas définitif à l'envoi. Il reste « en attente de validation » jusqu'à ce que les personnes choisies par l'espace le confirment, selon les [Règles de validation](help:user.validation.overview). Alors seulement, il règle votre solde.
+- Si vous avez payé plus que ce qu'une facture demandait, l'entreprise peut garder le reste comme avoir à votre nom. Tant que cela attend une approbation, l'avoir figure dans votre solde mais ne paie rien ; si le paiement est rejeté, l'avoir est repris. Une fois l'approbation donnée, l'entreprise l'affecte à l'une de vos factures.
 - Tant que votre paiement attend, il indique **En attente de :** avec les noms. Si vous êtes le propriétaire et que personne d'autre ne peut décider, il propose **Décider vous-même**, et la décision est enregistrée comme prise seul.
 - La date de votre paiement ne peut pas être dans le futur. **S’applique à** peut aller jusqu'à un mois plus tard, pour payer d'avance.
 
@@ -2939,13 +2940,11 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
-5. Pour louer la salle à vos clients, activez **Louer à des clients**. Le réglage est là quand l'espace loue des lieux à des clients. Vérifiez d'abord votre bail : c'est lui qui dit si le bailleur le permet.
-6. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
+5. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Une salle louée ne se réserve que pendant sa période de location, et seulement par les personnes choisies. Personne d'autre ne la voit.
-- **Louer à des clients** ne montre la salle à personne et ne permet à personne de la réserver soi-même : seule la personne qui met les lieux en location la réserve pour un client, pendant la période de location. Si vous le désactivez, les locations déjà réservées restent ; les nouvelles sont refusées.
 - Tant que l'état est **Brouillon : non réservable**, personne ne peut la réserver. Une fois la location **Terminée**, la salle n'est plus réservable jusqu'à une nouvelle location.
 - Le coût mensuel apparaît dans **Échéances**, à rapprocher des factures du bailleur.
 - Gérer les salles louées demande **Gérer les sites et modifier le plan** ; l'espace doit avoir activé **Salles louées**.
@@ -4269,11 +4268,11 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location jusqu’à une heure donnée est facturée au total le plus bas des lignes de l’espace.
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
-- Un espace situé à un étage que vous louez à quelqu’un d’autre n’est loué à un client que si son bail le dit, avec **Louer à des clients**. Sinon, la tâche le dit, et qui peut gérer les salles louées poursuit avec **Ouvrir les salles louées**. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
-- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en déplacer ou en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Si la location est déjà sur une facture, cette facture reste telle quelle : la question avant l’annulation la nomme, et **Faire un avoir** ouvre un avoir pour cette seule location. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
-- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour la déplacer ou l’annuler. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
+- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 ### Configurer une place
 
@@ -7692,7 +7691,8 @@ Un paiement est arrivé sur le compte et vous dites quelles factures il paie.
 
 - Ce qui reste du paiement reste en avoir pour le client, et la feuille dit combien.
 - Une facture payée en partie demande une note.
-- Un rapprochement peut attendre une seconde approbation quand une règle le demande.
+- Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
+- Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
 
 **Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [La page d'un client et son relevé](help:user.invoicing.customer)

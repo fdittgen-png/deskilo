@@ -139,11 +139,11 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
 - Uno spazio su un piano che Lei prende in affitto da altri è affittato a un cliente solo quando il suo contratto lo dice, con **Affittare ai clienti**. Altrimenti l’attività lo dice, e chi può gestire le sale in affitto prosegue con **Aprire le sale in affitto**. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
-- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
+- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
-- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
+- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurare un posto

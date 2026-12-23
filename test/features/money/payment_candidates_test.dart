@@ -80,6 +80,33 @@ void main() {
       expect(r.map((e) => e.id), ['b']);
     });
 
+    test('a credit a person assigns stays offered after an invoice of its month', () {
+      final entry = _pay('kept');
+      final later = Invoice(
+        id: 'later',
+        workspaceId: 'ws-1',
+        memberId: 'anna',
+        number: 'INV-LATER',
+        period: entry.period,
+        issuedAt: entry.createdAt.add(const Duration(days: 1)),
+        title: '',
+        lines: const [],
+        totalCents: 1000,
+        currency: 'EUR',
+        memberName: 'Anna',
+        memberAddress: '',
+        workspaceName: '',
+        workspaceAddress: '',
+        issuerName: '',
+        signature: '',
+      );
+      List<String> offered(LedgerEntry e) => [
+        for (final p in unmatchedPaymentsOf(memberId: 'anna', ledger: [e], use: PaymentUse.none, invoices: [later])) p.id,
+      ];
+      expect(offered(entry), isEmpty, reason: 'the invoice deducted it');
+      expect(offered(entry.copyWith(allocationMode: 'explicit')), ['kept']);
+    });
+
     test('a partly used payment is offered with what is left of it', () {
       final r = unmatchedPaymentsOf(
         memberId: 'anna',

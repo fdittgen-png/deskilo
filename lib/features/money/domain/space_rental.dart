@@ -8,6 +8,7 @@ import 'price_units.dart';
 import 'rental_series.dart';
 
 export 'price_units.dart' show PriceUnit;
+export 'rental_charges.dart';
 export 'rental_series.dart';
 
 /// What a rate card prices: the four kinds of place a rental applies to, and a room of the studio, hired by the

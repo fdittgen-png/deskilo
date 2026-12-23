@@ -2,6 +2,7 @@
 //
 // #4165 / #4718 -- a standalone invoice before its number: a draft saved under a revision that guards a stale edit,
 // its preview, and the goods line an issued invoice's draft named (#4561).
+import 'demo_rental_lines.dart';
 import 'demo_standalone_book.dart';
 import 'demo_standalone_domain.dart';
 
@@ -18,8 +19,10 @@ class DemoStandaloneDrafts {
       if (old.invoiceId != null) throw _b.refused('draft_closed');
       if (old.revision != draft.revision) throw _b.refused('draft_stale');
     }
+    final rental = demoRentalLines(_b.rentals?.call(), draft.subjectMemberId, draft.lines);
+    if (rental.missing.isNotEmpty) throw _b.refused(rental.missing.join(','));
     final lines = [
-      for (final (i, l) in draft.lines.indexed)
+      for (final (i, l) in rental.lines.indexed)
         if (l.lineId != null) l else l.withLineId('demo-line-$id-$i'),
     ];
     final revision = (old?.revision ?? 0) + 1;

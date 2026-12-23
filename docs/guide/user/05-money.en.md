@@ -107,6 +107,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 **Good to know**
 
 - Your payment is not final when you send it. It waits as "pending validation" until the people the workspace has chosen confirm it, as set in [Validation rules](help:user.validation.overview). Only then does it settle your balance.
+- If you paid more than an invoice asked for, the business may keep the rest as your credit. While that waits for an approval, the credit is in your balance but pays nothing; if the payment is rejected, the credit is taken back. Once approved, the business assigns it to one of your invoices.
 - While your payment waits, it says **Waiting for:** with the names. If you are the owner and nobody else can decide, it offers **Decide it yourself**, and the decision is recorded as taken alone.
 - Your payment date cannot be in the future. **Applies to** can reach one month ahead, to pay in advance.
 

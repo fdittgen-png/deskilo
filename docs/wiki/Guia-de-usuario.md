@@ -2595,6 +2595,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 **Conviene saber**
 
 - Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio). Solo entonces salda su saldo.
+- Si pagó más de lo que pedía una factura, la empresa puede guardar el resto como saldo a su favor. Mientras eso espera una aprobación, el saldo a favor figura en su cuenta, pero no paga nada; si el pago se rechaza, se retira. Una vez aprobado, la empresa lo asigna a una de sus facturas.
 - Mientras su pago espera, dice **A la espera de:** con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece **Decidirlo usted mismo**, y la decisión queda registrada como tomada a solas.
 - La fecha de su pago no puede estar en el futuro. **Se aplica a** puede llegar hasta un mes por adelantado, para pagar con antelación.
 
@@ -3073,13 +3074,11 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 2. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.
-5. Para alquilar la sala a sus clientes, active **Alquilar a clientes**. La opción aparece cuando el espacio alquila lugares a clientes. Revise antes su contrato: es el contrato el que dice si el arrendador lo permite.
-6. Ponga el **Estado** en **Activo: reservable** y toque **Guardar**.
+5. Ponga el **Estado** en **Activo: reservable** y toque **Guardar**.
 
 **Conviene saber**
 
 - Una sala alquilada solo se reserva durante su período de alquiler, y solo por las personas elegidas. Nadie más la ve.
-- **Alquilar a clientes** no muestra la sala a nadie ni permite que nadie la reserve por su cuenta: solo quien alquila los lugares la reserva para un cliente, dentro del período de alquiler. Si la desactiva, los alquileres ya reservados se quedan; los nuevos se rechazan.
 - Mientras el estado sea **Borrador: no reservable**, nadie puede reservarla. Una vez **Terminado** el alquiler, la sala no se puede reservar hasta un nuevo alquiler.
 - El coste mensual aparece en **Vencimientos**, para conciliarlo con las facturas del arrendador.
 - Gestionar las salas alquiladas requiere **Gestionar sedes y editar el plano**; el espacio debe tener activado **Salas alquiladas**.
@@ -4483,11 +4482,11 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler hasta una hora concreta, al total más bajo de las líneas del espacio.
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
-- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
-- Un espacio en una planta que usted alquila a otra persona solo se alquila a un cliente cuando su contrato lo dice, con **Alquilar a clientes**. Si no, la tarea lo dice, y quien puede gestionar las salas alquiladas sigue con **Abrir las salas alquiladas**. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
-- Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: mover o cancelar una deja las demás. Un mes sin ese día toma su último día.
+- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Si el alquiler ya está en una factura, esa factura queda como está: la pregunta antes de cancelar la nombra, y **Abonar la factura** abre un abono solo para este alquiler. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
+- Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
+- Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: cancelar una deja las demás. Un mes sin ese día toma su último día.
 - Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
-- **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para moverlo o cancelarlo. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
+- **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
@@ -8119,7 +8118,8 @@ Ha llegado un pago a la cuenta y usted indica qué facturas paga.
 
 - Lo que queda del pago se queda como saldo a favor del cliente, y la hoja dice cuánto.
 - Una factura pagada en parte necesita una nota.
-- Una conciliación puede esperar una segunda aprobación cuando una regla lo pide.
+- Una conciliación puede esperar una segunda aprobación cuando una regla lo pide. Hasta entonces, el saldo a favor que guardó de un pago en exceso figura en la cuenta del cliente, pero no paga nada. Rechazar el pago retira ese saldo a favor y vuelve a abrir la factura.
+- Una vez aprobada, una persona asigna ese saldo a favor a una factura; ninguna factura mensual lo descuenta por sí sola. Un pago cuyo saldo a favor ya paga una factura no se puede rechazar hasta que eso se deshaga.
 - No se registra nada si algo cambió entretanto: la página vuelve a leer el pago y dice por qué.
 
 **Véase también:** [Seguir una factura](#seguir-una-factura) · [La página de un cliente y su estado de cuenta](#la-página-de-un-cliente-y-su-estado-de-cuenta)

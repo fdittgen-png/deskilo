@@ -19,6 +19,9 @@ import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 
+/// The UN/ECE code for "one", which a line states when its unit has no code of its own.
+const pieceUnitCode = 'C62';
+
 /// The facts a structured writer states for one commercial line.
 class StructuredCommercialLine {
   const StructuredCommercialLine({
@@ -91,15 +94,16 @@ StructuredCommercialLine? structuredCommercialLine(
           exponentOf(currency),
         );
   if (unitPrice == null) throw const CommercialOutputBlocked();
+  final unitCode = commercial.unit.hasStructuredCode ? commercial.unit.unEceCode : pieceUnitCode;
   return StructuredCommercialLine(
     quantity: commercial.quantity.text,
-    unitCode: commercial.unit.unEceCode,
+    unitCode: unitCode,
     unitLabel: commercial.unit.label,
     netCents: credits ? -commercial.amounts.netMinor : commercial.amounts.netMinor,
     creditsLineId: commercial.creditsLineId,
     unitPrice: unitPrice,
     baseQuantity: base.text == '1' ? null : base.text,
-    baseUnitCode: commercial.unit.unEceCode,
+    baseUnitCode: unitCode,
   );
 }
 
