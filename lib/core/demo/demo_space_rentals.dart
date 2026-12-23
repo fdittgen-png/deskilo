@@ -7,6 +7,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/money/domain/space_rental.dart';
 import '../trace/trace_logger.dart';
+import 'data/floor_plan_repository.dart';
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
@@ -35,7 +36,7 @@ final demoStudioRates = <PriceRuleLine>[
     ),
 ];
 
-final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rentals');
+final _made = Expando<Map<DemoSpaceKey, FakeRentalSeriesRepository>>('demo rentals');
 
 /// Refuses a place on a rented floor of [key]'s space that its lease does not allow; the days are the business's own.
 void Function(RentalPlace, DateTime, DateTime) _refusalsOf(DemoFixture fixture, DemoSpaceKey key) =>
@@ -60,8 +61,39 @@ void Function(RentalPlace, DateTime, DateTime) _refusalsOf(DemoFixture fixture, 
       );
     };
 
+/// The place with every place it is in, by their ids: a seat's table, its office and its floor.
+Set<String> _chainOf(FakeFloorPlanRepository plan, {String? seat, String? desk, String? office, String? level}) {
+  final deskId = desk ?? plan.seats.where((s) => s.id == seat).firstOrNull?.deskId;
+  final officeId = office ?? plan.desks.where((d) => d.id == deskId).firstOrNull?.officeId;
+  final levelId = level ?? plan.offices.where((o) => o.id == officeId).firstOrNull?.levelId;
+  return {?seat, ?deskId, ?officeId, ?levelId};
+}
+
+/// Whether a live booking of [key]'s space holds a place then, or one it is in, or one in it.
+bool Function(RentalPlace, DateTime, DateTime) _bookedIn(DemoFixture fixture, DemoSpaceKey key) => (place, from, to) {
+  final plan = fixture.space(key).floorPlan;
+  final here = _chainOf(
+    plan,
+    seat: place.kind == RentalPlaceKind.seat ? place.id : null,
+    desk: place.kind == RentalPlaceKind.desk ? place.id : null,
+    office: place.kind == RentalPlaceKind.office ? place.id : null,
+    level: place.kind == RentalPlaceKind.level ? place.id : null,
+  );
+  return fixture.spaceReservations.at(key).reservations.any((r) {
+    if (r.workspaceId != key.id || !r.coversRange(from, to)) return false;
+    final there = _chainOf(plan, seat: r.seatId, desk: r.deskId, office: r.officeId, level: r.levelId);
+    return here.contains(r.seatId ?? r.deskId ?? r.officeId ?? r.levelId) || there.contains(place.id);
+  });
+};
+
+/// The standard VAT rate of [key]'s space in percent; zero where it charges none.
+double _vatOf(DemoFixture fixture, DemoSpaceKey key) =>
+    fixture.workspaces.workspaces.any((w) => w.id == key.id && w.vatRegime == 'vat_registered')
+    ? fixture.space(key).money.defaultVatPercent
+    : 0;
+
 /// The rentals of [key]'s space in [fixture]'s session.
-FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
+FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
       bool billed(String workspaceId, String customerId) => fixture.stores
@@ -76,12 +108,14 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
               knowsCustomer: billed,
               refuse: _refusalsOf(fixture, key),
               location: _location,
+              space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             )
-          : FakeSpaceRentalRepository(
+          : FakeRentalSeriesRepository(
               book: bookings.rentPlace,
               knowsCustomer: billed,
               refuse: _refusalsOf(fixture, key),
               location: _location,
+              space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             );
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
@@ -104,8 +138,8 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
     });
 
 /// Only the reference space has a mapped multi-floor rental business.
-class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalRepository {
-  _HomeRentals(this.fixture, {super.book, super.knowsCustomer, super.refuse, super.location}) {
+class _HomeRentals extends FakeRentalSeriesRepository implements SiteRentalRepository {
+  _HomeRentals(this.fixture, {super.book, super.knowsCustomer, super.refuse, super.location, super.space}) {
     for (final level in fixture.floorPlan.levels) {
       if (level.workspaceId != demoFirstSpaceId || level.id == DemoSpace.firstFloor) continue;
       prices.add((

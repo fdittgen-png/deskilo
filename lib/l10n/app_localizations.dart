@@ -66338,7 +66338,7 @@ abstract class AppLocalizations {
   /// #2568 rented rooms
   ///
   /// In en, this message translates to:
-  /// **'Rented floor: its rooms are booked only inside a rental'**
+  /// **'We rent this floor from someone else'**
   String get roomRentLevelExternal;
 
   /// #2568 rented rooms
@@ -77479,6 +77479,12 @@ abstract class AppLocalizations {
   /// **'Add a price'**
   String get spaceRentalAddLine;
 
+  /// A repeated rental without one free date
+  ///
+  /// In en, this message translates to:
+  /// **'Every date is taken. Choose another time or another place.'**
+  String get spaceRentalAllTaken;
+
   /// The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency
   ///
   /// In en, this message translates to:
@@ -77543,6 +77549,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This customer is archived or no longer a billing customer.'**
   String get spaceRentalCustomerGone;
+
+  /// How many dates of a repeated rental are booked, before their price
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} date} other{{count} dates}}'**
+  String spaceRentalDates(int count);
+
+  /// Above the Rent out button: dates of a repeated rental that have no price
+  ///
+  /// In en, this message translates to:
+  /// **'No rental price for this length on: {dates}'**
+  String spaceRentalDatesNoPrice(String dates);
+
+  /// Above the price of a repeated rental: the dates the place is already booked on, which are left out
+  ///
+  /// In en, this message translates to:
+  /// **'{taken, plural, one{{taken} of {all} dates is taken} other{{taken} of {all} dates are taken}}: {dates}'**
+  String spaceRentalDatesTaken(int taken, String all, String dates);
+
+  /// Shown above the Rent out button while the last day of a repeat is missing or not possible
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the last day to see the dates and the price.'**
+  String get spaceRentalDatesWait;
 
   /// #4690 renting out a space
   ///
@@ -77736,6 +77766,12 @@ abstract class AppLocalizations {
   /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
   String get spaceRentalPageHint;
 
+  /// Title of the page of what the business rents out and what it rents, and its menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and rentals'**
+  String get spaceRentalPageTitle;
+
   /// Problem under the day of the rent-out form when it lies before today
   ///
   /// In en, this message translates to:
@@ -77748,6 +77784,12 @@ abstract class AppLocalizations {
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// Column: the place rented out
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get spaceRentalPlaceColumn;
+
   /// Label of the search box over the list of places to rent out
   ///
   /// In en, this message translates to:
@@ -77759,6 +77801,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Space to rent out'**
   String get spaceRentalPlaceToRent;
+
+  /// Heading over the places with their rental prices
+  ///
+  /// In en, this message translates to:
+  /// **'Places and prices'**
+  String get spaceRentalPlacesAndPrices;
 
   /// Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it
   ///
@@ -77814,11 +77862,71 @@ abstract class AppLocalizations {
   /// **'Rent out'**
   String get spaceRentalRentOut;
 
+  /// Entry of We rent: the floors the business rents from others, with their rooms
+  ///
+  /// In en, this message translates to:
+  /// **'Rented floors'**
+  String get spaceRentalRentedFloors;
+
+  /// Problem under Last day
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a last day that is not before the first.'**
+  String get spaceRentalRepeatBeforeStart;
+
+  /// Choice of the field Repeats: once a month
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get spaceRentalRepeatMonthly;
+
+  /// Problem under Last day: two dates of the repeat would overlap
+  ///
+  /// In en, this message translates to:
+  /// **'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.'**
+  String get spaceRentalRepeatOverlap;
+
+  /// Problem under Last day: the repeat holds more dates than one request books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At most {count} date can be rented at once.} other{At most {count} dates can be rented at once.}} Choose an earlier last day.'**
+  String spaceRentalRepeatTooMany(int count);
+
+  /// Field beside Repeats: the last day a repeated rental may fall on
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get spaceRentalRepeatUntil;
+
+  /// Field of the rent-out form: how often the rental is booked again
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get spaceRentalRepeats;
+
   /// Refusal: a room of a rented floor is open to members, never to a billing customer
   ///
   /// In en, this message translates to:
   /// **'{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.'**
   String spaceRentalRoomMembersOnly(String place);
+
+  /// Notice after a repeated rental was booked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} date} other{{count} dates}} rented to {customer}; the price of each is charged to their account.'**
+  String spaceRentalSeriesDone(int count, String customer);
+
+  /// Added to that notice: the dates that were left out
+  ///
+  /// In en, this message translates to:
+  /// **'Not booked, the place is taken: {dates}'**
+  String spaceRentalSeriesLeftOut(String dates);
+
+  /// A repeated rental was refused because of one date: the date and the reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {reason} No date was booked.'**
+  String spaceRentalSeriesRefused(String date, String reason);
 
   /// Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices
   ///
@@ -77843,6 +77951,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rent out {place}'**
   String spaceRentalTaskTitle(String place);
+
+  /// Heading over the places rented out from now on
+  ///
+  /// In en, this message translates to:
+  /// **'Rentals to come'**
+  String get spaceRentalToCome;
+
+  /// Under Rentals to come while there is none
+  ///
+  /// In en, this message translates to:
+  /// **'No rental to come.'**
+  String get spaceRentalToComeNone;
 
   /// #4720 a place's rate card
   ///
@@ -77885,6 +78005,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
+
+  /// Part of that page: the lease and the floors the business rents from others
+  ///
+  /// In en, this message translates to:
+  /// **'We rent'**
+  String get spaceRentalWeRent;
+
+  /// Part of that page: the places, their prices and the rentals to come
+  ///
+  /// In en, this message translates to:
+  /// **'We rent out'**
+  String get spaceRentalWeRentOut;
 
   /// Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself
   ///

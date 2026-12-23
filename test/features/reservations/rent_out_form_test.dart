@@ -48,7 +48,9 @@ final _en = AppLocalizationsEn();
 const _twoHours = '2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)';
 
 /// Rentals that book whole sites too: what was asked is kept, and [refuseSite] is raised once when set.
-class _SiteRentals extends FakeSpaceRentalRepository implements SiteRentalRepository {
+class _SiteRentals extends FakeRentalSeriesRepository implements SiteRentalRepository {
+  _SiteRentals() : super(space: (taken: null, vatPercent: () => 20));
+
   final sites = <SiteRental>[];
   PostgrestException? refuseSite;
 
@@ -107,7 +109,8 @@ typedef _Page = ({_SiteRentals rentals, _Rates rates, FakeBillingCustomerReposit
 
 /// The page of renting out, [width] wide, of a business in Berlin that charges 20% VAT (none with [vat] false) and rents its
 /// studio at €24 an hour.
-Future<_Page> _pump(WidgetTester tester, {double width = 1440, double height = 900, double textScale = 1, bool vat = true}) async {
+Future<_Page> _pump(WidgetTester tester, {
+  bool floorPriced = false,double width = 1440, double height = 900, double textScale = 1, bool vat = true}) async {
   tester.view.physicalSize = Size(width, height);
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
@@ -122,6 +125,11 @@ Future<_Page> _pump(WidgetTester tester, {double width = 1440, double height = 9
     const PriceRuleLine(place: _studio, unit: PriceUnit.hour, priceMinor: 2400),
     const PriceRuleLine(place: _studio, unit: PriceUnit.month, priceMinor: 90000),
   ]);
+  if (floorPriced) {
+    await rentals.setLines('ws-1', _ground, [
+      const PriceRuleLine(place: _ground, unit: PriceUnit.hour, priceMinor: 6000),
+    ]);
+  }
   final plan = FakeFloorPlanRepository();
   plan.levels.add(const Level(id: 'l-ground', workspaceId: 'ws-1', name: 'Ground floor', sortOrder: 0));
   for (final (id, name) in [('o-studio', 'Studio'), ('o-archive', 'Archive')]) {
@@ -163,7 +171,7 @@ Future<_Page> _pump(WidgetTester tester, {double width = 1440, double height = 9
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: Locale('en'),
-        home: SpaceRentalScreen(rent: true),
+        home: SpaceRentalScreen(),
       ),
     ),
   );
@@ -219,7 +227,75 @@ void _priceAboveButton(WidgetTester tester, double bottom) {
   expect(tester.takeException(), isNull);
 }
 
+/// Repeats the rental every week until [day] (month first).
+Future<void> _weeklyUntil(WidgetTester tester, String day) async {
+  await _tap(tester, 'space-rent-out-repeat');
+  await tester.tap(find.text(_en.repeatWeekly).last);
+  await _frames(tester);
+  await tester.ensureVisible(_key('space-rent-out-repeat-until'));
+  await tester.enterText(_key('space-rent-out-repeat-until'), day);
+  await _frames(tester);
+}
+
+/// The studio on the Wednesday [day] of 2026 (month, day) from 9 to 11, already rented to someone else.
+Future<void> _taken(_Page page, int month, int day) => page.rentals.rent('ws-1', (
+  requestId: 'other-$month-$day',
+  customerId: 'c-2',
+  place: _studio,
+  startsAt: DateTime.utc(2026, month, day, 7),
+  endsAt: DateTime.utc(2026, month, day, 9),
+  unit: null,
+  units: null,
+));
+
 void main() {
+  for (final width in [390.0, 768.0, 1440.0]) {
+    testWidgets('a room is rented every Wednesday, the taken dates listed before, at ${width.round()} px', (tester) async {
+      final page = await _pump(tester, width: width, textScale: width == 390 ? 2 : 1);
+      await _taken(page, 6, 3);
+      await _fill(tester);
+      await _weeklyUntil(tester, '06/17/2026');
+      expect(find.text('1 of 5 dates is taken: Jun 3, 2026'), findsOneWidget);
+      expect(find.text('4 dates = €192.00 incl. VAT 20% (net €160.00)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await _tap(tester, 'space-rent-out-confirm');
+      final mine = page.rentals.rentals.where((r) => r.customerId == 'c-1');
+      expect(mine.map((r) => r.startsAt.day), [20, 27, 10, 17]);
+      expect(find.textContaining('Not booked, the place is taken: Jun 3, 2026'), findsOneWidget);
+    });
+  }
+
+  testWidgets('a date taken between the list and the tap is named in the notice', (tester) async {
+    final page = await _pump(tester);
+    await _fill(tester);
+    await _weeklyUntil(tester, '06/03/2026');
+    expect(_key('space-rent-out-taken'), findsNothing);
+    await _taken(page, 5, 27);
+    await _tap(tester, 'space-rent-out-confirm');
+    expect(find.textContaining('Not booked, the place is taken: May 27, 2026'), findsOneWidget);
+  });
+
+  testWidgets('a repeat needs a last day, not before the first and within sixty dates', (tester) async {
+    final page = await _pump(tester);
+    await _fill(tester);
+    await _tap(tester, 'space-rent-out-repeat');
+    await tester.tap(find.text(_en.repeatWeekly).last);
+    await _frames(tester);
+    expect(find.text(_en.spaceRentalDatesWait), findsOneWidget);
+    await tester.enterText(_key('space-rent-out-repeat-until'), '07/14/2027');
+    await _tap(tester, 'space-rent-out-confirm');
+    expect(find.text(_en.spaceRentalRepeatTooMany(60)), findsWidgets);
+    expect(page.rentals.rentals, isEmpty);
+  });
+
+  testWidgets('a whole site is booked once: it has no Repeats', (tester) async {
+    await _pump(tester, floorPriced: true);
+    await _start(tester);
+    expect(_key('space-rent-out-repeat'), findsOneWidget);
+    await _choose(tester, 'rent-out-site-s-1');
+    expect(_key('space-rent-out-repeat'), findsNothing);
+  });
+
   for (final width in [390.0, 768.0, 1440.0]) {
     testWidgets(width == 1440 ? 'a room is rented for next Wednesday' : 'a room is rented at ${width.round()} px', (tester) async {
       final page = await _pump(tester, width: width);
@@ -287,10 +363,7 @@ void main() {
   });
 
   testWidgets('a whole site is an entry of the same field, rented at the prices shown', (tester) async {
-    final page = await _pump(tester);
-    await page.rentals.setLines('ws-1', _ground, [
-      const PriceRuleLine(place: _ground, unit: PriceUnit.hour, priceMinor: 6000),
-    ]);
+    final page = await _pump(tester, floorPriced: true);
     await _start(tester);
     await _choose(tester, 'rent-out-site-s-1');
     await _day(tester, '05/20/2026');

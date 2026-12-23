@@ -82,6 +82,12 @@ final rentalPriceProvider = FutureProvider.autoDispose.family<RentalPrice, Renta
   );
 }, retry: (_, _) => null);
 
+/// The dates of a repeated rental before it is booked: free or taken, with their amounts.
+final rentalSeriesDatesProvider = FutureProvider.autoDispose.family<RentalSeriesDates, RentalSeriesAsk>(
+  (ref, ask) => (ref.watch(spaceRentalRepositoryProvider) as RentalSeriesRepository).seriesDates(ask),
+  retry: (_, _) => null,
+);
+
 /// The day the server reads the VAT rate of: the start's, on the business's calendar.
 ({String workspaceId, DateTime day}) _vatAsk(RentalPriceAsk ask) =>
     (workspaceId: ask.workspaceId, day: businessDateOf(ask.from, ask.timezone));
