@@ -61,13 +61,14 @@ Future<void> _pump(
   String id, {
   double width = 390,
   Map<String, InvoiceMatch> refund = const {},
+  Invoice? taken,
 }) async {
   await pumpApp(
     tester,
     InvoicePage(invoiceId: id),
     overrides: [
       clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))),
-      invoicesProvider.overrideWith((ref) async => [_sold, _taken, _paidSold, _owed]),
+      invoicesProvider.overrideWith((ref) async => [_sold, taken ?? _taken, _paidSold, _owed]),
       invoiceMatchesProvider.overrideWith(
         (ref) async => {
           '1': _match('1', 355920, 'under_accepted', DateTime(2026, 12, 15)),
@@ -114,6 +115,15 @@ void main() {
       expect(_in('invoice-page-2', '-€177.60'), findsWidgets);
     });
   }
+
+  testWidgets('a reason from the list is told in words on both pages', (tester) async {
+    for (final id in ['1', '2']) {
+      await _pump(tester, id, taken: _taken.copyWith(correctionReason: 'price_agreed_later'));
+      expect(find.textContaining('Reason: Price agreed later'), findsWidgets);
+      expect(find.textContaining('price_agreed_later'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('a refund that is due, one that waits and one paid back are told '
       'on both pages', (tester) async {

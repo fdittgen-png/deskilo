@@ -11,10 +11,9 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/retry_notice.dart';
-import '../../../stock/presentation/stock_place_text.dart';
-import '../../../stock/providers/stock_providers.dart';
 import '../../application/credit_note_choices.dart';
 import '../../domain/credit_note_check.dart';
+import 'credit_goods_places_seam.dart';
 import 'credit_note_words.dart';
 
 /// The keys the choices' problems stand under.
@@ -161,18 +160,16 @@ class _PlaceField extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final read = stockPlaceConfigsProvider(workspaceId);
-    final separator = ref.watch(stockAddressSeparatorProvider);
-    return switch (ref.watch(read)) {
-      AsyncError() => RetryNotice(
+    final places = ref.watch(creditGoodsPlacesProvider);
+    return switch (places?.watch(ref, workspaceId)) {
+      null || AsyncError() => RetryNotice(
         key: const ValueKey('invoice-credit-places-failed'),
         text: l.creditGoodsPlacesFailed,
         retryLabel: l.commonRetry,
-        onRetry: () => ref.invalidate(read),
+        onRetry: () => places?.readAgain(ref, workspaceId),
       ),
       AsyncData(:final value) => _field(context, {
-        for (final p in value)
-          if (p.active && p.isAddressable) p.id: stockPlaceTitle(p, separator),
+        for (final p in value) p.id: p.name,
       }),
       _ => const LinearProgressIndicator(),
     };

@@ -20,6 +20,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/scoped_form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/credit_note_choices.dart';
 import '../../application/issue_credit_note.dart';
@@ -71,15 +72,23 @@ String? _quantityError(
 /// sent again as it was.
 class InvoiceCreditNoteSheet {
   InvoiceCreditNoteSheet(
-    this.context,
-    this.ref,
+    BuildContext context,
+    WidgetRef ref,
     this.invoice,
     Iterable<Invoice> invoices,
   ) : l10n = context.l10n,
-      lines = creditableLines(invoice, invoices);
+      lines = creditableLines(invoice, invoices),
+      _navigator = Navigator.of(context, rootNavigator: true),
+      _outstanding = ref.read(outstandingCreditNotesProvider);
 
-  final BuildContext context;
-  final WidgetRef ref;
+  /// Opens both steps. The page that asked for the credit note may be built
+  /// again under an open step (the window changes size), so nothing after the
+  /// opening goes through that page.
+  final NavigatorState _navigator;
+
+  /// The scope of the step that is open, for its reads and its messages.
+  late WidgetRef _step;
+
   final Invoice invoice;
   final AppLocalizations l10n;
   final List<CreditableLine> lines;
@@ -107,9 +116,7 @@ class InvoiceCreditNoteSheet {
 
   /// The credit notes whose answer is outstanding, this one among them from
   /// the moment it is sent until its outcome is known.
-  late final Map<String, OutstandingCreditNote> _outstanding = ref.read(
-    outstandingCreditNotesProvider,
-  );
+  final Map<String, OutstandingCreditNote> _outstanding;
 
   /// Whether the check was left to change the entries.
   bool _change = false;
@@ -117,7 +124,7 @@ class InvoiceCreditNoteSheet {
   /// The key of the person's own reason among the fields.
   static const _note = 'note';
 
-  CreditNoteIssuance get _issuance => ref.read(creditNoteIssuanceProvider);
+  CreditNoteIssuance get _issuance => _step.read(creditNoteIssuanceProvider);
 
   bool get _hasGoods => lines.any(
     (l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods,
@@ -136,14 +143,17 @@ class InvoiceCreditNoteSheet {
     }
     do {
       _change = false;
-      if (!await _showEntries() || !context.mounted) return false;
+      if (!await _showEntries() || !_navigator.mounted) return false;
       if (await _showCheck()) return true;
-    } while (_change && context.mounted);
+    } while (_change && _navigator.mounted);
     return false;
   }
 
-  /// Opens the [step] of this task.
-  Future<bool> _open(AppFormSheet step) => showAppFormSheet(context, step);
+  /// Opens the [step] of this task with a scope of its own.
+  Future<bool> _open(AppFormSheet step) => showScopedFormSheet(_navigator.context, (ref) {
+    _step = ref;
+    return step;
+  });
 
   /// The first step; true when it is complete and its figures are read.
   Future<bool> _showEntries() {
@@ -258,6 +268,7 @@ class InvoiceCreditNoteSheet {
       final problem = await _readFigures();
       if (problem != null) return problem;
       if (_figures != shown) return l10n.creditCheckChanged;
+      if (!_step.context.mounted) return null;
     }
     _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices);
     final outcome = await _settle(attempt, await _issuance.issue(attempt));
@@ -275,6 +286,7 @@ class InvoiceCreditNoteSheet {
     CommandOutcome<StandaloneIssued> outcome,
   ) async {
     if (outcome is! CommandUnreached<StandaloneIssued>) return outcome;
+    final context = _step.context;
     if (!context.mounted) return null;
     var current = outcome;
     return showCommandUnknownDialog<CommandOutcome<StandaloneIssued>>(
@@ -297,8 +309,9 @@ class InvoiceCreditNoteSheet {
     switch (outcome) {
       case CommandDone(:final value):
         _outstanding.remove(invoice.id);
+        final context = _step.context;
         if (context.mounted) {
-          ref.invalidate(invoicesProvider);
+          _step.invalidate(invoicesProvider);
           AppSnack.success(
             context,
             value.number == null
@@ -315,7 +328,7 @@ class InvoiceCreditNoteSheet {
         );
         _outstanding.remove(invoice.id);
         _unknown = false;
-        if (context.mounted) await _readFigures();
+        if (_step.context.mounted) await _readFigures();
         return creditNoteRefusalText(l10n, refusal);
       case CommandHeld() || CommandUnreached():
         _unknown = true;

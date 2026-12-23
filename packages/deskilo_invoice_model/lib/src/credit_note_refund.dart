@@ -77,3 +77,12 @@ class CreditNoteRefund {
   @override
   int get hashCode => Object.hash(invoiceId, amountCents, paidAt, way, note, pending, byName);
 }
+
+/// [rows] by their credit note, the first day first.
+Map<String, List<CreditNoteRefund>> creditNoteRefundsByNote(Iterable<CreditNoteRefund> rows) {
+  final out = <String, List<CreditNoteRefund>>{};
+  for (final r in rows.toList()..sort((a, b) => a.paidAt.compareTo(b.paidAt))) {
+    out.putIfAbsent(r.invoiceId, () => []).add(r);
+  }
+  return out;
+}

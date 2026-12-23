@@ -224,7 +224,14 @@ Future<_Commands> _pump(
     Scaffold(
       body: Align(
         alignment: Alignment.topRight,
-        child: InvoiceMoreMenu(invoice: _sale, receivable: _receivable()),
+        // Another shell holds the page from 1000 px on, as in the app: a window
+        // that crosses it builds the page anew.
+        child: LayoutBuilder(
+          builder: (context, room) => KeyedSubtree(
+            key: ValueKey(room.maxWidth >= 1000),
+            child: InvoiceMoreMenu(invoice: _sale, receivable: _receivable()),
+          ),
+        ),
       ),
     ),
     size: size,
@@ -268,6 +275,14 @@ Future<void> _reason(WidgetTester tester, String code) async {
   await _tap(tester, 'invoice-credit-reason');
   await tester.tap(find.byKey(ValueKey('invoice-credit-reason-$code')).last);
   await tester.pumpAndSettle();
+}
+
+/// Turns the tablet to [size]; the page under the open sheet is replaced.
+Future<void> _turn(WidgetTester tester, Size size) async {
+  final page = tester.element(find.byType(InvoiceMoreMenu, skipOffstage: false));
+  tester.view.physicalSize = size * tester.view.devicePixelRatio;
+  await _frames(tester);
+  expect(page.mounted, isFalse, reason: 'the page beneath was built anew');
 }
 
 /// Presses the control under [key], brought into sight first.
@@ -319,7 +334,7 @@ void main() {
           expect(commands.sent, isEmpty);
           expect(find.text('Check the credit note for F-1'), findsOneWidget);
           expect(find.text('Mugs: 1 pc'), findsOneWidget);
-          expect(find.text('Reason: Wrong item'), findsOneWidget);
+          expect(find.text('Reason for the credit note: Wrong item'), findsOneWidget);
           expect(find.text('The goods go back to Main store'), findsOneWidget);
           expect(find.textContaining('1,000.00'), findsOneWidget);
           expect(find.textContaining('200.00'), findsWidgets);
@@ -501,6 +516,39 @@ void main() {
     expect(find.byKey(const ValueKey('invoice-credit-submit')), findsNothing);
   });
 
+  testWidgets('a tablet turned in both steps issues once what was entered', (tester) async {
+    final commands = await _pump(tester, const Size(800, 1280));
+    await _openSheet(tester);
+    await tester.enterText(_qty, '2');
+    await _reason(tester, 'wrong_item');
+    await _turn(tester, const Size(1280, 800));
+    expect(tester.widget<EditableText>(find.descendant(of: _qty, matching: find.byType(EditableText))).controller.text, '2');
+    await _tap(tester, 'invoice-credit-check');
+    expect(find.text('Check the credit note for F-1'), findsOneWidget);
+    await _turn(tester, const Size(800, 1280));
+    await _submit(tester);
+    expect(commands.sent, hasLength(1));
+    expect(commands.sent.single.split('|').last, 'l-1:2');
+    expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
+  });
+
+  testWidgets('a tablet turned while the answer is unknown tries again under the same request', (tester) async {
+    final commands = await _pump(tester, const Size(800, 1280));
+    commands.failWith = const JsonShapeException('rpc', 'invoice_id', 'String', 'null');
+    await _openSheet(tester);
+    await _toCheck(tester);
+    await _turn(tester, const Size(1280, 800));
+    await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
+    await _frames(tester);
+    await _tap(tester, 'invoice-action-unknown-close');
+    await _turn(tester, const Size(800, 1280));
+    commands.failWith = null;
+    await _submit(tester);
+    expect(commands.sent, hasLength(2));
+    expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
+    expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
+  });
+
   testWidgets('closed while the answer is unknown, the same credit note is offered again under its request', (tester) async {
     final commands = await _pump(tester, _sizes['phone']!);
     commands.failWith = const JsonShapeException('rpc', 'invoice_id', 'String', 'null');
@@ -552,7 +600,7 @@ void main() {
     expect(commands.goodsAsked, isEmpty);
     await tester.enterText(find.byKey(const ValueKey('invoice-credit-reason-note')), 'Two mugs too many');
     await _tap(tester, 'invoice-credit-check');
-    expect(find.text('Reason: Two mugs too many'), findsOneWidget);
+    expect(find.text('Reason for the credit note: Two mugs too many'), findsOneWidget);
     await _submit(tester);
     expect(commands.reasons.single, 'Two mugs too many');
   });

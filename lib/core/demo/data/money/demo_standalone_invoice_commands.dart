@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'standalone/demo_standalone_book.dart';
 import 'standalone/demo_standalone_credit.dart';
 import 'standalone/demo_standalone_domain.dart';

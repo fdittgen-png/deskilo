@@ -2,7 +2,6 @@
 //
 // Paying a credit note back in the demo, whole or in parts, as credit_note_refund_check and credit_note_refund_pay do:
 // the same refusals in the same order, and one part per payout with its day and its way.
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -26,12 +25,7 @@ int _refundCheck(DemoMoney m, Invoice note, {int? amountCents, DateTime? day}) {
   final match = m.invoiceMatchesStore[note.id];
   final waits =
       (m.creditNoteRefundsStore[note.id] ?? const []).any((r) => r.pending) ||
-      (m.eventRepository?.events ?? const []).any(
-        (e) =>
-            e.type == EventType.refund &&
-            e.status == EventStatus.pending &&
-            e.payload['invoice_id'] == note.id,
-      );
+      (m.eventRepository?.refundWaits(note.id) ?? false);
   if (waits ||
       match != null && (due <= 0 || match.pending || match.settles != MatchResolution.refunded)) {
     _refuse('invoice already matched', DkCode.dki06);
@@ -59,29 +53,20 @@ String? demoRefundRequest(DemoMoney m, Invoice note, {String text = '', int? amo
   final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final events = m.eventRepository;
   if (!m.refundPolicyConfigured || events == null) return null;
-  final id = 'refund-${events.events.length + 1}';
-  events.events.add(
-    WorkspaceEvent(
-      id: id,
-      workspaceId: note.workspaceId,
-      type: EventType.refund,
-      action: EventAction.created,
-      actorMemberId: events.respondingMemberId,
-      subjectMemberId: note.memberId,
-      payload: {
-        'invoice_id': note.id,
-        'number': note.number,
-        'amount_cents': amount,
-        'note': text.trim(),
-        'part_cents': ?amountCents,
-        if (day != null) 'day': isoDay(day),
-        'way': ?way?.wire,
-      },
-      status: EventStatus.pending,
-      createdAt: m.clock(),
-    ),
+  return events.requestRefund(
+    workspaceId: note.workspaceId,
+    subjectMemberId: note.memberId,
+    at: m.clock(),
+    payload: {
+      'invoice_id': note.id,
+      'number': note.number,
+      'amount_cents': amount,
+      'note': text.trim(),
+      'part_cents': ?amountCents,
+      if (day != null) 'day': isoDay(day),
+      'way': ?way?.wire,
+    },
   );
-  return id;
 }
 
 /// Pays [note] back, whole or the part [amountCents], on [day] (today when null), the way [way]. The way credit pays

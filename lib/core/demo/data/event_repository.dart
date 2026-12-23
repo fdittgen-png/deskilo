@@ -338,6 +338,38 @@ class FakeEventRepository implements EventRepository {
 
   var _nextEventId = 1;
 
+  /// Whether a payout of the credit note [invoiceId] waits for its decision.
+  bool refundWaits(String invoiceId) => events.any(
+    (e) =>
+        e.type == EventType.refund &&
+        e.status == EventStatus.pending &&
+        e.payload['invoice_id'] == invoiceId,
+  );
+
+  /// Files the request to pay a credit note back with its [payload]; answers its id.
+  String requestRefund({
+    required String workspaceId,
+    required String subjectMemberId,
+    required DateTime at,
+    required Map<String, dynamic> payload,
+  }) {
+    final id = 'refund-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: id,
+        workspaceId: workspaceId,
+        type: EventType.refund,
+        action: EventAction.created,
+        actorMemberId: respondingMemberId,
+        subjectMemberId: subjectMemberId,
+        payload: payload,
+        status: EventStatus.pending,
+        createdAt: at,
+      ),
+    );
+    return id;
+  }
+
   @override
   Future<String> requestInvoiceWriteoff(
     String invoiceId, {

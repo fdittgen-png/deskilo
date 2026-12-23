@@ -5,7 +5,6 @@
 // language its business has today (0753); the goods it credits return to the main store, go to the place chosen for them
 // or stay with the customer, no more than the
 // deliveries took when they left on deliveries (#4561).
-import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;

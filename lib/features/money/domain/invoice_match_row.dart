@@ -36,14 +36,6 @@ CreditNoteRefund creditNoteRefundOf(JsonReader row) => CreditNoteRefund(
   byName: row.stringOr('by_name'),
 );
 
-/// [rows] by their credit note, the first day first.
-Map<String, List<CreditNoteRefund>> creditNoteRefundsByNote(Iterable<CreditNoteRefund> rows) {
-  final out = <String, List<CreditNoteRefund>>{};
-  for (final r in rows.toList()..sort((a, b) => a.paidAt.compareTo(b.paidAt))) {
-    out.putIfAbsent(r.invoiceId, () => []).add(r);
-  }
-  return out;
-}
 
 DateTime? _day(String? iso) => iso == null ? null : DateTime.parse(iso);
 
