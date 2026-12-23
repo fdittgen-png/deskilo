@@ -19042,6 +19042,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Appuntamenti';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Fissi quanto guadagna un insegnante autonomo per sessione o per ora. Ogni mese conferma un rendiconto per fornitore, dovuto una sola volta, che la fattura arrivi prima o dopo. Richiede le fatture dei fornitori.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle =>
+      'Compensi degli insegnanti autonomi';
+
+  @override
   String get featureSessionNoticesDesc =>
       'Chi ha prenotato una sessione viene avvisato nel proprio account e con una notifica: prenotazione confermata, un promemoria prima dell’inizio, un posto tenuto per lui dalla lista d’attesa, una sessione annullata. Ognuno sceglie se ricevere la conferma e il promemoria. Chi tiene una sessione viene avvisato quando qualcuno prenota o annulla dopo il termine di annullamento, e quando viene annullata per poche prenotazioni.';
 
@@ -40882,6 +40890,72 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa voce dell\'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'Il documento di questo rendiconto è già approvato. Registri prima una nota di credito del fornitore, poi colleghi la fattura';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Questo rendiconto è confermato. Lo corregga nel prossimo';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Un altro rendiconto aperto corregge già questa sessione';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Controlli l’importo, le date e il testo';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Scelga una fattura aperta e non pagata di questo fornitore, nella stessa valuta, che nessun altro rendiconto usa';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La fattura approvata di questo rendiconto non può essere sostituita';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Un rendiconto non può essere negativo. Tenga la deduzione per uno successivo, o chieda al fornitore una nota di credito';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Nessun insegnante autonomo lavora tramite questo fornitore';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Solo un insegnante autonomo o messo a disposizione riceve un compenso, non un dipendente né il titolare';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Questa sessione è già stata conteggiata con quel compenso';
+
+  @override
+  String get refusalSessionFeeOther => 'Il compenso è stato rifiutato';
+
+  @override
+  String get refusalSessionFeePeriod => 'Questo periodo non è ancora finito';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Un’altra regola per lo stesso lavoro vale già in uno di questi giorni. La termini prima';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Un rendiconto confermato è stato fatto con questa regola. La termini e ne aggiunga una nuova';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Questo fornitore è archiviato. Lo ripristini prima';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Alcune sessioni di questo periodo non sono ancora chiuse o non hanno contratto né compenso. Le sistemi, o le lasci per un rendiconto successivo';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Questo elemento non è più qui. Riapra i compensi e scelga di nuovo';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Queste date si sovrappongono a una sospensione dello stesso carnet.';
 
@@ -47327,6 +47401,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registratore fiscale obbligatorio';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Attendere la fattura dell’insegnante';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Creare il documento da approvare';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mese';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Prenotare un posto';
 
   @override
@@ -47993,6 +48078,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Creare subito il documento da approvare per l’importo confermato, oppure non crearne nessuno e attendere la fattura dell’insegnante. In entrambi i casi il compenso è dovuto una sola volta.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'Il periodo coperto da un rendiconto dei compensi. Una sessione conta nel periodo del giorno in cui inizia, all’ora dell’azienda.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48733,6 +48826,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Lezioni: attesa prima di tenere di nuovo una lezione';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Compensi: alla conferma di un rendiconto';
+
+  @override
+  String get settingLabelSessionsFeePeriod => 'Compensi: un rendiconto per';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

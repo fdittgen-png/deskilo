@@ -29551,6 +29551,18 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get featureSessionAppointmentsTitle;
 
+  /// what the feature switch sessionFreelanceFees does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.'**
+  String get featureSessionFreelanceFeesDesc;
+
+  /// the name of the feature switch sessionFreelanceFees
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance teachers’ fees'**
+  String get featureSessionFreelanceFeesTitle;
+
   /// #3639 what the feature does
   ///
   /// In en, this message translates to:
@@ -63348,6 +63360,108 @@ abstract class AppLocalizations {
   /// **'This timetable entry was changed meanwhile: open it again to see what it holds now.'**
   String get refusalSessionEntryChanged;
 
+  /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  String get refusalSessionFeeBillApproved;
+
+  /// refusal DKO18 statement_confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'This statement is confirmed. Correct it on the next one'**
+  String get refusalSessionFeeConfirmed;
+
+  /// refusal DKO18 corrected_elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Another open statement already corrects this session'**
+  String get refusalSessionFeeCorrectedElsewhere;
+
+  /// refusal DKO18 basis, amount, dates, label, line_kind, period_missing
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amount, the dates and the text'**
+  String get refusalSessionFeeEntry;
+
+  /// refusal DKO18 invoice_other_supplier, invoice_not_live, invoice_linked, invoice_currency, invoice_paid
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses'**
+  String get refusalSessionFeeInvoice;
+
+  /// refusal DKO18 document_approved
+  ///
+  /// In en, this message translates to:
+  /// **'The approved invoice of this statement cannot be exchanged'**
+  String get refusalSessionFeeInvoiceApproved;
+
+  /// refusal DKO18 negative_total
+  ///
+  /// In en, this message translates to:
+  /// **'A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note'**
+  String get refusalSessionFeeNegative;
+
+  /// refusal DKO18 supplier_without_teacher
+  ///
+  /// In en, this message translates to:
+  /// **'No freelance teacher works through this supplier'**
+  String get refusalSessionFeeNoTeacher;
+
+  /// refusal DKO18 engagement_not_freelance
+  ///
+  /// In en, this message translates to:
+  /// **'Only a freelance or supplied teacher earns a fee, not an employee or the owner'**
+  String get refusalSessionFeeNotFreelance;
+
+  /// refusal DKO18 nothing_to_correct
+  ///
+  /// In en, this message translates to:
+  /// **'This session was already stated at that fee'**
+  String get refusalSessionFeeNothingToCorrect;
+
+  /// refusal DKO18 a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The fee was refused'**
+  String get refusalSessionFeeOther;
+
+  /// refusal DKO18 period_future, period_running
+  ///
+  /// In en, this message translates to:
+  /// **'This period is not over yet'**
+  String get refusalSessionFeePeriod;
+
+  /// refusal DKO18 rule_overlap
+  ///
+  /// In en, this message translates to:
+  /// **'Another rule for the same work already runs on one of these days. End it first'**
+  String get refusalSessionFeeRuleOverlap;
+
+  /// refusal DKO18 rule_used
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed statement was made with this rule. End it and add a new one'**
+  String get refusalSessionFeeRuleUsed;
+
+  /// refusal DKO18 supplier_archived
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier is archived. Restore it first'**
+  String get refusalSessionFeeSupplierArchived;
+
+  /// refusal DKO18 to_settle
+  ///
+  /// In en, this message translates to:
+  /// **'Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement'**
+  String get refusalSessionFeeToSettle;
+
+  /// refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer here. Open the fees again and choose once more'**
+  String get refusalSessionFeeUnknown;
+
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
   /// In en, this message translates to:
@@ -72890,6 +73004,24 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// the choice await of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the teacher’s invoice'**
+  String get settingChoiceSessionsFeeOnConfirmAwait;
+
+  /// the choice generate of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve'**
+  String get settingChoiceSessionsFeeOnConfirmGenerate;
+
+  /// the choice month of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'A month'**
+  String get settingChoiceSessionsFeePeriodMonth;
+
   /// choice of sessions.join_mode: a place is booked
   ///
   /// In en, this message translates to:
@@ -73921,6 +74053,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
+
+  /// what the setting sessions.fee_on_confirm does
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.'**
+  String get settingHintSessionsFeeOnConfirm;
+
+  /// what the setting sessions.fee_period does
+  ///
+  /// In en, this message translates to:
+  /// **'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.'**
+  String get settingHintSessionsFeePeriod;
 
   /// The hint of that setting.
   ///
@@ -75073,6 +75217,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// the name of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: when a statement is confirmed'**
+  String get settingLabelSessionsFeeOnConfirm;
+
+  /// the name of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: one statement for'**
+  String get settingLabelSessionsFeePeriod;
 
   /// The setting: whether people who are no members may buy a pass for a class.
   ///

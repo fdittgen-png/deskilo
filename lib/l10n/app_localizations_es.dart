@@ -19012,6 +19012,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Citas';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Fije lo que gana un profesor autónomo por sesión o por hora. Cada mes confirma una liquidación por proveedor, y se debe una sola vez, llegue la factura antes o después. Requiere las facturas de proveedores.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle =>
+      'Honorarios de profesores autónomos';
+
+  @override
   String get featureSessionNoticesDesc =>
       'Quien reservó una sesión recibe un aviso en su cuenta y por notificación: reserva confirmada, un recordatorio antes del inicio, una plaza guardada para él desde la lista de espera, una sesión cancelada. Cada persona elige si recibe la confirmación y el recordatorio. Quien imparte una sesión recibe un aviso cuando alguien reserva o cancela después del plazo de cancelación, y cuando se cancela por falta de reservas.';
 
@@ -40809,6 +40817,72 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta entrada del horario se ha cambiado mientras tanto: vuelva a abrirla.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'El documento de esta liquidación ya está aprobado. Registre primero una nota de abono del proveedor y después vincule la factura';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Esta liquidación está confirmada. Corríjala en la siguiente';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Otra liquidación abierta ya corrige esta sesión';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Compruebe el importe, las fechas y el texto';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Elija una factura abierta y sin pagar de este proveedor, en la misma moneda, que ninguna otra liquidación use';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La factura aprobada de esta liquidación no se puede cambiar';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Una liquidación no puede ser negativa. Guarde la deducción para una posterior, o pida al proveedor una nota de abono';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Ningún profesor autónomo trabaja a través de este proveedor';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Solo un profesor autónomo o cedido cobra honorarios, no un empleado ni el propietario';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Esta sesión ya se liquidó con ese importe';
+
+  @override
+  String get refusalSessionFeeOther => 'Los honorarios fueron rechazados';
+
+  @override
+  String get refusalSessionFeePeriod => 'Este período aún no ha terminado';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Otra regla para el mismo trabajo ya se aplica en uno de estos días. Termínela primero';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Una liquidación confirmada se hizo con esta regla. Termínela y añada una nueva';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Este proveedor está archivado. Restáurelo primero';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Algunas sesiones de este período aún no están cerradas o no tienen contrato ni honorarios. Resuélvalas, o déjelas para una liquidación posterior';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Esto ya no está aquí. Abra de nuevo los honorarios y elija otra vez';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Estas fechas se solapan con una congelación del mismo bono.';
 
@@ -47236,6 +47310,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Caja fiscal obligatoria';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Esperar la factura del profesor';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Crear el documento por aprobar';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mes';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Reservar una plaza';
 
   @override
@@ -47902,6 +47987,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Cuánto espera una persona antes de reservar de nuevo una clase después de que una de sus reservas sin pagar haya vencido o se haya liberado. 0 lo permite de inmediato.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Crear enseguida el documento por aprobar con el importe confirmado, o no crear ninguno y esperar la factura del profesor. En ambos casos los honorarios se deben una sola vez.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'El período que cubre una liquidación de honorarios. Una sesión cuenta en el período del día en que empieza, según la hora de la empresa.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48643,6 +48736,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Clases: espera antes de reservar de nuevo una clase';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Honorarios: al confirmar una liquidación';
+
+  @override
+  String get settingLabelSessionsFeePeriod =>
+      'Honorarios: una liquidación para';
 
   @override
   String get settingLabelSessionsGuestPurchases =>
