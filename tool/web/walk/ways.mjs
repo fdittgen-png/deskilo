@@ -258,9 +258,9 @@ export async function addCustomer(person, t, customer) {
 
 /**
  * Offers [lines] to [customer], records that they accepted and issues the invoice of the quote, which is [total] cents.
- * A line is {text, quantity, price} with the price before VAT, at the usual rate. It is the way to an invoice for a
- * customer who is no member; the feature for customer quotes is on, the one for sales orders off. It ends on the page
- * of the invoice.
+ * A line is {text, quantity, price}: so many pieces, with the price before VAT, at the usual rate. It is the way to an
+ * invoice for a customer who is no member; the feature for customer quotes is on, the one for sales orders off. It ends
+ * on the page of the invoice.
  */
 export async function invoiceByQuote(person, t, { customer, lines, total }) {
   await person.step('starts a quote for "' + customer + '"', async (app) => {
@@ -273,6 +273,7 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
       await app.fill(t('standaloneInvoiceLineDescription'), line.text, { nth: -1 });
       await app.fill(t('standaloneInvoiceLineQuantity'), line.quantity, { nth: -1 });
+      await app.choose(t('standaloneInvoiceLineUnit'), t('standaloneUnitPiece'), { nth: -1 });
       await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
       await app.set(t('standaloneInvoiceLineGross'), false, { nth: -1 });
     });

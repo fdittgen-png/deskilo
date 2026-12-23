@@ -46,7 +46,7 @@ jobs:
     outputs:
       list: ${{ steps.check.outputs.list }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The paths never reach a shell as text of the workflow: they come in
       # through the environment and are refused unless each one is a test
       # path that exists on this branch. Only this checked list goes on.
@@ -88,7 +88,7 @@ jobs:
       matrix:
         path: ${{ fromJSON(needs.paths.outputs.list) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The versions and the cache quality.yml uses: the same toolchain says
       # the same thing.
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -96,7 +96,7 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -116,7 +116,7 @@ jobs:
           CODE: ${{ steps.tests.outputs.code }}
           CHECKED_PATH: ${{ matrix.path }}
         run: python3 scripts/branch_check_summary.py branch-check.jsonl "${CODE:-1}" "$CHECKED_PATH" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: branch-check-${{ strategy.job-index }}

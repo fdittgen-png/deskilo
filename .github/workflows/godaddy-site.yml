@@ -68,13 +68,13 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Building $sha"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
 
       # subosito/flutter-action v2.23.0, pinned to its commit.
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -88,7 +88,7 @@ jobs:
           flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href /app/
           dart run tool/task_tool_manifest.dart
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-build
           path: build/web
@@ -101,19 +101,19 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: web-build
           path: web
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.SITE_BRANCH }}
           path: site
 
       # The smoke script follows the dispatched workflow revision even when
       # the caller deliberately builds an older application ref.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: source
@@ -137,7 +137,7 @@ jobs:
           SOURCE_SHA: ${{ needs.build.outputs.sha }}
         run: bash source/scripts/godaddy_site_smoke.sh site "$SOURCE_SHA"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: deskilo-site-${{ needs.build.outputs.sha }}
           path: deskilo-site.zip
