@@ -17,15 +17,17 @@ const ROOM = 'Ground floor › Main room';
 // A rental price has 20 % VAT in it. The parking place: 1 month × 90.00 = 90.00, which is 75.00 + 15.00.
 const PARKING_PRICE = '90.00';
 const PARKING_RENT = 9000;
+const PARKING_NET = 7500;
 // The room: 2 hours × 24.00 = 48.00, which is 40.00 + 8.00.
 const ROOM_PRICE = '24.00';
 const ROOM_RENT = 4800;
+const ROOM_NET = 4000;
 // Together 90.00 + 48.00 = 138.00: 75.00 + 40.00 = 115.00 before VAT and 15.00 + 8.00 = 23.00 VAT.
 const NET = 11500;
 const VAT = 2300;
 const INVOICE = 13800;
 
-const RENTS_ROOM = 'chooses two hours in the room for the customer';
+const FINDS_RENT = 'finds the rent that is not invoiced yet';
 // What the invoices are to say of rent that is on no invoice yet: "Atelier Plume · 2 rentals · €138.00 incl. VAT".
 const OPEN_RENT = '2 rentals';
 
@@ -56,24 +58,29 @@ async function setPrice(owner, t, { place, unit, price }) {
 }
 
 /**
- * Rents [place] to the customer for [count] times [unit] and compares the rent with [rent] before agreeing to it. The
- * start stays as offered, an hour from now, and the length is set in the form: so it works at any hour, past midnight
- * too. [words] name the step that asks the server for the price, which it does as soon as the form opens.
+ * Rents [place] to the customer for [count] times [unit] at [price] and compares the rent and what it is before VAT with
+ * [rent] and [net] before agreeing to it. [entry] is its line in the form's list, which stands under the name of its
+ * floor. The start stays as offered, the next full hour, and the end is a length: so it works at any hour, past midnight
+ * too.
  */
-async function rentOut(owner, t, { place, unit, count, rent, words }) {
-  await owner.step(words, async (app) => {
-    await app.choose(t('spaceRentalPlaceToRent'), place);
+async function rentOut(owner, t, { place, entry, unit, count, price, rent, net }) {
+  const counted = count + ' × ' + unit + ' · €' + price;
+  await owner.step('chooses ' + count + ' × ' + unit + ' on "' + place + '" for the customer', async (app) => {
     await app.tap(t('spaceRentalRentOut'));
-    await app.see(t('planUntilLabel')); // the sheet with the time is open
-    await app.tap(t('planReserveButton'), { nth: -1 }); // the menu has a "Reserve" of its own, further up
-    await app.see(t('spaceRentalTaskTitle', { place }));
+    await app.see(t('spaceRentalPriceWaits'));
     await app.idle(); // the customers are read meanwhile
-    await app.choose(t('billingCustomersTitle'), TENANT);
+    await app.choose(t('invoicingColCustomer'), TENANT);
+    await app.tap(t('spaceRentalPlaceToRent'));
+    await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
+    await app.tap(entry);
+    await app.see(t('spaceRentalTaskTitle', { place }));
     await app.choose(t('spaceRentalLength'), unit);
     await app.fill(t('spaceRentalLengthCount'), String(count));
-    await app.see(count + ' × ' + unit);
+    await app.see(counted);
   });
-  await owner.expectAmount(fixedWords(t('spaceRentalCharged')), rent); // "Charged €90.00: 1 × month · €90.00"
+  // "2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)"
+  await owner.expectAmount(counted + ' =', rent);
+  await owner.expectAmount(t('spaceRentalAmountVat').split('{rate}')[1].split('{net}')[0].trim(), net);
   await owner.step('rents out "' + place + '"', async (app) => {
     await app.tap(t('spaceRentalRentOut'), { nth: -1 }); // the page behind the form has the same button
     await app.see(t('spaceRentalDone', { customer: TENANT }));
@@ -84,7 +91,7 @@ async function rentOut(owner, t, { place, unit, count, rent, words }) {
 async function invoiceRent(owner, t) {
   await startOver(owner, t); // the invoices may have been read before the rent was charged
   const invoices = (app) => open(app, [t('uxNavSales')], t('featureInvoicing'));
-  await owner.step('finds the rent that is not invoiced yet', async (app) => {
+  await owner.step(FINDS_RENT, async (app) => {
     await invoices(app);
     await app.see(OPEN_RENT);
   });
@@ -110,9 +117,9 @@ async function invoiceRent(owner, t) {
 export default {
   name: 'rent',
   people: ['owner'],
-  // The price by the hour is not found for anybody who is signed in; by the month it is.
-  expectedToFail: 5462,
-  failsAt: RENTS_ROOM,
+  // The rent is charged to the customer's account, and no page of the invoices offers it.
+  expectedToFail: 5467,
+  failsAt: FINDS_RENT,
   async run({ owner, t }) {
     const month = t('spaceRentalUnitMonth');
     const hour = t('roomOfferUnitHour');
@@ -133,13 +140,15 @@ export default {
     await setPrice(owner, t, { place: ROOM, unit: hour, price: ROOM_PRICE });
     await owner.step('goes on to renting out', async (app) => {
       await app.tap(t('spaceRentalRentOut'));
-      await app.see(t('spaceRentalPlaceToRent'));
+      await app.see(t('spaceRentalPageHint'));
     });
     await rentOut(owner, t, {
-      place: PARKING, unit: month, count: 1, rent: PARKING_RENT,
-      words: 'chooses a month on the parking place for the customer',
+      place: PARKING, entry: t('spaceRentalWholeFloor'), unit: month, count: 1, price: PARKING_PRICE,
+      rent: PARKING_RENT, net: PARKING_NET,
     });
-    await rentOut(owner, t, { place: ROOM, unit: hour, count: 2, rent: ROOM_RENT, words: RENTS_ROOM });
+    await rentOut(owner, t, {
+      place: ROOM, entry: ROOM.split(' › ')[1], unit: hour, count: 2, price: ROOM_PRICE, rent: ROOM_RENT, net: ROOM_NET,
+    });
     await invoiceRent(owner, t);
   },
 };
