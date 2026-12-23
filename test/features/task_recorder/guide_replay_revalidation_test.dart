@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #2593 C2 - a guide is not a permission. A booking guide started while the
-// person could book in workspace A asks again, now, before its command step
-// is attempted: a lost membership, a lost staff right or a feature turned off
-// refuses the attempt (the step stays open, the app's own command still
-// answers for itself), and an answer that comes back after the workspace
-// changed is never attributed to the new workspace.
+// #2593 C2 - a guide is not a permission, and no judge either. Whether the
+// person may do its commands is asked when it starts and when it goes on after
+// a pause; in between the app's own command answers for itself, and what it
+// confirmed counts. An answer that comes back after the workspace changed is
+// never attributed to the new workspace.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_replay.dart';
 import 'package:deskilo/features/task_recorder/guide/guide_runner.dart';
@@ -111,23 +110,36 @@ void main() {
     'membership lost': _facts(member: false),
     'feature turned off': _facts(feature: false),
   }.entries) {
-    test('${entry.key}: the attempt is refused and the step stays open', () {
+    test('${entry.key}: no start and no going on, but a confirmed answer '
+        'counts', () {
       final c = make();
-      final session = start(c);
-      c.read(_factsProvider.notifier).set(entry.value);
-      expect(session.action(RecorderActions.confirmBooking), isNull);
-      final state = c.read(guideSessionProvider);
-      expect(state.refusal, ReplayRefusal.notAllowed);
-      expect(state.run!.statusOf('g1'), GuideStepStatus.pending);
+      final facts = c.read(_factsProvider.notifier)..set(entry.value);
+      final session = c.read(guideSessionProvider.notifier);
+      expect(session.start(_bookingGuide()), isFalse);
+      facts.set(_facts());
+      start(c);
+      c.read(guideSessionProvider).run!.pause();
+      facts.set(entry.value);
+      expect(session.resume(), isFalse);
+      facts.set(_facts());
+      expect(session.resume(), isTrue);
+      facts.set(entry.value);
+      final token = session.action(RecorderActions.confirmBooking);
+      session.outcome(RecorderOutcomes.bookingConfirmed, token: token);
+      expect(c.read(guideSessionProvider).run!.state, GuideRunState.completed);
     });
   }
 
-  test('signed out there is no scope to ask in', () {
+  test('an answer that comes after signing out completes nothing', () {
     final c = make();
     final session = start(c);
+    final token = session.action(RecorderActions.confirmBooking);
     c.read(_factsProvider.notifier).set(null);
-    expect(session.action(RecorderActions.confirmBooking), isNull);
-    expect(c.read(guideSessionProvider).refusal, ReplayRefusal.noScope);
+    session.outcome(RecorderOutcomes.bookingConfirmed, token: token);
+    expect(
+      c.read(guideSessionProvider).run!.statusOf('g1'),
+      GuideStepStatus.pending,
+    );
   });
 
   test('an answer that comes back in another workspace completes nothing', () {
@@ -140,8 +152,12 @@ void main() {
     final run = c.read(guideSessionProvider).run!;
     expect(run.statusOf('g1'), GuideStepStatus.pending);
     expect(run.uncertain, isTrue);
-    expect(run.state, GuideRunState.running);
-    // Asking again in the new workspace is a new attempt, authorised there.
+    // The guide belongs to the first workspace: it waits, and goes on there.
+    expect(run.state, GuideRunState.paused);
+    expect(session.action(RecorderActions.confirmBooking), isNull);
+    expect(session.resume(), isFalse);
+    c.read(_factsProvider.notifier).set(_facts());
+    expect(session.resume(), isTrue);
     final again = session.action(RecorderActions.confirmBooking);
     expect(again, isNotNull);
     session.outcome(RecorderOutcomes.bookingConfirmed, token: again);

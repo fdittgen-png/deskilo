@@ -617,6 +617,10 @@
   "@negotiationProposed": {
     "description": "Shown as a text in negotiation card (money)."
   },
+  "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
+  "@negotiationNotProposed": {
+    "description": "Shown as a message when a proposed price could not be sent (money)."
+  },
   "negotiationPendingBadge": "awaiting validation",
   "@negotiationPendingBadge": {
     "description": "Shown as a button or chip label in negotiation card (money)."

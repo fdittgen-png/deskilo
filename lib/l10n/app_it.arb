@@ -11697,6 +11697,16 @@
   "guideHostDone": "Fatto",
   "guideHostFillField": "Compili il campo evidenziato, poi esca.",
   "guideHostFillLabel": "Compili «{label}», poi esca dal campo.",
+  "guideHostGoOnWithout": "Continua senza questo passo",
+  "guideHostGoneThrough": "{count, plural, one{Percorso concluso, {count} passo tralasciato.} other{Percorso concluso, {count} passi tralasciati.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Legga questo, poi lo segni come fatto.",
   "guideHostManual": "Esegua Lei questo passo, poi lo segni come fatto.",
   "guideHostManualAt": "Completi questo passaggio su «{form}», poi lo contrassegni come fatto.",
@@ -11716,6 +11726,27 @@
   "guideHostNotOnScreen": "Apra la pagina del passaggio e segua i passaggi precedenti per mostrare questo controllo.",
   "guideHostOpenLabel": "Apra «{label}».",
   "guideHostOpenScreen": "Apra la schermata successiva.",
+  "guideHostPausedBack": "In pausa: Lei è di nuovo in «{business}». La guida può continuare.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "In pausa: questa guida appartiene a «{business}» e ora Lei è in «{current}». Torni in «{business}» per continuare.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "In pausa: il registratore di attività è disattivato in questo spazio.",
   "guideHostPausedScope": "In pausa: l'account o lo spazio è cambiato. La guida continua solo dove è iniziata.",
   "guideHostRecovery": "È stato rifiutato. Segua questi passi, poi riprovi.",
@@ -11736,6 +11767,7 @@
   "guideHostSkip": "Salta",
   "guideHostStatusAcknowledged": "Preso atto",
   "guideHostStatusDone": "Fatto",
+  "guideHostStatusPassed": "Non visto",
   "guideHostStatusPending": "Da fare",
   "guideHostStatusSkipped": "Saltato",
   "guideHostStatusWaiting": "In attesa",
@@ -17977,6 +18009,7 @@
   "negotiationItemsHint": "Un prezzo unitario per questo membro; vuoto mantiene il catalogo.",
   "negotiationKeepCurrent": "Mantieni attuale",
   "negotiationMineColumn": "Le mie",
+  "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
   "negotiationOccupation": "Occupazione",
   "negotiationOccupationHint": "La quota di giorni di apertura inclusa ogni mese; applicata al membro una volta convalidata.",
   "negotiationOnTariff": "È alla tariffa dello spazio.",
@@ -21594,6 +21627,10 @@
   "readStateOffline": "Nessuna connessione. Controlli la rete e riprovi.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Questa parte ha richiesto troppo tempo",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Chi: {who}",
   "readinessActorAdministrator": "Un amministratore del database",
@@ -25318,6 +25355,10 @@
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
   "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
   "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
+  "sessionPlannerLoading": "Caricamento delle lezioni…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nuovo corso",
   "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
   "sessionPlannerOnline": "A distanza",
@@ -26377,7 +26418,7 @@
   "settingHintTraceTimingMinMs": "Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.",
   "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
   "settingHintTraceTimingsPerHour": "Quanti tempi dei moduli una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Quelli successivi di quell'ora vengono scartati, mai messi in coda. 0 disattiva i tempi dei moduli per tutti.",
-  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
+  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati una volta al giorno.",
   "settingHintVatViesEvidenceDays": "Giorni in cui un controllo valido della partita IVA resta abbastanza recente da fungere da prova su una nuova fattura. Un valore più breve richiede prima un nuovo controllo; non prova che un’operazione sia valida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

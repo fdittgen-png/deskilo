@@ -55,7 +55,7 @@ const _allowed = <String, Map<String, Allowed>>{
       2,
       'a machine key: a latitude and a longitude in a map link',
     ),
-    'lib/features/money/presentation/widgets/negotiation_card.dart': (
+    'lib/features/money/presentation/widgets/price_negotiation_sheet.dart': (
       1,
       'the text of a discount input field, not a display',
     ),

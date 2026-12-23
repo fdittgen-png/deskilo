@@ -9,14 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderBase;
 
-import '../cache/read_failure.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
 import 'inline_banner.dart';
 import 'loading_view.dart';
+import 'read_failure_words.dart';
 
 /// The failed read of [error], in words a person can act on: no connection,
-/// no access, or a plain failure; with "Try again" repeating the same read.
+/// too long, no access, or a plain failure ([readFailureWords]); with "Try again" repeating the same read.
 /// Announced once when it appears (a live region), never the list around it.
 class ReadFailureBanner extends StatelessWidget {
   const ReadFailureBanner({
@@ -41,11 +41,9 @@ class ReadFailureBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final (icon, text) = switch (classifyReadFailure(error)) {
-      _ when refusal != null => (Icons.lock_outline, refusal!),
-      ReadFailure.transient => (Icons.cloud_off_outlined, l10n.readStateOffline),
-      ReadFailure.denied => (Icons.lock_outline, l10n.readStateDenied),
-      ReadFailure.other => (Icons.error_outline, l10n.readStateFailed),
+    final (:icon, :text) = switch (refusal) {
+      final words? => (icon: Icons.lock_outline, text: words),
+      null => readFailureWords(l10n, error),
     };
     return Semantics(
       liveRegion: true,

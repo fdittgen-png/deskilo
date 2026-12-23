@@ -315,8 +315,6 @@
 
       "lib/features/money/presentation/widgets/invoice_template_editor_actions.dart": 2,
 
-      "lib/features/money/presentation/widgets/negotiation_card.dart": 1,
-
       "lib/features/money/presentation/widgets/payment_terms_card.dart": 1,
 
       "lib/features/money/presentation/widgets/register_payment_sheet.dart": 1,
@@ -835,7 +833,6 @@
     {"id":"lib/features/money/presentation/widgets/invoice_archive_tab.dart#_InvoiceArchiveTabState._body(BuildContext context,AppLocalizations l10n,List<Invoice> invoices)","cog":38,"cyc":33,"len":123,"params":3},
     {"id":"lib/features/money/presentation/widgets/invoice_sheet_actions.dart#InvoiceSheetActions._button(BuildContext context,{required String key,required IconData icon,required String label,required InvoiceAction action,bool primary,bool danger})","cog":5,"cyc":6,"len":46,"params":7},
     {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#NegotiationCard.build(BuildContext context,WidgetRef ref)","cog":30,"cyc":22,"len":166,"params":2},
-    {"id":"lib/features/money/presentation/widgets/negotiation_card.dart#showPriceNegotiationSheet(BuildContext context,WidgetRef ref,{required String memberId,required String memberName,required MoneyFormat currency,bool readOnly})","cog":47,"cyc":33,"len":218,"params":6},
     {"id":"lib/features/money/presentation/widgets/purchases_sheet.dart#showPurchasesSheet(BuildContext context,String workspaceId,{required bool canCapture,bool canPay,bool canDecide,bool canOffset,bool toPay})","cog":0,"cyc":1,"len":22,"params":7},
     {"id":"lib/features/money/presentation/widgets/settlement_sheet.dart#_SettlementWizardState.build(BuildContext context)","cog":32,"cyc":18,"len":107,"params":1},
     {"id":"lib/features/plan/presentation/widgets/admin_seat_actions.dart#runAdminSeatActions(BuildContext context,WidgetRef ref,{required Seat seat,required Reservation other,required String name,required bool offerCheckIn,required int? stepMinutes,bool offerMessage,bool offerCheckOut,required void Function() afterWrite})","cog":6,"cyc":7,"len":50,"params":10},
