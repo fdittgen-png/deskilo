@@ -180,7 +180,9 @@ void main() {
     expect(_k('invoice-page-unreadable'), findsNothing);
 
     held.complete();
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     expect(_k('invoice-page-unreadable'), findsNothing);
     expect(
       find.descendant(

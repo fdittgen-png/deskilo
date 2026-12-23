@@ -82,6 +82,7 @@ class InvoicePage extends ConsumerWidget {
 
   /// Whether the list of invoices has its last word. An invoice issued a moment ago is not in the list from before: while
   /// that is read again, a missing invoice is not yet an unreadable one.
+  // #4414 kept: an invoice no longer readable says so on its page
   static bool _hasAnswered(AsyncValue<List<Invoice>> read) => read.hasError || read.hasValue && !read.isLoading;
 
   /// The page before its invoice is read, or once it cannot be: a way out.
@@ -137,7 +138,6 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        // #4414 kept: an invoice no longer readable says so on its page
         unreadable: invoice == null && _hasAnswered(read),
       );
     }
