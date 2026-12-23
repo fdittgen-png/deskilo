@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/money/demo_invoice_action_commands.dart';
+import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
@@ -26,6 +27,7 @@ import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/invoices.dart' show seededMoney;
+import '../../helpers/test_session.dart';
 
 /// The Demo's commands, counted: what was sent under which request, an answer
 /// held back, one that gets lost and a refusal.
@@ -88,9 +90,7 @@ Future<void> _amount(WidgetTester tester, String text) async {
 
 /// Chooses the way [wire] from the list.
 Future<void> _way(WidgetTester tester, String wire) async {
-  await _tap(tester, 'pay-back-way');
-  await tester.tap(_k('pay-back-way-$wire').last);
-  await tester.pumpAndSettle();
+  await _tap(tester, 'pay-back-way-$wire');
 }
 
 Future<void> _submit(WidgetTester tester) => _tap(tester, 'pay-back-submit');
@@ -101,6 +101,13 @@ Future<void> _submitLost(WidgetTester tester) async {
   await tester.tap(_k('pay-back-submit'));
   await _frames(tester);
   await _tap(tester, 'invoice-action-unknown-close');
+}
+
+/// Leaves the edited form: Cancel, and yes to the question about its entries.
+Future<void> _leave(WidgetTester tester) async {
+  await _tap(tester, 'form-sheet-cancel');
+  await _tap(tester, 'unsaved-changes-discard');
+  expect(_k('pay-back-amount'), findsNothing, reason: 'the form is closed');
 }
 
 /// Every text on screen shows all of its words.
@@ -118,9 +125,11 @@ void main() {
   late _Commands commands;
   late Invoice note;
   late FakeEventRepository events;
+  late TestSession session;
 
   setUp(() async {
     events = FakeEventRepository();
+    session = TestSession();
     money = await seededMoney(matched: false, events: events);
     note = money.invoices.single.copyWith(
       id: 'note',
@@ -156,9 +165,11 @@ void main() {
         invoiceReceiptActionsProvider.overrideWithValue(
           InvoiceReceiptActions(commands, money.invoiceQueries),
         ),
+        session.override,
         ...overrides,
       ],
     );
+    session.follow(ProviderScope.containerOf(tester.element(find.byType(InvoicePage))));
     await tester.pumpAndSettle();
   }
 
@@ -317,7 +328,7 @@ void main() {
     commands.loseAnswer = true;
     await _submitLost(tester);
     await _submitLost(tester);
-    await _tap(tester, 'form-sheet-cancel');
+    await _leave(tester);
     await open(tester);
     // The entries rest as they were sent.
     await tester.tap(_k('pay-back-amount'), warnIfMissed: false);
@@ -329,6 +340,55 @@ void main() {
     expect(commands.sent.toSet(), hasLength(1), reason: 'the same request and entries');
     expect(find.text('Paid back: €100.00'), findsOneWidget);
     expect(due(), 7760);
+  });
+
+  testWidgets('an unanswered payout belongs to the account that sent it: another account starts anew', (tester) async {
+    await pump(tester);
+    await open(tester);
+    await _amount(tester, '100');
+    commands.loseAnswer = true;
+    await _submitLost(tester);
+    await _leave(tester);
+    session.signIn('user-2');
+    await tester.pumpAndSettle();
+    commands.loseAnswer = false;
+    await open(tester);
+    expect(
+      tester
+          .widget<EditableText>(find.descendant(of: _k('pay-back-amount'), matching: find.byType(EditableText)))
+          .controller
+          .text,
+      '177.60',
+    );
+    await _submit(tester);
+    expect([for (final s in commands.sent) s.cents], [10000, 17760]);
+    expect(commands.sent.map((s) => s.request).toSet(), hasLength(2));
+  });
+
+  testWidgets('the session read again for the same account keeps the unanswered payout', (tester) async {
+    await pump(tester);
+    await open(tester);
+    await _amount(tester, '100');
+    commands.loseAnswer = true;
+    await _submitLost(tester);
+    await _leave(tester);
+    ProviderScope.containerOf(tester.element(find.byType(InvoicePage))).invalidate(authStateProvider);
+    await tester.pumpAndSettle();
+    commands.loseAnswer = false;
+    await open(tester);
+    await _submit(tester);
+    expect(commands.sent, hasLength(2));
+    expect(commands.sent.toSet(), hasLength(1), reason: 'the same request and entries');
+  });
+
+  testWidgets('another account signed in under the open form: nothing is sent, and it is said', (tester) async {
+    await pump(tester);
+    await open(tester);
+    session.signIn('user-2');
+    await tester.pumpAndSettle();
+    await _submit(tester);
+    expect(commands.sent, isEmpty);
+    expect(find.textContaining('Nothing was sent: the account that opened this form'), findsOneWidget);
   });
 
   testWidgets('a second tap and going back while the answer is outstanding: one command', (tester) async {

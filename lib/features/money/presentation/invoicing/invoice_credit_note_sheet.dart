@@ -26,6 +26,7 @@ import '../../application/issue_credit_note.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/outstanding_attempts.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../report_strings_l10n.dart';
 import '../standalone/line_unit_text.dart';
@@ -114,7 +115,7 @@ class InvoiceCreditNoteSheet {
 
   /// The credit notes whose answer is outstanding, this one among them from
   /// the moment it is sent until its outcome is known.
-  final Map<String, OutstandingCreditNote> _outstanding;
+  final OutstandingAttempts<OutstandingCreditNote> _outstanding;
 
   /// Whether the check was left to change the entries.
   bool _change = false;
@@ -251,7 +252,9 @@ class InvoiceCreditNoteSheet {
 
   /// Issues what is shown. The figures are read once more first: when they are
   /// no longer the shown ones, the new ones are shown and nothing is issued.
+  /// Nothing is sent once another account is signed in than the one that opened it.
   Future<String?> submit() async {
+    if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
     // What was shown when Issue was pressed is what is sent.
     final attempt = _attempt ??= CreditNoteAttempt(
       workspaceId: invoice.workspaceId,
@@ -267,6 +270,7 @@ class InvoiceCreditNoteSheet {
       if (problem != null) return problem;
       if (_figures != shown) return l10n.creditCheckChanged;
       if (!_step.context.mounted) return null;
+      if (!_outstanding.isSignedIn(_step)) return l10n.payBackAccountUnconfirmed;
     }
     _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices);
     final outcome = await _settle(attempt, await _issuance.issue(attempt));

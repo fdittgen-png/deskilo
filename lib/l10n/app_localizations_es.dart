@@ -33739,6 +33739,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get partyLinksAskedTitle => 'Profesores y proveedores';
 
   @override
+  String get payBackAccountUnconfirmed =>
+      'No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo.';
+
+  @override
   String get payBackAction => 'Devolver';
 
   @override

@@ -21,7 +21,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/amount_field.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/date_field.dart';
-import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/scoped_form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -29,6 +29,7 @@ import '../../../events/providers/event_providers.dart';
 import '../../application/invoice_action.dart';
 import '../../domain/invoice_balance.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
 import '../widgets/command_unknown_dialog.dart';
 import 'credit_note_held.dart';
@@ -143,8 +144,9 @@ class PayBackSheet {
   late WidgetRef _form;
 
   /// The payouts whose answer is outstanding, this one among them from the
-  /// moment it is sent until its outcome is known.
-  final Map<String, InvoiceActionAttempt> _outstanding;
+  /// moment it is sent until its outcome is known. They belong to the account
+  /// that opened the form.
+  final OutstandingAttempts<InvoiceActionAttempt> _outstanding;
 
   /// The days a payout may have: from the credit note's to today, both of the
   /// business.
@@ -234,6 +236,9 @@ class PayBackSheet {
   Future<({String? problem, bool applied})> _submit() async {
     const rests = (problem: null, applied: false);
     if (_asking) return rests;
+    if (!_outstanding.isSignedIn(_form)) {
+      return (problem: l10n.payBackAccountUnconfirmed, applied: false);
+    }
     final attempt = _attempt = _taken();
     _asking = true;
     _outstanding[note.id] = attempt;
@@ -429,19 +434,25 @@ class PayBackSheet {
       onChanged: (read) => _day = read,
     ),
     const FormGap(),
-    AppDropdownField<RefundWay>(
+    Text(l10n.payBackWay, style: Theme.of(_form.context).textTheme.titleSmall),
+    const FormGap.small(),
+    AppChoiceChips<RefundWay>(
       key: const ValueKey('pay-back-way'),
-      label: l10n.payBackWay,
-      value: _way,
-      items: [
-        for (final way in RefundWay.values)
-          if (refundWayName(l10n, way) case final name?) (way, name),
-      ],
-      itemKey: (way) => ValueKey('pay-back-way-${way.wire}'),
-      onChanged: (way) {
-        _way = way ?? _way;
+      selected: _way,
+      // recorder-key-exempt: each choice below carries its key
+      onSelected: (way) {
+        _way = way;
         refresh();
       },
+      choices: [
+        for (final way in RefundWay.values)
+          if (refundWayName(l10n, way) case final name?)
+            AppChoice(
+              value: way,
+              label: name,
+              key: ValueKey('pay-back-way-${way.wire}'),
+            ),
+      ],
     ),
     const FormGap(),
     AppTextField(

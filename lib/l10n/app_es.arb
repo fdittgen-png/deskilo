@@ -18638,6 +18638,7 @@
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "payBackAccountUnconfirmed": "No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo.",
   "payBackAction": "Devolver",
   "payBackAmount": "Importe",
   "payBackAmountHelp": "Todo o una parte",

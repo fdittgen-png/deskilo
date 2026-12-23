@@ -154,5 +154,9 @@
         "description": "the amount, arrives formatted"
       }
     }
+  },
+  "payBackAccountUnconfirmed": "Nothing was sent: the account that opened this form could not be confirmed. Close the form and open it again.",
+  "@payBackAccountUnconfirmed": {
+    "description": "In the form of a credit note or of paying it back, when another account is signed in or the session is being read"
   }
 }

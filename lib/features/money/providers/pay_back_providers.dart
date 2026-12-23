@@ -9,6 +9,7 @@ import '../../events/domain/workspace_event.dart';
 import '../../events/providers/event_providers.dart';
 import '../application/invoice_action.dart';
 import 'money_providers.dart';
+import 'outstanding_attempts.dart';
 
 /// Whether a payout of one credit note waits for a second person.
 enum PayBackWait {
@@ -105,8 +106,7 @@ final payBackReadProvider = Provider.autoDispose<PayBackRead>((ref) {
   );
 });
 
-/// The payouts that were sent and whose answer is not known, by credit note,
-/// kept while the app runs: a form opened again goes on with the same request.
-final outstandingPayBacksProvider = Provider<Map<String, InvoiceActionAttempt>>(
-  (_) => {},
-);
+/// The payouts that were sent and whose answer is not known, by credit note: a
+/// form opened again by the account that sent one goes on with its request.
+final outstandingPayBacksProvider =
+    outstandingAttemptsProvider<InvoiceActionAttempt>();

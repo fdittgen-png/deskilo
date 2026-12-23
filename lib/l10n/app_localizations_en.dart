@@ -33516,6 +33516,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyLinksAskedTitle => 'Teachers and suppliers';
 
   @override
+  String get payBackAccountUnconfirmed =>
+      'Nothing was sent: the account that opened this form could not be confirmed. Close the form and open it again.';
+
+  @override
   String get payBackAction => 'Pay back';
 
   @override

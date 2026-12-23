@@ -33812,6 +33812,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
 
   @override
+  String get payBackAccountUnconfirmed =>
+      'Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.';
+
+  @override
   String get payBackAction => 'Rimborsa';
 
   @override

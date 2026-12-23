@@ -33849,6 +33849,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
 
   @override
+  String get payBackAccountUnconfirmed =>
+      'Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut.';
+
+  @override
   String get payBackAction => 'Zurückzahlen';
 
   @override

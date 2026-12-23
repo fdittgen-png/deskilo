@@ -18638,6 +18638,7 @@
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinkTitle": "Eigenes Unternehmen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "payBackAccountUnconfirmed": "Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut.",
   "payBackAction": "Zurückzahlen",
   "payBackAmount": "Betrag",
   "payBackAmountHelp": "Alles oder ein Teil",

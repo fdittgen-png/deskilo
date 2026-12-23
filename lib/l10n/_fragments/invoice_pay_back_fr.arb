@@ -22,5 +22,6 @@
   "payBackUnread": "Impossible de lire ce qui a été remboursé et si un remboursement attend une seconde personne.",
   "creditStoryKept": "{amount} gardés en crédit",
   "creditStoryKeepWaits": "{amount} à garder en crédit, en attente de la seconde validation",
-  "payBackRecorded": "{amount} sont enregistrés. Impossible de lire si une seconde personne doit encore valider."
+  "payBackRecorded": "{amount} sont enregistrés. Impossible de lire si une seconde personne doit encore valider.",
+  "payBackAccountUnconfirmed": "Rien n’a été envoyé : le compte qui a ouvert ce formulaire n’a pas pu être confirmé. Fermez le formulaire et ouvrez-le de nouveau."
 }

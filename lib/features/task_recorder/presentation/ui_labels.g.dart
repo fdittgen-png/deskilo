@@ -8874,6 +8874,7 @@ Map<String, _Getter> _part15() => {
   'organisationRefusedOnlyAPerson': (l) => l.organisationRefusedOnlyAPerson,
   'overviewNewBooking': (l) => l.overviewNewBooking,
   'partialDeliveryAllow': (l) => l.partialDeliveryAllow,
+  'payBackAccountUnconfirmed': (l) => l.payBackAccountUnconfirmed,
   'payOnlineChooseTitle': (l) => l.payOnlineChooseTitle,
   'payOnlineFailedTitle': (l) => l.payOnlineFailedTitle,
   'paymentInstructionsPaypalLabel': (l) => l.paymentInstructionsPaypalLabel,

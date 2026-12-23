@@ -52459,6 +52459,12 @@ abstract class AppLocalizations {
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
 
+  /// In the form of a credit note or of paying it back, when another account is signed in or the session is being read
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sent: the account that opened this form could not be confirmed. Close the form and open it again.'**
+  String get payBackAccountUnconfirmed;
+
   /// The button that opens the form for paying a credit note back, and the one that records it
   ///
   /// In en, this message translates to:

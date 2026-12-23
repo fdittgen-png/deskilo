@@ -18638,6 +18638,7 @@
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinkTitle": "La sua attività",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
+  "payBackAccountUnconfirmed": "Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.",
   "payBackAction": "Rimborsa",
   "payBackAmount": "Importo",
   "payBackAmountHelp": "Tutto o una parte",

@@ -25,6 +25,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,6 +35,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/test_session.dart';
 
 Map<String, Object?> _snapshot(
   String lineId,
@@ -217,7 +219,9 @@ Future<_Commands> _pump(
   bool featureOn = true,
   Locale? locale,
   bool Function()? placesFail,
+  TestSession? session,
 }) async {
+  final signedIn = session ?? TestSession();
   final commands = _Commands();
   await pumpApp(
     tester,
@@ -238,6 +242,7 @@ Future<_Commands> _pump(
     locale: locale ?? const Locale('en'),
     overrides: [
       ...standardTestOverrides(),
+      signedIn.override,
       invoiceMatchesProvider.overrideWith((ref) async => const {}),
       dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
       invoiceTransmissionsProvider.overrideWith((ref) async => const {}),
@@ -260,6 +265,7 @@ Future<_Commands> _pump(
       ),
     ],
   );
+  signedIn.follow(ProviderScope.containerOf(tester.element(find.byType(InvoiceMoreMenu))));
   await _frames(tester);
   await _tap(tester, 'invoice-page-more');
   return commands;
@@ -579,6 +585,51 @@ void main() {
     await _submit(tester);
     expect(commands.sent, hasLength(2));
     expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
+  });
+
+  for (final same in [true, false]) {
+    testWidgets('an unanswered credit note belongs to the account that sent it: '
+        '${same ? 'the session read again goes on with it' : 'another account starts anew'}', (tester) async {
+      final session = TestSession();
+      final commands = await _pump(tester, _sizes['phone']!, session: session);
+      commands.failWith = const JsonShapeException('rpc', 'invoice_id', 'String', 'null');
+      await _openSheet(tester);
+      await _toCheck(tester);
+      await tester.ensureVisible(find.byKey(const ValueKey('invoice-credit-submit')));
+      await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
+      await _frames(tester);
+      await tester.tap(find.byKey(const ValueKey('invoice-action-unknown-close')));
+      await _frames(tester);
+      await _tap(tester, 'form-sheet-cancel');
+      if (same) {
+        ProviderScope.containerOf(tester.element(find.byType(InvoiceMoreMenu))).invalidate(authStateProvider);
+      } else {
+        session.signIn('user-2');
+      }
+      await tester.pumpAndSettle();
+      commands.failWith = null;
+      await _tap(tester, 'invoice-page-more');
+      await _openSheet(tester);
+      if (!same) {
+        expect(tester.widget<EditableText>(find.descendant(of: _qty, matching: find.byType(EditableText))).controller.text, isEmpty);
+        await _toCheck(tester);
+      }
+      await _submit(tester);
+      expect(commands.sent, hasLength(2));
+      expect({for (final s in commands.sent) s.split('|').first}, hasLength(same ? 1 : 2));
+    });
+  }
+
+  testWidgets('another account signed in under the open check: no credit note is sent', (tester) async {
+    final session = TestSession();
+    final commands = await _pump(tester, _sizes['phone']!, session: session);
+    await _openSheet(tester);
+    await _toCheck(tester);
+    session.signIn('user-2');
+    await tester.pumpAndSettle();
+    await _submit(tester);
+    expect(commands.sent, isEmpty);
+    expect(find.textContaining('Nothing was sent: the account that opened this form'), findsOneWidget);
   });
 
   testWidgets('damaged goods stay with the customer unless chosen otherwise by hand', (tester) async {

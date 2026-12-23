@@ -22,5 +22,6 @@
   "payBackUnread": "Non è stato possibile leggere che cosa è stato rimborsato né se un rimborso attende una seconda persona.",
   "creditStoryKept": "{amount} tenuti come credito",
   "creditStoryKeepWaits": "{amount} da tenere come credito, in attesa della seconda approvazione",
-  "payBackRecorded": "{amount} sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona."
+  "payBackRecorded": "{amount} sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona.",
+  "payBackAccountUnconfirmed": "Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo."
 }

@@ -22,5 +22,6 @@
   "payBackUnread": "No se ha podido leer lo devuelto ni si una devolución espera a una segunda persona.",
   "creditStoryKept": "{amount} guardados como crédito",
   "creditStoryKeepWaits": "{amount} por guardar como crédito, a la espera de la segunda aprobación",
-  "payBackRecorded": "{amount} quedan registrados. No se ha podido leer si falta la aprobación de una segunda persona."
+  "payBackRecorded": "{amount} quedan registrados. No se ha podido leer si falta la aprobación de una segunda persona.",
+  "payBackAccountUnconfirmed": "No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo."
 }

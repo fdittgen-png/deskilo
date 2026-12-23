@@ -22,5 +22,6 @@
   "payBackUnread": "Was zurückgezahlt wurde und ob eine Rückzahlung auf eine zweite Person wartet, konnte nicht gelesen werden.",
   "creditStoryKept": "{amount} als Guthaben behalten",
   "creditStoryKeepWaits": "{amount} als Guthaben zu behalten, wartet auf die zweite Freigabe",
-  "payBackRecorded": "{amount} sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden."
+  "payBackRecorded": "{amount} sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden.",
+  "payBackAccountUnconfirmed": "Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut."
 }
