@@ -88,7 +88,11 @@ async function takePayments(owner, t) {
     await app.tap(confirm); // the question's own button says the same
     await app.see(t('bankLineMatched', { number: WHOLE }));
   });
-  const openBank = (app) => open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+  // the second window has not read the statement in itself, so it picks it from the list, with [left] movements to do
+  const openStatement = async (app, left) => {
+    await open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+    await app.tap(t('bankStatementCounts', { count: 4, open: left }));
+  };
   const takePart = async (app) => {
     await openMovement(app, PART);
     await app.tap(PARTLY + ' · ' + euros(INVOICES[1].total));
@@ -96,7 +100,7 @@ async function takePayments(owner, t) {
     await app.fill(t('invoiceMatchNoteLabel'), 'The rest comes next month');
   };
   await owner.measure('Payment of part of an invoice', {
-    fill: async (app) => { await openBank(app); await takePart(app); }, button: t('bankMatchConfirm'),
+    fill: async (app) => { await openStatement(app, 3); await takePart(app); }, button: t('bankMatchConfirm'),
   });
   await owner.step('accepts a payment of part of an invoice', async (app) => {
     await takePart(app);
@@ -121,7 +125,7 @@ async function takePayments(owner, t) {
     await app.fill(t('bankSetAsideNoteLabel'), 'Sender unknown and the bank is asked');
   };
   await owner.measure('Payment set aside', {
-    fill: async (app) => { await openBank(app); await sayWhyAside(app); }, button: t('bankSetAsideAction'),
+    fill: async (app) => { await openStatement(app, 1); await sayWhyAside(app); }, button: t('bankSetAsideAction'),
   });
   await owner.step('sets the payment aside that nobody can place', async (app) => {
     await sayWhyAside(app);
