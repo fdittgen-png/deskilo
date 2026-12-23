@@ -2,8 +2,10 @@
 import 'dart:collection';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:intl/intl.dart';
 
+import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import 'period_label.dart';
@@ -27,12 +29,13 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
           .format(day);
       return room.isEmpty ? date : '$room · $date';
     case 'rental':
-      final place = values['place'];
-      final from = DateTime.tryParse('${values['from']}');
-      final until = DateTime.tryParse('${values['until']}');
-      if (place is! String || from == null || until == null) return null;
+      final rental = JsonReader.of(values, context: 'rental line');
+      final place = rental.stringOrNull('place');
+      final from = DateTime.tryParse(rental.stringOrNull('from') ?? '');
+      final until = DateTime.tryParse(rental.stringOrNull('until') ?? '');
+      if (place == null || from == null || until == null) return null;
       final span = _rentalSpanText(strings.documentDateLocale ?? strings.localeName, from, until);
-      return place.isEmpty ? span : '$place, $span';
+      return [if (place.isNotEmpty) place, span].join(', ');
     case 'cancelled':
       final of = values['of'];
       final what = _lineFactsText(
@@ -47,11 +50,11 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
 String _rentalSpanText(String? locale, DateTime from, DateTime until) {
   final day = DateFormat.yMMMd(locale);
   // the clock the format locale itself uses: 14:00 in most of Europe, 2:00 PM in the United States
-  final clock = DateFormat.jm(locale);
-  final start = '${day.format(from)}, ${clock.format(from)}';
+  final clock = AppFormat(locale: day.locale, currencyCode: '');
+  final start = '${day.format(from)}, ${clock.wallTime(from)}';
   return (from.year, from.month, from.day) == (until.year, until.month, until.day)
-      ? '$start–${clock.format(until)}'
-      : '$start – ${day.format(until)}, ${clock.format(until)}';
+      ? '$start–${clock.wallTime(until)}'
+      : '$start – ${day.format(until)}, ${clock.wallTime(until)}';
 }
 
 /// Localized wording for one DERIVED invoice position (0062): the kind
