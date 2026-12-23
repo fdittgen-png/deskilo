@@ -24,10 +24,15 @@ class FeaturesTable extends StatelessWidget {
     required this.onChanged,
     this.schema,
     this.query = '',
+    this.asked,
   });
 
   /// #4876 -- the search the table opens on: a feature's card names it.
   final String query;
+
+  /// The feature the page was opened for: listed even when the country does
+  /// not offer it, so that its row says why.
+  final WorkspaceFeature? asked;
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
@@ -48,7 +53,7 @@ class FeaturesTable extends StatelessWidget {
       // #4875 -- the features the processes count, no more.
       rows: [
         for (final e in featureManifest.values)
-          if (!notSelectableIn(country, raw).containsKey(e.feature)) e,
+          if (!notSelectableIn(country, raw, asked: asked).containsKey(e.feature)) e,
       ],
       keyOf: (e) => e.feature.name,
       searchText: (e) =>

@@ -13254,13 +13254,55 @@
   "@clientServicesNone": {
     "description": "booking for a client: the business offers no class and no appointment"
   },
+  "closedPageFunctionOff": "{function} is switched off.",
+  "@closedPageFunctionOff": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffAskOwner": "{function} is switched off. Ask the owner.",
+  "@closedPageFunctionOffAskOwner": {
+    "description": "the same notice while the name of the business is not known yet",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffIn": "{function} is switched off in {business}.",
+  "@closedPageFunctionOffIn": {
+    "description": "the notice on a person's start page after they asked for a page whose function the business switched off",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "closedPageFunctionOffInAskOwner": "{function} is switched off in {business}. Ask the owner.",
+  "@closedPageFunctionOffInAskOwner": {
+    "description": "the notice of a switched-off function for a person who may not switch it on",
+    "placeholders": {
+      "function": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
     "description": "#4866 the notice on a person's start page after they asked for a page their role does not open"
   },
-  "closedPageSwitchedOff": "This function is switched off in this business.",
-  "@closedPageSwitchedOff": {
-    "description": "#4866 the notice on a person's start page after they asked for a page whose function the business switched off"
+  "closedPageSwitchOn": "Switch it on",
+  "@closedPageSwitchOn": {
+    "description": "the button of that notice for a person who may switch it on: it opens the Features page on that function"
   },
   "closureDayImportedFrom": "Imported from {source} ({year}, {region}), last confirmed {date}",
   "@closureDayImportedFrom": {

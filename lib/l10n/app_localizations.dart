@@ -15260,17 +15260,41 @@ abstract class AppLocalizations {
   /// **'No service can be booked yet.'**
   String get clientServicesNone;
 
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off.'**
+  String closedPageFunctionOff(String function);
+
+  /// the same notice while the name of the business is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off. Ask the owner.'**
+  String closedPageFunctionOffAskOwner(String function);
+
+  /// the notice on a person's start page after they asked for a page whose function the business switched off
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}.'**
+  String closedPageFunctionOffIn(String function, String business);
+
+  /// the notice of a switched-off function for a person who may not switch it on
+  ///
+  /// In en, this message translates to:
+  /// **'{function} is switched off in {business}. Ask the owner.'**
+  String closedPageFunctionOffInAskOwner(String function, String business);
+
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
   /// In en, this message translates to:
   /// **'This page isn\'t open to you.'**
   String get closedPageNotOpen;
 
-  /// #4866 the notice on a person's start page after they asked for a page whose function the business switched off
+  /// the button of that notice for a person who may switch it on: it opens the Features page on that function
   ///
   /// In en, this message translates to:
-  /// **'This function is switched off in this business.'**
-  String get closedPageSwitchedOff;
+  /// **'Switch it on'**
+  String get closedPageSwitchOn;
 
   /// #5119 holiday re-import
   ///

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -29,7 +30,25 @@ import '../widgets/process_overview.dart';
 /// whole for support (search, Changed, one flip). A toggle writes its
 /// delta and refetches, so the gates apply immediately.
 class FeaturesScreen extends ConsumerStatefulWidget {
-  const FeaturesScreen({super.key, this.assessments = featureAssessments});
+  const FeaturesScreen({super.key, this.assessments = featureAssessments, this.asked});
+
+  /// The query parameter that names the feature the page opens on.
+  static const featureQuery = 'feature';
+
+  /// The address of this page with [feature] found among the switches.
+  static String locationOf(WorkspaceFeature feature) => Uri(
+    path: Routes.features,
+    queryParameters: {featureQuery: feature.name},
+  ).toString();
+
+  /// The feature named [name] in an address, or null for a name this version
+  /// does not know.
+  static WorkspaceFeature? featureNamed(String? name) =>
+      WorkspaceFeature.values.asNameMap()[name];
+
+  /// The feature somebody was sent here for: the page opens on the switches
+  /// with its name in the search.
+  final WorkspaceFeature? asked;
 
   /// #1850 — the maturity ledger; a test hands in its own.
   final Map<WorkspaceFeature, FeatureAssessment> assessments;
@@ -46,14 +65,44 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
   bool? _switches;
   var _maturity = FeatureMaturityFilter.all;
 
+  /// The feature the page was opened for, until it is shown: once, so that
+  /// what the person searches for afterwards stays.
+  late WorkspaceFeature? _toShow = widget.asked;
+
   /// A feature tapped on the overview, shown among the switches — the
   /// only place a flag is written until #1329's process activation.
-  void _openFeature(String name) => setState(() {
-        _switches = true;
-        _changedOnly = false;
-        _search.text = name;
-        _query = name;
-      });
+  void _openFeature(String name) => setState(() => _showSwitch(name));
+
+  /// Turns to the switches with [name] in the search.
+  void _showSwitch(String name) {
+    _switches = true;
+    _changedOnly = false;
+    _maturity = FeatureMaturityFilter.all;
+    _search.text = name;
+    _query = name;
+  }
+
+  /// Shows the feature the page was opened for, if it has not been shown.
+  void _showAsked() {
+    final asked = _toShow;
+    if (asked == null) return;
+    _toShow = null;
+    _showSwitch(featureName(context.l10n, asked));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _showAsked();
+  }
+
+  @override
+  void didUpdateWidget(FeaturesScreen old) {
+    super.didUpdateWidget(old);
+    if (old.asked == widget.asked) return;
+    _toShow = widget.asked;
+    _showAsked();
+  }
 
   @override
   void dispose() {
@@ -75,7 +124,7 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
     // #1190 — one row per feature, already filtered, so the tier
     // headings and the empty state can both ask "did anything survive".
     // #4875 -- the features the processes count, no more.
-    final hidden = notSelectableIn(workspace?.countryCode, raw);
+    final hidden = notSelectableIn(workspace?.countryCode, raw, asked: widget.asked);
     final (:rows, :changedCount) = featureSwitchRows(
       featureManifest.values.where((e) => !hidden.containsKey(e.feature)),
       raw: raw,
@@ -122,17 +171,23 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                 // #3619 — at the desk the switches are a records table.
                 else if (desk)
                   Expanded(
-                    child: FeaturesTable(
-                      key: const ValueKey('features-table'),
-                      raw: raw,
-                      query: _query,
-                      country: workspace.countryCode,
-                      schema: ref.watch(currentWorkspaceSchemaProvider),
-                      onChanged: (feature, {required value}) =>
-                          switchWorkspaceFeature(context, ref,
-                              workspace: workspace, enabled: raw,
-                              feature: feature, value: value,
-                              assessments: widget.assessments),
+                    // The table takes its search when it is made: another
+                    // feature asked for makes it again.
+                    child: KeyedSubtree(
+                      key: ValueKey('features-table-of-$_query'),
+                      child: FeaturesTable(
+                        key: const ValueKey('features-table'),
+                        raw: raw,
+                        query: _query,
+                        asked: widget.asked,
+                        country: workspace.countryCode,
+                        schema: ref.watch(currentWorkspaceSchemaProvider),
+                        onChanged: (feature, {required value}) =>
+                            switchWorkspaceFeature(context, ref,
+                                workspace: workspace, enabled: raw,
+                                feature: feature, value: value,
+                                assessments: widget.assessments),
+                      ),
                     ),
                   )
                 else ...[

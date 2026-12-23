@@ -5294,8 +5294,12 @@
   "clientRecordsNew": "Neue Akte",
   "clientRecordsOpen": "Kundenakten öffnen",
   "clientServicesNone": "Es kann noch keine Leistung gebucht werden.",
+  "closedPageFunctionOff": "Die Funktion „{function}“ ist ausgeschaltet.",
+  "closedPageFunctionOffAskOwner": "Die Funktion „{function}“ ist ausgeschaltet. Fragen Sie den Inhaber.",
+  "closedPageFunctionOffIn": "Die Funktion „{function}“ ist in {business} ausgeschaltet.",
+  "closedPageFunctionOffInAskOwner": "Die Funktion „{function}“ ist in {business} ausgeschaltet. Fragen Sie den Inhaber.",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
-  "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
+  "closedPageSwitchOn": "Einschalten",
   "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",

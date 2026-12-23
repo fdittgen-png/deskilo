@@ -346,6 +346,14 @@ class RouteAccess {
     return refusal != null && or != null && or!.refusalFor(context) == null ? null : refusal;
   }
 
+  /// Which function closes the route to [context]: the first of [features]
+  /// that is off, or null when the route opens or is closed for another
+  /// reason. With another way in, both are closed and this one is said.
+  WorkspaceFeature? switchedOffFor(AccessContext context) =>
+      refusalFor(context) == RouteRefusal.switchedOff
+      ? features.firstWhere((f) => !context.featureEnabled(f))
+      : null;
+
   /// Why this way in is closed to [context], whatever [or] says.
   RouteRefusal? _ownRefusal(AccessContext context) {
     if (!features.every(context.featureEnabled)) return RouteRefusal.switchedOff;

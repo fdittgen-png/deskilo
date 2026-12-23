@@ -5294,8 +5294,12 @@
   "clientRecordsNew": "Nouveau dossier",
   "clientRecordsOpen": "Ouvrir les dossiers clients",
   "clientServicesNone": "Aucune prestation ne peut encore être réservée.",
+  "closedPageFunctionOff": "La fonction « {function} » est désactivée.",
+  "closedPageFunctionOffAskOwner": "La fonction « {function} » est désactivée. Demandez au propriétaire.",
+  "closedPageFunctionOffIn": "La fonction « {function} » est désactivée dans {business}.",
+  "closedPageFunctionOffInAskOwner": "La fonction « {function} » est désactivée dans {business}. Demandez au propriétaire.",
   "closedPageNotOpen": "Cette page ne vous est pas ouverte.",
-  "closedPageSwitchedOff": "Cette fonction est désactivée dans cette entreprise.",
+  "closedPageSwitchOn": "Activer",
   "closureDayImportedFrom": "Importé de {source} ({year}, {region}), confirmé pour la dernière fois le {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",

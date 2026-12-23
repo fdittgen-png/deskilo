@@ -5294,8 +5294,12 @@
   "clientRecordsNew": "Nuova scheda",
   "clientRecordsOpen": "Apri le schede clienti",
   "clientServicesNone": "Nessun servizio può ancora essere prenotato.",
+  "closedPageFunctionOff": "La funzione «{function}» è disattivata.",
+  "closedPageFunctionOffAskOwner": "La funzione «{function}» è disattivata. Chieda al proprietario.",
+  "closedPageFunctionOffIn": "La funzione «{function}» è disattivata in {business}.",
+  "closedPageFunctionOffInAskOwner": "La funzione «{function}» è disattivata in {business}. Chieda al proprietario.",
   "closedPageNotOpen": "Questa pagina non è aperta per lei.",
-  "closedPageSwitchedOff": "Questa funzione è disattivata in questa attività.",
+  "closedPageSwitchOn": "Attivare",
   "closureDayImportedFrom": "Importato da {source} ({year}, {region}), confermato l’ultima volta il {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",

@@ -10247,11 +10247,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Es kann noch keine Leistung gebucht werden.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'Die Funktion „$function“ ist ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'Die Funktion „$function“ ist in $business ausgeschaltet. Fragen Sie den Inhaber.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Diese Funktion ist in diesem Betrieb ausgeschaltet.';
+  String get closedPageSwitchOn => 'Einschalten';
 
   @override
   String closureDayImportedFrom(

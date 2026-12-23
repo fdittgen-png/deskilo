@@ -10139,11 +10139,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientServicesNone => 'No service can be booked yet.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return '$function is switched off.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return '$function is switched off. Ask the owner.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return '$function is switched off in $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return '$function is switched off in $business. Ask the owner.';
+  }
+
+  @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'This function is switched off in this business.';
+  String get closedPageSwitchOn => 'Switch it on';
 
   @override
   String closureDayImportedFrom(

@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
+import '../../../core/trace/refusal_action.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_refusal.dart' show stockRefusalScopeMainStore;
@@ -74,12 +75,15 @@ String? _tagWords(AppLocalizations l10n, String code) => switch (code) {
   _ => null,
 };
 
-/// The Stock page of the item a sale's confirmation was refused for.
-String? _stockLink(String code, String? details) {
+/// Opens the Stock page of the item a sale's confirmation was refused for.
+RefusalAction? _stockLink(AppLocalizations l10n, String code, String? details) {
   final main = _mainStoreOf(code, details);
   return main == null
       ? null
-      : '/stock?item=${Uri.encodeQueryComponent(main.itemId)}';
+      : RefusalAction.open(
+          l10n.refusalOpenStock,
+          '/stock?item=${Uri.encodeQueryComponent(main.itemId)}',
+        );
 }
 
 /// Which place is short of an item, what it has and what was asked (DKG03 of the stock ledger or of a delivery); null for a

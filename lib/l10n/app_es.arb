@@ -5294,8 +5294,12 @@
   "clientRecordsNew": "Nuevo expediente",
   "clientRecordsOpen": "Abrir los expedientes",
   "clientServicesNone": "Todavía no se puede reservar ningún servicio.",
+  "closedPageFunctionOff": "La función «{function}» está desactivada.",
+  "closedPageFunctionOffAskOwner": "La función «{function}» está desactivada. Pregunte al propietario.",
+  "closedPageFunctionOffIn": "La función «{function}» está desactivada en {business}.",
+  "closedPageFunctionOffInAskOwner": "La función «{function}» está desactivada en {business}. Pregunte al propietario.",
   "closedPageNotOpen": "Esta página no está abierta para usted.",
-  "closedPageSwitchedOff": "Esta función está desactivada en este negocio.",
+  "closedPageSwitchOn": "Activar",
   "closureDayImportedFrom": "Importado de {source} ({year}, {region}), confirmado por última vez el {date}",
   "@closureDayImportedFrom": {
     "description": "#5119 holiday re-import",

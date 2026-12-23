@@ -10222,11 +10222,30 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessun servizio può ancora essere prenotato.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'La funzione «$function» è disattivata.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'La funzione «$function» è disattivata. Chieda al proprietario.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'La funzione «$function» è disattivata in $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'La funzione «$function» è disattivata in $business. Chieda al proprietario.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Questa pagina non è aperta per lei.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Questa funzione è disattivata in questa attività.';
+  String get closedPageSwitchOn => 'Attivare';
 
   @override
   String closureDayImportedFrom(

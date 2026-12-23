@@ -36,14 +36,18 @@ const internalCapabilities = <WorkspaceFeature, String>{
 /// internal capabilities, and a feature another country's law asks for that
 /// [raw] does not hold (one stored on stays, so it can still be switched off).
 /// The switches, the process cards and their switch-on preview all read it, so
-/// both views count the same features.
+/// both views count the same features. [asked] is the function somebody was
+/// sent to the switches for: it is listed even when the country does not offer
+/// it, since its row says why it cannot be switched on.
 Map<WorkspaceFeature, String> notSelectableIn(
   String? country,
-  Set<WorkspaceFeature> raw,
-) => {
+  Set<WorkspaceFeature> raw, {
+  WorkspaceFeature? asked,
+}) => {
   ...internalCapabilities,
   for (final entry in featureManifest.values)
-    if (!raw.contains(entry.feature) &&
+    if (entry.feature != asked &&
+        !raw.contains(entry.feature) &&
         !featureAvailableIn(entry.availableIn, country))
       entry.feature: 'Not offered in $country (#2454).',
 };

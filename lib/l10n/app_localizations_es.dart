@@ -10205,11 +10205,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no se puede reservar ningún servicio.';
 
   @override
+  String closedPageFunctionOff(String function) {
+    return 'La función «$function» está desactivada.';
+  }
+
+  @override
+  String closedPageFunctionOffAskOwner(String function) {
+    return 'La función «$function» está desactivada. Pregunte al propietario.';
+  }
+
+  @override
+  String closedPageFunctionOffIn(String function, String business) {
+    return 'La función «$function» está desactivada en $business.';
+  }
+
+  @override
+  String closedPageFunctionOffInAskOwner(String function, String business) {
+    return 'La función «$function» está desactivada en $business. Pregunte al propietario.';
+  }
+
+  @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
 
   @override
-  String get closedPageSwitchedOff =>
-      'Esta función está desactivada en este negocio.';
+  String get closedPageSwitchOn => 'Activar';
 
   @override
   String closureDayImportedFrom(

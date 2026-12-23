@@ -69,10 +69,11 @@ class RouteEnv implements AccessContext {
     lead: ref.read(mainActivityLeadProvider),
   );
 
-  /// #4866 — a page closed for [reason]: the person is told why where they
-  /// land, [to] or their own start page.
-  String closed(RouteRefusal reason, {String? to}) {
-    ref.read(closedPageNoticesProvider).hold(reason);
+  /// #4866 — a page closed for [reason], [feature] when a function is
+  /// switched off: the person is told why where they land, [to] or their own
+  /// start page.
+  String closed(RouteRefusal reason, {WorkspaceFeature? feature, String? to}) {
+    ref.read(closedPageNoticesProvider).hold(reason, feature: feature);
     return to ?? startPage;
   }
 
@@ -83,7 +84,9 @@ class RouteEnv implements AccessContext {
   GoRouterRedirect guard(RouteAccess access) => (context, state) {
     if (!ref.mounted) return null;
     final refusal = access.refusalFor(this);
-    return refusal == null ? null : closed(refusal, to: access.to);
+    return refusal == null
+        ? null
+        : closed(refusal, feature: access.switchedOffFor(this), to: access.to);
   };
 
   /// #3926 — `/money/cash`: refused without the money tab; at the desk,
@@ -91,10 +94,11 @@ class RouteEnv implements AccessContext {
   /// may open ([cashDeskLanding]). A phone keeps the page.
   String? cashRedirect(BuildContext context, GoRouterState state) {
     if (!ref.mounted) return null;
-    final refused = const RouteAccess(
-      features: [WorkspaceFeature.moneyTab],
-    ).refusalFor(this);
-    if (refused != null) return closed(refused);
+    const access = RouteAccess(features: [WorkspaceFeature.moneyTab]);
+    final refused = access.refusalFor(this);
+    if (refused != null) {
+      return closed(refused, feature: access.switchedOffFor(this));
+    }
     return deskShownAt(context, '/money/cash', inBusiness: true)
         ? cashDeskLanding(this)
         : null;
