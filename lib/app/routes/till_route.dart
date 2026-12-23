@@ -41,7 +41,12 @@ class TillRoute extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final workspaceId = workspace?.id;
     // the price of each item, gross: what the till falls back on when it sells offline (the server prices every online sale)
-    final services = ref.watch(servicesProvider).value ?? const <ServiceItem>[]; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
+    // Not `settled`: a till without a connection keeps the last prices while its re-read fails. Each item names its
+    // business, so the ones of a business left before are left out.
+    final services = [
+      for (final s in ref.watch(servicesProvider).value ?? const <ServiceItem>[]) // empty-ok: the prices only feed the offline fallback, the server prices every online sale
+        if (s.workspaceId == workspaceId) s,
+    ];
     // #4681 -- at its price of the business's day: a promotion while it runs, as the server prices it online
     final day = ref.watch(businessDayProvider);
     final promotions = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);

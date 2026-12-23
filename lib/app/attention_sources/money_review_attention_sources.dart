@@ -7,7 +7,6 @@
 // source reads the provider its own screen reads and counts what that screen
 // shows as waiting. Built here, where the features are composed, so neither
 // money nor the workspace imports the other for it.
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 
 import '../../features/money/domain/einvoice_inbox.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
@@ -32,10 +31,6 @@ final moneyReviewAttentionSources = [
   _vatReturnsAttention,
   _accountingConnectionsAttention,
 ];
-
-/// The open business's id, or null while there is none.
-Future<String?> _workspaceId(Ref ref) async =>
-    (await ref.watch(currentWorkspaceProvider.future))?.id;
 
 /// One line counting [count] things of [subject], or none when nothing waits.
 List<Attention> _one(
@@ -67,7 +62,7 @@ final _purchaseApprovalsAttention = AttentionSource(
   permissions: const {WorkspacePermission.approveExpenses},
   reads: [purchaseApprovalPageProvider],
   lines: (ref) async {
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final page = await ref.watch(
       purchaseApprovalPageProvider((workspaceId: id, after: null)).future,
@@ -90,7 +85,7 @@ final _settlementReviewsAttention = AttentionSource(
   permissions: const {WorkspacePermission.manageIntegrations},
   reads: [settlementReviewListProvider],
   lines: (ref) async {
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final reviews = await ref.watch(settlementReviewListProvider(id).future);
     return _one(
@@ -117,7 +112,7 @@ final _eInvoiceInboxAttention = AttentionSource(
         .contains(WorkspaceFeature.invoicing)) {
       return const [];
     }
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final inbox = await ref.watch(eInvoiceInboxProvider(id).future);
     return _one(
@@ -139,7 +134,7 @@ final _bankLinesAttention = AttentionSource(
   permissions: const {WorkspacePermission.viewFinances},
   reads: [bankStatementsProvider],
   lines: (ref) async {
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final statements = await ref.watch(bankStatementsProvider(id).future);
     return _one(
@@ -194,7 +189,7 @@ final _accountingConnectionsAttention = AttentionSource(
         .contains(WorkspaceFeature.moneyTab)) {
       return const [];
     }
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final connections = await ref.watch(
       accountingConnectionsProvider(id).future,

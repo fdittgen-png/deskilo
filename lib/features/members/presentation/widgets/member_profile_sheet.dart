@@ -118,7 +118,7 @@ class _MemberProfileSheet extends StatelessWidget {
     return Row(
       children: [
         MemberAvatar(
-          userId: card.member.userId,
+          memberId: card.member.id,
           name: card.name,
           avatarPath: card.avatarPath,
           radius: 24,

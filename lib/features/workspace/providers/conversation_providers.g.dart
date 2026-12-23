@@ -64,7 +64,7 @@ final class ConversationsProvider
   }
 }
 
-String _$conversationsHash() => r'a3c53e6d340c2840c6b517d6f68f4508f2c3557f';
+String _$conversationsHash() => r'753e2f745d42c50e2beeac6396fc0542a82f7dd8';
 
 /// #821 — the composer's unsent text per conversation, kept for the
 /// session so a thread closed mid-sentence reopens on that sentence.
@@ -435,7 +435,7 @@ final class MessageSearchProvider
   }
 }
 
-String _$messageSearchHash() => r'c61c237f4cb51b8b493c1af8f8c1842a39bcfcad';
+String _$messageSearchHash() => r'4ce414fa59cbedf9d771886dbd2ecfe08de6358f';
 
 /// Full-text search over messages I can see (#687).
 ///

@@ -214,7 +214,7 @@ final class UnresolvedBookingIntentsProvider
 }
 
 String _$unresolvedBookingIntentsHash() =>
-    r'abd0df3f661a79d4a93d004537bb4ec4d553234a';
+    r'bd204fcd6a3f9d43ba0c23af92567ad8294d4138';
 
 /// Reservations of the active workspace intersecting the given LOCAL day
 /// (keyed 'yyyy-MM-dd'). Local, not UTC: the user thinks in wall-clock
@@ -285,7 +285,7 @@ final class ReservationsForDayProvider
 }
 
 String _$reservationsForDayHash() =>
-    r'850eb9529ee610305d9ecab4f21457ccf7ee03a3';
+    r'0510a8c80160d617919ebb190681a16de16f3a08';
 
 /// Reservations of the active workspace intersecting the given LOCAL day
 /// (keyed 'yyyy-MM-dd'). Local, not UTC: the user thinks in wall-clock
@@ -364,7 +364,7 @@ final class MyUpcomingReservationsProvider
 }
 
 String _$myUpcomingReservationsHash() =>
-    r'bebcf3806d1d6a7a4326ab8bc52d056cd30c0cad';
+    r'a7001f9c17ddd7a5579dc685545dd37568175af2';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):
@@ -435,7 +435,7 @@ final class ReservationsForMonthProvider
 }
 
 String _$reservationsForMonthHash() =>
-    r'51d3cec8754555a970b0c73f488bc49fd833197f';
+    r'67f2c8d36790928cbf9eed1e7517e00f3aa23822';
 
 /// Reservations of the active workspace intersecting the given LOCAL
 /// month (keyed 'yyyy-MM'). See [reservationsForDay] for why local (#119):
@@ -778,7 +778,7 @@ final class PeriodReservationsProvider
 }
 
 String _$periodReservationsHash() =>
-    r'498dec164da59f3ab08942cf6b62c69012aac853';
+    r'53bf81f18767ebce4ec5cfabee3ec740da0218d2';
 
 /// The bookings of the months, earliest first; empty for a malformed
 /// period or a [toMonth] before [fromMonth].

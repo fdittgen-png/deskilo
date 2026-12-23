@@ -21,6 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -249,8 +250,8 @@ Future<void> showRoleAssignSheet(
   if (me == null) return;
   final perms = ref.read(myPermissionsProvider);
   final roles =
-      ref.read(workspaceRolesProvider).value ?? const <WorkspaceRole>[];
-  final assignments = ref.read(workspaceRoleAssignmentsProvider).value ??
+      ref.read(workspaceRolesProvider).settled ?? const <WorkspaceRole>[];
+  final assignments = ref.read(workspaceRoleAssignmentsProvider).settled ??
       const <String, Set<String>>{};
   final heldIds = assignments[member.id] ?? const <String>{};
   final locale = Localizations.localeOf(context).languageCode;

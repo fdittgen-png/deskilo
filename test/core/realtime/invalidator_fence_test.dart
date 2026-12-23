@@ -68,6 +68,9 @@ void main() {
     // A's batch is now awaiting the bust. The member switches to B.
     current = _ws('ws-b');
     container.invalidate(currentWorkspaceProvider);
+    // The channel follows the id, which is known once B's row is read.
+    await container.read(currentWorkspaceProvider.future);
+    await tester.pump();
     await container.read(realtimeInvalidatorProvider(RealtimeTarget.workspace).future);
     await tester.pump();
     expect(sync.channels.containsKey('ws-b'), isTrue,

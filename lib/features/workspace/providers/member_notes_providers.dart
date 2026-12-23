@@ -18,9 +18,9 @@ part 'member_notes_providers.g.dart';
 Future<List<MemberNote>> myNotes(Ref ref) async {
   // #1218 — the repository is watched BEFORE the gap.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.fetchMyNotes(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.fetchMyNotes(workspaceId);
 }
 
 /// The ids of my UNREAD received notes (#539): a direct note is unread

@@ -196,7 +196,7 @@ final class MyPaymentIntentsProvider
   }
 }
 
-String _$myPaymentIntentsHash() => r'260a3af6e4c9af59f52520857aba01ed741f221c';
+String _$myPaymentIntentsHash() => r'7715574fe50f6d8fe1fd57e5055386eea78af99d';
 
 /// ONE MEMBER's money, for the dossier on their profile (#704).
 ///

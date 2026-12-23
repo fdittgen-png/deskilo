@@ -165,7 +165,7 @@ final class WorkspaceContextProvider
   }
 }
 
-String _$workspaceContextHash() => r'03a65a9a20abdefaf4bb0964dc958a7e76921eb7';
+String _$workspaceContextHash() => r'93f9461327455ab4ec920221b698ae4cb6631aae';
 
 /// #2561 L4 -- the captured context as a synchronous reader may use it NOW:
 /// null while it is being captured for a new selection (the previous
@@ -227,7 +227,7 @@ final class ReadyWorkspaceContextProvider
 }
 
 String _$readyWorkspaceContextHash() =>
-    r'9957630ad1024ab9d8e987327b76a4306c19a2a5';
+    r'76abab922820924fc2c280f6b67cfb68eb9f253e';
 
 /// #2564 O1 -- the client the selected workspace's operations run on: the
 /// verified host client of the captured [WorkspaceContext]'s installation.

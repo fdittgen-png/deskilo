@@ -16,11 +16,12 @@ import 'lint_sources.dart' show catchErrorHandlers;
 import 'literal_ratchet.dart';
 
 /// The shapes that read an async value and invent an empty answer when it has
-/// none. `.valueOrNull` is Riverpod 2; `.value` is the current spelling.
+/// none. `.valueOrNull` is Riverpod 2; `.value` is the current spelling, and
+/// `.settled` (core/state/settled_value.dart) is null on a failure all the same.
 final _shapes = [
   LiteralKind(
     'value ?? empty literal',
-    RegExp(r'\.value\s*\?\?\s*(const\s*)?[\[{<]'),
+    RegExp(r'\.(?:value|settled)\s*\?\?\s*(const\s*)?[\[{<]'),
   ),
   LiteralKind('valueOrNull ??', RegExp(r'\.valueOrNull\s*\?\?')),
   LiteralKind(
@@ -32,7 +33,7 @@ final _shapes = [
   LiteralKind(
     'value ?? default object',
     RegExp(
-      r'\.value\s*\?\?\s*(const\s+)?[A-Z]\w*'
+      r'\.(?:value|settled)\s*\?\?\s*(const\s+)?[A-Z]\w*'
       r'(\.(defaults|empty|none|initial)\b|\(\s*\))',
     ),
   ),

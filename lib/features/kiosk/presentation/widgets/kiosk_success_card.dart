@@ -72,7 +72,7 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
           // one, their initial otherwise.
           if (widget.avatarUserId case final userId?
               when userId.isNotEmpty) ...[
-            MemberAvatar(
+            MemberAvatarOfAccount(
               key: const ValueKey('kiosk-summary-avatar'),
               userId: userId,
               name: widget.memberName,
