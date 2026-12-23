@@ -19,6 +19,7 @@ import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/kit_card.dart';
@@ -62,7 +63,7 @@ Future<void> openInvoicePage(BuildContext context, String invoiceId) =>
       context: context,
       // Its own messenger: what an action says is said once, on the page,
       // not also on the home under it.
-      builder: (_) => Dialog.fullscreen(
+      builder: (_) => AppDialog.fullscreen(
         child: ScopedMessenger(child: InvoicePage(invoiceId: invoiceId)),
       ),
     );
@@ -79,6 +80,11 @@ class InvoicePage extends ConsumerWidget {
 
   /// Set when the page is a panel beside the list: its close button.
   final VoidCallback? onClose;
+
+  /// Whether the list of invoices has its last word. An invoice issued a moment ago is not in the list from before: while
+  /// that is read again, a missing invoice is not yet an unreadable one.
+  // #4414 kept: an invoice no longer readable says so on its page
+  static bool _hasAnswered(AsyncValue<List<Invoice>> read) => read.hasError || read.hasValue && !read.isLoading;
 
   /// The page before its invoice is read, or once it cannot be: a way out.
   Widget _waiting(BuildContext context, {required bool unreadable}) => Scaffold(
@@ -133,8 +139,7 @@ class InvoicePage extends ConsumerWidget {
       // way out.
       return _waiting(
         context,
-        // #4414 kept: an invoice no longer readable says so on its page
-        unreadable: invoice == null && (read.hasError || invoices != null),
+        unreadable: invoice == null && _hasAnswered(read),
       );
     }
     // #3607 — read among every invoice, so a regrouped source names the

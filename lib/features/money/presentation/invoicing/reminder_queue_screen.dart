@@ -20,6 +20,7 @@ import '../../../../core/share/file_sharer.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
@@ -298,7 +299,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
     if (!mounted) return;
     final share = await showAppDialog<bool>(
       context: context,
-      builder: (_) => Dialog.fullscreen(
+      builder: (_) => AppDialog.fullscreen(
         child: ReminderLetterPreviewPage(
           title: letter.title,
           report: letter.report,

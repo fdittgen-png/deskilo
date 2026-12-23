@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/app_dialog.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/search_run.dart';
@@ -198,7 +199,7 @@ class _SearchPaletteState extends ConsumerState<_SearchPalette> {
     final shown = _shown = _results();
     if (_selected >= shown.length) _selected = 0;
     final query = _text.text.trim();
-    return Dialog(
+    return AppDialog(
       key: const ValueKey('search-palette'),
       alignment: Alignment.topCenter,
       // Tab goes field first, then the results in their order, however far
