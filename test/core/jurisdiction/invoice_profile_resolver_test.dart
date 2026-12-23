@@ -71,8 +71,8 @@ Invoice _invoice() => Invoice(
   signature: 'f' * 64,
 );
 
-EInvoiceInput _input({InvoiceParty buyer = _buyer}) => EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
-  invoice: _invoice(),
+EInvoiceInput _input({InvoiceParty buyer = _buyer, String paymentMethod = ''}) => EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, 
+  invoice: _invoice().copyWith(paymentMethod: paymentMethod),
   seller: _seller,
   buyer: buyer,
   lineText: (line) => invoiceLineText(const ReportStrings(), line), reference: ActiveTaxReference.current,
@@ -126,6 +126,23 @@ void main() {
     expect(() => context.euMemberStates.add('XX'), throwsUnsupportedError);
     expect(() => context.euCodeAliases['XX'] = 'DE', throwsUnsupportedError);
     expect(invoiceDocumentContextOf(_input()).correctedIssuedAt, isNull);
+  });
+
+  test('the context states how the invoice is paid, and names the online wallet '
+      'a profile may have no code for', () {
+    InvoiceDocumentContext paidBy(String method) =>
+        invoiceDocumentContextOf(_input(paymentMethod: method));
+    for (final (method, means, service) in [
+      ('bank_transfer', DocumentPaymentMeans.creditTransfer, ''),
+      ('card', DocumentPaymentMeans.card, ''),
+      ('cash', DocumentPaymentMeans.cash, ''),
+      ('twint', DocumentPaymentMeans.onlineService, 'TWINT'),
+      ('other', null, ''),
+      ('', null, ''),
+    ]) {
+      expect(paidBy(method).paymentMeans, means, reason: method);
+      expect(paidBy(method).paymentService, service, reason: method);
+    }
   });
 
   test('a country that exists only in a test renders an invoice', () {

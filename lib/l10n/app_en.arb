@@ -22148,6 +22148,14 @@
   "@exportColumnNameDueOn": {
     "description": "#3485 exportColumnName: the label for case 'due_on'."
   },
+  "exportColumnNameEinvoiceEndpointId": "E-invoice address",
+  "@exportColumnNameEinvoiceEndpointId": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_id'."
+  },
+  "exportColumnNameEinvoiceEndpointScheme": "E-invoice address scheme",
+  "@exportColumnNameEinvoiceEndpointScheme": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_scheme'."
+  },
   "exportColumnNameEmail": "E-mail",
   "@exportColumnNameEmail": {
     "description": "#3485 exportColumnName: the label for case 'email'."
@@ -22419,6 +22427,26 @@
   "exportColumnNameVatTreatment": "VAT treatment",
   "@exportColumnNameVatTreatment": {
     "description": "#3485 exportColumnName: the label for case 'vat_treatment'."
+  },
+  "exportColumnNameViesCheckedAt": "Checked in VIES on",
+  "@exportColumnNameViesCheckedAt": {
+    "description": "exportColumnName: the label for case 'vies_checked_at'."
+  },
+  "exportColumnNameViesConsultation": "VIES consultation number",
+  "@exportColumnNameViesConsultation": {
+    "description": "exportColumnName: the label for case 'vies_consultation'."
+  },
+  "exportColumnNameViesDetail": "VIES answer",
+  "@exportColumnNameViesDetail": {
+    "description": "exportColumnName: the label for case 'vies_detail'."
+  },
+  "exportColumnNameViesStatus": "VIES result",
+  "@exportColumnNameViesStatus": {
+    "description": "exportColumnName: the label for case 'vies_status'."
+  },
+  "exportColumnNameViesVatId": "VAT number checked in VIES",
+  "@exportColumnNameViesVatId": {
+    "description": "exportColumnName: the label for case 'vies_vat_id'."
   },
   "exportColumnNameVoidedAt": "Cancelled on",
   "@exportColumnNameVoidedAt": {
@@ -26080,6 +26108,27 @@
   "firstPlanHelper": "The person starts with this plan. You can change it later.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "No invoice was issued from such a site.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Invoices from a site abroad",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Go to the first problem",
   "@formErrorSummaryGoTo": {
@@ -31635,6 +31684,14 @@
   "invoiceMonthUnknown": "Could not be confirmed: it may exist. Check again.",
   "@invoiceMonthUnknown": {
     "description": "#3587 R1-e: reason line when the answer was lost"
+  },
+  "invoiceNewGoodsOrServices": "Invoice for goods or services",
+  "@invoiceNewGoodsOrServices": {
+    "description": "First choice of New invoice: an invoice with its own lines"
+  },
+  "invoiceNewMemberMonth": "Bill of a member’s month",
+  "@invoiceNewMemberMonth": {
+    "description": "Second choice of New invoice: the bill of one month of a member"
   },
   "invoiceNoOpen": "No open invoices.",
   "@invoiceNoOpen": {
@@ -66353,9 +66410,59 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneNoVatCharged": "No VAT is charged: {reason}",
+  "@standaloneNoVatCharged": {
+    "description": "Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromItem": "{rate} · from the item",
+  "@standaloneRateFromItem": {
+    "description": "A VAT rate of a line (20 %) that its item brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromService": "{rate} · from the service",
+  "@standaloneRateFromService": {
+    "description": "A VAT rate of a line (20 %) that its service brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateUsual": "{rate} · the business’s usual rate",
+  "@standaloneRateUsual": {
+    "description": "The VAT rate a line has when none is chosen: the usual one of the business, with its figure",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
   "@standaloneUnitDaysCount": {
     "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitFlatRate": "flat rate",
+  "@standaloneUnitFlatRate": {
+    "description": "Unit of a line sold at one price for the whole"
+  },
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
+  "@standaloneUnitFlatRatesCount": {
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",
@@ -66391,6 +66498,16 @@
       }
     }
   },
+  "standaloneUnitMonthsCount": "{count, plural, one{{count} month} other{{count} months}}",
+  "@standaloneUnitMonthsCount": {
+    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "piece",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
@@ -66398,6 +66515,26 @@
   "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
   "@standaloneUnitPiecesCount": {
     "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitWeeksCount": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "@standaloneUnitWeeksCount": {
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitYearsCount": "{count, plural, one{{count} year} other{{count} years}}",
+  "@standaloneUnitYearsCount": {
+    "description": "A line's quantity in years, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",

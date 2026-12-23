@@ -33,7 +33,8 @@ if [[ -n "$base" || -n "$head" ]]; then
         || echo "The range's contents could not be fetched at once; the scan reads them one by one" >&2
     fi
   fi
-  "$scanner" git . --config "$config" --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="$base..$head"
+  # --text: .gitattributes leaves the text of generated files out of a diff, and the scan reads diffs.
+  "$scanner" git . --config "$config" --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="--text $base..$head"
 elif [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
   echo "The PR range is missing; refusing an incomplete scan" >&2
   exit 2

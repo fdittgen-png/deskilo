@@ -3,13 +3,17 @@
 // #4544 -- a goods line picks the variant of its item: the picker shows when the item has active variants (and not otherwise), the line
 // sends `variant_id`, picking a variant with a price of its own takes that price while the field is empty or still the one this form
 // filled in, a change of item drops the variant, and a quote line keeps the variant it was frozen with. At 390 and at 1440.
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/features/money/domain/customer_quote_lines.dart';
 import 'package:deskilo/features/money/domain/invoice_goods.dart';
 import 'package:deskilo/features/money/domain/line_variant.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show invoicingBusinessProvider;
+import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
 import 'package:deskilo/features/money/providers/item_variants_provider.dart';
+import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show invoiceLineFromSnapshot;
 import 'package:flutter/material.dart';
@@ -27,9 +31,20 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   late BuildContext context;
+  VoidCallback rebuild = () {};
+  // the prices of an invoice in a business without quotations and orders: the catalogue's own
+  final pricing = LinePricing(
+    read: (question) => ProviderScope.containerOf(context).read(invoiceLinePriceReaderProvider).linePrice('ws', question),
+    document: () => (memberId: null, onDate: null, currency: null, discount: null),
+    format: () => appFormatOf(context),
+    currency: 'EUR',
+    changed: () => rebuild(),
+  );
+  addTearDown(pricing.close);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        invoiceServicesProvider.overrideWith((ref, ws) async => const []),
         invoicingBusinessProvider.overrideWithValue((id: 'ws', currency: 'EUR', country: 'FR', dayOf: (d) => d)),
         itemVariantsProvider.overrideWith((ref, key) async => key.itemId == 'item-mug' ? const [_red, _blue] : const <LineVariant>[]),
       ],
@@ -42,12 +57,14 @@ Future<BuildContext> _pump(WidgetTester tester, StandaloneLineForm form, {requir
             child: StatefulBuilder(
               builder: (c, setState) {
                 context = c;
+                rebuild = () => setState(() {});
                 return StandaloneLineEditor(
                   index: 0,
                   form: form,
                   rates: const [],
                   goods: const [_mug, _plain],
                   workspaceId: 'ws',
+                  pricing: pricing,
                   onChanged: () => setState(() {}),
                   onRemove: null,
                 );
@@ -100,10 +117,11 @@ void main() {
         var wire = form.toLine(context).toWire();
         expect(wire['variant_id'], 'v-red');
         expect(wire['item_id'], 'item-mug');
-        expect(form.price.text, isNotEmpty, reason: 'the variant has a price of its own');
+        expect(form.price.text, '12.50', reason: 'the variant has a price of its own');
 
         // a variant without a price leaves what was typed
-        form.price.text = '9,00';
+        await tester.enterText(find.byKey(const ValueKey('standalone-line-0-price')), '9,00');
+        await tester.pump();
         await tester.tap(find.byKey(const ValueKey('standalone-line-0-variant')));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Colour: Blue').last);

@@ -3,6 +3,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
+import '../../../core/text/csv.dart';
+
 /// #2354 — one line of the recapitulative statement (EU sales list):
 /// the services a seller reverse-charged (category AE, Directive art. 196)
 /// to one customer VAT number in one month. Art. 262(1)(c) makes the list
@@ -111,13 +113,14 @@ List<RecapitulativeLine> recapitulativeStatement(
 /// The list as CSV (RFC 4180, `;`-free): period, the member state, the
 /// customer's VAT number, the customer, the amount in the currency's
 /// major unit with a dot, the number of documents. The header names are
-/// fixed so an accountant's import can rely on them.
+/// fixed so an accountant's import can rely on them. The customer's name is
+/// kept as text in a spreadsheet ([csvText]).
 String recapitulativeCsv(
   List<RecapitulativeLine> lines, {
   int minorDigits = 2,
 }) {
   String field(String v) =>
-      v.contains(RegExp('[",\n]')) ? '"${v.replaceAll('"', '""')}"' : v;
+      v.contains(RegExp('[",\n\r]')) ? '"${v.replaceAll('"', '""')}"' : v;
   String amount(int cents) {
     final negative = cents < 0;
     final abs = cents.abs().toString().padLeft(minorDigits + 1, '0');
@@ -136,7 +139,7 @@ String recapitulativeCsv(
         l.period,
         l.country,
         l.vatNumber,
-        field(l.customer),
+        field(csvText(l.customer, keepSignedDigits: true)),
         amount(l.netCents),
         '${l.invoices}',
       ].join(','),

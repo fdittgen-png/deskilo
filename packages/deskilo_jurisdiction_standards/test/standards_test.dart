@@ -49,6 +49,25 @@ void main() {
     expect(csvCell('-5'), "\"'-5\"");
   });
 
+  test('a text stays text, also behind a separator inside it', () {
+    // A list separator is a semicolon in many countries, and a quote in the
+    // middle of a line does not hold a cell together there.
+    for (final keep in [false, true]) {
+      String text(String value) => csvText(value, keepSignedDigits: keep);
+      expect(text('Anna;=1+1'), "Anna;'=1+1");
+      expect(text('Anna; "=1+1'), 'Anna; "\'=1+1');
+      expect(text('Anna\r=1+1'), "Anna\r'=1+1");
+      expect(text('Anna\n@x'), "Anna\n'@x");
+      expect(text('Anna\t+33 6'), "Anna\t'+33 6");
+      expect(text('=1;-2'), "'=1;'-2");
+      for (final same in ['Anna; Berta', 'Jean-Pierre', 'a - b', '']) {
+        expect(text(same), same);
+      }
+    }
+    expect(csvText('+33 6 12 34 56 78', keepSignedDigits: true), '+33 6 12 34 56 78');
+    expect(csvText('+33 6 12 34 56 78'), "'+33 6 12 34 56 78");
+  });
+
   test('the Swiss UID: checksum, suffix, print form', () {
     expect(isValidSwissUid('CHE-109.322.551 MWST'), isTrue);
     expect(

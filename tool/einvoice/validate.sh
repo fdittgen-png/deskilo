@@ -190,5 +190,12 @@ xsd ksef-fa3-measured.xml "KSeF schema FA(3) 1-0E (a measured line, #4162)" "$wo
 xsd fatturapa-credit-note.xml "SdI schema FPR12 1.2.3 (its TD04 credit note, #4162)" "$work/xsd/fpr12.xsd"
 xsd ksef-fa3-credit-note.xml "KSeF schema FA(3) 1-0E (its KOR correction, #4162)" "$work/xsd/fa3.xsd"
 xsd fatturapa-gross.xml "SdI schema FPR12 1.2.3 (a price entered gross, #4162)" "$work/xsd/fpr12.xsd"
+# The national code of each agreed method: SdI's list has none for an online wallet, KSeF names the wallet in words.
+for paid in card cash; do
+  xsd "fatturapa-$paid.xml" "SdI schema FPR12 1.2.3 (paid by $paid)" "$work/xsd/fpr12.xsd"
+done
+for paid in card cash wallet; do
+  xsd "ksef-fa3-$paid.xml" "KSeF schema FA(3) 1-0E (paid by $paid)" "$work/xsd/fa3.xsd"
+done
 
 exit $failed
