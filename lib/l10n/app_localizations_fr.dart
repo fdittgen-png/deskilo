@@ -50177,6 +50177,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalAddLine => 'Ajouter un tarif';
 
   @override
+  String spaceRentalAmount(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String spaceRentalAmountVat(
+    String line,
+    String amount,
+    String rate,
+    String net,
+  ) {
+    return '$line = $amount TVA $rate comprise (HT $net)';
+  }
+
+  @override
   String get spaceRentalBadBand =>
       'Une tranche commence à 1 ou plus et finit à son début ou après.';
 
@@ -50202,14 +50217,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.';
 
   @override
-  String spaceRentalCharged(String amount, String line) {
-    return 'Facturé $amount : $line';
-  }
-
-  @override
-  String spaceRentalChargedOf(String amount, String line) {
-    return 'Facturé $amount : $line, aux tarifs de l’espace dont il fait partie';
-  }
+  String get spaceRentalChoosePlace => 'Choisissez ce que vous louez.';
 
   @override
   String get spaceRentalCustomerGone =>
@@ -50219,6 +50227,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String spaceRentalDone(String customer) {
     return 'Loué à $customer ; le prix est porté sur son compte.';
   }
+
+  @override
+  String get spaceRentalEndNotAfterStart =>
+      'Choisissez une fin après le début.';
 
   @override
   String spaceRentalEnds(String when) {
@@ -50239,6 +50251,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalFeesTitle => 'Tarifs de location';
+
+  @override
+  String spaceRentalFloorNoPrice(String floor) {
+    return '$floor n’a pas de tarif de location pour cette durée.';
+  }
 
   @override
   String spaceRentalFloorNotLeased(String place) {
@@ -50268,10 +50285,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalLength => 'Durée';
 
   @override
-  String get spaceRentalLengthAsPicked => 'Comme choisi';
+  String get spaceRentalLengthCount => 'Combien';
 
   @override
-  String get spaceRentalLengthCount => 'Combien';
+  String get spaceRentalLengthInvalid =>
+      'Cette durée n’est pas possible. Saisissez un nombre entier à partir de 1.';
+
+  @override
+  String get spaceRentalLengthUntil => 'Jusqu’à une heure donnée';
 
   @override
   String spaceRentalLineEach(String unit, String band, String price) {
@@ -50302,8 +50323,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalModeWhole => 'Au total';
 
   @override
+  String get spaceRentalNewCustomer => 'Nouveau client';
+
+  @override
   String get spaceRentalNoFee =>
       'Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.';
+
+  @override
+  String get spaceRentalNoMatch => 'Aucun espace de ce nom.';
+
+  @override
+  String get spaceRentalNoPlaces =>
+      'Vous n’avez pas encore d’espace à louer. Ajoutez d’abord un étage à votre plan.';
 
   @override
   String get spaceRentalOff =>
@@ -50313,10 +50344,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalOwnFloor => 'Cet étage est à nous';
 
   @override
+  String get spaceRentalPageHint =>
+      'Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.';
+
+  @override
+  String get spaceRentalPastDay => 'Choisissez aujourd’hui ou un jour suivant.';
+
+  @override
   String get spaceRentalPerHalfDay => 'Par demi-journée';
 
   @override
+  String get spaceRentalPlaceSearch => 'Rechercher un espace';
+
+  @override
   String get spaceRentalPlaceToRent => 'Espace à louer';
+
+  @override
+  String get spaceRentalPriceChanged =>
+      'Le prix a changé entre-temps. Vérifiez le nouveau prix, puis louez.';
+
+  @override
+  String get spaceRentalPriceWaits =>
+      'Choisissez un espace et un horaire pour voir le prix.';
 
   @override
   String spaceRentalPrices(String prices) {
@@ -50328,8 +50377,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Facturé au total le plus bas de ces tarifs pour la durée choisie.';
 
   @override
+  String get spaceRentalPricesOfParent =>
+      'Selon les tarifs de l’espace dont il fait partie.';
+
+  @override
   String get spaceRentalRateCardHint =>
-      'Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas.';
+      'Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location jusqu’à une heure donnée, au total le plus bas.';
 
   @override
   String get spaceRentalRecordLease => 'Enregistrer le bail';
@@ -50347,6 +50400,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spaceRentalSetPrice => 'Fixer le tarif';
+
+  @override
+  String get spaceRentalShowUnpriced => 'Afficher les espaces sans tarif';
 
   @override
   String get spaceRentalTaken =>
@@ -50381,7 +50437,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get spaceRentalWholeFloor => 'Tout l’étage';
+
+  @override
   String get spaceRentalWholeSite => 'Site entier';
+
+  @override
+  String get spaceRentalWithoutPrice => 'Sans tarif';
 
   @override
   String get spaceRunByAssociation => 'Géré par une association';

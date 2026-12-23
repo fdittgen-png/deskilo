@@ -153,7 +153,7 @@ void main() {
     await tester.tap(_key('space-rental-save'));
     await _frames(tester);
     await _frames(tester);
-    expect(find.text(_en.spaceRentalCharged('€48.00', '2 × hour · €24.00')), findsOneWidget);
+    expect(find.text(_en.spaceRentalAmount('2 × hour · €24.00', '€48.00')), findsOneWidget);
     expect(_key('space-rent-out-set-price'), findsNothing);
   });
 
@@ -169,7 +169,7 @@ void main() {
     rentals.down = false;
     await tester.tap(_key('space-rent-out-quote-retry'));
     await _frames(tester);
-    expect(find.text(_en.spaceRentalCharged('€48.00', '2 × hour · €24.00')), findsOneWidget);
+    expect(find.text(_en.spaceRentalAmount('2 × hour · €24.00', '€48.00')), findsOneWidget);
     expect(_key('read-failure'), findsNothing);
   });
 

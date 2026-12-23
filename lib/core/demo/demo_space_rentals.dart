@@ -133,17 +133,15 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
     }
     // No yield below this point. A retry or competing request sees the entire
     // batch, and even a refusal on the last floor leaves no earlier booking.
+    final site = _siteOf(ask);
     if (_completed[ask.requestId] case final previous?) {
-      if (!_sameAsk(previous, ask)) throw StateError('Request already used');
-      return;
+      if (_sameAsk(previous, ask)) return;
+      throw rentalRequestUsed;
     }
-    final floors = _floorsOf(ask);
-    if (floors.isEmpty ||
-        floors.length != ask.prices.length ||
-        floors.any((id) => !amounts.containsKey(id) || amounts[id] != ask.prices[id])) {
-      throw StateError('DKK38: check the rental prices');
+    final floors = _floorsOf(ask, site);
+    for (final id in floors) {
+      _refuseFloor(ask, id, amounts[id], targets);
     }
-    _refuseConflict(ask, floors, targets);
     _book(ask, floors);
     _record(ask, floors, amounts);
   }
@@ -158,36 +156,51 @@ class _HomeRentals extends FakeSpaceRentalRepository implements SiteRentalReposi
       a.prices.length == b.prices.length &&
       a.prices.entries.every((e) => b.prices[e.key] == e.value);
 
-  /// The floors of the site [ask] rents, once the rental itself is valid: the reference space, a known site, a range
-  /// that ends after it starts, and a live billing customer.
-  Set<String> _floorsOf(SiteRental ask) {
+  /// The site [ask] rents; refused as the server does when the range, the prices or the site are none.
+  ({String id, bool isDefault}) _siteOf(SiteRental ask) {
     final site = fixture.workspaces.sites
         .where((s) => s.id == ask.siteId && s.workspaceId == ask.workspaceId)
         .firstOrNull;
-    final customers = fixture.stores.at(DemoSpaceKey.home).billingCustomers.of(ask.workspaceId);
-    if (ask.workspaceId != demoFirstSpaceId ||
-        site == null ||
-        !ask.to.isAfter(ask.from) ||
-        !customers.any((p) => p.subjectId == ask.customerId && !p.archived)) {
-      throw StateError('Invalid rental');
+    if (ask.workspaceId != demoFirstSpaceId || site == null || !ask.to.isAfter(ask.from) || ask.prices.isEmpty) {
+      throw siteRentalInvalid;
     }
-    return {
+    return (id: site.id, isDefault: site.isDefault);
+  }
+
+  /// The floors of [site], which are those [ask] was priced for, once the customer is a live one.
+  Set<String> _floorsOf(SiteRental ask, ({String id, bool isDefault}) site) {
+    final floors = {
       for (final level in fixture.floorPlan.levels)
         if (level.workspaceId == ask.workspaceId &&
             (level.siteId == site.id || (level.siteId == null && site.isDefault)))
           level.id,
     };
+    if (floors.length != ask.prices.length || !floors.containsAll(ask.prices.keys)) {
+      throw rentalSiteChanged;
+    }
+    if (knowsCustomer?.call(ask.workspaceId, ask.customerId) == false) {
+      throw rentalCustomerUnknown;
+    }
+    return floors;
   }
 
-  /// Refuses the rental when any place of its [floors] is booked in its range.
-  void _refuseConflict(SiteRental ask, Set<String> floors, Map<String, String> targets) {
+  /// Refuses the rental for one floor, [id], in the server's order: its lease, its price ([amount], null for none), what
+  /// is booked on it, and an amount that is not the one shown.
+  void _refuseFloor(SiteRental ask, String id, int? amount, Map<String, String> targets) {
+    refuse?.call((kind: RentalPlaceKind.level, id: id), ask.from, ask.to);
+    if (amount == null) {
+      throw rentalWithoutPrice;
+    }
     if (fixture.reservations.reservations.any(
       (r) =>
           r.workspaceId == ask.workspaceId &&
           r.coversRange(ask.from, ask.to) &&
-          floors.contains(r.levelId ?? targets[r.officeId ?? r.deskId ?? r.seatId]),
+          (r.levelId ?? targets[r.officeId ?? r.deskId ?? r.seatId]) == id,
     )) {
-      throw StateError('conflict');
+      throw rentalPlaceTaken;
+    }
+    if (amount != ask.prices[id]) {
+      throw rentalPriceChanged;
     }
   }
 
