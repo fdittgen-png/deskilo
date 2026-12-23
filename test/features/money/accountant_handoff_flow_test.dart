@@ -6,6 +6,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo/features/money/domain/accountant_handoff.dart';
+import 'package:deskilo/core/demo/data/money/demo_invoice_queries.dart';
 import 'package:archive/archive.dart';
 
 import 'package:crypto/crypto.dart';
@@ -33,10 +36,12 @@ _openPreflight(
   WidgetTester tester, {
   bool failSave = false,
   Future<void> Function(DemoMoney money)? prepare,
+  // the list of matches answers as the server's does, without the amounts it does not select
+  bool plainList = false,
   // a business that keeps a book: the reader behind its check, and where its files are recorded
   ({ScriptedPeriodCheck check, FakeBookPeriodRepository log})? book,
 }) async {
-  final money = DemoMoney();
+  final money = plainList ? _PlainListMoney() : DemoMoney();
   final workspace = book == null
       ? null
       : (FakeWorkspaceRepository.withWorkspace(
@@ -106,7 +111,81 @@ _openPreflight(
   return (money: money, saved: saved);
 }
 
+/// The list of matches as the server gives it: without the amount given up, the credit kept and the refunds, which
+/// only the accounting source holds.
+class _PlainMatchList extends DemoInvoiceQueries {
+  _PlainMatchList(super.money);
+
+  @override
+  Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
+    String workspaceId,
+  ) async => {
+    for (final MapEntry(key: id, value: match)
+        in (await super.fetchInvoiceMatches(workspaceId)).entries)
+      id: match.copyWith(
+        writeoffCents: null,
+        keptCreditCents: 0,
+        refunds: const [],
+      ),
+  };
+}
+
+/// The Demo's money whose list of matches is the plain one.
+class _PlainListMoney extends DemoMoney {
+  @override
+  late final invoiceQueries = _PlainMatchList(this);
+}
+
+/// Pays the first invoice in part from a kept credit and gives up the rest.
+Future<void> _writeOffTheRest(DemoMoney money) async {
+  final invoice = money.invoices.first;
+  money.invoiceMatchesStore[invoice.id] = InvoiceMatch(
+    invoiceId: invoice.id,
+    paidCents: invoice.totalCents - 100,
+    keptCreditCents: 200,
+    writeoffAt: invoice.issuedAt,
+    writeoffCents: 100,
+    resolution: MatchResolution.underAccepted.wire,
+    matchedAt: invoice.issuedAt,
+  );
+}
+
 void main() {
+  testWidgets('a write-off and a kept credit that did not change let the export be saved', (tester) async {
+    final r = await _openPreflight(
+      tester,
+      prepare: _writeOffTheRest,
+      plainList: true,
+    );
+    await tester.tap(find.byKey(const ValueKey('handoff-save')));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('The invoices changed while you were reviewing'),
+      findsNothing,
+    );
+    expect(r.saved, hasLength(1));
+  });
+
+  test('another receipt of a payment gives the reviewed books another fingerprint', () {
+    String digest(int day) => accountantScopeDigest(
+      const [],
+      {
+        'a': InvoiceMatch(
+          invoiceId: 'a',
+          paidCents: 100,
+          resolution: MatchResolution.exact.wire,
+          matchedAt: DateTime(2026, 6, 5),
+          receipts: [
+            InvoiceReceipt(invoiceId: 'a', day: DateTime(2026, 6, day), cents: 100),
+          ],
+        ),
+      },
+      const {'a'},
+    );
+    expect(digest(5), digest(5));
+    expect(digest(5), isNot(digest(6)));
+  });
+
   testWidgets('the preflight comes first; Save writes the file and its '
       'report', (tester) async {
     final r = await _openPreflight(tester);
