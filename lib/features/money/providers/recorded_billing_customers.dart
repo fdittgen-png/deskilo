@@ -4,7 +4,6 @@
 // lists of names and on the documents, so one customer is one invented person everywhere. Nothing made here is saved:
 // the form that shows it is read only.
 import '../../../core/privacy/recording_privacy.dart';
-import '../../profile/domain/personal_info.dart';
 import '../domain/billing_customer.dart';
 import '../domain/customer_contact.dart';
 

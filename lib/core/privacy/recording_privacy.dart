@@ -37,6 +37,9 @@ import '../../features/profile/domain/personal_info.dart';
 import '../../features/profile/domain/profile.dart';
 import '../../features/workspace/domain/member.dart';
 
+// what [recordingIdentity] takes and gives back, for a caller that has a person of another kind
+export '../../features/profile/domain/personal_info.dart' show PersonalInfo;
+
 /// One invented person: what the app shows in place of somebody real.
 class RecordingPerson {
   const RecordingPerson({

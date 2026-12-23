@@ -11,7 +11,6 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/files/file_picker.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
-import 'package:deskilo/features/money/domain/bank/bank_line_parts.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart' show BankFileFormat;
