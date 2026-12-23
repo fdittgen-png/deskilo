@@ -8,6 +8,7 @@ export 'member_notes_providers.dart';
 export 'member_sent_providers.dart';
 export 'my_business_kind_providers.dart' show kindFirstSessionOfferProvider; // #3641
 export 'operation_context_providers.dart'; // #2561 C1: the contexts
+export 'recorded_note_words.dart' show noteWordsShownProvider;
 export 'workspace_brand_providers.dart';
 export 'workspace_core_providers.dart';
 export 'workspace_directory_providers.dart';

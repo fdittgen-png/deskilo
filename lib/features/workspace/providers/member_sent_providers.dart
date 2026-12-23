@@ -35,5 +35,8 @@ final memberProfilesAsSentProvider = Provider.autoDispose<Future<Map<String, Pro
 
 /// The same profiles as far as they are read, for a document drawn after [memberProfilesAsSentProvider] answered.
 final memberProfilesReadAsSentProvider = Provider.autoDispose<AsyncValue<Map<String, Profile>>>(
-  (ref) => ref.watch(ref.watch(recordingPrivacyProvider) ? _filmedProfilesProvider : memberProfilesProvider),
+  // an answer kept from before recording was switched is not the true one: it is left out until the new one is there
+  (ref) => ref.watch(recordingPrivacyProvider)
+      ? ref.watch(_filmedProfilesProvider)
+      : ref.watch(memberProfilesProvider).unwrapPrevious(),
 );

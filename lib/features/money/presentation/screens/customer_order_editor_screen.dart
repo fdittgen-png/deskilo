@@ -124,7 +124,7 @@ class _OrderForm extends ChangeNotifier {
   OrderDraftInput? input(BuildContext context, {required bool namesTerms}) {
     final subject = doc.subject;
     // an invented customer is not sent: the order keeps the one it names
-    final entered = oneTime.on && !oneTime.filmed;
+    final entered = oneTime.sends;
     final party = entered ? oneTime.check(context.l10n) : null;
     if (entered && party == null) return null;
     if (subject == null && party == null) return null;
@@ -393,12 +393,10 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final customers = read.hasValue ? read.requireValue : const <BillingParty>[];
     final today = ref.watch(businessDayProvider);
     final doc = _form.doc;
-    final oneTime = _form.oneTime;
+    final oneTime = _form.oneTime..filming = ref.watch(recordingPrivacyProvider);
     final own = customers.where((c) => c.subjectId == doc.subject).firstOrNull;
     // a draft of a one-time customer never confirmed opens on its form, as it was entered
-    if (own != null && own.oneTime && !_form.typeFixed) {
-      oneTime.takeFrom(own, filming: ref.watch(recordingPrivacyProvider));
-    }
+    if (own != null && own.oneTime && !_form.typeFixed) oneTime.takeFrom(own);
     // the switch is offered while the order has no customer of the list: before its first save, or for its own
     // one-time customer until the first confirmation
     final offersOneTime = MoneyViewData.gates(ref).oneTimeCustomersOn && !_form.typeFixed &&
@@ -434,7 +432,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
                           ..changed(),
                 )
               : null,
-          customerOverride: offersOneTime && oneTime.on
+          customerOverride: offersOneTime && oneTime.on && oneTime.ready
               ? OrderOneTimeCustomerFields(
                   key: const ValueKey('order-one-time-form'),
                   state: oneTime,

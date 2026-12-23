@@ -155,20 +155,41 @@ List<NoteSegment> parseNoteBody(String body) {
   return segments;
 }
 
+/// The words of one segment: a text, the label of a reference, the preview of a quote, the name of a mention.
+typedef NoteWords = String Function(NoteSegment segment);
+
+/// The words of [segment] as they are stored.
+String storedNoteWords(NoteSegment segment) => switch (segment) {
+  NoteText(:final text) => text,
+  NoteReservationRef(:final label) => label,
+  NoteSpaceRef(:final label) => label,
+  NoteRecordRef(:final label) => label,
+  NoteQuoteRef(:final preview) => preview,
+  NoteMention(:final name) => name,
+};
+
 /// The body as the reader would say it out loud: tokens replaced by
 /// their labels. This is what lists, push payload builders and
-/// accessibility read.
-String notePlainText(String body) => [
-      for (final segment in parseNoteBody(body))
-        switch (segment) {
-          NoteText(:final text) => text,
-          NoteReservationRef(:final label) => label,
-          NoteSpaceRef(:final label) => label,
-          NoteRecordRef(:final label) => label,
-          NoteQuoteRef(:final preview) => preview,
-          NoteMention(:final name) => '@$name',
-        },
-    ].join();
+/// accessibility read. A page passes [words] to show others than the stored ones.
+String notePlainText(String body, {NoteWords? words}) => [
+  for (final segment in parseNoteBody(body)) _said(segment, words ?? storedNoteWords),
+].join();
+
+/// [segment] in [words], a mention with its sign.
+String _said(NoteSegment segment, NoteWords words) => '${segment is NoteMention ? '@' : ''}${words(segment)}';
+
+/// [body] with the label of every token in [words], still tokens: what a text field shows. Beside it, each token shown
+/// with the one it stands for.
+({String text, Map<String, String> stored}) noteTokensIn(String body, NoteWords words) {
+  final stored = <String, String>{};
+  final text = body.replaceAllMapped(_refPattern, (match) {
+    final token = match.group(0)!;
+    final shown = '${token.substring(0, token.indexOf('|') + 1)}${_safeLabel(words(parseNoteBody(token).single))}]';
+    if (shown != token) stored[shown] = token;
+    return shown;
+  });
+  return (text: text, stored: stored);
+}
 
 /// The 64-character list preview (field request): the notification
 /// list shows only the beginning; opening the message shows it all.
@@ -176,7 +197,7 @@ String notePlainText(String body) => [
 /// A LEADING quote is dropped (#798): the inbox row must show what this
 /// message says, not a rerun of the one it answers — which is also what
 /// every chat app shows in its list.
-String notePreview(String body, {int max = 64, String referenceFallback = '…'}) {
+String notePreview(String body, {int max = 64, String referenceFallback = '…', NoteWords? words}) {
   final segments = parseNoteBody(body);
   final withoutQuote =
       segments.isNotEmpty && segments.first is NoteQuoteRef
@@ -185,12 +206,11 @@ String notePreview(String body, {int max = 64, String referenceFallback = '…'}
   final plain = [
     for (final segment in withoutQuote)
       switch (segment) {
+        // a reference cut short is not masked: with other words it is left out whole
+        NoteText(:final text) when words != null =>
+          words(NoteText(text.replaceAll(_previewToken, referenceFallback))),
         NoteText(:final text) => _previewFragment(text, referenceFallback),
-        NoteReservationRef(:final label) => label,
-        NoteSpaceRef(:final label) => label,
-        NoteRecordRef(:final label) => label,
-        NoteQuoteRef(:final preview) => preview,
-        NoteMention(:final name) => '@$name',
+        _ => _said(segment, words ?? storedNoteWords),
       },
   ].join().replaceAll('\n', ' ').trim();
   if (plain.length <= max) return plain;

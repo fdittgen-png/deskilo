@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/guarded.dart';
 import '../providers/billing_customer_providers.dart';
@@ -28,6 +29,13 @@ class SentInvoice {
   /// when the page is gone: the action then ends there.
   Future<Invoice?> of(Invoice shown) async => (await all([shown]))?.single;
 
+  /// Whether [shown] carries the invented customer: a page keeps it when recording ends while it is open.
+  static bool _invented(Invoice shown) =>
+      _inventedName(shown.memberId.isEmpty ? shown.id : shown.memberId, shown.memberName);
+
+  /// Whether [name] is the invented one of [key].
+  static bool _inventedName(String key, String name) => name.isNotEmpty && recordingName(key, name) == name;
+
   /// Whom the goods of [shown] went to, as a delivery note prints it; null as [of].
   Future<({String name, String address})?> customerOf(Invoice shown) async {
     final sent = await of(shown);
@@ -37,7 +45,7 @@ class SentInvoice {
   /// The true name of the customer [subjectId] of a quote or an order, as a delivery note prints it; [shown] is what the
   /// page calls them. Null once the person was told that it could not be read, or when the page is gone.
   Future<({String name, String address})?> customerNamed(String workspaceId, String subjectId, String shown) async {
-    if (!ref.read(recordingPrivacyProvider)) return (name: shown, address: '');
+    if (!ref.read(recordingPrivacyProvider) && !_inventedName(subjectId, shown)) return (name: shown, address: '');
     String? name;
     await runGuarded(
       context,
@@ -59,8 +67,8 @@ class SentInvoice {
 
   /// As [of], for the invoices an export is made from.
   Future<List<Invoice>?> all(List<Invoice> shown) async {
-    // without a recording the shown invoices are the ones the server sent
-    if (!ref.read(recordingPrivacyProvider)) return shown;
+    // without a recording the shown invoices are the ones the server sent, unless the page was opened during one
+    if (!ref.read(recordingPrivacyProvider) && !shown.any(_invented)) return shown;
     List<Invoice>? sent;
     await runGuarded(
       context,

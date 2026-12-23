@@ -12,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/event_labels.dart';
 import '../../../workspace/domain/member_note_refs.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import 'calendar_booking_title.dart';
 
 /// One row of the hub's feed (#718): kind icon, what, who, when, and a
@@ -44,7 +45,7 @@ class CalendarItemRow extends ConsumerWidget {
     final title = switch (item.kind) {
       CalendarKind.message => item.body.isEmpty
           ? item.title
-          : notePlainText(item.body),
+          : notePlainText(item.body, words: ref.watch(noteWordsShownProvider)),
       CalendarKind.event => _eventTitle(l10n, item),
       // #843 — the same `type.action` shape, so a decision reads like
       // the alert it decided: "Expense · validated".

@@ -148,6 +148,22 @@ void main() {
     expect(_archiveRead.hasMatch('ref.invalidate(invoicesProvider)'), isFalse);
   });
 
+  test('a page shows a message in the words of recording mode; only the named files take the stored ones', () {
+    const stored = {
+      'message_actions_sheet.dart': 'the clipboard: a copy leaves the app',
+      'conversation_thread.dart': 'the quote sent with a reply',
+    };
+    // a call and its arguments, up to two brackets deep
+    final call = RegExp(r'note(?:PlainText|Preview)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)');
+    final unmasked = {
+      for (final file in handWrittenDartFiles('lib'))
+        if (file.path.contains('/presentation/') &&
+            call.allMatches(file.readAsStringSync()).any((m) => !m.group(0)!.contains('words:')))
+          file.path.split('/').last,
+    };
+    expect(unmasked, stored.keys.toSet());
+  });
+
   test('the rule is capable of failing', () {
     // The check applied to a file that reads a person and names no seam.
     const sample = 'final names = await repo.fetchMemberNames(id);';

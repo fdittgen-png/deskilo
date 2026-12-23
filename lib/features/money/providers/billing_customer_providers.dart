@@ -60,6 +60,35 @@ final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
+/// The customers of [billingCustomersWithOneTimeProvider] in one value with whether they are the invented ones. While a
+/// read runs, or after it failed, a list keeps the answer before it, which is of the other kind when recording was just
+/// switched: the two are told apart by this value, never by the switch alone.
+final _taggedPartiesProvider = FutureProvider.autoDispose
+    .family<({List<BillingParty> parties, bool invented}), String>(
+      (ref, workspaceId) async {
+        final invented = ref.watch(recordingPrivacyProvider);
+        return (parties: await ref.watch(billingCustomersWithOneTimeProvider(workspaceId).future), invented: invented);
+      },
+      retry: (_, _) => null,
+    );
+
+/// The customers a form is filled from, one-time ones too: only those that belong to recording as it is switched now.
+/// Until they are read it waits, and when they cannot be read it says so, without the answer from before the switch.
+final partiesForFormProvider = Provider.autoDispose.family<AsyncValue<List<BillingParty>>, String>((ref, workspaceId) {
+  final filming = ref.watch(recordingPrivacyProvider);
+  final read = ref.watch(billingCustomersWithOneTimeProvider(workspaceId));
+  final tagged = ref.watch(_taggedPartiesProvider(workspaceId));
+  if (tagged.hasValue && tagged.requireValue.invented == filming) {
+    final parties = tagged.requireValue.parties;
+    // the read itself says a failed refresh too, but it counts only while it holds these same customers
+    return identical(read.value, parties) ? read : AsyncData(parties);
+  }
+  return switch (tagged) {
+    AsyncValue(isLoading: false, :final error?, :final stackTrace) => AsyncError(error, stackTrace ?? StackTrace.empty),
+    _ => const AsyncLoading(),
+  };
+});
+
 /// The billing customers as the server sent them, for what is no page: a printed quote or order names the true customer
 /// while the app is being filmed too. With [oneTime] the customers met once are there as well.
 final billingCustomersAsSentProvider = FutureProvider.autoDispose

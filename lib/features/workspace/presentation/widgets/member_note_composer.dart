@@ -106,9 +106,18 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
     super.initState();
     final seed = widget.seedBody;
     if (seed != null && seed.trim().isNotEmpty) {
-      _body.text = seed;
-      _body.selection = TextSelection.collapsed(offset: seed.length);
+      _write(seed, words: ref.read(noteWordsShownProvider));
     }
+  }
+
+  /// Writes [stored] into the field in [words], the stored ones when null, and keeps what each token stands for.
+  void _write(String stored, {required NoteWords? words}) {
+    final shown = words == null ? (text: stored, stored: const <String, String>{}) : noteTokensIn(stored, words);
+    _sentTokens
+      ..clear()
+      ..addAll(shown.stored);
+    _body.text = shown.text;
+    _body.selection = TextSelection.collapsed(offset: shown.text.length);
   }
 
   @override
@@ -185,6 +194,8 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
 
   @override
   Widget build(BuildContext context) {
+    // recording switched while a message is written: the field follows, and what is sent stays the true text
+    ref.listen(noteWordsShownProvider, (_, words) => _write(_asSent(_body.text), words: words));
     final l10n = context.l10n;
     final quoted = widget.quoted;
     final attach = ComposerAttachMenu(
@@ -241,7 +252,8 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
             child: Row(children: [
               Expanded(
                 child: Text(
-                  quoted.preview,
+                  // sent as it is; while the app is being filmed the page leaves its words out
+                  (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(NoteQuoteRef(id: quoted.id, preview: quoted.preview)),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
