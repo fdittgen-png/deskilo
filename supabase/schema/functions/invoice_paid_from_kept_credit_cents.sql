@@ -10,5 +10,6 @@ AS $function$
     from public.invoice_match_payments p
     join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'
    where p.invoice_id = p_invoice_id
+     and public.has_permission(p.workspace_id, 'viewFinances')
      and public.invoice_match_event_status_at(p.event_id, 'infinity') is distinct from 'pending';
 $function$

@@ -11,7 +11,8 @@ declare
 begin
   select * into v_note from public.invoices where id = p_invoice_id;
   if public.book_period_closed(v_note.workspace_id, p_day) then
-    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';
+    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period'
+      using errcode = 'DKB08', detail = jsonb_build_object('day', p_day, 'what', 'payment')::text;
   end if;
   if p_day > public.workspace_today(v_note.workspace_id) then
     raise exception 'the day of a payment is not after today' using errcode = 'DKB02', detail = 'refund_day_future';

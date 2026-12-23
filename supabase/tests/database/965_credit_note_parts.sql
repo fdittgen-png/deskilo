@@ -5,7 +5,7 @@
 -- names its reason and where its goods go, its preview says its figures and leaves nothing behind, and a write-off gives
 -- up what is still due. Two people at once are the race script's: here one session shows the refusals. Rolled back.
 begin;
-select plan(74);
+select plan(81);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -476,13 +476,39 @@ do $$ begin perform pg_temp.doc(370, 10000, null, 140); perform pg_temp.paid(370
 select set_config('t.closed', pg_temp.booked(371), true);
 insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(101), pg_temp.today() - 125, pg_temp.today() - 110, 'owner');
 select is(left(pg_temp.back_paid(1071, 371, 500, 115), 9) || ', ' || pg_temp.back_paid(1072, 371, 500, 100) || ', ' || current_setting('t.closed') || ' | ' || pg_temp.booked(371),
-          'ERR P0001, applied, 120 refund 1000 | 120 refund 1000, 100 refund 500', 'a day in a closed period is refused, and a later part changes nothing in it');
+          'ERR DKB08, applied, 120 refund 1000 | 120 refund 1000, 100 refund 500', 'a day in a closed period is refused, and a later part changes nothing in it');
 select is(array[pg_temp.run_as(3, 'select count(*)::text from public.credit_note_refunds'), pg_temp.run_as(4, 'select count(*)::text from public.credit_note_refunds'),
                 pg_temp.run_as(1, 'select count(*)::text from public.credit_note_refunds'), left(pg_temp.run_as(1, 'update public.credit_note_refunds set amount_cents = 1 returning 1'), 9)],
           (select array[count(*) filter (where member_id = pg_temp.u(203))::text, count(*) filter (where member_id = pg_temp.u(204))::text, count(*)::text, 'ERR 42501'] from public.credit_note_refunds),
           'a customer reads their own parts, the owner all, and nobody writes them');
 select is(jsonb_array_length(pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.today() - 200, pg_temp.today()))::jsonb -> 'credit_note_refunds'),
           (select count(*)::int from public.credit_note_refunds), 'the export gets every part');
+
+select is((select jsonb_object_agg(m ->> 'invoice_id', (m ->> 'kept_credit_cents')::bigint)
+             from jsonb_array_elements(pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.today() - 200, pg_temp.today()))::jsonb -> 'matches') m
+            where (m ->> 'kept_credit_cents')::bigint <> 0),
+          (select jsonb_object_agg(k.invoice_id, k.cents)
+             from (select p.invoice_id, sum(p.amount_cents)::bigint as cents from public.invoice_match_payments p
+                    where p.payment_ledger_id in (select r.ledger_id from public.credit_note_refunds r where r.way = 'credit') group by 1) k),
+          'the export tells what an invoice paid from a kept credit');
+select ok(exists (select 1 from public.invoice_match_payments p join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'), 'fixture: one was paid from a kept credit');
+select is((select string_agg(distinct pg_temp.run_as(3, format('select public.invoice_paid_from_kept_credit_cents(%L)::text', p.invoice_id)), ',')
+             from public.invoice_match_payments p join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'), '0', 'a customer is not told it');
+-- ── the codes of the refusals ──
+select is(array[pg_temp.run_as(1, format('select public.request_refund_v1(%L, %L)::text', pg_temp.u(999), pg_temp.u(1990))),
+                pg_temp.run_as(4, format('select public.request_refund_v1(%L, %L)::text', pg_temp.u(371), pg_temp.u(1991))),
+                pg_temp.run_as(1, format('select public.request_refund_v1(%L, null)::text', pg_temp.u(371))),
+                pg_temp.run_as(1, format('select public.request_refund_v1(%L, %L, %L)::text', pg_temp.u(371), pg_temp.u(1072), 'other'))],
+          array['ERR DKB02', 'ERR DKN01', 'ERR DKB02', 'ERR DKG30'], 'an unknown credit note, no right, no request id, a request id of another payout');
+select is(public.mcp_outcome_of('DKB08', 'this payment is dated inside a closed period of the books'),
+          public.mcp_outcome_of('P0001', 'this payment is dated inside a closed period of the books'), 'an assistant reads a closed period as a conflict with its reason');
+-- ── a preview takes back only itself ──
+create function pg_temp.inner_error() returns trigger language plpgsql as $f$ begin raise exception 'from inside' using errcode = 'DKGZZ', detail = 'inner'; end $f$;
+grant execute on function pg_temp.inner_error() to public;
+create trigger zz_inner_error before insert on public.invoices for each row execute function pg_temp.inner_error();
+select is(pg_temp.preview(current_setting('t.g'), '1'), 'ERR DKGZZ inner', 'an error of the preview''s own code from inside is not taken for the preview');
+drop trigger zz_inner_error on public.invoices;
+select ok(pg_temp.preview(current_setting('t.g'), '1') like '{%', 'and the same preview answers without it');
 
 select * from finish();
 rollback;

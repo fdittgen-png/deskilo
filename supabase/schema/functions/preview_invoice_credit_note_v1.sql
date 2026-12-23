@@ -10,6 +10,8 @@ declare
   v_actor public.members;
   v_note_id uuid;
   v_out jsonb;
+  -- true from the moment the figures are read: what ends the sub-block then is its own error
+  v_read boolean := false;
 begin
   v_actor := public.issuing_member(p_workspace_id);
   if not public.feature_effective(p_workspace_id, 'invoiceCreditNotes') then
@@ -41,9 +43,10 @@ begin
       cross join lateral (select coalesce(sum((e ->> 'net_cents')::bigint), 0) as net, coalesce(sum((e ->> 'vat_cents')::bigint), 0) as vat
                             from jsonb_array_elements(c.vat_totals) e) t
      where c.id = v_note_id;
-    raise exception 'preview' using errcode = 'DKPRV';
-  exception when sqlstate 'DKPRV' then
-    null;
+    v_read := true;
+    raise exception 'preview' using errcode = 'DKGZZ';
+  exception when sqlstate 'DKGZZ' then
+    if not v_read then raise; end if;
   end;
   return v_out;
 end

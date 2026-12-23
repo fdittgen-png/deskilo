@@ -14,12 +14,12 @@ declare
   v_res jsonb;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
-  if v_inv.id is null then raise exception 'unknown invoice'; end if;
+  if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKB02'; end if;
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then
-    raise exception 'not allowed to issue invoices';
+    raise exception 'not allowed to issue invoices' using errcode = 'DKN01';
   end if;
-  if p_request_id is null then raise exception 'a request id is required'; end if;
+  if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKB02'; end if;
   v_digest := encode(sha256(convert_to((jsonb_build_object(
     'kind', p_kind, 'invoice_id', p_invoice_id, 'text', coalesce(p_text, '')
   ) || case when p_part is null then '{}'::jsonb else jsonb_build_object('part', p_part) end)::text, 'UTF8')), 'hex');
@@ -32,7 +32,7 @@ begin
      and r.actor_member_id = v_actor.id and r.request_id = p_request_id;
   if found then
     if v_old.command_kind <> p_kind or v_old.payload_digest <> v_digest then
-      raise exception 'request conflict: this request id was used for another command';
+      raise exception 'request conflict: this request id was used for another command' using errcode = 'DKG30';
     end if;
     if v_old.state = 'applied' then
       return jsonb_build_object('pending', false, 'replayed', true);

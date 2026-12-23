@@ -60,7 +60,7 @@ begin
       -- #3811: an invoicing refusal carries its code (0742).
       or sqlstate 'DKI01' or sqlstate 'DKI03' or sqlstate 'DKI04' or sqlstate 'DKI05' or sqlstate 'DKI06' or sqlstate 'DKI07' or sqlstate 'DKD01'
       -- a payment or a payout refused for its amount, its document, or because nothing is due
-      or sqlstate 'DKI11' or sqlstate 'DKB02' or sqlstate 'DK409'
+      or sqlstate 'DKI11' or sqlstate 'DKB02' or sqlstate 'DKB08' or sqlstate 'DK409'
       -- #3821: a permission refusal carries its code (0745).
       or sqlstate 'DKN01'
       -- #4647: a payment detail refusal carries its code (1104).

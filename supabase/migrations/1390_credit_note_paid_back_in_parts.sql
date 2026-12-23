@@ -84,7 +84,8 @@ declare
 begin
   select * into v_note from public.invoices where id = p_invoice_id;
   if public.book_period_closed(v_note.workspace_id, p_day) then
-    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';
+    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period'
+      using errcode = 'DKB08', detail = jsonb_build_object('day', p_day, 'what', 'payment')::text;
   end if;
   if p_day > public.workspace_today(v_note.workspace_id) then
     raise exception 'the day of a payment is not after today' using errcode = 'DKB02', detail = 'refund_day_future';
@@ -208,15 +209,18 @@ create trigger credit_note_refunds_follow_match after delete on public.invoice_m
   for each row when (old.resolution = 'refunded') execute function public.credit_note_refunds_follow_match();
 
 -- What of an invoice's confirmed payments came from a credit note that was kept as credit: no money arrived for it.
+-- Zero for a caller who may not read the finances of the business.
 create or replace function public.invoice_paid_from_kept_credit_cents(p_invoice_id uuid)
 returns bigint language sql stable security definer set search_path = public as $fn$
   select coalesce(sum(p.amount_cents), 0)::bigint
     from public.invoice_match_payments p
     join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'
    where p.invoice_id = p_invoice_id
+     and public.has_permission(p.workspace_id, 'viewFinances')
      and public.invoice_match_event_status_at(p.event_id, 'infinity') is distinct from 'pending';
 $fn$;
-revoke execute on function public.invoice_paid_from_kept_credit_cents(uuid) from public, anon, authenticated;
+revoke execute on function public.invoice_paid_from_kept_credit_cents(uuid) from public, anon;
+grant execute on function public.invoice_paid_from_kept_credit_cents(uuid) to authenticated;
 
 -- What a payout of a credit note is refused for, and the amount it pays: p_amount_cents, or all that is still to be paid
 -- back. It locks the credited invoice with its credit note, by id: a payment of it, or the payout of another of its
@@ -415,12 +419,12 @@ declare
   v_res jsonb;
 begin
   select * into v_inv from public.invoices where id = p_invoice_id;
-  if v_inv.id is null then raise exception 'unknown invoice'; end if;
+  if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKB02'; end if;
   v_actor := public.my_active_member(v_inv.workspace_id);
   if not public.has_permission(v_inv.workspace_id, 'issueInvoices') then
-    raise exception 'not allowed to issue invoices';
+    raise exception 'not allowed to issue invoices' using errcode = 'DKN01';
   end if;
-  if p_request_id is null then raise exception 'a request id is required'; end if;
+  if p_request_id is null then raise exception 'a request id is required' using errcode = 'DKB02'; end if;
   v_digest := encode(sha256(convert_to((jsonb_build_object(
     'kind', p_kind, 'invoice_id', p_invoice_id, 'text', coalesce(p_text, '')
   ) || case when p_part is null then '{}'::jsonb else jsonb_build_object('part', p_part) end)::text, 'UTF8')), 'hex');
@@ -433,7 +437,7 @@ begin
      and r.actor_member_id = v_actor.id and r.request_id = p_request_id;
   if found then
     if v_old.command_kind <> p_kind or v_old.payload_digest <> v_digest then
-      raise exception 'request conflict: this request id was used for another command';
+      raise exception 'request conflict: this request id was used for another command' using errcode = 'DKG30';
     end if;
     if v_old.state = 'applied' then
       return jsonb_build_object('pending', false, 'replayed', true);
@@ -548,7 +552,7 @@ begin
   end if;
   execute v_def;
 
-  -- the export dates each part of a payout by its own day
+  -- the export dates each part of a payout by its own day, and tells money from a kept credit in what was paid
   v_def := pg_get_functiondef('public.accounting_source_snapshot_v1(uuid, date, date)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def,
     $o$  ), led as ($o$,
@@ -566,8 +570,26 @@ begin
     $o$          'ledger', coalesce((select jsonb_agg(to_jsonb(l) order by l.id) from led l), '[]'::jsonb),$o$,
     $n$          'credit_note_refunds', coalesce((select jsonb_agg(to_jsonb(r) order by r.paid_at, r.id) from ref r), '[]'::jsonb),
           'ledger', coalesce((select jsonb_agg(to_jsonb(l) order by l.id) from led l), '[]'::jsonb),$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$jsonb_agg(to_jsonb(m) || public.bank_line_facts(p_workspace_id, m.invoice_id)$o$,
+    $n$jsonb_agg(to_jsonb(m) || jsonb_build_object('kept_credit_cents', public.invoice_paid_from_kept_credit_cents(m.invoice_id))
+                                                || public.bank_line_facts(p_workspace_id, m.invoice_id)$n$);
   if v_def is null then
     raise exception 'an anchor of accounting_source_snapshot_v1 is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
+  -- an assistant reads a day in a closed period as a conflict with its reason, as it reads the other refusals of a payout
+  v_def := pg_get_functiondef('public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $o$or sqlstate 'DKB02' or$o$, $n$or sqlstate 'DKB02' or sqlstate 'DKB08' or$n$);
+  if v_def is null then
+    raise exception 'an anchor of mcp_execute_v1 is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+  v_def := pg_get_functiondef('public.mcp_outcome_of(text, text)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $o$'DKB02', 'DK409'$o$, $n$'DKB02', 'DKB08', 'DK409'$n$);
+  if v_def is null then
+    raise exception 'an anchor of mcp_outcome_of is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 
@@ -914,13 +936,16 @@ revoke execute on function public.issue_invoice_credit_note_v1(uuid, uuid, uuid,
 grant execute on function public.issue_invoice_credit_note_v1(uuid, uuid, uuid, jsonb, text, jsonb) to authenticated;
 
 -- The figures of a credit note before it is issued. The credit note is issued by the one function that issues them,
--- read, and taken back: the sub-block ends with a private error, which undoes its number, its stock and its receipt.
+-- read, and taken back: the sub-block ends with an error of its own, which undoes its number, its stock and its receipt.
+-- Any other error is a refusal and goes on to the caller, also one of the same code that something inside raised.
 create function public.preview_invoice_credit_note_v1(p_workspace_id uuid, p_invoice_id uuid, p_lines jsonb, p_goods jsonb default null)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_actor public.members;
   v_note_id uuid;
   v_out jsonb;
+  -- true from the moment the figures are read: what ends the sub-block then is its own error
+  v_read boolean := false;
 begin
   v_actor := public.issuing_member(p_workspace_id);
   if not public.feature_effective(p_workspace_id, 'invoiceCreditNotes') then
@@ -952,9 +977,10 @@ begin
       cross join lateral (select coalesce(sum((e ->> 'net_cents')::bigint), 0) as net, coalesce(sum((e ->> 'vat_cents')::bigint), 0) as vat
                             from jsonb_array_elements(c.vat_totals) e) t
      where c.id = v_note_id;
-    raise exception 'preview' using errcode = 'DKPRV';
-  exception when sqlstate 'DKPRV' then
-    null;
+    v_read := true;
+    raise exception 'preview' using errcode = 'DKGZZ';
+  exception when sqlstate 'DKGZZ' then
+    if not v_read then raise; end if;
   end;
   return v_out;
 end

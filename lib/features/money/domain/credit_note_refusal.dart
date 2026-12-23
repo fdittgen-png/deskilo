@@ -61,7 +61,8 @@ enum CreditNoteRefusal {
 }
 
 /// [refusal] in the app's terms, by its code and, where one code says several
-/// things, by its detail; the closed period has no code of its own.
+/// things, by its detail. A closed period is told by DKB08 or, where the match of a
+/// payment refuses it, by its sentence.
 CreditNoteRefusal creditNoteRefusalOf(Refusal refusal) {
   final details = refusal.details ?? '';
   return switch (refusal.code) {
@@ -70,6 +71,7 @@ CreditNoteRefusal creditNoteRefusalOf(Refusal refusal) {
     DkCode.dki11 => CreditNoteRefusal.nothingToRefund,
     DkCode.dk409 => CreditNoteRefusal.refundBeyond,
     DkCode.dkn01 => CreditNoteRefusal.noRight,
+    DkCode.dkb08 => CreditNoteRefusal.closedPeriod,
     DkCode.dki01 => _essentialOf(details),
     DkCode.dkb02 => switch (details) {
       'refund_amount' => CreditNoteRefusal.refundAmount,
