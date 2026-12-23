@@ -581,7 +581,7 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 
 **Schritte**
 
-1. Markieren Sie im Grundriss die Etage als gemietet: Unter **Etagen** steht „Gemietete Etage: Ihre Räume sind nur innerhalb einer Miete buchbar“.
+1. Öffnen Sie im Grundriss bei der Etage **Als Ganzes reservierbar** und schalten Sie **Wir mieten diese Etage von jemand anderem** ein; oder schalten Sie es in **Gemietete Räume** unter **Etagen** ein. Ihre Räume sind dann nur innerhalb einer Miete buchbar.
 2. Öffnen Sie [Einkauf](app:/money/purchases), tippen Sie auf **Gemietete Räume** und bei einem Raum auf **Diesen Raum mieten**.
 3. Wählen Sie den **Vermieter**, den **Erster Tag** und, wenn die Miete endet, den **Letzter Tag (optional)**. Geben Sie die **Monatliche Kosten für den Space** und die **Gebühr pro Halbtag für ein Mitglied (optional)** ein.
 4. Wählen Sie, wer buchen darf: **Für alle Mitglieder offen**, oder **Zusätzlich offen für diese Mitglieder**, **Zusätzlich offen für diese Rollen** oder **Zusätzlich offen für diese Tarife**, jeweils mit eigener Gebühr, wenn Sie möchten.

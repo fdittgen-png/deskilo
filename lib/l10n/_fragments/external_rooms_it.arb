@@ -19,7 +19,7 @@
   "@roomRentLevels": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Piano in affitto: le sue sale si prenotano solo all'interno di una locazione",
+  "roomRentLevelExternal": "Questo piano ci è affittato da qualcun altro",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },

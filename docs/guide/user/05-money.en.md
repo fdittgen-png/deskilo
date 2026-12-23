@@ -581,7 +581,7 @@ The space rents rooms from a lessor, and you want members to book them only whil
 
 **Steps**
 
-1. In the floor plan, mark the floor as rented: under **Floors**, it reads "Rented floor: its rooms are booked only inside a rental".
+1. In the floor plan, open **Bookable as a whole** on the floor and switch on **We rent this floor from someone else**; or switch it on in **Rented rooms**, under **Floors**. Its rooms are then booked only inside a rental.
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.

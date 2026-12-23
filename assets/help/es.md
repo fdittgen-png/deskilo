@@ -2932,7 +2932,7 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Pasos**
 
-1. En el plano, marque la planta como alquilada: en **Plantas** aparece «Planta alquilada: sus salas solo se reservan dentro de un alquiler».
+1. En el plano, abra **Reservable en su totalidad** en la planta y active **Otra persona nos alquila esta planta**; o actívelo en **Salas alquiladas**, en **Plantas**. Sus salas solo se reservan entonces dentro de un alquiler.
 2. Abra [Compras](app:/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.
@@ -4196,10 +4196,12 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 **Pasos**
 
 1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
-2. Abra [Tarifas de alquiler](app:/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, y toque el espacio. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
-3. En **Tarifas de alquiler**, toque **Alquilar** y otra vez **Alquilar** en la página que se abre; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
+2. Abra [Espacios y alquileres](app:/money/space-rental), en **Ventas y cobros** o desde la tarjeta **Tarifas de alquiler** en la página **Datos maestros**, y toque el espacio en **Espacios y tarifas**. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
+3. En la misma página, toque **Alquilar**; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
 4. Elija el **Cliente**, o toque **Nuevo cliente** para añadir uno, y el **Espacio de alquiler**: un espacio, una planta o una sede completa. La lista muestra lo que tiene tarifa; **Mostrar los espacios sin tarifa** muestra el resto.
-5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)». Toque **Alquilar**.
+5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)».
+6. Para alquilar el espacio de nuevo cada semana o cada mes, elija **Semanalmente** o **Cada mes** en **Se repite**, y el **Último día**. El formulario nombra las fechas ocupadas, por ejemplo «3 de 24 fechas están ocupadas: …», y muestra el precio de las demás en conjunto.
+7. Toque **Alquilar**.
 
 **Conviene saber**
 
@@ -4209,6 +4211,9 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
 - Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
 - Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
+- Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: mover o cancelar una deja las demás. Un mes sin ese día toma su último día.
+- Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
+- **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para moverlo o cancelarlo. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
 ### Configurar un asiento
 

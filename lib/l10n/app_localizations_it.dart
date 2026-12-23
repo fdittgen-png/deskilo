@@ -43008,7 +43008,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get roomRentLevelExternal =>
-      'Piano in affitto: le sue sale si prenotano solo all\'interno di una locazione';
+      'Questo piano ci è affittato da qualcun altro';
 
   @override
   String get roomRentLevelRefused =>
@@ -50389,6 +50389,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get spaceRentalAddLine => 'Aggiungi un prezzo';
 
   @override
+  String get spaceRentalAllTaken =>
+      'Tutte le date sono occupate. Scelga un altro orario o un altro spazio.';
+
+  @override
   String spaceRentalAmount(String line, String amount) {
     return '$line = $amount';
   }
@@ -50434,6 +50438,37 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get spaceRentalCustomerGone =>
       'Questo cliente è archiviato o non è più un cliente di fatturazione.';
+
+  @override
+  String spaceRentalDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count date',
+      one: '$count data',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spaceRentalDatesNoPrice(String dates) {
+    return 'Nessuna tariffa d’affitto per questa durata il: $dates';
+  }
+
+  @override
+  String spaceRentalDatesTaken(int taken, String all, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      taken,
+      locale: localeName,
+      other: '$taken date su $all sono occupate',
+      one: '$taken data su $all è occupata',
+    );
+    return '$_temp0: $dates';
+  }
+
+  @override
+  String get spaceRentalDatesWait =>
+      'Scelga l’ultimo giorno per vedere le date e il prezzo.';
 
   @override
   String spaceRentalDone(String customer) {
@@ -50560,16 +50595,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Affitti uno spazio, un piano o un’intera sede a un cliente e veda il prezzo prima di confermare.';
 
   @override
+  String get spaceRentalPageTitle => 'Spazi e affitti';
+
+  @override
   String get spaceRentalPastDay => 'Scelga oggi o un giorno successivo.';
 
   @override
   String get spaceRentalPerHalfDay => 'Per mezza giornata';
 
   @override
+  String get spaceRentalPlaceColumn => 'Spazio';
+
+  @override
   String get spaceRentalPlaceSearch => 'Cercare uno spazio';
 
   @override
   String get spaceRentalPlaceToRent => 'Spazio da affittare';
+
+  @override
+  String get spaceRentalPlacesAndPrices => 'Spazi e tariffe';
 
   @override
   String get spaceRentalPriceChanged =>
@@ -50606,8 +50650,60 @@ class AppLocalizationsIt extends AppLocalizations {
   String get spaceRentalRentOut => 'Affitta';
 
   @override
+  String get spaceRentalRentedFloors => 'Piani in affitto';
+
+  @override
+  String get spaceRentalRepeatBeforeStart =>
+      'Scelga un ultimo giorno che non preceda il primo.';
+
+  @override
+  String get spaceRentalRepeatMonthly => 'Ogni mese';
+
+  @override
+  String get spaceRentalRepeatOverlap =>
+      'Questo affitto dura più del tempo fino alla data successiva. Scelga una durata più breve o lo ripeta meno spesso.';
+
+  @override
+  String spaceRentalRepeatTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Si possono affittare al massimo $count date in una volta.',
+      one: 'Si può affittare al massimo $count data in una volta.',
+    );
+    return '$_temp0 Scelga un ultimo giorno più vicino.';
+  }
+
+  @override
+  String get spaceRentalRepeatUntil => 'Ultimo giorno';
+
+  @override
+  String get spaceRentalRepeats => 'Si ripete';
+
+  @override
   String spaceRentalRoomMembersOnly(String place) {
     return '$place si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.';
+  }
+
+  @override
+  String spaceRentalSeriesDone(int count, String customer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count date affittate',
+      one: '$count data affittata',
+    );
+    return '$_temp0 a $customer; il prezzo di ciascuna è addebitato sul suo conto.';
+  }
+
+  @override
+  String spaceRentalSeriesLeftOut(String dates) {
+    return 'Non prenotate, lo spazio è occupato: $dates';
+  }
+
+  @override
+  String spaceRentalSeriesRefused(String date, String reason) {
+    return '$date: $reason Nessuna data è stata prenotata.';
   }
 
   @override
@@ -50624,6 +50720,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String spaceRentalTaskTitle(String place) {
     return 'Affittare $place';
   }
+
+  @override
+  String get spaceRentalToCome => 'Affitti in arrivo';
+
+  @override
+  String get spaceRentalToComeNone => 'Nessun affitto in arrivo.';
 
   @override
   String get spaceRentalUnitFlat => 'prenotazione';
@@ -50647,6 +50749,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Prende i prezzi di $parent';
   }
+
+  @override
+  String get spaceRentalWeRent => 'Prendiamo in affitto';
+
+  @override
+  String get spaceRentalWeRentOut => 'Diamo in affitto';
 
   @override
   String get spaceRentalWholeFloor => 'Tutto il piano';

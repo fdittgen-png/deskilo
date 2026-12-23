@@ -581,7 +581,7 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 
 **Étapes**
 
-1. Dans le plan, marquez l'étage comme loué : sous **Étages**, il indique « Étage loué : ses salles ne se réservent que dans une location ».
+1. Dans le plan, ouvrez **Réservable en entier** sur l'étage et activez **Cet étage nous est loué par quelqu’un d’autre** ; ou activez-le dans **Salles louées**, sous **Étages**. Ses salles ne se réservent alors que dans une location.
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.

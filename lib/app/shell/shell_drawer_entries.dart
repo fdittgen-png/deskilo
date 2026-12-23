@@ -398,9 +398,9 @@ class DrawerEntries {
           () => go('/billing'),
           route: '/billing',
         ),
-      // #4690 — the places' rental prices: who prices a rental, or the rooms practitioners hire.
-      if (pricesPlaces(features.contains, permissions) || pricesHiredRooms(features.contains, permissions))
-        DrawerEntry('drawer-space-rental', Icons.key_outlined, l10n.spaceRentalFeesTitle, () => go(Routes.spaceRental), route: Routes.spaceRental),
+      // #4690 — the places' rental prices: who prices a rental, or the rooms practitioners hire, or keeps what the business rents itself.
+      if (seesRentedOut(features.contains, permissions) || seesRentedFromOthers(features.contains, permissions))
+        DrawerEntry('drawer-space-rental', Icons.key_outlined, l10n.spaceRentalPageTitle, () => go(Routes.spaceRental), route: Routes.spaceRental),
     ];
   }
 
