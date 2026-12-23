@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
@@ -54,8 +55,8 @@ Future<void> settleCreditInvoiceDialog(
   final currency = appFormatOf(context).moneyIn(invoice.currency);
   final due = creditNoteRefundDueCents(
     invoice,
-    all: ref.read(invoicesProvider).value ?? const [], // empty-ok: unread, the whole credit note is named; the server decides what is paid
-    matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: as the documents
+    all: ref.read(invoicesProvider).settled ?? const [], // empty-ok: unread, the whole credit note is named; the server decides what is paid
+    matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: as the documents
   );
   final noteController = TextEditingController();
   final confirmed = await showAppDialog<bool>(

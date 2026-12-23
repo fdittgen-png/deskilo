@@ -123,7 +123,7 @@ final class AccessoriesProvider
   }
 }
 
-String _$accessoriesHash() => r'fc2eeea1f8229dbde38d6180c6ac465e28129cb8';
+String _$accessoriesHash() => r'5f30b27faf829c54fadad6ed2cf9f172e60fb197';
 
 /// Accessory catalog of the active workspace, ordered by sort_order then
 /// name. The catalog editor (#167) passes [includeInactive]; booking
@@ -198,4 +198,4 @@ final class SeatAccessoriesProvider
   }
 }
 
-String _$seatAccessoriesHash() => r'113f0945cd52f2f7d793c488a44b409192c90b30';
+String _$seatAccessoriesHash() => r'b8e2acf8274a81599e4dea03811d598bb87ca106';

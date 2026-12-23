@@ -59,14 +59,14 @@ final _placeOffersAttention = AttentionSource(
   reads: [myMemberProvider, memberSessionBookingsProvider],
   lines: (ref) async {
     final now = ref.watch(clockProvider).now();
-    final (workspace, member) = await (
-      ref.watch(currentWorkspaceProvider.future),
+    final (workspaceId, member) = await (
+      currentWorkspaceId(ref),
       ref.watch(myMemberProvider.future),
     ).wait;
-    if (workspace == null || member == null) return const [];
+    if (workspaceId == null || member == null) return const [];
     final bookings = await ref.watch(
       memberSessionBookingsProvider((
-        workspaceId: workspace.id,
+        workspaceId: workspaceId,
         memberId: member.id,
       )).future,
     );

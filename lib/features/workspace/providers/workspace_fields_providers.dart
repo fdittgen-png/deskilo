@@ -28,11 +28,11 @@ Future<List<WorkspaceField>> workspaceFields(Ref ref) async {
   }
   // Watched BEFORE the await: a watch after one is registered on a ref
   // that may already be disposed (provider_watch_before_await).
-  final pending = ref.watch(currentWorkspaceProvider.future);
+  final pending = currentWorkspaceId(ref);
   final repository = ref.watch(workspaceFieldsRepositoryProvider);
-  final workspace = await pending;
-  if (workspace == null) return const [];
-  return repository.fetchFields(workspace.id);
+  final workspaceId = await pending;
+  if (workspaceId == null) return const [];
+  return repository.fetchFields(workspaceId);
 }
 
 /// One member's answers, keyed by field key.

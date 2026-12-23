@@ -96,18 +96,18 @@ Future<PlaceFeedback> placeFeedback(Ref ref, PlaceKind kind, String id) async {
   // Read, not awaited: the ask is made while the row builds, which is what
   // lets a screenful travel as one request. It asks again when the
   // workspace loads.
-  final workspace = ref.watch(currentWorkspaceProvider).value;
-  if (workspace == null) return const PlaceFeedback();
-  return batcher.get(workspace.id, kind, id);
+  final workspaceId = ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
+  if (workspaceId == null) return const PlaceFeedback();
+  return batcher.get(workspaceId, kind, id);
 }
 
 /// The favourites of the active workspace.
 @riverpod
 Future<List<FavoritePlace>> myFavoritePlaces(Ref ref) async {
   final repository = ref.watch(placeFeedbackRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
-  return repository.favorites(workspace.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
+  return repository.favorites(workspaceId);
 }
 
 /// #2575 — what a rented room costs the member, read beside its booking

@@ -281,9 +281,8 @@ Future<McpAccessStatus> mcpAccessStatus(Ref ref, McpContextRef context) async {
 @riverpod
 Future<McpContextRef?> currentMcpContext(Ref ref) async {
   final target = ref.watch(activeMcpTargetProvider.future);
-  final workspace = ref.watch(currentWorkspaceProvider.future);
-  final ws = await workspace;
-  return ws == null ? null : (await target).workspace(ws.id);
+  final workspaceId = await currentWorkspaceId(ref);
+  return workspaceId == null ? null : (await target).workspace(workspaceId);
 }
 
 /// #1625 — a read-only overview of the other installations this account

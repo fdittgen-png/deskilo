@@ -199,7 +199,7 @@ final class NumberSequencesProvider
   }
 }
 
-String _$numberSequencesHash() => r'ca6a2e28fda0e8fafe19378dd9d1fab142026845';
+String _$numberSequencesHash() => r'2fc93dc8bec8f279c91a147c91b2b2c97d652971';
 
 /// #934 — the workspace's status over a range of months.
 
@@ -261,7 +261,7 @@ final class WorkspaceStatusProvider
   }
 }
 
-String _$workspaceStatusHash() => r'fcc3b5751a2ac7fdabd6ad1b4afb4bb10a3f5f80';
+String _$workspaceStatusHash() => r'2701bdc79948177cb7cc7e76e7109df8f519ec5e';
 
 /// #934 — the workspace's status over a range of months.
 
@@ -328,7 +328,7 @@ final class RepartitionRuleProvider
   }
 }
 
-String _$repartitionRuleHash() => r'5dc738c66a6074d0f67d592582f1d7b811c061cb';
+String _$repartitionRuleHash() => r'bcaf8fac49b5674314ddea50bb745cd7267bed9a';
 
 /// member id -> name, for the lists that name a member (the To-pay claims).
 

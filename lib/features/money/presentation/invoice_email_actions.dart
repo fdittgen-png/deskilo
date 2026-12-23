@@ -19,6 +19,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -118,10 +119,10 @@ class InvoiceEmailFlow {
         totalCents: invoice.totalCents,
         owedCents: invoiceRemainingCents(
           invoice,
-          ref.read(invoiceMatchesProvider).value?[invoice.id],
+          ref.read(invoiceMatchesProvider).settled?[invoice.id],
           // #4892 — less what its credit notes took off.
           all: ref.read(invoicesProvider).requireValue,
-          matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: no match read, nothing paid back
+          matches: ref.read(invoiceMatchesProvider).settled ?? const {}, // empty-ok: no match read, nothing paid back
         ),
         dueOn: invoiceDueAt(ref, invoice),
       ),

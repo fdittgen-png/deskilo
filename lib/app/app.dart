@@ -31,7 +31,6 @@ import 'closed_page_notice.dart';
 import 'notification_tap_routing.dart';
 import 'page_frame.dart';
 import 'route_classes.dart';
-import 'route_ownership.dart' show currentRouteOf;
 import 'routed_builder.dart';
 import 'router.dart';
 import 'search_wiring.dart';
@@ -144,9 +143,8 @@ class DeskiloApp extends ConsumerWidget {
               animations: animations,
               child: ClosedPageNoticeHost(router: router, child: PdfGlyphGapNoticeHost(router: router, child: BootSplash(child: SystemInsetsGuard(child: RoutedBuilder(
                 router: router,
-                builder: (context) => Consumer(
+                builder: (context, path) => Consumer(
                   builder: (context, ref, _) {
-                    final path = currentRouteOf(router).path; // #4821: after every redirect
                     // #3603 — on the desk the window is the desk's, drawn
                     // around the navigator; its page area takes the column
                     // (desk_frame.dart).

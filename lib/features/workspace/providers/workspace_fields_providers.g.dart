@@ -117,7 +117,7 @@ final class WorkspaceFieldsProvider
   }
 }
 
-String _$workspaceFieldsHash() => r'18c2fbcc9920d0a8b23670c6fc7421eeeba86dac';
+String _$workspaceFieldsHash() => r'bac3df10cc214310bd850161f31a1ac1eef1b3b3';
 
 /// One member's answers, keyed by field key.
 

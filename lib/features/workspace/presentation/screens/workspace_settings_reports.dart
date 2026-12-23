@@ -379,6 +379,8 @@ Future<XmlConfiguration> readXmlConfiguration(
 /// What an imported configuration section may have rewritten, read again.
 void refreshConfigurationReads(WidgetRef ref) {
   ref
+    // The open days and the hours are the context's calendar.
+    ..invalidate(workspaceContextProvider)
     ..invalidate(sitesProvider)
     ..invalidate(vatRatesProvider);
 }

@@ -103,7 +103,7 @@ final class CreditProductsProvider
   }
 }
 
-String _$creditProductsHash() => r'546d93463628fd946e0b414369bdbd619eea6697';
+String _$creditProductsHash() => r'208c245f9a1e90f202cdc43444c321ce8796bf07';
 
 /// Half-days [memberId] can still spend.
 

@@ -150,7 +150,7 @@ final class LevelsProvider
   }
 }
 
-String _$levelsHash() => r'c3b55eb2c1c635cb9d848412e80897043c119bfd';
+String _$levelsHash() => r'2375fc3fa295ae9cf60fdd671433cf374a9bac27';
 
 /// Everything drawn on one level. Family-keyed by level id.
 
@@ -289,7 +289,7 @@ final class LevelBackgroundProvider
   }
 }
 
-String _$levelBackgroundHash() => r'a0c7c0e404333b453e6071bda8d8ba229191ed5c';
+String _$levelBackgroundHash() => r'728d8cbd644316a50709709b9b2b6184610ab649';
 
 final class LevelBackgroundFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ui.Image?>, String> {
@@ -439,7 +439,7 @@ final class TargetNamesProvider
   }
 }
 
-String _$targetNamesHash() => r'df73e2ff7e54720a61304621ca40f9b26abf26b1';
+String _$targetNamesHash() => r'd78778baa7ab93360a93b78b58714ecca3edb760';
 
 /// seat/desk/office id → the id of its level, for the active workspace.
 
@@ -485,4 +485,4 @@ final class TargetLevelsProvider
   }
 }
 
-String _$targetLevelsHash() => r'64a4a0806ca7b208b0cf173b28facf557c827ded';
+String _$targetLevelsHash() => r'd242caf76cb7bc8b7239f4f866da4e8905ee0e34';

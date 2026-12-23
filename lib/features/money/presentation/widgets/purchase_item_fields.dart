@@ -71,7 +71,7 @@ class _PurchaseItemFieldsState extends ConsumerState<PurchaseItemFields> {
     final (:itemId, :quantity, :unit) = widget.entry.value;
     final itemsRead = ref.watch(servicesProvider);
     // #3680 — the choices are offered only from a list that was read.
-    final standIn = ReadsAnswer.of([itemsRead]).standIn(
+    final standIn = ReadsAnswer.settled([itemsRead]).standIn(
       onRetry: () => ref.invalidate(servicesProvider),
     );
     if (standIn != null) return standIn;

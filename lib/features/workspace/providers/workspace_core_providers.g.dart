@@ -510,7 +510,7 @@ final class WorkspaceMembersProvider
   }
 }
 
-String _$workspaceMembersHash() => r'0fd2fffc9c1cca252f0b68b750f6044bf4efa641';
+String _$workspaceMembersHash() => r'95d9f690fe733492293408be2f91ad44e7e00d53';
 
 /// All my membership rows across workspaces — one per profile (#89).
 
@@ -671,7 +671,7 @@ final class EnabledFeaturesSyncProvider
 }
 
 String _$enabledFeaturesSyncHash() =>
-    r'1adc324ae1a32af7ba00b774dbbf1aa22b023e7c';
+    r'3ef9eccff6ff1046ac01a3b95a6c2e722d2b1839';
 
 /// #513 — MY effective permissions under the workspace's role matrix.
 /// The one client-side gate: screens ask for a permission, never for a
@@ -729,7 +729,7 @@ final class MyPermissionsProvider
   }
 }
 
-String _$myPermissionsHash() => r'91d95ae4eb75b760bad053f4c1154b8111f0e3f0';
+String _$myPermissionsHash() => r'b512a9ff3997c0b3dcd47e8ca4ca4911dce49af8';
 
 /// #2137 — I act on reservations as staff (book for others, check them
 /// in, overrule, a whole level without the grant, their allowances): an
@@ -826,7 +826,7 @@ final class DevModeProvider
   }
 }
 
-String _$devModeHash() => r'8c3eeb91c9bba4c0dc5bd44e790811c08412aced';
+String _$devModeHash() => r'd9285f032a1c2885a807711d30c11008c550b02b';
 
 /// member id → email of the active workspace's members (#410). ADMIN
 /// surface: short-circuits to {} for viewers who cannot administer (no
@@ -878,7 +878,7 @@ final class MemberEmailsProvider
   }
 }
 
-String _$memberEmailsHash() => r'b3ed673c90c64b8b4d394a2b490e510e598238a0';
+String _$memberEmailsHash() => r'b955b7b035d930f664290c67bea332404bce3c51';
 
 /// The signed-in user's membership (roles!) in the active workspace.
 
@@ -916,7 +916,7 @@ final class MyMemberProvider
   }
 }
 
-String _$myMemberHash() => r'08e79acaed8f2f29f630ee1a1732f2f25fbeddf4';
+String _$myMemberHash() => r'db13cab6ba399867398ffe9ef97cb7accd824ff0';
 
 /// #915 — one managed profile's identity, from behind the access rule.
 ///
