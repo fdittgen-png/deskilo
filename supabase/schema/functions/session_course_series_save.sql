@@ -14,8 +14,9 @@ declare
   v_held int;
 begin
   if p_series_id is not null then
+    -- no key update: a booking under way holds the sessions and still has to point its enrolment at this course
     select * into c from public.session_course_series t
-     where t.workspace_id = p_workspace_id and t.id = p_series_id and t.service_id = p_service_id for update;
+     where t.workspace_id = p_workspace_id and t.id = p_series_id and t.service_id = p_service_id for no key update;
     if c.id is null then
       raise exception 'no such course of this service' using errcode = 'DKO01', detail = 'course_series_unknown';
     end if;
