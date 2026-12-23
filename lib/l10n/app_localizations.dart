@@ -53484,6 +53484,12 @@ abstract class AppLocalizations {
   /// **'Cash'**
   String get paymentMethodCash;
 
+  /// Payment-method chip/label: a cheque handed over or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get paymentMethodCheque;
+
   /// Payment-method chip/label: Lydia — brand name, identical in every locale (#192).
   ///
   /// In en, this message translates to:

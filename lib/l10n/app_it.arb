@@ -18889,6 +18889,7 @@
   "paymentMethodBankTransfer": "Bonifico",
   "paymentMethodCard": "Carta",
   "paymentMethodCash": "Contanti",
+  "paymentMethodCheque": "Assegno",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Altro",
   "paymentMethodPaypal": "PayPal",

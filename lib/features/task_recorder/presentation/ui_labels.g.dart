@@ -8996,6 +8996,7 @@ Map<String, _Getter> _part15() => {
   'payOnlineFailedTitle': (l) => l.payOnlineFailedTitle,
   'paymentInstructionsPaypalLabel': (l) => l.paymentInstructionsPaypalLabel,
   'paymentMethodCash': (l) => l.paymentMethodCash,
+  'paymentMethodCheque': (l) => l.paymentMethodCheque,
   'paymentMethodLydia': (l) => l.paymentMethodLydia,
   'paymentTermProfileAdd': (l) => l.paymentTermProfileAdd,
   'paymentsPendingTag': (l) => l.paymentsPendingTag,

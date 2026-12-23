@@ -45347,6 +45347,10 @@
   "@paymentMethodCash": {
     "description": "Payment-method chip/label: cash (#154)."
   },
+  "paymentMethodCheque": "Cheque",
+  "@paymentMethodCheque": {
+    "description": "Payment-method chip/label: a cheque handed over or sent."
+  },
   "paymentMethodLydia": "Lydia",
   "@paymentMethodLydia": {
     "description": "Payment-method chip/label: Lydia — brand name, identical in every locale (#192)."

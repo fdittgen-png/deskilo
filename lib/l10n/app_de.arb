@@ -18889,6 +18889,7 @@
   "paymentMethodBankTransfer": "Überweisung",
   "paymentMethodCard": "Karte",
   "paymentMethodCash": "Bar",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Sonstiges",
   "paymentMethodPaypal": "PayPal",

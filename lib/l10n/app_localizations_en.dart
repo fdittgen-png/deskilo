@@ -34181,6 +34181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentMethodCash => 'Cash';
 
   @override
+  String get paymentMethodCheque => 'Cheque';
+
+  @override
   String get paymentMethodLydia => 'Lydia';
 
   @override

@@ -34411,6 +34411,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paymentMethodCash => 'Efectivo';
 
   @override
+  String get paymentMethodCheque => 'Cheque';
+
+  @override
   String get paymentMethodLydia => 'Lydia';
 
   @override

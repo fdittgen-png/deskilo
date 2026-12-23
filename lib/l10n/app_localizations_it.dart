@@ -34484,6 +34484,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paymentMethodCash => 'Contanti';
 
   @override
+  String get paymentMethodCheque => 'Assegno';
+
+  @override
   String get paymentMethodLydia => 'Lydia';
 
   @override

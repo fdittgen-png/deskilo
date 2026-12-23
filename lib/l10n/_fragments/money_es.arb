@@ -47,6 +47,7 @@
   "paymentMethodOther": "Otro",
   "paymentMethodWero": "Wero",
   "paymentMethodLydia": "Lydia",
+  "paymentMethodCheque": "Cheque",
   "paymentMethodWise": "Wise",
   "moneyPaymentDateLabel": "Fecha del pago",
   "moneyPaymentPeriodLabel": "Se aplica a",

@@ -34526,6 +34526,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentMethodCash => 'Bar';
 
   @override
+  String get paymentMethodCheque => 'Scheck';
+
+  @override
   String get paymentMethodLydia => 'Lydia';
 
   @override
