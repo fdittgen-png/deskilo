@@ -20,7 +20,7 @@
   "setupGrowBooksCash": "Les produits comptent à l'encaissement.",
   "setupGrowBooksCurrency": "Les montants sont tenus en {currency}.",
   "setupGrowRemindersPreviewNote": "Le premier rappel qu'un membre reçoit, avec la lettre jointe :",
-  "setupGrowRemindersFirst": "Rappel 1 : {days} jours après la facture, une fois son délai de paiement écoulé.",
+  "setupGrowRemindersFirst": "Rappel 1 : une fois les {days} jours pour payer écoulés.",
   "setupGrowRemindersNext": "Rappel {level} : {days} jours après le précédent.",
   "setupGrowRemindersAuto": "L'application envoie chaque rappel d'elle-même une fois par jour, pour le montant encore dû.",
   "setupGrowRemindersManual": "Vous envoyez chaque rappel vous-même ; l'application indique quand il est dû.",

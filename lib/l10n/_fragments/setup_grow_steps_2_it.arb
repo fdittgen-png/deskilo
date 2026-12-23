@@ -20,7 +20,7 @@
   "setupGrowBooksCash": "I ricavi contano all'incasso.",
   "setupGrowBooksCurrency": "Gli importi sono tenuti in {currency}.",
   "setupGrowRemindersPreviewNote": "Il primo promemoria che un membro riceve, con la lettera allegata:",
-  "setupGrowRemindersFirst": "Promemoria 1: {days} giorni dopo la fattura, una volta scaduto il termine di pagamento.",
+  "setupGrowRemindersFirst": "Promemoria 1: una volta trascorsi i {days} giorni per pagare.",
   "setupGrowRemindersNext": "Promemoria {level}: {days} giorni dopo il precedente.",
   "setupGrowRemindersAuto": "L'app invia ogni promemoria da sola una volta al giorno, per l'importo ancora dovuto.",
   "setupGrowRemindersManual": "Lei invia ogni promemoria personalmente; l'app mostra quando ne è dovuto uno.",

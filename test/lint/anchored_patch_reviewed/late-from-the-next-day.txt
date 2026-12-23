@@ -1,0 +1,3 @@
+# patches invoice_dunning_state_core at one asserted anchor: the due day is a phase of its own, "due_today", between
+# "pre_due" and "overdue". pgTAP 117 runs the day before, the due day and the day after.
+invoice_dunning_state_core@1320

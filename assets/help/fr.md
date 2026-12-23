@@ -2512,7 +2512,7 @@ Vous voulez retrouver une facture, voir si elle est payée et obtenir son PDF.
 
 **Bon à savoir**
 
-- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus.
+- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus. Le jour même de l’échéance, elle indique **Échéance aujourd’hui** ; elle est en retard à partir du lendemain.
 - Touchez l'icône de paiement sur une facture en cours pour aller à **Paiements**.
 - Si la liste est vide, l'espace ne vous a pas encore facturé ; il facture un mois une fois celui-ci clôturé.
 - Les factures ne se modifient pas. Une facture erronée est marquée **Erronée** et remplacée par une nouvelle, et l'erronée disparaît de votre liste. Quand des factures sont regroupées en une seule, la facture regroupée les remplace dans votre liste.
@@ -6780,7 +6780,7 @@ Vous indiquez quand les factures sont dues.
 
 - Laissé vide, les factures impriment « Règlement à réception. »
 - Un membre peut avoir ses propres modalités de règlement ; elles s'impriment alors sur ses documents à la place.
-- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime.
+- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours pour payer avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime. La première est due le lendemain.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules)
 
@@ -7522,7 +7522,7 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 **Bon à savoir**
 
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
-- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**.
+- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
 
@@ -7826,7 +7826,7 @@ Vous décidez quand et à quelle fréquence une facture en retard est relancée.
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez **Plus** puis **Règles de relance**.
-2. Réglez **Nombre de niveaux de relance**, **Jours avant la première relance** et **Jours entre les relances**.
+2. Réglez **Nombre de niveaux de relance**, **Jours pour payer avant la première relance** et **Jours entre les relances**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -10455,7 +10455,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](help:user.features.switch). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](help:user.money.reminders.automatic)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**

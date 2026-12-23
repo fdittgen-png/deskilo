@@ -21873,7 +21873,7 @@ abstract class AppLocalizations {
   /// Mahnwesen / reminder letters (#472)
   ///
   /// In en, this message translates to:
-  /// **'Days until the first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get dunningFirstAfterDays;
 
   /// Mahnwesen / reminder letters (#472)
@@ -40365,6 +40365,12 @@ abstract class AppLocalizations {
   /// **'{name} still owes {amount} after a partial payment'**
   String journeyIssuerMemberPaysRemainder(String name, String amount);
 
+  /// Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}\'s payment of {amount} — due today'**
+  String journeyIssuerMemberPaysToday(String name, String amount);
+
   /// Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).
   ///
   /// In en, this message translates to:
@@ -40406,6 +40412,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your move: pay the remaining {amount}'**
   String journeyMemberPaysRemainder(String amount);
+
+  /// Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move: pay {amount} — due today'**
+  String journeyMemberPaysToday(String amount);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {amount} (String).
   ///
@@ -49397,7 +49409,7 @@ abstract class AppLocalizations {
   /// Shown as a text in my invoices list (money). Placeholders: {days} (int).
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}'**
+  /// **'{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}'**
   String moneyOverdueBy(int days);
 
   /// Shown as a tooltip in my invoices list (money), and 2 other places.
@@ -72731,7 +72743,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting hint.
   ///
   /// In en, this message translates to:
-  /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
+  /// **'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.'**
   String get settingHintDunningFirstAfterDays;
 
   /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
@@ -73883,7 +73895,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Days before a first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get settingLabelDunningFirstAfterDays;
 
   /// #5145 Settings: the largest supplier e-invoice the inbox reads.
@@ -75893,7 +75905,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowRemindersFirst
   ///
   /// In en, this message translates to:
-  /// **'Reminder 1: {days} days after the invoice, once its payment term has passed.'**
+  /// **'Reminder 1: once the {days} days to pay have passed.'**
   String setupGrowRemindersFirst(String days);
 
   /// #2875 setup grow steps: setupGrowRemindersManual

@@ -175,7 +175,7 @@ You state when invoices are due.
 
 - Left empty, invoices print "Payment on receipt."
 - A member can have their own payment terms; those print on that member's documents instead.
-- Reminders do not read this text: they count from the invoice date plus **Days until the first reminder** in the reminder rules. The payment terms are only what the document prints.
+- Reminders do not read this text: they count from the invoice date plus **Days to pay before the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules)
 
@@ -958,7 +958,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 **Good to know**
 
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
-- Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**.
+- Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
 - Invoices are never edited or deleted: a wrong one is corrected with a replacement.
 
@@ -1316,7 +1316,7 @@ You decide when and how often an overdue invoice is chased.
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap **More** and **Reminder rules**.
-2. Set **Number of reminder levels**, **Days until the first reminder** and **Days between reminders**.
+2. Set **Number of reminder levels**, **Days to pay before the first reminder** and **Days between reminders**.
 3. Tap **Save**.
 
 **Good to know**

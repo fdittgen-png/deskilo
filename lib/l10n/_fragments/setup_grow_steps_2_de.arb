@@ -20,7 +20,7 @@
   "setupGrowBooksCash": "Erträge zählen bei Zahlungseingang.",
   "setupGrowBooksCurrency": "Beträge werden in {currency} geführt.",
   "setupGrowRemindersPreviewNote": "Die erste Erinnerung, die ein Mitglied erhält, mit dem Schreiben im Anhang:",
-  "setupGrowRemindersFirst": "Erinnerung 1: {days} Tage nach der Rechnung, sobald ihre Zahlungsfrist abgelaufen ist.",
+  "setupGrowRemindersFirst": "Erinnerung 1: sobald die {days} Tage zum Bezahlen abgelaufen sind.",
   "setupGrowRemindersNext": "Erinnerung {level}: {days} Tage nach der vorherigen.",
   "setupGrowRemindersAuto": "Die App sendet jede Erinnerung einmal täglich von selbst, über den noch offenen Betrag.",
   "setupGrowRemindersManual": "Sie senden jede Erinnerung selbst; die App zeigt, wann eine fällig ist.",

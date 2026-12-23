@@ -14458,7 +14458,8 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Tage bis zur ersten Erinnerung';
+  String get dunningFirstAfterDays =>
+      'Tage zum Bezahlen vor der ersten Erinnerung';
 
   @override
   String get dunningLevels => 'Anzahl der Mahnstufen';
@@ -26321,6 +26322,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Warten auf die Zahlung von $name: $amount — heute fällig';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Gutschrift — $amount an $name erstatten und erfassen';
   }
@@ -26357,6 +26363,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Sie sind dran: den Restbetrag von $amount zahlen';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Sie sind dran: $amount zahlen — heute fällig';
   }
 
   @override
@@ -31985,7 +31996,6 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Überfällig seit $days Tagen',
       one: 'Überfällig seit 1 Tag',
-      zero: 'Heute fällig',
     );
     return '$_temp0';
   }
@@ -47178,7 +47188,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Tage nach der Ausstellung, bis eine erste Mahnung vorgeschlagen wird und bis eine Rechnung ohne Zahlungsfrist fällig wird.';
+      'Tage nach der Ausstellung, nach denen eine Rechnung ohne Zahlungsfrist fällig ist. Die erste Mahnung wird am Tag danach vorgeschlagen.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47915,7 +47925,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorschau im Verzeichnis';
 
   @override
-  String get settingLabelDunningFirstAfterDays => 'Tage bis zur ersten Mahnung';
+  String get settingLabelDunningFirstAfterDays =>
+      'Tage zum Bezahlen vor der ersten Mahnung';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -49279,7 +49290,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Erinnerung 1: $days Tage nach der Rechnung, sobald ihre Zahlungsfrist abgelaufen ist.';
+    return 'Erinnerung 1: sobald die $days Tage zum Bezahlen abgelaufen sind.';
   }
 
   @override

@@ -28,11 +28,11 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Giorni prima di un primo sollecito",
+  "settingLabelDunningFirstAfterDays": "Giorni per pagare prima del primo sollecito",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
-  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione prima che venga proposto un primo sollecito e prima della scadenza di una fattura senza termine di pagamento.",
+  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione in cui scade una fattura senza termine di pagamento. Il primo sollecito viene proposto il giorno dopo.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },

@@ -38,17 +38,31 @@ void main() {
       );
     });
 
-    test('level 1 becomes due after first_after_days', () {
+    test('level 1 becomes due the day after the term ends', () {
       expect(
         dueReminderLevel(
           issuedAt: issued,
           reminderCount: 0,
           lastReminderAt: null,
           rules: rules,
-          at: (now: issued.add(const Duration(days: 14)), today: _day(issued.add(const Duration(days: 14)))),
+          at: (now: issued.add(const Duration(days: 15)), today: _day(issued.add(const Duration(days: 15)))),
         ),
         1,
       );
+    });
+
+    test('on the frozen due day no reminder is due; the day after, level 1', () {
+      final due = _day(issued.add(const Duration(days: 10)));
+      int? level(DateTime today) => dueReminderLevel(
+        issuedAt: issued,
+        reminderCount: 0,
+        lastReminderAt: null,
+        rules: rules,
+        dueOn: due,
+        at: (now: today, today: today),
+      );
+      expect(level(due), isNull);
+      expect(level(DateTime(due.year, due.month, due.day + 1)), 1);
     });
 
     test('the next level waits between_days after the LAST reminder', () {
