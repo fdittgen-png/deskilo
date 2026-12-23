@@ -65,6 +65,15 @@ begin
       + (case when p_level_id is null then 0 else 1 end)) <> 1 then
     raise exception 'exactly one of seat, desk, office or level required' using errcode = 'DKK41';
   end if;
+  -- a place the desk itself may not see reads as one that does not exist, before any rule of time or occupancy
+  if v_desk is not null and (public.booking_place_hidden(v_desk, p_seat_id, p_desk_id, p_office_id, p_level_id)
+       or not exists (select 1 from public.seats s where s.id = p_seat_id and s.workspace_id = v_res.workspace_id
+                      union all select 1 from public.desks d where d.id = p_desk_id and d.workspace_id = v_res.workspace_id
+                      union all select 1 from public.offices o where o.id = p_office_id and o.workspace_id = v_res.workspace_id
+                      union all select 1 from public.levels l where l.id = p_level_id and l.workspace_id = v_res.workspace_id)) then
+    if p_seat_id is not null then raise exception 'unknown seat' using errcode = 'DKK41'; end if;
+    raise exception 'place not bookable as a whole' using errcode = 'DKK22';
+  end if;
 
   -- no new time asked: the booking keeps its own
   v_starts := coalesce(p_starts_at, v_res.starts_at);

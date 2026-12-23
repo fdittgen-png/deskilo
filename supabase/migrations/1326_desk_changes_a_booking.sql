@@ -10,7 +10,8 @@
 --   * move_reservation and update_reservation read the caller's own booking as before, or any booking of a business in
 --     which the caller has manageReservations. Everybody else reads DKK29, whether the booking exists or not.
 --   * The place, the times and the quota are judged by the holder's rules, as when the desk books for somebody
---     (admin_create_reservation_for): the holder need not have the right to book, a place hidden from them is unknown.
+--     (admin_create_reservation_for): the holder need not have the right to book, a place hidden from them is unknown,
+--     and so is one hidden from the desk, whatever the times asked for.
 --   * A rental stays as rented (DKK46), a started booking keeps its place (DKK43), one that waits for a decision too (DKK44).
 --   * The holder is told once per act: the event names who acted and, in moved_from, the place and the times before.
 --   * rental_charges_invoiced_v1 answers for a list of bookings. Asked that way it also answers the person themselves and
@@ -62,7 +63,7 @@ $$;
 revoke execute on function public.booking_change_told(public.reservations, uuid, uuid[]) from public, anon, authenticated;
 
 -- ── 2. another place, other times ───────────────────────────────────────────────────────────────────────────────────
--- restates 1247: 16 of 186 lines change
+-- restates 1247: 25 of 195 lines change
 CREATE OR REPLACE FUNCTION public.move_reservation(p_reservation_id uuid, p_request_id uuid, p_seat_id uuid DEFAULT NULL::uuid, p_desk_id uuid DEFAULT NULL::uuid, p_office_id uuid DEFAULT NULL::uuid, p_level_id uuid DEFAULT NULL::uuid, p_starts_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_ends_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS void
  LANGUAGE plpgsql
@@ -127,6 +128,15 @@ begin
       + (case when p_office_id is null then 0 else 1 end)
       + (case when p_level_id is null then 0 else 1 end)) <> 1 then
     raise exception 'exactly one of seat, desk, office or level required' using errcode = 'DKK41';
+  end if;
+  -- a place the desk itself may not see reads as one that does not exist, before any rule of time or occupancy
+  if v_desk is not null and (public.booking_place_hidden(v_desk, p_seat_id, p_desk_id, p_office_id, p_level_id)
+       or not exists (select 1 from public.seats s where s.id = p_seat_id and s.workspace_id = v_res.workspace_id
+                      union all select 1 from public.desks d where d.id = p_desk_id and d.workspace_id = v_res.workspace_id
+                      union all select 1 from public.offices o where o.id = p_office_id and o.workspace_id = v_res.workspace_id
+                      union all select 1 from public.levels l where l.id = p_level_id and l.workspace_id = v_res.workspace_id)) then
+    if p_seat_id is not null then raise exception 'unknown seat' using errcode = 'DKK41'; end if;
+    raise exception 'place not bookable as a whole' using errcode = 'DKK22';
   end if;
 
   -- no new time asked: the booking keeps its own
@@ -269,6 +279,17 @@ begin
   -- a rental keeps the times its rent was agreed for: the desk cancels it and rents again
   if v_desk is not null and v_res.rented then
     raise exception 'a rented booking keeps its place' using errcode = 'DKK46';
+  end if;
+  -- a validator decides about the booking as it stands: the desk leaves it alone until then, as it does its place
+  if v_desk is not null
+     and exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
+    raise exception 'a booking awaiting a decision keeps its place' using errcode = 'DKK44';
+  end if;
+  -- a whole level is assigned by an owner, or by the desk where the business lets it: the gate of move_reservation
+  if v_desk is not null and v_res.level_id is not null
+     and not exists (select 1 from public.members m where m.id = v_desk and (m.is_owner or m.co_owner = 'active'))
+     and not public.feature_effective(v_res.workspace_id, 'adminLevelAssign') then
+    raise exception 'admins may not assign level reservations here' using errcode = 'DKK35';
   end if;
   -- more time for somebody who is no longer active is a new booking the desk could not make either
   if v_desk is not null and (p_starts_at < v_res.starts_at or p_ends_at > v_res.ends_at)

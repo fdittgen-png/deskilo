@@ -18,7 +18,7 @@ end
 $g$;
 create trigger zz_test_google_identity after insert on auth.users
   for each row execute function public.test_google_identity();
-select plan(31);
+select plan(37);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000005465' || p)::uuid $$;
@@ -95,6 +95,20 @@ begin
       into v from jsonb_array_elements(public.rental_charges_invoiced_v1(pg_temp.ws(), null,
         (select array_agg(pg_temp.u(r)) from unnest(p_res) r)) -> 'charges') x;
   exception when others then v := sqlstate;
+  end;
+  reset role;
+  return v;
+end $$;
+-- the refusal of the desk's move of booking 41 to the [p_kind] [p_id] for no time at all, which the rules of time refuse
+create function pg_temp.moves_onto(p_kind text, p_id text) returns text language plpgsql as $$
+declare v text;
+begin
+  perform pg_temp.act_as('a4');
+  begin
+    execute format('select public.move_reservation(%L, gen_random_uuid(), p_%s_id => %L, p_starts_at => %L, p_ends_at => %L)',
+                   pg_temp.u('41'), p_kind, pg_temp.u(p_id), pg_temp.at(9), pg_temp.at(9));
+    v := 'moved';
+  exception when others then v := sqlstate || ' ' || sqlerrm;
   end;
   reset role;
   return v;
@@ -221,6 +235,37 @@ update public.members set status = 'paused' where id = pg_temp.u('b2');
 select is(pg_temp.moves('a4', '41', '14') || ', ' || pg_temp.times('a4', '41', 9, 11),
   'DKK27 not an active member, DKK27 not an active member', 'a person who is not active gets no other place and no more time');
 update public.members set status = 'active' where id = pg_temp.u('b2');
+
+select is(pg_temp.times('a4', '44', 15, 17), 'DKK44 a booking awaiting a decision keeps its place',
+  'the desk gives one that waits for a decision no new times');
+select is(pg_temp.times('a2', '44', 15, 17), 'changed', 'its holder changes them as before');
+insert into public.reservations (id, workspace_id, member_id, level_id, starts_at, ends_at, status) values
+  (pg_temp.u('48'), pg_temp.ws(), pg_temp.u('b2'), pg_temp.u('11'), pg_temp.at(20), pg_temp.at(21), 'reserved');
+update public.workspaces set feature_flags = feature_flags || '{"levelBooking": true, "adminLevelAssign": false}' where id = pg_temp.ws();
+select is(pg_temp.times('a4', '48', 20, 22), 'DKK35 admins may not assign level reservations here',
+  'the times of a whole level pass the gate its place passes');
+
+-- ── a place the desk may not see ────────────────────────────────────────────────────────────────────────────────────
+-- the desk holds no right over the sites; Ines is the audience of the room in the other building, the desk is not
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}') || '{"admin": ["manageReservations"]}'
+ where id = pg_temp.ws();
+insert into public.levels (id, workspace_id, name, kind) values (pg_temp.u('21'), pg_temp.ws(), 'Annex', 'external');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u('22'), pg_temp.ws(), pg_temp.u('21'), 'A1', 0, 0, 10, 10);
+insert into public.desks (id, workspace_id, office_id, x, y, w, h) values
+  (pg_temp.u('23'), pg_temp.ws(), pg_temp.u('22'), 1, 1, 6, 2);
+insert into public.seats (id, workspace_id, desk_id, x, y) values (pg_temp.u('24'), pg_temp.ws(), pg_temp.u('23'), 1, 1);
+insert into public.suppliers (id, workspace_id, name, supplier_number) values (pg_temp.u('25'), pg_temp.ws(), 'Annex owner', 'S-5465');
+insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, currency, status)
+values (pg_temp.u('26'), pg_temp.ws(), pg_temp.u('22'), pg_temp.u('25'), '2026-01-01', 'EUR', 'active');
+insert into public.room_rental_audience (workspace_id, rental_id, member_id)
+values (pg_temp.ws(), pg_temp.u('26'), pg_temp.u('b2'));
+select is(pg_temp.moves_onto('seat', '24') || ', ' || pg_temp.moves_onto('seat', '99'),
+  'DKK41 unknown seat, DKK41 unknown seat', 'a seat hidden from the desk reads as one that does not exist');
+select is((select string_agg(distinct pg_temp.moves_onto(k.kind, k.id), ', ')
+             from (values ('desk', '23'), ('office', '22'), ('level', '21'), ('desk', '99'), ('office', '99'), ('level', '99')) k(kind, id)),
+  'DKK22 place not bookable as a whole', 'so do a desk, an office and a level, before any rule of time');
+select matches(pg_temp.moves_onto('seat', '16'), '^DKK09 ', 'a seat the desk sees meets the rules of time');
 
 -- ── the assistant ───────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.asks('a4', 'update_reservation', jsonb_build_object('reservation_id', pg_temp.u('41'),

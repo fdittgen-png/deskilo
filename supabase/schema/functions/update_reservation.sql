@@ -19,6 +19,17 @@ begin
   if v_desk is not null and v_res.rented then
     raise exception 'a rented booking keeps its place' using errcode = 'DKK46';
   end if;
+  -- a validator decides about the booking as it stands: the desk leaves it alone until then, as it does its place
+  if v_desk is not null
+     and exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
+    raise exception 'a booking awaiting a decision keeps its place' using errcode = 'DKK44';
+  end if;
+  -- a whole level is assigned by an owner, or by the desk where the business lets it: the gate of move_reservation
+  if v_desk is not null and v_res.level_id is not null
+     and not exists (select 1 from public.members m where m.id = v_desk and (m.is_owner or m.co_owner = 'active'))
+     and not public.feature_effective(v_res.workspace_id, 'adminLevelAssign') then
+    raise exception 'admins may not assign level reservations here' using errcode = 'DKK35';
+  end if;
   -- more time for somebody who is no longer active is a new booking the desk could not make either
   if v_desk is not null and (p_starts_at < v_res.starts_at or p_ends_at > v_res.ends_at)
      and not exists (select 1 from public.members m where m.id = v_res.member_id and m.status = 'active') then
