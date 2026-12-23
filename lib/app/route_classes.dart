@@ -105,7 +105,8 @@ class RouteRule {
   }
 }
 
-/// Where the app opens when nothing more specific was asked for.
+/// Where the app opens for the time before the business is read, when no page
+/// was asked for; the person's start page follows (start_page.dart).
 const String kDefaultHome = '/reserve';
 
 /// #1823 — the person's own home, the Me layer: where the app opens when

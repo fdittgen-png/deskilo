@@ -120,8 +120,8 @@ void main() {
     expect(mayOpen('/member/abc', const {}), isTrue);
     expect(mayOpen('/messages', {WorkspacePermission.useMessages}), isTrue);
     expect(mayOpen('/reserve', {WorkspacePermission.makeReservations}), isTrue);
-    expect(landingFor(const {}), '/settings');
-    expect(landingFor({WorkspacePermission.viewCalendar}), '/calendar');
+    expect(landingFor(const {}, WorkspaceFeature.values.toSet()), '/settings');
+    expect(landingFor({WorkspacePermission.viewCalendar}, WorkspaceFeature.values.toSet()), '/calendar');
   });
 
   test('every listed route is a registered workspace route', () {

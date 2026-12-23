@@ -14,6 +14,10 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+/// The bare address, the way into the business that is open: the router answers it with the start page of the person in
+/// that business, or with the page they asked for before. Whoever opens a business goes here and names no page of it.
+const kHomeAddress = '/';
+
 /// The locations the app opens, by name.
 /// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
 const newQuoteId = 'new';

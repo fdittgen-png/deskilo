@@ -240,18 +240,29 @@ String cashDeskLanding(AccessContext access) {
   return '/money';
 }
 
-/// The first everyday screen [held] opens, and their own account (which
-/// every member has) when they hold none: where a person with no main
-/// activity starts (main_activities.dart `startPageFor`).
-String landingFor(Set<WorkspacePermission> held) {
-  for (final entry in const [
-    ('/messages', _P.useMessages),
-    ('/reserve', _P.makeReservations),
-    ('/calendar', _P.viewCalendar),
-    ('/money', _P.viewMyMoney),
-    ('/directory', _P.viewDirectory),
+/// The first everyday screen [held] opens while its function is on in
+/// [features], and their own account (which every member has) when there is
+/// none: where a person with no main activity starts (main_activities.dart
+/// `startPageFor`).
+String landingFor(Set<WorkspacePermission> held, Set<WorkspaceFeature> features) {
+  // With the hub and the alerts on, the messages' address opens the calendar
+  // (shell_routes.dart), so it is a landing only for who may open that too.
+  final inCalendar = features.containsAll(const {
+    WorkspaceFeature.calendarTab,
+    WorkspaceFeature.calendarHub,
+    WorkspaceFeature.eventsTab,
+  });
+  for (final (path, permission, feature) in const [
+    ('/messages', _P.useMessages, null),
+    ('/reserve', _P.makeReservations, WorkspaceFeature.placeBooking),
+    ('/calendar', _P.viewCalendar, WorkspaceFeature.calendarTab),
+    ('/money', _P.viewMyMoney, WorkspaceFeature.moneyTab),
+    ('/directory', _P.viewDirectory, WorkspaceFeature.membersDirectory),
   ]) {
-    if (held.contains(entry.$2)) return entry.$1;
+    if (!held.contains(permission)) continue;
+    if (feature != null && !features.contains(feature)) continue;
+    if (path == '/messages' && inCalendar && !held.contains(_P.viewCalendar)) continue;
+    return path;
   }
   return '/settings';
 }
