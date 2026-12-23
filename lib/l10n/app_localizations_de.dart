@@ -1991,6 +1991,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Die Vermietungen von $count Kunden abrechnen',
+      one: 'Die Vermietungen von $count Kunden abrechnen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2169,6 +2180,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Ihr Assistentenzugang endet bald: beantragen Sie ihn erneut';
+
+  @override
+  String get attentionRentalsUnread =>
+      'Die abzurechnenden Vermietungen konnten nicht gelesen werden';
 
   @override
   String attentionReorderStock(int count) {
@@ -25622,6 +25637,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicingSourceReminders => 'Der Mahnverlauf';
 
   @override
+  String get invoicingSourceRentals =>
+      'Die Liste der abzurechnenden Vermietungen';
+
+  @override
   String get invoicingSourceToInvoice => 'Der abzurechnende Monat';
 
   @override
@@ -25728,6 +25747,9 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'nicht alles gelesen';
 
   @override
   String get invoicingTodo => 'Zu tun';
@@ -41500,6 +41522,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reminderTitle => 'Bald einchecken';
 
   @override
+  String get rentOutAndInvoice => 'Vermieten und abrechnen';
+
+  @override
   String get rentalCancelCredit => 'Rechnung gutschreiben';
 
   @override
@@ -41540,6 +41565,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Vermietungen',
+      one: '$count Vermietung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Abrechnen';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount inkl. MwSt.';
+  }
+
+  @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Vermietungen fehlen hier: Sie wurden inzwischen in Rechnung gestellt oder storniert.',
+      one: 'Eine Vermietung fehlt hier: Sie wurde inzwischen in Rechnung gestellt oder storniert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'Keine Vermietung wartet mehr auf eine Rechnung: Sie wurden inzwischen in Rechnung gestellt oder storniert.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$amount noch nicht in Rechnung gestellt ($count Vermietungen): übernehmen',
+      one: '$amount noch nicht in Rechnung gestellt (1 Vermietung): übernehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'Die noch nicht in Rechnung gestellten Vermietungen konnten nicht gelesen werden.';
 
   @override
   String get repartitionAction => 'Ausgabe verteilen';

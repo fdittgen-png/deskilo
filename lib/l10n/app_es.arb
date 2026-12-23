@@ -946,6 +946,7 @@
   "@attentionFileVatReturns": {
     "description": "What needs you: the line for VAT returns saved and not filed"
   },
+  "attentionInvoiceRentals": "{count, plural, one{Facturar los alquileres de {count} cliente} other{Facturar los alquileres de {count} clientes}}",
   "attentionIssue": "{count, plural, one{Facturar el mes a 1 miembro} other{Facturar el mes a {count} miembros}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
@@ -1004,6 +1005,7 @@
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
   },
+  "attentionRentalsUnread": "No se han podido leer los alquileres por facturar",
   "attentionReorderStock": "{count, plural, one{Pedir {count} artículo en su punto de pedido} other{Pedir {count} artículos en su punto de pedido}}",
   "@attentionReorderStock": {
     "description": "What needs you: the line for goods at or below their reorder point, to order"
@@ -14335,6 +14337,7 @@
   "@invoicingSourceReminders": {
     "description": "#3587 a source name"
   },
+  "invoicingSourceRentals": "La lista de alquileres por facturar",
   "invoicingSourceToInvoice": "El mes por facturar",
   "@invoicingSourceToInvoice": {
     "description": "#3587 a source name"
@@ -14455,6 +14458,7 @@
     "description": "#3587 status"
   },
   "invoicingSummaryToReview": "{count, plural, =0{nada que revisar} one{1 por revisar} other{{count} por revisar}}",
+  "invoicingSummaryUnread": "lectura incompleta",
   "invoicingTodo": "Pendiente",
   "@invoicingTodo": {
     "description": "#3587 the To do card's heading"
@@ -22457,6 +22461,7 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Regístrese pronto",
+  "rentOutAndInvoice": "Alquilar y facturar",
   "rentalCancelCredit": "Abonar la factura",
   "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
   "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
@@ -22465,6 +22470,13 @@
   "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
   "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
   "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura.",
+  "rentalsDueCount": "{count, plural, one{{count} alquiler} other{{count} alquileres}}",
+  "rentalsDueInvoice": "Facturar",
+  "rentalsDueWithVat": "{amount} IVA incluido",
+  "rentalsGone": "{count, plural, one{Falta un alquiler: se ha facturado o cancelado entretanto.} other{Faltan {count} alquileres: se han facturado o cancelado entretanto.}}",
+  "rentalsNoneLeft": "Ya no hay ningún alquiler pendiente de factura: se han facturado o cancelado entretanto.",
+  "rentalsTakeOver": "{count, plural, one{{amount} aún sin facturar (1 alquiler): incluir} other{{amount} aún sin facturar ({count} alquileres): incluir}}",
+  "rentalsToInvoiceUnread": "No se han podido leer los alquileres aún sin facturar.",
   "repartitionAction": "Repartir un gasto",
   "repartitionAmount": "Importe total",
   "repartitionAmountLabel": "Importe",

@@ -42,8 +42,9 @@ class SpaceRentals {
     what: 'a repeated rental was not answered',
   );
 
-  /// Rents a whole site, every floor in one booking; asked only of a server that books whole sites.
-  Future<CommandOutcome<void>> rentSite(SiteRental ask) => runCommand(
+  /// Rents a whole site, every floor in one booking, and answers the reservations; asked only of a server that books whole
+  /// sites.
+  Future<CommandOutcome<List<String>>> rentSite(SiteRental ask) => runCommand(
     () => (_repository as SiteRentalRepository).rentSite(ask),
     what: 'the site rental was not answered',
   );
