@@ -3,17 +3,19 @@
 -- one invoice of 120.00; amount, rate and text come from the charge, whatever the caller sent. A charge that is on an invoice
 -- is refused with the number, also by the preview; a void frees it. A rental cancelled before any invoice leaves the
 -- customer's statement at 0.00, one that a month's invoice took keeps its credit. An invoiced rental is cancelled without a
--- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void.
+-- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void. The month
+-- of a customer who became a member leaves out a rental that is on its own invoice; voided later, the rental is offered again.
 begin;
-select plan(44);
+select plan(53);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005467' || lpad(n::text, 4, '0'))::uuid;
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-       'rentinv-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 4) n;
--- 1 the owner, 2 a member without the right, 3 a member billed by the month, 4 the owner of the other business
+       'rentinv-' || n || '@example.test', '', now(), now(), now() from generate_series(1, 5) n;
+-- 1 the owner, 2 a member without the right, 3 a member billed by the month, 4 the owner of the other business,
+-- 5 the login of a customer who becomes a member
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address)
 select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner),
@@ -32,7 +34,7 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01', 'consumer'),
   (pg_temp.u(204), pg_temp.u(102), pg_temp.u(4), true, true, 'active', '2026-01-01', null);
 update public.profiles set display_name = 'Ana Martin', first_name = 'Ana', last_name = 'Martin', street = '1 rue X',
-       postal_code = '75001', city = 'Paris', country_code = 'FR' where id = pg_temp.u(3);
+       postal_code = '75001', city = 'Paris', country_code = 'FR' where id in (pg_temp.u(3), pg_temp.u(5));
 -- the customers: two here, one of the other business
 insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, customer_capacity) values
   (pg_temp.u(211), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked', 'consumer'),
@@ -242,6 +244,46 @@ update public.reservations set status = 'cancelled' where id = pg_temp.u(406);
 select is((select pg_temp.due(203) - due from m), -4800::bigint, 'a member''s cancelled rental on a month''s invoice still gives its credit');
 select is((select count(*)::int from public.customer_statement_items_keyed(pg_temp.u(101), pg_temp.u(203), now() + interval '1 day') k,
             jsonb_each(k) e where e.value ->> 'kind' = 'credit'), 1, 'and the keyed reading names it as well');
+
+-- ── a customer becomes a member ─────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.rent(407, 101, 212, 312, '2027-07-05 08:00+02', '2027-07-05 18:00+02');
+-- the rent in the lines of the month, and what the month's balance says of the ledger
+create function pg_temp.month_rent() returns bigint language sql as $$
+  select coalesce(sum((l ->> 'amount_cents')::bigint), 0)::bigint
+    from jsonb_array_elements(public.invoice_lines_for(pg_temp.u(212), '2027-07', 'full')) l where l ->> 'kind' = 'service';
+$$;
+create function pg_temp.month_ledger() returns int language sql as $$
+  select (public.member_statement(pg_temp.u(212), '2027-07') ->> 'credits_cents')::int;
+$$;
+create temp table w as select pg_temp.issue(507, pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(407)))))::jsonb ->> 'invoice_id' as rental,
+  null::text as month;
+-- the explicit handover names itself by this marker
+select set_config('deskilo.customer_handover', 'on', true);
+update public.members set status = 'active', joined_at = '2027-07-01', subscription_pct = 100 where id = pg_temp.u(212);
+select set_config('deskilo.customer_handover', '', true);
+-- the account's own claim is not what is tested here: the login is bound without the guards of the directory
+set local session_replication_role = replica;
+update public.members set user_id = pg_temp.u(5) where id = pg_temp.u(212);
+set local session_replication_role = origin;
+select is(pg_temp.month_rent(), 0::bigint, 'the month of the new member does not bill the rent that is on its own invoice');
+select is(pg_temp.month_ledger(), 0, 'and the month''s balance does not count it');
+update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2027-07'));
+select is((select count(*)::int from public.invoices i, w where i.id = w.month::uuid and i.voided_at is null), 1, 'the month is invoiced');
+select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select rental from w)));
+-- one transaction has one time: the void came a minute after the month
+set local session_replication_role = replica;
+update public.invoices set voided_at = voided_at + interval '1 minute' where id = (select rental::uuid from w);
+set local session_replication_role = origin;
+select is(pg_temp.open_count(212), 1, 'the rental invoice voided after the month was invoiced: the rent is offered again, to a member too');
+create temp table x as select pg_temp.issue(508, pg_temp.save(212, jsonb_build_array(pg_temp.line(pg_temp.charge(407)))))::jsonb ->> 'invoice_id' as id;
+select is((select i.total_cents from public.invoices i, x where i.id = x.id::uuid), 7200, 'and becomes an invoice of 72.00');
+select is(pg_temp.open_count(212), 0, 'once');
+-- the month voided as well, then the rental: the next invoice of the month takes the rent
+select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select month from w)));
+select is(pg_temp.month_rent(), 0::bigint, 'a new month would still leave it out');
+select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select id from x)));
+select is(pg_temp.month_rent(), 7200::bigint, 'with both voided the month bills the rent');
+select is(array[pg_temp.month_ledger(), pg_temp.open_count(212)], array[-7200, 0], 'counts it in the balance, and it is not offered beside the month');
 
 select * from finish();
 rollback;

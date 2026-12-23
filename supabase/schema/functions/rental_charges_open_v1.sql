@@ -20,11 +20,10 @@ begin
              'vat_percent', trim_scale(c.vat_percent), 'currency', w.currency_code)
              order by r.starts_at, c.id)
       from public.reservation_charges c
-      join public.members m on m.id = c.member_id and m.status = 'customer'
       join public.reservations r on r.id = c.reservation_id and r.status in ('reserved', 'checked_in', 'completed')
       join public.workspaces w on w.id = c.workspace_id
      where c.workspace_id = p_workspace_id and (p_member_id is null or c.member_id = p_member_id)
-       and c.reversed_at is null and c.invoice_id is null
+       and c.reversed_at is null and c.invoice_id is null and public.reservation_charge_by_itself(c)
        and public.reservation_charge_month_invoice(c) is null), '[]'::jsonb));
 end
 $function$

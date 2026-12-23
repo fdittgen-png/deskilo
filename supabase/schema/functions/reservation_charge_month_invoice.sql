@@ -13,5 +13,6 @@ AS $function$
      and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null
      and i.issued_at >= le.created_at and i.issued_at < p_at
      and (i.voided_at is null or i.voided_at >= p_at)
+     and not public.reservation_charge_own_invoice_at(p_charge, i.issued_at)
    order by i.issued_at desc, i.id limit 1;
 $function$

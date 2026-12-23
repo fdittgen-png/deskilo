@@ -15,6 +15,8 @@
 --   * Cancelling a rental that is on an invoice frees the place and writes no credit: the invoice's line is credited instead.
 --     Moving it to another time, place or customer is refused.
 --   * The customer's statement leaves out the credit of a cancelled rental whose charge was on no invoice.
+--   * The month of somebody who was a customer and is a member now leaves out a rental that is on an invoice of its own, on
+--     the invoice and in the balance. Is that invoice voided after the month was invoiced, the rental is offered again.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -32,11 +34,36 @@ alter table public.reservation_charges add column if not exists invoice_id uuid 
 alter table public.reservation_charges add constraint reservation_charges_invoiced_not_reversed
   check (invoice_id is null or reversed_at is null);
 create index if not exists reservation_charges_invoice on public.reservation_charges (invoice_id) where invoice_id is not null;
+-- the month's invoice asks this of every charge in the ledger
+create index if not exists reservation_charges_invoiced_ledger on public.reservation_charges (ledger_charge_id)
+  where invoice_id is not null;
 create index if not exists reservation_charges_reversal on public.reservation_charges (ledger_reversal_id)
   where ledger_reversal_id is not null;
 
+-- The invoice of its own that the ledger charge [p_ledger] is on: a rental invoiced for itself. Null when it is on none, and
+-- then the month counts it. The month's lines and the month's balance both ask here, so that they cannot differ.
+create or replace function public.ledger_charge_own_invoice(p_ledger uuid)
+returns uuid language sql stable security definer set search_path = public as $fn$
+  select c.invoice_id from public.reservation_charges c where c.ledger_charge_id = p_ledger and c.invoice_id is not null;
+$fn$;
+revoke execute on function public.ledger_charge_own_invoice(uuid) from public, anon, authenticated;
+
+-- Whether the charge [p_charge] was on an invoice of its own at the moment [p_at]. The voided invoices are asked too: their
+-- lines still name the charge.
+create or replace function public.reservation_charge_own_invoice_at(p_charge public.reservation_charges, p_at timestamptz)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.invoices x
+                  where x.workspace_id = p_charge.workspace_id and x.member_id = p_charge.member_id
+                    and x.credit_of_invoice_id is null
+                    and x.issued_at <= p_at and (x.voided_at is null or x.voided_at > p_at)
+                    and x.lines @> jsonb_build_array(jsonb_build_object('commercial',
+                          jsonb_build_object('reservation_charge_id', p_charge.id))));
+$fn$;
+revoke execute on function public.reservation_charge_own_invoice_at(public.reservation_charges, timestamptz) from public, anon, authenticated;
+
 -- The month's invoice that took the charge [p_charge] from the ledger, as it stood at [p_at]; null when none did. An
--- invoice of the subscription alone takes no service, and a credit note takes nothing.
+-- invoice of the subscription alone takes no service, a credit note takes nothing, and a month invoiced while the charge
+-- was on an invoice of its own left it out.
 create or replace function public.reservation_charge_month_invoice(p_charge public.reservation_charges,
                                                                    p_at timestamptz default 'infinity')
 returns uuid language sql stable security definer set search_path = public as $fn$
@@ -47,9 +74,22 @@ returns uuid language sql stable security definer set search_path = public as $f
      and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null
      and i.issued_at >= le.created_at and i.issued_at < p_at
      and (i.voided_at is null or i.voided_at >= p_at)
+     and not public.reservation_charge_own_invoice_at(p_charge, i.issued_at)
    order by i.issued_at desc, i.id limit 1;
 $fn$;
 revoke execute on function public.reservation_charge_month_invoice(public.reservation_charges, timestamptz) from public, anon, authenticated;
+
+-- Whether the charge [p_charge] is invoiced by itself: that of a customer is, and that of a member whose month was invoiced
+-- without it, while it was on an invoice voided since. No month would take that one any more.
+create or replace function public.reservation_charge_by_itself(p_charge public.reservation_charges)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.members m where m.id = p_charge.member_id and m.status = 'customer')
+      or exists (select 1 from public.invoices i
+                  where i.workspace_id = p_charge.workspace_id and i.member_id = p_charge.member_id and i.period = p_charge.period
+                    and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null and i.voided_at is null
+                    and public.reservation_charge_own_invoice_at(p_charge, i.issued_at));
+$fn$;
+revoke execute on function public.reservation_charge_by_itself(public.reservation_charges) from public, anon, authenticated;
 
 -- Whether the booking of the charge [p_charge] still counts: not cancelled, not deleted.
 create or replace function public.reservation_charge_counts(p_charge public.reservation_charges)
@@ -83,7 +123,7 @@ revoke execute on function public.rental_charge_invoiced_refuse(public.reservati
 
 -- ── 2. what is open, and what is on an invoice ──────────────────────────────────────────────────────────────────────
 -- The rental charges of customers that are on no invoice yet, the earliest first; of [p_member_id] alone when named. A
--- member of the business has the month's invoice and is not listed.
+-- member of the business has the month's invoice and is not listed, but for a rental that the invoiced month left out.
 create or replace function public.rental_charges_open_v1(p_workspace_id uuid, p_member_id uuid default null)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -100,11 +140,10 @@ begin
              'vat_percent', trim_scale(c.vat_percent), 'currency', w.currency_code)
              order by r.starts_at, c.id)
       from public.reservation_charges c
-      join public.members m on m.id = c.member_id and m.status = 'customer'
       join public.reservations r on r.id = c.reservation_id and r.status in ('reserved', 'checked_in', 'completed')
       join public.workspaces w on w.id = c.workspace_id
      where c.workspace_id = p_workspace_id and (p_member_id is null or c.member_id = p_member_id)
-       and c.reversed_at is null and c.invoice_id is null
+       and c.reversed_at is null and c.invoice_id is null and public.reservation_charge_by_itself(c)
        and public.reservation_charge_month_invoice(c) is null), '[]'::jsonb));
 end
 $fn$;
@@ -207,8 +246,8 @@ begin
       v_charge := null;
       if v_ref ~ v_uuid then
         select c.* into v_charge from public.reservation_charges c
-          join public.members m on m.id = c.member_id and m.status = 'customer'
-         where c.id = v_ref::uuid and c.workspace_id = p_workspace_id and c.member_id = p_member_id;
+         where c.id = v_ref::uuid and c.workspace_id = p_workspace_id and c.member_id = p_member_id
+           and (c.invoice_id is not null or public.reservation_charge_by_itself(c));
       end if;
       if v_charge.id is null then
         v_missing := v_missing || ('line_' || v_idx || '_rental');
@@ -394,6 +433,39 @@ begin
                             and public.reservation_charge_month_invoice(rc, p_cutoff) is null)
          and not exists (select 1 from public.ledger_credit_moves cm$b$);
   if v_def is null then raise exception '1313: a customer_statement_items anchor is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end
+$do$;
+
+-- ── 7. the month of somebody who was a customer ─────────────────────────────────────────────────────────────────────
+-- a charge that is on an invoice of its own is on no month's invoice
+-- restates 1235: 1 line is new
+do $do$
+declare v_def text;
+begin
+  v_def := pg_get_functiondef('public.invoice_lines_for(uuid, text)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $a$       and (le.kind <> 'credit' or le.allocation_mode = 'legacy')
+$a$, $b$       and (le.kind <> 'credit' or le.allocation_mode = 'legacy')
+       and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
+$b$);
+  if v_def is null then raise exception '1313: the invoice_lines_for anchor is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
+end
+$do$;
+
+-- nor does the month's balance count it
+-- restates 1237: 1 line is new
+do $do$
+declare v_def text;
+begin
+  v_def := pg_get_functiondef('public.member_statement(uuid, text)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def, $a$  where le.member_id = p_member_id and le.period = p_period
+    and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
+$a$, $b$  where le.member_id = p_member_id and le.period = p_period
+    and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
+    and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
+$b$);
+  if v_def is null then raise exception '1313: the member_statement anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
