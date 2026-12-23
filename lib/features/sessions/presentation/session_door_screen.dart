@@ -9,7 +9,6 @@ import '../../../core/nfc/nfc_uid_reader.dart';
 import '../../../core/scan/badge_capture.dart';
 import '../../../core/scan/qr_scan_widget.dart';
 import '../../../core/theme/app_spacing.dart';
-
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';

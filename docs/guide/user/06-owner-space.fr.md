@@ -783,7 +783,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 
 1. Ouvrez **Données de base** et touchez **Cartes et abonnements**.
 2. Touchez **Ajouter un produit** et choisissez son type : **Carte**, **Essai**, **Séance unique** ou **Abonnement**.
-3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois). Les nombres sont déjà remplis : une carte comme la dernière, sinon 10 séances et 180 jours ; un essai ou une séance unique, 1 séance et 30 jours. Un nombre que vous avez saisi reste quand vous changez le type.
+3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois). Les nombres sont déjà remplis : une carte comme la première en vente, par ordre de nom, sinon 10 séances et 180 jours ; un essai ou une séance unique, 1 séance et 30 jours. Un nombre que vous avez saisi reste quand vous changez le type.
 4. Indiquez son **Prix**, TVA comprise ; le montant hors TVA s'affiche dessous. Choisissez les **Catégories de services couvertes** (aucune : tous les services en séance) et, si la caisse le vend, l'article sous lequel il est **Vendu en caisse**. Enregistrez.
 
 **Bon à savoir**

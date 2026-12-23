@@ -783,7 +783,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 
 1. Abra **Datos maestros** y toque **Bonos y membresías**.
 2. Toque **Añadir un producto** y elija su tipo: **Bono**, **Prueba**, **Sesión suelta** o **Membresía**.
-3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes). Los números ya vienen puestos: un bono como el último, o 10 sesiones y 180 días; una prueba o una sesión suelta, 1 sesión y 30 días. Un número que usted escribió se conserva al cambiar el tipo.
+3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes). Los números ya vienen puestos: un bono como el primero en venta, por nombre, o 10 sesiones y 180 días; una prueba o una sesión suelta, 1 sesión y 30 días. Un número que usted escribió se conserva al cambiar el tipo.
 4. Indique su **Precio** con IVA; el importe sin IVA aparece debajo. Elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
 
 **Conviene saber**

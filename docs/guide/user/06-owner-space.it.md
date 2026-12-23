@@ -783,7 +783,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 1. Apra **Dati anagrafici** e tocchi **Carnet e abbonamenti**.
 2. Tocchi **Aggiungi un prodotto** e ne scelga il tipo: **Carnet**, **Prova**, **Sessione singola** o **Abbonamento**.
-3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese). I numeri sono già compilati: un carnet come l'ultimo, altrimenti 10 sessioni e 180 giorni; una prova o una sessione singola, 1 sessione e 30 giorni. Un numero che ha scritto resta quando cambia il tipo.
+3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese). I numeri sono già compilati: un carnet come il primo in vendita, in ordine di nome, altrimenti 10 sessioni e 180 giorni; una prova o una sessione singola, 1 sessione e 30 giorni. Un numero che ha scritto resta quando cambia il tipo.
 4. Indichi il **Prezzo** con IVA; l'importo senza IVA compare sotto. Scelga le **Categorie di servizi coperte** (nessuna: tutti i servizi a sessione) e, se la cassa lo vende, l'articolo come cui è **Venduto in cassa**. Salvi.
 
 **Da sapere**
