@@ -257,8 +257,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Show on plan'), findsOneWidget,
         reason: 'the sheet itself is open');
-    expect(find.byKey(const ValueKey('reservation-edit')), findsNothing,
-        reason: 'not mine: no edit either');
+    expect(find.byKey(const ValueKey('reservation-edit')), findsOneWidget,
+        reason: 'the desk changes it');
     expect(_button, findsNothing);
   });
 }

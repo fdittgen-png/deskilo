@@ -5,6 +5,7 @@
 // reservations for the customer, so the plan and the calendars read it as taken.
 import 'package:timezone/timezone.dart' as tz;
 
+import '../codes/dk_code.dart';
 import '../trace/trace_logger.dart';
 import 'data/demo_booking_refusal.dart';
 import 'data/demo_rental_charges.dart';
@@ -120,8 +121,10 @@ String _nameOf(FakeFloorPlanRepository plan, RentalPlace place) =>
     } ??
     '';
 
-/// Refuses to move a booking whose rental is on an invoice, as the server does: the invoice names its time and place.
-void Function(String) _refuseMoveOf(DemoRentalCharges rentals) => (reservationId) {
+/// Refuses to move a booking whose rental is on an invoice, as the server does: the invoice names its time and place; and
+/// for the desk every rented one.
+void Function(String) _refuseMoveOf(DemoRentalCharges rentals, {required bool Function(String memberId) isMe}) =>
+    (reservationId) {
   for (final charge in rentals.charges) {
     if (charge.reservationId != reservationId || !rentals.counts(charge)) continue;
     if (rentals.billedOn(charge.chargeId) case (:final invoice, line: _)) {
@@ -132,6 +135,10 @@ void Function(String) _refuseMoveOf(DemoRentalCharges rentals) => (reservationId
         details: refused.details,
         cause: refused,
       );
+    }
+    // only its holder moves a rented booking: its rent is priced for the place and the time
+    if (!isMe(charge.memberId)) {
+      throw demoBookingRefusal(message: 'a rented booking keeps its place', code: DkCode.dkk46);
     }
   }
 };
@@ -170,7 +177,9 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
               space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             ))
         ..charges = DemoRentalCharges(_booksOf(fixture, key));
-      if (rentals.charges case final charges?) bookings.refuseMove = _refuseMoveOf(charges);
+      if (rentals.charges case final charges?) {
+        bookings.refuseMove = _refuseMoveOf(charges, isMe: (id) => id == bookings.myMemberId);
+      }
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
           key.id,

@@ -57,7 +57,7 @@ class _Charges implements RentalChargeRepository {
   }
 
   @override
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId}) async => const [];
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async => const [];
 }
 
 const _mayInvoice = {

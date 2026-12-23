@@ -23,6 +23,7 @@ import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
 import '../screens/reserve_window_rules.dart';
 import '../widgets/booking_sheet.dart';
+import '../widgets/reservation_detail_sheet.dart';
 import 'seat_action_scope.dart';
 import 'seat_booking_submit.dart';
 import 'seat_tap_features.dart';
@@ -104,6 +105,7 @@ Future<void> openSeatBookingSheet(
   final place = _resourceContext(scope, workspace.name, seatPlan, seat);
   final candidates = scope.bookingCandidates;
   final blocksSeats = scope.managesSeatBlocks;
+  var opensNext = false;
   final choice = await showAppSheet<BookingChoice>(
     context: context,
     isScrollControlled: true,
@@ -117,6 +119,8 @@ Future<void> openSeatBookingSheet(
         initialEnd: opening.end,
         cap: next?.startsAt,
         capped: opening.capped,
+        nextBooking: next,
+        onOpenNext: () => opensNext = true,
         granularity: effective,
         walkUp: walkUp,
         walkUpOption: opening.walkUpOption,
@@ -161,6 +165,7 @@ Future<void> openSeatBookingSheet(
   if (choice == null && context.mounted) {
     recordTaskStep(ref, RecorderActions.cancelReview); // #1865
   }
+  if (opensNext && context.mounted) return showReservationDetail(context, ref, next!);
   if (choice == null || !context.mounted) return;
   // #2016 T08, #4157 — the choice belongs to the context the sheet opened for
   // (installation, workspace, account, epochs): after a switch it is dropped,

@@ -46,10 +46,10 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
   }
 
   @override
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId}) async {
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async {
     final answer = await _client.rpc<Object?>(
       'rental_charges_invoiced_v1',
-      params: {'p_workspace_id': workspaceId, 'p_reservation_id': ?reservationId},
+      params: {'p_workspace_id': workspaceId, 'p_reservation_ids': ?reservationIds},
     );
     return [
       for (final r in _charges(answer, 'rentals on an invoice'))
@@ -60,7 +60,7 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
           place: r.stringOrNull('place') ?? '',
           startsAt: r.dateTimeOrNull('starts_at'),
           endsAt: r.dateTimeOrNull('ends_at'),
-          amountCents: r.integer('amount_cents'),
+          amountCents: r.intOrNull('amount_cents'),
           cancelled: r.isTrue('cancelled'),
           invoiceId: r.string('invoice_id'),
           invoiceNumber: r.string('invoice_number'),

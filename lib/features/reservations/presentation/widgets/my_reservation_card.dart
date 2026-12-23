@@ -30,6 +30,7 @@ import '../../domain/my_reservations_composition.dart';
 import '../../domain/reservation.dart';
 import '../../providers/reservation_providers.dart';
 import '../booking_error_text.dart';
+import '../seat_tap/seat_tap_features.dart' show waitingBookingIdsProvider;
 import 'my_reservations_body.dart';
 import 'my_reservations_layout.dart';
 
@@ -257,7 +258,8 @@ class _Details extends ConsumerWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
             Text(
-              myReservationStatusWords(l10n, item.status),
+              myReservationStatusWords(l10n, item.status,
+                  waiting: ref.watch(waitingBookingIdsProvider).contains(item.id)),
               key: ValueKey('my-reservation-status-${item.id}'),
               style: theme.textTheme.labelLarge,
             ),

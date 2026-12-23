@@ -8236,7 +8236,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingAwaitingDecisionKeepsPlace =>
-      'This booking is waiting for a decision, so its place can\'t be changed yet.';
+      'This booking is waiting for a decision, so its place and times can\'t be changed yet.';
 
   @override
   String bookingCheckedInAtUntil(String space, String until) {
@@ -8281,6 +8281,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingMoreOptions => 'More options';
+
+  @override
+  String bookingNextFrom(String time, String name) {
+    return 'From $time: $name';
+  }
 
   @override
   String get bookingNoLongerCheckedIn =>
@@ -8484,7 +8489,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingSpaceNeedsApprovalNotMoved =>
-      'This space needs an approval: book it instead of moving a booking onto it.';
+      'This space needs an approval: make a new booking for another place or for more time.';
 
   @override
   String get bookingStartedKeepsPlace =>
@@ -35715,19 +35720,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planOverageLabel => 'Price per extra half-day';
 
   @override
-  String planOverruleDone(String name) {
-    return 'Reservation removed — $name was notified.';
-  }
-
-  @override
-  String planOverruleHint(String name) {
-    return '$name and all admins will be notified.';
-  }
-
-  @override
-  String get planOverruleRemove => 'Remove reservation (overrule)';
-
-  @override
   String get planRepeatLabel => 'Repeat';
 
   @override
@@ -42568,6 +42560,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservationCalendarFileWhen => 'When';
+
+  @override
+  String reservationCancelQuestion(String what) {
+    return 'Cancel $what?';
+  }
 
   @override
   String get reservationCancelledSnack => 'Reservation cancelled.';

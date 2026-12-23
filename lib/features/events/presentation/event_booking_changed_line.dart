@@ -4,6 +4,7 @@
 // before and now.
 import '../../../core/i18n/app_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/booking_change_from_json.dart';
 import '../domain/workspace_event.dart';
 
 /// The sentence of a booking changed by somebody else, or null when [event] is any other change (a check-in, a change by
@@ -15,23 +16,15 @@ String? bookingChangedLine(
   Map<String, String> targets,
   AppFormat? format,
 ) {
-  final before = event.payload['moved_from'];
-  if (format == null || before is! Map || event.actorMemberId == event.subjectMemberId) return null;
-  final from = _placeAndTimes(before, targets, format);
-  final now = _placeAndTimes(event.payload, targets, format);
-  return from == null || now == null ? null : l10n.eventReservationMovedBy(actor, from, now);
+  if (format == null || event.actorMemberId == event.subjectMemberId) return null;
+  final (:before, :now) = bookingChangeOf(event.payload);
+  if (before == null || now == null) return null;
+  return l10n.eventReservationMovedBy(actor, _words(before, targets, format), _words(now, targets, format));
 }
 
-/// The place and the times [booking] names, as "S11, 30 Dec 2026, 08:00–12:00"; the times alone for a place that has no
-/// name here. Null without times.
-String? _placeAndTimes(Map<Object?, Object?> booking, Map<String, String> targets, AppFormat format) {
-  final starts = DateTime.tryParse('${booking['starts_at']}');
-  final ends = DateTime.tryParse('${booking['ends_at']}');
-  if (starts == null || ends == null) return null;
-  final place = targets['${booking['seat_id'] ?? booking['desk_id'] ?? booking['office_id'] ?? booking['level_id']}'];
-  return [
-    if (place != null && place.isNotEmpty) place,
-    format.date(starts),
-    '${format.time(starts)}–${format.time(ends)}',
-  ].join(', ');
-}
+/// [booked] as "S11, 30 Dec 2026, 08:00–12:00"; the times alone for a place that has no name here.
+String _words(BookedPlaceAndTimes booked, Map<String, String> targets, AppFormat format) => [
+  if (targets[booked.placeId] case final place? when place.isNotEmpty) place,
+  format.date(booked.startsAt),
+  '${format.time(booked.startsAt)}–${format.time(booked.endsAt)}',
+].join(', ');

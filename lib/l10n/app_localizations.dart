@@ -12451,7 +12451,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then
   ///
   /// In en, this message translates to:
-  /// **'This booking is waiting for a decision, so its place can\'t be changed yet.'**
+  /// **'This booking is waiting for a decision, so its place and times can\'t be changed yet.'**
   String get bookingAwaitingDecisionKeepsPlace;
 
   /// #663 - check-in confirmation naming the space
@@ -12513,6 +12513,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More options'**
   String get bookingMoreOptions;
+
+  /// Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}: {name}'**
+  String bookingNextFrom(String time, String name);
 
   /// #1908 — a checkout lost a race: the reservation was already checked out or closed by the day-end sweep
   ///
@@ -12811,7 +12817,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto
   ///
   /// In en, this message translates to:
-  /// **'This space needs an approval: book it instead of moving a booking onto it.'**
+  /// **'This space needs an approval: make a new booking for another place or for more time.'**
   String get bookingSpaceNeedsApprovalNotMoved;
 
   /// Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place
@@ -55818,24 +55824,6 @@ abstract class AppLocalizations {
   /// **'Price per extra half-day'**
   String get planOverageLabel;
 
-  /// Snack after an overrule removal (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Reservation removed — {name} was notified.'**
-  String planOverruleDone(String name);
-
-  /// Subtitle under the overrule tile (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'{name} and all admins will be notified.'**
-  String planOverruleHint(String name);
-
-  /// Admin overrule tile: remove another member's reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Remove reservation (overrule)'**
-  String get planOverruleRemove;
-
   /// Label of the recurrence dropdown in the booking sheet
   ///
   /// In en, this message translates to:
@@ -66557,6 +66545,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When'**
   String get reservationCalendarFileWhen;
+
+  /// The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {what}?'**
+  String reservationCancelQuestion(String what);
 
   /// Snackbar after an own reservation was cancelled from the detail sheet
   ///

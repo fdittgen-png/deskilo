@@ -26,6 +26,7 @@ import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
 import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows, myMemberProvider;
+import 'cancel_question.dart';
 import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
@@ -162,8 +163,11 @@ class ReservationDetailActions {
     final r = reservation;
     final goAhead = await askBeforeCancelling(context, r);
     if (goAhead == null || !context.mounted) return;
+    final question = cancelQuestion(context, ref, r);
     final repeats = r.seriesId != null && r.memberId == ref.read(myMemberProvider).value?.id;
-    final choice = goAhead.asked && !repeats ? CancelScope.thisOne : await _askScope(context, repeats: repeats);
+    final choice = goAhead.asked && !repeats
+        ? CancelScope.thisOne
+        : await _askScope(context, repeats: repeats, question: question);
     if (choice == null || !context.mounted) return;
     try {
       // #1234 — which occurrences a cancellation touches is a decision,
@@ -197,7 +201,7 @@ class ReservationDetailActions {
   }
 
   /// Asks what to cancel: this booking, or when it [repeats] also those after it.
-  Future<CancelScope?> _askScope(BuildContext context, {required bool repeats}) {
+  Future<CancelScope?> _askScope(BuildContext context, {required bool repeats, required String question}) {
     final l10n = context.l10n;
     return _ask<CancelScope>(
       context,
@@ -205,6 +209,7 @@ class ReservationDetailActions {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            ListTile(title: Text(question, key: const ValueKey('reservation-cancel-question'))),
             ListTile(
               key: const ValueKey(
                 'reservation-detail-sheet-plan-cancel-reservation-button',
@@ -277,7 +282,9 @@ class ReservationDetailActions {
     // series here. Only offered when the workspace enables series and
     // this isn't already a series instance (changing a series' pattern
     // is out of scope — cancel + rebook for that).
-    final canRepeat = r.seriesId == null && seriesAllowed();
+    // The desk changes the one booking: only its own member makes a series of it.
+    final canRepeat =
+        r.seriesId == null && seriesAllowed() && r.memberId == ref.read(myMemberProvider).value?.id;
     SeriesPattern? pattern;
     if (canRepeat) {
       pattern = await pickSeriesPattern(context, l10n, anchor: anchor);
