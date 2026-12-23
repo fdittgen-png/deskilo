@@ -32093,6 +32093,14 @@
       }
     }
   },
+  "invoicePageAmountsWithSalesTax": "Amounts include sales tax",
+  "@invoicePageAmountsWithSalesTax": {
+    "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
+  },
+  "invoicePageAmountsWithVat": "Amounts include VAT",
+  "@invoicePageAmountsWithVat": {
+    "description": "Invoice page, above the lines: the amounts shown include the VAT"
+  },
   "invoicePageApprovalRecorded": "Your approval is recorded; it waits for the others.",
   "@invoicePageApprovalRecorded": {
     "description": "#3587 message after Confirm when the declared payment still waits for other approvers"
@@ -32356,6 +32364,15 @@
       }
     }
   },
+  "invoicePageStoryAccount": "In the account of {name}",
+  "@invoicePageStoryAccount": {
+    "description": "Invoice page, story line: the customer has an account and finds the invoice there",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePageStoryDeclared": "{customer} says it is paid",
   "@invoicePageStoryDeclared": {
     "description": "#3587 R1-d story line",
@@ -32369,9 +32386,17 @@
   "@invoicePageStoryDue": {
     "description": "#3587 R1-d story line"
   },
-  "invoicePageStoryIssued": "Issued · the customer sees it in their account",
-  "@invoicePageStoryIssued": {
-    "description": "#3587 R1-d story line; no e-mail is sent in release 1"
+  "invoicePageStoryMailed": "Sent by e-mail",
+  "@invoicePageStoryMailed": {
+    "description": "Invoice page, story line: the first e-mail with the invoice left"
+  },
+  "invoicePageStoryMailedAgain": "Sent again by e-mail",
+  "@invoicePageStoryMailedAgain": {
+    "description": "Invoice page, story line: the last e-mail with the invoice left, after an earlier one"
+  },
+  "invoicePageStoryNotMailed": "Issued, not sent by e-mail yet",
+  "@invoicePageStoryNotMailed": {
+    "description": "Invoice page, first line of the story: issued, and no e-mail left for a customer without an account"
   },
   "invoicePageStoryPaid": "Paid",
   "@invoicePageStoryPaid": {

@@ -12,7 +12,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/shortcuts/app_shortcuts.dart';
@@ -25,16 +24,13 @@ import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
-import '../../../../core/ui/kit/story.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
-import '../../domain/invoice_due.dart';
 import '../../providers/money_providers.dart';
-import '../dunning_hold_actions.dart';
 import '../invoice_email_actions.dart';
 import '../invoice_status.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
@@ -44,16 +40,9 @@ import 'invoice_credit_story.dart';
 import 'invoice_details_section.dart';
 import 'invoice_page_bar.dart';
 import 'invoice_page_parts.dart';
+import 'invoice_story.dart';
 import 'invoicing_reads.dart';
 import 'withdrawal_notices_card.dart';
-
-/// What the story needs beyond the receivable: the hold's reason, and the
-/// day a cancelled invoice was cancelled with the number that replaced it.
-typedef _StoryFacts = ({
-  String? heldReason,
-  DateTime? cancelledOn,
-  String? replacedBy,
-});
 
 /// Opens [invoiceId]'s page over the current one, full screen; the app
 /// opens an invoice at its address (#3607, #3614).
@@ -216,13 +205,19 @@ class InvoicePage extends ConsumerWidget {
                 spacing: AppSpacing.sm,
                 children: [
                   KitLabel(l.invoicePageWhatHappened),
-                  _story(context, ref, r, today, (
+                  InvoiceStory(
+                    invoice: invoice,
+                    receivable: r,
+                    today: today,
                     heldReason: heldReason,
                     cancelledOn: lifecycle == InvoiceLifecycle.erroneous
                         ? invoice.voidedAt
                         : null,
                     replacedBy: replacement?.number,
-                  )),
+                  ),
+                  // The invoice by e-mail, right under what the story says of
+                  // it: "not sent yet" stands beside the way to send it.
+                  InvoiceEmailPanel(invoice: invoice),
                   ..._creditStory(context, ref, invoice, documents, matchRead.value),
                   // The reminders sent and their evidence, and who released
                   // the payment: collapsed, so the page stays calm.
@@ -232,8 +227,6 @@ class InvoicePage extends ConsumerWidget {
                       l.invoicePageReminders(r.remindersSent),
                       ReminderEvidenceList(invoiceId: invoice.id),
                     ),
-                  // #3673 — the invoice by e-mail: what the server recorded.
-                  InvoiceEmailPanel(invoice: invoice),
                   if (match?.eventId case final eventId?)
                     _folded(
                       'invoice-page-approvals',
@@ -365,96 +358,5 @@ class InvoicePage extends ConsumerWidget {
       case _:
         return null;
     }
-  }
-
-  Widget _story(
-    BuildContext context,
-    WidgetRef ref,
-    Receivable r,
-    DateTime today,
-    _StoryFacts facts,
-  ) {
-    final (:heldReason, :cancelledOn, :replacedBy) = facts;
-    final l = context.l10n;
-    final format = appFormatOf(context);
-    String day(DateTime? d) =>
-        d == null ? '' : format.dates(DateShape.monthDay).format(d);
-    final reminder = ref.watch(invoiceRemindersProvider).value?[r.invoiceId];
-    final late = r.isLateOn(today);
-    final lines = <StoryLine>[
-      (text: l.invoicePageStoryIssued, when: day(r.issuedOn)),
-      if (late && r.dueOn != null)
-        (text: l.invoicePageStoryDue, when: day(r.dueOn)),
-      for (var k = 1; k <= r.remindersSent; k++)
-        (
-          text: l.invoicePageStoryReminder(k),
-          // The last reminder's day is recorded; the earlier ones are counted.
-          when: k == r.remindersSent ? day(reminder?.last) : '',
-        ),
-      if (r.paymentDeclared)
-        (
-          text: l.invoicePageStoryDeclared(r.customerName),
-          when: day(r.declaredOn),
-        ),
-      if (r.paidOn != null) (text: l.invoicePageStoryPaid, when: day(r.paidOn)),
-      // A cancellation ends the story, dated, saying how it ended.
-      if (cancelledOn != null)
-        (
-          text: replacedBy == null
-              ? l.invoicePageCancelledNotReplaced
-              : l.invoicePageCancelledReplaced(replacedBy),
-          when: day(cancelledOn),
-        ),
-    ];
-    final now = _nowOf(l, format, r, today, heldReason);
-    return Story(
-      lines: lines,
-      now: now == null ? null : (text: now, when: l.invoicePageToday),
-    );
-  }
-
-  /// What is awaited today, or null when the story has ended.
-  static String? _nowOf(
-    AppLocalizations l,
-    AppFormat format,
-    Receivable r,
-    DateTime today,
-    String? heldReason,
-  ) {
-    if (r.stage == ReceivableStage.refundOwed) {
-      return r.awaitingSecondApproval
-          ? l.invoicePageNowApproval
-          : l.invoicePageNowRefund;
-    }
-    if (!r.isOutstanding) return null;
-    if (r.eInvoiceRejected) return l.invoicePageNowRejected;
-    if (r.paymentDeclared) return l.invoicePageNowDeclared;
-    if (r.awaitingSecondApproval) return l.invoicePageNowApproval;
-    if (r.paymentToMatch) return l.invoicePageNowToMatch;
-    if (r.awaitingCustomerConfirmation) return l.invoicePageNowCustomer;
-    if (r.onHold) {
-      // On hold, and why: the reason the issuer gave.
-      return heldReason == null
-          ? l.invoicePageNowHold
-          : l.invoiceHeldNote(dunningHoldReasonLabel(l, heldReason));
-    }
-    if (r.isLateOn(today)) {
-      if (r.remindersExhausted) {
-        // Write-off is named only where More offers it.
-        return invoiceWriteOffOffered(r)
-            ? l.invoicePageNowEveryReminder
-            : l.invoicePageNowEveryReminderNoWriteOff;
-      }
-      if (r.reminderDueLevel case final level?) {
-        return l.invoicePageNowReminder(level);
-      }
-      return l.invoicePageNowWaiting;
-    }
-    final due = r.dueOn;
-    return due == null
-        ? l.invoicePageNowWaiting
-        : dueStateOn(due, today) == DueState.dueToday
-        ? l.invoicingStatusDueToday
-        : l.invoicePageNowDue(format.dates(DateShape.monthDay).format(due));
   }
 }
