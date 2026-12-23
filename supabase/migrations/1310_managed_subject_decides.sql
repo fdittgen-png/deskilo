@@ -73,11 +73,12 @@ revoke execute on function public.event_ledger_entry(public.events) from public,
 
 -- ── 3. recorded for a person without a login ────────────────────────────────────────────────────────────────────────
 -- Whether the charge or payment [p_event] waits for nobody but whoever recorded it: the person it is about has no login,
--- and the business has no rule for it, or its rule lets whoever recorded it decide alone (request_decided_alone).
+-- and the business has no rule for it, or its rule lets whoever recorded it decide alone (request_decided_alone). The
+-- payment of a customer who is no member is confirmed by the business as before: an order shows it as awaited until then.
 create or replace function public.recorded_event_settles(p_event public.events)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select p_event.type in ('payment', 'service_charge')
-     and exists (select 1 from public.members m where m.id = p_event.subject_member_id and m.user_id is null)
+     and exists (select 1 from public.members m where m.id = p_event.subject_member_id and m.user_id is null and m.status <> 'customer')
      and (not exists (select 1 from public.effective_validation_policy(p_event.workspace_id, p_event.type))
           or public.request_decided_alone(p_event, p_event.actor_member_id));
 $fn$;
@@ -400,8 +401,7 @@ revoke execute on function public.record_standalone_payment_v1(uuid, uuid, integ
 -- ── 5. what waits for nobody ────────────────────────────────────────────────────────────────────────────────────────
 -- The waiting charges and payments of people without a login that nobody else is going to answer: the business has no rule
 -- for them, its rule lets whoever recorded it decide alone, or it has every yes the rule asks for. mine says whether the member [p_me] may decide
--- it, by the rule that decides such a request. A customer who is no member is left out: their payments stand on their
--- invoices.
+-- it, by the rule that decides such a request. A customer who is no member is left out, as in recorded_event_settles.
 create or replace function public.stuck_decision_events(p_workspace_id uuid, p_me uuid)
 returns table(event_id uuid, subject_member_id uuid, kind text, amount_minor bigint, mine boolean)
 language sql stable security definer set search_path = public as $fn$
