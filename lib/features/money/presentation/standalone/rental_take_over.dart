@@ -19,6 +19,7 @@ import '../../providers/money_providers.dart' show dunningRulesProvider, invoici
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../../providers/rental_take_over_provider.dart';
+import '../../providers/standalone_invoice_providers.dart' show invoiceDueDaysProvider;
 import 'document_composer.dart';
 import 'standalone_line_form.dart';
 
@@ -117,19 +118,25 @@ class RentalTakeOver {
       return (found: found, known: parties.any((p) => p.subjectId == request.customerId && !p.archived));
     }
     final customer = (workspaceId: id, memberId: request.customerId);
-    final terms = _ref.listenManual(
-      invoiceTermsInForceProvider((workspaceId: id, profileId: null, memberId: request.customerId)),
-      (_, _) {},
-    );
+    final terms = invoiceTermsInForceProvider((workspaceId: id, profileId: null, memberId: request.customerId));
+    // held while they are read: nobody shows them yet
+    final held = [
+      _ref.listenManual(invoiceDueDaysProvider, (_, _) {}),
+      _ref.listenManual(terms, (_, _) {}),
+    ];
     // terms that cannot be read leave the business's own days, as for a customer picked by hand
-    await AsyncValue.guard(() => Future.wait<Object?>([
-      _ref.read(dunningRulesProvider.future),
-      if (_ref.read(paymentTermProfilesOnProvider)) ...[
+    if (_ref.read(paymentTermProfilesOnProvider)) {
+      await AsyncValue.guard(() => Future.wait<Object?>([
         _ref.read(paymentTermProfilesProvider(id).future),
         _ref.read(memberPaymentTermProfileProvider(customer).future),
-      ],
-    ]));
-    terms.close();
+      ]));
+    }
+    if (_ref.context.mounted && _ref.read(terms) == null) {
+      await AsyncValue.guard(() => _ref.read(dunningRulesProvider.future));
+    }
+    for (final read in held) {
+      read.close();
+    }
     return (found: found, known: true);
   }
 
