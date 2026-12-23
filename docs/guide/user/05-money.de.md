@@ -33,6 +33,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
 - Tippen Sie auf das PDF-Symbol neben dem Monat, um die Abrechnung zu exportieren.
@@ -580,7 +581,7 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 
 **Schritte**
 
-1. Markieren Sie im Grundriss die Etage als gemietet: Unter **Etagen** steht „Gemietete Etage: Ihre Räume sind nur innerhalb einer Miete buchbar“.
+1. Öffnen Sie im Grundriss bei der Etage **Als Ganzes reservierbar** und schalten Sie **Wir mieten diese Etage von jemand anderem** ein; oder schalten Sie es in **Gemietete Räume** unter **Etagen** ein. Ihre Räume sind dann nur innerhalb einer Miete buchbar.
 2. Öffnen Sie [Einkauf](app:/money/purchases), tippen Sie auf **Gemietete Räume** und bei einem Raum auf **Diesen Raum mieten**.
 3. Wählen Sie den **Vermieter**, den **Erster Tag** und, wenn die Miete endet, den **Letzter Tag (optional)**. Geben Sie die **Monatliche Kosten für den Space** und die **Gebühr pro Halbtag für ein Mitglied (optional)** ein.
 4. Wählen Sie, wer buchen darf: **Für alle Mitglieder offen**, oder **Zusätzlich offen für diese Mitglieder**, **Zusätzlich offen für diese Rollen** oder **Zusätzlich offen für diese Tarife**, jeweils mit eigener Gebühr, wenn Sie möchten.
@@ -933,14 +934,19 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Schritte**
 
-1. Öffnen Sie **Rechnungen** und wählen Sie **Kundenrechnung ohne Monat**.
-2. Wählen Sie den Kunden, dann Leistungsdatum und Fälligkeit.
-3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten.
+1. Öffnen Sie **Rechnungen**, tippen Sie auf **Neu** und wählen Sie **Rechnung für Waren oder Leistungen**. Die andere Möglichkeit, **Monatsrechnung eines Mitglieds**, gilt für einen Monat mit Buchungen und Leistungen; kann Ihr Betrieb nur eine von beiden nutzen, öffnet sie sich sofort.
+2. Wählen Sie den **Kunden**. Die Liste zeigt zuerst Ihre Rechnungskunden, dann die Mitglieder; ab acht Namen können Sie nach Name oder Ort suchen. **Neuer Kunde**, die letzte Zeile, legt einen an und kehrt mit ihm als Auswahl zurück. Name, Adresse und USt-IdNr. stehen danach unter dem Feld und noch einmal auf der geprüften Rechnung; **Ändern** öffnet den Datensatz, aus dem sie stammen. Setzen Sie dann Leistungsdatum und Fälligkeit.
+3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten. Ein Artikel bringt seinen Preis, **Der Preis enthält die Steuer** und seinen Satz mit. Unter dem Preis steht, woher er kommt: **Verhandelter Preis** mit diesem Kunden oder **Listenpreis**.
 4. Wählen Sie **Rechnung prüfen**. Die Vorschau zeigt Beträge und Steuer genau so, wie sie ausgestellt werden, oder was noch fehlt.
 5. Wählen Sie **Rechnung ausstellen**, um zu bestätigen. Die Rechnung wird nummeriert, wie ausgestellt aufbewahrt und geöffnet.
 
 **Gut zu wissen**
 
+- Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
+- Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
+- Der mit einem Kunden vereinbarte Preis wird gelesen, wenn der Betrieb Angebote oder Aufträge nutzt; sonst nimmt die Zeile den Listenpreis.
+- Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
 - Die Rechnung hat keinen Abrechnungsmonat: Eine zweite, eigene Rechnung desselben Kunden im selben Monat ist eine eigene Rechnung, und die Monatsrechnung, falls vorhanden, bleibt unberührt.
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.

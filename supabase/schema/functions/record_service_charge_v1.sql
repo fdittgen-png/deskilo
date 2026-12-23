@@ -38,6 +38,6 @@ begin
   end if;
   v_id := public.record_service_charge(p_workspace_id, p_subject_member_id, p_service_id, p_quantity, p_period);
   return public.command_request_end(p_workspace_id, p_request_id,
-    jsonb_build_object('id', v_id, 'unit_cents', v_unit));
+    jsonb_build_object('id', v_id, 'unit_cents', v_unit, 'booked', public.settle_recorded_event(v_id)));
 end;
 $function$

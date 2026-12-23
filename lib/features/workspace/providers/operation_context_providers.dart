@@ -20,6 +20,7 @@ import '../../../core/backend/operation_context.dart';
 import '../../../core/backend/refused_client.dart';
 import '../../../core/instance/data/installation_tax_reference.dart';
 import '../../../core/session/session_source.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/vat/tax_reference_snapshot.dart';
 import '../data/supabase_workspace_repository.dart';
@@ -117,7 +118,12 @@ Duration? _workspaceContextRetry(int retryCount, Object error) =>
 @Riverpod(keepAlive: true, retry: _workspaceContextRetry)
 Future<WorkspaceContext?> workspaceContext(Ref ref) async {
   final personalAnswer = ref.watch(personalContextProvider.future);
-  final workspaceAnswer = ref.watch(currentWorkspaceProvider.future);
+  // The parts it is captured from: another name or address leaves the context,
+  // and with it every booking read on its calendar, as it is.
+  final workspaceAnswer = currentWorkspacePart(
+    ref,
+    (w) => w == null ? null : (id: w.id, networkId: w.networkId, timezone: w.timezone),
+  );
   final settingsAnswer = ref.watch(currentSettingsCaptureProvider.future);
   final resolver = ref.watch(workspaceHostResolverProvider);
   final clients = ref.watch(contextClientsProvider);
@@ -186,11 +192,8 @@ Future<WorkspaceContext?> workspaceContext(Ref ref) async {
 /// workspace's value is not shown under the next one), on a failure, and
 /// while there is none. A refresh of the same selection keeps it.
 @Riverpod(keepAlive: true)
-WorkspaceContext? readyWorkspaceContext(Ref ref) {
-  final context = ref.watch(workspaceContextProvider);
-  if (context.isReloading || context.hasError) return null;
-  return context.value;
-}
+WorkspaceContext? readyWorkspaceContext(Ref ref) =>
+    ref.watch(workspaceContextProvider).settled;
 
 /// #2564 O1 -- the client the selected workspace's operations run on: the
 /// verified host client of the captured [WorkspaceContext]'s installation.

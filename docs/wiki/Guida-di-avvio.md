@@ -1266,7 +1266,7 @@ Vuole prenotare, fatturare e gestire per conto di qualcuno che non ha ancora un 
 **Passaggi**
 
 1. Attivi **Profili gestiti** in [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features).
-2. In [Membri e piani](https://fdittgen-png.github.io/deskilo/#/members), tocchi **Aggiungi un profilo gestito** e compili l’identità.
+2. In [Membri e piani](https://fdittgen-png.github.io/deskilo/#/members), tocchi **Aggiungi un profilo gestito** e compili l’identità. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
 3. Quando la persona è pronta, apra la sua pagina e scelga **Consegna alla persona**. Crea un codice personale legato al profilo.
 
 **Da sapere**
@@ -1408,7 +1408,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Da sapere**
 
-- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Un pagamento che registra per qualcuno senza account attende invece i suoi validatori.
+- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Una persona senza account non può confermare: la prenotazione che fa per lei vale subito, e un addebito o un pagamento è registrato subito, a meno che una delle sue regole di convalida chieda a qualcun altro.
 - I membri che non usano le notifiche push trovano comunque tutto sotto **Eventi**.
 - Alla prima visita di Prenota, la scheda **Primi passi** mostra ai proprietari che cosa manca ancora. I membri hanno i loro brevi suggerimenti. Veda [La scheda Primi passi e i suggerimenti](Guida-utente#la-scheda-primi-passi-e-i-suggerimenti).
 

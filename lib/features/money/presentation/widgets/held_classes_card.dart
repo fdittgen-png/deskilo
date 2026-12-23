@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/party_link.dart';
@@ -42,6 +44,7 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
     final format = personalFormatOf(context);
     final key = (widget.workspaceId, widget.hostWorkspaceId, _month, DateTime(_month.year, _month.month + 1, 0));
     final hours = ref.watch(partyLinkHoursProvider(key));
+    final filming = ref.watch(recordingPrivacyProvider);
     // a host that shares nothing shows nothing
     if (hours case AsyncData(value: null)) return const SizedBox.shrink();
     final materials = MaterialLocalizations.of(context);
@@ -85,7 +88,10 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
                     for (final t in teachers)
                       if (t.classes.isNotEmpty) ...[
                         const SizedBox(height: AppSpacing.sm),
-                        Text(t.teacher, style: Theme.of(context).textTheme.labelLarge),
+                        Text(
+                          filming ? recordingName(t.teacher, t.teacher) : t.teacher,
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
                         for (final c in t.classes)
                           Text(
                             '${format.dates(DateShape.weekdayMonthDay).format(c.day)} · '

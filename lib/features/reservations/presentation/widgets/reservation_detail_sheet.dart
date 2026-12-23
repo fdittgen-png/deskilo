@@ -136,8 +136,16 @@ class _ReservationDetailSheetState
               // #4815 -- on the business's clock, as the calendar draws it: a device on another zone (a personal
               // surface reads the device's) moved a morning to 23:00 of the day before
               title: Text(
-                '${businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(businessClockFormatOf(context).wall(r.startsAt))}'
-                ' · ${bookingRangeText(context, businessClockFormatOf(context), l10n, r.startsAt, r.endsAt)}',
+                bookingDayAndRangeText(
+                  context,
+                  businessClockFormatOf(context),
+                  l10n,
+                  day: businessClockFormatOf(context)
+                      .dates(DateShape.weekdayMonthDay)
+                      .format(businessClockFormatOf(context).wall(r.startsAt)),
+                  start: r.startsAt,
+                  end: r.endsAt,
+                ),
               ),
               subtitle: _subtitle(context, r, target),
             ),

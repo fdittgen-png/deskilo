@@ -31,6 +31,8 @@ import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart' show BankLineKind;
 import '../../providers/money_workspace_seam.dart';
+import '../bank_labels.dart' show bankPayerName;
+import '../customer_name_text.dart';
 import 'bank_allocations_dialog.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
@@ -86,7 +88,7 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
       return _match(context, ask, offerPayment: line.status == BankLineStatus.open);
     case BankLineStatus.open:
-      return _askOut(context, ask.commands, line, bills: ask.bills);
+      return _askOut(context, ask.commands, ask.item, bills: ask.bills);
     case BankLineStatus.reconciled:
       return _askUndoOut(context, ask.commands, line);
     case BankLineStatus.payout || BankLineStatus.setAside:
@@ -219,7 +221,7 @@ Future<Future<void> Function()?> _undoIn(BuildContext context, BankLineAsk ask, 
 /// #5136 L3 -- a customer's payment with no invoice yet: matched here, taken back, or assigned in Invoices.
 Future<Future<void> Function()?> _askRecorded(BuildContext context, BankLineAsk ask) async {
   final line = ask.line;
-  final name = line.paymentMemberName.isEmpty ? (ask.names[line.paymentMemberId] ?? '') : line.paymentMemberName;
+  final name = bankPayerName(context.l10n, line, ask.names);
   return switch (await showBankRecordedDialog(context, line: line, name: name)) {
     BankRecordedNext.match when context.mounted => _match(context, ask, offerPayment: false),
     BankRecordedNext.takeBack when context.mounted => _undoIn(context, ask, takeBack: true),
@@ -272,15 +274,21 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 Future<Future<void> Function()?> _askOut(
   BuildContext context,
   BankImportCommands commands,
-  StoredBankLine line, {
+  BankWorkItem item, {
   ({String workspaceId, bool canRecordBill})? bills,
 }) async {
+  final line = item.line;
   final workspaceId = bills?.workspaceId ?? '';
-  final choice = await showBankOutDialog(context, line, canRecordBill: (bills?.canRecordBill ?? false) && workspaceId.isNotEmpty);
+  final choice = await showBankOutDialog(
+    context,
+    line,
+    canRecordBill: (bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
+    suggested: item.suggestedBill,
+  );
   if (choice == null || !context.mounted) return null;
   switch (choice.next) {
     case BankOutNext.recordBill:
-      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: BankBillProposal.of(line));
+      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: item.billProposal);
       // The bill is saved by its own dialog: the list is read again.
       return saved == true ? () async {} : null;
     case BankOutNext.openBill:
@@ -463,7 +471,7 @@ class _BankPayerDialogState extends ConsumerState<_BankPayerDialog> {
               label: l10n.invoicingColCustomer,
               error: _error,
               value: _member,
-              items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+              items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
               onChanged: (id) => setState(() {
                 _member = id;
                 _error = null;

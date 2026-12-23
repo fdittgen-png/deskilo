@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/local_setup.dart';
 import '../domain/setup_journey.dart';
@@ -52,6 +53,23 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
           params: {'p_workspace_id': workspaceId},
         ),
       );
+
+  @override
+  Future<ForeignSiteInvoicePage?> foreignSiteInvoices(String workspaceId, {String? before}) async {
+    try {
+      return ForeignSiteInvoicePage.fromJson(
+        await _client.rpc<Object?>(
+          'invoices_from_foreign_sites_v1',
+          params: {'p_workspace_id': workspaceId, 'p_before': ?before},
+        ),
+      );
+    } on Object catch (e, st) {
+      // A server before this list, or a reader without the right: the notice stands without its button.
+      if (e is! PostgrestException || !(isMissingFunction(e) || e.code == DkCode.dkn01)) rethrow;
+      TraceLogger.instance.log(TraceLevel.debug, 'workspace', 'invoices_from_foreign_sites_v1: no list here', error: e, stackTrace: st);
+      return null;
+    }
+  }
 
   @override
   Future<void> acknowledgeSection(String workspaceId, String section) =>

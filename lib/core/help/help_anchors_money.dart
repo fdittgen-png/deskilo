@@ -107,6 +107,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyPurchasesDelivery = 'user.money.purchases.delivery';
   static const moneyCash = 'user.money.cash';
 
+  /// Whether a period adds up, asked on the accounting page and before the hand-over to the accountant.
+  static const moneyPeriodCheck = 'user.money.accounting.period-check';
+
   /// #3470 — the business's accounting journals, every export's codes.
   static const moneyAccountingJournals = 'user.money.accounting-journals';
 

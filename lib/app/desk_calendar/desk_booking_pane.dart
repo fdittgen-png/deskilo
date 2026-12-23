@@ -162,7 +162,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
         ListTile(
           leading: const Icon(Icons.schedule),
           title: Text(
-            '$date · ${bookingRangeText(context, format, l10n, r.startsAt, r.endsAt)}',
+            bookingDayAndRangeText(context, format, l10n, day: date, start: r.startsAt, end: r.endsAt),
           ),
           subtitle: Text(
             r.seriesId == null

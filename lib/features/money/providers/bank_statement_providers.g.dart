@@ -248,93 +248,6 @@ final class BankStatementsFamily extends $Family
   String toString() => r'bankStatementsProvider';
 }
 
-/// The movements of one statement, in the file's order.
-
-@ProviderFor(bankStatementLines)
-final bankStatementLinesProvider = BankStatementLinesFamily._();
-
-/// The movements of one statement, in the file's order.
-
-final class BankStatementLinesProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<StoredBankLine>>,
-          List<StoredBankLine>,
-          FutureOr<List<StoredBankLine>>
-        >
-    with
-        $FutureModifier<List<StoredBankLine>>,
-        $FutureProvider<List<StoredBankLine>> {
-  /// The movements of one statement, in the file's order.
-  BankStatementLinesProvider._({
-    required BankStatementLinesFamily super.from,
-    required String super.argument,
-  }) : super(
-         retry: null,
-         name: r'bankStatementLinesProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$bankStatementLinesHash();
-
-  @override
-  String toString() {
-    return r'bankStatementLinesProvider'
-        ''
-        '($argument)';
-  }
-
-  @$internal
-  @override
-  $FutureProviderElement<List<StoredBankLine>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<StoredBankLine>> create(Ref ref) {
-    final argument = this.argument as String;
-    return bankStatementLines(ref, argument);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is BankStatementLinesProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$bankStatementLinesHash() =>
-    r'6987e9246f2294c38ca5e98e8a6611fa293f0c46';
-
-/// The movements of one statement, in the file's order.
-
-final class BankStatementLinesFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<List<StoredBankLine>>, String> {
-  BankStatementLinesFamily._()
-    : super(
-        retry: null,
-        name: r'bankStatementLinesProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  /// The movements of one statement, in the file's order.
-
-  BankStatementLinesProvider call(String statementId) =>
-      BankStatementLinesProvider._(argument: statementId, from: this);
-
-  @override
-  String toString() => r'bankStatementLinesProvider';
-}
-
 /// The work list of one statement: its movements with what each may
 /// settle, matched once per load against the space's open invoices.
 
@@ -398,7 +311,7 @@ final class BankWorkListProvider
   }
 }
 
-String _$bankWorkListHash() => r'f42f5e94d4caf659259ca1e8bd4d5c8b738d5e92';
+String _$bankWorkListHash() => r'e37dbb26786a6722552304d8210c3c11e34367a8';
 
 /// The work list of one statement: its movements with what each may
 /// settle, matched once per load against the space's open invoices.

@@ -173,6 +173,7 @@
     "lib/features/money/presentation/widgets/vat_change_by_law_task.dart::showAppFormSheet>inline": 1
   },
   "excluded": {
-    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart"
+    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
+    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
   }
 }

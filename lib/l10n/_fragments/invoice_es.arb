@@ -1144,7 +1144,7 @@
   "wizardTodoNone": "No queda nada abierto.",
   "wizardWhoValidators": "Validadores",
   "registerPaymentTitle": "Registrar un pago",
-  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.",
+  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.",
   "registerPaymentMember": "Socio",
   "registerPaymentAmount": "Importe",
   "registerPaymentMethod": "Medio",

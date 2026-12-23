@@ -390,7 +390,7 @@ final class CurrentSettingsCaptureProvider
 }
 
 String _$currentSettingsCaptureHash() =>
-    r'25dd05a31be3e1f26ba9e6bd898da2c0dc387d0c';
+    r'259bb647926e6c28f8337b9a4ca2a235a9f87655';
 
 /// #2561 L3 -- the personal home's platform settings: the registry's
 /// platform scope read with a null workspace, which [settingsRepository]

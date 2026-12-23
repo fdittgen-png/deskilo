@@ -33,6 +33,7 @@ import '../../providers/book_period_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
 import '../widgets/book_periods_sheet.dart';
+import '../widgets/period_check_panel.dart';
 
 /// The figures of the status page, each as its page reads it.
 @immutable
@@ -248,6 +249,7 @@ class AccountingStatusGrid extends ConsumerWidget {
               children: tiles,
             ),
           ],
+        PeriodCheckPanel(workspaceId: workspaceId),
       ],
     );
   }

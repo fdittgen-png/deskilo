@@ -25,8 +25,8 @@ begin
   values (v_ws.name, v_ws.country_code, v_ws.currency_code, v_ws.timezone,
           auth.uid(), case when v_ws.environment = 'dev' then 'prod' else 'dev' end, v_pair)
   returning id into twin_id;
-  insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
-  values (twin_id, auth.uid(), true, true, 'founder');
+  insert into public.members (workspace_id, user_id, is_admin, is_owner, origin, subscription_pct)
+  values (twin_id, auth.uid(), true, true, 'founder', 0);
   update public.members set member_number = public.next_document_number(twin_id, 'member')
     where workspace_id = twin_id and user_id = auth.uid();
   perform public.import_workspace_configuration(twin_id, public.export_workspace_configuration(p_workspace_id), 'mirror');

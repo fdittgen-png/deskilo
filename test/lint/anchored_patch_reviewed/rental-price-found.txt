@@ -1,0 +1,3 @@
+# restates mcp_execute_v1 from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# is the whole definition of 1299; against it only the code DKK48 joins the booking refusals. pgTAP 405 runs the facade.
+mcp_execute_v1@1306

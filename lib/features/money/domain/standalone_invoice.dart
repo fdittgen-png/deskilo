@@ -493,3 +493,9 @@ const lineUnitJob = 'job';
 
 /// #5281 -- the composer's day.
 const lineUnitDay = 'day';
+
+/// The week, the month, the year and the flat rate a free line may be sold in.
+const lineUnitWeek = 'week';
+const lineUnitMonth = 'month';
+const lineUnitYear = 'year';
+const lineUnitFlatRate = 'flat';

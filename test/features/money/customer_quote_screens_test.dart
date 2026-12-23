@@ -26,6 +26,7 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
@@ -110,6 +111,8 @@ Future<_Setup> _open(
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
       ...extra,
       billingCustomerRepositoryProvider.overrideWithValue(customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(
         permissions ??
             const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},

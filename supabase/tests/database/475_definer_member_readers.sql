@@ -68,6 +68,8 @@ insert into listed (sig, reason) values
    'a dated pause of one subject id under the right to manage members: a customer-only row never changes status by a command (members_customer_frozen)'),
   ('request_member_status_change(uuid,text)',
    'a member''s own request to pause or leave, by login; a customer-only subject has none, and its status never changes by a command (members_customer_frozen)'),
+  ('admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)',
+   'checks whether the member it books for has a login: returns the id of the request; a customer-only subject is refused, being no active member'),
   ('respond_to_event(uuid,boolean)',
    'the caller''s own rows, by login: a customer-only subject has no login'),
   ('my_inbox()',
@@ -186,6 +188,8 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('space_host_roster(uuid)',
    'lists or joins through a login (user_id or a profile): a customer-only subject has none, so it cannot appear'),
+  ('unchosen_plans_clear_v1(uuid,text,uuid[])',
+   'checks that the people of a list the caller saw have no plan any more, under the right to manage members: returns counts; a customer-only subject has no plan and is never in the list'),
   ('update_managed_identity(uuid,jsonb)',
    'edits a managed identity: refused for a customer-only row (managed columns frozen, and managed_identities carries the refusal trigger); its billing identity is in billing_parties'),
   ('vies_check_subject(uuid,uuid)',
@@ -271,7 +275,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 85, 'the list holds 85 reasoned exceptions');
+select ok((select count(*) from listed) = 87, 'the list holds 87 reasoned exceptions');
 
 select * from finish();
 rollback;

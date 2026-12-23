@@ -126,16 +126,24 @@ You rent a level, an office, a table or a seat of your business to a company tha
 **Steps**
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
-2. Open [Rental prices](app:/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. On the plan, tap the place, then **Rent out**. Pick the start, the billing customer and the **Length**: **As picked**, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap **Rent out**.
+2. Open [Rooms and rentals](app:/money/space-rental), under **Sales & collections** or from the card **Rental prices** on the **Master data** page, and tap the place under **Places and prices**. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the same page, tap **Rent out**; or on the plan, tap the place, then **Rent out**. Both open the same form.
+4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
+6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
+7. Tap **Rent out**.
 
 **Good to know**
 
 - A table, an office or a seat without prices of its own is not priced by its parent unless you switch on **Use the prices of …** on its rate card.
-- A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
+- A length is charged in its unit, by the line whose band holds the count; a rental until a time is charged the lowest total of the place's lines.
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
-- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.
+- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
+- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: moving or cancelling one leaves the others. A month without that day takes its last day.
+- Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- **Rentals to come** lists the places rented out from now on; tap one to move or cancel it. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
@@ -965,7 +973,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
-4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
+4. When someone comes without a booking, or wants a place in a coming session, tap **Add a client**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. The sheet says what happens now and what pays. Once the check-in is open, tap **Add and check in**: the person is booked and checked in at once. Before that, whoever books for clients taps **Book**; in a full class, **Add to the waiting list**.
 
 **Good to know**
 
@@ -1065,17 +1073,20 @@ Accept or decline the requests to join a class that wait for a decision, and set
 
 **Audience:** Member · Administrator · Owner
 
-A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+Staff book any client into a coming class, or an appointment with any practitioner; a practitioner books appointments for clients in their own free times.
 
 **Steps**
 
-1. Open **Roster** and tap **Book for a client** in the bar.
-2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
-3. Under **What**, pick the service; under **With whom**, the practitioner.
-4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+1. Open **Roster** and tap **Book for a client** in the bar. The services stand under **Classes** and **Appointments**.
+2. For a class, tap it, then one of its coming dates: each shows how many places are taken. Pick the client, or tap **New client**, read what happens and what pays, then tap **Book**.
+3. For an appointment, type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+4. Under **What**, pick the service; under **With whom**, the practitioner. Pick a **Day**, then one of the **Free times**, and tap **Book**.
 
 **Good to know**
 
+- Booking a client into a class needs **Manage reservations of others** or **Manage services & packages**.
+- Before you book, the sheet names the pass or membership that pays, or the amount that stays open. A full class puts the client on the waiting list, which takes nothing from a pass.
+- A booking is not a visit: the client counts as present from the check-in on.
 - You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
 - With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
@@ -1381,7 +1392,9 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Good to know**
 
-- Until you choose, new members start at 100% with bookings blocked once the entitlement is used.
+- Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.
+- Set the percentage to 0 and it reads **No plan**: new members then pay no monthly fee.
+- A person you add yourself starts without a plan unless you choose one in the form.
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)

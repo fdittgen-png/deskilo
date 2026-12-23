@@ -392,6 +392,7 @@
   "user.invoicing.register": "Le registre des factures",
   "user.money.accounting-journals": "Vos journaux comptables",
   "user.invoicing.accounting-export": "Exports comptables",
+  "user.money.accounting.period-check": "La période est-elle juste ?",
   "user.invoicing.transfers": "Transferts : le lien numérique vers votre système comptable",
   "user.invoicing.accounting-maps": "Relier vos éléments au système comptable",
   "user.invoicing.chart-of-accounts": "La comptabilité",

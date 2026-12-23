@@ -74,6 +74,10 @@ insert into listed (sig, reason) values
    'callable by the service role only (writes the notice)'),
   ('payment_invoice_capacity_v1(uuid,uuid)',
    'amounts of invoices under its own right; no event'),
+  ('period_check_exports(uuid,uuid,date,date,text,datemultirange)',
+   'callable by the service role only (a part of period_check_v1: when a payment was decided, no event)'),
+  ('period_check_moves(uuid,timestamp with time zone,timestamp with time zone)',
+   'callable by the service role only (a part of period_check_v1: amounts and days of payments, no event)'),
   ('record_payment(uuid,uuid,integer,text,text,date,text,uuid[],uuid)',
    'writes or checks: returns an id, nothing, or a refusal about the object the caller acts on (a repeat under the same request id returns the id of the caller''s own first declaration)'),
   ('record_standalone_payment_v1(uuid,uuid,integer,text,text,date,uuid[],uuid)',
@@ -112,6 +116,14 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('cancel_reservation(uuid)',
    'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
+  ('settle_recorded_event(uuid)',
+   'callable by the service role only: confirms the request a command just recorded, and says whether it did'),
+  ('stuck_decision_events(uuid,uuid)',
+   'callable by the service role only: the requests of people without a login, each with whether the given member may decide it'),
+  ('unchosen_plan_people(uuid)',
+   'callable by the service role only: whether a change of somebody''s share is on record; no event is returned'),
+  ('unchosen_plans_clear_v1(uuid,text,uuid[])',
+   'writes or checks: returns counts, or a refusal about the list the caller acts on, under the right to manage members'),
   ('withdraw_payment_declaration(uuid)',
    'returns only the caller''s own events, none of a restricted type'),
   ('withdraw_event_v1(uuid,uuid,uuid)',
@@ -141,7 +153,7 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   || 'mcp_target(uuid,text,jsonb), '
   || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
   || 'my_workspace_applications(timestamp with time zone,uuid), purchase_sole_decisions(uuid,uuid), respond_to_event(uuid,boolean), '
-  || 'session_late_check_in_v1(uuid,uuid,uuid)',
+  || 'session_late_check_in_v1(uuid,uuid,uuid), stuck_decisions_settle_v1(uuid,uuid,uuid,text,boolean)',
   'the readers that apply the rule');
 
 -- a reader under a quoted, schema-less name, made definer afterwards, is

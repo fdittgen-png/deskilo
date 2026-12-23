@@ -1410,10 +1410,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appointmentForClientNoServices =>
-      'There is no service you can book for a client.';
-
-  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
   }
@@ -6618,6 +6614,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billMonthRemaining => 'Still to pay for the month';
 
   @override
+  String get billNoPlan => 'You have no plan';
+
+  @override
   String get billOpenPositions => 'Open positions';
 
   @override
@@ -8401,6 +8400,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bookingRentedFloorClosed =>
+      'This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.';
+
+  @override
   String get bookingRentedKeepsPlace =>
       'This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.';
 
@@ -9997,6 +10000,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow public classes for registered users';
 
   @override
+  String clientClassDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coming dates',
+      one: '$count coming date',
+      zero: 'No coming date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientClassNoDates => 'This class has no coming date.';
+
+  @override
+  String clientClassTaken(int taken, int capacity) {
+    return 'Places taken: $taken of $capacity';
+  }
+
+  @override
   String clientConsentByStaff(String evidence) {
     return 'Recorded by staff for the customer: $evidence';
   }
@@ -10106,6 +10129,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Open the client records';
+
+  @override
+  String get clientServicesNone => 'No service can be booked yet.';
 
   @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
@@ -11938,6 +11964,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerSupplierSuggested => 'Same name as the customer';
+
+  @override
+  String get customerWithoutName => 'Customer without a name';
 
   @override
   String get dashboardTrendDown => 'Down';
@@ -14031,6 +14060,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discoveryView => 'View';
 
   @override
+  String get documentBuyerChange => 'Change';
+
+  @override
+  String get documentBuyerNoAddress => 'No address yet';
+
+  @override
+  String get documentCustomerNew => 'New customer';
+
+  @override
+  String get documentCustomersNoneFound => 'Nobody found.';
+
+  @override
   String get documentLanguageFollows => 'Follows the app\'s language';
 
   @override
@@ -14044,6 +14085,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String documentLineIncomplete(String number) {
     return 'line $number is not complete';
   }
+
+  @override
+  String get documentMembersHeading => 'Members';
 
   @override
   String get documentNoVatExempt => 'the sale is exempt';
@@ -15885,6 +15929,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventPersonUnknown => 'Unknown person';
+
+  @override
   String eventPriceNegotiationItems(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -16695,6 +16742,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportColumnNameDueOn => 'Due on';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-invoice address';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'E-invoice address scheme';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16897,6 +16951,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'VAT treatment';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Checked in VIES on';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES consultation number';
+
+  @override
+  String get exportColumnNameViesDetail => 'VIES answer';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES result';
+
+  @override
+  String get exportColumnNameViesVatId => 'VAT number checked in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Cancelled on';
@@ -19812,6 +19881,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financesYourCredit => 'Your credit';
 
   @override
+  String get firstPlanHelper =>
+      'The person starts with this plan. You can change it later.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'No invoice was issued from such a site.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show the invoices ($count)',
+      one: 'Show the invoice ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Invoices from a site abroad';
+
+  @override
   String get formErrorSummaryGoTo => 'Go to the first problem';
 
   @override
@@ -20688,6 +20783,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
 
   @override
+  String get handoffAcceptDifferences =>
+      'I have seen the differences and send the file with them.';
+
+  @override
+  String get handoffAcceptUnchecked =>
+      'Send the file without a complete check. The file says so.';
+
+  @override
   String handoffAmountOutOfRange(String number) {
     return '$number: a total too large to carry exactly';
   }
@@ -20699,6 +20802,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get handoffChanged =>
       'The invoices changed while you were reviewing. Export again to see the current books.';
+
+  @override
+  String get handoffCheckAgain =>
+      'Run the check again before you save the file.';
+
+  @override
+  String get handoffCheckFailed => 'The check could not be read. Run it again.';
+
+  @override
+  String get handoffCheckOutdated =>
+      'The books have changed since this check. Run it again.';
 
   @override
   String handoffDuplicate(String number) {
@@ -20713,6 +20827,17 @@ class AppLocalizationsEn extends AppLocalizations {
       other:
           '$count settlement summaries left out: their invoices are already listed',
       one: '1 settlement summary left out: its invoices are already listed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handoffFirstTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents go out for the first time.',
+      one: '1 document goes out for the first time.',
     );
     return '$_temp0';
   }
@@ -24118,6 +24243,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceMonthUnknown =>
       'Could not be confirmed: it may exist. Check again.';
+
+  @override
+  String get invoiceNewGoodsOrServices => 'Invoice for goods or services';
+
+  @override
+  String get invoiceNewMemberMonth => 'Bill of a member’s month';
 
   @override
   String get invoiceNoOpen => 'No open invoices.';
@@ -27936,6 +28067,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get managedProfileIntro =>
       'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.';
+
+  @override
+  String managedProfilePlanWaits(String share) {
+    return 'Managed profile created. The plan of $share waits for approval.';
+  }
 
   @override
   String get managedProfileRevoke => 'Revoke handover';
@@ -32106,6 +32242,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing chosen — new members start at 100% with bookings blocked once the entitlement is used.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Nothing chosen: new members start without a plan.';
+
+  @override
   String get newMemberOverageBlocked => 'Blocked once used up';
 
   @override
@@ -32127,6 +32267,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'They start without a plan.';
 
   @override
   String get nfcConfigChecking => 'Checking…';
@@ -34307,6 +34450,306 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingStillWaiting => 'Still awaiting approval.';
 
   @override
+  String get periodCheckAgain => 'Run the check again';
+
+  @override
+  String periodCheckBlockAccount(String role) {
+    return 'The account set for $role cannot be used.';
+  }
+
+  @override
+  String periodCheckBlockIssuer(String subject) {
+    return 'Documents that belong to no site are left out of the books, $subject first.';
+  }
+
+  @override
+  String periodCheckBlockRate(String subject) {
+    return 'No exchange rate is recorded for $subject.';
+  }
+
+  @override
+  String periodCheckBlockRole(String role) {
+    return 'No account is set for $role.';
+  }
+
+  @override
+  String periodCheckBlockTax(String subject) {
+    return 'A tax on $subject has not been classified.';
+  }
+
+  @override
+  String periodCheckBlockUnbalanced(String subject) {
+    return 'The parts of $subject do not come to its total.';
+  }
+
+  @override
+  String periodCheckCaptured(String provider, String amount, String date) {
+    return '$provider: $amount of $date was taken and is not in the customer’s account.';
+  }
+
+  @override
+  String get periodCheckCapturedElsewhere =>
+      'A provider took a payment that is not in the customer’s account.';
+
+  @override
+  String periodCheckChanged(String when) {
+    return 'The books have changed since the check of $when. This is the new result.';
+  }
+
+  @override
+  String periodCheckChangedAfterSent(String number, String date) {
+    return '$number changed on $date, after it was sent.';
+  }
+
+  @override
+  String get periodCheckClean => 'The period adds up.';
+
+  @override
+  String get periodCheckCleanNotLogged =>
+      'Everything that can be checked adds up. What was sent to the accountant is not recorded here.';
+
+  @override
+  String get periodCheckClosing => 'Owed at the end';
+
+  @override
+  String periodCheckCreditDoesNotAddUp(String amount) {
+    return 'Money received from a customer: what happened to it does not explain what is left. $amount is unexplained.';
+  }
+
+  @override
+  String periodCheckDifferences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count differences to look at',
+      one: '1 difference to look at',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodCheckDoesNotAddUp(String number, String amount) {
+    return '$number: what happened to it does not explain what is owed at the end. $amount is unexplained.';
+  }
+
+  @override
+  String get periodCheckEntryElsewhere =>
+      'An entry in a customer account belongs to another business.';
+
+  @override
+  String periodCheckExtraPayment(String number) {
+    return '$number: a further payment on it does not agree with the money received.';
+  }
+
+  @override
+  String get periodCheckFailed =>
+      'The check could not be read. Run it again, or choose a shorter period.';
+
+  @override
+  String get periodCheckIntro =>
+      'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.';
+
+  @override
+  String periodCheckInvoiceElsewhere(String number) {
+    return '$number: its customer belongs to another business.';
+  }
+
+  @override
+  String get periodCheckKnown => 'Known and correct';
+
+  @override
+  String periodCheckLateVat(String number, String amount) {
+    return '$number: a VAT correction of $amount counts in this period.';
+  }
+
+  @override
+  String periodCheckLateVatPurchase(String amount) {
+    return 'A purchase: a VAT correction of $amount counts in this period.';
+  }
+
+  @override
+  String periodCheckMatchAmount(String number) {
+    return '$number: the amount marked as paid is not the amount of the payment.';
+  }
+
+  @override
+  String periodCheckMatchElsewhere(String number) {
+    return '$number: its payment belongs to another business.';
+  }
+
+  @override
+  String get periodCheckMoveCredited => 'Credit notes';
+
+  @override
+  String get periodCheckMoveGrouped => 'Put on a collective invoice';
+
+  @override
+  String get periodCheckMoveInvoiced => 'Invoiced';
+
+  @override
+  String get periodCheckMoveOther => 'Other changes';
+
+  @override
+  String get periodCheckMoveOverpaid => 'Overpaid';
+
+  @override
+  String get periodCheckMovePaid => 'Paid';
+
+  @override
+  String get periodCheckMoveRefunded => 'Credit notes settled';
+
+  @override
+  String get periodCheckMoveReopened => 'Payment undone';
+
+  @override
+  String get periodCheckMoveVoided => 'Voided';
+
+  @override
+  String get periodCheckMoveWrittenOff => 'Written off';
+
+  @override
+  String periodCheckNeverSent(String number) {
+    return '$number has not been sent yet.';
+  }
+
+  @override
+  String get periodCheckNoNumber => 'A document';
+
+  @override
+  String periodCheckNoPosting(String number, String amount) {
+    return '$number ($amount) has no entry in the books.';
+  }
+
+  @override
+  String get periodCheckNotChecked =>
+      'Not everything could be checked. This does not mean that the period adds up.';
+
+  @override
+  String get periodCheckNotLogged =>
+      'This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.';
+
+  @override
+  String get periodCheckNothing => 'No amounts in this period.';
+
+  @override
+  String get periodCheckOpening => 'Owed at the start';
+
+  @override
+  String periodCheckOtherSite(String number) {
+    return '$number is in the books of another site.';
+  }
+
+  @override
+  String periodCheckOtherSites(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count documents of other sites are included: $amount at the end.',
+      one: '1 document of another site is included: $amount at the end.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckPartChecks => 'Standing checks';
+
+  @override
+  String get periodCheckPartExports => 'Sent to the accountant';
+
+  @override
+  String get periodCheckPartFailed =>
+      'This part could not be checked. Run the check again.';
+
+  @override
+  String get periodCheckPartPostings => 'Entries in the books';
+
+  @override
+  String get periodCheckPartProvider => 'Provider payments';
+
+  @override
+  String get periodCheckPartReceivables => 'Customer balances';
+
+  @override
+  String get periodCheckPeriodChange => 'Change the period';
+
+  @override
+  String periodCheckReadAt(String when) {
+    return 'Checked on $when';
+  }
+
+  @override
+  String get periodCheckReconstructed =>
+      'Some figures are older than the record of changes. They were worked out from the documents.';
+
+  @override
+  String get periodCheckRun => 'Check this period';
+
+  @override
+  String get periodCheckRunning => 'Checking the period…';
+
+  @override
+  String periodCheckScope(String site) {
+    return 'Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only $site.';
+  }
+
+  @override
+  String periodCheckSeeProvider(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments are listed under the provider payments.',
+      one: '1 payment is listed under the provider payments.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckShorter => 'Choose a shorter period';
+
+  @override
+  String periodCheckShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all $count lines',
+      one: 'Show 1 line',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodCheckStateClean => 'Adds up';
+
+  @override
+  String get periodCheckStateNotChecked => 'Not checked';
+
+  @override
+  String get periodCheckStateNotLogged => 'Not recorded';
+
+  @override
+  String periodCheckTaxOtherMonth(String number, String amount) {
+    return '$number: $amount of tax belongs to another month.';
+  }
+
+  @override
+  String get periodCheckTitle => 'Does the period add up?';
+
+  @override
+  String periodCheckUnchanged(String when) {
+    return 'Nothing has changed since the check of $when.';
+  }
+
+  @override
+  String get periodCheckUnknown =>
+      'Something this version of the app does not know. It counts as not checked; update the app.';
+
+  @override
+  String periodCheckUnspent(String opening, String closing) {
+    return 'Received and not used yet: $opening at the start, $closing at the end';
+  }
+
+  @override
   String get periodReservationsEmpty => 'No booking in these months.';
 
   @override
@@ -34898,6 +35341,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planBookForLabel => 'Book for';
 
   @override
+  String planBookedForDone(String name) {
+    return 'Reserved for $name.';
+  }
+
+  @override
   String planBookedForPending(String name) {
     return 'Sent to $name for confirmation.';
   }
@@ -35005,6 +35453,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planLevelLabel => 'Level';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount a month';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount a month incl. VAT';
+  }
+
+  @override
   String get planLevelTooltip => 'Level';
 
   @override
@@ -35030,6 +35488,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planNoSeats => 'This level has no seats yet.';
+
+  @override
+  String get planNone => 'No plan';
 
   @override
   String get planNowButton => 'Now';
@@ -40116,8 +40577,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payment registered — the member confirms it from their side.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Payment registered.';
+
+  @override
   String get registerPaymentHint =>
-      'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.';
+      'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.';
 
   @override
   String get registerPaymentMember => 'Member';
@@ -42488,8 +42952,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the lessor and the first day, and enter amounts as numbers.';
 
   @override
-  String get roomRentLevelExternal =>
-      'Rented floor: its rooms are booked only inside a rental';
+  String get roomRentLevelExternal => 'We rent this floor from someone else';
 
   @override
   String get roomRentLevelRefused => 'The floor could not be changed.';
@@ -43621,6 +44084,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sessionActOn(String action, String target) {
     return '$action: $target';
+  }
+
+  @override
+  String get sessionAddClientAction => 'Add a client';
+
+  @override
+  String get sessionAddClientBook => 'Book';
+
+  @override
+  String sessionAddClientBooked(String name) {
+    return '$name is booked.';
+  }
+
+  @override
+  String sessionAddClientBooks(String name, String when) {
+    return 'Books $name for $when';
+  }
+
+  @override
+  String get sessionAddClientChecksIn => 'Books and checks in now';
+
+  @override
+  String get sessionAddClientFull => 'The class is full.';
+
+  @override
+  String sessionAddClientHasPlace(String name) {
+    return '$name has a place in this class already.';
+  }
+
+  @override
+  String sessionAddClientIsWaiting(String name) {
+    return '$name is on the waiting list of this class.';
+  }
+
+  @override
+  String sessionAddClientNeedsPass(String name) {
+    return 'Nothing pays for this class: $name cannot be booked without a pass.';
+  }
+
+  @override
+  String get sessionAddClientNew => 'the new client';
+
+  @override
+  String sessionAddClientOpen(String amount) {
+    return 'Nothing pays yet · $amount open';
+  }
+
+  @override
+  String sessionAddClientOpens(String when) {
+    return 'You can add somebody once the check-in opens: $when';
+  }
+
+  @override
+  String sessionAddClientPays(String payer) {
+    return 'Pays with: $payer';
+  }
+
+  @override
+  String sessionAddClientPaysLeft(int count, String payer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pays with: $payer · $count left',
+      one: 'Pays with: $payer · $count left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionAddClientReading => 'Reading what happens now';
+
+  @override
+  String get sessionAddClientWait => 'Add to the waiting list';
+
+  @override
+  String sessionAddClientWaiting(String name, int position) {
+    return '$name is on the waiting list, position: $position';
+  }
+
+  @override
+  String sessionAddClientWaits(String name) {
+    return 'The class is full: $name goes on the waiting list';
   }
 
   @override
@@ -45475,9 +46020,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
-
-  @override
-  String get sessionWalkInAction => 'Add a walk-in';
 
   @override
   String sessionWalkInDone(String name) {
@@ -49791,6 +50333,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalAddLine => 'Add a price';
 
   @override
+  String get spaceRentalAllTaken =>
+      'Every date is taken. Choose another time or another place.';
+
+  @override
+  String spaceRentalAmount(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String spaceRentalAmountVat(
+    String line,
+    String amount,
+    String rate,
+    String net,
+  ) {
+    return '$line = $amount incl. VAT $rate (net $net)';
+  }
+
+  @override
   String get spaceRentalBadBand =>
       'A band starts at 1 or more and ends at or after its start.';
 
@@ -49816,23 +50377,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.';
 
   @override
-  String spaceRentalCharged(String amount, String line) {
-    return 'Charged $amount: $line';
-  }
-
-  @override
-  String spaceRentalChargedOf(String amount, String line) {
-    return 'Charged $amount: $line, by the prices of the place it belongs to';
-  }
+  String get spaceRentalChoosePlace => 'Choose what you rent out.';
 
   @override
   String get spaceRentalCustomerGone =>
       'This customer is archived or no longer a billing customer.';
 
   @override
+  String spaceRentalDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spaceRentalDatesNoPrice(String dates) {
+    return 'No rental price for this length on: $dates';
+  }
+
+  @override
+  String spaceRentalDatesTaken(int taken, String all, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      taken,
+      locale: localeName,
+      other: '$taken of $all dates are taken',
+      one: '$taken of $all dates is taken',
+    );
+    return '$_temp0: $dates';
+  }
+
+  @override
+  String get spaceRentalDatesWait =>
+      'Choose the last day to see the dates and the price.';
+
+  @override
   String spaceRentalDone(String customer) {
     return 'Rented to $customer; the price is charged to their account.';
   }
+
+  @override
+  String get spaceRentalEndNotAfterStart => 'Choose an end after the start.';
 
   @override
   String spaceRentalEnds(String when) {
@@ -49855,13 +50443,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalFeesTitle => 'Rental prices';
 
   @override
+  String spaceRentalFloorNoPrice(String floor) {
+    return '$floor has no rental price for this length.';
+  }
+
+  @override
+  String spaceRentalFloorNotLeased(String place) {
+    return '$place stands on a floor you rent from someone else, and no active lease is recorded.';
+  }
+
+  @override
+  String get spaceRentalFloorWhole =>
+      'You rent this floor from someone else: rent out its rooms one by one, not the whole floor.';
+
+  @override
+  String spaceRentalLeaseEnds(String place, String date) {
+    return 'Your lease of $place ends on $date. Choose an end on or before that day.';
+  }
+
+  @override
+  String spaceRentalLeaseRefuses(String place) {
+    return 'Your lease of $place does not cover this rental.';
+  }
+
+  @override
+  String spaceRentalLeaseStarts(String place, String date) {
+    return 'Your lease of $place starts on $date. Choose a start on or after that day.';
+  }
+
+  @override
   String get spaceRentalLength => 'Length';
 
   @override
-  String get spaceRentalLengthAsPicked => 'As picked';
+  String get spaceRentalLengthCount => 'How many';
 
   @override
-  String get spaceRentalLengthCount => 'How many';
+  String get spaceRentalLengthInvalid =>
+      'This length is not possible. Enter a whole number from 1.';
+
+  @override
+  String get spaceRentalLengthUntil => 'Until a time';
 
   @override
   String spaceRentalLineEach(String unit, String band, String price) {
@@ -49892,18 +50513,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalModeWhole => 'In all';
 
   @override
+  String get spaceRentalNewCustomer => 'New customer';
+
+  @override
   String get spaceRentalNoFee =>
       'This place has no rental price for this length. Set its rental prices first.';
+
+  @override
+  String get spaceRentalNoMatch => 'No place with this name.';
+
+  @override
+  String get spaceRentalNoPlaces =>
+      'You have no place to rent out yet. Add a floor to your plan first.';
 
   @override
   String get spaceRentalOff =>
       'Renting out spaces is switched off in this business.';
 
   @override
+  String get spaceRentalOwnFloor => 'It is our own floor';
+
+  @override
+  String get spaceRentalPageHint =>
+      'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.';
+
+  @override
+  String get spaceRentalPageTitle => 'Rooms and rentals';
+
+  @override
+  String get spaceRentalPastDay => 'Choose today or a later day.';
+
+  @override
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
+  String get spaceRentalPlaceColumn => 'Place';
+
+  @override
+  String get spaceRentalPlaceSearch => 'Search for a place';
+
+  @override
   String get spaceRentalPlaceToRent => 'Space to rent out';
+
+  @override
+  String get spaceRentalPlacesAndPrices => 'Places and prices';
+
+  @override
+  String get spaceRentalPriceChanged =>
+      'The price has changed in the meantime. Check the new price, then rent it out.';
+
+  @override
+  String get spaceRentalPriceWaits =>
+      'Choose a place and a time to see the price.';
 
   @override
   String spaceRentalPrices(String prices) {
@@ -49915,14 +50576,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'Charged at the lowest total of these prices for the time chosen.';
 
   @override
+  String get spaceRentalPricesOfParent =>
+      'By the prices of the place it belongs to.';
+
+  @override
   String get spaceRentalRateCardHint =>
-      'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.';
+      'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.';
+
+  @override
+  String get spaceRentalRecordLease => 'Record the lease';
 
   @override
   String get spaceRentalRemoveLine => 'Remove this price';
 
   @override
   String get spaceRentalRentOut => 'Rent out';
+
+  @override
+  String get spaceRentalRentedFloors => 'Rented floors';
+
+  @override
+  String get spaceRentalRepeatBeforeStart =>
+      'Choose a last day that is not before the first.';
+
+  @override
+  String get spaceRentalRepeatMonthly => 'Monthly';
+
+  @override
+  String get spaceRentalRepeatOverlap =>
+      'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.';
+
+  @override
+  String spaceRentalRepeatTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At most $count dates can be rented at once.',
+      one: 'At most $count date can be rented at once.',
+    );
+    return '$_temp0 Choose an earlier last day.';
+  }
+
+  @override
+  String get spaceRentalRepeatUntil => 'Last day';
+
+  @override
+  String get spaceRentalRepeats => 'Repeats';
+
+  @override
+  String spaceRentalRoomMembersOnly(String place) {
+    return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  }
+
+  @override
+  String spaceRentalSeriesDone(int count, String customer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0 rented to $customer; the price of each is charged to their account.';
+  }
+
+  @override
+  String spaceRentalSeriesLeftOut(String dates) {
+    return 'Not booked, the place is taken: $dates';
+  }
+
+  @override
+  String spaceRentalSeriesRefused(String date, String reason) {
+    return '$date: $reason No date was booked.';
+  }
+
+  @override
+  String get spaceRentalSetPrice => 'Set the price';
+
+  @override
+  String get spaceRentalShowUnpriced => 'Show places without a price';
 
   @override
   String get spaceRentalTaken =>
@@ -49932,6 +50663,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
   }
+
+  @override
+  String get spaceRentalToCome => 'Rentals to come';
+
+  @override
+  String get spaceRentalToComeNone => 'No rental to come.';
 
   @override
   String get spaceRentalUnitFlat => 'booking';
@@ -49957,7 +50694,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get spaceRentalWeRent => 'We rent';
+
+  @override
+  String get spaceRentalWeRentOut => 'We rent out';
+
+  @override
+  String get spaceRentalWholeFloor => 'The whole floor';
+
+  @override
   String get spaceRentalWholeSite => 'Whole site';
+
+  @override
+  String get spaceRentalWithoutPrice => 'Without a price';
 
   @override
   String get spaceRunByAssociation => 'Run by an association';
@@ -50280,6 +51029,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'We could not confirm whether the invoice was issued. Look again before issuing anything else.';
 
   @override
+  String standaloneNoVatCharged(String reason) {
+    return 'No VAT is charged: $reason';
+  }
+
+  @override
+  String standaloneRateFromItem(String rate) {
+    return '$rate · from the item';
+  }
+
+  @override
+  String standaloneRateFromService(String rate) {
+    return '$rate · from the service';
+  }
+
+  @override
+  String standaloneRateUsual(String rate) {
+    return '$rate · the business’s usual rate';
+  }
+
+  @override
   String standaloneUnitDaysCount(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -50290,6 +51059,24 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$countString days',
       one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get standaloneUnitFlatRate => 'flat rate';
+
+  @override
+  String standaloneUnitFlatRatesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString flat rates',
+      one: '$countString flat rate',
     );
     return '$_temp0';
   }
@@ -50331,6 +51118,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String standaloneUnitMonthsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString months',
+      one: '$countString month',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'piece';
 
   @override
@@ -50344,6 +51146,36 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$countString pieces',
       one: '$countString piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitWeeksCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString weeks',
+      one: '$countString week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitYearsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString years',
+      one: '$countString year',
     );
     return '$_temp0';
   }
@@ -53195,6 +54027,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity went out';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charges for $name, $amount, were never booked',
+      one: '1 charge for $name, $amount, was never booked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Book them',
+      one: 'Book it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Booked for $name.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Drop them',
+      one: 'Drop it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Dropped. Nothing was booked for $name.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone => 'Nothing was changed. Try again.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests still wait',
+      one: '1 request still waits',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests still wait',
+      one: '1 request still waits',
+    );
+    return '$_temp0 for $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments from $name, $amount, were never booked',
+      one: '1 payment from $name, $amount, was never booked',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -58594,6 +59505,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unblockAction => 'Unblock';
+
+  @override
+  String get unchosenPlansClear => 'Take these plans away';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have no plan now.',
+      one: '1 person has no plan now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have a plan nobody chose: $amount a month',
+      one: '1 person has a plan nobody chose: $amount a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared => 'The plans are still there. Try again.';
+
+  @override
+  String get unchosenPlansSee => 'See them';
+
+  @override
+  String get unchosenPlansTitle => 'Plans nobody chose';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes wait for a decision.',
+      one: '1 change waits for a decision.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Written by you';

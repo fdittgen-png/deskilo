@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/l10n/rights_labels.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -84,7 +85,7 @@ Future<void> showRecordRequestSheet(
           key: const ValueKey('privacy-admin-member'),
           value: memberId,
           label: l10n.privacyAdminMember,
-          items: [for (final m in members) (m.id, m.name)],
+          items: [for (final m in members) (m.id, customerNameText(l10n, m.name))],
           onChanged: (v) {
             memberId = v;
             refresh();

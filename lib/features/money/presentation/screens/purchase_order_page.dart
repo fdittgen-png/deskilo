@@ -17,6 +17,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/purchase_order_commands.dart';
@@ -61,11 +62,12 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
 
   /// The page while its data is on the way: its bar and a spinner. A key of
   /// its own, so the loaded page starts afresh and focus goes to its field.
-  Widget _waiting(String title) => LongTaskPage(
+  /// [form] stands in for it: the failure with Try again when a read failed.
+  Widget _waiting(String title, [Widget form = const LoadingView()]) => LongTaskPage(
     key: const ValueKey('purchase-order-loading'),
     title: title,
     fallbackAddress: _ordersAddress,
-    form: const LoadingView(),
+    form: form,
   );
 
   @override
@@ -82,27 +84,31 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
       final orders = widget.orderId == null
           ? null
           : ref.watch(purchaseOrdersProvider(workspaceId));
-      if (suppliers.value == null ||
-          items.value == null ||
-          (widget.orderId != null && orders?.value == null)) {
-        return _waiting(title);
-      }
+      // The form copies these lists for the page's life: only this business's
+      // own are taken, never the ones of the business just left.
+      final standIn = ReadsAnswer.settled([suppliers, items, ?orders]).standIn(
+        onRetry: () => ref
+          ..invalidate(suppliersProvider(workspaceId))
+          ..invalidate(servicesProvider)
+          ..invalidate(purchaseOrdersProvider(workspaceId)),
+      );
+      if (standIn != null) return _waiting(title, standIn);
       PurchaseOrder? order;
       if (widget.orderId != null) {
-        order = orders!.value!.where((o) => o.id == widget.orderId).firstOrNull;
+        order = orders!.requireValue.where((o) => o.id == widget.orderId).firstOrNull;
         if (order == null || order.state != PurchaseOrderState.draft) {
           _leave();
           return _waiting(title);
         }
       }
       _suppliers = [
-        for (final s in suppliers.value!)
+        for (final s in suppliers.requireValue)
           if (s.isActive) s,
       ];
       final format = appFormatOf(context);
       _form = PurchaseOrderForm(
         order,
-        items.value!,
+        items.requireValue,
         order?.currency ?? format.currencyCode,
         format.locale,
         workspaceId: workspaceId,

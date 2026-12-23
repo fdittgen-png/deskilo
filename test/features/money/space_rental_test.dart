@@ -11,10 +11,11 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
-import 'package:deskilo/features/money/presentation/rental/rental_words.dart';
+import 'package:deskilo/features/money/presentation/rental/rental_words.dart' as words;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/space_rental_providers.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/space_rent_out.dart';
@@ -119,7 +120,7 @@ void main() {
     await tester.tap(_key('open'));
     await _frames(tester);
     expect(find.text(_en.spaceRentalTaskTitle('Studio')), findsOneWidget);
-    expect(find.text(_en.spaceRentalCharged('€150.00', '1 × day · €150.00')), findsOneWidget);
+    expect(find.text(_en.spaceRentalAmount('1 × day · €150.00', '€150.00')), findsOneWidget);
     await tester.tap(_key('space-rent-out-confirm'));
     await _frames(tester);
     expect(rentals.rentals, isEmpty, reason: 'no customer chosen yet');
@@ -150,7 +151,7 @@ void main() {
     await _frames(tester);
     await tester.enterText(_key('space-rent-out-count'), '6');
     await _frames(tester);
-    expect(find.text(_en.spaceRentalCharged('€240.00', '6 × day · €40.00')), findsOneWidget,
+    expect(find.text(_en.spaceRentalAmount('6 × day · €40.00', '€240.00')), findsOneWidget,
         reason: 'six days fall in the second band');
     await _pickCustomer(tester);
     await tester.tap(_key('space-rent-out-confirm'));
@@ -286,11 +287,26 @@ void main() {
   });
 
   test('a rental\'s refusals are said in their own words', () {
+    String rentalRefusalText(AppLocalizations l10n, Refusal refusal) =>
+        words.rentalRefusalText(l10n, refusal, place: 'Parking', format: const AppFormat(locale: 'en_GB', currencyCode: 'EUR'));
     expect(rentalRefusalText(_en, const Refusal(code: DkCode.dkk38)), _en.spaceRentalNoFee);
     expect(rentalRefusalText(_en, const Refusal(code: DkCode.dkk39)), _en.spaceRentalCustomerGone);
     expect(rentalRefusalText(_en, const Refusal(code: DkCode.dkk42)), _en.spaceRentalBandsOverlap);
     expect(rentalRefusalText(_en, const Refusal(code: DkCode.dkk37)), _en.bookingPlaceHoldsClass);
     expect(rentalRefusalText(_en, const Refusal(code: PgCode.exclusionViolation)), _en.spaceRentalTaken);
+    // a rented floor: each of its five rules, and one this version does not know
+    String floor(String details) => rentalRefusalText(_en, Refusal(code: DkCode.dkk48, details: details));
+    expect(floor('{"reason": "whole_level"}'), _en.spaceRentalFloorWhole);
+    expect(
+      floor('{"reason": "not_leased"}'),
+      'Parking stands on a floor you rent from someone else, and no active lease is recorded.',
+    );
+    expect(floor('{"reason": "not_yet_available", "date": "2027-04-10"}'), _en.spaceRentalLeaseStarts('Parking', '10 Apr 2027'));
+    expect(floor('{"reason": "no_longer_available", "date": "2027-08-31"}'), _en.spaceRentalLeaseEnds('Parking', '31 Aug 2027'));
+    expect(floor('{"reason": "not_open_to_customer"}'), _en.spaceRentalRoomMembersOnly('Parking'));
+    for (final unread in ['{"reason": "something_new"}', '{"reason": "not_yet_available"}', 'no details', '[]']) {
+      expect(floor(unread), _en.spaceRentalLeaseRefuses('Parking'));
+    }
   });
 
   test('a rate card\'s problems: a band, a price, an overlap', () {

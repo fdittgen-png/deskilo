@@ -6,6 +6,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -15,9 +16,12 @@ import '../../domain/previewed_document.dart';
 /// What the server would freeze: each line with its exact quantity and unit,
 /// the tax and the total, as it answered.
 class PreviewedDocumentCard extends StatelessWidget {
-  const PreviewedDocumentCard({super.key, required this.preview});
+  const PreviewedDocumentCard({super.key, required this.preview, this.buyer});
 
   final PreviewedDocument preview;
+
+  /// Whom the document is made out to, above its lines; null where the page says it already.
+  final Widget? buyer;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +35,7 @@ class PreviewedDocumentCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (buyer case final buyer?) ...[buyer, const Divider()],
             for (final line in preview.lines)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.xs),
@@ -38,7 +43,7 @@ class PreviewedDocumentCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${line.label} · ${line.quantityText ?? ''} '
+                        '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} '
                         '${line.exactFacts?.unit.label ?? ''}',
                       ),
                     ),

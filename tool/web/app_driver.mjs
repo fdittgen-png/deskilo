@@ -59,10 +59,89 @@ export function centsAfter(text, label) {
   return at < 0 ? null : centsIn(text.slice(at + label.length));
 }
 
+/** The last amount in [text] before [label] as cents, or null. */
+export function centsBefore(text, label) {
+  const at = text.toLowerCase().indexOf(label.toLowerCase());
+  const amounts = at < 0 ? null : text.slice(0, at).match(new RegExp(AMOUNT.source, 'g'));
+  return amounts ? centsIn(amounts.at(-1)) : null;
+}
+
 /** Cents as the app writes them: 373680 is 3,736.80. */
 export function amountText(cents) {
   const whole = Math.floor(Math.abs(cents) / 100).toString().replace(/\B(?=(\d{3})+$)/g, ',');
   return (cents < 0 ? '-' : '') + whole + '.' + String(Math.abs(cents) % 100).padStart(2, '0');
+}
+
+/** The nodes that say [words]: those that say nothing else first, then the shortest. */
+const saying = (all, words) => {
+  const lc = words.toLowerCase();
+  return all.filter((n) => n.text.toLowerCase().includes(lc)).sort((a, b) => a.text.length - b.text.length || a.y - b.y);
+};
+
+export const CONTROLS = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'link', 'checkbox', 'switch',
+  'radio', 'option']);
+
+/**
+ * The controls among [all] that are named [words], best first: the exact name before one that only holds it, and a
+ * control that says what it is before one that can merely be tapped. With [beside] only those on the row that says so:
+ * a table repeats "More actions" in every row. With [below] only the first of just that name under the control named so:
+ * the menu has a "Setup" in several groups. With [nth] only the one at that place among those named alike. With [exact]
+ * only those of just that name: the page has a filter "To deliver" long before the button "Deliver" further down is built.
+ */
+export function controlOf(all, words, { beside, below, nth, exact } = {}) {
+  const lc = words.toLowerCase();
+  // a field says its name on one line and what is chosen in it on the next
+  const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
+  const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
+  const found = saying(all, words).filter((n) => (CONTROLS.has(n.role) || n.taps) && !n.wide && (!exact || match(n) < 2))
+    .sort((a, b) => rank(a) - rank(b) || Number(b.shown ?? 0) - Number(a.shown ?? 0));
+  if (below) {
+    const head = controlOf(all, below)[0];
+    return head ? pick(found.filter((n) => match(n) < 2 && n.y > head.y), 0) : [];
+  }
+  if (!beside) return nth == null || !found.length ? found : pick(found.filter((n) => rank(n) === rank(found[0])), nth);
+  // the row that starts with these words, before one that only speaks of them
+  const later = (n) => (n.text.toLowerCase().startsWith(beside.toLowerCase()) ? 0 : 1);
+  for (const row of saying(all, beside).filter((n) => !n.typed).sort((a, b) => later(a) - later(b))) {
+    // the middle of the control lies in the row: a row may be much higher than its button
+    const there = found.filter((n) => n.y + n.height / 2 >= row.y && n.y + n.height / 2 <= row.y + row.height);
+    if (there.length) return there;
+  }
+  return [];
+}
+
+/** The one of [nodes] at place [nth] from the top, or from the end when [nth] is negative; none when there is none. */
+function pick(nodes, nth) {
+  const one = [...nodes].sort((a, b) => a.y - b.y || a.x - b.x).at(nth);
+  return one ? [one] : [];
+}
+
+/** The fields among [all] whose name is [label], else those whose name holds it. */
+export function fieldsOf(all, label) {
+  const lc = label.toLowerCase();
+  const fields = all.filter((n) => n.role === 'field' && !n.typed && n.text.toLowerCase().includes(lc));
+  const exact = fields.filter((n) => n.text.toLowerCase() === lc);
+  return exact.length ? exact : fields;
+}
+
+/** The words of [all] from the top down, one line for each node and once each, never what stands in a field. */
+export function wordsOf(all) {
+  return linesOf(all.filter((n) => n.shown));
+}
+
+/** The controls and fields of [all] that are there but not in view, in the same lines. */
+export function unseenOf(all) {
+  const seen = new Set(wordsOf(all));
+  return linesOf(all.filter((n) => !n.shown && (CONTROLS.has(n.role) || n.role === 'field'))).filter((line) => !seen.has(line));
+}
+
+/** One line for each of [nodes] that says something of its own: its role, its words and whether it can be used. */
+function linesOf(nodes) {
+  const lines = nodes
+    .filter((n) => n.whole && !n.typed)
+    .sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x - b.x)
+    .map((n) => (n.role ? n.role + ': ' : '') + n.text.replace(/\s+/g, ' ') + (n.off ? ' (switched off)' : ''));
+  return [...new Set(lines)];
 }
 
 /**
@@ -72,9 +151,21 @@ export function amountText(cents) {
 export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   const sleep = (ms) => current().waitForTimeout(ms);
 
-  /** Switches the semantics tree on, so that the page says what it draws. */
+  /**
+   * Switches the semantics tree on, so that the page says what it draws. On a computer the switch is a dot outside the
+   * window that takes any click; on a phone it lies over the whole page and takes only a real one, in its very middle.
+   */
   async function showWords() {
-    await current().evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+    const middle = await current().evaluate(() => {
+      const placeholder = document.querySelector('flt-semantics-placeholder');
+      const r = placeholder?.getBoundingClientRect();
+      if (r?.width > 1) return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      placeholder?.click();
+      return null;
+    });
+    if (!middle) return;
+    await current().mouse.click(middle.x, middle.y);
+    await current().waitForSelector('flt-semantics-placeholder', { state: 'detached', timeout: 10000 });
   }
 
   /** The smallest node whose words contain [label], as a box. An array is "any of these". */
@@ -98,19 +189,42 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     return boxes[Math.min(nth, boxes.length - 1)];
   }
 
+  // Every node that can hold words, in the order of the page. A heading and a link are elements of their own kind, so
+  // what all nodes share is how their id begins.
+  const NODE = '[id^="flt-semantic-node-"]';
+  const NODES = [NODE, NODE + ' input', NODE + ' textarea'].join();
+
   /** Clicks in the middle of what [locate] finds. */
   async function click(label, nth = 0) {
     const box = await locate(Array.isArray(label) ? label.map(txt) : label, nth);
     await current().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   }
 
-  /** Types [value] into the field named [label]. The field is focused first: Flutter fills only a focused one. */
-  async function fill(label, value) {
-    const field = current().getByLabel(new RegExp(esc(label), 'i')).and(current().locator('input,textarea')).first();
-    await field.click();
-    await sleep(700);
-    await field.fill(value);
+  /**
+   * Puts the cursor into the field named [label]: Flutter fills only a focused one. Where several fields carry the
+   * name, [nth] picks one from the top, or from the end when it is negative.
+   */
+  async function focus(label, { nth = 0, timeout = 20000 } = {}) {
+    const focused = current().locator('input:focus, textarea:focus');
+    for (let i = 0; i < 3 && (i === 0 || !await focused.count()); i++) {
+      const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', timeout);
+      await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
+      await sleep(700); // the page may scroll to the field meanwhile
+    }
+    if (!await focused.count()) throw new Error('the field "' + label + '" does not take the cursor');
+  }
+
+  /** Types [value] into the field named [label]; the option: focus. */
+  async function fill(label, value, { nth } = {}) {
+    await focus(label, { nth });
+    await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
     await sleep(500);
+  }
+
+  /** What stands in the field named [label]. The cursor goes there: the page says it of no other field for certain. */
+  async function typedIn(label, { nth, timeout } = {}) {
+    await focus(label, { nth, timeout });
+    return held();
   }
 
   /** Waits until no spinner is left and two pictures, 700 ms apart, are byte-identical. */
@@ -128,27 +242,149 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /**
    * Every node with words: its text, box, role and whether it can be used. A name stands on the node (aria-label) or
-   * is its text; a field is an input inside its node.
+   * is its text; a field is an input inside its node, and [typed] says that the text is what stands in it. [whole] is
+   * false for a node that only gathers the words of the nodes in it. [shown] is false when the middle of the node lies
+   * outside the window, outside the list it scrolls in or under something else.
    */
   function nodes() {
-    return current().evaluate(() => [...document.querySelectorAll('flt-semantics, flt-semantics input, flt-semantics textarea')]
-      .map((e) => {
+    return current().evaluate(([every, node]) => {
+      // A list that scrolls cuts off what stands out of it. For half a second after every click Flutter sets all of them
+      // to "hidden", to have the mouse for itself; nothing else on the page is.
+      const scrolls = (e) => /scroll|auto|hidden/.test(e.style.overflowX + e.style.overflowY);
+      const sideways = (e) => [...e.children].some((c) => c.tagName === 'FLT-SEMANTICS-SCROLL-OVERFLOW' && c.style.height === '1px');
+      const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      const shown = (e, x, y) => {
+        if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+        // another part of the page may lie over it: the notice that something was saved covers the foot for a while
+        const top = document.elementFromPoint(x, y)?.closest(node);
+        if (top && !top.contains(e) && !e.contains(top) && (top.ariaLabel || top.textContent).trim()) return false;
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          if (scrolls(p) && !inside(p.getBoundingClientRect(), x, y)) return false;
+        }
+        return true;
+      };
+      // the nearest list around a node that scrolls up and down: where the wheel is turned to reach it
+      const pane = (e) => {
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          if (/scroll|auto|hidden/.test(p.style.overflowY) && !sideways(p)) {
+            const r = p.getBoundingClientRect();
+            return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+          }
+        }
+        return null;
+      };
+      return [...document.querySelectorAll(every)].map((e, at) => {
         const r = e.getBoundingClientRect();
+        const name = (e.getAttribute('aria-label') || '').trim();
         return {
-          text: (e.getAttribute('aria-label') || e.value || e.textContent || '').trim(),
-          role: e.getAttribute('role') ?? '',
+          text: name || (e.value || e.textContent || '').trim(),
+          typed: !name && Boolean(e.value),
+          whole: Boolean(name) || !e.querySelector(node),
+          role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : e.matches('a') ? 'link' : ''),
+          taps: e.hasAttribute('flt-tappable'),
+          // the app makes one button of a whole page, named after the way back; nobody means it by words on the page
+          wide: r.width * r.height > innerWidth * innerHeight / 2,
           off: e.getAttribute('aria-disabled') === 'true',
+          on: e.getAttribute('aria-checked') === 'true',
+          at,
+          pane: pane(e),
+          shown: shown(e, r.x + r.width / 2, r.y + r.height / 2),
           x: r.x, y: r.y, width: r.width, height: r.height,
         };
-      })
-      .filter((n) => n.text && n.width > 0 && n.height > 0));
+      }).filter((n) => n.text && n.width > 0 && n.height > 0);
+    }, [NODES, NODE]);
   }
 
-  /** The nodes that say [words]: those that say nothing else first, then the shortest. */
-  const saying = (all, words) => {
-    const lc = words.toLowerCase();
-    return all.filter((n) => n.text.toLowerCase().includes(lc)).sort((a, b) => a.text.length - b.text.length || a.y - b.y);
-  };
+  /**
+   * The page as it lies in the window, for measuring: its size and how wide the document is, [strips] that scroll
+   * sideways and [panes] that scroll up and down, and in [nodes] every control and field, also one without a name, with
+   * the edges of the pane it lies in and, in [areas], every list around it with how much it holds [before] and [after]
+   * what is in view. A list that scrolls holds an empty element of the size of all it holds; its style
+   * does not tell the two kinds apart while the mouse is at work.
+   */
+  function layout() {
+    return current().evaluate(([every, node]) => {
+      const area = (e) => {
+        const all = [...e.children].find((c) => c.tagName === 'FLT-SEMANTICS-SCROLL-OVERFLOW');
+        if (!all) return null;
+        const [width, height] = [parseFloat(all.style.width) || 0, parseFloat(all.style.height) || 0];
+        return width === 1 ? { down: true, holds: height } : height === 1 ? { down: false, holds: width } : null;
+      };
+      const around = (e, down) => {
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          if (area(p)?.down === down) return p;
+        }
+        return null;
+      };
+      const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
+      const areas = (e) => {
+        const all = [];
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          const a = area(p);
+          if (!a) continue;
+          const r = box(p);
+          const before = a.down ? p.scrollTop : p.scrollLeft;
+          all.push({ ...r, down: a.down, before, after: a.holds - before - (a.down ? r.height : r.width) });
+        }
+        return all;
+      };
+      const lists = [...document.querySelectorAll(node)].map((e) => ({ e, area: area(e), ...box(e) }))
+        .filter((l) => l.area && l.width > 0 && l.height > 0);
+      return {
+        width: innerWidth, height: innerHeight, document: document.documentElement.scrollWidth,
+        strips: lists.filter((l) => !l.area.down)
+          .map(({ e, area: { holds }, ...at }) => ({ text: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 60), holds, ...at })),
+        panes: lists.filter((l) => l.area.down).map(({ e, area: { holds }, ...at }) => ({ id: e.id, holds, top: e.scrollTop, ...at })),
+        nodes: [...document.querySelectorAll(every)].map((e) => {
+          const pane = around(e, true);
+          const r = box(e);
+          const over = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(node);
+          return {
+            text: (e.getAttribute('aria-label') || (e.matches('input, textarea') ? '' : e.textContent) || '').trim(),
+            role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : e.matches('a') ? 'link' : /^H[1-6]$/.test(e.tagName) ? 'heading' : ''),
+            whole: e.hasAttribute('aria-label') || !e.querySelector(node),
+            value: e.value ?? '',
+            taps: e.hasAttribute('flt-tappable'),
+            covered: Boolean(over && !over.contains(e) && !e.contains(over) && (over.ariaLabel || over.textContent).trim()),
+            strip: Boolean(around(e, false)),
+            pane: pane && box(pane),
+            areas: areas(e),
+            ...r,
+          };
+        }).filter((n) => n.width > 0 && n.height > 0),
+      };
+    }, [NODES, NODE]);
+  }
+
+  /** Turns the wheel over the pane with this [id] by [step]; false when it does not move. */
+  async function scroll(id, step) {
+    const where = () => current().evaluate((asked) => {
+      const e = document.getElementById(asked);
+      const r = e?.getBoundingClientRect();
+      return e && { top: e.scrollTop, x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }, id);
+    const from = await where();
+    if (!from) return false;
+    await current().mouse.move(from.x, from.y);
+    await current().mouse.wheel(0, step);
+    await sleep(350);
+    return ((await where())?.top ?? from.top) !== from.top;
+  }
+
+  /**
+   * Gives the window another size and waits until the page has it. The cursor leaves its field first: on a phone a
+   * window that shrinks while somebody types is taken for the keyboard coming up, and the page keeps its old size.
+   */
+  async function resize({ width, height }) {
+    await current().evaluate(() => document.activeElement?.blur());
+    await sleep(300);
+    await current().setViewportSize({ width, height });
+    await until(() => current().evaluate(() => {
+      const r = document.getElementById('flt-semantic-node-0')?.getBoundingClientRect();
+      return r && Math.abs(r.width - innerWidth) < 2 && Math.abs(r.height - innerHeight) < 2 ? true : null;
+    }), 'the page does not take the size ' + width + 'x' + height, 10000);
+    await idle();
+  }
 
   /** Asks [look] until it answers something, for [timeout] ms; then fails with [otherwise]. */
   async function until(look, otherwise, timeout) {
@@ -165,26 +401,110 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   const see = (words, { timeout = 20000 } = {}) =>
     until(async () => saying(await nodes(), words)[0], 'the page does not say "' + words + '"', timeout);
 
-  const TAPPABLE = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'link', 'checkbox', 'switch', 'radio', 'option']);
+  /**
+   * Turns the wheel over the page until [look] answers a node that is in view, or for [timeout] ms: down first, and
+   * from the end back to the top. A long page builds its lower half only when it is scrolled to. The node has to lie
+   * still for one look: what still moves is missed, and Flutter drops a click that comes within 200 ms of another.
+   */
+  async function reach(look, otherwise, timeout) {
+    let step = 300;
+    let still = 0;
+    let before = null;
+    let last = null;
+    return until(async () => {
+      const found = await look();
+      const place = found?.shown ? [found.x, found.y, found.width, found.height].map(Math.round).join() : null;
+      if (place) {
+        if (place === last) return found;
+        last = place;
+        return null;
+      }
+      last = null;
+      const places = found?.pane ? [found.pane] : await current().evaluate(() => [...document.querySelectorAll('flt-semantics')]
+        .filter((e) => /scroll|auto|hidden/.test(e.style.overflowY) && e.scrollHeight > e.clientHeight + 1)
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height > 0)
+        .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 })));
+      // a node that is there but out of view says itself which way it lies
+      if (found) step = found.y + found.height / 2 > (found.pane?.y ?? current().viewportSize().height / 2) ? 300 : -300;
+      for (const p of places) {
+        await current().mouse.move(p.x, p.y);
+        await current().mouse.wheel(0, step);
+      }
+      await sleep(300);
+      const now = JSON.stringify((await nodes()).map((n) => [n.text, Math.round(n.y)]));
+      still = now === before ? still + 1 : 0;
+      before = now;
+      if (!found && still >= 2) { step = -step; still = 0; }
+      return null;
+    }, otherwise, timeout);
+  }
 
-  /** Waits for the control named [words] to be usable, then clicks it. */
-  async function tap(words, { timeout = 20000 } = {}) {
+  /** Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. */
+  async function tap(words, { timeout = 20000, beside, below, nth, exact } = {}) {
     let seen = false;
     const look = async () => {
-      const named = saying(await nodes(), words).filter((n) => TAPPABLE.has(n.role));
+      const named = controlOf(await nodes(), words, { beside, below, nth, exact });
       seen ||= named.length > 0;
       return named.find((n) => !n.off);
     };
-    const box = await until(look, 'no control "' + words + '" can be used', timeout)
-      .catch((e) => { throw seen ? new Error('the control "' + words + '" stays switched off') : e; });
+    const what = '"' + words + '"' + (beside ? ' beside "' + beside + '"' : '');
+    const box = await reach(look, 'no control ' + what + ' can be used', timeout)
+      .catch((e) => { throw seen ? new Error('the control ' + what + ' stays switched off or out of view') : e; });
     await current().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   }
 
-  /** The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. */
-  async function amount(label, { timeout = 20000 } = {}) {
+  /** Whether the control named [words] can be brought into view, switched off or not; the options: controlOf. */
+  async function reaches(words, { timeout = 8000, ...which } = {}) {
+    return reach(async () => controlOf(await nodes(), words, which)[0], 'out of view', timeout).then(() => true, () => false);
+  }
+
+  /**
+   * Opens the list named [label], picks the entry named [option] in it and waits until the list has gone: while it folds
+   * it hides the form, and the next words would be found elsewhere, "Customer" in the menu's "Billing customers".
+   */
+  async function choose(label, option, { nth } = {}) {
+    await tap(label, { nth });
+    await sleep(500); // the list unfolds; its entries move until then
+    await tap(option);
+    // A field may lose its name once something is chosen in it, so after a while the caller goes on all the same.
+    await until(async () => controlOf(await nodes(), label, { exact: true })[0], '', 3000).catch(() => {});
+  }
+
+  /** Puts the switch named [label] on or off; one that already stands so is left alone. */
+  async function set(label, on, { nth } = {}) {
+    const now = async () => controlOf(await nodes(), label, { nth })[0];
+    if ((await until(now, 'no switch "' + label + '"', 20000)).on === on) return;
+    await tap(label, { nth });
+    await until(async () => ((await now())?.on === on ? true : null), 'the switch "' + label + '" does not move', 5000);
+  }
+
+  /** Whether a control named exactly [words] is there now; a counter behind the name ("Invoices 3") does not matter. */
+  async function has(words, { below } = {}) {
+    const name = new RegExp('^' + esc(words) + '(\\s*\\d+\\+?)?$', 'i');
+    return controlOf(await nodes(), words, { below }).some((n) => name.test(n.text));
+  }
+
+  /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]. */
+  async function upload(words, name, text) {
+    const asked = current().waitForEvent('filechooser', { timeout: 30000 });
+    asked.catch(() => {}); // when the tap fails its own error is the one to report
+    await tap(words);
+    await (await asked).setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
+  }
+
+  /** What the page says now, line by line and without what stands in its fields; for the report of a failed step. */
+  const words = async () => wordsOf(await nodes());
+
+  /**
+   * The amount that belongs to [label], as cents: after it in the same words, else the nearest one to its right. With
+   * [before] the one that stands before it in the same words ("177.60 already settled").
+   */
+  async function amount(label, { timeout = 20000, before = false } = {}) {
     return until(async () => {
       const all = await nodes();
       const named = saying(all, label);
+      if (before) return named.map((n) => centsBefore(n.text, label)).find((cents) => cents != null) ?? null;
       for (const n of named) {
         const cents = centsAfter(n.text, label);
         if (cents != null) return cents;
@@ -222,5 +542,42 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, amount, idle };
+  /**
+   * Whether something turns in the row of the control [words], from its end to the edge of the window: a button that is
+   * at work shows a spinner where its name was. The page has no words and no role for a spinner, so it is looked for as
+   * a person sees it, in pictures of that place that are not all alike.
+   */
+  async function busy(words) {
+    const beside = (await nodes()).filter((n) => n.text === words && n.shown).at(-1);
+    if (!beside) return false;
+    const x = Math.ceil(beside.x + beside.width);
+    const clip = { x, y: Math.floor(beside.y), width: Math.min(160, current().viewportSize().width - x), height: Math.ceil(beside.height) };
+    const first = await current().screenshot({ clip });
+    for (let i = 0; i < 4; i++) {
+      await sleep(170);
+      if (!first.equals(await current().screenshot({ clip }))) return true;
+    }
+    return false;
+  }
+
+  /** What the page offers and does not show: under something else, or further down a list. For the same report. */
+  const unseen = async () => unseenOf(await nodes());
+
+  /** What stands in the field that has the cursor; the page does not say it of any other field. */
+  const held = () => current().locator('input:focus, textarea:focus').inputValue({ timeout: 5000 });
+
+  /** Presses the key named [key], such as "Tab". */
+  const press = async (key) => { await current().keyboard.press(key); await sleep(500); };
+
+  /** Loads the page again, as the browser's own button does, and waits until the app says something. */
+  async function reload() {
+    await current().reload();
+    await current().waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
+    await showWords();
+    await until(async () => (await words()).length > 1 || null, 'the page says nothing after it was loaded again', 40000);
+    await idle();
+  }
+
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload,
+    busy, typedIn, reaches, layout, scroll, resize };
 }

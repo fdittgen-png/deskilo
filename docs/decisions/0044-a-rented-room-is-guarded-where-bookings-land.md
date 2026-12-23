@@ -20,7 +20,11 @@ would drift.
    in the audience. Every path ends there, so the wording of each refusal is
    identical everywhere: "that room is not rented", "… is available from
    YYYY-MM-DD", "… is available until YYYY-MM-DD", "… is not open to you".
-   The MCP probe returns that same message.
+   The MCP probe returns that same message. All carry the code `DKK48` with the
+   rule as `reason` in the details (`whole_level`, `not_leased`,
+   `not_yet_available`, `no_longer_available`, `not_open_to_customer`) and, for
+   the two dates, the `date`: the app words them by the reason. A billing
+   customer is no member, so no audience opens a rented room to one.
 2. **Series are judged occurrence by occurrence.** Each occurrence is an
    insert; a role or plan change in the middle of a series refuses the later
    occurrences, never the ones already made.

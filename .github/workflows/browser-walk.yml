@@ -1,0 +1,204 @@
+# Copyright (c) 2026 Florian DITTGEN
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Nightly · Browser walk
+
+# The journeys of tool/web/walk through the built web app, each in a job of its own with a database of its own. They take
+# too long for a pull request, so they run at night and by hand. A journey that fails is walked once more: red twice is
+# red, red once is "unstable". What each one found stands in the summary of the run.
+on:
+  schedule:
+    # After midnight in UTC on purpose: the test businesses live in Paris, the database in UTC, and between the two
+    # midnights they do not have the same day.
+    - cron: '10 2 * * *'
+  workflow_dispatch:
+    inputs:
+      journeys:
+        description: Only these journeys, such as "supply trouble"; empty walks them all
+        default: ''
+
+# Everything here is made and thrown away on the runner: no secret, no address but the runner's own.
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-walk-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.47.5"
+
+jobs:
+  build:
+    name: web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      journeys: ${{ steps.list.outputs.journeys }}
+    steps:
+      - name: The same day in Paris and on the server, for the next hour too
+        run: |
+          for at in now '+1 hour'; do
+            if [ "$(TZ=Europe/Paris date -d "$at" +%F)" != "$(date -u -d "$at" +%F)" ]; then
+              echo "::error::between midnight in Paris and midnight UTC the test businesses are a day ahead of the database: start this after 00:00 UTC"
+              exit 1
+            fi
+          done
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # A profile build: as fast as the released one, and an error keeps its names.
+      - name: Web build
+        run: |
+          flutter pub get
+          flutter build web --profile --no-web-resources-cdn --pwa-strategy=none
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-walk-web
+          path: build/web
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      - name: The journeys there are, or those asked for
+        id: list
+        env:
+          ASKED: ${{ inputs.journeys }}
+        run: |
+          journeys=$(cd tool/web/walk/journeys && printf '%s\n' *.mjs | sed 's|\.mjs$||' | jq -Rnc '[inputs]')
+          # a name that no journey has must not pass for a run in which nothing was red
+          journeys=$(jq -nc --argjson all "$journeys" --arg asked "$ASKED" '
+            [$asked | splits("[ ,]+") | select(. != "")] as $names
+            | if $names - $all != [] then error("no journey named \($names - $all | join(", "))")
+              elif $names == [] then $all else $names | unique end')
+          echo "journeys=$journeys" | tee -a "$GITHUB_OUTPUT"
+
+  first:
+    name: walk ${{ matrix.journey }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # the summary decides: a journey that is red here gets a second attempt
+    continue-on-error: true
+    permissions:
+      contents: read
+      packages: read # the images of the local database
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: ${{ fromJSON(needs.build.outputs.journeys) }}
+    env:
+      ATTEMPT: first
+      JOURNEY: ${{ matrix.journey }}
+    steps: &walk
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/supabase-cli
+      - uses: ./.github/actions/deno
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-walk-web
+          path: build/web
+      - run: npm ci --prefix tool/web --ignore-scripts
+      # The one journey in which two people watch each other work needs the updates the local database leaves out.
+      - name: Live updates on
+        if: matrix.journey == 'approve'
+        run: |
+          sed -i '/^\[realtime\]/,/^enabled/ s/enabled = false/enabled = true/' supabase/config.toml
+          grep -A1 '^\[realtime\]' supabase/config.toml | grep -q 'enabled = true'
+      - uses: ./.github/actions/local-stack
+      # It is stopped before the job is, so that what it left can still be kept.
+      - name: Walk the journey
+        run: |
+          code=0
+          BROWSER_EXECUTABLE="$(command -v google-chrome)" timeout 1260 \
+            node tool/web/walk/run.mjs --go-on --only "$JOURNEY" --out build/walk || code=$?
+          for f in build/walk/"$JOURNEY"/failure*.txt; do
+            if [ -f "$f" ]; then echo "=== $f"; head -c 6000 "$f"; fi
+          done
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-walk-result-${{ env.ATTEMPT }}-${{ matrix.journey }}
+          path: build/walk/${{ matrix.journey }}.json
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
+      # Only a journey that failed leaves a folder: its traces, pictures, calls and words.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-walk-traces-${{ env.ATTEMPT }}-${{ matrix.journey }}
+          path: build/walk/${{ matrix.journey }}/
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
+
+  red:
+    name: which journeys walk again
+    needs: [build, first]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      journeys: ${{ steps.red.outputs.journeys }}
+    env:
+      JOURNEYS: ${{ needs.build.outputs.journeys }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: browser-walk-result-first-*
+          path: first
+          merge-multiple: true
+      - id: red
+        run: echo "journeys=$(node tool/web/walk/summary.mjs --journeys "$JOURNEYS" --first first --red)" | tee -a "$GITHUB_OUTPUT"
+
+  again:
+    name: walk ${{ matrix.journey }} again
+    needs: [build, red]
+    if: ${{ !cancelled() && needs.red.result == 'success' && needs.red.outputs.journeys != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    continue-on-error: true
+    permissions:
+      contents: read
+      packages: read # the images of the local database
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: ${{ fromJSON(needs.red.outputs.journeys) }}
+    env:
+      ATTEMPT: again
+      JOURNEY: ${{ matrix.journey }}
+    steps: *walk
+
+  summary:
+    name: summary
+    needs: [build, red, again]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      JOURNEYS: ${{ needs.build.outputs.journeys }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: browser-walk-result-first-*
+          path: first
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: browser-walk-result-again-*
+          path: again
+          merge-multiple: true
+      # Its exit is the verdict of the night.
+      - name: One line for each journey
+        run: |
+          code=0
+          node tool/web/walk/summary.mjs --journeys "$JOURNEYS" --first first --again again > summary.md || code=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < summary.md
+          exit "$code"

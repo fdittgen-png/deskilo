@@ -10,10 +10,13 @@
 // administrator or owner, as admin_create_reservation_for and
 // cancel_reservation require.
 
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../../features/reservations/domain/reservation_refusal.dart';
 import '../../../features/reservations/domain/reservation_repository.dart';
 import '../../../features/workspace/domain/booking_policies.dart';
 import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
 import 'demo_booking_refusal.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -184,7 +187,8 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
   }
 
   /// #4690, #4720 -- a place rented out (a level, an office, a table or a seat, by the one id [place] gives): booked as
-  /// the business's own booking of the place, then held for the billing customer [customerId], who is no member.
+  /// the business's own booking of the place, then held for the billing customer [customerId], who is no member. A refused
+  /// booking is raised as the server's rental does, with its code: a place taken then by the exclusion's own.
   Future<String> rentPlace(
     String workspaceId,
     String customerId,
@@ -192,16 +196,27 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     DateTime startsAt,
     DateTime endsAt,
   ) async {
-    final id = await super.create(
-      workspaceId: workspaceId,
-      levelId: place.levelId,
-      officeId: place.officeId,
-      deskId: place.deskId,
-      seatId: place.seatId,
-      startsAt: startsAt,
-      endsAt: endsAt,
-    );
-    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId);
+    final String id;
+    try {
+      id = await super.create(
+        workspaceId: workspaceId,
+        levelId: place.levelId,
+        officeId: place.officeId,
+        deskId: place.deskId,
+        seatId: place.seatId,
+        startsAt: startsAt,
+        endsAt: endsAt,
+      );
+    } on ReservationRefused catch (e, st) {
+      Error.throwWithStackTrace(
+        PostgrestException(message: '$e', code: e.refusal.code ?? PgCode.exclusionViolation),
+        st,
+      );
+    } on StateError catch (e, st) {
+      // the Demo's bookings raise a place taken at that time as a state error, the server as the exclusion
+      Error.throwWithStackTrace(PostgrestException(message: e.message, code: PgCode.exclusionViolation), st);
+    }
+    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId, rented: true);
     return id;
   }
 }

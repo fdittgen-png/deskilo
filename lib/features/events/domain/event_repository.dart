@@ -3,14 +3,16 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'event_decision.dart';
 import 'request_waits_from_json.dart';
+import 'stuck_decisions_repository.dart';
 import 'validation_policy.dart';
 import 'workspace_event.dart';
 
 export 'request_waits_from_json.dart';
+export 'stuck_decisions_repository.dart';
 
 /// Events boundary. Fetching also triggers the lazy timeout sweep
 /// (spec §8.2) until Epic #9 adds a scheduled runner.
-abstract class EventRepository {
+abstract class EventRepository implements StuckDecisionsRepository {
   Future<List<WorkspaceEvent>> fetchEvents(String workspaceId, {int limit});
 
   /// Validator decision on a pending event (#130: possibly one of several

@@ -6,6 +6,8 @@
 #   contract.txt                 decided line by line (contract_merge.py); both sides changed one routine: it stops
 #   schema_compatibility.dart    the number of the highest migration, when that number is all that differs
 #   bundle.json                  int's copy for now; regen.sh or check.sh builds it from the merged tree
+# started with bash it stopped at its first line and looked like "nothing to merge": it takes its own shell
+[ -n "${ZSH_VERSION:-}" ] || exec zsh "$0" "$@"
 set -u
 T=${0:A:h}
 git fetch -q origin || exit 2

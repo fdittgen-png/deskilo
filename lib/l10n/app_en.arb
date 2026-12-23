@@ -1879,10 +1879,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "There is no service you can book for a client.",
-  "@appointmentForClientNoServices": {
-    "description": "#4356 no service the caller may book for a client"
-  },
   "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
   "@appointmentHeldForDeposit": {
     "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
@@ -8648,6 +8644,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "You have no plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Open positions",
   "@billOpenPositions": {
     "description": "Bill section header for pending money events that are not on the bill yet"
@@ -11039,6 +11039,10 @@
       }
     }
   },
+  "bookingRentedFloorClosed": "This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.",
+  "@bookingRentedFloorClosed": {
+    "description": "Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking"
+  },
   "bookingRentedKeepsPlace": "This booking is a rented space: its rent is priced for this place, so the business that rents it out changes it.",
   "@bookingRentedKeepsPlace": {
     "description": "Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it"
@@ -13065,6 +13069,31 @@
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
   },
+  "clientClassDates": "{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}",
+  "@clientClassDates": {
+    "description": "booking for a client: how many coming dates a class has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientClassNoDates": "This class has no coming date.",
+  "@clientClassNoDates": {
+    "description": "booking for a client: a class without a coming date"
+  },
+  "clientClassTaken": "Places taken: {taken} of {capacity}",
+  "@clientClassTaken": {
+    "description": "booking for a client: the places taken of one date of a class [not a count: taken, capacity], two figures after a label",
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "clientConsentByStaff": "Recorded by staff for the customer: {evidence}",
   "@clientConsentByStaff": {
     "description": "#4182 the client records tab",
@@ -13212,6 +13241,10 @@
   "clientRecordsOpen": "Open the client records",
   "@clientRecordsOpen": {
     "description": "#4182 the client records tab"
+  },
+  "clientServicesNone": "No service can be booked yet.",
+  "@clientServicesNone": {
+    "description": "booking for a client: the business offers no class and no appointment"
   },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
@@ -15775,6 +15808,10 @@
   "customerSupplierSuggested": "Same name as the customer",
   "@customerSupplierSuggested": {
     "description": "the billing customer record: why a supplier is offered first"
+  },
+  "customerWithoutName": "Customer without a name",
+  "@customerWithoutName": {
+    "description": "Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record."
   },
   "dashboardTrendDown": "Down",
   "@dashboardTrendDown": {
@@ -18536,6 +18573,22 @@
   "@discoveryView": {
     "description": "Shown as a text in demo scope (core), and 1 other place."
   },
+  "documentBuyerChange": "Change",
+  "@documentBuyerChange": {
+    "description": "Button beside the buyer of an invoice, quote or order: opens the record the name, address and VAT number come from."
+  },
+  "documentBuyerNoAddress": "No address yet",
+  "@documentBuyerNoAddress": {
+    "description": "Said under the chosen customer when its record has no address."
+  },
+  "documentCustomerNew": "New customer",
+  "@documentCustomerNew": {
+    "description": "Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen."
+  },
+  "documentCustomersNoneFound": "Nobody found.",
+  "@documentCustomersNoneFound": {
+    "description": "Said in the list of the customer field when nobody matches the search or there is nobody to choose."
+  },
   "documentLanguageFollows": "Follows the app's language",
   "@documentLanguageFollows": {
     "description": "Option and value of the letters-and-notifications language: it follows the interface language"
@@ -18556,6 +18609,10 @@
         "type": "String"
       }
     }
+  },
+  "documentMembersHeading": "Members",
+  "@documentMembersHeading": {
+    "description": "Heading of the members in the list that opens from the customer field, after the customers."
   },
   "documentNoVatExempt": "the sale is exempt",
   "@documentNoVatExempt": {
@@ -21087,6 +21144,10 @@
       }
     }
   },
+  "eventPersonUnknown": "Unknown person",
+  "@eventPersonUnknown": {
+    "description": "Stands in a notice for a person whose name could not be read, so that no sentence ends without a name."
+  },
   "eventPriceNegotiationItems": "{count, plural, one{1 item} other{{count} items}}",
   "@eventPriceNegotiationItems": {
     "description": "Shown as a text in event lines (events). Placeholders: {count} (int).",
@@ -22301,6 +22362,14 @@
   "@exportColumnNameDueOn": {
     "description": "#3485 exportColumnName: the label for case 'due_on'."
   },
+  "exportColumnNameEinvoiceEndpointId": "E-invoice address",
+  "@exportColumnNameEinvoiceEndpointId": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_id'."
+  },
+  "exportColumnNameEinvoiceEndpointScheme": "E-invoice address scheme",
+  "@exportColumnNameEinvoiceEndpointScheme": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_scheme'."
+  },
   "exportColumnNameEmail": "E-mail",
   "@exportColumnNameEmail": {
     "description": "#3485 exportColumnName: the label for case 'email'."
@@ -22572,6 +22641,26 @@
   "exportColumnNameVatTreatment": "VAT treatment",
   "@exportColumnNameVatTreatment": {
     "description": "#3485 exportColumnName: the label for case 'vat_treatment'."
+  },
+  "exportColumnNameViesCheckedAt": "Checked in VIES on",
+  "@exportColumnNameViesCheckedAt": {
+    "description": "exportColumnName: the label for case 'vies_checked_at'."
+  },
+  "exportColumnNameViesConsultation": "VIES consultation number",
+  "@exportColumnNameViesConsultation": {
+    "description": "exportColumnName: the label for case 'vies_consultation'."
+  },
+  "exportColumnNameViesDetail": "VIES answer",
+  "@exportColumnNameViesDetail": {
+    "description": "exportColumnName: the label for case 'vies_detail'."
+  },
+  "exportColumnNameViesStatus": "VIES result",
+  "@exportColumnNameViesStatus": {
+    "description": "exportColumnName: the label for case 'vies_status'."
+  },
+  "exportColumnNameViesVatId": "VAT number checked in VIES",
+  "@exportColumnNameViesVatId": {
+    "description": "exportColumnName: the label for case 'vies_vat_id'."
   },
   "exportColumnNameVoidedAt": "Cancelled on",
   "@exportColumnNameVoidedAt": {
@@ -26230,6 +26319,31 @@
   "@financesYourCredit": {
     "description": "#3599 Me › Finances, the summary of the Outstanding tab: the heading above what businesses still hold for me, per currency — credit notes not used yet, beyond what I owe the business that issued them."
   },
+  "firstPlanHelper": "The person starts with this plan. You can change it later.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "No invoice was issued from such a site.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Invoices from a site abroad",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
+  },
   "formErrorSummaryGoTo": "Go to the first problem",
   "@formErrorSummaryGoTo": {
     "description": "#3286 form error summary: moves the focus to the first field with a problem"
@@ -27415,6 +27529,14 @@
   "@guideStartRefused": {
     "description": "#1867 live guide host"
   },
+  "handoffAcceptDifferences": "I have seen the differences and send the file with them.",
+  "@handoffAcceptDifferences": {
+    "description": "tick before the file may be saved although the check found differences"
+  },
+  "handoffAcceptUnchecked": "Send the file without a complete check. The file says so.",
+  "@handoffAcceptUnchecked": {
+    "description": "tick offered after the check gave no complete answer twice: the file goes out without it and says so"
+  },
   "handoffAmountOutOfRange": "{number}: a total too large to carry exactly",
   "@handoffAmountOutOfRange": {
     "description": "#1870 accountant handoff blocking finding",
@@ -27432,6 +27554,18 @@
   "@handoffChanged": {
     "description": "#1640 accountant_handoff"
   },
+  "handoffCheckAgain": "Run the check again before you save the file.",
+  "@handoffCheckAgain": {
+    "description": "in the hand-over when a part has no answer: what to do before saving"
+  },
+  "handoffCheckFailed": "The check could not be read. Run it again.",
+  "@handoffCheckFailed": {
+    "description": "in the hand-over when no answer came; the period is the year of the file and cannot be changed there"
+  },
+  "handoffCheckOutdated": "The books have changed since this check. Run it again.",
+  "@handoffCheckOutdated": {
+    "description": "in the hand-over when the books changed after the shown check: it no longer describes them"
+  },
   "handoffDuplicate": "{number}: appears twice in the source",
   "@handoffDuplicate": {
     "description": "#1640 accountant_handoff",
@@ -27444,6 +27578,15 @@
   "handoffExcludedSettlements": "{count, plural, one{1 settlement summary left out: its invoices are already listed} other{{count} settlement summaries left out: their invoices are already listed}}",
   "@handoffExcludedSettlements": {
     "description": "#1640 accountant_handoff",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "handoffFirstTime": "{count, plural, one{1 document goes out for the first time.} other{{count} documents go out for the first time.}}",
+  "@handoffFirstTime": {
+    "description": "in the hand-over: how many documents the accountant receives for the first time, no difference",
     "placeholders": {
       "count": {
         "type": "int"
@@ -31755,6 +31898,14 @@
   "invoiceMonthUnknown": "Could not be confirmed: it may exist. Check again.",
   "@invoiceMonthUnknown": {
     "description": "#3587 R1-e: reason line when the answer was lost"
+  },
+  "invoiceNewGoodsOrServices": "Invoice for goods or services",
+  "@invoiceNewGoodsOrServices": {
+    "description": "First choice of New invoice: an invoice with its own lines"
+  },
+  "invoiceNewMemberMonth": "Bill of a member’s month",
+  "@invoiceNewMemberMonth": {
+    "description": "Second choice of New invoice: the bill of one month of a member"
   },
   "invoiceNoOpen": "No open invoices.",
   "@invoiceNoOpen": {
@@ -37040,6 +37191,15 @@
   "managedProfileIntro": "This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.",
   "@managedProfileIntro": {
     "description": "#887 managed profiles: managedProfileIntro"
+  },
+  "managedProfilePlanWaits": "Managed profile created. The plan of {share} waits for approval.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
   },
   "managedProfileRevoke": "Revoke handover",
   "@managedProfileRevoke": {
@@ -42556,6 +42716,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Nothing chosen: new members start without a plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Blocked once used up",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -42588,6 +42752,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "They start without a plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Checking…",
   "@nfcConfigChecking": {
@@ -45487,6 +45655,454 @@
   "@pendingStillWaiting": {
     "description": "Shown as a text in pending approval screen (workspace)."
   },
+  "periodCheckAgain": "Run the check again",
+  "@periodCheckAgain": {
+    "description": "button that reads the check once more"
+  },
+  "periodCheckBlockAccount": "The account set for {role} cannot be used.",
+  "@periodCheckBlockAccount": {
+    "description": "why an entry is missing: the chosen account is gone or of the wrong kind",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockIssuer": "Documents that belong to no site are left out of the books, {subject} first.",
+  "@periodCheckBlockIssuer": {
+    "description": "why entries are missing: documents that belong to no site; the first one is named",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockRate": "No exchange rate is recorded for {subject}.",
+  "@periodCheckBlockRate": {
+    "description": "why an entry is missing: a document in another currency without its rate",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockRole": "No account is set for {role}.",
+  "@periodCheckBlockRole": {
+    "description": "why an entry is missing: nobody chose an account for this kind of entry",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockTax": "A tax on {subject} has not been classified.",
+  "@periodCheckBlockTax": {
+    "description": "why an entry is missing: a tax on the document was never given a class",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckBlockUnbalanced": "The parts of {subject} do not come to its total.",
+  "@periodCheckBlockUnbalanced": {
+    "description": "why an entry is missing: the parts of a document are not its total",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckCaptured": "{provider}: {amount} of {date} was taken and is not in the customer’s account.",
+  "@periodCheckCaptured": {
+    "description": "a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckCapturedElsewhere": "A provider took a payment that is not in the customer’s account.",
+  "@periodCheckCapturedElsewhere": {
+    "description": "a difference: money taken by a provider is missing from the customer account, without details"
+  },
+  "periodCheckChanged": "The books have changed since the check of {when}. This is the new result.",
+  "@periodCheckChanged": {
+    "description": "after running the check again: the earlier result was out of date, the new one is shown",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckChangedAfterSent": "{number} changed on {date}, after it was sent.",
+  "@periodCheckChangedAfterSent": {
+    "description": "a line of the exports: the document changed after the accountant received it; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckClean": "The period adds up.",
+  "@periodCheckClean": {
+    "description": "the result when all five parts are clean"
+  },
+  "periodCheckCleanNotLogged": "Everything that can be checked adds up. What was sent to the accountant is not recorded here.",
+  "@periodCheckCleanNotLogged": {
+    "description": "the result when all is clean but the business keeps no record of the files it hands out"
+  },
+  "periodCheckClosing": "Owed at the end",
+  "@periodCheckClosing": {
+    "description": "last row of the table: what customers owe on the last evening of the period"
+  },
+  "periodCheckCreditDoesNotAddUp": "Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.",
+  "@periodCheckCreditDoesNotAddUp": {
+    "description": "a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckDifferences": "{count, plural, one{1 difference to look at} other{{count} differences to look at}}",
+  "@periodCheckDifferences": {
+    "description": "the result when something does not agree: how many differences are listed below",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckDoesNotAddUp": "{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.",
+  "@periodCheckDoesNotAddUp": {
+    "description": "a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckEntryElsewhere": "An entry in a customer account belongs to another business.",
+  "@periodCheckEntryElsewhere": {
+    "description": "a difference: an entry of a customer account belongs to a customer of another business"
+  },
+  "periodCheckExtraPayment": "{number}: a further payment on it does not agree with the money received.",
+  "@periodCheckExtraPayment": {
+    "description": "a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckFailed": "The check could not be read. Run it again, or choose a shorter period.",
+  "@periodCheckFailed": {
+    "description": "shown when no answer came, for example because it took too long"
+  },
+  "periodCheckIntro": "Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.",
+  "@periodCheckIntro": {
+    "description": "one line under the heading: what the check compares, and that it changes nothing"
+  },
+  "periodCheckInvoiceElsewhere": "{number}: its customer belongs to another business.",
+  "@periodCheckInvoiceElsewhere": {
+    "description": "a difference: an invoice and its customer belong to two businesses; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckKnown": "Known and correct",
+  "@periodCheckKnown": {
+    "description": "heading over lines that look unusual and are right"
+  },
+  "periodCheckLateVat": "{number}: a VAT correction of {amount} counts in this period.",
+  "@periodCheckLateVat": {
+    "description": "known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckLateVatPurchase": "A purchase: a VAT correction of {amount} counts in this period.",
+  "@periodCheckLateVatPurchase": {
+    "description": "known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMatchAmount": "{number}: the amount marked as paid is not the amount of the payment.",
+  "@periodCheckMatchAmount": {
+    "description": "a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMatchElsewhere": "{number}: its payment belongs to another business.",
+  "@periodCheckMatchElsewhere": {
+    "description": "a difference: a payment is attached to an invoice of another business; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckMoveCredited": "Credit notes",
+  "@periodCheckMoveCredited": {
+    "description": "a row of the table: credit notes lowered what customers owe"
+  },
+  "periodCheckMoveGrouped": "Put on a collective invoice",
+  "@periodCheckMoveGrouped": {
+    "description": "a row of the table: invoices put together on one collective invoice"
+  },
+  "periodCheckMoveInvoiced": "Invoiced",
+  "@periodCheckMoveInvoiced": {
+    "description": "a row of the table: new invoices raised what customers owe"
+  },
+  "periodCheckMoveOther": "Other changes",
+  "@periodCheckMoveOther": {
+    "description": "a row of the table: a kind of change this version has no word for"
+  },
+  "periodCheckMoveOverpaid": "Overpaid",
+  "@periodCheckMoveOverpaid": {
+    "description": "a row of the table: paid beyond the amount of an invoice and accepted"
+  },
+  "periodCheckMovePaid": "Paid",
+  "@periodCheckMovePaid": {
+    "description": "a row of the table: payments that paid invoices"
+  },
+  "periodCheckMoveRefunded": "Credit notes settled",
+  "@periodCheckMoveRefunded": {
+    "description": "a row of the table: credit notes used up, by money paid back or otherwise"
+  },
+  "periodCheckMoveReopened": "Payment undone",
+  "@periodCheckMoveReopened": {
+    "description": "a row of the table: payments taken off an invoice again"
+  },
+  "periodCheckMoveVoided": "Voided",
+  "@periodCheckMoveVoided": {
+    "description": "a row of the table: cancelled invoices"
+  },
+  "periodCheckMoveWrittenOff": "Written off",
+  "@periodCheckMoveWrittenOff": {
+    "description": "a row of the table: amounts given up"
+  },
+  "periodCheckNeverSent": "{number} has not been sent yet.",
+  "@periodCheckNeverSent": {
+    "description": "a line of the exports: the accountant has not received this document; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckNoNumber": "A document",
+  "@periodCheckNoNumber": {
+    "description": "stands in for the number of a document the server could not name"
+  },
+  "periodCheckNoPosting": "{number} ({amount}) has no entry in the books.",
+  "@periodCheckNoPosting": {
+    "description": "a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckNotChecked": "Not everything could be checked. This does not mean that the period adds up.",
+  "@periodCheckNotChecked": {
+    "description": "the result when at least one part has no answer: it must not be read as good"
+  },
+  "periodCheckNotLogged": "This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.",
+  "@periodCheckNotLogged": {
+    "description": "under the exports when neither accounting periods nor accounting systems are switched on"
+  },
+  "periodCheckNothing": "No amounts in this period.",
+  "@periodCheckNothing": {
+    "description": "shown instead of a table when no customer owed or paid anything in the period"
+  },
+  "periodCheckOpening": "Owed at the start",
+  "@periodCheckOpening": {
+    "description": "first row of the table: what customers owed on the first morning of the period"
+  },
+  "periodCheckOtherSite": "{number} is in the books of another site.",
+  "@periodCheckOtherSite": {
+    "description": "known and correct: a document that is in the books of another site; the number is the document's own reference",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckOtherSites": "{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}",
+  "@periodCheckOtherSites": {
+    "description": "known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckPartChecks": "Standing checks",
+  "@periodCheckPartChecks": {
+    "description": "name of the fourth part: the checks that always hold for the records"
+  },
+  "periodCheckPartExports": "Sent to the accountant",
+  "@periodCheckPartExports": {
+    "description": "name of the fifth part: what the accountant has received"
+  },
+  "periodCheckPartFailed": "This part could not be checked. Run the check again.",
+  "@periodCheckPartFailed": {
+    "description": "under a part that has no answer"
+  },
+  "periodCheckPartPostings": "Entries in the books",
+  "@periodCheckPartPostings": {
+    "description": "name of the second part: each document has its entry in the books"
+  },
+  "periodCheckPartProvider": "Provider payments",
+  "@periodCheckPartProvider": {
+    "description": "name of the third part: money taken by a payment provider such as a card service"
+  },
+  "periodCheckPartReceivables": "Customer balances",
+  "@periodCheckPartReceivables": {
+    "description": "name of the first part: what customers owe"
+  },
+  "periodCheckPeriodChange": "Change the period",
+  "@periodCheckPeriodChange": {
+    "description": "name of the button that opens the calendar to choose the period"
+  },
+  "periodCheckReadAt": "Checked on {when}",
+  "@periodCheckReadAt": {
+    "description": "when the shown check was read, a date and a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckReconstructed": "Some figures are older than the record of changes. They were worked out from the documents.",
+  "@periodCheckReconstructed": {
+    "description": "a note: the record of changes began later than the period, so earlier figures come from the documents"
+  },
+  "periodCheckRun": "Check this period",
+  "@periodCheckRun": {
+    "description": "button that starts the check of the chosen period"
+  },
+  "periodCheckRunning": "Checking the period…",
+  "@periodCheckRunning": {
+    "description": "shown while the server works out the check, which can take several seconds"
+  },
+  "periodCheckScope": "Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only {site}.",
+  "@periodCheckScope": {
+    "description": "shown when the business has more than one site: which parts cover what",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckSeeProvider": "{count, plural, one{1 payment is listed under the provider payments.} other{{count} payments are listed under the provider payments.}}",
+  "@periodCheckSeeProvider": {
+    "description": "under the standing checks: these differences are the payments listed under the provider payments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckShorter": "Choose a shorter period",
+  "@periodCheckShorter": {
+    "description": "button beside a check that could not be read: opens the calendar"
+  },
+  "periodCheckShowAll": "{count, plural, one{Show 1 line} other{Show all {count} lines}}",
+  "@periodCheckShowAll": {
+    "description": "button under a long list: shows every line",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCheckStateClean": "Adds up",
+  "@periodCheckStateClean": {
+    "description": "state of one part without a difference"
+  },
+  "periodCheckStateNotChecked": "Not checked",
+  "@periodCheckStateNotChecked": {
+    "description": "state of one part that has no answer"
+  },
+  "periodCheckStateNotLogged": "Not recorded",
+  "@periodCheckStateNotLogged": {
+    "description": "state of the exports when the business keeps no record of them, which is a setting"
+  },
+  "periodCheckTaxOtherMonth": "{number}: {amount} of tax belongs to another month.",
+  "@periodCheckTaxOtherMonth": {
+    "description": "known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTitle": "Does the period add up?",
+  "@periodCheckTitle": {
+    "description": "heading of the check on the accounting page and in the hand-over: whether the figures of a period agree"
+  },
+  "periodCheckUnchanged": "Nothing has changed since the check of {when}.",
+  "@periodCheckUnchanged": {
+    "description": "after running the check again: the books say the same as before",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckUnknown": "Something this version of the app does not know. It counts as not checked; update the app.",
+  "@periodCheckUnknown": {
+    "description": "a line that a newer server sent and this version has no words for"
+  },
+  "periodCheckUnspent": "Received and not used yet: {opening} at the start, {closing} at the end",
+  "@periodCheckUnspent": {
+    "description": "a line of its own under the table: money received from customers that pays no invoice yet, at the start and at the end",
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
+  },
   "periodReservationsEmpty": "No booking in these months.",
   "@periodReservationsEmpty": {
     "description": "#2578 the bookings behind the capacity figure"
@@ -46194,6 +46810,15 @@
   "@planBookForLabel": {
     "description": "Member picker label in the booking sheet (#106, admins only)"
   },
+  "planBookedForDone": "Reserved for {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Sent to {name} for confirmation.",
   "@planBookedForPending": {
     "description": "Snackbar after booking for another member",
@@ -46362,6 +46987,30 @@
   "@planLevelLabel": {
     "description": "Label of the level dropdown above the live plan"
   },
+  "planLevelMonth": "{share} · {amount} a month",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} a month incl. VAT",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Level",
   "@planLevelTooltip": {
     "description": "Tooltip of the compact level-picker dropdown in the plan header"
@@ -46397,6 +47046,10 @@
   "planNoSeats": "This level has no seats yet.",
   "@planNoSeats": {
     "description": "List-view empty state when the level has no seats (#104)"
+  },
+  "planNone": "No plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
   },
   "planNowButton": "Now",
   "@planNowButton": {
@@ -52826,7 +53479,11 @@
   "@registerPaymentDone": {
     "description": "Shown as a text in register payment sheet (money)."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
+  "registerPaymentDoneNoAccount": "Payment registered.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },
@@ -55842,7 +56499,7 @@
   "@roomRentInvalid": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Rented floor: its rooms are booked only inside a rental",
+  "roomRentLevelExternal": "We rent this floor from someone else",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },
@@ -57274,6 +57931,142 @@
         "type": "String"
       },
       "target": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientAction": "Add a client",
+  "@sessionAddClientAction": {
+    "description": "the roster: the one button that adds a client to a class, and the title of its sheet"
+  },
+  "sessionAddClientBook": "Book",
+  "@sessionAddClientBook": {
+    "description": "the submit that books the client without checking them in"
+  },
+  "sessionAddClientBooked": "{name} is booked.",
+  "@sessionAddClientBooked": {
+    "description": "notice after booking a client into a class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientBooks": "Books {name} for {when}",
+  "@sessionAddClientBooks": {
+    "description": "adding a client before the check-in opens: a booking only, with the day and time of the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientChecksIn": "Books and checks in now",
+  "@sessionAddClientChecksIn": {
+    "description": "adding a client once the check-in is open: booked and checked in in one step"
+  },
+  "sessionAddClientFull": "The class is full.",
+  "@sessionAddClientFull": {
+    "description": "adding a client to a full class where nobody can wait"
+  },
+  "sessionAddClientHasPlace": "{name} has a place in this class already.",
+  "@sessionAddClientHasPlace": {
+    "description": "the chosen client is booked in the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientIsWaiting": "{name} is on the waiting list of this class.",
+  "@sessionAddClientIsWaiting": {
+    "description": "the chosen client waits for a place in the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientNeedsPass": "Nothing pays for this class: {name} cannot be booked without a pass.",
+  "@sessionAddClientNeedsPass": {
+    "description": "the client holds nothing that pays and the place may not stay open",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientNew": "the new client",
+  "@sessionAddClientNew": {
+    "description": "stands for the name of a new client while none is typed, inside \"Books {name} for …\""
+  },
+  "sessionAddClientOpen": "Nothing pays yet · {amount} open",
+  "@sessionAddClientOpen": {
+    "description": "nothing the client holds pays: the amount of the class stays open; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientOpens": "You can add somebody once the check-in opens: {when}",
+  "@sessionAddClientOpens": {
+    "description": "for staff who check people in but do not book for clients, before the check-in opens",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientPays": "Pays with: {payer}",
+  "@sessionAddClientPays": {
+    "description": "what pays for the class: the name of the pass or membership",
+    "placeholders": {
+      "payer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientPaysLeft": "{count, plural, one{Pays with: {payer} · {count} left} other{Pays with: {payer} · {count} left}}",
+  "@sessionAddClientPaysLeft": {
+    "description": "what pays for the class, with the classes left on it before this booking",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "payer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientReading": "Reading what happens now",
+  "@sessionAddClientReading": {
+    "description": "read aloud for the grey line while the sheet asks what adding the client does"
+  },
+  "sessionAddClientWait": "Add to the waiting list",
+  "@sessionAddClientWait": {
+    "description": "the submit that puts the client on the waiting list"
+  },
+  "sessionAddClientWaiting": "{name} is on the waiting list, position: {position}",
+  "@sessionAddClientWaiting": {
+    "description": "notice after a full class put the client on its waiting list [not a count: position], a place in the line",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionAddClientWaits": "The class is full: {name} goes on the waiting list",
+  "@sessionAddClientWaits": {
+    "description": "adding a client to a full class that has a waiting list",
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
@@ -59764,10 +60557,6 @@
         "type": "String"
       }
     }
-  },
-  "sessionWalkInAction": "Add a walk-in",
-  "@sessionWalkInAction": {
-    "description": "#3635 the roster: add someone who walks in"
   },
   "sessionWalkInDone": "{name} is added and checked in.",
   "@sessionWalkInDone": {
@@ -64933,6 +65722,40 @@
   "@spaceRentalAddLine": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalAllTaken": "Every date is taken. Choose another time or another place.",
+  "@spaceRentalAllTaken": {
+    "description": "A repeated rental without one free date"
+  },
+  "spaceRentalAmount": "{line} = {amount}",
+  "@spaceRentalAmount": {
+    "description": "The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalAmountVat": "{line} = {amount} incl. VAT {rate} (net {net})",
+  "@spaceRentalAmountVat": {
+    "description": "The price of a rental, VAT inside, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency, rate the VAT rate, formatted with its percent sign, net the total without VAT, formatted",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalBadBand": "A band starts at 1 or more and ends at or after its start.",
   "@spaceRentalBadBand": {
     "description": "#4720 a place's rate card"
@@ -64970,33 +65793,50 @@
   "@spaceRentalBandsOverlap": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalCharged": "Charged {amount}: {line}",
-  "@spaceRentalCharged": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
-  },
-  "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
-  "@spaceRentalChargedOf": {
-    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "line": {
-        "type": "String"
-      }
-    }
+  "spaceRentalChoosePlace": "Choose what you rent out.",
+  "@spaceRentalChoosePlace": {
+    "description": "Problem under the place field of the rent-out form when nothing is chosen"
   },
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
+  "@spaceRentalDates": {
+    "description": "How many dates of a repeated rental are booked, before their price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalDatesNoPrice": "No rental price for this length on: {dates}",
+  "@spaceRentalDatesNoPrice": {
+    "description": "Above the Rent out button: dates of a repeated rental that have no price",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesTaken": "{taken, plural, one{{taken} of {all} dates is taken} other{{taken} of {all} dates are taken}}: {dates}",
+  "@spaceRentalDatesTaken": {
+    "description": "Above the price of a repeated rental: the dates the place is already booked on, which are left out",
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesWait": "Choose the last day to see the dates and the price.",
+  "@spaceRentalDatesWait": {
+    "description": "Shown above the Rent out button while the last day of a repeat is missing or not possible"
   },
   "spaceRentalDone": "Rented to {customer}; the price is charged to their account.",
   "@spaceRentalDone": {
@@ -65006,6 +65846,10 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalEndNotAfterStart": "Choose an end after the start.",
+  "@spaceRentalEndNotAfterStart": {
+    "description": "Problem under the field Until of the rent-out form"
   },
   "spaceRentalEnds": "Ends {when}",
   "@spaceRentalEnds": {
@@ -65037,17 +65881,76 @@
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalFloorNoPrice": "{floor} has no rental price for this length.",
+  "@spaceRentalFloorNoPrice": {
+    "description": "Renting out a whole site: one of its floors has no price for this length",
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorNotLeased": "{place} stands on a floor you rent from someone else, and no active lease is recorded.",
+  "@spaceRentalFloorNotLeased": {
+    "description": "Refusal: the place is on a floor the business rents itself and no active lease is recorded",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFloorWhole": "You rent this floor from someone else: rent out its rooms one by one, not the whole floor.",
+  "@spaceRentalFloorWhole": {
+    "description": "Refusal: a rented floor cannot be rented out as a whole"
+  },
+  "spaceRentalLeaseEnds": "Your lease of {place} ends on {date}. Choose an end on or before that day.",
+  "@spaceRentalLeaseEnds": {
+    "description": "Refusal: the rental ends after the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseRefuses": "Your lease of {place} does not cover this rental.",
+  "@spaceRentalLeaseRefuses": {
+    "description": "Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLeaseStarts": "Your lease of {place} starts on {date}. Choose a start on or after that day.",
+  "@spaceRentalLeaseStarts": {
+    "description": "Refusal: the rental starts before the business's own lease of the room",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "spaceRentalLength": "Length",
   "@spaceRentalLength": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalLengthAsPicked": "As picked",
-  "@spaceRentalLengthAsPicked": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalLengthCount": "How many",
   "@spaceRentalLengthCount": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLengthInvalid": "This length is not possible. Enter a whole number from 1.",
+  "@spaceRentalLengthInvalid": {
+    "description": "Problem under the field How many of the rent-out form: nothing, zero, or a length that is too long"
+  },
+  "spaceRentalLengthUntil": "Until a time",
+  "@spaceRentalLengthUntil": {
+    "description": "First choice of the field Length in the rent-out form: no length, the rental ends at the time in the field Until"
   },
   "spaceRentalLineEach": "{unit} {band}: {price} each",
   "@spaceRentalLineEach": {
@@ -65103,21 +66006,69 @@
   "@spaceRentalModeWhole": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalNewCustomer": "New customer",
+  "@spaceRentalNewCustomer": {
+    "description": "Button under the customer field of the rent-out form: opens the form of a new billing customer"
+  },
   "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
   "@spaceRentalNoFee": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalNoMatch": "No place with this name.",
+  "@spaceRentalNoMatch": {
+    "description": "Shown when the search finds nothing in the list of places to rent out"
+  },
+  "spaceRentalNoPlaces": "You have no place to rent out yet. Add a floor to your plan first.",
+  "@spaceRentalNoPlaces": {
+    "description": "Shown in the rent-out form when the business has no floor plan yet"
   },
   "spaceRentalOff": "Renting out spaces is switched off in this business.",
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOwnFloor": "It is our own floor",
+  "@spaceRentalOwnFloor": {
+    "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
+  },
+  "spaceRentalPageHint": "Rent a place, a floor or a whole site to a customer, and see the price before you confirm.",
+  "@spaceRentalPageHint": {
+    "description": "Page of renting out: what its Rent out button does"
+  },
+  "spaceRentalPageTitle": "Rooms and rentals",
+  "@spaceRentalPageTitle": {
+    "description": "Title of the page of what the business rents out and what it rents, and its menu entry"
+  },
+  "spaceRentalPastDay": "Choose today or a later day.",
+  "@spaceRentalPastDay": {
+    "description": "Problem under the day of the rent-out form when it lies before today"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceColumn": "Place",
+  "@spaceRentalPlaceColumn": {
+    "description": "Column: the place rented out"
+  },
+  "spaceRentalPlaceSearch": "Search for a place",
+  "@spaceRentalPlaceSearch": {
+    "description": "Label of the search box over the list of places to rent out"
+  },
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalPlacesAndPrices": "Places and prices",
+  "@spaceRentalPlacesAndPrices": {
+    "description": "Heading over the places with their rental prices"
+  },
+  "spaceRentalPriceChanged": "The price has changed in the meantime. Check the new price, then rent it out.",
+  "@spaceRentalPriceChanged": {
+    "description": "Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it"
+  },
+  "spaceRentalPriceWaits": "Choose a place and a time to see the price.",
+  "@spaceRentalPriceWaits": {
+    "description": "Shown above the Rent out button while the place or the time is still missing"
   },
   "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
   "@spaceRentalPrices": {
@@ -65132,9 +66083,17 @@
   "@spaceRentalPricesHint": {
     "description": "#4690 renting out a space"
   },
-  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.",
+  "spaceRentalPricesOfParent": "By the prices of the place it belongs to.",
+  "@spaceRentalPricesOfParent": {
+    "description": "Under the price of a rental: the place has no prices of its own and is charged by those of the place it belongs to"
+  },
+  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.",
   "@spaceRentalRateCardHint": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalRecordLease": "Record the lease",
+  "@spaceRentalRecordLease": {
+    "description": "Button after that refusal: opens the rented rooms, where the lease of the room is recorded"
   },
   "spaceRentalRemoveLine": "Remove this price",
   "@spaceRentalRemoveLine": {
@@ -65143,6 +66102,89 @@
   "spaceRentalRentOut": "Rent out",
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalRentedFloors": "Rented floors",
+  "@spaceRentalRentedFloors": {
+    "description": "Entry of We rent: the floors the business rents from others, with their rooms"
+  },
+  "spaceRentalRepeatBeforeStart": "Choose a last day that is not before the first.",
+  "@spaceRentalRepeatBeforeStart": {
+    "description": "Problem under Last day"
+  },
+  "spaceRentalRepeatMonthly": "Monthly",
+  "@spaceRentalRepeatMonthly": {
+    "description": "Choice of the field Repeats: once a month"
+  },
+  "spaceRentalRepeatOverlap": "This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.",
+  "@spaceRentalRepeatOverlap": {
+    "description": "Problem under Last day: two dates of the repeat would overlap"
+  },
+  "spaceRentalRepeatTooMany": "{count, plural, one{At most {count} date can be rented at once.} other{At most {count} dates can be rented at once.}} Choose an earlier last day.",
+  "@spaceRentalRepeatTooMany": {
+    "description": "Problem under Last day: the repeat holds more dates than one request books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalRepeatUntil": "Last day",
+  "@spaceRentalRepeatUntil": {
+    "description": "Field beside Repeats: the last day a repeated rental may fall on"
+  },
+  "spaceRentalRepeats": "Repeats",
+  "@spaceRentalRepeats": {
+    "description": "Field of the rent-out form: how often the rental is booked again"
+  },
+  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
+  "@spaceRentalRoomMembersOnly": {
+    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesDone": "{count, plural, one{{count} date} other{{count} dates}} rented to {customer}; the price of each is charged to their account.",
+  "@spaceRentalSeriesDone": {
+    "description": "Notice after a repeated rental was booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesLeftOut": "Not booked, the place is taken: {dates}",
+  "@spaceRentalSeriesLeftOut": {
+    "description": "Added to that notice: the dates that were left out",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesRefused": "{date}: {reason} No date was booked.",
+  "@spaceRentalSeriesRefused": {
+    "description": "A repeated rental was refused because of one date: the date and the reason, a whole sentence",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSetPrice": "Set the price",
+  "@spaceRentalSetPrice": {
+    "description": "Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices"
+  },
+  "spaceRentalShowUnpriced": "Show places without a price",
+  "@spaceRentalShowUnpriced": {
+    "description": "Switch under the list of places to rent out"
   },
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {
@@ -65156,6 +66198,14 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalToCome": "Rentals to come",
+  "@spaceRentalToCome": {
+    "description": "Heading over the places rented out from now on"
+  },
+  "spaceRentalToComeNone": "No rental to come.",
+  "@spaceRentalToComeNone": {
+    "description": "Under Rentals to come while there is none"
   },
   "spaceRentalUnitFlat": "booking",
   "@spaceRentalUnitFlat": {
@@ -65190,9 +66240,25 @@
       }
     }
   },
+  "spaceRentalWeRent": "We rent",
+  "@spaceRentalWeRent": {
+    "description": "Part of that page: the lease and the floors the business rents from others"
+  },
+  "spaceRentalWeRentOut": "We rent out",
+  "@spaceRentalWeRentOut": {
+    "description": "Part of that page: the places, their prices and the rentals to come"
+  },
+  "spaceRentalWholeFloor": "The whole floor",
+  "@spaceRentalWholeFloor": {
+    "description": "Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself"
+  },
   "spaceRentalWholeSite": "Whole site",
   "@spaceRentalWholeSite": {
     "description": "#4994 a choice of the rental form: the whole site with all its levels, before the site name."
+  },
+  "spaceRentalWithoutPrice": "Without a price",
+  "@spaceRentalWithoutPrice": {
+    "description": "Heading in the list of places to rent out, above those that have no price"
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {
@@ -65623,9 +66689,59 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneNoVatCharged": "No VAT is charged: {reason}",
+  "@standaloneNoVatCharged": {
+    "description": "Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromItem": "{rate} · from the item",
+  "@standaloneRateFromItem": {
+    "description": "A VAT rate of a line (20 %) that its item brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromService": "{rate} · from the service",
+  "@standaloneRateFromService": {
+    "description": "A VAT rate of a line (20 %) that its service brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateUsual": "{rate} · the business’s usual rate",
+  "@standaloneRateUsual": {
+    "description": "The VAT rate a line has when none is chosen: the usual one of the business, with its figure",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneUnitDaysCount": "{count, plural, one{{count} day} other{{count} days}}",
   "@standaloneUnitDaysCount": {
     "description": "#5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitFlatRate": "flat rate",
+  "@standaloneUnitFlatRate": {
+    "description": "Unit of a line sold at one price for the whole"
+  },
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
+  "@standaloneUnitFlatRatesCount": {
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",
@@ -65661,6 +66777,16 @@
       }
     }
   },
+  "standaloneUnitMonthsCount": "{count, plural, one{{count} month} other{{count} months}}",
+  "@standaloneUnitMonthsCount": {
+    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "piece",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
@@ -65668,6 +66794,26 @@
   "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
   "@standaloneUnitPiecesCount": {
     "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitWeeksCount": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "@standaloneUnitWeeksCount": {
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitYearsCount": "{count, plural, one{{count} year} other{{count} years}}",
+  "@standaloneUnitYearsCount": {
+    "description": "A line's quantity in years, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",
@@ -69503,6 +70649,97 @@
     "description": "#5225 where is it: what went out to a place outside (a customer, a loss); quantity arrives formatted with its unit",
     "placeholders": {
       "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckChargesLine": "{count, plural, one{1 charge for {name}, {amount}, was never booked} other{{count} charges for {name}, {amount}, were never booked}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Book it} other{Book them}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Booked for {name}.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Drop it} other{Drop them}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Dropped. Nothing was booked for {name}.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Nothing was changed. Try again.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 request still waits} other{{count} requests still wait}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 request still waits} other{{count} requests still wait}} for {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 payment from {name}, {amount}, was never booked} other{{count} payments from {name}, {amount}, were never booked}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
         "type": "String"
       }
     }
@@ -76518,6 +77755,56 @@
   "unblockAction": "Unblock",
   "@unblockAction": {
     "description": "Shown as a text in blocked people card (me)."
+  },
+  "unchosenPlansClear": "Take these plans away",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, one{1 person has no plan now.} other{{count} people have no plan now.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, one{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "The plans are still there. Try again.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "See them",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Plans nobody chose",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, one{1 change waits for a decision.} other{{count} changes wait for a decision.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "unitConversionAuthored": "Written by you",
   "@unitConversionAuthored": {

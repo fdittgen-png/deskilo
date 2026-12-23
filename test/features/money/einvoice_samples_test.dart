@@ -318,10 +318,18 @@ const _paidBy = {'card': 'card', 'cash': 'cash', 'wallet': 'paypal'};
 /// The formats that state the payment means: a sample of each per method.
 const _paidFormats = ['en16931-ubl', 'en16931-cii', 'peppol-bis', 'xrechnung', 'cius-ro'];
 
+/// The national formats, each with the methods it has a statement of its own for: SdI's list holds no online wallet.
+const _paidNationally = {
+  'fatturapa': ['card', 'cash'],
+  'ksef-fa3': ['card', 'cash', 'wallet'],
+};
+
 /// The samples that state a payment method, validated beside the format ones.
 final _paidSamples = {
   for (final format in _paidFormats)
     for (final name in _paidBy.keys) '$format-$name.xml',
+  for (final MapEntry(key: format, value: names) in _paidNationally.entries)
+    for (final name in names) '$format-$name.xml',
 };
 
 /// #4162 — the measured-line samples, validated beside the format ones.
@@ -495,28 +503,30 @@ Future<Map<String, Uint8List>> _samples() async {
     colorProfile: File('assets/pdf/sRGB2014.icc').readAsBytesSync(),
     baseFont: _ttf('assets/fonts/Roboto-Regular.ttf'),
     boldFont: _ttf('assets/fonts/Roboto-Bold.ttf')));
-  final fatturaPa = buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
+  // each national sample, for an order paid by the method the server calls [word] ('' : none known)
+  String fatturaPa([String word = '']) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
       currency: 'EUR',
       percent: 22,
       gross: 24400,
       net: 20000,
-    ),
+    ).copyWith(paymentMethod: word),
     seller: _sellerIt,
     buyer: _buyerIt,
     lineText: _line,
     iban: 'IT60X0542811101000000123456',
     dueDate: DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
-  final ksef = buildChannelEInvoiceXml(EInvoiceFormat.ksefFa3, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
+  // [bare]: without due date and account, as an invoice settled at the counter
+  String ksef({String word = '', bool bare = false}) => buildChannelEInvoiceXml(EInvoiceFormat.ksefFa3, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
       currency: 'PLN',
       percent: 23,
       gross: 24600,
       net: 20000,
-    ),
+    ).copyWith(paymentMethod: word),
     seller: _sellerPl,
     buyer: _buyerPl,
     lineText: _line,
-    iban: 'PL61109010140000071219812874',
-    dueDate: DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
+    iban: bare ? '' : 'PL61109010140000071219812874',
+    dueDate: bare ? null : DateTime(2026, 10, 30), reference: ActiveTaxReference.current));
   // #4162 -- the national profiles with the measured line: 0.75 kg at 12.00
   // net (9.00); the schemas validate its decimal quantity, unit and price.
   Invoice measuredNational(String currency, double percent, int tax) =>
@@ -776,8 +786,12 @@ Future<Map<String, Uint8List>> _samples() async {
         _nationalInvoice(currency: 'RON', percent: 19, gross: 23800, net: 20000).copyWith(paymentMethod: word),
         _sellerRo, _buyerRo, 'RO49AAAA1B31007593840000')),
     },
-    'fatturapa.xml': utf8.encode(fatturaPa),
-    'ksef-fa3.xml': utf8.encode(ksef),
+    'fatturapa.xml': utf8.encode(fatturaPa()),
+    'ksef-fa3.xml': utf8.encode(ksef()),
+    for (final name in _paidNationally['fatturapa']!)
+      'fatturapa-$name.xml': utf8.encode(fatturaPa(_paidBy[name]!)),
+    for (final name in _paidNationally['ksef-fa3']!)
+      'ksef-fa3-$name.xml': utf8.encode(ksef(word: _paidBy[name]!, bare: name == 'cash')),
     'fatturapa-measured.xml': utf8.encode(fatturaPaMeasured),
     'ksef-fa3-measured.xml': utf8.encode(ksefMeasured),
     'fatturapa-credit-note.xml': utf8.encode(fatturaPaCredit),

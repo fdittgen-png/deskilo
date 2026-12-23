@@ -8,12 +8,14 @@ part of 'member_display_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// member id → display name for the active workspace.
+/// member id → display name for the active workspace: the member's own name,
+/// else the one a wired source knows it by.
 
 @ProviderFor(memberNames)
 final memberNamesProvider = MemberNamesProvider._();
 
-/// member id → display name for the active workspace.
+/// member id → display name for the active workspace: the member's own name,
+/// else the one a wired source knows it by.
 
 final class MemberNamesProvider
     extends
@@ -25,7 +27,8 @@ final class MemberNamesProvider
     with
         $FutureModifier<Map<String, String>>,
         $FutureProvider<Map<String, String>> {
-  /// member id → display name for the active workspace.
+  /// member id → display name for the active workspace: the member's own name,
+  /// else the one a wired source knows it by.
   MemberNamesProvider._()
     : super(
         from: null,
@@ -52,7 +55,7 @@ final class MemberNamesProvider
   }
 }
 
-String _$memberNamesHash() => r'004c24caf27181af8978ae9eade5c76d7b3a50e3';
+String _$memberNamesHash() => r'cf2e9aa83fb2106fa0937b3c81a5a8fb9325687f';
 
 /// user id → profile for the active workspace's members (#224): the
 /// directory derives statuses from `last_seen_at` and shows the WhatsApp

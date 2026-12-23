@@ -484,17 +484,17 @@ String accountantSourceDigest(
 
 /// #1640 — the file and its report as ONE archive, so they cannot be
 /// separated on the way to the accountant: [csvName] and `report.json`,
-/// whose `file.sha256` names the CSV's bytes exactly.
+/// whose `file.sha256` names the CSV's bytes exactly, and the texts [beside] them by file name.
 Uint8List accountantHandoffArchive({
   required String csv,
   required String csvName,
-  required AccountantHandoff report,
+  required AccountantHandoff report, Map<String, String> beside = const {},
 }) {
   final archive = Archive();
   void add(String path, List<int> bytes) =>
-      archive.addFile(
-          ArchiveFile(path, bytes.length, bytes)..lastModTime = kZipEntryTime);
+      archive.addFile(ArchiveFile(path, bytes.length, bytes)..lastModTime = kZipEntryTime);
   add(csvName, utf8.encode(csv));
   add('report.json', utf8.encode(report.toPrettyJson()));
+  beside.forEach((name, text) => add(name, utf8.encode(text)));
   return Uint8List.fromList(ZipEncoder().encode(archive));
 }

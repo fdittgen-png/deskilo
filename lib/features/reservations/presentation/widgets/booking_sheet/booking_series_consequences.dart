@@ -173,7 +173,7 @@ class _MonthAllowanceLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
       switch (ref.watch(memberStatementProvider(memberId, period))) {
-        AsyncData(value: final s?) => Text(
+        AsyncData(value: final s?) when s.hasAllowance => Text(
           context.l10n.seriesPreviewMonthAllowance(
             monthLabel,
             s.remainingHalfDays,

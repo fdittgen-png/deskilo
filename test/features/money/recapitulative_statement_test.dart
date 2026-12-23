@@ -126,4 +126,48 @@ void main() {
       '2026-09,DE,123456789,"Kunde, GmbH",-15.05,1\r\n',
     );
   });
+
+  test('a customer\'s name stays text in the CSV, and the amount a number', () {
+    String row(String customer) => recapitulativeCsv([
+      RecapitulativeLine(
+        period: '2026-09',
+        country: 'DE',
+        vatNumber: '123456789',
+        customer: customer,
+        netCents: -1505,
+        invoices: 1,
+      ),
+    ]).split('\r\n')[1];
+    String written(String cell) => '2026-09,DE,123456789,$cell,-15.05,1';
+    expect(row('=Kunde'), written("'=Kunde"));
+    expect(row('@Kunde'), written("'@Kunde"));
+    expect(row('+Kunde, GmbH'), written('"\'+Kunde, GmbH"'));
+    expect(row('+49 30 123456'), written('+49 30 123456'));
+    expect(row('Kunde'), written('Kunde'));
+  });
+
+  test('a customer\'s name with a separator in it stays text in the CSV', () {
+    String cell(String customer) {
+      final csv = recapitulativeCsv([
+        RecapitulativeLine(
+          period: '2026-09',
+          country: 'DE',
+          vatNumber: '123456789',
+          customer: customer,
+          netCents: -1505,
+          invoices: 1,
+        ),
+      ]);
+      const before = '2026-09,DE,123456789,';
+      return csv.substring(csv.indexOf(before) + before.length, csv.length - ',-15.05,1\r\n'.length);
+    }
+
+    expect(cell('Anna;=1+1'), "Anna;'=1+1");
+    expect(cell('Anna; "=1+1'), '"Anna; ""\'=1+1"');
+    expect(cell('Anna\r=1+1'), '"Anna\r\'=1+1"');
+    expect(cell('Anna\n@x'), '"Anna\n\'@x"');
+    for (final same in ['Anna; Berta', '+33 6 12 34 56 78', 'Jean-Pierre', 'a - b']) {
+      expect(cell(same), same);
+    }
+  });
 }

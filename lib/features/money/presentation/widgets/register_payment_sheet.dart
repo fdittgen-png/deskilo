@@ -24,6 +24,7 @@ import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/payment_method.dart';
 import '../../providers/money_providers.dart';
+import '../customer_name_text.dart';
 
 /// What the sheet holds when Register is pressed; two alike are one payment.
 typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn, String note});
@@ -156,6 +157,9 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     });
     final entry = (amountMinor: cents, method: _method, paidOn: paidOn, note: _note.text.trim());
     final record = widget.target?.record;
+    // somebody without an account is not said to confirm it
+    final noAccount = widget.target == null &&
+        ref.read(membersWithoutAccountProvider).contains(memberId);
     String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
@@ -193,7 +197,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     Navigator.of(context).pop(true);
     AppSnack.success(
       context,
-      l10n.registerPaymentDone,
+      noAccount ? l10n.registerPaymentDoneNoAccount : l10n.registerPaymentDone,
     );
   }
 
@@ -205,7 +209,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
       key: const ValueKey('register-payment-member'),
       value: _memberId,
       label: l10n.registerPaymentMember,
-      items: [for (final m in members) (m.id, names[m.id] ?? m.id)],
+      items: [for (final m in members) (m.id, customerNameText(context.l10n, names[m.id]))],
       itemKey: (id) => ValueKey('register-payment-member-$id'),
       onChanged: (v) => setState(() => _memberId = v),
     );

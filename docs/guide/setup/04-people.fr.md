@@ -214,7 +214,7 @@ Vous voulez réserver, facturer et gérer pour quelqu’un qui n’a pas encore 
 **Étapes**
 
 1. Activez **Profils gérés** dans [Fonctionnalités](app:/features).
-2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité.
+2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Quand la personne est prête, ouvrez sa page et choisissez **Remettre à la personne**. Cela crée un code personnel lié au profil.
 
 **Bon à savoir**
@@ -356,7 +356,7 @@ Vous voulez que vos premiers membres s’en sortent sans vous solliciter. Ce que
 
 **Bon à savoir**
 
-- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Un paiement que vous enregistrez pour quelqu’un sans compte attend vos valideurs à la place.
+- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Une personne sans compte ne peut pas confirmer : une réservation que vous faites pour elle est valable aussitôt, et une prestation ou un paiement est comptabilisé aussitôt, sauf si une de vos règles de validation demande quelqu’un d’autre.
 - Les membres qui n’utilisent pas les notifications push retrouvent tout sous **Événements**.
 - À la première visite de Réserver, la carte **Premiers pas** montre aux propriétaires ce qui manque encore. Les membres ont leurs propres petites astuces. Voir [La carte Premiers pas et les astuces](help:user.start.get-started).
 

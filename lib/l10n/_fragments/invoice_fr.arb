@@ -1144,7 +1144,7 @@
   "wizardTodoNone": "Plus rien d'ouvert.",
   "wizardWhoValidators": "Validateurs",
   "registerPaymentTitle": "Enregistrer un paiement",
-  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme, ou les valideurs si la personne n'a pas de compte ; il peut ensuite être rapproché d'une facture.",
+  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l'accord de quelqu'un d'autre. Il peut ensuite être rapproché d'une facture.",
   "registerPaymentMember": "Membre",
   "registerPaymentAmount": "Montant",
   "registerPaymentMethod": "Moyen",

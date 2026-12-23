@@ -866,6 +866,7 @@ Usted quiere reservar una plaza en nombre de un miembro. Los administradores pue
 
 **Conviene saber**
 
+- Para una persona sin cuenta, el botón dice **Reservar**: no puede confirmar, así que la reserva vale enseguida y un mensaje dice para quién es.
 - El miembro tiene que aceptar antes de que la reserva exista. Encuentra la solicitud en su Calendario y en sus notificaciones.
 - Una reserva hecha para otra persona nunca tiene el registro de llegada hecho y no se puede repetir.
 - El campo **Reservar para** solo aparece si el propietario permite que los administradores reserven para los miembros. Para una planta entera, el propietario decide quién puede asignarla.
@@ -2518,6 +2519,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
 - Pulse el icono PDF junto al mes para exportar la factura.
@@ -3065,7 +3067,7 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Pasos**
 
-1. En el plano, marque la planta como alquilada: en **Plantas** aparece «Planta alquilada: sus salas solo se reservan dentro de un alquiler».
+1. En el plano, abra **Reservable en su totalidad** en la planta y active **Otra persona nos alquila esta planta**; o actívelo en **Salas alquiladas**, en **Plantas**. Sus salas solo se reservan entonces dentro de un alquiler.
 2. Abra [Compras](https://fdittgen-png.github.io/deskilo/#/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.
@@ -3418,14 +3420,19 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 **Pasos**
 
-1. Abra **Facturas** y elija **Factura de cliente sin mes**.
-2. Elija el cliente, después la fecha del servicio y el vencimiento.
-3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras.
+1. Abra **Facturas**, toque **Nueva** y elija **Factura de bienes o servicios**. La otra opción, **Factura del mes de un miembro**, es para un mes de reservas y servicios; si su empresa solo puede usar una de las dos, se abre directamente.
+2. Elija el **cliente**. La lista muestra primero sus clientes de facturación y después los miembros; a partir de ocho nombres puede buscar por nombre o ciudad. **Nuevo cliente**, la última fila, añade uno y vuelve con él ya elegido. El nombre, la dirección y el número de IVA aparecen después bajo el campo y de nuevo en la factura comprobada; **Cambiar** abre la ficha de la que proceden. Indique después la fecha del servicio y el vencimiento.
+3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras. Un artículo trae su precio, **El precio incluye el impuesto** y su tipo. Bajo el precio figura su origen: **Precio negociado** con este cliente o **Precio de lista**.
 4. Elija **Revisar la factura**. La vista previa muestra los importes y el impuesto exactamente como se emitirán, o lo que aún falta.
 5. Elija **Emitir la factura** para confirmar. La factura se numera, se guarda tal como se emitió y se abre.
 
 **Conviene saber**
 
+- Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
+- El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
+- El precio acordado con un cliente se lee si la empresa usa presupuestos o pedidos; si no, la línea toma el precio de lista.
+- El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
@@ -4459,16 +4466,24 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 **Pasos**
 
 1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
-2. Abra [Tarifas de alquiler](https://fdittgen-png.github.io/deskilo/#/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, y toque el espacio. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
-3. En el plano, toque el espacio y luego **Alquilar**. Elija el inicio, el cliente de facturación y la **Duración**: **Como se eligió**, o un número de una unidad. La tarea muestra dónde termina el alquiler y lo que se cobra según qué línea. Toque **Alquilar**.
+2. Abra [Espacios y alquileres](https://fdittgen-png.github.io/deskilo/#/money/space-rental), en **Ventas y cobros** o desde la tarjeta **Tarifas de alquiler** en la página **Datos maestros**, y toque el espacio en **Espacios y tarifas**. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
+3. En la misma página, toque **Alquilar**; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
+4. Elija el **Cliente**, o toque **Nuevo cliente** para añadir uno, y el **Espacio de alquiler**: un espacio, una planta o una sede completa. La lista muestra lo que tiene tarifa; **Mostrar los espacios sin tarifa** muestra el resto.
+5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)».
+6. Para alquilar el espacio de nuevo cada semana o cada mes, elija **Semanalmente** o **Cada mes** en **Se repite**, y el **Último día**. El formulario nombra las fechas ocupadas, por ejemplo «3 de 24 fechas están ocupadas: …», y muestra el precio de las demás en conjunto.
+7. Toque **Alquilar**.
 
 **Conviene saber**
 
 - Una mesa, una oficina o un puesto sin precios propios no se cobra según los de su espacio superior, salvo que active **Usar los precios de …** en su tarifa.
-- Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.
+- Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler hasta una hora concreta, al total más bajo de las líneas del espacio.
 - Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
-- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar.
+- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
+- Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
+- Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: mover o cancelar una deja las demás. Un mes sin ese día toma su último día.
+- Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
+- **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para moverlo o cancelarlo. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
@@ -5298,7 +5313,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y ofrece **Las mías** solo si guarda una sala. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
-4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
+4. Cuando alguien viene sin reserva, o quiere una plaza en una sesión próxima, toque **Añadir un cliente**. Escriba al menos dos letras de su nombre y elija a la persona, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. La ficha dice qué ocurre ahora y qué paga. Con el registro de asistencia abierto, toque **Añadir y registrar la asistencia**: la persona queda reservada y registrada a la vez. Antes, quien reserva para clientes toca **Reservar**; si la clase está completa, **Añadir a la lista de espera**.
 
 **Conviene saber**
 
@@ -5398,17 +5413,20 @@ Acepte o rechace las solicitudes para unirse a una clase que esperan una decisi�
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Un profesional reserva una cita para un cliente desde el teléfono, en sus propias horas libres; el equipo reserva una con cualquier profesional.
+El equipo reserva para cualquier cliente una clase próxima, o una cita con cualquier profesional; un profesional reserva citas para clientes en sus propias horas libres.
 
 **Pasos**
 
-1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra.
-2. Escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
-3. En **Qué**, elija el servicio; en **Con quién**, el profesional.
-4. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra. Los servicios están en **Clases** y **Citas**.
+2. Para una clase, tóquela y luego una de sus próximas fechas: cada una muestra cuántas plazas están ocupadas. Elija al cliente o toque **Nuevo cliente**, lea qué ocurre y qué paga, y toque **Reservar**.
+3. Para una cita, escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
+4. En **Qué**, elija el servicio; en **Con quién**, el profesional. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
 
 **Conviene saber**
 
+- Reservar una clase para un cliente requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**.
+- Antes de reservar, la ficha nombra el bono o la afiliación que paga, o el importe que queda pendiente. Una clase completa pone al cliente en la lista de espera, que no gasta nada de un bono.
+- Una reserva no es una visita: el cliente cuenta como presente desde el registro de su asistencia.
 - Necesita el derecho **Reservar citas para mis clientes** para reservar con usted como profesional, o **Gestionar reservas de otros** o **Gestionar servicios y paquetes** para reservar con cualquier profesional. Nadie tiene el primero por defecto; un propietario lo concede en la gestión de roles.
 - Con el derecho para sus propios clientes, solo usted aparece en **Con quién**, y el servidor rechaza cualquier otro profesional: «Solo puede reservar sus propias citas.»
 - La búsqueda muestra solo nombres, con la última vez que tuvo al cliente en una sesión. No muestra ningún saldo ni expediente.
@@ -5714,7 +5732,9 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Conviene saber**
 
-- Hasta que usted elija, los nuevos miembros empiezan al 100 % con las reservas bloqueadas una vez agotado el derecho.
+- Hasta que usted elija, quien se une por su cuenta empieza al 100 % con las reservas bloqueadas una vez agotado el derecho. En un espacio sin plazas que reservar empieza sin plan.
+- Ponga el porcentaje a 0 y se lee **Sin plan**: los nuevos miembros no pagan entonces ninguna cuota mensual.
+- Una persona que usted añade empieza sin plan, salvo que elija uno en el formulario.
 - La suscripción propia de cada miembro se fija después, en la página del miembro.
 
 **Véase también:** [La suscripción de un miembro](#la-suscripción-de-un-miembro)
@@ -6268,6 +6288,8 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 
 **Conviene saber**
 
+- Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
+- Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](#límite-de-reservas) o más de una [reserva simultánea](#reservas-simultáneas).
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
@@ -6307,13 +6329,14 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 **Pasos**
 
 1. En [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members), pulse **Añadir un perfil gestionado**.
-2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**.
+2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
 3. Para corregir los datos más tarde, abra la ficha del miembro y elija **Editar identidad**.
 4. Cuando la persona esté lista, elija **Entregar a la persona**. Se crea un código personal vinculado a este perfil.
 5. ¿Ha cambiado de opinión antes de que se use el código? Elija **Revocar la entrega**.
 
 **Conviene saber**
 
+- Si su espacio pide aprobación para los cambios de plan, un plan elegido aquí también la espera: hasta entonces la persona no tiene plan.
 - Quien use el código se hace cargo del perfil, con sus reservas, facturas y suscripción, una vez que usted apruebe la membresía.
 - Nadie puede enviar un mensaje a un miembro gestionado, porque nadie lo leería.
 - La función debe estar activada en [Funciones](#un-interruptor-de-función).
@@ -8327,16 +8350,41 @@ Entrega a su gestor las facturas y los pagos del año.
 
 1. Abra [Registro de facturas](https://fdittgen-png.github.io/deskilo/#/invoice-register) y pulse **Exportación contable**.
 2. En **Exportación contable**, elija un formato, como **FEC (Francia, exigido en una inspección)**, **SAF-T (XML, internacional)**, **CSV contable**, **Pista de auditoría** o **Archivo del ejercicio (zip)**. La lista depende de su país; algunos países añaden el suyo, como **DATEV (Buchungsstapel)**.
-3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**.
+3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**. Si lleva libros en DesKilo, el CSV contable muestra primero [si el año cuadra](#cuadra-el-periodo).
 
 **Conviene saber**
 
+- Con el CSV contable, las diferencias solo salen después de marcar que las ha visto. Si los libros han cambiado desde la comprobación, repítala. Su resultado está en la carpeta como `period-check.json`.
 - Cada formato indica lo que pretende ser. «Para que su gestor lo importe y lo revise — no es una presentación» no es una declaración de impuestos.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
 - Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 
 **Véase también:** [Cuenta de IVA](#cuenta-de-iva) · [El registro de facturas](#el-registro-de-facturas)
+
+<!-- anchor: user.money.accounting.period-check -->
+### ¿Cuadra el periodo?
+
+**Público:** Propietario · Administrador/a de facturación
+
+Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.
+
+**Pasos**
+
+1. Abra [Contabilidad e IVA](https://fdittgen-png.github.io/deskilo/#/money/accounting) y vaya a **¿Cuadra el periodo?**.
+2. Pulse las fechas para elegir otro periodo y luego **Comprobar este periodo**. Un negocio grande espera unos segundos.
+3. Lea la primera línea, luego la tabla de cada moneda y luego las diferencias. Pulse una línea para abrir su documento.
+
+**Conviene saber**
+
+- Se comprueban cinco partes: **Saldos de clientes**, **Asientos contables**, **Pagos de proveedores de pago**, **Controles permanentes** y **Enviado al contable**. El periodo solo cuadra cuando cuadran las cinco.
+- **No comprobado** significa que una parte no se pudo leer. Nunca significa que esté bien. Repita la comprobación o elija un periodo más corto.
+- **Conocido y correcto** muestra lo que parece raro y está bien, como un impuesto que pertenece a otro mes.
+- **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
+- La comprobación solo muestra. No corrige nada ni crea asientos.
+- Con varias sedes, los asientos y las exportaciones se refieren solo a la sede elegida. Las demás partes se refieren a todo el negocio.
+
+**Véase también:** [Exportaciones contables](#exportaciones-contables) · [Transferencias](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 
 <!-- anchor: user.invoicing.transfers -->
 ### Transferencias: el vínculo digital con su sistema contable

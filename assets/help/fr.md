@@ -831,6 +831,7 @@ Vous voulez réserver une place au nom d'un membre. Les administrateurs peuvent 
 
 **Bon à savoir**
 
+- Pour une personne sans compte, le bouton indique **Réserver** : elle ne peut pas confirmer, la réservation est donc valable aussitôt et un message dit pour qui elle est faite.
 - Le membre doit accepter avant que la réservation existe. Il retrouve la demande dans son Calendrier et dans ses notifications.
 - Une réservation faite pour quelqu'un d'autre n'est jamais pointée et ne peut pas être répétée.
 - Le champ **Réserver pour** n'apparaît que si le propriétaire autorise les administrateurs à réserver pour des membres. Pour un niveau entier, le propriétaire décide qui peut l'attribuer.
@@ -2413,6 +2414,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
 - Touchez l'icône PDF à côté du mois pour exporter la facture.
@@ -2931,7 +2933,7 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 
 **Étapes**
 
-1. Dans le plan, marquez l'étage comme loué : sous **Étages**, il indique « Étage loué : ses salles ne se réservent que dans une location ».
+1. Dans le plan, ouvrez **Réservable en entier** sur l'étage et activez **Cet étage nous est loué par quelqu’un d’autre** ; ou activez-le dans **Salles louées**, sous **Étages**. Ses salles ne se réservent alors que dans une location.
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
@@ -3269,14 +3271,19 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 **Étapes**
 
-1. Ouvrez **Factures** et choisissez **Facture client sans mois**.
-2. Choisissez le client, puis la date de la prestation et l'échéance.
-3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres.
+1. Ouvrez **Factures**, touchez **Nouvelle** et choisissez **Facture de biens ou de services**. L’autre choix, **Facture du mois d’un membre**, concerne un mois de réservations et de services ; si votre entreprise ne peut utiliser que l’un des deux, il s’ouvre directement.
+2. Choisissez le **client**. La liste montre d'abord vos clients à facturer, puis les membres ; à partir de huit noms, vous pouvez chercher par nom ou par ville. **Nouveau client**, la dernière ligne, en ajoute un et revient avec lui déjà choisi. Le nom, l'adresse et le numéro de TVA figurent ensuite sous le champ, puis sur la facture vérifiée ; **Modifier** ouvre la fiche d'où ils viennent. Indiquez ensuite la date de la prestation et l'échéance.
+3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres. Un article apporte son prix, **Le prix est TTC** et son taux. Sous le prix figure son origine : **Prix négocié** avec ce client, ou **Prix catalogue**.
 4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
 5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
 
 **Bon à savoir**
 
+- Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
+- Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
+- Le prix convenu avec un client est lu si l’entreprise utilise les devis ou les commandes ; sinon la ligne prend le prix catalogue.
+- Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.
@@ -4245,16 +4252,24 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 **Étapes**
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
-2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
-3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
+2. Ouvrez [Espaces et locations](app:/money/space-rental), sous **Ventes et encaissements** ou depuis la carte **Tarifs de location** de la page **Données de base**, et touchez l’espace sous **Espaces et tarifs**. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur la même page, touchez **Louer** ; ou sur le plan, touchez l’espace, puis **Louer**. Les deux ouvrent le même formulaire.
+4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
+5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».
+6. Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez **Chaque semaine** ou **Chaque mois** sous **Se répète**, et le **Dernier jour**. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.
+7. Touchez **Louer**.
 
 **Bon à savoir**
 
 - Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
-- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location jusqu’à une heure donnée est facturée au total le plus bas des lignes de l’espace.
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en déplacer ou en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
+- Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
+- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour la déplacer ou l’annuler. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 ### Configurer une place
 
@@ -5042,7 +5057,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose **Les miennes** que si vous gardez une salle. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
-4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.
+4. Quand une personne vient sans réservation, ou veut une place dans une séance à venir, touchez **Ajouter un client**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. La fiche dit ce qui se passe maintenant et ce qui paie. Dès que le pointage est ouvert, touchez **Ajouter et pointer** : la personne est inscrite et pointée en une fois. Avant, qui réserve pour les clients touche **Réserver** ; si le cours est complet, **Mettre en liste d’attente**.
 
 **Bon à savoir**
 
@@ -5138,17 +5153,20 @@ Acceptez ou refusez les demandes de participation à un cours qui attendent une 
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans ses propres créneaux libres ; l'équipe en réserve un avec n'importe quel praticien.
+L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un rendez-vous avec n'importe quel praticien ; un praticien réserve des rendez-vous pour ses clients dans ses propres créneaux libres.
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre.
-2. Saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
-3. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien.
-4. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
+1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre. Les prestations se trouvent sous **Cours** et **Rendez-vous**.
+2. Pour un cours, touchez-le, puis l'une de ses dates à venir : chacune montre combien de places sont prises. Choisissez le client ou touchez **Nouveau client**, lisez ce qui se passe et ce qui paie, puis touchez **Réserver**.
+3. Pour un rendez-vous, saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
+4. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
 
 **Bon à savoir**
 
+- Inscrire un client à un cours demande le droit **Gérer les réservations des autres** ou **Gérer les services et forfaits**.
+- Avant de réserver, la fiche nomme la carte ou l'abonnement qui paie, ou le montant qui reste à régler. Un cours complet met le client en liste d'attente, ce qui ne prend rien sur une carte.
+- Une réservation n'est pas une visite : le client compte comme présent à partir du pointage.
 - Il vous faut le droit **Réserver des rendez-vous pour mes clients** pour réserver avec vous-même comme praticien, ou **Gérer les réservations des autres** ou **Gérer les services et forfaits** pour réserver avec n'importe quel praticien. Personne n'a le premier par défaut ; un propriétaire le donne dans la gestion des rôles.
 - Avec le droit pour vos propres clients, vous seul êtes proposé sous **Avec qui**, et le serveur refuse tout autre praticien : « Vous ne pouvez réserver que vos propres rendez-vous. »
 - La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.
@@ -5442,7 +5460,9 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Bon à savoir**
 
-- Tant que vous n'avez pas choisi, les nouveaux membres commencent à 100 % avec les réservations bloquées une fois le droit épuisé.
+- Tant que vous n'avez pas choisi, une personne qui rejoint l'espace d'elle-même commence à 100 %, avec les réservations bloquées une fois le droit épuisé. Dans un espace sans places à réserver, elle commence sans formule.
+- Mettez le pourcentage à 0 et il affiche **Aucune formule** : les nouveaux membres ne paient alors aucun montant mensuel.
+- Une personne que vous ajoutez vous-même commence sans formule, sauf si vous en choisissez une dans le formulaire.
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)
@@ -5969,6 +5989,8 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 
 **Bon à savoir**
 
+- Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
+- Quand des prestations ou des paiements d'une personne sans compte n'ont jamais été comptabilisés, une carte au-dessus de la liste indique leur nombre, la personne et le montant. **Tout comptabiliser** comptabilise exactement ce montant ; **Tout abandonner** ne comptabilise rien. Ce qu'une de vos règles de validation laisse à quelqu'un d'autre reste en attente, et un message dit de qui. Si quelque chose a changé depuis l'ouverture de la page, rien n'est comptabilisé et la carte affiche le nouveau montant.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -6006,13 +6028,14 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
 
 **Bon à savoir**
 
+- Si votre espace demande une approbation pour les changements de formule, une formule choisie ici l'attend aussi : jusque-là, la personne n'a pas de formule.
 - Celui qui utilise le code reprend le profil, avec ses réservations, ses factures et son abonnement, dès que vous approuvez l'adhésion.
 - Personne ne peut envoyer de message à un membre géré, puisque personne ne le lirait.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
@@ -7876,16 +7899,40 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 
 1. Ouvrez [Registre des factures](app:/invoice-register) et touchez **Export comptable**.
 2. Dans **Export comptable**, choisissez un format, comme **FEC (France, exigé en cas de contrôle)**, **SAF-T (XML, international)**, **CSV comptable**, **Piste d’audit** ou **Archive de l'exercice (zip)**. La liste dépend de votre pays ; quelques pays ajoutent le leur, comme **DATEV (Buchungsstapel)**.
-3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**.
+3. Dans **Avant d’enregistrer**, lisez le contrôle, puis touchez **Enregistrer le fichier et le rapport**. Si vous tenez des livres dans DesKilo, le CSV comptable montre d'abord [si l'année est juste](help:user.money.accounting.period-check).
 
 **Bon à savoir**
 
+- Avec le CSV comptable, les écarts ne partent qu'après que vous avez coché que vous les avez vus. Si les livres ont changé depuis la vérification, relancez-la. Son résultat est dans le dossier sous le nom `period-check.json`.
 - Chaque format dit ce qu'il prétend être. « Pour que votre comptable l’importe et le vérifie — ce n’est pas une déclaration » n'est pas une déclaration fiscale.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
 
 **Voir aussi:** [Compte de TVA](help:user.money.vat.account) · [Le registre des factures](help:user.invoicing.register)
+
+### La période est-elle juste ?
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Avant que les chiffres partent chez votre comptable, vous voyez si une période est juste : ce que les clients devaient au début, ce qui a changé et ce qu'ils doivent à la fin.
+
+**Étapes**
+
+1. Ouvrez [Comptabilité et TVA](app:/money/accounting) et allez à **La période est-elle juste ?**.
+2. Touchez les dates pour choisir une autre période, puis touchez **Vérifier cette période**. Une grande entreprise attend quelques secondes.
+3. Lisez la première ligne, puis le tableau de chaque devise, puis les écarts. Touchez une ligne pour ouvrir son document.
+
+**Bon à savoir**
+
+- Cinq parties sont vérifiées : **Soldes des clients**, **Écritures comptables**, **Paiements des prestataires**, **Contrôles permanents** et **Envoyé au comptable**. La période n'est juste que si les cinq le sont.
+- **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
+- **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
+- **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
+- Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
+
+**Voir aussi:** [Exports comptables](help:user.invoicing.accounting-export) · [Transferts](help:user.invoicing.transfers)
 
 ### Transferts : le lien numérique vers votre système comptable
 
@@ -9993,7 +10040,7 @@ Vous voulez réserver, facturer et gérer pour quelqu’un qui n’a pas encore 
 **Étapes**
 
 1. Activez **Profils gérés** dans [Fonctionnalités](app:/features).
-2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité.
+2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Quand la personne est prête, ouvrez sa page et choisissez **Remettre à la personne**. Cela crée un code personnel lié au profil.
 
 **Bon à savoir**
@@ -10131,7 +10178,7 @@ Vous voulez que vos premiers membres s’en sortent sans vous solliciter. Ce que
 
 **Bon à savoir**
 
-- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Un paiement que vous enregistrez pour quelqu’un sans compte attend vos valideurs à la place.
+- Quand un administrateur fait quelque chose pour un membre, cela reste en attente jusqu’à ce que le membre confirme. Prévenez-les, sinon la première réservation que vous ferez pour quelqu’un aura l’air d’une erreur. Une personne sans compte ne peut pas confirmer : une réservation que vous faites pour elle est valable aussitôt, et une prestation ou un paiement est comptabilisé aussitôt, sauf si une de vos règles de validation demande quelqu’un d’autre.
 - Les membres qui n’utilisent pas les notifications push retrouvent tout sous **Événements**.
 - À la première visite de Réserver, la carte **Premiers pas** montre aux propriétaires ce qui manque encore. Les membres ont leurs propres petites astuces. Voir [La carte Premiers pas et les astuces](help:user.start.get-started).
 

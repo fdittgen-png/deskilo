@@ -58,6 +58,16 @@ select is(
   0,
   'and no subscription line on the invoice, rather than a zero line');
 
+-- a member's rule: an owner without a plan has no allowance to use up (966)
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('00000000-0000-4000-8000-000000001302', '00000000-0000-0000-0000-000000000000',
+        'authenticated', 'authenticated', 'zero-sub-owner@deskilo.test', '', now(), now(), now());
+insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
+values (current_setting('deskilo.zs.ws')::uuid, '00000000-0000-4000-8000-000000001302', true, true, 'active');
+update public.members set is_owner = false where id = current_setting('deskilo.zs.me')::uuid;
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb)
+       || '{"admin": ["makeReservations"], "member": ["makeReservations"]}'
+ where id = current_setting('deskilo.zs.ws')::uuid;
 select pg_temp.act_as('00000000-0000-4000-8000-000000001301');
 select throws_ok(
   $$ select public.create_reservation(current_setting('deskilo.zs.ws')::uuid,

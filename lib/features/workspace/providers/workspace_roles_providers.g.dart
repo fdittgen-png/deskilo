@@ -117,7 +117,7 @@ final class WorkspaceRolesProvider
   }
 }
 
-String _$workspaceRolesHash() => r'6f650bbba46b1261bccbb9b37dba0935a92a944b';
+String _$workspaceRolesHash() => r'e3080a551c796de0ef11a8a36fcfba35bced40ea';
 
 /// Who holds one role.
 
@@ -257,7 +257,7 @@ final class WorkspaceRoleAssignmentsProvider
 }
 
 String _$workspaceRoleAssignmentsHash() =>
-    r'be2f8a4bb0196777ba901018a0110957a27b3cda';
+    r'2a3a04d0fa1fb3985706f7034974fc916a017d7e';
 
 /// #2085 — what the roles I hold add to my permissions.
 ///

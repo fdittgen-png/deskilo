@@ -6,7 +6,65 @@
 -- by band and by the cheapest unit, a seat taking its table's lines only when told to, a rental of a seat and of a
 -- table for a length, and an office priced by its fees as before (the fees are its lines now). Rolled back.
 begin;
-select plan(25);
+select plan(33);
+
+-- ── the price a signed-in owner is shown ──
+-- This part stands before every other: the owner of the database may call anything, and Postgres checks the right to a
+-- function once in a transaction, at its first call. A count asked for further down as that owner would let the later
+-- calls of a signed-in person through, and this part would pass whatever that person may call.
+create function pg_temp.u(n int) returns uuid language sql as $$
+  select ('00000000-0000-4000-8000-00004720' || lpad(n::text, 4, '0'))::uuid;
+$$;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(5), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+        'signedin4720@example.test', '', now(), now(), now());
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags)
+values (pg_temp.u(105), 'Signed in 4720', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(5), '{}',
+        '{"placeBooking": true, "billingCustomers": true, "spaceRental": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
+  (pg_temp.u(205), pg_temp.u(105), pg_temp.u(5), true, true, 'active', '2026-01-01');
+insert into public.levels (id, workspace_id, name) values (pg_temp.u(501), pg_temp.u(105), 'Rez');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u(502), pg_temp.u(105), pg_temp.u(501), 'Bureau 1', 0, 0, 10, 10),
+  (pg_temp.u(503), pg_temp.u(105), pg_temp.u(501), 'Parking1', 20, 0, 10, 10);
+insert into public.price_rule_lines (workspace_id, office_id, unit, price_minor, currency)
+select pg_temp.u(105), pg_temp.u(502), l.unit, l.price, 'EUR'
+  from (values ('hour', 2400), ('half_day', 8000), ('day', 15000), ('week', 60000), ('month', 200000), ('year', 2000000),
+               ('flat', 5000)) l(unit, price)
+union all select pg_temp.u(105), pg_temp.u(503), 'month', 7200, 'EUR';
+
+-- The quote of an office in a unit, asked with the rights and the claims of the signed-in owner: "units × unit = amount",
+-- or the state and the words of the refusal.
+create function pg_temp.signed_in_quote(office int, starts text, ends text, unit text) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(5), 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  v := public.price_rule_quote('00000000-0000-4000-8000-000047200105', 'office',
+         ('00000000-0000-4000-8000-000047200' || office)::uuid, starts::timestamptz, ends::timestamptz, unit);
+  reset role;
+  return coalesce((v ->> 'units') || ' × ' || (v ->> 'unit') || ' = ' || (v ->> 'amount_minor'), 'no price');
+exception when others then
+  reset role;
+  return sqlstate || ' ' || sqlerrm;
+end $f$;
+
+select is(pg_temp.signed_in_quote(502, '2026-12-16 09:00+01', '2026-12-16 11:00+01', 'hour'), '2 × hour = 4800',
+          'a signed-in owner gets the hour price');
+select is(pg_temp.signed_in_quote(502, '2026-12-16 09:00+01', '2026-12-16 11:00+01', 'half_day'), '1 × half_day = 8000',
+          'and the half-day price');
+select is(pg_temp.signed_in_quote(502, '2026-12-16 09:00+01', '2026-12-17 00:00+01', 'day'), '1 × day = 15000',
+          'and the day price');
+select is(pg_temp.signed_in_quote(502, '2026-12-14 00:00+01', '2026-12-21 00:00+01', 'week'), '1 × week = 60000',
+          'and the week price');
+select is(pg_temp.signed_in_quote(503, '2026-12-22 12:31+01', '2027-01-22 12:31+01', 'month'), '1 × month = 7200',
+          'and the month price of a parking place');
+select is(pg_temp.signed_in_quote(502, '2026-12-22 00:00+01', '2027-12-22 00:00+01', 'year'), '1 × year = 2000000',
+          'and the year price');
+select is(pg_temp.signed_in_quote(502, '2026-12-16 09:00+01', '2026-12-18 11:00+01', 'flat'), '1 × flat = 5000',
+          'and the price of one booking, whatever its length');
+select is(pg_temp.signed_in_quote(503, '2026-12-16 09:00+01', '2026-12-16 11:00+01', 'hour'), 'no price',
+          'a length no line prices is answered as no price, not as an error');
 
 create temp table unit_cases (unit text, gran text, from_local text, to_local text, n int);
 insert into unit_cases values
@@ -109,9 +167,6 @@ select is(public.price_units_in('day', now(), now() + interval '3661 days', 'Eur
           'a span longer than ten years has no count');
 
 -- ── a rate card ──
-create function pg_temp.u(n int) returns uuid language sql as $$
-  select ('00000000-0000-4000-8000-00004720' || lpad(n::text, 4, '0'))::uuid;
-$$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
        'rate4720-' || n || '@example.test', '', now(), now(), now()

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -274,7 +275,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                   value: _filterMemberId,
                   items: [
                     (null, l10n.invoiceFilterAllMembers),
-                    for (final entry in memberOptions.entries) (entry.key, entry.value),
+                    for (final entry in memberOptions.entries) (entry.key, customerNameText(l10n, entry.value)),
                   ],
                   onChanged: (value) => setState(() => _filterMemberId = value),
                 ),

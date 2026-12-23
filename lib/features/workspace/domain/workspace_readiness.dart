@@ -9,6 +9,8 @@
 // section aside for later (0307) is the one explicit choice stored, and it
 // only moves the next step on: it never makes a section ready.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import '../../../core/instance/schema_compatibility.dart';
 
 enum ReadinessArea {
@@ -266,4 +268,75 @@ enum ReadinessReason {
     if (raw != null && raw.startsWith(eligibilityOther.wire)) return eligibilityOther;
     return unknown;
   }
+}
+
+/// One invoice or credit note issued from a site that needs a business of its own ([ReadinessReason.siteNeedsHouse]),
+/// as the invoice froze its seller.
+class ForeignSiteInvoice {
+  const ForeignSiteInvoice({
+    required this.id,
+    required this.number,
+    required this.day,
+    required this.site,
+    required this.country,
+    required this.amountCents,
+    required this.currency,
+    this.voided = false,
+  });
+
+  final String id;
+  final String number;
+
+  /// The day of issue where the business is, as `2025-02-01`.
+  final String day;
+
+  /// The site's name on the day of issue; it stays when the site is removed.
+  final String site;
+
+  /// The ISO 3166 country the invoice was issued from.
+  final String country;
+  final int amountCents;
+  final String currency;
+  final bool voided;
+
+  /// One row of the server's list.
+  factory ForeignSiteInvoice.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'invoices_from_foreign_sites_v1');
+    return ForeignSiteInvoice(
+      id: r.string('id'),
+      number: r.stringOr('number'),
+      day: r.string('day'),
+      site: r.stringOr('site'),
+      country: r.string('country'),
+      amountCents: r.integer('amount_cents'),
+      currency: r.string('currency'),
+      voided: r.isTrue('voided'),
+    );
+  }
+}
+
+/// The invoices issued from such sites that were read so far, newest first.
+class ForeignSiteInvoicePage {
+  const ForeignSiteInvoicePage({this.total = 0, this.rows = const [], this.next});
+
+  /// How many there are, those not read yet included.
+  final int total;
+  final List<ForeignSiteInvoice> rows;
+
+  /// The invoice the next page continues after; null when there is no more.
+  final String? next;
+
+  /// The answer of `invoices_from_foreign_sites_v1`.
+  factory ForeignSiteInvoicePage.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'invoices_from_foreign_sites_v1');
+    return ForeignSiteInvoicePage(
+      total: r.integer('total'),
+      rows: [for (final row in r.requiredList('rows')) ForeignSiteInvoice.fromJson(row)],
+      next: r.stringOrNull('next'),
+    );
+  }
+
+  /// This page with [later], the one that follows it.
+  ForeignSiteInvoicePage followedBy(ForeignSiteInvoicePage later) =>
+      ForeignSiteInvoicePage(total: later.total, rows: [...rows, ...later.rows], next: later.next);
 }

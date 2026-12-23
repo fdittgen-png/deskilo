@@ -23,6 +23,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_edito
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/document_handover_lines.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
@@ -227,6 +228,8 @@ Future<void> _pump(WidgetTester tester, Widget page, _Space space, {bool deliver
     overrides: [
       ...standardTestOverrides(),
       billingCustomerRepositoryProvider.overrideWithValue(space.customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       customerOrderRepositoryProvider.overrideWithValue(space.orders),
       customerQuoteRepositoryProvider.overrideWithValue(space.quotes),
       enabledFeaturesSyncProvider.overrideWithValue({

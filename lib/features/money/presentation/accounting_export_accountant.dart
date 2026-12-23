@@ -3,18 +3,31 @@
 // The accountant handoff of one accounting export run (#1640): the CSV and
 // its report are built first, shown, rechecked against the server, and saved
 // together only on an explicit Save with nothing blocking.
+import 'package:flutter/material.dart';
+
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/files/file_names.dart';
+import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../domain/accountant_csv.dart';
 import '../domain/accountant_handoff.dart';
 import '../domain/accounting_view.dart';
+import '../domain/period_check_handover.dart';
+import '../providers/book_period_providers.dart';
+import '../providers/money_workspace_seam.dart';
+import '../providers/period_check_providers.dart';
 import 'accounting_export_run.dart';
 import 'invoice_actions.dart';
 import 'widgets/accountant_handoff_preflight.dart';
+import 'widgets/handoff_period_check.dart';
 
 extension AccountantAccountingExports on AccountingExportRun {
+  /// Hands the year's documents over: the file is built and shown, a business
+  /// that keeps a book is asked whether the year adds up, and only then is
+  /// the folder saved, with the result of that check in it.
   Future<void> accountantCsvExport() async {
+    final check = _periodCheck();
     await runGuarded(
       context,
       domain: 'money',
@@ -34,7 +47,13 @@ extension AccountantAccountingExports on AccountingExportRun {
           generatedAt: now,
         ).quoting(await handoffTransfers());
         if (!context.mounted) return;
-        if (!await showAccountantHandoffPreflight(context, report)) return;
+        if (!await showAccountantHandoffPreflight(
+          context,
+          report,
+          check: check,
+        )) {
+          return;
+        }
         if (!await _stillTheReviewedBooks()) return;
         // The CSV and its report travel together.
         final stem = safeFileSlug('accounting ${workspace.name} $label');
@@ -42,14 +61,55 @@ extension AccountantAccountingExports on AccountingExportRun {
           csv: csv,
           csvName: '$stem.csv',
           report: report,
+          beside: {if (check != null) periodCheckFileName: check.file},
         );
         if (!context.mounted) return;
-        await savePdfToDownloads(
+        final handedOut = await savePdfToDownloads(
           context,
           ref,
           bytes: bytes,
           fileName: '$stem.zip',
         );
+        // Recorded like every other file that leaves the books, so the next
+        // check knows that these documents went out.
+        if (!handedOut) return;
+        await ref
+            .read(bookPeriodCommandProvider)
+            .logExportBytes(
+              workspace.id,
+              formatId: format.id,
+              year: year,
+              bytes: bytes,
+              counts: (rows: report.csvRows, documents: exported.length),
+            );
+      },
+    );
+    check?.dispose();
+  }
+
+  /// The check of the export year for the default site; null where the
+  /// business keeps no book, and the hand-over then asks for none.
+  HandoffPeriodCheck? _periodCheck() {
+    if (!featureOn(
+      ref.read(enabledFeatureKeysProvider),
+      accountingBookKey,
+      byDefault: false,
+    )) {
+      return null;
+    }
+    return HandoffPeriodCheck(
+      read: () async {
+        final sites = await ref.read(sitesProvider.future);
+        final site =
+            sites.where((s) => s.isDefault).firstOrNull ?? sites.first;
+        final check = await ref
+            .read(periodCheckReaderProvider)
+            .read(workspace.id, site.id, DateTime(year), DateTime(year, 12, 31));
+        return (check: check, siteName: sites.length > 1 ? site.name : null);
+      },
+      onOpen: (path) {
+        Navigator.of(context, rootNavigator: true).pop(false);
+        openRecordOver(context, path);
       },
     );
   }

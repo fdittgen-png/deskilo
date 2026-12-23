@@ -213,13 +213,23 @@ class DepositDue {
   final String currency;
 }
 
+/// Who gives a class: the name, and whether they [agreed] to be shown to everybody.
+@immutable
+class SessionTeacher {
+  const SessionTeacher({required this.name, this.agreed = true});
+
+  final String name;
+  final bool agreed;
+}
+
 /// Where bookings are read and made: the server, or the Demo.
 abstract interface class SessionBookingPort {
   /// The scheduled sessions of [workspaceId] starting in [from] .. [to], with their places, by start.
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to});
 
-  /// #4689 -- the names of the business's practitioners who agreed to be shown, by id (`session_teachers_v1`, 1103).
-  Future<Map<String, String>> teachers(String workspaceId);
+  /// The business's practitioners by id (`session_teachers_v1`): every one for the desk, and for anybody else only
+  /// those who agreed to be shown.
+  Future<Map<String, SessionTeacher>> teachers(String workspaceId);
 
   /// The bookings of [memberId] (every state), newest session first.
   Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId);

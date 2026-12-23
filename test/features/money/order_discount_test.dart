@@ -21,6 +21,7 @@ import 'package:deskilo/features/money/presentation/orders/order_text.dart';
 import 'package:deskilo/features/money/presentation/report_defaults_trading.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/line_price_provider.dart';
@@ -124,6 +125,8 @@ Future<_Setup> _open(WidgetTester tester, Widget screen, {String discount = '', 
       customerOrderRepositoryProvider.overrideWithValue(orders),
       linePriceReaderProvider.overrideWithValue(prices),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       myPermissionsProvider.overrideWithValue(const {
         WorkspacePermission.issueInvoices,
         WorkspacePermission.viewFinances,

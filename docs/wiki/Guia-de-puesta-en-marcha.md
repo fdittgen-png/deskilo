@@ -1266,7 +1266,7 @@ Usted quiere reservar, facturar y gestionar para alguien que aún no tiene cuent
 **Pasos**
 
 1. Active **Perfiles gestionados** en [Funciones](https://fdittgen-png.github.io/deskilo/#/features).
-2. En [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members), toque **Añadir un perfil gestionado** y rellene la identidad.
+2. En [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members), toque **Añadir un perfil gestionado** y rellene la identidad. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
 3. Cuando la persona esté lista, abra su página y elija **Entregar a la persona**. Se crea un código personal vinculado al perfil.
 
 **Conviene saber**
@@ -1408,7 +1408,7 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Conviene saber**
 
-- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Un pago que registre para alguien sin cuenta espera en su lugar a sus validadores.
+- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Una persona sin cuenta no puede confirmar: la reserva que haga por ella vale enseguida, y un cargo o un pago se contabiliza enseguida, salvo que una de sus reglas de validación pida a otra persona.
 - Los miembros que no usan notificaciones push encuentran todo igualmente en **Eventos**.
 - En la primera visita a Reservar, la tarjeta **Primeros pasos** muestra a los propietarios lo que aún falta. Los miembros tienen sus propios consejos breves. Véase [La tarjeta Primeros pasos y los consejos](Guia-de-usuario#la-tarjeta-primeros-pasos-y-los-consejos).
 

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Pro
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/unreadable_rows.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/settings/active_settings.dart';
 import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
@@ -18,11 +19,12 @@ import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import 'credit_providers.dart';
 import 'money_providers.dart';
+import 'recorded_bank_lines.dart';
 
 // Shared workspace context needed by bank report consumers.
 export '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 export '../../workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, mayManageBillingProvider,
+    show currentWorkspaceId, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider, mayManageBillingProvider,
         myMemberProvider, myPermissionsProvider, readyWorkspaceContextProvider;
 
 part 'bank_statement_providers.g.dart';
@@ -61,25 +63,21 @@ BankImportSettings bankImportSettings(Ref ref) =>
 Future<List<StoredBankStatement>> bankStatements(Ref ref, String workspaceId) =>
     ref.watch(bankStatementRepositoryProvider).fetchStatements(workspaceId);
 
-/// The movements of one statement, in the file's order.
-@riverpod
-Future<List<StoredBankLine>> bankStatementLines(Ref ref, String statementId) =>
-    ref.watch(bankStatementRepositoryProvider).fetchLines(statementId);
-
 /// The work list of one statement: its movements with what each may
 /// settle, matched once per load against the space's open invoices.
 @riverpod
 Future<BankWorkList> bankWorkList(Ref ref, String statementId) async {
   // Every dependency is registered before the first await.
-  final lines = ref.watch(bankStatementLinesProvider(statementId).future);
+  final recording = ref.watch(recordingPrivacyProvider);
+  final lines = ref.watch(bankStatementRepositoryProvider).fetchLines(statementId);
   final invoices = ref.watch(invoicesProvider.future);
   final matches = ref.watch(invoiceMatchesProvider.future);
   final window = ref.watch(bankImportSettingsProvider).matchWindowDays;
-  return BankWorkList(
-    await lines,
-    openInvoices(await invoices, await matches),
-    windowDays: window,
-  );
+  final read = await lines;
+  final billed = await invoices;
+  final work = BankWorkList(read, openInvoices(billed, await matches), windowDays: window);
+  // Matched on the bank's own words first: a recording changes what is shown, never what is suggested.
+  return recording ? recordingBankWork(work, memberOfInvoice: {for (final i in billed) i.id: i.memberId}) : work;
 }
 
 /// #3913 — whether the last read of [workspaceId]'s statements left one out
@@ -110,7 +108,11 @@ final unattachedBankNamesProvider = FutureProvider.autoDispose.family<List<Unatt
 /// #5201 -- the bank lines of a purchase: the debit it was recorded from and the lines that paid it.
 final purchaseBankLinesProvider = FutureProvider.autoDispose
     .family<PurchaseBankLines, ({String workspaceId, String purchaseId})>(
-      (ref, key) => ref.watch(bankStatementRepositoryProvider).fetchPurchaseLines(key.workspaceId, key.purchaseId),
+      (ref, key) async {
+        final recording = ref.watch(recordingPrivacyProvider);
+        final lines = await ref.watch(bankStatementRepositoryProvider).fetchPurchaseLines(key.workspaceId, key.purchaseId);
+        return recording ? recordingPurchaseBankLines(lines) : lines;
+      },
       retry: (_, _) => null,
     );
 

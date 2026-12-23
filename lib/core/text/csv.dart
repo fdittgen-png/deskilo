@@ -9,7 +9,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart'
     show Currencies;
 
 export 'package:deskilo_jurisdiction_standards/deskilo_jurisdiction_standards.dart'
-    show CsvDialect, csvCell;
+    show CsvDialect, csvCell, csvText;
 
 /// [minor] units of [currency] as a plain decimal number (`-12.50`), in
 /// the currency's own exponent, never a universal /100: the one way an

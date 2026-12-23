@@ -19,13 +19,13 @@ Future<List<Conversation>> conversations(Ref ref) async {
   // `ref.watch` on the far side of an await throws outright if the
   // provider was disposed while the future was in flight.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return traced(
     'messaging',
     'conversations',
     () => repository.fetchConversations(
-          workspace.id,
+          workspaceId,
         ),
   );
 }
@@ -103,13 +103,13 @@ Future<List<MemberNote>> messageSearch(Ref ref, String query) async {
   // `ref.watch` on the far side of an await throws outright if the
   // provider was disposed while the future was in flight.
   final repository = ref.watch(workspaceRepositoryProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const [];
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const [];
   return traced(
     'messaging',
     'message search',
     () => repository.searchMessages(
-          workspace.id,
+          workspaceId,
           query,
         ),
   );

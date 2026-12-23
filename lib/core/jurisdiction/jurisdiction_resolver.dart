@@ -66,6 +66,10 @@ enum RefusalKind {
 
   /// More than one installed add-on claims the postal layout of that country.
   conflictingPostalLayout,
+
+  /// More than one installed add-on claims the bank statement rules of that
+  /// country.
+  conflictingBankStatement,
 }
 
 sealed class CapabilityResolution {
@@ -367,6 +371,37 @@ PostalLayoutContribution? resolvePostalLayout(
   if (matches.single.descriptor.contractVersion != postalLayoutContractVersion) {
     throw StateError(
       'postal layout of $country: ${RefusalKind.contractMismatch.name}',
+    );
+  }
+  return matches.single;
+}
+
+String _bankStatementCapabilityId(String country) => 'bank_statement.$country';
+
+/// The installed bank statement rules of [context]'s country: null when the
+/// country has none (its files are read as written, never with another
+/// country's rules), or the composition's fault as a [StateError].
+BankStatementContribution? resolveBankStatement(
+  LegalContext context,
+  List<BankStatementContribution> installed,
+) {
+  final country = context.normalized;
+  if (country.isEmpty) return null;
+  final id = _bankStatementCapabilityId(country);
+  final matches = [
+    for (final c in installed)
+      if (c.descriptor.capabilityId == id) c,
+  ];
+  if (matches.isEmpty) return null;
+  if (matches.length > 1) {
+    throw StateError(
+      'bank statement of $country: ${RefusalKind.conflictingBankStatement.name}',
+    );
+  }
+  if (matches.single.descriptor.contractVersion !=
+      bankStatementContractVersion) {
+    throw StateError(
+      'bank statement of $country: ${RefusalKind.contractMismatch.name}',
     );
   }
   return matches.single;

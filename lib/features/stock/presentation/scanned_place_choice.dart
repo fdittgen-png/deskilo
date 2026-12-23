@@ -19,7 +19,7 @@ Future<ScannedPlace?> showScannedPlaceChoice(BuildContext context, String code, 
         ListTile(
           key: ValueKey('scan-place-choice-${p.id}'),
           contentPadding: EdgeInsets.zero,
-          title: Text(p.path.isEmpty ? p.name : p.path),
+          title: Text(p.title),
           onTap: () => Navigator.of(context).pop(p),
         ),
     ],

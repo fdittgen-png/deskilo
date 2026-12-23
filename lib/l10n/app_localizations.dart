@@ -2359,12 +2359,6 @@ abstract class AppLocalizations {
     String number,
   );
 
-  /// #4356 no service the caller may book for a client
-  ///
-  /// In en, this message translates to:
-  /// **'There is no service you can book for a client.'**
-  String get appointmentForClientNoServices;
-
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -9905,6 +9899,12 @@ abstract class AppLocalizations {
   /// **'Still to pay for the month'**
   String get billMonthRemaining;
 
+  /// My finances: said to a member who has no plan
+  ///
+  /// In en, this message translates to:
+  /// **'You have no plan'**
+  String get billNoPlan;
+
   /// Bill section header for pending money events that are not on the bill yet
   ///
   /// In en, this message translates to:
@@ -12718,6 +12718,12 @@ abstract class AppLocalizations {
   /// **'{space} · {from} – {to}'**
   String bookingRecoveryWindow(String space, String from, String to);
 
+  /// Booking refusal DKK48: the place is on a floor the business rents itself, and its lease does not allow this booking
+  ///
+  /// In en, this message translates to:
+  /// **'This place is on a floor the business rents, and it is not open for this booking. Choose another place or another time.'**
+  String get bookingRentedFloorClosed;
+
   /// Booking refusal DKK46: a rented space keeps its place; its rent is priced for it, so only the business that rents it out changes it
   ///
   /// In en, this message translates to:
@@ -15020,6 +15026,24 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// booking for a client: how many coming dates a class has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}'**
+  String clientClassDates(int count);
+
+  /// booking for a client: a class without a coming date
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no coming date.'**
+  String get clientClassNoDates;
+
+  /// booking for a client: the places taken of one date of a class [not a count: taken, capacity], two figures after a label
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken: {taken} of {capacity}'**
+  String clientClassTaken(int taken, int capacity);
+
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
@@ -15217,6 +15241,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the client records'**
   String get clientRecordsOpen;
+
+  /// booking for a client: the business offers no class and no appointment
+  ///
+  /// In en, this message translates to:
+  /// **'No service can be booked yet.'**
+  String get clientServicesNone;
 
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
@@ -18150,6 +18180,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Same name as the customer'**
   String get customerSupplierSuggested;
+
+  /// Stands in lists, fields and notices where a customer has no name yet; choosing it opens the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer without a name'**
+  String get customerWithoutName;
 
   /// Said by a screen reader for the arrow beside a figure's change: the figure fell since the period it is compared with.
   ///
@@ -21408,6 +21444,30 @@ abstract class AppLocalizations {
   /// **'View'**
   String get discoveryView;
 
+  /// Button beside the buyer of an invoice, quote or order: opens the record the name, address and VAT number come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get documentBuyerChange;
+
+  /// Said under the chosen customer when its record has no address.
+  ///
+  /// In en, this message translates to:
+  /// **'No address yet'**
+  String get documentBuyerNoAddress;
+
+  /// Last row of the list of the customer field: opens the form of a new billing customer, who is then chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get documentCustomerNew;
+
+  /// Said in the list of the customer field when nobody matches the search or there is nobody to choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found.'**
+  String get documentCustomersNoneFound;
+
   /// Option and value of the letters-and-notifications language: it follows the interface language
   ///
   /// In en, this message translates to:
@@ -21431,6 +21491,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'line {number} is not complete'**
   String documentLineIncomplete(String number);
+
+  /// Heading of the members in the list that opens from the customer field, after the customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get documentMembersHeading;
 
   /// reason in documentNoVatLine: an exempt sale without a frozen legal wording
   ///
@@ -24499,6 +24565,12 @@ abstract class AppLocalizations {
   /// **'{actor} asks to set payment conditions: {terms}'**
   String eventPaymentTermsChangeLine(String actor, String terms);
 
+  /// Stands in a notice for a person whose name could not be read, so that no sentence ends without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown person'**
+  String get eventPersonUnknown;
+
   /// Shown as a text in event lines (events). Placeholders: {count} (int).
   ///
   /// In en, this message translates to:
@@ -25825,6 +25897,18 @@ abstract class AppLocalizations {
   /// **'Due on'**
   String get exportColumnNameDueOn;
 
+  /// exportColumnName: the label for case 'einvoice_endpoint_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address'**
+  String get exportColumnNameEinvoiceEndpointId;
+
+  /// exportColumnName: the label for case 'einvoice_endpoint_scheme'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address scheme'**
+  String get exportColumnNameEinvoiceEndpointScheme;
+
   /// #3485 exportColumnName: the label for case 'email'.
   ///
   /// In en, this message translates to:
@@ -26232,6 +26316,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT treatment'**
   String get exportColumnNameVatTreatment;
+
+  /// exportColumnName: the label for case 'vies_checked_at'.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in VIES on'**
+  String get exportColumnNameViesCheckedAt;
+
+  /// exportColumnName: the label for case 'vies_consultation'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES consultation number'**
+  String get exportColumnNameViesConsultation;
+
+  /// exportColumnName: the label for case 'vies_detail'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES answer'**
+  String get exportColumnNameViesDetail;
+
+  /// exportColumnName: the label for case 'vies_status'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES result'**
+  String get exportColumnNameViesStatus;
+
+  /// exportColumnName: the label for case 'vies_vat_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number checked in VIES'**
+  String get exportColumnNameViesVatId;
 
   /// #3485 exportColumnName: the label for case 'voided_at'.
   ///
@@ -31087,6 +31201,36 @@ abstract class AppLocalizations {
   /// **'Your credit'**
   String get financesYourCredit;
 
+  /// under the choice of plan of a person the desk adds
+  ///
+  /// In en, this message translates to:
+  /// **'The person starts with this plan. You can change it later.'**
+  String get firstPlanHelper;
+
+  /// That list when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice was issued from such a site.'**
+  String get foreignSiteInvoicesEmpty;
+
+  /// Above that list: what it is and who decides
+  ///
+  /// In en, this message translates to:
+  /// **'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.'**
+  String get foreignSiteInvoicesIntro;
+
+  /// The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}'**
+  String foreignSiteInvoicesOpen(int count);
+
+  /// Title of the list of invoices issued from a site in a country with another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices from a site abroad'**
+  String get foreignSiteInvoicesTitle;
+
   /// #3286 form error summary: moves the focus to the first field with a problem
   ///
   /// In en, this message translates to:
@@ -32424,6 +32568,18 @@ abstract class AppLocalizations {
   /// **'This guide cannot start here: sign in and turn the task recorder on in this workspace.'**
   String get guideStartRefused;
 
+  /// tick before the file may be saved although the check found differences
+  ///
+  /// In en, this message translates to:
+  /// **'I have seen the differences and send the file with them.'**
+  String get handoffAcceptDifferences;
+
+  /// tick offered after the check gave no complete answer twice: the file goes out without it and says so
+  ///
+  /// In en, this message translates to:
+  /// **'Send the file without a complete check. The file says so.'**
+  String get handoffAcceptUnchecked;
+
   /// #1870 accountant handoff blocking finding
   ///
   /// In en, this message translates to:
@@ -32442,6 +32598,24 @@ abstract class AppLocalizations {
   /// **'The invoices changed while you were reviewing. Export again to see the current books.'**
   String get handoffChanged;
 
+  /// in the hand-over when a part has no answer: what to do before saving
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check again before you save the file.'**
+  String get handoffCheckAgain;
+
+  /// in the hand-over when no answer came; the period is the year of the file and cannot be changed there
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be read. Run it again.'**
+  String get handoffCheckFailed;
+
+  /// in the hand-over when the books changed after the shown check: it no longer describes them
+  ///
+  /// In en, this message translates to:
+  /// **'The books have changed since this check. Run it again.'**
+  String get handoffCheckOutdated;
+
   /// #1640 accountant_handoff
   ///
   /// In en, this message translates to:
@@ -32453,6 +32627,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 settlement summary left out: its invoices are already listed} other{{count} settlement summaries left out: their invoices are already listed}}'**
   String handoffExcludedSettlements(int count);
+
+  /// in the hand-over: how many documents the accountant receives for the first time, no difference
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document goes out for the first time.} other{{count} documents go out for the first time.}}'**
+  String handoffFirstTime(int count);
 
   /// #1640 accountant_handoff
   ///
@@ -37540,6 +37720,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not be confirmed: it may exist. Check again.'**
   String get invoiceMonthUnknown;
+
+  /// First choice of New invoice: an invoice with its own lines
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice for goods or services'**
+  String get invoiceNewGoodsOrServices;
+
+  /// Second choice of New invoice: the bill of one month of a member
+  ///
+  /// In en, this message translates to:
+  /// **'Bill of a member’s month'**
+  String get invoiceNewMemberMonth;
 
   /// Open tab empty state
   ///
@@ -43405,6 +43597,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.'**
   String get managedProfileIntro;
+
+  /// after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Managed profile created. The plan of {share} waits for approval.'**
+  String managedProfilePlanWaits(String share);
 
   /// #887 managed profiles: managedProfileRevoke
   ///
@@ -50168,6 +50366,12 @@ abstract class AppLocalizations {
   /// **'Nothing chosen — new members start at 100% with bookings blocked once the entitlement is used.'**
   String get newMemberDefaultsUnset;
 
+  /// new members: nothing is configured and the business books no places
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing chosen: new members start without a plan.'**
+  String get newMemberDefaultsUnsetNoPlan;
+
   /// #1294 overage policy: blocked once the entitlement is used
   ///
   /// In en, this message translates to:
@@ -50209,6 +50413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}'**
   String newMemberSubscriptionValue(String percent);
+
+  /// setup, new members: what somebody who joins starts with
+  ///
+  /// In en, this message translates to:
+  /// **'They start without a plan.'**
+  String get newMembersStartWithoutPlan;
 
   /// While the device NFC status is being read
   ///
@@ -53688,6 +53898,420 @@ abstract class AppLocalizations {
   /// **'Still awaiting approval.'**
   String get pendingStillWaiting;
 
+  /// button that reads the check once more
+  ///
+  /// In en, this message translates to:
+  /// **'Run the check again'**
+  String get periodCheckAgain;
+
+  /// why an entry is missing: the chosen account is gone or of the wrong kind
+  ///
+  /// In en, this message translates to:
+  /// **'The account set for {role} cannot be used.'**
+  String periodCheckBlockAccount(String role);
+
+  /// why entries are missing: documents that belong to no site; the first one is named
+  ///
+  /// In en, this message translates to:
+  /// **'Documents that belong to no site are left out of the books, {subject} first.'**
+  String periodCheckBlockIssuer(String subject);
+
+  /// why an entry is missing: a document in another currency without its rate
+  ///
+  /// In en, this message translates to:
+  /// **'No exchange rate is recorded for {subject}.'**
+  String periodCheckBlockRate(String subject);
+
+  /// why an entry is missing: nobody chose an account for this kind of entry
+  ///
+  /// In en, this message translates to:
+  /// **'No account is set for {role}.'**
+  String periodCheckBlockRole(String role);
+
+  /// why an entry is missing: a tax on the document was never given a class
+  ///
+  /// In en, this message translates to:
+  /// **'A tax on {subject} has not been classified.'**
+  String periodCheckBlockTax(String subject);
+
+  /// why an entry is missing: the parts of a document are not its total
+  ///
+  /// In en, this message translates to:
+  /// **'The parts of {subject} do not come to its total.'**
+  String periodCheckBlockUnbalanced(String subject);
+
+  /// a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{provider}: {amount} of {date} was taken and is not in the customer’s account.'**
+  String periodCheckCaptured(String provider, String amount, String date);
+
+  /// a difference: money taken by a provider is missing from the customer account, without details
+  ///
+  /// In en, this message translates to:
+  /// **'A provider took a payment that is not in the customer’s account.'**
+  String get periodCheckCapturedElsewhere;
+
+  /// after running the check again: the earlier result was out of date, the new one is shown
+  ///
+  /// In en, this message translates to:
+  /// **'The books have changed since the check of {when}. This is the new result.'**
+  String periodCheckChanged(String when);
+
+  /// a line of the exports: the document changed after the accountant received it; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} changed on {date}, after it was sent.'**
+  String periodCheckChangedAfterSent(String number, String date);
+
+  /// the result when all five parts are clean
+  ///
+  /// In en, this message translates to:
+  /// **'The period adds up.'**
+  String get periodCheckClean;
+
+  /// the result when all is clean but the business keeps no record of the files it hands out
+  ///
+  /// In en, this message translates to:
+  /// **'Everything that can be checked adds up. What was sent to the accountant is not recorded here.'**
+  String get periodCheckCleanNotLogged;
+
+  /// last row of the table: what customers owe on the last evening of the period
+  ///
+  /// In en, this message translates to:
+  /// **'Owed at the end'**
+  String get periodCheckClosing;
+
+  /// a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.'**
+  String periodCheckCreditDoesNotAddUp(String amount);
+
+  /// the result when something does not agree: how many differences are listed below
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 difference to look at} other{{count} differences to look at}}'**
+  String periodCheckDifferences(int count);
+
+  /// a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.'**
+  String periodCheckDoesNotAddUp(String number, String amount);
+
+  /// a difference: an entry of a customer account belongs to a customer of another business
+  ///
+  /// In en, this message translates to:
+  /// **'An entry in a customer account belongs to another business.'**
+  String get periodCheckEntryElsewhere;
+
+  /// a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a further payment on it does not agree with the money received.'**
+  String periodCheckExtraPayment(String number);
+
+  /// shown when no answer came, for example because it took too long
+  ///
+  /// In en, this message translates to:
+  /// **'The check could not be read. Run it again, or choose a shorter period.'**
+  String get periodCheckFailed;
+
+  /// one line under the heading: what the check compares, and that it changes nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.'**
+  String get periodCheckIntro;
+
+  /// a difference: an invoice and its customer belong to two businesses; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: its customer belongs to another business.'**
+  String periodCheckInvoiceElsewhere(String number);
+
+  /// heading over lines that look unusual and are right
+  ///
+  /// In en, this message translates to:
+  /// **'Known and correct'**
+  String get periodCheckKnown;
+
+  /// known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a VAT correction of {amount} counts in this period.'**
+  String periodCheckLateVat(String number, String amount);
+
+  /// known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'A purchase: a VAT correction of {amount} counts in this period.'**
+  String periodCheckLateVatPurchase(String amount);
+
+  /// a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: the amount marked as paid is not the amount of the payment.'**
+  String periodCheckMatchAmount(String number);
+
+  /// a difference: a payment is attached to an invoice of another business; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: its payment belongs to another business.'**
+  String periodCheckMatchElsewhere(String number);
+
+  /// a row of the table: credit notes lowered what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes'**
+  String get periodCheckMoveCredited;
+
+  /// a row of the table: invoices put together on one collective invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Put on a collective invoice'**
+  String get periodCheckMoveGrouped;
+
+  /// a row of the table: new invoices raised what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get periodCheckMoveInvoiced;
+
+  /// a row of the table: a kind of change this version has no word for
+  ///
+  /// In en, this message translates to:
+  /// **'Other changes'**
+  String get periodCheckMoveOther;
+
+  /// a row of the table: paid beyond the amount of an invoice and accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Overpaid'**
+  String get periodCheckMoveOverpaid;
+
+  /// a row of the table: payments that paid invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get periodCheckMovePaid;
+
+  /// a row of the table: credit notes used up, by money paid back or otherwise
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes settled'**
+  String get periodCheckMoveRefunded;
+
+  /// a row of the table: payments taken off an invoice again
+  ///
+  /// In en, this message translates to:
+  /// **'Payment undone'**
+  String get periodCheckMoveReopened;
+
+  /// a row of the table: cancelled invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Voided'**
+  String get periodCheckMoveVoided;
+
+  /// a row of the table: amounts given up
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get periodCheckMoveWrittenOff;
+
+  /// a line of the exports: the accountant has not received this document; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} has not been sent yet.'**
+  String periodCheckNeverSent(String number);
+
+  /// stands in for the number of a document the server could not name
+  ///
+  /// In en, this message translates to:
+  /// **'A document'**
+  String get periodCheckNoNumber;
+
+  /// a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number} ({amount}) has no entry in the books.'**
+  String periodCheckNoPosting(String number, String amount);
+
+  /// the result when at least one part has no answer: it must not be read as good
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything could be checked. This does not mean that the period adds up.'**
+  String get periodCheckNotChecked;
+
+  /// under the exports when neither accounting periods nor accounting systems are switched on
+  ///
+  /// In en, this message translates to:
+  /// **'This business keeps no record of the files it hands out, because accounting periods and accounting systems are both switched off. Whether each document was sent is not checked. This is a setting, not an error.'**
+  String get periodCheckNotLogged;
+
+  /// shown instead of a table when no customer owed or paid anything in the period
+  ///
+  /// In en, this message translates to:
+  /// **'No amounts in this period.'**
+  String get periodCheckNothing;
+
+  /// first row of the table: what customers owed on the first morning of the period
+  ///
+  /// In en, this message translates to:
+  /// **'Owed at the start'**
+  String get periodCheckOpening;
+
+  /// known and correct: a document that is in the books of another site; the number is the document's own reference
+  ///
+  /// In en, this message translates to:
+  /// **'{number} is in the books of another site.'**
+  String periodCheckOtherSite(String number);
+
+  /// known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}'**
+  String periodCheckOtherSites(int count, String amount);
+
+  /// name of the fourth part: the checks that always hold for the records
+  ///
+  /// In en, this message translates to:
+  /// **'Standing checks'**
+  String get periodCheckPartChecks;
+
+  /// name of the fifth part: what the accountant has received
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to the accountant'**
+  String get periodCheckPartExports;
+
+  /// under a part that has no answer
+  ///
+  /// In en, this message translates to:
+  /// **'This part could not be checked. Run the check again.'**
+  String get periodCheckPartFailed;
+
+  /// name of the second part: each document has its entry in the books
+  ///
+  /// In en, this message translates to:
+  /// **'Entries in the books'**
+  String get periodCheckPartPostings;
+
+  /// name of the third part: money taken by a payment provider such as a card service
+  ///
+  /// In en, this message translates to:
+  /// **'Provider payments'**
+  String get periodCheckPartProvider;
+
+  /// name of the first part: what customers owe
+  ///
+  /// In en, this message translates to:
+  /// **'Customer balances'**
+  String get periodCheckPartReceivables;
+
+  /// name of the button that opens the calendar to choose the period
+  ///
+  /// In en, this message translates to:
+  /// **'Change the period'**
+  String get periodCheckPeriodChange;
+
+  /// when the shown check was read, a date and a time
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on {when}'**
+  String periodCheckReadAt(String when);
+
+  /// a note: the record of changes began later than the period, so earlier figures come from the documents
+  ///
+  /// In en, this message translates to:
+  /// **'Some figures are older than the record of changes. They were worked out from the documents.'**
+  String get periodCheckReconstructed;
+
+  /// button that starts the check of the chosen period
+  ///
+  /// In en, this message translates to:
+  /// **'Check this period'**
+  String get periodCheckRun;
+
+  /// shown while the server works out the check, which can take several seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the period…'**
+  String get periodCheckRunning;
+
+  /// shown when the business has more than one site: which parts cover what
+  ///
+  /// In en, this message translates to:
+  /// **'Customer balances, provider payments and standing checks cover the whole business. The entries in the books and the exports cover only {site}.'**
+  String periodCheckScope(String site);
+
+  /// under the standing checks: these differences are the payments listed under the provider payments
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 payment is listed under the provider payments.} other{{count} payments are listed under the provider payments.}}'**
+  String periodCheckSeeProvider(int count);
+
+  /// button beside a check that could not be read: opens the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a shorter period'**
+  String get periodCheckShorter;
+
+  /// button under a long list: shows every line
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1 line} other{Show all {count} lines}}'**
+  String periodCheckShowAll(int count);
+
+  /// state of one part without a difference
+  ///
+  /// In en, this message translates to:
+  /// **'Adds up'**
+  String get periodCheckStateClean;
+
+  /// state of one part that has no answer
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get periodCheckStateNotChecked;
+
+  /// state of the exports when the business keeps no record of them, which is a setting
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get periodCheckStateNotLogged;
+
+  /// known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: {amount} of tax belongs to another month.'**
+  String periodCheckTaxOtherMonth(String number, String amount);
+
+  /// heading of the check on the accounting page and in the hand-over: whether the figures of a period agree
+  ///
+  /// In en, this message translates to:
+  /// **'Does the period add up?'**
+  String get periodCheckTitle;
+
+  /// after running the check again: the books say the same as before
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has changed since the check of {when}.'**
+  String periodCheckUnchanged(String when);
+
+  /// a line that a newer server sent and this version has no words for
+  ///
+  /// In en, this message translates to:
+  /// **'Something this version of the app does not know. It counts as not checked; update the app.'**
+  String get periodCheckUnknown;
+
+  /// a line of its own under the table: money received from customers that pays no invoice yet, at the start and at the end
+  ///
+  /// In en, this message translates to:
+  /// **'Received and not used yet: {opening} at the start, {closing} at the end'**
+  String periodCheckUnspent(String opening, String closing);
+
   /// #2578 the bookings behind the capacity figure
   ///
   /// In en, this message translates to:
@@ -54684,6 +55308,12 @@ abstract class AppLocalizations {
   /// **'Book for'**
   String get planBookForLabel;
 
+  /// snackbar after booking for a person without an account: the booking stands
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for {name}.'**
+  String planBookedForDone(String name);
+
   /// Snackbar after booking for another member
   ///
   /// In en, this message translates to:
@@ -54852,6 +55482,18 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get planLevelLabel;
 
+  /// a plan level with its share and its price a month; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{share} · {amount} a month'**
+  String planLevelMonth(String share, String amount);
+
+  /// a plan level with its share and its price a month, tax included; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{share} · {amount} a month incl. VAT'**
+  String planLevelMonthVat(String share, String amount);
+
   /// Tooltip of the compact level-picker dropdown in the plan header
   ///
   /// In en, this message translates to:
@@ -54905,6 +55547,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This level has no seats yet.'**
   String get planNoSeats;
+
+  /// a choice of plan: the person has no plan
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get planNone;
 
   /// Time-scroller button snapping back to live occupancy
   ///
@@ -62777,10 +63425,16 @@ abstract class AppLocalizations {
   /// **'Payment registered — the member confirms it from their side.'**
   String get registerPaymentDone;
 
+  /// after registering a payment for a person without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Payment registered.'**
+  String get registerPaymentDoneNoAccount;
+
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -66644,7 +67298,7 @@ abstract class AppLocalizations {
   /// #2568 rented rooms
   ///
   /// In en, this message translates to:
-  /// **'Rented floor: its rooms are booked only inside a rental'**
+  /// **'We rent this floor from someone else'**
   String get roomRentLevelExternal;
 
   /// #2568 rented rooms
@@ -68318,6 +68972,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{action}: {target}'**
   String sessionActOn(String action, String target);
+
+  /// the roster: the one button that adds a client to a class, and the title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client'**
+  String get sessionAddClientAction;
+
+  /// the submit that books the client without checking them in
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get sessionAddClientBook;
+
+  /// notice after booking a client into a class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is booked.'**
+  String sessionAddClientBooked(String name);
+
+  /// adding a client before the check-in opens: a booking only, with the day and time of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Books {name} for {when}'**
+  String sessionAddClientBooks(String name, String when);
+
+  /// adding a client once the check-in is open: booked and checked in in one step
+  ///
+  /// In en, this message translates to:
+  /// **'Books and checks in now'**
+  String get sessionAddClientChecksIn;
+
+  /// adding a client to a full class where nobody can wait
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full.'**
+  String get sessionAddClientFull;
+
+  /// the chosen client is booked in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a place in this class already.'**
+  String sessionAddClientHasPlace(String name);
+
+  /// the chosen client waits for a place in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list of this class.'**
+  String sessionAddClientIsWaiting(String name);
+
+  /// the client holds nothing that pays and the place may not stay open
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays for this class: {name} cannot be booked without a pass.'**
+  String sessionAddClientNeedsPass(String name);
+
+  /// stands for the name of a new client while none is typed, inside "Books {name} for …"
+  ///
+  /// In en, this message translates to:
+  /// **'the new client'**
+  String get sessionAddClientNew;
+
+  /// nothing the client holds pays: the amount of the class stays open; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays yet · {amount} open'**
+  String sessionAddClientOpen(String amount);
+
+  /// for staff who check people in but do not book for clients, before the check-in opens
+  ///
+  /// In en, this message translates to:
+  /// **'You can add somebody once the check-in opens: {when}'**
+  String sessionAddClientOpens(String when);
+
+  /// what pays for the class: the name of the pass or membership
+  ///
+  /// In en, this message translates to:
+  /// **'Pays with: {payer}'**
+  String sessionAddClientPays(String payer);
+
+  /// what pays for the class, with the classes left on it before this booking
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pays with: {payer} · {count} left} other{Pays with: {payer} · {count} left}}'**
+  String sessionAddClientPaysLeft(int count, String payer);
+
+  /// read aloud for the grey line while the sheet asks what adding the client does
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what happens now'**
+  String get sessionAddClientReading;
+
+  /// the submit that puts the client on the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the waiting list'**
+  String get sessionAddClientWait;
+
+  /// notice after a full class put the client on its waiting list [not a count: position], a place in the line
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list, position: {position}'**
+  String sessionAddClientWaiting(String name, int position);
+
+  /// adding a client to a full class that has a waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full: {name} goes on the waiting list'**
+  String sessionAddClientWaits(String name);
 
   /// #3632 the booking page
   ///
@@ -70975,12 +71737,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
-
-  /// #3635 the roster: add someone who walks in
-  ///
-  /// In en, this message translates to:
-  /// **'Add a walk-in'**
-  String get sessionWalkInAction;
 
   /// #3635 the roster: a walk-in added and checked in
   ///
@@ -77785,6 +78541,29 @@ abstract class AppLocalizations {
   /// **'Add a price'**
   String get spaceRentalAddLine;
 
+  /// A repeated rental without one free date
+  ///
+  /// In en, this message translates to:
+  /// **'Every date is taken. Choose another time or another place.'**
+  String get spaceRentalAllTaken;
+
+  /// The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String spaceRentalAmount(String line, String amount);
+
+  /// The price of a rental, VAT inside, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency, rate the VAT rate, formatted with its percent sign, net the total without VAT, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount} incl. VAT {rate} (net {net})'**
+  String spaceRentalAmountVat(
+    String line,
+    String amount,
+    String rate,
+    String net,
+  );
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
@@ -77821,17 +78600,11 @@ abstract class AppLocalizations {
   /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
   String get spaceRentalBandsOverlap;
 
-  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  /// Problem under the place field of the rent-out form when nothing is chosen
   ///
   /// In en, this message translates to:
-  /// **'Charged {amount}: {line}'**
-  String spaceRentalCharged(String amount, String line);
-
-  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
-  ///
-  /// In en, this message translates to:
-  /// **'Charged {amount}: {line}, by the prices of the place it belongs to'**
-  String spaceRentalChargedOf(String amount, String line);
+  /// **'Choose what you rent out.'**
+  String get spaceRentalChoosePlace;
 
   /// #4690 renting out a space
   ///
@@ -77839,11 +78612,41 @@ abstract class AppLocalizations {
   /// **'This customer is archived or no longer a billing customer.'**
   String get spaceRentalCustomerGone;
 
+  /// How many dates of a repeated rental are booked, before their price
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} date} other{{count} dates}}'**
+  String spaceRentalDates(int count);
+
+  /// Above the Rent out button: dates of a repeated rental that have no price
+  ///
+  /// In en, this message translates to:
+  /// **'No rental price for this length on: {dates}'**
+  String spaceRentalDatesNoPrice(String dates);
+
+  /// Above the price of a repeated rental: the dates the place is already booked on, which are left out
+  ///
+  /// In en, this message translates to:
+  /// **'{taken, plural, one{{taken} of {all} dates is taken} other{{taken} of {all} dates are taken}}: {dates}'**
+  String spaceRentalDatesTaken(int taken, String all, String dates);
+
+  /// Shown above the Rent out button while the last day of a repeat is missing or not possible
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the last day to see the dates and the price.'**
+  String get spaceRentalDatesWait;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
   /// **'Rented to {customer}; the price is charged to their account.'**
   String spaceRentalDone(String customer);
+
+  /// Problem under the field Until of the rent-out form
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an end after the start.'**
+  String get spaceRentalEndNotAfterStart;
 
   /// #4720 a place's rate card
   ///
@@ -77875,6 +78678,42 @@ abstract class AppLocalizations {
   /// **'Rental prices'**
   String get spaceRentalFeesTitle;
 
+  /// Renting out a whole site: one of its floors has no price for this length
+  ///
+  /// In en, this message translates to:
+  /// **'{floor} has no rental price for this length.'**
+  String spaceRentalFloorNoPrice(String floor);
+
+  /// Refusal: the place is on a floor the business rents itself and no active lease is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'{place} stands on a floor you rent from someone else, and no active lease is recorded.'**
+  String spaceRentalFloorNotLeased(String place);
+
+  /// Refusal: a rented floor cannot be rented out as a whole
+  ///
+  /// In en, this message translates to:
+  /// **'You rent this floor from someone else: rent out its rooms one by one, not the whole floor.'**
+  String get spaceRentalFloorWhole;
+
+  /// Refusal: the rental ends after the business's own lease of the room
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} ends on {date}. Choose an end on or before that day.'**
+  String spaceRentalLeaseEnds(String place, String date);
+
+  /// Refusal: the business's own lease of the room does not allow the rental, for a reason this version does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} does not cover this rental.'**
+  String spaceRentalLeaseRefuses(String place);
+
+  /// Refusal: the rental starts before the business's own lease of the room
+  ///
+  /// In en, this message translates to:
+  /// **'Your lease of {place} starts on {date}. Choose a start on or after that day.'**
+  String spaceRentalLeaseStarts(String place, String date);
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
@@ -77884,14 +78723,20 @@ abstract class AppLocalizations {
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'As picked'**
-  String get spaceRentalLengthAsPicked;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
   /// **'How many'**
   String get spaceRentalLengthCount;
+
+  /// Problem under the field How many of the rent-out form: nothing, zero, or a length that is too long
+  ///
+  /// In en, this message translates to:
+  /// **'This length is not possible. Enter a whole number from 1.'**
+  String get spaceRentalLengthInvalid;
+
+  /// First choice of the field Length in the rent-out form: no length, the rental ends at the time in the field Until
+  ///
+  /// In en, this message translates to:
+  /// **'Until a time'**
+  String get spaceRentalLengthUntil;
 
   /// #4720 a place's rate card
   ///
@@ -77941,11 +78786,29 @@ abstract class AppLocalizations {
   /// **'In all'**
   String get spaceRentalModeWhole;
 
+  /// Button under the customer field of the rent-out form: opens the form of a new billing customer
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get spaceRentalNewCustomer;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
   /// **'This place has no rental price for this length. Set its rental prices first.'**
   String get spaceRentalNoFee;
+
+  /// Shown when the search finds nothing in the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'No place with this name.'**
+  String get spaceRentalNoMatch;
+
+  /// Shown in the rent-out form when the business has no floor plan yet
+  ///
+  /// In en, this message translates to:
+  /// **'You have no place to rent out yet. Add a floor to your plan first.'**
+  String get spaceRentalNoPlaces;
 
   /// #4690 renting out a space
   ///
@@ -77953,17 +78816,71 @@ abstract class AppLocalizations {
   /// **'Renting out spaces is switched off in this business.'**
   String get spaceRentalOff;
 
+  /// Button after that refusal: opens the rented rooms, where the floor is marked as the business's own
+  ///
+  /// In en, this message translates to:
+  /// **'It is our own floor'**
+  String get spaceRentalOwnFloor;
+
+  /// Page of renting out: what its Rent out button does
+  ///
+  /// In en, this message translates to:
+  /// **'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.'**
+  String get spaceRentalPageHint;
+
+  /// Title of the page of what the business rents out and what it rents, and its menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and rentals'**
+  String get spaceRentalPageTitle;
+
+  /// Problem under the day of the rent-out form when it lies before today
+  ///
+  /// In en, this message translates to:
+  /// **'Choose today or a later day.'**
+  String get spaceRentalPastDay;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
 
+  /// Column: the place rented out
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get spaceRentalPlaceColumn;
+
+  /// Label of the search box over the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get spaceRentalPlaceSearch;
+
   /// #4994 the label of the rental form field choosing the place or site a business rents out.
   ///
   /// In en, this message translates to:
   /// **'Space to rent out'**
   String get spaceRentalPlaceToRent;
+
+  /// Heading over the places with their rental prices
+  ///
+  /// In en, this message translates to:
+  /// **'Places and prices'**
+  String get spaceRentalPlacesAndPrices;
+
+  /// Refusal when a price was changed while a whole site was being rented out; the new price is shown beside it
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed in the meantime. Check the new price, then rent it out.'**
+  String get spaceRentalPriceChanged;
+
+  /// Shown above the Rent out button while the place or the time is still missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place and a time to see the price.'**
+  String get spaceRentalPriceWaits;
 
   /// #4690 renting out a space
   ///
@@ -77977,11 +78894,23 @@ abstract class AppLocalizations {
   /// **'Charged at the lowest total of these prices for the time chosen.'**
   String get spaceRentalPricesHint;
 
+  /// Under the price of a rental: the place has no prices of its own and is charged by those of the place it belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'By the prices of the place it belongs to.'**
+  String get spaceRentalPricesOfParent;
+
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.'**
+  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one until a time, by the lowest total.'**
   String get spaceRentalRateCardHint;
+
+  /// Button after that refusal: opens the rented rooms, where the lease of the room is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Record the lease'**
+  String get spaceRentalRecordLease;
 
   /// #4720 a place's rate card
   ///
@@ -77995,6 +78924,84 @@ abstract class AppLocalizations {
   /// **'Rent out'**
   String get spaceRentalRentOut;
 
+  /// Entry of We rent: the floors the business rents from others, with their rooms
+  ///
+  /// In en, this message translates to:
+  /// **'Rented floors'**
+  String get spaceRentalRentedFloors;
+
+  /// Problem under Last day
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a last day that is not before the first.'**
+  String get spaceRentalRepeatBeforeStart;
+
+  /// Choice of the field Repeats: once a month
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get spaceRentalRepeatMonthly;
+
+  /// Problem under Last day: two dates of the repeat would overlap
+  ///
+  /// In en, this message translates to:
+  /// **'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.'**
+  String get spaceRentalRepeatOverlap;
+
+  /// Problem under Last day: the repeat holds more dates than one request books
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{At most {count} date can be rented at once.} other{At most {count} dates can be rented at once.}} Choose an earlier last day.'**
+  String spaceRentalRepeatTooMany(int count);
+
+  /// Field beside Repeats: the last day a repeated rental may fall on
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get spaceRentalRepeatUntil;
+
+  /// Field of the rent-out form: how often the rental is booked again
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get spaceRentalRepeats;
+
+  /// Refusal: a room of a rented floor is open to members, never to a billing customer
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.'**
+  String spaceRentalRoomMembersOnly(String place);
+
+  /// Notice after a repeated rental was booked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} date} other{{count} dates}} rented to {customer}; the price of each is charged to their account.'**
+  String spaceRentalSeriesDone(int count, String customer);
+
+  /// Added to that notice: the dates that were left out
+  ///
+  /// In en, this message translates to:
+  /// **'Not booked, the place is taken: {dates}'**
+  String spaceRentalSeriesLeftOut(String dates);
+
+  /// A repeated rental was refused because of one date: the date and the reason, a whole sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {reason} No date was booked.'**
+  String spaceRentalSeriesRefused(String date, String reason);
+
+  /// Button beside 'no rental price for this length' while renting a place out: opens the place's rental prices
+  ///
+  /// In en, this message translates to:
+  /// **'Set the price'**
+  String get spaceRentalSetPrice;
+
+  /// Switch under the list of places to rent out
+  ///
+  /// In en, this message translates to:
+  /// **'Show places without a price'**
+  String get spaceRentalShowUnpriced;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -78006,6 +79013,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rent out {place}'**
   String spaceRentalTaskTitle(String place);
+
+  /// Heading over the places rented out from now on
+  ///
+  /// In en, this message translates to:
+  /// **'Rentals to come'**
+  String get spaceRentalToCome;
+
+  /// Under Rentals to come while there is none
+  ///
+  /// In en, this message translates to:
+  /// **'No rental to come.'**
+  String get spaceRentalToComeNone;
 
   /// #4720 a place's rate card
   ///
@@ -78049,11 +79068,35 @@ abstract class AppLocalizations {
   /// **'Takes the prices of {parent}'**
   String spaceRentalUsesParent(String parent);
 
+  /// Part of that page: the lease and the floors the business rents from others
+  ///
+  /// In en, this message translates to:
+  /// **'We rent'**
+  String get spaceRentalWeRent;
+
+  /// Part of that page: the places, their prices and the rentals to come
+  ///
+  /// In en, this message translates to:
+  /// **'We rent out'**
+  String get spaceRentalWeRentOut;
+
+  /// Entry of the list of places to rent out, under the heading with the name of the floor: the floor itself
+  ///
+  /// In en, this message translates to:
+  /// **'The whole floor'**
+  String get spaceRentalWholeFloor;
+
   /// #4994 a choice of the rental form: the whole site with all its levels, before the site name.
   ///
   /// In en, this message translates to:
   /// **'Whole site'**
   String get spaceRentalWholeSite;
+
+  /// Heading in the list of places to rent out, above those that have no price
+  ///
+  /// In en, this message translates to:
+  /// **'Without a price'**
+  String get spaceRentalWithoutPrice;
 
   /// #3545 F: who runs a space, plain text under its address
   ///
@@ -78625,11 +79668,47 @@ abstract class AppLocalizations {
   /// **'We could not confirm whether the invoice was issued. Look again before issuing anything else.'**
   String get standaloneInvoiceUnknown;
 
+  /// Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT is charged: {reason}'**
+  String standaloneNoVatCharged(String reason);
+
+  /// A VAT rate of a line (20 %) that its item brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the item'**
+  String standaloneRateFromItem(String rate);
+
+  /// A VAT rate of a line (20 %) that its service brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the service'**
+  String standaloneRateFromService(String rate);
+
+  /// The VAT rate a line has when none is chosen: the usual one of the business, with its figure
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · the business’s usual rate'**
+  String standaloneRateUsual(String rate);
+
   /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} day} other{{count} days}}'**
   String standaloneUnitDaysCount(num count);
+
+  /// Unit of a line sold at one price for the whole
+  ///
+  /// In en, this message translates to:
+  /// **'flat rate'**
+  String get standaloneUnitFlatRate;
+
+  /// A line's quantity in flat rates, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
+  String standaloneUnitFlatRatesCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
@@ -78655,6 +79734,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
   String standaloneUnitJobsCount(num count);
 
+  /// A line's quantity in months, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String standaloneUnitMonthsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
@@ -78666,6 +79751,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
+
+  /// A line's quantity in weeks, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String standaloneUnitWeeksCount(num count);
+
+  /// A line's quantity in years, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} year} other{{count} years}}'**
+  String standaloneUnitYearsCount(num count);
 
   /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
@@ -83211,6 +84308,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} went out'**
   String stockWhereIsWentOut(String quantity);
+
+  /// members: how many charges for a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 charge for {name}, {amount}, was never booked} other{{count} charges for {name}, {amount}, were never booked}}'**
+  String stuckChargesLine(int count, String name, String amount);
+
+  /// members: button, books what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Book it} other{Book them}}'**
+  String stuckDecisionsBook(int count);
+
+  /// members: after booking what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Booked for {name}.'**
+  String stuckDecisionsBooked(String name);
+
+  /// members: button, drops what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Drop it} other{Drop them}}'**
+  String stuckDecisionsDrop(int count);
+
+  /// members: after dropping what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped. Nothing was booked for {name}.'**
+  String stuckDecisionsDropped(String name);
+
+  /// members: what was never booked could not be booked or dropped
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get stuckDecisionsNotDone;
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}}.'**
+  String stuckDecisionsStayed(int count);
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}} for {names}.'**
+  String stuckDecisionsStayedFor(int count, String names);
+
+  /// members: how many payments of a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 payment from {name}, {amount}, was never booked} other{{count} payments from {name}, {amount}, were never booked}}'**
+  String stuckPaymentsLine(int count, String name, String amount);
 
   /// Shown as the title in process names (workspace).
   ///
@@ -92020,6 +93171,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unblock'**
   String get unblockAction;
+
+  /// members: button, takes away the plans nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Take these plans away'**
+  String get unchosenPlansClear;
+
+  /// members: after the plans were taken away
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no plan now.} other{{count} people have no plan now.}}'**
+  String unchosenPlansCleared(int count);
+
+  /// above the list of people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.'**
+  String get unchosenPlansExplain;
+
+  /// members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}'**
+  String unchosenPlansLine(int count, String amount);
+
+  /// members: the plans could not be taken away
+  ///
+  /// In en, this message translates to:
+  /// **'The plans are still there. Try again.'**
+  String get unchosenPlansNotCleared;
+
+  /// members: button, lists the people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'See them'**
+  String get unchosenPlansSee;
+
+  /// title of the list of people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Plans nobody chose'**
+  String get unchosenPlansTitle;
+
+  /// members: changes of plan that wait for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change waits for a decision.} other{{count} changes wait for a decision.}}'**
+  String unchosenPlansWaiting(int count);
 
   /// #4479 a conversion written by a person
   ///

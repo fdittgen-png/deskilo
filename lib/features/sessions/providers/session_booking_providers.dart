@@ -75,11 +75,6 @@ final sessionClientSearchProvider = FutureProvider.autoDispose.family<List<Sessi
       : ref.watch(sessionClientsPortProvider).find(key.workspaceId, key.query.trim()),
 );
 
-/// #4356 -- the services the caller may book for a client, with the practitioners they may book with.
-final bookForClientOptionsProvider = FutureProvider.autoDispose.family<List<AppointmentService>, String>(
-  (ref, workspaceId) => ref.watch(sessionClientsPortProvider).options(workspaceId),
-);
-
 /// The sessions of [workspaceId] from now to the end of the weeks its timetable makes sessions ahead (#4802: a page of
 /// two weeks hid the classes made for the weeks after).
 final upcomingSessionsProvider = FutureProvider.autoDispose.family<List<BookableSession>, String>((ref, workspaceId) async {
@@ -97,7 +92,7 @@ final memberSessionBookingsProvider =
     );
 
 /// #4689 -- the names of [workspaceId]'s practitioners who agreed to be shown, by id: the teacher column of Classes.
-final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
+final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, SessionTeacher>, String>(
   (ref, workspaceId) => ref.watch(sessionBookingPortProvider).teachers(workspaceId),
 );
 

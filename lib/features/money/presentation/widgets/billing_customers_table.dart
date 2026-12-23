@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
+import '../customer_name_text.dart';
 import 'billing_party_link_texts.dart';
 
 /// How a customer is billed, in words; empty where it was not stated.
@@ -130,7 +131,7 @@ class BillingCustomersTable extends StatelessWidget {
     ].where((s) => s.isNotEmpty).join(' · ');
     return ListTile(
       key: ValueKey('billing-customer-row-${p.subjectId}'),
-      title: Text(p.displayName),
+      title: Text(billingPartyNameText(l10n, p)),
       subtitle: line.isEmpty ? null : Text(line, key: _verifiedKey(p)),
       trailing: const Icon(Icons.chevron_right),
     );
@@ -164,7 +165,7 @@ class BillingCustomersTable extends StatelessWidget {
           Flexible(
             flex: 2,
             child: Text(
-              p.displayName,
+              billingPartyNameText(l10n, p),
               key: ValueKey('billing-customer-row-${p.subjectId}'),
               overflow: TextOverflow.ellipsis,
             ),

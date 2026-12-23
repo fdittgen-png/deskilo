@@ -77,6 +77,19 @@ void main() {
     );
   });
 
+  test('an online wallet is named in the electronic invoice as the app names it, in five languages', () {
+    for (final method in PaymentMethod.values) {
+      final service = PaymentMeans.ofMethod(method.wireName) == PaymentMeans.onlineService;
+      for (final locale in AppLocalizations.supportedLocales) {
+        expect(
+          PaymentMeans.serviceNameOf(method.wireName),
+          service ? paymentMethodLabel(lookupAppLocalizations(locale), method) : '',
+          reason: '$locale ${method.name}',
+        );
+      }
+    }
+  });
+
   test('the Demo\'s invoice of an order takes the method of the order, also after an amendment', () async {
     const ws = demoFirstSpaceId;
     final fixture = DemoFixture.build();

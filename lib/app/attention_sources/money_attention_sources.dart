@@ -35,9 +35,9 @@ final _reversalsAttention = AttentionSource(
   reads: [currentWorkspaceProvider],
   lines: (ref) async {
     final payments = ref.watch(paymentGatewayRepositoryProvider);
-    final workspace = await ref.watch(currentWorkspaceProvider.future);
-    if (workspace == null) return const [];
-    final reversed = await reversalsAwaitingReviewIn(payments, workspace.id);
+    final workspaceId = await currentWorkspaceId(ref);
+    if (workspaceId == null) return const [];
+    final reversed = await reversalsAwaitingReviewIn(payments, workspaceId);
     if (reversed.isEmpty) return const [];
     return [
       Attention(

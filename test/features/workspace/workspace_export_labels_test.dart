@@ -58,6 +58,48 @@ void main() {
     expect(exportKeyOf('Check-ins'), 'check_ins');
   });
 
+  test('text stays text in the CSV copy, a number and a phone number stay as they are', () {
+    String cell(Object? value) => exportSheetCsv(
+      XlsxSheet(name: 'Users', rows: [
+        ['name'],
+        [value],
+      ]),
+    ).split('\r\n')[1];
+    expect(cell('=Anna'), "'=Anna");
+    expect(cell('@anna'), "'@anna");
+    expect(cell('+Anna'), "'+Anna");
+    expect(cell('-Anna, Paris'), '"\'-Anna, Paris"');
+    expect(cell('\tAnna'), "'\tAnna");
+    expect(cell('+33 6 12 34 56 78'), '+33 6 12 34 56 78');
+    expect(cell('+49 (30) 12.34/56-78'), '+49 (30) 12.34/56-78');
+    expect(cell('Anna'), 'Anna');
+    expect(cell(-12), '-12');
+    expect(cell(const XlsxAmount(-12.5)), '-12.5');
+    expect(cell(false), 'false');
+    expect(cell(null), '');
+    // The header row is keys, never text of a person.
+    expect(
+      exportSheetCsv(const XlsxSheet(name: 'x', rows: [['=key', 'id']])),
+      '=key,id\r\n',
+    );
+  });
+
+  test('a text with a separator in it stays text in the CSV copy', () {
+    String cell(String value) => exportSheetCsv(
+      XlsxSheet(name: 'Users', rows: [
+        ['name'],
+        [value],
+      ]),
+    ).substring('name\r\n'.length);
+    expect(cell('Anna;=1+1'), "Anna;'=1+1\r\n");
+    expect(cell('Anna; "=1+1'), '"Anna; ""\'=1+1"\r\n');
+    expect(cell('Anna\r=1+1'), '"Anna\r\'=1+1"\r\n');
+    expect(cell('Anna\n@x'), '"Anna\n\'@x"\r\n');
+    for (final same in ['Anna; Berta', '+33 6 12 34 56 78', 'Jean-Pierre', 'a - b']) {
+      expect(cell(same), '$same\r\n');
+    }
+  });
+
   test('names stay unique after Excel\'s 31-character cut', () {
     final sheets = localizeExportSheets(
       [

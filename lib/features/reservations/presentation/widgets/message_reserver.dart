@@ -21,12 +21,14 @@ import '../../domain/reservation.dart';
 /// NAMES the holder (a wall device cannot write as the member).
 ///
 /// Gated on the messaging feature's own flag ([canMessageReserver],
-/// memberNotifications) — no flag of its own.
+/// memberNotifications) — no flag of its own. A holder without an account
+/// reads no messages, so none is offered.
 bool canMessageReserver(WidgetRef ref, Reservation blocking) =>
     ref
         .read(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.memberNotifications) &&
-    blocking.memberId != ref.read(myMemberProvider).value?.id;
+    blocking.memberId != ref.read(myMemberProvider).value?.id &&
+    !ref.read(membersWithoutAccountProvider).contains(blocking.memberId);
 
 /// The reference label a seeded message carries: who · space · when —
 /// the composer's own reservation-label idiom.

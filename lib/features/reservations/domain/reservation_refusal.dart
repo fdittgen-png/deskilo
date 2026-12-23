@@ -215,6 +215,7 @@ const Set<String> _knownCodes = {
   DkCode
       .dkk45, // a whole space that needs an approval is booked, not moved onto
   DkCode.dkk46, // a rented booking keeps its place: its rent is priced for it
+  DkCode.dkk48, // a room of a rented floor that its lease does not allow then
 };
 
 /// #4841 — the allowance a DKK19 refusal names in its words

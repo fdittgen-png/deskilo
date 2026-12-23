@@ -172,9 +172,11 @@ class AppFormSheet extends StatefulWidget {
     required this.onSubmit,
     this.validate,
     this.submitKey,
+    this.submitWaits = false,
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
+    this.pinned,
     this.refusedFields,
   });
 
@@ -184,11 +186,20 @@ class AppFormSheet extends StatefulWidget {
   /// page has no room beside them; never in a sheet, dialog or panel.
   final Widget? summary;
 
+  /// What the form comes to, kept in view just above the buttons while the
+  /// fields scroll (a price); built again with the fields.
+  final WidgetBuilder? pinned;
+
   /// The fields. [refresh] rebuilds the sheet after a choice changes what
   /// it shows (a toggle revealing more fields).
   final List<Widget> Function(BuildContext context, VoidCallback refresh)
   builder;
-  final String submitLabel;
+
+  /// The primary button's words; null: there is nothing to submit, and no button.
+  final String? submitLabel;
+
+  /// The primary button stands but waits: what it would do is still being read.
+  final bool submitWaits;
   final Future<String?> Function() onSubmit;
 
   /// The per-field check, run before [onSubmit]; empty = valid.
@@ -240,8 +251,11 @@ class _AppFormSheetState extends State<AppFormSheet> {
     super.dispose();
   }
 
+  // content-fit: the most of the room above the keyboard the pinned part takes; more than that scrolls inside it
+  static const double _pinnedShare = 0.4;
+
   Future<void> _submit() async {
-    if (_saving) return;
+    if (_saving || widget.submitWaits || widget.submitLabel == null) return;
     // A value still being typed is taken before the rules read the fields.
     _form.currentState?.save();
     final errors = widget.validate?.call() ?? const <String, String>{};
@@ -366,6 +380,13 @@ class _AppFormSheetState extends State<AppFormSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (widget.pinned case final pinned?) ...[
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: (media.size.height - media.viewInsets.bottom) * _pinnedShare),
+                    child: SingleChildScrollView(child: Builder(builder: pinned)),
+                  ),
+                  const FormGap(),
+                ],
                 if (_problem != null) ...[
                   InlineBanner(
                     key: widget.errorKey,
@@ -391,15 +412,19 @@ class _AppFormSheetState extends State<AppFormSheet> {
                         MaterialLocalizations.of(context).cancelButtonLabel,
                       ),
                     ),
-                    FilledButton(
+                    if (widget.submitLabel case final label?) FilledButton(
                       key: widget.submitKey,
-                      onPressed: _saving ? null : _submit,
+                      onPressed: _saving || widget.submitWaits ? null : _submit,
                       child: _saving
-                          ? const SizedBox.square(
+                          ? SizedBox.square(
                               dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              // the button keeps its name while it works
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                semanticsLabel: widget.submitLabel,
+                              ),
                             )
-                          : Text(widget.submitLabel),
+                          : Text(label),
                     ),
                   ],
                 ),

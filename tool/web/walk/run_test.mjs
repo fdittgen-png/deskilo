@@ -5,9 +5,12 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, centsAfter, centsIn, esc, fileOf, serve } from '../app_driver.mjs';
-import { assertLocal, faultsOf, stackOf } from './guard.mjs';
+import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
+import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
+import { lineOf, redOf, resultIn, tableOf } from './summary.mjs';
+import { arrive, enterBusiness } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -82,6 +85,100 @@ await test('a refusal is a fault unless the step announced it; an answer of 500 
   assert.deepEqual(faultsOf({ errors: [], calls }, announced), ['POST /rest/v1/rpc/book answered 500']);
 });
 
+await test('a refusal the app counts on is known by its call and its message; any other one of that call is a fault', () => {
+  const said = (path, says, status = 400) => faultsOf({ errors: [], calls: [{ method: 'POST', path, status, says }] });
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'not a member of the workspace'), []);
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'no such setting'), ['POST /rest/v1/rpc/my_settings answered 400 "no such setting"']);
+  assert.equal(said('/rest/v1/rpc/my_settings', 'not a member of the workspace', 403).length, 1);
+  assert.equal(said('/rest/v1/rpc/book', 'not a member of the workspace').length, 1);
+  assert.deepEqual([messageIn('{"code":"P0001","message":"no"}'), messageIn('{}'), messageIn('<html>')], ['no', '', '']);
+});
+
+await test('a refused call is kept with what the server says, and counts as open until that is read', async () => {
+  const owner = someone({});
+  const on = {};
+  owner.listen({ on: (event, act) => { on[event] = act; } }, 'http://127.0.0.1:1');
+  const request = { url: () => 'http://127.0.0.1:1/rest/v1/rpc/book?key=k', method: () => 'POST' };
+  on.request(request);
+  const read = on.response({ request: () => request, status: () => 400, text: async () => '{"message":"the seat is taken"}' });
+  assert.equal(owner.pending, 1);
+  await read;
+  assert.equal(owner.pending, 0);
+  assert.deepEqual([owner.calls[0].path, owner.calls[0].says], ['/rest/v1/rpc/book', 'the seat is taken']);
+});
+
+/** A person on a page that calls what [answer] is told of; [route] is what Playwright hands over for a call. */
+async function meeting(act) {
+  const owner = someone({});
+  const on = {};
+  let staged = null;
+  owner.listen({
+    on: (event, listener) => { on[event] = listener; },
+    route: async (which, answer) => { staged = { which, answer }; },
+    unroute: async () => { staged = null; },
+  }, 'http://127.0.0.1:1');
+  /** One call of the page: what is routed answers it, else the server with [status]. */
+  const call = async (name, status = 200) => {
+    const url = 'http://127.0.0.1:1/rest/v1/rpc/' + name;
+    const request = { url: () => url, method: () => 'POST' };
+    on.request(request);
+    let answered = { status };
+    if (staged?.which(new URL(url))) {
+      await staged.answer({ request: () => request, fetch: async () => ({ status }), fulfill: async (a) => { answered = a.response ?? a; } });
+    }
+    await on.response({ request: () => request, status: () => answered.status, text: async () => answered.body ?? '' });
+    return answered.status;
+  };
+  return act(owner, call);
+}
+
+await test('a call that is refused on purpose is no fault; any other answer of 503 is, also of the same call later', () =>
+  meeting(async (owner, call) => {
+    await owner.step('saves', async () => {
+      const away = await owner.meet(/rpc\/save$/, { status: 503 });
+      assert.equal(await call('save'), 503);
+      assert.equal(await call('read'), 200);
+      await away.over();
+    });
+    await assert.rejects(owner.step('saves again', () => call('save', 503)), /rpc\/save answered 503/);
+    await assert.rejects(owner.step('saves', async () => {
+      const away = await owner.meet(/rpc\/save$/, { status: 503 });
+      await call('save');
+      await call('read', 503);
+      await away.over();
+    }), { message: 'owner saves: POST /rest/v1/rpc/read answered 503' });
+  }));
+
+await test('an answer that is late on purpose is the one of the server, and a fault that nothing met is told', () =>
+  meeting(async (owner, call) => {
+    const slow = await owner.meet(/rpc\/save$/, { late: 60 });
+    const from = Date.now();
+    assert.equal(await call('save', 201), 201);
+    assert.ok(Date.now() - from >= 55);
+    await slow.over();
+    await assert.rejects((await owner.meet(/rpc\/save$/, { late: 1 })).over(), /no call to .* was made/);
+  }));
+
+await test('a wrong figure is kept as what was expected and what was seen, for the table of the night', async () => {
+  const owner = someone({ amount: async () => 100 });
+  await assert.rejects(owner.expectAmount('Total', 200), { step: 'reads "Total"', expected: '2.00', seen: '1.00' });
+  await assert.rejects(owner.step('books', () => { throw new Error('no seat'); }), { expected: undefined, seen: 'no seat' });
+});
+
+await test('after a reload the business is entered only when the page is not in it already', async () => {
+  const t = (key) => key;
+  const page = (words) => {
+    const tapped = [];
+    const see = async (asked) => { if (!words.includes(asked)) throw new Error('no'); };
+    return { tapped, see, tap: async (asked) => { tapped.push(asked); }, sleep: async () => {} };
+  };
+  const [inside, outside] = [page(['spaceBackToMe']), page(['meTestBusiness'])];
+  await enterBusiness(inside, t);
+  await enterBusiness(outside, t);
+  assert.deepEqual([inside.tapped, outside.tapped], [[], ['meTestBusiness']]);
+  await assert.rejects(enterBusiness(page([]), t, { timeout: 0 }), /neither the business nor the way into it/);
+});
+
 await test('a wrong figure names the person, the label, the expected and the seen amount', async () => {
   const owner = someone({ amount: async () => 373600 });
   await assert.rejects(owner.expectAmount('Total', 373680), { message: 'owner reads "Total": expected 3,736.80, seen 3,736.00' });
@@ -106,6 +203,282 @@ await test('an error of the page fails the step it came in, and only that one', 
   const owner = someone({});
   await assert.rejects(owner.step('books', async () => { owner.errors.push('page error: no'); }), /owner books: page error: no/);
   await owner.step('goes on', async () => {});
+});
+
+await test('with goOn a failed step does not end the journey and can be taken once more', async () => {
+  const owner = someone({});
+  const met = [];
+  owner.goOn = (failure, again) => { met.push(failure.step); return again(); };
+  let tries = 0;
+  assert.equal(await owner.step('books', async () => { if (tries++ === 0) throw new Error('no'); return 'booked'; }), 'booked');
+  assert.deepEqual([met, owner.taken], [['books'], 1]);
+});
+
+await test('the amount before a label is the last one before it', () => {
+  assert.equal(centsBefore('€177.60 already settled, €3,559.20 still owed', 'already settled'), 17760);
+  assert.equal(centsBefore('already settled, €3,559.20', 'already settled'), null);
+});
+
+/** A node of a page as the driver reads it, in view and in the row at [y]. */
+const node = (text, y, more = {}) => ({ text, y, x: 0, width: 100, height: 20, role: 'button', shown: true, whole: true, ...more });
+
+await test('a control is found by its whole name first, by the name of a field with its value, and in its row', () => {
+  const all = [node('Unit price', 0), node('Unit\npiece', 20), node('Unit', 40, { role: '' })];
+  assert.equal(controlOf(all, 'Unit')[0].y, 20);
+  const rows = [node('Sales', 0, { role: '', typed: true }), node('More', 0), node('Sales', 30, { role: 'cell' }), node('More', 30)];
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Sales' }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { nth: -1 }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Stock' }), []);
+  const menu = [node('Sales', 0), node('Setup\n3', 50), node('Cash', 100), node('Setup\n2', 150), node('Workspace setup', 200)];
+  assert.deepEqual(controlOf(menu, 'Setup', { below: 'Cash' }).map((n) => n.y), [150]);
+  assert.deepEqual(controlOf(menu.slice(2), 'Setup', { below: 'Workspace setup' }), []);
+  const order = [node('To deliver 1', 0, { role: 'checkbox' }), node('Deliver', 90)];
+  assert.deepEqual(controlOf(order, 'Deliver', { exact: true }).map((n) => n.y), [90]);
+  assert.deepEqual(controlOf(order.slice(0, 1), 'Deliver', { exact: true }), []);
+  const talked = [node('Overview of Stock', 0, { role: 'cell' }), node('More', 0), node('Stock and its places', 50, { role: 'cell' }), node('More', 50)];
+  assert.deepEqual(controlOf(talked, 'More', { beside: 'Stock' }).map((n) => n.y), [50]);
+  const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
+  assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
+});
+
+await test('a field is found by its whole name, then by a longer one, never by what stands in it', () => {
+  const all = [node('Price', 0, { role: 'field', typed: true }), node('Unit price', 20, { role: 'field' }), node('Price', 40, { role: 'field' })];
+  assert.deepEqual(fieldsOf(all, 'Price').map((n) => n.y), [40]);
+  assert.deepEqual(fieldsOf(all.slice(0, 2), 'Price').map((n) => n.y), [20]);
+  assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price'), []);
+});
+
+await test('a failed journey reports the words on each page, not what stands in a field or out of view', () => {
+  const words = wordsOf([node('Save', 40, { off: true }), node('Total\n120.00', 20, { role: '' }), node('a secret', 0, { typed: true }),
+    node('Below', 990, { shown: false }), node('Total 120.00 Save', 20, { whole: false })]);
+  assert.deepEqual(words, ['Total 120.00', 'button: Save (switched off)']);
+  assert.equal(failureReport('supply', 'no control "Send"', [{ who: 'seller', words }, { who: 'buyer', words: [] }]),
+    'supply: no control "Send"\n\nThe page of seller says:\n  Total 120.00\n  button: Save (switched off)\n'
+    + '\nThe page of buyer says:\n  (nothing)\n');
+});
+
+await test('the report also names the buttons and fields that are not in view', () => {
+  const page = [node('Save', 0), node('Save', 950, { shown: false }), node('Send', 990, { shown: false, off: true }),
+    node('Note', 960, { role: 'field', shown: false }), node('Total 5', 970, { role: '', shown: false })];
+  assert.deepEqual(unseenOf(page), ['field: Note', 'button: Send (switched off)']);
+  assert.equal(failureReport('supply', 'no', [{ who: 'seller', words: ['button: Save'], unseen: ['field: Note'] }]),
+    'supply: no\n\nThe page of seller says:\n  button: Save\nand holds, not in view:\n  field: Note\n');
+});
+
+await test('a journey marked with an open issue is red when it passes, or fails at another step', () => {
+  const failure = { step: 'counts', text: 'owner counts: 10' };
+  const red = (journey, end) => verdictOf(journey, end).red;
+  assert.deepEqual([red({}, null), red({}, failure)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1 }, failure), red({ expectedToFail: 1 }, null)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1, failsAt: 'counts' }, failure), red({ expectedToFail: 1, failsAt: 'pays' }, failure)], [false, true]);
+  assert.equal(red({ expectedToFail: 1 }, { text: 'the walk itself failed' }), true);
+  assert.match(verdictOf({ expectedToFail: 1 }, null).note, /issue 1: take the mark off/);
+});
+
+await test('the words of the app are filled in, with their plural', () => {
+  const t = wordsFrom({ left: '{name}: {left, plural, one{1 session left} other{{left} sessions left}}', open: 'open of {total} · due {date}' });
+  assert.equal(t('left', { name: 'Pass', left: 9 }), 'Pass: 9 sessions left');
+  assert.equal(t('left', { name: 'Trial', left: 1 }), 'Trial: 1 session left');
+  assert.equal(fixedWords(t('open')), 'open of');
+  assert.throws(() => t('gone'), /no words "gone"/);
+});
+
+await test('a fault of size turns a journey red, also one whose steps end as they should', () => {
+  const none = { faults: [], open: [], over: [] };
+  const end = (journey, failures, sizes) => { const e = endOf(journey, failures, sizes, 3); return [e.word.trim(), e.red, e.stepsRed]; };
+  const failure = { step: 'pays', text: 'owner pays: no', seen: 'no' };
+  assert.deepEqual(end({}, [], none), ['ok', false, false]);
+  assert.deepEqual(end({}, [], { ...none, faults: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(end({}, [], { ...none, over: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(end({ expectedToFail: 7 }, [failure], none), ['open', false, false]);
+  assert.deepEqual(end({ expectedToFail: 7 }, [failure], { ...none, faults: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(endOf({}, [failure, failure], none, 3).later, ['owner pays: no']);
+});
+
+/** A page 390 wide with [nodes], as the driver reads it for measuring. */
+const sheet = (nodes, more = {}) => ({ width: 390, height: 844, document: 390, strips: [], panes: [], ...more,
+  nodes: nodes.map((n) => ({ value: '', whole: true, x: 24, width: 342, height: 48, ...n })) });
+const kinds = (page, asked) => sizeFaults(page, asked).map((f) => f.kind + ' ' + f.what);
+
+await test('a form that fits has no fault of size', () => {
+  const page = sheet([node('Name', 100, { role: 'field', x: 24, width: 342, height: 56 }), node('Save', 700, { x: 240, width: 126, height: 48 })]);
+  assert.deepEqual(kinds(page, { touch: 44, button: { words: 'Save', reached: true } }), []);
+});
+
+await test('a control outside the window is a fault, also one that the list it scrolls in cuts off', () => {
+  const save = (x, width, more) => node('Save', 700, { x, width, height: 48, ...more });
+  assert.deepEqual(kinds(sheet([save(300, 126)])), ['outside Save']);
+  assert.deepEqual(kinds(sheet([save(-40, 126)])), ['outside Save']);
+  const pane = { x: 0, y: 0, width: 390, height: 844 };
+  const name = node('Name', 100, { role: 'field', x: 24, width: 342, height: 56, pane });
+  assert.deepEqual(kinds(sheet([name, save(300, 90, { pane })])), ['outside Save']);
+  assert.deepEqual(kinds(sheet([name, save(240, 126, { pane }), node('A row', 300, { width: 390, height: 48, pane })])), []);
+});
+
+await test('a part of the form that scrolls sideways is a fault', () => {
+  const strip = (holds) => ({ strips: [{ text: 'Week Month Year', width: 342, holds }] });
+  assert.deepEqual(kinds(sheet([], strip(500))), ['sideways Week Month Year']);
+  assert.deepEqual(kinds(sheet([], strip(342))), []);
+  assert.deepEqual(kinds(sheet([], { document: 460 })), ['sideways the page']);
+});
+
+await test('a touch target of 40 pixels is a fault on a phone, not on a computer or while it is cut by the end of the list', () => {
+  const small = node('Close', 100, { x: 300, width: 40, height: 48 });
+  assert.deepEqual(kinds(sheet([small]), { touch: 44 }), ['small Close']);
+  assert.deepEqual(kinds(sheet([small])), []);
+  assert.deepEqual(kinds(sheet([{ ...small, y: 830 }]), { touch: 44 }), []);
+});
+
+await test('a main button that cannot be brought into view is a fault', () => {
+  assert.deepEqual(kinds(sheet([]), { button: { words: 'Save', reached: false } }), ['button Save']);
+});
+
+await test('a control that the edge of its list cuts is not measured there, however little of it is in view', () => {
+  // 48 high in truth; the app gives it the box that is in view: 12 at the end of a list that goes on, 3.6 at its start
+  const list = { x: 0, y: 100, width: 390, height: 600, down: true, before: 200, after: 300 };
+  const at = (y, height, area = {}) => sheet([node('Select date', y, { height, areas: [{ ...list, ...area }] })]);
+  assert.deepEqual(kinds(at(688, 12), { touch: 44 }), []);
+  assert.deepEqual(kinds(at(100, 3.6), { touch: 44 }), []);
+  assert.deepEqual(kinds(at(300, 32), { touch: 44 }), ['small Select date']);
+  // at the end of all it holds nothing is cut any more, so what stands there is as high as it says
+  assert.deepEqual(kinds(at(668, 32, { after: 0 }), { touch: 44 }), ['small Select date']);
+  assert.deepEqual(kinds(at(100, 32, { before: 0 }), { touch: 44 }), ['small Select date']);
+  const strip = { x: 24, y: 300, width: 342, height: 48, down: false, before: 0, after: 160 };
+  assert.deepEqual(kinds(sheet([node('Year', 300, { x: 346, width: 20, height: 48, strip: true, areas: [strip] })]), { touch: 44 }), []);
+});
+
+/**
+ * A form the runner can measure without a browser. [lost] empties it on the way, [reached] says where its button is. Its
+ * list is 400 high, holds 1000 and stands scrolled down at first; "Pick" is [pick] high at 700 and cut by the list's end.
+ */
+function form({ lost = false, reached = () => true, pick = 48 } = {}) {
+  const at = { width: 1440, height: 900 };
+  const asked = { sizes: [], looks: 0 };
+  let name = 'Atelier Nord';
+  let top = 300;
+  return {
+    asked,
+    layout: async () => {
+      asked.looks++;
+      const list = { x: 0, y: 100, width: at.width, height: 400 };
+      const areas = [{ ...list, down: true, before: top, after: 600 - top }];
+      const inView = (text, y, height, more) => {
+        const [from, to] = [Math.max(y - top, 0), Math.min(y - top + height, 400)];
+        return to > from ? [node(text, from + 100, { height: to - from, areas, pane: list, ...more })] : [];
+      };
+      return { ...at, document: at.width, strips: [], panes: [{ id: 'list', holds: 1000, top, ...list }],
+        nodes: [...inView('Name', 0, 56, { role: 'field', value: name }), ...inView('Pick', 700, pick), node('Save', 600, { height: 48 })] };
+    },
+    scroll: async (id, step) => { const from = top; top = Math.min(600, Math.max(0, top + step)); return top !== from; },
+    resize: async ({ width, height }) => { asked.sizes.push(width); Object.assign(at, { width, height }); if (lost && width === 390) name = ''; },
+    reaches: async () => reached(at.width),
+    typedIn: async () => name,
+  };
+}
+
+await test('a form is looked at from its top to its end at the three sizes, and is as large as before afterwards', async () => {
+  const page = form();
+  const met = await measureForm(page, { form: 'Customer', button: 'Save' });
+  assert.deepEqual([met.faults, met.cut, met.names], [[], [], ['Name', 'Save', 'Pick']]);
+  assert.deepEqual(page.asked.sizes, [390, 768, 1440, 1440]);
+  assert.deepEqual((await measureForm(form({ pick: 32 }), { form: 'Customer' })).faults.map((f) => f.size + ' ' + f.says), ['390x844 "Pick" is 100 by 32']);
+});
+
+await test('what the change of size loses is a fault, and so is a button that is there only on a computer', async () => {
+  const page = form({ lost: true, reached: (width) => width > 700 });
+  await page.scroll('list', -300);
+  const { faults } = await measureForm(page, { form: 'Customer', button: 'Save' });
+  assert.deepEqual(faults.map((f) => f.size + ' ' + f.kind), ['390x844 button', '1440x900 lost']);
+  assert.ok(!JSON.stringify(faults).includes('Atelier Nord')); // a report never tells what was typed
+});
+
+await test('a person without a second window measures nothing, and one with it hands over the form and its button', async () => {
+  const owner = someone({});
+  await owner.measure('Customer', { fill: () => assert.fail('no window'), button: 'Save' });
+  const met = [];
+  owner.sizes = async (...asked) => { met.push(asked); };
+  const fill = () => {};
+  await owner.measure('Customer', { fill, button: 'Save', nth: -1 });
+  assert.deepEqual(met, [['Customer', { fill, button: 'Save', nth: -1 }]]);
+});
+
+await test('the second window comes to where the person is by then', async () => {
+  const t = (key) => key;
+  const page = (words, after = words) => {
+    const done = [];
+    const app = { done, fill: async (label) => { done.push(label); }, tap: async (label) => { done.push(label); words = after; },
+      see: async (asked) => { if (!words.includes(asked)) throw new Error('no'); }, sleep: async () => {}, idle: async () => {} };
+    return app;
+  };
+  const come = async (app, place) => { await arrive(app, t, Object.assign(someone({}), { place }), { timeout: 0 }); return app.done; };
+  assert.deepEqual(await come(page(['authEmailLabel']), 'out'), []);
+  const login = ['authEmailLabel', 'authPasswordLabel', 'authSignInButton'];
+  assert.deepEqual(await come(page(['authEmailLabel'], ['meNoSpaceTitle']), 'me'), login);
+  assert.deepEqual(await come(page(['meTestBusiness']), 'business'), ['meTestBusiness']);
+  // the empty list of businesses that shows before they are read is not the place of somebody who is in one
+  await assert.rejects(come(page(['meNoSpaceTitle']), 'business'), /does not come to where owner is/);
+});
+
+await test('after a choice the driver waits until the list has gone and the form is back', async () => {
+  const nodesOf = { form: [node('Customer', 100), node('Billing customers', 700)], list: [node('Librairie Sillage', 300)], folding: [node('Billing customers', 700)] };
+  let now = 'form';
+  let looks = 0;
+  const page = {
+    evaluate: async () => { if (now === 'folding' && ++looks > 2) now = 'form'; return nodesOf[now]; },
+    waitForTimeout: async () => {},
+    mouse: { click: async () => { now = now === 'form' ? 'list' : 'folding'; } },
+  };
+  await appDriver(() => page).choose('Customer', 'Librairie Sillage');
+  assert.equal(now, 'form');
+});
+
+await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {
+  const clips = [];
+  const page = (turns) => {
+    let n = 0;
+    const one = { evaluate: async () => [node('Cancel', 700, { x: 1270, width: 76, shown: true })], waitForTimeout: async () => {},
+      viewportSize: () => ({ width: 1440, height: 900 }),
+      screenshot: async ({ clip }) => { clips.push(clip); return Buffer.from(turns ? String(n++) : 'still'); } };
+    return appDriver(() => one);
+  };
+  assert.equal(await page(true).busy('Cancel'), true);
+  assert.equal(await page(false).busy('Cancel'), false);
+  assert.equal(await page(true).busy('Close'), false);
+  assert.deepEqual([clips[0].x, clips[0].width], [1346, 94]);
+});
+
+await test('a fault of size is known by its form, its kind and its control; a mark goes with the fault', () => {
+  const measured = [{ form: 'New customer', names: ['Close', 'Save'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] },
+    { form: 'New room', names: ['Close'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] }];
+  const mark = { form: 'New customer', kind: 'small', what: 'Close', issue: 7 };
+  const seen = (known) => { const v = sizesVerdict(measured, known); return [v.faults.length, v.open.length, v.over.length]; };
+  assert.deepEqual(seen([]), [2, 0, 0]);
+  assert.deepEqual(seen([mark]), [1, 1, 0]);
+  assert.deepEqual(seen([{ ...mark, form: '*' }]), [0, 2, 0]);
+  assert.deepEqual(seen([mark, { ...mark, what: 'Save' }]), [1, 1, 1]);
+  assert.deepEqual(seen([{ ...mark, form: 'Another form' }]), [2, 0, 0]);
+  assert.deepEqual(sizeLines([{ form: 'New room', size: '', kind: 'broken', what: 'New room', says: 'no' }]), ['could not be measured: no -- in "New room"']);
+  assert.deepEqual(sizeLines(sizesVerdict(measured, []).faults), ['390x844 smaller than 44 pixels: "Close" is 40 by 40 -- in "New customer", "New room"']);
+});
+
+await test('the table of the night tells green, marked, unstable and red apart, and takes a missing result for red', () => {
+  const sizes = { faults: [], open: [], over: [] };
+  const good = { red: false, stepsRed: false, step: '', expected: '', seen: '', sizes, seconds: 90 };
+  const bad = { red: true, stepsRed: true, step: 'reads "Total"', expected: '2.00', seen: '1.00', sizes, seconds: 60 };
+  const none = resultIn('/nowhere', 'start');
+  const said = (first, again) => { const l = lineOf('start', first, again); return [l.state, l.red, l.step, l.expected, l.seen]; };
+  assert.deepEqual(said(good), ['green', false, '', '', '']);
+  assert.deepEqual(said({ ...bad, red: false, stepsRed: false, issue: 7 }), ['marked, issue 7', false, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(bad, good), ['unstable', false, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(bad, bad), ['red', true, 'reads "Total"', '2.00', '1.00']);
+  assert.deepEqual(said(none, none).slice(0, 2), ['red', true]);
+  const wide = { size: '390x844', kind: 'outside', what: 'Save', says: '"Save" stands from 300 to 426', form: 'New | room' };
+  const small = { ...good, red: true, sizes: { ...sizes, faults: [wide] } };
+  assert.deepEqual(said(small, small), ['red', true, 'size of its forms', 'every form fits', '1 of size, below']);
+  assert.deepEqual(redOf(['a', 'b'], (name) => (name === 'a' ? good : none)), ['b']);
+  const table = tableOf([lineOf('start', small, small)], [small]);
+  assert.match(table, /\| start \| red \| size of its forms \|/);
+  assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

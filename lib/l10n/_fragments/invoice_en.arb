@@ -2321,7 +2321,7 @@
   "@registerPaymentTitle": {
     "description": "Shown as a title in register payment sheet (money), and 1 other place."
   },
-  "registerPaymentHint": "A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.",
+  "registerPaymentHint": "A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.",
   "@registerPaymentHint": {
     "description": "Shown as a text in register payment sheet (money)."
   },

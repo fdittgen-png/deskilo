@@ -10,7 +10,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/enum_wire.dart';
 import '../../profile/domain/personal_info.dart';
-import '../domain/managed_access.dart';
 import '../domain/managed_identity_repository.dart';
 import '../domain/member.dart';
 import '../domain/overage_policy.dart';
@@ -24,6 +23,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
+    int share = 0,
   }) async {
     final result = await client.rpc<dynamic>(
       'create_managed_member',
@@ -31,6 +31,7 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
         'p_workspace_id': workspaceId,
         'p_identity': identity.normalized().toDb(),
         'p_access': access.toJson(),
+        'p_share': share,
       },
     );
     return result as String;
@@ -141,5 +142,20 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     einvoiceEndpointScheme: JsonReader.of(row)
         .stringOr('einvoice_endpoint_scheme'),
     billingSubdivision: JsonReader.of(row).stringOr('billing_subdivision'),
+    defaultPaymentMethod: JsonReader.of(row).stringOrNull('default_payment_method'),
+    oneTime: row['one_time'] as bool? ?? false,
+    vatCheck: _vatCheckFrom(JsonReader.of(row)),
   );
+
+  /// The last VAT number check a member's row holds; null when there was none.
+  MemberVatCheck? _vatCheckFrom(JsonReader r) => switch (r.stringOr('vies_status')) {
+    '' => null,
+    final status => (
+      vatId: r.stringOr('vies_vat_id'),
+      status: status,
+      consultation: r.stringOr('vies_consultation'),
+      checkedAt: r.dateTimeOrNull('vies_checked_at'),
+      detail: r.stringOr('vies_detail'),
+    ),
+  };
 }

@@ -50,7 +50,7 @@ final class FeeBandsProvider
   }
 }
 
-String _$feeBandsHash() => r'6b0fb5c0d9b3cbd1fbbfc18fe726775f1426a6d1';
+String _$feeBandsHash() => r'21d29d13a43b3fa03d77f41b2352f3b5df4b71c6';
 
 /// Offered subscription levels of the current workspace (#128).
 
@@ -97,7 +97,7 @@ final class SubscriptionLevelsProvider
 }
 
 String _$subscriptionLevelsHash() =>
-    r'85bda4a8f3f16fa9c131b5a4ae5db9aa7b5b73c6';
+    r'7d6351e254289ba4db43b37f60233e1d1acd66c5';
 
 /// Active consumable services of the current workspace (#123).
 
@@ -143,7 +143,7 @@ final class ServicesProvider
   }
 }
 
-String _$servicesHash() => r'a91b14d5cac9a3715400ef7a0792e50f6285ee3d';
+String _$servicesHash() => r'f620bcc3e8f6247a63a1cda8ece48079920e9286';
 
 /// Every service incl. deactivated ones — the owner's catalog editor (#123).
 
@@ -189,7 +189,7 @@ final class AllServicesProvider
   }
 }
 
-String _$allServicesHash() => r'71cfc13cd7e2b3cb33bea100ac4a97760f2aa102';
+String _$allServicesHash() => r'09e979135b7ed4b2ca224d70417d8fb6ff27ec6b';
 
 /// Active day packages of the current workspace — the member buy sheet
 /// (migration 0042).
@@ -236,7 +236,7 @@ final class PackagesProvider
   }
 }
 
-String _$packagesHash() => r'04ce4145191d331e9535c83998d0a1588e617e96';
+String _$packagesHash() => r'7d806a15e71fb6c972f3750bcd6ed349cd774f01';
 
 /// Every package incl. deactivated ones — the owner's package editor.
 
@@ -280,7 +280,7 @@ final class AllPackagesProvider
   }
 }
 
-String _$allPackagesHash() => r'3b82824476c48588717333037ea7aeacff8e1fca';
+String _$allPackagesHash() => r'61399448ee000c935e64a04095659dca3b986bf9';
 
 /// The workspace's VAT rates (0072). Member-readable: the rate is on the
 /// bill and on every invoice, so it is not owner-only data.
@@ -336,4 +336,4 @@ final class VatRatesProvider
   }
 }
 
-String _$vatRatesHash() => r'332b811e91f49e8ec19a4c48800ed6b9eaceb37e';
+String _$vatRatesHash() => r'56a47daec09e20f779a6c5842d0fe9434c31a081';

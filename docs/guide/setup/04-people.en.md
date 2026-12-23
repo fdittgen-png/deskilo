@@ -214,7 +214,7 @@ You want to book, invoice and manage for someone who has no account yet: a visit
 **Steps**
 
 1. Switch on **Managed profiles** in [Features](app:/features).
-2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity.
+2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. When the person is ready, open their page and choose **Hand over to the person**. It creates a personal code bound to the profile.
 
 **Good to know**
@@ -356,7 +356,7 @@ You want your first members to succeed without asking you. What you tell them in
 
 **Good to know**
 
-- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. A payment you record for somebody without an account waits for your validators instead.
+- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. Somebody without an account cannot confirm: a booking you make for them stands at once, and a charge or payment is booked at once, unless one of your validation rules asks somebody else.
 - Members who do not use push notifications still find everything under **Events**.
 - On the first Reserve visit the **Get started** card shows owners what is still missing. Members have their own short tips. See [The Get started card and the tips](help:user.start.get-started).
 

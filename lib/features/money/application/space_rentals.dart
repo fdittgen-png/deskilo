@@ -28,7 +28,20 @@ class SpaceRentals {
   /// Rents one place to a billing customer.
   Future<CommandOutcome<SpaceRented>> rent(String workspaceId, SpaceRentalAsk ask) =>
       runCommand(() => _repository.rent(workspaceId, ask), what: 'a rental was not answered');
-}
 
-Future<CommandOutcome<void>> rentBuilding(SiteRentalRepository repository, SiteRental ask) =>
-    runCommand(() => repository.rentSite(ask), what: 'the site rental was not answered');
+  /// Rents a place to [customerId] on every free date of [ask]. A lost answer is asked again with the same [requestId].
+  Future<CommandOutcome<RentalSeriesBooked>> rentSeries(
+    RentalSeriesAsk ask, {
+    required String requestId,
+    required String customerId,
+  }) => runCommand(
+    () => (_repository as RentalSeriesRepository).rentSeries(ask, requestId: requestId, customerId: customerId),
+    what: 'a repeated rental was not answered',
+  );
+
+  /// Rents a whole site, every floor in one booking; asked only of a server that books whole sites.
+  Future<CommandOutcome<void>> rentSite(SiteRental ask) => runCommand(
+    () => (_repository as SiteRentalRepository).rentSite(ask),
+    what: 'the site rental was not answered',
+  );
+}

@@ -6,7 +6,6 @@
 // shows as waiting. Built here, where the features are composed, so neither
 // the profile, the money nor the workspace imports another for it
 // (attention_wiring.dart registers them).
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 
 import '../../features/money/domain/billing_party_link.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
@@ -22,10 +21,6 @@ final peopleAttentionSources = [
   _rightsRequestsAttention,
   _linkRequestsAttention,
 ];
-
-/// The open business's id, or null while there is none.
-Future<String?> _workspaceId(Ref ref) async =>
-    (await ref.watch(currentWorkspaceProvider.future))?.id;
 
 /// The data-subject requests still waiting for an answer (received or
 /// extended), as the "Open" chip of the personal data page keeps them, for
@@ -44,7 +39,7 @@ final _rightsRequestsAttention = AttentionSource(
   },
   reads: [workspaceRightsRequestsProvider],
   lines: (ref) async {
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     final open = [
       for (final r in await ref.watch(
@@ -76,7 +71,7 @@ final _linkRequestsAttention = AttentionSource(
   permissions: const {WorkspacePermission.manageMembers},
   reads: [askedBillingPartyLinksProvider, askedPartyLinksProvider],
   lines: (ref) async {
-    final id = await _workspaceId(ref);
+    final id = await currentWorkspaceId(ref);
     if (id == null) return const [];
     // Both lists are read at once; either failing is this part not read.
     final (customers, parties) = await (

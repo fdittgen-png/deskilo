@@ -737,14 +737,8 @@ List<String> declaredNotWritten(
 /// Columns of an exported table left out on purpose, and why.
 const Map<String, Set<String>> _notExportedColumns = {
   'members': {
-    // a customer's usual payment method belongs to its billing identity, which the Users sheet does not carry yet
-    // (its capacity and e-invoice address are open alike in the baseline); it travels when that identity does
-    'default_payment_method',
-    // whether a billing customer was made by an order for one sale: a mark of that billing identity, which travels with
-    // it like the usual payment method above; the customer's row and party are exported as any customer's
-    'one_time',
-    // the group a billing customer is sorted into: a mark of the same billing identity, which travels with it; the groups
-    // themselves are exported whole
+    // the group a billing customer is sorted into: this installation's own row, named by its id; the groups themselves
+    // are exported whole
     'customer_group_id',
   },
   'services': {

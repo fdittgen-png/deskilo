@@ -31,7 +31,7 @@ final _conditionsProvider = Provider<WebMcpConditions>((ref) {
   final features = ref.watch(enabledFeaturesSyncProvider);
   return WebMcpConditions(
     accountId: ref.watch(currentAccountIdProvider),
-    workspaceId: ref.watch(currentWorkspaceProvider).value?.id,
+    workspaceId: ref.watch(currentWorkspaceProvider.select((w) => w.value?.id)),
     featureEnabled: features.contains(WorkspaceFeature.webMcp),
     deviceSwitchOn: ref.watch(webMcpDeviceSwitchProvider).value ?? false,
     enabledFeatureKeys: {for (final f in features) f.dbKey},

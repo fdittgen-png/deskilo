@@ -15,6 +15,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -25,9 +26,9 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
-import '../../providers/sales_policy_providers.dart';
+import '../../providers/recorded_billing_customers.dart';
+import '../widgets/billing_customer_opener.dart';
 import '../widgets/billing_customer_record.dart';
-import '../widgets/billing_customer_sheet.dart';
 import '../widgets/billing_customers_table.dart';
 import 'money_view_data.dart';
 
@@ -46,51 +47,30 @@ class _BillingCustomersScreenState
 
   void _close() => setState(() => _open = null);
 
+  /// The customers as this page shows them: invented people while filming, in the list, the record and all it opens.
+  AsyncValue<List<BillingParty>> _shown(AsyncValue<List<BillingParty>> read) => ref.watch(recordingPrivacyProvider)
+      ? read.whenData((all) => [for (final p in all) recordingBillingParty(p)])
+      : read;
+
   /// Opens the editor of [existing], or of a new customer.
-  Future<void> _edit(String workspaceId, BillingParty? existing, {required bool canSetCapacity}) async {
-    final commands = ref.read(billingCustomerCommandProvider);
-    final groups = await commands.groups.offered(workspaceId);
-    if (!mounted) return;
-    final gates = MoneyViewData.gates(ref);
-    final saved = await showBillingCustomerSheet(
-      context,
-      commands: commands,
-      business: (id: workspaceId, country: gates.workspace?.countryCode ?? ''),
-      existing: existing,
-      // how the customer usually pays: only an order reads it
-      may: (
-        capacity: canSetCapacity,
-        vatLookup: gates.customerLookupOn,
-        paymentMethod: gates.salesOrdersOn,
-        partialDelivery: gates.salesOrdersOn && gates.goodsDeliveryOn,
-        groups: groups,
-      ),
-      // #4639 -- a record refused as changed or gone is read again
-      onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
-    );
-    if (saved && mounted) {
-      ref
-        ..invalidate(billingCustomersProvider(workspaceId))
-        ..invalidate(partialDeliveryProvider);
-    }
-  }
+  Future<void> _edit(String workspaceId, BillingParty? existing) =>
+      BillingCustomerFlow(ref, workspaceId: workspaceId).edit(context, existing: existing);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
     final canManage = MoneyViewData.mayManageBillingCustomers(ref);
-    final canSetCapacity = MoneyViewData.mayIssueInvoices(ref);
     final customers = workspace == null
         ? null
-        : ref.watch(billingCustomersProvider(workspace.id));
+        : _shown(ref.watch(billingCustomersProvider(workspace.id)));
     final open = customers?.value
         ?.where((p) => p.subjectId == _open)
         .firstOrNull; // empty-ok: a customer no longer in the list closes its record
     // Below a large window the open record is the page: its bar leads back.
     final asPage = open != null && !recordBesideList(context);
     final add = canManage && workspace != null && !asPage
-        ? () => _edit(workspace.id, null, canSetCapacity: canSetCapacity)
+        ? () => _edit(workspace.id, null)
         : null;
     const addKey = ValueKey('billing-customer-add');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
@@ -149,7 +129,7 @@ class _BillingCustomersScreenState
                 canManage: canManage,
                 onOpen: (id) => setState(() => _open = id),
                 onClose: _close,
-                onEdit: (p) => _edit(workspace.id, p, canSetCapacity: canSetCapacity),
+                onEdit: (p) => _edit(workspace.id, p),
               ),
       ),
     );

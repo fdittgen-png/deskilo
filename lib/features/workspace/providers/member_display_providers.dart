@@ -8,13 +8,14 @@
 // name or a face.
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show FutureProvider, Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/presence/presence_rules.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../domain/member.dart';
@@ -23,18 +24,61 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
-/// member id → display name for the active workspace.
+/// The ids of the members without an account, as far as the members are read:
+/// nobody can write to them, and they cannot confirm anything.
+final membersWithoutAccountProvider = Provider.autoDispose<Set<String>>(
+  (ref) => switch (ref.watch(workspaceMembersProvider)) {
+    AsyncData(:final value) => {
+      for (final m in value)
+        if (m.isManaged) m.id,
+    },
+    _ => const {},
+  },
+);
+
+/// Where names come from for members whose own row carries none: the sources the features add, wired by the app; none
+/// until it does. Each is called with the ref before anything is waited for, so what the names depend on is heard from
+/// the start; the reader it gives back answers member id → name for a business.
+final memberNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(String workspaceId) Function(Ref ref)>>(
+  (ref) => const [],
+);
+
+/// What [read] answers for [workspaceId]; nothing, and a trace, when it cannot be read: the members keep their names.
+Future<Map<String, String>> _namesFrom(
+  Future<Map<String, String>> Function(String workspaceId) read,
+  String workspaceId,
+) async {
+  try {
+    return await read(workspaceId);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('members', 'a source of member names could not be read', error: e, stackTrace: st);
+    return const {};
+  }
+}
+
+/// member id → display name for the active workspace: the member's own name,
+/// else the one a wired source knows it by.
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> memberNames(Ref ref) async {
   // #1514 — the seam. Every name the plan, the calendar, the week grid
   // and the kiosk print comes through here, so while filming mode is on
   // none of them can print a real one. Watched BEFORE the gap (#1218).
   final recording = ref.watch(recordingPrivacyProvider);
-  final workspace = await ref.watch(currentWorkspaceProvider.future);
-  if (workspace == null) return const {};
-  final names = await ref
-      .watch(workspaceRepositoryProvider)
-      .fetchMemberNames(workspace.id);
+  final readers = [for (final source in ref.watch(memberNameSourcesProvider)) source(ref)];
+  final repository = ref.watch(workspaceRepositoryProvider);
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null || !ref.mounted) return const {};
+  // asked beside the members, not after them: the names wait for the slower read only
+  final added = [
+    for (final read in readers) _namesFrom(read, workspaceId),
+  ];
+  final names = {...await repository.fetchMemberNames(workspaceId)};
+  for (final more in await Future.wait(added)) {
+    for (final MapEntry(:key, :value) in more.entries) {
+      // a source fills a gap; the name a member goes by stands
+      if ((names[key] ?? '').trim().isEmpty && value.trim().isNotEmpty) names[key] = value;
+    }
+  }
   if (!recording) return names;
   return {
     for (final entry in names.entries)
@@ -76,6 +120,18 @@ Future<Map<String, Profile>> memberProfiles(Ref ref) async {
   // Filming mode replaces the people and keeps the page.
   return {for (final p in profiles) p.id: recording ? recordingProfile(p) : p};
 }
+
+/// One member's profile, read once: for a page that names a person and has no use for the refresh [memberProfiles]
+/// keeps for the online dots. Null when the member has no account or the profile may not be read; while recording,
+/// the invented person's.
+final memberProfileOnceProvider = FutureProvider.autoDispose.family<Profile?, String>((ref, memberId) async {
+  final recording = ref.watch(recordingPrivacyProvider);
+  final repository = ref.watch(memberProfileRepositoryProvider);
+  final member = (await ref.watch(workspaceMembersProvider.future)).where((m) => m.id == memberId).firstOrNull;
+  if (member == null || member.userId.isEmpty) return null;
+  final profile = (await repository.fetchProfiles(member.workspaceId, [member.userId])).firstOrNull;
+  return profile == null || !recording ? profile : recordingProfile(profile);
+}, retry: (_, _) => null);
 
 /// #3853 — the name of the member whose account is [userId] in the active
 /// workspace, as the names above print it; empty when no member has it.

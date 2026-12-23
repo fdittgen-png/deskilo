@@ -12,7 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart' show LongTaskStart;
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/invoice_goods.dart';
@@ -20,10 +19,11 @@ import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/vat_rates_in_force.dart';
-import '../../providers/credit_providers.dart' show businessChargesVatProvider;
+import '../../providers/credit_providers.dart' show businessChargesVatProvider, businessNoVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
+import 'document_customer_field.dart';
 import 'document_terms_field.dart';
 import 'line_facts.dart';
 import 'line_pricing.dart';
@@ -134,7 +134,7 @@ class DocumentComposerWords {
   /// The notes field's label, or null where the document has no notes.
   final String? notesLabel;
 
-  /// What to say instead of the customer picker when there is nobody to choose, or null for an empty picker.
+  /// What to say instead of the customer field when there is nobody to choose or to add, or null for an empty field.
   final String? noCustomers;
 }
 
@@ -146,7 +146,6 @@ class DocumentComposer extends ConsumerWidget {
     required this.workspaceId,
     required this.draft,
     required this.words,
-    required this.customers,
     required this.startShown,
     required this.endShown,
     required this.locked,
@@ -158,15 +157,13 @@ class DocumentComposer extends ConsumerWidget {
     this.lineFacts,
     this.lineFields,
     this.pricing,
+    this.priceFacts,
     this.dateField,
   });
 
   final String workspaceId;
   final CommercialDocumentDraft draft;
   final DocumentComposerWords words;
-
-  /// The people to choose from: id and name.
-  final List<({String id, String name})> customers;
 
   /// The dates the fields show: what was set, else what the screen proposes; an end left empty is none (#4623, the day an order is wanted by).
   final DateTime startShown;
@@ -195,8 +192,11 @@ class DocumentComposer extends ConsumerWidget {
   /// none.
   final Widget? Function(int index, StandaloneLineForm line)? lineFields;
 
-  /// The configured prices of the lines of a quotation or an order; null on an invoice, whose lines have none.
+  /// The configured prices of the document's lines; null: none are asked for.
   final LinePricing? pricing;
+
+  /// Where the price of each line comes from, shown under the price; null where [lineFacts] says it.
+  final LineFactsOf<StandaloneLineForm>? priceFacts;
 
   /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
   /// none.
@@ -210,24 +210,31 @@ class DocumentComposer extends ConsumerWidget {
     return ref.watch(businessChargesVatProvider) ? rates : const [];
   }
 
-  /// Who the document is for: the picker, or the screen's words when there is nobody to choose. A new document starts here.
-  Widget _customerField(BuildContext context) => LongTaskStart(
+  /// Why the business charges no VAT, in its own legal wording where it has one; null when it charges it.
+  String? _noVat(BuildContext context, WidgetRef ref) {
+    final untaxed = ref.watch(businessNoVatProvider);
+    if (untaxed == null) return null;
+    if (untaxed.wording.isNotEmpty) return untaxed.wording;
+    return untaxed.exempt ? context.l10n.documentNoVatExempt : context.l10n.documentNoVatNotSubject;
+  }
+
+  /// Who the document is for: the shared customer field. A new document starts here.
+  Widget _customerField() => LongTaskStart(
     active: draft.subject == null,
-    child: customers.isEmpty && words.noCustomers != null
-        ? Text(words.noCustomers!, key: ValueKey('${words.keyPrefix}-no-customers'))
-        : AppDropdownField<String>(
-            key: ValueKey('${words.keyPrefix}-customer'),
-            value: draft.subject,
-            label: context.l10n.invoicingColCustomer,
-            hint: words.customerHint,
-            items: [for (final c in customers) (c.id, c.name)],
-            onChanged: locked
-                ? null
-                : (v) {
-                    draft.subject = v;
-                    onChanged();
-                  },
-          ),
+    child: DocumentCustomerField(
+      keyPrefix: words.keyPrefix,
+      workspaceId: workspaceId,
+      value: draft.subject,
+      hint: words.customerHint,
+      noCustomers: words.noCustomers,
+      locked: locked,
+      // recorder-key-exempt: its own controls carry the keys of the prefix
+      onChanged: (id) {
+        draft.subject = id;
+        onChanged();
+      },
+      onRecordChanged: onChanged,
+    ),
   );
 
   @override
@@ -235,6 +242,7 @@ class DocumentComposer extends ConsumerWidget {
     final l = context.l10n;
     final p = words.keyPrefix;
     final rates = _ratesOffered(ref);
+    final noVat = _noVat(context, ref);
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
     final goods = featureOn(keys, 'stockManagement', byDefault: false)
@@ -249,7 +257,7 @@ class DocumentComposer extends ConsumerWidget {
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
     final terms = documentTermsOffer(ref, workspaceId);
-    final customer = _customerField(context);
+    final customer = _customerField();
     final payment = DocumentTermsField(
             key: ValueKey('$p-terms'),
             offer: terms,
@@ -332,6 +340,8 @@ class DocumentComposer extends ConsumerWidget {
             units: units,
             workspaceId: workspaceId,
             pricing: pricing,
+            priceFacts: priceFacts?.call(line) ?? const [],
+            noVat: noVat,
             enabled: !locked,
             onChanged: onChanged,
             onRemove: draft.lines.length > 1

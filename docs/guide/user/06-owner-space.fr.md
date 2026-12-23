@@ -126,16 +126,24 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 **Étapes**
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
-2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
-3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
+2. Ouvrez [Espaces et locations](app:/money/space-rental), sous **Ventes et encaissements** ou depuis la carte **Tarifs de location** de la page **Données de base**, et touchez l’espace sous **Espaces et tarifs**. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur la même page, touchez **Louer** ; ou sur le plan, touchez l’espace, puis **Louer**. Les deux ouvrent le même formulaire.
+4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
+5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».
+6. Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez **Chaque semaine** ou **Chaque mois** sous **Se répète**, et le **Dernier jour**. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.
+7. Touchez **Louer**.
 
 **Bon à savoir**
 
 - Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
-- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location jusqu’à une heure donnée est facturée au total le plus bas des lignes de l’espace.
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en déplacer ou en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
+- Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
+- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour la déplacer ou l’annuler. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
@@ -965,7 +973,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose **Les miennes** que si vous gardez une salle. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
-4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.
+4. Quand une personne vient sans réservation, ou veut une place dans une séance à venir, touchez **Ajouter un client**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. La fiche dit ce qui se passe maintenant et ce qui paie. Dès que le pointage est ouvert, touchez **Ajouter et pointer** : la personne est inscrite et pointée en une fois. Avant, qui réserve pour les clients touche **Réserver** ; si le cours est complet, **Mettre en liste d’attente**.
 
 **Bon à savoir**
 
@@ -1065,17 +1073,20 @@ Acceptez ou refusez les demandes de participation à un cours qui attendent une 
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans ses propres créneaux libres ; l'équipe en réserve un avec n'importe quel praticien.
+L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un rendez-vous avec n'importe quel praticien ; un praticien réserve des rendez-vous pour ses clients dans ses propres créneaux libres.
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre.
-2. Saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
-3. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien.
-4. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
+1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre. Les prestations se trouvent sous **Cours** et **Rendez-vous**.
+2. Pour un cours, touchez-le, puis l'une de ses dates à venir : chacune montre combien de places sont prises. Choisissez le client ou touchez **Nouveau client**, lisez ce qui se passe et ce qui paie, puis touchez **Réserver**.
+3. Pour un rendez-vous, saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
+4. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
 
 **Bon à savoir**
 
+- Inscrire un client à un cours demande le droit **Gérer les réservations des autres** ou **Gérer les services et forfaits**.
+- Avant de réserver, la fiche nomme la carte ou l'abonnement qui paie, ou le montant qui reste à régler. Un cours complet met le client en liste d'attente, ce qui ne prend rien sur une carte.
+- Une réservation n'est pas une visite : le client compte comme présent à partir du pointage.
 - Il vous faut le droit **Réserver des rendez-vous pour mes clients** pour réserver avec vous-même comme praticien, ou **Gérer les réservations des autres** ou **Gérer les services et forfaits** pour réserver avec n'importe quel praticien. Personne n'a le premier par défaut ; un propriétaire le donne dans la gestion des rôles.
 - Avec le droit pour vos propres clients, vous seul êtes proposé sous **Avec qui**, et le serveur refuse tout autre praticien : « Vous ne pouvez réserver que vos propres rendez-vous. »
 - La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.
@@ -1381,7 +1392,9 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Bon à savoir**
 
-- Tant que vous n'avez pas choisi, les nouveaux membres commencent à 100 % avec les réservations bloquées une fois le droit épuisé.
+- Tant que vous n'avez pas choisi, une personne qui rejoint l'espace d'elle-même commence à 100 %, avec les réservations bloquées une fois le droit épuisé. Dans un espace sans places à réserver, elle commence sans formule.
+- Mettez le pourcentage à 0 et il affiche **Aucune formule** : les nouveaux membres ne paient alors aucun montant mensuel.
+- Une personne que vous ajoutez vous-même commence sans formule, sauf si vous en choisissez une dans le formulaire.
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)

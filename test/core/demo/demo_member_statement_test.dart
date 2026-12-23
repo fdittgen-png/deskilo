@@ -12,9 +12,14 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/demo/dataset/demo_cast.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart' show demoShopSpaceId;
+import 'package:deskilo/core/demo/seed/demo_business_shell.dart';
+import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_london_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_new_york_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_practice_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_twin_seed.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
@@ -106,6 +111,30 @@ int _openDaysOf(_Space s, String period) {
 }
 
 void main() {
+  test('nobody of a business without places has a plan, its owner included',
+      () {
+    final businesses = <String, void Function(FakeWorkspaceRepository)>{
+      'a shop or a studio': (space) => seedDemoBusinessPeople(
+        space,
+        demoShopSpaceId,
+        demoCast.first,
+        const [('customer-1', 'A customer')],
+      ),
+      'a freelancer': seedFreelancerPeople,
+      'a practice': seedPracticePeople,
+    };
+    for (final MapEntry(:key, :value) in businesses.entries) {
+      final space = FakeWorkspaceRepository();
+      value(space);
+      expect(space.myMember.isOwner, isTrue, reason: key);
+      expect(
+        [space.myMember, ...space.otherMembers].map((m) => m.subscriptionPct),
+        everyElement(0),
+        reason: key,
+      );
+    }
+  });
+
   for (final now in [
     DateTime(2026, 5, 13, 10), // the Demo's own clock
     DateTime(2026, 3, 31, 23, 30), // the last half hour of a quarter

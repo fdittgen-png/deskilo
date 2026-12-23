@@ -6,11 +6,41 @@
 // through [book] when the Demo wires one, so the place reads as taken. [seedOneOfEachKind] prices and rents the Demo's
 // places, one of each kind, in the space's own clock.
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../features/money/domain/price_units.dart';
 import '../../../features/money/domain/space_rental.dart';
+import '../../codes/dk_code.dart';
+import '../../codes/pg_code.dart';
+import '../../data/app_failure_from.dart';
+import '../../failure/app_failure.dart';
+
+/// The server's refusals of a rental, each with its code and its words: a customer not billed here, a place without a price
+/// for the length, and of a whole site a request without a range or prices, floors that are not the site's any more, an
+/// amount that is not the one shown, a place booked then, and a request id used for something else.
+const rentalCustomerUnknown = PostgrestException(
+  message: 'the customer is archived or not a billing customer here',
+  code: DkCode.dkk39,
+  details: 'space_rental_customer_unknown',
+);
+const rentalWithoutPrice = PostgrestException(
+  message: 'the place has no rental price for this length',
+  code: DkCode.dkk38,
+);
+const siteRentalInvalid = PostgrestException(message: 'invalid rental', code: DkCode.dkk41);
+const rentalSiteChanged = PostgrestException(message: 'site changed', code: DkCode.dkk41);
+const rentalPriceChanged = PostgrestException(message: 'price changed', code: DkCode.dkk38);
+const rentalPlaceTaken = PostgrestException(
+  message: 'the place is taken at that time',
+  code: PgCode.exclusionViolation,
+);
+const rentalRequestUsed = PostgrestException(
+  message: 'this request id already holds another request',
+  code: DkCode.dkg30,
+);
 
 /// Books the place named by its one id for the customer from [startsAt] to [endsAt]; the booking's id.
 typedef DemoRentalBook =
@@ -23,11 +53,24 @@ typedef DemoRentalBook =
     );
 
 class FakeSpaceRentalRepository implements SpaceRentalRepository {
-  FakeSpaceRentalRepository({this.book, this.parentOf, tz.Location? location, this.rules = const PriceUnitRules()})
-    : location = location ?? tz.UTC;
+  FakeSpaceRentalRepository({
+    this.book,
+    this.parentOf,
+    this.knowsCustomer,
+    this.refuse,
+    tz.Location? location,
+    this.rules = const PriceUnitRules(),
+  }) : location = location ?? tz.UTC;
 
   /// Books the rented place for the customer; the Demo's reservations, when wired.
   final DemoRentalBook? book;
+
+  /// Whether the business bills this customer today; everyone, when not wired.
+  final bool Function(String workspaceId, String customerId)? knowsCustomer;
+
+  /// Throws the server's refusal of a place that may not be rented out then, before its price is looked for; the Demo's
+  /// rented floors, when wired.
+  final void Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
 
   /// The place [place] belongs to (a seat's table, a table's office, an office's level); null for a level.
   final RentalPlace? Function(RentalPlace place)? parentOf;
@@ -73,7 +116,7 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     String? practitionerId,
   }) async {
     if (rateCardProblem(lines) == RateCardProblem.overlap) {
-      throw StateError('DKK42: the bands of one place and unit overlap');
+      throw const PostgrestException(message: 'the bands of one place and unit overlap', code: DkCode.dkk42);
     }
     prices.removeWhere((p) =>
         p.workspaceId == workspaceId && p.line.place.id == place.id && p.line.practitionerId == practitionerId);
@@ -155,9 +198,17 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     final end = unit != null && n != null
         ? priceUnitSpanEnd(unit.wire, ask.startsAt, n, location, rules)
         : ask.endsAt;
-    if (end == null || !end.isAfter(ask.startsAt)) throw StateError('DKK41: one place, and an end after the start');
+    if (end == null || !end.isAfter(ask.startsAt)) {
+      throw const PostgrestException(message: 'one place, and an end after the start', code: DkCode.dkk41);
+    }
+    if (knowsCustomer?.call(workspaceId, ask.customerId) == false) {
+      throw rentalCustomerUnknown;
+    }
+    refuse?.call(ask.place, ask.startsAt, end);
     final q = await quote(workspaceId, ask.place, ask.startsAt, end, unit: unit);
-    if (q == null) throw StateError('DKK38: the place has no rental price for this length');
+    if (q == null) {
+      throw rentalWithoutPrice;
+    }
     final p = ask.place;
     final id =
         await book?.call(
@@ -235,5 +286,142 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
       await rentOne('demo-rental-desk', dk, day(toMonday + 1, 9), unit: PriceUnit.day, n: 3);
       await rentOne('demo-rental-level', lv, day(toMonday + 7, 9), unit: PriceUnit.day, n: 1);
     }());
+  }
+}
+
+/// What a repeated rental asks of its space: whether a booking holds the place then, or one it is in, or one in it; and the
+/// VAT inside every amount, in percent.
+typedef DemoRentalSpace = ({
+  bool Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? taken,
+  double Function() vatPercent,
+});
+
+/// Rentals that repeat, too: the dates of the one shared walk, refused with the server's codes and booked all or nothing apart
+/// from the taken dates.
+class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements RentalSeriesRepository {
+  FakeRentalSeriesRepository({
+    super.book,
+    super.knowsCustomer,
+    super.refuse,
+    super.location,
+    this.space,
+  });
+
+  /// The space's bookings and VAT, when the Demo wires them. Without them the rentals of the place itself say what is taken,
+  /// and no VAT is charged.
+  final DemoRentalSpace? space;
+
+  final _answered = <String, ({RentalSeriesAsk ask, String customerId, RentalSeriesBooked answer})>{};
+
+  bool _taken(RentalPlace place, RentalWindow w) =>
+      space?.taken?.call(place, w.startsAt, w.endsAt) ??
+      rentals.any((r) => r.place == place && r.startsAt.isBefore(w.endsAt) && w.startsAt.isBefore(r.endsAt));
+
+  /// The dates of [ask], or the server's refusal of a repeat that has none.
+  List<RentalWindow> _windows(RentalSeriesAsk ask) {
+    final (:windows, :problem, :day) = rentalSeriesWindows(ask, location, rules);
+    if (problem == null) return windows;
+    throw PostgrestException(
+      message: 'the series cannot be booked as it stands',
+      code: problem == RentalSeriesProblem.tooMany ? DkCode.dkk34 : DkCode.dkk41,
+      details: jsonEncode({
+        'reason': ?switch (problem) {
+          RentalSeriesProblem.untilBeforeStart => 'series_until_before_start',
+          RentalSeriesProblem.overlap => 'series_dates_overlap',
+          _ => null,
+        },
+        if (problem == RentalSeriesProblem.tooMany) 'dates': maxRentalSeriesDates,
+        'series_date': ?_isoDay(day),
+      }),
+    );
+  }
+
+  static String? _isoDay(DateTime? day) => day?.toIso8601String().substring(0, 10);
+
+  /// [refusal] with the date of the series it is about, as the server names it.
+  static PostgrestException _on(DateTime day, Refusal refusal) {
+    final said = refusal.details ?? '';
+    return PostgrestException(
+      message: refusal.message ?? '',
+      code: refusal.code,
+      details: jsonEncode({
+        if (said.startsWith('{')) ...jsonDecode(said) as Map<String, Object?> else if (said.isNotEmpty) 'reason': said,
+        'series_date': _isoDay(day),
+      }),
+    );
+  }
+
+  @override
+  Future<RentalSeriesDates> seriesDates(RentalSeriesAsk ask) async => RentalSeriesDates([
+    for (final w in _windows(ask))
+      if (_taken(ask.place, w) case final taken)
+        (
+          day: w.day,
+          taken: taken,
+          amountMinor: taken
+              ? null
+              : (await quote(ask.workspaceId, ask.place, w.startsAt, w.endsAt, unit: ask.unit))?.amountMinor,
+          vatPercent: space?.vatPercent() ?? 0,
+        ),
+  ]);
+
+  @override
+  Future<RentalSeriesBooked> rentSeries(
+    RentalSeriesAsk ask, {
+    required String requestId,
+    required String customerId,
+  }) async {
+    final windows = _windows(ask);
+    if (_answered[requestId] case final before?) {
+      if (before.ask == ask && before.customerId == customerId) return before.answer;
+      throw rentalRequestUsed;
+    }
+    if (knowsCustomer?.call(ask.workspaceId, customerId) == false) throw rentalCustomerUnknown;
+    final free = [
+      for (final w in windows)
+        if (!_taken(ask.place, w)) w,
+    ];
+    // every date is asked before the first is booked: a refusal leaves nothing behind
+    for (final w in free) {
+      try {
+        refuse?.call(ask.place, w.startsAt, w.endsAt);
+        final price = await quote(ask.workspaceId, ask.place, w.startsAt, w.endsAt, unit: ask.unit);
+        if (price == null) throw rentalWithoutPrice;
+      } on Object catch (e, st) {
+        // raised on with the date it is about
+        if (appFailureFrom(e) case final Refusal refusal) Error.throwWithStackTrace(_on(w.day, refusal), st);
+        rethrow;
+      }
+    }
+    if (free.isEmpty) {
+      throw const PostgrestException(
+        message: 'the place is taken on every date of the series',
+        code: PgCode.exclusionViolation,
+        details: '{"reason": "series_all_taken"}',
+      );
+    }
+    var amount = 0;
+    for (final (i, w) in free.indexed) {
+      final rented = await rent(ask.workspaceId, (
+        requestId: '$requestId/$i',
+        customerId: customerId,
+        place: ask.place,
+        startsAt: w.startsAt,
+        endsAt: w.endsAt,
+        unit: ask.unit,
+        units: ask.units,
+      ));
+      amount += rented.amountCents;
+    }
+    final answer = (
+      booked: free.length,
+      taken: [
+        for (final w in windows)
+          if (!free.contains(w)) w.day,
+      ],
+      amountCents: amount,
+    );
+    _answered[requestId] = (ask: ask, customerId: customerId, answer: answer);
+    return answer;
   }
 }

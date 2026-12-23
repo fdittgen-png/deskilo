@@ -23,22 +23,32 @@ import '../payment_method_labels.dart';
 import 'billing_party_fields.dart';
 
 /// Opens the editor. [existing] edits a customer (at the revision it was read);
-/// null creates one. [may] says what else the sheet offers: `capacity` the
+/// null creates one. [may] says what the sheet offers: `change` to save it; without that it
+/// shows [existing], an invented person, and says why nothing can be changed; `capacity` the
 /// business/person choice, which needs the right to issue invoices, `vatLookup` the search in the EU VAT register,
 /// `paymentMethod` how the customer usually pays, which only an order reads
 /// (sales orders on), `partialDelivery` whether orders may be delivered to it in parts (goods deliveries on too), and
 /// `groups` the customer groups of the business, or why they could not be read. A new customer starts in the
-/// country of [business], the person's own. Returns true when something was saved.
+/// country of [business], the person's own. [heard] is told of a record refused as changed or gone, and of the subject
+/// id of the customer as soon as the server keeps it. Returns true when something was saved.
 Future<bool> showBillingCustomerSheet(
   BuildContext context, {
   required BillingCustomerCommands commands,
   required ({String id, String country}) business,
   BillingParty? existing,
-  required ({bool capacity, bool vatLookup, bool paymentMethod, bool partialDelivery, OfferedCustomerGroups groups}) may,
-  VoidCallback? onStale,
-}) {
+  required ({
+    bool change,
+    bool capacity,
+    bool vatLookup,
+    bool paymentMethod,
+    bool partialDelivery,
+    OfferedCustomerGroups groups,
+  }) may,
+  ({VoidCallback onStale, ValueChanged<String> onSaved})? heard,
+}) async {
   final l10n = context.l10n;
   final workspaceId = business.id;
+  final readOnly = !may.change;
   final form = _BillingCustomerForm(
     existing,
     homeCountry: business.country,
@@ -49,34 +59,40 @@ Future<bool> showBillingCustomerSheet(
     workspaceId: workspaceId,
     offered: may.groups,
     readGroups: () => commands.groups.offered(workspaceId),
-    onStale: onStale,
+    onStale: heard?.onStale,
+    onSaved: heard?.onSaved,
+    readOnly: readOnly,
   );
-  return showAppFormSheet(
+  final done = await showAppFormSheet(
     context,
     AppFormSheet(
       title: existing == null
           ? l10n.billingCustomerNewTitle
           : l10n.billingCustomerEditTitle,
-      submitLabel: l10n.commonSave,
-      submitKey: const ValueKey('billing-customer-save'),
+      submitLabel: readOnly ? MaterialLocalizations.of(context).closeButtonLabel : l10n.commonSave,
+      submitKey: ValueKey(readOnly ? 'billing-customer-read' : 'billing-customer-save'),
       onDispose: form.party.dispose,
       // the party's own problems, worded as the one identity form words them
-      validate: () => form.party.problems(l10n),
-      onSubmit: () => form.submit(l10n, commands, workspaceId),
+      validate: readOnly ? null : () => form.party.problems(l10n),
+      onSubmit: readOnly ? () async => null : () => form.submit(l10n, commands, workspaceId),
       builder: (context, refresh) => form.widgets(context, l10n, refresh),
     ),
   );
+  return done && !readOnly;
 }
 
 /// The state of one open editor: its fields, the capacity and the usual payment method being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale})
+  _BillingCustomerForm(this.existing, {required String homeCountry, required this.asksRegister, required this.canSetCapacity, required this.canSetPaymentMethod, required this.offersPartialDelivery, required this.workspaceId, required this.offered, required this.readGroups, this.onStale, this.onSaved, this.readOnly = false})
     : party = BillingPartyFields(existing?.draft, homeCountry),
       capacity = existing?.capacity,
       paymentMethod = existing?.paymentMethod,
       groupId = existing?.group?.id;
 
   final BillingParty? existing;
+
+  /// Whether the fields are only shown: they hold an invented person, which must not be saved over the real one.
+  final bool readOnly;
 
   /// Whether the EU VAT register is offered beside the VAT number.
   final bool asksRegister;
@@ -128,6 +144,9 @@ class _BillingCustomerForm {
   /// the current record, not the one that was refused.
   final VoidCallback? onStale;
 
+  /// Hears the subject id of the customer once the server keeps it.
+  final ValueChanged<String>? onSaved;
+
   /// Sends the draft; null when saved, else the sentence to show.
   Future<String?> submit(
     AppLocalizations l10n,
@@ -146,6 +165,7 @@ class _BillingCustomerForm {
     )) {
       onStale?.call();
     }
+    if (outcome case CommandDone(value: final subjectId)) onSaved?.call(subjectId);
     // the usual method is its own command: sent once the identity is saved, for the customer it was saved as
     if (outcome case CommandDone(value: final subjectId) when canSetPaymentMethod && _paymentMethodChanged) {
       final method = await commands.setPaymentMethod(workspaceId, subjectId, paymentMethod);
@@ -180,7 +200,16 @@ class _BillingCustomerForm {
     AppLocalizations l10n,
     VoidCallback refresh,
   ) => [
-    ...party.widgets(l10n, refresh, lookupWorkspaceId: asksRegister ? workspaceId : null),
+    if (readOnly) ...[
+      Text(l10n.recordingPrivacyWriteRefused, key: const ValueKey('billing-customer-read-only')),
+      const FormGap(),
+    ],
+    ...party.widgets(
+      l10n,
+      refresh,
+      enabled: !readOnly,
+      lookupWorkspaceId: asksRegister && !readOnly ? workspaceId : null,
+    ),
     if (canSetCapacity) ..._capacityChoice(context, l10n, refresh),
     if (canSetPaymentMethod) ..._paymentMethodChoice(context, l10n, refresh),
     if (_hasGroup)
@@ -190,7 +219,7 @@ class _BillingCustomerForm {
         // a business without groups has no choice
         ..._groupChoice(l10n, refresh),
     // nor has it a word of its own: its orders follow the business
-    if (offersPartialDelivery && _hasGroup)
+    if (offersPartialDelivery && _hasGroup && !readOnly)
       PartyPartialDeliveryField(
         key: const ValueKey('customer-partial-delivery-field'),
         workspaceId: workspaceId,
@@ -228,7 +257,7 @@ class _BillingCustomerForm {
           (g.id, g.archived ? l10n.billingCustomerGroupArchived(g.name) : g.name),
       ],
       itemKey: (id) => ValueKey('billing-customer-group-${id.isEmpty ? 'none' : id}'),
-      onChanged: (chosen) {
+      onChanged: readOnly ? null : (chosen) {
         groupId = (chosen == null || chosen.isEmpty) ? null : chosen;
         _groupChanged = true;
         refresh();
@@ -249,7 +278,7 @@ class _BillingCustomerForm {
       ],
       itemKey: (wire) => ValueKey('billing-customer-payment-method-${wire.isEmpty ? 'none' : wire}'),
       helper: l10n.billingCustomerPaymentMethodHelper,
-      onChanged: (chosen) {
+      onChanged: readOnly ? null : (chosen) {
         paymentMethod = PaymentMethod.fromWire(chosen);
         _paymentMethodChanged = true;
         refresh();
@@ -277,7 +306,7 @@ class _BillingCustomerForm {
         label: l10n.billingCustomerCapacity,
         value: capacity ?? '',
         items: [for (final v in const ['business', 'consumer', '']) (v, name(v.isEmpty ? null : v))],
-        onChanged: (chosen) {
+        onChanged: readOnly ? null : (chosen) {
           capacity = (chosen == null || chosen.isEmpty) ? null : chosen;
           _capacityChanged = true;
           refresh();

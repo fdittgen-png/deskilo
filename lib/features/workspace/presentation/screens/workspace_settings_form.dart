@@ -175,7 +175,8 @@ class WorkspaceSettingsForm {
       paper: paper.value?.wire ?? '',
       deskOpacity: deskOpacity,
       invitationTemplates: Map.of(templateDrafts),
-      newMemberDefaults: newMemberDefaults,
+      // a rule nobody set stays unset: the product's own start is not a choice
+      newMemberDefaults: newMemberDefaults?.configured ?? false ? newMemberDefaults : null,
     );
   }
 

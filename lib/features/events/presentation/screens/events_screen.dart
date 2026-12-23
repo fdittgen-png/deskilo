@@ -8,6 +8,7 @@ import '../../../../core/help/help_hint.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/controls_feed_body.dart';
@@ -238,7 +239,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
         const <String, List<EventDecision>>{};
     final policies = ref.watch(validationPoliciesProvider).value ?? const [];
     // empty-ok: until the server has said who can decide, nobody is offered their own request
-    final alone = ref.watch(decisionOverviewProvider).value?.alone ?? const <String>{};
+    final alone = ref.watch(decisionOverviewProvider).settled?.alone ?? const <String>{};
     final currency = appFormatOf(context).moneyIn(ref.watch(currentWorkspaceProvider).value?.currencyCode);
     // #687 — MESSAGES ARE NOT NOTIFICATIONS ANY MORE.
     //
