@@ -16,6 +16,8 @@ import '../../workspace/providers/workspace_providers.dart'
 import '../application/session_join_request_commands.dart';
 import '../data/supabase_session_join_requests.dart';
 import '../domain/session_join_requests.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// Where requests are read and sent. The Demo overrides it.
 final sessionJoinRequestPortProvider = Provider<SessionJoinRequestPort>(
@@ -40,7 +42,11 @@ final sessionRequestsOnProvider = Provider<bool>(
 final myJoinRequestsProvider = FutureProvider.autoDispose
     .family<List<JoinRequest>, String>((ref, workspaceId) async {
       if (!ref.watch(sessionRequestsOnProvider)) return const [];
-      return ref.watch(sessionJoinRequestPortProvider).mine(workspaceId);
+      return shownWithClients(
+        ref,
+        ref.watch(sessionJoinRequestPortProvider).mine(workspaceId),
+        (mine) => [for (final r in mine) recordingJoinRequest(r)],
+      );
     });
 
 /// The waiting requests the caller may decide, of one session or (null) of every session; none while the feature is
@@ -51,9 +57,13 @@ final waitingJoinRequestsProvider = FutureProvider.autoDispose
       key,
     ) async {
       if (!ref.watch(sessionRequestsOnProvider)) return const [];
-      return ref
-          .watch(sessionJoinRequestPortProvider)
-          .waiting(key.workspaceId, sessionId: key.sessionId);
+      return shownWithClients(
+        ref,
+        ref
+            .watch(sessionJoinRequestPortProvider)
+            .waiting(key.workspaceId, sessionId: key.sessionId),
+        (waiting) => [for (final r in waiting) recordingJoinRequest(r)],
+      );
     });
 
 /// A session's own way to join and its service's.

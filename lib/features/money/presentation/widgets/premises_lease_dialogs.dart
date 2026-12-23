@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -226,7 +227,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    final suppliers = ref.watch(suppliersProvider(widget.workspaceId));
+    final suppliers = ref.watch(suppliersProvider(widget.workspaceId)).settledRead;
     // #3680 — the lessor is chosen from the suppliers as read; an unread
     // list is not "no supplier yet".
     final standIn = ReadsAnswer.of([suppliers]).standIn(

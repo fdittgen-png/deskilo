@@ -81,6 +81,7 @@ class QuoteSummaryCard extends StatelessWidget {
               Text(l10n.quoteOrderLine(shown.purchaseOrder), style: quiet),
             // how the goods change hands and where they go, as the revision shown says it
             DocumentHandoverLines(
+              subjectId: quote.subjectId,
               handover: shown.header.handover,
               taxPlaceWarning: shown.taxPlaceWarning,
               lines: shown.lines,

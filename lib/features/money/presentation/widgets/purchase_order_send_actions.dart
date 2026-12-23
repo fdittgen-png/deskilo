@@ -10,6 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -19,6 +22,7 @@ import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../mail_refusal_text.dart';
 import '../purchase_order_print.dart';
+import '../sent_purchase_order.dart';
 
 class PurchaseOrderSendActions extends ConsumerWidget {
   const PurchaseOrderSendActions({
@@ -34,12 +38,23 @@ class PurchaseOrderSendActions extends ConsumerWidget {
   final bool canWrite;
   final ({String name, Map<String, Object?> data}) letterhead;
 
+  /// E-mails the true order behind [order] to its true address, and says so with the address the page shows.
   Future<void> _send(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
+    PurchaseOrder? trueOrder;
+    await runGuarded(
+      context,
+      domain: 'money',
+      message: 'the purchase order behind a page was not read',
+      errorText: l10n.readStateFailed,
+      action: () async => trueOrder = await sentPurchaseOrder(ref, workspaceId, order),
+    );
+    final toSend = trueOrder;
+    if (toSend == null || !context.mounted) return;
     final mail = await PurchaseOrderPrint(
       context,
       ref,
-    ).mail(workspaceId: workspaceId, order: order, letterhead: letterhead);
+    ).mail(workspaceId: workspaceId, order: toSend, letterhead: letterhead);
     if (mail == null || !context.mounted) return;
     PurchaseOrderSend? sent;
     var undecided = false;
@@ -52,7 +67,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
         try {
           sent = await ref
               .read(purchaseOrderCommandsProvider)
-              .sendByEmail(workspaceId, order, newRequestId(), mail);
+              .sendByEmail(workspaceId, toSend, newRequestId(), mail);
         } on PurchaseOrderSendUndecided catch (e, st) {
           // #3774 — nothing was sent: the earlier e-mail is decided first.
           TraceLogger.instance.error(
@@ -73,7 +88,10 @@ class PurchaseOrderSendActions extends ConsumerWidget {
     }
     switch (sent) {
       case PurchaseOrderSend(state: PurchaseOrderSendState.accepted):
-        AppSnack.info(context, l10n.purchaseOrderSentTo(sent!.recipient));
+        AppSnack.info(
+          context,
+          l10n.purchaseOrderSentTo(ref.read(recordingPrivacyProvider) ? order.recipientEmail : sent!.recipient),
+        );
       case PurchaseOrderSend(state: PurchaseOrderSendState.refused):
         AppSnack.error(
           context,
@@ -112,7 +130,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
         .value;
     final waiting = [
       for (final s
-          in ref.watch(purchaseOrderSendsProvider(workspaceId)).value ??
+          in ref.watch(purchaseOrderSendsProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
               const <PurchaseOrderSend>[])
         // #3774 — a pending one listed here has no outcome recorded either.
         if (s.orderId == order.id &&
