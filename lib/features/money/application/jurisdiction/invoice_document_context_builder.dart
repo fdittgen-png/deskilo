@@ -29,6 +29,16 @@ DocumentParty _party(InvoiceParty p) => DocumentParty(
   endpointId: p.endpointId,
 );
 
+/// How an invoice with [method] is paid, in the contract's words; null where the UBL and CII documents read no means
+/// from it either.
+DocumentPaymentMeans? _paymentMeans(String method) => switch (PaymentMeans.ofMethod(method)) {
+  PaymentMeans.creditTransfer => DocumentPaymentMeans.creditTransfer,
+  PaymentMeans.card => DocumentPaymentMeans.card,
+  PaymentMeans.cash => DocumentPaymentMeans.cash,
+  PaymentMeans.onlineService => DocumentPaymentMeans.onlineService,
+  null => null,
+};
+
 /// The context of [input]; [transmitterId] and [progressive] are the sender's
 /// own routing facts for the channels that want them.
 InvoiceDocumentContext invoiceDocumentContextOf(
@@ -81,6 +91,8 @@ InvoiceDocumentContext invoiceDocumentContextOf(
     exemptionText: totals.exemptionText,
     dueDate: input.dueDate,
     iban: input.iban,
+    paymentMeans: _paymentMeans(invoice.paymentMethod),
+    paymentService: PaymentMeans.serviceNameOf(invoice.paymentMethod),
     stampDutyMinor: stampDutyCents((
       country: input.seller.country,
       currency: invoice.currency,
