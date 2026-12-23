@@ -7702,7 +7702,7 @@
   "dunningAutomaticHint": "Una vez al día, las facturas que superan su plazo de pago registrado pasan solas al siguiente nivel de recordatorio — por el importe aún pendiente, nunca mientras un pago está pendiente o la factura está en suspenso. Las facturas sin plazo registrado quedan en sus manos. Desactivado: usted envía cada recordatorio.",
   "dunningBetweenDays": "Días entre recordatorios",
   "dunningDueChip": "Recordatorio {level} pendiente",
-  "dunningFirstAfterDays": "Días hasta el primer recordatorio",
+  "dunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
   "dunningLevels": "Número de niveles de recordatorio",
   "dunningSaved": "Reglas de recordatorio guardadas.",
   "dunningSettingsTitle": "Reglas de recordatorio",
@@ -26050,7 +26050,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Días tras la emisión antes de proponer un primer recordatorio y antes del vencimiento de una factura sin plazo de pago.",
+  "settingHintDunningFirstAfterDays": "Días tras la emisión en los que vence una factura sin plazo de pago. El primer recordatorio se propone al día siguiente.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -26428,7 +26428,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Días antes de un primer recordatorio",
+  "settingLabelDunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -27136,7 +27136,7 @@
   "setupGrowNumberingNothingTaken": "Solo una vista previa: un número se toma al emitir una factura, nunca antes.",
   "setupGrowNumberingPreviewNote": "Su próxima factura llevará el número",
   "setupGrowRemindersAuto": "La aplicación envía cada recordatorio por sí misma una vez al día, por el importe aún adeudado.",
-  "setupGrowRemindersFirst": "Recordatorio 1: {days} días después de la factura, una vez vencido su plazo de pago.",
+  "setupGrowRemindersFirst": "Recordatorio 1: una vez pasados los {days} días para pagar.",
   "setupGrowRemindersManual": "Usted envía cada recordatorio; la aplicación indica cuándo corresponde uno.",
   "setupGrowRemindersNext": "Recordatorio {level}: {days} días después del anterior.",
   "setupGrowRemindersNoTerms": "Todavía no hay condiciones de pago redactadas: la carta no cita ninguna.",

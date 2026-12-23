@@ -21855,7 +21855,7 @@ abstract class AppLocalizations {
   /// Mahnwesen / reminder letters (#472)
   ///
   /// In en, this message translates to:
-  /// **'Days until the first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get dunningFirstAfterDays;
 
   /// Mahnwesen / reminder letters (#472)
@@ -72665,7 +72665,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting hint.
   ///
   /// In en, this message translates to:
-  /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
+  /// **'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.'**
   String get settingHintDunningFirstAfterDays;
 
   /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
@@ -73817,7 +73817,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Days before a first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get settingLabelDunningFirstAfterDays;
 
   /// #5145 Settings: the largest supplier e-invoice the inbox reads.
@@ -75827,7 +75827,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowRemindersFirst
   ///
   /// In en, this message translates to:
-  /// **'Reminder 1: {days} days after the invoice, once its payment term has passed.'**
+  /// **'Reminder 1: once the {days} days to pay have passed.'**
   String setupGrowRemindersFirst(String days);
 
   /// #2875 setup grow steps: setupGrowRemindersManual

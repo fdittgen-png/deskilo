@@ -14302,7 +14302,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Days until the first reminder';
+  String get dunningFirstAfterDays => 'Days to pay before the first reminder';
 
   @override
   String get dunningLevels => 'Number of reminder levels';
@@ -46654,7 +46654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+      'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47387,7 +47387,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Days before a first reminder';
+      'Days to pay before the first reminder';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -48726,7 +48726,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Reminder 1: $days days after the invoice, once its payment term has passed.';
+    return 'Reminder 1: once the $days days to pay have passed.';
   }
 
   @override

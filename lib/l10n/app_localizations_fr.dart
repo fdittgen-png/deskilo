@@ -14470,7 +14470,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Jours avant la première relance';
+  String get dunningFirstAfterDays =>
+      'Jours pour payer avant la première relance';
 
   @override
   String get dunningLevels => 'Nombre de niveaux de relance';
@@ -47186,7 +47187,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Jours après l\'émission avant qu\'une première relance soit proposée, et avant l\'échéance d\'une facture sans conditions de paiement.';
+      'Jours après l\'émission au bout desquels une facture sans conditions de paiement arrive à échéance. La première relance est proposée le lendemain.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47932,7 +47933,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Jours avant une première relance';
+      'Jours pour payer avant la première relance';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -49313,7 +49314,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Rappel 1 : $days jours après la facture, une fois son délai de paiement écoulé.';
+    return 'Rappel 1 : une fois les $days jours pour payer écoulés.';
   }
 
   @override

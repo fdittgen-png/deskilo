@@ -7702,7 +7702,7 @@
   "dunningAutomaticHint": "Einmal täglich erhalten Rechnungen, deren erfasste Zahlungsfrist abgelaufen ist, von selbst die nächste Mahnstufe — für den noch offenen Betrag, nie während eine Zahlung geprüft wird oder die Rechnung angehalten ist. Rechnungen ohne erfasste Frist bleiben Ihnen überlassen. Aus: Sie versenden jede Mahnung selbst.",
   "dunningBetweenDays": "Tage zwischen den Mahnungen",
   "dunningDueChip": "Mahnstufe {level} fällig",
-  "dunningFirstAfterDays": "Tage bis zur ersten Erinnerung",
+  "dunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Erinnerung",
   "dunningLevels": "Anzahl der Mahnstufen",
   "dunningSaved": "Mahnregeln gespeichert.",
   "dunningSettingsTitle": "Mahnregeln",
@@ -26050,7 +26050,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, bis eine erste Mahnung vorgeschlagen wird und bis eine Rechnung ohne Zahlungsfrist fällig wird.",
+  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, nach denen eine Rechnung ohne Zahlungsfrist fällig ist. Die erste Mahnung wird am Tag danach vorgeschlagen.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -26428,7 +26428,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Tage bis zur ersten Mahnung",
+  "settingLabelDunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Mahnung",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -27136,7 +27136,7 @@
   "setupGrowNumberingNothingTaken": "Nur eine Vorschau: Eine Nummer wird erst beim Ausstellen einer Rechnung vergeben, nie vorher.",
   "setupGrowNumberingPreviewNote": "Ihre nächste Rechnung trägt die Nummer",
   "setupGrowRemindersAuto": "Die App sendet jede Erinnerung einmal täglich von selbst, über den noch offenen Betrag.",
-  "setupGrowRemindersFirst": "Erinnerung 1: {days} Tage nach der Rechnung, sobald ihre Zahlungsfrist abgelaufen ist.",
+  "setupGrowRemindersFirst": "Erinnerung 1: sobald die {days} Tage zum Bezahlen abgelaufen sind.",
   "setupGrowRemindersManual": "Sie senden jede Erinnerung selbst; die App zeigt, wann eine fällig ist.",
   "setupGrowRemindersNext": "Erinnerung {level}: {days} Tage nach der vorherigen.",
   "setupGrowRemindersNoTerms": "Es sind noch keine Zahlungsbedingungen erfasst: Das Schreiben nennt keine.",

@@ -7131,7 +7131,7 @@ Indica entro quando le fatture sono da pagare.
 
 - Lasciato vuoto, le fatture stampano «Pagamento al ricevimento.»
 - Un membro può avere condizioni di pagamento proprie; queste vengono stampate sui documenti di quel membro.
-- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni fino al primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
+- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni per pagare prima del primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
 
 **Vedi anche:** [Regole di sollecito](#regole-di-sollecito)
 
@@ -8271,7 +8271,7 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 **Passaggi**
 
 1. In [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices), tocchi **Altro** e **Regole di sollecito**.
-2. Imposti **Numero di livelli di sollecito**, **Giorni fino al primo promemoria** e **Giorni tra i solleciti**.
+2. Imposti **Numero di livelli di sollecito**, **Giorni per pagare prima del primo promemoria** e **Giorni tra i solleciti**.
 3. Tocchi **Salva**.
 
 **Da sapere**

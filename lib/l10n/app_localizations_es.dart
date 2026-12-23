@@ -14392,7 +14392,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Días hasta el primer recordatorio';
+  String get dunningFirstAfterDays =>
+      'Días para pagar antes del primer recordatorio';
 
   @override
   String get dunningLevels => 'Número de niveles de recordatorio';
@@ -46966,7 +46967,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Días tras la emisión antes de proponer un primer recordatorio y antes del vencimiento de una factura sin plazo de pago.';
+      'Días tras la emisión en los que vence una factura sin plazo de pago. El primer recordatorio se propone al día siguiente.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47715,7 +47716,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Días antes de un primer recordatorio';
+      'Días para pagar antes del primer recordatorio';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -49091,7 +49092,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Recordatorio 1: $days días después de la factura, una vez vencido su plazo de pago.';
+    return 'Recordatorio 1: una vez pasados los $days días para pagar.';
   }
 
   @override

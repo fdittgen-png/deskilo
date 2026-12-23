@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Si ya ha pagado, ignore esta carta.",
   "dunningSettingsTitle": "Reglas de recordatorio",
   "dunningLevels": "Número de niveles de recordatorio",
-  "dunningFirstAfterDays": "Días hasta el primer recordatorio",
+  "dunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
   "dunningBetweenDays": "Días entre recordatorios",
   "dunningSaved": "Reglas de recordatorio guardadas.",
   "dunningDueChip": "Recordatorio {level} pendiente",

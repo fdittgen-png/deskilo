@@ -7702,7 +7702,7 @@
   "dunningAutomaticHint": "Una volta al giorno, le fatture oltre la scadenza registrata passano da sole al livello di sollecito successivo — per l'importo ancora dovuto, mai mentre un pagamento è in attesa o la fattura è sospesa. Le fatture senza scadenza registrata restano a Lei. Disattivato: invia Lei ogni sollecito.",
   "dunningBetweenDays": "Giorni tra i solleciti",
   "dunningDueChip": "Sollecito {level} da inviare",
-  "dunningFirstAfterDays": "Giorni fino al primo promemoria",
+  "dunningFirstAfterDays": "Giorni per pagare prima del primo promemoria",
   "dunningLevels": "Numero di livelli di sollecito",
   "dunningSaved": "Regole di sollecito salvate.",
   "dunningSettingsTitle": "Regole di sollecito",
@@ -26050,7 +26050,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione prima che venga proposto un primo sollecito e prima della scadenza di una fattura senza termine di pagamento.",
+  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione in cui scade una fattura senza termine di pagamento. Il primo sollecito viene proposto il giorno dopo.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -26428,7 +26428,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Giorni prima di un primo sollecito",
+  "settingLabelDunningFirstAfterDays": "Giorni per pagare prima del primo sollecito",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -27136,7 +27136,7 @@
   "setupGrowNumberingNothingTaken": "Solo un'anteprima: un numero viene preso quando si emette una fattura, mai prima.",
   "setupGrowNumberingPreviewNote": "La Sua prossima fattura riporterà il numero",
   "setupGrowRemindersAuto": "L'app invia ogni promemoria da sola una volta al giorno, per l'importo ancora dovuto.",
-  "setupGrowRemindersFirst": "Promemoria 1: {days} giorni dopo la fattura, una volta scaduto il termine di pagamento.",
+  "setupGrowRemindersFirst": "Promemoria 1: una volta trascorsi i {days} giorni per pagare.",
   "setupGrowRemindersManual": "Lei invia ogni promemoria personalmente; l'app mostra quando ne è dovuto uno.",
   "setupGrowRemindersNext": "Promemoria {level}: {days} giorni dopo il precedente.",
   "setupGrowRemindersNoTerms": "Non sono ancora scritte condizioni di pagamento: la lettera non ne cita nessuna.",

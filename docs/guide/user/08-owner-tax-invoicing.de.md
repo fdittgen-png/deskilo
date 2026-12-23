@@ -175,7 +175,7 @@ Sie geben an, wann Rechnungen fällig sind.
 
 - Bleibt das Feld leer, drucken Rechnungen „Zahlung bei Erhalt.“
 - Ein Mitglied kann eigene Zahlungsbedingungen haben; diese werden dann auf den Dokumenten dieses Mitglieds gedruckt.
-- Mahnungen lesen diesen Text nicht: Sie zählen ab dem Rechnungsdatum plus **Tage bis zur ersten Erinnerung** in den Mahnregeln. Die Zahlungsbedingungen sind nur das, was das Dokument druckt. Die erste ist am Tag danach fällig.
+- Mahnungen lesen diesen Text nicht: Sie zählen ab dem Rechnungsdatum plus **Tage zum Bezahlen vor der ersten Erinnerung** in den Mahnregeln. Die Zahlungsbedingungen sind nur das, was das Dokument druckt. Die erste ist am Tag danach fällig.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules)
 
@@ -1315,7 +1315,7 @@ Sie entscheiden, wann und wie oft eine überfällige Rechnung angemahnt wird.
 **Schritte**
 
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf **Mehr** und auf **Mahnregeln**.
-2. Legen Sie die **Anzahl der Mahnstufen**, die **Tage bis zur ersten Erinnerung** und die **Tage zwischen den Mahnungen** fest.
+2. Legen Sie die **Anzahl der Mahnstufen**, die **Tage zum Bezahlen vor der ersten Erinnerung** und die **Tage zwischen den Mahnungen** fest.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**

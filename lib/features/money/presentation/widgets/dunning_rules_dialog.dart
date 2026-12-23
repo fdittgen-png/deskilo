@@ -16,7 +16,7 @@ import '../../domain/dunning.dart';
 import '../../providers/money_providers.dart';
 
 /// Owner dialog for the dunning policy (#472): how many reminder
-/// levels, days until the first suggestion, days between levels. The
+/// levels, days to pay before the first, days between levels. The
 /// Open tab derives its "Reminder N due" flags from these.
 Future<void> showDunningRulesDialog(
   BuildContext context,

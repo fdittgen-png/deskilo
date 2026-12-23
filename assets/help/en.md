@@ -6779,7 +6779,7 @@ You state when invoices are due.
 
 - Left empty, invoices print "Payment on receipt."
 - A member can have their own payment terms; those print on that member's documents instead.
-- Reminders do not read this text: they count from the invoice date plus **Days until the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
+- Reminders do not read this text: they count from the invoice date plus **Days to pay before the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules)
 
@@ -7824,7 +7824,7 @@ You decide when and how often an overdue invoice is chased.
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap **More** and **Reminder rules**.
-2. Set **Number of reminder levels**, **Days until the first reminder** and **Days between reminders**.
+2. Set **Number of reminder levels**, **Days to pay before the first reminder** and **Days between reminders**.
 3. Tap **Save**.
 
 **Good to know**
@@ -10453,7 +10453,7 @@ You decide how late is late, and who does the chasing.
 **Steps**
 
 1. Switch on **Payment reminders** in [Features](help:user.features.switch). It sits under **Invoices**.
-2. Set the number of levels and the delays in [Reminder rules](help:user.money.reminders.rules): days until the first reminder, days between reminders.
+2. Set the number of levels and the delays in [Reminder rules](help:user.money.reminders.rules): days to pay before the first reminder, days between reminders.
 3. Decide whether reminders leave on their own: switch **Automatic reminders** on in the same dialog (see [Automatic reminders](help:user.money.reminders.automatic)); the feature **Automatic payment reminders** must be on too.
 
 **Good to know**

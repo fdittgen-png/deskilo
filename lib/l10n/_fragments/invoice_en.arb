@@ -1084,7 +1084,7 @@
   "@dunningLevels": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
-  "dunningFirstAfterDays": "Days until the first reminder",
+  "dunningFirstAfterDays": "Days to pay before the first reminder",
   "@dunningFirstAfterDays": {
     "description": "Mahnwesen / reminder letters (#472)"
   },

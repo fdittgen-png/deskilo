@@ -7131,7 +7131,7 @@ Indica cuándo vencen las facturas.
 
 - Si lo deja vacío, las facturas imprimen «Pago a la recepción».
 - Un miembro puede tener sus propias condiciones de pago; estas se imprimen en los documentos de ese miembro en su lugar.
-- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días hasta el primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento. El primero corresponde al día siguiente.
+- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días para pagar antes del primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento. El primero corresponde al día siguiente.
 
 **Véase también:** [Reglas de recordatorio](#reglas-de-recordatorio)
 
@@ -8271,7 +8271,7 @@ Decide cuándo y con qué frecuencia se reclama una factura vencida.
 **Pasos**
 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse **Más** y **Reglas de recordatorio**.
-2. Defina **Número de niveles de recordatorio**, **Días hasta el primer recordatorio** y **Días entre recordatorios**.
+2. Defina **Número de niveles de recordatorio**, **Días para pagar antes del primer recordatorio** y **Días entre recordatorios**.
 3. Pulse **Guardar**.
 
 **Conviene saber**

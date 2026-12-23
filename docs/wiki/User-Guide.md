@@ -7131,7 +7131,7 @@ You state when invoices are due.
 
 - Left empty, invoices print "Payment on receipt."
 - A member can have their own payment terms; those print on that member's documents instead.
-- Reminders do not read this text: they count from the invoice date plus **Days until the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
+- Reminders do not read this text: they count from the invoice date plus **Days to pay before the first reminder** in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.
 
 **See also:** [Reminder rules](#reminder-rules)
 
@@ -8271,7 +8271,7 @@ You decide when and how often an overdue invoice is chased.
 **Steps**
 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap **More** and **Reminder rules**.
-2. Set **Number of reminder levels**, **Days until the first reminder** and **Days between reminders**.
+2. Set **Number of reminder levels**, **Days to pay before the first reminder** and **Days between reminders**.
 3. Tap **Save**.
 
 **Good to know**

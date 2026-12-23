@@ -6779,7 +6779,7 @@ Sie geben an, wann Rechnungen fällig sind.
 
 - Bleibt das Feld leer, drucken Rechnungen „Zahlung bei Erhalt.“
 - Ein Mitglied kann eigene Zahlungsbedingungen haben; diese werden dann auf den Dokumenten dieses Mitglieds gedruckt.
-- Mahnungen lesen diesen Text nicht: Sie zählen ab dem Rechnungsdatum plus **Tage bis zur ersten Erinnerung** in den Mahnregeln. Die Zahlungsbedingungen sind nur das, was das Dokument druckt. Die erste ist am Tag danach fällig.
+- Mahnungen lesen diesen Text nicht: Sie zählen ab dem Rechnungsdatum plus **Tage zum Bezahlen vor der ersten Erinnerung** in den Mahnregeln. Die Zahlungsbedingungen sind nur das, was das Dokument druckt. Die erste ist am Tag danach fällig.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules)
 
@@ -7824,7 +7824,7 @@ Sie entscheiden, wann und wie oft eine überfällige Rechnung angemahnt wird.
 **Schritte**
 
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf **Mehr** und auf **Mahnregeln**.
-2. Legen Sie die **Anzahl der Mahnstufen**, die **Tage bis zur ersten Erinnerung** und die **Tage zwischen den Mahnungen** fest.
+2. Legen Sie die **Anzahl der Mahnstufen**, die **Tage zum Bezahlen vor der ersten Erinnerung** und die **Tage zwischen den Mahnungen** fest.
 3. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
@@ -10453,7 +10453,7 @@ Sie bestimmen, ab wann eine Zahlung überfällig ist und wer nachfasst.
 **Schritte**
 
 1. Schalten Sie **Mahnwesen** unter [Funktionen](help:user.features.switch) ein. Es liegt unter **Rechnungen**.
-2. Legen Sie in den [Mahnregeln](help:user.money.reminders.rules) die Zahl der Stufen und die Fristen fest: Tage bis zur ersten Mahnung, Tage zwischen den Mahnungen.
+2. Legen Sie in den [Mahnregeln](help:user.money.reminders.rules) die Zahl der Stufen und die Fristen fest: Tage zum Bezahlen vor der ersten Mahnung, Tage zwischen den Mahnungen.
 3. Entscheiden Sie, ob Mahnungen von selbst hinausgehen: Schalten Sie im selben Dialog **Automatische Mahnungen** ein (siehe [Automatische Mahnungen](help:user.money.reminders.automatic)); auch die Funktion **Automatische Zahlungserinnerungen** muss eingeschaltet sein.
 
 **Gut zu wissen**

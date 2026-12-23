@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Sollten Sie bereits gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.",
   "dunningSettingsTitle": "Mahnregeln",
   "dunningLevels": "Anzahl der Mahnstufen",
-  "dunningFirstAfterDays": "Tage bis zur ersten Erinnerung",
+  "dunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Erinnerung",
   "dunningBetweenDays": "Tage zwischen den Mahnungen",
   "dunningSaved": "Mahnregeln gespeichert.",
   "dunningDueChip": "Mahnstufe {level} fällig",

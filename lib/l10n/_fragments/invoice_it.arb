@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Se ha già pagato, ignori questa lettera.",
   "dunningSettingsTitle": "Regole di sollecito",
   "dunningLevels": "Numero di livelli di sollecito",
-  "dunningFirstAfterDays": "Giorni fino al primo promemoria",
+  "dunningFirstAfterDays": "Giorni per pagare prima del primo promemoria",
   "dunningBetweenDays": "Giorni tra i solleciti",
   "dunningSaved": "Regole di sollecito salvate.",
   "dunningDueChip": "Sollecito {level} da inviare",

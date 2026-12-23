@@ -6779,7 +6779,7 @@ Vous indiquez quand les factures sont dues.
 
 - Laissé vide, les factures impriment « Règlement à réception. »
 - Un membre peut avoir ses propres modalités de règlement ; elles s'impriment alors sur ses documents à la place.
-- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime. La première est due le lendemain.
+- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours pour payer avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime. La première est due le lendemain.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules)
 
@@ -7824,7 +7824,7 @@ Vous décidez quand et à quelle fréquence une facture en retard est relancée.
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez **Plus** puis **Règles de relance**.
-2. Réglez **Nombre de niveaux de relance**, **Jours avant la première relance** et **Jours entre les relances**.
+2. Réglez **Nombre de niveaux de relance**, **Jours pour payer avant la première relance** et **Jours entre les relances**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -10453,7 +10453,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](help:user.features.switch). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](help:user.money.reminders.automatic)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**

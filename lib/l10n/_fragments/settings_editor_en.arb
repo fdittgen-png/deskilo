@@ -28,11 +28,11 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Days before a first reminder",
+  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
-  "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
+  "settingHintDunningFirstAfterDays": "Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
