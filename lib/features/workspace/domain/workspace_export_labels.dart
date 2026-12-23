@@ -9,6 +9,8 @@
 // words come in through [ExportLabels].
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 
+import '../../../core/text/csv.dart';
+
 /// The words the workbook is written in.
 class ExportLabels {
   const ExportLabels({
@@ -214,14 +216,16 @@ XlsxSheet exportAboutSheet({
 
 /// A sheet as CSV under its stable keys (RFC 4180, UTF-8): the machine
 /// copy. Dates are ISO 8601 at the workspace clock, a day `yyyy-mm-dd`, an
-/// amount its number.
+/// amount its number. A text a spreadsheet would read as a formula is kept as
+/// text ([csvText]); the header row is keys and stays as it is.
 String exportSheetCsv(XlsxSheet sheet) {
-  String cell(Object? v) {
+  String cell(Object? v, {required bool header}) {
     final text = switch (v) {
       null => '',
       final DateTime d => d.toIso8601String(),
       final XlsxDate d => d.value.toIso8601String().substring(0, 10),
       final XlsxAmount a => '${a.value}',
+      final String s when !header => csvText(s, keepSignedDigits: true),
       _ => '$v',
     };
     return RegExp('[",\n\r]').hasMatch(text)
@@ -229,5 +233,7 @@ String exportSheetCsv(XlsxSheet sheet) {
         : text;
   }
 
-  return '${[for (final row in sheet.rows) row.map(cell).join(',')].join('\r\n')}\r\n';
+  return '${[
+    for (final (i, row) in sheet.rows.indexed) row.map((v) => cell(v, header: i == 0)).join(','),
+  ].join('\r\n')}\r\n';
 }

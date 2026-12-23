@@ -4,9 +4,13 @@
 // capabilities. A country not listed keeps the file as it is read: its account as written, its labels whole.
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 import 'package:deskilo_jurisdiction_fr/deskilo_jurisdiction_fr.dart';
+import 'package:meta/meta.dart';
+
+import 'jurisdiction_resolver.dart';
 
 /// Every installed country's bank statement conventions.
-const List<BankStatementContribution> _installed = [FrBankStatement()];
+@visibleForTesting
+const List<BankStatementContribution> installedBankStatements = [FrBankStatement()];
 
 /// The IBAN of an account a file names by its national parts, by the first installed country whose shape they have;
 /// null when none.
@@ -15,8 +19,10 @@ String? bankIbanOfParts({
   required String branch,
   required String account,
 }) {
-  for (final c in _installed) {
-    if (c.ibanOfParts(bank: bank, branch: branch, account: account)
+  // A file names no country, so every installed one is asked, each through the resolver.
+  for (final country in {for (final c in installedBankStatements) c.country}) {
+    final rules = resolveBankStatement(LegalContext(countryCode: country), installedBankStatements);
+    if (rules?.ibanOfParts(bank: bank, branch: branch, account: account)
         case final iban?) {
       return iban;
     }
@@ -27,9 +33,6 @@ String? bankIbanOfParts({
 /// The label prefixes of [country]'s banks, longest first, each with the name of the kind it names; none for a country
 /// not installed.
 List<(String, String)> bankLabelPrefixesOf(String country) {
-  final code = country.toUpperCase();
-  return [
-    for (final c in _installed)
-      if (c.country == code) ...c.labelPrefixes,
-  ]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
+  final rules = resolveBankStatement(LegalContext(countryCode: country), installedBankStatements);
+  return [...?rules?.labelPrefixes]..sort((a, b) => b.$1.length.compareTo(a.$1.length));
 }

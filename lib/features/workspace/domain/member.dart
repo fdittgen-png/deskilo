@@ -76,6 +76,10 @@ enum MemberOrigin {
       MemberOrigin.values.asNameMap()[raw] ?? MemberOrigin.unknown;
 }
 
+/// What the VAT number check of a customer said, as the server stored it: the number asked, the answer's stored word, the
+/// consultation number that proves it, when it was asked, and what was said when nothing was found out.
+typedef MemberVatCheck = ({String vatId, String status, String consultation, DateTime? checkedAt, String detail});
+
 /// A user's participation in one workspace. Roles are additive flags
 /// (spec §2): every member is a worker; admin/owner add capabilities.
 @freezed
@@ -137,6 +141,17 @@ sealed class Member with _$Member implements SystemStamped {
     @Default('') String einvoiceEndpointId,
     @Default('') String einvoiceEndpointScheme,
     @Default('') String billingSubdivision,
+
+    /// How this customer usually pays: the stored word of the list of payment
+    /// methods; null = not stated.
+    String? defaultPaymentMethod,
+
+    /// Whether an order made this customer for one sale.
+    @Default(false) bool oneTime,
+
+    /// The last check of this customer's VAT number; null = never checked.
+    /// Written by the server's check only: no save of a member sends it.
+    MemberVatCheck? vatCheck,
 
     /// Whether this member may reserve/check into a WHOLE level (0050);
     /// granted by the owner or an admin, never self-set.

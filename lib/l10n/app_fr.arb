@@ -9462,6 +9462,8 @@
   "exportColumnNameDetailed": "Détaillée",
   "exportColumnNameDetails": "Détails",
   "exportColumnNameDueOn": "Échéance",
+  "exportColumnNameEinvoiceEndpointId": "Adresse de facturation électronique",
+  "exportColumnNameEinvoiceEndpointScheme": "Schéma de l’adresse de facturation électronique",
   "exportColumnNameEmail": "E-mail",
   "exportColumnNameEnabledFeatures": "Fonctions activées",
   "exportColumnNameEndsAt": "Fin",
@@ -9530,6 +9532,11 @@
   "exportColumnNameVatPercent": "TVA %",
   "exportColumnNameVatRegime": "Régime de TVA",
   "exportColumnNameVatTreatment": "Traitement de la TVA",
+  "exportColumnNameViesCheckedAt": "Vérifié dans VIES le",
+  "exportColumnNameViesConsultation": "Numéro de consultation VIES",
+  "exportColumnNameViesDetail": "Réponse de VIES",
+  "exportColumnNameViesStatus": "Résultat VIES",
+  "exportColumnNameViesVatId": "Numéro de TVA vérifié dans VIES",
   "exportColumnNameVoidedAt": "Annulée le",
   "exportColumnNameWidth": "Largeur",
   "exportColumnNameWorkspaceCode": "Code de l'espace",
@@ -11292,6 +11299,27 @@
   "firstPlanHelper": "La personne commence avec cette formule. Vous pourrez la changer plus tard.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "Aucune facture n’a été émise depuis un tel site.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "Ces factures ont été émises depuis un site situé dans un pays dont la monnaie est différente. Rien n’y a été modifié : votre comptable décide s’il y a quelque chose à faire.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Afficher la facture ({count})} other{Afficher les factures ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Factures d’un site à l’étranger",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Aller au premier problème",
   "formErrorSummaryTitle": "{count, plural, one{{count} champ demande votre attention} other{{count} champs demandent votre attention}}",

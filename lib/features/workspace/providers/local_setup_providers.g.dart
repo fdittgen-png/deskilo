@@ -628,3 +628,119 @@ final class SetupJourneyFamily extends $Family
   @override
   String toString() => r'setupJourneyProvider';
 }
+
+/// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+/// has no such list or the reader may not see it.
+
+@ProviderFor(ForeignSiteInvoices)
+final foreignSiteInvoicesProvider = ForeignSiteInvoicesFamily._();
+
+/// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+/// has no such list or the reader may not see it.
+final class ForeignSiteInvoicesProvider
+    extends
+        $AsyncNotifierProvider<ForeignSiteInvoices, ForeignSiteInvoicePage?> {
+  /// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+  /// has no such list or the reader may not see it.
+  ForeignSiteInvoicesProvider._({
+    required ForeignSiteInvoicesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'foreignSiteInvoicesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$foreignSiteInvoicesHash();
+
+  @override
+  String toString() {
+    return r'foreignSiteInvoicesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  ForeignSiteInvoices create() => ForeignSiteInvoices();
+
+  @override
+  bool operator ==(Object other) {
+    return other is ForeignSiteInvoicesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$foreignSiteInvoicesHash() =>
+    r'3ba4c5a340ee31faf120db6a91e2dc3a0332c5ad';
+
+/// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+/// has no such list or the reader may not see it.
+
+final class ForeignSiteInvoicesFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          ForeignSiteInvoices,
+          AsyncValue<ForeignSiteInvoicePage?>,
+          ForeignSiteInvoicePage?,
+          FutureOr<ForeignSiteInvoicePage?>,
+          String
+        > {
+  ForeignSiteInvoicesFamily._()
+    : super(
+        retry: null,
+        name: r'foreignSiteInvoicesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+  /// has no such list or the reader may not see it.
+
+  ForeignSiteInvoicesProvider call(String workspaceId) =>
+      ForeignSiteInvoicesProvider._(argument: workspaceId, from: this);
+
+  @override
+  String toString() => r'foreignSiteInvoicesProvider';
+}
+
+/// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+/// has no such list or the reader may not see it.
+
+abstract class _$ForeignSiteInvoices
+    extends $AsyncNotifier<ForeignSiteInvoicePage?> {
+  late final _$args = ref.$arg as String;
+  String get workspaceId => _$args;
+
+  FutureOr<ForeignSiteInvoicePage?> build(String workspaceId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<ForeignSiteInvoicePage?>,
+              ForeignSiteInvoicePage?
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<ForeignSiteInvoicePage?>,
+                ForeignSiteInvoicePage?
+              >,
+              AsyncValue<ForeignSiteInvoicePage?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

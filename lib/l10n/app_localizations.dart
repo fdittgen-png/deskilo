@@ -25639,6 +25639,18 @@ abstract class AppLocalizations {
   /// **'Due on'**
   String get exportColumnNameDueOn;
 
+  /// exportColumnName: the label for case 'einvoice_endpoint_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address'**
+  String get exportColumnNameEinvoiceEndpointId;
+
+  /// exportColumnName: the label for case 'einvoice_endpoint_scheme'.
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoice address scheme'**
+  String get exportColumnNameEinvoiceEndpointScheme;
+
   /// #3485 exportColumnName: the label for case 'email'.
   ///
   /// In en, this message translates to:
@@ -26046,6 +26058,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'VAT treatment'**
   String get exportColumnNameVatTreatment;
+
+  /// exportColumnName: the label for case 'vies_checked_at'.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in VIES on'**
+  String get exportColumnNameViesCheckedAt;
+
+  /// exportColumnName: the label for case 'vies_consultation'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES consultation number'**
+  String get exportColumnNameViesConsultation;
+
+  /// exportColumnName: the label for case 'vies_detail'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES answer'**
+  String get exportColumnNameViesDetail;
+
+  /// exportColumnName: the label for case 'vies_status'.
+  ///
+  /// In en, this message translates to:
+  /// **'VIES result'**
+  String get exportColumnNameViesStatus;
+
+  /// exportColumnName: the label for case 'vies_vat_id'.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number checked in VIES'**
+  String get exportColumnNameViesVatId;
 
   /// #3485 exportColumnName: the label for case 'voided_at'.
   ///
@@ -30906,6 +30948,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The person starts with this plan. You can change it later.'**
   String get firstPlanHelper;
+
+  /// That list when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice was issued from such a site.'**
+  String get foreignSiteInvoicesEmpty;
+
+  /// Above that list: what it is and who decides
+  ///
+  /// In en, this message translates to:
+  /// **'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.'**
+  String get foreignSiteInvoicesIntro;
+
+  /// The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}'**
+  String foreignSiteInvoicesOpen(int count);
+
+  /// Title of the list of invoices issued from a site in a country with another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices from a site abroad'**
+  String get foreignSiteInvoicesTitle;
 
   /// #3286 form error summary: moves the focus to the first field with a problem
   ///

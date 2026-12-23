@@ -16703,6 +16703,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportColumnNameDueOn => 'Vence el';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Dirección de factura electrónica';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Esquema de la dirección de factura electrónica';
+
+  @override
   String get exportColumnNameEmail => 'Correo electrónico';
 
   @override
@@ -16905,6 +16913,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Tratamiento del IVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Comprobado en VIES el';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Número de consulta de VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Respuesta de VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Resultado de VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'NIF-IVA comprobado en VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Anulada el';
@@ -19842,6 +19865,29 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'La persona empieza con este plan. Puede cambiarlo más tarde.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'No se emitió ninguna factura desde una sede así.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Estas facturas se emitieron desde una sede situada en un país con otra moneda. Nada ha cambiado en ellas: su asesor contable decide si hay que hacer algo.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar las facturas ($count)',
+      one: 'Mostrar la factura ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle =>
+      'Facturas de una sede en el extranjero';
 
   @override
   String get formErrorSummaryGoTo => 'Ir al primer problema';

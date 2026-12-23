@@ -16586,6 +16586,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportColumnNameDueOn => 'Due on';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-invoice address';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'E-invoice address scheme';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16788,6 +16795,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'VAT treatment';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Checked in VIES on';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES consultation number';
+
+  @override
+  String get exportColumnNameViesDetail => 'VIES answer';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES result';
+
+  @override
+  String get exportColumnNameViesVatId => 'VAT number checked in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Cancelled on';
@@ -19705,6 +19727,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'The person starts with this plan. You can change it later.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'No invoice was issued from such a site.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show the invoices ($count)',
+      one: 'Show the invoice ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Invoices from a site abroad';
 
   @override
   String get formErrorSummaryGoTo => 'Go to the first problem';

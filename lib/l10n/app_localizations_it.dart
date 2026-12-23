@@ -16736,6 +16736,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get exportColumnNameDueOn => 'Scadenza';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Indirizzo di fattura elettronica';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema dell’indirizzo di fattura elettronica';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16938,6 +16946,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Trattamento IVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Verificato in VIES il';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Numero di consultazione VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Risposta di VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Esito VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'Partita IVA verificata in VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Annullata il';
@@ -19877,6 +19900,28 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'La persona inizia con questo piano. Può cambiarlo in seguito.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'Nessuna fattura è stata emessa da una sede di questo tipo.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Queste fatture sono state emesse da una sede in un paese con un’altra valuta. Nulla è stato modificato: il commercialista decide se c’è qualcosa da fare.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra le fatture ($count)',
+      one: 'Mostra la fattura ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Fatture di una sede all’estero';
 
   @override
   String get formErrorSummaryGoTo => 'Vai al primo problema';
