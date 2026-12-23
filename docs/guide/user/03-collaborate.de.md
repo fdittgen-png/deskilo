@@ -458,7 +458,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
 - Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](app:/me?tab=messages) gezählt.
-- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen.
+- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen. Ein Browser, der ein Nein bekommen hat, fragt nicht noch einmal: Erlauben Sie sie in den Einstellungen der Seite, neben ihrer Adresse.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 

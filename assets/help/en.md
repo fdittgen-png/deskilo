@@ -1571,7 +1571,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
 - The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me?tab=messages).
-- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
+- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
 

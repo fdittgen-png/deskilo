@@ -50846,6 +50846,48 @@ abstract class AppLocalizations {
   /// **'Ungroup'**
   String get notifUngroup;
 
+  /// Settings, state of the notifications on this device: DesKilo runs in a browser that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser does not show notifications for DesKilo'**
+  String get notificationsOffBrowser;
+
+  /// Under that line where the browser was not asked yet: what the button Allow does.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Allow; the browser then asks you once.'**
+  String get notificationsOffBrowserAsk;
+
+  /// Under that line where the browser was told no: it does not ask again, and where its own setting is.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.'**
+  String get notificationsOffBrowserRefused;
+
+  /// Settings, state of the notifications on this device: DesKilo installed on a computer that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer does not show notifications for DesKilo'**
+  String get notificationsOffDesktop;
+
+  /// Under that line: where a computer keeps the setting; not every one lists the app.
+  ///
+  /// In en, this message translates to:
+  /// **'If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.'**
+  String get notificationsOffDesktopHint;
+
+  /// Settings, state of the notifications on this device: an iPhone or iPad that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This iPhone or iPad does not show notifications for DesKilo'**
+  String get notificationsOffIphone;
+
+  /// Under that line: the path to the setting on an iPhone or iPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow them in Settings → Notifications → DesKilo.'**
+  String get notificationsOffIphoneHint;
+
   /// Settings warning when Android suppresses the app's notifications (#436)
   ///
   /// In en, this message translates to:

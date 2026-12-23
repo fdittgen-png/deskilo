@@ -458,7 +458,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 - Vous êtes alerté des demandes qui attendent votre confirmation et des messages : dans le fil et sur la cloche, par push si votre installation a configuré le push et, dans l'application installée (pas dans le navigateur), par un rappel sur votre appareil 15 minutes avant une réservation pour laquelle vous ne vous êtes pas encore enregistré.
 - DesKilo n'envoie aucun e-mail de lui-même : les seuls e-mails sont ceux de votre compte (confirmation d'inscription, réinitialisation du mot de passe).
 - La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](app:/me?tab=messages).
-- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système.
+- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système. Un navigateur qui a reçu un non ne pose plus la question : autorisez-les dans les réglages de la page, à côté de son adresse.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events) · [Vos données, vos droits](help:user.privacy.consent)
 

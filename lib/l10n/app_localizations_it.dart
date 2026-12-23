@@ -32856,6 +32856,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notifUngroup => 'Rimuovi raggruppamento';
 
   @override
+  String get notificationsOffBrowser =>
+      'Questo browser non mostra le notifiche di DesKilo';
+
+  @override
+  String get notificationsOffBrowserAsk =>
+      'Tocchi Consenti; il browser glielo chiede allora una volta.';
+
+  @override
+  String get notificationsOffBrowserRefused =>
+      'Il browser ha ricevuto un no e non lo chiede più. Apra le impostazioni di questa pagina, accanto al suo indirizzo, e consenta lì le notifiche.';
+
+  @override
+  String get notificationsOffDesktop =>
+      'Questo computer non mostra le notifiche di DesKilo';
+
+  @override
+  String get notificationsOffDesktopHint =>
+      'Se DesKilo compare nelle impostazioni delle notifiche di questo computer, lo consenta lì. Tutto resta disponibile nell\'app.';
+
+  @override
+  String get notificationsOffIphone =>
+      'Questo iPhone o iPad non mostra le notifiche di DesKilo';
+
+  @override
+  String get notificationsOffIphoneHint =>
+      'Le consenta in Impostazioni → Notifiche → DesKilo.';
+
+  @override
   String get notificationsSystemOff =>
       'Android sta bloccando le notifiche di DesKilo';
 

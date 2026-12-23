@@ -32,6 +32,7 @@ import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
 import 'core/instance/tax_reference_bundle_asset.dart';
 import 'core/navigation/view_focus_after_frame.dart';
+import 'core/notifications/browser_notification_service.dart';
 import 'core/notifications/deferred_notification_service.dart';
 import 'core/notifications/local_notification_service.dart';
 import 'core/notifications/notification_providers.dart';
@@ -122,11 +123,11 @@ Future<void> main() async {
   // tap that launched the app waits for the router instead of being lost.
   final taps = NotificationTaps();
   // #614: the web has no local-notification scheduling (zonedSchedule
-  // and the pending mirror both throw) — the no-op behaviour IS the web
-  // implementation, said once instead of erroring on every sweep.
+  // and the pending mirror both throw) — said once instead of erroring on
+  // every sweep. The browser's service only knows whether it is allowed.
   if (kIsWeb) {
-    trace.log(TraceLevel.info, 'notifications',
-        'web build — local notifications disabled');
+    unawaited(notifications.attach(const BrowserNotificationService()));
+    trace.log(TraceLevel.info, 'notifications', 'web build — local notifications disabled');
   } else {
     unawaited(LocalNotificationService.initialize(taps: taps).then(
       notifications.attach,

@@ -32942,6 +32942,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifUngroup => 'Dégrouper';
 
   @override
+  String get notificationsOffBrowser =>
+      'Ce navigateur n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffBrowserAsk =>
+      'Touchez Autoriser ; le navigateur vous pose alors la question une fois.';
+
+  @override
+  String get notificationsOffBrowserRefused =>
+      'Le navigateur a reçu un non et ne pose plus la question. Ouvrez les réglages de cette page, à côté de son adresse, et autorisez-y les notifications.';
+
+  @override
+  String get notificationsOffDesktop =>
+      'Cet ordinateur n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffDesktopHint =>
+      'Si DesKilo figure dans les réglages de notifications de cet ordinateur, autorisez-le à cet endroit. Tout reste disponible dans l\'application.';
+
+  @override
+  String get notificationsOffIphone =>
+      'Cet iPhone ou iPad n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffIphoneHint =>
+      'Autorisez-les dans Réglages → Notifications → DesKilo.';
+
+  @override
   String get notificationsSystemOff =>
       'Android bloque les notifications de DesKilo';
 
