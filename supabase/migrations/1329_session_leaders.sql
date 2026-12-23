@@ -93,7 +93,8 @@ insert into public.session_entry_leaders (workspace_id, entry_id, practitioner_i
 select e.workspace_id, e.id, e.practitioner_id, 'teacher', 0 from public.session_timetable_entries e;
 
 -- What one date has of its own: its leaders, in the order given, and its places. The kind places changes nothing else of the
--- date; a date moved or given by someone else may have both as well.
+-- date; a date moved or given by someone else may have both as well. Read as the date's practitioner is.
+-- audience: all row readers
 alter table public.session_timetable_exceptions
   add column leaders jsonb,
   add column capacity int check (capacity between 1 and 1000);
@@ -535,6 +536,7 @@ revoke execute on function public.session_leaders_json(uuid, boolean) from publi
 
 -- A person is in one place only, whatever they do there. The session's own practitioner is asked as well: within one
 -- statement the sessions written before this one have no leaders' rows yet.
+-- restates 1263
 create or replace function public.session_practitioner_taken(p_workspace_id uuid, p_practitioner_id uuid, p_span tstzrange,
   p_except uuid default null)
 returns boolean language plpgsql stable security definer set search_path = public as $function$
@@ -552,6 +554,7 @@ $function$;
 revoke execute on function public.session_practitioner_taken(uuid, uuid, tstzrange, uuid) from public, anon;
 
 -- every teacher with the engagement they give the session under; an organiser gives nothing
+-- restates 1263
 create or replace function public.session_given_by(p_session_id uuid)
 returns table (practitioner_id uuid, engagement_id uuid, role text, "position" int)
 language sql stable security definer set search_path = public as $function$
@@ -1069,6 +1072,7 @@ $patch$;
 
 -- What the lead is told of a session, everybody who leads it is told. A notice about one booking is kept once per occasion,
 -- so the occasion of the others names them.
+-- restates 1254
 create or replace function public.session_practitioner_notice(p_s public.sessions, p_booking_id uuid, p_kind text, p_occasion text)
 returns void language sql security definer set search_path = public as $function$
   insert into public.session_notices (workspace_id, kind, booking_id, session_id, member_id, occasion, revision, due_at)

@@ -17,7 +17,7 @@ enum SessionLeaderRefusalReason {
   service('leader_service'),
 
   /// An engagement is chosen for someone who does not teach the session.
-  unknown('leader_unknown'),
+  notTeaching('leader_unknown'),
   appointment('appointment_one_leader'),
 
   /// The session is completed or called off.

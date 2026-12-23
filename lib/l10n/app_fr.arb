@@ -22121,7 +22121,7 @@
   "refusalSessionLeaderTwice": "Une personne est nommée deux fois. Nommez une seule fois chaque intervenant du cours.",
   "refusalSessionLeaderUnknown": "Cette personne n’enseigne pas à cette séance.",
   "refusalSessionLeadersFrozen": "Cette séance est terminée. Ceux qui l’ont menée ne changent plus.",
-  "refusalSessionLeadersTooMany": "{count, plural, one{Une seule personne peut mener un cours ici.} other{Au plus {count} personnes peuvent mener un cours ici.}}",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Au plus {count} personne peut mener un cours ici.} other{Au plus {count} personnes peuvent mener un cours ici.}}",
   "refusalSessionMemberLink": "Un intervenant se lie à un membre depuis la fiche du membre.",
   "refusalSessionNoRoom": "Aucune salle n’est libre à cette heure.",
   "@refusalSessionNoRoom": {
@@ -22140,7 +22140,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Vous ne pouvez réserver que vos propres rendez-vous.",
-  "refusalSessionPlacesBooked": "{count, plural, one{Une place est déjà réservée à cette date. Indiquez au moins une place.} other{{count} places sont déjà réservées à cette date. Indiquez-en au moins autant.}}",
+  "refusalSessionPlacesBooked": "{count, plural, one{{count} place est déjà réservée à cette date. Indiquez-en au moins autant.} other{{count} places sont déjà réservées à cette date. Indiquez-en au moins autant.}}",
   "refusalSessionPractitionerBusy": "Ce praticien n’est pas libre à cette heure.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"

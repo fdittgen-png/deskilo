@@ -41131,7 +41131,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Au plus $count personnes peuvent mener un cours ici.',
-      one: 'Une seule personne peut mener un cours ici.',
+      one: 'Au plus $count personne peut mener un cours ici.',
     );
     return '$_temp0';
   }
@@ -41178,7 +41178,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count places sont déjà réservées à cette date. Indiquez-en au moins autant.',
-      one: 'Une place est déjà réservée à cette date. Indiquez au moins une place.',
+      one:
+          '$count place est déjà réservée à cette date. Indiquez-en au moins autant.',
     );
     return '$_temp0';
   }
