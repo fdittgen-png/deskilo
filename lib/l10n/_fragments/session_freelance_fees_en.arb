@@ -1,0 +1,107 @@
+{
+  "@@locale": "en",
+  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
+  "@featureSessionFreelanceFeesTitle": {
+    "description": "the name of the feature switch sessionFreelanceFees"
+  },
+  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.",
+  "@featureSessionFreelanceFeesDesc": {
+    "description": "what the feature switch sessionFreelanceFees does, on the features page"
+  },
+  "settingLabelSessionsFeePeriod": "Teachers’ fees: one statement for",
+  "@settingLabelSessionsFeePeriod": {
+    "description": "the name of the setting sessions.fee_period"
+  },
+  "settingHintSessionsFeePeriod": "The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.",
+  "@settingHintSessionsFeePeriod": {
+    "description": "what the setting sessions.fee_period does"
+  },
+  "settingChoiceSessionsFeePeriodMonth": "A month",
+  "@settingChoiceSessionsFeePeriodMonth": {
+    "description": "the choice month of the setting sessions.fee_period"
+  },
+  "settingLabelSessionsFeeOnConfirm": "Teachers’ fees: when a statement is confirmed",
+  "@settingLabelSessionsFeeOnConfirm": {
+    "description": "the name of the setting sessions.fee_on_confirm"
+  },
+  "settingHintSessionsFeeOnConfirm": "Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.",
+  "@settingHintSessionsFeeOnConfirm": {
+    "description": "what the setting sessions.fee_on_confirm does"
+  },
+  "settingChoiceSessionsFeeOnConfirmGenerate": "Make the bill to approve",
+  "@settingChoiceSessionsFeeOnConfirmGenerate": {
+    "description": "the choice generate of the setting sessions.fee_on_confirm"
+  },
+  "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
+  "@settingChoiceSessionsFeeOnConfirmAwait": {
+    "description": "the choice await of the setting sessions.fee_on_confirm"
+  },
+  "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
+  "@refusalSessionFeeUnknown": {
+    "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
+  },
+  "refusalSessionFeeRuleOverlap": "Another rule for the same work already runs on one of these days. End it first",
+  "@refusalSessionFeeRuleOverlap": {
+    "description": "refusal DKO18 rule_overlap"
+  },
+  "refusalSessionFeeRuleUsed": "A confirmed statement was made with this rule. End it and add a new one",
+  "@refusalSessionFeeRuleUsed": {
+    "description": "refusal DKO18 rule_used"
+  },
+  "refusalSessionFeeNotFreelance": "Only a freelance or supplied teacher earns a fee, not an employee or the owner",
+  "@refusalSessionFeeNotFreelance": {
+    "description": "refusal DKO18 engagement_not_freelance"
+  },
+  "refusalSessionFeeEntry": "Check the amount, the dates and the text",
+  "@refusalSessionFeeEntry": {
+    "description": "refusal DKO18 basis, amount, dates, label, line_kind, period_missing"
+  },
+  "refusalSessionFeePeriod": "This period is not over yet",
+  "@refusalSessionFeePeriod": {
+    "description": "refusal DKO18 period_future, period_running"
+  },
+  "refusalSessionFeeNoTeacher": "No freelance teacher works through this supplier",
+  "@refusalSessionFeeNoTeacher": {
+    "description": "refusal DKO18 supplier_without_teacher"
+  },
+  "refusalSessionFeeSupplierArchived": "This supplier is archived. Restore it first",
+  "@refusalSessionFeeSupplierArchived": {
+    "description": "refusal DKO18 supplier_archived"
+  },
+  "refusalSessionFeeConfirmed": "This statement is confirmed. Correct it on the next one",
+  "@refusalSessionFeeConfirmed": {
+    "description": "refusal DKO18 statement_confirmed"
+  },
+  "refusalSessionFeeToSettle": "Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement",
+  "@refusalSessionFeeToSettle": {
+    "description": "refusal DKO18 to_settle"
+  },
+  "refusalSessionFeeNegative": "A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note",
+  "@refusalSessionFeeNegative": {
+    "description": "refusal DKO18 negative_total"
+  },
+  "refusalSessionFeeCorrectedElsewhere": "Another open statement already corrects this session",
+  "@refusalSessionFeeCorrectedElsewhere": {
+    "description": "refusal DKO18 corrected_elsewhere"
+  },
+  "refusalSessionFeeNothingToCorrect": "This session was already stated at that fee",
+  "@refusalSessionFeeNothingToCorrect": {
+    "description": "refusal DKO18 nothing_to_correct"
+  },
+  "refusalSessionFeeInvoice": "Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses",
+  "@refusalSessionFeeInvoice": {
+    "description": "refusal DKO18 invoice_other_supplier, invoice_not_live, invoice_linked, invoice_currency, invoice_paid"
+  },
+  "refusalSessionFeeInvoiceApproved": "The approved invoice of this statement cannot be exchanged",
+  "@refusalSessionFeeInvoiceApproved": {
+    "description": "refusal DKO18 document_approved"
+  },
+  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "@refusalSessionFeeBillApproved": {
+    "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
+  },
+  "refusalSessionFeeOther": "The fee was refused",
+  "@refusalSessionFeeOther": {
+    "description": "refusal DKO18 a reason this app does not know"
+  }
+}

@@ -22,16 +22,22 @@ import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 import 'session_course_refusal_words.dart';
+import 'session_fee_refusal_words.dart';
 import 'session_room_refusal_words.dart';
 
 void registerSessionRefusals() {
   FeatureRefusals.register(_sessionWords);
   FeatureRefusals.register(_saleWords);
+  FeatureRefusals.register(_feeWords);
 }
 
 /// A sale refused because the business writes no invoices to customers; any other invoice refusal is not the studio's.
 String? _saleWords(AppLocalizations l10n, String code, String? details) =>
     code == DkCode.dki01 && details == saleInvoicesOffReason ? l10n.sessionSaleInvoicesOff : null;
+
+/// A fee rule, a fee statement or the invoice linked to one refused.
+String? _feeWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dko18 ? sessionFeeRefusalWords(l10n, details) : null;
 
 String? _sessionWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dko01 => _ruleWords(l10n, details),

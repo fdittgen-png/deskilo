@@ -57,7 +57,14 @@ const Map<String, Set<WorkspaceFeature>> setupStepTakesIn = {
   'limits': {_F.bookingGate, _F.configurableSettings, _F.sessionNotices},
   // #3637 -- the services page sets an appointment's buffers and the step of its free times, beside the booking rules;
   // and a class's way to join (booked directly or on request).
-  'session_rules': {_F.sessionAppointments, _F.sessionRequests, _F.sessionRoomReservations, _F.sessionRoomHire},
+  // and what a teacher's fee statement does once it is confirmed.
+  'session_rules': {
+    _F.sessionAppointments,
+    _F.sessionRequests,
+    _F.sessionRoomReservations,
+    _F.sessionRoomHire,
+    _F.sessionFreelanceFees,
+  },
   'kiosk': {_F.nfcBadges, _F.qrBadges, _F.kioskMemberPhotos, _F.badgeSignIn, _F.kioskEnrolment},
   // Billing, one tap away: carnets, a member's own conditions and the
   // billing rules that invoice the fee ahead and the usage after.

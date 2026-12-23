@@ -19118,6 +19118,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Rendez-vous';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Fixez ce que gagne un professeur indépendant par séance ou par heure. Chaque mois, vous confirmez un relevé par fournisseur, et il est dû une seule fois, que la facture arrive avant ou après. Nécessite les factures fournisseurs.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle =>
+      'Honoraires des professeurs indépendants';
+
+  @override
   String get featureSessionNoticesDesc =>
       'Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel. Qui anime une séance est averti quand quelqu’un réserve ou annule après sa limite d’annulation, et quand elle est annulée faute d’inscrits.';
 
@@ -40988,6 +40996,73 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette ligne de l\'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu\'elle contient.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'Ce relevé est confirmé. Corrigez-le sur le suivant';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Un autre relevé ouvert corrige déjà cette séance';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Vérifiez le montant, les dates et le texte';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Choisissez une facture ouverte et impayée de ce fournisseur, dans la même devise, qu’aucun autre relevé n’utilise';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'La facture approuvée de ce relevé ne peut pas être échangée';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'Un relevé ne peut pas être négatif. Gardez la déduction pour un relevé ultérieur, ou demandez un avoir au fournisseur';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'Aucun professeur indépendant ne travaille par ce fournisseur';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Seul un professeur indépendant ou mis à disposition perçoit des honoraires, pas un salarié ni le propriétaire';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'Cette séance a déjà été relevée à ce montant';
+
+  @override
+  String get refusalSessionFeeOther => 'Les honoraires ont été refusés';
+
+  @override
+  String get refusalSessionFeePeriod =>
+      'Cette période n’est pas encore terminée';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Une autre règle pour le même travail s’applique déjà un de ces jours. Terminez-la d’abord';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'Un relevé confirmé a été fait avec cette règle. Terminez-la et ajoutez-en une nouvelle';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'Ce fournisseur est archivé. Rétablissez-le d’abord';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Des séances de cette période ne sont pas encore clôturées, ou n’ont ni contrat ni honoraires. Réglez-les, ou laissez-les pour un relevé ultérieur';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'Ces dates chevauchent un gel de la même carte.';
 
@@ -47463,6 +47538,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Caisse fiscale obligatoire';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Attendre la facture du professeur';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Créer la pièce à approuver';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mois';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Réserver une place';
 
   @override
@@ -48129,6 +48215,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Créer aussitôt la pièce à approuver pour le montant confirmé, ou n’en créer aucune et attendre la facture du professeur. Dans les deux cas, les honoraires sont dus une seule fois.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'La période couverte par un relevé d’honoraires. Une séance compte dans la période du jour où elle commence, à l’heure de l’entreprise.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48865,6 +48959,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Cours : délai avant de réserver à nouveau un cours';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Honoraires : à la confirmation d’un relevé';
+
+  @override
+  String get settingLabelSessionsFeePeriod => 'Honoraires : un relevé pour';
 
   @override
   String get settingLabelSessionsGuestPurchases =>
