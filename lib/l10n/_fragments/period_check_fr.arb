@@ -2,7 +2,6 @@
   "@@locale": "fr",
   "periodCheckTitle": "La période est-elle juste ?",
   "periodCheckIntro": "Compare ce que les clients devaient au début, ce qui a changé et ce qu’ils doivent à la fin. La vérification montre, elle ne modifie rien.",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckPeriodChange": "Modifier la période",
   "periodCheckRun": "Vérifier cette période",
   "periodCheckAgain": "Relancer la vérification",

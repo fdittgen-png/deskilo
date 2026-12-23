@@ -8,17 +8,17 @@ enum PeriodCheckState {
   clean('clean'),
   differences('differences'),
 
-  /// Nothing is known: the part could not be read, or the answer says something this build does not know.
-  notChecked('unavailable');
+  /// Not checked: the part could not be read, or the answer says something this build does not know. It is never clean.
+  unknown('unavailable');
 
   const PeriodCheckState(this.wire);
 
   final String wire;
 
-  /// The state named [wire]; a name nobody knows is [notChecked].
+  /// The state named [wire]; a name nobody knows is [unknown], which never reads as clean.
   static PeriodCheckState of(String? wire) => values.firstWhere(
     (s) => s.wire == wire,
-    orElse: () => PeriodCheckState.notChecked,
+    orElse: () => PeriodCheckState.unknown,
   );
 }
 
@@ -81,16 +81,16 @@ enum PeriodCheckMove {
   writtenOff('written_off'),
 
   /// Any other movement: one a newer server names, and those of money not used yet, which are not shown one by one.
-  other('');
+  unknown('');
 
   const PeriodCheckMove(this.wire);
 
   final String wire;
 
-  /// The movement named [wire], or [other].
+  /// The movement named [wire], or [unknown].
   static PeriodCheckMove of(String wire) => values.firstWhere(
     (m) => m.wire == wire,
-    orElse: () => PeriodCheckMove.other,
+    orElse: () => PeriodCheckMove.unknown,
   );
 }
 

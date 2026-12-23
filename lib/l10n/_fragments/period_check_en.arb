@@ -8,18 +8,6 @@
   "@periodCheckIntro": {
     "description": "one line under the heading: what the check compares, and that it changes nothing"
   },
-  "periodCheckPeriodValue": "{from} – {to}",
-  "@periodCheckPeriodValue": {
-    "description": "the first and last day of the period, on the button that changes them",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "periodCheckPeriodChange": "Change the period",
   "@periodCheckPeriodChange": {
     "description": "name of the button that opens the calendar to choose the period"
@@ -237,7 +225,7 @@
   },
   "periodCheckDoesNotAddUp": "{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.",
   "@periodCheckDoesNotAddUp": {
-    "description": "a difference: the changes of one document do not lead from its start to its end",
+    "description": "a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency",
     "placeholders": {
       "number": {
         "type": "String"
@@ -249,7 +237,7 @@
   },
   "periodCheckCreditDoesNotAddUp": "Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.",
   "@periodCheckCreditDoesNotAddUp": {
-    "description": "a difference: the changes of money received do not explain what is left of it",
+    "description": "a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -258,7 +246,7 @@
   },
   "periodCheckNoPosting": "{number} ({amount}) has no entry in the books.",
   "@periodCheckNoPosting": {
-    "description": "a difference: a document of the period is missing from the books",
+    "description": "a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency",
     "placeholders": {
       "number": {
         "type": "String"
@@ -324,7 +312,7 @@
   },
   "periodCheckCaptured": "{provider}: {amount} of {date} was taken and is not in the customer’s account.",
   "@periodCheckCaptured": {
-    "description": "a difference: a payment provider took the money and the customer account does not have it",
+    "description": "a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency",
     "placeholders": {
       "provider": {
         "type": "String"
@@ -343,7 +331,7 @@
   },
   "periodCheckMatchAmount": "{number}: the amount marked as paid is not the amount of the payment.",
   "@periodCheckMatchAmount": {
-    "description": "a difference: the amount written on an invoice as paid is not the amount of the payment",
+    "description": "a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -352,7 +340,7 @@
   },
   "periodCheckMatchElsewhere": "{number}: its payment belongs to another business.",
   "@periodCheckMatchElsewhere": {
-    "description": "a difference: a payment is attached to an invoice of another business",
+    "description": "a difference: a payment is attached to an invoice of another business; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -361,7 +349,7 @@
   },
   "periodCheckExtraPayment": "{number}: a further payment on it does not agree with the money received.",
   "@periodCheckExtraPayment": {
-    "description": "a difference: a further payment on an invoice does not agree with the money received",
+    "description": "a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -370,7 +358,7 @@
   },
   "periodCheckInvoiceElsewhere": "{number}: its customer belongs to another business.",
   "@periodCheckInvoiceElsewhere": {
-    "description": "a difference: an invoice and its customer belong to two businesses",
+    "description": "a difference: an invoice and its customer belong to two businesses; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -383,7 +371,7 @@
   },
   "periodCheckNeverSent": "{number} has not been sent yet.",
   "@periodCheckNeverSent": {
-    "description": "a line of the exports: the accountant has not received this document",
+    "description": "a line of the exports: the accountant has not received this document; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -392,7 +380,7 @@
   },
   "periodCheckChangedAfterSent": "{number} changed on {date}, after it was sent.",
   "@periodCheckChangedAfterSent": {
-    "description": "a line of the exports: the document changed after the accountant received it",
+    "description": "a line of the exports: the document changed after the accountant received it; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -404,7 +392,7 @@
   },
   "periodCheckOtherSites": "{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}",
   "@periodCheckOtherSites": {
-    "description": "known and correct: how much of the table belongs to other sites of the business",
+    "description": "known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency",
     "placeholders": {
       "count": {
         "type": "int"
@@ -416,7 +404,7 @@
   },
   "periodCheckOtherSite": "{number} is in the books of another site.",
   "@periodCheckOtherSite": {
-    "description": "known and correct: a document that is in the books of another site",
+    "description": "known and correct: a document that is in the books of another site; the number is the document's own reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -425,7 +413,7 @@
   },
   "periodCheckTaxOtherMonth": "{number}: {amount} of tax belongs to another month.",
   "@periodCheckTaxOtherMonth": {
-    "description": "known and correct: the tax of a document is due in another month than the document",
+    "description": "known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency",
     "placeholders": {
       "number": {
         "type": "String"
@@ -437,7 +425,7 @@
   },
   "periodCheckLateVat": "{number}: a VAT correction of {amount} counts in this period.",
   "@periodCheckLateVat": {
-    "description": "known and correct: a tax correction of an earlier document counted in this period",
+    "description": "known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency",
     "placeholders": {
       "number": {
         "type": "String"
@@ -449,7 +437,7 @@
   },
   "periodCheckLateVatPurchase": "A purchase: a VAT correction of {amount} counts in this period.",
   "@periodCheckLateVatPurchase": {
-    "description": "known and correct: a tax correction of an earlier purchase counted in this period",
+    "description": "known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"

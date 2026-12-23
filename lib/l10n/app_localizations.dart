@@ -53442,7 +53442,7 @@ abstract class AppLocalizations {
   /// **'The parts of {subject} do not come to its total.'**
   String periodCheckBlockUnbalanced(String subject);
 
-  /// a difference: a payment provider took the money and the customer account does not have it
+  /// a difference: a payment provider took the money and the customer account does not have it; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{provider}: {amount} of {date} was taken and is not in the customer’s account.'**
@@ -53460,7 +53460,7 @@ abstract class AppLocalizations {
   /// **'The books have changed since the check of {when}. This is the new result.'**
   String periodCheckChanged(String when);
 
-  /// a line of the exports: the document changed after the accountant received it
+  /// a line of the exports: the document changed after the accountant received it; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number} changed on {date}, after it was sent.'**
@@ -53484,7 +53484,7 @@ abstract class AppLocalizations {
   /// **'Owed at the end'**
   String get periodCheckClosing;
 
-  /// a difference: the changes of money received do not explain what is left of it
+  /// a difference: the changes of money received do not explain what is left of it; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'Money received from a customer: what happened to it does not explain what is left. {amount} is unexplained.'**
@@ -53496,7 +53496,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 difference to look at} other{{count} differences to look at}}'**
   String periodCheckDifferences(int count);
 
-  /// a difference: the changes of one document do not lead from its start to its end
+  /// a difference: the changes of one document do not lead from its start to its end; the number is the document's own reference, the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{number}: what happened to it does not explain what is owed at the end. {amount} is unexplained.'**
@@ -53508,7 +53508,7 @@ abstract class AppLocalizations {
   /// **'An entry in a customer account belongs to another business.'**
   String get periodCheckEntryElsewhere;
 
-  /// a difference: a further payment on an invoice does not agree with the money received
+  /// a difference: a further payment on an invoice does not agree with the money received; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number}: a further payment on it does not agree with the money received.'**
@@ -53526,7 +53526,7 @@ abstract class AppLocalizations {
   /// **'Compares what customers owed at the start, what moved it and what they owe at the end. It only shows; it changes nothing.'**
   String get periodCheckIntro;
 
-  /// a difference: an invoice and its customer belong to two businesses
+  /// a difference: an invoice and its customer belong to two businesses; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number}: its customer belongs to another business.'**
@@ -53538,25 +53538,25 @@ abstract class AppLocalizations {
   /// **'Known and correct'**
   String get periodCheckKnown;
 
-  /// known and correct: a tax correction of an earlier document counted in this period
+  /// known and correct: a tax correction of an earlier document counted in this period; the number is the document's own reference, the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{number}: a VAT correction of {amount} counts in this period.'**
   String periodCheckLateVat(String number, String amount);
 
-  /// known and correct: a tax correction of an earlier purchase counted in this period
+  /// known and correct: a tax correction of an earlier purchase counted in this period; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'A purchase: a VAT correction of {amount} counts in this period.'**
   String periodCheckLateVatPurchase(String amount);
 
-  /// a difference: the amount written on an invoice as paid is not the amount of the payment
+  /// a difference: the amount written on an invoice as paid is not the amount of the payment; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number}: the amount marked as paid is not the amount of the payment.'**
   String periodCheckMatchAmount(String number);
 
-  /// a difference: a payment is attached to an invoice of another business
+  /// a difference: a payment is attached to an invoice of another business; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number}: its payment belongs to another business.'**
@@ -53622,7 +53622,7 @@ abstract class AppLocalizations {
   /// **'Written off'**
   String get periodCheckMoveWrittenOff;
 
-  /// a line of the exports: the accountant has not received this document
+  /// a line of the exports: the accountant has not received this document; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number} has not been sent yet.'**
@@ -53634,7 +53634,7 @@ abstract class AppLocalizations {
   /// **'A document'**
   String get periodCheckNoNumber;
 
-  /// a difference: a document of the period is missing from the books
+  /// a difference: a document of the period is missing from the books; the number is the document's own reference, the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{number} ({amount}) has no entry in the books.'**
@@ -53664,13 +53664,13 @@ abstract class AppLocalizations {
   /// **'Owed at the start'**
   String get periodCheckOpening;
 
-  /// known and correct: a document that is in the books of another site
+  /// known and correct: a document that is in the books of another site; the number is the document's own reference
   ///
   /// In en, this message translates to:
   /// **'{number} is in the books of another site.'**
   String periodCheckOtherSite(String number);
 
-  /// known and correct: how much of the table belongs to other sites of the business
+  /// known and correct: how much of the table belongs to other sites of the business; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{1 document of another site is included: {amount} at the end.} other{{count} documents of other sites are included: {amount} at the end.}}'**
@@ -53717,12 +53717,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change the period'**
   String get periodCheckPeriodChange;
-
-  /// the first and last day of the period, on the button that changes them
-  ///
-  /// In en, this message translates to:
-  /// **'{from} – {to}'**
-  String periodCheckPeriodValue(String from, String to);
 
   /// when the shown check was read, a date and a time
   ///
@@ -53790,7 +53784,7 @@ abstract class AppLocalizations {
   /// **'Not recorded'**
   String get periodCheckStateNotLogged;
 
-  /// known and correct: the tax of a document is due in another month than the document
+  /// known and correct: the tax of a document is due in another month than the document; the number is the document's own reference, the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{number}: {amount} of tax belongs to another month.'**

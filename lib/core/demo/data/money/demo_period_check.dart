@@ -10,6 +10,7 @@ import 'package:crypto/crypto.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../../features/money/providers/period_check_providers.dart';
 import '../../demo_fixture.dart';
@@ -38,6 +39,7 @@ class _Balance {
 }
 
 /// Checks a period over one space's money, its book and its log of files.
+@visibleForTesting
 class DemoPeriodCheckReader implements PeriodCheckReader {
   const DemoPeriodCheckReader({
     required this.space,

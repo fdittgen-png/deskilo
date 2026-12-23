@@ -5,7 +5,6 @@
 // accountant show the same.
 import 'package:flutter/material.dart';
 
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -18,7 +17,6 @@ import 'period_check_words.dart';
 const int _shownLines = 5;
 
 /// The widest the table of a currency is drawn, so an amount stays near its label.
-// content-fit: a movement's name and an amount with its currency
 const double _tableWidth = 480;
 
 /// The result of [check].
@@ -149,7 +147,7 @@ class _Part extends StatelessWidget {
       section,
       differences: differences.length,
     );
-    final checked = section.state != PeriodCheckState.notChecked;
+    final checked = section.state != PeriodCheckState.unknown;
     return Column(
       key: ValueKey('period-check-part-$id'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -234,8 +232,7 @@ class _CurrencyTable extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final code = table.currency;
-    final AppFormat format = appFormatOf(context);
-    String money(int minor) => format.money(minor, currency: code);
+    final money = appFormatOf(context).moneyIn(code);
     Widget row(String id, String label, int cents, {bool total = false}) =>
         Padding(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -250,7 +247,7 @@ class _CurrencyTable extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                money(cents),
+                money.formatMinor(cents),
                 key: ValueKey('period-check-$code-$id'),
                 style: total ? theme.textTheme.titleSmall : null,
               ),
@@ -260,6 +257,7 @@ class _CurrencyTable extends StatelessWidget {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: ConstrainedBox(
+        // content-fit: a movement's name and an amount with its currency
         constraints: const BoxConstraints(maxWidth: _tableWidth),
         child: Column(
           key: ValueKey('period-check-table-$code'),
@@ -289,8 +287,8 @@ class _CurrencyTable extends StatelessWidget {
             if (table.unspent case final unspent? when !unspent.isEmpty)
               Text(
                 l.periodCheckUnspent(
-                  money(unspent.openingCents),
-                  money(unspent.closingCents),
+                  money.formatMinor(unspent.openingCents),
+                  money.formatMinor(unspent.closingCents),
                 ),
                 key: ValueKey('period-check-unspent-$code'),
                 style: theme.textTheme.bodySmall,

@@ -13,13 +13,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../providers/credit_providers.dart';
+import '../../providers/business_day_provider.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';
 import 'period_check_again.dart';
@@ -79,22 +78,21 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
   /// The chosen period, or the whole month before the business's today.
   DateTimeRange get _period {
     if (_chosen case final chosen?) return chosen;
-    final today = ref
-        .read(invoicingBusinessProvider)
-        .dayOf(ref.read(clockProvider).now());
+    final day = ref.read(businessDayProvider);
     return DateTimeRange(
-      start: DateTime(today.year, today.month - 1),
-      end: DateTime(today.year, today.month, 0),
+      start: DateTime(day.year, day.month - 1),
+      end: DateTime(day.year, day.month, 0),
     );
   }
 
-  /// Lets the person choose another period; the answer to the one before is dropped.
+  /// Lets the person choose another period, up to the end of the business's year; the answer to the one before is
+  /// dropped.
   Future<void> _choosePeriod() async {
     final period = _period;
     final picked = await showAppDateRangePicker(
       context: context,
       firstDate: DateTime(period.end.year - _yearsBack),
-      lastDate: DateTime(ref.read(clockProvider).now().year, 12, 31),
+      lastDate: DateTime(ref.read(businessDayProvider).year, 12, 31),
       initialDateRange: period,
     );
     if (picked == null || !mounted) return;
@@ -152,9 +150,8 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
     }
     final l = context.l10n;
     final theme = Theme.of(context);
-    ref.watch(
-      invoicingBusinessProvider,
-    ); // the month before follows the business's midnight
+    // the month before follows the business's midnight
+    ref.watch(businessDayProvider);
     final sites = ref.watch(sitesProvider).settled;
     final site =
         sites?.where((s) => s.id == _siteId).firstOrNull ??
@@ -233,7 +230,7 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
             onPressed: _running ? null : _choosePeriod,
             icon: const Icon(Icons.date_range_outlined),
             label: Text(
-              l.periodCheckPeriodValue(
+              l.bankPreviewPeriodValue(
                 format.calendarDay(period.start),
                 format.calendarDay(period.end),
               ),

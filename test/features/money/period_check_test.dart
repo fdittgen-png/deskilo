@@ -4,6 +4,7 @@
 // the desk. Whatever the app does not know, or could not read, never reads as clean.
 import 'dart:async';
 
+import 'package:deskilo/app/business_day_wiring.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/period_check.dart';
@@ -12,9 +13,11 @@ import 'package:deskilo/features/money/presentation/screens/accounting_status.da
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -43,6 +46,8 @@ Future<void> _open(
     WorkspacePermission.viewFinances,
   },
   String workspaceId = 'ws-1',
+  DateTime? now,
+  List<Override> overrides = const [],
 }) async {
   final router = GoRouter(
     routes: [
@@ -79,7 +84,9 @@ Future<void> _open(
     size: Size(width, 2400),
     locale: const Locale('en'),
     overrides: [
-      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 6, 2, 10))),
+      clockProvider.overrideWithValue(
+        FixedClock(now ?? DateTime(2026, 6, 2, 10)),
+      ),
       enabledFeatureKeysProvider.overrideWithValue(features),
       myPermissionsProvider.overrideWithValue(permissions),
       sitesProvider.overrideWith((ref) async => sites),
@@ -90,6 +97,7 @@ Future<void> _open(
         dayOf: (d) => DateTime(d.year, d.month, d.day),
       )),
       periodCheckReaderProvider.overrideWithValue(reader),
+      ...overrides,
     ],
   );
   await tester.pump();
@@ -552,6 +560,52 @@ void main() {
       late.answer.complete(PeriodCheck.fromJson(periodAnswer()));
       await tester.pump();
       expect(_key('period-check-verdict'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'the month before and the last day to choose are the business\'s, not the device\'s',
+    (tester) async {
+      final reader = ScriptedPeriodCheck([periodAnswer()]);
+      // New Year's Day on the device, still 31 December in Pago Pago: another month and another year
+      await _open(
+        tester,
+        reader,
+        now: DateTime(2027, 1, 1, 0, 30),
+        overrides: [
+          readyWorkspaceContextProvider.overrideWithValue(null),
+          currentWorkspaceProvider.overrideWith(
+            (ref) async => const Workspace(
+              id: 'ws-1',
+              name: 'Atelier',
+              countryCode: 'FR',
+              currencyCode: 'EUR',
+              timezone: 'Pacific/Pago_Pago',
+              inviteCode: 'x',
+            ),
+          ),
+          businessDayFromApp,
+        ],
+      );
+      await tester.tap(_key('period-check-period'));
+      await tester.pumpAndSettle();
+      final picker = tester.widget<DateRangePickerDialog>(
+        find.byType(DateRangePickerDialog),
+      );
+      expect(
+        picker.initialDateRange,
+        DateTimeRange(start: DateTime(2026, 11), end: DateTime(2026, 11, 30)),
+      );
+      expect(picker.firstDate, DateTime(2016));
+      expect(picker.lastDate, DateTime(2026, 12, 31));
+
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      await _run(tester);
+      expect(
+        (reader.asked.single.from, reader.asked.single.to),
+        (DateTime(2026, 11), DateTime(2026, 11, 30)),
+      );
     },
   );
 

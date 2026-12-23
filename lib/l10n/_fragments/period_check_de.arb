@@ -2,7 +2,6 @@
   "@@locale": "de",
   "periodCheckTitle": "Geht der Zeitraum auf?",
   "periodCheckIntro": "Vergleicht, was Kunden am Anfang schuldeten, was sich bewegt hat und was sie am Ende schulden. Es wird nur angezeigt, nichts geändert.",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckPeriodChange": "Zeitraum ändern",
   "periodCheckRun": "Diesen Zeitraum prüfen",
   "periodCheckAgain": "Prüfung erneut ausführen",

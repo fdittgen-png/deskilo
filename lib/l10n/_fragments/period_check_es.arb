@@ -2,7 +2,6 @@
   "@@locale": "es",
   "periodCheckTitle": "¿Cuadra el periodo?",
   "periodCheckIntro": "Compara lo que los clientes debían al principio, lo que cambió y lo que deben al final. Solo muestra; no cambia nada.",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckPeriodChange": "Cambiar el periodo",
   "periodCheckRun": "Comprobar este periodo",
   "periodCheckAgain": "Repetir la comprobación",

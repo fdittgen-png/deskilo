@@ -4,8 +4,11 @@
 // the late credit note and was not sent yet. What is owed at the end of a month is owed at the start of the next.
 import 'package:deskilo/core/demo/data/money/demo_period_check.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_pick.dart';
 import 'package:deskilo/features/money/domain/period_check.dart';
+import 'package:deskilo/features/money/providers/period_check_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The check of the month [months] before that of [now], in the space [key].
@@ -34,6 +37,31 @@ Future<PeriodCheck> _check(
 
 void main() {
   final now = DateTime(2026, 6, 17, 10);
+
+  test("inside the Demo the app's own reader answers from its rows", () async {
+    final fixture = DemoFixture.build(now: now);
+    final container = ProviderContainer(overrides: demoOverrides(fixture));
+    addTearDown(container.dispose);
+    final workspace = fixture
+        .space(DemoSpaceKey.home)
+        .workspaces
+        .workspaces
+        .first;
+    final sites = await fixture
+        .space(DemoSpaceKey.home)
+        .workspaces
+        .fetchSites(workspace.id);
+    final month = await container
+        .read(periodCheckReaderProvider)
+        .read(
+          workspace.id,
+          sites.first.id,
+          DateTime(2026, 4),
+          DateTime(2026, 4, 30),
+        );
+    expect(month.digest, (await _check(now, months: 2)).digest);
+    expect(month.verdict, PeriodCheckVerdict.clean);
+  });
 
   test('the month before last adds up in every part', () async {
     final month = await _check(now, months: 2);

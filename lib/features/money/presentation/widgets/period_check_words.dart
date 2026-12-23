@@ -33,7 +33,7 @@ String periodCheckPartLabel(AppLocalizations l, PeriodCheckPart part) =>
   if (section.notLogged) {
     return (label: l.periodCheckStateNotLogged, tone: StatusTone.neutral);
   }
-  if (section.state == PeriodCheckState.notChecked) {
+  if (section.state == PeriodCheckState.unknown) {
     return (label: l.periodCheckStateNotChecked, tone: StatusTone.warn);
   }
   return differences == 0 && section.shownUnderProvider == 0
@@ -58,7 +58,7 @@ String periodCheckMoveLabel(AppLocalizations l, PeriodCheckMove move) =>
       PeriodCheckMove.refunded => l.periodCheckMoveRefunded,
       PeriodCheckMove.reopened => l.periodCheckMoveReopened,
       PeriodCheckMove.writtenOff => l.periodCheckMoveWrittenOff,
-      PeriodCheckMove.other => l.periodCheckMoveOther,
+      PeriodCheckMove.unknown => l.periodCheckMoveOther,
     };
 
 /// What one line says, a second sentence on why where there is one, and the address of what it is about.
@@ -71,7 +71,8 @@ PeriodCheckLine periodCheckLine(
   PeriodCheckFinding f,
 ) {
   final number = f.number ?? l.periodCheckNoNumber;
-  String money(int? minor) => format.money(minor ?? 0, currency: f.currency);
+  final money = format.moneyIn(f.currency);
+  final amount = money.formatMinor(f.amountCents ?? 0);
   String day() => switch (f.at) {
     null => '',
     final at => format.date(at),
@@ -79,33 +80,33 @@ PeriodCheckLine periodCheckLine(
   return (
     text: switch (f.reason) {
       PeriodCheckReason.doesNotAddUp when f.documentId == null =>
-        l.periodCheckCreditDoesNotAddUp(money(f.amountCents)),
+        l.periodCheckCreditDoesNotAddUp(amount),
       PeriodCheckReason.doesNotAddUp => l.periodCheckDoesNotAddUp(
         number,
-        money(f.amountCents),
+        amount,
       ),
       PeriodCheckReason.otherSite when f.documents != null =>
-        l.periodCheckOtherSites(f.documents!, money(f.closingCents)),
+        l.periodCheckOtherSites(
+          f.documents!,
+          money.formatMinor(f.closingCents ?? 0),
+        ),
       PeriodCheckReason.otherSite => l.periodCheckOtherSite(number),
-      PeriodCheckReason.noPosting => l.periodCheckNoPosting(
-        number,
-        money(f.amountCents),
-      ),
+      PeriodCheckReason.noPosting => l.periodCheckNoPosting(number, amount),
       PeriodCheckReason.blocked =>
         _blockWords(l, f.block, f.subject ?? number) ?? l.periodCheckUnknown,
       PeriodCheckReason.taxPointOtherMonth => l.periodCheckTaxOtherMonth(
         number,
-        money(f.amountCents),
+        amount,
       ),
       PeriodCheckReason.lateVatCorrection when f.number == null =>
-        l.periodCheckLateVatPurchase(money(f.amountCents)),
+        l.periodCheckLateVatPurchase(amount),
       PeriodCheckReason.lateVatCorrection => l.periodCheckLateVat(
         number,
-        money(f.amountCents),
+        amount,
       ),
       PeriodCheckReason.capturedNotCredited => l.periodCheckCaptured(
         f.provider ?? l.periodCheckPartProvider,
-        money(f.amountCents),
+        amount,
         day(),
       ),
       PeriodCheckReason.capturedPaymentUncredited ||

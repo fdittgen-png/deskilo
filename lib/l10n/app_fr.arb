@@ -19102,7 +19102,6 @@
   "periodCheckPartProvider": "Paiements des prestataires",
   "periodCheckPartReceivables": "Soldes des clients",
   "periodCheckPeriodChange": "Modifier la période",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckReadAt": "Vérifié le {when}",
   "periodCheckReconstructed": "Certains montants sont antérieurs au suivi des modifications. Ils ont été établis à partir des documents.",
   "periodCheckRun": "Vérifier cette période",

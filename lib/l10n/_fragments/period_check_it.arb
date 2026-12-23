@@ -2,7 +2,6 @@
   "@@locale": "it",
   "periodCheckTitle": "Il periodo quadra?",
   "periodCheckIntro": "Confronta quanto i clienti dovevano all’inizio, che cosa è cambiato e quanto devono alla fine. Mostra soltanto, non modifica nulla.",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckPeriodChange": "Cambia il periodo",
   "periodCheckRun": "Controlla questo periodo",
   "periodCheckAgain": "Ripeti il controllo",

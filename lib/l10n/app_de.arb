@@ -19102,7 +19102,6 @@
   "periodCheckPartProvider": "Zahlungen über Anbieter",
   "periodCheckPartReceivables": "Kundensalden",
   "periodCheckPeriodChange": "Zeitraum ändern",
-  "periodCheckPeriodValue": "{from} – {to}",
   "periodCheckReadAt": "Geprüft am {when}",
   "periodCheckReconstructed": "Einige Zahlen sind älter als die Aufzeichnung der Änderungen. Sie wurden aus den Belegen ermittelt.",
   "periodCheckRun": "Diesen Zeitraum prüfen",

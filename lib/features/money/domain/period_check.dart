@@ -173,7 +173,7 @@ class PeriodCheckSection {
   /// is not checked; what it does list is kept and shown.
   factory PeriodCheckSection.read(PeriodCheckPart part, JsonReader? r) {
     if (r == null) {
-      return PeriodCheckSection(part: part, state: PeriodCheckState.notChecked);
+      return PeriodCheckSection(part: part, state: PeriodCheckState.unknown);
     }
     final wire = PeriodCheckState.of(r.stringOrNull('state'));
     final differences = [
@@ -203,7 +203,7 @@ class PeriodCheckSection {
       currencies: currencies,
       reconstructedBefore: r.boolOr('reconstructed_before', fallback: false),
       notLogged:
-          wire == PeriodCheckState.notChecked && code == exportsNotLoggedCode,
+          wire == PeriodCheckState.unknown && code == exportsNotLoggedCode,
       lastExportAt: r.dateTimeOrNull('last_export_at'),
       code: code,
     );
@@ -225,9 +225,7 @@ class PeriodCheckSection {
     final silent =
         wire == PeriodCheckState.clean &&
         currencies.any((c) => !c.owed.addsUp || !(c.unspent?.addsUp ?? true));
-    return unknown || contradicts || silent
-        ? PeriodCheckState.notChecked
-        : wire;
+    return unknown || contradicts || silent ? PeriodCheckState.unknown : wire;
   }
 
   final PeriodCheckPart part;
@@ -361,7 +359,7 @@ class PeriodCheck {
   /// How the whole reads: clean only when all five parts are.
   PeriodCheckVerdict get verdict {
     if (sections.any(
-      (s) => s.state == PeriodCheckState.notChecked && !s.notLogged,
+      (s) => s.state == PeriodCheckState.unknown && !s.notLogged,
     )) {
       return PeriodCheckVerdict.notChecked;
     }
@@ -371,7 +369,7 @@ class PeriodCheck {
     final notLogged = section(PeriodCheckPart.exports).notLogged;
     // the server's own word must agree with the parts, else something was not understood
     final expected = notLogged
-        ? PeriodCheckState.notChecked
+        ? PeriodCheckState.unknown
         : PeriodCheckState.clean;
     if (state != expected) return PeriodCheckVerdict.notChecked;
     return notLogged

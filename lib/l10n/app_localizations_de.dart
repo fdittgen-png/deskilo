@@ -34701,11 +34701,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get periodCheckPeriodChange => 'Zeitraum ändern';
 
   @override
-  String periodCheckPeriodValue(String from, String to) {
-    return '$from – $to';
-  }
-
-  @override
   String periodCheckReadAt(String when) {
     return 'Geprüft am $when';
   }

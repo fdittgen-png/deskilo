@@ -34588,11 +34588,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get periodCheckPeriodChange => 'Cambiar el periodo';
 
   @override
-  String periodCheckPeriodValue(String from, String to) {
-    return '$from – $to';
-  }
-
-  @override
   String periodCheckReadAt(String when) {
     return 'Comprobado el $when';
   }

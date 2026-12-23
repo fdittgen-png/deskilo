@@ -3,12 +3,15 @@
 // #2365 — the demo space's books: last year closed by its owner and exported
 // once to the accountant; #2370 the studio connected to Pennylane.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../features/money/domain/accounting_connection.dart';
 import '../../../features/money/domain/accounting_target.dart';
 import '../data/accounting_connection_repository.dart';
 import '../data/book_period_repository.dart';
 
+/// Last year closed by its owner and exported once; the studio's own periods start from it.
+@visibleForTesting
 FakeBookPeriodRepository seedDemoBookPeriods(DateTime now, {String? actor}) =>
     FakeBookPeriodRepository(
       today: now,
