@@ -9,7 +9,6 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/features/calendar/presentation/screens/calendar_screen.dart';
-import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -23,6 +22,7 @@ import 'package:deskilo/features/reservations/presentation/seat_tap/seat_action_
 import 'package:deskilo/features/reservations/presentation/widgets/invoiced_rental_cancel.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_actions.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/reservation_detail_sheet.dart';
+import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -61,7 +61,14 @@ class _Unreadable implements RentalChargeRepository {
 }
 
 /// Rents the studio for two hours on [day]; when [billed], an invoice takes the rental and, on a second line, two coffees.
-Future<Reservation> _rental(DemoFixture f, ProviderContainer container, DateTime day, {required bool billed}) async {
+/// The booking is [asMember]'s own when given.
+Future<Reservation> _rental(
+  DemoFixture f,
+  ProviderContainer container,
+  DateTime day, {
+  required bool billed,
+  String? asMember,
+}) async {
   final rentals = demoSpaceRentals(f, DemoSpaceKey.home);
   // the Demo's own prices and rentals are laid down in the background
   for (var i = 0; i < 20 && rentals.rentals.length < 4; i++) {
@@ -89,11 +96,16 @@ Future<Reservation> _rental(DemoFixture f, ProviderContainer container, DateTime
     );
     await commands.issue(workspaceId: _space, draftId: saved.draftId, revision: saved.revision, requestId: 'cancel-1');
   }
-  return (await f.spaceReservations.at(DemoSpaceKey.home).fetchById(rented.reservationId))!;
+  final bookings = f.spaceReservations.at(DemoSpaceKey.home).reservations;
+  // the calendar offers to cancel one's own bookings: the customer is a member by now, with this booking alone
+  if (asMember != null) bookings.removeWhere((r) => r.memberId == asMember);
+  final at = bookings.indexWhere((r) => r.id == rented.reservationId);
+  if (asMember != null) bookings[at] = bookings[at].copyWith(memberId: asMember);
+  return bookings[at];
 }
 
 /// Shows [page] over the Demo and answers how the booking stands now. [refused] makes the cancelling fail, [tomorrow] rents
-/// for the day after the Demo's own, else for next year. [scoped] stands over what the Demo itself overrides.
+/// for the day after the Demo's own and to the person themselves, else for next year. [scoped] stands over what the Demo itself overrides.
 Future<ReservationStatus Function()> _open(
   WidgetTester tester,
   _Page page, {
@@ -122,11 +134,16 @@ Future<ReservationStatus Function()> _open(
     ])..listen(workspaceContextProvider, (_, _) {});
     // a change is sent only under a context that is read
     await container.read(workspaceContextProvider.future);
-    booking = await _rental(f, container, day, billed: billed);
+    final me = await container.read(myMemberProvider.future);
+    booking = await _rental(f, container, day, billed: billed, asMember: tomorrow ? me!.id : null);
     // the person's rights, which the app's frame has read long before a booking is opened
     await container.read(workspaceMembersProvider.future);
     await container.read(memberNamesProvider.future);
+    // read here: what is first read while the test's own clock runs never arrives
     await container.read(invoicesProvider.future);
+    final month = reservationsForMonthProvider(monthKeyOf(day));
+    container.listen(month, (_, _) {});
+    await container.read(month.future);
   });
   addTearDown(container.dispose);
   if (refused) bookings.onCancelled = (_) => throw StateError('refused');
@@ -294,9 +311,7 @@ void main() {
       final day = DemoFixture.build().seededAt.day + 1;
       await tester.tap(find.text('$day').first);
       await _settle(tester);
-      await tester.tap(find.text('Everyone'));
-      await _settle(tester);
-      await tester.tap(_key('calendar-reservation-actions').first);
+      await tester.tap(_key('calendar-reservation-actions'));
       await _settle(tester);
       await tester.tap(_key('calendar-plan-cancel-reservation-button'));
       await _settle(tester);
