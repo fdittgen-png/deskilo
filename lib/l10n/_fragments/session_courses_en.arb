@@ -176,7 +176,7 @@
   },
   "courseDeducted": "Paid already for single dates: {amount}",
   "@courseDeducted": {
-    "description": "taken off the price of a course: single dates paid before",
+    "description": "taken off the price of a course: single dates paid before; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -185,7 +185,7 @@
   },
   "courseOwed": "Then owed: {amount}",
   "@courseOwed": {
-    "description": "what booking the course makes owed, once single dates paid are taken off",
+    "description": "what booking the course makes owed, once single dates paid are taken off; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

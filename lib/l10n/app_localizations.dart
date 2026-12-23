@@ -17053,7 +17053,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} date to come} other{{count} dates to come}}'**
   String courseDatesToCome(int count);
 
-  /// taken off the price of a course: single dates paid before
+  /// taken off the price of a course: single dates paid before; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Paid already for single dates: {amount}'**
@@ -17155,7 +17155,7 @@ abstract class AppLocalizations {
   /// **'{amount} open'**
   String courseOpen(String amount);
 
-  /// what booking the course makes owed, once single dates paid are taken off
+  /// what booking the course makes owed, once single dates paid are taken off; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Then owed: {amount}'**

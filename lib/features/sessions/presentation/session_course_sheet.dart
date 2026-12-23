@@ -96,6 +96,7 @@ class _CourseSheetState extends ConsumerState<_CourseSheet> {
     final max = ref
         .watch(sessionJoinSettingsProvider(widget.workspaceId))
         .messageMax;
+    // #4414 kept: the button does not wait for a read that failed; the banner in the sheet says so and offers it again
     final waits = !read.hasError && read.isLoading;
     return AppFormSheet(
       title: course?.title ?? l10n.courseBook,

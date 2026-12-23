@@ -271,7 +271,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
 /// attendance is closed, with a no-show whose late check-in can be reported. [mine] holds the ids of the sessions of
 /// the practitioner the signed-in person is. What a place owes is in [currency], that of the business shown.
 ({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now, {
-  String currency = demoRosterCurrency,
+  String currency = _rosterCurrency,
 }) {
   // the same instant as [now], whatever the device's zone: the check-in opens and closes by it
   final minute = now.subtract(
@@ -662,7 +662,7 @@ DeskCustomersPort demoDeskCustomersPort(DateTime now, {
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre
 // Emma owes the class and holds a pass that would pay it. In the closed class one place is owed and one is paid.
 /// The currency of the rosters where no business is named: that of the Demo's first one.
-const demoRosterCurrency = 'EUR';
+const _rosterCurrency = 'EUR';
 
 const _yogaPrice = 1800, _pilatesPrice = 2200, _barrePrice = 2000, _inversionsPrice = 2500;
 
@@ -709,7 +709,7 @@ PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
 );
 
 /// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments({String currency = demoRosterCurrency}) => InMemoryPlacePayments(
+InMemoryPlacePayments demoRosterPayments({String currency = _rosterCurrency}) => InMemoryPlacePayments(
   currency: currency,
   prices: _rosterPrices,
   passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
