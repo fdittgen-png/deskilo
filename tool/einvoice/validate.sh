@@ -2,7 +2,9 @@
 # Copyright (c) 2026 Florian DITTGEN
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# #2358 — runs the OFFICIAL validators on one sample per e-invoice format.
+# #2358 — runs the OFFICIAL validators on one sample per e-invoice format,
+# and on one broken sample per validator, which must be refused by the rule
+# it breaks: a validator that cannot refuse proves nothing by accepting.
 #
 #   tool/einvoice/validate.sh <samples-dir> <work-dir>
 #
@@ -150,28 +152,74 @@ for paid in card cash wallet; do
   kosit "cius-ro-$paid.xml" "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16 (paid by $paid)" -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"
 done
 
-# Mustang prints its verdict as XML on stdout; the LAST summary is the
-# document's (PDF part, XML part, then the whole).
-java -Xmx1g -jar "$work/dl/mustang.jar" --action validate --no-notices \
-  --source "$samples/factur-x.pdf" >"$work/reports/factur-x.xml" \
-  2>"$work/reports/factur-x.log" || true
-if [ "$(grep -oE '<summary status="[a-z]+"' "$work/reports/factur-x.xml" | tail -1)" = '<summary status="valid"' ]; then
-  report "| factur-x.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | valid |"
-  # The French CIUS (XP Z12-012, BR-FR) is reported as warnings by
-  # Mustang; the sample is a French B2B invoice, so any one of them is a
-  # document a French platform refuses.
-  if grep -qE 'ID BR-FR-' "$work/reports/factur-x.log"; then
-    report "| factur-x.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | REJECTED |"
-    grep -oE 'ID BR-FR-[^]]+' "$work/reports/factur-x.log" | sort -u
+# refused <sample> <label> <rule> <accepted: yes|no> <findings>: the row of a sample that must not pass. A refusal for
+# another reason than the rule the sample breaks is no proof that the rule is checked.
+refused() {
+  if [ "$4" = yes ]; then
+    report "| $1 | $2 | ACCEPTED, but it breaks $3 |"
     failed=1
+  elif grep -qE -- "$3([^0-9]|$)" "$5"; then
+    report "| $1 | $2 | refused by $3, as it must be |"
   else
-    report "| factur-x.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | accepted |"
+    report "| $1 | $2 | REFUSED FOR ANOTHER REASON than $3 |"
+    failed=1
+    tail -20 "$5"
   fi
-else
-  report "| factur-x.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | INVALID |"
-  failed=1
-  cat "$work/reports/factur-x.xml"
-fi
+}
+
+kosit_refuses() { # kosit_refuses <sample> <label> <rule> <scenario args...>
+  local sample=$1 label=$2 rule=$3 accepted=no findings; shift 3
+  java -jar "$work/dl/kosit.jar" "$@" -o "$work/reports" "$samples/$sample" >"$work/reports/$sample.log" 2>&1 || true
+  if grep -q 'Acceptable:  1' "$work/reports/$sample.log"; then accepted=yes; fi
+  # Only what the validator calls an error counts: a rule named in a warning refuses nothing.
+  findings="$work/reports/$sample.findings"
+  grep -oE '<[a-z]*:?message [^>]*level="(error|fatal)"[^>]*>' "$work/reports/${sample%.xml}-report.xml" >"$findings" 2>/dev/null || true
+  refused "$sample" "$label" "$rule" "$accepted" "$findings"
+}
+
+kosit_refuses refused-en16931-ubl.xml "KoSIT 1.6.3, EN 16931 1.3.16" BR-CO-14 -s "$work/xr/scenarios.xml" -r "$work/xr"
+kosit_refuses refused-en16931-cii.xml "KoSIT 1.6.3, EN 16931 1.3.16" BR-CO-14 -s "$work/xr/scenarios.xml" -r "$work/xr"
+kosit_refuses refused-xrechnung.xml "KoSIT 1.6.3, XRechnung 3.0.2" BR-CO-14 -s "$work/xr/scenarios.xml" -r "$work/xr"
+kosit_refuses refused-peppol-bis.xml "KoSIT 1.6.3, Peppol BIS 3.0.21" BR-CO-14 -s "$work/bis/scenarios.xml" -r "$work/bis"
+kosit_refuses refused-cius-ro.xml "KoSIT 1.6.3, UBL 2.1 + EN 16931 1.3.16" BR-CO-14 -s "$work/xr/cius-ro-scenarios.xml" -r "$work/xr"
+
+# mustang <file.pdf>: Mustang's reports of the file; answers whether it calls
+# it valid. It prints its verdict as XML on stdout; the LAST summary is the
+# document's (PDF part, XML part, then the whole).
+mustang() {
+  java -Xmx1g -jar "$work/dl/mustang.jar" --action validate --no-notices \
+    --source "$samples/$1" >"$work/reports/${1%.pdf}.xml" 2>"$work/reports/${1%.pdf}.log" || true
+  [ "$(grep -oE '<summary status="[a-z]+"' "$work/reports/${1%.pdf}.xml" | tail -1)" = '<summary status="valid"' ]
+}
+
+for sample in factur-x factur-x-credit-note; do
+  if mustang "$sample.pdf"; then
+    report "| $sample.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | valid |"
+    # The French CIUS (XP Z12-012, BR-FR) is reported as warnings by
+    # Mustang; the sample is a French B2B document, so any one of them is
+    # one a French platform refuses.
+    if grep -qE 'ID BR-FR-' "$work/reports/$sample.log"; then
+      report "| $sample.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | REJECTED |"
+      grep -oE 'ID BR-FR-[^]]+' "$work/reports/$sample.log" | sort -u
+      failed=1
+    else
+      report "| $sample.pdf | Mustang 2.26.0 (French CIUS, BR-FR) | accepted |"
+    fi
+  else
+    report "| $sample.pdf | Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931) | INVALID |"
+    failed=1
+    cat "$work/reports/$sample.xml"
+  fi
+done
+
+accepted=no
+if mustang refused-factur-x.pdf; then accepted=yes; fi
+refused refused-factur-x.pdf "Mustang 2.26.0 (PDF/A-3, Factur-X EN 16931)" BR-CO-14 "$accepted" "$work/reports/refused-factur-x.xml"
+# The French rules are warnings to Mustang, so naming one is the refusal here, as it is above.
+mustang refused-factur-x-buyer.pdf || true
+accepted=yes
+if grep -qE 'ID BR-FR-' "$work/reports/refused-factur-x-buyer.log"; then accepted=no; fi
+refused refused-factur-x-buyer.pdf "Mustang 2.26.0 (French CIUS, BR-FR)" BR-FR-11 "$accepted" "$work/reports/refused-factur-x-buyer.log"
 
 xsd() { # xsd <sample> <label> <schema>
   if xmllint --noout --schema "$3" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then
@@ -197,5 +245,14 @@ done
 for paid in card cash wallet; do
   xsd "ksef-fa3-$paid.xml" "KSeF schema FA(3) 1-0E (paid by $paid)" "$work/xsd/fa3.xsd"
 done
+
+xsd_refuses() { # xsd_refuses <sample> <label> <element> <schema>
+  local accepted=no
+  if xmllint --noout --schema "$4" "$samples/$1" 2>"$work/reports/$1.xsd.log"; then accepted=yes; fi
+  refused "$1" "$2" "$3" "$accepted" "$work/reports/$1.xsd.log"
+}
+
+xsd_refuses refused-fatturapa.xml "SdI schema FPR12 1.2.3" Imposta "$work/xsd/fpr12.xsd"
+xsd_refuses refused-ksef-fa3.xml "KSeF schema FA(3) 1-0E" P_14_1 "$work/xsd/fa3.xsd"
 
 exit $failed
