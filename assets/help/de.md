@@ -1066,7 +1066,7 @@ Sie möchten eine Woche oder einen Monat auf einen Blick sehen. Der Kalender bie
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Wartet auf Ihre Bestätigung**.
+Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Zu entscheiden**.
 
 ![](assets/help/images/user-reserve-calendar-decisions.de.b8fa17aa9.jpg)
 
@@ -1161,7 +1161,7 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 **Gut zu wissen**
 
 - Es werden nur aktive Mitglieder aufgelistet, in alphabetischer Reihenfolge.
-- Administratoren und Inhaber sehen unter dem Namen auch die E-Mail-Adresse jeder Person. Mitglieder nicht: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
+- In der Liste steht keine E-Mail-Adresse. Administratoren und Inhaber finden eine Person über ihre Adresse und lesen sie auf der Seite der Person. Mitglieder sehen keine Adresse: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
 - Hat Ihr Inhaber eine WhatsApp-Gruppe eingerichtet, steht über der Liste eine Zeile **WhatsApp-Gruppe öffnen**.
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
@@ -1222,17 +1222,17 @@ Sie möchten sehen, was im Workspace geschehen ist und was auf eine Antwort wart
 **Schritte**
 
 1. Tippen Sie in der oberen Leiste auf **Ereignisse** (das Ablagesymbol mit einer Zahl) oder öffnen Sie [Ereignisse](app:/events) im Menü. Die Seite öffnet sich auf **Hinweise**.
-2. Lesen Sie oben **Wartet auf Ihre Bestätigung**: Anfragen, die Sie brauchen.
+2. Lesen Sie oben **Zu entscheiden**: Anfragen, die Sie brauchen. Was auf jemand anderen wartet, ist unter **Wartet auf andere** zugeklappt; tippen Sie darauf, um zu sehen, auf wen.
 3. Lesen Sie den Verlauf darunter. Jede Zeile sagt, was geschehen ist; eine Sanduhr bedeutet ausstehend, ein grüner Haken bedeutet bestätigt. Geldzeilen zeigen, wer sie validiert hat und wann.
-4. Grenzen Sie den Verlauf mit den Chips ein: **Alle**, **Nachrichten**, **Reservierung**, **Check-ins**, **Finanzen**, **Mitglieder**, dann **Ungelesen** oder **Gelesen**.
+4. Tippen Sie auf **Filter** und grenzen Sie den Verlauf mit den Chips ein: **Alle**, **Nachrichten**, **Reservierung**, **Check-ins**, **Finanzen**, **Mitglieder**, dann **Ungelesen** oder **Gelesen**.
 5. Tippen Sie neben **Gruppieren nach** auf **Typ**, **Datum** oder **Mitglied**, um den Verlauf in Gruppen zu falten; tippen Sie auf das Gruppensymbol, um zur flachen Liste zurückzukehren.
 
 **Gut zu wissen**
 
 - Ein Ereignis entsteht, sobald etwas gebucht, geändert oder storniert wird, eine Zahlung oder Ausgabe erfasst wird, zusätzliche halbe Tage oder eine Löschung beantragt werden, sich eine Rolle ändert oder jemand beitritt.
 - Mitglieder sehen ihre eigenen Ereignisse; Administratoren und Inhaber sehen die aller.
-- Ihr Filter wird gemerkt. Die Zahl an der Schaltfläche Ereignisse zählt neue Mitteilungen und auf Sie wartende Entscheidungen.
-- **Meine Nachrichten öffnen** oben führt Sie zu Ihren [Unterhaltungen](help:user.collaborate.messages).
+- Ihr Filter wird gemerkt. Die Schaltfläche Filter sagt, wie viele Chips an sind. Die Zahl an der Schaltfläche Ereignisse ist das, was Sie zu entscheiden haben, plus das, was neu ist; die Seite zeigt dieselbe Zahl.
+- **Meine Nachrichten öffnen** neben dem Filter führt Sie zu Ihren [Unterhaltungen](help:user.collaborate.messages).
 
 **Siehe auch:** [Eine Anfrage annehmen oder ablehnen](help:user.collaborate.accept) · [Validierungsregeln](help:user.validation.overview)
 
@@ -1247,7 +1247,7 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 **Schritte**
 
 1. Öffnen Sie [Ereignisse](app:/events).
-2. Suchen Sie die Anfrage unter **Wartet auf Ihre Bestätigung**.
+2. Suchen Sie die Anfrage unter **Zu entscheiden**.
 3. Tippen Sie auf **Annehmen** oder auf das rote Kreuz, um **Ablehnen** zu wählen.
 
 **Gut zu wissen**
@@ -1571,7 +1571,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
 - Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](app:/me?tab=messages) gezählt.
-- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen.
+- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen. Ein Browser, der ein Nein bekommen hat, fragt nicht noch einmal: Erlauben Sie sie in den Einstellungen der Seite, neben ihrer Adresse.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 
@@ -2480,7 +2480,7 @@ Sie haben per Überweisung, bar oder auf anderem Weg bezahlt und möchten, dass 
 
 1. Öffnen Sie [Meine Finanzen](app:/money), wählen Sie **Zahlungen** und tippen Sie auf **Zahlung erfassen**.
 2. Geben Sie den **Betrag** ein.
-3. Tippen Sie auf die Zahlungsart: **Überweisung**, **Bar**, **PayPal**, **TWINT**, **Karte**, **Wero**, **Lydia**, **Wise** oder **Sonstiges**. Tippen Sie erneut darauf, um die Auswahl aufzuheben.
+3. Tippen Sie auf die Zahlungsart: **Überweisung**, **Bar**, **PayPal**, **TWINT**, **Karte**, **Wero**, **Lydia**, **Wise**, **Scheck** oder **Sonstiges**. Tippen Sie erneut darauf, um die Auswahl aufzuheben.
 4. Prüfen Sie **Zahlungsdatum** und **Gilt für**, den Monat, den diese Zahlung begleicht.
 5. Fügen Sie eine **Notiz (optional)** hinzu und tippen Sie auf **Zur Bestätigung einreichen**.
 
@@ -2693,7 +2693,7 @@ Eine Ausgabe wartet, und Sie entscheiden, ob der Workspace sie bezahlt.
 **Schritte**
 
 1. Öffnen Sie [Ereignisse](app:/events) oder tippen Sie in [Meine Finanzen](app:/money) auf **Finanzmeldungen**.
-2. Suchen Sie unter **Wartet auf Ihre Bestätigung** die Zeile mit dem Betrag und dem Mitglied.
+2. Suchen Sie unter **Zu entscheiden** die Zeile mit dem Betrag und dem Mitglied.
 3. Tippen Sie auf **Annehmen**, um sie zu bestätigen, oder auf das Kreuz, um sie **Ablehnen**.
 
 **Gut zu wissen**
@@ -3293,6 +3293,7 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
 - Ihr Entwurf bleibt beim Ändern der Fenstergröße oder nach einer abgelehnten Prüfung erhalten. Kommt die Antwort auf **Rechnung ausstellen** nicht an, stellt dieselbe Bestätigung nie eine zweite Rechnung aus: Suchen Sie sie erneut.
 - Spätere Änderungen an Katalog oder Kunde ändern eine ausgestellte Rechnung nie.
+- Zahlt der Kunde, öffnen Sie die Rechnung und tippen Sie auf **Zahlung erhalten**: siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 - Eine Zeile aus dem Bestand beginnt in der Verkaufseinheit des Artikels: die Auswahl **Einheit** bietet die Einheiten, in die der Artikel umrechnet (seine Verkaufs-, Einkaufs- und Bestandseinheit und die mit einer Umrechnung darauf), dieselben, die die Rechnung annimmt. Eine Zeile ohne Artikel oder mit einem Artikel ohne Bestandsführung bietet die Einheiten des Betriebs. Dieselbe Auswahl und dieselbe Regel gelten für Verkäufe, Angebote, Einkäufe, Wareneingänge und Einsätze Für eine Einheit, in die der Artikel noch nicht umrechnet, hat ein Mitglied, das den Artikel bearbeiten darf, am Ende der Liste **Umrechnung hinzufügen…**: Einheit wählen, angeben, wie viele Einheiten des Artikels sie enthält (1 Karton = 12 Stück), und die Zeile übernimmt sie. Die Einheiten selbst werden auf der Seite Stammdaten angelegt..
 - Fehlt die Adresse, die Antwort zur Umsatzsteuer oder eine Nummer Ihres Unternehmens, öffnet **Jetzt eintragen** das Blatt **Was Ihre Rechnungen angeben müssen**. Es fragt nur danach; tippen Sie auf **Speichern**, und Sie sind wieder in der Rechnung.
 
@@ -3426,7 +3427,7 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Wie er bezahlt wird.** Ein Kunde kann eine übliche Zahlungsart haben: Wählen Sie sie unter **Übliche Zahlungsart** im Editor des Kunden (angezeigt, solange Kundenaufträge eingeschaltet sind). Ein neuer Auftrag dieses Kunden zeigt sie unter **Zahlungsart** und übernimmt sie, außer Sie wählen eine andere Zahlungsart oder **Keine**. Der Auftrag behält seine Zahlungsart, wenn sich die des Kunden später ändert, und ist der Auftrag bestätigt, steht seine Zahlungsart mit ihm fest; eine Änderung behält sie. Der Auftrag und seine gedruckte Bestätigung nennen **Zahlungsart:** neben den Zahlungsbedingungen. Ist der Auftrag berechnet, sagen der Auftrag und die Liste, ob seine Rechnung **Unbezahlt**, **Teilweise bezahlt** mit dem noch offenen Betrag oder **Bezahlt** ist: Das wird an der Rechnung und ihren Zahlungen abgelesen, sodass eine zurückgenommene Zahlung sie wieder öffnet. Eine stornierte Rechnung zeigt **Rechnung storniert**, und auf sie ist nichts offen; der Auftrag bleibt berechnet. Eine Gutschrift senkt den offenen Betrag, und eine ganz gutgeschriebene Rechnung zeigt **Gutgeschrieben**. Vor der Rechnung wird nichts angezeigt. Die Rechnung des Auftrags übernimmt die Zahlungsart: Sie druckt dieselbe Angabe **Zahlungsart:** neben ihren Zahlungsbedingungen, und auch ihre elektronische Form nennt sie, Ihr Konto dabei nur bei einer Überweisung. Eine Rechnung ohne Auftrag oder eine früher ausgestellte nennt keine Zahlungsart. Die Zahlungsart ist eine Angabe: Sie löst keine Gebühr und keine Zahlung aus.
 
-**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Auch die Seite der Rechnung des Auftrags hat **Zahlung erfassen**, mit derselben Zahlungsart und dem noch offenen Betrag.
+**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 
 **Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag (%)**. Ein Angebot hat keinen solchen Rabatt.
 
@@ -5996,7 +5997,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 **Schritte**
 
 1. Öffnen Sie [Mitglieder & Tarife](app:/members) im Menü.
-2. Lesen Sie jede Zeile: die E-Mail-Adresse, den Anteil des Tarifs (oder **Kein Abo**), die Rolle und, wenn er vom Üblichen abweicht, einen Status: **Ausstehend**, **Pausiert** oder **Ausgetreten**.
+2. Lesen Sie jede Zeile: den Namen, den Anteil des Tarifs (oder **Kein Abo**), die Rolle und, wenn er vom Üblichen abweicht, einen Status: **Ausstehend**, **Pausiert** oder **Ausgetreten**.
 3. Tippen Sie auf eine Zeile, um die [Mitgliederseite](help:user.members.page) dieser Person zu öffnen.
 
 **Gut zu wissen**
@@ -6004,6 +6005,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 - Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
 - Wurden Leistungen oder Zahlungen einer Person ohne Konto nie gebucht, nennt eine Karte über der Liste ihre Zahl, die Person und den Betrag. **Alle buchen** bucht genau diesen Betrag, **Alle verwerfen** bucht nichts. Was eine Ihrer Prüfregeln einer anderen Person überlässt, bleibt offen, und eine Meldung nennt, auf wen es wartet. Hat sich seit dem Öffnen der Seite etwas geändert, wird nichts gebucht und die Karte zeigt den neuen Betrag.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
+- In der Liste steht keine E-Mail-Adresse; Sie finden eine Person über ihre Adresse und lesen sie auf ihrer Seite. Am Computer fügt **Spalten** über der Tabelle die Spalte mit der E-Mail hinzu, nur für Sie.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
 - Administratoren erreichen diesen Bildschirm ebenfalls; die Bedienelemente, die Geld oder Rollen ändern, bleiben beim Inhaber.
@@ -7631,15 +7633,21 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
 3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
-4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
+4. Nutzen Sie die Aktion unten: **Zahlung erhalten**, die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
+
+**Eine Zahlung erfassen.** Der Kunde zahlt an der Theke, oder das Geld ist auf Ihrem Konto: Tippen Sie auf der Rechnung auf **Zahlung erhalten**. Der **Betrag** ist das, was noch offen ist, der **Tag** ist heute; ändern Sie beides, wenn es anders war, der Tag liegt aber nie nach heute. Wählen Sie die **Zahlungsart**: **Bar**, **Karte**, **Überweisung**, **Scheck** oder eine andere; die auf der Rechnung vereinbarte oder die zuletzt benutzte ist schon gewählt. Bei Bedarf **Notiz hinzufügen**, dann auf **Speichern** tippen. Die Rechnung eines Auftrags wird genauso bezahlt, auf ihrer eigenen Seite.
+
+**Ein Teil davon oder mehr als offen ist.** Vor dem Speichern sagt das Formular, wozu der Betrag führt: **Die Rechnung ist bezahlt**, wie viel offen bleibt oder wie viel als Guthaben des Kunden bleibt. Nach einem Teil bleibt **Zahlung erhalten** für den Rest auf der Seite. Ein Guthaben bezahlt eine andere Rechnung, sobald Sie es ihr zuordnen.
+
+**Wenn die Zahlung wartet.** Ohne Validierungsregel für Zahlungen zählt eine Zahlung, die Sie für einen Kunden erfassen, sofort. Mit einer Regel kann sie warten: Die Seite sagt dann **Wartet auf die Bestätigung des Kunden** oder, wenn der Kunde keinen Zugang hat, **Wartet auf eine zweite Freigabe**. Die zweite Person findet sie unter **Wartet auf Ihre Bestätigung**, siehe [Eine Anfrage annehmen oder ablehnen](help:user.collaborate.accept). Eine Zahlung auf Ihre eigene Rechnung wartet auf jemand anderen, der auf der Rechnung auf **Zahlung bestätigen** oder **Nicht erhalten** tippt; sind Sie Inhaber und sagt die Regel **Die Inhaberschaft darf das Eigene freigeben** und verlangt nur eine Person, oder kann sonst niemand entscheiden, zählt sie sofort. Solange eine Zahlung wartet, lässt sich auf dieser Rechnung keine weitere erfassen.
 
 **Gut zu wissen**
 
 - **Per E-Mail** sendet die Rechnung an die Kontakt-E-Mail des Kunden, und **Erneut senden** sendet sie noch einmal. Eine vom Anbieter angenommene E-Mail beweist nicht, dass sie gelesen wurde.
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
 - Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
-- Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**.
+- Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
 - **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
 
 **Siehe auch:** [Mahnungen teilen](help:user.invoicing.reminders) · [Eine eingegangene Zahlung zuordnen](help:user.invoicing.payments)
@@ -7674,7 +7682,7 @@ In Ihrem Raum werden Mahnungen von Hand geteilt, und einige sind fällig.
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Eine Zahlung ist auf dem Konto eingegangen, und Sie sagen, welche Rechnungen sie bezahlt.
+Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoauszug, und Sie sagen, welche Rechnungen sie bezahlt. Geld, das für eine Rechnung eingeht, erfassen Sie mit **Zahlung erhalten** auf der Rechnung: siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
 
 ![](assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg)
 
@@ -8581,9 +8589,10 @@ Sie möchten auf den echten Bildschirmen durch eine Aufgabe geführt werden.
 **Gut zu wissen**
 
 - Nutzen Sie **Zurück** und **Überspringen** und öffnen Sie **Alle Schritte**, um jeden als **Offen**, **Wartet**, **Erledigt**, **Bestätigt** oder **Übersprungen** zu sehen.
+- Ein freiwilliger Schritt bietet **Überspringen** an, jeder andere **Ohne diesen Schritt weiter**. Sie dürfen in anderer Reihenfolge arbeiten: Was die Anleitung nicht gesehen hat, heißt **Nicht gesehen**, und am Ende steht, wie viele Schritte ausgelassen wurden.
 - Ein Schritt, der bucht, wartet auf die Antwort: **Auf das Ergebnis wird gewartet …**. Wird er abgelehnt, sagt die Anleitung, was Sie versuchen können; kam keine Antwort, bittet sie Sie, vor einem neuen Versuch nachzusehen.
 - **Anleitung beenden** beendet sie. Nichts wird rückgängig gemacht.
-- Die Anleitung pausiert, wenn sich das Konto oder der Workspace ändert oder der Aufgabenrekorder ausgeschaltet wird.
+- Die Anleitung gehört zu dem Workspace, in dem Sie dort den ersten Schritt getan haben. In einem anderen pausiert sie und nennt beide; gehen Sie zurück und tippen Sie auf **Fortsetzen**. Sie pausiert auch, wenn sich das Konto ändert oder der Aufgabenrekorder ausgeschaltet wird.
 
 **Siehe auch:** [Das Kreismenü](help:user.advanced.guide-circle)
 
@@ -10170,7 +10179,7 @@ Sie möchten sicher sein, dass jede Anfrage, für die Sie eine Regel anlegen, be
 1. Öffnen Sie [Freigaberegeln](app:/validation) und lesen Sie jede angepasste Karte: „Alle Admins — beliebige 2“ bedeutet zwei Personen.
 2. Öffnen Sie [Mitglieder & Tarife](app:/members). Zählen Sie die aktiven Inhaber und Administratoren. Pausierte und ausgetretene Personen zählen nicht.
 3. Öffnen Sie **Einrichtung dieses Workspace** unter [Workspace](app:/workspace-settings). Der Bereich **Rollen und wer Anfragen bestätigt** sagt „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“, wenn zu wenige gezählt werden. Der Bereich wird dann erforderlich, gleich welche Art von Anfrage, und [Was auf Sie wartet](help:user.collaborate.attention) meldet ihn.
-4. Öffnen Sie [Ereignisse](app:/events). **Wartet auf Ihre Bestätigung** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
+4. Öffnen Sie [Ereignisse](app:/events). **Zu entscheiden** zeigt, was wartet, und eine Zeile zeigt „1/2 Validierungen“.
 
 **Gut zu wissen**
 
@@ -10613,7 +10622,7 @@ Push wird nur für die fünf unten mit „Push“ gekennzeichneten Zeilen gesend
 
 | Quelle | Ereignis | Wer wird informiert | Kanal | Was das Mitglied ändern kann |
 |---|---|---|---|---|
-| Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Wartet auf Ihre Bestätigung**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
+| Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Zu entscheiden**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
 | Reservierungen | Ein Administrator entfernt eine Buchung oder setzt sich darüber hinweg | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
 | Zahlungserinnerungen | Eine Rechnung ist über das Zahlungsziel hinaus, und eine Mahnstufe wird fällig | Das Mitglied, für das die Rechnung ausgestellt ist. Die eigene Rechnung eines Inhabers erreicht den Inhaber. Text: „Eine Zahlungserinnerung wartet auf Sie.“ | Hinweis im Feed; Push | Push auf dem Gerät ausschalten |
 | Mitglieder-Benachrichtigungen | Eine neue Nachricht | Direktnachricht: der Empfänger. Gruppe: die Teilnehmenden außer dem Absender. Eine von einem Mitglied stummgeschaltete Unterhaltung bleibt für dieses Mitglied still. Text: „Sie haben eine neue Nachricht.“ | Nachrichten, Glocke; Push | Unterhaltung stummschalten, anheften oder archivieren; Push ausschalten |
@@ -10718,7 +10727,7 @@ Tun Sie das in einem Test-Space (siehe [einen gefahrlosen Probelauf](help:setup.
 
 1. Nachricht: Schreiben Sie vom Mitgliedskonto aus in [Nachrichten](app:/me?tab=messages) an den Inhaber. Im Inhaberkonto zählt die Glocke sie, und die Unterhaltung erscheint ungelesen. Öffnen Sie sie: Die Nachricht des Mitglieds zeigt eine Lesebestätigung.
 2. Erwähnung: Nennen Sie in einer Gruppenunterhaltung den Inhaber (die Erwähnungsfunktion des Nachrichtendienstes muss an sein). Ist Push eingerichtet, zeigt das Handy des Inhabers „Sie wurden in einer Unterhaltung erwähnt.“
-3. Entscheidung: Beantragen Sie als Mitglied das Löschen einer vergangenen Buchung (die Funktion **Lösch-Anträge für Buchungen** muss an sein). Der Inhaber sieht den Antrag unter **Wartet auf Ihre Bestätigung** in [Ereignisse](app:/events); beantworten Sie ihn und beobachten Sie, wie sich der Feed des Mitglieds ändert.
+3. Entscheidung: Beantragen Sie als Mitglied das Löschen einer vergangenen Buchung (die Funktion **Lösch-Anträge für Buchungen** muss an sein). Der Inhaber sieht den Antrag unter **Zu entscheiden** in [Ereignisse](app:/events); beantworten Sie ihn und beobachten Sie, wie sich der Feed des Mitglieds ändert.
 4. Entfernung: Entfernen Sie als Inhaber eine künftige Buchung des Mitglieds. Der Feed des Mitglieds zeigt es, und ein Handy mit Push zeigt „Eine Reservierung wurde von einem Administrator entfernt.“
 5. Erinnerung: Buchen Sie als Mitglied einen Platz, der in etwa 20 Minuten beginnt (eine Buchung, die in weniger als 15 Minuten beginnt, erhält keine Erinnerung). Etwa 15 Minuten vor Beginn zeigt das Handy des Mitglieds die Check-in-Erinnerung.
 6. Zahlungserinnerung: Schalten Sie bei eingeschaltetem **Mahnwesen** in den Mahnregeln **Automatische Mahnungen** mit einer kurzen Frist bis zur ersten Mahnung ein, stellen Sie eine Probe-Rechnung mit Zahlungsziel aus, warten Sie die Frist ab und öffnen Sie dann als Inhaber oder Mitinhaber die Finanzen; der Feed des Mitglieds zeigt den Hinweis.
@@ -11121,7 +11130,7 @@ Sie möchten eine kurze Gewohnheit, die den Space stimmig hält, in zehn Minuten
 **Schritte**
 
 1. Öffnen Sie **Einrichtung dieses Workspace**. Jeder Bereich steht weiter auf **Bereit** oder **Hier nicht nötig** oder wurde bewusst beiseitegelegt.
-2. Öffnen Sie [Ereignisse](app:/events). **Wartet auf Ihre Bestätigung** ist leer oder klein, und kein Mitglied ist länger als ein, zwei Tage **Ausstehend**.
+2. Öffnen Sie [Ereignisse](app:/events). **Zu entscheiden** ist leer oder klein, und kein Mitglied ist länger als ein, zwei Tage **Ausstehend**.
 3. Zählen Sie das Team neu. Wer gegangen ist oder pausiert, kann eine Regel zu knapp machen. Siehe [Anfragen vermeiden, die ewig warten](help:setup.people.stuck).
 4. Schließen Sie den Monat: Schließtage sind eingetragen, der Monatsabschluss-Assistent ist durchgelaufen, Zahlungserinnerungen sind hinausgegangen (automatisch jeden Morgen oder beim Öffnen der Finanzen, wo die Datenbank keinen Scheduler hat). Siehe [Der Monatsabschluss-Assistent](help:user.invoicing.wizard).
 5. Ziehen Sie den Datenexport und öffnen Sie **Funktionen**, um zu prüfen, dass nach den Änderungen des Monats kein Prozess Aufmerksamkeit braucht.

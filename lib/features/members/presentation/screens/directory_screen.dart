@@ -191,7 +191,6 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                       card: DirectoryCard(
                         member: member,
                         name: names[member.id] ?? '',
-                        email: emails[member.id] ?? '',
                         isSelf: member.id == myMemberId,
                         profile: profiles[member.userId],
                         presence: resolveDirectoryPresence(

@@ -21991,6 +21991,15 @@
       }
     }
   },
+  "eventsDecisionsHidden": "{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}",
+  "@eventsDecisionsHidden": {
+    "description": "Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eventsEmpty": "No events yet.",
   "@eventsEmpty": {
     "description": "Empty state of the Events tab"
@@ -21999,9 +22008,36 @@
   "@eventsFilterAll": {
     "description": "Type filter chip showing every event type"
   },
-  "eventsPendingHeader": "Waiting for your confirmation",
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "@eventsFilterButton": {
+    "description": "The button in front of the filter chips of the alerts; {count} is how many chips are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsNewCount": "{count, plural, one{{count} new} other{{count} new}}",
+  "@eventsNewCount": {
+    "description": "How many alerts are new to the reader: under the title of the folded section of requests that wait for others, and in the bar when there is nothing to decide.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsPendingHeader": "To decide",
   "@eventsPendingHeader": {
-    "description": "Header above pinned pending-confirmation cards (spec §8)"
+    "description": "Header of the first section of the alerts: the requests this person has to decide"
+  },
+  "eventsWaitingForOthers": "{count, plural, one{Waiting for others ({count})} other{Waiting for others ({count})}}",
+  "@eventsWaitingForOthers": {
+    "description": "Title of the folded section of the alerts with the requests that wait for somebody else, and how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "expenseCategoriesEmpty": "No category yet.",
   "@expenseCategoriesEmpty": {
@@ -27419,6 +27455,19 @@
       }
     }
   },
+  "guideHostGoOnWithout": "Go on without this",
+  "@guideHostGoOnWithout": {
+    "description": "The button that leaves out a step that is not optional."
+  },
+  "guideHostGoneThrough": "{count, plural, one{Gone through, {count} step left out.} other{Gone through, {count} steps left out.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Read this, then mark it done.",
   "@guideHostInstruction": {
     "description": "#1867 live guide host"
@@ -27466,6 +27515,27 @@
   "@guideHostOpenScreen": {
     "description": "#1867 live guide host"
   },
+  "guideHostPausedBack": "Paused: you are back in “{business}”. The guide can go on.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Paused: this guide belongs to “{business}”, and you are in “{current}” now. Go back to “{business}” to go on.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Paused: the task recorder is turned off in this workspace.",
   "@guideHostPausedFeature": {
     "description": "#1867 live guide host"
@@ -27509,6 +27579,10 @@
   "guideHostStatusDone": "Done",
   "@guideHostStatusDone": {
     "description": "#1867 live guide host"
+  },
+  "guideHostStatusPassed": "Not seen",
+  "@guideHostStatusPassed": {
+    "description": "The state of a guide step the person went past without the app seeing it done."
   },
   "guideHostStatusPending": "To do",
   "@guideHostStatusPending": {
@@ -31559,7 +31633,7 @@
   "@invoiceMatchAction": {
     "description": "Open card button + match dialog title/confirm (0067)"
   },
-  "invoiceMatchCreditMoved": "This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.",
+  "invoiceMatchCreditMoved": "This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.",
   "@invoiceMatchCreditMoved": {
     "description": "#3349 - matching a payment that was moved to another member"
   },
@@ -31583,7 +31657,7 @@
   "@invoiceMatchNoteRequired": {
     "description": "Match dialog inline error on the forced paths"
   },
-  "invoiceMatchOver": "The member paid {excess} more.",
+  "invoiceMatchOver": "The customer paid {excess} more.",
   "@invoiceMatchOver": {
     "description": "Match dialog: overpayment hint",
     "placeholders": {
@@ -31612,7 +31686,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "The member paid {missing} less — accepting requires a note.",
+  "invoiceMatchUnder": "The customer paid {missing} less — accepting requires a note.",
   "@invoiceMatchUnder": {
     "description": "Match dialog: underpayment hint",
     "placeholders": {
@@ -32374,6 +32448,80 @@
   "invoicePageWhatHappened": "What happened",
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
+  },
+  "invoicePaymentAmount": "Amount",
+  "@invoicePaymentAmount": {
+    "description": "The label of the amount the customer paid"
+  },
+  "invoicePaymentCredit": "{amount} stays as a credit of the customer",
+  "@invoicePaymentCredit": {
+    "description": "What the entered amount leads to: the customer paid more than was due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentDay": "Day",
+  "@invoicePaymentDay": {
+    "description": "The label of the day the money was received"
+  },
+  "invoicePaymentDayRange": "Choose a day up to today.",
+  "@invoicePaymentDayRange": {
+    "description": "Under the day: it is empty or has not come yet"
+  },
+  "invoicePaymentLeaves": "{amount} stays due",
+  "@invoicePaymentLeaves": {
+    "description": "What the entered amount leads to: a part of the invoice stays due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentNote": "Note (optional)",
+  "@invoicePaymentNote": {
+    "description": "The label of the optional note of a payment"
+  },
+  "invoicePaymentPaysAll": "The invoice is paid",
+  "@invoicePaymentPaysAll": {
+    "description": "What the entered amount leads to: nothing stays due"
+  },
+  "invoicePaymentReceived": "Payment received",
+  "@invoicePaymentReceived": {
+    "description": "The invoice page's main button, and the button of the match dialog when no payment is there to match: record that this invoice was paid"
+  },
+  "invoicePaymentRecorded": "Payment recorded",
+  "@invoicePaymentRecorded": {
+    "description": "The message after a payment was booked, followed by what it led to"
+  },
+  "invoicePaymentRefused": "The payment was not recorded.",
+  "@invoicePaymentRefused": {
+    "description": "A payment was refused and no known reason applies; followed by how to report it"
+  },
+  "invoicePaymentTitle": "Payment received on {number}",
+  "@invoicePaymentTitle": {
+    "description": "The title of the form that records a payment on an invoice; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the invoice number, a reference"
+      }
+    }
+  },
+  "invoicePaymentUnknown": "The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.",
+  "@invoicePaymentUnknown": {
+    "description": "The answer to a recorded payment got lost; the form keeps what was sent"
+  },
+  "invoicePaymentWaits": "The payment is recorded and waits: a second person must still confirm it.",
+  "@invoicePaymentWaits": {
+    "description": "The message after a payment was recorded that a second person decides"
+  },
+  "invoicePaymentWay": "How it was paid",
+  "@invoicePaymentWay": {
+    "description": "The title over the ways a customer can have paid (cash, card, cheque)"
   },
   "invoicePdfActivity": "Bookings & payments",
   "@invoicePdfActivity": {
@@ -42787,6 +42935,10 @@
   "@negotiationMineColumn": {
     "description": "Shown as a text in negotiation card (money)."
   },
+  "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
+  "@negotiationNotProposed": {
+    "description": "Shown as a message when a proposed price could not be sent (money)."
+  },
   "negotiationOccupation": "Occupation",
   "@negotiationOccupation": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."
@@ -43112,6 +43264,34 @@
   "notifUngroup": "Ungroup",
   "@notifUngroup": {
     "description": "Shown as a tooltip in events screen (events)."
+  },
+  "notificationsOffBrowser": "This browser does not show notifications for DesKilo",
+  "@notificationsOffBrowser": {
+    "description": "Settings, state of the notifications on this device: DesKilo runs in a browser that shows none."
+  },
+  "notificationsOffBrowserAsk": "Tap Allow; the browser then asks you once.",
+  "@notificationsOffBrowserAsk": {
+    "description": "Under that line where the browser was not asked yet: what the button Allow does."
+  },
+  "notificationsOffBrowserRefused": "The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.",
+  "@notificationsOffBrowserRefused": {
+    "description": "Under that line where the browser was told no: it does not ask again, and where its own setting is."
+  },
+  "notificationsOffDesktop": "This computer does not show notifications for DesKilo",
+  "@notificationsOffDesktop": {
+    "description": "Settings, state of the notifications on this device: DesKilo installed on a computer that shows none."
+  },
+  "notificationsOffDesktopHint": "If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.",
+  "@notificationsOffDesktopHint": {
+    "description": "Under that line: where a computer keeps the setting; not every one lists the app."
+  },
+  "notificationsOffIphone": "This iPhone or iPad does not show notifications for DesKilo",
+  "@notificationsOffIphone": {
+    "description": "Settings, state of the notifications on this device: an iPhone or iPad that shows none."
+  },
+  "notificationsOffIphoneHint": "Allow them in Settings → Notifications → DesKilo.",
+  "@notificationsOffIphoneHint": {
+    "description": "Under that line: the path to the setting on an iPhone or iPad."
   },
   "notificationsSystemOff": "Android is blocking DesKilo notifications",
   "@notificationsSystemOff": {
@@ -45367,6 +45547,10 @@
   "paymentMethodCash": "Cash",
   "@paymentMethodCash": {
     "description": "Payment-method chip/label: cash (#154)."
+  },
+  "paymentMethodCheque": "Cheque",
+  "@paymentMethodCheque": {
+    "description": "Payment-method chip/label: a cheque handed over or sent."
   },
   "paymentMethodLydia": "Lydia",
   "@paymentMethodLydia": {
@@ -52016,6 +52200,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "This part took too long",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Who: {who}",
   "@readinessActor": {
     "description": "#1636 workspace_readiness",
@@ -52403,6 +52591,15 @@
   "@recordsMoreActions": {
     "description": "#3606 records table"
   },
+  "recordsMoreActionsFor": "More actions for {name}",
+  "@recordsMoreActionsFor": {
+    "description": "a records table or a search field",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "recordsPartlyRead": "{loaded, plural, one{1 loaded — not everything is read yet} other{{loaded} loaded — not everything is read yet}}",
   "@recordsPartlyRead": {
     "description": "#3606 records table",
@@ -52434,12 +52631,31 @@
       }
     }
   },
+  "recordsShowAll": "Show all",
+  "@recordsShowAll": {
+    "description": "a records table or a search field"
+  },
   "recordsShown": "{count, plural, one{1 shown} other{{count} shown}}",
   "@recordsShown": {
     "description": "#3606 records table",
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·",
+  "@recordsShownFiltered": {
+    "description": "a records table: how many rows the filter leaves of all of them [not a count: shown]",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "filter": {
+        "type": "String"
       }
     }
   },
@@ -57672,6 +57888,10 @@
   "@searchRecordUnreadable": {
     "description": "#3610 search (Ctrl/Cmd+K): searchRecordUnreadable"
   },
+  "searchTextClear": "Clear the text",
+  "@searchTextClear": {
+    "description": "a records table or a search field"
+  },
   "seatDayAhead": "Ahead",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -59454,6 +59674,10 @@
   "sessionPlannerKeptTitle": "Booked dates kept as they were",
   "@sessionPlannerKeptTitle": {
     "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
+  },
+  "sessionPlannerLoading": "Loading the classes…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
   },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
@@ -62049,7 +62273,7 @@
   "@settingHintTraceTimingsPerHour": {
     "description": "#4731 Platform setting trace.timings_per_hour: what it decides, under its name"
   },
-  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted when new ones arrive.",
+  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted once a day.",
   "@settingHintTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: what it decides, under its name"
   },
@@ -78834,7 +79058,7 @@
   "@uxAlertsFilterEmpty": {
     "description": "Shown as the text in events screen (events)."
   },
-  "uxAttentionSummary": "{updates, plural, one{1 new update} other{{updates} new updates}} · {pending, plural, one{1 awaiting your decision} other{{pending} awaiting your decision}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} to decide} other{{pending} to decide}}, {updates, plural, one{{updates} new} other{{updates} new}}",
   "@uxAttentionSummary": {
     "description": "Shown as the text in shell app bar (app), and 1 other place. Placeholders: {updates} (int), {pending} (int).",
     "placeholders": {
@@ -80250,6 +80474,15 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "On documents: {name}",
+  "@vatRateOnDocuments": {
+    "description": "VAT page, under the title of a rate: the name as it is stored, which invoices and other documents print.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatePercentField": "Rate %",
   "@vatRatePercentField": {
     "description": "Rate percentage field"
@@ -81368,7 +81601,7 @@
   "@wizardBack": {
     "description": "Shown as a button or chip label in wizard scaffold (core)."
   },
-  "wizardCloseHint": "A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
+  "wizardCloseHint": "A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
   "@wizardCloseHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -81424,7 +81657,7 @@
       }
     }
   },
-  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the member's account are ready.",
+  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the customer's account are ready.",
   "@wizardMatchHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -81564,13 +81797,41 @@
   "@wizardStepClose": {
     "description": "Shown as a text in wizard context (money)."
   },
-  "wizardStepCompleted": "Completed",
+  "wizardStepCompleted": "completed",
   "@wizardStepCompleted": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is done, in the middle of a sentence."
   },
   "wizardStepIssue": "Issue",
   "@wizardStepIssue": {
     "description": "Shown as a text in wizard context (money)."
+  },
+  "wizardStepOpen": "open now",
+  "@wizardStepOpen": {
+    "description": "Said by a screen reader after the name and the place of the step of a wizard that is on the screen."
+  },
+  "wizardStepOpensAfter": "opens after step {number}",
+  "@wizardStepOpensAfter": {
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepPlace": "{step}, step {number} of {total}",
+  "@wizardStepPlace": {
+    "description": "Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma. Both numbers arrive formatted: places in the row, not counts.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "wizardStepRemind": "Remind",
   "@wizardStepRemind": {
@@ -81584,17 +81845,13 @@
   "@wizardStepSend": {
     "description": "Shown as a text in wizard context (money)."
   },
-  "wizardStepSkipped": "Skipped — suggested settings",
+  "wizardStepSkipped": "skipped, suggested settings",
   "@wizardStepSkipped": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that was left out, in the middle of a sentence."
   },
   "wizardStepSummary": "Summary",
   "@wizardStepSummary": {
     "description": "Shown as a text in wizard context (money), and 1 other place."
-  },
-  "wizardStepUnavailable": "Not available yet",
-  "@wizardStepUnavailable": {
-    "description": "Shown as the text in wizard progress (core)."
   },
   "wizardSubmitting": "Submitting",
   "@wizardSubmitting": {

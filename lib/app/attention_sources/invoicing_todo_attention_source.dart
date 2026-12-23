@@ -39,6 +39,7 @@ final invoicingTodoAttention = AttentionSource(
     dunningRulesProvider,
     dunningHoldsProvider,
     eventsProvider,
+    myPendingEventsProvider,
     unassignedMoneyProvider,
     invoicingOverviewProvider,
     invoicesWithoutOriginalProvider,
@@ -73,6 +74,11 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
   final originalsRead = ref
       .watch(invoicesWithoutOriginalProvider.future)
       .then((list) => list.length, onError: (Object _) => 0);
+  // Which payments this person may confirm: waited for, so that the entry does
+  // not come after the others. Unread, no payment is theirs to confirm.
+  final decidableRead = ref
+      .watch(myPendingEventsProvider.future)
+      .then<void>((_) {}, onError: (Object _) {});
   // Every status the receivables are read from, before anything is counted:
   // an unread match is not "unpaid" (the home waits for the same reads).
   final statuses = (
@@ -93,6 +99,7 @@ Future<InvoicingHomeData> _homeData(Ref ref) async {
     statuses,
   ).wait;
   final originals = await originalsRead;
+  await decidableRead;
   final receivables = reader.read(invoices);
   final currency = workspace?.currencyCode ?? '';
   return InvoicingHomeData(

@@ -159,7 +159,7 @@ select is(pg_temp.n_of(1, 102, 'requests') + pg_temp.n_of(1, 102, 'joins'), pg_t
 select is(pg_temp.n_of(1, 102, 'joins'), 0, 'a request the rights there do not let them read is not counted');
 select is(pg_temp.n_of(3, 101, 'requests') + pg_temp.n_of(3, 101, 'joins'), 0, 'a plain member is asked nothing');
 select is(pg_temp.taken(3, 101), 0, 'and could answer nothing');
-select is(pg_temp.n_of(1, 105, 'requests'), 2, 'the test side has its own row and its own count');
+select is(pg_temp.n_of(1, 105, 'requests'), 3, 'the test side has its own row and its own count, the owner''s own expense with it');
 select is(pg_temp.n_of(1, 105, 'requests'), pg_temp.taken(1, 105), 'where the rule lets the owner answer their own, they are asked what is taken from them');
 select is(pg_temp.n_of(2, 105, 'requests'), pg_temp.taken(2, 105), 'and the administrator beside them');
 

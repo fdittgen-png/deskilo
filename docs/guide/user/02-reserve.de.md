@@ -563,7 +563,7 @@ Sie möchten eine Woche oder einen Monat auf einen Blick sehen. Der Kalender bie
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Wartet auf Ihre Bestätigung**.
+Sie wurden gebeten, etwas zu bestätigen. Braucht etwas Ihre Antwort, steht es oben im Kalender, unter **Zu entscheiden**.
 
 <p><img src="images/user-reserve-calendar-decisions.de.jpg" width="280"></p>
 

@@ -10,12 +10,12 @@ import '../../domain/booking_policies.dart';
 import '../../domain/member.dart';
 import '../subscription_text.dart';
 
-/// The chips under a member's name: email, subscription or kiosk,
-/// allowances; the role and status chips follow them on the list.
+/// The chips under a member's name: subscription or kiosk, allowances; the
+/// role and status chips follow them on the list. No address: the list is
+/// shown to others with the screen, and the member's own page holds it.
 List<Widget> memberListChips(
   BuildContext context,
   Member member,
-  String email,
   BookingPolicies policies,
 ) {
   final l10n = context.l10n;
@@ -26,7 +26,6 @@ List<Widget> memberListChips(
     policies,
   );
   return [
-    if (email.isNotEmpty) Text(email),
     // A kiosk is a device, not a paying member — no
     // subscription line.
     if (!member.isKiosk)

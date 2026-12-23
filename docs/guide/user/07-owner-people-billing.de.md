@@ -22,7 +22,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 **Schritte**
 
 1. Öffnen Sie [Mitglieder & Tarife](app:/members) im Menü.
-2. Lesen Sie jede Zeile: die E-Mail-Adresse, den Anteil des Tarifs (oder **Kein Abo**), die Rolle und, wenn er vom Üblichen abweicht, einen Status: **Ausstehend**, **Pausiert** oder **Ausgetreten**.
+2. Lesen Sie jede Zeile: den Namen, den Anteil des Tarifs (oder **Kein Abo**), die Rolle und, wenn er vom Üblichen abweicht, einen Status: **Ausstehend**, **Pausiert** oder **Ausgetreten**.
 3. Tippen Sie auf eine Zeile, um die [Mitgliederseite](help:user.members.page) dieser Person zu öffnen.
 
 **Gut zu wissen**
@@ -30,6 +30,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 - Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
 - Wurden Leistungen oder Zahlungen einer Person ohne Konto nie gebucht, nennt eine Karte über der Liste ihre Zahl, die Person und den Betrag. **Alle buchen** bucht genau diesen Betrag, **Alle verwerfen** bucht nichts. Was eine Ihrer Prüfregeln einer anderen Person überlässt, bleibt offen, und eine Meldung nennt, auf wen es wartet. Hat sich seit dem Öffnen der Seite etwas geändert, wird nichts gebucht und die Karte zeigt den neuen Betrag.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
+- In der Liste steht keine E-Mail-Adresse; Sie finden eine Person über ihre Adresse und lesen sie auf ihrer Seite. Am Computer fügt **Spalten** über der Tabelle die Spalte mit der E-Mail hinzu, nur für Sie.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
 - Administratoren erreichen diesen Bildschirm ebenfalls; die Bedienelemente, die Geld oder Rollen ändern, bleiben beim Inhaber.

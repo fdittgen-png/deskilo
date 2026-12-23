@@ -1111,7 +1111,7 @@ You want to see a week or a month at a glance. The Calendar offers three ways to
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **Waiting for your confirmation**.
+You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
 
 <p><img src="images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -1210,7 +1210,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 **Good to know**
 
 - Only active members are listed, in alphabetical order.
-- Administrators and owners also see each person's e-mail address under the name. Members do not: between members, contact stays opt-in.
+- No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
 - If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
 
 **See also:** [A member's page](#a-members-page) · [Writing to a member](#writing-to-a-member)
@@ -1274,17 +1274,17 @@ You want to see what happened in the workspace, and what is waiting for an answe
 **Steps**
 
 1. Tap **Events** in the top bar (the tray icon with a number), or open [Events](https://fdittgen-png.github.io/deskilo/#/events) from the menu. The page opens on **Alerts**.
-2. Read **Waiting for your confirmation** at the top: requests that need you.
+2. Read **To decide** at the top: requests that need you. What waits for somebody else is folded under **Waiting for others**; tap it to see for whom.
 3. Read the feed below. Each row says what happened; an hourglass means pending, a green check means confirmed. Money rows show who validated them and when.
-4. Narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
+4. Tap **Filter** and narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
 5. Tap **Type**, **Date** or **Member** next to **Group by** to fold the feed into groups; tap the group symbol to go back to the flat list.
 
 **Good to know**
 
 - An event is created whenever something is booked, changed or cancelled, a payment or an expense is recorded, extra half-days or a deletion are requested, a role changes or someone joins.
 - Members see their own events; administrators and owners see everyone's.
-- Your filter is remembered. The number on the Events button counts new updates and decisions waiting for you.
-- **Open my messenger** at the top takes you to your [conversations](#messages).
+- Your filter is remembered. The Filter button says how many chips are on. The number on the Events button is what you have to decide plus what is new; the page shows the same number.
+- **Open my messenger**, beside the filter, takes you to your [conversations](#messages).
 
 **See also:** [Accept or decline a request](#accept-or-decline-a-request) · [Validation rules](#validation-rules-domain-by-domain)
 
@@ -1300,7 +1300,7 @@ Somebody asked you to confirm something, and you want to answer.
 **Steps**
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events).
-2. Find the request under **Waiting for your confirmation**.
+2. Find the request under **To decide**.
 3. Tap **Accept**, or the red cross to **Decline**.
 
 **Good to know**
@@ -1638,7 +1638,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
 - The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
-- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
+- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Your data, your rights](#your-data-your-rights)
 
@@ -2588,7 +2588,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 
 1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money), choose **Payments** and tap **Record a payment**.
 2. Enter the **Amount**.
-3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise** or **Other**. Tap it again to clear it.
+3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise**, **Cheque** or **Other**. Tap it again to clear it.
 4. Check **Payment date** and **Applies to**, the month this payment settles.
 5. Add a **Note (optional)**, then tap **Submit for confirmation**.
 
@@ -2810,7 +2810,7 @@ An expense is waiting and you decide whether the workspace pays it.
 **Steps**
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events), or tap **Finance alerts** in [My finances](https://fdittgen-png.github.io/deskilo/#/money).
-2. Look under **Waiting for your confirmation** for the line naming the amount and the member.
+2. Look under **To decide** for the line naming the amount and the member.
 3. Tap **Accept** to confirm it, or the cross to **Decline** it.
 
 **Good to know**
@@ -3442,6 +3442,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
+- When the customer pays, open the invoice and tap **Payment received**: see [Follow one invoice](#follow-one-invoice).
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 - When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
@@ -3581,7 +3582,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](#follow-one-invoice).
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
@@ -6295,7 +6296,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Steps**
 
 1. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members) from the menu.
-2. Read each row: the e-mail, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
+2. Read each row: the name, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
 3. Tap a row to open that person's [member page](#the-member-page).
 
 **Good to know**
@@ -6303,6 +6304,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](#reservation-limit) or more than one [simultaneous reservation](#simultaneous-reservations).
+- No e-mail address stands in the list; you find a person by their address and read it on their page. On a computer, **Columns** above the table adds the e-mail column, for you alone.
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.
@@ -8042,15 +8044,21 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
+4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
+
+**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
+
+**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
+
+**When the payment waits.** Without a validation rule for payments, a payment you record for a customer counts at once. With one, it can wait: the page then says **Waiting for the customer to confirm**, or **Waits for a second approval** when the customer has no login. The second person finds it under **Waiting for your confirmation**, see [Accept or decline a request](#accept-or-decline-a-request). A payment on your own invoice waits for somebody else, who taps **Confirm payment** or **Not received** on the invoice; if you are an owner and the rule says **The owner may validate their own** and asks one person only, or nobody else can decide, it counts at once. While a payment waits, no other one can be recorded on that invoice.
 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
-- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**.
+- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
 **See also:** [Share the reminders](#share-the-reminders) · [Match a payment received](#match-a-payment-received)
@@ -8094,7 +8102,7 @@ Reminders are shared by hand in your space, and some are due.
 
 **Audience:** Owner · Billing administrator
 
-A payment arrived on the account and you say which invoices it pays.
+A payment is already on the customer's account, for example from the bank statement, and you say which invoices it pays. To record money that comes in for one invoice, use **Payment received** on the invoice: see [Follow one invoice](#follow-one-invoice).
 
 <p><img src="images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" width="280"></p>
 
@@ -9062,9 +9070,10 @@ You want to be walked through a task on the real screens.
 **Good to know**
 
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
+- An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
 - **Stop the guide** ends it. Nothing is undone.
-- The guide pauses when the account or workspace changes, or when the task recorder is turned off.
+- The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 
 **See also:** [The circle menu](#the-circle-menu)
 

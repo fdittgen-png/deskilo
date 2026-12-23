@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Marcar como pagada",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "Se requiere una nota.",
-  "invoiceMatchOver": "El miembro pagó {excess} de más.",
+  "invoiceMatchOver": "El cliente pagó {excess} de más.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
-  "invoiceMatchUnder": "El miembro pagó {missing} de menos — aceptar requiere una nota.",
+  "invoiceMatchUnder": "El cliente pagó {missing} de menos — aceptar requiere una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -1108,7 +1108,7 @@
   "wizardPaymentsNone": "Ningún pago declarado espera su decisión.",
   "wizardPaymentAccept": "Confirmar",
   "wizardPaymentReject": "Rechazar",
-  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.",
+  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.",
   "wizardMatchNone": "Todas las facturas están pagadas o cerradas.",
   "wizardMatchPending": "Pendiente de validación",
   "wizardMatchCredit": "Crédito disponible: {amount}",
@@ -1120,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Aún no hay pago en la cuenta",
-  "wizardCloseHint": "Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
+  "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",
   "wizardSettle": "Reagrupar {count}",
   "@wizardSettle": {

@@ -108,6 +108,7 @@ extension on XmlDocument {
 const _payments = <String, ({String? code, String? wallet})>{
   'bank_transfer': (code: '6', wallet: null),
   'cash': (code: '1', wallet: null),
+  'cheque': (code: '4', wallet: null),
   'card': (code: '2', wallet: null),
   'paypal': (code: null, wallet: 'PayPal'),
   'twint': (code: null, wallet: 'TWINT'),

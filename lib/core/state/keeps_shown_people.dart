@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../privacy/recording_providers.dart';
 import '../session/session_source.dart';
 
-/// Whether a page may keep the people it read before beside a refresh that found no connection: not while the app is
+/// Whether a page may keep the people it read before beside a refresh that failed: not while the app is
 /// filmed, and not once another account signed in while a page that asks stands open.
 final keepsShownPeopleProvider = NotifierProvider.autoDispose<KeepsShownPeople, bool>(KeepsShownPeople.new);
 

@@ -14,8 +14,6 @@ declare
   v_b public.session_bookings;
   v_first public.session_bookings;
   v_enrolment uuid;
-  v_session uuid;
-  v_count int := 0;
   v_detail text;
   v_event uuid;
 begin
@@ -62,19 +60,11 @@ begin
           (public.setting_value(p_workspace_id, 'sessions.request_when_full') #>> '{}') = 'waiting');
         v_first := v_b;
       else
-        insert into public.session_enrolments (workspace_id, course_series_id, member_id)
-        values (p_workspace_id, v_r.course_series_id, v_r.member_id) returning id into v_enrolment;
-        for v_session in select x.id from public.session_join_request_sessions(v_r) x loop
-          v_b := public.session_book_core(p_workspace_id, v_session, v_r.member_id, false);
-          update public.session_bookings set enrolment_id = v_enrolment where id = v_b.id returning * into v_b;
-          if v_count = 0 then
-            v_first := v_b;
-          end if;
-          v_count := v_count + 1;
-        end loop;
-        if v_count = 0 then
-          perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this course has no session to book');
-        end if;
+        -- the step a direct booking of the course takes, at the price the course has now
+        v_enrolment := (public.session_course_enrol_core(p_workspace_id, v_r.course_series_id, v_r.member_id, null)).id;
+        select b.* into v_first from public.session_bookings b
+          join public.sessions s on s.workspace_id = b.workspace_id and s.id = b.session_id
+         where b.workspace_id = p_workspace_id and b.enrolment_id = v_enrolment order by s.starts_at, s.id limit 1;
       end if;
     exception when sqlstate 'DKO08' then
       get stacked diagnostics v_detail = pg_exception_detail;

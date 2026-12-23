@@ -10,11 +10,13 @@
 // in Pézenas and in Leipzig; a change to one member's ledger moves their
 // statement by its amount and nobody else's.
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/dataset/demo_cast.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart' show demoShopSpaceId;
+import 'package:deskilo/core/demo/demo_spaces.dart' show DemoSpaceParts;
 import 'package:deskilo/core/demo/seed/demo_business_shell.dart';
 import 'package:deskilo/core/demo/seed/demo_freelancer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_london_seed.dart';
@@ -27,6 +29,8 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/screens/invoices.dart' show seededMoney;
 
 typedef _Space = ({
   String name,
@@ -251,4 +255,67 @@ void main() {
       }
     });
   }
+
+  test('an invoice written off beside its credit note leaves neither open; the history tells both and what was given up', () async {
+    final money = await seededMoney(matched: false);
+    final first = money.invoices.single;
+    final now = DateTime(2026, 5, 20, 12);
+    Invoice document(String id, int cents, int day, {String? credits}) => first.copyWith(
+      id: id,
+      number: id,
+      totalCents: cents,
+      creditOfInvoiceId: credits,
+      issuedAt: DateTime(2026, 5, day, 9),
+    );
+    money.ledger.clear();
+    money.invoices
+      ..clear()
+      ..add(document('A', 10000, 2))
+      ..add(document('CN', -3000, 5, credits: 'A'));
+    money.invoiceMatchesStore
+      ..clear()
+      ..['A'] = InvoiceMatch(
+        invoiceId: 'A',
+        paidCents: 0,
+        resolution: MatchResolution.underAccepted.wire,
+        matchedAt: DateTime(2026, 5, 10, 9),
+        writeoffAt: DateTime(2026, 5, 11, 9),
+      );
+    final reader = demoCustomerStatementReader(_MoneyOnly(money));
+    Future<List<String>> open() async => [
+      for (final c in (await reader.read('ws-1', first.memberId, now)).currencies)
+        for (final l in c.lines) '${l.number} ${l.stillDueCents}',
+    ];
+    Future<List<String>> history(DateTime from, DateTime to) async => [
+      for (final c in (await reader.period('ws-1', first.memberId, from, to)).currencies) ...[
+        for (final m in c.movements) '${m.label} ${m.what.name} ${m.amountCents}',
+        '= ${c.closingCents}',
+      ],
+    ];
+
+    expect(await open(), isEmpty);
+    expect(await history(DateTime(2026, 5), DateTime(2026, 5, 31)), [
+      'A invoice 10000',
+      'CN creditNote -3000',
+      'A writtenOff -7000',
+      '= 0',
+    ]);
+    // the day before the write-off both are still open
+    expect(await history(DateTime(2026, 5), DateTime(2026, 5, 10)), ['A invoice 10000', 'CN creditNote -3000', '= 7000']);
+
+    // what a further credit note has beyond the invoice stays a credit
+    money.invoices.add(document('CN2', -9000, 12, credits: 'A'));
+    expect(await open(), ['CN2 -2000']);
+  });
+}
+
+/// A space that has [money] and nothing else the statement reads.
+class _MoneyOnly extends Fake implements DemoSpaceParts {
+  _MoneyOnly(this.money);
+
+  @override
+  final DemoMoney money;
+
+  @override
+  final FakeWorkspaceRepository workspaces = FakeWorkspaceRepository();
 }

@@ -198,6 +198,7 @@ class DeskCustomersTable extends ConsumerWidget {
       onRetry: onRetry,
       complete: read.value?.complete ?? true,
       keyOf: (c) => c.memberId,
+      nameOf: (c) => c.name,
       searchText: (c) => c.name,
       // a practitioner's row opens nothing: their own clients are a list to read
       onOpen: onOpen ?? (_) {},

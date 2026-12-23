@@ -709,7 +709,7 @@ void main() {
 
   testWidgets(
       'MATCH with NO registered payment (0068): the dialog explains that '
-      'the payment must be recorded first and confirm stays inert',
+      'the payment must be recorded first, offers that, and matches nothing',
       (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
@@ -728,12 +728,14 @@ void main() {
 
     expect(find.byKey(const ValueKey('invoice-match-no-payments')),
         findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('invoice-match-confirm')));
+    expect(find.byKey(const ValueKey('invoice-match-confirm')), findsNothing,
+        reason: 'nothing to map — no button that could create a match');
+    await tester.tap(find.byKey(const ValueKey('invoice-match-receive')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('invoice-payment-amount')),
+        findsOneWidget, reason: 'the form that records it on the invoice');
     expect(money.invoiceMatchesStore, isEmpty,
-        reason: 'nothing to map — the confirm cannot create a match');
-    expect(find.byKey(const ValueKey('invoice-match-confirm')),
-        findsOneWidget, reason: 'the dialog stays open');
+        reason: 'nothing is booked before Save');
   });
 
   testWidgets(

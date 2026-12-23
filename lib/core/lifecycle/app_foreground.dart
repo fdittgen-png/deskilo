@@ -34,6 +34,13 @@ VoidCallback onReturnToForeground(VoidCallback ask) {
   return AppLifecycleListener(onResume: ask).dispose;
 }
 
+/// Calls [tell] each time the app goes out of sight (hidden, before it may be stopped) and returns what ends the
+/// listening. Without a widgets binding nothing can go, so nothing is listened to.
+VoidCallback onLeaveForeground(VoidCallback tell) {
+  if (!_hasBinding()) return () {};
+  return AppLifecycleListener(onHide: tell).dispose;
+}
+
 @riverpod
 class AppForeground extends _$AppForeground {
   @override

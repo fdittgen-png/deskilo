@@ -17,6 +17,7 @@ import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
 import 'package:deskilo/core/navigation/list_detail_route.dart';
 import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
+import 'package:deskilo/core/ui/kit/records_table_footer.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/core/ui/loading_view.dart';

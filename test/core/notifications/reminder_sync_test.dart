@@ -24,6 +24,9 @@ class _ThrowingService implements NotificationService {
 
   @override
   Future<bool?> notificationsEnabled() async => true;
+
+  @override
+  Future<bool> canAskForPermission() async => true;
   @override
   Future<bool?> requestPermission() async => true;
 
@@ -70,6 +73,9 @@ class _RecordingService implements NotificationService {
 
   @override
   Future<bool?> notificationsEnabled() async => true;
+
+  @override
+  Future<bool> canAskForPermission() async => true;
   @override
   Future<bool?> requestPermission() async => true;
 

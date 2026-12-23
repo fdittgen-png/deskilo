@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../cache/read_failure.dart';
+import 'kept_unless_refused.dart';
 
 /// What a page may take from a read as the answer to what it asks NOW.
 extension SettledValue<T> on AsyncValue<T> {
@@ -23,15 +23,9 @@ extension SettledValue<T> on AsyncValue<T> {
 
   /// The read for a page that only shows people; [keep] is `keepsShownPeopleProvider`, false while the app is filmed.
   ///
-  /// With [keep], a refresh that failed for lack of a connection keeps the last answer beside the failure, so that a
-  /// person without one goes on working with the people read before. A read the server refused, a read for another input
-  /// and any failure without [keep] leave nothing from before: that is [settledRead]. A page whose form saves a name it
-  /// shows takes [settledRead] at all times.
-  AsyncValue<T> shownRead({required bool keep}) => keep && !isReloading && _offlineOrAnswered ? this : settledRead;
-
-  /// Whether the read answered, or failed only because the server was not reached.
-  bool get _offlineOrAnswered => switch (error) {
-    null => true,
-    final failure => classifyReadFailure(failure) == ReadFailure.transient,
-  };
+  /// With [keep], a refresh that failed keeps the last answer beside the failure, so that a person without a connection
+  /// goes on working with the people read before; what the server refused leaves the page until it is given again
+  /// ([keptUnlessRefused]). A read for another input, and any failure without [keep], leave nothing from before: that is
+  /// [settledRead]. A page whose form saves a name it shows takes [settledRead] at all times.
+  AsyncValue<T> shownRead({required bool keep}) => keep && !isReloading ? keptUnlessRefused(this) : settledRead;
 }

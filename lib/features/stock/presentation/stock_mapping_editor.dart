@@ -17,11 +17,12 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/ui/adaptive/read_task.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/currency_field.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
@@ -103,54 +104,53 @@ class _MappingsSheetState extends ConsumerState<_MappingsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: FutureBuilder<_Loaded>(
-          future: _loaded,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: snapshot.error, stackTrace: snapshot.stackTrace);
-              return Text(l10n.stockReadFailed, key: const ValueKey('stock-mappings-failed'));
-            }
-            final data = snapshot.data;
-            if (data == null) return const LoadingView();
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l10n.stockMappingsTitle(widget.itemName), style: Theme.of(context).textTheme.titleMedium),
-                if (data.mappings.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                    child: Text(l10n.stockMappingNone, key: const ValueKey('stock-mappings-none')),
-                  ),
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: [
-                      for (final m in data.mappings)
-                        ListTile(
-                          key: ValueKey('stock-mapping-${m.id}'),
-                          title: Text(m.articleRef),
-                          subtitle: Text(
-                            data.suppliers.where((s) => s.id == m.supplierId).map((s) => s.name).firstOrNull ?? '',
-                          ),
-                          onTap: () => _edit(data, m),
-                        ),
-                    ],
-                  ),
-                ),
-                TextButton.icon(
-                  key: const ValueKey('stock-mapping-add'),
-                  icon: const Icon(Icons.add),
-                  label: Text(l10n.stockMappingAdd),
-                  onPressed: () => _edit(data, null),
-                ),
-              ],
+    return ReadTaskFrame(
+      title: l10n.stockMappingsTitle(widget.itemName),
+      child: FutureBuilder<_Loaded>(
+        future: _loaded,
+        builder: (context, snapshot) {
+          final reading = snapshot.connectionState != ConnectionState.done;
+          if (snapshot.error case final error? when !reading) {
+            TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: snapshot.stackTrace);
+            return ReadFailureBanner(
+              key: const ValueKey('stock-mappings-failed'),
+              error: error,
+              onRetry: () => setState(() {
+                _loaded = _read();
+              }),
             );
-          },
-        ),
+          }
+          // the articles of before stay while they are read again after an edit
+          final data = snapshot.data;
+          if (data == null) return const ReadTaskWaiting();
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (data.mappings.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  child: Text(l10n.stockMappingNone, key: const ValueKey('stock-mappings-none')),
+                ),
+              for (final m in data.mappings)
+                ListTile(
+                  key: ValueKey('stock-mapping-${m.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(m.articleRef),
+                  subtitle: Text(
+                    data.suppliers.where((s) => s.id == m.supplierId).map((s) => s.name).firstOrNull ?? '',
+                  ),
+                  onTap: () => _edit(data, m),
+                ),
+              TextButton.icon(
+                key: const ValueKey('stock-mapping-add'),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.stockMappingAdd),
+                onPressed: () => _edit(data, null),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

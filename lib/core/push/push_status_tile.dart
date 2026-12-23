@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/context_l10n.dart';
+import '../notifications/notice_device.dart';
 import '../notifications/notification_providers.dart';
 import 'push_connector.dart';
 import 'push_providers.dart';
@@ -17,16 +18,27 @@ class PushStatusTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // #436: the system-level truth outranks everything — when Android
-    // suppresses this app's notifications, say so and name the fix
+    // #436: the system-level truth outranks everything — when the device
+    // suppresses this app's notifications, say so in the words of that
+    // device and name the fix
     // (this is what made the icon badge look 'broken' in the field).
     final systemEnabled = ref.watch(systemNotificationsEnabledProvider).value;
     if (systemEnabled == false) {
+      final askable = ref.watch(notificationsAskableProvider).value ?? false;
+      final (title, hint) = switch (ref.watch(noticeDeviceProvider)) {
+        NoticeDevice.browser => (
+          l10n.notificationsOffBrowser,
+          askable ? l10n.notificationsOffBrowserAsk : l10n.notificationsOffBrowserRefused,
+        ),
+        NoticeDevice.android => (l10n.notificationsSystemOff, l10n.notificationsSystemOffHint),
+        NoticeDevice.iphone => (l10n.notificationsOffIphone, l10n.notificationsOffIphoneHint),
+        NoticeDevice.desktop => (l10n.notificationsOffDesktop, l10n.notificationsOffDesktopHint),
+      };
       return ListTile(
         leading: const Icon(Icons.notifications_off_outlined),
-        title: Text(l10n.notificationsSystemOff),
-        subtitle: Text(l10n.notificationsSystemOffHint),
-        trailing: const _AllowButton(),
+        title: Text(title),
+        subtitle: Text(hint),
+        trailing: askable ? const _AllowButton() : null,
       );
     }
     final service = ref.watch(pushBootstrapProvider).value;
@@ -73,7 +85,9 @@ Future<void> allowNotifications(WidgetRef ref) async {
   } else {
     await ref.read(notificationServiceProvider).requestPermission();
   }
-  ref.invalidate(systemNotificationsEnabledProvider);
+  ref
+    ..invalidate(systemNotificationsEnabledProvider)
+    ..invalidate(notificationsAskableProvider);
 }
 
 class _AllowButton extends ConsumerWidget {

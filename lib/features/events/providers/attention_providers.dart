@@ -135,7 +135,11 @@ class _Sources {
 /// It uses the same authorized feed and pending-decision list as Alerts.
 /// An unread pending event counts once, and direct messages stay in Messages.
 @riverpod
-AttentionReading attentionReading(Ref ref) {
+AttentionReading attentionReading(Ref ref) => _readAttention(ref, duringVisit: false);
+
+/// Reads the sources and counts them. [duringVisit] measures "new" from before the visit to the Alerts that is going on,
+/// as their rows do, instead of from this moment.
+AttentionReading _readAttention(Ref ref, {required bool duringVisit}) {
   final sources = _Sources();
   final features = ref.watch(enabledFeaturesSyncProvider);
   if (!features.contains(WorkspaceFeature.eventsTab)) return sources.reading(_none);
@@ -154,20 +158,24 @@ AttentionReading attentionReading(Ref ref) {
   final unread = (messages ? sources.read(ref.watch(unreadNoteIdsProvider)) : null) ?? const {};
   final notes = (messages ? sources.read(ref.watch(myNotesProvider)) : null) ?? const [];
   return sources.reading(_countsIn(workspace,
-    readState: sources.read(ref.watch(updatesSeenProvider(scope))),
+    seenFor: switch (sources.read(ref.watch(updatesSeenProvider(scope)))) {
+      final state? => duringVisit ? state.visitFor : state.seenFor,
+      null => null,
+    },
     events: sources.read(ref.watch(eventsProvider)) ?? const [],
     pending: sources.read(ref.watch(myPendingEventsProvider)) ?? const [],
     broadcasts: {for (final n in notes)
       if (n.workspaceId == workspace && n.isBroadcast && unread.contains(n.id)) n.id}));
 }
 
-AttentionCounts _countsIn(String workspace, {required UpdateReadState? readState,
+/// Counts what waits in [workspace]; [seenFor] says until when a category was read, null while that is not known.
+AttentionCounts _countsIn(String workspace, {required DateTime Function(NotificationCategory)? seenFor,
     required List<WorkspaceEvent> events, required List<WorkspaceEvent> pending,
     required Set<String> broadcasts}) {
   final pendingIds = {for (final e in pending) if (e.workspaceId == workspace) e.id};
-  final newEvents = readState == null ? const <WorkspaceEvent>[] : [
+  final newEvents = seenFor == null ? const <WorkspaceEvent>[] : [
     for (final e in events)
-      if (e.workspaceId == workspace && e.createdAt.isAfter(readState.seenFor(categoryOfEvent(e)))) e];
+      if (e.workspaceId == workspace && e.createdAt.isAfter(seenFor(categoryOfEvent(e)))) e];
   final updates = {for (final e in newEvents) if (!pendingIds.contains(e.id)) e.id};
   final money = {for (final e in [...newEvents, ...pending])
     if (e.workspaceId == workspace && categoryOfEvent(e) == NotificationCategory.money) e.id};
@@ -179,6 +187,25 @@ AttentionCounts _countsIn(String workspace, {required UpdateReadState? readState
 /// What the inbox shows: a source that is loading or failed counts as empty.
 @riverpod
 AttentionCounts workspaceAttention(Ref ref) => ref.watch(attentionReadingProvider).counts;
+
+/// Whether the Alerts are on the screen now. The page says so itself.
+@Riverpod(keepAlive: true)
+class AlertsOnScreen extends _$AlertsOnScreen {
+  @override
+  bool build() => false;
+
+  /// Called by the page when it comes and when it goes.
+  void show({required bool showing}) {
+    if (ref.mounted && state != showing) state = showing;
+  }
+}
+
+/// The counts the shell and the Alerts page both write down. Opening the page marks its rows as read at once, for the app
+/// icon and the next visit; while the page stands there its rows still read as new, so the shell counts them too.
+@riverpod
+AttentionCounts shownAttention(Ref ref) => ref.watch(alertsOnScreenProvider)
+    ? _readAttention(ref, duringVisit: true).counts
+    : ref.watch(workspaceAttentionProvider);
 
 /// #5193 — the app icon's number: the inbox's total, but only once every
 /// source it reads was read. A loading source is [AsyncLoading], a failed

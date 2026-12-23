@@ -94,6 +94,7 @@ class OrderedNamesTable<T> extends StatelessWidget {
       error: read.error,
       onRetry: changes.retry,
       keyOf: (r) => of(r).id,
+      nameOf: (r) => of(r).name,
       searchText: (r) => of(r).name,
       onOpen: (r) {
         if (!of(r).retired) changes.open(r);

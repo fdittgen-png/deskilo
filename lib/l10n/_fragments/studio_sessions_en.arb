@@ -813,6 +813,10 @@
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerLoading": "Loading the classes…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
   "@sessionPlannerEmpty": {
     "description": "#3636 the week planner at the desk"

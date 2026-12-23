@@ -107,6 +107,7 @@ class SuppliersDesk extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(suppliersProvider(workspaceId)),
       keyOf: (s) => s.id,
+      nameOf: (s) => s.name,
       searchText: (s) => '${s.number} ${s.name} ${s.taxIdEntered}',
       onOpen: (s) {
         if (canOpen) openRecord(context, suppliersPath, s.id);

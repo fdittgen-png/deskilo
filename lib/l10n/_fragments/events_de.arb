@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "eventsPendingHeader": "Wartet auf Ihre Bestätigung",
+  "eventsPendingHeader": "Zu entscheiden",
   "eventAccept": "Annehmen",
   "eventReject": "Ablehnen",
   "eventDecidedAccepted": "Angenommen: {what}",
@@ -130,5 +130,9 @@
   "eventOutcomeRejected": "Abgelehnt",
   "eventOutcomeWithdrawn": "Zurückgenommen",
   "eventLineForSubject": "{line} für {name}",
-  "eventLineRepeated": "{line} ×{count}"
+  "eventLineRepeated": "{line} ×{count}",
+  "eventsWaitingForOthers": "{count, plural, one{Wartet auf andere ({count})} other{Wartet auf andere ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} neu} other{{count} neu}}",
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} weitere Entscheidung, vom Filter verborgen. Alle zeigen} other{{count} weitere Entscheidungen, vom Filter verborgen. Alle zeigen}}"
 }

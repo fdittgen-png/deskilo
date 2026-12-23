@@ -33,7 +33,6 @@ final _reservation = Reservation(
 
 DirectoryCard _card({
   Member? member,
-  String email = '',
   bool isSelf = false,
   Profile? profile,
   DateTime? lastSeenAt,
@@ -42,7 +41,6 @@ DirectoryCard _card({
     DirectoryCard(
       member: member ?? _member(),
       name: 'Ada',
-      email: email,
       isSelf: isSelf,
       profile: profile,
       presence: resolveDirectoryPresence(
@@ -120,15 +118,6 @@ void main() {
         card: _card(info: ReservedNow(_reservation)),
         presence: false,
         reservation: true,
-        online: false,
-        onSite: false,
-        subtitle: true,
-      ),
-      (
-        name: 'only an email',
-        card: _card(email: 'ada@example.org'),
-        presence: false,
-        reservation: false,
         online: false,
         onSite: false,
         subtitle: true,

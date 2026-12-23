@@ -403,7 +403,7 @@
   "@invoiceMatchNoteRequired": {
     "description": "Match dialog inline error on the forced paths"
   },
-  "invoiceMatchOver": "The member paid {excess} more.",
+  "invoiceMatchOver": "The customer paid {excess} more.",
   "@invoiceMatchOver": {
     "description": "Match dialog: overpayment hint",
     "placeholders": {
@@ -420,7 +420,7 @@
   "@invoiceMatchForce": {
     "description": "Overpayment resolution: forced accept"
   },
-  "invoiceMatchUnder": "The member paid {missing} less — accepting requires a note.",
+  "invoiceMatchUnder": "The customer paid {missing} less — accepting requires a note.",
   "@invoiceMatchUnder": {
     "description": "Match dialog: underpayment hint",
     "placeholders": {
@@ -2230,7 +2230,7 @@
   "@wizardPaymentReject": {
     "description": "Shown as a tooltip in wizard steps payments (money)."
   },
-  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the member's account are ready.",
+  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the customer's account are ready.",
   "@wizardMatchHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -2255,7 +2255,7 @@
   "@wizardMatchNoCredit": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
-  "wizardCloseHint": "A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
+  "wizardCloseHint": "A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
   "@wizardCloseHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },

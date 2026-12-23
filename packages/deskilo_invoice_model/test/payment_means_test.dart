@@ -80,6 +80,7 @@ const _codes = {
   'bank_transfer': '30',
   'card': '48',
   'cash': '10',
+  'cheque': '20',
   'paypal': '68',
   'twint': '68',
   'wero': '68',
