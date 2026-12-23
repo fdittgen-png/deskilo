@@ -137,6 +137,7 @@ class InvoicedRentalCancelDialog extends StatelessWidget {
     final l10n = context.l10n;
     void choose(InvoicedCancelChoice choice) => Navigator.of(context).pop(choice);
     return AlertDialog(
+      scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +149,6 @@ class InvoicedRentalCancelDialog extends StatelessWidget {
           ],
         ],
       ),
-      scrollable: true,
       actions: [
         TextButton(
           key: const ValueKey('rental-cancel-keep'),

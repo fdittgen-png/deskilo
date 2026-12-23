@@ -7,8 +7,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/booking_error_text.dart';
-import '../../../reservations/presentation/widgets/invoiced_rental_cancel.dart';
-import '../../../reservations/presentation/widgets/message_reserver.dart';
+import '../../../reservations/presentation/other_booking_actions.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../domain/seat.dart';
 import 'check_in_sheets.dart';
@@ -58,23 +57,23 @@ Future<void> runAdminSeatActions(
   }
   final goAhead = await askBeforeCancelling(context, other, cancelling: action == OtherSeatAction.remove);
   if (goAhead == null || !context.mounted) return;
-  if (!await _wroteOnOther(context, ref, action, other.id, name: name, stepMinutes: stepMinutes)) return;
+  Future<void> write() => _writeOnOther(ref, action, other.id);
+  if (!await _wroteOnOther(context, action, write, name: name, stepMinutes: stepMinutes)) return;
   afterWrite();
   goAhead.cancelled();
 }
 
-/// Runs [action] on the reservation [id] of [name]: whether it was done. A removal is confirmed here, and a refusal said in
-/// the server's own reason ([stepMinutes] is the grid it may name).
+/// Runs [write], which does [action] on the reservation of [name]: whether it was done. A removal is confirmed here, and a
+/// refusal said in the server's own reason ([stepMinutes] is the grid it may name).
 Future<bool> _wroteOnOther(
   BuildContext context,
-  WidgetRef ref,
   OtherSeatAction action,
-  String id, {
+  Future<void> Function() write, {
   required String name,
   required int? stepMinutes,
 }) async {
   try {
-    await _writeOnOther(ref, action, id);
+    await write();
     if (action == OtherSeatAction.remove && context.mounted) {
       AppSnack.success(
         context,
