@@ -22,6 +22,7 @@ import '../../core/ui/open_modal.dart';
 import '../../features/money/providers/business_day_provider.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/presentation/session_timetable_course_fields.dart' show TimetableCourseDraft;
 import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
@@ -122,12 +123,14 @@ abstract final class PlannerEdits {
   /// it went into the draft.
   static Future<bool> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
-    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider), dayStartMinute: timetableDayStart(ref));
+    final course = TimetableCourseDraft.on(context, ref);
+    final DateTime day = at?.day ?? ref.read(businessDayProvider);
+    final draft = TimetableSheetDraft.of(null, day, dayStartMinute: timetableDayStart(ref), course: course);
     if (at?.minute case final minute?) draft.startMinute = minute;
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;
     draft.validUntil = at?.until;
-    final fields = FormControllers({'entryDuration': '', 'entryCapacity': ''});
+    final fields = FormControllers({'entryDuration': '', 'entryCapacity': '', ...course.texts(null)});
     final format = businessClockFormatOf(context);
     final first = weekStartOf(format);
     final days = [

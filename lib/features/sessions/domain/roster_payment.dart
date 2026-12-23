@@ -53,12 +53,16 @@ class PlacePaidBy {
 /// the person holds something that would pay an open place.
 @immutable
 class PlacePayment {
-  const PlacePayment({required this.currency, this.openMinor, this.paidBy, this.passHeld = false});
+  const PlacePayment({required this.currency, this.openMinor, this.paidBy, this.passHeld = false, this.course});
 
   final String currency;
   final int? openMinor;
   final PlacePaidBy? paidBy;
   final bool passHeld;
+
+  /// The title of the course this place belongs to: [openMinor] and [paidBy] are then those of the whole course, the same
+  /// on each of its sessions. Null for the place of a class.
+  final String? course;
 
   /// The facts of a roster's place, or null when the roster does not tell them to this reader.
   static PlacePayment? of(JsonReader place) {
@@ -69,8 +73,34 @@ class PlacePayment {
       currency: place.stringOr('currency'),
       paidBy: paid == null ? null : PlacePaidBy.fromJson(paid),
       passHeld: place.isTrue('pass_held'),
+      course: place.stringOrNull('course'),
     );
   }
+}
+
+/// A course somebody gave up and still owes, named on the roster of its first session: the place is gone, the amount is
+/// not. It is settled under [bookingId], as a place is.
+@immutable
+class CourseOwed {
+  const CourseOwed({required this.bookingId, required this.memberId, required this.person, required this.payment});
+
+  /// Reads one entry of a roster's `course_owed`.
+  factory CourseOwed.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_roster_v1.course_owed');
+    return CourseOwed(
+      bookingId: r.string('booking_id'),
+      memberId: r.string('member_id'),
+      person: r.stringOr('person'),
+      payment: PlacePayment.of(r)!,
+    );
+  }
+
+  final String bookingId;
+  final String memberId;
+  final String person;
+
+  /// What is owed, with the title of the course.
+  final PlacePayment payment;
 }
 
 /// How the desk settles an open place.
@@ -78,7 +108,7 @@ enum SettleHow {
   /// From what the person holds.
   pass('pass'),
 
-  /// By an invoice of the class alone.
+  /// By an invoice of the class alone, or of the whole course.
   invoice('invoice');
 
   const SettleHow(this.wire);

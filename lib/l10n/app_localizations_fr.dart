@@ -2245,8 +2245,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count places de cours à régler, $amount',
-      one: '$count place de cours à régler, $amount',
+      other: '$count places de cours ou de cycle à régler, $amount',
+      one: '$count place de cours ou de cycle à régler, $amount',
     );
     return '$_temp0';
   }
@@ -11312,6 +11312,169 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String countryUnsupportedRecovery(String code) {
     return 'Le pays de cet espace ($code) demande une version plus récente de l\'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l\'application à jour.';
+  }
+
+  @override
+  String get courseAsk => 'Demander le cycle';
+
+  @override
+  String get courseAskNote =>
+      'L\'établissement accepte ou refuse votre demande. Une fois acceptée, vous avez une place à chaque date.';
+
+  @override
+  String get courseBook => 'Réserver le cycle';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Réserver le cycle : $amount';
+  }
+
+  @override
+  String get courseBooked => 'Le cycle est réservé.';
+
+  @override
+  String get courseCancel => 'Annuler le cycle';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Toutes les dates à venir de $course sont abandonnées.';
+  }
+
+  @override
+  String get courseCancelInTime => 'Rien n\'est dû pour ce cycle.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'Selon les règles de l\'établissement, le montant de $amount peut rester dû. Une fois le cycle commencé, il reste dû.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'Selon les règles de l\'établissement, les $amount payés peuvent lui rester. Une fois le cycle commencé, ils lui restent.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'Le délai pour annuler sans rien devoir est passé : $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Jusqu\'au $date, le cycle peut être annulé sans rien devoir.';
+  }
+
+  @override
+  String get courseCancelled => 'Le cycle est annulé.';
+
+  @override
+  String get courseCancelledCredit =>
+      'Le cycle est annulé. L\'établissement doit encore rendre ce qui a été payé.';
+
+  @override
+  String get courseCancelledKept =>
+      'Le cycle est annulé. Ce qui a été payé reste à l\'établissement.';
+
+  @override
+  String get courseCancelledNothing => 'Le cycle est annulé. Rien n\'est dû.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'Le cycle est annulé. $amount reste à régler à l\'accueil.';
+  }
+
+  @override
+  String get courseCovered =>
+      'Ce qui a été payé pour des dates seules couvre le cycle. Rien de plus n\'est dû.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates à venir',
+      one: '$count date à venir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Déjà payé pour des dates seules : $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Seule cette date est abandonnée. Le montant du cycle ne change pas.';
+
+  @override
+  String courseForClient(String name) {
+    return 'Pour $name';
+  }
+
+  @override
+  String get courseFormOccurrences => 'Nombre de séances';
+
+  @override
+  String get courseFormPrice => 'Prix de ce cycle';
+
+  @override
+  String get courseFormPriceFree =>
+      'Pour le cycle entier. Laissé vide, il est gratuit, comme sa prestation.';
+
+  @override
+  String courseFormPriceHelper(String price) {
+    return 'Pour le cycle entier. Laissé vide, il coûte $price, le prix de la prestation.';
+  }
+
+  @override
+  String get courseFormTitle => 'Titre du cycle';
+
+  @override
+  String get courseFormTitleMissing => 'Donnez un titre au cycle.';
+
+  @override
+  String get courseFree => 'Ce cycle est gratuit.';
+
+  @override
+  String get courseGivenUp => 'Annulé, avec un montant à régler';
+
+  @override
+  String get courseJoined => 'Il y a déjà une place dans ce cycle.';
+
+  @override
+  String get courseKeep => 'Garder le cycle';
+
+  @override
+  String get courseLook => 'Voir le cycle';
+
+  @override
+  String courseNext(String date) {
+    return 'Prochaine : $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'Ce cycle n\'a plus de dates à venir.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount à régler';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Reste dû : $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'Le montant est dû à l\'établissement et reste ouvert jusqu\'à son règlement à l\'accueil.';
+
+  @override
+  String get coursePaid => 'Payé';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Prix du cycle : $amount';
   }
 
   @override
@@ -40481,6 +40644,95 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette opération n\'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n\'a été numéroté et rien n\'a été encaissé.';
 
   @override
+  String refusalCourseDateFull(String date) {
+    return 'Le $date est complet. Un cycle se réserve quand chaque date a une place.';
+  }
+
+  @override
+  String get refusalCourseHeld =>
+      'Plus de séances ont déjà eu lieu ou sont réservées.';
+
+  @override
+  String refusalCourseHeldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances ont déjà eu lieu ou sont réservées',
+      one: '$count séance a déjà eu lieu ou est réservée',
+    );
+    return '$_temp0 : le cycle en compte au moins autant.';
+  }
+
+  @override
+  String get refusalCourseMalformed =>
+      'Le cycle n\'a pas pu être lu. Rouvrez le formulaire.';
+
+  @override
+  String get refusalCourseNoPass =>
+      'Un cycle se règle par une facture, pas avec une carte.';
+
+  @override
+  String get refusalCourseNotOffered =>
+      'Cette prestation n\'est pas proposée comme cycle.';
+
+  @override
+  String refusalCourseOccurrences(int min, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max séances',
+      one: '$max séance',
+    );
+    return 'Un cycle compte de $min à $_temp0.';
+  }
+
+  @override
+  String refusalCourseOfferGone(String date) {
+    return 'La place retenue pour vous le $date n\'est plus retenue.';
+  }
+
+  @override
+  String refusalCourseOnly(String course) {
+    return 'Cette séance se réserve avec le cycle : $course.';
+  }
+
+  @override
+  String get refusalCourseOnlyUnnamed =>
+      'Une séance d\'un cycle se réserve avec le cycle.';
+
+  @override
+  String get refusalCoursePrice =>
+      'Indiquez le prix en montant, ou laissez-le vide.';
+
+  @override
+  String get refusalCoursePriceChanged =>
+      'Le prix de ce cycle a changé. Regardez-le à nouveau, puis réservez.';
+
+  @override
+  String refusalCoursePriceNow(String price) {
+    return 'Ce cycle coûte maintenant $price. Regardez-le à nouveau, puis réservez.';
+  }
+
+  @override
+  String get refusalCoursePurchaseRunning =>
+      'Une date de ce cycle est en cours de paiement en ligne. Réessayez dans quelques minutes.';
+
+  @override
+  String refusalCourseTitle(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères',
+      one: '$max caractère',
+    );
+    return 'Un cycle a un titre de $_temp0 au plus.';
+  }
+
+  @override
+  String get refusalCourseUnknown =>
+      'Cette prestation n\'a pas ce cycle. Rechargez l\'emploi du temps.';
+
+  @override
   String refusalCreditAlreadyUsed(String number) {
     return 'Ce paiement ne peut pas être refusé : le crédit qu\'il a laissé règle déjà la facture $number. Annulez d\'abord cette affectation.';
   }
@@ -40698,7 +40950,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalSessionCourseSeriesRequired =>
-      'Un cycle se met à l\'emploi du temps avec sa série.';
+      'Un cours a besoin de son titre et de son nombre de séances.';
 
   @override
   String refusalSessionDepositPending(int n) {
@@ -44058,6 +44310,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person : facture $number émise, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'Ce cycle ne peut pas encore être facturé. Il manque : $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Facturer ce cycle';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Cycle : $course · $price à régler pour le cycle entier';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Cycles annulés, encore à régler';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Cycle : $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'La réponse n\'est pas arrivée : on ne sait pas si ce cycle est réglé. Vous pouvez réessayer, rien n\'est facturé deux fois.';
 
   @override
   String rosterOpenNoPass(String price) {

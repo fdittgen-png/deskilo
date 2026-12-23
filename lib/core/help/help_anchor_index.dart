@@ -164,6 +164,8 @@ const helpAnchorIndex = <String>{
   HelpAnchor.sessionCustomers,
   HelpAnchor.serviceSession,
   HelpAnchor.sessionTimetable,
+  HelpAnchor.sessionTimetableCourse,
+  HelpAnchor.sessionCourse,
   HelpAnchor.organisation,
   HelpAnchor.workspaceAddress,
   HelpAnchor.workspaceWhatsappGroup,
