@@ -1,7 +1,9 @@
 {
-  "wizardStepCompleted": "Completado",
-  "wizardStepSkipped": "Omitido — ajustes sugeridos",
-  "wizardStepUnavailable": "Aún no disponible",
+  "wizardStepPlace": "{step}, paso {number} de {total}",
+  "wizardStepCompleted": "completado",
+  "wizardStepSkipped": "omitido, ajustes sugeridos",
+  "wizardStepOpensAfter": "se abre después del paso {number}",
+  "wizardStepOpen": "abierto ahora",
   "wizardSubmitting": "Enviando",
   "onboardingUnconfirmed": "No se pudo confirmar el resultado. Sus datos se conservan. Vuelva a intentarlo para comprobar la misma solicitud.",
   "onboardingDiscardDraft": "Se perderán los datos introducidos. Esto no cancela una solicitud ya enviada."

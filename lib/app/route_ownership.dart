@@ -37,11 +37,28 @@ import 'shell/shell_nav_groups.dart' show NavActive;
 Uri currentRouteOf(GoRouter router) {
   final config = router.routerDelegate.currentConfiguration;
   if (config.matches.isEmpty) return router.routeInformationProvider.value.uri;
+  final last = _topMatch(config);
+  return last is ImperativeRouteMatch ? last.matches.uri : config.uri;
+}
+
+/// The match of the page on top, looked for inside the shells around it. [config] matches at least one route.
+RouteMatchBase _topMatch(RouteMatchList config) {
   RouteMatchBase last = config.matches.last;
   while (last is ShellRouteMatch && last.matches.isNotEmpty) {
     last = last.matches.last;
   }
-  return last is ImperativeRouteMatch ? last.matches.uri : config.uri;
+  return last;
+}
+
+/// The pattern of the page [router] shows now, as the routes spell it ("/members/:id"): what may be written down about
+/// where a person was. Null where no route matches.
+String? currentPatternOf(GoRouter router) {
+  final config = router.routerDelegate.currentConfiguration;
+  if (config.matches.isEmpty) return null;
+  // A pushed page has an address of its own on top of the one below it.
+  final top = _topMatch(config);
+  final pattern = top is ImperativeRouteMatch ? top.matches.fullPath : config.fullPath;
+  return pattern.isEmpty ? null : pattern;
 }
 
 /// Who owns a route: the crumbs that name it (group, entry), the entry the

@@ -21,6 +21,7 @@ import '../../helpers/fake_event_repository.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart' show openWaitingForOthers;
 import '../../helpers/screens/members_screen.dart' show openSheet, pumpMembers;
 import '../../helpers/screens/money_faces.dart' show face, pumpFaces;
 import '../../helpers/settings_sections.dart';
@@ -221,6 +222,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     await openAlertsTab(tester);
+    await openWaitingForOthers(tester);
     expect(find.textContaining('Flo proposes a deal for Ana'), findsOneWidget);
     expect(find.textContaining('€150.00 · −10%'), findsOneWidget);
   });
@@ -337,6 +339,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     await openAlertsTab(tester);
+    await openWaitingForOthers(tester);
     expect(find.textContaining('60% · 2 items'), findsOneWidget);
   });
 

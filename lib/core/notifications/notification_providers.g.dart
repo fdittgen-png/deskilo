@@ -64,20 +64,20 @@ final class NotificationServiceProvider
 String _$notificationServiceHash() =>
     r'2c35d60b259955cbe34e08eacf3bba3cd76a6d2e';
 
-/// System-level notification permission truth (#436): false = Android
+/// System-level notification permission truth (#436): false = the device
 /// suppresses every notification of this app; Settings names the fix.
 
 @ProviderFor(systemNotificationsEnabled)
 final systemNotificationsEnabledProvider =
     SystemNotificationsEnabledProvider._();
 
-/// System-level notification permission truth (#436): false = Android
+/// System-level notification permission truth (#436): false = the device
 /// suppresses every notification of this app; Settings names the fix.
 
 final class SystemNotificationsEnabledProvider
     extends $FunctionalProvider<AsyncValue<bool?>, bool?, FutureOr<bool?>>
     with $FutureModifier<bool?>, $FutureProvider<bool?> {
-  /// System-level notification permission truth (#436): false = Android
+  /// System-level notification permission truth (#436): false = the device
   /// suppresses every notification of this app; Settings names the fix.
   SystemNotificationsEnabledProvider._()
     : super(
@@ -106,3 +106,42 @@ final class SystemNotificationsEnabledProvider
 
 String _$systemNotificationsEnabledHash() =>
     r'0b196171f85acb1617b88cdf8d59ed52dd8a216b';
+
+/// Whether asking the person can still change that; false after a browser was told no.
+
+@ProviderFor(notificationsAskable)
+final notificationsAskableProvider = NotificationsAskableProvider._();
+
+/// Whether asking the person can still change that; false after a browser was told no.
+
+final class NotificationsAskableProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Whether asking the person can still change that; false after a browser was told no.
+  NotificationsAskableProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'notificationsAskableProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$notificationsAskableHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return notificationsAskable(ref);
+  }
+}
+
+String _$notificationsAskableHash() =>
+    r'969fb2e50fbf9e9b023a5c1c5401a1104f082ba6';

@@ -11,6 +11,7 @@ import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import '../edge_fade_scroll.dart';
 import 'records_table_cells.dart';
+import 'records_table_controller.dart';
 import 'records_table_model.dart';
 
 class RecordsToolbar<T> extends StatelessWidget {

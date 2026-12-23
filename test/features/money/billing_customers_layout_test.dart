@@ -20,6 +20,7 @@ import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/ui/adaptive/task_choice.dart';
 import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
+import 'package:deskilo/core/ui/kit/records_table_footer.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/core/ui/loading_view.dart';
