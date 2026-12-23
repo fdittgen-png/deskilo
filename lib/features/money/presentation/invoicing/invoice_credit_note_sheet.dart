@@ -33,6 +33,7 @@ import '../standalone/line_unit_text.dart';
 import '../widgets/command_unknown_dialog.dart';
 import 'credit_note_check_view.dart';
 import 'credit_note_choice_fields.dart';
+import 'credit_note_held.dart';
 import 'credit_note_words.dart';
 
 final _quantityChars = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
@@ -82,7 +83,7 @@ class InvoiceCreditNoteSheet {
   final Invoice invoice;
   final AppLocalizations l10n;
   final List<CreditableLine> lines;
-  final CreditNoteChoices choices = CreditNoteChoices();
+  CreditNoteChoices choices = CreditNoteChoices();
 
   /// What was typed per line, kept while the person goes back and forth.
   late Map<String, String> _typed = {for (final l in lines) l.lineId: ''};
@@ -101,6 +102,15 @@ class InvoiceCreditNoteSheet {
   /// Whether the answer to [_attempt] is not known yet.
   bool _unknown = false;
 
+  /// Whether the server is being asked: the entries rest until it answered.
+  bool _asking = false;
+
+  /// The credit notes whose answer is outstanding, this one among them from
+  /// the moment it is sent until its outcome is known.
+  late final Map<String, OutstandingCreditNote> _outstanding = ref.read(
+    outstandingCreditNotesProvider,
+  );
+
   /// Whether the check was left to change the entries.
   bool _change = false;
 
@@ -113,8 +123,17 @@ class InvoiceCreditNoteSheet {
     (l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods,
   );
 
-  /// Opens the steps: answers whether a credit note was issued.
+  /// Opens the steps: answers whether a credit note was issued. One whose
+  /// answer is outstanding is opened at its check, as it was sent.
   Future<bool> show() async {
+    if (_outstanding[invoice.id] case final sent?) {
+      _attempt = sent.attempt;
+      _asked = sent.attempt.lines;
+      _figures = sent.figures;
+      choices = sent.choices;
+      _unknown = true;
+      return _showCheck();
+    }
     do {
       _change = false;
       if (!await _showEntries() || !context.mounted) return false;
@@ -134,8 +153,16 @@ class InvoiceCreditNoteSheet {
         submitKey: const ValueKey('invoice-credit-check'),
         onDispose: fields.dispose,
         validate: validate,
-        onSubmit: _toCheck,
-        builder: build,
+        onSubmit: () => _whileAsking(_toCheck),
+        builder: (context, refresh) => [
+          CreditNoteHeld(
+            held: _asking,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: build(context, refresh),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -147,7 +174,7 @@ class InvoiceCreditNoteSheet {
       title: l10n.creditCheckTitle(invoice.number),
       submitLabel: l10n.invoiceCreditNoteSubmit,
       submitKey: const ValueKey('invoice-credit-submit'),
-      onSubmit: submit,
+      onSubmit: () => _whileAsking(submit),
       builder: _buildCheck,
     ),
   );
@@ -165,6 +192,18 @@ class InvoiceCreditNoteSheet {
       if (missing.contains(CreditNoteChoiceProblem.place))
         creditPlaceField: l10n.stockRequiredPlace,
     };
+  }
+
+  /// Runs [ask] with the entries at rest, from before its first wait until its
+  /// answer is there.
+  Future<String?> _whileAsking(Future<String?> Function() ask) async {
+    if (_asking) return null;
+    _asking = true;
+    try {
+      return await ask();
+    } finally {
+      _asking = false;
+    }
   }
 
   /// Takes the entries and reads their figures: null leads to the check.
@@ -204,20 +243,22 @@ class InvoiceCreditNoteSheet {
   /// Issues what is shown. The figures are read once more first: when they are
   /// no longer the shown ones, the new ones are shown and nothing is issued.
   Future<String?> submit() async {
+    // What was shown when Issue was pressed is what is sent.
+    final attempt = _attempt ??= CreditNoteAttempt(
+      workspaceId: invoice.workspaceId,
+      invoiceId: invoice.id,
+      requestId: newRequestId(),
+      lines: List.unmodifiable(_asked),
+      reason: choices.reasonText,
+      goods: _goods,
+    );
     if (!_unknown) {
       final shown = _figures;
       final problem = await _readFigures();
       if (problem != null) return problem;
       if (_figures != shown) return l10n.creditCheckChanged;
     }
-    final attempt = _attempt ??= CreditNoteAttempt(
-      workspaceId: invoice.workspaceId,
-      invoiceId: invoice.id,
-      requestId: newRequestId(),
-      lines: _asked,
-      reason: choices.reasonText,
-      goods: _goods,
-    );
+    _outstanding[invoice.id] = (attempt: attempt, figures: _figures, choices: choices);
     final outcome = await _settle(attempt, await _issuance.issue(attempt));
     if (outcome == null) {
       _unknown = true;
@@ -254,8 +295,9 @@ class InvoiceCreditNoteSheet {
   Future<String?> _arrive(CommandOutcome<StandaloneIssued> outcome) async {
     switch (outcome) {
       case CommandDone(:final value):
-        ref.invalidate(invoicesProvider);
+        _outstanding.remove(invoice.id);
         if (context.mounted) {
+          ref.invalidate(invoicesProvider);
           AppSnack.success(
             context,
             value.number == null
@@ -270,8 +312,9 @@ class InvoiceCreditNoteSheet {
           'credit note refused',
           error: refusal,
         );
+        _outstanding.remove(invoice.id);
         _unknown = false;
-        await _readFigures();
+        if (context.mounted) await _readFigures();
         return creditNoteRefusalText(l10n, refusal);
       case CommandHeld() || CommandUnreached():
         _unknown = true;
@@ -344,11 +387,15 @@ class InvoiceCreditNoteSheet {
   /// The check: what is credited and its figures, and the way back to change it
   /// while no answer is outstanding.
   List<Widget> _buildCheck(BuildContext context, VoidCallback refresh) => [
-    CreditNoteCheckView(
-      lines: _creditedWords(context),
-      reason: creditNoteReasonText(l10n, choices.reasonText),
-      goods: _goodsWords(),
-      figures: _figures,
+    CreditNoteHeld(
+      held: _asking,
+      staysOpen: true,
+      child: CreditNoteCheckView(
+        lines: _creditedWords(context),
+        reason: creditNoteReasonText(l10n, choices.reasonText),
+        goods: _goodsWords(),
+        figures: _figures,
+      ),
     ),
     if (!_unknown) ...[
       const FormGap(),
@@ -356,15 +403,19 @@ class InvoiceCreditNoteSheet {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(
           key: const ValueKey('invoice-credit-change'),
-          onPressed: () {
-            _change = true;
-            Navigator.of(context).pop(false);
-          },
+          onPressed: _asking ? null : () => _backToEntries(context),
           child: Text(l10n.creditCheckChange),
         ),
       ),
     ],
   ];
+
+  /// Leaves the check for the entries, never while an answer is outstanding.
+  void _backToEntries(BuildContext context) {
+    if (_asking || _unknown) return;
+    _change = true;
+    Navigator.of(context).pop(false);
+  }
 
   /// Each credited line with its quantity and unit.
   List<String> _creditedWords(BuildContext context) {

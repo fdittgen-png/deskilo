@@ -7,6 +7,8 @@
 // quantities are bounded before anything is sent; a refusal is worded; and a
 // lost answer is looked for, then the same lines go again under the SAME
 // request id, which the server answers with the credit note already made.
+import 'dart:async';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -139,6 +141,9 @@ class _Commands implements StandaloneInvoiceCommands {
   final List<CreditNoteGoods?> goodsAsked = [];
   Object? failWith;
   Object? previewFailsWith;
+
+  /// While set, an answer comes only once the test completes it.
+  Completer<void>? heldBack;
   CreditNotePreview figures = _figures();
 
   @override
@@ -168,6 +173,7 @@ class _Commands implements StandaloneInvoiceCommands {
     sent.add(
       '$requestId|${lines.map((l) => '${l.lineId}:${l.quantity}').join(',')}',
     );
+    if (heldBack case final wait?) await wait.future;
     final e = failWith;
     if (e != null) Error.throwWithStackTrace(e, StackTrace.current);
     return StandaloneIssued(
@@ -468,6 +474,54 @@ void main() {
       expect(find.textContaining('up to 2 pc'), findsOneWidget);
     },
   );
+
+  testWidgets('a credit note is sent once: its entries stay as sent until the answer is there', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    await _openSheet(tester);
+    await _toCheck(tester);
+    commands.heldBack = Completer<void>();
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-credit-submit')));
+    await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
+    await _frames(tester);
+    expect(commands.sent, hasLength(1));
+    // Change, the system's back and the space beside the sheet lead nowhere
+    await tester.tap(find.byKey(const ValueKey('invoice-credit-change')), warnIfMissed: false);
+    await _frames(tester);
+    expect(find.text('Check the credit note for F-1'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await _frames(tester);
+    await tester.tapAt(const Offset(10, 10));
+    await _frames(tester);
+    expect(find.text('Check the credit note for F-1'), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-credit-check')), findsNothing);
+    commands.heldBack!.complete();
+    await tester.pumpAndSettle();
+    expect(commands.sent, hasLength(1));
+    expect({for (final s in commands.sent) s.split('|').first}, hasLength(1));
+    expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-credit-submit')), findsNothing);
+  });
+
+  testWidgets('closed while the answer is unknown, the same credit note is offered again under its request', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    commands.failWith = const JsonShapeException('rpc', 'invoice_id', 'String', 'null');
+    await _openSheet(tester);
+    await _toCheck(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('invoice-credit-submit')));
+    await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('invoice-action-unknown-close')));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'form-sheet-cancel');
+    await tester.tap(find.byKey(const ValueKey('invoice-page-more')));
+    await tester.pumpAndSettle();
+    await _openSheet(tester);
+    expect(find.text('Check the credit note for F-1'), findsOneWidget);
+    commands.failWith = null;
+    await _submit(tester);
+    expect(commands.sent, hasLength(2));
+    expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
+  });
 
   testWidgets('damaged goods stay with the customer unless chosen otherwise by hand', (tester) async {
     final commands = await _pump(tester, _sizes['phone']!);
