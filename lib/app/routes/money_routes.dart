@@ -44,6 +44,9 @@ import 'me_adapters.dart';
 import 'purchase_routes.dart';
 import 'till_route.dart' show tillRoutes;
 
+/// The part of an address that names the record a page is about.
+const _idParam = 'id';
+
 /// Routes of the money feature.
 List<RouteBase> moneyRoutes(RouteEnv env) => [
   ..._invoicingRoutes(env),
@@ -76,7 +79,7 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
     GoRoute(
       path: 'to-match/:id',
       builder: (context, state) => CustomerPaymentsToMatch(
-        customerId: state.pathParameters['id'] ?? '',
+        customerId: state.pathParameters[_idParam] ?? '',
       ),
     ),
     GoRoute(
@@ -303,7 +306,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
         GoRoute(
           path: ':id',
           builder: (context, state) =>
-              VatReturnPage(declarationId: state.pathParameters['id'] ?? ''),
+              VatReturnPage(declarationId: state.pathParameters[_idParam] ?? ''),
         ),
       ],
     ),

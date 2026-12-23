@@ -56,6 +56,7 @@ class InvoiceStory extends ConsumerWidget {
   /// ended or not begun. Null claims nothing.
   bool? _hasAccount(WidgetRef ref) {
     final read = ref.watch(workspaceMembersProvider);
+    // #4414 kept: a sentence the page leaves out while the members are unknown; the list of members says its own failure
     final members = read.hasError ? null : read.value;
     final member = members?.where((m) => m.id == invoice.memberId).firstOrNull;
     if (member == null) return null;
@@ -79,6 +80,7 @@ class InvoiceStory extends ConsumerWidget {
         invoiceId: invoice.id,
       )),
     );
+    // #4414 kept: unread, the page claims neither that an e-mail left nor that none did
     return read.hasError ? null : read.value;
   }
 

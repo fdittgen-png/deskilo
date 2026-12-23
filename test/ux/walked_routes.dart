@@ -44,6 +44,7 @@ const List<DeskWalkPage> deskWalkPages = [
     'money',
     'customer-open',
   ),
+  ('/invoices/to-match/member-1', PageKind.document, 'money', 'payments-to-match'),
   ('/members/plans/band-2', PageKind.recordBesideTable, 'members', 'plan-open'),
   ('/editor/level/level-1', PageKind.task, 'places', 'level-canvas'),
   (
