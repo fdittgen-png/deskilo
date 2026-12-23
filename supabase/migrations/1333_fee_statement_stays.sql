@@ -10,6 +10,8 @@
 --   * What is there already without a member is the business's to read.
 
 -- what is there now counts as settled; what comes from here on starts open
+-- audience: all row readers (whoever reads a line reads whose it is, whoever reads a teacher's entry reads whether it has
+-- an account)
 alter table public.session_fee_lines add column owner_known boolean not null default true;
 alter table public.session_fee_lines alter column owner_known set default false;
 alter table public.session_practitioners add column had_account boolean not null default true;

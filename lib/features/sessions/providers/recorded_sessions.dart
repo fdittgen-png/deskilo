@@ -162,7 +162,7 @@ MySessionItem recordingMySession(MySessionItem s, PractitionerKeys keys) => MySe
 );
 
 /// Who leads a class, each under an invented name; somebody the server did not name stays without one.
-List<SessionLeader> recordingLeaders(List<SessionLeader> leaders, PractitionerKeys keys) => [
+List<SessionLeader> _leaders(List<SessionLeader> leaders, PractitionerKeys keys) => [
   for (final l in leaders)
     SessionLeader(l.practitionerId, role: l.role, name: _practitioner(keys, l.name, id: l.practitionerId)),
 ];
@@ -171,13 +171,13 @@ List<SessionLeader> recordingLeaders(List<SessionLeader> leaders, PractitionerKe
 EntryLeaders? recordingEntryLeaders(EntryLeaders? read, PractitionerKeys keys) => read == null
     ? null
     : EntryLeaders(
-        leaders: recordingLeaders(read.leaders, keys),
+        leaders: _leaders(read.leaders, keys),
         capacity: read.capacity,
         maxLeaders: read.maxLeaders,
         date: switch (read.date) {
           null => null,
           final d => DateLeaders(
-            leaders: recordingLeaders(d.leaders, keys),
+            leaders: _leaders(d.leaders, keys),
             capacity: d.capacity,
             kind: d.kind,
             ownLeaders: d.ownLeaders,
@@ -226,7 +226,7 @@ ClassFeed recordingClassFeed(ClassFeed feed, PractitionerKeys Function(String wo
         level: c.level,
         practitioner: c.practitioner,
         timeZone: c.timeZone,
-        leaders: recordingLeaders(c.leaders, keysOf(c.workspace)),
+        leaders: _leaders(c.leaders, keysOf(c.workspace)),
       ),
   ],
 );
@@ -272,7 +272,7 @@ RosterDaySession recordingRosterDay(RosterDaySession s, PractitionerKeys keys) =
   booked: s.booked,
   attended: s.attended,
   room: s.room,
-  leaders: recordingLeaders(s.leaders, keys),
+  leaders: _leaders(s.leaders, keys),
 );
 
 /// The roster of a session, its practitioner and everybody on it invented.
@@ -286,7 +286,7 @@ SessionRoster recordingRoster(SessionRoster r, PractitionerKeys keys) => Session
   capacity: r.capacity,
   room: r.room,
   closesAt: r.closesAt,
-  leaders: recordingLeaders(r.leaders, keys),
+  leaders: _leaders(r.leaders, keys),
   places: [
     for (final p in r.places)
       RosterPlace(

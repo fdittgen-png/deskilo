@@ -5,6 +5,8 @@
 // names the session it was copied from. A session already copied into that date, or one of a course (a course is
 // timetabled as its series), is left out; a cancelled one too. What is made is a list of changes for the draft: nothing
 // reaches the timetable until Publish.
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import 'session_change_set.dart';
 import 'session_leaders.dart';
 import 'session_plan.dart';
@@ -36,6 +38,7 @@ Future<List<EntryPlanned>> copyWeekAsLed({
 /// The changes that copy [sessions] (the week before) into the week [days] later. [entries] are the timetable as read:
 /// a session its entry brings back anyway, or one already copied into its date, makes no change. [leaders] are those of the
 /// dates copied, where they are known.
+@visibleForTesting
 List<EntryPlanned> copyWeek({
   required List<PlannedSession> sessions,
   required List<TimetableEntry> entries,
