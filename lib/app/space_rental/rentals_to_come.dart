@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The places rented out from now on, the next first: when, which place, and to whom. A rental opens its booking, where it is
-// moved or cancelled. A cancelled rental that its customer is still billed for stays here, also when its day is past, until
+// cancelled. A cancelled rental that its customer is still billed for stays here, also when its day is past, until
 // its invoice is credited or voided; it opens that invoice.
 import 'dart:async';
 

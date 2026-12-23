@@ -6,7 +6,7 @@
 -- credit, is not moved, reads as on its invoice until its line is credited, and is not offered again after a void. The month
 -- of a customer who became a member leaves out a rental that is on its own invoice; voided later, the rental is offered again.
 begin;
-select plan(55);
+select plan(56);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005467' || lpad(n::text, 4, '0'))::uuid;
@@ -267,6 +267,9 @@ update public.members set user_id = pg_temp.u(5) where id = pg_temp.u(212);
 set local session_replication_role = origin;
 select is(pg_temp.month_rent(), 0::bigint, 'the month of the new member does not bill the rent that is on its own invoice');
 select is(pg_temp.month_ledger(), 0, 'and the month''s balance does not count it');
+-- My finances reads the two tables as the person themselves, under their row rules
+select is(pg_temp.q(5, format('select string_agg(i.number, '','') from public.reservation_charges c join public.invoices i on i.id = c.invoice_id where c.id = %L',
+    pg_temp.charge(407))), (select i.number from public.invoices i, w where i.id = w.rental::uuid), 'the new member reads which invoice their rent is on');
 update w set month = pg_temp.q(1, format('select public.create_invoice(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(212), '2027-07'));
 select is((select count(*)::int from public.invoices i, w where i.id = w.month::uuid and i.voided_at is null), 1, 'the month is invoiced');
 select pg_temp.q(1, format('select public.void_invoice(%L)::text', (select rental from w)));
