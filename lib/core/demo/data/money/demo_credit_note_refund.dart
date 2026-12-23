@@ -2,7 +2,6 @@
 //
 // Paying a credit note back in the demo, whole or in parts, as credit_note_refund_check and credit_note_refund_pay do:
 // the same refusals in the same order, one part per payout with its day and its way, and what a second person decides.
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -79,7 +78,7 @@ String? demoRefundRequest(
 
 /// Pays [note] back, whole or the part [amountCents], on [day] (today when null), the way [way]. The way credit pays
 /// nothing out: the part becomes credit for the customer's next invoice. Where a payment needs a second person, the
-/// part waits with its request until [demoRefundDecided] is told the answer.
+/// part waits with its request until [demoRefundPartDecided] is told the answer.
 void demoRefundPay(DemoMoney m, Invoice note, {String text = '', int? amountCents, DateTime? day, RefundWay? way}) {
   final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final now = m.clock();
@@ -112,35 +111,22 @@ void demoRefundPay(DemoMoney m, Invoice note, {String text = '', int? amountCent
 }
 
 /// Files the request that decides [part] of [note]; answers its id, null in a space without requests.
-String? _askForPart(DemoMoney m, Invoice note, CreditNoteRefund part) {
-  final events = m.eventRepository;
-  if (events == null) return null;
-  final id = 'invpay-${events.events.length + 1}';
-  events.events.add(
-    WorkspaceEvent(
-      id: id,
-      workspaceId: note.workspaceId,
-      type: EventType.invoicePayment,
-      action: EventAction.submitted,
-      actorMemberId: events.respondingMemberId,
-      subjectMemberId: note.memberId,
-      payload: {
-        'invoice_id': note.id,
-        'number': note.number,
-        'due_cents': note.totalCents,
-        'paid_cents': part.amountCents,
-        'amount_cents': part.amountCents,
-        'resolution': MatchResolution.refunded.wire,
-        'note': part.note,
-        'day': isoDay(part.paidAt),
-        'way': ?part.way?.wire,
-      },
-      status: EventStatus.pending,
-      createdAt: m.clock(),
-    ),
-  );
-  return id;
-}
+String? _askForPart(DemoMoney m, Invoice note, CreditNoteRefund part) => m.eventRepository?.requestRefundPart(
+  workspaceId: note.workspaceId,
+  subjectMemberId: note.memberId,
+  at: m.clock(),
+  payload: {
+    'invoice_id': note.id,
+    'number': note.number,
+    'due_cents': note.totalCents,
+    'paid_cents': part.amountCents,
+    'amount_cents': part.amountCents,
+    'resolution': MatchResolution.refunded.wire,
+    'note': part.note,
+    'day': isoDay(part.paidAt),
+    'way': ?part.way?.wire,
+  },
+);
 
 /// Counts [part] of [note]: its entry on the customer's account, and the one sum of all parts that stand.
 void _stands(DemoMoney m, Invoice note, CreditNoteRefund part) {
@@ -174,40 +160,31 @@ void _stands(DemoMoney m, Invoice note, CreditNoteRefund part) {
   );
 }
 
-/// What the decision [accepted] on [event] does to the credit note it names, as request_refund and
-/// credit_note_refund_decided do. An approved payout is paid as it was asked for. A part that waited counts when it is
-/// approved, and goes when it is refused or taken back, so its amount can be paid back again.
-void demoRefundDecided(DemoMoney m, WorkspaceEvent event, {required bool accepted}) {
-  final p = event.payload;
-  final note = m.invoices.where((i) => i.id == p['invoice_id']).firstOrNull;
+/// Pays the credit note of an approved request back, as its [payload] asked for it.
+void demoRefundApproved(DemoMoney m, Map<String, Object?> payload) {
+  final note = m.invoices.where((i) => i.id == payload['invoice_id']).firstOrNull;
   if (note == null) return;
-  if (event.type == EventType.refund) {
-    if (!accepted) return;
-    final way = p['way'] as String?;
-    return demoRefundPay(
-      m,
-      note,
-      text: p['note'] as String? ?? '',
-      amountCents: (p['part_cents'] as num?)?.toInt(),
-      day: DateTime.tryParse(p['day'] as String? ?? ''),
-      way: RefundWay.fromWire(way),
-    );
-  }
-  if (event.type != EventType.invoicePayment || p['resolution'] != MatchResolution.refunded.wire) return;
-  final parts = m.creditNoteRefundsStore[note.id] ?? [];
-  final at = parts.indexWhere((r) => r.pending);
-  if (at < 0) return;
-  final part = parts.removeAt(at);
+  demoRefundPay(
+    m,
+    note,
+    text: payload['note'] as String? ?? '',
+    amountCents: (payload['part_cents'] as num?)?.toInt(),
+    day: DateTime.tryParse(payload['day'] as String? ?? ''),
+    way: RefundWay.fromWire(payload['way'] as String?),
+  );
+}
+
+/// What a decision does to the part of the credit note [noteId] that waits, as credit_note_refund_decided does:
+/// [accepted], it counts; refused or taken back, it goes, and its amount can be paid back again.
+void demoRefundPartDecided(DemoMoney m, Object? noteId, {required bool accepted}) {
+  final note = m.invoices.where((i) => i.id == noteId).firstOrNull;
+  final parts = m.creditNoteRefundsStore[noteId] ?? const [];
+  final part = parts.where((r) => r.pending).firstOrNull;
+  if (note == null || part == null) return;
+  parts.remove(part);
   if (m.invoiceMatchesStore[note.id]?.pending ?? false) m.invoiceMatchesStore.remove(note.id);
   if (!accepted) return;
-  final stands = CreditNoteRefund(
-    invoiceId: part.invoiceId,
-    amountCents: part.amountCents,
-    paidAt: part.paidAt,
-    way: part.way,
-    note: part.note,
-    byName: part.byName,
-  );
-  parts.insert(at, stands);
+  final stands = part.confirmed();
+  parts.add(stands);
   _stands(m, note, stands);
 }

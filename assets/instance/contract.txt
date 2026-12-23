@@ -4586,7 +4586,7 @@ routine public.accounting_map_local_state(p_workspace_id uuid, p_kind text, p_lo
 routine public.accounting_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:cede8c7c67d0
 routine public.accounting_secret_keys(p_connection_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:5889e4ff7a19
 routine public.accounting_secret_name(p_connection_id uuid, p_key text) -> text | function | invoker | immutable | exec:service_role | body:b5a3b934052e
-routine public.accounting_source_snapshot_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:4df4a1ad00e7
+routine public.accounting_source_snapshot_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:1557bf8277e9
 routine public.accounting_store_secret(p_connection_id uuid, p_key text, p_value text) -> void | function | definer | volatile | exec:service_role | body:ee0ab7c3cf07
 routine public.accounting_tax_key_at(p_workspace_id uuid, p_rate_id uuid, p_on date) -> text | function | definer | stable | exec:service_role | body:e016523f780b
 routine public.accounting_tax_rate_at(p_rate_id uuid, p_on date) -> vat_rates | function | definer | stable | exec:service_role | body:7e5cf7af687f
@@ -5619,7 +5619,7 @@ routine public.mcp_endpoint_configured() -> jsonb | function | definer | stable 
 routine public.mcp_endpoint_probe_settle() -> jsonb | function | definer | volatile | exec:service_role | body:7757ed779c6a
 routine public.mcp_endpoint_resolved() -> jsonb | function | definer | stable | exec:service_role | body:12aa66258d76
 routine public.mcp_envelope(p_request_id uuid, p_operation text, p_workspace_id uuid, p_status text, p_data jsonb, p_code text, p_fields jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:6ec6a7b31d23
-routine public.mcp_execute_v1(p_installation_id uuid, p_workspace_id uuid, p_operation text, p_arguments jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cbf2af62a045
+routine public.mcp_execute_v1(p_installation_id uuid, p_workspace_id uuid, p_operation text, p_arguments jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b57a1a04170
 routine public.mcp_facade_guard_status() -> jsonb | function | definer | stable | exec:service_role | body:748551105071
 routine public.mcp_favorites_v1(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:3118f5029045
 routine public.mcp_finalize_connection(p_authorization_id text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ca1288e8ec8
@@ -5680,7 +5680,7 @@ routine public.mcp_op_rate_place(c mcp_call_context, p_args jsonb) -> jsonb | fu
 routine public.mcp_op_request_invoice_issue(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:6a36e6f379d8
 routine public.mcp_op_request_invoice_void(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:833a1cbda4d3
 routine public.mcp_op_request_member_status_change(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:c35f353b4365
-routine public.mcp_op_request_refund(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:1fbeb4e5626e
+routine public.mcp_op_request_refund(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:41996ec105cf
 routine public.mcp_op_request_reservation_deletion(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:91f33a871cd9
 routine public.mcp_op_request_subscription_change(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:ac638c874781
 routine public.mcp_op_request_to_join_session(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:33b86ced56fb
@@ -5700,7 +5700,7 @@ routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutab
 routine public.mcp_operator_decider() -> jsonb | function | definer | stable | exec:service_role | body:711177ce7de3
 routine public.mcp_optional_field_names() -> text[] | function | invoker | immutable | exec:service_role | body:223bd5dd519c
 routine public.mcp_outcome(p_status text, p_data jsonb, p_code text) -> jsonb | function | invoker | immutable | exec:service_role | body:94cac01e58f4
-routine public.mcp_outcome_of(p_sqlstate text, p_message text) -> jsonb | function | invoker | immutable | exec:service_role | body:05fcd6a7f650
+routine public.mcp_outcome_of(p_sqlstate text, p_message text) -> jsonb | function | invoker | immutable | exec:service_role | body:14397d266927
 routine public.mcp_own_reservation(c mcp_call_context, p_args jsonb, OUT reservation_id uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:a0bd1d90a37e
 routine public.mcp_person_name(p_user uuid) -> text | function | definer | stable | exec:service_role | body:59b1d5d4237b
 routine public.mcp_place_bookable(p_workspace_id uuid, p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> text | function | invoker | volatile | exec:service_role | body:8ea02a8891dc

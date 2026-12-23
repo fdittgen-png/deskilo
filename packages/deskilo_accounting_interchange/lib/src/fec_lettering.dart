@@ -59,6 +59,7 @@ void bookFecSettlement(
   String bankLabel,
 ) {
   if (invoice.totalCents <= 0) return;
+  final text = 'Règlement ${invoice.number}';
   for (final money in moneyMovesOf(invoice, match)) {
     for (final (account, accountLabel, debit) in [
       (accounts.bank, bankLabel, true),
@@ -76,7 +77,7 @@ void bookFecSettlement(
         auxLabel: debit ? '' : invoice.memberName,
         pieceRef: invoice.number,
         pieceDate: invoice.issuedAt,
-        label: 'Règlement ${invoice.number}',
+        label: text,
         debitCents: debit ? money.cents : 0,
         creditCents: debit ? 0 : money.cents,
         letter: invoice.number,

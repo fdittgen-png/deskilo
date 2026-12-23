@@ -113,6 +113,24 @@ revoke execute on function public.credit_note_refund_guard() from public, anon, 
 create trigger credit_note_refund_guard before insert or update on public.credit_note_refunds
   for each row execute function public.credit_note_refund_guard();
 
+-- An assistant's request to pay a credit note back. A day in a closed period is answered as the conflict it is, with its
+-- reason, like the other refusals of a payout.
+create or replace function public.mcp_op_request_refund(c public.mcp_call_context, p_args jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_result jsonb;
+begin
+  begin
+    v_result := public.request_refund(public.mcp_uuid_arg(p_args, 'invoice_id'), left(coalesce(p_args->>'note', ''), 500));
+  exception when sqlstate 'DKB08' then
+    raise exception '%', sqlerrm using errcode = 'DK409';
+  end;
+  return public.mcp_invoice_outcome(v_result, jsonb_strip_nulls(jsonb_build_object('event_id', v_result->'event_id')),
+    public.mcp_uuid_arg(p_args, 'invoice_id', false), false);
+end;
+$fn$;
+revoke execute on function public.mcp_op_request_refund(public.mcp_call_context, jsonb) from public, anon, authenticated;
+
 -- A part that stands: its ledger entry is written now, money paid out or, for the way credit, a credit for the next
 -- invoice, and it counts in the one aggregate of its credit note. The caller holds the lock on the credit note.
 create or replace function public.credit_note_refund_apply(p_refund_id uuid)
@@ -572,24 +590,11 @@ begin
           'ledger', coalesce((select jsonb_agg(to_jsonb(l) order by l.id) from led l), '[]'::jsonb),$n$);
   v_def := pg_temp.anchor_replace(v_def,
     $o$jsonb_agg(to_jsonb(m) || public.bank_line_facts(p_workspace_id, m.invoice_id)$o$,
-    $n$jsonb_agg(to_jsonb(m) || jsonb_build_object('kept_credit_cents', public.invoice_paid_from_kept_credit_cents(m.invoice_id))
+    $n$jsonb_agg(to_jsonb(m) || jsonb_strip_nulls(jsonb_build_object(
+                                                     'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0)))
                                                 || public.bank_line_facts(p_workspace_id, m.invoice_id)$n$);
   if v_def is null then
     raise exception 'an anchor of accounting_source_snapshot_v1 is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-
-  -- an assistant reads a day in a closed period as a conflict with its reason, as it reads the other refusals of a payout
-  v_def := pg_get_functiondef('public.mcp_execute_v1(uuid, uuid, text, jsonb, uuid)'::regprocedure);
-  v_def := pg_temp.anchor_replace(v_def, $o$or sqlstate 'DKB02' or$o$, $n$or sqlstate 'DKB02' or sqlstate 'DKB08' or$n$);
-  if v_def is null then
-    raise exception 'an anchor of mcp_execute_v1 is not found exactly once' using errcode = 'P0001';
-  end if;
-  execute v_def;
-  v_def := pg_get_functiondef('public.mcp_outcome_of(text, text)'::regprocedure);
-  v_def := pg_temp.anchor_replace(v_def, $o$'DKB02', 'DK409'$o$, $n$'DKB02', 'DKB08', 'DK409'$n$);
-  if v_def is null then
-    raise exception 'an anchor of mcp_outcome_of is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 

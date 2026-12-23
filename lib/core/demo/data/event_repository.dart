@@ -352,13 +352,32 @@ class FakeEventRepository implements EventRepository {
     required String subjectMemberId,
     required DateTime at,
     required Map<String, Object?> payload,
-  }) {
-    final id = 'refund-${events.length + 1}';
+  }) => _file(EventType.refund, 'refund', workspaceId, subjectMemberId, at, payload);
+
+  /// Files the request that decides a part of a credit note that was recorded and waits, with its [payload]; answers
+  /// its id.
+  String requestRefundPart({
+    required String workspaceId,
+    required String subjectMemberId,
+    required DateTime at,
+    required Map<String, Object?> payload,
+  }) => _file(EventType.invoicePayment, 'invpay', workspaceId, subjectMemberId, at, payload);
+
+  /// Files a waiting request of [type] by the person who acts; its id starts with [prefix].
+  String _file(
+    EventType type,
+    String prefix,
+    String workspaceId,
+    String subjectMemberId,
+    DateTime at,
+    Map<String, Object?> payload,
+  ) {
+    final id = '$prefix-${events.length + 1}';
     events.add(
       WorkspaceEvent(
         id: id,
         workspaceId: workspaceId,
-        type: EventType.refund,
+        type: type,
         action: EventAction.created,
         actorMemberId: respondingMemberId,
         subjectMemberId: subjectMemberId,

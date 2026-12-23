@@ -71,6 +71,16 @@ class CreditNoteRefund {
     byName: byName,
   );
 
+  /// This part once the second person has approved it.
+  CreditNoteRefund confirmed() => CreditNoteRefund(
+    invoiceId: invoiceId,
+    amountCents: amountCents,
+    paidAt: paidAt,
+    way: way,
+    note: note,
+    byName: byName,
+  );
+
   /// Whether the part stayed with the business as credit: no money moved.
   bool get keptAsCredit => way == RefundWay.credit;
 

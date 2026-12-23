@@ -169,7 +169,8 @@ begin
           -- 0641: a match row gains its invoice's reconciled bank line facts
           -- (value_date, bank_reference) under 0635's rule; '{}' otherwise,
           -- and `|| '{}'` leaves the row byte for byte what it was.
-          'matches', coalesce((select jsonb_agg(to_jsonb(m) || jsonb_build_object('kept_credit_cents', public.invoice_paid_from_kept_credit_cents(m.invoice_id))
+          'matches', coalesce((select jsonb_agg(to_jsonb(m) || jsonb_strip_nulls(jsonb_build_object(
+                                                     'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0)))
                                                 || public.bank_line_facts(p_workspace_id, m.invoice_id)
                                                 order by m.id) from mat m), '[]'::jsonb),
           'instalments', coalesce((select jsonb_agg(to_jsonb(p) order by p.id) from ins p), '[]'::jsonb),

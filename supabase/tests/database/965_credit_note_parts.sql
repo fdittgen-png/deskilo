@@ -500,8 +500,6 @@ select is(array[pg_temp.run_as(1, format('select public.request_refund_v1(%L, %L
                 pg_temp.run_as(1, format('select public.request_refund_v1(%L, null)::text', pg_temp.u(371))),
                 pg_temp.run_as(1, format('select public.request_refund_v1(%L, %L, %L)::text', pg_temp.u(371), pg_temp.u(1072), 'other'))],
           array['ERR DKB02', 'ERR DKN01', 'ERR DKB02', 'ERR DKG30'], 'an unknown credit note, no right, no request id, a request id of another payout');
-select is(public.mcp_outcome_of('DKB08', 'this payment is dated inside a closed period of the books'),
-          public.mcp_outcome_of('P0001', 'this payment is dated inside a closed period of the books'), 'an assistant reads a closed period as a conflict with its reason');
 -- ── a preview takes back only itself ──
 create function pg_temp.inner_error() returns trigger language plpgsql as $f$ begin raise exception 'from inside' using errcode = 'DKGZZ', detail = 'inner'; end $f$;
 grant execute on function pg_temp.inner_error() to public;
@@ -509,6 +507,19 @@ create trigger zz_inner_error before insert on public.invoices for each row exec
 select is(pg_temp.preview(current_setting('t.g'), '1'), 'ERR DKGZZ inner', 'an error of the preview''s own code from inside is not taken for the preview');
 drop trigger zz_inner_error on public.invoices;
 select ok(pg_temp.preview(current_setting('t.g'), '1') like '{%', 'and the same preview answers without it');
+
+-- ── an assistant and a closed period ──
+create function pg_temp.assistant_refund() returns text language plpgsql as $f$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  perform public.mcp_op_request_refund(null, jsonb_build_object('invoice_id', pg_temp.u(371)));
+  return 'paid';
+exception when others then
+  return sqlstate || ' ' || (public.mcp_outcome_of(sqlstate, sqlerrm) #>> '{data,reason}');
+end $f$;
+insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(101), pg_temp.today() - 1, pg_temp.today() + 1, 'owner');
+select is(pg_temp.assistant_refund(), 'DK409 this payment is dated inside a closed period of the books: it is booked in the open period',
+          'an assistant reads a closed period as a conflict with its reason');
 
 select * from finish();
 rollback;

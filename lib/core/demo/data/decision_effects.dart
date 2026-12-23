@@ -83,10 +83,18 @@ void wireDecisionEffects(
     return id;
   }
 
+  // a payout of a credit note is paid once approved; a part that waited counts then, and goes when it is refused
+  void refundDecided(WorkspaceEvent e, {required bool accepted}) {
+    if (e.type == EventType.refund && accepted) demoRefundApproved(money, e.payload);
+    if (e.type == EventType.invoicePayment && e.payload['resolution'] == MatchResolution.refunded.wire) {
+      demoRefundPartDecided(money, e.payload['invoice_id'], accepted: accepted);
+    }
+  }
+
   // a proposal taken back ends as a refused one does, and a payment frees the invoices it named
   events.onWithdrawn = (e) {
     endDemoDeal(e, money, accepted: false);
-    demoRefundDecided(money, e, accepted: false);
+    refundDecided(e, accepted: false);
     money.claims.remove(e.id);
   };
   reservations.onCancelled = events.endBookingRequest;
@@ -95,7 +103,7 @@ void wireDecisionEffects(
 
   events.onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
-    demoRefundDecided(money, e, accepted: accepted);
+    refundDecided(e, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
