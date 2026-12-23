@@ -22,6 +22,8 @@ import '../domain/business_cancel.dart';
 import '../domain/roster_outbox.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_substitute.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// Where rosters are read and attendance is written. The Demo overrides it.
 final sessionRosterPortProvider = Provider<SessionRosterPort>(
@@ -123,10 +125,18 @@ final rosterDayProvider = FutureProvider.autoDispose
       List<RosterDaySession>,
       ({String workspaceId, DateTime day, bool mine})
     >(
-      (ref, key) async {
+      (ref, key) {
         final port = ref.watch(sessionRosterPortProvider);
-        final midnight = await _midnights(ref);
-        return port.day(key.workspaceId, from: midnight(key.day, 0), to: midnight(key.day, 1), mine: key.mine);
+        final read = _midnights(ref).then(
+          (midnight) =>
+              port.day(key.workspaceId, from: midnight(key.day, 0), to: midnight(key.day, 1), mine: key.mine),
+        );
+        return shownWithPractitioners(
+          ref,
+          key.workspaceId,
+          read,
+          (day, keys) => [for (final s in day) recordingRosterDay(s, keys)],
+        );
       },
     );
 
@@ -145,9 +155,9 @@ final rosterTeachesProvider = FutureProvider.autoDispose
 /// The people of one session.
 final sessionRosterProvider = FutureProvider.autoDispose
     .family<SessionRoster, ({String workspaceId, String sessionId})>(
-      (ref, key) async {
+      (ref, key) {
         final port = ref.watch(sessionRosterPortProvider);
-        await _deliverQueued(ref, key.workspaceId);
-        return port.roster(key.workspaceId, key.sessionId);
+        final read = _deliverQueued(ref, key.workspaceId).then((_) => port.roster(key.workspaceId, key.sessionId));
+        return shownWithPractitioners(ref, key.workspaceId, read, recordingRoster);
       },
     );

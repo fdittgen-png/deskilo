@@ -51,6 +51,7 @@ import '../seed/demo_studio_leaders.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
 import 'demo_session_courses.dart';
+import 'demo_session_fees.dart';
 import 'demo_session_notes.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
@@ -65,6 +66,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   practitionerEngagementReaderProvider.overrideWith(
     (ref) => InMemoryPractitionerEngagements(engagements: demoPractitionerEngagements),
   ),
+  // what the freelance teachers among them earn
+  demoSessionFeesOverride(money),
   // the sessions waiting for their engagement, over the same engagements the practitioners' sheets change
   sessionEngagementPortProvider.overrideWith(
     (ref) => InMemorySessionEngagements(

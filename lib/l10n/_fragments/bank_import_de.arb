@@ -56,7 +56,6 @@
   "bankReviewBody": "Ein anderer Auszug enthält eine Bewegung mit demselben Tag, Betrag und denselben Angaben, und die Bank hat keiner von beiden eine Kennung gegeben. Behalten Sie sie, wenn es eine zweite Zahlung ist.",
   "bankReviewKeep": "Behalten",
   "bankReviewDuplicate": "Es ist ein Duplikat",
-  "bankOutTitle": "Die als geleistet erfasste Zahlung",
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankCsvTitle": "Tabelle lesen",
   "bankCsvAccount": "Konto (IBAN)",

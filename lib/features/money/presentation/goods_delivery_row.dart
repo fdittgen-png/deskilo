@@ -3,15 +3,16 @@
 // One delivery on the page of its document: its day, how many lines it took, where it went, who carries it and its code,
 // with the note to print.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../domain/goods_delivery.dart';
-import 'widgets/document_handover_lines.dart' show handoverPrintWords;
+import 'widgets/document_handover_lines.dart' show handoverPrintWords, shownHandoverAddress;
 
 /// The row of [delivery].
-class GoodsDeliveryRow extends StatelessWidget {
+class GoodsDeliveryRow extends ConsumerWidget {
   const GoodsDeliveryRow({super.key, required this.delivery, required this.onPrint, required this.onTrack});
 
   final GoodsDelivery delivery;
@@ -23,10 +24,10 @@ class GoodsDeliveryRow extends StatelessWidget {
   final VoidCallback? onTrack;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final facts = [
-      handoverPrintWords(l10n, delivery.handover).address,
+      handoverPrintWords(l10n, delivery.handover, const [], shownHandoverAddress(ref)).address,
       if (delivery.carriage.carrier.isNotEmpty) l10n.deliveryCarrierLine(delivery.carriage.carrier),
       if (delivery.carriage.trackingCode.isNotEmpty) l10n.deliveryTrackingLine(delivery.carriage.trackingCode),
     ].where((fact) => fact.isNotEmpty);

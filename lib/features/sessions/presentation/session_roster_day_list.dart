@@ -9,6 +9,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -43,7 +45,7 @@ class RosterDayList extends ConsumerWidget {
     final key = (workspaceId: workspaceId, day: day, mine: mine);
     final now = ref.watch(clockProvider).now();
     return AsyncReadBody<List<RosterDaySession>>.part(
-      value: ref.watch(rosterDayProvider(key)),
+      value: ref.watch(rosterDayProvider(key)).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(rosterDayProvider(key)),
       data: (sessions) => sessions.isEmpty
           ? Text(

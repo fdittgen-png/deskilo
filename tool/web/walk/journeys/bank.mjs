@@ -95,24 +95,26 @@ async function takePayments(owner, t) {
   };
   const takePart = async (app) => {
     await openMovement(app, PART);
-    await app.tap(PARTLY + ' · ' + euros(INVOICES[1].total));
-    await app.see(t('invoiceMatchUnder', { missing: euros(STILL_OWED) }));
-    await app.fill(t('invoiceMatchNoteLabel'), 'The rest comes next month');
+    await app.tap(PARTLY);
+    await app.see(t('bankReviewRestOpen', { amount: euros(STILL_OWED) }));
   };
+  const confirmPart = t('bankReviewConfirmPartial', { amount: euros(PART) });
   await owner.measure('Payment of part of an invoice', {
-    fill: async (app) => { await openStatement(app, 3); await takePart(app); }, button: t('bankMatchConfirm'),
+    fill: async (app) => { await openStatement(app, 3); await takePart(app); }, button: confirmPart,
   });
   await owner.step('accepts a payment of part of an invoice', async (app) => {
     await takePart(app);
-    await app.tap(t('bankMatchConfirm'));
+    await app.tap(confirmPart);
     await app.see(t('bankLineMatched', { number: PARTLY }));
   });
-  // The page of the bank gives a payment to one invoice only; what is more than that stays as credit of the customer.
+  // The bank's text names both invoices and their sum is the amount, so both are chosen. The second is taken out here:
+  // what it leaves stays as credit of the customer, and settleSecond spends it.
   await owner.step('settles the first of two invoices with the payment for both', async (app) => {
     await openMovement(app, BOTH);
-    await app.tap(FIRST_OF_TWO + ' · ' + euros(INVOICES[2].total));
+    await app.see(t('bankReviewConfirm', { count: 2, amount: euros(BOTH) }));
+    await app.tap(t('bankReviewRemove', { number: SECOND_OF_TWO }));
     await app.see(t('invoiceMatchOver', { excess: euros(INVOICES[3].total) }));
-    await app.tap(t('bankMatchConfirm'));
+    await app.tap(t('bankReviewConfirm', { count: 1, amount: euros(INVOICES[2].total) }));
     await app.see(t('bankLineAllocated', {
       count: 1, allocated: euros(INVOICES[2].total), credit: euros(INVOICES[3].total),
     }));
@@ -192,9 +194,8 @@ async function refund(owner, t) {
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {
     await openMovement(app, REFUND);
-    await app.see(t('bankOutTitle'));
-    await app.tap(RIVOLI + ' · ' + euros(REFUND));
-    await app.tap(t('bankMatchConfirm'));
+    await app.see(t('bankSplitReviewTitle')); // the bank's text names the credit note, so its refund is chosen
+    await app.tap(t('bankOutConfirmRefund', { amount: euros(REFUND), number: CREDIT_NOTE }));
     await app.see(t('bankLineRefund', { number: CREDIT_NOTE }));
   });
 }

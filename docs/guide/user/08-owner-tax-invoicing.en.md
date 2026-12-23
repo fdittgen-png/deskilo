@@ -962,6 +962,8 @@ You open Invoicing and see what you are owed, what to do next and every customer
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
 - Invoices are never edited or deleted: a wrong one is corrected with a replacement.
+- While the list is still being read it says **Not everything is read yet.** instead of a number, and it counts when all of it is there.
+- In the menu, the number beside **Invoices** counts what waits for you in the invoices of the business. The number beside **My finances** is about your own money only.
 
 **See also:** [Invoice the month](help:user.invoicing.month) · [Follow one invoice](help:user.invoicing.open)
 
@@ -1081,7 +1083,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 1. In [Invoicing](app:/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
-3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
+3. Read **What happened**: issued, whether it was sent by e-mail and when, the due date, each reminder, a payment the customer declared, the payment.
 4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
@@ -1132,6 +1134,7 @@ Reminders are shared by hand in your space, and some are due.
 - A reminder is recorded on its invoice only when it was really shared or sent. A share you closed records nothing.
 - If money received is not assigned yet, the queue asks you to check it first (**Check first: money received and not assigned**): the customer may have paid.
 - When reminders go out by themselves, this entry is not in **To do**; **Rules** sets how they work.
+- **Match** opens the payments of that customer as a page over the reminders; Back returns to them as you left them.
 
 **See also:** [Reminder rules](help:user.money.reminders.rules) · [Automatic reminders](help:user.money.reminders.automatic)
 
@@ -1171,6 +1174,7 @@ A payment is already on the customer's account, for example from the bank statem
 - A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
 - Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
+- **Payments to match** is a page with its own address: Back returns to where you came from. After the last payment it stays open and says that nothing is left to match.
 
 **See also:** [Follow one invoice](help:user.invoicing.open) · [A customer's page and statement](help:user.invoicing.customer)
 
@@ -1426,6 +1430,7 @@ You hand the year's invoices and payments to your accountant.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
+- The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
 

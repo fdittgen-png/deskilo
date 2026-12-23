@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -30,9 +32,10 @@ class ScheduleSupplierField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final active =
-        ref.watch(scheduleSuppliersProvider(workspaceId)).value ??
-        const <Supplier>[];
+    final offered = ref.watch(scheduleSuppliersProvider(workspaceId));
+    // read again with every change of the suppliers: the choice stays meanwhile, unless the app is filmed
+    final shown = ref.watch(keepsShownPeopleProvider) ? offered : offered.settledRead;
+    final active = shown.value ?? const <Supplier>[]; // empty-ok: without suppliers the field is left out
     if (active.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     return Padding(
@@ -60,7 +63,7 @@ String? scheduleSupplierName(
 ) {
   if (supplierId == null) return null;
   for (final s
-      in ref.watch(suppliersProvider(workspaceId)).value ??
+      in ref.watch(suppliersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ??
           const <Supplier>[]) {
     if (s.id == supplierId) return s.name;
   }

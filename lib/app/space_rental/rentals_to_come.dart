@@ -13,6 +13,7 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
+import '../../core/state/keeps_shown_people.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
 import '../../core/trace/guarded.dart';
@@ -146,7 +147,7 @@ class RentalsToCome extends ConsumerWidget {
       for (final p in ref.watch(rentablePlacesProvider).value ?? const <RentablePlace>[]) p.place.id: p.path, // empty-ok: names only
     };
     final customers = {
-      for (final c in ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]) c.subjectId: c.displayName, // empty-ok: names only
+      for (final c in ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const <BillingParty>[]) c.subjectId: c.displayName, // empty-ok: names only
     };
     String whenOf(_Row r) => switch ((r.startsAt, r.endsAt)) {
       (final start?, final end?) => bookingDayAndRangeText(

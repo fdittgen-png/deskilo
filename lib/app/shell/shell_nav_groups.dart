@@ -164,6 +164,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
         'drawer-purchase-approvals',
         'drawer-purchases-to-pay',
         'drawer-suppliers',
+        'drawer-fee-statements',
       ],
     ),
     // Every item, stock, warehouse and logistics page and setting, in one

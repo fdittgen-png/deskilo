@@ -7,6 +7,8 @@ import '../data/supabase_purchase_decision_reads.dart';
 import '../domain/own_decision.dart';
 import '../domain/purchase_approval_reads.dart';
 import 'credit_providers.dart';
+import 'recorded_purchases.dart';
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 export 'credit_providers.dart' show purchaseApprovalAccessProvider;
 
@@ -28,6 +30,7 @@ final purchaseApprovalPageProvider = FutureProvider.autoDispose
           .page(key.workspaceId, after: key.after);
     }, name: 'purchaseApprovalPageProvider');
 
+/// One document waiting for a decision, as the pages show it: its supplier is invented while the app is filmed.
 final purchaseApprovalDetailProvider = FutureProvider.autoDispose
     .family<PurchaseApprovalDetail, ({String workspaceId, String purchaseId})>((
       ref,
@@ -44,7 +47,17 @@ final purchaseApprovalDetailProvider = FutureProvider.autoDispose
       );
       final reads = ref.watch(purchaseApprovalReadsProvider);
       await pendingPage;
-      return reads.detail(key.workspaceId, key.purchaseId);
+      return shownWithSuppliers(
+        ref,
+        key.workspaceId,
+        reads.detail(key.workspaceId, key.purchaseId),
+        (sent, keys) => PurchaseApprovalDetail(
+          detail: recordingPurchaseDetail(sent.detail, keys),
+          canApprove: sent.canApprove,
+          canReject: sent.canReject,
+          fx: sent.fx,
+        ),
+      );
     }, name: 'purchaseApprovalDetailProvider');
 
 /// Where the decision on a purchase document is read.

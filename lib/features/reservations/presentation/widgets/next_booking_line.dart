@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../domain/reservation.dart';
 import '../seat_tap/seat_tap_features.dart' show memberNamesProvider;
 
@@ -23,7 +25,7 @@ class NextBookingLine extends ConsumerWidget {
     final at = next?.startsAt ?? cap;
     if (at == null) return const SizedBox.shrink();
     final from = ref.watch(appFormatProvider).time(at);
-    final name = ref.watch(memberNamesProvider).value?[next?.memberId] ?? '';
+    final name = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value?[next?.memberId] ?? '';
     if (name.isEmpty) {
       return Text(context.l10n.planCappedByNext(from), style: Theme.of(context).textTheme.bodySmall);
     }

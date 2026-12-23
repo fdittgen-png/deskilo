@@ -15,6 +15,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -91,6 +92,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   /// The day shown alone, as its chip names it; null shows every day of the page.
   DateTime? day;
+  /// How many reads were begun: only the last one may answer.
+  int _reads = 0;
   /// The last refusal that has a way on: what it says, and the action that opens Classes at its [session]. It stands in
   /// this window, because a snack bar lies on the page below, where the window covers its action.
   ({String session, String text, String label, VoidCallback go})? wayOn;
@@ -102,13 +105,15 @@ class _DirectoryState extends ConsumerState<_Directory> {
     unawaited(load());
   }
 
+  /// Reads the page; an answer that comes after a later read was begun is dropped, for it may carry other names.
   Future<void> load() async {
-    final next = await AsyncValue.guard(() => directory.read(offset, booking: widget.booking));
+    final read = ++_reads;
+    final next = await AsyncValue.guard(() => ref.read(classFeedReaderProvider(widget.workspace))(offset, booking: widget.booking));
     // the failure is shown by the read body; here it is only traced
     if (next.error case final error?) {
       TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: next.stackTrace);
     }
-    if (mounted) setState(() => feed = next);
+    if (mounted && read == _reads) setState(() => feed = next);
   }
 
   /// Reads the page [delta] rows on (0: the same page again), whatever was sent or bought before, and frees the
@@ -255,6 +260,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   @override
   Widget build(BuildContext context) {
+    // the page holds what it read: it reads again under the names of the new mode
+    ref.listen(recordingPrivacyProvider, (_, _) => unawaited(reload()));
     return Material(
       child: SafeArea(
         child: Column(children: [

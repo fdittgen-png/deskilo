@@ -353,6 +353,23 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
 
+<!-- anchor: user.sessions.my-fees -->
+### My fees
+
+**Audience:** Member
+
+A freelance teacher reads here what their sessions of a month earned them, as soon as the business has confirmed the statement.
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
+
+**Good to know**
+
+- You read your own lines only: nothing of another teacher, and nothing of the business's figures.
+- If something is wrong, tell the business. A confirmed month does not change: the correction stands on the next statement.
+
 <!-- anchor: user.profile.profiles -->
 ### Profiles: one account, several spaces
 

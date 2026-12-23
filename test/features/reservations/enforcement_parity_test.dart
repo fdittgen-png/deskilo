@@ -205,7 +205,7 @@ void main() {
         throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk11)),
       );
       repo.allowPastBookings = true;
-      final id = await repo.kioskAct(
+      final answer = await repo.kioskAct(
         workspaceId: 'ws-1',
         badgeToken: 'badge-1',
         action: 'reserve',
@@ -213,13 +213,13 @@ void main() {
         startsAt: _dayOffset(-1, 8),
         endsAt: _dayOffset(-1, 12),
       );
-      expect(id, isNotEmpty);
+      expect(answer.reservationId, isNotEmpty);
     });
 
     test('a walk-up EARLIER THE SAME DAY still passes at the kiosk — '
         'the guard is day-level, not instant-level', () async {
       final repo = FakeReservationRepository();
-      final id = await repo.kioskAct(
+      final answer = await repo.kioskAct(
         workspaceId: 'ws-1',
         badgeToken: 'badge-1',
         action: 'check_in',
@@ -227,7 +227,7 @@ void main() {
         startsAt: _at(8),
         endsAt: _at(12),
       );
-      expect(id, isNotEmpty);
+      expect(answer.reservationId, isNotEmpty);
     });
 
     test('the outside-hours mode reaches the kiosk too', () async {

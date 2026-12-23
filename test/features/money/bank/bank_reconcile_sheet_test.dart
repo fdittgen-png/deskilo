@@ -116,7 +116,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Reconciled with a recorded payment'),
+      // The page says it too, so the movement itself is asked.
+      find.descendant(of: find.byType(BankLinesView), matching: find.textContaining('Reconciled with a recorded payment')),
       findsOneWidget,
     );
     expect(

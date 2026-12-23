@@ -2,9 +2,11 @@
   "@@locale": "fr",
   "consumptionAdd": "Ajouter une consommation",
   "consumptionAddForMember": "Ajouter un service pour {name}",
-  "consumptionPeriodLabel": "Période de facturation (AAAA-MM)",
   "consumptionNoServices": "Aucun service actif à enregistrer.",
   "consumptionRecorded": "Consommation enregistrée — en attente de confirmation.",
   "eventTypeServiceCharge": "Service",
-  "eventServiceChargeTitle": "{name} ×{quantity} — {amount}"
+  "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
+  "consumptionAddFor": "Ajouter {price}",
+  "consumptionChooseService": "Choisissez un service",
+  "consumptionOtherMonth": "Un autre mois"
 }

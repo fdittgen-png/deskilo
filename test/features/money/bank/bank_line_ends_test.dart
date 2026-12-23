@@ -18,9 +18,13 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_line_decisions.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_payer_dialog.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -223,7 +227,7 @@ void main() {
   });
 
   group('on the work list', () {
-    Future<void> pump(WidgetTester tester) async {
+    Future<void> pump(WidgetTester tester, {List<BillingParty> parties = const []}) async {
       tester.view.physicalSize = const Size(1200, 3000);
       addTearDown(tester.view.resetPhysicalSize);
       final statement = (await bank.fetchStatements('ws-1')).single;
@@ -235,6 +239,8 @@ void main() {
             invoiceMatchesProvider.overrideWith((ref) async => const {}),
             workspaceMembersProvider.overrideWith((ref) async => const [_customer]),
             memberNamesProvider.overrideWith((ref) async => {'member-7': 'Studio Lumen'}),
+            billingCustomersReadableProvider.overrideWithValue(parties.isNotEmpty),
+            billingCustomersProvider.overrideWith((ref, workspaceId) async => parties),
           ],
           child: MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -248,10 +254,36 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> tapLine(WidgetTester tester, int position) async {
-      await tester.tap(find.byKey(ValueKey('bank-line-tile-${(await lineAt(position)).id}')));
+    /// Taps [what] and waits until the page stands still.
+    Future<void> press(WidgetTester tester, Finder what) async {
+      await tester.tap(what);
       await tester.pumpAndSettle();
     }
+
+    Future<void> tapLine(WidgetTester tester, int position) async => press(tester, find.byKey(ValueKey('bank-line-tile-${(await lineAt(position)).id}')));
+
+    testWidgets('a customer who is no member is found by name beside a similar one, and gets the payment', (tester) async {
+      await pump(
+        tester,
+        parties: const [
+          BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDraft(company: 'Studio Lumière')),
+          BillingParty(subjectId: 'c-2', revision: 1, draft: BillingPartyDraft(company: 'Atelier Nord')),
+        ],
+      );
+      bank.memberName = (id) => id == 'c-1' ? 'Studio Lumière' : '';
+      await tapLine(tester, 1);
+      await press(tester, find.byKey(const ValueKey('bank-match-as-payment')));
+      await tester.enterText(find.byKey(const ValueKey('bank-payer-search')), 'studio lum');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('bank-payer-c-2')), findsNothing);
+      expect(find.byKey(const ValueKey('bank-payer-member-7')), findsOneWidget, reason: 'the similar name is a row of its own');
+      await press(tester, find.byKey(const ValueKey('bank-payer-c-1')));
+      await press(tester, find.byKey(const ValueKey('bank-payer-confirm')));
+      final line = await lineAt(1);
+      expect((line.status, line.paymentMemberId), (BankLineStatus.recorded, 'c-1'));
+      expect(money.ledger.single.memberId, 'c-1');
+      expect(find.textContaining("Studio Lumière's payment, to assign in Invoices"), findsOneWidget);
+    });
 
     testWidgets('money in becomes the customer\'s payment, then is taken back', (tester) async {
       await pump(tester);
@@ -261,8 +293,6 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));
       await tester.pumpAndSettle();
       expect(find.text('Choose the customer.'), findsOneWidget, reason: 'nothing is sent without a customer');
-      await tester.tap(find.byKey(const ValueKey('bank-payer-member')));
-      await tester.pumpAndSettle();
       await tester.tap(find.text('Studio Lumen').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));
@@ -284,6 +314,8 @@ void main() {
       await pump(tester);
       await tapLine(tester, 2);
       expect(find.textContaining("suggested: the supplier's name"), findsOneWidget);
+      // The amount and the name propose it; only its number in the text ticks it.
+      await press(tester, find.textContaining("suggested: the supplier's name"));
       await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));
       await tester.pumpAndSettle();
       expect((await lineAt(2)).status, BankLineStatus.reconciled);

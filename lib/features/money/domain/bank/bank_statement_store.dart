@@ -204,10 +204,13 @@ abstract interface class BankStatementRepository {
 
   /// BK1 (#5204) -- money out still open is the refund paid on the credit
   /// note [invoiceId], refunded for its amount: the line names it and no
-  /// payment out is written. The same [requestId] again changes nothing.
+  /// payment out is written. [refundId] names the recorded part it paid; null
+  /// for a refund recorded without one. The same [requestId] again changes
+  /// nothing.
   Future<BankLineStatus?> reconcileRefund(
     String lineId, {
     required String invoiceId,
+    String? refundId,
     required String requestId,
   });
 
