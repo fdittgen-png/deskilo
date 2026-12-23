@@ -48794,22 +48794,10 @@
       }
     }
   },
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
-  "@projectsEntryLine": {
-    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
+  "projectsEntryAmounts": "Net sale {sale} · Gross cost {cost}",
+  "@projectsEntryAmounts": {
+    "description": "An entry on a project: its price and its cost",
     "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "clock": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      },
-      "supplier": {
-        "type": "String"
-      },
       "sale": {
         "type": "String"
       },
@@ -48854,10 +48842,6 @@
   "@projectsFieldEnd": {
     "description": "Label of a project's last-day field."
   },
-  "projectsFieldMinutes": "Minutes",
-  "@projectsFieldMinutes": {
-    "description": "Label of the minutes field of time or an event."
-  },
   "projectsFieldName": "Name",
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
@@ -48878,6 +48862,10 @@
   "@projectsFieldSupplier": {
     "description": "Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one."
   },
+  "projectsFieldTime": "Time",
+  "@projectsFieldTime": {
+    "description": "The label of the field that takes how long a piece of work took"
+  },
   "projectsFieldWorkType": "Work type",
   "@projectsFieldWorkType": {
     "description": "Label of the field naming the kind of work of billable time."
@@ -48885,6 +48873,27 @@
   "projectsGone": "This project no longer exists.",
   "@projectsGone": {
     "description": "Shown on a project's page when the project it names is not among the business's projects."
+  },
+  "projectsHours": "{hours} h",
+  "@projectsHours": {
+    "description": "A length of time in hours",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsHoursMinutes": "{hours} h {minutes} min",
+  "@projectsHoursMinutes": {
+    "description": "A length of time in hours and minutes",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
   },
   "projectsInvoice": "Invoice time and sales",
   "@projectsInvoice": {
@@ -48921,6 +48930,15 @@
   "projectsMenu": "Projects",
   "@projectsMenu": {
     "description": "Entry of the Sales menu that opens the freelance projects."
+  },
+  "projectsMinutes": "{minutes} min",
+  "@projectsMinutes": {
+    "description": "A length of time under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
   },
   "projectsMore": "More",
   "@projectsMore": {
@@ -49028,9 +49046,41 @@
   "@projectsSuppliersLoading": {
     "description": "Under the supplier list while it is read"
   },
+  "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeHint": {
+    "description": "Under the empty time field"
+  },
   "projectsTimeInvalid": "Choose a valid local time",
   "@projectsTimeInvalid": {
     "description": "Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone."
+  },
+  "projectsTimeRead": "= {time}",
+  "@projectsTimeRead": {
+    "description": "Under the time field: how it was read",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeReadDays": "{count, plural, =1{1 day} other{{days} days}} = {time}",
+  "@projectsTimeReadDays": {
+    "description": "Under the time field: days typed and the hours they mean",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      },
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeUnread": {
+    "description": "The time field could not read what was typed"
   },
   "projectsTitle": "Projects · {currency}",
   "@projectsTitle": {
@@ -49063,7 +49113,7 @@
   },
   "projectsWholeNumber": "Enter a positive whole number",
   "@projectsWholeNumber": {
-    "description": "Shown under a project field that needs a positive whole number."
+    "description": "The problem under a number that must be whole"
   },
   "provenanceFromTemplate": "From template «{name}»",
   "@provenanceFromTemplate": {

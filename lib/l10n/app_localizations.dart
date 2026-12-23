@@ -57672,18 +57672,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
   String projectsEntriesOutside(int count);
 
-  /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
+  /// An entry on a project: its price and its cost
   ///
   /// In en, this message translates to:
-  /// **'{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}'**
-  String projectsEntryLine(
-    String day,
-    String clock,
-    String minutes,
-    String supplier,
-    String sale,
-    String cost,
-  );
+  /// **'Net sale {sale} · Gross cost {cost}'**
+  String projectsEntryAmounts(String sale, String cost);
 
   /// Title of a project entry: its kind and its name.
   ///
@@ -57727,12 +57720,6 @@ abstract class AppLocalizations {
   /// **'End'**
   String get projectsFieldEnd;
 
-  /// Label of the minutes field of time or an event.
-  ///
-  /// In en, this message translates to:
-  /// **'Minutes'**
-  String get projectsFieldMinutes;
-
   /// Label of the field naming a project or a project entry.
   ///
   /// In en, this message translates to:
@@ -57763,6 +57750,12 @@ abstract class AppLocalizations {
   /// **'Supplier · Deskilo or external'**
   String get projectsFieldSupplier;
 
+  /// The label of the field that takes how long a piece of work took
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get projectsFieldTime;
+
   /// Label of the field naming the kind of work of billable time.
   ///
   /// In en, this message translates to:
@@ -57774,6 +57767,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This project no longer exists.'**
   String get projectsGone;
+
+  /// A length of time in hours
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String projectsHours(String hours);
+
+  /// A length of time in hours and minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String projectsHoursMinutes(String hours, String minutes);
 
   /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
   ///
@@ -57828,6 +57833,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Projects'**
   String get projectsMenu;
+
+  /// A length of time under an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String projectsMinutes(String minutes);
 
   /// Opens the fields of a project that are rarely needed
   ///
@@ -57948,11 +57959,35 @@ abstract class AppLocalizations {
   /// **'Loading suppliers…'**
   String get projectsSuppliersLoading;
 
+  /// Under the empty time field
+  ///
+  /// In en, this message translates to:
+  /// **'For example 2 d, 7.5 h, 1:30 or 90 min'**
+  String get projectsTimeHint;
+
   /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
   ///
   /// In en, this message translates to:
   /// **'Choose a valid local time'**
   String get projectsTimeInvalid;
+
+  /// Under the time field: how it was read
+  ///
+  /// In en, this message translates to:
+  /// **'= {time}'**
+  String projectsTimeRead(String time);
+
+  /// Under the time field: days typed and the hours they mean
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{days} days}} = {time}'**
+  String projectsTimeReadDays(num count, String days, String time);
+
+  /// The time field could not read what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Write the time like 2 d, 7.5 h, 1:30 or 90 min'**
+  String get projectsTimeUnread;
 
   /// Title of the projects page; currency is the workspace's currency code.
   ///
@@ -57990,7 +58025,7 @@ abstract class AppLocalizations {
   /// **'∞'**
   String get projectsUnlimited;
 
-  /// Shown under a project field that needs a positive whole number.
+  /// The problem under a number that must be whole
   ///
   /// In en, this message translates to:
   /// **'Enter a positive whole number'**

@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
-import '../../../core/ui/date_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
+import '../domain/project_time.dart';
 import 'project_words.dart';
 
 /// The keys of the editor's fields, under which each one's problem is said.
@@ -74,7 +74,7 @@ class ProjectEditorState {
     day = DateTime.parse(event.day);
     final at = event.atTime;
     if (at != null) this.at = TimeOfDay.fromDateTime(projectWall(calendar, at));
-    fields[ProjectField.minutes].text = '${event.minutes}';
+    fields[ProjectField.minutes].text = projectTimeInput(event.minutes);
     fields[ProjectField.label].text = event.label;
   }
 
@@ -127,7 +127,7 @@ class ProjectEditorState {
     }
   }
 
-  /// Time and events take minutes and a start time.
+  /// Time and events take how long they last and a start time.
   bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
 
   /// Time and sales carry the customer's price; their supplier is optional.
@@ -197,7 +197,9 @@ class ProjectEditorState {
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
     }
-    if (timed) check(ProjectField.minutes, whole: true);
+    if (timed && readProjectMinutes(fields.text(ProjectField.minutes)) == null) {
+      errors[ProjectField.minutes] = l10n.projectsTimeUnread;
+    }
     if (sold) check(ProjectField.sell, money: true);
     if (supplied && !sold && supplier == null) {
       errors[ProjectField.supplier] = l10n.projectsChooseSupplier;
@@ -236,7 +238,7 @@ class ProjectEditorState {
     label: fields.text(ProjectField.label),
     day: day,
     atTime: start,
-    minutes: timed ? int.parse(fields.text(ProjectField.minutes)) : 1,
+    minutes: timed ? readProjectMinutes(fields.text(ProjectField.minutes))! : 1,
     supplier: supplier,
     sell: _amount(ProjectField.sell),
     cost: supplier == null ? null : _amount(ProjectField.cost),

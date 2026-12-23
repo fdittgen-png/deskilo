@@ -37249,15 +37249,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String projectsEntryLine(
-    String day,
-    String clock,
-    String minutes,
-    String supplier,
-    String sale,
-    String cost,
-  ) {
-    return '$day $clock · $minutes min  $supplier\nVendita netta $sale · Costo lordo $cost';
+  String projectsEntryAmounts(String sale, String cost) {
+    return 'Vendita netta $sale · Costo lordo $cost';
   }
 
   @override
@@ -37284,9 +37277,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsFieldEnd => 'Fine';
 
   @override
-  String get projectsFieldMinutes => 'Minuti';
-
-  @override
   String get projectsFieldName => 'Nome';
 
   @override
@@ -37302,10 +37292,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsFieldSupplier => 'Fornitore · Deskilo o esterno';
 
   @override
+  String get projectsFieldTime => 'Tempo';
+
+  @override
   String get projectsFieldWorkType => 'Tipo di lavoro';
 
   @override
   String get projectsGone => 'Questo progetto non esiste più.';
+
+  @override
+  String projectsHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String projectsHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
 
   @override
   String get projectsInvoice => 'Fatturare tempo e vendite';
@@ -37333,6 +37336,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get projectsMenu => 'Progetti';
+
+  @override
+  String projectsMinutes(String minutes) {
+    return '$minutes min';
+  }
 
   @override
   String get projectsMore => 'Altro';
@@ -37403,7 +37411,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get projectsSuppliersLoading => 'Caricamento dei fornitori…';
 
   @override
+  String get projectsTimeHint => 'Per esempio 2 g, 7,5 h, 1:30 o 90 min';
+
+  @override
   String get projectsTimeInvalid => 'Scegli un’ora locale valida';
+
+  @override
+  String projectsTimeRead(String time) {
+    return '= $time';
+  }
+
+  @override
+  String projectsTimeReadDays(num count, String days, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$days giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0 = $time';
+  }
+
+  @override
+  String get projectsTimeUnread =>
+      'Scriva il tempo come 2 g, 7,5 h, 1:30 o 90 min';
 
   @override
   String projectsTitle(String currency) {

@@ -101,6 +101,9 @@ class ProjectEntry {
   /// The sales draft and the supplier bill made from it, once made.
   final String? invoice, bill;
 
+  /// It lasts a time; a sale, a purchase and a person have none.
+  bool get timed => kind == ProjectKind.time || kind == ProjectKind.event;
+
   /// No document was made from it yet: it may still be billed or removed.
   bool get open => invoice == null && bill == null;
 

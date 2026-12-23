@@ -2,10 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/business_calendar.dart';
 import '../domain/project.dart';
 import 'project_contacts.dart';
+import 'project_time_words.dart';
 import 'project_words.dart';
 
 /// One entry of the open project: what it is, when, its prices, and what
@@ -38,14 +40,18 @@ class ProjectEntryCard extends ConsumerWidget {
               l10n.projectsEntryTitle(projectKindName(l10n, e.kind), e.label),
             ),
             subtitle: Text(
-              l10n.projectsEntryLine(
-                e.day,
-                projectEntryClock(ref.watch(businessCalendarProvider), e),
-                '${e.minutes}',
-                supplier ?? '',
-                e.sell?.toString() ?? l10n.projectsNoValue,
-                e.cost?.toString() ?? l10n.projectsNoValue,
-              ),
+              [
+                [
+                  e.day,
+                  if (e.atTime != null) projectEntryClock(ref.watch(businessCalendarProvider), e),
+                  if (e.timed) projectTimeText(l10n, appFormatOf(context), e.minutes),
+                  ?supplier,
+                ].join(' · '),
+                l10n.projectsEntryAmounts(
+                  e.sell?.toString() ?? l10n.projectsNoValue,
+                  e.cost?.toString() ?? l10n.projectsNoValue,
+                ),
+              ].join('\n'),
             ),
           ),
           Wrap(

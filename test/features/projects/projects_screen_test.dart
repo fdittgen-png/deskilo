@@ -19,6 +19,9 @@ Future<void> _openProject(WidgetTester tester) async {
   await settle(tester);
 }
 
+/// The card of the entry [id].
+Finder _card(String id) => find.byKey(ValueKey('project-entry-$id'));
+
 void main() {
   testWidgets('the table reads the projects; an open one shows its figures '
       'and entries, and Back returns to the table', (tester) async {
@@ -48,6 +51,16 @@ void main() {
     await settle(tester);
     expect(find.byType(ProjectRecordScreen), findsNothing);
     expect(find.text('Website'), findsOneWidget);
+  });
+
+  testWidgets('an entry says its time in hours; a sale has none', (tester) async {
+    await pumpProjects(
+      tester,
+      FakeProjectDoor(entries: [entry('t-1', 'Time', minutes: 960), entry('s-1', 'Sale', minutes: 1, sell: 50)]),
+      at: '/money/projects/p-1',
+    );
+    expect(find.descendant(of: _card('t-1'), matching: find.textContaining('16 h')), findsOneWidget);
+    expect(find.descendant(of: _card('s-1'), matching: find.textContaining(RegExp(r'\b1 min|\bh\b'))), findsNothing);
   });
 
   testWidgets('on a phone each project is a card with its line', (tester) async {

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -20,6 +21,7 @@ import '../domain/project.dart';
 import '../domain/project_rules.dart';
 import 'project_editor_state.dart';
 import 'project_people_fields.dart';
+import 'project_time_words.dart';
 import 'project_words.dart';
 
 
@@ -198,10 +200,13 @@ List<Widget> _timeFields(
 ) {
   final l10n = context.l10n;
   return [
-    _number(
-      editor,
-      ProjectField.minutes,
-      l10n.projectsFieldMinutes,
+    AppTextField(
+      key: const ValueKey('project-field-minutes'),
+      controller: editor.fields[ProjectField.minutes],
+      fieldKey: ProjectField.minutes,
+      label: l10n.projectsFieldTime,
+      helper: projectTimeReading(l10n, appFormatOf(context), editor.fields.text(ProjectField.minutes)),
+      onChanged: (_) => refresh(),
     ),
     Builder(
       builder: (context) => TextButton(

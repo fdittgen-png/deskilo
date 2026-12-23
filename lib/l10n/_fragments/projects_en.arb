@@ -119,30 +119,6 @@
       }
     }
   },
-  "projectsEntryLine": "{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}",
-  "@projectsEntryLine": {
-    "description": "Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.",
-    "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "clock": {
-        "type": "String"
-      },
-      "minutes": {
-        "type": "String"
-      },
-      "supplier": {
-        "type": "String"
-      },
-      "sale": {
-        "type": "String"
-      },
-      "cost": {
-        "type": "String"
-      }
-    }
-  },
   "projectsReviewInvoice": "Review invoice",
   "@projectsReviewInvoice": {
     "description": "Button that opens the sales invoice made from a project entry."
@@ -231,10 +207,6 @@
   "@projectsEndHelper": {
     "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
   },
-  "projectsFieldMinutes": "Minutes",
-  "@projectsFieldMinutes": {
-    "description": "Label of the minutes field of time or an event."
-  },
   "projectsShowOnCalendar": "Show on calendar (optional)",
   "@projectsShowOnCalendar": {
     "description": "Button choosing the optional start time that shows billable time on the calendar."
@@ -286,10 +258,6 @@
   "projectsRequired": "Required",
   "@projectsRequired": {
     "description": "Shown under a project field that must be filled."
-  },
-  "projectsWholeNumber": "Enter a positive whole number",
-  "@projectsWholeNumber": {
-    "description": "Shown under a project field that needs a positive whole number."
   },
   "projectsAmount": "Use a positive amount with up to two decimals",
   "@projectsAmount": {
@@ -360,5 +328,69 @@
   "projectsEndBeforeStart": "The end is before the start",
   "@projectsEndBeforeStart": {
     "description": "Said under the end of a project when it lies before its start"
+  },
+  "projectsFieldTime": "Time",
+  "@projectsFieldTime": {
+    "description": "The label of the field that takes how long a piece of work took"
+  },
+  "projectsTimeHint": "For example 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeHint": {
+    "description": "Under the empty time field"
+  },
+  "projectsTimeUnread": "Write the time like 2 d, 7.5 h, 1:30 or 90 min",
+  "@projectsTimeUnread": {
+    "description": "The time field could not read what was typed"
+  },
+  "projectsTimeRead": "= {time}",
+  "@projectsTimeRead": {
+    "description": "Under the time field: how it was read",
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "projectsTimeReadDays": "{count, plural, =1{1 day} other{{days} days}} = {time}",
+  "@projectsTimeReadDays": {
+    "description": "Under the time field: days typed and the hours they mean",
+    "placeholders": {
+      "count": {"type": "num"},
+      "days": {"type": "String"},
+      "time": {"type": "String"}
+    }
+  },
+  "projectsHours": "{hours} h",
+  "@projectsHours": {
+    "description": "A length of time in hours",
+    "placeholders": {
+      "hours": {"type": "String"}
+    }
+  },
+  "projectsHoursMinutes": "{hours} h {minutes} min",
+  "@projectsHoursMinutes": {
+    "description": "A length of time in hours and minutes",
+    "placeholders": {
+      "hours": {"type": "String"},
+      "minutes": {"type": "String"}
+    }
+  },
+  "projectsEntryAmounts": "Net sale {sale} · Gross cost {cost}",
+  "@projectsEntryAmounts": {
+    "description": "An entry on a project: its price and its cost",
+    "placeholders": {
+      "sale": {"type": "String"},
+      "cost": {"type": "String"}
+    }
+  },
+  "projectsWholeNumber": "Enter a positive whole number",
+  "@projectsWholeNumber": {
+    "description": "The problem under a number that must be whole"
+  },
+  "projectsMinutes": "{minutes} min",
+  "@projectsMinutes": {
+    "description": "A length of time under an hour",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
   }
 }

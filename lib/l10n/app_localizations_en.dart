@@ -36921,15 +36921,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String projectsEntryLine(
-    String day,
-    String clock,
-    String minutes,
-    String supplier,
-    String sale,
-    String cost,
-  ) {
-    return '$day $clock · $minutes min  $supplier\nNet sale $sale · Gross cost $cost';
+  String projectsEntryAmounts(String sale, String cost) {
+    return 'Net sale $sale · Gross cost $cost';
   }
 
   @override
@@ -36956,9 +36949,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldEnd => 'End';
 
   @override
-  String get projectsFieldMinutes => 'Minutes';
-
-  @override
   String get projectsFieldName => 'Name';
 
   @override
@@ -36974,10 +36964,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldSupplier => 'Supplier · Deskilo or external';
 
   @override
+  String get projectsFieldTime => 'Time';
+
+  @override
   String get projectsFieldWorkType => 'Work type';
 
   @override
   String get projectsGone => 'This project no longer exists.';
+
+  @override
+  String projectsHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String projectsHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
 
   @override
   String get projectsInvoice => 'Invoice time and sales';
@@ -37005,6 +37008,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsMenu => 'Projects';
+
+  @override
+  String projectsMinutes(String minutes) {
+    return '$minutes min';
+  }
 
   @override
   String get projectsMore => 'More';
@@ -37075,7 +37083,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsSuppliersLoading => 'Loading suppliers…';
 
   @override
+  String get projectsTimeHint => 'For example 2 d, 7.5 h, 1:30 or 90 min';
+
+  @override
   String get projectsTimeInvalid => 'Choose a valid local time';
+
+  @override
+  String projectsTimeRead(String time) {
+    return '= $time';
+  }
+
+  @override
+  String projectsTimeReadDays(num count, String days, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0 = $time';
+  }
+
+  @override
+  String get projectsTimeUnread =>
+      'Write the time like 2 d, 7.5 h, 1:30 or 90 min';
 
   @override
   String projectsTitle(String currency) {

@@ -207,11 +207,11 @@ void main() {
     await _type(tester, 'minutes', '0');
     await _type(tester, 'sell', '80.123');
     await _tap(tester, 'project-editor-save');
-    expect(find.text(en.projectsWholeNumber), findsOneWidget);
+    expect(find.text(en.projectsTimeUnread), findsOneWidget);
     expect(find.text(en.projectsAmount), findsOneWidget);
     expect(door.callsOf('add'), isEmpty);
 
-    await _type(tester, 'minutes', '90');
+    await _type(tester, 'minutes', '90 min');
     await _type(tester, 'sell', '80');
     await _tap(tester, 'project-editor-save');
     final filed = door.callsOf('add').single.$2;
@@ -222,6 +222,29 @@ void main() {
     expect(filed['sell'], '80');
     expect(filed['supplier'], isNull);
     expect(filed['at_time'], isNull);
+  });
+
+  testWidgets('a time is typed as people write it, shown as it was read and filed as its minutes', (tester) async {
+    final door = FakeProjectDoor();
+    await pumpProjects(tester, door, at: '/money/projects/p-1', clock: _on(12));
+    await _tap(tester, 'project-add-time');
+    await _type(tester, 'label', 'Design');
+    await _type(tester, 'sell', '80');
+
+    await _type(tester, 'minutes', 'two days');
+    await _tap(tester, 'project-editor-save');
+    expect(find.text('Write the time like 2 d, 7.5 h, 1:30 or 90 min'), findsOneWidget);
+    expect(door.callsOf('add'), isEmpty);
+
+    await _type(tester, 'minutes', '1:30');
+    await settle(tester);
+    expect(find.text('= 1.5 h'), findsOneWidget);
+
+    await _type(tester, 'minutes', '2 d');
+    await settle(tester);
+    expect(find.text('2 days = 16 h'), findsOneWidget);
+    await _tap(tester, 'project-editor-save');
+    expect(door.callsOf('add').single.$2['minutes'], 960);
   });
 
   testWidgets('a purchase needs its supplier and the supplier\'s price', (
@@ -259,7 +282,7 @@ void main() {
     await _tap(tester, 'projects-schedule-event');
 
     await _type(tester, 'label', 'Kickoff');
-    await _type(tester, 'minutes', '30');
+    await _type(tester, 'minutes', '30 min');
     await _tap(tester, 'project-editor-save');
     expect(find.text(en.projectsChooseProject), findsOneWidget);
     expect(find.byKey(const ValueKey('project-time-problem')), findsOneWidget);
