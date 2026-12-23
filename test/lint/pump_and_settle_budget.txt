@@ -161,7 +161,7 @@
 17 test/features/money/invoicing_wizard_test.dart
 31 test/features/money/legal_identity_test.dart
 13 test/features/money/member_tax_certificates_test.dart
-40 test/features/money/money_screen_test.dart
+38 test/features/money/money_screen_test.dart
 44 test/features/money/my_finances_selection_test.dart
 16 test/features/money/number_sequences_screen_test.dart
 12 test/features/money/payment_terms_test.dart

@@ -30,36 +30,6 @@ class _ReviewedGrowth {
 // after recording the new baseline: the writer preserves its rationale in the
 // baseline file as a retained, validated audit comment.
 const _reviewedGrowth = <String, _ReviewedGrowth>{
-  'test/features/money/carnets_test.dart': _ReviewedGrowth(
-    0,
-    12,
-    'a carnet is sold through its list: the page, the sheet, the choice and the sale each settle once before the amount on the button or the answer is read',
-    '51 tests of the money sheets in under a minute locally',
-  ),
-  'test/features/money/consumption_sheet_test.dart': _ReviewedGrowth(
-    0,
-    12,
-    'a service is chosen from a menu, its quantity changed and its month stepped; each settles once before the amount on the button is read',
-    '51 tests of the money sheets in under a minute locally',
-  ),
-  'test/features/money/price_negotiations_test.dart': _ReviewedGrowth(
-    18,
-    34,
-    'the price table at three widths: a row is brought by a menu, typed into and sent; the menu, its choice and the sheet each settle once before a price is read',
-    '51 tests of the money sheets in under a minute locally',
-  ),
-  'test/features/money/supply_expense_test.dart': _ReviewedGrowth(
-    0,
-    11,
-    'the service of the sheet is chosen from a menu, which opens and closes before the amount is read',
-    'two settles of a menu animation',
-  ),
-  'test/features/reservations/booking_review_test.dart': _ReviewedGrowth(
-    0,
-    14,
-    'what a booking uses is read under the choice, for oneself and for a member, after a moved start and at three widths; each opening and each choice settles once',
-    'part of 43 booking tests in under a minute locally',
-  ),
 };
 
 List<String> _growthFailures(
