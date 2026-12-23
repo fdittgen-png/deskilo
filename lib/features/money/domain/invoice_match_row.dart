@@ -23,7 +23,24 @@ InvoiceMatch invoiceMatchOf(JsonReader row) => InvoiceMatch(
   // accounting source's rows (0641); a calendar day, not an instant.
   valueDate: _day(row.stringOrNull('value_date')),
   bankReference: row.stringOrNull('bank_reference'),
+  // What came from a kept credit is told on the accounting source's rows only.
+  keptCreditCents: row.intOrNull('kept_credit_cents') ?? 0,
+  writeoffCents: row.intOrNull('writeoff_cents'),
 );
+
+/// One `credit_note_refunds` row: a part of a credit note that was given back.
+CreditNoteRefund creditNoteRefundOf(JsonReader row) => CreditNoteRefund(
+  invoiceId: row.string('invoice_id'),
+  amountCents: row.integer('amount_cents'),
+  paidAt: row.dateTime('paid_at'),
+  id: row.stringOr('id'),
+  recordedAt: row.dateTimeOrNull('created_datetime'),
+  way: RefundWay.fromWire(row.stringOrNull('way')),
+  note: row.stringOr('note'),
+  pending: MatchStatus.fromWire(row.stringOr('status', 'confirmed')) == MatchStatus.pending,
+  byName: row.stringOr('by_name'),
+);
+
 
 DateTime? _day(String? iso) => iso == null ? null : DateTime.parse(iso);
 

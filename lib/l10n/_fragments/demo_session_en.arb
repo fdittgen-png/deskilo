@@ -208,6 +208,8 @@
   "demoExampleShopWho": "As a member of a grocery shop",
   "demoExampleStudio": "Plan the week's classes",
   "demoExampleStudioWho": "As the owner of a studio",
+  "demoExamplePilates": "See what a hired room earns and costs",
+  "demoExamplePilatesWho": "As the bookkeeper of a Pilates teacher",
   "demoExamplePractice": "See the day's appointments",
   "demoExamplePracticeWho": "As the owner of a practice",
   "demoExampleConsultancy": "Follow a consultancy's work",
@@ -240,6 +242,12 @@
   },
   "@demoExamplePracticeWho": {
     "description": "#4952 the Demo entry's examples: demoExamplePracticeWho"
+  },
+  "@demoExamplePilates": {
+    "description": "the Demo entry's examples: the business of a practitioner who hires a room"
+  },
+  "@demoExamplePilatesWho": {
+    "description": "the Demo entry's examples: who looks at the business of a practitioner who hires a room"
   },
   "@demoExampleConsultancy": {
     "description": "#4952 the Demo entry's examples: demoExampleConsultancy"

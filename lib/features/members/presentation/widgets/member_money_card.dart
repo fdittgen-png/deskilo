@@ -9,7 +9,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/member_account.dart';
 import '../../../money/presentation/widgets/account_card.dart';
 import '../../../money/presentation/widgets/move_credit_dialog.dart';
@@ -196,21 +198,75 @@ class MemberMoneyCard extends ConsumerWidget {
         // will be made of, before it exists.
         if (statement != null) ...[
           label(l10n.memberMonthInProgress),
-          Text(
-            _monthLine(statement.halfDaysOfCap, currency.formatMinor(statement.balanceCents)),
-            key: const ValueKey('member-money-statement'),
-            style: theme.textTheme.bodyMedium,
-          ),
+          _MonthInProgress(halfDays: statement.halfDays, balanceMinor: statement.balanceCents, money: currency.formatMinor),
         ],
       ],
     );
   }
 }
 
-/// The running month in one line: its [halfDays] and its [balance], or the
-/// balance alone for a person with no half-days.
-String _monthLine(String? halfDays, String balance) =>
-    [?halfDays, balance].join(' · ');
+/// The running month in words: the half-days used of those there are, and
+/// what is to pay. A person without half-days has the second alone. One under
+/// the other on a phone, side by side where the window and the card have room.
+class _MonthInProgress extends StatelessWidget {
+  const _MonthInProgress({
+    required this.halfDays,
+    required this.balanceMinor,
+    required this.money,
+  });
+
+  /// The least a card needs for two columns of one line each.
+  static const double _twoColumnsMinWidth = 480;
+
+  /// The half-days used of those there are; null without any to speak of.
+  final ({int used, int included})? halfDays;
+
+  /// The month's balance: below zero the person owes it.
+  final int balanceMinor;
+  final String Function(int minor) money;
+
+  /// What the month's balance means for the person, in words.
+  String _balance(AppLocalizations l10n) => switch (balanceMinor) {
+    < 0 => l10n.memberMonthToPay(money(-balanceMinor)),
+    0 => l10n.memberMonthNothingToPay,
+    _ => l10n.memberMonthInCredit(money(balanceMinor)),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final style = Theme.of(context).textTheme.bodyMedium;
+    final lines = [
+      if (halfDays case (:final used, :final included))
+        Text(
+          l10n.moneyUsage(used, included),
+          key: const ValueKey('member-month-half-days'),
+          style: style,
+        ),
+      Text(
+        _balance(l10n),
+        key: const ValueKey('member-month-balance'),
+        style: style,
+      ),
+    ];
+    final wideWindow = WindowClass.of(context).atLeast(WindowClass.medium);
+    return LayoutBuilder(
+      builder: (context, box) =>
+          // content-fit: a card beside the members' table is narrow in a wide window
+          wideWindow && box.maxWidth >= _twoColumnsMinWidth
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.lg,
+              children: [for (final line in lines) Expanded(child: line)],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xxs,
+              children: lines,
+            ),
+    );
+  }
+}
 
 /// One invoice line: number and date, then what it costs and what is
 /// left on it. A voided document says so instead of pretending to be

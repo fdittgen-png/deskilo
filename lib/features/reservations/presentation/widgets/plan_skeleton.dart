@@ -2,8 +2,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/kit/skeleton.dart';
 
 /// #3068 — what Reserve shows while the floor plan loads: the shape of a
 /// plan (a few rooms and desks) in the surface's own tones, so the page does
@@ -17,13 +17,9 @@ class PlanSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = Theme.of(context).colorScheme.surfaceContainerHighest;
     Widget block(double flex, {double height = _tallBlock}) => Expanded(
       flex: (flex * 10).round(),
-      child: Container(
-        height: height,
-        decoration: BoxDecoration(color: tone, borderRadius: AppRadius.mdAll),
-      ),
+      child: SkeletonBlock(height: height),
     );
     return Semantics(
       key: const ValueKey('reserve-plan-skeleton'),

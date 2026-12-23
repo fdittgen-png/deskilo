@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 439,
-            "columns": 7010,
+            "tables": 440,
+            "columns": 7030,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1189
+            "foreignKeys": 1194
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "78645af6901719a63690cadbacc970d068b82819b19ef5125c1d5914851aa673",
+        "checksum": "7aa3b748782aeeaf4295fb82337eb22b71d89813990a3dadd625f3d489b85ad4",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1309,
+        "schemaMarker": 1314,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -17193,7 +17193,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
@@ -26346,6 +26346,348 @@
                         "schema": "public",
                         "columns": [
                             "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "credit_note_refunds",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "amount_cents",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "paid_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "way",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "note",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "status",
+                    "type": "text",
+                    "default": "'confirmed'::text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "event_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "ledger_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "by_name",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "credit_note_refunds_event_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX credit_note_refunds_event_idx ON public.credit_note_refunds USING btree (event_id)"
+                },
+                {
+                    "name": "credit_note_refunds_invoice_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX credit_note_refunds_invoice_idx ON public.credit_note_refunds USING btree (invoice_id)"
+                },
+                {
+                    "name": "credit_note_refunds_ledger_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX credit_note_refunds_ledger_idx ON public.credit_note_refunds USING btree (ledger_id)"
+                },
+                {
+                    "name": "credit_note_refunds_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX credit_note_refunds_pkey ON public.credit_note_refunds USING btree (id)"
+                },
+                {
+                    "name": "credit_note_refunds_workspace_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX credit_note_refunds_workspace_idx ON public.credit_note_refunds USING btree (workspace_id, paid_at)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "credit_note_refunds_amount_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "amount_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((amount_cents > 0))"
+                },
+                {
+                    "name": "credit_note_refunds_event_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "event_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "events",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "credit_note_refunds_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "invoice_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "credit_note_refunds_ledger_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "ledger_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (ledger_id) REFERENCES ledger_entries(id) ON DELETE SET NULL",
+                    "references": {
+                        "table": "ledger_entries",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "credit_note_refunds_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "credit_note_refunds_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "credit_note_refunds_status_check",
+                    "type": "check",
+                    "columns": [
+                        "status"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'confirmed'::text])))"
+                },
+                {
+                    "name": "credit_note_refunds_way_check",
+                    "type": "check",
+                    "columns": [
+                        "way"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((way = ANY (ARRAY['cash'::text, 'transfer'::text, 'card'::text, 'other'::text, 'credit'::text])))"
+                },
+                {
+                    "name": "credit_note_refunds_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
                             "id"
                         ]
                     },
@@ -42653,6 +42995,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "writeoff_cents",
+                    "type": "bigint",
+                    "comment": "What was still due when the rest was given up. Null on a write-off made before the amount was kept.",
+                    "notNull": false,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -44618,6 +44967,13 @@
                     "comment": "How this invoice will be paid: a word of payment_method_ids(), copied from its draft at issue and never changed. Null: none known. Not part of the signed content.",
                     "notNull": false,
                     "position": 44
+                },
+                {
+                    "name": "credit_goods",
+                    "type": "jsonb",
+                    "comment": "Where the goods of a credit note go: {\"to\": \"origin\"}, {\"to\": \"place\", \"location_id\": uuid} or {\"to\": \"customer\"}. Null: back where they came from.",
+                    "notNull": false,
+                    "position": 45
                 }
             ],
             "indexes": [

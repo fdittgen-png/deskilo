@@ -39,7 +39,7 @@ typedef DeskCrumb = ({String label, DrawerEntry? entry});
 
 /// #3789 — [crumbs] followed by the page's own [name] ("Settings ›
 /// Colours"): only when the page has one and it is not the place's own
-/// name already.
+/// name already. An empty [name] is one still read: its crumb is a grey line.
 List<DeskCrumb> withPageName(List<DeskCrumb> crumbs, String? name) =>
     name == null || crumbs.isEmpty || crumbs.last.label == name
     ? crumbs

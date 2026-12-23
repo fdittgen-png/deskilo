@@ -22,6 +22,7 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/issue_standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/credit_note_refusal.dart';
 import 'package:deskilo/features/money/domain/invoice_line_text.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';

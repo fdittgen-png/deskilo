@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
 import 'command_receipt.dart';
 
 /// #2585 C2 — the two acts on an EXISTING invoice that answer no new id,
@@ -18,12 +20,18 @@ abstract interface class InvoiceActionCommands {
     String reason = '',
   });
 
-  /// Settles the NEGATIVE invoice [invoiceId] — a credit note the workspace
-  /// pays — through the refund policy.
+  /// Settles the NEGATIVE invoice [invoiceId] — a credit note the business
+  /// pays — through the refund policy: [amountCents] of it (null: all that is
+  /// still to be paid back) on the calendar day [day] (null: today), the way
+  /// [way]. [RefundWay.credit] pays nothing out and keeps the part for the
+  /// customer's next invoice.
   Future<void> settleCreditInvoice(
     String invoiceId, {
     required String requestId,
     String note = '',
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
   });
 
   /// The direct issue the invoicing wizard and the sweep use (RPC

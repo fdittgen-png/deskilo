@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/retry.dart';
+import '../../money/domain/standalone_invoice.dart' show StandaloneIssued;
 import '../domain/session_room_hire.dart';
 
 /// The hire of rooms, asked of the server.
@@ -54,4 +55,14 @@ class SupabaseSessionRoomHire implements SessionRoomHirePort {
     'session_practitioner_billing_customer_set_v1',
     params: {'p_workspace_id': workspaceId, 'p_practitioner_id': practitionerId, 'p_member_id': memberId},
   );
+
+  /// Sent once: whoever asks again does so with the same [requestId].
+  @override
+  Future<StandaloneIssued> invoice(String workspaceId, {required String reservationId, required String requestId}) async =>
+      StandaloneIssued.fromJson(
+        await _client.rpc<Object?>(
+          'session_room_hire_invoice_v1',
+          params: {'p_workspace_id': workspaceId, 'p_reservation_id': reservationId, 'p_request_id': requestId},
+        ),
+      );
 }

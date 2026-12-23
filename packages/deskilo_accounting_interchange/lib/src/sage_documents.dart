@@ -156,20 +156,21 @@ class _Document {
     // money the workspace has not agreed it received.
     if (match == null || match.pending) return;
     // #2365 — a refunded credit note is money OUT: SP, never a receipt.
-    final refund = refundedCents(invoice, match) > 0;
-    rows.add(
-      _row(
-        refund ? 'SP' : 'SR',
-        accounts.bank,
-        '${refund ? 'Refund' : 'Payment'} ${invoice.number}',
-        match.paidCents,
-        on: match.matchedAt,
-      ),
-    );
+    for (final money in moneyMovesOf(invoice, match)) {
+      rows.add(
+        _row(
+          money.out ? 'SP' : 'SR',
+          accounts.bank,
+          '${money.out ? 'Refund' : 'Payment'} ${invoice.number}',
+          money.cents,
+          on: money.on,
+        ),
+      );
+    }
     // The rest the owner gave up, journalled from the debtors control to
     // the bad-debt nominal on the write-off day. The VAT bad debt relief
     // is the accountant's.
-    final owed = invoice.totalCents - match.paidCents;
+    final owed = writtenOffCents(invoice, match);
     if (match.writeoffAt case final day? when owed > 0) {
       rows
         ..add(_journal('JD', accounts.writeOff, day, owed))

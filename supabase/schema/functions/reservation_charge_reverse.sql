@@ -12,8 +12,9 @@ declare
   v_credit uuid;
   v_facts jsonb;
 begin
+  -- the row is read under its lock: an invoice issued meanwhile is seen
   select * into c from public.reservation_charges where id = p_charge and reversed_at is null for update;
-  if c.id is null then return; end if;
+  if c.id is null or c.invoice_id is not null then return; end if;
   select le.occurred_on, le.text_facts into v_day, v_facts
     from public.ledger_entries le where le.id = c.ledger_charge_id;
   insert into public.ledger_entries
@@ -21,7 +22,7 @@ begin
      text_facts)
   values (c.workspace_id, c.member_id, 'credit', 'adjustment', c.amount_cents,
           'Cancelled: ' || c.description, c.period, v_day, c.vat_percent,
-          -- #3809: the cancelled charge, as its own facts said it.
+          -- the cancelled charge, as its own facts said it
           case when v_facts is null then null
                else jsonb_build_object('kind', 'cancelled', 'version', 1,
                                        'values', jsonb_build_object('of', v_facts)) end)

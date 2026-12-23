@@ -264,12 +264,22 @@ Set<WorkspacePermission> defaultPermissionsFor(PermissionRole role) =>
       PermissionRole.member => <WorkspacePermission>{},
     };
 
-/// The role row [member] reads in the matrix.
-PermissionRole permissionRoleOf(Member member) {
-  if (member.isOwner) return PermissionRole.owner;
-  if (member.coOwner == CoOwnerStatus.active) return PermissionRole.coOwner;
-  if (member.isAdmin) return PermissionRole.admin;
-  return PermissionRole.member;
+/// The one role that names [member] on a screen: the highest of those they
+/// have. What they may do comes from all of them, [permissionRolesOf].
+PermissionRole permissionRoleOf(Member member) =>
+    permissionRolesOf(member).first;
+
+/// Every role row of the matrix [member] draws rights from, the highest
+/// first, as `has_permission_raw` reads them: an active co-owner who is also
+/// an administrator has the rights of both, and the member row counts only
+/// for whoever has no other. An owner has every right, so no row adds to it.
+List<PermissionRole> permissionRolesOf(Member member) {
+  if (member.isOwner) return const [PermissionRole.owner];
+  final roles = [
+    if (member.coOwner == CoOwnerStatus.active) PermissionRole.coOwner,
+    if (member.isAdmin) PermissionRole.admin,
+  ];
+  return roles.isEmpty ? const [PermissionRole.member] : roles;
 }
 
 /// The permissions [role] holds under [workspace]'s stored matrix —
@@ -297,12 +307,15 @@ Set<WorkspacePermission> permissionsForRole(
           .contains(WorkspaceFeature.adminInvoicing)) {
     granted = {...granted, WorkspacePermission.issueInvoices};
   }
-  // #989 — deployToProd implies deployToDev, as on the server.
-  if (granted.contains(WorkspacePermission.deployToProd)) {
-    granted = {...granted, WorkspacePermission.deployToDev};
-  }
-  return granted;
+  return withImpliedRights(granted);
 }
+
+/// [granted] with the rights another right brings along: whoever deploys to
+/// production may deploy to development, as `has_permission` answers.
+Set<WorkspacePermission> withImpliedRights(Set<WorkspacePermission> granted) =>
+    granted.contains(WorkspacePermission.deployToProd)
+        ? {...granted, WorkspacePermission.deployToDev}
+        : granted;
 
 /// The effective permissions of [member] — the single client-side
 /// entry point (myPermissionsProvider wraps it).
@@ -320,13 +333,16 @@ Set<WorkspacePermission> effectivePermissions(
   if (member == null || member.status != MemberStatus.active) {
     return const {};
   }
-  final base = permissionsForRole(permissionRoleOf(member), workspace);
+  final base = {
+    for (final role in permissionRolesOf(member))
+      ...permissionsForRole(role, workspace),
+  };
   if (custom.isEmpty || workspace == null) return base;
   final features = effectiveFeatures(
     resolveEnabledFeatures(workspace.featureFlags),
   );
   if (!features.contains(WorkspaceFeature.customRoles)) return base;
-  return {...base, ...custom};
+  return withImpliedRights({...base, ...custom});
 }
 
 /// #1598 — whether this member meets **My account** where the workspace

@@ -2,7 +2,8 @@
 //
 // #4165 / #4718 -- a credit note on a standalone invoice, as the server issues it: once under its request id, only
 // on what is left of each line (the last of a line takes exactly what is left), due the day it is issued, in the
-// language its business has today (0753); the goods it credits return to the main store (#4558), no more than the
+// language its business has today (0753); the goods it credits return to the main store, go to the place chosen for them
+// or stay with the customer, no more than the
 // deliveries took when they left on deliveries (#4561).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -10,6 +11,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../../codes/dk_code.dart';
 import '../../demo_money.dart';
+import '../../demo_stock_ids.dart';
+import '../demo_payment_apply.dart';
 import 'demo_standalone_book.dart';
 import 'demo_standalone_domain.dart';
 import 'demo_standalone_issue.dart';
@@ -83,10 +86,14 @@ class DemoStandaloneCredit {
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
   }) async {
     final key = '$workspaceId|$requestId';
     if (_issue.replay(key) case final known?) return known;
     final invoice = _creditable(workspaceId, invoiceId);
+    final said = (reason ?? '').trim();
+    _checkChoices(goods, said);
     final credited = _credited(invoice, lines, requestId);
     // #2356 / #4880 -- the credit-note series once the space has one, else the invoice series: no hole either way
     final number = demoDrawNumber(_m, demoInvoiceJournal(_m, credit: true));
@@ -97,6 +104,7 @@ class DemoStandaloneCredit {
       0,
       invoice.copyWith(
         id: id,
+        correctionReason: said,
         number: number,
         issuedAt: _m.clock(),
         lines: credited,
@@ -113,7 +121,10 @@ class DemoStandaloneCredit {
         settledByInvoiceId: null,
       ),
     );
-    await _returnGoods(id, invoiceId, credited);
+    if (goods?.to != CreditGoodsTo.customer) {
+      final back = _goodsOf(invoiceId, credited);
+      if (back.isNotEmpty) await _b.goods?.returnOnCredit(id, back, to: goods?.placeId);
+    }
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(
       invoiceId: id,
@@ -122,12 +133,58 @@ class DemoStandaloneCredit {
     );
   }
 
-  /// #4558 -- the goods the credited lines sold come back to the main store, linked to the credit note.
-  Future<void> _returnGoods(
-    String creditId,
+  /// The figures of a credit note over [lines] before it is issued: the credit note is made as the issue makes it, read
+  /// against its invoice, and taken away again; it draws no number.
+  CreditNotePreview preview(
+    String workspaceId, {
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) {
+    final invoice = _creditable(workspaceId, invoiceId);
+    _checkChoices(goods, '');
+    final credited = _credited(invoice, lines, 'preview');
+    final vat = demoVatTotalsOf(credited);
+    final note = invoice.copyWith(
+      id: 'preview',
+      issuedAt: _m.clock(),
+      totalCents: credited.fold<int>(0, (s, l) => s + l.amountCents),
+      creditOfInvoiceId: invoiceId,
+      settledByInvoiceId: null,
+    );
+    final hasGoods = _goodsOf(invoiceId, credited).isNotEmpty;
+    _m.invoices.insert(0, note);
+    try {
+      return CreditNotePreview(
+        netCents: -vat.fold<int>(0, (s, v) => s + v.netCents),
+        vatCents: -vat.fold<int>(0, (s, v) => s + v.vatCents),
+        totalCents: -note.totalCents,
+        currency: note.currency,
+        stillDueCents: demoStillDue(_m, invoice),
+        refundDueCents: demoRefundDue(_m, note),
+        hasGoods: hasGoods,
+        goodsPlaces: [
+          if (_b.goods case final stock? when hasGoods) (id: DemoStockPlace.main, name: stock.soldFrom),
+        ],
+      );
+    } finally {
+      _m.invoices.remove(note);
+    }
+  }
+
+  /// Refuses a place that takes no goods and a reason that is too long, as the server does.
+  void _checkChoices(CreditNoteGoods? goods, String reason) {
+    if (goods?.to == CreditGoodsTo.place && !(_b.goods?.takesGoods(goods!.placeId) ?? false)) {
+      throw _b.refused('goods_place');
+    }
+    if (reason.length > creditNoteReasonMax) throw _b.refused('reason_too_long');
+  }
+
+  /// The goods the credited lines sold, in their inventory unit: what goes back into the stock.
+  List<({String itemId, ExactQuantity quantity})> _goodsOf(
     String invoiceId,
     List<InvoiceLine> credited,
-  ) async {
+  ) {
     final sold = {
       for (final d in _b.drafts.values)
         if (d.invoiceId == invoiceId)
@@ -151,6 +208,6 @@ class DemoStandaloneCredit {
         quantity: _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q,
       ));
     }
-    if (back.isNotEmpty) await _b.goods?.returnOnCredit(creditId, back);
+    return back;
   }
 }

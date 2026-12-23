@@ -189,6 +189,10 @@
       }
     }
   },
+  "memberPageLoading": "Loading the person…",
+  "@memberPageLoading": {
+    "description": "Member page: read aloud while the person is read and grey shapes stand for the name and the picture"
+  },
   "memberPageNowHeading": "Right now",
   "@memberPageNowHeading": {
     "description": "Shown as a text in member header cards (members)."

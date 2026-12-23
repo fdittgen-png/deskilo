@@ -152,10 +152,11 @@ final _quotes = FakeCustomerQuoteRepository(clock: () => _today)
 /// The accepted quote, as the repository answers it.
 late CustomerQuote _accepted;
 
-/// The one form on screen: a dialog of its own, or a task in the container its width asks for.
+/// The one form on screen: a dialog, or a task in the container its width asks for. A task that opens as a dialog is
+/// found as the [Dialog] it is made of, not by its key as well, or its one window would count twice.
 final _form = find.byWidgetPredicate(
   (w) => switch (w.key) {
-    ValueKey<String>(value: 'task-sheet' || 'task-dialog' || 'task-side-panel') => true,
+    ValueKey<String>(value: 'task-sheet' || 'task-side-panel') => true,
     _ => w is Dialog,
   },
 );

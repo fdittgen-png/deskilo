@@ -121,6 +121,10 @@
   "@sessionRoomHoldsTitle": {
     "description": "the day page and the planner: the heading over the rooms held that day"
   },
+  "sessionRoomHoldsNone": "No room is reserved on this day.",
+  "@sessionRoomHoldsNone": {
+    "description": "whoever invoices the rooms hired: no room is reserved on the day chosen"
+  },
   "sessionRoomHoldsMine": "My rooms this week",
   "@sessionRoomHoldsMine": {
     "description": "the day page, one’s own: the heading over the rooms the reader holds this week"

@@ -345,6 +345,7 @@ Sie möchten einen Ort, der zeigt, wer Sie sind und welchen Spaces Sie angehöre
 - Ein Space, der noch **Wartet auf Freigabe**, zeigt das statt Ihrer Rolle.
 - Ein Space auf einem anderen Server zeigt *Auf … öffnen* mit dem Namen dieses Servers; beim Öffnen wechselt die App den Server und bittet Sie, sich dort anzumelden.
 - **Als Nächstes** zeigt auch einen gebuchten Kurs, nicht nur einen Platz. Solange der Betrieb die Erfassung öffnet, erfasst **Einchecken** Sie dort für den Kurs; lehnt er ab (zu früh, oder das Team hat Sie als nicht erschienen vermerkt), nennt die Meldung den Grund.
+- Gehören Sie zu mehreren Betrieben, nennt **Wartet auf Sie** auch jeden Betrieb, in dem etwas auf Sie wartet: wie viel zu entscheiden ist und seit wann. **Öffnen** führt zur Liste dieses Betriebs. Ein Testbetrieb ist so benannt und steht zuletzt.
 
 **Siehe auch:** [Ihre Spaces ordnen](#ihre-spaces-ordnen) · [Profile: ein Konto, mehrere Spaces](#profile-ein-konto-mehrere-spaces)
 
@@ -369,6 +370,7 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 
 **Gut zu wissen**
 
+- Solange Sie keine Karte selbst verschoben haben, stehen die zuletzt genutzten Spaces oben. Ihr erstes Verschieben behält die Reihenfolge, die Sie sehen, und macht sie zu **Meine Reihenfolge**.
 - Halten Sie in **Meine Reihenfolge** eine Karte eine Sekunde lang gedrückt, um sie zu ziehen, oder nutzen Sie **Nach oben** und **Nach unten**.
 - Tippen Sie auf den Namen einer Gruppe, um sie einzuklappen. Selbst angelegte Gruppen lassen sich über ihr Menü umbenennen oder löschen; **Favoriten** und **Andere** sind immer da.
 - **Diesen Space verlassen** steht im selben Menü. Sie sind dann kein Mitglied mehr; Buchungen, Rechnungen und Nachrichten bleiben beim Space. Inhaber übergeben den Space zuerst.
@@ -3469,7 +3471,10 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen**.
 2. Geben Sie Position für Position an, wie viel gutgeschrieben wird. Jede Position nennt, wie viel noch gutgeschrieben werden kann; **Alles Verbleibende gutschreiben** füllt alle aus.
-3. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
+3. Wählen Sie den **Grund**: **Beschädigt**, **Falscher Artikel**, **Preis nachträglich vereinbart** oder **Anderer Grund**, um ihn in eigenen Worten zu schreiben.
+4. Enthält die Rechnung Waren, wählen Sie unter **Wohin geht die Ware?**: **Zurück an ihren Lagerort**, **Anderer Lagerort** oder **Der Kunde behält sie**.
+5. Tippen Sie auf **Beträge prüfen** und lesen Sie **Netto**, **MwSt.** und **Gesamt**. Darunter steht **Danach noch zu zahlen** oder **Zurückzuzahlen**. **Angaben ändern** führt zurück, und Ihre Eingaben bleiben erhalten.
+6. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
 
 **Gut zu wissen**
 
@@ -3478,11 +3483,60 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
 - Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
-- Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
+- Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
+- Eine Abschreibung nimmt den Betrag, der nach den Gutschriften noch offen ist.
 - Die E-Rechnung nennt die Rechnung. Die E-Rechnung einer Gutschrift (UBL oder das CII im Factur-X) nennt Nummer und Datum der Rechnung, die sie gutschreibt. Kann diese Rechnung nicht gelesen werden, wird die E-Rechnung nicht erstellt, und Sie erfahren es.
-- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
+- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Angaben wie gesendet, und erneutes Senden schreibt nie doppelt gut.
 
-**Siehe auch:** [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Waren auf einer Rechnung](#waren-auf-einer-rechnung)
+**Siehe auch:** [Eine Gutschrift zurückzahlen](#eine-gutschrift-zurückzahlen) · [Eine Kundenrechnung ohne Monat](#eine-kundenrechnung-ohne-monat) · [Waren auf einer Rechnung](#waren-auf-einer-rechnung)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Eine Gutschrift zurückzahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Das Unternehmen schuldet einem Kunden Geld aus einer Gutschrift. Sie erfassen, wie viel an welchem Tag und auf welche Art zurückgezahlt wird, auf einmal oder in Teilen.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**. Sie finden sie auch unter **Zu tun** in **Erstattungen auszahlen**.
+2. Prüfen Sie den **Betrag**. Vorgeschlagen ist alles, was offen ist; geben Sie weniger ein, um einen Teil zurückzuzahlen.
+3. Wählen Sie den **Tag**: vom Tag der Gutschrift bis heute.
+4. Wählen Sie die **Art der Rückzahlung**: **Bar**, **Überweisung**, **Karte** oder **Sonstiges**. Soll kein Geld hinausgehen, [behalten Sie den Betrag als Guthaben](#den-betrag-als-guthaben-behalten).
+5. Lesen Sie die Zeile unten: Sie sagt, was danach noch zurückzuzahlen ist. Tippen Sie auf **Zurückzahlen**.
+
+**Gut zu wissen**
+
+- Der Rest bleibt offen. Die Gutschrift bleibt in **Erstattungen auszahlen**, bis alles zurückgezahlt ist. Ihre Seite nennt jeden Teil mit Betrag, Tag und Art.
+- DesKilo erfasst die Rückzahlung, überweist aber kein Geld. Führen Sie die Überweisung bei Ihrer Bank aus.
+- Vielleicht muss eine zweite Person zustimmen, wie für **Erstattung** in den [Validierungsregeln](#validierungsregeln-bereich-für-bereich) festgelegt. Die Rückzahlung zählt, sobald sie freigegeben ist; bis dahin kann für diese Gutschrift keine weitere erfasst werden.
+- Die Grenze **Nur über diesem Betrag** zählt alle Teile einer Gutschrift zusammen. Auch ein kleiner Teil braucht daher die Freigabe, sobald die Teile zusammen die Grenze erreichen.
+
+**Siehe auch:** [Gutschriften](#gutschriften) · [Den Betrag als Guthaben behalten](#den-betrag-als-guthaben-behalten)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Den Betrag als Guthaben behalten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift für die nächste Rechnung zu verwenden.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**.
+2. Geben Sie den **Betrag** ein: alles oder einen Teil.
+3. Wählen Sie unter **Art der Rückzahlung** **Als Guthaben für die nächste Rechnung behalten** und tippen Sie auf **Als Guthaben behalten**.
+4. Ist die nächste Rechnung ausgestellt, öffnen Sie sie, wählen Sie **Mehr** → **Eine Zahlung zuordnen** und dann das Guthaben.
+
+**Gut zu wissen**
+
+- Es geht kein Geld hinaus. Der Betrag zählt weder als ausgezahlt noch, wenn er die nächste Rechnung bezahlt, als eingegangen.
+- Sie wählen die Rechnung. Das Guthaben wird nicht von selbst von einer Rechnung abgezogen.
+- Für die zweite Person gelten dieselben Regeln wie bei einer Rückzahlung.
+
+**Siehe auch:** [Eine Gutschrift zurückzahlen](#eine-gutschrift-zurückzahlen) · [Eine erhaltene Zahlung zuordnen](#eine-eingegangene-zahlung-zuordnen)
 
 <!-- anchor: user.money.quotes -->
 ### Angebote
@@ -5322,6 +5376,7 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
 4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
 5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+6. Wer Rechnungen ausstellt, öffnet **Reservierte Räume** im Menü, wählt den Tag und tippt auf den gemieteten Raum. **Kunden wählen** legt dort fest, wer zahlt. Nach der Nutzung erstellt **Jetzt abrechnen** die Rechnung sofort statt zum üblichen Zeitpunkt; ihre Nummer steht dann dort, und **Rechnung öffnen** öffnet sie.
 
 **Gut zu wissen**
 
@@ -5329,6 +5384,8 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 - Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
 - Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
 - Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+- Wer nur Rechnungen ausstellt, liest bei einem gemieteten Raum die Fachkraft, die Zeit und ob er abgerechnet ist, nicht die Notiz. Bei jeder anderen Reservierung steht **Belegt**. Verschieben oder stornieren kann diese Person nichts.
+- Was eine Rechnung aufhält, steht unter **Jetzt abrechnen**: kein Kunde gewählt, keine Leistung in der Einstellung **Raummiete: Leistung auf der Rechnung**, oder der Preis wurde in einer anderen Währung vereinbart. Beheben Sie es und tippen Sie noch einmal: Eine Rechnung wird nie doppelt erstellt.
 
 **Siehe auch:** [Raum reservieren](#raum-reservieren)
 
@@ -6923,7 +6980,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in Frankreich oder Deutschland, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
@@ -7207,7 +7264,7 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
 - Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada, an inländische Kunden, gleich welche der drei Antworten Sie geben. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 
 **Siehe auch:** [Umsatzsteuer-ID](#umsatzsteuer-id) · [Registernummer](#registernummer)
 
@@ -7918,8 +7975,8 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 - Rechnungen werden aus erfassten Daten abgeleitet und lassen sich nicht von Hand zusammenstellen. Die letzte Zeile ist der **Saldo**.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
-- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das Frankreich oder Deutschland sein muss).
-- In dieser Version ist das Ausstellen in der App für Spaces in Frankreich oder Deutschland möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
+- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
+- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](#der-monatsabschluss-assistent)
@@ -7973,7 +8030,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 1. Tippen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
 3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
-4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Erstattung erfassen**.
+4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
 **Gut zu wissen**
@@ -8080,12 +8137,12 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 1. Suchen Sie in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Ansehen**.
 2. Tippen Sie auf den Kunden und dann auf die Gutschrift: Dort steht **Erstattung offen** und **Der Betrieb schuldet diese Erstattung**.
-3. Zahlen Sie dem Kunden den Betrag aus, tippen Sie dann auf **Erstattung erfassen** und bestätigen Sie.
+3. Tippen Sie auf **Zurückzahlen**, prüfen Sie Betrag, Tag und Art, und tippen Sie dann auf **Zurückzahlen**. [Eine Gutschrift zurückzahlen](#eine-gutschrift-zurückzahlen) erklärt das Formular.
 
 **Gut zu wissen**
 
 - Eine Gutschrift zählt nie zu **Offen an Sie**.
-- Einmal erfasst, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
+- Ist alles zurückgezahlt, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
 
 **Siehe auch:** [Den Monat abrechnen](#den-monat-abrechnen)
 

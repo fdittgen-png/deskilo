@@ -18,6 +18,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -210,7 +211,7 @@ class BankStatementsView extends ConsumerWidget {
     unawaited(
       showAppDialog<void>(
         context: context,
-        builder: (_) => Dialog.fullscreen(
+        builder: (_) => AppDialog.fullscreen(
           child: ScopedMessenger(child: Scaffold(body: SafeArea(child: view))),
         ),
       ),

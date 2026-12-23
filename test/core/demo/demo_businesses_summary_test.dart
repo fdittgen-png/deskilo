@@ -25,4 +25,11 @@ void main() {
     expect(milan.overdueMinor, house.overdue?.minor, reason: 'one figure, read the same way');
     expect(milan.overdueCount, greaterThan(0), reason: 'Milan has an invoice overdue');
   });
+
+  test('something waits for the owner in two businesses or more, each with its time', () async {
+    final rows = await DemoMyWaiting(DemoFixture.build()).read();
+    final waiting = [for (final r in rows) if (r.count > 0) r];
+    expect(waiting.length, greaterThanOrEqualTo(2), reason: '${[for (final r in rows) (r.workspaceId, r.count)]}');
+    expect(waiting.every((r) => r.since != null && !r.partial), isTrue);
+  });
 }

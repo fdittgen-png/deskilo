@@ -9,6 +9,8 @@ lib/core/demo/            test/core/demo/
 lib/core/ui/              test/core/ui/
 # 22 Dec: a shared field sits in many forms; the supplier form at larger text and the way back in the setup wizard broke, and only the merge run saw it (#5434).
 lib/core/ui/              test/ux/nested_languages_test.dart test/perf/onboarding_recipes_test.dart
+# 23 Dec: every form opened at each width finds a changed window or field; a new dialog frame was seen by the merge run only (#5447).
+lib/core/ui/              test/ux/form_layout_test.dart
 lib/l10n/_fragments/      FAST
 lib/l10n/                 FAST
 lib/features/task_recorder/ FAST

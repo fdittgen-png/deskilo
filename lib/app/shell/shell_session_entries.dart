@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/navigation/routes.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
+import '../../features/sessions/presentation/session_my_rooms_screen.dart' show sessionMyRoomsTitle;
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../desk_planner/desk_planner.dart';
@@ -17,15 +18,22 @@ extension SessionEntries on DrawerEntries {
   List<DrawerEntry> sessionPages() {
     if (!features.contains(WorkspaceFeature.sessions)) return const [];
     final staff = may(WorkspacePermission.manageServices);
+    final reservesOwn = features.contains(WorkspaceFeature.sessionRoomReservations) && may(WorkspacePermission.reserveRooms);
+    final invoicesHire = features.contains(WorkspaceFeature.sessionRoomHire) && may(WorkspacePermission.issueInvoices);
     DrawerEntry page(String key, IconData icon, String label, String route) =>
         DrawerEntry(key, icon, label, () => go(route), route: route);
     return [
       // #3635 -- the roster of the day, for whoever may read rosters (the instructors, not only the planners)
       if (may(WorkspacePermission.viewRoster))
         page('drawer-session-roster', Icons.fact_check_outlined, l10n.sessionRosterTitle, Routes.sessionRoster),
-      // the rooms a practitioner holds, also for one who reads no roster
-      if (features.contains(WorkspaceFeature.sessionRoomReservations) && may(WorkspacePermission.reserveRooms))
-        page('drawer-session-my-rooms', Icons.meeting_room_outlined, l10n.sessionMyRoomsTitle, Routes.sessionMyRooms),
+      // the rooms a practitioner holds, also for one who reads no roster, and the rooms hired for whoever invoices them
+      if (reservesOwn || invoicesHire)
+        page(
+          'drawer-session-my-rooms',
+          Icons.meeting_room_outlined,
+          sessionMyRoomsTitle(l10n, reservesOwn: reservesOwn, invoices: invoicesHire),
+          Routes.sessionMyRooms,
+        ),
       // the studio's customers, for the desk and for a practitioner: the server scopes whom and what each reads
       if (mayReadDeskCustomers(permissions))
         page('drawer-session-customers', Icons.people_alt_outlined, l10n.deskCustomersTitle, Routes.sessionCustomers),

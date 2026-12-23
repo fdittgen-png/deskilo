@@ -6,6 +6,7 @@
 // never the part cut while one before it still shows whole.
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
 import 'package:deskilo/app/shell/shell_menu.dart';
+import 'package:deskilo/core/ui/kit/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +25,29 @@ void main() {
     expect(crumbWidths([100, 100, 100], room: 400, least: 48), [100, 100, 100]);
     // Even the smallest ancestors leave too little: the last gives the rest.
     expect(crumbWidths([200, 300, 400], room: 300, least: 48), [48, 48, 156]);
+  });
+
+  testWidgets('a page whose name is still read has a grey line in the '
+      'breadcrumb, never empty words', (tester) async {
+    final router = GoRouter(
+      routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())],
+    );
+    addTearDown(router.dispose);
+    final crumbs = withPageName(const [(label: 'Members', entry: null)], '');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: DeskBreadcrumb(router: router, wraps: false, crumbs: crumbs),
+        ),
+      ),
+    );
+    expect(find.text('Members'), findsOneWidget);
+    expect(find.byKey(const ValueKey('desk-crumb-loading')), findsOneWidget);
+    expect(find.text(''), findsNothing);
+    expect(
+      crumbsWidth(tester.element(find.text('Members')), crumbs),
+      greaterThan(SkeletonLine.nameWidth),
+    );
   });
 
   testWidgets('three long parts at the width the frame leaves at 1024: the '

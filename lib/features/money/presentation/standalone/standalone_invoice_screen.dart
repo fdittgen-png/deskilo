@@ -33,7 +33,7 @@ import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/invoice_line_price_provider.dart';
 import '../../providers/money_providers.dart'
-    show invoicingBusinessProvider;
+    show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
 import '../../providers/service_fulfilment_providers.dart';
@@ -243,6 +243,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     if (!mounted || outcome == null) return;
     switch (outcome) {
       case CommandDone(:final value):
+        // The page that opens next looks the invoice up in this list, which the menu's count keeps from before.
+        ref.invalidate(invoicesProvider);
         final e = _engagement;
         final lineId = _doc.lines.contains(_billing) ? _billing?.lineId : null;
         if (e == null || lineId == null) {

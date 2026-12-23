@@ -22,6 +22,7 @@
   "sessionRoomReserveLost": "Non è arrivata nessuna risposta. Tocchi di nuovo il pulsante: viene fatta una sola volta.",
   "sessionRoomReserveEarlier": "La sua prenotazione precedente è stata fatta: {when}. Tocchi di nuovo Prenota se vuole anche questa.",
   "sessionRoomHoldsTitle": "Sale prenotate",
+  "sessionRoomHoldsNone": "Nessuna sala è prenotata in questo giorno.",
   "sessionRoomHoldsMine": "Le mie sale questa settimana",
   "sessionRoomHoldTaken": "Occupata",
   "sessionRoomHoldWaits": "In attesa di approvazione",

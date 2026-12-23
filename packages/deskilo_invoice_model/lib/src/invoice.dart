@@ -9,9 +9,10 @@ import 'invoice_kind.dart';
 import 'invoice_line_snapshot.dart';
 import 'invoice_maturity.dart';
 import 'line_track.dart';
-import 'match_resolution.dart';
 import 'tax_representative.dart';
 import 'vat_rate.dart';
+
+export 'invoice_match.dart';
 
 part 'invoice.freezed.dart';
 
@@ -80,53 +81,6 @@ sealed class InvoiceAttendance with _$InvoiceAttendance {
     @Default('') String site,
     @Default('') String status,
   }) = _InvoiceAttendance;
-}
-
-/// An invoice's payment MATCH (0067): the lifecycle metadata beside the
-/// immutable document. `pending` while a validation quorum decides;
-/// rejects delete the match (the invoice reopens), so a loaded match is
-/// either awaiting validation or standing.
-@freezed
-sealed class InvoiceMatch with _$InvoiceMatch {
-  const factory InvoiceMatch({
-    required String invoiceId,
-    required int paidCents,
-    required String resolution,
-    @Default('') String note,
-    @Default('confirmed') String status,
-    // 0068 — the REGISTERED payment this match consumed.
-    String? paymentLedgerId,
-    required DateTime matchedAt,
-    @Default('') String byName,
-
-    /// #504 — when the outstanding remainder of an under-paid match was
-    /// written off through the validation framework. Null = the
-    /// invoice is STILL OPEN and owed.
-    DateTime? writeoffAt,
-
-    /// #841 — the event that had to be validated before this match
-    /// stood. Null on matches recorded before the column was read, and
-    /// on the ones no rule ever governed.
-    String? eventId,
-
-    /// #2380 — the value date of the reconciled bank statement line that
-    /// became the one payment this invoice consumed (0641): the day the
-    /// money moved at the bank, beside [matchedAt], which still dates the
-    /// booking. Null when no line, or more than one, explains the payment,
-    /// and on every match not read from the accounting source.
-    DateTime? valueDate,
-
-    /// #2380 — that line's reference, null when it has none.
-    String? bankReference,
-  }) = _InvoiceMatch;
-
-  const InvoiceMatch._();
-
-  bool get pending => standing == MatchStatus.pending;
-
-  /// #4418 -- [resolution] decoded: a value this app does not know is
-  /// [MatchResolution.unknown].
-  MatchResolution get settles => MatchResolution.fromWire(resolution);
 }
 
 /// One party of an invoice as the document FROZE it (0069) — the legal

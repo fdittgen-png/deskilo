@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/fake_my_waiting.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 
@@ -75,6 +76,7 @@ Future<GoRouter> pumpMeApp(
   ResumePlaceStore? resumePlaces,
   SpacePrefsStore? spacePrefs,
   FakeProfileRepository? profile,
+  FakeMyWaiting? waiting,
   Clock? clock,
   TimeZoneMode? timeZoneMode,
   List<Override> extraOverrides = const [],
@@ -101,6 +103,7 @@ Future<GoRouter> pumpMeApp(
             resumePlaces: resumePlaces,
             spacePrefs: spacePrefs,
             profile: profile,
+            waiting: waiting,
             clock: clock,
             timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
           )..addAll([

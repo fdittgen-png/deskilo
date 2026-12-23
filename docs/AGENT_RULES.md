@@ -935,8 +935,9 @@ never does.
 
 ## One feature branch at a time — the registries are append-at-one-spot
 
-Every functionality adds itself to the SAME lines: the `WorkspaceFeature`
-enum and manifest, `feature_names.dart`, `features_screen.dart`, the
+Every functionality adds itself to the SAME lines, which
+`dart run tool/new_feature.dart` writes: the `WorkspaceFeature`
+enum and manifest, `feature_names.dart`, `feature_copy.dart`, the
 process catalogue, the file budgets, the
 placeholder list and its pin. Two branches cut from the same master
 that both add there CONFLICT on merge, and the merge-and-regenerate

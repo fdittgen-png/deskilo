@@ -320,7 +320,7 @@ class FecWriter {
 
     bookCredits(invoice);
     final match = matches[invoice.id];
-    bookSettlement(invoice, match);
+    bookFecSettlement(write, invoice, match, accounts, customersLabel, bankLabel);
     // #4269 -- a sale whose netted credits exceed its charges leaves the
     // member a credit: what was paid back is money out, as on a credit note.
     bookFecRefund(write, invoice, match, accounts, customersLabel, bankLabel);
@@ -372,50 +372,6 @@ class FecWriter {
       );
     }
 
-  }
-
-  void bookSettlement(Invoice invoice, InvoiceMatch? match) {
-    // The payment that settled what was left. Only when something WAS
-    // left: a solde of zero was already covered by the credits above.
-    if (match != null && !match.pending && invoice.totalCents > 0) {
-      // One settling match per invoice (0067): the suffix is enough.
-      final cashEntry = '${journals.bank.code}-${invoice.number}-P';
-      final label = 'Règlement ${invoice.number}';
-      write(
-        journal: journals.bank.code,
-        journalLabel: journals.bank.label,
-        number: cashEntry,
-        date: match.matchedAt,
-        account: accounts.bank,
-        accountLabel: bankLabel,
-        auxNumber: '',
-        auxLabel: '',
-        pieceRef: invoice.number,
-        pieceDate: invoice.issuedAt,
-        label: label,
-        debitCents: match.paidCents,
-        creditCents: 0,
-        letter: invoice.number,
-        validDate: match.matchedAt,
-      );
-      write(
-        journal: journals.bank.code,
-        journalLabel: journals.bank.label,
-        number: cashEntry,
-        date: match.matchedAt,
-        account: accounts.customers,
-        accountLabel: customersLabel,
-        auxNumber: invoice.memberId,
-        auxLabel: invoice.memberName,
-        pieceRef: invoice.number,
-        pieceDate: invoice.issuedAt,
-        label: label,
-        debitCents: 0,
-        creditCents: match.paidCents,
-        letter: invoice.number,
-        validDate: match.matchedAt,
-      );
-    }
   }
 
   /// The purchases journal: reimbursed expenses.

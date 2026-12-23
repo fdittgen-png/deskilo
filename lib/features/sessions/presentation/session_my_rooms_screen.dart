@@ -2,7 +2,8 @@
 //
 // The rooms its reader holds, week by week, and the way to reserve one: for a practitioner who may reserve and reads no
 // roster. It shows what the server answers about the reader's own reservations and nothing else of the studio. A notice
-// that the business reserved or moved a room leads here, to the week and the reservation it speaks of.
+// that the business reserved or moved a room leads here, to the week and the reservation it speaks of. Whoever issues
+// invoices finds here the rooms hired, day by day, and opens one to invoice it.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,14 +21,20 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../domain/session_room_reservations.dart';
+import '../providers/session_room_hire_providers.dart' show invoicesRoomHireProvider;
 import '../providers/session_room_reservation_providers.dart';
 import 'session_room_hold_sheet.dart';
 import 'widgets/session_room_holds.dart';
 
-/// The reader's own rooms, a week at a time.
+/// What the page is called for its reader: their own rooms, or the rooms reserved for one who reads it to invoice them.
+String sessionMyRoomsTitle(AppLocalizations l10n, {required bool reservesOwn, required bool invoices}) =>
+    invoices && !reservesOwn ? l10n.sessionRoomHoldsTitle : l10n.sessionMyRoomsTitle;
+
+/// The reader's own rooms, a week at a time, and for whoever invoices the hire of rooms those of the day.
 class SessionMyRoomsScreen extends ConsumerStatefulWidget {
   const SessionMyRoomsScreen({this.reservationId, this.at, super.key});
 
@@ -79,11 +86,13 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
       final at? => dateOf(at),
       null => null,
     };
+    final reservesOwn = ref.watch(mayReserveOwnRoomsProvider), invoices = ref.watch(invoicesRoomHireProvider);
+    final title = sessionMyRoomsTitle(l10n, reservesOwn: reservesOwn, invoices: invoices);
     return Scaffold(
       appBar: pageBar(
         context,
-        title: l10n.sessionMyRoomsTitle,
-        actions: [HelpDot(l10n.sessionMyRoomsTitle, anchor: HelpAnchor.sessionRoomReserve)],
+        title: title,
+        actions: [HelpDot(title, anchor: reservesOwn || !invoices ? HelpAnchor.sessionRoomReserve : HelpAnchor.sessionRoomHire)],
       ),
       body: workspaceId == null
           ? const SizedBox.shrink()
@@ -99,7 +108,10 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
     final weekStart = startOfWeek(day, weekStartOf(appFormatOf(context)));
     final week = roomHoldWeek(workspaceId, weekStart);
     final holds = ref.watch(sessionRoomHoldsProvider(week));
-    final own = [for (final h in holds.value ?? const <RoomHold>[]) if (h.mine) h]; // empty-ok: marked once read
+    final read = holds.value ?? const <RoomHold>[]; // empty-ok: marked once read
+    final own = [for (final h in read) if (h.mine) h];
+    final invoices = ref.watch(invoicesRoomHireProvider);
+    final invoicesOnly = invoices && !ref.watch(mayReserveOwnRoomsProvider) && own.isEmpty;
     final dateOf = ref.watch(businessDateOfProvider);
     void show(DateTime d) => setState(() => _day = d);
     if (widget.reservationId != null) _openNoticed(workspaceId, own);
@@ -127,7 +139,7 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
           weekStart: weekStart,
           selectedDay: day,
           today: today,
-          groupsByDay: {for (final h in own) dateOf(h.heldFrom): const {CalendarGroup.bookings}},
+          groupsByDay: {for (final h in invoices ? read : own) if (h.details != null) dateOf(h.heldFrom): const {CalendarGroup.bookings}},
           countsByDay: const {},
           onSelect: show,
         ),
@@ -141,10 +153,17 @@ class _SessionMyRoomsScreenState extends ConsumerState<SessionMyRoomsScreen> {
         RoomReserveButton(workspaceId: workspaceId, day: day),
         if (holds.hasValue && _gone(own, day, noticed))
           Text(l10n.sessionMyRoomsGone, key: const ValueKey('my-rooms-gone')),
-        // says itself that it loads or failed
-        SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart, mine: true),
-        if (holds is AsyncData && own.isEmpty)
-          Text(l10n.sessionMyRoomsNone, key: const ValueKey('my-rooms-none')),
+        // the first of the two lists says itself that it loads or failed
+        if (!invoicesOnly) ...[
+          SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart, mine: true),
+          if (holds is AsyncData && own.isEmpty) Text(l10n.sessionMyRoomsNone, key: const ValueKey('my-rooms-none')),
+        ],
+        if (invoices && (invoicesOnly || holds.hasValue)) ...[
+          const FormGap(),
+          SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart),
+          if (holds is AsyncData && read.every((h) => !roomHeldOn(h, day, dateOf)))
+            Text(l10n.sessionRoomHoldsNone, key: const ValueKey('my-rooms-day-none')),
+        ],
       ],
     );
   }

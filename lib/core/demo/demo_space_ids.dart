@@ -28,3 +28,6 @@ const demoShopSpaceId = 'ws-11';
 /// #3631 -- Studio Brighton, a studio without places (#3644's second Demo business): GB, pounds, owned by Ada. The one
 /// entry point to it; #3642 extends the business over this id.
 const demoStudioSpaceId = 'ws-12';
+
+/// Emil Brandt Pilates, a practitioner's business: no places, owned by Emil, who hires a room of Studio Brighton.
+const demoPilatesSpaceId = 'ws-13';

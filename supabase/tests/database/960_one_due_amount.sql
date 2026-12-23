@@ -84,8 +84,8 @@ create or replace function pg_temp.payout(p_n int) returns text language plpgsql
 declare v text := pg_temp.run_as(pg_temp.u(1), format('select public.settle_credit_invoice(%L, %L)::text', pg_temp.u(p_n), 'back'));
 begin
   if v like 'ERR%' then return v; end if;
-  return (select m.paid_cents || ' ' || m.resolution || ' ' || m.status || ', booked ' || le.amount_cents || ' ' || le.category
-            from public.invoice_matches m join public.ledger_entries le on le.id = m.credit_ledger_id where m.invoice_id = pg_temp.u(p_n));
+  return (select m.paid_cents || ' ' || m.resolution || ' ' || m.status || ', booked ' || coalesce(le.amount_cents || ' ' || le.category, 'nothing')
+            from public.invoice_matches m left join public.ledger_entries le on le.id = m.credit_ledger_id where m.invoice_id = pg_temp.u(p_n));
 end
 $f$;
 -- due on invoice p_n / to pay back on each credit note named
@@ -385,7 +385,7 @@ select set_config('t.payer', '', false);
 
 -- ── what awaits its approval ──
 insert into public.validation_policies (workspace_id, event_type, required_count)
-values (pg_temp.u(101), 'invoice_payment', 1), (pg_temp.u(101), 'refund', 1);
+values (pg_temp.u(101), 'invoice_payment', 1);
 select pg_temp.inv(321, 10000), pg_temp.inv(421, -3000, 321, 1);
 select is(pg_temp.paid(321, 6000, 'under_accepted'),
           '6000 under_accepted pending', 'a first payment awaits its approval');
@@ -397,13 +397,14 @@ select pg_temp.inv(422, -4000, 313, 2);
 select is(pg_temp.says(313, 413, 422),
           '0 / 3000 4000', 'a paid invoice has a second credit note');
 select is(pg_temp.payout(422),
-          '4000 refunded pending, booked 4000 refund', 'whose payout awaits its approval');
+          '4000 refunded pending, booked nothing', 'whose payout awaits its approval: its entry is written with it');
 select is(pg_temp.says(313, 413, 422),
           '0 / 3000 0', 'and is counted as paid back meanwhile');
 select pg_temp.inv(324, 10000);
 select pg_temp.paid(324, 9000, 'under_accepted');
 update public.invoice_matches set status = 'confirmed' where invoice_id = pg_temp.u(324);
 select pg_temp.inv(424, -3000, 324, 1);
+insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'refund', 1);
 select set_config('t.asked', pg_temp.run_as(pg_temp.u(1), format('select public.request_refund(%L)::text', pg_temp.u(424))), false);
 select is((select e.status || ' ' || (e.payload ->> 'amount_cents') from public.events e
             where e.id = pg_temp.key(current_setting('t.asked'), 'event_id')::uuid),

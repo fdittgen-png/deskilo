@@ -97,7 +97,7 @@ void main() {
 
   test('every reasoned exception of the places test is a definer routine of the contract', () {
     final listed = listedReaders(File(_placeListFile).readAsStringSync());
-    expect(listed, hasLength(72)); // the dates a rental series would book, free or taken; #4994 the whole-site rental books every floor of a building; #4761 the kiosk's read of its level; #4690 the rental's two commands read the places; #4718 the catalogue's carnet use mirror and its rebalance; #4720 the rate card's place check; #4735 the person's own calendar; #3637 the free times see a booking of a shared room's place
+    expect(listed, hasLength(76)); // the dates a rental series would book, free or taken; #4994 the whole-site rental books every floor of a building; #4761 the kiosk's read of its level; #4690 the rental's two commands read the places; #4718 the catalogue's carnet use mirror and its rebalance; #4720 the rate card's place check; #4735 the person's own calendar; #3637 the free times see a booking of a shared room's place
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),
@@ -107,7 +107,7 @@ void main() {
 
   test('every reasoned exception of the database test is a definer routine of the contract', () {
     final listed = listedReaders(File(_listFile).readAsStringSync());
-    expect(listed, hasLength(56)); // what was recorded for people without a login: its confirmation and its list (both service only); the check of a period reads when payments were decided, in two service-only parts; the plans nobody chose: whether a change of share is on record, and the command that ends them; the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
+    expect(listed, hasLength(57)); // whether paying a credit note back needs a second person; what was recorded for people without a login: its confirmation and its list (both service only); the check of a period reads when payments were decided, in two service-only parts; the plans nobody chose: whether a change of share is on record, and the command that ends them; the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

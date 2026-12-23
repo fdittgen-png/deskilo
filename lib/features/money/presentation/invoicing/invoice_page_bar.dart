@@ -2,7 +2,7 @@
 //
 // #3587 R1-d -- the invoice page's bottom bar: the one main action under
 // the thumb (Share reminder n, Confirm / Not received, Match the payment,
-// Record the refund, the e-invoice to fix). While one action runs, every
+// Pay back, the e-invoice to fix). While one action runs, every
 // action of the bar waits: a second tap never sends a second call.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -13,15 +13,18 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/confirmed_payment.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
 import 'invoice_page_parts.dart';
+import 'pay_back_sheet.dart';
 
 class InvoicePageBar extends ConsumerStatefulWidget {
   const InvoicePageBar({
@@ -172,6 +175,20 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
     return outcomeOfMatch(now[invoice.id]);
   }
 
+  /// Paying [invoice], a credit note, back: at rest while what is due is read
+  /// again, and offered only once it is known that no other payout waits.
+  Widget? _payBack(AppLocalizations l, Invoice invoice) {
+    final read = ref.watch(payBackReadProvider);
+    if (read.waitOf(invoice.id) != PayBackWait.none) return null;
+    final rests = _busy || read.isRefreshing || ref.watch(invoicesProvider).isLoading;
+    return KitActionButton(
+      key: const ValueKey('invoice-page-refund'),
+      label: l.payBackAction,
+      showProgress: false,
+      onPressed: rests ? null : () => _run(() => payBackCreditNote(context, ref, invoice)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -216,11 +233,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
         l.invoicePageMatch,
         () => matchInvoiceToPayment(context, ref, invoice),
       ),
-      InvoiceAction.payOutRefund => filled(
-        'invoice-page-refund',
-        l.invoicePageRefund,
-        () => settleCreditInvoiceDialog(context, ref, invoice),
-      ),
+      InvoiceAction.payOutRefund => _payBack(l, invoice),
       InvoiceAction.fix => filled(
         'invoice-page-einvoice',
         l.invoicePageMoreEInvoice,
