@@ -28,6 +28,13 @@ abstract final class BankMovementWords {
   /// What names the movement [line] of a file: the other party, else the remittance text.
   static String ofFile(BankLine line) => line.counterpartyName.isNotEmpty ? line.counterpartyName : line.remittance;
 
+  /// What the bank wrote on the movement [line] of a file beside [ofFile]: the reference and the text, each on its own.
+  /// A label that only puts the kind of the movement before the other party says nothing more and is left out.
+  static List<String> besideFile(BankLine line) => [
+    for (final words in [line.reference, line.remittance])
+      if (words.isNotEmpty && words != ofFile(line) && !(line.kind != null && words.endsWith(ofFile(line)))) words,
+  ];
+
   /// The other party of [line], a movement offered beside another one; none when the bank named nobody.
   static List<String> ofPair(BankPairLine line) => [if (line.counterpartyName.isNotEmpty) line.counterpartyName];
 }
