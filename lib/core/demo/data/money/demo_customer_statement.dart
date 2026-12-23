@@ -163,19 +163,21 @@ class _DemoCustomerStatementReader implements CustomerStatementReader {
           (t, await _at(workspaceId, memberId, t, cutoff: t.add(micro))),
       ],
       closing: await _at(workspaceId, memberId, end, cutoff: end),
-      writeOffs: [
-        for (final i in theirs)
-          if (matches[i.id]?.writeoffAt case final at?)
-            (
-              at: at,
-              currency: i.currency,
-              invoiceId: i.id,
-              creditNoteIds: {
-                for (final c in theirs)
-                  if (c.creditOfInvoiceId == i.id && c.totalCents < 0) c.id,
-              },
-            ),
-      ],
+      history: StatementHistory(
+        writeOffs: [
+          for (final i in theirs)
+            if (matches[i.id]?.writeoffAt case final at?)
+              (
+                at: at,
+                currency: i.currency,
+                invoiceId: i.id,
+                creditNoteIds: {
+                  for (final c in theirs)
+                    if (c.creditOfInvoiceId == i.id && c.totalCents < 0) c.id,
+                },
+              ),
+        ],
+      ),
     );
   }
 }

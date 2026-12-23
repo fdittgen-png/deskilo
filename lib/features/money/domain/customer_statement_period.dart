@@ -273,20 +273,31 @@ typedef StatementWriteOff = ({
   Set<String> creditNoteIds,
 });
 
+/// What the records tell of the time before today.
+class StatementHistory {
+  const StatementHistory({this.from, this.writeOffs = const []});
+
+  /// The first instant they tell; null where they tell all of it.
+  final DateTime? from;
+
+  /// The invoices whose rest was given up, each at its instant.
+  final List<StatementWriteOff> writeOffs;
+}
+
 /// The period from [opening] (the open items at the start of [from]),
 /// through [steps] (the open items just after each instant at which
 /// something changed, in order), to [closing] (the end of [to]): the same
-/// construction as the server's, so opening + movements = closing. An
-/// invoice of [writeOffs] is told by what was given up at that instant.
+/// construction as the server's, so opening + movements = closing. A
+/// write-off of [history] is told by what was given up at that instant.
 CustomerStatementPeriod statementPeriodOf({
   required DateTime from,
   required DateTime to,
   required CustomerStatement opening,
   required List<(DateTime, CustomerStatement)> steps,
   required CustomerStatement closing,
-  DateTime? historyFrom,
-  List<StatementWriteOff> writeOffs = const [],
+  StatementHistory history = const StatementHistory(),
 }) {
+  final historyFrom = history.from;
   final moves = <String, List<PeriodMovement>>{};
   var previous = opening;
   for (final (at, reading) in [...steps, (to, closing)]) {
@@ -294,7 +305,7 @@ CustomerStatementPeriod statementPeriodOf({
       previous,
       reading,
       at,
-      writeOffs.where((w) => w.at == at),
+      history.writeOffs.where((w) => w.at == at),
     )) {
       (moves[m.currency] ??= []).add(m.movement);
     }
