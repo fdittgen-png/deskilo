@@ -26,7 +26,6 @@ import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
 import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows;
-import 'invoiced_rental_cancel.dart';
 import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
