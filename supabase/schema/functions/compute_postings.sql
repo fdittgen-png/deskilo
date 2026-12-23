@@ -171,7 +171,8 @@ begin
              (case when x.resolution = 'refunded' and inv.total_cents < 0
                    then least(coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
                                          where r.invoice_id = inv.id and r.status = 'confirmed'), 0) - abs(x.paid_cents), 0)
-                   else x.paid_cents - public.invoice_paid_from_kept_credit_cents(inv.id) end)::bigint as bank,
+                   when inv.total_cents < 0 then x.paid_cents - public.invoice_paid_from_kept_credit_cents(inv.id)
+                   else 0 end)::bigint as bank, -- its receipts are rows of their own, below
              x.writeoff_cents,
              x.matched_at, x.writeoff_at,
              public.provider_receipt_split(inv.id, x.payment_ledger_id, x.paid_cents) as clearing
@@ -198,10 +199,7 @@ begin
                             x.paid_cents - coalesce(sum(s.total) over (
                               partition by st.id order by s.n rows between unbounded preceding and 1 preceding), 0)),
                       0)::bigint as paid,
-             greatest(least(src.total_cents::bigint,
-                            x.paid_cents - public.invoice_paid_from_kept_credit_cents(st.id) - coalesce(sum(s.total) over (
-                              partition by st.id order by s.n rows between unbounded preceding and 1 preceding), 0)),
-                      0)::bigint as bank, null::bigint as writeoff_cents,
+             0::bigint as bank, null::bigint as writeoff_cents,
              x.matched_at, x.writeoff_at, '[]'::jsonb as clearing
         from public.invoices st
         join public.invoice_matches x on x.invoice_id = st.id and x.status = 'confirmed'
@@ -211,7 +209,16 @@ begin
         join public.invoices src on src.id = s.invoice_id
        where st.workspace_id = p_workspace_id and st.kind = 'settlement' and st.voided_at is null
     )
-    select own.*, 1::bigint as part from own union all select * from refunds
+    , receipts as (
+      -- one receipt per payment that moved money, on its day; a grouping's are spread over its invoices
+      select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, r.cents as paid, r.cents as bank, 0::bigint as writeoff_cents,
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part
+        from public.invoice_receipts(p_workspace_id, p_from, p_to) r
+        join public.invoices inv on inv.id = r.invoice_id
+       where r.cents <> 0
+         and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
+    )
+    select own.*, 1::bigint as part from own union all select * from refunds union all select * from receipts
     union all select alloc.*, 1::bigint from alloc where paid > 0
   loop
     v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);

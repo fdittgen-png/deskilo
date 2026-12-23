@@ -192,9 +192,15 @@ comment on function public.invoice_receipts(uuid, date, date) is
 
 -- The receipts of the books that an app cannot tell from the match alone, one list per match. No row: the match is
 -- one plain payment. An empty list: nothing it was paid with moved money, or a closed period shows none of it.
+-- The snapshot reads with the rights of the person who asks, so this one is open to signed-in people and refuses by itself.
 create or replace function public.invoice_receipt_lists(p_workspace_id uuid)
 returns table(payer_id uuid, receipts jsonb)
-language sql stable security definer set search_path to 'public' as $function$
+language plpgsql stable security definer set search_path to 'public' as $function$
+begin
+  if auth.uid() is null or not public.has_permission(p_workspace_id, 'viewFinances') then
+    raise exception 'you may not read the books' using errcode = '42501';
+  end if;
+  return query
   select s.invoice_id, coalesce(r.list, '[]'::jsonb)
     from (select x.invoice_id, count(*) as n, bool_and(x.moved_money) as moved, sum(x.cents) as cents
             from public.invoice_standing_payments(p_workspace_id) x group by 1) s
@@ -207,10 +213,12 @@ language sql stable security definer set search_path to 'public' as $function$
    -- a credit note is paid out, never received
    where (i.kind = 'settlement' or i.total_cents >= 0)
      and not (s.n = 1 and s.moved and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0);
+end
 $function$;
-revoke execute on function public.invoice_receipt_lists(uuid) from public, anon, authenticated;
+revoke execute on function public.invoice_receipt_lists(uuid) from public, anon;
+grant execute on function public.invoice_receipt_lists(uuid) to authenticated;
 comment on function public.invoice_receipt_lists(uuid) is
-  'The receipts of each match that is more than one plain payment, for the accounting snapshot. Internal: it checks no permission, its callers do.';
+  'The receipts of each match that is more than one plain payment, for the accounting snapshot. It refuses a person who may not read the books.';
 
 -- ── functions that change at one place ───────────────────────────────────
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)

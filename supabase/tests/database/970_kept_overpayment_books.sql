@@ -260,8 +260,9 @@ create or replace function pg_temp.named() returns text language sql as $f$
 $f$;
 -- the receipts the snapshot tells of a match: null where it tells none
 create or replace function pg_temp.told(p_doc text) returns jsonb language sql as $f$
-  select m -> 'receipts' from jsonb_array_elements(jsonb_path_query_first(
-    pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, ''2026-01-01'', ''2026-12-31'')::text', pg_temp.u(10)))::jsonb, '$.**.matches ? (@.type() == "array")')) m
+  select m -> 'receipts' from jsonb_path_query(
+    pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, ''2026-01-01'', ''2026-12-31'')::text', pg_temp.u(10)))::jsonb, '$.**.matches') l
+    cross join lateral jsonb_array_elements(case when jsonb_typeof(l) = 'array' then l else '[]'::jsonb end) m
    where m ->> 'invoice_id' = pg_temp.id(p_doc)::text
 $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
