@@ -93,7 +93,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         MeSpacesToolbar(
-          sort: prefs.sort,
+          sort: prefs.shownSort,
           onQuery: (v) => setState(() => _query = v),
           onSort: notifier.setSort,
           onAddGroup: () => _groups.add(context),
@@ -178,7 +178,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
           physics: const NeverScrollableScrollPhysics(),
           buildDefaultDragHandles: false,
           itemCount: keys.length,
-          onReorderItem: (from, to) => notifier.reorder(keys, from, to),
+          onReorderItem: (from, to) => notifier.reorder(keys, from, to, page: layout.page),
           proxyDecorator: (child, _, animation) => Material(
             color: MeTokens.none,
             elevation: 8,
@@ -187,7 +187,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
           ),
           itemBuilder: (context, i) => _row(context, prefs, keys, keys[i],
               layout.rows[keys[i]]!,
-              (index: canDrag ? i : null, housed: organisation != null)),
+              (index: canDrag ? i : null, housed: organisation != null, page: layout.page)),
         ),
       // #4008 — the organisation's houses the person may ask to join.
       if (!folded && organisation != null)
@@ -217,9 +217,9 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
     List<String> groupKeys,
     String key,
     List<Workspace> group,
-    ({int? index, bool housed}) place,
+    ({int? index, bool housed, List<String> page}) place,
   ) {
-    final (index: dragIndex, :housed) = place;
+    final (index: dragIndex, :housed, :page) = place;
     final l10n = context.l10n;
     final notifier = ref.read(spacePrefsProvider.notifier);
     final members = [for (final space in group) (space, _memberOf(space))];
@@ -251,10 +251,10 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
         ],
         onUp: housed || prefs.moved(groupKeys, key, -1) == null
             ? null
-            : () => notifier.move(groupKeys, key, -1),
+            : () => notifier.move(groupKeys, key, -1, page: page),
         onDown: housed || prefs.moved(groupKeys, key, 1) == null
             ? null
-            : () => notifier.move(groupKeys, key, 1),
+            : () => notifier.move(groupKeys, key, 1, page: page),
       ),
       // #4071 — every row says which kind it is, so a row's height does not
       // depend on whether the business has a test side.
