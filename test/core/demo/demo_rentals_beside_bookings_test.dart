@@ -29,10 +29,6 @@ void main() {
       status: ReservationStatus.reserved,
     ));
     final rentals = demoSpaceRentals(f, DemoSpaceKey.home);
-    // the Demo's own prices are laid down in the background
-    for (var i = 0; i < 20 && rentals.rentals.length < 4; i++) {
-      await Future<void>.delayed(Duration.zero);
-    }
     final rented = await rentals.rent(_space, (
       requestId: 'beside',
       customerId: _customer,
@@ -46,17 +42,15 @@ void main() {
     expect((booking.memberId, booking.rented), (_customer, true));
   });
 
-  test('on every first day of a session the rentals are laid down, each on a place nobody else has then', () async {
+  test('on every first day of a session the rentals are laid down at once, each on a place nobody else has then', () {
     for (var ahead = 0; ahead < 366; ahead += 13) {
       final f = DemoFixture.build(now: DateTime.utc(2026, 5, 13 + ahead, 10));
       final day = '${f.seededAt}';
       demoCityCommerceOverrides(f);
-      for (var i = 0; i < 40; i++) {
-        await Future<void>.delayed(Duration.zero);
-      }
       final bookings = f.reservations.reservations;
       final rented = bookings.where((r) => r.rented && r.memberId == _customer);
       expect(rented.length, greaterThanOrEqualTo(2), reason: day);
+      expect(rented.where((r) => r.deskId == DemoSpace.teamDesk), hasLength(1), reason: day);
       for (final r in rented.where((r) => r.seatId != null)) {
         final same = bookings.where((b) => b.id != r.id && b.seatId == r.seatId && b.isActive);
         expect(

@@ -182,6 +182,14 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
             desk: DemoSpace.teamDesk,
             seats: DemoSpace.studioSeats,
           ),
+          taken: _bookedIn(fixture, key),
+          lay: (id, place, startsAt, endsAt) => layRentalBooking(
+            fixture,
+            id,
+            place,
+            customerId: 'demo-customer-lumi',
+            held: (startsAt: startsAt, endsAt: endsAt),
+          ),
         );
         layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi', location: _location);
       }
