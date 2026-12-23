@@ -13,7 +13,8 @@ begin
                                          or public.has_permission(p_workspace_id, 'managePurchases')) then
     raise exception 'not allowed to manage suppliers';
   end if;
-  if not public.feature_effective(p_workspace_id, 'supplyExpenses') then
+  -- whoever orders needs the suppliers as whoever records an expense does
+  if not (public.feature_effective(p_workspace_id, 'supplyExpenses') or public.feature_effective(p_workspace_id, 'purchases')) then
     raise exception 'supplier management is switched off in this space';
   end if;
   select id into v_member from public.members
