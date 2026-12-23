@@ -58,6 +58,7 @@ export '../domain/session_clients.dart'; // #3635 #4356: the Demo's clients answ
 export '../domain/session_desk_customers.dart';
 export '../domain/session_desk_tasks.dart' show DeskGiveBackDone, DeskTasksPort; // the Demo's sales answer the same port
 export '../domain/session_join_requests.dart'; // the Demo's requests to join a class answer the same port
+export '../domain/session_leaders.dart' show LeaderRole, SessionLeader; // who leads a class of the Demo
 export '../domain/session_note.dart' show SessionNote; // #5253: the Demo's note
 export '../domain/session_plan.dart' show PlannedSessionState, SessionPlanReader; // the Demo's classes that take a room
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
