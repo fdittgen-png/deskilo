@@ -27,9 +27,13 @@ import '../features/workspace/providers/workspace_providers.dart';
 
 /// A read or write the page refuses, in the facade's words.
 class WebMcpRefused implements Exception {
-  const WebMcpRefused(this.code, this.message);
+  const WebMcpRefused(this.code, this.message, {this.nothingDone = false});
   final String code;
   final String message;
+
+  /// Whether the server undid the write, so the same request_id may send it
+  /// again.
+  final bool nothingDone;
 }
 
 typedef WebMcpWrite = Future<Map<String, Object?>> Function(

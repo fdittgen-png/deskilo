@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/ids/request_id.dart' show SameIntent;
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -94,15 +95,20 @@ class _DeliveryForm {
       for (final (i, group) in groups.indexed) {
         final lines = {for (final r in group.lines) r.lineId: ?typed.lines[r.lineId]};
         if (lines.isEmpty) continue;
-        await ref
-            .read(goodsDeliveryPortProvider)
-            .deliver(
-              document.workspaceId,
-              document.source,
-              document.sourceId,
-              lines: lines,
-              requestId: _intents[i].idFor(deliveryLinesJson(lines).toString()),
-            );
+        final requestId = _intents[i].idFor(deliveryLinesJson(lines).toString());
+        Future<void> deliver() => sentRequests.send(
+          requestId,
+          () => ref
+              .read(goodsDeliveryPortProvider)
+              .deliver(
+                document.workspaceId,
+                document.source,
+                document.sourceId,
+                lines: lines,
+                requestId: requestId,
+              ),
+        );
+        await (_made.isEmpty ? deliver() : afterFirstWrite(deliver));
         _made.add(i);
         ref.invalidate(goodsDeliveriesProvider(document));
       }

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/codes/dk_code.dart';
 import '../../../../core/codes/pg_code.dart';
 import '../../../../core/failure/app_failure.dart';
@@ -20,6 +21,7 @@ import '../../../../core/time/business_day.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/time/workspace_calendar.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -118,6 +120,9 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
 
   /// One request for this rental: a retry after a lost answer is answered once.
   final _requestId = newRequestId();
+
+  /// Whether an answer to it did not come.
+  final _sent = SentRequests();
   final _count = TextEditingController(text: '1');
   /// The business's own clock; the universal one where its zone is not known, never the device's.
   late final tz.Location _location = _today == null ? tz.UTC : workspaceLocationOf(widget.business.timezone);
@@ -215,14 +220,14 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       final ask = _ask!;
       final price = await ref.read(rentalPriceProvider(ask).future);
       if (price.unpriced.firstOrNull case final floor?) return l10n.spaceRentalFloorNoPrice(site.floors[floor.id] ?? '');
-      outcome = await _rentSite(ask, site, customer, price);
+      outcome = _sent.read(_requestId, await _rentSite(ask, site, customer, price));
       // the server compares the amounts shown with its own: one that differs changed since they were read
       if (mounted && outcome is CommandRefused<Object?> && outcome.refusal.code == DkCode.dkk38) {
         readRentalPriceAgain(ref, ask);
         return l10n.spaceRentalPriceChanged;
       }
     } else {
-      outcome = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
+      final answer = await ref.read(spaceRentalsProvider).rent(widget.business.id, (
         requestId: _requestId,
         customerId: customer.subjectId,
         place: target.place!,
@@ -231,6 +236,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         unit: _time.unit,
         units: _time.unit == null ? null : _time.units,
       ));
+      outcome = _sent.read(_requestId, answer);
     }
     if (!mounted) return null;
     switch (outcome) {
@@ -240,8 +246,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       case CommandRefused(:final refusal):
         setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
         return rentalRefusalText(l10n, refusal, place: target.name, format: format);
-      case CommandHeld() || CommandUnreached():
+      case CommandHeld():
         return l10n.bookChartRefused;
+      case CommandUnreached(:final failure):
+        return serverAnswerText(l10n, failure) ?? l10n.bookChartRefused;
     }
   }
 
@@ -250,9 +258,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   Future<String?> _rentSeries(RentalSeriesAsk series, BillingParty customer, String place) async {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final outcome = await ref
+    final answer = await ref
         .read(spaceRentalsProvider)
         .rentSeries(series, requestId: _requestId, customerId: customer.subjectId);
+    final outcome = _sent.read(_requestId, answer);
     if (!mounted) return null;
     switch (outcome) {
       case CommandDone(:final value):
@@ -273,8 +282,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         };
         final day = rentalSeriesRefusedDay(refusal.details);
         return day == null ? why : l10n.spaceRentalSeriesRefused(rentalDaysText(format, [day]), why);
-      case CommandHeld() || CommandUnreached():
+      case CommandHeld():
         return l10n.bookChartRefused;
+      case CommandUnreached(:final failure):
+        return serverAnswerText(l10n, failure) ?? l10n.bookChartRefused;
     }
   }
 

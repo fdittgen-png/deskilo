@@ -10,7 +10,8 @@
 // receipt-backed `create_invoice`): this only orders them for a batch.
 // A customer whose answer was lost is never sent again: the same request id
 // is looked up, so a retry can neither double an invoice nor call a
-// committed one a failure.
+// committed one a failure. One the server was too slow for, and undid, is
+// certainly not issued: a retry sends that same request again.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceKind;
 
 import '../../../core/failure/app_failure.dart';
@@ -58,10 +59,14 @@ final class MonthIssueReport {
   ).toList();
 
   /// The answer was lost: the invoice may exist; only looking again helps.
-  List<String> get unknown => _of((o) => o is CommandUnreached).toList();
+  List<String> get unknown => _of((o) => o is CommandUnreached<String> && !o.nothingDone).toList();
+
+  /// The server was too slow and undid the issue: the invoice does not exist,
+  /// and a retry sends the same request again.
+  List<String> get stopped => _of((o) => o is CommandUnreached<String> && o.nothingDone).toList();
 
   /// What did not end in an invoice or a held request.
-  List<String> get notDone => [...refused, ...declined, ...unknown];
+  List<String> get notDone => [...refused, ...declined, ...stopped, ...unknown];
 
   /// Every customer ended with an invoice.
   bool get allIssued => lines.isNotEmpty && issued.length == lines.length;
@@ -121,7 +126,7 @@ Future<MonthIssueReport> _lookAgain(
   final changed = <String, MonthIssueLine>{};
   for (final entry in report.lines.entries) {
     final (:attempt, :outcome) = entry.value;
-    if (outcome is CommandUnreached<String>) {
+    if (outcome is CommandUnreached<String> && !outcome.nothingDone) {
       changed[entry.key] = (
         attempt: attempt,
         outcome: await issuance.look(attempt, outcome),
@@ -133,8 +138,9 @@ Future<MonthIssueReport> _lookAgain(
 
 /// "Retry for those only": the customers the server refused are issued again
 /// under NEW request ids (the refusal was an answer, the cause may be fixed
-/// now); the ones whose answer was lost are looked up, never resent. What
-/// is issued or held stays as it is.
+/// now); the ones the server was too slow for are sent again under their OWN
+/// request id; the ones whose answer was lost are looked up, never resent.
+/// What is issued or held stays as it is.
 Future<MonthIssueReport> retryNotDone({
   required InvoiceIssuance issuance,
   required MonthIssueReport report,
@@ -144,19 +150,21 @@ Future<MonthIssueReport> retryNotDone({
   final changed = <String, MonthIssueLine>{};
   for (final entry in report.lines.entries) {
     final (:attempt, :outcome) = entry.value;
-    // A declined request is never asked again.
-    if (outcome is! CommandRefused<String> || isDeclined(outcome.refusal)) {
-      continue;
-    }
+    final again = switch (outcome) {
+      // A declined request is never asked again.
+      CommandRefused(:final refusal) when !isDeclined(refusal) => InvoiceIssueAttempt(
+        workspaceId: attempt.workspaceId,
+        memberId: attempt.memberId,
+        period: attempt.period,
+        requestId: requestId(),
+        direct: attempt.direct,
+        kind: attempt.kind, // #4947 the same part of the month as the first attempt, never the whole month again
+      ),
+      CommandUnreached(nothingDone: true) => attempt,
+      _ => null,
+    };
+    if (again == null) continue;
     onProgress?.call(entry.key, MonthLineProgress.issuing);
-    final again = InvoiceIssueAttempt(
-      workspaceId: attempt.workspaceId,
-      memberId: attempt.memberId,
-      period: attempt.period,
-      requestId: requestId(),
-      direct: attempt.direct,
-      kind: attempt.kind, // #4947 the same part of the month as the first attempt, never the whole month again
-    );
     changed[entry.key] = (attempt: again, outcome: await issuance.issue(again));
     onProgress?.call(entry.key, MonthLineProgress.done);
   }

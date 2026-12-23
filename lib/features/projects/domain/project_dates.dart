@@ -17,5 +17,24 @@ DateTime projectEnd(DateTime day, int count, ProjectDurationUnit unit) {
   );
 }
 
+/// How many [unit]s last from [day] to [end], both days included; null when they are no whole number of them.
+int? projectDuration(DateTime day, DateTime end, ProjectDurationUnit unit) {
+  // days of the calendar, so a change to summer time does not shorten the count
+  final days = DateTime.utc(end.year, end.month, end.day).difference(DateTime.utc(day.year, day.month, day.day)).inDays + 1;
+  if (days < 1) return null;
+  switch (unit) {
+    case ProjectDurationUnit.days:
+      return days;
+    case ProjectDurationUnit.weeks:
+      return days % DateTime.daysPerWeek == 0 ? days ~/ DateTime.daysPerWeek : null;
+    case ProjectDurationUnit.months:
+      final months = (end.year - day.year) * DateTime.monthsPerYear + end.month - day.month;
+      for (final n in [months, months + 1]) {
+        if (n > 0 && projectEnd(day, n, unit) == DateTime(end.year, end.month, end.day)) return n;
+      }
+      return null;
+  }
+}
+
 /// A day as the server stores it: `yyyy-mm-dd`.
 String projectDay(DateTime day) => day.toIso8601String().substring(0, 10);

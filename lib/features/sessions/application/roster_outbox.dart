@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/roster_outbox.dart';
@@ -118,7 +119,7 @@ class RosterOutbox {
       };
       return _Result.sent;
     } on Object catch (error, st) {
-      if (_isLost(error)) return _Result.lost;
+      if (_unanswered(error)) return _Result.lost;
       if (e.act == RosterOutboxAct.checkIn && _reason(error) == SessionRosterRefusal.closed) return _correct(e);
       TraceLogger.instance.warn('sessions', 'a queued roster command was refused', error: error, stackTrace: st);
       return _Result.refused;
@@ -131,13 +132,17 @@ class RosterOutbox {
       await _port.reportLateCheckIn(e.workspaceId, requestId: e.correctionId, bookingId: e.bookingId);
       return _Result.review;
     } on Object catch (error, st) {
-      if (_isLost(error)) return _Result.lost;
+      if (_unanswered(error)) return _Result.lost;
       // the attendance is over but not closed yet: the person is not a no-show yet, so ask again later
       if (_reason(error) == SessionRosterRefusal.notClosed) return _Result.later;
       TraceLogger.instance.warn('sessions', 'a queued late check-in was refused', error: error, stackTrace: st);
       return _Result.refused;
     }
   }
+
+  /// Whether [error] leaves a kept command open: no answer again, or a server that stopped this delivery, while the
+  /// command's first answer was lost.
+  bool _unanswered(Object error) => _isLost(error) || staysUnknown(error, earlier: true);
 
   static SessionRosterRefusal? _reason(Object error) =>
       serverErrorCode(error) == DkCode.dko14 ? SessionRosterRefusal.ofDetails(serverErrorDetails(error)) : null;

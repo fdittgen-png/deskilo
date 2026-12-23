@@ -23,7 +23,6 @@ import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project.dart';
 import '../domain/project_rules.dart';
@@ -45,14 +44,13 @@ class ProjectsScreen extends ConsumerWidget {
     String workspaceId,
     ProjectKind kind,
     ProjectBook book,
-    ProjectContacts contacts,
   ) async {
     final today = projectToday(ref.read(businessCalendarProvider), ref.read(clockProvider).now());
     final request = ProjectEditorRequest(
       workspaceId: workspaceId,
       kind: kind,
       day: projectEditorDay(kind, today, null),
-      scope: ProjectEditorScope(book: book, contacts: contacts),
+      scope: ProjectEditorScope(book: book),
     );
     final filed = await openProjectEditor(context, request);
     if (!filed || !context.mounted || kind != ProjectKind.project) return;
@@ -67,7 +65,7 @@ class ProjectsScreen extends ConsumerWidget {
     // the doors open on a book that was read: a new record is checked against it
     final book = w == null ? null : ref.watch(projectBookProvider(w)).value;
     final contacts = w == null ? null : watchProjectContacts(ref, w);
-    void create(ProjectKind kind) => _create(context, ref, w!, kind, book!, contacts!);
+    void create(ProjectKind kind) => _create(context, ref, w!, kind, book!);
     return Scaffold(
       appBar: pageBar(
         context,
@@ -79,12 +77,6 @@ class ProjectsScreen extends ConsumerWidget {
               tooltip: l10n.projectsRefresh,
               onPressed: () => ref.invalidate(projectBookProvider(w)),
               icon: const Icon(Icons.refresh),
-            ),
-            IconButton(
-              key: const ValueKey('projects-schedule-event'),
-              tooltip: l10n.projectsScheduleEvent,
-              onPressed: book == null ? null : () => create(ProjectKind.event),
-              icon: const Icon(Icons.event_outlined),
             ),
             pageBarAction(
               key: const ValueKey('projects-new'),
@@ -101,7 +93,11 @@ class ProjectsScreen extends ConsumerWidget {
               builder: (context, id) => ListDetailScaffold(
                 id: 'projects',
                 paneStore: ref.watch(paneWidthStoreProvider),
-                list: _Body(workspaceId: w, contacts: contacts),
+                list: _Body(
+                  workspaceId: w,
+                  contacts: contacts,
+                  onNewEvent: book == null ? null : () => create(ProjectKind.event),
+                ),
                 selected: recordBesideList(context) ? id : null,
                 onClose: () => closeRecord(context, Routes.moneyProjects),
                 onMove: (id) => moveToRecord(context, Routes.moneyProjects, id),
@@ -117,10 +113,13 @@ class ProjectsScreen extends ConsumerWidget {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.workspaceId, required this.contacts});
+  const _Body({required this.workspaceId, required this.contacts, required this.onNewEvent});
 
   final String workspaceId;
   final ProjectContacts contacts;
+
+  /// Plans an event on one of the projects; null until they were read.
+  final VoidCallback? onNewEvent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -130,6 +129,19 @@ class _Body extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // worded, and over the list rather than in the bar, where a phone has no room for a second name
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm, top: AppSpacing.xs),
+            child: TextButton.icon(
+              key: const ValueKey('projects-schedule-event'),
+              onPressed: onNewEvent,
+              icon: const Icon(Icons.event_outlined),
+              label: Text(l10n.projectsScheduleEvent),
+            ),
+          ),
+        ),
         if (contacts.partial)
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -150,7 +162,7 @@ class _Body extends ConsumerWidget {
                   // empty-ok: the table shows loading while the book is not read
                   projects: read.value?.projects ?? const <Project>[],
                   state: read.hasValue ? RecordsState.ready : RecordsState.loading,
-                  customers: contacts.customers,
+                  contacts: contacts,
                 ),
         ),
       ],
@@ -159,19 +171,18 @@ class _Body extends ConsumerWidget {
 }
 
 class _ProjectsTable extends StatelessWidget {
-  const _ProjectsTable({required this.projects, required this.state, required this.customers});
+  const _ProjectsTable({required this.projects, required this.state, required this.contacts});
 
   final List<Project> projects;
   final RecordsState state;
 
-  /// Customer name by subject id.
-  final Map<String, String> customers;
+  final ProjectContacts contacts;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String customer(Project p) => projectLineParts(l10n, p, customers).customer;
-    String period(Project p) => '${p.starts} → ${projectLineParts(l10n, p, customers).ends}';
+    String customer(Project p) => projectLineParts(l10n, p, contacts.customers).customer;
+    String period(Project p) => l10n.projectsPeriod(p.starts, projectLineParts(l10n, p, contacts.customers).ends);
     return RecordsTable<Project>(
       tableId: 'projects',
       rows: projects,
@@ -220,13 +231,8 @@ class _ProjectsTable extends StatelessWidget {
         key: ValueKey('project-${p.id}'),
         leading: const Icon(Icons.folder_outlined),
         title: Text(p.title),
-        subtitle: Text(_line(l10n, p)),
+        subtitle: Text(projectSummary(l10n, p, contacts)),
       ),
     );
-  }
-
-  String _line(AppLocalizations l10n, Project p) {
-    final parts = projectLineParts(l10n, p, customers);
-    return l10n.projectsListLine(projectCategoryText(l10n, p), parts.customer, p.starts, parts.ends);
   }
 }

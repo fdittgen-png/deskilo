@@ -9,8 +9,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -189,14 +191,7 @@ class _BillingCustomerForm {
       if (!kept) return l10n.billingCustomerPartialDeliveryNotSaved;
       partialDelivery.saved();
     }
-    return switch (outcome) {
-      CommandDone() => null,
-      CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
-        l10n.billingCustomerNameNeeded,
-      CommandRefused(refusal: Refusal(cause: final BillingCustomerRefusal r)) =>
-        _refusalText(l10n, r.kind),
-      _ => l10n.billingCustomerSaveFailed,
-    };
+    return billingCustomerProblemText(l10n, outcome);
   }
 
   List<Widget> widgets(
@@ -325,6 +320,15 @@ class _BillingCustomerForm {
   }
 }
 
+/// The sentence of a change of a customer that did not succeed; null when it did. A lost answer is not a refusal: the
+/// customer may be saved.
+String? billingCustomerProblemText<T>(AppLocalizations l10n, CommandOutcome<T> outcome) => switch (outcome) {
+  CommandDone<T>() => null,
+  CommandRefused<T>(refusal: Refusal(cause: BillingDraftInvalid())) => l10n.billingCustomerNameNeeded,
+  CommandRefused<T>(refusal: Refusal(cause: final BillingCustomerRefusal r)) => _refusalText(l10n, r.kind),
+  CommandRefused<T>() || CommandHeld<T>() => causeUnknown(l10n, l10n.billingCustomerSaveFailed),
+  CommandUnreached<T>(:final failure) => serverAnswerText(l10n, failure) ?? l10n.failureServerNoAnswer,
+};
 
 String _refusalText(AppLocalizations l10n, BillingCustomerRefusalKind kind) =>
     switch (kind) {
@@ -332,5 +336,5 @@ String _refusalText(AppLocalizations l10n, BillingCustomerRefusalKind kind) =>
       BillingCustomerRefusalKind.notAllowed => l10n.billingCustomerNotAllowed,
       BillingCustomerRefusalKind.unknownCustomer => l10n.billingCustomerGone,
       BillingCustomerRefusalKind.nameNeeded => l10n.billingCustomerNameNeeded,
-      BillingCustomerRefusalKind.other => l10n.billingCustomerSaveFailed,
+      BillingCustomerRefusalKind.other => causeUnknown(l10n, l10n.billingCustomerSaveFailed),
     };

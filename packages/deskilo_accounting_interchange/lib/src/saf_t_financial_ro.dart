@@ -251,7 +251,7 @@ class SafTRomaniaXml extends SafTFinancialXml {
         tag('Period', '${periodOf(p.date)}');
         tag('PeriodYear', '${r.period.from.year}');
         tag('TransactionDate', day);
-        tag('Description', text('${p.kind.wire} ${p.documentNumber}'));
+        tag('Description', descriptionOf(p));
         // Not recorded apart: the schema's guidance is the transaction date.
         tag('SystemEntryDate', day);
         tag('GLPostingDate', day);

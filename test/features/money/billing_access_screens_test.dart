@@ -6,6 +6,8 @@
 // previews and accepts a code and is told in words when it cannot be used; Me
 // shows what a business invoiced the account as a customer APART from what it
 // owes as a member, each debtor of one seller on its own card.
+import 'dart:io' show SocketException;
+
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/fake_billing_access.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
@@ -240,7 +242,7 @@ void main() {
           'invitation, never a second', (tester) async {
         final (access, ws) = await _openSeller(tester, size);
         await _openAccessDialog(tester);
-        access.failNext = StateError('offline');
+        access.failNext = const SocketException('offline');
         await tester.tap(find.byKey(const ValueKey('billing-access-invite')));
         await _settle(tester);
         expect(find.text(_en.billingAccessFailed), findsOneWidget);
@@ -258,7 +260,7 @@ void main() {
       testWidgets('a list that could not be read is not "no invitations"; '
           'try again reads it', (tester) async {
         final (access, _) = await _openSeller(tester, size);
-        access.failNext = StateError('offline');
+        access.failNext = const SocketException('offline');
         await _openAccessDialog(tester);
         expect(find.text(_en.billingAccessNone), findsNothing);
         expect(
@@ -366,7 +368,7 @@ void main() {
           ),
           code,
         );
-        access.failNext = StateError('offline');
+        access.failNext = const SocketException('offline');
         await tester.tap(find.byKey(const ValueKey('billing-access-check')));
         await _settle(tester);
         expect(find.text(_en.billingAccessFailed), findsOneWidget);

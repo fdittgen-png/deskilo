@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -292,7 +293,7 @@ class MoneyOnlinePayment {
               claimed
                   ? PaymentRequestIds.forClaim(standalone ? 'standalone' : period, invoiceIds)
                   : period,
-              amountCents, (id) => claimed
+              amountCents, (id) => sentRequests.send(id, () => claimed
                   ? repo.createClaimOrder(
                       provider: provider, workspaceId: workspaceId,
                       memberId: memberId, currencyCode: currency,
@@ -300,7 +301,7 @@ class MoneyOnlinePayment {
                   : repo.createPaymentOrder(
                       provider: provider, workspaceId: workspaceId,
                       memberId: memberId, amountCents: amountCents,
-                      currencyCode: currency, period: period, requestId: id));
+                      currencyCode: currency, period: period, requestId: id)));
         } on ClaimRefused catch (r, st) {
           // #3556 — the business's server refused the invoices named:
           // nothing was charged; said by its own sentence.

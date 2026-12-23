@@ -15,10 +15,12 @@ export '../ids/request_id.dart' show newRequestId;
 /// level so a dropped connection was not filed as an app error. It drove
 /// no recovery: a booking made in a lift was simply lost.
 ///
-/// This drives one. It retries ONLY what that predicate recognises — a
-/// transport failure, never a server refusal — because a 403 retried
+/// This drives one. It retries ONLY what reads as a dropped connection
+/// ([connectionDropped]), never a server refusal — because a 403 retried
 /// three times is still a 403, and the member waits three times as long
-/// to read it.
+/// to read it — and never by the database's code alone: a request a slow
+/// server stopped, or whose database went away, is sent again only by a
+/// person.
 ///
 /// ## What may be wrapped
 ///
@@ -58,7 +60,7 @@ Future<T> retryTransient<T>(
     try {
       return await body();
     } catch (e, st) {
-      if (attempt >= delays.length || !isTransientNetworkFailure(e)) {
+      if (attempt >= delays.length || !connectionDropped(e)) {
         rethrow;
       }
       // Full jitter on the backoff: every device in the room lost the

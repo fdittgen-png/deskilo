@@ -2,14 +2,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/business_calendar.dart';
 import '../domain/project.dart';
 import 'project_contacts.dart';
+import 'project_entry_line.dart';
 import 'project_words.dart';
 
-/// One entry of the open project: what it is, when, its prices, and what
-/// can be done with it — review the documents made from it, or, while none
+/// One entry of the open project: what it is, when and what it comes to (a
+/// person on the team: the name and the role), and what can be done with it — review the documents made from it, or, while none
 /// was made, log it as time, make its drafts or remove it.
 class ProjectEntryCard extends ConsumerWidget {
   const ProjectEntryCard({
@@ -35,17 +37,12 @@ class ProjectEntryCard extends ConsumerWidget {
         children: [
           ListTile(
             title: Text(
-              l10n.projectsEntryTitle(projectKindName(l10n, e.kind), e.label),
+              e.kind == ProjectKind.partner ? supplier ?? projectKindName(l10n, e.kind) : l10n.projectsEntryTitle(projectKindName(l10n, e.kind), e.label),
             ),
             subtitle: Text(
-              l10n.projectsEntryLine(
-                e.day,
-                projectEntryClock(ref.watch(businessCalendarProvider), e),
-                '${e.minutes}',
-                supplier ?? '',
-                e.sell?.toString() ?? l10n.projectsNoValue,
-                e.cost?.toString() ?? l10n.projectsNoValue,
-              ),
+              e.kind == ProjectKind.partner
+                  ? e.label
+                  : projectEntryLine(l10n, appFormatOf(context), ref.watch(businessCalendarProvider), e, supplier),
             ),
           ),
           Wrap(

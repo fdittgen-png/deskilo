@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../core/codes/dk_code.dart';
+import '../../../core/trace/server_answer_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/booking_policies.dart';
@@ -21,6 +22,9 @@ String bookingErrorText(
   String fallback, {
   int? stepMinutes,
 }) {
+  // a server that was too slow or went away: a booking the server answered is a refusal by its type, so its cause is read
+  final answer = serverAnswerText(l10n, error is ReservationRefused ? error.cause ?? error : error);
+  if (answer != null) return answer;
   // #1241 — a dropped connection is not "something went wrong": the
   // request never reached the server, and the booking was not made.
   if (isTransientNetworkFailure(error)) {

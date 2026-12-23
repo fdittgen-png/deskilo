@@ -85,6 +85,10 @@ class SafTFinancialFacts {
   String text(String value) =>
       value.length <= _textLength ? value : value.substring(0, _textLength);
 
+  /// The description of the entry [p], with the day its money came in where that is another one.
+  String descriptionOf(Posting p) =>
+      withReceivedOn('${p.kind.wire} ${p.documentNumber}', p.receivedOn, 'received', max: _textLength);
+
   /// [value] as an identifier of at most [max] characters, or a gap.
   String id(String value, int max) {
     if (value.length > max) gap(SafTGapKind.tooLong, value);

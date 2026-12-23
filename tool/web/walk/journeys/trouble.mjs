@@ -29,10 +29,10 @@ export default {
       await app.tap(t('billingCustomersAdd'));
       for (const [field, value] of Object.entries(CUSTOMER)) await app.fill(t(field), value);
     });
-    await seller.step('is told that the customer was not saved, and keeps what was typed', async (app) => {
+    await seller.step('is told that it is not known whether the customer was saved, and keeps what was typed', async (app) => {
       const away = await seller.meet(SAVING, { status: 503 });
       await app.tap(t('commonSave'));
-      await app.see(t('billingCustomerSaveFailed'));
+      await app.see(t('failureServerNoAnswer'));
       await keeps(app, t);
       await away.over();
     });

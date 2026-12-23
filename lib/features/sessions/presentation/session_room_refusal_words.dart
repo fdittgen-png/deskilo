@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The words of a refused room reservation and of a refused move or cancelling of one (DKO17), with the values the server names.
+import '../../../core/failure/problem_report.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_room_refusal.dart';
 
@@ -34,9 +35,14 @@ String sessionRoomRefusalWords(AppLocalizations l10n, String? details) {
     SessionRoomRefusalReason.customerUnknown => l10n.refusalSessionRoomCustomerUnknown,
     SessionRoomRefusalReason.shape ||
     SessionRoomRefusalReason.purpose ||
-    SessionRoomRefusalReason.other => l10n.refusalSessionRoomReserveRefused,
+    SessionRoomRefusalReason.other => _generalWords(l10n, r.reason),
   };
 }
+
+/// A request the room does not take as it is, or a refusal whose reason this app does not know.
+String _generalWords(AppLocalizations l10n, SessionRoomRefusalReason reason) => reason == SessionRoomRefusalReason.other
+    ? causeUnknown(l10n, l10n.refusalSessionRoomReserveOther)
+    : l10n.refusalSessionRoomReserveRefused;
 
 /// What holds the room, and from when to when.
 String _takenWords(AppLocalizations l10n, SessionRoomRefusal r) => switch (r.by) {

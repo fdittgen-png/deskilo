@@ -7,6 +7,7 @@ import '../../../core/time/workspace_calendar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
 import '../domain/project_rules.dart';
+import 'project_contacts.dart';
 
 /// The name of [kind].
 String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
@@ -16,13 +17,12 @@ String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
       ProjectKind.time => l10n.projectsKindTime,
       ProjectKind.sale => l10n.projectsKindSale,
       ProjectKind.purchase => l10n.projectsKindPurchase,
-      ProjectKind.partner => l10n.projectsKindPartner,
+      ProjectKind.partner => l10n.refFacetPerson,
     };
 
 /// The name of [unit].
 String projectUnitName(AppLocalizations l10n, ProjectDurationUnit unit) =>
     switch (unit) {
-      ProjectDurationUnit.hours => l10n.projectsUnitHours,
       ProjectDurationUnit.days => l10n.billingPackageDays,
       ProjectDurationUnit.weeks => l10n.projectsUnitWeeks,
       ProjectDurationUnit.months => l10n.projectsUnitMonths,
@@ -58,6 +58,17 @@ String projectCategoryText(AppLocalizations l10n, Project project) =>
   customer: customers[project.customer] ?? l10n.projectsNoValue,
   ends: project.ends ?? l10n.projectsOpenEnd,
 );
+
+/// One line about [project]: its customer, its category when it has one, and its period.
+String projectSummary(AppLocalizations l10n, Project project, ProjectContacts contacts) {
+  final parts = projectLineParts(l10n, project, contacts.customers);
+  final category = projectCategoryText(l10n, project);
+  return [
+    parts.customer,
+    if (category.isNotEmpty) category,
+    l10n.projectsPeriod(project.starts, parts.ends),
+  ].join(' · ');
+}
 
 /// [instant] on the business's wall clock ([calendar], from its context; UTC until it is read).
 DateTime projectWall(WorkspaceCalendar? calendar, DateTime instant) => businessWallOf(calendar, instant);

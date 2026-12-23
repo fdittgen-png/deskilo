@@ -90,7 +90,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "Cette facture ne peut plus être créditée.",
+  "invoiceCreditNoteRefusedOther": "Rien n’a été enregistré pour cet avoir.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },

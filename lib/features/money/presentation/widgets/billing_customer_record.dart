@@ -8,7 +8,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -25,6 +24,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
+import 'billing_customer_sheet.dart' show billingCustomerProblemText;
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
 import 'customer_addresses_section.dart';
@@ -85,13 +85,7 @@ class BillingCustomerRecord extends ConsumerWidget {
     final outcome = await ref.read(billingCustomerCommandProvider).archive(workspaceId, customer, archived: archived);
     if (!context.mounted) return;
     ref.invalidate(billingCustomersProvider(workspaceId));
-    if (outcome is! CommandDone) {
-      AppSnack.error(context, switch (outcome) {
-        CommandRefused(refusal: Refusal(cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale))) =>
-          l10n.billingCustomerStale,
-        _ => l10n.billingCustomerSaveFailed,
-      });
-    }
+    if (billingCustomerProblemText(l10n, outcome) case final problem?) AppSnack.error(context, problem);
   }
 
   @override

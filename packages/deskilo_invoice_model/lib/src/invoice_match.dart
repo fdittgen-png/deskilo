@@ -4,6 +4,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'credit_note_refund.dart';
+import 'invoice_receipt.dart';
 import 'match_resolution.dart';
 
 part 'invoice_match.freezed.dart';
@@ -57,6 +58,11 @@ sealed class InvoiceMatch with _$InvoiceMatch {
     /// The parts in which a credit note was paid back, the first day first.
     /// Empty where only their sum is known.
     @Default(<CreditNoteRefund>[]) List<CreditNoteRefund> refunds,
+
+    /// The receipts of the books behind this match, told by the accounting
+    /// source. Null: one plain payment, as the match says. Empty: nothing it
+    /// was paid with is money received.
+    List<InvoiceReceipt>? receipts,
   }) = _InvoiceMatch;
 
   const InvoiceMatch._();

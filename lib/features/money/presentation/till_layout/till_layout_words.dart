@@ -3,9 +3,11 @@
 // #4448 -- the words of the layout editor: what each widget, function, step, template and size is called.
 import 'package:flutter/material.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_layout.dart';
 import '../../domain/till_layout_edits.dart';
+import '../../domain/till_layout_port.dart';
 import '../../domain/till_layout_templates.dart';
 
 String tillWidgetName(AppLocalizations l10n, TillWidgetKind kind) => switch (kind) {
@@ -78,3 +80,10 @@ String tillCellLabel(AppLocalizations l10n, TillCell c) {
   if ((c.kind == TillWidgetKind.itemKey || c.kind == TillWidgetKind.categoryKey) && c.label.isNotEmpty) return c.label;
   return tillWidgetName(l10n, c.kind);
 }
+
+/// What a refused layout says; [publish] tells the publishing of one from its saving.
+String tillLayoutRefusalText(AppLocalizations l10n, TillLayoutRefused refused, {required bool publish}) => switch (refused.kind) {
+  TillLayoutRefusalKind.stale => l10n.tillLayoutStale,
+  TillLayoutRefusalKind.invalid => l10n.tillLayoutInvalid(refused.reason),
+  TillLayoutRefusalKind.other => causeUnknown(l10n, publish ? l10n.tillLayoutNotPublished : l10n.tillLayoutNotSaved),
+};

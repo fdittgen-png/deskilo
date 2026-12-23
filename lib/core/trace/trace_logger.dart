@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../codes/pg_code.dart';
 import '../failure/app_failure.dart';
 import 'redaction.dart';
 
@@ -14,12 +15,36 @@ enum TraceLevel { debug, info, warn, error }
 
 /// #1135 — the connection dropped, rather than the app being wrong.
 ///
+/// The database's own code decides when [error] carries one of the two
+/// groups: a connection to the database that broke is one, a request the
+/// server stopped and undid is not, although a gateway may quote "connection
+/// refused" in its details. Everything else is read by its words
+/// ([connectionDropped]).
+bool isTransientNetworkFailure(Object? error) {
+  if (error == null) return false;
+  final code = _databaseCodeOf(error);
+  if (PgCode.undidEverything.contains(code)) return false;
+  return PgCode.connectionBroke(code) || connectionDropped(error);
+}
+
+/// The code the database gave [error], or null. A database error is read by
+/// its text: its class belongs to the SDK, which this file stays free of (the
+/// command-line tools use it).
+String? _databaseCodeOf(Object error) => _failureCodeOf(error) ?? _codeInText.firstMatch('$error')?.group(1);
+
+/// The code in the text of a database error: the first one, since its details,
+/// which follow, may quote another.
+final _codeInText = RegExp(r'\(message: .*?, code: (\w*)[,)]', dotAll: true);
+
+/// Whether the words of [error] are those of a connection that dropped, and
+/// nothing but its words: what may be sent again without asking.
+///
 /// Matched on the message because that is all these carry: `http`'s
 /// `ClientException` and `dart:io`'s `SocketException` both reduce to a
 /// sentence, and the sentence is the platform's. Deliberately narrow —
 /// anything not recognisably a transport failure stays an error, because
 /// a mis-classified real fault is far worse than a noisy list.
-bool isTransientNetworkFailure(Object? error) {
+bool connectionDropped(Object? error) {
   if (error == null) return false;
   final text = error.toString().toLowerCase();
   const marks = [
@@ -37,8 +62,12 @@ bool isTransientNetworkFailure(Object? error) {
   return marks.any(text.contains);
 }
 
-/// The code of a [Refusal], or null.
-String? _refusalCodeOf(Object error) => error is Refusal ? error.code : null;
+/// The code a converted failure kept (a refusal's, a database that did not
+/// carry the request out), or null.
+String? _failureCodeOf(Object error) => switch (error) {
+  Refusal(:final code) || TransportFailure(:final code) => code,
+  _ => null,
+};
 
 /// One diagnostic event captured by [TraceLogger] (#144).
 class TraceEntry {
@@ -79,7 +108,7 @@ class TraceLogger {
     this._directoryProvider,
     this.capacity = 500,
     this.maxFileBytes = 512 * 1024,
-    this.errorCodeOf = _refusalCodeOf,
+    this.errorCodeOf = _failureCodeOf,
   });
 
   /// #4416 — the code an error carried (a refusal's, a database answer's),

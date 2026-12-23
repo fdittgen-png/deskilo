@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/problem_report.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -84,7 +85,7 @@ class CapabilityStateCard extends ConsumerWidget {
       context,
       domain: 'money',
       message: 'capability state change failed',
-      errorText: l10n.acctStateFailed,
+      errorText: causeUnknown(l10n, l10n.acctStateFailed),
       action: () async {
         try {
           await ref
@@ -112,12 +113,7 @@ class CapabilityStateCard extends ConsumerWidget {
       AppSnack.success(context, l10n.acctStateChanged);
       return;
     }
-    AppSnack.error(context, switch (why) {
-      CapabilityRefusal.unresolved => l10n.acctStateRefusedUnresolved,
-      CapabilityRefusal.owner => l10n.acctStateRefusedOwner,
-      CapabilityRefusal.switchedOff => l10n.acctStateRefusedOff,
-      CapabilityRefusal.other => l10n.acctStateFailed,
-    });
+    AppSnack.error(context, capabilityRefusalText(l10n, why));
   }
 
   @override
@@ -258,3 +254,12 @@ class _MoveDialogState extends State<_MoveDialog> {
     );
   }
 }
+
+/// What a refused change of the state says.
+@visibleForTesting
+String capabilityRefusalText(AppLocalizations l10n, CapabilityRefusal refusal) => switch (refusal) {
+  CapabilityRefusal.unresolved => l10n.acctStateRefusedUnresolved,
+  CapabilityRefusal.owner => l10n.acctStateRefusedOwner,
+  CapabilityRefusal.switchedOff => l10n.acctStateRefusedOff,
+  CapabilityRefusal.other => causeUnknown(l10n, l10n.acctStateFailed),
+};

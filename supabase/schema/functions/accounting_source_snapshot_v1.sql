@@ -41,13 +41,18 @@ begin
        and (m.invoice_id in (select id from inv)
             or m.invoice_id in (select settled_by_invoice_id from inv
                                  where settled_by_invoice_id is not null))
+  ), rec as materialized (
+    -- the receipts of a match, where the match alone does not tell them
+    select x.payer_id, x.receipts from public.invoice_receipt_lists(p_workspace_id) x
   ), ins as (
     -- 9999: the instalments of the in-scope invoices (#2355), from which
     -- an export dates each invoice's tax points.
     select p.id, p.invoice_id, p.amount_cents, p.matched_at
       from public.invoice_match_payments p
      where p.workspace_id = p_workspace_id
-       and p.invoice_id in (select id from inv)
+       and (p.invoice_id in (select id from inv)
+            or p.invoice_id in (select settled_by_invoice_id from inv
+                                 where settled_by_invoice_id is not null))
   ), ref as (
     -- the parts in which the in-scope credit notes were paid back, each with its day, its way and when it was recorded:
     -- the export numbers them in that order
@@ -171,7 +176,8 @@ begin
           -- (value_date, bank_reference) under 0635's rule; '{}' otherwise,
           -- and `|| '{}'` leaves the row byte for byte what it was.
           'matches', coalesce((select jsonb_agg(to_jsonb(m) || jsonb_strip_nulls(jsonb_build_object(
-                                                     'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0)))
+                                                     'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0),
+                                                     'receipts', (select rec.receipts from rec where rec.payer_id = m.invoice_id)))
                                                 || public.bank_line_facts(p_workspace_id, m.invoice_id)
                                                 order by m.id) from mat m), '[]'::jsonb),
           'instalments', coalesce((select jsonb_agg(to_jsonb(p) order by p.id) from ins p), '[]'::jsonb),

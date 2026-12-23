@@ -62,6 +62,7 @@ class _ReleaseDialogState extends ConsumerState<_ReleaseDialog> {
       context,
       domain: 'money',
       message: 'held payable release failed',
+      requestId: id,
       errorText: context.l10n.purchasesReleaseRefused,
       action: () async {
         await ref

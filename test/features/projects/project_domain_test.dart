@@ -6,6 +6,7 @@
 // never a dropped row).
 import 'package:deskilo/features/projects/data/project_repository.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
+import 'package:deskilo/features/projects/domain/project_dates.dart';
 import 'package:deskilo/features/projects/domain/project_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -71,14 +72,19 @@ void main() {
     ];
     expect(projectMinutes(entries), 90);
     expect(projectNetSales(entries), 170);
-    expect(
-      projectUntil(DateTime(2026, 12, 7), 2, ProjectDurationUnit.weeks, null),
-      DateTime(2026, 12, 20),
-    );
-    expect(
-      projectUntil(DateTime(2026, 12, 7), 40, ProjectDurationUnit.hours, null),
-      isNull,
-    );
+  });
+
+  test('a period is counted in a unit only where it is a whole number of it', () {
+    final start = DateTime(2026, 12, 7);
+    for (final unit in ProjectDurationUnit.values) {
+      for (final n in [1, 2, 14]) {
+        expect(projectDuration(start, projectEnd(start, n, unit), unit), n, reason: '$n $unit');
+      }
+    }
+    expect(projectDuration(start, DateTime(2026, 12, 14), ProjectDurationUnit.weeks), isNull);
+    expect(projectDuration(start, DateTime(2026, 12, 31), ProjectDurationUnit.months), isNull);
+    expect(projectDuration(start, DateTime(2026, 12, 6), ProjectDurationUnit.days), isNull);
+    expect(projectDuration(DateTime(2027, 3), DateTime(2027, 3, 31), ProjectDurationUnit.days), 31);
   });
 
   test(

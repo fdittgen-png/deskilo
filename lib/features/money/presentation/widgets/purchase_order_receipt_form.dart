@@ -201,6 +201,7 @@ class PurchaseOrderReceiptForm {
     final problem = await guardSave(
       domain: 'money',
       message: 'purchase order receipt failed',
+      requestId: requestId,
       action: () async {
         await scope.read(purchaseOrderCommandsProvider).recordReceipt(workspaceId, requestId, draft);
       },

@@ -101,10 +101,6 @@
   "@stockEditInUse": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditNotSaved": "Nulla è stato salvato. Riprovare.",
-  "@stockEditNotSaved": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Il ruolo consente di vedere il magazzino ma non di modificarlo.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -479,5 +475,9 @@
   "stockReasonPackageUnit": "Una confezione non ha una conversione generale: il fattore si imposta sull'articolo.",
   "@stockReasonPackageUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"
+  },
+  "stockEditUnitsNotSaved": "L'articolo è stato salvato, ma le sue unità non sono state modificate.",
+  "@stockEditUnitsNotSaved": {
+    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

@@ -14,6 +14,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/server_answer_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -239,6 +240,7 @@ class _DeskTaskForm {
       from: _from,
       to: _to,
     ));
-    return refused == null ? null : knownRefusalText(l10n, refused) ?? l10n.sessionSaveFailed;
+    if (refused == null) return null;
+    return serverAnswerText(l10n, refused) ?? knownRefusalText(l10n, refused) ?? l10n.sessionSaveFailed;
   }
 }

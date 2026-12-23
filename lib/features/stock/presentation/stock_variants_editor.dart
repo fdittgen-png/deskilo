@@ -131,6 +131,7 @@ class _VariantsDraft {
     return guardSave(
       domain: 'stock',
       message: 'the variants of an item were not saved',
+      requestId: requestId,
       action: () async {
         await commands.saveVariants(
           workspaceId,
@@ -411,6 +412,7 @@ class _DimensionDraft {
     return guardSave(
       domain: 'stock',
       message: 'a dimension was not saved',
+      requestId: requestId,
       action: () async {
         await commands.saveDimension(
           workspaceId,

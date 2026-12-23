@@ -98,7 +98,7 @@ class SafTWriter {
     for (final invoice in ordered)
       if (matches[invoice.id] case final match? when !match.pending && !invoice.isVoided) (invoice: invoice, match: match),
   ];
-  // the money behind them, one entry per day it moved
+  // the money behind them, one entry per receipt or refund
   late final moved = [
     for (final e in settled)
       for (final m in moneyMovesOf(e.invoice, e.match)) (invoice: e.invoice, by: e.match.byName, money: m),
@@ -466,7 +466,7 @@ class SafTWriter {
     });
   }
 
-  /// One payment: a further part of a refund adds the suffix of its transaction.
+  /// One payment: a further part of a refund or a further payment adds the suffix of its transaction.
   void payment(({Invoice invoice, String by, MoneyMove money}) entry) {
     builder.element('Payment', nest: () {
       tag('PaymentRefNo', '${entry.invoice.number}${entry.money.part == 1 ? '' : '-P${entry.money.part}'}');

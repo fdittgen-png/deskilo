@@ -104,6 +104,7 @@ class _GroupCardState extends ConsumerState<_GroupCard> {
     final problem = await guardSave(
       domain: 'stock',
       message: 'a replenishment draft was not made',
+      requestId: _requestId,
       action: () async {
         final draft = await ref.read(stockReorderProvider).createDraft(
           widget.workspaceId,

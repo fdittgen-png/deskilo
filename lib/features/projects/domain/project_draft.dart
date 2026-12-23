@@ -18,15 +18,19 @@ class ProjectDraft {
     this.budget,
   });
 
-  final String id, title, category;
+  final String id, title;
 
-  /// The chosen service category, and [category] its label; null when a
-  /// project's kept text that names no category is saved without a pick.
+  /// The label of the chosen service category, or the text a project kept from before; null for none.
+  final String? category;
+
+  /// The chosen service category; null for none, or for a kept text that names none.
   final String? categoryId;
   final String? customer;
   final DateTime starts;
   final DateTime? ends;
-  final int? hours;
+
+  /// The hours planned for the whole project.
+  final num? hours;
   final String? budget;
 }
 
@@ -43,7 +47,7 @@ class ProjectEntryDraft {
     this.atTime,
     this.supplier,
     this.sell,
-    this.cost,
+    this.costNet,
   });
 
   final String id, label;
@@ -52,7 +56,10 @@ class ProjectEntryDraft {
   final DateTime day;
   final int minutes;
   final DateTime? atTime;
-  final String? supplier, sell, cost;
+  final String? supplier, sell;
+
+  /// What the supplier asks before VAT.
+  final String? costNet;
 }
 
 /// The sales draft of an entry: [issued] is its invoice once it was issued;

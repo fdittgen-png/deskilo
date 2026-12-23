@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'fec_accounts.dart';
 
@@ -47,7 +48,7 @@ typedef FecWrite = void Function({
 });
 
 /// The payment that settled what an invoice left: bank debited, customers
-/// credited, on the day of the match. Only when something WAS left: a solde of
+/// credited, one entry per receipt on its day. Only when something WAS left: a solde of
 /// zero was already covered by the credits the invoice netted. What was paid
 /// from a kept credit is no money and stays out.
 void bookFecSettlement(
@@ -59,8 +60,8 @@ void bookFecSettlement(
   String bankLabel,
 ) {
   if (invoice.totalCents <= 0) return;
-  final text = 'Règlement ${invoice.number}';
   for (final money in moneyMovesOf(invoice, match)) {
+    final text = withReceivedOn('Règlement ${invoice.number}', money.receipt?.receivedOn, 'reçu le');
     for (final (account, accountLabel, debit) in [
       (accounts.bank, bankLabel, true),
       (accounts.customers, customersLabel, false),
@@ -68,8 +69,9 @@ void bookFecSettlement(
       write(
         journal: accounts.journals.bank.code,
         journalLabel: accounts.journals.bank.label,
-        // One settling match per invoice (0067): the suffix is enough.
-        number: '${accounts.journals.bank.code}-${invoice.number}-P',
+        // One settling match per invoice (0067): the suffix is enough, and
+        // a further payment of it adds its count, -P2, -P3.
+        number: '${accounts.journals.bank.code}-${invoice.number}-P${money.part == 1 ? '' : money.part}',
         date: money.on,
         account: account,
         accountLabel: accountLabel,

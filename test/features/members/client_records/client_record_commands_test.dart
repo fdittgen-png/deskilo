@@ -81,6 +81,28 @@ void main() {
     });
   });
 
+  test('each write stopped after a lost answer of the same content stays unknown; another content was not saved', () async {
+    final attempt = ClientRecordAttempt();
+    const given = ConsentDraft(purpose: 'Photos', documentVersion: 'v1', decision: ConsentDecision.given);
+    final writes = <String, Future<CommandOutcome<Object>> Function()>{
+      'record': () => commands.create(_ws, memberId: 'dan', purpose: 'Care', category: ClientRecordCategory.operational, attempt: attempt),
+      'note': () => commands.writeNote(_ws, _note(record, 0, 'Prefers mornings'), attempt: attempt),
+      'consent': () => commands.recordConsent(_ws, 'carla', given, byStaff: false, consents: const [], attempt: attempt),
+    };
+    for (final MapEntry(key: what, value: write) in writes.entries) {
+      repo
+        ..stop = false
+        ..loseNextAnswer = true;
+      await write();
+      repo.stop = true;
+      expect(await write(), isA<CommandUnreached<Object>>().having((u) => u.nothingDone, 'nothing done', isFalse), reason: what);
+    }
+    expect(
+      await commands.writeNote(_ws, _note(record, 1, 'Prefers evenings'), attempt: attempt),
+      isA<CommandUnreached<int>>().having((u) => u.nothingDone, 'nothing done', isTrue),
+    );
+  });
+
   test('a sensitive record without a policy is refused as needing one', () async {
     final outcome = await commands.create(_ws, memberId: 'carla', purpose: 'Care', category: ClientRecordCategory.sensitive);
     expect(ClientRecordCommands.refusalOf(outcome), ClientRecordRefusal.policyRequired);
