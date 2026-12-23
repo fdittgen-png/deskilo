@@ -3,9 +3,10 @@
 -- kind's own profile and nothing else, the owner says who the business is, and then every act of the day is done through
 -- the function (or the row) the app itself uses. An act that is refused fails under the name of its kind and of the act,
 -- with the words it was refused with, so that a profile which breaks a first day later is found by its name.
--- A shop is walked twice: in France, where a till exists, and in Portugal, where only the till is missing. Rolled back.
+-- A shop is walked three times: in France, where a till exists; in Portugal, where only the till is missing; and in
+-- Italy, where the shop buys and receives, and its invoice waits for the national channel. Rolled back.
 begin;
-select plan(84);
+select plan(103);
 
 -- every act of every day: ok, or the words it was refused with
 create temp table day (n serial, place text, act text, said text);
@@ -64,7 +65,7 @@ begin
       k.profile_version, k.profile_digest, k.feature_profile)));
   perform pg_temp.act(p_place, 'identity', format($q$update public.workspaces set vat_regime = 'vat_registered', vat_regime_confirmed_at = 'now',
       legal_id = case country_code when 'FR' then '30326504500017' else '' end,
-      vat_id = case country_code when 'FR' then 'FR40303265045' when 'PT' then 'PT501964843' else '' end, street = '1 rue du Test', city = 'Paris', postal_code = '75001'
+      vat_id = case country_code when 'FR' then 'FR40303265045' when 'PT' then 'PT501964843' when 'IT' then 'IT00743110157' else '' end, street = '1 rue du Test', city = 'Paris', postal_code = '75001'
     where id = %L returning id::text$q$, ws));
   perform pg_temp.act(p_place, 'tax rates', format('select coalesce(public.set_vat_rates(%L, %L)::text, ''saved'')', ws,
     '[{"label": "Standard", "percent": 20, "category": "S", "is_default": true}]'::jsonb));
@@ -239,6 +240,10 @@ begin
   perform pg_temp.customer('shop without a till');
   perform pg_temp.service('shop without a till');
   perform pg_temp.invoice('shop without a till');
+  perform pg_temp.shop_day('shop in Italy', 'IT');
+  perform pg_temp.customer('shop in Italy');
+  perform pg_temp.service('shop in Italy');
+  perform pg_temp.invoice('shop in Italy');
 end
 $d$;
 
@@ -252,8 +257,21 @@ select is(pg_temp.said(e.place, e.act), 'ok', format('%s: %s', e.place, e.act))
       (5, 'freelancer', 'business,kind,identity,tax rates,customer,service,invoice issued'),
       (6, 'service', 'business,kind,identity,tax rates,customer,service,invoice issued'),
       (7, 'shop', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,declaration,till,till opened,basket,till sale'),
-      (8, 'shop without a till', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice issued')) w (ord, place, acts),
+      (8, 'shop without a till', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice issued'),
+      (9, 'shop in Italy', 'business,kind,identity,tax rates,type of shop,supplier,article,stock kept,order,order sent,receipt,customer,service,invoice draft')) w (ord, place, acts),
       unnest(string_to_array(acts, ',')) with ordinality a (act, n)) e
  order by e.ord, e.n;
+-- the day the national channel is accepted, this line says so
+select matches(pg_temp.said('shop in Italy', 'invoice issued'), 'seller_country_unsupported', 'shop in Italy: the invoice waits for the national channel');
+
+-- ── the till is switched on where the country has one, and named where it has none ──
+select is(pg_temp.g('shop', 'kind stage')::jsonb -> 'left_off', '[]'::jsonb, 'in France nothing of the proposal is left off');
+select is(pg_temp.g('shop without a till', 'kind stage')::jsonb -> 'left_off', '["counterReceipts", "counterTillSessions"]'::jsonb,
+  'in Portugal the answer names the till as left off');
+select is((select count(*)::int from unnest(array['counterReceipts', 'counterTillSessions']) k
+            where public.feature_effective(pg_temp.g('shop', 'ws')::uuid, k)), 2, 'in France the till is on');
+select is((select count(*)::int from unnest(array['counterReceipts', 'counterTillSessions']) k
+            where public.feature_raw((select w.feature_flags from public.workspaces w where w.id = pg_temp.g('shop without a till', 'ws')::uuid), k)), 0,
+  'in Portugal its features stay off');
 select * from finish();
 rollback;
