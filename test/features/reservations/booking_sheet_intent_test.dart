@@ -2,10 +2,10 @@
 // #3284 — the booking sheet says "present" one way, and the review shows the
 // half-days left this month when the statement answered (the sentence on how
 // the charge is settled stays either way).
-import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/reservations/domain/booking_use.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_review_summary.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
+import 'package:deskilo/features/reservations/providers/booking_use_provider.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -13,18 +13,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-const _statement = Statement(
-  period: '2026-05',
-  subscriptionPct: 100,
-  feeCents: 15000,
-  includedHalfDays: 10,
-  openDays: 22,
-  usedHalfDays: 7,
-  extraHalfDays: 0,
-  overageCents: 0,
-  creditsCents: 0,
-  balanceCents: 0,
-  remainingHalfDays: 3,
+/// The booking the review asks about.
+final _ask = BookingUseAsk(
+  memberId: 'flo',
+  seatId: null,
+  windows: [(start: DateTime(2026, 5, 14, 8), end: DateTime(2026, 5, 14, 12))],
 );
 
 final _now = DateTime(2026, 5, 13, 10);
@@ -76,10 +69,7 @@ void main() {
         tester,
         _sheet(offerModes: true),
         overrides: [
-          memberStatementProvider(
-            'flo',
-            '2026-05',
-          ).overrideWith((_) async => null),
+          bookingUseProvider.overrideWith((_, _) => null),
         ],
       );
       expect(
@@ -97,10 +87,7 @@ void main() {
       tester,
       _sheet(offerModes: false),
       overrides: [
-        memberStatementProvider(
-          'flo',
-          '2026-05',
-        ).overrideWith((_) async => null),
+        bookingUseProvider.overrideWith((_, _) => null),
       ],
     );
     expect(find.byKey(checkIn), findsOneWidget);
@@ -111,47 +98,38 @@ void main() {
     person: 'Flo',
     window: (start: DateTime(2026, 5, 14, 8), end: DateTime(2026, 5, 14, 12)),
     today: DateTime(2026, 5, 13),
-    allowance: (memberId: 'flo', period: '2026-05'),
+    use: (ask: _ask, name: null),
   );
 
-  testWidgets('the review shows the half-days left from the statement', (
+  testWidgets('the review says what the booking uses, a line for each part', (
     tester,
   ) async {
     await _pump(
       tester,
       summary(),
       overrides: [
-        memberStatementProvider(
-          'flo',
-          '2026-05',
-        ).overrideWith((_) async => _statement),
+        bookingUseProvider(_ask).overrideWithValue(const [
+          BookingUse(period: '2026-05', withinPlan: (used: 10, included: 10), chargedCents: 1500),
+        ]),
       ],
     );
-    expect(
-      find.text('3 half-days left in your allowance this month'),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('booking-charge-context')),
-      findsOneWidget,
-    );
+    expect(find.text('Within the plan: 10 of 10 half-days used'), findsOneWidget);
+    expect(find.textContaining('Outside the plan: '), findsOneWidget);
+    expect(find.byKey(const ValueKey('booking-charge-context')), findsNothing);
   });
 
   testWidgets(
-    'an unread statement shows no allowance, only how it is settled',
+    'an unread month says nothing of half-days, only how it is settled',
     (tester) async {
       await _pump(
         tester,
         summary(),
         overrides: [
-          memberStatementProvider(
-            'flo',
-            '2026-05',
-          ).overrideWith((_) async => throw StateError('offline')),
+          bookingUseProvider(_ask).overrideWithValue(null),
         ],
       );
       expect(
-        find.byKey(const ValueKey('booking-allowance-left')),
+        find.textContaining('half-day'),
         findsNothing,
       );
       expect(

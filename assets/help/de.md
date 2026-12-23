@@ -397,6 +397,22 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise)
 
+### Meine Honorare
+
+**Zielgruppe:** Mitglied
+
+Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben, sobald der Betrieb die Abrechnung bestätigt hat.
+
+**Schritte**
+
+1. Öffnen Sie unter **Ich** den **Kalender** und tippen Sie oben auf **Meine Honorare**. Die Schaltfläche erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
+2. Lesen Sie jeden Monat, den neuesten zuerst: jede Stunde mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar, und die Summe. Eine ausgefallene Stunde steht mit 0 da. Bei Anpassungen und Korrekturen steht, wofür sie sind.
+
+**Gut zu wissen**
+
+- Sie lesen nur Ihre eigenen Zeilen: nichts von einer anderen Lehrkraft und keine Zahlen des Betriebs.
+- Stimmt etwas nicht, sagen Sie es dem Betrieb. Ein bestätigter Monat ändert sich nicht: Die Korrektur steht auf der nächsten Abrechnung.
+
 ### Profile: ein Konto, mehrere Spaces
 
 **Zielgruppe:** Alle
@@ -756,7 +772,7 @@ Sie haben auf einen freien Platz getippt, und das Blatt öffnet sich. Es zeigt, 
 **Schritte**
 
 1. Lesen Sie die Zusammenfassung: Workspace, Etage, Tisch und Platz, für wen die Buchung gilt, der Tag, die Stunden und die Wiederholung.
-2. Passen Sie den Zeitraum an. Bei halben Tagen tippen Sie auf **Vormittag**, **Nachmittag** oder **Ganzer Tag**. In einem Zeitraster legen Sie **Von** und **Bis** fest; in einem Minutenraster bestimmt ein Regler namens **Dauer** die Länge.
+2. Passen Sie den Zeitraum an. Bei halben Tagen tippen Sie auf **Vormittag**, **Nachmittag** oder **Ganzer Tag**. In einem Zeitraster legen Sie **Von** und **Bis** fest; in einem Minutenraster bestimmt ein Regler namens **Dauer** die Länge. Verschieben Sie **Von**, bleibt die Länge und **Bis** wandert mit, bis zur nächsten Buchung oder zum Ende des Tages.
 3. Öffnen Sie **Weitere Optionen**, um die Buchung zu wiederholen.
 4. Fügen Sie den Platz optional mit dem Herz zu Ihren Favoriten hinzu oder bewerten Sie ihn mit den Sternen.
 5. Tippen Sie auf **Reservieren**.
@@ -764,6 +780,8 @@ Sie haben auf einen freien Platz getippt, und das Blatt öffnet sich. Es zeigt, 
 **Gut zu wissen**
 
 - Ist der gewählte Zeitraum nicht erlaubt, nennt eine rote Zeile unter dem Zeitraum den Grund, und **Reservieren** bleibt ausgegraut.
+- Unter Ihrer Wahl steht, was diese Buchung nutzt: halbe Tage des Tarifs, zum Beispiel „Im Tarif: 13 von 46 halben Tagen genutzt“, halbe Tage einer Mehrfachkarte oder der Betrag für das, was außerhalb des Tarifs liegt. Lässt der Tarif nichts mehr zu, steht es an derselben Stelle, mit dem nächsten Schritt. Buchen Sie für jemand anderen, steht dessen Name davor. Eine Wiederholung sagt es für jeden Monat.
+- Fehlt eine Angabe, zum Beispiel weil Sie die Mehrfachkarten des Mitglieds nicht sehen dürfen, sagt das Blatt, dass der Betrag auf der Abrechnung steht.
 - Folgt auf demselben Platz eine weitere Buchung, sagt das Blatt, dass der Platz ab dieser Zeit reserviert ist, und beendet Ihre Buchung dort.
 - Administratoren sehen **Buchen für** und, um einen Platz zu sperren, **Ressource verwalten**.
 - Umfasst der gewählte Zeitraum den jetzigen Moment, erscheint ein Schalter **Sofort einchecken**, standardmäßig aus.
@@ -879,7 +897,7 @@ Sie wollten buchen, und die App hat abgelehnt, oder Sie fragen sich, was erlaubt
 | Grenzen | Eine Buchung hat einen weitesten Horizont (**Zu weit voraus**, standardmäßig 90 Tage), eine kürzeste und eine längste Dauer (**Zu kurz**, **Zu lang**) und endet an dem Tag, an dem sie beginnt. |
 | Ein Platz zur Zeit | Standardmäßig dürfen Sie in einem Zeitraum eine Buchung haben: **Sie haben in diesem Zeitraum bereits eine Buchung**. Ein Administrator kann Ihnen mehr erlauben. |
 | Reservierungslimit | **Reservierungslimit erreicht**, wenn Sie die meisten offenen Buchungen halten, die Ihnen erlaubt sind. |
-| Tage in Ihrem Tarif | Sind die Tage Ihres Tarifs aufgebraucht, gilt die Einstellung des Inhabers für Sie: Buchungen können enden, Sie werden eventuell gebeten, ein Paket zu kaufen, oder die zusätzlichen Tage werden berechnet. |
+| Tage in Ihrem Tarif | Sind die Tage Ihres Tarifs aufgebraucht, gilt die Einstellung des Inhabers für Sie: Buchungen können enden, Sie werden eventuell gebeten, ein Paket zu kaufen, oder die zusätzlichen Tage werden berechnet. Was gilt, sagt das Buchungsblatt, bevor Sie auf **Reservieren** tippen. |
 
 **Schritte**
 
@@ -3029,22 +3047,25 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 **Schritte**
 
 1. Öffnen Sie [Kontoauszüge](app:/money/bank) und tippen Sie auf einen Auszug: Seine Bewegungen stehen unter **2 · Bewegungen zuordnen**.
-2. Geldeingang: Tippen Sie auf die Bewegung. Wählen Sie die Rechnung, die sie bezahlt (die Vorschläge zuerst, mit ihrem Grund), und tippen Sie auf **Bestätigen**. **1 Zuordnung per Referenz bestätigen** bestätigt in einem Schritt die Bewegungen, deren Referenz eine Rechnung über genau den offenen Betrag nennt.
+2. Geldeingang: Tippen Sie auf die Bewegung und wählen Sie die Rechnung, die sie bezahlt. Die wahrscheinlichen stehen zuerst, jede mit ihrem Grund: *Betrag gleich, Nummer im Text, 2 Tage Abstand*. **Zahlung prüfen** öffnet sich und zeigt je Rechnung, was offen ist, was diese Zahlung deckt und was noch offen bleibt. Prüfen Sie es und tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **150,00 € für 2 Rechnungen bestätigen**. Ergeben Rechnungen zusammen genau den eingegangenen Betrag, sind sie schon gewählt. **1 Zuordnung per Referenz bestätigen** bestätigt in einem Schritt die Bewegungen, deren Referenz eine Rechnung über genau den offenen Betrag nennt.
 3. Geldeingang eines Kunden ohne Rechnung: Tippen Sie auf **Noch keine Rechnung: Zahlung eines Kunden**, wählen Sie den **Kunden** und tippen Sie auf **Zahlung erfassen**. Die Bewegung gilt dann als Zahlung dieses Kunden, in Rechnungen zuzuordnen.
 4. Eine Zahlung eines Kunden, die auf ihre Zuordnung wartet: Tippen Sie darauf, dann auf **Rechnungen öffnen**, um sie unter **Zu tun** einer oder mehreren Rechnungen zuzuordnen, auf **Mit einer Rechnung abgleichen**, um hier eine Rechnung zu begleichen, oder auf **Zurücknehmen**, wenn es nicht das Geld dieses Kunden ist.
-5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten und tippen Sie auf **Bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
+5. Geldausgang: Tippen Sie auf die Bewegung. Wählen Sie die bereits als geleistet erfasste Zahlung oder unter **Offene Rechnungen, die sie bezahlt** die Rechnung des Lieferanten. DesKilo zeigt, was die Rechnung noch schuldet, was diese Bewegung bezahlt und was danach offen bleibt. Tippen Sie auf die Schaltfläche, die den Betrag nennt, etwa **300,00 € für Rechnung F-2041 bestätigen**. Eine Rechnung wird vorgeschlagen, wenn das Geld an die IBAN des Lieferanten ging oder die Bewegung den Lieferanten nennt und genau den offenen Betrag bezahlt.
 6. Eine Bewegung, die einer eines anderen Auszugs gleicht: Tippen Sie darauf und wählen Sie **Es ist ein Duplikat** oder **Behalten**.
 7. Geldeingang von einem Zahlungsanbieter: Tippen Sie auf die Bewegung, dann auf **Eine Auszahlung eines Anbieters ist eingegangen**. Wählen Sie die Auszahlung und tippen Sie auf **Als eingegangen markieren**. Eine Auszahlung über denselben Betrag wird vorgeschlagen, wenn nur sie innerhalb der Tage des Zuordnungsfensters erwartet wird.
 8. Eine Bankgebühr, eine Steuer, ein Übertrag zwischen eigenen Konten oder eine private Bewegung: Tippen Sie auf die Bewegung, dann auf **Beiseitelegen**. Wählen Sie **Was es ist**, fügen Sie eine **Notiz** hinzu (nötig bei **Sonstiges**) und tippen Sie auf **Beiseitelegen**.
 9. Geldeingang, den ein Kunde bereits gemeldet und Sie angenommen haben: Tippen Sie auf die Bewegung. Unter **Vom Kunden gemeldete Zahlungen** steht die Zahlung desselben Betrags zuerst, mit dem Tag, an dem der Kunde bezahlt haben will, und der Zahl der beglichenen Rechnungen; ist sie die einzige, ist sie schon gewählt. Tippen Sie auf **Bestätigen**.
-10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf **Bestätigen**.
+10. Geldausgang, der eine erstattete Gutschrift zurückbezahlt hat: Tippen Sie auf die Bewegung, wählen Sie die Gutschrift unter **Erstattungen auf Gutschriften** und tippen Sie auf die Schaltfläche, die den Betrag nennt. Eine in mehreren Teilen erstattete Gutschrift steht für jeden Teil einmal in der Liste: Jede Bewegung bezahlt einen Teil zurück, und DesKilo zeigt, was noch zu erstatten ist.
 11. Ein Übertrag zwischen eigenen Konten: Tippen Sie auf die Bewegung, die ein Konto verlassen hat. **Ein Übertrag zwischen eigenen Konten?** schlägt die Bewegungen Ihrer anderen Konten über denselben Betrag innerhalb der Tage des Zuordnungsfensters vor, die Überweisungen der Bank zuerst, die erste gewählt. Tippen Sie auf **Paaren** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 12. Zurückgekommenes Geld: Tippen Sie auf die eingehende Bewegung. **Eine zurückgekommene Zahlung?** schlägt die Zahlungen vom selben Konto über denselben Betrag vor, den nächsten Tag zuerst, und kommt zuerst, wenn der Text der Bank eine zurückgegebene Lastschrift nennt. Füllen Sie **Warum sie zurückkam** aus und tippen Sie auf **Rückkehr bestätigen** oder auf **Anders entscheiden**, um zu den anderen Möglichkeiten zu gehen.
 
 **Gut zu wissen**
 
+- Beim Prüfen einer Zahlung können Sie einen Betrag ändern, eine Rechnung entfernen oder auf **Weitere Rechnung hinzufügen** tippen. **Rechnung ändern** führt zurück zur Liste, **Kunden ändern** beginnt mit einem anderen Kunden von vorn.
+- Deckt eine Zahlung weniger als die Rechnung, bleibt der Rest offen; eine Notiz ist nicht nötig. Was über die Rechnungen hinaus gezahlt wurde, bleibt als Guthaben des Kunden. Bei einer einzelnen Rechnung können Sie stattdessen eine Gutschrift über den Überschuss erstellen oder die Zahlung trotzdem mit Begründung akzeptieren.
+- Schlägt das Speichern fehl, bleibt die Prüfung offen, mit allem, was Sie eingegeben haben: Tippen Sie auf **Erneut versuchen**, die Zahlung wird trotzdem nur einmal gebucht. Nach **Noch keine Antwort** tippen Sie auf **Erneut prüfen**: DesKilo liest die Bewegung und sagt, ob die Zahlung gebucht ist.
 - Ein Geldeingang, der mehrere Rechnungen bezahlt oder ein Guthaben hinterlassen hat, zeigt es: *2 Rechnungen · 150,00 € zugeordnet · 0,00 € Guthaben*. Tippen Sie auf eine zugeordnete Bewegung, um jede bezahlte Rechnung zu sehen, auch über eine Gutschrift, mit ihrem Betrag und dem noch offenen Rest; tippen Sie auf eine Rechnung, um sie zu öffnen. **Rückgängig machen** ist dort eine eigene Schaltfläche und fragt nach einem Grund.
-- Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Mit einer Rechnung abgleichen** ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
+- Eine von mehreren Rechnungen lässt sich einzeln zurücknehmen: Tippen Sie auf die Bewegung, dann auf das Symbol zum Rückgängigmachen neben der Rechnung, und nennen Sie den Grund. Diese Rechnung ist um den Betrag wieder offen, die übrigen bleiben bezahlt, und das Geld ist für eine andere Rechnung desselben Kunden frei: **Restliche … zuordnen**, mit dem Betrag, ordnet es einer zu. Eine Zuordnung, die eine Gutschrift erzeugt hat, wird so nicht zurückgenommen.
 - Jede Entscheidung wird an der Bewegung zurückgenommen, mit einem Grund, der festgehalten bleibt: **Rückgängig machen** öffnet die Rechnung oder die ausgehende Zahlung wieder. Wird eine aus einer Bewegung bezahlte Rechnung zurückgenommen, bleibt sie bezahlt, außer Sie schalten auch **Auch die Zahlung der Rechnung aufheben: Die Rechnung ist wieder offen** ein.
 - **Zurücknehmen** hebt die Zahlung eines Kunden durch eine Korrektur auf seinem Konto auf und öffnet die Bewegung wieder. Eine bereits einer Rechnung zugeordnete Zahlung wird zuerst dort zurückgenommen.
 - Eine Rechnung wird aus einer Bewegung mit dem Valutadatum der Bank per Überweisung bezahlt, und nur für einen Betrag, den die Rechnung noch schuldet.
@@ -3055,7 +3076,8 @@ Jede Bewegung eines importierten Kontoauszugs wartet, bis eine Person sagt, was 
 - Zwei als Übertrag zwischen eigenen Konten gepaarte Bewegungen tragen nichts in die Bücher ein: Beide werden als solcher beiseitegelegt und nennen einander. Das Paaren erfordert sowohl **Rechnungen ausstellen & Zahlungen zuordnen** als auch **Zahlungen an Mitglieder erfassen**. Wird eine wieder geöffnet, öffnen sich beide.
 - Eine Rückkehr macht jede Zahlung der ausgehenden Bewegung mit Ihrer Begründung rückgängig, und eine damit bezahlte Rechnung ist wieder fällig; beide Bewegungen werden als zurückgekommene Zahlung beiseitegelegt und nennen einander. Wird eine wieder geöffnet, öffnen sich beide; die Zahlungen bleiben rückgängig gemacht.
 - Eine einer gemeldeten Zahlung zugeordnete Bewegung trägt nichts Neues ein: Die Zahlung hat ihre Rechnungen schon beglichen. Zwei gemeldete Zahlungen desselben Betrags werden beide gezeigt, keine ist vorgewählt. **Lösen** öffnet die Bewegung wieder, mit einem Grund, der festgehalten bleibt; die Zahlung behält ihre Rechnungen.
-- Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, die über diesen Betrag erstattet und bestätigt sein muss. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
+- Eine Rechnung oder Erstattung, deren Nummer im Text der Bank steht, ist beim Öffnen der Bewegung schon gewählt: Prüfen Sie den Betrag, bevor Sie bestätigen. Passt nur der Betrag, steht **Vorgeschlagen** dabei, und Sie wählen selbst.
+- Auch die Bewegung einer Erstattung trägt nichts Neues ein: Die Erstattung ist auf der Gutschrift schon erfasst, und sie oder einer ihrer Teile muss über diesen Betrag bestätigt sein. Die Rücknahme öffnet die Bewegung mit einem Grund wieder; die Erstattung bleibt.
 - Eine Rechnung bezahlen oder diese Zahlung zurücknehmen erfordert **Zahlungen an Mitglieder erfassen**; einen Geldeingang zuordnen oder als Zahlung eines Kunden erfassen erfordert **Rechnungen ausstellen & Zahlungen zuordnen**.
 
 ### Katalog der Mitgliedschaften und Karten
@@ -5250,6 +5272,31 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
 - Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
 
+### Honorarabrechnungen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Ein Honorar ist, was eine freie Lehrkraft für einen Termin oder eine Stunde verdient. Eine Abrechnung je Lieferant und Monat sammelt die gegebenen Stunden, sagt, was Sie dafür schulden, und sorgt dafür, dass Sie es nur einmal schulden.
+
+**Schritte**
+
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie bei einer Zusammenarbeit, die einen Lieferanten nennt, auf **Honorar festlegen** und wählen Sie **Je Termin** oder **Je Stunde**, den Betrag und den ersten Tag, für jede Leistung oder für eine. Es zählt das Honorar, das am Tag der Stunde gilt.
+2. Öffnen Sie **Honorarabrechnungen** im Menü, wählen Sie Monat und Lieferant und tippen Sie auf **Abrechnung erstellen**. Jede Stunde ist eine Zeile mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar; eine ausgefallene Stunde steht mit 0 da. **Aktualisieren** liest die Stunden und die Honorare neu.
+3. Sehen Sie unter **Zu klärende Stunden** nach: Dort steht eine Stunde ohne Zusammenarbeit, ohne Honorar oder mit offener Anwesenheit, mit der Schaltfläche, die zum Fehlenden führt. Klären Sie sie, oder lassen Sie sie für die nächste Abrechnung.
+4. Tippen Sie auf **Anpassung hinzufügen** für einen Betrag neben den Stunden, etwa Fahrtkosten. Mit einem Minuszeichen wird er abgezogen.
+5. Wenn der Monat vorbei ist, tippen Sie auf **Abrechnung bestätigen**. Die Frage sagt, was geschuldet wird. Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.
+6. Wenn die Rechnung des Lieferanten kommt, erfassen Sie sie unter **Einkäufe** und tippen Sie in der Abrechnung auf **Rechnung des Lieferanten verknüpfen**. Das geht vor und nach dem Bestätigen.
+
+**Gut zu wissen**
+
+- Was das Bestätigen bewirkt, legt die Einstellung **Honorare: beim Bestätigen einer Abrechnung** fest: Es entsteht sofort ein Beleg, oder es entsteht keiner und die Rechnung des Lieferanten wird erwartet. Ein hier erstellter Beleg ist Ihre eigene Aufzeichnung und keine Rechnung der Lehrkraft; er weist keine Steuer aus und wird erst geschuldet, wenn eine zweite Person ihn genehmigt hat.
+- Eine Rechnung, die vor der Genehmigung verknüpft wird, tritt an die Stelle des Belegs. Eine, die danach verknüpft wird, wird dazu abgelegt und muss denselben Betrag haben und keine Steuer ausweisen. In beiden Fällen werden die Honorare einmal geschuldet.
+- **Die Beträge weichen ab**: Lautet die Rechnung auf einen anderen Betrag, sehen Sie beide und die Differenz. Nehmen Sie sie an, wird die Rechnung geschuldet; gehen Sie zurück, ändert sich nichts. Wird eine verknüpfte Rechnung später geändert, zeigt die Abrechnung die Differenz: Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.
+- Wurde der Beleg abgelehnt, wird durch ihn nichts geschuldet: Tippen Sie auf **Beleg neu erstellen**, oder verknüpfen Sie eine andere Rechnung.
+- Ein bestätigter Monat bleibt, wie er ist. Tippen Sie in der nächsten Abrechnung auf **Frühere Stunde korrigieren**, wählen Sie die Stunde und geben Sie das richtige Honorar ein: Nur der fehlende oder zu viel gezahlte Betrag kommt dort hinzu.
+- Angestellte erhalten kein Honorar und keine Abrechnung. Ein Honorar, mit dem eine bestätigte Stunde abgerechnet wurde, lässt sich beenden, aber nicht ändern.
+- DesKilo zahlt die Lehrkraft nicht, stellt ihre Rechnung nicht aus und behält keine Steuer ein.
+
 ### Datenschutzverzeichnisse
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -5745,6 +5792,7 @@ Sie möchten ein Tablet an der Tür, an dem sich Menschen mit einem Badge einche
 - Im Kiosk-Modus zeigt das Tablet nur den Plan. Um ihn zu verlassen, starten Sie das Tablet neu. Um das Konto wieder zu einem normalen Mitglied zu machen, nutzen Sie **Kiosk-Gerät** unter **Einstellungen** auf dem Gerät oder **Kiosk zu Mitglied zurücksetzen** in **Mitglieder & Tarife**.
 - Das Blatt, das sich öffnet, nennt die Regel, der es folgt. An einem Schließtag sagt der Kiosk gleich zu Beginn „Der Workspace ist heute geschlossen“.
 - Das Badge ist die Bestätigung: Es identifiziert das Mitglied, führt die Aktion aus, und der Bildschirm leert sich für die nächste Person. Ein Platz, den jemand anderes hält, zeigt, wer ihn hält, und verweist Sie auf die App.
+- Wo das Unternehmen über ganze Räume und Etagen entscheidet, wartet eine am Tablet gebuchte Etage auf diese Entscheidung, wie in der App. Das Tablet sagt dann **Gebucht. Das Unternehmen entscheidet noch darüber.**
 - Badges haben ihre eigenen Funktionen, **RFID-/NFC-Badges** und QR-Badges, beide unter **Kiosk-Modus**.
 - Ein Wand-Tablet lässt sich hier nicht zeigen: Der Kiosk startet nur auf einem Gerät, das als solches markiert ist.
 - Mit **Kurse und Termine** checkt das Tablet auch für Kurse ein. Ein Unternehmen mit Plätzen behält seinen Plan und erhält **Check-in für Kurse** in der Ecke; ein Studio ohne Plätze zeigt nur den Check-in am Eingang. Die Person zeigt ihren Ausweis vor und wird auf ihrem Platz im Kurs eingecheckt, der gerade zum Einchecken offen ist. Ein unbekannter oder entzogener Ausweis, eine Person ohne offenen Kurs und ein Tablet, das kein Kiosk-Gerät mehr ist, werden jeweils mit ihrem Grund abgelehnt. Kommt die Antwort nicht an, kann der Ausweis gefahrlos erneut vorgezeigt werden: Niemand wird doppelt eingecheckt.
@@ -6292,13 +6340,13 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 **Schritte**
 
 1. Öffnen Sie die Mitgliederseite, gehen Sie zu **Abrechnung** und tippen Sie auf **Preisverhandlung**.
-2. Füllen Sie nur aus, was abweicht: **Auslastung**, **Monatsbeitrag**, **Überschreitung je halben Tag**, **Rabatt auf Zuschläge** oder einen Stückpreis unter **Leistungen und Pakete**.
+2. Lesen Sie die Tabelle: Die erste Zeile ist der **Monatsbeitrag**, mit dem heutigen Preis des Mitglieds und dem neuen daneben. **Leistung hinzufügen** bringt eine Zeile für eine Leistung oder ein Paket, **Hinzufügen** eine für **Überschreitung je halben Tag** oder **Rabatt auf Zuschläge**. Ändern Sie nur die Preise, die abweichen; die **Auslastung** steht über der Tabelle.
 3. Fügen Sie bei Bedarf eine **Notiz** hinzu.
 4. Tippen Sie auf **Zur Prüfung vorschlagen**.
 
 **Gut zu wissen**
 
-- Ein leer gelassenes Feld behält den Tarif.
+- Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](help:user.validation.overview) beschrieben.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
@@ -6433,6 +6481,7 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 
 - Das Paket ist ab dem Moment, in dem es erscheint, eingeschaltet im Verkauf.
 - Ist die Funktion Mehrfachkarten eingeschaltet, steht darunter eine Tabelle **Mehrfachkarten**. Tippen Sie auf eine Mehrfachkarte, um sie zu korrigieren, oder fügen Sie eine auf dieselbe Weise hinzu.
+- Um eine Mehrfachkarte zu verkaufen, öffnen Sie die Seite des Mitglieds und tippen auf **Mehrfachkarte verkaufen**. Wählen Sie sie aus der Liste, die den Preis mit MwSt. und die Gültigkeit zeigt; die Schaltfläche nennt den Betrag, bevor Sie tippen.
 
 **Siehe auch:** [Tagespakete](help:user.money.billing.packages)
 
@@ -6488,7 +6537,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 
 - Eine Leistung wird nie gelöscht, nur deaktiviert, weil Rechnungen auf sie verweisen.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
-- Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite.
+- Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
 - **Vergleichsbedingungen**: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf **Nicht angegeben** zeigt die Leistung für sich, nie in einer Rangfolge.
 

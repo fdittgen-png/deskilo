@@ -21,8 +21,21 @@ abstract final class BankMovementWords {
     if (line.reference.isNotEmpty) line.reference else if (line.remittance.isNotEmpty) line.remittance,
   ];
 
+  /// Everything the bank said of [line], each on its own: the other party, the reference and the text.
+  static List<String> all(StoredBankLine line) => [
+    for (final words in [line.counterpartyName, line.reference, line.remittance])
+      if (words.isNotEmpty) words,
+  ];
+
   /// What names the movement [line] of a file: the other party, else the remittance text.
   static String ofFile(BankLine line) => line.counterpartyName.isNotEmpty ? line.counterpartyName : line.remittance;
+
+  /// What the bank wrote on the movement [line] of a file beside [ofFile]: the reference and the text, each on its own.
+  /// A label that only puts the kind of the movement before the other party says nothing more and is left out.
+  static List<String> besideFile(BankLine line) => [
+    for (final words in [line.reference, line.remittance])
+      if (words.isNotEmpty && words != ofFile(line) && !(line.kind != null && words.endsWith(ofFile(line)))) words,
+  ];
 
   /// The other party of [line], a movement offered beside another one; none when the bank named nobody.
   static List<String> ofPair(BankPairLine line) => [if (line.counterpartyName.isNotEmpty) line.counterpartyName];
@@ -164,6 +177,7 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     expectedCandidates: [for (final e in line.expectedCandidates) _recordedExpected(e, people)],
     allocations: line.allocations,
     creditLeftCents: line.creditLeftCents,
+    refund: line.refund,
   );
 }
 

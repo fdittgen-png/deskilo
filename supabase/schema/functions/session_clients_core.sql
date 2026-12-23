@@ -25,7 +25,8 @@ begin
                    (select max(s.starts_at)
                       from public.session_bookings b
                       join public.sessions s on s.id = b.session_id
-                      join public.session_practitioners p on p.id = s.practitioner_id
+                      join public.session_leaders l on l.session_id = s.id and l.role = 'teacher'
+                      join public.session_practitioners p on p.id = l.practitioner_id
                      where b.workspace_id = p_workspace_id and b.member_id = m.id and p.member_id = v_me
                        and s.starts_at < now() and b.state in ('booked', 'attended', 'no_show')) as last_with_me
               from public.members m

@@ -147,15 +147,22 @@ class _PreviewLine extends StatelessWidget {
       key: ValueKey('bank-preview-line-${l.position}'),
       contentPadding: EdgeInsets.zero,
       title: Text(who, maxLines: 2, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        [
-          day.format(l.bookingDate),
-          if (l.kind case final k?) bankLineKindLabel(l10n, k),
-          if (line.alreadyImported)
-            l10n.bankPreviewAlreadyImported
-          else if (l.amountCents > 0)
-            proposal,
-        ].join(' · '),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // the bank's own words come first: they are what the proposal below is judged by
+          for (final words in BankMovementWords.besideFile(l)) Text(words),
+          Text(
+            [
+              day.format(l.bookingDate),
+              if (l.kind case final k?) bankLineKindLabel(l10n, k),
+              if (line.alreadyImported)
+                l10n.bankPreviewAlreadyImported
+              else if (l.amountCents > 0)
+                proposal,
+            ].join(' · '),
+          ),
+        ],
       ),
       trailing: Text(money.formatMinor(l.amountCents)),
     );

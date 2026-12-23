@@ -27,6 +27,7 @@ import '../../helpers/fake_realtime_sync.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/events.dart' show openWaitingForOthers;
+import '../../helpers/screens/money_screen.dart' show chooseService;
 import '../../helpers/shell_tab.dart';
 
 /// The band whose `(fromPct, toPct]` interval contains [pct] — the same
@@ -389,9 +390,10 @@ void main() {
       // Record Coffee ×2 via the consumption sheet.
       await tester.tap(find.text('Add consumption'));
       await tester.pumpAndSettle();
+      await chooseService(tester, 'Coffee — €1.50');
       await tester.tap(find.byIcon(Icons.add));
       await tester.pump();
-      await tester.tap(find.text('Submit for confirmation'));
+      await tester.tap(find.byKey(const ValueKey('consumption-submit')));
       await tester.pumpAndSettle();
 
       // The real invalidation chain (the sheet invalidates eventsProvider)

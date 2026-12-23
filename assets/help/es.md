@@ -397,6 +397,22 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Véase también:** [Mantener sus espacios en orden](help:user.me.organise)
 
+### Mis honorarios
+
+**Público:** Miembro
+
+Un profesional independiente lee aquí lo que le han reportado sus sesiones de un mes, en cuanto la empresa ha confirmado la liquidación.
+
+**Pasos**
+
+1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
+
+**Conviene saber**
+
+- Usted lee solo sus propias líneas: nada de otro profesional ni ninguna cifra de la empresa.
+- Si algo no es correcto, dígaselo a la empresa. Un mes confirmado no cambia: la corrección figura en la siguiente liquidación.
+
 ### Perfiles: una cuenta, varios espacios
 
 **Público:** Todos
@@ -756,7 +772,7 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 **Pasos**
 
 1. Lea el resumen: el espacio, la planta, la mesa y la plaza, para quién es la reserva, el día, las horas y la repetición.
-2. Ajuste el periodo. Con medias jornadas, toque **Mañana**, **Tarde** o **Día completo**. En una cuadrícula horaria, fije **Desde** y **Hasta**; en una cuadrícula por minutos, un control deslizante llamado **Duración** fija la duración.
+2. Ajuste el periodo. Con medias jornadas, toque **Mañana**, **Tarde** o **Día completo**. En una cuadrícula horaria, fije **Desde** y **Hasta**; en una cuadrícula por minutos, un control deslizante llamado **Duración** fija la duración. Al mover **Desde**, la duración se mantiene y **Hasta** se mueve también, hasta la reserva siguiente o el final del día.
 3. Abra **Más opciones** para repetir la reserva.
 4. Si lo desea, añada la plaza a sus favoritos con el corazón, o valórela con las estrellas.
 5. Toque **Reservar**.
@@ -764,6 +780,8 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 **Conviene saber**
 
 - Si el periodo elegido no está permitido, una línea roja bajo el periodo explica por qué y **Reservar** permanece en gris.
+- Bajo su elección figura lo que usa esta reserva: medias jornadas del plan, por ejemplo «Dentro del plan: 13 de 46 medias jornadas usadas», medias jornadas de un bono, o el importe de lo que queda fuera del plan. Cuando el plan no admite más, se dice en el mismo lugar, con el paso siguiente. Si reserva para otra persona, su nombre va delante. Una repetición lo dice para cada mes.
+- Cuando falta un dato, por ejemplo porque usted no puede ver los bonos del miembro, la hoja dice que el importe figura en el extracto.
 - Si otra reserva sigue en la misma plaza, la hoja indica que el asiento está reservado a partir de esa hora y detiene su reserva allí.
 - Los administradores ven **Reservar para** y, para bloquear una plaza, **Gestionar recurso**.
 - Cuando el periodo elegido incluye este momento, aparece un interruptor **Registrarse ahora mismo**, desactivado por defecto.
@@ -879,7 +897,7 @@ Usted ha intentado reservar y la app ha dicho que no, o se pregunta qué está p
 | Límites | Una reserva tiene un horizonte máximo (**Demasiado lejos**, 90 días por defecto), una duración mínima y una máxima (**Demasiado corta**, **Demasiado larga**) y termina el día en que empieza. |
 | Un solo sitio a la vez | Por defecto puede tener una reserva en un periodo dado: **Ya tiene una reserva en ese periodo**. Un administrador puede permitirle más. |
 | Límite de reservas | **Límite de reservas alcanzado** cuando tiene el máximo de reservas abiertas que se le permite. |
-| Días de su plan | Cuando se agotan los días de su plan, se aplica el ajuste del propietario para usted: las reservas pueden detenerse, se le puede pedir que compre un paquete o se cobran los días adicionales. |
+| Días de su plan | Cuando se agotan los días de su plan, se aplica el ajuste del propietario para usted: las reservas pueden detenerse, se le puede pedir que compre un paquete o se cobran los días adicionales. La hoja de reserva lo dice antes de que toque **Reservar**. |
 
 **Pasos**
 
@@ -3029,22 +3047,25 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 **Pasos**
 
 1. Abra [Extractos bancarios](app:/money/bank) y toque un extracto: sus movimientos aparecen bajo **2 · Asignar los movimientos**.
-2. Dinero recibido: toque el movimiento. Elija la factura que paga (primero las sugerencias, con su motivo) y toque **Confirmar**. **Confirmar 1 conciliación por referencia** confirma de una vez los movimientos cuya referencia nombra una factura por exactamente lo que debe.
+2. Dinero recibido: toque el movimiento y elija la factura que paga. Las probables aparecen primero, cada una con su motivo: *Importe igual, número en el texto, 2 días de diferencia*. Se abre **Revisar el pago**, que muestra para cada factura lo que está pendiente, lo que cubre este pago y lo que queda. Compruébelo y toque el botón que nombra el importe, por ejemplo **Confirmar 150,00 € para 2 facturas**. Si varias facturas suman exactamente el importe recibido, ya están elegidas. **Confirmar 1 conciliación por referencia** confirma de una vez los movimientos cuya referencia nombra una factura por exactamente lo que debe.
 3. Dinero recibido de un cliente aún sin factura: toque **Aún sin factura: pago de un cliente**, elija el **Cliente** y toque **Registrar el pago**. El movimiento se lee entonces como el pago de ese cliente, por asignar en Facturas.
 4. Un pago de cliente pendiente de asignar: tóquelo y luego **Abrir Facturas** para asignarlo en **Pendiente** a una o varias facturas, **Conciliar con una factura** para saldar aquí una factura, o **Retirar** si no es dinero de ese cliente.
-5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor, y toque **Confirmar**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
+5. Dinero salido: toque el movimiento. Elija el pago ya registrado como hecho o, en **Facturas abiertas que paga**, la factura del proveedor. DesKilo muestra lo que la factura debe, lo que paga este movimiento y lo que queda por pagar. Toque el botón que indica el importe, por ejemplo **Confirmar 300,00 € para la factura F-2041**. Se sugiere una factura cuando el dinero fue al IBAN del proveedor, o el movimiento nombra al proveedor, y paga exactamente lo que queda.
 6. Un movimiento que se parece a uno de otro extracto: tóquelo y diga **Es un duplicado** o **Conservarlo**.
 7. Dinero recibido de un proveedor de pagos: toque el movimiento y luego **Ha llegado una liquidación de un proveedor**. Elija la liquidación y toque **Marcarla como recibida**. Se sugiere una liquidación del mismo importe cuando solo ella se espera dentro de los días de la ventana de conciliación.
 8. Una comisión bancaria, un impuesto, un traspaso entre cuentas propias o un movimiento privado: toque el movimiento y luego **Apartar**. Elija **Qué es**, añada una **Nota** (necesaria para **Otro**) y toque **Apartar**.
 9. Un cobro que un cliente ya declaró y usted aceptó: toque el movimiento. En **Pagos declarados por el cliente** aparece primero el pago del mismo importe, con el día en que dice haber pagado y cuántas facturas saldó; si es el único, ya está elegido. Toque **Confirmar**.
-10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque **Confirmar**.
+10. Un pago saliente que devolvió una factura rectificativa reembolsada: toque el movimiento, elija la rectificativa en **Reembolsos de facturas rectificativas** y toque el botón que indica el importe. Una rectificativa reembolsada en varias partes aparece una vez por cada parte: cada movimiento reembolsa una parte, y DesKilo muestra lo que queda por reembolsar.
 11. Una transferencia entre sus propias cuentas: toque el movimiento que salió de una cuenta. **¿Una transferencia entre sus propias cuentas?** propone los movimientos de sus otras cuentas del mismo importe dentro de los días de la ventana de conciliación, las transferencias del banco primero, la primera elegida. Toque **Emparejarlos**, o **Decidir de otro modo** para pasar a las demás opciones.
 12. Dinero devuelto: toque el movimiento de entrada. **¿Un pago devuelto?** propone los pagos salidos de la misma cuenta del mismo importe, el día más cercano primero, y aparece primero cuando la etiqueta del banco indica un adeudo devuelto. Rellene **Por qué se devolvió** y toque **Confirmar la devolución**, o **Decidir de otro modo** para pasar a las demás opciones.
 
 **Conviene saber**
 
+- Al revisar un pago puede cambiar un importe, quitar una factura o tocar **Añadir otra factura**. **Cambiar factura** vuelve a la lista y **Cambiar cliente** empieza de nuevo con otro cliente.
+- Un pago que cubre menos que la factura deja el resto pendiente, sin pedir ninguna nota. Lo pagado por encima de las facturas queda como saldo a favor del cliente. Con una sola factura puede, en cambio, crear una nota de crédito por el exceso o aceptar el pago de todos modos con una justificación.
+- Si no se puede guardar, la revisión sigue abierta con todo lo que introdujo: toque **Reintentar**; el pago se registra una sola vez. Después de **Aún no hay respuesta**, toque **Comprobar de nuevo**: DesKilo lee el movimiento y dice si el pago está registrado.
 - Un cobro que pagó varias facturas, o dejó un saldo a favor, lo indica: *2 facturas · 150,00 € asignados · 0,00 € a favor*. Toque un movimiento asignado para ver cada factura que pagó, también mediante un abono, con su importe y lo que queda pendiente; toque una factura para abrirla. **Deshacer** es allí un botón aparte y pide un motivo.
-- Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Conciliar con una factura** se lo asigna. Una conciliación que creó un abono no se deshace así.
+- Una de varias facturas se deshace sola: toque el movimiento, luego el símbolo de deshacer junto a la factura, y diga por qué. Esa factura vuelve a deber el importe, las demás siguen pagadas y el dinero queda libre para otra factura del mismo cliente: **Asignar los … restantes**, con el importe, se lo asigna. Una conciliación que creó un abono no se deshace así.
 - Cada decisión se deshace desde el movimiento, con un motivo que queda registrado: **Deshacer** reabre la factura o el pago saliente. Deshacer una factura pagada desde un movimiento la deja pagada, salvo que active también **Anular también el pago de la factura: la factura vuelve a estar abierta**.
 - **Retirar** anula el pago de un cliente con una corrección en su cuenta y reabre el movimiento. Un pago ya asignado a una factura se deshace primero allí.
 - Una factura se paga desde un movimiento en la fecha valor del banco, por transferencia, y solo por un importe que la factura aún debe.
@@ -3055,7 +3076,8 @@ Cada movimiento de un extracto importado espera a que una persona diga qué es. 
 - Dos movimientos emparejados como transferencia entre sus propias cuentas no registran nada en la contabilidad: ambos se apartan como tal y se nombran entre sí. Emparejarlos requiere **Emitir facturas y conciliar pagos** y **Registrar pagos a miembros**. Reabrir uno reabre ambos.
 - Una devolución anula cada pago hecho por el movimiento de salida, con su motivo, y una factura que pagó vuelve a estar pendiente; ambos movimientos se apartan como pago devuelto y se nombran entre sí. Reabrir uno reabre ambos; los pagos siguen anulados.
 - Un movimiento unido a un pago declarado no registra nada nuevo: el pago ya saldó sus facturas. Dos pagos declarados del mismo importe se muestran ambos y ninguno se elige por usted. **Separar** vuelve a abrir el movimiento, con un motivo que queda registrado; el pago conserva sus facturas.
-- El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, que debe estar reembolsada por ese importe y confirmada. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
+- Una factura o un reembolso cuyo número figura en el texto del banco ya está elegido al abrir el movimiento: compruebe el importe antes de confirmar. Si solo coincide el importe, aparece como **Propuesto** y elige usted.
+- El movimiento de un reembolso tampoco registra nada nuevo: el reembolso ya está registrado en la rectificativa, y él, o una de sus partes, debe estar confirmado por ese importe. Deshacerlo vuelve a abrir el movimiento con un motivo; el reembolso queda.
 - Pagar una factura o deshacer ese pago requiere **Registrar pagos a miembros**; conciliar dinero recibido o registrar el pago de un cliente requiere **Emitir facturas y conciliar pagos**.
 
 ### Catálogo de abonos y bonos
@@ -5250,6 +5272,31 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 
+### Liquidaciones de honorarios
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Los honorarios son lo que un profesional independiente gana por una sesión o por una hora. Una liquidación por proveedor y mes reúne las sesiones impartidas, dice lo que usted debe por ellas y asegura que lo deba una sola vez.
+
+**Pasos**
+
+1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** y elija **Por sesión** o **Por hora**, el importe y el primer día, para todos los servicios o para uno. Cuentan los honorarios vigentes el día de la sesión.
+2. Abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**. Cada sesión es una línea con su día, servicio, minutos, asistencia, tarifa y honorarios; una sesión anulada figura a 0. **Actualizar** vuelve a leer las sesiones y los honorarios.
+3. Mire **Sesiones por resolver**: allí figura una sesión sin relación, sin honorarios o con la asistencia abierta, con el botón que lleva a lo que falta. Resuélvala o déjela para la siguiente liquidación.
+4. Toque **Añadir un ajuste** para un importe aparte de las sesiones, como un desplazamiento. Con un signo menos se descuenta.
+5. Cuando el mes haya terminado, toque **Confirmar la liquidación**. La pregunta dice lo que se deberá. Después las líneas ya no cambian, y cada profesional lee las suyas.
+6. Cuando llegue la factura del proveedor, introdúzcala en **Compras** y toque **Vincular la factura del proveedor** en la liquidación. Puede vincularla antes o después de confirmar.
+
+**Conviene saber**
+
+- Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
+- Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
+- **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
+- Si el cargo se rechazó, no se debe nada por él: toque **Crear el cargo de nuevo** o vincule otra factura.
+- Un mes confirmado queda como está. En la siguiente liquidación, toque **Corregir una sesión anterior**, elija la sesión e indique los honorarios correctos: allí solo se añade el importe que falta o que se pagó de más.
+- Una persona empleada no tiene honorarios ni liquidación. Unos honorarios con los que se pagó una sesión confirmada pueden terminar, pero no modificarse.
+- DesKilo no paga al profesional, no emite su factura y no retiene ningún impuesto.
+
 ### Registros de privacidad
 
 **Público:** Propietario · Administrador/a con el permiso
@@ -5745,6 +5792,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
+- Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
 - Con **Clases y citas** activadas, la tableta también registra la llegada a las sesiones. Una empresa con plazas conserva su plano y ofrece **Registro de sesiones** en la esquina; un estudio sin plazas muestra solo el registro en la entrada. La persona presenta su credencial y su llegada queda registrada en su plaza de la sesión abierta en ese momento. Una credencial desconocida o retirada, una persona sin sesión abierta y una tableta que ya no es un dispositivo quiosco se rechazan, cada una con su motivo. Si la respuesta no llega, presentar de nuevo la credencial es seguro: nadie queda registrado dos veces.
@@ -6292,13 +6340,13 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 **Pasos**
 
 1. Abra la ficha del miembro, vaya a **Facturación** y pulse **Negociación de precios**.
-2. Rellene solo lo que difiere: **Ocupación**, **Cuota mensual**, **Exceso por medio día**, **Descuento en suplementos**, o un precio unitario en **Servicios y paquetes**.
+2. Lea la tabla: la primera fila es la **Cuota mensual**, con lo que el miembro paga ahora y el precio nuevo al lado. **Añadir un servicio** trae una fila para un servicio o un paquete, y **Añadir** una para **Exceso por medio día** o **Descuento en suplementos**. Cambie solo los precios que difieren; la **Ocupación** está encima de la tabla.
 3. Añada una **Nota** si es útil.
 4. Pulse **Proponer para validación**.
 
 **Conviene saber**
 
-- Un campo vacío mantiene la tarifa.
+- Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
@@ -6433,6 +6481,7 @@ Quiere añadir un bloque de días a su lista de precios.
 
 - El paquete está a la venta en cuanto aparece, activado.
 - Cuando la función de bonos está activada, debajo hay una tabla de **Bonos**. Pulse un bono para corregirlo, o añada uno del mismo modo.
+- Para vender un bono, abra la ficha del miembro y pulse **Vender un bono**. Elíjalo en la lista, que muestra su precio con IVA y su validez; el botón nombra el importe antes de pulsarlo.
 
 **Véase también:** [Paquetes de días](help:user.money.billing.packages)
 
@@ -6488,7 +6537,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 
 - Un servicio nunca se elimina, solo se desactiva, porque hay facturas que lo mencionan.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
-- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha.
+- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 

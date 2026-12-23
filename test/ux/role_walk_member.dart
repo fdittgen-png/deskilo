@@ -56,7 +56,7 @@ final memberWalks = [
     row: 'lib/app/desk_calendar/desk_new_booking.dart::showDeskNewBooking::showTask>_DeskNewBookingPanel',
     page: '/calendar',
     taps: const ['desk-new'],
-    facts: (app) async => [app.workspace.timezone, 'half-days left'],
+    facts: (app) async => [app.workspace.timezone, 'half-days used'],
     last: 'booking-confirm',
     leave: 'booking-sheet-close',
     store: _bookings,

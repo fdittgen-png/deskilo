@@ -285,13 +285,13 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 **Pasos**
 
 1. Abra la ficha del miembro, vaya a **Facturación** y pulse **Negociación de precios**.
-2. Rellene solo lo que difiere: **Ocupación**, **Cuota mensual**, **Exceso por medio día**, **Descuento en suplementos**, o un precio unitario en **Servicios y paquetes**.
+2. Lea la tabla: la primera fila es la **Cuota mensual**, con lo que el miembro paga ahora y el precio nuevo al lado. **Añadir un servicio** trae una fila para un servicio o un paquete, y **Añadir** una para **Exceso por medio día** o **Descuento en suplementos**. Cambie solo los precios que difieren; la **Ocupación** está encima de la tabla.
 3. Añada una **Nota** si es útil.
 4. Pulse **Proponer para validación**.
 
 **Conviene saber**
 
-- Un campo vacío mantiene la tarifa.
+- Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
@@ -436,6 +436,7 @@ Quiere añadir un bloque de días a su lista de precios.
 
 - El paquete está a la venta en cuanto aparece, activado.
 - Cuando la función de bonos está activada, debajo hay una tabla de **Bonos**. Pulse un bono para corregirlo, o añada uno del mismo modo.
+- Para vender un bono, abra la ficha del miembro y pulse **Vender un bono**. Elíjalo en la lista, que muestra su precio con IVA y su validez; el botón nombra el importe antes de pulsarlo.
 
 **Véase también:** [Paquetes de días](help:user.money.billing.packages)
 
@@ -497,7 +498,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 
 - Un servicio nunca se elimina, solo se desactiva, porque hay facturas que lo mencionan.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
-- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha.
+- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 

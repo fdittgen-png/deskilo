@@ -2,9 +2,11 @@
   "@@locale": "de",
   "consumptionAdd": "Verbrauch erfassen",
   "consumptionAddForMember": "Leistung für {name} erfassen",
-  "consumptionPeriodLabel": "Abrechnungszeitraum (JJJJ-MM)",
   "consumptionNoServices": "Keine aktiven Leistungen vorhanden.",
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "eventTypeServiceCharge": "Leistung",
-  "eventServiceChargeTitle": "{name} ×{quantity} — {amount}"
+  "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
+  "consumptionAddFor": "{price} hinzufügen",
+  "consumptionChooseService": "Leistung wählen",
+  "consumptionOtherMonth": "Anderer Monat"
 }

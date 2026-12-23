@@ -186,7 +186,9 @@ begin
              -r.amount_cents::bigint as bank, null::bigint as writeoff_cents,
              r.paid_at as matched_at, null::timestamptz as writeoff_at, '[]'::jsonb as clearing,
              -- numbered as they were recorded, so a later part with an earlier day leaves the others their numbers
-             row_number() over (partition by r.invoice_id order by r.created_datetime, r.id) as part
+             row_number() over (partition by r.invoice_id order by r.created_datetime, r.id) as part,
+             -- the movement of the bank that paid this part, not the one that paid another
+             public.bank_refund_facts(p_workspace_id, r.invoice_id, r.id) as facts
         from public.credit_note_refunds r
         join public.invoices inv on inv.id = r.invoice_id
         join public.invoice_matches x on x.invoice_id = inv.id and x.status = 'confirmed' and x.resolution = 'refunded'
@@ -218,7 +220,7 @@ begin
        where r.cents <> 0
          and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
     )
-    select own.*, 1::bigint as part, null::jsonb as facts from own union all select refunds.*, null::jsonb from refunds union all select * from receipts
+    select own.*, 1::bigint as part, null::jsonb as facts from own union all select refunds.* from refunds union all select * from receipts
     union all select alloc.*, 1::bigint, null::jsonb from alloc where paid > 0
   loop
     v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);

@@ -6,6 +6,7 @@
 import { fixedWords } from '../guard.mjs';
 import {
   addCustomer, clock, createBusiness, open, registerWhileInvoicing, SAVE, signIn, switchOn, typeCustomer,
+  typedDate,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Librairie Sillage';
@@ -36,9 +37,6 @@ const PRINTER_BILL = 8000;
 
 /** The date that lies [days] from today in Paris, "2026-12-22". */
 const dayFromNow = (days) => clock(new Date(Date.now() + days * 86400000)).date;
-
-/** [date] as it is typed in a French business: the day first. */
-const typed = (date) => date.split('-').reverse().join('/');
 
 /** The title of an entry on the page of the project: "Time · Illustration". */
 const entry = (t, kind, { label }) => t('projectsEntryTitle', { kind: t(kind), label });
@@ -96,8 +94,8 @@ async function startProject(owner, t) {
     await app.tap(t('projectsNew'));
     await app.fill(t('projectsFieldName'), PROJECT.name);
     await app.choose(t('invoicingColCustomer'), CUSTOMER);
-    await app.fill(t('projectsFieldStart'), typed(starts));
-    await app.fill(t('projectsFieldEnd'), typed(ends));
+    await app.fill(t('projectsFieldStart'), typedDate(starts));
+    await app.fill(t('projectsFieldEnd'), typedDate(ends));
     await app.fill(t('projectsFieldHours'), PROJECT.hours);
     await app.fill(t('projectsFieldBudget'), PROJECT.budget);
     await app.tap(t('projectsMore'));

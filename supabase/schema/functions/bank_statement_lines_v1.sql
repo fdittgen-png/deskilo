@@ -123,17 +123,25 @@ begin
         when l.amount_cents < 0 and l.state = 'open' and l.outgoing_payment_id is null and l.invoice_id is null
              and v_pays_bills then
           coalesce((select jsonb_agg(jsonb_build_object(
-                     'id', i.id, 'number', i.number, 'customer', i.member_name, 'amount_cents', x.paid_cents,
-                     'refunded_on', public.book_local_day(i.workspace_id, x.matched_at))
-                     order by abs(public.book_local_day(i.workspace_id, x.matched_at) - l.value_date), i.number)
-             from public.invoices i
-             join public.invoice_matches x on x.invoice_id = i.id
-            where i.workspace_id = l.workspace_id and i.total_cents < 0 and i.voided_at is null
-              and i.currency = l.currency and x.resolution = 'refunded' and x.status = 'confirmed'
-              and x.paid_cents = -l.amount_cents
-              and not exists (select 1 from public.bank_statement_lines o
-                               where o.invoice_id = i.id and o.amount_cents < 0)), '[]'::jsonb)
+                     'id', i.id, 'number', i.number, 'customer', i.member_name, 'amount_cents', -l.amount_cents,
+                     'refunded_on', public.book_local_day(i.workspace_id, x.paid_at))
+                     || case when x.refund_id is null then '{}'::jsonb
+                             else jsonb_build_object('refund_id', x.refund_id,
+                                                     'left_cents', public.credit_note_refund_due_cents(i.id)) end
+                     order by abs(public.book_local_day(i.workspace_id, x.paid_at) - l.value_date), i.number,
+                              x.paid_at, x.refund_id)
+             from public.bank_refund_offers(l.workspace_id, l.currency, -l.amount_cents::bigint) x
+             join public.invoices i on i.id = x.invoice_id), '[]'::jsonb)
         else '[]'::jsonb end,
+      -- the part of a credit note a movement out paid back, and what stays to pay back on that credit note
+      'refund', case when l.amount_cents < 0 and l.invoice_id is not null then
+          (select jsonb_build_object(
+                    'refund_id', r.id, 'amount_cents', -l.amount_cents,
+                    'refunded_on', public.book_local_day(l.workspace_id, coalesce(r.paid_at, x.matched_at)),
+                    'left_cents', public.credit_note_refund_due_cents(l.invoice_id))
+             from public.invoice_matches x
+             left join public.credit_note_refunds r on r.id = l.refund_id
+            where x.invoice_id = l.invoice_id) end,
       -- #5202: what is left of a movement out, and the payments it carries, first one first.
       'remaining_cents', case when l.amount_cents < 0 and (v_sees_payments or v_pays_bills)
                               then public.bank_line_left_cents(l) end,

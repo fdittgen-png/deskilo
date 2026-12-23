@@ -92,7 +92,10 @@ void main() {
     );
     await tester.tap(find.text('Add consumption'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('2 in stock'), findsOneWidget);
+    await tester.tap(find.byType(AppDropdownField<ServiceItem>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('2 in stock').last);
+    await tester.pumpAndSettle();
 
     // Quantity 3 of a shelf of 2: refused under the service, the sheet
     // stays open with what was entered and nothing is filed (#5143).

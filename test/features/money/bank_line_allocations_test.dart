@@ -315,7 +315,8 @@ void main() {
       await tapLine(tester, statement);
       await tester.tap(find.byKey(const ValueKey('bank-allocations-match')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('bank-match-confirm')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bank-movement-facts')), findsOneWidget);
+      expect(find.byKey(const ValueKey('bank-match-none')), findsOneWidget, reason: 'this page has no open invoice to offer');
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 

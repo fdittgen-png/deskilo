@@ -93,6 +93,8 @@ signed-out on  /money/customers -> /auth
 signed-out on  /money/engagements -> /auth
 signed-out on  /money/engagements/:id -> /auth
 signed-out on  /money/expense-categories -> /auth
+signed-out on  /money/fee-statements -> /auth
+signed-out on  /money/fee-statements/:supplierId -> /auth
 signed-out on  /money/guest-passes -> /auth
 signed-out on  /money/orders -> /auth
 signed-out on  /money/orders/:id -> /auth
@@ -152,6 +154,7 @@ signed-out on  /sessions/appointment/client -> /auth
 signed-out on  /sessions/book -> /auth
 signed-out on  /sessions/customers -> /auth
 signed-out on  /sessions/held -> /auth
+signed-out on  /sessions/my-fees -> /auth
 signed-out on  /sessions/my-rooms -> /auth
 signed-out on  /sessions/practitioners -> /auth
 signed-out on  /sessions/products -> /auth
@@ -319,6 +322,8 @@ signed-out off /money/customers -> /auth
 signed-out off /money/engagements -> /auth
 signed-out off /money/engagements/:id -> /auth
 signed-out off /money/expense-categories -> /auth
+signed-out off /money/fee-statements -> /auth
+signed-out off /money/fee-statements/:supplierId -> /auth
 signed-out off /money/guest-passes -> /auth
 signed-out off /money/orders -> /auth
 signed-out off /money/orders/:id -> /auth
@@ -378,6 +383,7 @@ signed-out off /sessions/appointment/client -> /auth
 signed-out off /sessions/book -> /auth
 signed-out off /sessions/customers -> /auth
 signed-out off /sessions/held -> /auth
+signed-out off /sessions/my-fees -> /auth
 signed-out off /sessions/my-rooms -> /auth
 signed-out off /sessions/practitioners -> /auth
 signed-out off /sessions/products -> /auth
@@ -545,6 +551,8 @@ no-space on  /money/customers -> /me
 no-space on  /money/engagements -> /me
 no-space on  /money/engagements/:id -> /me
 no-space on  /money/expense-categories -> /me
+no-space on  /money/fee-statements -> /me
+no-space on  /money/fee-statements/:supplierId -> /me
 no-space on  /money/guest-passes -> /me
 no-space on  /money/orders -> /me
 no-space on  /money/orders/:id -> /me
@@ -604,6 +612,7 @@ no-space on  /sessions/appointment/client -> /me
 no-space on  /sessions/book -> /me
 no-space on  /sessions/customers -> /me
 no-space on  /sessions/held -> /me
+no-space on  /sessions/my-fees -> /me
 no-space on  /sessions/my-rooms -> /me
 no-space on  /sessions/practitioners -> /me
 no-space on  /sessions/products -> /me
@@ -771,6 +780,8 @@ no-space off /money/customers -> /me
 no-space off /money/engagements -> /me
 no-space off /money/engagements/:id -> /me
 no-space off /money/expense-categories -> /me
+no-space off /money/fee-statements -> /me
+no-space off /money/fee-statements/:supplierId -> /me
 no-space off /money/guest-passes -> /me
 no-space off /money/orders -> /me
 no-space off /money/orders/:id -> /me
@@ -830,6 +841,7 @@ no-space off /sessions/appointment/client -> /me
 no-space off /sessions/book -> /me
 no-space off /sessions/customers -> /me
 no-space off /sessions/held -> /me
+no-space off /sessions/my-fees -> /me
 no-space off /sessions/my-rooms -> /me
 no-space off /sessions/practitioners -> /me
 no-space off /sessions/products -> /me
@@ -997,6 +1009,8 @@ member on  /money/customers -> /reserve
 member on  /money/engagements -> /reserve
 member on  /money/engagements/:id -> /reserve
 member on  /money/expense-categories -> /reserve
+member on  /money/fee-statements -> /reserve
+member on  /money/fee-statements/:supplierId -> /reserve
 member on  /money/guest-passes -> /reserve
 member on  /money/orders -> /money
 member on  /money/orders/:id -> /money
@@ -1056,6 +1070,7 @@ member on  /sessions/appointment/client -> /reserve
 member on  /sessions/book -> /reserve
 member on  /sessions/customers -> /reserve
 member on  /sessions/held -> /reserve
+member on  /sessions/my-fees -> /reserve
 member on  /sessions/my-rooms -> /reserve
 member on  /sessions/practitioners -> /reserve
 member on  /sessions/products -> /reserve
@@ -1223,6 +1238,8 @@ member off /money/customers -> /messages
 member off /money/engagements -> /messages
 member off /money/engagements/:id -> /messages
 member off /money/expense-categories -> /messages
+member off /money/fee-statements -> /messages
+member off /money/fee-statements/:supplierId -> /messages
 member off /money/guest-passes -> /messages
 member off /money/orders -> /messages
 member off /money/orders/:id -> /messages
@@ -1282,6 +1299,7 @@ member off /sessions/appointment/client -> /messages
 member off /sessions/book -> /messages
 member off /sessions/customers -> /messages
 member off /sessions/held -> /messages
+member off /sessions/my-fees -> /messages
 member off /sessions/my-rooms -> /messages
 member off /sessions/practitioners -> /messages
 member off /sessions/products -> /messages
@@ -1449,6 +1467,8 @@ admin on  /money/customers -> /money
 admin on  /money/engagements -> /money
 admin on  /money/engagements/:id -> /money
 admin on  /money/expense-categories -> /calendar
+admin on  /money/fee-statements -> /calendar
+admin on  /money/fee-statements/:supplierId -> /calendar
 admin on  /money/guest-passes -> /money
 admin on  /money/orders -> /money
 admin on  /money/orders/:id -> /money
@@ -1508,6 +1528,7 @@ admin on  /sessions/appointment/client -> /calendar
 admin on  /sessions/book -> /calendar
 admin on  /sessions/customers -> /calendar
 admin on  /sessions/held -> /calendar
+admin on  /sessions/my-fees -> /calendar
 admin on  /sessions/my-rooms -> /calendar
 admin on  /sessions/practitioners -> /calendar
 admin on  /sessions/products -> /calendar
@@ -1676,6 +1697,8 @@ admin off /money/customers -> /messages
 admin off /money/engagements -> /messages
 admin off /money/engagements/:id -> /messages
 admin off /money/expense-categories -> /messages
+admin off /money/fee-statements -> /messages
+admin off /money/fee-statements/:supplierId -> /messages
 admin off /money/guest-passes -> /messages
 admin off /money/orders -> /messages
 admin off /money/orders/:id -> /messages
@@ -1735,6 +1758,7 @@ admin off /sessions/appointment/client -> /messages
 admin off /sessions/book -> /messages
 admin off /sessions/customers -> /messages
 admin off /sessions/held -> /messages
+admin off /sessions/my-fees -> /messages
 admin off /sessions/my-rooms -> /messages
 admin off /sessions/practitioners -> /messages
 admin off /sessions/products -> /messages
@@ -1902,6 +1926,8 @@ owner on  /money/customers -> /money
 owner on  /money/engagements -> /money
 owner on  /money/engagements/:id -> /money
 owner on  /money/expense-categories -> (open)
+owner on  /money/fee-statements -> /calendar
+owner on  /money/fee-statements/:supplierId -> /calendar
 owner on  /money/guest-passes -> /money
 owner on  /money/orders -> /money
 owner on  /money/orders/:id -> /money
@@ -1961,6 +1987,7 @@ owner on  /sessions/appointment/client -> /calendar
 owner on  /sessions/book -> /calendar
 owner on  /sessions/customers -> /calendar
 owner on  /sessions/held -> /calendar
+owner on  /sessions/my-fees -> /calendar
 owner on  /sessions/my-rooms -> /calendar
 owner on  /sessions/practitioners -> /calendar
 owner on  /sessions/products -> /calendar
@@ -2129,6 +2156,8 @@ owner off /money/customers -> /messages
 owner off /money/engagements -> /messages
 owner off /money/engagements/:id -> /messages
 owner off /money/expense-categories -> /messages
+owner off /money/fee-statements -> /messages
+owner off /money/fee-statements/:supplierId -> /messages
 owner off /money/guest-passes -> /messages
 owner off /money/orders -> /messages
 owner off /money/orders/:id -> /messages
@@ -2188,6 +2217,7 @@ owner off /sessions/appointment/client -> /messages
 owner off /sessions/book -> /messages
 owner off /sessions/customers -> /messages
 owner off /sessions/held -> /messages
+owner off /sessions/my-fees -> /messages
 owner off /sessions/my-rooms -> /messages
 owner off /sessions/practitioners -> /messages
 owner off /sessions/products -> /messages

@@ -338,6 +338,9 @@ export function clock(at = new Date()) {
   };
 }
 
+/** [date], such as "2026-12-22", as it is typed in a French business: the day first. */
+export const typedDate = (date) => date.split('-').reverse().join('/');
+
 /** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
 export async function pickTime(app, minute) {
   await app.tap('Switch to text input mode');

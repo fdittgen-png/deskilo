@@ -49,7 +49,6 @@
 1 lib/features/money/presentation/screens/suppliers_screen.dart
 1 lib/features/money/presentation/sent_purchase_order.dart
 1 lib/features/money/presentation/standalone/document_buyer.dart
-1 lib/features/money/presentation/widgets/bank_line_decisions.dart
 2 lib/features/money/presentation/widgets/bank_lines_sheet.dart
 1 lib/features/money/presentation/widgets/customer_addresses_section.dart
 1 lib/features/money/presentation/widgets/customer_contacts_section.dart

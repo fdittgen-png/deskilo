@@ -4,6 +4,7 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/storage/help_hint_store.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/plan/presentation/widgets/plan_canvas.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../fake_credit_repository.dart';
 import '../fake_floor_plan_repository.dart';
 import '../fake_reservation_repository.dart';
 import '../mock_providers.dart';
@@ -39,6 +41,10 @@ Future<FakeReservationRepository> pumpHub(
   // #3068 — the device's dismissed hints; shared across two pumps it is
   // the same device after a restart.
   InMemoryHelpHintStore? helpHints,
+  // The carnets held, for a sheet that says what a booking uses of them.
+  FakeCreditRepository? credits,
+  // The month's statement, for the same sheet.
+  DemoMoney? money,
 }) async {
   // Portrait viewport: these tests exercise the hub's feature behaviour,
   // not the landscape split (which is covered separately). The 800×600
@@ -65,6 +71,8 @@ Future<FakeReservationRepository> pumpHub(
         workspace: workspace,
         clock: clock,
         helpHints: helpHints,
+        credits: credits,
+        money: money,
       ),
       child: const DeskiloApp(),
     ),

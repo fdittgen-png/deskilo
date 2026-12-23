@@ -57,6 +57,7 @@ import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_room_seed.dart';
 import 'seed/demo_session_seed.dart' show demoStudioDaliaSupplier, demoStudioEmilSupplier;
+import 'seed/demo_studio_fees.dart' show seedStudioFeeBill;
 import 'seed/demo_trade_city_seed.dart';
 import 'seed/demo_valuation_seed.dart';
 
@@ -73,6 +74,10 @@ class DemoSpaceStores {
     required this.accounting,
     required this.figures,
   });
+
+  /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
+  void _nameBankCustomers() => bank.memberName = (id) =>
+      billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
 
   final DemoFixture fixture;
   final DemoSpaceKey key;
@@ -120,6 +125,10 @@ class DemoSpaceStores {
 /// The stores of the space [key], built for [fixture]'s session (when first
 /// read, see `DemoFixture.stores`).
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
+    _storesOf(fixture, key).._nameBankCustomers();
+
+/// The stores of [key] as its seed makes them.
+DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
     switch (key) {
       DemoSpaceKey.home => _home(fixture, _orders(fixture)),
       DemoSpaceKey.leipzig => _leipzig(fixture),
@@ -132,7 +141,7 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.freelancer => _freelancer(fixture),
       DemoSpaceKey.shop => _shop(fixture), // #4954
       // #4352 -- the supplier Emil's own studio is, whom his engagement names
-      DemoSpaceKey.studio => _withPurchases(fixture, key)
+      DemoSpaceKey.studio => _withPurchases(fixture, key, seed: (bought) => seedStudioFeeBill(bought, fixture.seededAt))
         ..buying.suppliers.suppliers.addAll([demoStudioEmilSupplier, demoStudioDaliaSupplier]),
       DemoSpaceKey.pilates => _withPurchases(
         fixture,
