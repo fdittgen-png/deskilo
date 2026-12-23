@@ -32657,6 +32657,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myReservationsView => 'Visualizza';
 
   @override
+  String get mySessionFeesIntro =>
+      'I rendiconti confermati delle sessioni che ha tenuto, a partire dal mese più recente.';
+
+  @override
+  String get mySessionFeesNone =>
+      'Nessun rendiconto dei suoi compensi è stato ancora confermato.';
+
+  @override
+  String get mySessionFeesTitle => 'I miei compensi';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'Non è stato possibile leggere le lezioni di $source.';
   }
@@ -45933,6 +45944,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionFeeDifferenceTitle => 'Gli importi differiscono';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.';
 
   @override
   String get sessionFeeEnd => 'Termina il compenso';

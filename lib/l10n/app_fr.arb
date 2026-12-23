@@ -17950,6 +17950,9 @@
   "myReservationsUnnamedPlace": "(place sans nom)",
   "myReservationsUnsupported": "Ce serveur ne liste pas encore les réservations pour l'espace personnel.",
   "myReservationsView": "Voir",
+  "mySessionFeesIntro": "Les relevés confirmés pour les séances que vous avez données, le mois le plus récent en premier.",
+  "mySessionFeesNone": "Aucun relevé de vos honoraires n’a encore été confirmé.",
+  "mySessionFeesTitle": "Mes honoraires",
   "mySessionsSourceFailed": "Les cours de {source} n'ont pas pu être lus.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -25293,6 +25296,7 @@
   "sessionFeeDifferenceOpen": "La facture liée est de {invoice}, le relevé de {statement} : une différence de {difference} que personne n’a acceptée.",
   "sessionFeeDifferenceStatement": "Relevé",
   "sessionFeeDifferenceTitle": "Les montants diffèrent",
+  "sessionFeeDifferenceWays": "Corrigez la facture tant qu’elle n’est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.",
   "sessionFeeEnd": "Mettre fin aux honoraires",
   "sessionFeeEndHint": "Un relevé confirmé a appliqué ces honoraires jusqu’au {day}. Vous pouvez y mettre fin, puis en fixer d’autres.",
   "sessionFeeEveryService": "Tous les services",

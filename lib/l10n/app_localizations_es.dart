@@ -32587,6 +32587,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myReservationsView => 'Ver';
 
   @override
+  String get mySessionFeesIntro =>
+      'Las liquidaciones confirmadas de las sesiones que usted ha dado, con el mes más reciente primero.';
+
+  @override
+  String get mySessionFeesNone =>
+      'Todavía no se ha confirmado ninguna liquidación de sus honorarios.';
+
+  @override
+  String get mySessionFeesTitle => 'Mis honorarios';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'No se han podido leer las clases de $source.';
   }
@@ -45849,6 +45860,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionFeeDifferenceTitle => 'Los importes difieren';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.';
 
   @override
   String get sessionFeeEnd => 'Terminar los honorarios';

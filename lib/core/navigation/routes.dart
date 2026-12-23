@@ -127,6 +127,9 @@ abstract final class Routes {
     queryParameters: {'reservation': reservationId, 'at': ?at?.toUtc().toIso8601String()},
   ).toString();
 
+  /// The confirmed fee statements of the teacher who reads them.
+  static const sessionMyFees = '/sessions/my-fees';
+
   /// The studio's customers at the desk: what each holds, their visits, their late cancellations and no-shows.
   static const sessionCustomers = '/sessions/customers';
   // #1247 — one place that answers "does anything need me?"

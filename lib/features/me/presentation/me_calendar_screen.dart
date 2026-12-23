@@ -38,6 +38,7 @@ import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../sessions/presentation/class_directory_panel.dart';
+import '../../sessions/providers/session_fee_providers.dart' show myFeesOfferedProvider;
 import '../../sessions/providers/session_room_reservation_providers.dart' show mayReserveOwnRoomsProvider;
 import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
@@ -150,6 +151,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             tooltip: context.l10n.sessionMyRoomsTitle,
             icon: const Icon(Icons.meeting_room_outlined),
             onPressed: () => unawaited(context.push(Routes.sessionMyRooms)),
+          ),
+          // and a freelance teacher reads there what the sessions of a month earned them
+          if (ref.watch(myFeesOfferedProvider))
+          IconButton(
+            key: const ValueKey('me-calendar-my-fees'),
+            tooltip: context.l10n.mySessionFeesTitle,
+            icon: const Icon(Icons.request_quote_outlined),
+            onPressed: () => unawaited(context.push(Routes.sessionMyFees)),
           ),
           if (feed)
           IconButton(

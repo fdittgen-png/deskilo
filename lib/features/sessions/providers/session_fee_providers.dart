@@ -8,15 +8,17 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../money/domain/purchase.dart' show PurchaseKind, PurchaseState, PurchaseSummary;
 import '../../money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider;
+import '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../../workspace/providers/settings_providers.dart' show settingsSetProvider;
-import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
+import '../../workspace/providers/workspace_providers.dart' 
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../application/session_fee_commands.dart';
 import '../data/supabase_session_fees.dart';
 import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
-import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees;
+import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees, mayTeach;
 
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
 export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
@@ -88,6 +90,20 @@ final feeMakesBillProvider = FutureProvider.autoDispose.family<bool, String>((re
 final myFeeStatementsProvider = FutureProvider.autoDispose.family<List<MyFeeStatement>, String>(
   (ref, workspaceId) => ref.watch(sessionFeePortProvider).mine(workspaceId),
 );
+
+/// Whether the signed-in person is offered their own fee statements. A confirmed statement with their lines says that they
+/// are a teacher here; while that cannot be read, a teacher's right does, so that the page can say what failed.
+final myFeesOfferedProvider = Provider.autoDispose<bool>((ref) {
+  final on = ref.watch(enabledFeaturesSyncProvider);
+  if (!on.contains(WorkspaceFeature.sessions) || !on.contains(WorkspaceFeature.sessionFreelanceFees)) return false;
+  final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+  if (workspaceId == null) return false;
+  return switch (ref.watch(myFeeStatementsProvider(workspaceId))) {
+    AsyncData(:final value) => value.isNotEmpty,
+    AsyncError() => mayTeach(ref.watch(myPermissionsProvider)),
+    _ => false,
+  };
+});
 
 /// Reads again, through [invalidate], what a fee or a statement changed in [workspaceId]: the fees, the statements and the
 /// bills.

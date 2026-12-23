@@ -32743,6 +32743,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myReservationsView => 'Voir';
 
   @override
+  String get mySessionFeesIntro =>
+      'Les relevés confirmés pour les séances que vous avez données, le mois le plus récent en premier.';
+
+  @override
+  String get mySessionFeesNone =>
+      'Aucun relevé de vos honoraires n’a encore été confirmé.';
+
+  @override
+  String get mySessionFeesTitle => 'Mes honoraires';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'Les cours de $source n\'ont pas pu être lus.';
   }
@@ -46057,6 +46068,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionFeeDifferenceTitle => 'Les montants diffèrent';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Corrigez la facture tant qu’elle n’est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.';
 
   @override
   String get sessionFeeEnd => 'Mettre fin aux honoraires';

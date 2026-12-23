@@ -42890,6 +42890,18 @@
   "@myReservationsView": {
     "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
   },
+  "mySessionFeesIntro": "The statements confirmed for the sessions you gave, the latest month first.",
+  "@mySessionFeesIntro": {
+    "description": "sentence above a teacher’s own fee statements"
+  },
+  "mySessionFeesNone": "No statement of your fees has been confirmed yet.",
+  "@mySessionFeesNone": {
+    "description": "a teacher’s own page while no statement with their sessions was confirmed"
+  },
+  "mySessionFeesTitle": "My fees",
+  "@mySessionFeesTitle": {
+    "description": "title of a teacher’s own page of fee statements, and the button that opens it from their calendar"
+  },
   "mySessionsSourceFailed": "The classes of {source} could not be read.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -59855,6 +59867,10 @@
   "sessionFeeDifferenceTitle": "The amounts differ",
   "@sessionFeeDifferenceTitle": {
     "description": "the title of the question about an invoice of another amount than the statement"
+  },
+  "sessionFeeDifferenceWays": "Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.",
+  "@sessionFeeDifferenceWays": {
+    "description": "below sessionFeeDifferenceOpen on a confirmed statement: the two ways to settle the difference"
   },
   "sessionFeeEnd": "End the fee",
   "@sessionFeeEnd": {

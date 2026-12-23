@@ -103,5 +103,9 @@
   "sessionFeeLastDayHint": "Leer lassen, solange das Honorar gilt.",
   "sessionFeeRuleStart": "Wählen Sie den ersten Tag.",
   "sessionFeeRuleEnd": "Der letzte Tag liegt nicht vor dem ersten und nicht vor einem schon abgerechneten Tag.",
-  "sessionFeeMovedShort": "Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen."
+  "sessionFeeMovedShort": "Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen.",
+  "mySessionFeesTitle": "Meine Honorare",
+  "mySessionFeesIntro": "Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.",
+  "mySessionFeesNone": "Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.",
+  "sessionFeeDifferenceWays": "Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung."
 }

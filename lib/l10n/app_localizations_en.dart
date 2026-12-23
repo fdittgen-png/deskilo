@@ -32365,6 +32365,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myReservationsView => 'View';
 
   @override
+  String get mySessionFeesIntro =>
+      'The statements confirmed for the sessions you gave, the latest month first.';
+
+  @override
+  String get mySessionFeesNone =>
+      'No statement of your fees has been confirmed yet.';
+
+  @override
+  String get mySessionFeesTitle => 'My fees';
+
+  @override
   String mySessionsSourceFailed(String source) {
     return 'The classes of $source could not be read.';
   }
@@ -45533,6 +45544,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionFeeDifferenceTitle => 'The amounts differ';
+
+  @override
+  String get sessionFeeDifferenceWays =>
+      'Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.';
 
   @override
   String get sessionFeeEnd => 'End the fee';

@@ -17950,6 +17950,9 @@
   "myReservationsUnnamedPlace": "(posto senza nome)",
   "myReservationsUnsupported": "Questo server non elenca ancora le prenotazioni per lo spazio personale.",
   "myReservationsView": "Visualizza",
+  "mySessionFeesIntro": "I rendiconti confermati delle sessioni che ha tenuto, a partire dal mese più recente.",
+  "mySessionFeesNone": "Nessun rendiconto dei suoi compensi è stato ancora confermato.",
+  "mySessionFeesTitle": "I miei compensi",
   "mySessionsSourceFailed": "Non è stato possibile leggere le lezioni di {source}.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -25293,6 +25296,7 @@
   "sessionFeeDifferenceOpen": "La fattura collegata è di {invoice}, il rendiconto di {statement}: una differenza di {difference} che nessuno ha accettato.",
   "sessionFeeDifferenceStatement": "Rendiconto",
   "sessionFeeDifferenceTitle": "Gli importi differiscono",
+  "sessionFeeDifferenceWays": "Corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.",
   "sessionFeeEnd": "Termina il compenso",
   "sessionFeeEndHint": "Un rendiconto confermato ha usato questo compenso fino al {day}. Può terminarlo e fissarne un altro da allora in poi.",
   "sessionFeeEveryService": "Tutti i servizi",

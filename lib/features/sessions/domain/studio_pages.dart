@@ -28,6 +28,13 @@ bool mayManageFees(Set<WorkspacePermission> permissions) =>
     permissions.contains(WorkspacePermission.managePurchases) &&
     permissions.contains(WorkspacePermission.viewFinances);
 
+/// Whether [permissions] hold a right a business gives its practitioners.
+bool mayTeach(Set<WorkspacePermission> permissions) =>
+    permissions.contains(WorkspacePermission.viewRoster) ||
+    permissions.contains(WorkspacePermission.checkInSessions) ||
+    permissions.contains(WorkspacePermission.bookOwnAppointments) ||
+    permissions.contains(WorkspacePermission.reserveRooms);
+
 /// Whether a person with [permissions] is offered the studio's customers table: who books for any practitioner, or a
 /// practitioner who reads rosters, checks people in or books for their own clients. The server decides which customers
 /// and which figures each of them reads; this only decides whether the page is offered.

@@ -103,5 +103,9 @@
   "sessionFeeLastDayHint": "Laissez vide tant que les honoraires s’appliquent.",
   "sessionFeeRuleStart": "Choisissez le premier jour.",
   "sessionFeeRuleEnd": "Le dernier jour n’est ni avant le premier, ni avant un jour déjà relevé.",
-  "sessionFeeMovedShort": "Le relevé a changé. Vérifiez-le, puis réessayez."
+  "sessionFeeMovedShort": "Le relevé a changé. Vérifiez-le, puis réessayez.",
+  "mySessionFeesTitle": "Mes honoraires",
+  "mySessionFeesIntro": "Les relevés confirmés pour les séances que vous avez données, le mois le plus récent en premier.",
+  "mySessionFeesNone": "Aucun relevé de vos honoraires n’a encore été confirmé.",
+  "sessionFeeDifferenceWays": "Corrigez la facture tant qu’elle n’est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement."
 }

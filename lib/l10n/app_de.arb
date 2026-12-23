@@ -17950,6 +17950,9 @@
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
   "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
   "myReservationsView": "Ansehen",
+  "mySessionFeesIntro": "Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.",
+  "mySessionFeesNone": "Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.",
+  "mySessionFeesTitle": "Meine Honorare",
   "mySessionsSourceFailed": "Die Kurse von {source} konnten nicht gelesen werden.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -25293,6 +25296,7 @@
   "sessionFeeDifferenceOpen": "Die verknüpfte Rechnung beträgt {invoice}, die Abrechnung {statement}: eine Differenz von {difference}, die niemand angenommen hat.",
   "sessionFeeDifferenceStatement": "Abrechnung",
   "sessionFeeDifferenceTitle": "Die Beträge weichen ab",
+  "sessionFeeDifferenceWays": "Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.",
   "sessionFeeEnd": "Honorar beenden",
   "sessionFeeEndHint": "Eine bestätigte Abrechnung hat dieses Honorar bis {day} verwendet. Es kann beendet und danach ein neues festgelegt werden.",
   "sessionFeeEveryService": "Alle Leistungen",

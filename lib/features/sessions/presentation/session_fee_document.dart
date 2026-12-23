@@ -73,7 +73,11 @@ class SessionFeeDocument extends StatelessWidget {
           InlineBanner(
             key: const ValueKey('fee-difference-open'),
             icon: Icons.difference_outlined,
-            text: l10n.sessionFeeDifferenceOpen(amount(invoice.grossMinor), amount(statement.totalMinor), amount(open)),
+            text: [
+              l10n.sessionFeeDifferenceOpen(amount(invoice.grossMinor), amount(statement.totalMinor), amount(open)),
+              // before that, confirming asks about the difference
+              if (statement.confirmed) l10n.sessionFeeDifferenceWays,
+            ].join('\n'),
           ),
         ] else if (statement.acceptedDifferenceMinor case final accepted?) ...[
           const FormGap.small(),

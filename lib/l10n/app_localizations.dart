@@ -50408,6 +50408,24 @@ abstract class AppLocalizations {
   /// **'View'**
   String get myReservationsView;
 
+  /// sentence above a teacher’s own fee statements
+  ///
+  /// In en, this message translates to:
+  /// **'The statements confirmed for the sessions you gave, the latest month first.'**
+  String get mySessionFeesIntro;
+
+  /// a teacher’s own page while no statement with their sessions was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'No statement of your fees has been confirmed yet.'**
+  String get mySessionFeesNone;
+
+  /// title of a teacher’s own page of fee statements, and the button that opens it from their calendar
+  ///
+  /// In en, this message translates to:
+  /// **'My fees'**
+  String get mySessionFeesTitle;
+
   /// #3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows
   ///
   /// In en, this message translates to:
@@ -70939,6 +70957,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The amounts differ'**
   String get sessionFeeDifferenceTitle;
+
+  /// below sessionFeeDifferenceOpen on a confirmed statement: the two ways to settle the difference
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.'**
+  String get sessionFeeDifferenceWays;
 
   /// button and title: ends a fee that paid already
   ///

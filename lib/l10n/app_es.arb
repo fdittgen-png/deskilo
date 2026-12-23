@@ -17950,6 +17950,9 @@
   "myReservationsUnnamedPlace": "(sitio sin nombre)",
   "myReservationsUnsupported": "Este servidor aún no lista las reservas para el espacio personal.",
   "myReservationsView": "Ver",
+  "mySessionFeesIntro": "Las liquidaciones confirmadas de las sesiones que usted ha dado, con el mes más reciente primero.",
+  "mySessionFeesNone": "Todavía no se ha confirmado ninguna liquidación de sus honorarios.",
+  "mySessionFeesTitle": "Mis honorarios",
   "mySessionsSourceFailed": "No se han podido leer las clases de {source}.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -25293,6 +25296,7 @@
   "sessionFeeDifferenceOpen": "La factura vinculada es de {invoice} y la liquidación de {statement}: una diferencia de {difference} que nadie ha aceptado.",
   "sessionFeeDifferenceStatement": "Liquidación",
   "sessionFeeDifferenceTitle": "Los importes difieren",
+  "sessionFeeDifferenceWays": "Corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.",
   "sessionFeeEnd": "Terminar los honorarios",
   "sessionFeeEndHint": "Una liquidación confirmada usó estos honorarios hasta el {day}. Puede terminarlos y fijar otros a partir de entonces.",
   "sessionFeeEveryService": "Todos los servicios",

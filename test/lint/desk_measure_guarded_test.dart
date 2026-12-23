@@ -30,6 +30,7 @@ const _notGuardedYet = <String, String>{
   '/money/fee-statements/:supplierId': '#4355 the statement of one supplier: session_fee_statement_test renders it at 390 and 1440, at text scale 1 and 2; joins the guards with the sessions guard',
   '/sessions/roster': '#4691 the day\'s list beside a session\'s people: session_roster_screen_test renders it at phone width and at 1024, 1440 and 1920; joins the guards with the sessions guard',
   '/sessions/my-rooms': '#4354 a list of a week: session_room_hire_test renders it at 390 and 1440; joins the guards with the sessions guard',
+  '/sessions/my-fees': '#4355 a page to read: my_session_fees_test renders it at 390 and 1440, at text scale 1 and 2; joins the guards with the sessions guard',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths, and beside its day at the desk',
   '/sessions/appointment/client': '#4356 a form: session_clients_screen_test renders it at phone and desk widths; joins the guards with the sessions guard',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',

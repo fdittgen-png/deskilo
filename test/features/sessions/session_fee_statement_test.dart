@@ -575,6 +575,8 @@ void main() {
     desk.bills.change('inv-1', grossMinor: 9000);
     await _reread(tester);
     expect(_key('fee-difference-open'), findsOneWidget);
+    // and what to do about it
+    expect(find.textContaining('bring the difference onto the next statement as an adjustment'), findsOneWidget);
   });
 
   testWidgets('a rejected bill is made again', (tester) async {
