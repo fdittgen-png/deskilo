@@ -33,7 +33,12 @@ SupabaseClient _paged(
   httpClient: MockClient((request) async {
     // the ledger is read with the invoices its charges are on; none here
     if (request.url.path == '/rest/v1/reservation_charges') {
-      return http.Response('[]', 200, headers: {'content-type': 'application/json'}, request: request);
+      return http.Response(
+        '[]',
+        200,
+        headers: {'content-type': 'application/json', ...contentRange(0)},
+        request: request,
+      );
     }
     asked.add(request.url);
     expect(request.url.path, '/rest/v1/$table');

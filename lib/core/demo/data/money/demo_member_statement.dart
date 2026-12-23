@@ -121,7 +121,7 @@ DemoStatementSource demoStatementSource(
 
 /// What [memberId]'s rentals were charged, beside the entries of [m]'s own ledger; none where the space rents nothing out.
 Iterable<LedgerEntry> demoRentalLedger(DemoMoney m, String memberId) =>
-    m.standaloneInvoiceCommands.rentals?.call().ledgerOf(memberId) ?? const [];
+    m.standaloneInvoiceCommands.rentals?.call()?.ledgerOf(memberId) ?? const [];
 
 /// What [memberId]'s rentals add to the month [period]: those on an invoice of their own are left out, of the month's lines
 /// and of its balance alike.
