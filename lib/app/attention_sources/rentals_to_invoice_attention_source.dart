@@ -22,7 +22,7 @@ final rentalsToInvoiceAttention = AttentionSource(
       if (customers.isNotEmpty)
         Attention(
           kind: AttentionKind.month,
-          subject: 'rentals',
+          subject: 'invoiceRentals',
           action: AttentionAction.invoicingTodo,
           count: customers.length,
           route: '/invoices',

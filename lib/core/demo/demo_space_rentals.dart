@@ -14,6 +14,7 @@ import 'data/money/standalone/demo_rental_lines.dart' show demoRentalInvoiced;
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
+import 'demo_past_rentals.dart';
 import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_session_facts.dart' show demoStudioARoomId, demoTreatmentRoomId;
@@ -182,6 +183,7 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
             seats: DemoSpace.studioSeats,
           ),
         );
+        layPastRentals(fixture, rentals, customerId: 'demo-customer-lumi', location: _location);
       }
       if (key.id == demoStudioSpaceId) {
         // the rooms the studio hires out to the practitioners who give their own classes there

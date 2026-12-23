@@ -62,6 +62,7 @@ class CustomerRentalsEntry extends StatelessWidget {
     final amount = rentals.withVat ? l.rentalsDueWithVat(amounts) : amounts;
     final name = Text(rentals.customer, style: theme.textTheme.titleSmall);
     final quiet = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final figures = Text(l.dotPair(count, amount), style: quiet);
     final key = ValueKey('customer-rentals-invoice-${rentals.customerId}');
     final label = Text(l.rentalsDueInvoice);
     final button = primary
@@ -79,16 +80,17 @@ class CustomerRentalsEntry extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: AppSpacing.sm,
-                  children: [name, Text(l.dotPair(count, amount), style: quiet), button],
+                  children: [name, figures, button],
                 ),
               ),
             )
           : Row(
               spacing: AppSpacing.md,
               children: [
-                Expanded(child: name),
-                Text(count, style: quiet),
-                Text(amount, style: theme.textTheme.bodyMedium),
+                // the figures stand under the name: beside it they leave a long name no room in the desk's column
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [name, figures]),
+                ),
                 button,
               ],
             ),

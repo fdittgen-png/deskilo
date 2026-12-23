@@ -400,7 +400,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'issueDrafts' => l10n.attentionIssueDrafts(item.count),
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
-      'rentals' => l10n.attentionInvoiceRentals(item.count),
+      'invoiceRentals' => l10n.attentionInvoiceRentals(item.count),
       // A kind this build does not word still names where it is done.
       _ => l10n.featureInvoicing,
     };
