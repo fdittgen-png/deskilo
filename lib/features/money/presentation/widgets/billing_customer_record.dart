@@ -21,6 +21,7 @@ import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../customer_name_text.dart';
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customers_table.dart';
@@ -106,7 +107,7 @@ class BillingCustomerRecord extends ConsumerWidget {
           children: [
             Expanded(
               child: Text(
-                customer.displayName,
+                billingPartyNameText(l10n, customer),
                 key: const ValueKey('billing-customer-title'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),

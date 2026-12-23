@@ -18,7 +18,6 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -27,20 +26,19 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
-import '../../domain/billing_customer.dart';
 import '../../domain/payment_term_profile.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart'
-    show invoicingBusinessProvider, memberLabelsProvider;
+    show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../widgets/seller_facts_way.dart';
+import 'document_buyer.dart';
 import 'document_composer.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
@@ -292,14 +290,6 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
 
   Widget _composer(BuildContext context, String workspaceId, bool locked) {
     final l = context.l10n;
-    final names = ref.watch(memberLabelsProvider);
-    // #4642 -- an archived billing customer is offered for nothing new; the one already chosen stays named
-    final archived = {
-      for (final c in ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]) // empty-ok: none read leaves every name offered
-        if (c.archived && c.subjectId != _doc.subject) c.subjectId,
-    };
-    final customers = names.entries.where((e) => !archived.contains(e.key)).toList()
-      ..sort((a, b) => compareNames(a.value, b.value));
     final today = ref.watch(businessDayProvider);
     // the due date offered follows the payment terms when they are read
     ref
@@ -319,7 +309,6 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         referenceLabel: l.standaloneInvoiceBuyerReference,
         orderLabel: l.standaloneInvoiceOrderNumber,
       ),
-      customers: [for (final c in customers) (id: c.key, name: c.value)],
       startShown: _doc.startOn(today),
       endShown: _due(today),
       locked: locked,
@@ -358,7 +347,23 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           actionLabel: way.label,
           onAction: way.open,
         ),
-      if (preview != null && preview.ready) PreviewedDocumentCard(key: const ValueKey('standalone-preview'), preview: preview),
+      if (preview != null && preview.ready)
+        PreviewedDocumentCard(
+          key: const ValueKey('standalone-preview'),
+          preview: preview,
+          buyer: switch (_doc.subject) {
+            final subject? => DocumentBuyer(
+              keyPrefix: 'standalone-preview',
+              workspaceId: workspaceId,
+              subjectId: subject,
+              locked: _attempt.busy || _attempt.isUnknown,
+              // a buyer changed after the check is checked again before it is issued
+              // recorder-key-exempt: its own controls carry the keys of the prefix
+              onChanged: _attempt.edited,
+            ),
+            null => null,
+          },
+        ),
     ];
   }
 

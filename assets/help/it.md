@@ -2933,7 +2933,7 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 
 **Passaggi**
 
-1. Nella planimetria, segni il piano come in affitto: sotto **Piani** compare «Piano in affitto: le sue sale si prenotano solo all'interno di una locazione».
+1. Nella planimetria, apra **Prenotabile per intero** sul piano e attivi **Questo piano ci è affittato da qualcun altro**; oppure lo attivi in **Sale in affitto**, sotto **Piani**. Le sue sale si prenotano allora solo all'interno di una locazione.
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.
@@ -3272,13 +3272,14 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 **Passaggi**
 
 1. Apra **Fatture** e scelga **Fattura cliente senza mese**.
-2. Scelga il cliente, poi la data della prestazione e la scadenza.
+2. Scelga il **cliente**. L'elenco mostra prima i clienti da fatturare, poi i membri; da otto nomi in su può cercare per nome o città. **Nuovo cliente**, l'ultima riga, ne aggiunge uno e torna con quello già scelto. Nome, indirizzo e partita IVA compaiono poi sotto il campo e di nuovo sulla fattura verificata; **Modifica** apre la scheda da cui provengono. Indichi poi la data della prestazione e la scadenza.
 3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole.
 4. Scelga **Verificare la fattura**. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.
 5. Scelga **Emettere la fattura** per confermare. La fattura viene numerata, conservata così come emessa e aperta.
 
 **Da sapere**
 
+- Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
 - La bozza resta com'è quando si ridimensiona la finestra o una verifica viene rifiutata. Se la risposta a **Emettere la fattura** non arriva, la stessa conferma non emette mai una seconda fattura: la si cerchi di nuovo.
@@ -4197,10 +4198,12 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 **Passaggi**
 
 1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
-2. Apra [Tariffe d’affitto](app:/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, e tocchi lo spazio. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
-3. In **Tariffe d’affitto**, tocchi **Affitta**, poi ancora **Affitta** nella pagina che si apre; oppure sulla pianta tocchi lo spazio, poi **Affitta**. Entrambi aprono lo stesso modulo.
+2. Apra [Spazi e affitti](app:/money/space-rental), in **Vendite e incassi** o dalla scheda **Tariffe d’affitto** nella pagina **Dati di base**, e tocchi lo spazio in **Spazi e tariffe**. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
+3. Nella stessa pagina, tocchi **Affitta**; oppure sulla pianta tocchi lo spazio, poi **Affitta**. Entrambi aprono lo stesso modulo.
 4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
-5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)». Tocchi **Affitta**.
+5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)».
+6. Per affittare di nuovo lo spazio ogni settimana o ogni mese, scelga **Ogni settimana** o **Ogni mese** in **Si ripete**, e l’**Ultimo giorno**. Il modulo nomina le date occupate, per esempio «3 date su 24 sono occupate: …», e mostra il prezzo delle altre insieme.
+7. Tocchi **Affitta**.
 
 **Da sapere**
 
@@ -4210,6 +4213,9 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
 - L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
 - Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
+- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
+- Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
+- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 ### Configurare un posto
 
@@ -7836,16 +7842,40 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 
 1. Apra [Registro fatture](app:/invoice-register) e tocchi **Esportazione contabile**.
 2. In **Esportazione contabile**, scelga un formato, come **FEC (Francia, richiesto in caso di verifica)**, **SAF-T (XML, internazionale)**, **CSV contabile**, **Pista di controllo** o **Archivio dell'esercizio (zip)**. L'elenco dipende dal Suo Paese; alcuni Paesi aggiungono i propri, come **DATEV (Buchungsstapel)**.
-3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**.
+3. In **Prima di salvare**, legga la verifica, poi tocchi **Salva file e rapporto**. Se tiene i libri in DesKilo, il CSV contabile mostra prima [se l'anno quadra](help:user.money.accounting.period-check).
 
 **Da sapere**
 
+- Con il CSV contabile, le differenze partono solo dopo che ha spuntato di averle viste. Se i libri sono cambiati dopo il controllo, lo ripeta. Il risultato è nella cartella come `period-check.json`.
 - Ogni formato dichiara ciò che sostiene. «Perché il tuo commercialista lo importi e lo verifichi — non è una dichiarazione» non è una dichiarazione dei redditi.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 
 **Vedi anche:** [Conto IVA](help:user.money.vat.account) · [Il registro fatture](help:user.invoicing.register)
+
+### Il periodo quadra?
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.
+
+**Passaggi**
+
+1. Apra [Contabilità e IVA](app:/money/accounting) e vada a **Il periodo quadra?**.
+2. Tocchi le date per scegliere un altro periodo, poi **Controlla questo periodo**. Un'attività grande attende alcuni secondi.
+3. Legga la prima riga, poi la tabella di ogni valuta, poi le differenze. Tocchi una riga per aprire il suo documento.
+
+**Da sapere**
+
+- Si controllano cinque parti: **Saldi dei clienti**, **Registrazioni contabili**, **Pagamenti dei fornitori di pagamento**, **Controlli permanenti** e **Inviato al commercialista**. Il periodo quadra solo quando quadrano tutte e cinque.
+- **Non controllato** significa che una parte non è stata letta. Non significa mai che sia giusta. Ripeta il controllo o scelga un periodo più breve.
+- **Noto e corretto** mostra ciò che sembra insolito ed è giusto, come un'imposta che appartiene a un altro mese.
+- **Non registrato** accanto a **Inviato al commercialista** significa che i periodi contabili e i sistemi contabili sono disattivati. È un'impostazione, non un errore.
+- Il controllo mostra soltanto. Non corregge nulla e non registra nulla.
+- Con più sedi, le registrazioni e le esportazioni riguardano solo la sede scelta. Le altre parti riguardano tutta l'attività.
+
+**Vedi anche:** [Esportazioni contabili](help:user.invoicing.accounting-export) · [Trasferimenti](help:user.invoicing.transfers)
 
 ### Trasferimenti: il collegamento digitale con il Suo sistema contabile
 

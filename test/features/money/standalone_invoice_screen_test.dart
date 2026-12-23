@@ -15,6 +15,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
+import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
 import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
@@ -30,6 +31,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/real_async.dart';
 
 /// The Demo keeps timers running, so the screen never idles: a few frames are
 /// all a tap or a typed value needs.
@@ -60,6 +62,9 @@ void main() {
       await container.read(currentWorkspaceProvider.future);
       await container.read(workspaceMembersProvider.future);
       await container.read(memberNamesProvider.future);
+      // what the reads above set off comes to rest here: a refresh begun outside the test's clock is not finished by it
+      await container.pump();
+      await untilReal(() => !container.read(memberNamesProvider).isLoading, what: 'the names read again');
     });
     addTearDown(container.dispose);
     final router = GoRouter(
@@ -97,8 +102,8 @@ void main() {
     final members = container.read(workspaceMembersProvider).value ?? const [];
     final id = members.firstWhere((m) => m.status == MemberStatus.active && !m.isKiosk).id;
     tester
-        .widget<AppDropdownField<String>>(find.byKey(const ValueKey('standalone-customer')))
-        .onChanged!(id);
+        .widget<DocumentCustomerField>(find.byType(DocumentCustomerField))
+        .onChanged(id);
     await settle(tester);
   }
 

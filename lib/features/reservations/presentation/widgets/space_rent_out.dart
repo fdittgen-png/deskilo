@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../../core/codes/dk_code.dart';
+import '../../../../core/codes/pg_code.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -36,6 +37,7 @@ import '../../domain/rent_out_time.dart';
 import 'booking_range_text.dart';
 import 'rent_out_help.dart';
 import 'rent_out_place_field.dart';
+import 'rent_out_repeat_fields.dart';
 import 'rent_out_time_fields.dart';
 
 /// The business a place is in: its id, name, time zone and currency, and how it counts a length: its booking
@@ -127,6 +129,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     final place? => (name: widget.title ?? '', place: place, site: null),
     null => null,
   };
+  final _repeat = RentOutRepeat();
   BillingParty? _customer;
 
   /// Whether the last answer was that the place's floor is rented and the place has no active lease.
@@ -164,12 +167,40 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     _ => null,
   };
 
+  /// The repeat asked for; null when the place is rented once, for a whole site, which is booked once, and while the place,
+  /// the time or the last day is missing.
+  RentalSeriesAsk? get _series => switch ((_target?.place, _repeat.every, _repeat.until, _span)) {
+    (final place?, final every?, final until?, (:final from, :final to)) => (
+      workspaceId: widget.business.id,
+      place: place,
+      startsAt: from,
+      endsAt: _time.unit == null ? to : null,
+      unit: _time.unit,
+      units: _time.unit == null ? null : _time.units,
+      repeat: every,
+      until: until,
+    ),
+    _ => null,
+  };
+
+  bool get _repeats => _repeat.every != null && _target?.site == null;
+
+  /// What is wrong with the last day of a repeat, or null.
+  String? _repeatProblem(AppLocalizations l10n) {
+    if (!_repeats) return null;
+    if (_repeat.until == null) return l10n.dateFieldRequired;
+    final series = _series;
+    final problem = series == null ? null : rentalSeriesWindows(series, _location, _rules).problem;
+    return problem == null ? null : rentalSeriesProblemText(l10n, problem);
+  }
+
   FieldErrors _problems() {
     final l10n = context.l10n;
     return {
       if (_customer == null) _customerKey: l10n.quoteChooseCustomer,
       if (_target == null) _placeKey: l10n.spaceRentalChoosePlace,
       ...RentOutTimeKeys.errorsOf(l10n, _time.problem(_location, _rules, today: _today)),
+      rentOutUntilDayKey: ?_repeatProblem(l10n),
     };
   }
 
@@ -178,6 +209,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     final (target, customer) = (_target!, _customer!);
+    if (_series case final series?) return _rentSeries(series, customer, target.name);
     final CommandOutcome<Object?> outcome;
     if (target.site case final site?) {
       final ask = _ask!;
@@ -213,6 +245,39 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     }
   }
 
+  /// Rents the place on every free date of [series]; null once done, else why not. The notice names the dates left out, also
+  /// one that was taken after the form listed them.
+  Future<String?> _rentSeries(RentalSeriesAsk series, BillingParty customer, String place) async {
+    final l10n = context.l10n;
+    final format = businessClockFormatOf(context);
+    final outcome = await ref
+        .read(spaceRentalsProvider)
+        .rentSeries(series, requestId: _requestId, customerId: customer.subjectId);
+    if (!mounted) return null;
+    switch (outcome) {
+      case CommandDone(:final value):
+        final done = l10n.spaceRentalSeriesDone(value.booked, customer.displayName);
+        AppSnack.success(context, [
+          done,
+          if (value.taken.isNotEmpty) l10n.spaceRentalSeriesLeftOut(rentalDaysText(format, value.taken)),
+        ].join(' '));
+        return null;
+      case CommandRefused(:final refusal):
+        // what was listed may have changed since
+        ref.invalidate(rentalSeriesDatesProvider(series));
+        setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
+        final why = switch (refusal.code) {
+          PgCode.exclusionViolation => l10n.spaceRentalAllTaken,
+          DkCode.dkk34 => rentalSeriesProblemText(l10n, RentalSeriesProblem.tooMany),
+          _ => rentalRefusalText(l10n, refusal, place: place, format: format),
+        };
+        final day = rentalSeriesRefusedDay(refusal.details);
+        return day == null ? why : l10n.spaceRentalSeriesRefused(rentalDaysText(format, [day]), why);
+      case CommandHeld() || CommandUnreached():
+        return l10n.bookChartRefused;
+    }
+  }
+
   /// Rents every floor of [site] in one booking, at the amounts [price] shows.
   Future<CommandOutcome<void>> _rentSite(
     RentalPriceAsk ask,
@@ -235,8 +300,13 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (ask == null)
-          Text(l10n.spaceRentalPriceWaits, key: const ValueKey('space-rent-out-price-waits'))
+        if (ask == null || (_repeats && (_series == null || _repeatProblem(l10n) != null)))
+          Text(
+            ask == null ? l10n.spaceRentalPriceWaits : l10n.spaceRentalDatesWait,
+            key: const ValueKey('space-rent-out-price-waits'),
+          )
+        else if (_series case final series?)
+          RentalSeriesPriceLine(ask: series, currency: widget.business.currency)
         else
           RentalPriceLine(ask: ask, currency: widget.business.currency, floors: _target?.site?.floors),
         if (_leaseMissing) RentedFloorActions(workspaceId: widget.business.id),
@@ -288,6 +358,13 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
             // recorder-key-exempt: each of its fields carries its own key
             onChanged: () => changed(() {}),
           ),
+          if (_target?.site == null)
+            RentOutRepeatFields(
+              repeat: _repeat,
+              first: _time.day,
+              // recorder-key-exempt: each of its fields carries its own key
+              onChanged: () => changed(() {}),
+            ),
           if (_span case (:final from, :final to))
             Text(
               bookingDayAndRangeText(

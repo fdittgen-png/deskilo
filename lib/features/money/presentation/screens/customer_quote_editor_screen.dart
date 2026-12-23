@@ -29,11 +29,9 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/date_field.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
-import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/standalone_invoice.dart';
-import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../../providers/line_price_provider.dart';
@@ -306,8 +304,6 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   Widget _fields(BuildContext context, String workspaceId) {
     final l10n = context.l10n;
     final locked = _form.busy;
-    // empty-ok: no customer list means nothing to choose and the form says so
-    final customers = ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
     final today = ref.watch(businessDayProvider);
     final validity = ref.watch(quoteValidityProvider);
     final doc = _form.doc;
@@ -330,11 +326,6 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
             notesLabel: l10n.quoteFieldNotes,
             noCustomers: l10n.quoteNoCustomers,
           ),
-          // #4642 -- an archived customer is offered for nothing new; the quote's own stays named
-          customers: [
-            for (final c in customers)
-              if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
-          ],
           startShown: doc.startOn(today),
           endShown: doc.endOn(today, validity.defaultEnd),
           locked: locked,

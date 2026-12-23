@@ -61,8 +61,12 @@ class AppDropdownField<T> extends StatelessWidget {
   final List<(T, String)> items;
   final ValueChanged<T?>? onChanged;
 
+  /// Whether every choice has a text: a blank row cannot be told from the next one. Checked where asserts run.
+  bool get _everyChoiceSaysSomething => items.every((item) => item.$2.trim().isNotEmpty);
+
   @override
   Widget build(BuildContext context) {
+    assert(_everyChoiceSaysSomething, 'the choices of "$label" hold one without a text');
     final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
     final shown = error ?? scope?.errors[fieldKey];
     final change = onChanged;

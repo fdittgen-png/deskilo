@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/presentation/screens/billing_customers_sc
 import 'package:deskilo/features/money/presentation/screens/customer_groups_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -98,6 +99,8 @@ Future<void> _pump(
     overrides: [
       ...standardTestOverrides(),
       billingCustomerRepositoryProvider.overrideWithValue(customers),
+      // these pages are reached with the customers' feature on
+      billingCustomersReadableProvider.overrideWithValue(true),
       if (orders != null) customerOrderRepositoryProvider.overrideWithValue(orders),
       enabledFeaturesSyncProvider.overrideWithValue({
         for (final f in WorkspaceFeature.values)

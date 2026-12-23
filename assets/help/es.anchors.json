@@ -390,6 +390,7 @@
   "user.invoicing.register": "El registro de facturas",
   "user.money.accounting-journals": "Sus diarios contables",
   "user.invoicing.accounting-export": "Exportaciones contables",
+  "user.money.accounting.period-check": "¿Cuadra el periodo?",
   "user.invoicing.transfers": "Transferencias: el vínculo digital con su sistema contable",
   "user.invoicing.accounting-maps": "Asignar sus registros al sistema contable",
   "user.invoicing.chart-of-accounts": "La contabilidad",

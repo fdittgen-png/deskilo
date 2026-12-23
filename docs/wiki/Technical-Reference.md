@@ -1021,6 +1021,7 @@ Workflow names carry their group (`workflow_naming_test`): CI, Nightly, Release,
 | CI · Android boot check | `android-boot.yml` | push to master (paths), manual | installs the shrunk release APK on an emulator and proves it stays alive |
 | CI · F-Droid no-GMS audit | `fdroid-foss.yml` | pull request and push (paths) | the libre flavour carries no Google dependency |
 | CI · Dictionary refresh | `dictionary-refresh.yml` | push to master, nightly | regenerates the data dictionary from the migration replay |
+| Nightly · Browser walk | `browser-walk.yml` | nightly, manual | test businesses trade in a real browser: figures, words, form sizes and refused answers are checked |
 | Nightly · Journey latency benchmark | `perf-bench.yml` | nightly | gates the shape (round trips, elements, frames) of the user journeys |
 | Release · Train (all platforms) | `release-train.yml` | manual | one commit to every store (legs: resolve, android, apple, macos, windows, web, report) |
 | Release · Play track upload | `play-internal.yml` | nightly, manual, called by the train | signed AAB to a Play track |

@@ -28,8 +28,6 @@ import 'stock_config_text.dart';
 import 'stock_move_sheets.dart' show StockPickField;
 import 'stock_quantity_field.dart';
 
-String _placeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
-
 /// What a person can do with [source]: a sale comes back from a customer, a
 /// receipt goes back to its supplier, any other movement (but an opening or a
 /// leg of a transfer through the road) is corrected.
@@ -141,7 +139,7 @@ class _ReversalDraft {
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     final theme = Theme.of(context).textTheme.bodyMedium;
-    final options = [for (final p in places) (p.id, _placeTitle(p))];
+    final options = [for (final p in places) (p.id, stockPlaceCodeTitle(p))];
     return [
       Text(
         key: const ValueKey('stock-reversal-source'),

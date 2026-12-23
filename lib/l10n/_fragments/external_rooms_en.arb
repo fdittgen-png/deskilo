@@ -19,7 +19,7 @@
   "@roomRentLevels": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Rented floor: its rooms are booked only inside a rental",
+  "roomRentLevelExternal": "We rent this floor from someone else",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },

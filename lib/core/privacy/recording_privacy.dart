@@ -148,6 +148,11 @@ RecordingPerson recordingPersonFor(String key) {
 String recordingName(String key, String real) =>
     real.trim().isEmpty ? '' : recordingPersonFor(key).fullName;
 
+/// The town of the person [recordingName] invents for [key], or '' when there
+/// was no town: name and town belong together.
+String recordingTown(String key, String real) =>
+    real.trim().isEmpty ? '' : recordingPersonFor(key).city;
+
 /// [real], with every field that identifies a human replaced.
 ///
 /// The fields kept are the ones that describe the DOCUMENT rather than

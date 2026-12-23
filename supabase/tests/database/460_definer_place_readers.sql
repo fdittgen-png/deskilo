@@ -134,6 +134,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('site_rental_book_v1(uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,jsonb)', 'levels',
    'writes or checks: books every floor of one building through space_rental_book_v2, returns the reservations'' ids and the total, or a refusal, under the billing right (command_actor, #4994)'),
+  ('space_rental_place_held(uuid,text,uuid,tstzrange)', 'reservations',
+   'checks, callable by no client: whether a place is held then, by a booking, a class or a reservation of its room, never by whom or what for; space_rental_series_preview_v1 asks it under the billing right (space_rental_gate)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
    'writes or checks: returns the rental''s id and price, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('till_terminal_kiosk_v1(uuid,text)', 'desks,offices,reservations,seats',
@@ -201,7 +203,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 71, 'the list holds 71 reasoned exceptions');
+select ok((select count(*) from listed) = 72, 'the list holds 72 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -2933,7 +2933,7 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Pasos**
 
-1. En el plano, marque la planta como alquilada: en **Plantas** aparece «Planta alquilada: sus salas solo se reservan dentro de un alquiler».
+1. En el plano, abra **Reservable en su totalidad** en la planta y active **Otra persona nos alquila esta planta**; o actívelo en **Salas alquiladas**, en **Plantas**. Sus salas solo se reservan entonces dentro de un alquiler.
 2. Abra [Compras](app:/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.
@@ -3272,13 +3272,14 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 **Pasos**
 
 1. Abra **Facturas** y elija **Factura de cliente sin mes**.
-2. Elija el cliente, después la fecha del servicio y el vencimiento.
+2. Elija el **cliente**. La lista muestra primero sus clientes de facturación y después los miembros; a partir de ocho nombres puede buscar por nombre o ciudad. **Nuevo cliente**, la última fila, añade uno y vuelve con él ya elegido. El nombre, la dirección y el número de IVA aparecen después bajo el campo y de nuevo en la factura comprobada; **Cambiar** abre la ficha de la que proceden. Indique después la fecha del servicio y el vencimiento.
 3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras.
 4. Elija **Revisar la factura**. La vista previa muestra los importes y el impuesto exactamente como se emitirán, o lo que aún falta.
 5. Elija **Emitir la factura** para confirmar. La factura se numera, se guarda tal como se emitió y se abre.
 
 **Conviene saber**
 
+- El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
@@ -4197,10 +4198,12 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 **Pasos**
 
 1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
-2. Abra [Tarifas de alquiler](app:/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, y toque el espacio. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
-3. En **Tarifas de alquiler**, toque **Alquilar** y otra vez **Alquilar** en la página que se abre; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
+2. Abra [Espacios y alquileres](app:/money/space-rental), en **Ventas y cobros** o desde la tarjeta **Tarifas de alquiler** en la página **Datos maestros**, y toque el espacio en **Espacios y tarifas**. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
+3. En la misma página, toque **Alquilar**; o en el plano, toque el espacio y luego **Alquilar**. Ambos abren el mismo formulario.
 4. Elija el **Cliente**, o toque **Nuevo cliente** para añadir uno, y el **Espacio de alquiler**: un espacio, una planta o una sede completa. La lista muestra lo que tiene tarifa; **Mostrar los espacios sin tarifa** muestra el resto.
-5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)». Toque **Alquilar**.
+5. Elija el **Día**, **Desde** y **Hasta**; o en **Duración** una unidad y cuántas, por ejemplo 1 mes. El formulario muestra el horario y el precio con su IVA, por ejemplo «2 × hora · 24,00 € = 48,00 € IVA 20 % incluido (neto 40,00 €)».
+6. Para alquilar el espacio de nuevo cada semana o cada mes, elija **Semanalmente** o **Cada mes** en **Se repite**, y el **Último día**. El formulario nombra las fechas ocupadas, por ejemplo «3 de 24 fechas están ocupadas: …», y muestra el precio de las demás en conjunto.
+7. Toque **Alquilar**.
 
 **Conviene saber**
 
@@ -4210,6 +4213,9 @@ Alquila una planta, una oficina, una mesa o un puesto de su empresa a una socied
 - El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
 - Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y **Fijar la tarifa** abre sus tarifas de alquiler.
 - Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con **Registrar el contrato**, o con **La planta es nuestra** para marcar la planta como suya, lo que permite alquilar el espacio.
+- Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: mover o cancelar una deja las demás. Un mes sin ese día toma su último día.
+- Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.
+- **Próximos alquileres** muestra los espacios alquilados a partir de ahora; toque uno para moverlo o cancelarlo. **Tomamos en alquiler**, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.
 
 ### Configurar un asiento
 
@@ -7836,16 +7842,40 @@ Entrega a su gestor las facturas y los pagos del año.
 
 1. Abra [Registro de facturas](app:/invoice-register) y pulse **Exportación contable**.
 2. En **Exportación contable**, elija un formato, como **FEC (Francia, exigido en una inspección)**, **SAF-T (XML, internacional)**, **CSV contable**, **Pista de auditoría** o **Archivo del ejercicio (zip)**. La lista depende de su país; algunos países añaden el suyo, como **DATEV (Buchungsstapel)**.
-3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**.
+3. En **Antes de guardar**, lea la comprobación y pulse **Guardar archivo e informe**. Si lleva libros en DesKilo, el CSV contable muestra primero [si el año cuadra](help:user.money.accounting.period-check).
 
 **Conviene saber**
 
+- Con el CSV contable, las diferencias solo salen después de marcar que las ha visto. Si los libros han cambiado desde la comprobación, repítala. Su resultado está en la carpeta como `period-check.json`.
 - Cada formato indica lo que pretende ser. «Para que su gestor lo importe y lo revise — no es una presentación» no es una declaración de impuestos.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
 - Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 
 **Véase también:** [Cuenta de IVA](help:user.money.vat.account) · [El registro de facturas](help:user.invoicing.register)
+
+### ¿Cuadra el periodo?
+
+**Público:** Propietario · Administrador/a de facturación
+
+Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.
+
+**Pasos**
+
+1. Abra [Contabilidad e IVA](app:/money/accounting) y vaya a **¿Cuadra el periodo?**.
+2. Pulse las fechas para elegir otro periodo y luego **Comprobar este periodo**. Un negocio grande espera unos segundos.
+3. Lea la primera línea, luego la tabla de cada moneda y luego las diferencias. Pulse una línea para abrir su documento.
+
+**Conviene saber**
+
+- Se comprueban cinco partes: **Saldos de clientes**, **Asientos contables**, **Pagos de proveedores de pago**, **Controles permanentes** y **Enviado al contable**. El periodo solo cuadra cuando cuadran las cinco.
+- **No comprobado** significa que una parte no se pudo leer. Nunca significa que esté bien. Repita la comprobación o elija un periodo más corto.
+- **Conocido y correcto** muestra lo que parece raro y está bien, como un impuesto que pertenece a otro mes.
+- **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
+- La comprobación solo muestra. No corrige nada ni crea asientos.
+- Con varias sedes, los asientos y las exportaciones se refieren solo a la sede elegida. Las demás partes se refieren a todo el negocio.
+
+**Véase también:** [Exportaciones contables](help:user.invoicing.accounting-export) · [Transferencias](help:user.invoicing.transfers)
 
 ### Transferencias: el vínculo digital con su sistema contable
 

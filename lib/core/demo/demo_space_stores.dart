@@ -11,7 +11,6 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
-import '../../features/money/domain/customer_statement.dart' show CustomerStatementReader;
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -112,7 +111,7 @@ class DemoSpaceStores {
   late final FakeCustomerQuoteRepository customerQuotes = demoSpaceQuotes(fixture, key, billingCustomers);
 
   /// #3846 — the customer statement of the space's own money.
-  late final CustomerStatementReader statement = demoCustomerStatementReader(
+  late final statement = demoCustomerStatementReader(
     fixture.space(key),
   );
 }
@@ -276,7 +275,7 @@ DemoSpaceStores _home(DemoFixture fixture, _Orders orders) {
     workspaceId: demoFirstSpaceId,
   );
   // #2365 last year's books, closed and exported; #2370 the studio's Pennylane connection.
-  final periods = seedDemoBookPeriods(now, actor: fixture.actor.memberId);
+  final periods = seedDemoStudioPeriods(now, actor: fixture.actor.memberId);
   final homeOrders = orders(buying, fixture.money, 'EUR', seeded: true);
   seedDemoBeansBill(buying.purchases, homeOrders, now); // #4173 the shop's beans bill, part-paid
   return DemoSpaceStores(

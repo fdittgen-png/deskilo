@@ -12,6 +12,13 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
 
 void main() {
+  testWidgets('a choice without a text is refused in development', (tester) async {
+    await tester.pumpWidget(
+      _host(AppDropdownField<String>(label: 'Customer', items: const [('a', 'Ada'), ('b', ' ')], onChanged: (_) {})),
+    );
+    expect(tester.takeException(), isAssertionError);
+  });
+
   testWidgets('a field in a Form shows its validator problem until a value is chosen', (tester) async {
     final form = GlobalKey<FormState>();
     String? chosen;

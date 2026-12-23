@@ -18,6 +18,8 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/master_list_page.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../money/domain/room_level_kind.dart';
+import '../../../money/providers/room_rental_providers.dart';
 import '../../../plan/domain/level.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -305,6 +307,9 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
         : centsToMajor(widget.level.priceCents),
   );
 
+  /// Whether the floor is rented from someone else, once changed here.
+  bool? _rented;
+
   @override
   void dispose() {
     _price.dispose();
@@ -328,12 +333,27 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
       return;
     }
     ref.invalidate(levelsProvider);
+    if (!mounted) return;
+    if (_rented case final rented?) {
+      final kind = rented ? LevelKind.external : LevelKind.own;
+      if (!await runGuarded(
+        context,
+        domain: 'editor',
+        message: 'level kind failed',
+        errorText: l10n.roomRentLevelRefused,
+        action: () => ref.read(roomRentalCommandProvider).setLevelKind(widget.level.workspaceId, widget.level.id, kind),
+      )) {
+        return;
+      }
+      ref.invalidate(roomRentalsProvider(widget.level.workspaceId));
+    }
     if (mounted) Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final savedRented = ref.watch(rentedFloorProvider((workspaceId: widget.level.workspaceId, levelId: widget.level.id)));
     return TaskChoice(
       title: widget.level.name,
       content: Column(
@@ -354,6 +374,13 @@ class _LevelBookingDialogState extends ConsumerState<_LevelBookingDialog> {
                 const TextInputType.numberWithOptions(decimal: true),
             label: l10n.levelPriceLabel,
           ),
+          if (savedRented != null)
+            AppSwitchRow(
+              key: const ValueKey('level-rented-switch'),
+              title: l10n.roomRentLevelExternal,
+              value: _rented ?? savedRented,
+              onChanged: (v) => setState(() => _rented = v),
+            ),
         ],
       ),
       actions: [

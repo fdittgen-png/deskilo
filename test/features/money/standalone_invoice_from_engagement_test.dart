@@ -9,10 +9,10 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
-import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/application/service_fulfilment_commands.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -150,7 +150,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    final customer = tester.widget<AppDropdownField<String>>(find.byKey(const ValueKey('standalone-customer')));
+    final customer = tester.widget<DocumentCustomerField>(find.byType(DocumentCustomerField));
     expect(customer.value, engagement.subjectId);
     expect(find.text('Coaching'), findsOneWidget, reason: 'the line is the engagement\'s');
     expect(find.text('3'), findsOneWidget);

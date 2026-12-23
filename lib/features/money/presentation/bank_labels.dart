@@ -8,6 +8,7 @@ import '../domain/bank/bank_match.dart';
 import '../domain/bank/bank_records.dart';
 import '../domain/bank/bank_statement.dart';
 import '../domain/bank/csv_statement.dart';
+import 'customer_name_text.dart';
 
 /// The words of a movement's kind (#5067), in the preview and, since #5205, on the stored line.
 String bankLineKindLabel(AppLocalizations l10n, BankLineKind kind) => switch (kind) {
@@ -54,12 +55,12 @@ String bankLineStatusLabel(
       BankLineStatus.duplicate => l10n.bankLineDuplicate,
       // BK1 (#5213) -- attached to a payment a customer declared: who, and how many invoices it settled.
       BankLineStatus.recorded || BankLineStatus.matched when line.declaredPayment != null => l10n.bankLineDeclared(
-        _payerOf(line.declaredPayment!, names),
+        _payerOf(l10n, line.declaredPayment!, names),
         line.declaredPayment!.invoiceNumbers.length,
       ),
       // #5136 L3 -- a customer's payment with no invoice yet waits in Invoices.
       BankLineStatus.recorded when line.isCustomerPayment =>
-        l10n.bankLineCustomerPayment(line.paymentMemberName.isEmpty ? (names[line.paymentMemberId] ?? '') : line.paymentMemberName),
+        l10n.bankLineCustomerPayment(bankPayerName(l10n, line, names)),
       BankLineStatus.recorded => l10n.bankLineRecorded,
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
@@ -112,7 +113,8 @@ String _openLabel(AppLocalizations l10n, StoredBankLine line, String Function(in
 }
 
 /// BK1 (#5213) -- the customer who declared [p]: the server's name, else the member's.
-String _payerOf(DeclaredPayment p, Map<String, String> names) => p.payer.isEmpty ? (names[p.memberId] ?? '') : p.payer;
+String _payerOf(AppLocalizations l10n, DeclaredPayment p, Map<String, String> names) =>
+    customerNameText(l10n, p.payer.isEmpty ? names[p.memberId] : p.payer);
 
 /// The names the payment providers give themselves, in every language (as the event lines name them).
 const _payoutProviderNames = {'stripe': 'Stripe', 'mollie': 'Mollie', 'paypal': 'PayPal'};
@@ -192,3 +194,10 @@ String bankCsvDateExample(BankCsvDatePattern p) => switch (p) {
   BankCsvDatePattern.dayMonthYearSlash => '31/01/2026',
   BankCsvDatePattern.monthDayYearSlash => '01/31/2026',
 };
+
+/// Who paid [line]: the name the lists show, else the one the server wrote with the line; whoever has neither is said to
+/// have no name. A recording has replaced both before they come here.
+String bankPayerName(AppLocalizations l10n, StoredBankLine line, Map<String, String> names) {
+  final shown = names[line.paymentMemberId] ?? '';
+  return customerNameText(l10n, shown.trim().isEmpty ? line.paymentMemberName : shown);
+}
