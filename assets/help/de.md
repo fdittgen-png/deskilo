@@ -2826,6 +2826,8 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 
 **Gut zu wissen**
 
+- **Ware, die Sie selbst eingekauft und mitgebracht haben**, braucht vorher keine Bestellung: Wählen Sie unter **Neue Bestellung** den Lieferanten, die Artikel und die Mengen und tippen Sie auf **Schon da**. Die Bestellung wird gespeichert und ohne E-Mail als gesendet markiert, und dieses Formular öffnet sich. Schließen Sie es, wartet die Bestellung auf ihre Lieferung.
+- Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.

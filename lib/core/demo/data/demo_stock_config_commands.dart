@@ -21,6 +21,9 @@ import 'demo_stock_ids.dart';
 class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReader {
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
 
+  /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
+  Future<List<StockSupplierRef>> Function()? businessSuppliers;
+
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
   final DemoStockCandidates? candidates;
 
@@ -359,7 +362,11 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   @override
   Future<List<StockSupplierRef>> suppliers(String workspaceId) async => _mine(workspaceId)
-      ? const [StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'), StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import')]
+      ? [
+          const StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'),
+          const StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import'),
+          ...?await businessSuppliers?.call(),
+        ]
       : const [];
 
   @override
