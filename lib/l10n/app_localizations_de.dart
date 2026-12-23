@@ -26309,6 +26309,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Warten auf die Zahlung von $name: $amount — heute fällig';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Gutschrift — $amount an $name erstatten und erfassen';
   }
@@ -26345,6 +26350,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Sie sind dran: den Restbetrag von $amount zahlen';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Sie sind dran: $amount zahlen — heute fällig';
   }
 
   @override

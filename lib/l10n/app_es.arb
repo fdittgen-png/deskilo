@@ -14814,6 +14814,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Esperando el pago de {name}: {amount} — vence hoy",
   "journeyIssuerRefunds": "Nota de crédito — reembolse {amount} a {name} y regístrelo",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14872,6 +14873,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Le toca: pague {amount} — vence hoy",
   "journeyMemberRefund": "El espacio le debe {amount} — nada que pagar",
   "@journeyMemberRefund": {
     "placeholders": {

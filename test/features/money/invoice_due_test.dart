@@ -2,9 +2,11 @@
 //
 // #3285 -- one rule for "due" and "overdue": the due date frozen on the invoice
 // wins, an invoice from before it was frozen keeps issue date + term, the due
-// day itself is overdue (the server's rule), days are calendar days, and the
+// day itself is "due today" and the day after it is late (the server's rule),
+// days are calendar days, and the
 // register, the journey and Me's list say the same thing about the same
 // document. A changed current term never rewrites an issued obligation.
+import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/invoice_due.dart';
@@ -86,12 +88,37 @@ void main() {
       expect(due.overdue, isFalse);
     });
 
-    test('the due day is overdue; the day before is not', () {
+    test('before the term, due today, late: one answer for each day', () {
       final due = DateTime(2026, 5, 8);
-      expect(isOverdueOn(due, DateTime(2026, 5, 7, 23, 59)), isFalse);
-      expect(isOverdueOn(due, DateTime(2026, 5, 8)), isTrue);
-      expect(isOverdueOn(due, DateTime(2026, 5, 8, 23, 59)), isTrue);
-      expect(isOverdueOn(due, DateTime(2026, 5, 9)), isTrue);
+      for (final (now, dueToday, late) in [
+        (DateTime(2026, 5, 7, 23, 59), false, false),
+        (DateTime(2026, 5, 8), true, false),
+        (DateTime(2026, 5, 8, 23, 59), true, false),
+        (DateTime(2026, 5, 9), false, true),
+      ]) {
+        final r = invoiceDue(dueOn: due, issuedAt: DateTime(2026), termDays: 14, now: now);
+        expect((r.dueToday, r.overdue), (dueToday, late), reason: '$now');
+        expect(isOverdueOn(due, now), late, reason: '$now');
+      }
+    });
+
+    test('the day is the business\'s: one instant, due today in Paris and not yet in Los Angeles', () {
+      final instant = DateTime.utc(2026, 5, 7, 22, 30);
+      InvoiceDue at(String zone) => invoiceDue(
+        dueOn: DateTime(2026, 5, 8),
+        issuedAt: DateTime(2026),
+        termDays: 14,
+        now: businessTodayAt(instant, zone).date!,
+      );
+      expect((at('Europe/Paris').dueToday, at('Europe/Paris').overdue), (true, false));
+      expect((at('America/Los_Angeles').dueToday, at('America/Los_Angeles').overdue), (false, false));
+    });
+
+    test('over a clock change the due day is not late and the day after is', () {
+      for (final due in [DateTime(2026, 3, 29), DateTime(2026, 10, 25)]) {
+        expect(isOverdueOn(due, DateTime(due.year, due.month, due.day, 23, 59)), isFalse, reason: '$due');
+        expect(isOverdueOn(due, DateTime(due.year, due.month, due.day + 1)), isTrue, reason: '$due');
+      }
     });
 
     test('a clock change moves no day (2026-03-29 and 2026-10-25)', () {
@@ -156,10 +183,15 @@ void main() {
       }
     });
 
-    test('the due day is overdue in all three places', () {
+    test('on the due day none of the three places calls it late', () {
       final i = _invoice(dueOn: DateTime(2026, 5, 13));
-      expect(_journey(i, now, rules).overdue, isTrue);
-      expect(_exposure(i, now, rules).overdue, [i]);
+      final journey = _journey(i, now, rules);
+      expect((journey.dueToday, journey.overdue, journey.reminderDue), (true, false, null));
+      expect(_exposure(i, now, rules).overdue, isEmpty);
+      final tomorrow = now.add(const Duration(days: 1));
+      final next = _journey(i, tomorrow, rules);
+      expect((next.dueToday, next.overdue, next.reminderDue), (false, true, 1));
+      expect(_exposure(i, tomorrow, rules).overdue, [i]);
       final finance = FinanceInvoice(
         timezone: 'Europe/Paris',
         id: i.id,
@@ -173,7 +205,8 @@ void main() {
         currency: 'EUR',
         state: FinanceState.open,
       );
-      expect(finance.overdueAt(now), isTrue);
+      expect((finance.dueTodayAt(now), finance.overdueAt(now)), (true, false));
+      expect((finance.dueTodayAt(tomorrow), finance.overdueAt(tomorrow)), (false, true));
     });
 
     test('a legacy invoice with no frozen date agrees too', () {

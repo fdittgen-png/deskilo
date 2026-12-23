@@ -14814,6 +14814,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "En attente du paiement de {name} : {amount} — échéance aujourd’hui",
   "journeyIssuerRefunds": "Avoir — remboursez {amount} à {name} et enregistrez-le",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14872,6 +14873,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "À vous : payez {amount} — échéance aujourd’hui",
   "journeyMemberRefund": "L'espace vous doit {amount} — rien à payer",
   "@journeyMemberRefund": {
     "placeholders": {

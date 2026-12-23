@@ -12,10 +12,11 @@
 //
 // "Today" is the issuing business's calendar day (#3285's decision): the
 // caller passes the business zone's wall clock, and lateness is #3285's one
-// rule — the due day itself is late (`calendarDaysBetween(today, due) <= 0`).
+// rule — late from the day after the due day (`invoice_due.dart`).
 import 'package:meta/meta.dart';
 
 import '../../../core/time/calendar_days.dart';
+import '../domain/invoice_due.dart';
 
 /// Where an invoice stands, as the server and the journey have it.
 enum ReceivableStage {
@@ -217,12 +218,10 @@ class Receivable {
   int? daysToDue(DateTime today) =>
       dueOn == null ? null : calendarDaysBetween(today, dueOn!);
 
-  /// Outstanding and its due day reached on [today] (#3285: the due day
-  /// itself is late).
-  bool isLateOn(DateTime today) {
-    final days = daysToDue(today);
-    return isOutstanding && days != null && days <= 0;
-  }
+  /// Outstanding and past its due day on [today]; the due day itself is not
+  /// late.
+  bool isLateOn(DateTime today) =>
+      isOutstanding && dueOn != null && isOverdueOn(dueOn!, today);
 }
 
 /// The words an invoice's status is said in (#3587's final list; the screen
@@ -334,7 +333,8 @@ InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
   }
   if (r.onHold) return const InvoiceStatus(InvoiceStatusKind.onHold);
   final days = r.daysToDue(today);
-  if (days != null && days <= 0) {
+  final due = days == null ? null : dueStateOf(days);
+  if (days != null && due == DueState.late) {
     if (r.remindersExhausted) {
       return InvoiceStatus(InvoiceStatusKind.lateEveryReminderSent, -days);
     }
@@ -347,14 +347,17 @@ InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
     }
     return InvoiceStatus(InvoiceStatusKind.late, -days);
   }
+  // Said before "partly paid", as lateness is: today is the last day in time.
+  if (due == DueState.dueToday && r.dueDateSet) {
+    return const InvoiceStatus(InvoiceStatusKind.dueToday);
+  }
   if (r.stage == ReceivableStage.partlyPaid) {
     return InvoiceStatus(InvoiceStatusKind.partlyPaid, r.openMinor);
   }
   if (days == null || !r.dueDateSet) {
     return const InvoiceStatus(InvoiceStatusKind.noDueDate);
   }
-  if (days > 0) return InvoiceStatus(InvoiceStatusKind.dueIn, days);
-  return const InvoiceStatus(InvoiceStatusKind.dueToday);
+  return InvoiceStatus(InvoiceStatusKind.dueIn, days);
 }
 
 /// The one action a document's line offers.

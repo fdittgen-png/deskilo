@@ -768,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Esperando el pago de {name}: {amount} — vence hoy",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} debe {amount} — {days} día de retraso} other{{name} debe {amount} — {days} días de retraso}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -849,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Le toca: pague {amount} — vence hoy",
   "journeyMemberPaysOverdue": "{days, plural, one{Le toca: pague {amount} — {days} día de retraso} other{Le toca: pague {amount} — {days} días de retraso}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {

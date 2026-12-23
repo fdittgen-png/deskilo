@@ -74,8 +74,13 @@ void main() {
       expect(_status(_r()), const InvoiceStatus(InvoiceStatusKind.dueIn, 10));
       expect(
         _kind(_r(due: DateTime(2026, 11, 10))),
-        InvoiceStatusKind.late,
-        reason: '#3285: the due day itself is late',
+        InvoiceStatusKind.dueToday,
+        reason: 'the due day itself is not late',
+      );
+      expect(
+        _status(_r(due: DateTime(2026, 11, 9))),
+        const InvoiceStatus(InvoiceStatusKind.late, 1),
+        reason: 'the day after it is, by one day',
       );
       expect(
         _status(_r(due: _late)),

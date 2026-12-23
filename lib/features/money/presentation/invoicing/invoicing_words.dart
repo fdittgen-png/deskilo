@@ -23,7 +23,6 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.awaitingCustomer ||
   InvoiceStatusKind.paymentToMatch ||
   InvoiceStatusKind.awaitingSecondApproval => StatusTone.info,
-  InvoiceStatusKind.dueToday ||
   InvoiceStatusKind.onHold ||
   InvoiceStatusKind.refundOwed => StatusTone.warn,
   InvoiceStatusKind.paid ||
@@ -31,6 +30,7 @@ StatusTone statusToneOf(InvoiceStatusKind kind) => switch (kind) {
   InvoiceStatusKind.refunded => StatusTone.ok,
   InvoiceStatusKind.draft ||
   InvoiceStatusKind.dueIn ||
+  InvoiceStatusKind.dueToday ||
   InvoiceStatusKind.noDueDate ||
   InvoiceStatusKind.partlyPaid ||
   InvoiceStatusKind.cancelled ||

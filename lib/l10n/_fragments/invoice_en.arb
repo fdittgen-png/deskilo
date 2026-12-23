@@ -1574,6 +1574,14 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Waiting for {name}'s payment of {amount} — due today",
+  "@journeyIssuerMemberPaysToday": {
+    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much.",
+    "placeholders": {
+      "name": {"type": "String"},
+      "amount": {"type": "String"}
+    }
+  },
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} owes {amount} — overdue by {days} day} other{{name} owes {amount} — overdue by {days} days}}",
   "@journeyIssuerMemberPaysOverdue": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String), {days} (int).",
@@ -1677,6 +1685,13 @@
       "date": {
         "type": "String"
       }
+    }
+  },
+  "journeyMemberPaysToday": "Your move: pay {amount} — due today",
+  "@journeyMemberPaysToday": {
+    "description": "Journey line for the customer on the invoice's due day: what to pay today.",
+    "placeholders": {
+      "amount": {"type": "String"}
     }
   },
   "journeyMemberPaysOverdue": "{days, plural, one{Your move: pay {amount} — overdue by {days} day} other{Your move: pay {amount} — overdue by {days} days}}",

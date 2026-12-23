@@ -92,14 +92,14 @@ void main() {
           isFalse);
     });
 
-    test('the first reminder is due on the business\'s due day', () {
+    test('the first reminder is due the day after the business\'s due day', () {
       int? level(DateTime today) => dueReminderLevel(
             issuedAt: DateTime.utc(2026, 10, 13, 9),
             reminderCount: 0,
             lastReminderAt: null,
             rules: DunningRules.defaults,
             at: (now: _justAfterZurichMidnight, today: today),
-            dueOn: DateTime(2026, 11, 12),
+            dueOn: DateTime(2026, 11, 11),
           );
       final zurich = businessTodayAt(_justAfterZurichMidnight, 'Europe/Zurich');
       final la =

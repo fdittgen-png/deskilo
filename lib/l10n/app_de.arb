@@ -14814,6 +14814,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Warten auf die Zahlung von {name}: {amount} — heute fällig",
   "journeyIssuerRefunds": "Gutschrift — {amount} an {name} erstatten und erfassen",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14872,6 +14873,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Sie sind dran: {amount} zahlen — heute fällig",
   "journeyMemberRefund": "Der Space schuldet Ihnen {amount} — nichts zu zahlen",
   "@journeyMemberRefund": {
     "placeholders": {

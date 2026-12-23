@@ -768,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Warten auf die Zahlung von {name}: {amount} — heute fällig",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} schuldet {amount} — {days} Tag überfällig} other{{name} schuldet {amount} — {days} Tage überfällig}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -849,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Sie sind dran: {amount} zahlen — heute fällig",
   "journeyMemberPaysOverdue": "{days, plural, one{Sie sind dran: {amount} zahlen — {days} Tag überfällig} other{Sie sind dran: {amount} zahlen — {days} Tage überfällig}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {

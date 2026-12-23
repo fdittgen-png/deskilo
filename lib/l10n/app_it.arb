@@ -14814,6 +14814,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "In attesa del pagamento di {name}: {amount} — scade oggi",
   "journeyIssuerRefunds": "Nota di credito — rimborsi {amount} a {name} e lo registri",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14872,6 +14873,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Tocca a Lei: paghi {amount} — scade oggi",
   "journeyMemberRefund": "Lo spazio le deve {amount} — niente da pagare",
   "@journeyMemberRefund": {
     "placeholders": {

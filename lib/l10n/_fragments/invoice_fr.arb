@@ -768,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "En attente du paiement de {name} : {amount} — échéance aujourd’hui",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} doit {amount} — en retard de {days} jour} other{{name} doit {amount} — en retard de {days} jours}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -849,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "À vous : payez {amount} — échéance aujourd’hui",
   "journeyMemberPaysOverdue": "{days, plural, one{À vous : payez {amount} — en retard de {days} jour} other{À vous : payez {amount} — en retard de {days} jours}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {

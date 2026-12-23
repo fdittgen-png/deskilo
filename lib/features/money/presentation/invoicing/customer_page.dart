@@ -15,7 +15,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/personal_theme.dart';
-import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -28,6 +27,7 @@ import '../../application/payment_candidates.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
 import '../../domain/customer_statement.dart';
+import '../../domain/invoice_due.dart';
 import 'invoicing_dates.dart';
 import 'invoicing_words.dart';
 
@@ -288,7 +288,7 @@ class CustomerPage extends StatelessWidget {
           line.state == StatementLineState.awaitingApproval ||
               (byId[line.invoiceId]?.paymentPending ?? false)
           ? OwedBucket.toConfirm
-          : due != null && calendarDaysBetween(today, due) <= 0
+          : due != null && isOverdueOn(due, today)
           ? OwedBucket.overdue
           : OwedBucket.notYetDue;
       final b = buckets[bucket] ?? (count: 0, minor: 0);

@@ -26037,6 +26037,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Waiting for $name\'s payment of $amount — due today';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Credit note — refund $amount to $name and record it';
   }
@@ -26073,6 +26078,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Your move: pay the remaining $amount';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Your move: pay $amount — due today';
   }
 
   @override
