@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The review of a movement in (showBankSplitReview, opened from the page): an invoice is chosen once, what it takes and
+// The review of a movement in: an invoice is chosen once, what it takes and
 // what is left is read, and it is confirmed from inside. A failure, a silence
 // and an amount that changed each leave the review open and say what is next.
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/format/amount_input.dart';
 import 'package:deskilo/core/i18n/app_format.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/ui/amount_field.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
@@ -16,6 +18,7 @@ import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dar
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -92,6 +95,7 @@ void main() {
   final confirm = key('bank-match-confirm');
 
   /// Opens the list over [invoices] with one movement in of [cents] per text of [texts].
+  /// Shows the page with one movement per text; a tap on a movement opens the review (showBankSplitReview).
   Future<void> open(
     WidgetTester tester,
     List<Invoice> invoices, {
@@ -370,15 +374,15 @@ void main() {
     await open(tester, [_invoice('A', 20050)], texts: ['A'], formats: 'de_DE');
     await tapLine(tester);
     await tap(tester, key('bank-match-invoice-id-A'));
-    final field = find.descendant(of: key('bank-review-amount-id-A'), matching: find.byType(TextField));
-    expect(tester.widget<TextField>(field).controller!.text, '150,00');
+    final field = key('bank-review-amount-id-A');
+    expect(find.descendant(of: field, matching: find.text('150,00')), findsOneWidget);
     await tester.enterText(field, '49,50');
     await tester.pump();
-    expect(tester.widget<TextField>(field).decoration!.errorText, isNull);
-    expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
+    expect(find.descendant(of: confirm, matching: find.textContaining('49,50')), findsOneWidget, reason: 'what is typed is what is sent');
     await tester.enterText(field, '49,505');
     await tester.pump();
-    expect(tester.widget<TextField>(field).decoration!.errorText, isNotNull);
+    final problem = readAmountInput('49,505', locale: 'de_DE', currency: 'EUR', allowNegative: false).problem!;
+    expect(find.text(amountInputProblemText(AppLocalizationsEn(), problem, currency: 'EUR')), findsOneWidget);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
   });
 

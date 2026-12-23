@@ -451,6 +451,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSendi
         Text(l10n.bankReviewRestOpen(_amount(parts.single.stillDueCents)), key: const ValueKey('bank-review-rest-open')),
       if (_plan.unallocatedCents > 0)
         BankRestChoice(
+          key: const ValueKey('bank-review-rest'),
           restText: _amount(_plan.unallocatedCents),
           rest: _rest,
           mayResolve: _mayResolve,

@@ -469,6 +469,7 @@ const Set<String> uiKeys = {
   'bank-review-keep',
   'bank-review-keep-credit',
   'bank-review-problem',
+  'bank-review-rest',
   'bank-review-rest-open',
   'bank-review-silent',
   'bank-review-totals',
