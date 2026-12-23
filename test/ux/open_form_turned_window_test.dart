@@ -10,6 +10,7 @@ import 'package:deskilo/features/editor/presentation/screens/editor_screen.dart'
 import 'package:deskilo/features/money/application/accounting_export_source.dart';
 import 'package:deskilo/features/money/application/generic_journal_export.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/application/till_drawer_commands.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
@@ -18,6 +19,7 @@ import 'package:deskilo/features/money/presentation/accounting_export_run.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
 import 'package:deskilo/features/money/presentation/screens/money_online_payment.dart';
+import 'package:deskilo/features/money/presentation/till_drawer/close_sheet.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_opener.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -217,6 +219,32 @@ void main() {
     expect((day.sessions.single.expectedMinor, day.sessions.single.countedMinor), (6000, 6000));
   });
 
+  testWidgets('a till counted by coins and notes gives its close back to the page that asked', (tester) async {
+    final drawer = DemoTillDrawer()..canSeeFinances = () => true;
+    final opened = await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 5000);
+    final values = cashValuesOf('EUR');
+    DrawerClosed? closed;
+    await throughATurnedWindow(
+      tester,
+      overrides: [...standardTestOverrides(), tillDrawerPortProvider.overrideWithValue(drawer)],
+      open: (context, ref) async => closed = await showCloseTillSheet(
+        context,
+        ref.read(tillDrawerCommandsProvider('ws-1')),
+        CloseSheetInput(
+          session: DrawerSession(id: opened.sessionId, tillId: opened.tillId, floatMinor: 5000, openedByMemberId: 'member-1'),
+          tillName: 'Front',
+          currency: 'EUR',
+          byDenomination: true,
+          expected: null,
+          values: values,
+        ),
+      ),
+      entered: () => tester.enterText(_key('drawer-denom-count-${values.indexOf(5000)}'), '1'),
+      saved: () => _tap(tester, 'drawer-close-submit'),
+    );
+    expect((closed?.countedMinor, closed?.differenceMinor), (5000, 0));
+  });
+
   group('the record of a billing customer', () {
     const lumi = BillingParty(
       subjectId: 'c-1',
@@ -296,6 +324,7 @@ void main() {
         ),
         invoicingReceivablesProvider.overrideWithValue([open]),
       ],
+      goesDark: true,
       open: (context, ref) => CustomerActions(context, ref).paymentsToMatch('anna'),
       entered: () async => expect(money.matched, isEmpty),
       saved: () async {
@@ -372,6 +401,7 @@ void main() {
     await throughATurnedWindow(
       tester,
       page: const EditorScreen(),
+      goesDark: true,
       overrides: standardTestOverrides(floorPlan: plans),
       press: () => tapRowAction(tester, 'editor-level', 'delete', plans.levels.single.id),
       entered: () async => expect(_key('editor-delete-confirm'), findsOneWidget),

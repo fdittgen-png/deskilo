@@ -12,6 +12,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/seat_state_logic.dart';
 import '../../domain/series_preview.dart';
@@ -99,8 +100,7 @@ Future<void> openSeatBookingSheet(
     offerWalkUp: offerWalkUp,
   );
 
-  // The hub may be built again under the open sheet: what the scope answers is
-  // read before it opens, and the sheet reads the rest through a ref of its own.
+  // Read before it opens: the hub may be built again under the open sheet.
   final place = _resourceContext(scope, workspace.name, seatPlan, seat);
   final candidates = scope.bookingCandidates;
   final blocksSeats = scope.managesSeatBlocks;
@@ -148,12 +148,7 @@ Future<void> openSeatBookingSheet(
               ),
         refusalTextOf: gate == null
             ? null
-            : (refusal) => bookingRefusalText(
-                l10n,
-                refusal,
-                policies: gate.policies,
-                stepMinutes: effective.stepMinutes,
-              ),
+            : (refusal) => _refusalText(l10n, refusal, gate, effective),
         // #1865 — which field was committed, for the task recorder.
         onFieldCommitted: (field) => recordTaskStep(
           ref,
@@ -266,13 +261,21 @@ bool _gateRefuses(
   final context = scope.context;
   AppSnack.info(
     context,
-    bookingRefusalText(
-      context.l10n,
-      refusal,
-      policies: gate.policies,
-      stepMinutes: ask.effective.stepMinutes,
-    ),
+    _refusalText(context.l10n, refusal, gate, ask.effective),
     replace: true,
   );
   return true;
 }
+
+/// Why [gate] refuses a window of [granularity], in words.
+String _refusalText(
+  AppLocalizations l10n,
+  BookingRefusal refusal,
+  BookingGate gate,
+  BookingGranularity granularity,
+) => bookingRefusalText(
+  l10n,
+  refusal,
+  policies: gate.policies,
+  stepMinutes: granularity.stepMinutes,
+);

@@ -48,6 +48,9 @@ Future<void> turnWindow(WidgetTester tester, [Size size = turnedWindow]) async {
 /// [entered] fill it in, turns the window from 800 by 1280 to 1280 by 800 and
 /// lets [saved] save it. Nothing may have thrown. Another address of the app
 /// shows itself as text.
+///
+/// A dialog is not built again by the turn alone, but it is when the app changes
+/// its colours: with [goesDark] the device goes dark after the turn.
 Future<void> throughATurnedWindow(
   WidgetTester tester, {
   void Function(BuildContext context, WidgetRef ref)? open,
@@ -56,6 +59,7 @@ Future<void> throughATurnedWindow(
   required Future<void> Function() entered,
   required Future<void> Function() saved,
   List<Override> overrides = const [],
+  bool goesDark = false,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = uprightWindow;
@@ -78,13 +82,20 @@ Future<void> throughATurnedWindow(
     ],
   );
   addTearDown(router.dispose);
+  final colours = ValueNotifier(ThemeMode.light);
+  addTearDown(colours.dispose);
   await tester.pumpWidget(
     ProviderScope(
       overrides: overrides,
-      child: MaterialApp.router(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerConfig: router,
+      child: ValueListenableBuilder(
+        valueListenable: colours,
+        builder: (_, mode, _) => MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          darkTheme: ThemeData.dark(),
+          themeMode: mode,
+          routerConfig: router,
+        ),
       ),
     ),
   );
@@ -93,6 +104,10 @@ Future<void> throughATurnedWindow(
   await pumpFrames(tester);
   await entered();
   await turnWindow(tester);
+  if (goesDark) {
+    colours.value = ThemeMode.dark;
+    await pumpFrames(tester);
+  }
   await saved();
   await pumpFrames(tester);
   expect(tester.takeException(), isNull);
