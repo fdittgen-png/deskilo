@@ -27746,6 +27746,15 @@
       }
     }
   },
+  "guideHostOpenRecord": "Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Open the next screen.",
   "@guideHostOpenScreen": {
     "description": "#1867 live guide host"
@@ -27880,6 +27889,15 @@
   "@guideHostWaiting": {
     "description": "#1867 live guide host"
   },
+  "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Start the guide",
   "@guideStart": {
     "description": "#1867 live guide host"
@@ -27891,6 +27909,39 @@
   "guideStartRefused": "This guide cannot start here: sign in and turn the task recorder on in this workspace.",
   "@guideStartRefused": {
     "description": "#1867 live guide host"
+  },
+  "guideStepsChooseTitle": "Choose the steps",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Choose none",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Make the guide",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "handoffAcceptDifferences": "I have seen the differences and send the file with them.",
   "@handoffAcceptDifferences": {

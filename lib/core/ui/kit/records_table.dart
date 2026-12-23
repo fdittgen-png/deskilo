@@ -67,6 +67,7 @@ class RecordsTable<T> extends StatefulWidget {
     this.onShown,
     this.filterKey,
     this.filterHint,
+    this.onFiltered,
     super.key,
   });
 
@@ -74,6 +75,10 @@ class RecordsTable<T> extends StatefulWidget {
   /// the table's otherwise.
   final Key? filterKey;
   final String? filterHint;
+
+  /// Told what stands in the filter field whenever it changes: a page that shows something else than the table in a narrow
+  /// window keeps it for that, and for the table after it.
+  final ValueChanged<String>? onFiltered;
 
   /// #3614 — told the keys of the rows shown, in their order, each time
   /// they are drawn: a record beside the table moves along them.
@@ -169,6 +174,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   @override
   void initState() {
     super.initState();
+    _filter.addListener(() => widget.onFiltered?.call(_filter.text));
     unawaited(
       _store.read().then(
         (v) {
