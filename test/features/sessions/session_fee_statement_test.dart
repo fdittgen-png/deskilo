@@ -14,7 +14,6 @@ import 'package:deskilo/features/sessions/domain/session_fee_changes.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_line_sheets.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_questions.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_rule_sheet.dart';
-import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
