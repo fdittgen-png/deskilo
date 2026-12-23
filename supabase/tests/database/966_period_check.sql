@@ -8,7 +8,7 @@
 -- is due later. Then each damage prevents a clean answer and names its document: a payment gone from the ledger, one
 -- applied twice, a section that cannot be read, a change after the export. Rolled back.
 begin;
-select plan(44);
+select plan(49);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -90,7 +90,8 @@ returns void language plpgsql as $f$
 begin
   insert into public.invoices (workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
                                workspace_name, issuer_name, signature, credit_of_invoice_id, site_id, vat_totals)
-  values (pg_temp.u(10), pg_temp.u(p_member), pg_temp.u(11), p_number, 'T', '[]'::jsonb, p_cents, p_currency, 'Customer', 'Check',
+  values (pg_temp.u(10), pg_temp.u(p_member), pg_temp.u(11), p_number, 'T',
+          case when p_vat = '[]' then p_vat else jsonb_build_array(jsonb_build_object('label', 'T', 'amount_cents', p_cents, 'vat_percent', 20)) end, p_cents, p_currency, 'Customer', 'Check',
           'Owner', 'sig', pg_temp.id(p_credits), case when p_site is not null then pg_temp.u(p_site) end, p_vat);
   perform pg_temp.dated(p_at);
 end
@@ -136,7 +137,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
   from generate_series(1, 5) n;
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, invoice_legal, feature_flags)
 values (pg_temp.u(10), 'Check', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{}',
-        '{"moneyTab": true, "invoicing": true, "accountingBook": true, "accountingPeriods": true, "onlinePayments": true, "vatManagement": true}');
+        '{"moneyTab": true, "invoicing": true, "accountingBook": true, "accountingPeriods": true, "onlinePayments": true, "vatManagement": true, "bankImport": true}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(11), pg_temp.u(10), pg_temp.u(1), true, true, 'active'), (pg_temp.u(12), pg_temp.u(10), pg_temp.u(2), false, false, 'active'),
   (pg_temp.u(13), pg_temp.u(10), pg_temp.u(3), false, false, 'active');
@@ -160,7 +161,7 @@ begin
   perform pg_temp.bill('2026-10-08 10:00+02', 'B1-C', -2000, 12, 'B1');
   perform pg_temp.pay('2026-10-12 10:00+02', 'A1', 2000, 'under_accepted');
   perform pg_temp.pay('2026-10-14 10:00+02', 'A2', 3000, 'under_accepted');
-  update public.invoice_matches set writeoff_at = now() where invoice_id = pg_temp.id('A2');
+  update public.invoice_matches set writeoff_at = '2026-10-20 10:00+02' where invoice_id = pg_temp.id('A2');
   perform pg_temp.dated('2026-10-20 10:00+02');
 
   -- November, another customer: an invoice paid in part and credited, so 10.00 of the 30.00 credited is paid back
@@ -178,9 +179,9 @@ begin
   perform pg_temp.pay('2026-11-09 10:00+01', 'U', 700, 'exact', 13);
   set local session_replication_role = replica;
   insert into public.bank_line_unmatches (workspace_id, line_id, invoice_id, payment_ledger_id, amount_cents, resolution, matched_at,
-                                          original_event_id, reversal_event_id, reason, request_id, actor_member_id, created_datetime, modified_datetime)
+                                          original_event_id, reversal_event_id, reason, request_id, actor_member_id, created_datetime, modified_datetime, company_id)
   select p.workspace_id, gen_random_uuid(), p.invoice_id, p.payment_ledger_id, p.amount_cents, p.resolution, p.matched_at, p.event_id,
-         gen_random_uuid(), 'wrong invoice', gen_random_uuid(), pg_temp.u(11), '2026-11-10 10:00+01', now()
+         gen_random_uuid(), 'wrong invoice', gen_random_uuid(), pg_temp.u(11), '2026-11-10 10:00+01', now(), p.company_id
     from public.invoice_match_payments p where p.invoice_id = pg_temp.id('U');
   set local session_replication_role = origin;
   delete from public.invoice_match_payments where invoice_id = pg_temp.id('U');
@@ -263,6 +264,56 @@ select is(pg_temp.section('2026-01-01', '2026-12-31', 'receivables') ->> 'state'
 select is((select string_agg(d::date::text, ' ') from generate_series('2026-09-01'::date, '2026-12-10'::date, interval '1 day') d
             where pg_temp.section(d::date, d::date, 'receivables') ->> 'state' <> 'clean'), null, 'and each single day of them');
 
+-- the rarer ways an amount moves: what each does to the money not applied, and that both readings still agree
+create or replace function pg_temp.december() returns text language sql as $f$
+  select pg_temp.sums('2026-12-01', '2026-12-31', 'EUR', 'unspent') || ' ' || (pg_temp.section('2026-12-01', '2026-12-31', 'receivables') ->> 'state')
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.after($q$
+    select pg_temp.command(format('select public.move_payment_credit_v1(%L, %L, ''theirs'', gen_random_uuid())::text', pg_temp.money('W'), pg_temp.u(12)));
+    set local session_replication_role = replica;
+    update public.ledger_credit_moves set created_datetime = '2026-12-10 10:00+01' where from_credit_id = pg_temp.money('W');
+    set local session_replication_role = origin;
+    select pg_temp.dated('2026-12-10 10:00+01');
+  $q$, 'select pg_temp.december()'), '1950 applied -1200 freed 400 moved -250 received 1450 2350 clean', 'money moved to another customer leaves one and reaches the other');
+select is(pg_temp.after($q$
+    set local session_replication_role = replica;
+    insert into public.bank_line_payment_reversals (workspace_id, company_id, line_id, payment_ledger_id, reversal_ledger_id, member_id, amount_cents, reason,
+                                                    request_id, actor_member_id, created_datetime)
+    select le.workspace_id, le.company_id, gen_random_uuid(), le.id, gen_random_uuid(), le.member_id, le.amount_cents, 'r', gen_random_uuid(), pg_temp.u(11), '2026-12-10 10:00+01'
+      from public.ledger_entries le where le.id = pg_temp.money('W');
+    set local session_replication_role = origin;
+  $q$, 'select pg_temp.december()'), '1950 applied -1200 freed 400 received 1200 reversed -250 2100 clean', 'a payment taken back from the bank line is gone');
+select is(pg_temp.after($q$
+    set local session_replication_role = replica;
+    update public.invoices set period = '2026-01' where id = pg_temp.id('T');
+    set local session_replication_role = origin;
+  $q$, 'select pg_temp.december()'), '1950 applied -1200 deducted -1350 freed 400 received 1200 1000 clean', 'credits not assigned to an invoice, as they once were, are used up by the next invoice of their month');
+select is(pg_temp.after($q$
+    set local session_replication_role = replica;
+    insert into public.events (id, workspace_id, company_id, type, action, actor_member_id, subject_member_id, payload, status, created_at, decided_at)
+    select pg_temp.u(90), p.workspace_id, p.company_id, 'invoice_payment_reversed', 'created', pg_temp.u(11), pg_temp.u(11),
+           jsonb_build_object('amount_cents', p.amount_cents, 'resolution', p.resolution, 'original_event_id', p.event_id), 'applied', '2026-12-10 10:00+01', '2026-12-10 10:00+01'
+      from public.invoice_match_payments p where p.invoice_id = pg_temp.id('L1');
+    insert into public.counter_payment_reversals (workspace_id, company_id, payment_receipt_id, reversal_receipt_id, invoice_id, payment_ledger_id, ledger_reversal_id,
+                                                  reversal_event_id, amount_minor, request_id, actor_member_id, reversed_at)
+    select p.workspace_id, p.company_id, gen_random_uuid(), gen_random_uuid(), p.invoice_id, p.payment_ledger_id, gen_random_uuid(), pg_temp.u(90), p.amount_cents,
+           gen_random_uuid(), pg_temp.u(11), '2026-12-10 10:00+01' from public.invoice_match_payments p where p.invoice_id = pg_temp.id('L1');
+    set local session_replication_role = origin;
+    delete from public.invoice_match_payments where invoice_id = pg_temp.id('L1');
+    delete from public.invoice_matches where invoice_id = pg_temp.id('L1');
+    select pg_temp.dated('2026-12-10 10:00+01');
+  $q$, $q$ select pg_temp.december() || ', ' || pg_temp.sums('2026-12-01', '2026-12-31', 'EUR') || ', November ' || (pg_temp.section('2026-11-01', '2026-11-30', 'receivables') ->> 'state') $q$),
+  '1950 applied -1200 freed 1500 received 1200 reversed -1100 2350 clean, 16600 invoiced 1500 paid -1200 reopened 1100 18000, November clean',
+  'a payment reversed at the till: its invoice is due again from that day, and the month before stays as it was');
+select is(pg_temp.after($q$
+    select pg_temp.receive('2026-12-10 10:00+01', 'P-O', 500, 13);
+    insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(10), 'invoice_payment', 1);
+    select pg_temp.command(format('select public.match_invoice(%L, %L, ''over_credit_note'', ''note'')::text', pg_temp.id('O'), pg_temp.money('P-O')));
+    select pg_temp.dated('2026-12-10 10:00+01');
+  $q$, $q$ select pg_temp.sums('2026-12-01', '2026-12-31', 'EUR') || ', ' || pg_temp.december() $q$),
+  '16600 invoiced 1500 paid -1200 16900, 1950 applied -1700 credited 200 freed 400 received 1700 2550 clean', 'a payment that waits for approval is reserved and has paid nothing');
+
 -- ── known and correct ──
 select is(pg_temp.entries(pg_temp.checked('2026-12-01', '2026-12-31'), 'postings', 'known'), 'other_site O, tax_point_other_month T',
   'an invoice of another site and a tax due when it is paid are named as correct');
@@ -271,8 +322,10 @@ select is(pg_temp.entries(pg_temp.checked('2026-12-01', '2026-12-31'), 'receivab
   'what other sites have billed is said beside the receivables, which are the customers'' whole accounts');
 select is(pg_temp.after($q$
     select pg_temp.pay('2026-12-10 10:00+01', 'T', 1200, 'exact', 13);
-    insert into public.vat_declarations (workspace_id, period_start, period_end, status, lines, total_net_cents, total_vat_cents, currency, invoice_count, submitted_at)
-    values (pg_temp.u(10), '2026-12-01', '2026-12-31', 'filed', '[]', 0, 0, 'EUR', 0, now());
+    set local session_replication_role = replica;
+    insert into public.vat_declarations (workspace_id, company_id, period_start, period_end, status, lines, total_net_cents, total_vat_cents, currency, invoice_count, submitted_at)
+    select pg_temp.u(10), s.company_id, '2026-12-01', '2026-12-31', 'filed', '[]', 0, 0, 'EUR', 0, now() from public.sites s where s.id = pg_temp.u(21);
+    set local session_replication_role = origin;
   $q$, $q$ select pg_temp.entries(pg_temp.checked('2027-01-01', '2027-01-31'), 'postings', 'known') || ' ' || (pg_temp.section('2027-01-01', '2027-01-31', 'postings') ->> 'state') $q$),
   'late_vat_correction T clean', 'a tax that a filed return left out is named as a late correction, and is no difference');
 
