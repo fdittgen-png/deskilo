@@ -34,11 +34,11 @@ void main() {
     expect(d.configured, isTrue);
   });
 
-  test('a percentage outside 1..100 falls back rather than showing a lie', () {
+  test('a percentage outside 0..100 falls back rather than showing a lie', () {
     // The server refuses these, so seeing one means a row written before
     // the rule existed — or by something else. The screen shows the
     // default rather than a value no member could ever have.
-    for (final bad in [0, -5, 101, 1000]) {
+    for (final bad in [-5, 101, 1000]) {
       expect(
         NewMemberDefaults.fromRules({
           'new_member_defaults': {'subscription_pct': bad},
@@ -47,6 +47,37 @@ void main() {
         reason: '$bad is not a subscription a member can hold',
       );
     }
+  });
+
+  test('no plan is a start a business can choose', () {
+    final d = NewMemberDefaults.fromRules(const {
+      'new_member_defaults': {'subscription_pct': 0},
+    });
+    expect(d.subscriptionPct, 0);
+    expect(d.configured, isTrue);
+  });
+
+  test('without a plan there is no pay as you go: it would book for free', () {
+    const payg = NewMemberDefaults(
+      subscriptionPct: 50,
+      overagePolicy: OveragePolicy.payg,
+      configured: true,
+    );
+    expect(payg.copyWith(subscriptionPct: 0).overagePolicy,
+        OveragePolicy.blocked);
+    expect(payg.copyWith(subscriptionPct: 25).overagePolicy,
+        OveragePolicy.payg);
+  });
+
+  test('while nothing is chosen a business without places gives no plan', () {
+    const unset = NewMemberDefaults();
+    expect(unset.forPlaces(placesOn: true).subscriptionPct, 100);
+    final without = unset.forPlaces(placesOn: false);
+    expect(without.subscriptionPct, 0);
+    expect(without.configured, isFalse);
+    // what was chosen stays, with places or without
+    const chosen = NewMemberDefaults(subscriptionPct: 50, configured: true);
+    expect(chosen.forPlaces(placesOn: false), chosen);
   });
 
   test('a number written as text is still a number', () {

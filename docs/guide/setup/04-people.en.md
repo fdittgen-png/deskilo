@@ -214,7 +214,7 @@ You want to book, invoice and manage for someone who has no account yet: a visit
 **Steps**
 
 1. Switch on **Managed profiles** in [Features](app:/features).
-2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity.
+2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. When the person is ready, open their page and choose **Hand over to the person**. It creates a personal code bound to the profile.
 
 **Good to know**

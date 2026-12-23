@@ -30,6 +30,11 @@ begin
   -- the one the statement reads too
   v_period := to_char(p_at at time zone (select w.timezone from public.workspaces w where w.id = v_member.workspace_id),
                       'YYYY-MM');
+  -- an owner without a plan in the month of the booking takes their own places freely: there is no allowance to use up
+  if (v_member.is_owner or v_member.co_owner = 'active')
+     and public.member_pct_in(p_member_id, to_date(v_period || '-01', 'YYYY-MM-DD'), coalesce(v_member.subscription_pct, 100)) = 0 then
+    return;
+  end if;
   select q.period_start, q.period_end, q.included_units, q.extended_units, q.used_units
     into v_period_start, v_period_end, v_included, v_ext, v_used
     from public.member_month_units(p_member_id, v_period) q;

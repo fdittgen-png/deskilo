@@ -2413,6 +2413,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
 - Tap the PDF icon beside the month to export the bill.
@@ -2931,7 +2932,7 @@ The space rents rooms from a lessor, and you want members to book them only whil
 
 **Steps**
 
-1. In the floor plan, mark the floor as rented: under **Floors**, it reads "Rented floor: its rooms are booked only inside a rental".
+1. In the floor plan, open **Bookable as a whole** on the floor and switch on **We rent this floor from someone else**; or switch it on in **Rented rooms**, under **Floors**. Its rooms are then booked only inside a rental.
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
@@ -4196,10 +4197,12 @@ You rent a level, an office, a table or a seat of your business to a company tha
 **Steps**
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
-2. Open [Rental prices](app:/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. In **Rental prices**, tap **Rent out**, then **Rent out** again on the page that opens; or on the plan, tap the place, then **Rent out**. Both open the same form.
+2. Open [Rooms and rentals](app:/money/space-rental), under **Sales & collections** or from the card **Rental prices** on the **Master data** page, and tap the place under **Places and prices**. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the same page, tap **Rent out**; or on the plan, tap the place, then **Rent out**. Both open the same form.
 4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
-5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap **Rent out**.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
+6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
+7. Tap **Rent out**.
 
 **Good to know**
 
@@ -4209,6 +4212,9 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
 - A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: moving or cancelling one leaves the others. A month without that day takes its last day.
+- Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- **Rentals to come** lists the places rented out from now on; tap one to move or cancel it. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 ### Set up a seat
 
@@ -5396,7 +5402,9 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Good to know**
 
-- Until you choose, new members start at 100% with bookings blocked once the entitlement is used.
+- Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.
+- Set the percentage to 0 and it reads **No plan**: new members then pay no monthly fee.
+- A person you add yourself starts without a plan unless you choose one in the form.
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)
@@ -5923,6 +5931,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 
 **Good to know**
 
+- When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -5960,13 +5969,14 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](app:/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
 
 **Good to know**
 
+- If your space asks for approval of plan changes, a plan you choose here waits for it too: the person has no plan until it is accepted.
 - Whoever uses the code takes the profile over, with its reservations, invoices and subscription, once you approve the membership.
 - Nobody can send a message to a managed member, because no one would read it.
 - The feature must be switched on in [Features](help:user.features.switch).
@@ -9947,7 +9957,7 @@ You want to book, invoice and manage for someone who has no account yet: a visit
 **Steps**
 
 1. Switch on **Managed profiles** in [Features](app:/features).
-2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity.
+2. In [Members & plans](app:/members), tap **Add a managed profile** and fill in the identity. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. When the person is ready, open their page and choose **Hand over to the person**. It creates a personal code bound to the profile.
 
 **Good to know**

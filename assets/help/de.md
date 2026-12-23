@@ -2413,6 +2413,7 @@ Sie möchten wissen, wo der Monat steht: was Sie genutzt haben, was es kostet un
 **Gut zu wissen**
 
 - Ein gebuchter Vor- oder Nachmittag zählt als halber Tag, daher sehen Sie vielleicht Werte wie 0,5 Tage.
+- Ohne Tarif steht dort **Sie haben keinen Tarif**, ohne Monatsgebühr und ohne halbe Tage: nur der Saldo und was Sie genutzt haben.
 - Die Karte nennt auch die Regel Ihres Tarifs. Bei Abrechnung nach Verbrauch zeigt sie immer den Satz für Zusatztage; bei den beiden anderen Regeln weist sie Sie darauf hin, eine:n Administrator:in zu fragen oder ein Paket zu kaufen, sobald alle Ihre Tage genutzt sind.
 - Eine Zeile mit dem Vermerk „wartet auf Bestätigung“ muss noch von jemandem bestätigt werden und zählt noch nicht.
 - Tippen Sie auf das PDF-Symbol neben dem Monat, um die Abrechnung zu exportieren.
@@ -2931,7 +2932,7 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 
 **Schritte**
 
-1. Markieren Sie im Grundriss die Etage als gemietet: Unter **Etagen** steht „Gemietete Etage: Ihre Räume sind nur innerhalb einer Miete buchbar“.
+1. Öffnen Sie im Grundriss bei der Etage **Als Ganzes reservierbar** und schalten Sie **Wir mieten diese Etage von jemand anderem** ein; oder schalten Sie es in **Gemietete Räume** unter **Etagen** ein. Ihre Räume sind dann nur innerhalb einer Miete buchbar.
 2. Öffnen Sie [Einkauf](app:/money/purchases), tippen Sie auf **Gemietete Räume** und bei einem Raum auf **Diesen Raum mieten**.
 3. Wählen Sie den **Vermieter**, den **Erster Tag** und, wenn die Miete endet, den **Letzter Tag (optional)**. Geben Sie die **Monatliche Kosten für den Space** und die **Gebühr pro Halbtag für ein Mitglied (optional)** ein.
 4. Wählen Sie, wer buchen darf: **Für alle Mitglieder offen**, oder **Zusätzlich offen für diese Mitglieder**, **Zusätzlich offen für diese Rollen** oder **Zusätzlich offen für diese Tarife**, jeweils mit eigener Gebühr, wenn Sie möchten.
@@ -4196,10 +4197,12 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 **Schritte**
 
 1. Schalten Sie **Vermietung von Räumen** (mit **Rechnungskunden**) auf der Funktionsseite ein.
-2. Öffnen Sie [Mietpreise](app:/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten** und tippen Sie auf den Platz. **Preis hinzufügen** für jede Zeile seiner Preisliste: eine **Einheit**, die Stufe, die sie abdeckt (**Von**, **Bis**; ein leeres **Bis** hat kein Ende), **Pro Einheit** oder **Insgesamt**, und ihr **Preis**. Zum Beispiel: Tag 1–4 je 120 €, Tag ab 5 je 100 €, Woche ab 1 je 450 €.
-3. Tippen Sie in **Mietpreise** auf **Vermieten** und auf der Seite, die sich öffnet, noch einmal auf **Vermieten**; oder tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Beides öffnet dasselbe Formular.
+2. Öffnen Sie [Räume und Vermietung](app:/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte **Mietpreise** auf der Seite **Stammdaten** und tippen Sie unter **Plätze und Preise** auf den Platz. **Preis hinzufügen** für jede Zeile seiner Preisliste: eine **Einheit**, die Stufe, die sie abdeckt (**Von**, **Bis**; ein leeres **Bis** hat kein Ende), **Pro Einheit** oder **Insgesamt**, und ihr **Preis**. Zum Beispiel: Tag 1–4 je 120 €, Tag ab 5 je 100 €, Woche ab 1 je 450 €.
+3. Tippen Sie auf derselben Seite auf **Vermieten**; oder tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Beides öffnet dasselbe Formular.
 4. Wählen Sie den **Kunden**, oder tippen Sie auf **Neuer Kunde**, um einen anzulegen, und das **Mietobjekt**: einen Platz, eine ganze Etage oder einen ganzen Standort. Die Liste zeigt, was einen Preis hat; **Mietobjekte ohne Preis anzeigen** zeigt den Rest.
-5. Wählen Sie den **Tag**, **Von** und **Bis**; oder unter **Dauer** eine Einheit und ihre Anzahl, zum Beispiel 1 Monat. Das Formular zeigt die Zeit und den Preis mit seiner Mehrwertsteuer, zum Beispiel „2 × Stunde · 24,00 € = 48,00 € inkl. MwSt. 20 % (netto 40,00 €)“. Tippen Sie auf **Vermieten**.
+5. Wählen Sie den **Tag**, **Von** und **Bis**; oder unter **Dauer** eine Einheit und ihre Anzahl, zum Beispiel 1 Monat. Das Formular zeigt die Zeit und den Preis mit seiner Mehrwertsteuer, zum Beispiel „2 × Stunde · 24,00 € = 48,00 € inkl. MwSt. 20 % (netto 40,00 €)“.
+6. Um den Platz jede Woche oder jeden Monat wieder zu vermieten, wählen Sie unter **Wiederholt sich** **Wöchentlich** oder **Monatlich** und als **Letzter Tag** das Ende. Das Formular nennt die belegten Termine, zum Beispiel „3 von 24 Terminen sind belegt: …“, und zeigt den Preis der übrigen zusammen.
+7. Tippen Sie auf **Vermieten**.
 
 **Gut zu wissen**
 
@@ -4209,6 +4212,9 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
 - Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
 - Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
+- Eine wiederholte Vermietung hat höchstens 60 Termine. Jeder behält seine Uhrzeit und ist eine Buchung mit eigener Belastung: Wird einer verschoben oder storniert, bleiben die anderen. Ein Monat ohne diesen Tag nimmt seinen letzten Tag.
+- Nur belegte Termine werden ausgelassen. Wird ein Termin aus einem anderen Grund abgelehnt, zum Beispiel weil ein Preis fehlt, wird kein Termin gebucht und das Formular nennt ihn. Ein ganzer Standort wiederholt sich nicht.
+- **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu verschieben oder zu stornieren. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
 ### Einen Platz einrichten
 
@@ -5396,7 +5402,9 @@ Sie möchten, dass alle, die beitreten, mit demselben Abonnement und derselben R
 
 **Gut zu wissen**
 
-- Bis Sie wählen, starten neue Mitglieder bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist.
+- Bis Sie wählen, startet, wer selbst beitritt, bei 100 %, und Buchungen sind gesperrt, sobald das Kontingent aufgebraucht ist. In einem Bereich ohne buchbare Plätze beginnt man ohne Tarif.
+- Setzen Sie den Anteil auf 0, steht dort **Kein Tarif**: Neue Mitglieder zahlen dann keine monatliche Gebühr.
+- Wen Sie selbst anlegen, beginnt ohne Tarif, solange Sie im Formular keinen wählen.
 - Das eigene Abonnement eines Mitglieds legen Sie später auf dessen Seite fest.
 
 **Siehe auch:** [Das Abonnement eines Mitglieds](help:user.members.subscription)
@@ -5923,6 +5931,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 
 **Gut zu wissen**
 
+- Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
@@ -5960,13 +5969,14 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 **Schritte**
 
 1. Tippen Sie in [Mitglieder & Tarife](app:/members) auf **Verwaltetes Profil anlegen**.
-2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**.
+2. Tragen Sie die Identität der Person ein und speichern Sie. Die Mitgliederseite trägt dann einen Chip **Verwaltet**. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
 3. Um die Angaben später zu korrigieren, öffnen Sie die Mitgliederseite und wählen **Identität bearbeiten**.
 4. Wenn die Person bereit ist, wählen Sie **An die Person übergeben**. Das erzeugt einen persönlichen Code, der an dieses Profil gebunden ist.
 5. Sie haben es sich anders überlegt, bevor der Code verwendet wurde? Wählen Sie **Übergabe zurückziehen**.
 
 **Gut zu wissen**
 
+- Verlangt Ihr Bereich eine Freigabe für Tarifänderungen, wartet auch ein hier gewählter Tarif darauf: Bis dahin hat die Person keinen Tarif.
 - Wer den Code verwendet, übernimmt das Profil mit seinen Reservierungen, Rechnungen und seinem Abo, sobald Sie die Mitgliedschaft bestätigen.
 - An ein verwaltetes Mitglied kann niemand eine Nachricht senden, denn niemand würde sie lesen.
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.
@@ -9947,7 +9957,7 @@ Sie möchten für jemanden buchen, abrechnen und verwalten, der noch kein Konto 
 **Schritte**
 
 1. Schalten Sie **Verwaltete Profile** unter [Funktionen](app:/features) ein.
-2. Tippen Sie unter [Mitglieder & Tarife](app:/members) auf **Verwaltetes Profil anlegen** und füllen Sie die Identität aus.
+2. Tippen Sie unter [Mitglieder & Tarife](app:/members) auf **Verwaltetes Profil anlegen** und füllen Sie die Identität aus. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
 3. Ist die Person so weit, öffnen Sie ihre Seite und wählen **An die Person übergeben**. Das erzeugt einen persönlichen, an das Profil gebundenen Code.
 
 **Gut zu wissen**

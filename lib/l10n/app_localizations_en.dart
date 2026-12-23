@@ -6621,6 +6621,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billMonthRemaining => 'Still to pay for the month';
 
   @override
+  String get billNoPlan => 'You have no plan';
+
+  @override
   String get billOpenPositions => 'Open positions';
 
   @override
@@ -19681,6 +19684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financesYourCredit => 'Your credit';
 
   @override
+  String get firstPlanHelper =>
+      'The person starts with this plan. You can change it later.';
+
+  @override
   String get formErrorSummaryGoTo => 'Go to the first problem';
 
   @override
@@ -27824,6 +27831,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Managed profile created. The plan of $share waits for approval.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Revoke handover';
 
   @override
@@ -31992,6 +32004,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Nothing chosen — new members start at 100% with bookings blocked once the entitlement is used.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Nothing chosen: new members start without a plan.';
+
+  @override
   String get newMemberOverageBlocked => 'Blocked once used up';
 
   @override
@@ -32013,6 +32029,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'They start without a plan.';
 
   @override
   String get nfcConfigChecking => 'Checking…';
@@ -34804,6 +34823,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planLevelLabel => 'Level';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount a month';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount a month incl. VAT';
+  }
+
+  @override
   String get planLevelTooltip => 'Level';
 
   @override
@@ -34829,6 +34858,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planNoSeats => 'This level has no seats yet.';
+
+  @override
+  String get planNone => 'No plan';
 
   @override
   String get planNowButton => 'Now';
@@ -42287,8 +42319,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the lessor and the first day, and enter amounts as numbers.';
 
   @override
-  String get roomRentLevelExternal =>
-      'Rented floor: its rooms are booked only inside a rental';
+  String get roomRentLevelExternal => 'We rent this floor from someone else';
 
   @override
   String get roomRentLevelRefused => 'The floor could not be changed.';
@@ -49590,6 +49621,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalAddLine => 'Add a price';
 
   @override
+  String get spaceRentalAllTaken =>
+      'Every date is taken. Choose another time or another place.';
+
+  @override
   String spaceRentalAmount(String line, String amount) {
     return '$line = $amount';
   }
@@ -49635,6 +49670,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get spaceRentalCustomerGone =>
       'This customer is archived or no longer a billing customer.';
+
+  @override
+  String spaceRentalDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String spaceRentalDatesNoPrice(String dates) {
+    return 'No rental price for this length on: $dates';
+  }
+
+  @override
+  String spaceRentalDatesTaken(int taken, String all, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      taken,
+      locale: localeName,
+      other: '$taken of $all dates are taken',
+      one: '$taken of $all dates is taken',
+    );
+    return '$_temp0: $dates';
+  }
+
+  @override
+  String get spaceRentalDatesWait =>
+      'Choose the last day to see the dates and the price.';
 
   @override
   String spaceRentalDone(String customer) {
@@ -49760,16 +49826,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rent a place, a floor or a whole site to a customer, and see the price before you confirm.';
 
   @override
+  String get spaceRentalPageTitle => 'Rooms and rentals';
+
+  @override
   String get spaceRentalPastDay => 'Choose today or a later day.';
 
   @override
   String get spaceRentalPerHalfDay => 'Per half day';
 
   @override
+  String get spaceRentalPlaceColumn => 'Place';
+
+  @override
   String get spaceRentalPlaceSearch => 'Search for a place';
 
   @override
   String get spaceRentalPlaceToRent => 'Space to rent out';
+
+  @override
+  String get spaceRentalPlacesAndPrices => 'Places and prices';
 
   @override
   String get spaceRentalPriceChanged =>
@@ -49806,8 +49881,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalRentOut => 'Rent out';
 
   @override
+  String get spaceRentalRentedFloors => 'Rented floors';
+
+  @override
+  String get spaceRentalRepeatBeforeStart =>
+      'Choose a last day that is not before the first.';
+
+  @override
+  String get spaceRentalRepeatMonthly => 'Monthly';
+
+  @override
+  String get spaceRentalRepeatOverlap =>
+      'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.';
+
+  @override
+  String spaceRentalRepeatTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At most $count dates can be rented at once.',
+      one: 'At most $count date can be rented at once.',
+    );
+    return '$_temp0 Choose an earlier last day.';
+  }
+
+  @override
+  String get spaceRentalRepeatUntil => 'Last day';
+
+  @override
+  String get spaceRentalRepeats => 'Repeats';
+
+  @override
   String spaceRentalRoomMembersOnly(String place) {
     return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  }
+
+  @override
+  String spaceRentalSeriesDone(int count, String customer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dates',
+      one: '$count date',
+    );
+    return '$_temp0 rented to $customer; the price of each is charged to their account.';
+  }
+
+  @override
+  String spaceRentalSeriesLeftOut(String dates) {
+    return 'Not booked, the place is taken: $dates';
+  }
+
+  @override
+  String spaceRentalSeriesRefused(String date, String reason) {
+    return '$date: $reason No date was booked.';
   }
 
   @override
@@ -49824,6 +49951,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
   }
+
+  @override
+  String get spaceRentalToCome => 'Rentals to come';
+
+  @override
+  String get spaceRentalToComeNone => 'No rental to come.';
 
   @override
   String get spaceRentalUnitFlat => 'booking';
@@ -49847,6 +49980,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String spaceRentalUsesParent(String parent) {
     return 'Takes the prices of $parent';
   }
+
+  @override
+  String get spaceRentalWeRent => 'We rent';
+
+  @override
+  String get spaceRentalWeRentOut => 'We rent out';
 
   @override
   String get spaceRentalWholeFloor => 'The whole floor';
@@ -58492,6 +58631,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unblockAction => 'Unblock';
+
+  @override
+  String get unchosenPlansClear => 'Take these plans away';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have no plan now.',
+      one: '1 person has no plan now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people have a plan nobody chose: $amount a month',
+      one: '1 person has a plan nobody chose: $amount a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared => 'The plans are still there. Try again.';
+
+  @override
+  String get unchosenPlansSee => 'See them';
+
+  @override
+  String get unchosenPlansTitle => 'Plans nobody chose';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes wait for a decision.',
+      one: '1 change waits for a decision.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Written by you';

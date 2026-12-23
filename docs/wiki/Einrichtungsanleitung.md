@@ -1266,7 +1266,7 @@ Sie möchten für jemanden buchen, abrechnen und verwalten, der noch kein Konto 
 **Schritte**
 
 1. Schalten Sie **Verwaltete Profile** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) ein.
-2. Tippen Sie unter [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members) auf **Verwaltetes Profil anlegen** und füllen Sie die Identität aus.
+2. Tippen Sie unter [Mitglieder & Tarife](https://fdittgen-png.github.io/deskilo/#/members) auf **Verwaltetes Profil anlegen** und füllen Sie die Identität aus. In einem Bereich mit buchbaren Plätzen sagt **Tarif**, womit die Person beginnt: **Kein Tarif**, solange Sie keine Stufe mit ihrem Monatspreis wählen.
 3. Ist die Person so weit, öffnen Sie ihre Seite und wählen **An die Person übergeben**. Das erzeugt einen persönlichen, an das Profil gebundenen Code.
 
 **Gut zu wissen**

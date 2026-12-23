@@ -214,7 +214,7 @@ Vous voulez réserver, facturer et gérer pour quelqu’un qui n’a pas encore 
 **Étapes**
 
 1. Activez **Profils gérés** dans [Fonctionnalités](app:/features).
-2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité.
+2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Quand la personne est prête, ouvrez sa page et choisissez **Remettre à la personne**. Cela crée un code personnel lié au profil.
 
 **Bon à savoir**

@@ -7,22 +7,23 @@ CREATE OR REPLACE FUNCTION public.request_house_membership(p_house uuid)
  SET search_path TO 'public'
 AS $function$
 declare
+  v_me uuid := auth.uid();
   v_house public.workspaces;
   v_from public.workspaces;
   v_member public.members;
   v_head uuid;
   v_welcome boolean;
-  v_defaults jsonb;
+  v_share int;
   v_id uuid;
   v_status text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'only a person asks to join a house' using errcode = '42501';
+  if v_me is null or public.mcp_is_delegated() then
+    raise exception 'only a person asks to join a house' using errcode = 'DKN01';
   end if;
   select * into v_house from public.workspaces where id = p_house;
   if v_house.id is null or v_house.organisation_id is null
      or (v_house.pair_id is not null and v_house.environment <> 'prod') then
-    raise exception 'this business is no house of an organisation' using errcode = '22023';
+    raise exception 'this business is no house of an organisation' using errcode = 'DKN02', detail = 'house';
   end if;
   select o.head_workspace_id into v_head from public.organisations o where o.id = v_house.organisation_id;
   v_welcome := public.house_welcomes_members(p_house);
@@ -35,7 +36,7 @@ begin
    order by w.id = v_head desc, lower(w.name), w.id
    limit 1;
   if v_from.id is null then
-    raise exception 'only a member of a house of this organisation asks to join another' using errcode = '42501';
+    raise exception 'only a member of a house of this organisation asks to join another' using errcode = 'DKN01';
   end if;
 
   select * into v_member from public.members where workspace_id = p_house and user_id = auth.uid();
@@ -45,8 +46,7 @@ begin
                               'from_workspace_id', v_from.id);
   end if;
 
-  select coalesce(billing_rules->'new_member_defaults', '{}'::jsonb)
-    into v_defaults from public.workspaces where id = p_house;
+  v_share := public.new_member_share(p_house);
   if v_member.id is not null then
     -- an exited member returns as a new member would, never with the role
     -- or the terms they had, and the house decides: its welcome is for
@@ -59,8 +59,7 @@ begin
     insert into public.members (workspace_id, user_id, is_admin, status, origin,
                                 subscription_pct, overage_policy)
     values (p_house, auth.uid(), false, v_status, 'invited',
-            coalesce((v_defaults->>'subscription_pct')::int, 100),
-            coalesce(v_defaults->>'overage_policy', 'blocked'))
+            v_share, public.new_member_overage(p_house, v_share))
     returning id into v_id;
   end if;
   update public.members set member_number = public.next_document_number(p_house, 'member')

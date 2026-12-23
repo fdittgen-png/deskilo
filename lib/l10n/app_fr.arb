@@ -3654,6 +3654,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "Vous n'avez pas de formule",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Postes en attente",
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
@@ -11282,6 +11286,10 @@
   "financesWithdrawTitle": "Retirer ce paiement ?",
   "financesWithdrawn": "Paiement retiré. Ses factures peuvent être payées à nouveau.",
   "financesYourCredit": "Votre avoir",
+  "firstPlanHelper": "La personne commence avec cette formule. Vous pourrez la changer plus tard.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
   "formErrorSummaryGoTo": "Aller au premier problème",
   "formErrorSummaryTitle": "{count, plural, one{{count} champ demande votre attention} other{{count} champs demandent votre attention}}",
   "frEReportingBlocked": "Le e-reporting France n’a pas été écrit : ces documents ne peuvent pas être classés d’après ce qu’ils ont figé à l’émission : {documents}. Renseignez la qualité du client, puis corrigez-les par un avoir et une nouvelle facture ; les originaux ne sont jamais modifiés.",
@@ -16255,6 +16263,15 @@
   "@managedProfileIntro": {
     "description": "#887 managed profiles: managedProfileIntro"
   },
+  "managedProfilePlanWaits": "Profil géré créé. La formule de {share} attend une approbation.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "managedProfileRevoke": "Annuler la remise",
   "@managedProfileRevoke": {
     "description": "#887 managed profiles: managedProfileRevoke"
@@ -17879,6 +17896,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Rien de choisi : les nouveaux membres commencent sans formule.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Bloqué une fois épuisé",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -17911,6 +17932,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "Ils commencent sans formule.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Vérification…",
   "nfcConfigDeviceOff": "Le NFC est désactivé dans les paramètres Android de cet appareil — activez-le pour lire les cartes RFID.",
@@ -19414,6 +19439,30 @@
   "planIncludedHelper": "Laisser vide pour illimité",
   "planIncludedLabel": "Demi-journées incluses",
   "planLevelLabel": "Étage",
+  "planLevelMonth": "{share} · {amount} par mois",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} TTC par mois",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Étage",
   "planListViewTooltip": "Vue liste",
   "planMakeNotReservable": "Rendre non réservable",
@@ -19423,6 +19472,10 @@
   "planNameLabel": "Nom",
   "planNoLevels": "L'espace n'a pas encore de plan.",
   "planNoSeats": "Cet étage n'a pas encore de places.",
+  "planNone": "Aucune formule",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
   "planNowButton": "Maintenant",
   "planOccupiedBy": "Occupée par {name}",
   "planOverageLabel": "Prix par demi-journée supplémentaire",
@@ -23996,7 +24049,7 @@
   "@roomRentInvalid": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Étage loué : ses salles ne se réservent que dans une location",
+  "roomRentLevelExternal": "Cet étage nous est loué par quelqu’un d’autre",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },
@@ -27463,6 +27516,7 @@
   "spaceQrSizeLabel": "Taille du code QR",
   "spaceRatingClear": "Aucune note",
   "spaceRentalAddLine": "Ajouter un tarif",
+  "spaceRentalAllTaken": "Toutes les dates sont prises. Choisissez un autre horaire ou un autre espace.",
   "spaceRentalAmount": "{line} = {amount}",
   "spaceRentalAmountVat": "{line} = {amount} TVA {rate} comprise (HT {net})",
   "spaceRentalBadBand": "Une tranche commence à 1 ou plus et finit à son début ou après.",
@@ -27473,6 +27527,10 @@
   "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
   "spaceRentalChoosePlace": "Choisissez ce que vous louez.",
   "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
+  "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
+  "spaceRentalDatesNoPrice": "Aucun tarif de location pour cette durée le : {dates}",
+  "spaceRentalDatesTaken": "{taken, plural, one{{taken} date sur {all} est prise} other{{taken} dates sur {all} sont prises}} : {dates}",
+  "spaceRentalDatesWait": "Choisissez le dernier jour pour voir les dates et le prix.",
   "spaceRentalDone": "Loué à {customer} ; le prix est porté sur son compte.",
   "spaceRentalEndNotAfterStart": "Choisissez une fin après le début.",
   "spaceRentalEnds": "Se termine {when}",
@@ -27505,10 +27563,13 @@
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalOwnFloor": "Cet étage est à nous",
   "spaceRentalPageHint": "Louez un espace, un étage ou un site entier à un client et voyez le prix avant de confirmer.",
+  "spaceRentalPageTitle": "Espaces et locations",
   "spaceRentalPastDay": "Choisissez aujourd’hui ou un jour suivant.",
   "spaceRentalPerHalfDay": "Par demi-journée",
+  "spaceRentalPlaceColumn": "Espace",
   "spaceRentalPlaceSearch": "Rechercher un espace",
   "spaceRentalPlaceToRent": "Espace à louer",
+  "spaceRentalPlacesAndPrices": "Espaces et tarifs",
   "spaceRentalPriceChanged": "Le prix a changé entre-temps. Vérifiez le nouveau prix, puis louez.",
   "spaceRentalPriceWaits": "Choisissez un espace et un horaire pour voir le prix.",
   "spaceRentalPrices": "Facturé au total le plus bas de ces tarifs pour la durée choisie : {prices}",
@@ -27518,11 +27579,23 @@
   "spaceRentalRecordLease": "Enregistrer le bail",
   "spaceRentalRemoveLine": "Retirer ce tarif",
   "spaceRentalRentOut": "Louer",
+  "spaceRentalRentedFloors": "Étages loués",
+  "spaceRentalRepeatBeforeStart": "Choisissez un dernier jour qui ne précède pas le premier.",
+  "spaceRentalRepeatMonthly": "Chaque mois",
+  "spaceRentalRepeatOverlap": "Cette location dure plus longtemps que l’intervalle jusqu’à la date suivante. Choisissez une durée plus courte ou une répétition moins fréquente.",
+  "spaceRentalRepeatTooMany": "{count, plural, one{{count} date au plus peut être louée en une fois.} other{{count} dates au plus peuvent être louées en une fois.}} Choisissez un dernier jour plus proche.",
+  "spaceRentalRepeatUntil": "Dernier jour",
+  "spaceRentalRepeats": "Se répète",
   "spaceRentalRoomMembersOnly": "{place} se trouve à un étage que vous louez à quelqu’un d’autre, et seuls les membres peuvent réserver ce lieu. Il ne peut pas être loué à un client.",
+  "spaceRentalSeriesDone": "{count, plural, one{{count} date louée} other{{count} dates louées}} à {customer} ; le prix de chacune est porté à son compte.",
+  "spaceRentalSeriesLeftOut": "Non réservées, l’espace est pris : {dates}",
+  "spaceRentalSeriesRefused": "{date} : {reason} Aucune date n’a été réservée.",
   "spaceRentalSetPrice": "Fixer le tarif",
   "spaceRentalShowUnpriced": "Afficher les espaces sans tarif",
   "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps.",
   "spaceRentalTaskTitle": "Louer {place}",
+  "spaceRentalToCome": "Locations à venir",
+  "spaceRentalToComeNone": "Aucune location à venir.",
   "spaceRentalUnitFlat": "réservation",
   "spaceRentalUnitHalfDay": "demi-journée",
   "spaceRentalUnitMonth": "mois",
@@ -27530,6 +27603,8 @@
   "spaceRentalUnitWeek": "semaine",
   "spaceRentalUnitYear": "année",
   "spaceRentalUsesParent": "Reprend les tarifs de {parent}",
+  "spaceRentalWeRent": "Nous prenons en location",
+  "spaceRentalWeRentOut": "Nous mettons en location",
   "spaceRentalWholeFloor": "Tout l’étage",
   "spaceRentalWholeSite": "Site entier",
   "spaceRentalWithoutPrice": "Sans tarif",
@@ -32489,6 +32564,56 @@
     "description": "#2359: ukOptionToTaxReference"
   },
   "unblockAction": "Débloquer",
+  "unchosenPlansClear": "Retirer ces formules",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, one{{count} personne n'a plus de formule.} other{{count} personnes n'ont plus de formule.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "Ces personnes ont reçu une formule quand elles ont été ajoutées. Si vous retirez les formules, les mois déjà facturés restent inchangés.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, one{{count} personne a une formule que personne n'a choisie : {amount} par mois} other{{count} personnes ont une formule que personne n'a choisie : {amount} par mois}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Les formules sont toujours là. Réessayez.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "Les voir",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Formules que personne n'a choisies",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, one{{count} changement attend une décision.} other{{count} changements attendent une décision.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "unitConversionAuthored": "Saisie par vous",
   "@unitConversionAuthored": {
     "description": "#4479 a conversion written by a person"

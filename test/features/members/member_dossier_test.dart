@@ -12,6 +12,8 @@ import 'dart:io';
 
 import 'package:deskilo/features/members/presentation/widgets/member_contact_card.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_money_card.dart';
+import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +162,41 @@ void main() {
     expect(find.byKey(const ValueKey('member-money-error')), findsOneWidget);
     expect(find.byKey(const ValueKey('member-money-settled')), findsNothing);
   });
+
+  for (final (share, line) in [(0, '€0.00'), (100, '0/20 · €0.00')]) {
+    testWidgets('the month in progress of a share of $share% reads $line',
+        (tester) async {
+      final money = DemoMoney()
+        ..invoices.add(_invoice(id: 'inv-1', number: 'F-2026-07'));
+      await pumpApp(tester, const Scaffold(
+              body: SingleChildScrollView(
+                child: MemberMoneyCard(memberId: 'member-2', isSelf: true),
+              ),
+            ), overrides: [
+        ...standardTestOverrides(money: money),
+        memberStatementProvider('member-2', currentPeriod(kTestNow))
+            .overrideWith((ref) async => Statement(
+                  period: currentPeriod(kTestNow),
+                  subscriptionPct: share,
+                  feeCents: 0,
+                  includedHalfDays: share ~/ 5,
+                  openDays: 20,
+                  usedHalfDays: 0,
+                  extraHalfDays: 0,
+                  overageCents: 0,
+                  creditsCents: 0,
+                  balanceCents: 0,
+                )),
+      ]);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('member-money-statement')))
+            .data,
+        line,
+      );
+    });
+  }
 
   group('the server applies the SAME rule (#709)', () {
     // The card's gate is a courtesy. What makes it safe to hide a
