@@ -8,6 +8,8 @@ import '../data/supabase_period_check.dart';
 import '../domain/period_check.dart';
 import 'credit_providers.dart';
 
+export '../domain/period_check.dart' show PeriodCheck, PeriodCheckReader;
+
 final periodCheckReaderProvider = Provider<PeriodCheckReader>(
   (ref) => SupabasePeriodCheckReader(ref.watch(moneyClientProvider)),
 );

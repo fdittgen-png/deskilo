@@ -71,6 +71,17 @@ class FakeWorkspaceRepository extends FakeWorkspaceState
        );
 }
 
+/// What a space records about the files it hands out.
+extension FakeWorkspaceFileLog on FakeWorkspaceRepository {
+  /// Whether the files the space [workspaceId] hands out are recorded: they are when it keeps accounting periods or
+  /// connects an accounting system.
+  bool keepsFileLog(String workspaceId) {
+    final space = workspaces.where((w) => w.id == workspaceId).firstOrNull;
+    final on = effectiveFeatures(resolveEnabledFeatures(space?.featureFlags ?? const {}));
+    return on.contains(WorkspaceFeature.accountingPeriods) || on.contains(WorkspaceFeature.accountingConnectors);
+  }
+}
+
 /// #3293 — who a decision or a booking in this space is checked against.
 extension FakeWorkspaceMembership on FakeWorkspaceRepository {
   /// [id]'s membership of this space, or null when they hold none.

@@ -19,7 +19,6 @@ import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../domain/period_check.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';

@@ -11,13 +11,13 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../../features/money/domain/book_profile_repository.dart';
-import '../../../../features/money/domain/period_check.dart';
 import '../../../../features/money/providers/period_check_providers.dart';
-import '../../../../features/workspace/domain/workspace_feature.dart';
 import '../../demo_fixture.dart';
 import '../../demo_space_pick.dart';
+import '../book_period_repository.dart';
+import '../book_profile_repository.dart';
 import '../demo_money.dart';
+import '../workspace_repository.dart';
 import 'demo_payment_apply.dart' show demoAccountLeft, demoKeptCredit;
 
 /// One figure at the start of a period, what moved it by the server's names, and the figure at its end.
@@ -47,8 +47,8 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
   });
 
   final DemoSpaceParts space;
-  final BookProfileRepository books;
-  final BookPeriodRepository periods;
+  final FakeBookProfileRepository books;
+  final FakeBookPeriodRepository periods;
 
   /// The moment the check is read.
   final DateTime Function() now;
@@ -315,17 +315,7 @@ class DemoPeriodCheckReader implements PeriodCheckReader {
     DateTime start,
     DateTime end,
   ) async {
-    final on = effectiveFeatures(
-      resolveEnabledFeatures(
-        space.workspaces.workspaces
-                .where((w) => w.id == workspaceId)
-                .firstOrNull
-                ?.featureFlags ??
-            const {},
-      ),
-    );
-    if (!on.contains(WorkspaceFeature.accountingPeriods) &&
-        !on.contains(WorkspaceFeature.accountingConnectors)) {
+    if (!space.workspaces.keepsFileLog(workspaceId)) {
       return const {
         'state': 'unavailable',
         'reason': 'exports_not_logged',

@@ -69,6 +69,7 @@
 # review {"path":"test/core/ui/adaptive/long_task_page_test.dart","before":17,"after":19,"invariant":"a named start takes the focus once it can be used, unless the person has moved on: the page settles before the start is there, then once after it can be used, before the focus is read","cost":"one test, two pages, under 1 s locally"}
 # review {"path":"test/features/money/goods_delivery_section_test.dart","before":0,"after":12,"invariant":"the delivery sheet of an order on a phone and at the desk: the page settles, the sheet opens and the delivery is recorded or refused, each settled once before the fields, the rows or the refusal are read","cost":"four tests at two sizes, a few seconds locally"}
 # review {"path":"test/features/money/bank_line_allocations_test.dart","before":0,"after":12,"invariant":"a split receipt is undone invoice by invoice as a person does it: the movement, its breakdown, the reason and the reloaded list, the refusal in words, and the way on to the match of the rest; each step settles once before the next is read","cost":"8 widget tests in 3 s locally"}
+# review {"path":"test/features/money/accountant_handoff_flow_test.dart","before":11,"after":12,"invariant":"a business that keeps a book saves its year: the save reads the check again, writes the folder and records the file, settled once before the folder and the record are read","cost":"one test, under 1 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -121,7 +122,7 @@
 22 test/features/members/member_page_test.dart
 59 test/features/members/members_screen_test.dart
 10 test/features/money/account_activity_test.dart
-11 test/features/money/accountant_handoff_flow_test.dart
+12 test/features/money/accountant_handoff_flow_test.dart
 11 test/features/money/asset_register_test.dart
 11 test/features/money/asset_valuations_screen_test.dart
 18 test/features/money/bank/bank_line_closes_test.dart
