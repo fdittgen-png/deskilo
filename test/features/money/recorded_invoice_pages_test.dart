@@ -7,10 +7,8 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/presentation/invoicing/assign_payment_sheet.dart';
-import 'package:deskilo/features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_live_pages.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoicing_reads.dart';
-import 'package:deskilo/features/money/presentation/invoicing/payments_to_match_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/invoices_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/register_payment_sheet.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -66,14 +64,7 @@ final _pages = <String, _Way>{
   'the customer page': (path: '/invoices/customer/member-1', open: null, then: null),
   'the invoice page': (path: '/invoices/inv-1', open: null, then: null),
   'the invoice register': (path: '/invoice-register', open: null, then: null),
-  'payments to match': (
-    path: null,
-    open: (
-      run: (context, ref) => CustomerActions(context, ref).paymentsToMatch('member-1'),
-      at: find.byType(PaymentsToMatchScreen),
-    ),
-    then: null,
-  ),
+  'payments to match': (path: '/invoices/to-match/member-1', open: null, then: null),
   'assign a payment': (
     path: null,
     open: (

@@ -9656,6 +9656,7 @@ const Set<String> uiRoutes = {
   '/invoices',
   '/invoices/:id',
   '/invoices/customer/:id',
+  '/invoices/to-match/:id',
   '/invoice-register',
   '/einvoice-config',
   '/documents',
