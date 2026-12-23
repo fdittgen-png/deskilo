@@ -7,8 +7,6 @@ import 'dart:async';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_statements_screen.dart';
-import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show sessionBookingPortProvider;
-import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show SupplierPartyMember, SupplierRepository;
