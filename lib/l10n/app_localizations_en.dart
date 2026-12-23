@@ -11317,6 +11317,62 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get creditCheckAction => 'Check the amounts';
+
+  @override
+  String get creditCheckChange => 'Change the entries';
+
+  @override
+  String get creditCheckChanged =>
+      'The amounts have changed meanwhile and nothing was issued. Please check them again.';
+
+  @override
+  String get creditCheckFailed =>
+      'The amounts could not be read, so nothing can be issued yet. Please try again.';
+
+  @override
+  String creditCheckGoodsBack(String places) {
+    return 'The goods go back to $places';
+  }
+
+  @override
+  String get creditCheckGoodsKept => 'The customer keeps the goods';
+
+  @override
+  String creditCheckGoodsTo(String place) {
+    return 'The goods go to $place';
+  }
+
+  @override
+  String get creditCheckLines => 'What is credited';
+
+  @override
+  String get creditCheckPayBack => 'To pay back';
+
+  @override
+  String get creditCheckStillDue => 'Still to pay after it';
+
+  @override
+  String creditCheckTitle(String number) {
+    return 'Check the credit note for $number';
+  }
+
+  @override
+  String get creditGoodsCustomer => 'The customer keeps them';
+
+  @override
+  String get creditGoodsLabel => 'Where do the goods go?';
+
+  @override
+  String get creditGoodsOrigin => 'Back to their place';
+
+  @override
+  String get creditGoodsPlace => 'Another place';
+
+  @override
+  String get creditGoodsPlacesFailed => 'The stock places could not be read.';
+
+  @override
   String get creditMoveAction => 'Move to another member';
 
   @override
@@ -11346,6 +11402,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditMoveTitle => 'Move this payment';
+
+  @override
+  String get creditOffAsk =>
+      'A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?';
+
+  @override
+  String get creditOffEntry => 'Issue a credit note (switched off)';
+
+  @override
+  String get creditOffSwitch => 'Switch on and go on';
+
+  @override
+  String get creditOffTitle => 'Credit notes are switched off';
+
+  @override
+  String creditOffWho(String right) {
+    return 'The owner of the business can switch credit notes on, or a person with the right “$right”.';
+  }
+
+  @override
+  String get creditReasonDamaged => 'Damaged';
+
+  @override
+  String get creditReasonHelper => 'The customer reads it on the credit note.';
+
+  @override
+  String get creditReasonHint => 'Choose a reason';
+
+  @override
+  String get creditReasonLabel => 'Reason';
+
+  @override
+  String get creditReasonNote => 'Your reason';
+
+  @override
+  String get creditReasonNoteMissing => 'Write the reason in your own words.';
+
+  @override
+  String get creditReasonOther => 'Other reason';
+
+  @override
+  String get creditReasonPriceAgreed => 'Price agreed later';
+
+  @override
+  String creditReasonPrinted(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get creditReasonWrongItem => 'Wrong item';
+
+  @override
+  String get creditRefusedAmount => 'Enter an amount above zero.';
+
+  @override
+  String get creditRefusedApproval =>
+      'A second person has to approve this payout first.';
+
+  @override
+  String get creditRefusedBeyond =>
+      'This is more than is left to pay back. Check the amount again.';
+
+  @override
+  String get creditRefusedClosed =>
+      'This day lies in a closed period of the books. Choose a day in the open period.';
+
+  @override
+  String get creditRefusedDayBefore =>
+      'The day of the payout cannot be before the credit note.';
+
+  @override
+  String get creditRefusedDayFuture =>
+      'The day of the payout cannot be in the future.';
+
+  @override
+  String get creditRefusedGoods => 'Choose where the goods go.';
+
+  @override
+  String get creditRefusedPlace =>
+      'This place takes no goods. Choose another active place of your stock.';
+
+  @override
+  String creditRefusedReasonLong(int max) {
+    return 'The reason is too long. Use at most $max characters.';
+  }
+
+  @override
+  String get creditRefusedWaits =>
+      'A payout of this credit note already waits for approval, or everything is paid back.';
+
+  @override
+  String get creditRefusedWay => 'Choose how the money is paid back.';
 
   @override
   String creditStoryCredited(String number, String amount) {
@@ -17712,7 +17860,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureInvoiceCreditNotesDesc =>
-      'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.';
+      'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits go back to the stock or stay with the customer, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.';
 
   @override
   String get featureInvoiceCreditNotesTitle => 'Credit notes for invoices';
@@ -22984,7 +23132,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteIntro =>
-      'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.';
+      'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT.';
 
   @override
   String invoiceCreditNoteIssued(String number) {
@@ -61420,6 +61568,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceXmlImportSuccess => 'Workspace imported.';
+
+  @override
+  String writeoffAmountDue(String amount) {
+    return 'Still to pay, to be written off: $amount';
+  }
+
+  @override
+  String get writeoffAmountUnread =>
+      'The amount still due could not be read, so no write-off can be requested yet. Please try again.';
 
   @override
   String get xeroInvoiceAccountCode => 'Sales account code';

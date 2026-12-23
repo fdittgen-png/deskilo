@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4558 A2 -- the credit note of an issued standalone invoice from its More
-// menu, on a phone (390) and a desktop window (1440): offered while a line has
+// The credit note of an issued standalone invoice from its More menu, on a phone
+// (390), a tablet (768) and a desktop window (1440): the entries, then the check
+// with the server's amounts, without which nothing is issued; offered while a line has
 // something left and the feature is on, never beside Cancel once credited; the
 // quantities are bounded before anything is sent; a refusal is worded; and a
 // lost answer is looked for, then the same lines go again under the SAME
@@ -16,11 +17,16 @@ import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page_parts.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -102,9 +108,38 @@ Receivable _receivable() => Receivable(
   dueOn: DateTime(2026, 12, 30),
 );
 
+/// The server's figures of one mug of three, with what is left to pay.
+CreditNotePreview _figures({int due = 224000, int back = 0}) => CreditNotePreview(
+  netCents: 100000,
+  vatCents: 20000,
+  totalCents: 120000,
+  currency: 'EUR',
+  stillDueCents: due,
+  refundDueCents: back,
+  hasGoods: true,
+  goodsPlaces: const [(id: 'p-1', name: 'Main store')],
+);
+
+StockPlaceConfig _place(String id, String name, {bool active = true, bool virtual = false}) => StockPlaceConfig(
+  id: id,
+  revision: 1,
+  kind: virtual ? 'loss' : 'site',
+  code: id.toUpperCase(),
+  name: name,
+  barcode: null,
+  parentId: null,
+  active: active,
+  virtual: virtual,
+);
+
 class _Commands implements StandaloneInvoiceCommands {
   final List<String> sent = [];
+  final List<String> reasons = [];
+  final List<CreditNoteGoods?> goodsSent = [];
+  final List<CreditNoteGoods?> goodsAsked = [];
   Object? failWith;
+  Object? previewFailsWith;
+  CreditNotePreview figures = _figures();
 
   @override
   Future<CreditNotePreview> previewCreditNote({
@@ -112,7 +147,12 @@ class _Commands implements StandaloneInvoiceCommands {
     required String invoiceId,
     required List<({String lineId, String quantity})> lines,
     CreditNoteGoods? goods,
-  }) => throw UnimplementedError();
+  }) async {
+    goodsAsked.add(goods);
+    final e = previewFailsWith;
+    if (e != null) Error.throwWithStackTrace(e, StackTrace.current);
+    return figures;
+  }
 
   @override
   Future<StandaloneIssued> issueCreditNote({
@@ -123,6 +163,8 @@ class _Commands implements StandaloneInvoiceCommands {
     String? reason,
     CreditNoteGoods? goods,
   }) async {
+    reasons.add(reason ?? '');
+    goodsSent.add(goods);
     sent.add(
       '$requestId|${lines.map((l) => '${l.lineId}:${l.quantity}').join(',')}',
     );
@@ -157,13 +199,18 @@ class _Commands implements StandaloneInvoiceCommands {
   }) => throw UnimplementedError();
 }
 
-const _sizes = {'phone': Size(390, 1200), 'desktop': Size(1440, 1000)};
+const _sizes = {
+  'phone': Size(390, 1200),
+  'tablet': Size(768, 1100),
+  'desktop': Size(1440, 1000),
+};
 
 Future<_Commands> _pump(
   WidgetTester tester,
   Size size, {
   List<Invoice>? invoices,
   bool featureOn = true,
+  Locale? locale,
 }) async {
   final commands = _Commands();
   await pumpApp(
@@ -175,6 +222,7 @@ Future<_Commands> _pump(
       ),
     ),
     size: size,
+    locale: locale ?? const Locale('en'),
     overrides: [
       ...standardTestOverrides(),
       invoiceMatchesProvider.overrideWith((ref) async => const {}),
@@ -186,6 +234,14 @@ Future<_Commands> _pump(
         WorkspaceFeature.standaloneInvoicing,
         if (featureOn) WorkspaceFeature.invoiceCreditNotes,
       }),
+      stockPlaceConfigsProvider('ws-1').overrideWith(
+        (ref) async => [
+          _place('p-1', 'Main store'),
+          _place('p-2', 'Repairs'),
+          _place('p-3', 'Old store', active: false),
+          _place('p-4', 'Losses', virtual: true),
+        ],
+      ),
       creditNoteIssuanceProvider.overrideWithValue(
         CreditNoteIssuance(commands, DemoMoney().invoiceQueries),
       ),
@@ -200,6 +256,27 @@ Future<_Commands> _pump(
 Future<void> _openSheet(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('invoice-more-credit-note')));
   await tester.pumpAndSettle();
+}
+
+/// Chooses the reason [code] from the list.
+Future<void> _reason(WidgetTester tester, String code) async {
+  await _tap(tester, 'invoice-credit-reason');
+  await tester.tap(find.byKey(ValueKey('invoice-credit-reason-$code')).last);
+  await tester.pumpAndSettle();
+}
+
+/// Presses the control under [key], brought into sight first.
+Future<void> _tap(WidgetTester tester, String key) async {
+  await tester.ensureVisible(find.byKey(ValueKey(key)));
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
+
+/// From the opened entries to the check: one mug, for [reason].
+Future<void> _toCheck(WidgetTester tester, {String reason = 'wrong_item'}) async {
+  await tester.enterText(_qty, '1');
+  await _reason(tester, reason);
+  await _tap(tester, 'invoice-credit-check');
 }
 
 Future<void> _submit(WidgetTester tester) async {
@@ -233,10 +310,31 @@ void main() {
           await _openSheet(tester);
           expect(find.text('Credit note for F-1'), findsOneWidget);
           expect(find.textContaining('up to 3 pc'), findsOneWidget);
-          await tester.enterText(_qty, '1');
+          await _toCheck(tester);
+          expect(commands.sent, isEmpty);
+          expect(find.text('Check the credit note for F-1'), findsOneWidget);
+          expect(find.text('Mugs: 1 pc'), findsOneWidget);
+          expect(find.text('Reason: Wrong item'), findsOneWidget);
+          expect(find.text('The goods go back to Main store'), findsOneWidget);
+          expect(find.textContaining('1,000.00'), findsOneWidget);
+          expect(find.textContaining('200.00'), findsWidgets);
+          expect(find.textContaining('1,200.00'), findsOneWidget);
+          expect(find.text('Still to pay after it'), findsOneWidget);
+          expect(find.textContaining('2,240.00'), findsOneWidget);
+          expect(find.text('To pay back'), findsNothing);
+          final lines = tester.getRect(find.byKey(const ValueKey('invoice-credit-check-lines')));
+          final amounts = tester.getRect(find.byKey(const ValueKey('invoice-credit-check-amounts')));
+          if (size.width < 600) {
+            expect(amounts.top, greaterThanOrEqualTo(lines.bottom));
+          } else {
+            expect(amounts.left, greaterThanOrEqualTo(lines.right));
+            expect(amounts.top, lines.top);
+          }
           await _submit(tester);
           expect(commands.sent, hasLength(1));
           expect(commands.sent.single, endsWith('|l-1:1'));
+          expect(commands.reasons.single, 'wrong_item');
+          expect(commands.goodsSent.single, const CreditNoteGoods(CreditGoodsTo.origin));
           expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
         },
       );
@@ -247,7 +345,9 @@ void main() {
           final commands = await _pump(tester, size);
           await _openSheet(tester);
           await tester.enterText(_qty, '4');
-          await _submit(tester);
+          await _tap(tester, 'invoice-credit-check');
+          expect(find.text('Choose a reason.'), findsOneWidget);
+          expect(commands.goodsAsked, isEmpty);
           expect(
             find.text('At most 3 pc can still be credited.'),
             findsOneWidget,
@@ -277,8 +377,9 @@ void main() {
             details: '{"reason": "voided"}',
           );
           await _openSheet(tester);
-          await tester.enterText(_qty, '1');
+          await _toCheck(tester);
           await _submit(tester);
+          expect(commands.goodsAsked, hasLength(3), reason: 'the figures are read afresh');
           expect(
             find.text(
               'This invoice was marked erroneous meanwhile, so it can no longer be credited.',
@@ -299,7 +400,7 @@ void main() {
             'null',
           );
           await _openSheet(tester);
-          await tester.enterText(_qty, '1');
+          await _toCheck(tester);
           // the sheet keeps its saving mark turning under the dialog: step the frames
           await tester.ensureVisible(
             find.byKey(const ValueKey('invoice-credit-submit')),
@@ -326,13 +427,9 @@ void main() {
             findsOneWidget,
           );
           expect(
-            tester
-                .widget<TextField>(
-                  find.descendant(of: _qty, matching: find.byType(TextField)),
-                )
-                .enabled,
-            isFalse,
-            reason: 'the lines are locked until the answer is known',
+            find.byKey(const ValueKey('invoice-credit-change')),
+            findsNothing,
+            reason: 'nothing is changed until the answer is known',
           );
           commands.failWith = null;
           await _submit(tester);
@@ -372,13 +469,144 @@ void main() {
     },
   );
 
-  testWidgets('with the feature off, no credit note is offered', (
-    tester,
-  ) async {
-    await _pump(tester, _sizes['phone']!, featureOn: false);
-    expect(
-      find.byKey(const ValueKey('invoice-more-credit-note')),
-      findsNothing,
-    );
+  testWidgets('damaged goods stay with the customer unless chosen otherwise by hand', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    await _openSheet(tester);
+    await _toCheck(tester, reason: 'damaged');
+    expect(find.text('The customer keeps the goods'), findsOneWidget);
+    await _tap(tester, 'invoice-credit-change');
+    expect(find.text('1'), findsOneWidget, reason: 'what was typed is kept');
+    await _tap(tester, 'invoice-credit-goods-place');
+    await _tap(tester, 'invoice-credit-check');
+    expect(find.text('Choose a place.'), findsWidgets);
+    await _tap(tester, 'invoice-credit-place');
+    expect(find.textContaining('Old store'), findsNothing);
+    expect(find.textContaining('Losses'), findsNothing);
+    await tester.tap(find.textContaining('Repairs').last);
+    await tester.pumpAndSettle();
+    await _reason(tester, 'wrong_item');
+    await _reason(tester, 'damaged');
+    await _tap(tester, 'invoice-credit-check');
+    expect(find.textContaining('The goods go to '), findsOneWidget);
+    await _submit(tester);
+    expect(commands.goodsSent.single, const CreditNoteGoods(CreditGoodsTo.place, placeId: 'p-2'));
   });
+
+  testWidgets('a reason of one\'s own needs its words, and is sent as written', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    await _openSheet(tester);
+    await _toCheck(tester, reason: 'other');
+    expect(find.text('Write the reason in your own words.'), findsOneWidget);
+    expect(commands.goodsAsked, isEmpty);
+    await tester.enterText(find.byKey(const ValueKey('invoice-credit-reason-note')), 'Two mugs too many');
+    await _tap(tester, 'invoice-credit-check');
+    expect(find.text('Reason: Two mugs too many'), findsOneWidget);
+    await _submit(tester);
+    expect(commands.reasons.single, 'Two mugs too many');
+  });
+
+  testWidgets('without the figures there is no check, and nothing is issued', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    commands.previewFailsWith = const JsonShapeException('rpc', 'net_cents', 'int', 'null');
+    await _openSheet(tester);
+    await _toCheck(tester);
+    expect(find.textContaining('The amounts could not be read'), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-credit-submit')), findsNothing);
+    commands.previewFailsWith = null;
+    await _tap(tester, 'invoice-credit-check');
+    // the figures fail once more, right before the issue
+    commands.previewFailsWith = const JsonShapeException('rpc', 'net_cents', 'int', 'null');
+    await _submit(tester);
+    expect(find.byKey(const ValueKey('invoice-credit-check-amounts')), findsNothing);
+    expect(commands.sent, isEmpty);
+  });
+
+  testWidgets('amounts that changed meanwhile are shown again before anything is issued', (tester) async {
+    final commands = await _pump(tester, _sizes['phone']!);
+    await _openSheet(tester);
+    await _toCheck(tester);
+    commands.figures = _figures(due: 0, back: 120000);
+    await _submit(tester);
+    expect(find.textContaining('The amounts have changed meanwhile'), findsOneWidget);
+    expect(find.text('To pay back'), findsOneWidget);
+    expect(find.text('Still to pay after it'), findsNothing);
+    expect(commands.sent, isEmpty);
+    await _submit(tester);
+    expect(commands.sent, hasLength(1));
+  });
+
+  testWidgets('switched off, the owner switches credit notes on from the entry and goes on', (tester) async {
+    final business = await _pumpOff(tester, {WorkspacePermission.workspaceSettings});
+    expect(find.text('Credit notes are switched off'), findsOneWidget);
+    await _tap(tester, 'credit-notes-off-switch');
+    // the consent every feature under test asks for
+    await _tap(tester, 'feature-opt-in-confirm');
+    expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isTrue);
+    expect(business.workspaces.single.featureFlags[WorkspaceFeature.standaloneInvoicing.dbKey], isTrue);
+    expect(find.text('Credit note for F-1'), findsOneWidget);
+  });
+
+  testWidgets('switched off, someone who may not switch it on is told who can', (tester) async {
+    final business = await _pumpOff(tester, {WorkspacePermission.issueInvoices});
+    expect(find.textContaining('The owner of the business can switch credit notes on'), findsOneWidget);
+    expect(find.byKey(const ValueKey('credit-notes-off-switch')), findsNothing);
+    await _tap(tester, 'credit-notes-off-close');
+    expect(business.workspaces.single.featureFlags[WorkspaceFeature.invoiceCreditNotes.dbKey], isNot(isTrue));
+    expect(find.text('Credit note for F-1'), findsNothing);
+  });
+
+  for (final language in ['en', 'de', 'fr', 'es', 'it']) {
+    testWidgets('no label of the two steps is cut on a phone in $language', (tester) async {
+      await _pump(tester, _sizes['phone']!, locale: Locale(language));
+      await _openSheet(tester);
+      _expectUncut(tester);
+      await _toCheck(tester, reason: 'damaged');
+      _expectUncut(tester);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}
+
+/// Pumps the menu over a business whose stored features decide, credit notes
+/// off, for someone with [permissions].
+Future<FakeWorkspaceRepository> _pumpOff(WidgetTester tester, Set<WorkspacePermission> permissions) async {
+  final business = FakeWorkspaceRepository.withWorkspace();
+  final commands = _Commands();
+  await pumpApp(
+    tester,
+    Scaffold(
+      body: Consumer(
+        builder: (context, ref, _) {
+          ref.watch(currentWorkspaceProvider);
+          return InvoiceMoreMenu(invoice: _sale, receivable: _receivable());
+        },
+      ),
+    ),
+    size: _sizes['phone'],
+    overrides: [
+      ...standardTestOverrides(workspace: business),
+      myPermissionsProvider.overrideWithValue(permissions),
+      invoiceMatchesProvider.overrideWith((ref) async => const {}),
+      invoicesProvider.overrideWith((ref) async => [_sale]),
+      creditNoteIssuanceProvider.overrideWithValue(
+        CreditNoteIssuance(commands, DemoMoney().invoiceQueries),
+      ),
+    ],
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('invoice-page-more')));
+  await tester.pumpAndSettle();
+  expect(find.text('Issue a credit note (switched off)'), findsOneWidget);
+  await _openSheet(tester);
+  return business;
+}
+
+/// Every text on screen shows all of its words.
+void _expectUncut(WidgetTester tester) {
+  for (final e in find.byType(RichText).evaluate()) {
+    final box = e.renderObject;
+    if (box is RenderParagraph) {
+      expect(box.didExceedMaxLines, isFalse, reason: box.text.toPlainText());
+    }
+  }
 }

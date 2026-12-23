@@ -6052,6 +6052,22 @@
   "createHostUnreadable": "Esta versión no puede leer el estado de este alojamiento. Actualice la aplicación y vuelva a elegirlo.",
   "createHostUnverified": "Su identidad no se puede verificar allí",
   "createOnHostBanner": "Este espacio se creará en {host}.",
+  "creditCheckAction": "Comprobar los importes",
+  "creditCheckChange": "Cambiar los datos",
+  "creditCheckChanged": "Los importes han cambiado entretanto y no se ha emitido nada. Compruébelos de nuevo.",
+  "creditCheckFailed": "No se pudieron leer los importes, así que todavía no se puede emitir nada. Inténtelo de nuevo.",
+  "creditCheckGoodsBack": "Los productos vuelven a {places}",
+  "creditCheckGoodsKept": "El cliente se queda los productos",
+  "creditCheckGoodsTo": "Los productos van a {place}",
+  "creditCheckLines": "Lo que se abona",
+  "creditCheckPayBack": "Por devolver",
+  "creditCheckStillDue": "Queda por pagar después",
+  "creditCheckTitle": "Comprobar la rectificativa de {number}",
+  "creditGoodsCustomer": "El cliente se los queda",
+  "creditGoodsLabel": "¿Adónde van los productos?",
+  "creditGoodsOrigin": "De vuelta a su lugar",
+  "creditGoodsPlace": "Otro lugar",
+  "creditGoodsPlacesFailed": "No se pudieron leer los lugares del almacén.",
   "creditMoveAction": "Mover a otro miembro",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6092,6 +6108,32 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Una factura rectificativa corrige una factura emitida y reduce lo que queda por pagar. ¿Activar las rectificativas para su empresa y continuar?",
+  "creditOffEntry": "Emitir una rectificativa (desactivado)",
+  "creditOffSwitch": "Activar y continuar",
+  "creditOffTitle": "Las facturas rectificativas están desactivadas",
+  "creditOffWho": "El propietario de la empresa puede activar las rectificativas, o una persona con el derecho «{right}».",
+  "creditReasonDamaged": "Dañado",
+  "creditReasonHelper": "El cliente lo lee en la rectificativa.",
+  "creditReasonHint": "Elegir un motivo",
+  "creditReasonLabel": "Motivo",
+  "creditReasonNote": "Su motivo",
+  "creditReasonNoteMissing": "Escriba el motivo con sus propias palabras.",
+  "creditReasonOther": "Otro motivo",
+  "creditReasonPriceAgreed": "Precio acordado después",
+  "creditReasonPrinted": "Motivo: {reason}",
+  "creditReasonWrongItem": "Artículo equivocado",
+  "creditRefusedAmount": "Introduzca un importe mayor que cero.",
+  "creditRefusedApproval": "Otra persona debe aprobar antes esta devolución.",
+  "creditRefusedBeyond": "Es más de lo que queda por devolver. Compruebe de nuevo el importe.",
+  "creditRefusedClosed": "Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.",
+  "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
+  "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
+  "creditRefusedGoods": "Elija adónde van los productos.",
+  "creditRefusedPlace": "Este lugar no admite productos. Elija otro lugar activo de su almacén.",
+  "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
+  "creditRefusedWaits": "Una devolución de esta rectificativa ya espera aprobación, o todo está devuelto.",
+  "creditRefusedWay": "Elija cómo se devuelve el dinero.",
   "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
   "creditStoryPaidBack": "{amount} devueltos",
@@ -10016,7 +10058,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
+  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al stock o se quedan con el cliente, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -12611,7 +12653,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.",
+  "invoiceCreditNoteIntro": "Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -34463,6 +34505,8 @@
   "workspaceXmlImportReservationsError": "Este espacio ya tiene reservas, por lo que su plano no se puede sustituir. Solo se puede importar antes de la primera reserva.",
   "workspaceXmlImportSubtitle": "Restaurar los ajustes y el plano desde un archivo exportado. Sustituye el plano actual.",
   "workspaceXmlImportSuccess": "Espacio importado.",
+  "writeoffAmountDue": "Queda por pagar, se cancelará: {amount}",
+  "writeoffAmountUnread": "No se pudo leer lo que queda por pagar, así que todavía no se puede pedir la cancelación. Inténtelo de nuevo.",
   "xeroInvoiceAccountCode": "Código de la cuenta de ventas",
   "xeroInvoiceAccountsIntro": "Xero importa estas facturas como borradores: apruébelas en Xero. La cuenta de ventas y los tipos impositivos son los de su organización: copie sus nombres de Xero.",
   "xeroInvoiceAccountsTitle": "Exportación Xero",

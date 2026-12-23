@@ -28,6 +28,7 @@ import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import 'credit_note_switch_on.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
 import 'invoicing_words.dart';
@@ -386,9 +387,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
     // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
     // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
     // and Cancel stays as before: the server refuses a credited invoice in words.
-    final credit = all != null &&
-        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes) &&
-        creditableLines(invoice, all).isNotEmpty;
+    final credit = all != null && creditableLines(invoice, all).isNotEmpty;
+    final creditOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes);
     final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
     if (!(open || partly || awaitsReplacement || credit)) return const [];
     return [
@@ -402,8 +402,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
       if (credit)
         (
           'invoice-more-credit-note',
-          l.invoiceCreditNoteAction,
-          () => InvoiceCreditNoteSheet(context, ref, invoice, all).show(),
+          creditOn ? l.invoiceCreditNoteAction : l.creditOffEntry,
+          () => _creditNote(context, ref, all, on: creditOn),
         ),
       if (cancel) ...[
         (
@@ -424,6 +424,19 @@ class InvoiceMoreMenu extends ConsumerWidget {
           () => requestInvoiceWriteoffDialog(context, ref, invoice),
         ),
     ];
+  }
+
+  /// Opens the credit note against [all]; while credit notes are not [on],
+  /// after they were switched on right here.
+  Future<void> _creditNote(
+    BuildContext context,
+    WidgetRef ref,
+    Iterable<Invoice> all, {
+    required bool on,
+  }) async {
+    if (!on && !await switchCreditNotesOn(context, ref)) return;
+    if (!context.mounted) return;
+    await InvoiceCreditNoteSheet(context, ref, invoice, all).show();
   }
 
   /// The entries in their worded sections; a header has no action.

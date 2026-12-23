@@ -11,6 +11,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/invoice_balance.dart';
+import 'credit_note_words.dart';
 
 /// The documents [InvoiceCreditStory] tells of, seen from one of them: the
 /// invoice a credit note credits, or the live credit notes of an invoice,
@@ -114,7 +115,7 @@ class InvoiceCreditStory extends StatelessWidget {
   List<Widget> _facts(BuildContext context, Invoice note) {
     final reason = note.correctionReason.trim();
     return [
-      if (reason.isNotEmpty) Text(context.l10n.tillDaySessionReason(reason)),
+      if (reason.isNotEmpty) Text(context.l10n.tillDaySessionReason(creditNoteReasonText(context.l10n, reason))),
       if (_refund(context, note) case final refund?) Text(refund),
     ];
   }

@@ -11404,6 +11404,63 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get creditCheckAction => 'Controllare gli importi';
+
+  @override
+  String get creditCheckChange => 'Modificare i dati';
+
+  @override
+  String get creditCheckChanged =>
+      'Gli importi sono cambiati nel frattempo e non è stato emesso nulla. Li controlli di nuovo.';
+
+  @override
+  String get creditCheckFailed =>
+      'Non è stato possibile leggere gli importi, quindi non si può ancora emettere nulla. Riprovi.';
+
+  @override
+  String creditCheckGoodsBack(String places) {
+    return 'La merce torna a $places';
+  }
+
+  @override
+  String get creditCheckGoodsKept => 'Il cliente tiene la merce';
+
+  @override
+  String creditCheckGoodsTo(String place) {
+    return 'La merce va a $place';
+  }
+
+  @override
+  String get creditCheckLines => 'Che cosa si accredita';
+
+  @override
+  String get creditCheckPayBack => 'Da rimborsare';
+
+  @override
+  String get creditCheckStillDue => 'Ancora da pagare dopo';
+
+  @override
+  String creditCheckTitle(String number) {
+    return 'Controllare la nota di credito per $number';
+  }
+
+  @override
+  String get creditGoodsCustomer => 'Il cliente la tiene';
+
+  @override
+  String get creditGoodsLabel => 'Dove va la merce?';
+
+  @override
+  String get creditGoodsOrigin => 'Di nuovo al suo posto';
+
+  @override
+  String get creditGoodsPlace => 'Un altro posto';
+
+  @override
+  String get creditGoodsPlacesFailed =>
+      'Non è stato possibile leggere i posti del magazzino.';
+
+  @override
   String get creditMoveAction => 'Sposta a un altro membro';
 
   @override
@@ -11434,6 +11491,98 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creditMoveTitle => 'Sposta questo pagamento';
+
+  @override
+  String get creditOffAsk =>
+      'Una nota di credito corregge una fattura emessa e riduce quanto resta da pagare. Attivare le note di credito per la Sua azienda e continuare?';
+
+  @override
+  String get creditOffEntry => 'Emettere una nota di credito (disattivato)';
+
+  @override
+  String get creditOffSwitch => 'Attivare e continuare';
+
+  @override
+  String get creditOffTitle => 'Le note di credito sono disattivate';
+
+  @override
+  String creditOffWho(String right) {
+    return 'Il titolare dell’azienda può attivare le note di credito, oppure una persona con il diritto «$right».';
+  }
+
+  @override
+  String get creditReasonDamaged => 'Danneggiato';
+
+  @override
+  String get creditReasonHelper => 'Il cliente lo legge sulla nota di credito.';
+
+  @override
+  String get creditReasonHint => 'Scegliere un motivo';
+
+  @override
+  String get creditReasonLabel => 'Motivo';
+
+  @override
+  String get creditReasonNote => 'Il Suo motivo';
+
+  @override
+  String get creditReasonNoteMissing => 'Scriva il motivo con parole Sue.';
+
+  @override
+  String get creditReasonOther => 'Altro motivo';
+
+  @override
+  String get creditReasonPriceAgreed => 'Prezzo concordato in seguito';
+
+  @override
+  String creditReasonPrinted(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get creditReasonWrongItem => 'Articolo sbagliato';
+
+  @override
+  String get creditRefusedAmount => 'Inserisca un importo maggiore di zero.';
+
+  @override
+  String get creditRefusedApproval =>
+      'Una seconda persona deve prima approvare questo rimborso.';
+
+  @override
+  String get creditRefusedBeyond =>
+      'È più di quanto resta da rimborsare. Controlli di nuovo l’importo.';
+
+  @override
+  String get creditRefusedClosed =>
+      'Questo giorno è in un periodo chiuso della contabilità. Scelga un giorno del periodo aperto.';
+
+  @override
+  String get creditRefusedDayBefore =>
+      'Il giorno del rimborso non può precedere la nota di credito.';
+
+  @override
+  String get creditRefusedDayFuture =>
+      'Il giorno del rimborso non può essere nel futuro.';
+
+  @override
+  String get creditRefusedGoods => 'Scelga dove va la merce.';
+
+  @override
+  String get creditRefusedPlace =>
+      'Questo posto non accetta merce. Scelga un altro posto attivo del Suo magazzino.';
+
+  @override
+  String creditRefusedReasonLong(int max) {
+    return 'Il motivo è troppo lungo. Usi al massimo $max caratteri.';
+  }
+
+  @override
+  String get creditRefusedWaits =>
+      'Un rimborso di questa nota di credito attende già l’approvazione, oppure tutto è rimborsato.';
+
+  @override
+  String get creditRefusedWay => 'Scelga come viene rimborsato il denaro.';
 
   @override
   String creditStoryCredited(String number, String amount) {
@@ -17867,7 +18016,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureInvoiceCreditNotesDesc =>
-      'Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.';
+      'Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita tornano in magazzino o restano al cliente, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.';
 
   @override
   String get featureInvoiceCreditNotesTitle => 'Note di credito sulle fatture';
@@ -23181,7 +23330,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteIntro =>
-      'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.';
+      'Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA.';
 
   @override
   String invoiceCreditNoteIssued(String number) {
@@ -62003,6 +62152,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspaceXmlImportSuccess => 'Spazio importato.';
+
+  @override
+  String writeoffAmountDue(String amount) {
+    return 'Ancora da pagare, da stornare: $amount';
+  }
+
+  @override
+  String get writeoffAmountUnread =>
+      'Non è stato possibile leggere quanto resta da pagare, quindi non si può ancora chiedere lo storno. Riprovi.';
 
   @override
   String get xeroInvoiceAccountCode => 'Codice del conto ricavi';

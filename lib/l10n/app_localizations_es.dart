@@ -11386,6 +11386,63 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get creditCheckAction => 'Comprobar los importes';
+
+  @override
+  String get creditCheckChange => 'Cambiar los datos';
+
+  @override
+  String get creditCheckChanged =>
+      'Los importes han cambiado entretanto y no se ha emitido nada. Compruébelos de nuevo.';
+
+  @override
+  String get creditCheckFailed =>
+      'No se pudieron leer los importes, así que todavía no se puede emitir nada. Inténtelo de nuevo.';
+
+  @override
+  String creditCheckGoodsBack(String places) {
+    return 'Los productos vuelven a $places';
+  }
+
+  @override
+  String get creditCheckGoodsKept => 'El cliente se queda los productos';
+
+  @override
+  String creditCheckGoodsTo(String place) {
+    return 'Los productos van a $place';
+  }
+
+  @override
+  String get creditCheckLines => 'Lo que se abona';
+
+  @override
+  String get creditCheckPayBack => 'Por devolver';
+
+  @override
+  String get creditCheckStillDue => 'Queda por pagar después';
+
+  @override
+  String creditCheckTitle(String number) {
+    return 'Comprobar la rectificativa de $number';
+  }
+
+  @override
+  String get creditGoodsCustomer => 'El cliente se los queda';
+
+  @override
+  String get creditGoodsLabel => '¿Adónde van los productos?';
+
+  @override
+  String get creditGoodsOrigin => 'De vuelta a su lugar';
+
+  @override
+  String get creditGoodsPlace => 'Otro lugar';
+
+  @override
+  String get creditGoodsPlacesFailed =>
+      'No se pudieron leer los lugares del almacén.';
+
+  @override
   String get creditMoveAction => 'Mover a otro miembro';
 
   @override
@@ -11415,6 +11472,99 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditMoveTitle => 'Mover este pago';
+
+  @override
+  String get creditOffAsk =>
+      'Una factura rectificativa corrige una factura emitida y reduce lo que queda por pagar. ¿Activar las rectificativas para su empresa y continuar?';
+
+  @override
+  String get creditOffEntry => 'Emitir una rectificativa (desactivado)';
+
+  @override
+  String get creditOffSwitch => 'Activar y continuar';
+
+  @override
+  String get creditOffTitle => 'Las facturas rectificativas están desactivadas';
+
+  @override
+  String creditOffWho(String right) {
+    return 'El propietario de la empresa puede activar las rectificativas, o una persona con el derecho «$right».';
+  }
+
+  @override
+  String get creditReasonDamaged => 'Dañado';
+
+  @override
+  String get creditReasonHelper => 'El cliente lo lee en la rectificativa.';
+
+  @override
+  String get creditReasonHint => 'Elegir un motivo';
+
+  @override
+  String get creditReasonLabel => 'Motivo';
+
+  @override
+  String get creditReasonNote => 'Su motivo';
+
+  @override
+  String get creditReasonNoteMissing =>
+      'Escriba el motivo con sus propias palabras.';
+
+  @override
+  String get creditReasonOther => 'Otro motivo';
+
+  @override
+  String get creditReasonPriceAgreed => 'Precio acordado después';
+
+  @override
+  String creditReasonPrinted(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get creditReasonWrongItem => 'Artículo equivocado';
+
+  @override
+  String get creditRefusedAmount => 'Introduzca un importe mayor que cero.';
+
+  @override
+  String get creditRefusedApproval =>
+      'Otra persona debe aprobar antes esta devolución.';
+
+  @override
+  String get creditRefusedBeyond =>
+      'Es más de lo que queda por devolver. Compruebe de nuevo el importe.';
+
+  @override
+  String get creditRefusedClosed =>
+      'Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.';
+
+  @override
+  String get creditRefusedDayBefore =>
+      'El día de la devolución no puede ser anterior a la rectificativa.';
+
+  @override
+  String get creditRefusedDayFuture =>
+      'El día de la devolución no puede estar en el futuro.';
+
+  @override
+  String get creditRefusedGoods => 'Elija adónde van los productos.';
+
+  @override
+  String get creditRefusedPlace =>
+      'Este lugar no admite productos. Elija otro lugar activo de su almacén.';
+
+  @override
+  String creditRefusedReasonLong(int max) {
+    return 'El motivo es demasiado largo. Use como máximo $max caracteres.';
+  }
+
+  @override
+  String get creditRefusedWaits =>
+      'Una devolución de esta rectificativa ya espera aprobación, o todo está devuelto.';
+
+  @override
+  String get creditRefusedWay => 'Elija cómo se devuelve el dinero.';
 
   @override
   String creditStoryCredited(String number, String amount) {
@@ -17836,7 +17986,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureInvoiceCreditNotesDesc =>
-      'Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.';
+      'Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al stock o se quedan con el cliente, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.';
 
   @override
   String get featureInvoiceCreditNotesTitle => 'Facturas rectificativas';
@@ -23146,7 +23296,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteIntro =>
-      'Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.';
+      'Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA.';
 
   @override
   String invoiceCreditNoteIssued(String number) {
@@ -61889,6 +62039,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspaceXmlImportSuccess => 'Espacio importado.';
+
+  @override
+  String writeoffAmountDue(String amount) {
+    return 'Queda por pagar, se cancelará: $amount';
+  }
+
+  @override
+  String get writeoffAmountUnread =>
+      'No se pudo leer lo que queda por pagar, así que todavía no se puede pedir la cancelación. Inténtelo de nuevo.';
 
   @override
   String get xeroInvoiceAccountCode => 'Código de la cuenta de ventas';

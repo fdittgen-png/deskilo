@@ -14937,6 +14937,85 @@
       }
     }
   },
+  "creditCheckAction": "Check the amounts",
+  "@creditCheckAction": {
+    "description": "Credit note: button of the first step, leads to the check"
+  },
+  "creditCheckChange": "Change the entries",
+  "@creditCheckChange": {
+    "description": "Credit note: button of the check that leads back to the first step"
+  },
+  "creditCheckChanged": "The amounts have changed meanwhile and nothing was issued. Please check them again.",
+  "@creditCheckChanged": {
+    "description": "Credit note: the figures changed between the check and the issue"
+  },
+  "creditCheckFailed": "The amounts could not be read, so nothing can be issued yet. Please try again.",
+  "@creditCheckFailed": {
+    "description": "Credit note: the figures of the check did not arrive"
+  },
+  "creditCheckGoodsBack": "The goods go back to {places}",
+  "@creditCheckGoodsBack": {
+    "description": "Credit note: the check says where the goods go; places are names of stock places",
+    "placeholders": {
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCheckGoodsKept": "The customer keeps the goods",
+  "@creditCheckGoodsKept": {
+    "description": "Credit note: the check says the goods stay with the customer"
+  },
+  "creditCheckGoodsTo": "The goods go to {place}",
+  "@creditCheckGoodsTo": {
+    "description": "Credit note: the check says where the goods go",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "creditCheckLines": "What is credited",
+  "@creditCheckLines": {
+    "description": "Credit note: heading over the credited lines in the check"
+  },
+  "creditCheckPayBack": "To pay back",
+  "@creditCheckPayBack": {
+    "description": "Credit note: amount the business owes the customer after the credit note"
+  },
+  "creditCheckStillDue": "Still to pay after it",
+  "@creditCheckStillDue": {
+    "description": "Credit note: amount the customer still owes on the invoice after the credit note"
+  },
+  "creditCheckTitle": "Check the credit note for {number}",
+  "@creditCheckTitle": {
+    "description": "Credit note: title of the check before a credit note is issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "creditGoodsCustomer": "The customer keeps them",
+  "@creditGoodsCustomer": {
+    "description": "Credit note: choice: the goods stay with the customer"
+  },
+  "creditGoodsLabel": "Where do the goods go?",
+  "@creditGoodsLabel": {
+    "description": "Credit note: heading of the choice where credited goods go"
+  },
+  "creditGoodsOrigin": "Back to their place",
+  "@creditGoodsOrigin": {
+    "description": "Credit note: choice: the goods go back to the stock place they were sold from"
+  },
+  "creditGoodsPlace": "Another place",
+  "@creditGoodsPlace": {
+    "description": "Credit note: choice: the goods go to another stock place"
+  },
+  "creditGoodsPlacesFailed": "The stock places could not be read.",
+  "@creditGoodsPlacesFailed": {
+    "description": "Credit note: shown with a retry button when the places could not be read"
+  },
   "creditMoveAction": "Move to another member",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -14976,6 +15055,125 @@
   "creditMoveTitle": "Move this payment",
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
+  },
+  "creditOffAsk": "A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?",
+  "@creditOffAsk": {
+    "description": "Credit note: question to someone who may switch the feature on"
+  },
+  "creditOffEntry": "Issue a credit note (switched off)",
+  "@creditOffEntry": {
+    "description": "Credit note: entry of the More menu while credit notes are switched off"
+  },
+  "creditOffSwitch": "Switch on and go on",
+  "@creditOffSwitch": {
+    "description": "Credit note: button: switch credit notes on and open the sheet"
+  },
+  "creditOffTitle": "Credit notes are switched off",
+  "@creditOffTitle": {
+    "description": "Credit note: title of the question whether to switch credit notes on"
+  },
+  "creditOffWho": "The owner of the business can switch credit notes on, or a person with the right “{right}”.",
+  "@creditOffWho": {
+    "description": "Credit note: told to someone who may not switch the feature on; right is the name of the permission",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "creditReasonDamaged": "Damaged",
+  "@creditReasonDamaged": {
+    "description": "Credit note: reason of a credit note, also printed on it: the goods are damaged"
+  },
+  "creditReasonHelper": "The customer reads it on the credit note.",
+  "@creditReasonHelper": {
+    "description": "Credit note: under the reason field: it is printed"
+  },
+  "creditReasonHint": "Choose a reason",
+  "@creditReasonHint": {
+    "description": "Credit note: shown in the reason field while none is chosen"
+  },
+  "creditReasonLabel": "Reason",
+  "@creditReasonLabel": {
+    "description": "Credit note: label of the choice why a credit note is issued"
+  },
+  "creditReasonNote": "Your reason",
+  "@creditReasonNote": {
+    "description": "Credit note: field for the reason in one's own words"
+  },
+  "creditReasonNoteMissing": "Write the reason in your own words.",
+  "@creditReasonNoteMissing": {
+    "description": "Credit note: error under the empty field for one's own reason"
+  },
+  "creditReasonOther": "Other reason",
+  "@creditReasonOther": {
+    "description": "Credit note: choice to write the reason in one's own words"
+  },
+  "creditReasonPriceAgreed": "Price agreed later",
+  "@creditReasonPriceAgreed": {
+    "description": "Credit note: reason of a credit note, also printed on it: a lower price was agreed after the invoice"
+  },
+  "creditReasonPrinted": "Reason: {reason}",
+  "@creditReasonPrinted": {
+    "description": "Credit note: line printed on a credit note",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "creditReasonWrongItem": "Wrong item",
+  "@creditReasonWrongItem": {
+    "description": "Credit note: reason of a credit note, also printed on it: another item was delivered than ordered"
+  },
+  "creditRefusedAmount": "Enter an amount above zero.",
+  "@creditRefusedAmount": {
+    "description": "Credit note: refusal: the amount to pay back is not accepted"
+  },
+  "creditRefusedApproval": "A second person has to approve this payout first.",
+  "@creditRefusedApproval": {
+    "description": "Credit note: refusal: the payout waits for a second person"
+  },
+  "creditRefusedBeyond": "This is more than is left to pay back. Check the amount again.",
+  "@creditRefusedBeyond": {
+    "description": "Credit note: refusal: more than is due"
+  },
+  "creditRefusedClosed": "This day lies in a closed period of the books. Choose a day in the open period.",
+  "@creditRefusedClosed": {
+    "description": "Credit note: refusal: the day is inside a closed period of the books"
+  },
+  "creditRefusedDayBefore": "The day of the payout cannot be before the credit note.",
+  "@creditRefusedDayBefore": {
+    "description": "Credit note: refusal: the payout is dated before the credit note"
+  },
+  "creditRefusedDayFuture": "The day of the payout cannot be in the future.",
+  "@creditRefusedDayFuture": {
+    "description": "Credit note: refusal: the payout is dated in the future"
+  },
+  "creditRefusedGoods": "Choose where the goods go.",
+  "@creditRefusedGoods": {
+    "description": "Credit note: refusal: where the goods go is not one of the choices"
+  },
+  "creditRefusedPlace": "This place takes no goods. Choose another active place of your stock.",
+  "@creditRefusedPlace": {
+    "description": "Credit note: refusal: the stock place is not active or not one of the business"
+  },
+  "creditRefusedReasonLong": "The reason is too long. Use at most {max} characters.",
+  "@creditRefusedReasonLong": {
+    "description": "Credit note: refusal: the reason is too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "creditRefusedWaits": "A payout of this credit note already waits for approval, or everything is paid back.",
+  "@creditRefusedWaits": {
+    "description": "Credit note: refusal: a payout waits or nothing is left"
+  },
+  "creditRefusedWay": "Choose how the money is paid back.",
+  "@creditRefusedWay": {
+    "description": "Credit note: refusal: the way of paying back is not accepted"
   },
   "creditStoryCredited": "Credit note {number}: {amount}",
   "@creditStoryCredited": {
@@ -23560,7 +23758,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
+  "featureInvoiceCreditNotesDesc": "Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits go back to the stock or stay with the customer, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -30307,7 +30505,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.",
+  "invoiceCreditNoteIntro": "Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -80145,6 +80343,19 @@
   "workspaceXmlImportSuccess": "Workspace imported.",
   "@workspaceXmlImportSuccess": {
     "description": "Snackbar after a successful XML import (#165)"
+  },
+  "writeoffAmountDue": "Still to pay, to be written off: {amount}",
+  "@writeoffAmountDue": {
+    "description": "Credit note: the write-off question names the amount still due after payments and credit notes",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "writeoffAmountUnread": "The amount still due could not be read, so no write-off can be requested yet. Please try again.",
+  "@writeoffAmountUnread": {
+    "description": "Credit note: the invoices could not be read before a write-off"
   },
   "xeroInvoiceAccountCode": "Sales account code",
   "@xeroInvoiceAccountCode": {

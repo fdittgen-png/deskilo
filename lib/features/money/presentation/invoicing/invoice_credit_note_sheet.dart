@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4558 A2 -- the credit note of an issued standalone invoice: per line, the
-// quantity to credit, never above what the live credit notes left of it. A lost
-// answer is first looked for by its request id; until it is known the lines are
-// locked and a new send is the same attempt, which the server answers with the
-// credit note already made: it never credits twice. Every bound checked here is
-// checked again by the server.
+// The credit note of an issued standalone invoice, in two steps. First per line
+// the quantity to credit, never above what the live credit notes left of it, the
+// reason and where the goods go. Then the check: the amounts the server answers,
+// without which nothing can be issued. A lost answer is first looked for by its
+// request id; until it is known a new send is the same attempt, which the server
+// answers with the credit note already made: it never credits twice. Every bound
+// checked here is checked again by the server.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,7 +21,9 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/credit_note_choices.dart';
 import '../../application/issue_credit_note.dart';
+import '../../domain/credit_note_check.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart';
@@ -28,19 +31,26 @@ import '../../providers/standalone_invoice_providers.dart';
 import '../report_strings_l10n.dart';
 import '../standalone/line_unit_text.dart';
 import '../widgets/command_unknown_dialog.dart';
+import 'credit_note_check_view.dart';
+import 'credit_note_choice_fields.dart';
+import 'credit_note_words.dart';
 
 final _quantityChars = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
 
-/// What is left of [line], with its unit.
-String _leftText(AppLocalizations l10n, CreditableLine line) {
+/// [quantity] of [line] with its unit.
+String _withUnit(AppLocalizations l10n, CreditableLine line, String quantity) {
   final c = line.line.commercial! as CommercialLineV1;
   final unit = lineUnitName(
     l10n,
     code: c.unit.code,
     label: c.unit.label.isEmpty ? null : c.unit.label,
   );
-  return '${line.left.text} $unit';
+  return '$quantity $unit';
 }
+
+/// What is left of [line], with its unit.
+String _leftText(AppLocalizations l10n, CreditableLine line) =>
+    _withUnit(l10n, line, line.left.text);
 
 String? _quantityError(
   AppLocalizations l10n,
@@ -55,17 +65,9 @@ String? _quantityError(
   null => null,
 };
 
-String _refusalText(AppLocalizations l10n, Refusal refusal) =>
-    switch (creditNoteRefusalOf(refusal)) {
-      CreditNoteRefusal.overLeft => l10n.invoiceCreditNoteRefusedOver,
-      CreditNoteRefusal.voided => l10n.invoiceCreditNoteRefusedVoided,
-      CreditNoteRefusal.featureOff => l10n.invoiceCreditNoteRefusedOff,
-      CreditNoteRefusal.other => l10n.invoiceCreditNoteRefusedOther,
-    };
-
-/// The credit note of [invoice], against the [invoices] already read: the
-/// sheet's lines, what was typed and the attempt whose answer did not come,
-/// sent again as it was, the lines locked until it is known.
+/// The credit note of [invoice], against the [invoices] already read: what was
+/// entered, the figures of the check, and the attempt whose answer did not come,
+/// sent again as it was.
 class InvoiceCreditNoteSheet {
   InvoiceCreditNoteSheet(
     this.context,
@@ -73,56 +75,155 @@ class InvoiceCreditNoteSheet {
     this.invoice,
     Iterable<Invoice> invoices,
   ) : l10n = context.l10n,
-      lines = creditableLines(invoice, invoices) {
-    fields = FormControllers({for (final l in lines) l.lineId: ''});
-  }
+      lines = creditableLines(invoice, invoices);
 
   final BuildContext context;
   final WidgetRef ref;
   final Invoice invoice;
   final AppLocalizations l10n;
   final List<CreditableLine> lines;
-  late final FormControllers fields;
-  CreditNoteAttempt? pending;
+  final CreditNoteChoices choices = CreditNoteChoices();
+
+  /// What was typed per line, kept while the person goes back and forth.
+  late Map<String, String> _typed = {for (final l in lines) l.lineId: ''};
+  late FormControllers _fields;
+
+  /// The lines asked for, once the first step is complete.
+  List<({String lineId, String quantity})> _asked = const [];
+
+  /// The figures shown in the check; null when they could not be read again.
+  CreditNotePreview? _figures;
+
+  /// The attempt made of the shown entries: a retry sends it again under its
+  /// own request id. New entries make a new one.
+  CreditNoteAttempt? _attempt;
+
+  /// Whether the answer to [_attempt] is not known yet.
+  bool _unknown = false;
+
+  /// Whether the check was left to change the entries.
+  bool _change = false;
+
+  /// The key of the person's own reason among the fields.
+  static const _note = 'note';
 
   CreditNoteIssuance get _issuance => ref.read(creditNoteIssuanceProvider);
 
-  /// Opens the sheet: answers whether a credit note was issued.
-  Future<bool> show() => showAppFormSheet(
+  bool get _hasGoods => lines.any(
+    (l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods,
+  );
+
+  /// Opens the steps: answers whether a credit note was issued.
+  Future<bool> show() async {
+    do {
+      _change = false;
+      if (!await _showEntries() || !context.mounted) return false;
+      if (await _showCheck()) return true;
+    } while (_change && context.mounted);
+    return false;
+  }
+
+  /// The first step; true when it is complete and its figures are read.
+  Future<bool> _showEntries() {
+    final fields = _fields = FormControllers({..._typed, _note: choices.note});
+    return showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: l10n.invoiceCreditNoteTitle(invoice.number),
+        submitLabel: l10n.creditCheckAction,
+        submitKey: const ValueKey('invoice-credit-check'),
+        onDispose: fields.dispose,
+        validate: validate,
+        onSubmit: _toCheck,
+        builder: build,
+      ),
+    );
+  }
+
+  /// The second step; true when the credit note is issued.
+  Future<bool> _showCheck() => showAppFormSheet(
     context,
     AppFormSheet(
-      title: l10n.invoiceCreditNoteTitle(invoice.number),
+      title: l10n.creditCheckTitle(invoice.number),
       submitLabel: l10n.invoiceCreditNoteSubmit,
       submitKey: const ValueKey('invoice-credit-submit'),
-      onDispose: fields.dispose,
-      validate: validate,
       onSubmit: submit,
-      builder: build,
+      builder: _buildCheck,
     ),
   );
 
-  Map<String, String> validate() => {
-    for (final l in lines)
-      l.lineId: ?_quantityError(l10n, l, fields[l.lineId].text),
-  };
+  Map<String, String> validate() {
+    choices.note = _fields[_note].text;
+    final missing = choices.problems(withGoods: _hasGoods);
+    return {
+      for (final l in lines)
+        l.lineId: ?_quantityError(l10n, l, _fields[l.lineId].text),
+      if (missing.contains(CreditNoteChoiceProblem.reason))
+        creditReasonField: l10n.tillDrawerEntryReasonMissing,
+      if (missing.contains(CreditNoteChoiceProblem.note))
+        creditNoteField: l10n.creditReasonNoteMissing,
+      if (missing.contains(CreditNoteChoiceProblem.place))
+        creditPlaceField: l10n.stockRequiredPlace,
+    };
+  }
 
-  Future<String?> submit() async {
-    final request = creditNoteRequest(lines, {
-      for (final l in lines) l.lineId: fields[l.lineId].text,
-    });
-    if (pending == null && request == null) {
-      return l10n.invoiceCreditNoteNothing;
+  /// Takes the entries and reads their figures: null leads to the check.
+  Future<String?> _toCheck() async {
+    _typed = {for (final l in lines) l.lineId: _fields[l.lineId].text};
+    final asked = creditNoteRequest(lines, _typed);
+    if (asked == null) return l10n.invoiceCreditNoteNothing;
+    _asked = asked;
+    _attempt = null;
+    return _readFigures();
+  }
+
+  CreditNoteGoods? get _goods => _hasGoods ? choices.goods : null;
+
+  /// Reads the figures of the entries into [_figures]; the sentence to show
+  /// when there are none.
+  Future<String?> _readFigures() async {
+    final outcome = await _issuance.preview(
+      workspaceId: invoice.workspaceId,
+      invoiceId: invoice.id,
+      lines: _asked,
+      goods: _goods,
+    );
+    switch (outcome) {
+      case CommandDone(:final value):
+        _figures = value;
+        return null;
+      case CommandRefused(:final refusal):
+        _figures = null;
+        return creditNoteRefusalText(l10n, refusal);
+      case CommandHeld() || CommandUnreached():
+        _figures = null;
+        return l10n.creditCheckFailed;
     }
-    final attempt = pending ??= CreditNoteAttempt(
+  }
+
+  /// Issues what is shown. The figures are read once more first: when they are
+  /// no longer the shown ones, the new ones are shown and nothing is issued.
+  Future<String?> submit() async {
+    if (!_unknown) {
+      final shown = _figures;
+      final problem = await _readFigures();
+      if (problem != null) return problem;
+      if (_figures != shown) return l10n.creditCheckChanged;
+    }
+    final attempt = _attempt ??= CreditNoteAttempt(
       workspaceId: invoice.workspaceId,
       invoiceId: invoice.id,
       requestId: newRequestId(),
-      lines: request!,
+      lines: _asked,
+      reason: choices.reasonText,
+      goods: _goods,
     );
     final outcome = await _settle(attempt, await _issuance.issue(attempt));
-    return outcome == null
-        ? l10n.invoiceCreditNoteUnknown
-        : _arrive(attempt, outcome);
+    if (outcome == null) {
+      _unknown = true;
+      return l10n.invoiceCreditNoteUnknown;
+    }
+    return _arrive(outcome);
   }
 
   /// A lost answer is looked for by its request id: the outcome, or null
@@ -149,12 +250,8 @@ class InvoiceCreditNoteSheet {
   }
 
   /// Where a known answer leads: the credit note named, or the refusal in
-  /// words (null closes the sheet).
-  String? _arrive(
-    CreditNoteAttempt attempt,
-    CommandOutcome<StandaloneIssued> outcome,
-  ) {
-    pending = null;
+  /// words beside figures read afresh (null closes the sheet).
+  Future<String?> _arrive(CommandOutcome<StandaloneIssued> outcome) async {
     switch (outcome) {
       case CommandDone(:final value):
         ref.invalidate(invoicesProvider);
@@ -173,20 +270,24 @@ class InvoiceCreditNoteSheet {
           'credit note refused',
           error: refusal,
         );
-        return _refusalText(l10n, refusal);
+        _unknown = false;
+        await _readFigures();
+        return creditNoteRefusalText(l10n, refusal);
       case CommandHeld() || CommandUnreached():
-        pending = attempt;
+        _unknown = true;
         return l10n.invoiceCreditNoteUnknown;
     }
   }
 
+  /// Fills every line with what is left of it.
   void _creditAll(VoidCallback refresh) {
     for (final l in lines) {
-      fields[l.lineId].text = l.left.text;
+      _fields[l.lineId].text = l.left.text;
     }
     refresh();
   }
 
+  /// The first step's fields.
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final words = reportStringsFor(context);
     return [
@@ -205,7 +306,7 @@ class InvoiceCreditNoteSheet {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(
           key: const ValueKey('invoice-credit-all'),
-          onPressed: pending != null ? null : () => _creditAll(refresh),
+          onPressed: () => _creditAll(refresh),
           child: Text(l10n.invoiceCreditNoteAll),
         ),
       ),
@@ -213,8 +314,7 @@ class InvoiceCreditNoteSheet {
       for (final l in lines) ...[
         AppTextField(
           key: ValueKey('invoice-credit-qty-${l.lineId}'),
-          controller: fields[l.lineId],
-          enabled: pending == null,
+          controller: _fields[l.lineId],
           fieldKey: l.lineId,
           label: l10n.invoiceCreditNoteLineLabel(
             invoiceLineText(words, l.line, period: invoice.period),
@@ -225,6 +325,68 @@ class InvoiceCreditNoteSheet {
         ),
         const FormGap(),
       ],
+      CreditReasonFields(
+        choices: choices,
+        note: _fields[_note],
+        onChanged: refresh,
+      ),
+      if (_hasGoods) ...[
+        const FormGap(),
+        CreditGoodsFields(
+          workspaceId: invoice.workspaceId,
+          choices: choices,
+          onChanged: refresh,
+        ),
+      ],
     ];
+  }
+
+  /// The check: what is credited and its figures, and the way back to change it
+  /// while no answer is outstanding.
+  List<Widget> _buildCheck(BuildContext context, VoidCallback refresh) => [
+    CreditNoteCheckView(
+      lines: _creditedWords(context),
+      reason: creditNoteReasonText(l10n, choices.reasonText),
+      goods: _goodsWords(),
+      figures: _figures,
+    ),
+    if (!_unknown) ...[
+      const FormGap(),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(
+          key: const ValueKey('invoice-credit-change'),
+          onPressed: () {
+            _change = true;
+            Navigator.of(context).pop(false);
+          },
+          child: Text(l10n.creditCheckChange),
+        ),
+      ),
+    ],
+  ];
+
+  /// Each credited line with its quantity and unit.
+  List<String> _creditedWords(BuildContext context) {
+    final words = reportStringsFor(context);
+    final byId = {for (final l in lines) l.lineId: l};
+    return [
+      for (final a in _asked)
+        if (byId[a.lineId] case final l?)
+          '${invoiceLineText(words, l.line, period: invoice.period)}: ${_withUnit(l10n, l, a.quantity)}',
+    ];
+  }
+
+  /// Where the goods go, when goods that left the stock are credited.
+  String? _goodsWords() {
+    final figures = _figures;
+    if (figures == null || !figures.hasGoods) return null;
+    return switch (choices.goodsTo) {
+      CreditGoodsTo.customer => l10n.creditCheckGoodsKept,
+      CreditGoodsTo.origin => l10n.creditCheckGoodsBack(
+        figures.goodsPlaces.map((p) => p.name).join(', '),
+      ),
+      CreditGoodsTo.place => l10n.creditCheckGoodsTo(choices.placeName),
+    };
   }
 }

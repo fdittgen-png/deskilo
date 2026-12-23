@@ -17155,6 +17155,102 @@ abstract class AppLocalizations {
   /// **'This space will be created on {host}.'**
   String createOnHostBanner(String host);
 
+  /// Credit note: button of the first step, leads to the check
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amounts'**
+  String get creditCheckAction;
+
+  /// Credit note: button of the check that leads back to the first step
+  ///
+  /// In en, this message translates to:
+  /// **'Change the entries'**
+  String get creditCheckChange;
+
+  /// Credit note: the figures changed between the check and the issue
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts have changed meanwhile and nothing was issued. Please check them again.'**
+  String get creditCheckChanged;
+
+  /// Credit note: the figures of the check did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts could not be read, so nothing can be issued yet. Please try again.'**
+  String get creditCheckFailed;
+
+  /// Credit note: the check says where the goods go; places are names of stock places
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go back to {places}'**
+  String creditCheckGoodsBack(String places);
+
+  /// Credit note: the check says the goods stay with the customer
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps the goods'**
+  String get creditCheckGoodsKept;
+
+  /// Credit note: the check says where the goods go
+  ///
+  /// In en, this message translates to:
+  /// **'The goods go to {place}'**
+  String creditCheckGoodsTo(String place);
+
+  /// Credit note: heading over the credited lines in the check
+  ///
+  /// In en, this message translates to:
+  /// **'What is credited'**
+  String get creditCheckLines;
+
+  /// Credit note: amount the business owes the customer after the credit note
+  ///
+  /// In en, this message translates to:
+  /// **'To pay back'**
+  String get creditCheckPayBack;
+
+  /// Credit note: amount the customer still owes on the invoice after the credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay after it'**
+  String get creditCheckStillDue;
+
+  /// Credit note: title of the check before a credit note is issued
+  ///
+  /// In en, this message translates to:
+  /// **'Check the credit note for {number}'**
+  String creditCheckTitle(String number);
+
+  /// Credit note: choice: the goods stay with the customer
+  ///
+  /// In en, this message translates to:
+  /// **'The customer keeps them'**
+  String get creditGoodsCustomer;
+
+  /// Credit note: heading of the choice where credited goods go
+  ///
+  /// In en, this message translates to:
+  /// **'Where do the goods go?'**
+  String get creditGoodsLabel;
+
+  /// Credit note: choice: the goods go back to the stock place they were sold from
+  ///
+  /// In en, this message translates to:
+  /// **'Back to their place'**
+  String get creditGoodsOrigin;
+
+  /// Credit note: choice: the goods go to another stock place
+  ///
+  /// In en, this message translates to:
+  /// **'Another place'**
+  String get creditGoodsPlace;
+
+  /// Credit note: shown with a retry button when the places could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The stock places could not be read.'**
+  String get creditGoodsPlacesFailed;
+
   /// member profile money card: moving a payment booked on the wrong member (#2380)
   ///
   /// In en, this message translates to:
@@ -17214,6 +17310,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move this payment'**
   String get creditMoveTitle;
+
+  /// Credit note: question to someone who may switch the feature on
+  ///
+  /// In en, this message translates to:
+  /// **'A credit note corrects an issued invoice and lowers what is still to pay. Switch credit notes on for your business and go on?'**
+  String get creditOffAsk;
+
+  /// Credit note: entry of the More menu while credit notes are switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Issue a credit note (switched off)'**
+  String get creditOffEntry;
+
+  /// Credit note: button: switch credit notes on and open the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on and go on'**
+  String get creditOffSwitch;
+
+  /// Credit note: title of the question whether to switch credit notes on
+  ///
+  /// In en, this message translates to:
+  /// **'Credit notes are switched off'**
+  String get creditOffTitle;
+
+  /// Credit note: told to someone who may not switch the feature on; right is the name of the permission
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of the business can switch credit notes on, or a person with the right “{right}”.'**
+  String creditOffWho(String right);
+
+  /// Credit note: reason of a credit note, also printed on it: the goods are damaged
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get creditReasonDamaged;
+
+  /// Credit note: under the reason field: it is printed
+  ///
+  /// In en, this message translates to:
+  /// **'The customer reads it on the credit note.'**
+  String get creditReasonHelper;
+
+  /// Credit note: shown in the reason field while none is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get creditReasonHint;
+
+  /// Credit note: label of the choice why a credit note is issued
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get creditReasonLabel;
+
+  /// Credit note: field for the reason in one's own words
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get creditReasonNote;
+
+  /// Credit note: error under the empty field for one's own reason
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason in your own words.'**
+  String get creditReasonNoteMissing;
+
+  /// Credit note: choice to write the reason in one's own words
+  ///
+  /// In en, this message translates to:
+  /// **'Other reason'**
+  String get creditReasonOther;
+
+  /// Credit note: reason of a credit note, also printed on it: a lower price was agreed after the invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Price agreed later'**
+  String get creditReasonPriceAgreed;
+
+  /// Credit note: line printed on a credit note
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String creditReasonPrinted(String reason);
+
+  /// Credit note: reason of a credit note, also printed on it: another item was delivered than ordered
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong item'**
+  String get creditReasonWrongItem;
+
+  /// Credit note: refusal: the amount to pay back is not accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero.'**
+  String get creditRefusedAmount;
+
+  /// Credit note: refusal: the payout waits for a second person
+  ///
+  /// In en, this message translates to:
+  /// **'A second person has to approve this payout first.'**
+  String get creditRefusedApproval;
+
+  /// Credit note: refusal: more than is due
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than is left to pay back. Check the amount again.'**
+  String get creditRefusedBeyond;
+
+  /// Credit note: refusal: the day is inside a closed period of the books
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies in a closed period of the books. Choose a day in the open period.'**
+  String get creditRefusedClosed;
+
+  /// Credit note: refusal: the payout is dated before the credit note
+  ///
+  /// In en, this message translates to:
+  /// **'The day of the payout cannot be before the credit note.'**
+  String get creditRefusedDayBefore;
+
+  /// Credit note: refusal: the payout is dated in the future
+  ///
+  /// In en, this message translates to:
+  /// **'The day of the payout cannot be in the future.'**
+  String get creditRefusedDayFuture;
+
+  /// Credit note: refusal: where the goods go is not one of the choices
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the goods go.'**
+  String get creditRefusedGoods;
+
+  /// Credit note: refusal: the stock place is not active or not one of the business
+  ///
+  /// In en, this message translates to:
+  /// **'This place takes no goods. Choose another active place of your stock.'**
+  String get creditRefusedPlace;
+
+  /// Credit note: refusal: the reason is too long
+  ///
+  /// In en, this message translates to:
+  /// **'The reason is too long. Use at most {max} characters.'**
+  String creditRefusedReasonLong(int max);
+
+  /// Credit note: refusal: a payout waits or nothing is left
+  ///
+  /// In en, this message translates to:
+  /// **'A payout of this credit note already waits for approval, or everything is paid back.'**
+  String get creditRefusedWaits;
+
+  /// Credit note: refusal: the way of paying back is not accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the money is paid back.'**
+  String get creditRefusedWay;
 
   /// The invoice's story: a credit note was issued for it; amount arrives formatted; number is the reference of the document
   ///
@@ -27694,7 +27946,7 @@ abstract class AppLocalizations {
   /// #4558 feature switch: featureInvoiceCreditNotesDesc
   ///
   /// In en, this message translates to:
-  /// **'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits come back to the place they left, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.'**
+  /// **'Correct an issued invoice without a month with a credit note: a numbered document that cites the invoice and the lines and quantities it credits, at the prices and VAT they were invoiced at. Goods it credits go back to the stock or stay with the customer, never more than is still at the customer. Off: an issued invoice can only be marked erroneous.'**
   String get featureInvoiceCreditNotesDesc;
 
   /// #4558 feature switch: featureInvoiceCreditNotesTitle
@@ -35810,7 +36062,7 @@ abstract class AppLocalizations {
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
-  /// **'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT, and the goods it credits come back to stock.'**
+  /// **'Enter how much of each line to credit. The invoice stays as it was issued: the credit note corrects it, at its prices and VAT.'**
   String get invoiceCreditNoteIntro;
 
   /// #4558 the credit note issued; number is its reference
@@ -96480,6 +96732,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workspace imported.'**
   String get workspaceXmlImportSuccess;
+
+  /// Credit note: the write-off question names the amount still due after payments and credit notes
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay, to be written off: {amount}'**
+  String writeoffAmountDue(String amount);
+
+  /// Credit note: the invoices could not be read before a write-off
+  ///
+  /// In en, this message translates to:
+  /// **'The amount still due could not be read, so no write-off can be requested yet. Please try again.'**
+  String get writeoffAmountUnread;
 
   /// #2372 - the Xero sales-invoice CSV export
   ///

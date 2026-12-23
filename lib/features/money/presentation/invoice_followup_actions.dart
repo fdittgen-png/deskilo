@@ -44,6 +44,33 @@ import 'reminder_email_actions.dart';
 import 'widgets/invoice_receipt_action_runner.dart';
 import 'widgets/invoicing_dashboard.dart';
 
+/// What is still due on [invoice] after its payments and credit notes, as the
+/// write-off question names it and the server requests it; null, and said,
+/// when it could not be read.
+Future<String?> _writeoffAmount(
+  BuildContext context,
+  WidgetRef ref,
+  Invoice invoice,
+) async {
+  final money = appFormatOf(context).moneyIn(invoice.currency);
+  int? due;
+  await runGuarded(
+    context,
+    domain: 'money',
+    message: 'amount to write off unreadable',
+    errorText: context.l10n.writeoffAmountUnread,
+    action: () async {
+      final all = await ref.read(invoicesProvider.future);
+      final matches = await ref.read(invoiceMatchesProvider.future);
+      due = invoiceBalanceOf(invoice, matches[invoice.id], all: all, matches: matches).remainingCents;
+    },
+  );
+  return switch (due) {
+    final cents? => money.formatMinor(cents),
+    null => null,
+  };
+}
+
 /// #504 — asks the validators to CANCEL the outstanding remainder of a
 /// partially paid invoice. Explains that this is a request, takes an
 /// optional reason, files the pending 'invoice_writeoff' event.
@@ -53,6 +80,8 @@ Future<void> requestInvoiceWriteoffDialog(
   Invoice invoice,
 ) async {
   final l10n = context.l10n;
+  final due = await _writeoffAmount(context, ref, invoice);
+  if (due == null || !context.mounted) return;
   final reasonController = TextEditingController();
   // #3614 — a short task: a sheet on a phone, a dialog at the desk.
   final confirmed = await showTask<bool>(
@@ -64,6 +93,11 @@ Future<void> requestInvoiceWriteoffDialog(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            l10n.writeoffAmountDue(due),
+            key: const ValueKey('invoice-writeoff-amount'),
+          ),
+          const FormGap.small(),
           Text(
             l10n.invoiceWriteoffExplain,
           ),

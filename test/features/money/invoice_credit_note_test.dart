@@ -295,6 +295,28 @@ void main() {
         ),
         CreditNoteRefusal.voided,
       );
+      for (final (code, details, refusal) in [
+        (DkCode.dki01, 'approval_required', CreditNoteRefusal.approval),
+        (DkCode.dki01, 'goods', CreditNoteRefusal.goods),
+        (DkCode.dki01, 'goods_place', CreditNoteRefusal.goodsPlace),
+        (DkCode.dki01, 'reason_too_long', CreditNoteRefusal.reasonTooLong),
+        (DkCode.dkb02, 'refund_amount', CreditNoteRefusal.refundAmount),
+        (DkCode.dkb02, 'refund_way', CreditNoteRefusal.refundWay),
+        (DkCode.dkb02, 'refund_day_future', CreditNoteRefusal.refundDayFuture),
+        (DkCode.dkb02, 'refund_day_before', CreditNoteRefusal.refundDayBefore),
+        (DkCode.dki06, null, CreditNoteRefusal.refundWaits),
+        (DkCode.dki11, null, CreditNoteRefusal.nothingToRefund),
+        (DkCode.dk409, null, CreditNoteRefusal.refundBeyond),
+        (DkCode.dkn01, null, CreditNoteRefusal.noRight),
+      ]) {
+        expect(creditNoteRefusalOf(Refusal(code: code, details: details)), refusal, reason: '$code $details');
+      }
+      expect(
+        creditNoteRefusalOf(
+          const Refusal(code: 'P0001', message: 'this payment is dated inside a closed period of the books'),
+        ),
+        CreditNoteRefusal.closedPeriod,
+      );
       expect(
         creditNoteRefusalOf(
           const Refusal(code: DkCode.dki01, details: 'not_creditable'),

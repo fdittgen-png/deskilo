@@ -11427,6 +11427,63 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get creditCheckAction => 'Beträge prüfen';
+
+  @override
+  String get creditCheckChange => 'Angaben ändern';
+
+  @override
+  String get creditCheckChanged =>
+      'Die Beträge haben sich inzwischen geändert, es wurde nichts ausgestellt. Bitte prüfen Sie sie erneut.';
+
+  @override
+  String get creditCheckFailed =>
+      'Die Beträge konnten nicht gelesen werden, daher kann noch nichts ausgestellt werden. Bitte versuchen Sie es erneut.';
+
+  @override
+  String creditCheckGoodsBack(String places) {
+    return 'Die Ware geht zurück an $places';
+  }
+
+  @override
+  String get creditCheckGoodsKept => 'Der Kunde behält die Ware';
+
+  @override
+  String creditCheckGoodsTo(String place) {
+    return 'Die Ware geht an $place';
+  }
+
+  @override
+  String get creditCheckLines => 'Was gutgeschrieben wird';
+
+  @override
+  String get creditCheckPayBack => 'Zurückzuzahlen';
+
+  @override
+  String get creditCheckStillDue => 'Danach noch zu zahlen';
+
+  @override
+  String creditCheckTitle(String number) {
+    return 'Gutschrift zu $number prüfen';
+  }
+
+  @override
+  String get creditGoodsCustomer => 'Der Kunde behält sie';
+
+  @override
+  String get creditGoodsLabel => 'Wohin geht die Ware?';
+
+  @override
+  String get creditGoodsOrigin => 'Zurück an ihren Platz';
+
+  @override
+  String get creditGoodsPlace => 'Anderer Platz';
+
+  @override
+  String get creditGoodsPlacesFailed =>
+      'Die Lagerplätze konnten nicht gelesen werden.';
+
+  @override
   String get creditMoveAction => 'Zu einem anderen Mitglied verschieben';
 
   @override
@@ -11458,6 +11515,99 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get creditMoveTitle => 'Diese Zahlung verschieben';
+
+  @override
+  String get creditOffAsk =>
+      'Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?';
+
+  @override
+  String get creditOffEntry => 'Gutschrift ausstellen (ausgeschaltet)';
+
+  @override
+  String get creditOffSwitch => 'Einschalten und fortfahren';
+
+  @override
+  String get creditOffTitle => 'Gutschriften sind ausgeschaltet';
+
+  @override
+  String creditOffWho(String right) {
+    return 'Einschalten kann Gutschriften der Inhaber des Unternehmens oder eine Person mit dem Recht „$right“.';
+  }
+
+  @override
+  String get creditReasonDamaged => 'Beschädigt';
+
+  @override
+  String get creditReasonHelper => 'Der Kunde liest ihn auf der Gutschrift.';
+
+  @override
+  String get creditReasonHint => 'Grund wählen';
+
+  @override
+  String get creditReasonLabel => 'Grund';
+
+  @override
+  String get creditReasonNote => 'Ihr Grund';
+
+  @override
+  String get creditReasonNoteMissing =>
+      'Schreiben Sie den Grund in eigenen Worten.';
+
+  @override
+  String get creditReasonOther => 'Anderer Grund';
+
+  @override
+  String get creditReasonPriceAgreed => 'Preis nachträglich vereinbart';
+
+  @override
+  String creditReasonPrinted(String reason) {
+    return 'Grund: $reason';
+  }
+
+  @override
+  String get creditReasonWrongItem => 'Falscher Artikel';
+
+  @override
+  String get creditRefusedAmount => 'Geben Sie einen Betrag über null ein.';
+
+  @override
+  String get creditRefusedApproval =>
+      'Eine zweite Person muss diese Auszahlung zuerst genehmigen.';
+
+  @override
+  String get creditRefusedBeyond =>
+      'Das ist mehr, als noch zurückzuzahlen ist. Prüfen Sie den Betrag erneut.';
+
+  @override
+  String get creditRefusedClosed =>
+      'Dieser Tag liegt in einem abgeschlossenen Zeitraum der Bücher. Wählen Sie einen Tag im offenen Zeitraum.';
+
+  @override
+  String get creditRefusedDayBefore =>
+      'Der Tag der Auszahlung darf nicht vor der Gutschrift liegen.';
+
+  @override
+  String get creditRefusedDayFuture =>
+      'Der Tag der Auszahlung darf nicht in der Zukunft liegen.';
+
+  @override
+  String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
+
+  @override
+  String get creditRefusedPlace =>
+      'Dieser Platz nimmt keine Ware auf. Wählen Sie einen anderen aktiven Platz Ihres Lagers.';
+
+  @override
+  String creditRefusedReasonLong(int max) {
+    return 'Der Grund ist zu lang. Verwenden Sie höchstens $max Zeichen.';
+  }
+
+  @override
+  String get creditRefusedWaits =>
+      'Eine Auszahlung dieser Gutschrift wartet bereits auf Genehmigung, oder alles ist zurückgezahlt.';
+
+  @override
+  String get creditRefusedWay => 'Wählen Sie, wie das Geld zurückgezahlt wird.';
 
   @override
   String creditStoryCredited(String number, String amount) {
@@ -17897,7 +18047,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureInvoiceCreditNotesDesc =>
-      'Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.';
+      'Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen ins Lager zurück oder bleiben beim Kunden, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.';
 
   @override
   String get featureInvoiceCreditNotesTitle => 'Gutschriften zu Rechnungen';
@@ -23228,7 +23378,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteIntro =>
-      'Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.';
+      'Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer.';
 
   @override
   String invoiceCreditNoteIssued(String number) {
@@ -62096,6 +62246,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceXmlImportSuccess => 'Workspace importiert.';
+
+  @override
+  String writeoffAmountDue(String amount) {
+    return 'Noch offen, wird abgeschrieben: $amount';
+  }
+
+  @override
+  String get writeoffAmountUnread =>
+      'Der offene Betrag konnte nicht gelesen werden, daher kann noch keine Abschreibung beantragt werden. Bitte versuchen Sie es erneut.';
 
   @override
   String get xeroInvoiceAccountCode => 'Code des Erlöskontos';
