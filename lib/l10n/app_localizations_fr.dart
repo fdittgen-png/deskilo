@@ -16662,13 +16662,58 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventsDecisionsHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres décisions, masquées par le filtre. Tout afficher',
+      one: '$count autre décision, masquée par le filtre. Tout afficher',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get eventsEmpty => 'Aucun événement pour l\'instant.';
 
   @override
   String get eventsFilterAll => 'Tous';
 
   @override
-  String get eventsPendingHeader => 'En attente de votre confirmation';
+  String eventsFilterButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filtrer ($count)',
+      one: 'Filtrer ($count)',
+      zero: 'Filtrer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouveautés',
+      one: '$count nouveauté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventsPendingHeader => 'À décider';
+
+  @override
+  String eventsWaitingForOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'En attente d\'autres personnes ($count)',
+      one: 'En attente d\'autres personnes ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get expenseCategoriesEmpty => 'Aucune catégorie pour l’instant.';
@@ -32928,6 +32973,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifUngroup => 'Dégrouper';
 
   @override
+  String get notificationsOffBrowser =>
+      'Ce navigateur n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffBrowserAsk =>
+      'Touchez Autoriser ; le navigateur vous pose alors la question une fois.';
+
+  @override
+  String get notificationsOffBrowserRefused =>
+      'Le navigateur a reçu un non et ne pose plus la question. Ouvrez les réglages de cette page, à côté de son adresse, et autorisez-y les notifications.';
+
+  @override
+  String get notificationsOffDesktop =>
+      'Cet ordinateur n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffDesktopHint =>
+      'Si DesKilo figure dans les réglages de notifications de cet ordinateur, autorisez-le à cet endroit. Tout reste disponible dans l\'application.';
+
+  @override
+  String get notificationsOffIphone =>
+      'Cet iPhone ou iPad n\'affiche pas les notifications de DesKilo';
+
+  @override
+  String get notificationsOffIphoneHint =>
+      'Autorisez-les dans Réglages → Notifications → DesKilo.';
+
+  @override
   String get notificationsSystemOff =>
       'Android bloque les notifications de DesKilo';
 
@@ -39985,6 +40058,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordsMoreActions => 'Plus d’actions';
 
   @override
+  String recordsMoreActionsFor(String name) {
+    return 'Plus d’actions pour $name';
+  }
+
+  @override
   String recordsPartlyRead(int loaded) {
     String _temp0 = intl.Intl.pluralLogic(
       loaded,
@@ -40022,6 +40100,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recordsShowAll => 'Tout afficher';
+
+  @override
   String recordsShown(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -40030,6 +40111,17 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '$count affiché',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recordsShownFiltered(int shown, int count, String filter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown sur $count affichés',
+      one: '$shown sur $count affiché',
+    );
+    return '$_temp0 · filtre : $filter ·';
   }
 
   @override
@@ -44362,6 +44454,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchRecordUnreadable =>
       'Cette fiche ne peut pas être ouverte : elle n\'existe pas ou vous ne pouvez pas la lire.';
+
+  @override
+  String get searchTextClear => 'Effacer le texte';
 
   @override
   String get seatDayAhead => 'À venir';
@@ -61100,18 +61195,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String uxAttentionSummary(int updates, int pending) {
     String _temp0 = intl.Intl.pluralLogic(
+      pending,
+      locale: localeName,
+      other: '$pending à décider',
+      one: '$pending à décider',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       updates,
       locale: localeName,
       other: '$updates nouveautés',
       one: '$updates nouveauté',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      pending,
-      locale: localeName,
-      other: '$pending décisions en attente',
-      one: '$pending décision en attente',
-    );
-    return '$_temp0 · $_temp1';
+    return '$_temp0, $_temp1';
   }
 
   @override
@@ -62220,6 +62315,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatRateNameRequired => 'Un taux a besoin d\'un nom.';
 
   @override
+  String vatRateOnDocuments(String name) {
+    return 'Sur les documents : $name';
+  }
+
+  @override
   String get vatRatePercentField => 'Taux %';
 
   @override
@@ -63203,10 +63303,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardStepClose => 'Clôturer';
 
   @override
-  String get wizardStepCompleted => 'Terminée';
+  String get wizardStepCompleted => 'terminée';
 
   @override
   String get wizardStepIssue => 'Émettre';
+
+  @override
+  String get wizardStepOpen => 'ouverte maintenant';
+
+  @override
+  String wizardStepOpensAfter(String number) {
+    return 's\'ouvre après l\'étape $number';
+  }
+
+  @override
+  String wizardStepPlace(String step, String number, String total) {
+    return '$step, étape $number sur $total';
+  }
 
   @override
   String get wizardStepRemind => 'Relancer';
@@ -63218,13 +63331,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardStepSend => 'Envoyer';
 
   @override
-  String get wizardStepSkipped => 'Ignorée — réglages proposés';
+  String get wizardStepSkipped => 'ignorée, réglages proposés';
 
   @override
   String get wizardStepSummary => 'Récapitulatif';
-
-  @override
-  String get wizardStepUnavailable => 'Pas encore disponible';
 
   @override
   String get wizardSubmitting => 'Envoi en cours';

@@ -30,7 +30,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 **Bon à savoir**
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
-- Les administrateurs et les propriétaires voient aussi l'adresse e-mail de chaque personne sous son nom. Les membres, non : entre membres, le contact reste facultatif.
+- La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
 - Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)
@@ -94,17 +94,17 @@ Vous voulez voir ce qui s'est passé dans l'espace, et ce qui attend une répons
 **Étapes**
 
 1. Touchez **Événements** dans la barre du haut (l'icône de plateau avec un nombre), ou ouvrez [Événements](app:/events) depuis le menu. La page s'ouvre sur **Alertes**.
-2. Lisez **En attente de votre confirmation** en haut : les demandes qui ont besoin de vous.
+2. Lisez **À décider** en haut : les demandes qui ont besoin de vous. Ce qui attend quelqu'un d'autre est replié sous **En attente d'autres personnes** ; touchez-le pour voir qui.
 3. Lisez le fil en dessous. Chaque ligne dit ce qui s'est passé ; un sablier signifie en attente, une coche verte signifie confirmé. Les lignes d'argent indiquent qui les a validées et quand.
-4. Réduisez le fil avec les pastilles : **Tous**, **Messages**, **Réservation**, **Check-ins**, **Finances**, **Membres**, puis **Non lus** ou **Lus**.
+4. Touchez **Filtrer** et réduisez le fil avec les pastilles : **Tous**, **Messages**, **Réservation**, **Check-ins**, **Finances**, **Membres**, puis **Non lus** ou **Lus**.
 5. Touchez **Type**, **Date** ou **Membre** à côté de **Regrouper par** pour replier le fil en groupes ; touchez le symbole de groupe pour revenir à la liste à plat.
 
 **Bon à savoir**
 
 - Un événement est créé chaque fois que quelque chose est réservé, modifié ou annulé, qu'un paiement ou une dépense est enregistré, que des demi-journées supplémentaires ou une suppression sont demandées, qu'un rôle change ou que quelqu'un rejoint l'espace.
 - Les membres voient leurs propres événements ; les administrateurs et les propriétaires voient ceux de tout le monde.
-- Votre filtre est mémorisé. Le nombre sur le bouton Événements compte les nouveautés et les décisions qui vous attendent.
-- **Ouvrir ma messagerie**, en haut, vous mène à vos [conversations](help:user.collaborate.messages).
+- Votre filtre est mémorisé. Le bouton Filtrer dit combien de pastilles sont actives. Le nombre sur le bouton Événements est ce que vous avez à décider plus ce qui est nouveau ; la page affiche le même nombre.
+- **Ouvrir ma messagerie**, à côté du filtre, vous mène à vos [conversations](help:user.collaborate.messages).
 
 **Voir aussi:** [Accepter ou refuser une demande](help:user.collaborate.accept) · [Règles de validation](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Quelqu'un vous a demandé de confirmer quelque chose, et vous voulez répondre.
 **Étapes**
 
 1. Ouvrez [Événements](app:/events).
-2. Trouvez la demande sous **En attente de votre confirmation**.
+2. Trouvez la demande sous **À décider**.
 3. Touchez **Accepter**, ou la croix rouge pour **Refuser**.
 
 **Bon à savoir**
@@ -458,7 +458,7 @@ Vous voulez savoir ce qui vous alerte, et couper les alertes sur cet appareil si
 - Vous êtes alerté des demandes qui attendent votre confirmation et des messages : dans le fil et sur la cloche, par push si votre installation a configuré le push et, dans l'application installée (pas dans le navigateur), par un rappel sur votre appareil 15 minutes avant une réservation pour laquelle vous ne vous êtes pas encore enregistré.
 - DesKilo n'envoie aucun e-mail de lui-même : les seuls e-mails sont ceux de votre compte (confirmation d'inscription, réinitialisation du mot de passe).
 - La cloche et l'icône de l'application affichent le même nombre : vos confirmations en attente, les nouveautés que vous n'avez pas encore ouvertes et les messages non lus adressés à tout l'espace. Les messages directs sont comptés dans [Messages](app:/me?tab=messages).
-- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système.
+- Désactivé, l'application continue de fonctionner ; rien n'est envoyé à cet appareil. Il n'y a pas d'interrupteurs séparés par catégorie. Si votre système bloque les notifications de l'application, autorisez-les dans les réglages du système. Un navigateur qui a reçu un non ne pose plus la question : autorisez-les dans les réglages de la page, à côté de son adresse.
 
 **Voir aussi:** [Événements et confirmations](help:user.collaborate.events) · [Vos données, vos droits](help:user.privacy.consent)
 

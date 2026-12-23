@@ -48,6 +48,11 @@ class VatRateDraft {
 
   bool get isDated => validFrom != '1900-01-01' || validTo != null;
 
+  /// The group where the app has a name for it; null for a stored key this build does not know and nobody has replaced.
+  /// [group] falls back to the standard rate there, which is no name to put on the row.
+  VatGroup? get knownGroup =>
+      group != rate.group || VatGroup.values.any((g) => g.wire == rate.groupKey) ? group : null;
+
   /// #4659 -- why the last Save refused this rate's name or percent, said under the field; null when it holds.
   String? labelError;
   String? percentError;
@@ -144,6 +149,7 @@ class VatRateRow extends StatelessWidget {
         error: draft.percentError,
       ),
     );
+    final heading = _VatRateHeading(index: index, draft: draft, groupsOn: options.groupsOn);
     final buttons = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -189,17 +195,23 @@ class VatRateRow extends StatelessWidget {
           builder: (context, box) {
             // One line where the room holds the name uncut beside the rest.
             if (box.maxWidth >= _oneLineMinWidth) {
-              return Row(
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(flex: 3, child: name),
-                  const SizedBox(width: AppSpacing.sm),
-                  percent,
-                  if (options.groupsOn) ...[
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(flex: 2, child: _groupPicker(l10n)),
-                  ],
-                  const SizedBox(width: AppSpacing.xs),
-                  buttons,
+                  heading,
+                  Row(
+                    children: [
+                      Expanded(flex: 3, child: name),
+                      const SizedBox(width: AppSpacing.sm),
+                      percent,
+                      if (options.groupsOn) ...[
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(flex: 2, child: _groupPicker(l10n)),
+                      ],
+                      const SizedBox(width: AppSpacing.xs),
+                      buttons,
+                    ],
+                  ),
                 ],
               );
             }
@@ -208,6 +220,7 @@ class VatRateRow extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                heading,
                 name,
                 const FormGap.small(),
                 Row(
@@ -252,6 +265,50 @@ class VatRateRow extends StatelessWidget {
         items: [for (final g in VatGroup.values) (g, vatGroupName(l10n, g))],
         onChanged: actions.onGroup,
       );
+}
+
+/// What the row is called: its group in the reader's language with the percent, and below it the name as it is stored,
+/// which is the one that documents print. It follows the fields while they are typed in. Without a known group there is
+/// no heading: the stored name stands alone, in its field; so does a rate nobody has filled in yet.
+class _VatRateHeading extends StatelessWidget {
+  const _VatRateHeading({required this.index, required this.draft, required this.groupsOn});
+
+  final int index;
+  final VatRateDraft draft;
+
+  /// Off, every stored rate carries the same group, so none is claimed here.
+  final bool groupsOn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final texts = Theme.of(context).textTheme;
+    return ListenableBuilder(
+      listenable: draft.changes,
+      builder: (context, _) {
+        final stored = draft.label.text.trim();
+        final group = groupsOn ? draft.knownGroup : null;
+        if (stored.isEmpty || group == null) return const SizedBox.shrink();
+        final percent = format.parseNumber(draft.percent.text, grouping: false);
+        final title = [vatGroupName(l10n, group), if (percent != null) format.ratePercent(percent)].join(' · ');
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, key: ValueKey('vat-rate-title-$index'), style: texts.titleSmall),
+              Text(
+                l10n.vatRateOnDocuments(stored),
+                key: ValueKey('vat-rate-on-documents-$index'),
+                style: texts.bodySmall,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }
 
 /// The version windows, one line for each rate that has one.

@@ -89,7 +89,7 @@
    "persona": "owner",
    "fresh": true,
    "view": "phone",
-   "shows": "the owner's alerts: Waiting for your confirmation with Decline and Accept",
+   "shows": "the owner's alerts: To decide with Decline and Accept",
    "steps": [
     {
      "hash": "#/events",

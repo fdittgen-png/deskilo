@@ -217,6 +217,7 @@ class _Records<T> extends ConsumerWidget {
       error: shape.read.error,
       onRetry: shape.changes.retry,
       keyOf: id,
+      nameOf: name,
       searchText: (r) => [name(r), for (final (_, of) in shape.facts) of(r)].join(' '),
       onOpen: (r) {
         if (!retired(r)) shape.changes.open(r);

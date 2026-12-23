@@ -16,7 +16,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import '../../l10n/context_l10n.dart';
+import '../../navigation/page_left.dart';
 import '../../storage/prefs_stores.dart';
 import '../../theme/app_spacing.dart';
 import '../adaptive/window_class.dart';
@@ -24,12 +24,15 @@ import '../mouse_presence.dart';
 import 'kit_metrics.dart';
 import 'list_detail_open.dart';
 import 'records_table_cells.dart';
+import 'records_table_controller.dart';
+import 'records_table_footer.dart';
 import 'records_table_model.dart';
 import 'records_table_parts.dart';
 import 'records_table_reveal.dart';
 import 'records_table_toolbar.dart';
 import 'row_menu.dart';
 
+export 'records_table_controller.dart';
 export 'records_table_model.dart';
 
 /// Where the table's rows stand.
@@ -43,6 +46,7 @@ class RecordsTable<T> extends StatefulWidget {
     required this.keyOf,
     required this.columns,
     required this.searchText,
+    this.nameOf,
     required this.onOpen,
     required this.cardBuilder,
     this.cardAction,
@@ -86,6 +90,10 @@ class RecordsTable<T> extends StatefulWidget {
   final String Function(T row) keyOf;
   final List<RecordColumn<T>> columns;
   final String Function(T row) searchText;
+
+  /// How a row is called ("Credit notes"), so that its menu says whose
+  /// actions it holds; every table with row actions gives it.
+  final String Function(T row)? nameOf;
   final void Function(T row) onOpen;
 
   /// A row as a card, on a phone: the same data.
@@ -160,7 +168,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       _store.read().then(
         (v) {
           if (!mounted || v == null || v.isEmpty) return;
-          _c.restoreHidden(v.split(',').toSet());
+          _c.restoreColumns(v);
         },
         // The column choice is a convenience: the table shows every column
         // when it cannot be read, and says why in the log.
@@ -183,7 +191,12 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     if (!identical(old.rows, widget.rows) ||
         !identical(old.chips, widget.chips) ||
         !identical(old.columns, widget.columns)) {
-      _c.rowsChanged(widget.rows, chips: widget.chips, columns: widget.columns);
+      _c.rowsChanged(
+        widget.rows,
+        searchText: widget.searchText,
+        chips: widget.chips,
+        columns: widget.columns,
+      );
     }
   }
 
@@ -199,8 +212,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
 
   void _toggleColumn(String id) {
     _c.toggleColumn(id);
-    final hidden = _c.hidden;
-    _store.write(hidden.isEmpty ? null : hidden.join(',')).ignore();
+    _store.write(_c.columnChoice).ignore();
   }
 
   @override
@@ -214,6 +226,20 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
         break;
     }
     if (widget.rows.isEmpty) return widget.empty;
+    return PageLeft(
+      onLeft: () => _clearFilter(chip: widget.initialQuery.chip),
+      child: _shownRows(context),
+    );
+  }
+
+  /// Takes the typed text away and sets the [chip], none for every row.
+  void _clearFilter({String? chip}) {
+    _filter.clear();
+    _c.setQuery(_c.query.copyWith(text: '', chip: () => chip));
+  }
+
+  /// The table over its rows: the toolbar, the rows and the footer.
+  Widget _shownRows(BuildContext context) {
     return Listener(
       // Rows follow the pointer, not the width: 36 with a mouse, 48 touched.
       onPointerDown: (e) {
@@ -333,7 +359,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
             if (focusedRow() case final r? when on) _rows.bringIn(widget.keyOf(r));
           }),
           // #4795 -- squeezed below its header and a row, the table scrolls as a whole rather than overflow.
-          child: _atLeast(
+          child: atLeastHigh(
             kMinInteractiveDimension + 1 + rowHeight,
             Column(
             children: [
@@ -364,6 +390,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                       child: RecordRow<T>(
                         key: ValueKey('records-row-$key'),
                         row: r,
+                        name: widget.nameOf?.call(r),
                         columns: columns,
                         actions: widget.rowActions?.call(r) ?? const [],
                         onOpen: () {
@@ -400,39 +427,13 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       final r = shown[i];
       final key = widget.keyOf(r);
       final selected = _c.selected.contains(key);
-      // The card's words name its tap; its tick is a visible box beside it.
-      final words = MergeSemantics(
-        child: InkWell(
-          key: ValueKey('records-card-$key'),
-          onTap: () => widget.onOpen(r),
-          // parity: records-card-tick
-          onLongPress: _selectable
-              ? () => _c.tick(key, on: !selected)
-              : null,
-          child: widget.cardBuilder(context, r),
-        ),
-      );
-      final act = widget.cardAction?.call(context, r);
-      final card = act == null
-          ? words
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                words,
-                Align(alignment: AlignmentDirectional.centerEnd, child: act),
-              ],
-            );
-      if (!_selectable) return card;
-      return Row(
-        children: [
-          Checkbox(
-            key: ValueKey('records-card-tick-$key'),
-            semanticLabel: context.l10n.recordsSelectRow,
-            value: selected,
-            onChanged: (v) => _c.tick(key, on: v ?? false),
-          ),
-          Expanded(child: card),
-        ],
+      return RowAsCard(
+        rowKey: key,
+        words: widget.cardBuilder(context, r),
+        act: widget.cardAction?.call(context, r),
+        onOpen: () => widget.onOpen(r),
+        selected: selected,
+        onTick: _selectable ? (on) => _c.tick(key, on: on) : null,
       );
     },
   );
@@ -460,6 +461,9 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       shown: shown.length,
       loaded: widget.rows.length,
       complete: widget.complete,
+      // A filter that hides nothing leaves nothing to show again.
+      filter: shown.length < widget.rows.length ? _c.filterWords : '',
+      onShowAll: _clearFilter,
       totals: amountOf == null
           ? const {}
           : totalsByCurrency(
@@ -473,10 +477,3 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
     );
   }
 }
-
-/// [child], laid out at least [height] tall: a box shorter than that scrolls it.
-Widget _atLeast(double height, Widget child) => LayoutBuilder(
-  builder: (context, box) => box.maxHeight >= height
-      ? child
-      : SingleChildScrollView(child: SizedBox(height: height, child: child)),
-);

@@ -6,5 +6,12 @@
   "pushUpdateBody": "Es gibt etwas Neues für Sie.",
   "pushAllowAction": "Erlauben",
   "pushStatusPermissionNeeded": "Benachrichtigungen sind auf diesem Gerät nicht erlaubt",
-  "pushStatusPermissionNeededHint": "Tippen Sie auf Erlauben, um sie zu erhalten. In der App bleibt in jedem Fall alles verfügbar."
+  "pushStatusPermissionNeededHint": "Tippen Sie auf Erlauben, um sie zu erhalten. In der App bleibt in jedem Fall alles verfügbar.",
+  "notificationsOffBrowser": "Dieser Browser zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffBrowserAsk": "Tippen Sie auf Erlauben; der Browser fragt Sie dann einmal.",
+  "notificationsOffBrowserRefused": "Der Browser hat ein Nein bekommen und fragt nicht noch einmal. Öffnen Sie die Einstellungen dieser Seite neben ihrer Adresse und erlauben Sie dort Benachrichtigungen.",
+  "notificationsOffIphone": "Dieses iPhone oder iPad zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffIphoneHint": "Erlauben Sie sie unter Einstellungen → Mitteilungen → DesKilo.",
+  "notificationsOffDesktop": "Dieser Computer zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffDesktopHint": "Steht DesKilo in den Benachrichtigungs-Einstellungen dieses Computers, erlauben Sie es dort. In der App bleibt alles verfügbar."
 }

@@ -56,7 +56,7 @@ void main() {
     await tester.pumpAndSettle();
     await openAlertsTab(tester);
 
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
     expect(find.text('Accept'), findsNothing);
   });
 
@@ -116,12 +116,12 @@ void main() {
       ],
     );
 
-    expect(find.text('Waiting for your confirmation'), findsOneWidget);
+    expect(find.text('To decide'), findsOneWidget);
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
 
     expect(repo.events.single.status, EventStatus.confirmed);
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
   });
 
   testWidgets('declining a pending event rejects it', (tester) async {
@@ -149,7 +149,7 @@ void main() {
       seed: [serviceChargeEvent(actor: 'member-2')],
     );
 
-    expect(find.text('Waiting for your confirmation'), findsOneWidget);
+    expect(find.text('To decide'), findsOneWidget);
     expect(find.text('Coffee ×2 — €3.00 for Flo'), findsOneWidget);
 
     await tester.tap(find.text('Accept'));
@@ -189,9 +189,10 @@ void main() {
     await tester.pumpAndSettle();
     await openAlertsTab(tester);
 
-    expect(find.text('Waiting for your confirmation'), findsNothing);
+    expect(find.text('To decide'), findsNothing);
     expect(find.text('Accept'), findsNothing);
-    // The charge still appears in the feed, marked as pending.
+    // The charge is still told, among what waits for others.
+    await openWaitingForOthers(tester);
     expect(find.text('Coffee ×2 — €3.00 for Flo'), findsOneWidget);
   });
 
@@ -235,7 +236,7 @@ void main() {
       otherMembers: [adminMember('member-2'), adminMember('member-3')],
     );
 
-    expect(find.text('Waiting for your confirmation'), findsOneWidget);
+    expect(find.text('To decide'), findsOneWidget);
     expect(find.textContaining('Validated by Bo'), findsOneWidget);
     expect(find.textContaining('1/2 validations'), findsOneWidget);
   });
@@ -270,10 +271,11 @@ void main() {
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
 
-    // 1 of 2 accepts: still pending server-side, no longer offered to me,
-    // and the feed narrates my decision plus the quorum progress.
+    // 1 of 2 accepts: still pending server-side, no longer offered to me:
+    // it waits for others now, with my decision and the quorum progress.
     expect(repo.events.single.status, EventStatus.pending);
     expect(find.text('Accept'), findsNothing);
+    await openWaitingForOthers(tester);
     expect(find.textContaining('Validated by Flo'), findsOneWidget);
     expect(find.textContaining('1/2 validations'), findsOneWidget);
   });
@@ -323,6 +325,7 @@ void main() {
 
     expect(find.text('Flo booked A1'), findsOneWidget);
 
+    await openAlertFilters(tester);
     await tester.tap(find.byKey(const ValueKey('notif-cat-money')));
     await tester.pumpAndSettle();
 
@@ -598,6 +601,100 @@ void main() {
         ],
       );
       expect(find.textContaining('Auto-validated'), findsNothing);
+    });
+  });
+
+  // The page starts with what this person has to decide; what waits for somebody else is folded, named in words, and the
+  // feed, the links and the filters follow.
+  group('what I have to decide comes first', () {
+    final forMe = event(id: 'evt-mine', actor: 'member-2', status: EventStatus.pending);
+    final forAna = event(id: 'evt-theirs', type: EventType.expense, action: EventAction.submitted, status: EventStatus.pending);
+    final booked = event(id: 'evt-done');
+    const bell = ValueKey('shell-events-bell');
+    const header = ValueKey('inbox-tab-alerts');
+    final yesterday = kTestNow.subtract(const Duration(days: 1));
+
+    /// What the button in the bar says when it is read out or pointed at.
+    String bellWords(WidgetTester tester) => tester.getSemantics(find.byKey(bell)).tooltip;
+
+    testWidgets('to decide, waiting for others, the feed, then the links and the filters', (tester) async {
+      await pumpEvents(tester, seed: [booked, forAna, forMe], otherMembers: [adminMember('member-2')]);
+      double top(Finder finder) => tester.getRect(finder).top;
+      final order = [
+        top(find.text('To decide')),
+        top(find.text('Accept')),
+        top(find.text('Waiting for others (1)')),
+        top(find.text('Flo booked A1')),
+        top(find.byKey(const ValueKey('inbox-messenger-door'))),
+      ];
+      expect(order, [...order]..sort());
+      expect(top(find.byKey(const ValueKey('events-filter-toggle'))), greaterThan(order[3]));
+      expect(find.byKey(const ValueKey('event-evt-theirs')), findsNothing, reason: 'closed at first');
+
+      await openWaitingForOthers(tester);
+      expect(find.byKey(const ValueKey('event-evt-theirs')), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(const ValueKey('events-waiting')), matching: find.text('Accept')),
+        findsNothing,
+        reason: 'it is not mine to decide',
+      );
+    });
+
+    testWidgets('the button in the bar, the page and the chip say one number, while I read and after', (tester) async {
+      await pumpEvents(
+        tester,
+        seed: [booked, forAna, forMe],
+        otherMembers: [adminMember('member-2')],
+        seenUntil: yesterday,
+      );
+      expect(bellWords(tester), endsWith('1 to decide, 2 new'));
+      expect(find.descendant(of: find.byKey(bell), matching: find.text('3')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(header), matching: find.text('3')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(header), matching: find.text('1 to decide, 2 new')), findsOneWidget);
+      expect(find.text('1 new'), findsOneWidget, reason: 'the closed section says that one of its requests is new');
+      await openAlertFilters(tester);
+      expect(find.text('Unread (3)'), findsOneWidget);
+
+      await openMembersTab(tester);
+      expect(bellWords(tester), endsWith('1 to decide, 0 new'), reason: 'what was read is not new any more');
+    });
+
+    testWidgets('nothing to decide leaves no empty box', (tester) async {
+      await pumpEvents(tester, seed: [booked]);
+      expect(find.text('To decide'), findsNothing);
+      expect(find.byKey(const ValueKey('pending-decisions')), findsNothing);
+      expect(find.byKey(const ValueKey('events-waiting')), findsNothing);
+    });
+
+    testWidgets('the chips stand behind one button that says how many are on', (tester) async {
+      await pumpEvents(tester, seed: [booked]);
+      expect(find.byKey(const ValueKey('notif-cat-money')), findsNothing);
+      expect(find.text('Filter'), findsOneWidget);
+      await openAlertFilters(tester);
+      await tester.tap(find.byKey(const ValueKey('notif-cat-money')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('notes-filter-unread')));
+      await tester.pump();
+      expect(find.text('Filter (2)'), findsOneWidget);
+    });
+
+    testWidgets('a filter that hides a decision says so, and lifts in one tap', (tester) async {
+      await pumpEvents(tester, seed: [booked, forMe]);
+      await openAlertFilters(tester);
+      await tester.tap(find.byKey(const ValueKey('notif-cat-money')));
+      await tester.pump();
+      expect(find.text('Accept'), findsNothing);
+      await tester.tap(find.text('1 more to decide, hidden by the filter. Show all'));
+      await tester.pump();
+      expect(find.text('Accept'), findsOneWidget);
+    });
+
+    testWidgets('only the unread ones: the decisions stay', (tester) async {
+      await pumpEvents(tester, seed: [booked, forMe]);
+      await openAlertFilters(tester);
+      await tester.tap(find.byKey(const ValueKey('notes-filter-unread')));
+      await tester.pump();
+      expect(find.text('Accept'), findsOneWidget);
     });
   });
 }

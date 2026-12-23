@@ -172,8 +172,9 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('me-spaces-search')), 'zzz');
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('me-spaces-no-match')), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('me-spaces-search')), '');
+    await tester.tap(find.byKey(const ValueKey('me-spaces-search-clear')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('me-spaces-no-match')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('me-spaces-sort')));
     await tester.pumpAndSettle();
