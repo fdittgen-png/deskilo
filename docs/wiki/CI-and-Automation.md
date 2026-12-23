@@ -251,6 +251,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 22 December 2026 | 42 of 117 lint previews of a day were red, 29 of them only by a source rule or the analyzer, told after 10 to 20 minutes | The source rules run on the development machine on plain Dart, in 2 to 5 minutes, and stop the preview when one is red |
 | 22 December 2026 | 37 of 110 database previews of a day were red: SQL ran for the first time in CI, 5 minutes a try, and its snapshots were copied back by hand | A database on the development machine replays the migrations, writes the snapshots and runs pgTAP. It gives the answer of CI for 884 of 886 files, and found 38 of that day's 39 red commits |
 | 22 December 2026 | 9 of the 13 red lint previews that no rule explained missed an entry in a list: a new route in the route golden, a migration in the upgrade fixtures | The tests that hold these lists run on the development machine before a preview is dispatched |
+| 23 December 2026 | One whole run of the source rules took 2 GB of the development machine, so only one was allowed at a time; a second check gave up after five minutes, went on to CI without that verdict and was red there | The rule files are compiled once for both processes, which halves the memory, and two runs go side by side. Two rules that searched the whole code again for every name, or copied a list for every file, read it once: 28 seconds became 3 |
 
 ## Scheduled health and maintenance
 
