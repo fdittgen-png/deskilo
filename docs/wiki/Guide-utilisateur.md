@@ -4872,15 +4872,15 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Bon à savoir**
 
-- Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](#cours)) et, avec **Rendez-vous**, une heure libre ([Rendez-vous](#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](#cartes-et-abonnements)).
 - Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
-- Le coworking ne propose rien, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
+- Le coworking propose ses places, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
 
-- **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique. C’est un type à part entière : **Service** reste inchangé.
-- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La vente au comptoir sera proposée quand elle existera ; les puces RFID sont offertes, jamais proposées.
+- **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
+- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](#activer-ou-désactiver-des-processus-entiers)
@@ -5119,6 +5119,23 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### Un cycle dans l'emploi du temps
+
+Un cycle est une suite de séances que l'on réserve et que l'on règle comme un tout : six lundis soir pour un seul prix, par exemple.
+
+1. Proposez la prestation en **Un cycle** (voir [Proposée en séance](#proposée-en-séance)).
+2. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine** et choisissez cette prestation. Le formulaire demande alors aussi le cycle.
+3. Remplissez **Titre du cycle** et **Nombre de séances**.
+4. Dans **Prix de ce cycle**, indiquez ce que coûte le cycle entier. Laissé vide, il coûte ce que coûte sa prestation.
+5. Réglez le jour, l'heure et le **Premier jour**, puis enregistrez.
+
+- Le cycle a une séance par semaine à partir de son premier jour. Un jour de fermeture est sauté : le cycle garde son nombre de séances.
+- Le cycle compte au moins autant de séances qu'il y en a déjà eu ou qu'il y en a de réservées.
+- Un nouveau prix vaut pour qui réserve ensuite. Qui a réservé garde le montant accepté.
+
+**Voir aussi:** [Réserver un cycle](#réserver-un-cycle) · [Liste d'appel](#liste-dappel)
+
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
 
@@ -5167,7 +5184,30 @@ Vous réservez une place dans les cours des prochaines semaines (8, sauf si l'en
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - **Annuler la réservation** et **Quitter la liste** demandent d'abord et nomment le cours ; **Garder ma place** ne change rien.
 - Avec un lecteur d'écran, chaque bouton nomme son cours : son jour, son heure, sa salle et son intervenant.
-- Un cycle se réserve en entier : toutes ses séances, ou aucune.
+- Un cycle se réserve en entier : toutes ses séances, ou aucune ([Réserver un cycle](#réserver-un-cycle)).
+
+<!-- anchor: user.sessions.course -->
+### Réserver un cycle
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vous réservez un cycle comme un tout : un seul bouton vous donne une place à chaque date à venir, pour un seul prix.
+
+**Étapes**
+
+1. Ouvrez **Cours** et trouvez une séance du cycle. Son bouton est **Réserver le cycle**.
+2. Touchez-le. La fenêtre nomme le cycle, chaque date à venir et le prix du cycle entier.
+3. Touchez **Réserver le cycle** dans la fenêtre : chaque date est réservée. Un cycle sur demande propose **Demander le cycle**, qui envoie une seule demande pour toutes ses dates.
+4. Pour renoncer au cycle, touchez **Annuler le cycle**.
+
+**Bon à savoir**
+
+- Une séance d'un cycle se réserve avec le cycle, pas seule. Quand une date est complète, le message la nomme et le cycle n'est pas réservé : il faut une place à chaque date. Un cycle n'a pas de liste d'attente.
+- Le prix est dû une fois, pour le cycle entier, et le studio le règle avec vous par une seule facture. Une carte ne paie pas un cycle. Si le cycle a déjà commencé, vous réservez les dates encore à venir au prix entier.
+- Vous pouvez annuler jusqu'au délai de la première séance réservée avec le cycle : vous ne devez alors rien, et une facture déjà émise fait l'objet d'un avoir. Après ce délai, la règle de l'entreprise pour les annulations tardives décide du montant entier ; une fois cette première séance commencée, vos places à venir sont libérées et le montant reste dû.
+- Renoncer à un seul soir libère votre place ce soir-là et ne change aucun montant. Si l'entreprise annule un soir parmi plusieurs, elle règle cela avec vous.
+
+**Voir aussi:** [Cours](#cours) · [Demander à participer à un cours](#demander-à-participer-à-un-cours)
 
 <!-- anchor: user.sessions.requests -->
 ### Demander à participer à un cours
@@ -5188,7 +5228,7 @@ Certains cours se rejoignent sur demande : vous demandez, et le studio accepte o
 - Les demandes se clôturent 24 heures avant le début, sauf réglage contraire (**Cours : clôture des demandes avant le début**) ; une demande encore en attente expire alors.
 - Le message contient au plus 280 caractères, sauf réglage contraire (**Cours : longueur du message d’une demande**) ; à 0, aucun message n’est proposé.
 - Une demande non acceptée l’indique sur le cours, avec le motif s’il a été donné ; vous pouvez demander à nouveau.
-- Un cycle se demande une fois, pour toutes ses séances.
+- Un cycle se demande une fois, pour toutes ses séances, avec **Demander le cycle** ([Réserver un cycle](#réserver-un-cycle)).
 - Si la réponse n’arrive pas, envoyez à nouveau : la demande n’est jamais envoyée deux fois.
 
 **Voir aussi:** [Cours](#cours)
@@ -5335,7 +5375,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 - Le mot pour les personnes suit le type d'entreprise (participants, ou clients pour un cabinet ou un salon) et peut être renommé dans **Vocabulaire**.
 - Une personne sans réservation prend une place de la séance, et l'absence de carte n'arrête personne à la porte : une séance payante prend ce que la personne possède et, s'il n'y a rien à prendre, la place reste **à régler**. Il en va de même quand vous réservez une séance pour quelqu'un d'autre. Une personne qui réserve ou s'ajoute elle-même a besoin d'une carte, comme avant, de même que toute personne ajoutée par votre assistant.
 - Qui gère la facturation ou les services lit sous chaque nom ce qui a payé, **Carte · 9 restantes** ou **Abonnement**, ou bien **Sans carte · 20,00 € TTC à régler**, et au-dessus des personnes combien de places restent à régler et pour quel montant. Les autres ne voient aucun montant ni rien sur le paiement. Une place à régler se règle de trois façons, dans le menu de la ligne sur un téléphone : **Utiliser une carte** quand la personne en a une, **Vendre une carte**, dont la facture doit être payée avant que la carte compte, ou **Facturer cette séance**, qui émet une seule facture de la séance à son prix TTC et demande le droit d'émettre des factures. Une place n'est jamais facturée deux fois. Annuler la facture rend la place à régler ; un avoir ne le fait pas. Une place annulée à temps ne doit rien, et une facture déjà émise pour elle fait l'objet d'un avoir ; une place annulée tard sans carte ne doit rien non plus. Qui n'est pas venu doit la séance, sauf si vos règles disent qu'une absence ne coûte rien. Les places réservées avant que la séance ait un prix restent gratuites.
-- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée.
+- Une place d'un cycle nomme le cycle et son montant unique, **Cycle : Breathwork · 90,00 £ à régler pour le cycle entier**. **Facturer ce cycle** émet une seule facture du cycle entier ; réglé depuis un soir, il est payé sur tous. Une carte ne paie pas un cycle. Un cycle que quelqu'un a annulé et doit encore figure sous les personnes de sa première séance, sous **Cycles annulés, encore à régler**, et s'y facture.
+- Qui gère la facturation et voit les listes d'appel trouve aussi les places à régler dans **Ce qui vous attend** : combien il y en a et ce qu'elles doivent ensemble, TVA comprise, celles des jours passés aussi. La ligne ouvre le cours qui attend depuis le plus longtemps et disparaît quand chaque place est réglée. Un cycle compte une fois, avec son montant entier.
 - Un nouveau client est enregistré avec son seul nom : sans connexion, sans abonnement, sans adhésion. Deux clients du même nom restent deux personnes : choisissez celui qui a été trouvé avant d'en ajouter un nouveau.
 - Si la connexion tombe, touchez à nouveau **Ajouter et pointer** : la personne n'est jamais ajoutée deux fois.
 
@@ -6268,6 +6309,7 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 
 **Bon à savoir**
 
+- **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.

@@ -26,7 +26,7 @@ DemoBusinessRow demoShopSpace() => demoBusinessRow((
     'symbol_color': '#16A34A',
   },
   registered: (vatRegime: 'vat_registered', legalId: '81234567800027'),
-), demoShopProfile);
+), demoKindProfile('shop'));
 
 /// Bruno owns the business; a regular customer with no account is its other member.
 void seedShopPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(

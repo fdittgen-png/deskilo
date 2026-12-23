@@ -526,15 +526,15 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 **Gut zu wissen**
 
-- Heute erhalten Sie: Ihre Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und Ihre öffentliche Seite.
-- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](help:user.sessions.products)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
+- Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
+- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](help:user.sessions.booking)) und mit **Termine** eine freie Zeit ([Termine](help:user.sessions.appointments)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](help:user.sessions.book-for-client)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](help:user.sessions.products)).
 - Eine Art ohne Plätze schaltet alles rund um Plätze aus — Sitzplätze, Raumplan, Kiosk, Räume. **Alle anzeigen** listet jede Funktion.
 - Nichts ändert sich vor **Speichern**; **Abbrechen** lässt alles, wie es ist. Eine spätere Wahl schlägt erneut vor und schaltet nie stillschweigend um.
 - Eine noch nicht stabile Funktion wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst später unter **Funktionen**.
-- Coworking schlägt nichts vor, und Plätze auszuschalten löscht nichts: Schalten Sie sie wieder ein, und Raumplan und Buchungen sind zurück.
+- Coworking schlägt seine Plätze vor, und Plätze auszuschalten löscht nichts: Schalten Sie sie wieder ein, und Raumplan und Buchungen sind zurück.
 
-- **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite. Es ist eine eigene Art: **Dienstleistung** bleibt, wie es war.
-- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Der Kassenverkauf wird vorgeschlagen, sobald es ihn gibt; RFID-Tags werden angeboten, nie vorgeschlagen.
+- **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite.
+- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
 
 **Siehe auch:** [Funktionen](help:user.features.processes)
@@ -773,6 +773,23 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### Eine Kursreihe im Stundenplan
+
+Eine Kursreihe ist eine Folge von Terminen, die man als Ganzes bucht und bezahlt: zum Beispiel sechs Montagabende zu einem Preis.
+
+1. Bieten Sie die Leistung als **Eine Kursreihe** an (siehe [Als Sitzung angeboten](help:user.money.services.session)).
+2. Tippen Sie im **Stundenplan** auf **Kurs zur Woche hinzufügen** und wählen Sie diese Leistung. Das Formular fragt dann auch nach der Kursreihe.
+3. Füllen Sie **Titel der Kursreihe** und **Anzahl der Termine** aus.
+4. Schreiben Sie unter **Preis dieser Kursreihe**, was die ganze Kursreihe kostet. Leer gelassen kostet sie so viel wie ihre Leistung.
+5. Stellen Sie Tag, Uhrzeit und **Erster Tag** ein und speichern Sie.
+
+- Die Kursreihe hat ab ihrem ersten Tag einen Termin je Woche. Ein Schließtag wird übersprungen: Die Anzahl der Termine bleibt gleich.
+- Die Kursreihe hat mindestens so viele Termine, wie schon stattfanden oder gebucht sind.
+- Ein neuer Preis gilt für alle, die danach buchen. Wer gebucht hat, behält den vereinbarten Betrag.
+
+**Siehe auch:** [Eine Kursreihe buchen](help:user.sessions.course) · [Teilnehmerliste](help:user.sessions.roster)
+
 <!-- anchor: user.sessions.products -->
 ### Karten und Mitgliedschaften
 
@@ -821,7 +838,30 @@ Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehm
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
 - **Buchung stornieren** und **Liste verlassen** fragen zuerst und nennen den Kurs; **Platz behalten** ändert nichts.
 - Mit einem Bildschirmleser nennt jede Schaltfläche ihren Kurs: Tag, Uhrzeit, Raum und Fachkraft.
-- Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
+- Eine Kursreihe wird ganz gebucht: alle ihre Termine oder keiner ([Eine Kursreihe buchen](help:user.sessions.course)).
+
+<!-- anchor: user.sessions.course -->
+### Eine Kursreihe buchen
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Sie buchen eine Kursreihe als Ganzes: Eine Schaltfläche gibt Ihnen einen Platz an jedem kommenden Termin, zu einem Preis.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und suchen Sie einen Termin der Kursreihe. Seine Schaltfläche heißt **Kursreihe buchen**.
+2. Tippen Sie darauf. Das Fenster nennt die Kursreihe, jeden kommenden Termin und den Preis der ganzen Kursreihe.
+3. Tippen Sie im Fenster auf **Kursreihe buchen**: Jeder Termin ist gebucht. Bei einer Kursreihe auf Anfrage steht dort **Kursreihe anfragen**; das sendet eine Anfrage für alle Termine.
+4. Um die Kursreihe aufzugeben, tippen Sie auf **Kursreihe stornieren**.
+
+**Gut zu wissen**
+
+- Ein Termin einer Kursreihe wird mit der Kursreihe gebucht, nicht einzeln. Ist ein Termin voll, nennt ihn die Meldung und die Kursreihe wird nicht gebucht: Jeder Termin braucht einen Platz. Eine Kursreihe hat keine Warteliste.
+- Der Preis ist einmal geschuldet, für die ganze Kursreihe, und das Studio rechnet ihn mit einer Rechnung mit Ihnen ab. Eine Karte bezahlt keine Kursreihe. Hat die Kursreihe schon begonnen, buchen Sie die noch kommenden Termine zum vollen Preis.
+- Sie können bis zur Frist des ersten mit der Kursreihe gebuchten Termins stornieren: Dann schulden Sie nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben. Danach entscheidet die Regel des Betriebs für verspätete Stornierungen über den ganzen Betrag; hat dieser erste Termin begonnen, werden Ihre kommenden Plätze frei und der Betrag bleibt.
+- Geben Sie einen einzelnen Abend auf, wird Ihr Platz an diesem Abend frei und kein Betrag ändert sich. Sagt der Betrieb einen von mehreren Abenden ab, regelt er das mit Ihnen.
+
+**Siehe auch:** [Kurse](help:user.sessions.booking) · [Teilnahme an einem Kurs anfragen](help:user.sessions.requests)
 
 <!-- anchor: user.sessions.requests -->
 ### Teilnahme an einem Kurs anfragen
@@ -842,7 +882,7 @@ An manchen Kursen nimmt man auf Anfrage teil: Sie fragen an, und das Studio nimm
 - Anfragen enden 24 Stunden vor dem Beginn, sofern der Betrieb nichts anderes einstellt (**Kurse: Anfragen enden vor dem Beginn**); eine dann noch wartende Anfrage verfällt.
 - Die Nachricht enthält höchstens 280 Zeichen, sofern der Betrieb nichts anderes einstellt (**Kurse: Länge der Nachricht einer Anfrage**); bei 0 wird keine Nachricht angeboten.
 - Eine nicht angenommene Anfrage zeigt das am Kurs, mit dem Grund, wenn einer genannt wurde; Sie können erneut anfragen.
-- Eine Kursreihe wird einmal angefragt, für alle ihre Einheiten.
+- Eine Kursreihe wird einmal angefragt, für alle ihre Termine, mit **Kursreihe anfragen** ([Eine Kursreihe buchen](help:user.sessions.course)).
 - Kommt die Antwort nicht an, senden Sie erneut: Die Anfrage wird nie zweimal gesendet.
 
 **Siehe auch:** [Kurse](help:user.sessions.booking)
@@ -989,7 +1029,8 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 - Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 - Ein spontaner Teilnehmer belegt einen Platz der Sitzung, und eine fehlende Karte hält an der Tür niemanden auf: Ein bezahlter Kurs nimmt, was die Person hält; gibt es nichts zu nehmen, bleibt der Platz **offen**. Dasselbe gilt, wenn Sie für jemand anderen buchen. Wer für sich selbst bucht oder sich selbst hinzufügt, braucht wie bisher eine Karte, ebenso jede Person, die Ihr Assistent hinzufügt.
 - Wer die Abrechnung oder die Leistungen verwaltet, liest unter jedem Namen, was bezahlt hat, **Karte · noch 9** oder **Mitgliedschaft**, oder **Keine Karte · 20,00 € inkl. MwSt. offen**, und über den Personen, wie viele Plätze offen sind und mit welchem Betrag. Alle anderen sehen keinen Betrag und nichts zur Bezahlung. Ein offener Platz wird auf eine von drei Arten bezahlt, am Telefon im Menü der Zeile: **Karte verwenden**, wenn die Person eine hält, **Karte verkaufen**, deren Rechnung bezahlt sein muss, bevor die Karte zählt, oder **Diese Stunde berechnen**: Das stellt eine einzige Rechnung über den Kurs zu seinem Preis inkl. MwSt. aus und braucht das Recht, Rechnungen auszustellen. Ein Platz wird nie doppelt berechnet. Wird die Rechnung storniert, ist der Platz wieder offen; durch eine Gutschrift nicht. Ein rechtzeitig abgesagter Platz schuldet nichts, und eine schon ausgestellte Rechnung wird gutgeschrieben; ein spät abgesagter ohne Karte schuldet ebenfalls nichts. Wer nicht gekommen ist, schuldet den Kurs, außer Ihre Regeln sagen, dass ein Fernbleiben nichts kostet. Plätze, die gebucht wurden, bevor der Kurs einen Preis hatte, bleiben kostenlos.
-- Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist.
+- Ein Platz einer Kursreihe nennt die Kursreihe und ihren einen Betrag, **Kursreihe: Breathwork · 90,00 £ offen für die ganze Kursreihe**. **Diese Kursreihe berechnen** stellt eine einzige Rechnung über die ganze Kursreihe aus; von einem Abend aus beglichen, ist sie an allen bezahlt. Eine Karte bezahlt keine Kursreihe. Eine Kursreihe, die jemand storniert hat und noch schuldet, steht unter den Personen ihres ersten Termins, unter **Stornierte Kursreihen, noch offen**, und wird dort berechnet.
+- Wer die Abrechnung verwaltet und die Teilnehmerlisten sieht, findet die offenen Plätze auch unter **Was auf Sie wartet**: wie viele es sind und was sie zusammen schulden, inklusive MwSt., auch die vergangener Tage. Die Zeile öffnet den Kurs, der am längsten wartet, und verschwindet, sobald jeder Platz bezahlt ist. Eine Kursreihe zählt einmal, mit ihrem ganzen Betrag.
 - Ein neuer Kunde wird nur mit Namen geführt: ohne Anmeldung, ohne Abonnement, ohne Mitgliedschaft. Zwei Kunden gleichen Namens bleiben zwei Personen; wählen Sie also die gefundene, bevor Sie eine neue anlegen.
 - Bricht die Verbindung ab, tippen Sie erneut auf **Hinzufügen und erfassen**: Die Person wird nie zweimal hinzugefügt.
 
@@ -1922,6 +1963,7 @@ Sie betreiben mehr als eine Adresse und möchten, dass jede Etage und jedes Mitg
 
 **Gut zu wissen**
 
+- **Standorte** braucht keine Plätze: Auch ein Studio oder ein Laden mit einer zweiten Adresse schaltet die Funktion ein. Nur ein Unternehmen mit Plätzen hat Ebenen zu wählen.
 - Der Standardstandort trägt die Adresse des Workspace. Der Heimatstandort eines Mitglieds ist die Adresse auf seinen Dokumenten.
 - **Diesen Standort löschen** schickt seine Etagen und Mitglieder zurück an den Standardstandort.
 - Ein Standort, der eine eigene juristische Person ist, kann seine eigene Registrierung und Umsatzsteuernummer tragen.

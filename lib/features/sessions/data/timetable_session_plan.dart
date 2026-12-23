@@ -54,6 +54,8 @@ class TimetableSessionPlan implements SessionPlanReader {
         location: zone,
         from: first.subtract(_week),
         until: last.add(_week),
+        // a course ends with its last session, counted from its first day
+        courseSize: entry.course?.occurrences,
       );
       for (final o in walked) {
         var startsAt = o.startsAt;

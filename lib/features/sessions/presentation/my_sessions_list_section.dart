@@ -4,7 +4,7 @@
 // "Classes" part with each class of the tab, read from every host the account names (`mySessionsComposerProvider`,
 // the read Next up uses). A host whose classes could not be read says so with its own Try again; a host of an older
 // release, which has no such read, says nothing. Each row's act goes to the host it was read from
-// (my_session_list_row.dart). When neither the places nor the classes hold anything, the list's own empty sentence.
+// (my_session_list_row.dart). A course the person is in is one entry (my_session_courses.dart). When neither the places nor the classes hold anything, the list's own empty sentence.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +14,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../domain/my_sessions_list.dart';
 import '../providers/my_sessions_providers.dart';
+import 'my_session_courses.dart';
 import 'my_session_list_row.dart';
 
 /// The classes of [tab] in the period of [query], of every source or of [source] alone; [orElse] when the place
@@ -34,7 +35,10 @@ class MySessionsListSection extends ConsumerWidget {
     if (composed == null) return orElse == null ? const SizedBox.shrink() : const _Reading();
     final shown = MySessionsSelection(composed, tab: tab, now: now, source: source);
     final failed = shown.failed;
-    if (shown.entries.isEmpty && failed.isEmpty) {
+    final courses = watchMyCourses(ref, composed, shown);
+    // the dates of a course stand in its entry
+    final folded = {for (final c in courses) ...c.dates};
+    if (shown.entries.isEmpty && failed.isEmpty && courses.isEmpty) {
       if (shown.reading && orElse != null) return const _Reading();
       return orElse ?? const SizedBox.shrink();
     }
@@ -63,7 +67,14 @@ class MySessionsListSection extends ConsumerWidget {
               onAction: () => composer.retry(slot.installationId),
             ),
           ),
+        for (final c in courses)
+          MyCourseEntry(
+            key: ValueKey('my-course-${c.of.source}-${c.place.course.id}'),
+            course: c,
+            afterChange: () => ref.invalidate(mySessionsComposerProvider(query)),
+          ),
         for (final e in shown.entries)
+          if (!folded.contains(e))
           if (shown.sourceOf(e.source) case final host?)
             MySessionListRow(
               key: ValueKey('my-session-${e.source}-${e.item.id}'),

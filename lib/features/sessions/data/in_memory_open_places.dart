@@ -14,20 +14,23 @@ class InMemoryOpenPlaces implements OpenPlacesPort {
   @override
   Future<List<OpenPlaces>> open(String workspaceId) async {
     final byCurrency = <String, OpenPlaces>{};
-    final earliestFirst = [..._roster.sessions]
-      ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-    for (final session in earliestFirst) {
-      for (final payment in session.openPlaces.map((p) => p.payment!)) {
-        // the first class met in a currency is its oldest
-        final sum = byCurrency[payment.currency];
-        byCurrency[payment.currency] = OpenPlaces(
-          currency: payment.currency,
-          places: (sum?.places ?? 0) + 1,
-          openMinor: (sum?.openMinor ?? 0) + payment.openMinor!,
-          oldestSessionId: sum?.oldestSessionId ?? session.sessionId,
-          oldestStartsAt: sum?.oldestStartsAt ?? session.startsAt,
-        );
-      }
+    // each session of a course shows the whole course as open: it is counted once, at its first session
+    final earliestFirst = [
+      for (final session in _roster.sessions)
+        for (final place in session.openPlaces)
+          if (place.payment!.course == null) (session: session, payment: place.payment!),
+      ...?_roster.courses?.open,
+    ]..sort((a, b) => a.session.startsAt.compareTo(b.session.startsAt));
+    for (final (:session, :payment) in earliestFirst) {
+      // the first class met in a currency is its oldest
+      final sum = byCurrency[payment.currency];
+      byCurrency[payment.currency] = OpenPlaces(
+        currency: payment.currency,
+        places: (sum?.places ?? 0) + 1,
+        openMinor: (sum?.openMinor ?? 0) + payment.openMinor!,
+        oldestSessionId: sum?.oldestSessionId ?? session.sessionId,
+        oldestStartsAt: sum?.oldestStartsAt ?? session.startsAt,
+      );
     }
     return [...byCurrency.values]
       ..sort((a, b) => a.currency.compareTo(b.currency));

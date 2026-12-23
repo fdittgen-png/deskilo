@@ -55,8 +55,7 @@ VatRate _rateOfKind(String kindId, {required String id, required double percent}
   return VatRate(id: id, label: kind.label, percent: percent, isDefault: kind.isDefault, groupKey: kind.groupKey);
 }
 
-/// #4833 -- the client who came to the practice last month.
-@visibleForTesting
+/// The client who came to the practice last month: who builds the practice names them to its money.
 const demoPracticeNewClient = 'practice-member-5';
 
 /// The practice's features: a new space's, the kind's profile applied on top
@@ -66,13 +65,11 @@ Map<String, bool> _practiceFlags() {
   return {
     ...fresh,
     ...proposalFor(
-      profile: demoNoPlacesProfile,
+      profile: demoKindProfile('practice'),
       raw: resolveEnabledFeatures(fresh),
       country: demoPracticeCountry,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
-    // #4833 -- its rates are its own, kept on the VAT page
-    WorkspaceFeature.vatManagement.dbKey: true,
   };
 }
 
@@ -196,16 +193,9 @@ void seedPracticeTaxes(DemoMoney money) {
     ..vatRates = List.of(demoPracticeVatRates);
 }
 
-/// #4833 -- a client who came last month: their consultations of that month,
-/// each a service of the practice's catalogue at its price, wait to be
-/// invoiced (the month's one invoice to issue, after the seeded ones).
-void seedPracticeNewClient(
-  FakeWorkspaceRepository space,
-  DemoMoney money,
-  DateTime now,
-) {
-  final month = DateTime(now.year, now.month - 1);
-  final period = yearMonth(month.year, month.month);
+/// The client who came last month for the first time, listed with the practice's other people: a page that reads the
+/// people before the practice's money is made must not miss them.
+void seedPracticeNewClientPerson(FakeWorkspaceRepository space, DateTime now) {
   space.otherMembers.add(Member(
     id: demoPracticeNewClient,
     workspaceId: demoPracticeSpaceId,
@@ -214,11 +204,19 @@ void seedPracticeNewClient(
     isOwner: false,
     status: MemberStatus.active,
     subscriptionPct: 0,
-    joinedAt: month,
+    joinedAt: DateTime(now.year, now.month - 1),
   ));
   space.memberNames[demoPracticeNewClient] = demoCityPersonName(40 + _clients);
   space.memberEmails[demoPracticeNewClient] =
       'practice.client${_clients + 1}@example.test';
+}
+
+/// #4833 -- what the client who came last month owes: their consultations of
+/// that month, each a service of the practice's catalogue at its price, wait to
+/// be invoiced (the month's one invoice to issue, after the seeded ones).
+void seedPracticeNewClient(DemoMoney money, DateTime now) {
+  final month = DateTime(now.year, now.month - 1);
+  final period = yearMonth(month.year, month.month);
   const sessions = [('practice-service-1', 8), ('practice-service-0', 22)];
   for (final (i, (serviceId, day)) in sessions.indexed) {
     final service = money.services.firstWhere((s) => s.id == serviceId);

@@ -161,7 +161,7 @@ Future<void> _settle(
   await tester.pumpAndSettle();
 }
 
-final _line = find.textContaining('class places open');
+final _line = find.textContaining('class or course places open');
 
 void main() {
   testWidgets(
@@ -169,7 +169,7 @@ void main() {
     (tester) async {
       final roster = await _rosters();
       final container = await _pump(tester, roster: roster);
-      expect(find.text('3 class places open, €58.00'), findsOneWidget);
+      expect(find.text('3 class or course places open, €58.00'), findsOneWidget);
       await tester.tap(_line);
       await tester.pumpAndSettle();
       expect(
@@ -186,7 +186,7 @@ void main() {
       container.read(routerProvider).pop();
       await tester.pumpAndSettle();
       await _settle(tester, container, roster, 'barre');
-      expect(find.text('2 class places open, €40.00'), findsOneWidget);
+      expect(find.text('2 class or course places open, €40.00'), findsOneWidget);
       await _settle(tester, container, roster, 'yin');
       expect(find.textContaining('class place'), findsNothing);
     },
@@ -221,8 +221,8 @@ void main() {
       tester,
       port: _Open((_) async => [of('EUR', 4000), of('GBP', 3000)]),
     );
-    expect(find.text('2 class places open, €40.00'), findsOneWidget);
-    expect(find.text('2 class places open, £30.00'), findsOneWidget);
+    expect(find.text('2 class or course places open, €40.00'), findsOneWidget);
+    expect(find.text('2 class or course places open, £30.00'), findsOneWidget);
   });
 
   testWidgets(
@@ -245,7 +245,7 @@ void main() {
       await tester.tap(unread);
       await tester.pumpAndSettle();
       expect(unread, findsNothing);
-      expect(find.text('1 class place open, €20.00'), findsOneWidget);
+      expect(find.text('1 class or course place open, €20.00'), findsOneWidget);
     },
   );
 
@@ -321,14 +321,14 @@ void main() {
             (ws) => ws == 'ws-1' ? Future.value([of(3, 5800)]) : other.future,
           ),
         );
-        expect(find.text('3 class places open, €58.00'), findsOneWidget);
+        expect(find.text('3 class or course places open, €58.00'), findsOneWidget);
         container.read(activeWorkspaceIdProvider.notifier).activate('ws-2');
         await frames();
         expect(container.read(currentWorkspaceProvider).value?.id, 'ws-2');
         expect(_line, findsNothing);
         other.complete([of(2, 3000)]);
         await frames();
-        expect(find.text('2 class places open, €30.00'), findsOneWidget);
+        expect(find.text('2 class or course places open, €30.00'), findsOneWidget);
       },
     );
   }

@@ -24,9 +24,11 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart' show AppChoice;
 import '../../../core/ui/form_commit_controls.dart';
+import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/session_join_request_commands.dart' show refusedForRequest;
+import '../application/session_refusal_reads.dart' show courseToBookOf;
 import '../domain/class_calendar_file.dart';
 import '../domain/session_booking.dart';
 import '../providers/class_directory_provider.dart';
@@ -87,6 +89,9 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   /// The day shown alone, as its chip names it; null shows every day of the page.
   DateTime? day;
+  /// The last refusal that has a way on: what it says, and the action that opens Classes at its [session]. It stands in
+  /// this window, because a snack bar lies on the page below, where the window covers its action.
+  ({String session, String text, String label, VoidCallback go})? wayOn;
   ClassDirectory get directory => ref.read(classDirectoryProvider(widget.workspace));
 
   @override
@@ -115,11 +120,20 @@ class _DirectoryState extends ConsumerState<_Directory> {
     await load();
   }
 
+  /// Closes this window, then opens Classes at [session]: the page would otherwise open underneath it.
+  void leaveFor(GoRouter router, String session) {
+    unawaited(Navigator.of(context).maybePop());
+    router.go(Uri(path: Routes.sessionBooking, queryParameters: {'session': session}).toString());
+  }
+
   /// Sends [command], then reads the page again; true when the command was done. A booking of [row] refused because
   /// the class takes requests offers to ask to join it on Classes, where the business is the one the app works in.
   Future<bool> send(Future<void> Function() command, {String? success, ClassListing? row}) async {
     if (busy) return false;
-    setState(() => busy = true);
+    setState(() {
+      busy = true;
+      wayOn = null;
+    });
     var done = false;
     try {
       await command();
@@ -135,19 +149,22 @@ class _DirectoryState extends ConsumerState<_Directory> {
       if (mounted) {
         final l = context.l10n;
         final router = GoRouter.maybeOf(context);
-        final ask = row != null && router != null && refusedForRequest(error) &&
+        // asked for, or booked with its course: both are done on Classes, at this session
+        final course = courseToBookOf(error) != null;
+        final leads = row != null && router != null && (course || refusedForRequest(error)) &&
             row.workspace == ref.read(currentWorkspaceProvider).value?.id;
-        AppSnack.error(
-          context,
-          knownRefusalText(l, error) ?? l.sessionBookingFailed,
-          action: ask
-              ? SnackBarAction(
-                  key: ValueKey('class-ask-${row.id}'),
-                  label: l.sessionRequestAsk,
-                  onPressed: () => router.go(Uri(path: Routes.sessionBooking, queryParameters: {'session': row.id}).toString()),
-                )
-              : null,
-        );
+        final text = knownRefusalText(l, error) ?? l.sessionBookingFailed;
+        if (leads) {
+          // drawn by the reload that follows every command
+          wayOn = (
+            session: row.id,
+            text: text,
+            label: course ? l.courseLook : l.sessionRequestAsk,
+            go: () => leaveFor(router, row.id),
+          );
+        } else {
+          AppSnack.error(context, text);
+        }
       }
     } finally {
       if (mounted) await reload();
@@ -246,6 +263,18 @@ class _DirectoryState extends ConsumerState<_Directory> {
                 icon: const Icon(Icons.refresh), onPressed: busy ? null : reload),
           ),
           if (busy) const LinearProgressIndicator(),
+          if (wayOn case final way?)
+            Padding(
+              padding: AppSpacing.gutterAll,
+              child: InlineBanner(
+                key: const ValueKey('class-way-on'),
+                icon: Icons.info_outline,
+                text: way.text,
+                actionLabel: way.label,
+                actionKey: ValueKey('class-ask-${way.session}'),
+                onAction: way.go,
+              ),
+            ),
           Expanded(child: AsyncReadBody<ClassFeed>(
             value: feed,
             onRetry: reload,

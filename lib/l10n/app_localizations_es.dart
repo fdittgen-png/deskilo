@@ -2234,8 +2234,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count plazas de clase pendientes de cobro, $amount',
-      one: '$count plaza de clase pendiente de cobro, $amount',
+      other: '$count plazas de clase o de curso pendientes de cobro, $amount',
+      one: '$count plaza de clase o de curso pendiente de cobro, $amount',
     );
     return '$_temp0';
   }
@@ -11259,6 +11259,170 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String countryUnsupportedRecovery(String code) {
     return 'El país de este espacio ($code) requiere una versión más reciente de la aplicación. No se ofrecen los datos que dependen de él: actualice la aplicación.';
+  }
+
+  @override
+  String get courseAsk => 'Pedir el curso';
+
+  @override
+  String get courseAskNote =>
+      'El negocio acepta o rechaza su solicitud. Una vez aceptada, tiene plaza en todas las fechas.';
+
+  @override
+  String get courseBook => 'Reservar el curso';
+
+  @override
+  String courseBookFor(String amount) {
+    return 'Reservar el curso: $amount';
+  }
+
+  @override
+  String get courseBooked => 'El curso está reservado.';
+
+  @override
+  String get courseCancel => 'Cancelar el curso';
+
+  @override
+  String courseCancelBody(String course) {
+    return 'Se dejan todas las fechas por venir de $course.';
+  }
+
+  @override
+  String get courseCancelInTime => 'No se debe nada por él.';
+
+  @override
+  String courseCancelLate(String amount) {
+    return 'Según las reglas del negocio, el importe de $amount puede seguir debiéndose. Una vez empezado el curso, se sigue debiendo.';
+  }
+
+  @override
+  String courseCancelLatePaid(String amount) {
+    return 'Según las reglas del negocio, los $amount pagados pueden quedarse en él. Una vez empezado el curso, se quedan.';
+  }
+
+  @override
+  String courseCancelPassed(String date) {
+    return 'El plazo para cancelar sin deber nada terminó: $date.';
+  }
+
+  @override
+  String courseCancelUntil(String date) {
+    return 'Hasta $date el curso se puede cancelar sin deber nada.';
+  }
+
+  @override
+  String get courseCancelled => 'El curso está cancelado.';
+
+  @override
+  String get courseCancelledCredit =>
+      'El curso está cancelado. El negocio aún debe devolver lo pagado.';
+
+  @override
+  String get courseCancelledKept =>
+      'El curso está cancelado. Lo pagado se queda en el negocio.';
+
+  @override
+  String get courseCancelledNothing =>
+      'El curso está cancelado. No se debe nada por él.';
+
+  @override
+  String courseCancelledOpen(String amount) {
+    return 'El curso está cancelado. Quedan pendientes $amount hasta que se liquiden en recepción.';
+  }
+
+  @override
+  String get courseCovered =>
+      'Lo pagado por fechas sueltas cubre el curso. No se debe nada más.';
+
+  @override
+  String courseDatesToCome(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fechas por venir',
+      one: '$count fecha por venir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String courseDeducted(String amount) {
+    return 'Ya pagado por fechas sueltas: $amount';
+  }
+
+  @override
+  String get courseEvening =>
+      'Solo se deja esta fecha. El importe del curso no cambia.';
+
+  @override
+  String courseForClient(String name) {
+    return 'Para $name';
+  }
+
+  @override
+  String get courseFormOccurrences => 'Número de sesiones';
+
+  @override
+  String get courseFormPrice => 'Precio de este curso';
+
+  @override
+  String get courseFormPriceFree =>
+      'Por el curso completo. Si se deja vacío, es gratis, como su servicio.';
+
+  @override
+  String courseFormPriceHelper(String price) {
+    return 'Por el curso completo. Si se deja vacío, cuesta $price, el precio del servicio.';
+  }
+
+  @override
+  String get courseFormTitle => 'Título del curso';
+
+  @override
+  String get courseFormTitleMissing => 'Dé un título al curso.';
+
+  @override
+  String get courseFree => 'Este curso no cuesta nada.';
+
+  @override
+  String get courseGivenUp => 'Cancelado, con un importe pendiente';
+
+  @override
+  String get courseJoined => 'Ya hay una plaza en este curso.';
+
+  @override
+  String get courseKeep => 'Conservar el curso';
+
+  @override
+  String get courseLook => 'Ver el curso';
+
+  @override
+  String courseNext(String date) {
+    return 'Próxima: $date';
+  }
+
+  @override
+  String get courseNoneToCome => 'Este curso no tiene fechas por venir.';
+
+  @override
+  String courseOpen(String amount) {
+    return '$amount pendiente';
+  }
+
+  @override
+  String courseOwed(String amount) {
+    return 'Queda por pagar: $amount';
+  }
+
+  @override
+  String get courseOwedNote =>
+      'El importe se debe al negocio y queda pendiente hasta que se liquida en recepción.';
+
+  @override
+  String get coursePaid => 'Pagado';
+
+  @override
+  String coursePriceLine(String amount) {
+    return 'Precio del curso: $amount';
   }
 
   @override
@@ -40313,6 +40477,95 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.';
 
   @override
+  String refusalCourseDateFull(String date) {
+    return 'El $date está completo. Un curso se reserva cuando hay plaza en cada fecha.';
+  }
+
+  @override
+  String get refusalCourseHeld =>
+      'Ya se dieron o están reservadas más sesiones.';
+
+  @override
+  String refusalCourseHeldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sesiones ya se dieron o están reservadas',
+      one: '1 sesión ya se dio o está reservada',
+    );
+    return '$_temp0: el curso tiene al menos esas.';
+  }
+
+  @override
+  String get refusalCourseMalformed =>
+      'No se pudo leer el curso. Abra de nuevo el formulario.';
+
+  @override
+  String get refusalCourseNoPass =>
+      'Un curso se liquida con una factura, no con un bono.';
+
+  @override
+  String get refusalCourseNotOffered =>
+      'Este servicio no se ofrece como curso.';
+
+  @override
+  String refusalCourseOccurrences(int min, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max sesiones',
+      one: '$max sesión',
+    );
+    return 'Un curso tiene de $min a $_temp0.';
+  }
+
+  @override
+  String refusalCourseOfferGone(String date) {
+    return 'La plaza guardada para usted el $date ya no está guardada.';
+  }
+
+  @override
+  String refusalCourseOnly(String course) {
+    return 'Esta sesión se reserva con el curso: $course.';
+  }
+
+  @override
+  String get refusalCourseOnlyUnnamed =>
+      'Una sesión de un curso se reserva con el curso.';
+
+  @override
+  String get refusalCoursePrice =>
+      'Escriba el precio como un importe o déjelo vacío.';
+
+  @override
+  String get refusalCoursePriceChanged =>
+      'El precio de este curso ha cambiado. Mírelo de nuevo y luego reserve.';
+
+  @override
+  String refusalCoursePriceNow(String price) {
+    return 'Este curso cuesta ahora $price. Mírelo de nuevo y luego reserve.';
+  }
+
+  @override
+  String get refusalCoursePurchaseRunning =>
+      'Una fecha de este curso se está pagando en línea. Inténtelo de nuevo en unos minutos.';
+
+  @override
+  String refusalCourseTitle(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caracteres',
+      one: '$max carácter',
+    );
+    return 'Un curso tiene un título de $_temp0 como máximo.';
+  }
+
+  @override
+  String get refusalCourseUnknown =>
+      'Este servicio no tiene ese curso. Vuelva a cargar el horario.';
+
+  @override
   String refusalCreditAlreadyUsed(String number) {
     return 'Este pago no se puede rechazar: el crédito que dejó ya paga la factura $number. Deshaga eso primero.';
   }
@@ -40530,7 +40783,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalSessionCourseSeriesRequired =>
-      'Un curso se pone en el horario con su serie.';
+      'Un curso necesita su título y su número de sesiones.';
 
   @override
   String refusalSessionDepositPending(int n) {
@@ -43805,6 +44058,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person: factura $number emitida, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'Este curso aún no se puede facturar. Falta: $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Cobrar este curso';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Curso: $course · $price pendiente por el curso completo';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Cursos cancelados, aún pendientes';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Curso: $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'La respuesta no ha llegado: no se sabe si este curso está pagado. Puede volver a intentarlo, nada se cobra dos veces.';
 
   @override
   String rosterOpenNoPass(String price) {
