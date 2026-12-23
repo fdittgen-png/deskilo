@@ -43,7 +43,7 @@ import '../routing/demo_routing_features.dart'
         memberNamesProvider,
         myMemberProvider,
         myPermissionsProvider;
-import '../seed/demo_desk_tasks.dart';
+import '../seed/demo_pass_invoice.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -84,7 +84,9 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
           )).any((s) => s.id == id && s.session.offered),
     ),
   ),
-  sessionBookingPortProvider.overrideWith((ref) => _bookingNamedFor(ref, _demoSessionBookingOf(money(ref), money(ref).clock))),
+  sessionBookingPortProvider.overrideWith(
+    (ref) => _bookingNamedFor(ref, _demoSessionBookingOf(money(ref), money(ref).clock)),
+  ),
   // what those classes cost the person who looks, and what their passes pay
   classPricePortProvider.overrideWith((ref) => InMemoryClassPrices(
     ref.watch(sessionBookingPortProvider),
@@ -201,8 +203,20 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
         sold: _demoDeskTasksOf(ref).holdingsOf);
   }),
-  deskTasksPortProvider.overrideWith((ref) => DemoDeskTasks(
-    money(ref),
+  deskTasksPortProvider.overrideWith((ref) => InMemorySessionDeskTasks(
+    today: () => demoDateOf(money(ref).clock()),
+    invoice: (ws, {required requestId, required holderId, required product}) => issueDemoPassInvoice(
+      money(ref),
+      ws,
+      requestId: requestId,
+      holderId: holderId,
+      sold: (
+        name: product.name,
+        priceMinor: product.priceMinor,
+        currency: product.currency,
+        serviceId: product.catalogueItemId ?? '',
+      ),
+    ),
     products: (ws) => ref.read(sessionProductRepositoryProvider).products(ws),
     invoicesOn: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing),
   )),
@@ -397,13 +411,13 @@ DemoSessionBooking _bookingNamedFor(Ref ref, DemoSessionBooking booking) => book
   ..practitionersNow = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws));
 
 /// The desk's sales and grants, in memory.
-DemoDeskTasks _demoDeskTasksOf(Ref ref) => switch (ref.watch(deskTasksPortProvider)) {
-  final DemoDeskTasks t => t,
+InMemorySessionDeskTasks _demoDeskTasksOf(Ref ref) => switch (ref.watch(deskTasksPortProvider)) {
+  final InMemorySessionDeskTasks t => t,
   _ => throw StateError('the Demo keeps its sales in memory'),
 };
 
 /// What each person holds on [today]: the reference business's holdings, and what the desk gave them since.
-InMemorySessionHoldings _demoHoldings(DateTime today, DemoDeskTasks tasks) {
+InMemorySessionHoldings _demoHoldings(DateTime today, InMemorySessionDeskTasks tasks) {
   final kept = demoSessionHoldings(today);
   return InMemorySessionHoldings((_, memberId) => SessionHoldings(
     entitlements: [...kept.entitlements, ...tasks.givenTo(memberId)],

@@ -45500,12 +45500,18 @@ class AppLocalizationsEn extends AppLocalizations {
     int capacity,
   ) {
     String _temp0 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked',
+      one: '$booked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       capacity,
       locale: localeName,
       other: '$capacity places',
-      one: '1 place',
+      one: '$capacity place',
     );
-    return '$service, $time, $booked of $_temp0';
+    return '$service, $time, $_temp0 of $_temp1';
   }
 
   @override

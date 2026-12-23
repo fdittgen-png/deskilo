@@ -45897,12 +45897,18 @@ class AppLocalizationsIt extends AppLocalizations {
     int capacity,
   ) {
     String _temp0 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked',
+      one: '$booked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       capacity,
       locale: localeName,
       other: '$capacity posti',
-      one: '1 posto',
+      one: '$capacity posto',
     );
-    return '$service, $time, $booked di $_temp0';
+    return '$service, $time, $_temp0 di $_temp1';
   }
 
   @override
@@ -45938,7 +45944,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionSaleNewClientNote =>
-      'Una persona nuova diventa cliente con la prima prenotazione. Poi può venderle un pass.';
+      'Una persona nuova diventa cliente con la prima prenotazione. Poi può venderle una tessera.';
 
   @override
   String get sessionSaleOpenFeatures => 'Aprire Funzioni per attivarle';

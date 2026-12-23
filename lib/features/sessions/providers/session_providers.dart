@@ -31,6 +31,7 @@ export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractition
 export '../data/in_memory_session_clients.dart' show InMemorySessionClients; // #3635 #4356
 // the studio's customers at the desk: the Demo's answer for the same port
 export '../data/in_memory_session_desk_customers.dart' show InMemoryDeskCustomers;
+export '../data/in_memory_session_desk_tasks.dart' show InMemorySessionDeskTasks;
 export '../data/in_memory_session_engagements.dart' show HeldSession, InMemorySessionEngagements;
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 export '../data/in_memory_session_room_hire.dart' show InMemorySessionRoomHire, RoomHireRules, RoomHireStore, RoomRates;

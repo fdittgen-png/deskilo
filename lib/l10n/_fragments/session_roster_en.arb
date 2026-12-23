@@ -245,7 +245,7 @@
       }
     }
   },
-  "sessionRosterSpoken": "{service}, {time}, {booked} of {capacity, plural, one{1 place} other{{capacity} places}}",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "@sessionRosterSpoken": {
     "description": "the name a screen reader says for a class of the roster: its service, its start and how many places are booked",
     "placeholders": {

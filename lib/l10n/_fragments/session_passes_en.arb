@@ -220,7 +220,7 @@
   },
   "sessionProductPriceNet": "{amount} without VAT",
   "@sessionProductPriceNet": {
-    "description": "under the price field of a pass or membership: the amount without the VAT inside it",
+    "description": "under the price field of a pass or membership: the amount without the VAT inside it; amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"

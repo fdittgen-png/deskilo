@@ -4,7 +4,6 @@
 // class stands beside that day's list; else its people are the page.
 import 'package:flutter/widgets.dart';
 
-import '../../../core/ui/adaptive/page_measures.dart' show kFormColumnWidth;
 import 'session_roster_day_screen.dart';
 import 'session_roster_screen.dart';
 
@@ -22,14 +21,9 @@ class SessionRosterOnePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
+    // content-fit: the day's list and the people stand side by side from the width the day page needs for both
     builder: (context, box) => day != null && box.maxWidth >= rosterBesideFrom
         ? SessionRosterDayScreen(initialDay: day, mine: mine, sessionId: sessionId)
-        // alone, the people keep the width of a form
-        : Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-              child: SessionRosterScreen(sessionId: sessionId),
-            ),
-          ),
+        : SessionRosterScreen(sessionId: sessionId),
   );
 }

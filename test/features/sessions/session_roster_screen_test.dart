@@ -206,7 +206,7 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     await _pump(tester);
-    final names = RegExp(r'^.+, \d\d:\d\d, 4 of 12 places$');
+    final names = RegExp(r'^.+, \d\d:\d\d, 3 of 12 places$');
     final node = tester.getSemantics(_key('roster-session-$_yoga'));
     final data = node.getSemanticsData();
     expect(data.label, matches(names));
@@ -223,11 +223,9 @@ void main() {
     final router = GoRouter.of(tester.element(_key('roster-choose-one')));
     String path() => router.state.uri.path;
     expect(path(), Routes.sessionRoster);
-    await tester.tap(_key('roster-session-$_yoga'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('roster-session-$_yoga'));
     expect(path(), Routes.sessionRosterOf(_yoga));
-    await tester.tap(_key('roster-session-$_barre'));
-    await tester.pumpAndSettle();
+    await _tap(tester, _key('roster-session-$_barre'));
     expect(path(), Routes.sessionRosterOf(_barre));
     expect(_key('roster-beside-$_barre'), findsOneWidget);
     router.pop();
@@ -256,7 +254,7 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(); // the words are read
     PostgrestException refused(String details) =>
         PostgrestException(message: 'refused', code: DkCode.dko14, details: details);
     final opens = kTestNow.toUtc().add(const Duration(minutes: 5)).toIso8601String();

@@ -8,13 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_commit_controls.dart';
 import '../../workspace/providers/workspace_providers.dart' show myMemberProvider;
 import '../domain/session_resources.dart';
 import '../providers/session_booking_providers.dart' show sessionTeachersProvider;
-import '../providers/session_providers.dart' show sessionPractitionersProvider, sessionResourceRepositoryProvider;
+import '../providers/session_providers.dart' show sessionPractitionersProvider, sessionResourceCommandsProvider;
 
 /// "Show my name to clients", for the reader's own practitioner record only; nothing for anybody else's, and nothing
 /// once they agreed.
@@ -45,11 +44,10 @@ class SessionTeacherNameAsk extends ConsumerWidget {
   Future<String?> _agree(BuildContext context, WidgetRef ref, String id) async {
     final l10n = context.l10n;
     final container = ProviderScope.containerOf(context, listen: false);
-    try {
-      await ref.read(sessionResourceRepositoryProvider).agreeToBeNamed(workspaceId, id);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('sessions', 'a teacher could not agree to be named', error: e, stackTrace: st);
-      return knownRefusalText(l10n, e) ?? l10n.sessionSaveFailed;
+    final refused = await ref.read(sessionResourceCommandsProvider).agreeToBeNamed(workspaceId, id);
+    if (refused != null) {
+      final error = refused.error;
+      return (error == null ? null : knownRefusalText(l10n, error)) ?? l10n.sessionSaveFailed;
     }
     if (context.mounted) AppSnack.success(context, l10n.sessionTeacherNameShown);
     container

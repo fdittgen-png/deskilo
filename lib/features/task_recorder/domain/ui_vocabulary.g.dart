@@ -5036,6 +5036,7 @@ const Set<String> uiKeys = {
   'session-booking',
   'session-booking-all',
   'session-booking-calendar',
+  'session-booking-days',
   'session-booking-none',
   'session-buy-place',
   'session-cancel-confirm',

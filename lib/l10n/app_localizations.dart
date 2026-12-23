@@ -69938,7 +69938,7 @@ abstract class AppLocalizations {
   /// **'New pass or membership'**
   String get sessionProductNew;
 
-  /// under the price field of a pass or membership: the amount without the VAT inside it
+  /// under the price field of a pass or membership: the amount without the VAT inside it; amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{amount} without VAT'**
@@ -70943,7 +70943,7 @@ abstract class AppLocalizations {
   /// the name a screen reader says for a class of the roster: its service, its start and how many places are booked
   ///
   /// In en, this message translates to:
-  /// **'{service}, {time}, {booked} of {capacity, plural, one{1 place} other{{capacity} places}}'**
+  /// **'{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}'**
   String sessionRosterSpoken(
     String service,
     String time,

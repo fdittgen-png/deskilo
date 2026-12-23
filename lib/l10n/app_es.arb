@@ -25499,7 +25499,7 @@
   "sessionRosterQueued": "{person}: aún no enviado. Se enviará en cuanto vuelva la conexión.",
   "sessionRosterReportLate": "Comunicar un registro tardío",
   "sessionRosterSendAgain": "Enviar de nuevo",
-  "sessionRosterSpoken": "{service}, {time}, {booked} de {capacity, plural, one{1 plaza} other{{capacity} plazas}}",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}",
   "sessionRosterStateAttended": "Presente",
   "sessionRosterStateBooked": "Reservado",
   "sessionRosterStateHeld": "Plaza reservada",

@@ -51,5 +51,5 @@
   "sessionRosterChooseOne": "Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.",
   "sessionRosterOpensAt": "Das Einchecken öffnet um {time}.",
   "sessionRosterOpensOn": "Das Einchecken öffnet am {when}.",
-  "sessionRosterSpoken": "{service}, {time}, {booked} von {capacity, plural, one{1 Platz} other{{capacity} Plätzen}}"
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}"
 }

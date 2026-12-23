@@ -448,6 +448,7 @@ class _SessionTile extends StatelessWidget {
           label: session.capacity > 0
               ? l10n.sessionRosterSpoken(session.service, time, session.booked, session.capacity)
               : '${session.service}, $time',
+          // recorder-key-exempt: the tile inside it is the control and carries the key
           onTap: open,
           excludeSemantics: true,
           child: tile,

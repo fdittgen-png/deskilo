@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The sale from the Clients page itself, before any booking: Camille is found, chooses the ten-class pass with its price
+// The sale from the Clients page itself (`showSellPassSheet`), before any booking: Camille is found, chooses the ten-class pass with its price
 // and what it gives, and holds it, awaiting payment, on a phone, a tablet and the desk. A business that writes no
 // invoices to customers is told so, and whoever may change its features is shown the page; an answer that was lost is
 // asked for again under the same request, so the pass is sold once. The Demo keeps the same rules.
@@ -12,7 +12,6 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/trace/trace_logger.dart' show isTransientNetworkFailure;
-import 'package:deskilo/features/sessions/domain/session_desk_tasks.dart';
 import 'package:deskilo/features/sessions/providers/session_product_vat_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';

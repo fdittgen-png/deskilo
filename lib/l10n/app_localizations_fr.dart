@@ -44499,7 +44499,7 @@ class AppLocalizationsFr extends AppLocalizations {
       weeks,
       locale: localeName,
       other: 'Aucun cours n\'est prévu dans les $weeks prochaines semaines.',
-      one: 'Aucun cours n\'est prévu dans la semaine à venir.',
+      one: 'Aucun cours n\'est prévu sur $weeks semaine à venir.',
     );
     return '$_temp0';
   }
@@ -44524,7 +44524,7 @@ class AppLocalizationsFr extends AppLocalizations {
       weeks,
       locale: localeName,
       other: 'Les cours des $weeks prochaines semaines.',
-      one: 'Les cours de la semaine à venir.',
+      one: 'Les cours sur $weeks semaine à venir.',
     );
     return '$_temp0 Réservez une place, inscrivez-vous sur la liste d\'attente d\'un cours complet, ou annulez.';
   }
@@ -46020,12 +46020,18 @@ class AppLocalizationsFr extends AppLocalizations {
     int capacity,
   ) {
     String _temp0 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked',
+      one: '$booked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
       capacity,
       locale: localeName,
       other: '$capacity places',
-      one: '1 place',
+      one: '$capacity place',
     );
-    return '$service, $time, $booked sur $_temp0';
+    return '$service, $time, $_temp0 sur $_temp1';
   }
 
   @override
@@ -46061,7 +46067,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionSaleNewClientNote =>
-      'Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre un pass.';
+      'Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.';
 
   @override
   String get sessionSaleOpenFeatures =>

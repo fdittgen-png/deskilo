@@ -51,5 +51,5 @@
   "sessionRosterChooseOne": "Scegli una sessione nell'elenco per vedere chi ha prenotato e chi è venuto.",
   "sessionRosterOpensAt": "La registrazione si apre alle {time}.",
   "sessionRosterOpensOn": "La registrazione si apre {when}.",
-  "sessionRosterSpoken": "{service}, {time}, {booked} di {capacity, plural, one{1 posto} other{{capacity} posti}}"
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} di {capacity, plural, one{{capacity} posto} other{{capacity} posti}}"
 }

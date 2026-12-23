@@ -51,5 +51,5 @@
   "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu.",
   "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
   "sessionRosterOpensOn": "Le pointage ouvre le {when}.",
-  "sessionRosterSpoken": "{service}, {time}, {booked} sur {capacity, plural, one{1 place} other{{capacity} places}}"
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}"
 }

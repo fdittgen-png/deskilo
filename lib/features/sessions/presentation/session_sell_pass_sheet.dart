@@ -22,6 +22,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
+import '../application/session_refusal_reads.dart' show saleNeedsInvoices;
 import '../domain/class_price.dart';
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
@@ -33,7 +34,6 @@ import 'class_price_words.dart';
 import 'session_client_picker.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';
-import 'session_refusal_words.dart';
 
 /// Opens the sale in [workspaceId], to [customer] when it was opened from one; true when a pass was sold.
 Future<bool> showSellPassSheet(BuildContext context, {required String workspaceId, DeskCustomer? customer}) async =>

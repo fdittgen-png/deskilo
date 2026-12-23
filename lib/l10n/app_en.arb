@@ -58855,7 +58855,7 @@
   },
   "sessionProductPriceNet": "{amount} without VAT",
   "@sessionProductPriceNet": {
-    "description": "under the price field of a pass or membership: the amount without the VAT inside it",
+    "description": "under the price field of a pass or membership: the amount without the VAT inside it; amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -59846,7 +59846,7 @@
   "@sessionRosterSendAgain": {
     "description": "#3635 the roster: send a command again"
   },
-  "sessionRosterSpoken": "{service}, {time}, {booked} of {capacity, plural, one{1 place} other{{capacity} places}}",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "@sessionRosterSpoken": {
     "description": "the name a screen reader says for a class of the roster: its service, its start and how many places are booked",
     "placeholders": {

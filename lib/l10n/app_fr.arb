@@ -24818,7 +24818,7 @@
   "@sessionBookingLost": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "{weeks, plural, one{Aucun cours n'est prévu dans la semaine à venir.} other{Aucun cours n'est prévu dans les {weeks} prochaines semaines.}}",
+  "sessionBookingNone": "{weeks, plural, one{Aucun cours n'est prévu sur {weeks} semaine à venir.} other{Aucun cours n'est prévu dans les {weeks} prochaines semaines.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },
@@ -24835,7 +24835,7 @@
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "{weeks, plural, one{Les cours de la semaine à venir.} other{Les cours des {weeks} prochaines semaines.}} Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Les cours sur {weeks} semaine à venir.} other{Les cours des {weeks} prochaines semaines.}} Réservez une place, inscrivez-vous sur la liste d'attente d'un cours complet, ou annulez.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
@@ -25499,7 +25499,7 @@
   "sessionRosterQueued": "{person} : pas encore envoyé. L'envoi se fera dès le retour de la connexion.",
   "sessionRosterReportLate": "Signaler un pointage tardif",
   "sessionRosterSendAgain": "Renvoyer",
-  "sessionRosterSpoken": "{service}, {time}, {booked} sur {capacity, plural, one{1 place} other{{capacity} places}}",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterStateAttended": "Présent",
   "sessionRosterStateBooked": "Inscrit",
   "sessionRosterStateHeld": "Place réservée",
@@ -25510,7 +25510,7 @@
   "sessionRosterViaMe": "Pointé depuis l'app",
   "sessionSaleClientNeeded": "Choisissez le client.",
   "sessionSaleInvoicesOff": "Une vente établit une facture, et les factures aux clients sont désactivées.",
-  "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre un pass.",
+  "sessionSaleNewClientNote": "Une nouvelle personne devient cliente avec sa première réservation. Vous pouvez ensuite lui vendre une carte.",
   "sessionSaleOpenFeatures": "Ouvrir Fonctionnalités pour les activer",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",

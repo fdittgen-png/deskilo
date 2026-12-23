@@ -240,6 +240,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
           Text(l10n.sessionBookingSubtitle(weeks)),
         if (days.length > 1 && exact.isEmpty)
           ClassDayChips(
+            key: const ValueKey('session-booking-days'),
             days: [for (final s in sessions) dateOf(s)],
             selected: selected,
             format: format,

@@ -116,10 +116,28 @@ void main() {
     expect(_key('session-class-demo-session-yoga-3'), findsOneWidget);
     expect(find.descendant(of: _key('session-teacher-demo-session-yoga-3'), matching: find.text('Inès Morel'), matchRoot: true), findsOneWidget);
     // #5233 -- Tom did not agree to be shown: said so, never a blank
-    expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, 'Not named', reason: 'Tom did not agree to be shown');
+    expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, 'Teacher not named', reason: 'Tom did not agree to be shown');
     expect(find.text('Cabine 2'), findsWidgets, reason: 'the room of the Pilates class');
     final row = tester.getSize(_key('session-class-demo-session-yoga-3').hitTestable());
     expect(row.width, lessThan(400), reason: 'a column of a table, not a stretched phone column');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the weeks are the ones the classes were read for, and the days from the third week on share Later', (tester) async {
+    await _pump(tester, size: const Size(1440, 900));
+    expect(find.textContaining('The classes of the next 8 weeks.'), findsOneWidget);
+    // the Demo's classes run to the fourteenth day from today: thirteen days of their own, then Later
+    final chips = find.byWidgetPredicate((w) => w is ChoiceChip && '${w.key}'.contains('class-date-'), skipOffstage: false);
+    expect(chips.evaluate(), hasLength(1 + 13 + 1));
+    final later = find.byKey(const ValueKey('class-date-later'), skipOffstage: false);
+    expect(find.descendant(of: later, matching: find.text('Later'), skipOffstage: false), findsOneWidget);
+    await tester.ensureVisible(later);
+    await tester.pump();
+    await _answer(tester, later);
+    expect(_key('session-class-demo-session-yoga-14'), findsOneWidget);
+    expect(_key('session-class-demo-session-yoga-3'), findsNothing);
+    await _answer(tester, later);
+    expect(_key('session-class-demo-session-yoga-1'), findsOneWidget, reason: 'Later chosen again shows every class');
     expect(tester.takeException(), isNull);
   });
 
