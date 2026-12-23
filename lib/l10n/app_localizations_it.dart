@@ -3694,6 +3694,30 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bankMarkAmount => 'importo uguale';
+
+  @override
+  String bankMarkDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni di distanza',
+      one: '$count giorno di distanza',
+      zero: 'stesso giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankMarkNumber => 'numero nel testo';
+
+  @override
+  String get bankMarkPayer => 'stesso pagante';
+
+  @override
+  String get bankMarkReference => 'riferimento uguale';
+
+  @override
   String get bankMatchAsPayment =>
       'Ancora nessuna fattura: pagamento di un cliente';
 
@@ -3869,6 +3893,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankPayerRequired => 'Scegli il cliente.';
+
+  @override
+  String get bankPayerSearch => 'Cerca un cliente';
 
   @override
   String get bankPayerTitle => 'Di chi è questo pagamento?';
@@ -4162,17 +4189,143 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankReturnTitle => 'Un pagamento tornato?';
 
   @override
+  String get bankReviewAdd => 'Aggiungi un\'altra fattura';
+
+  @override
+  String get bankReviewAgain => 'Ricontrolla';
+
+  @override
+  String bankReviewAmount(String number) {
+    return 'Importo per $number';
+  }
+
+  @override
+  String get bankReviewAmountAboveDue =>
+      'Più di quanto resta da pagare sulla fattura.';
+
+  @override
+  String get bankReviewAmountAboveFree =>
+      'Più di quanto resta di questo pagamento.';
+
+  @override
+  String get bankReviewAmountMissing =>
+      'Inserisci un importo maggiore di zero.';
+
+  @override
+  String get bankReviewBack => 'Torna al controllo';
+
+  @override
   String get bankReviewBody =>
       'Un altro estratto contiene un movimento con lo stesso giorno, importo e dati, e la banca non ha dato un identificativo a nessuno dei due. Lo conservi se si tratta di un secondo pagamento.';
+
+  @override
+  String get bankReviewChangeCustomer => 'Cambia cliente';
+
+  @override
+  String get bankReviewChangeInvoice => 'Cambia fattura';
+
+  @override
+  String get bankReviewCheck => 'Controlla di nuovo';
+
+  @override
+  String bankReviewConfirm(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Conferma $amount per $count fatture',
+      one: 'Conferma $amount per $count fattura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bankReviewConfirmPartial(String amount) {
+    return 'Conferma il pagamento parziale di $amount';
+  }
+
+  @override
+  String bankReviewCreditLeft(String amount) {
+    return '$amount restano come credito';
+  }
 
   @override
   String get bankReviewDuplicate => 'È un duplicato';
 
   @override
+  String bankReviewEquation(String open, String applied, String due) {
+    return '$open da pagare, $applied assegnato, $due ancora da pagare';
+  }
+
+  @override
   String get bankReviewKeep => 'Conservarlo';
 
   @override
+  String get bankReviewNoAnswer => 'Ancora nessuna risposta.';
+
+  @override
+  String bankReviewNotSaved(String reason) {
+    return 'Non salvato: $reason';
+  }
+
+  @override
+  String get bankReviewNotThere =>
+      'Controllato: questo pagamento non è ancora registrato.';
+
+  @override
+  String bankReviewPays(String numbers, String due) {
+    return 'Pagato su $numbers, ancora $due da pagare';
+  }
+
+  @override
+  String bankReviewRemaining(String amount) {
+    return 'Assegna i restanti $amount';
+  }
+
+  @override
+  String bankReviewRemove(String number) {
+    return 'Togli $number';
+  }
+
+  @override
+  String bankReviewRestCredit(String amount) {
+    return '$amount restano come credito del cliente';
+  }
+
+  @override
+  String bankReviewRestOpen(String amount) {
+    return 'Il resto rimane da pagare: $amount';
+  }
+
+  @override
+  String get bankReviewSearch => 'Cerca per numero o cliente';
+
+  @override
+  String bankReviewSet(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture, insieme esattamente $amount',
+      one: '$count fattura di esattamente $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bankReviewSettles(String numbers) {
+    return 'Salda $numbers';
+  }
+
+  @override
+  String get bankReviewStale =>
+      'L\'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlla di nuovo con gli importi attuali.';
+
+  @override
   String get bankReviewTitle => 'Già importato?';
+
+  @override
+  String bankReviewTotals(String applied, String rest) {
+    return '$applied assegnato, $rest non assegnato';
+  }
 
   @override
   String get bankSetAsideAction => 'Metti da parte';
@@ -4210,6 +4363,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankSetAsideTitle => 'Mettere da parte questo movimento?';
+
+  @override
+  String get bankSplitReviewTitle => 'Controlla il pagamento';
 
   @override
   String bankStatementCounts(int count, int open) {

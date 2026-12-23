@@ -37,7 +37,7 @@ class BankMovementFacts extends StatelessWidget {
 }
 
 /// Why [invoice] fits [line], in words: 'Amount equal, number in the text, 2 days apart'.
-String bankMarksText(AppLocalizations l10n, StoredBankLine line, OpenInvoice invoice) {
+String _marksText(AppLocalizations l10n, StoredBankLine line, OpenInvoice invoice) {
   final marks = BankCandidateMarks.of(line, invoice, freeCents: BankSplitPlan.of(line).freeCents);
   final said = [
     for (final mark in BankCandidateMark.values)
@@ -76,7 +76,7 @@ class BankInvoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     title: Text(invoice.number),
-    subtitle: Text('${invoice.memberName}\n${bankMarksText(context.l10n, line, invoice)}'),
+    subtitle: Text('${invoice.memberName}\n${_marksText(context.l10n, line, invoice)}'),
     isThreeLine: true,
     trailing: Text(appFormatOf(context).moneyIn(invoice.currency).formatMinor(invoice.dueCents)),
     onTap: onTap,

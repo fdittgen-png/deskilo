@@ -11,8 +11,6 @@ import 'dart:math' as math;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -289,7 +287,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
       message: message,
       action: action,
       problem: (e) {
-        _stale = serverErrorCode(e) == DkCode.dk409;
+        _stale = bankDueChanged(e);
         return _stale
             ? l10n.bankReviewStale
             : l10n.bankReviewNotSaved(guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankMatchFailed)));

@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
@@ -115,7 +116,7 @@ void main() {
         overrides: [
           bankStatementRepositoryProvider.overrideWithValue(bank),
           invoicesProvider.overrideWith((ref) async => [...invoices]),
-          invoiceMatchesProvider.overrideWith((ref) async => const {}),
+          invoiceMatchesProvider.overrideWith((ref) async => {...money.invoiceMatchesStore}),
         ],
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -224,6 +225,24 @@ void main() {
     expect(find.text('Confirm €50.00 partial payment'), findsOneWidget);
     await tap(tester, confirm);
     expect((await line()).creditLeftCents, 0);
+  });
+
+  testWidgets('after a reload the line, the invoices and the account show the same amounts', (tester) async {
+    await open(tester, [_invoice('A', 10000), _invoice('B', 5000)]);
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, key('bank-review-add'));
+    await tap(tester, key('bank-match-invoice-id-B'));
+    await tester.enterText(key('bank-review-amount-id-B'), '30');
+    await tester.pumpAndSettle();
+    expect(find.text('€20.00 stays as credit of the customer'), findsOneWidget);
+    await tap(tester, confirm);
+    final now = await line();
+    expect([for (final a in now.allocations) (a.number, a.amountCents, a.stillDueCents)], [('A', 10000, 0), ('B', 3000, 2000)]);
+    expect(now.creditLeftCents, 2000);
+    final owed = openInvoices(money.invoices, money.invoiceMatchesStore);
+    expect([for (final i in owed) (i.number, i.dueCents)], [('B', 2000)]);
+    expect(money.ledger.single.amountCents, 15000, reason: 'the receipt is one credit on the account');
   });
 
   testWidgets('a wrong amount is told at its field and cannot be sent', (tester) async {

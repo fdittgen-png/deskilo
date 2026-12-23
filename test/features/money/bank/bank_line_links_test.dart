@@ -258,7 +258,7 @@ void main() {
       await tapLine(tester, 1);
       expect(find.byKey(const ValueKey('bank-match-declared-a')), findsOneWidget);
       expect(find.byKey(const ValueKey('bank-match-declared-b')), findsOneWidget);
-      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('bank-match-confirm'))).onPressed, isNull);
+      expect(find.byKey(const ValueKey('bank-match-confirm')), findsNothing, reason: 'nothing is chosen yet');
       await tester.tap(find.byKey(const ValueKey('bank-match-declared-b')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-match-confirm')));

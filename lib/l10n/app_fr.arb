@@ -1533,6 +1533,31 @@
   "bankLineReview": "Peut-être déjà importé : à vérifier",
   "bankLineSetAside": "Mis de côté : {kind}",
   "bankLineSuggested": "Proposé : {number} ({why})",
+  "bankMarkAmount": "montant égal",
+  "@bankMarkAmount": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkDays": "{count, plural, =0{même jour} one{{count} jour d''écart} other{{count} jours d''écart}}",
+  "@bankMarkDays": {
+    "description": "Days between the invoice and the payment, inside a list of reasons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankMarkNumber": "numéro dans le texte",
+  "@bankMarkNumber": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkPayer": "même payeur",
+  "@bankMarkPayer": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkReference": "référence égale",
+  "@bankMarkReference": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
   "bankMatchAsPayment": "Pas encore de facture : paiement d'un client",
   "bankMatchAsPayout": "Un versement d'un prestataire est arrivé",
   "bankMatchConfirm": "Confirmer",
@@ -1578,6 +1603,10 @@
   "bankPayerBody": "L'argent est enregistré comme paiement de ce client, sans facture pour l'instant. Il attend ensuite dans Factures, À faire, où il est affecté à une ou plusieurs factures.",
   "bankPayerConfirm": "Enregistrer le paiement",
   "bankPayerRequired": "Choisissez le client.",
+  "bankPayerSearch": "Chercher un client",
+  "@bankPayerSearch": {
+    "description": "Label of the search over customers."
+  },
   "bankPayerTitle": "À qui est ce paiement ?",
   "bankPayoutBody": "Le mouvement est marqué comme l'arrivée de ce versement. Les paiements qu'il porte sont réglés par le relevé du prestataire, qui inscrit aussi le versement dans les livres : rien n'est enregistré ici.",
   "bankPayoutConfirm": "Le marquer arrivé",
@@ -1721,10 +1750,206 @@
   "bankReturnReasonLabel": "Pourquoi il est revenu",
   "bankReturnReasonRequired": "Indiquez pourquoi le paiement est revenu",
   "bankReturnTitle": "Un paiement revenu ?",
+  "bankReviewAdd": "Ajouter une autre facture",
+  "@bankReviewAdd": {
+    "description": "Adds an invoice to the payment."
+  },
+  "bankReviewAgain": "Vérifier à nouveau",
+  "@bankReviewAgain": {
+    "description": "Starts the review again with the amounts of now."
+  },
+  "bankReviewAmount": "Montant pour {number}",
+  "@bankReviewAmount": {
+    "description": "Label of the amount one invoice takes. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmountAboveDue": "Plus que le montant dû sur la facture.",
+  "@bankReviewAmountAboveDue": {
+    "description": "Error under an amount above what the invoice owes."
+  },
+  "bankReviewAmountAboveFree": "Plus que le reste de ce paiement.",
+  "@bankReviewAmountAboveFree": {
+    "description": "Error under an amount when all together take more than was received."
+  },
+  "bankReviewAmountMissing": "Saisissez un montant supérieur à zéro.",
+  "@bankReviewAmountMissing": {
+    "description": "Error under an amount that is empty or zero."
+  },
+  "bankReviewBack": "Retour à la vérification",
+  "@bankReviewBack": {
+    "description": "Returns from the list to the review."
+  },
   "bankReviewBody": "Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n'a donné d'identifiant à aucun des deux. Conservez-le s'il s'agit d'un second paiement.",
+  "bankReviewChangeCustomer": "Changer de client",
+  "@bankReviewChangeCustomer": {
+    "description": "Chooses another customer and starts again."
+  },
+  "bankReviewChangeInvoice": "Changer de facture",
+  "@bankReviewChangeInvoice": {
+    "description": "Goes back to the list of invoices."
+  },
+  "bankReviewCheck": "Vérifier à nouveau",
+  "@bankReviewCheck": {
+    "description": "Reads the payment again to see whether it was booked."
+  },
+  "bankReviewConfirm": "{count, plural, one{Confirmer {amount} pour {count} facture} other{Confirmer {amount} pour {count} factures}}",
+  "@bankReviewConfirm": {
+    "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirmPartial": "Confirmer le paiement partiel de {amount}",
+  "@bankReviewConfirmPartial": {
+    "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewCreditLeft": "{amount} restent en avoir",
+  "@bankReviewCreditLeft": {
+    "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewDuplicate": "C'est un doublon",
+  "bankReviewEquation": "{open} dû, {applied} affecté, {due} encore dû",
+  "@bankReviewEquation": {
+    "description": "What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewKeep": "Le conserver",
+  "bankReviewNoAnswer": "Pas encore de réponse.",
+  "@bankReviewNoAnswer": {
+    "description": "The server has not answered for a while."
+  },
+  "bankReviewNotSaved": "Non enregistré : {reason}",
+  "@bankReviewNotSaved": {
+    "description": "The payment could not be booked, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewNotThere": "Vérifié : ce paiement n'est pas encore enregistré.",
+  "@bankReviewNotThere": {
+    "description": "Said after a check that found nothing booked."
+  },
+  "bankReviewPays": "Payé sur {numbers}, encore {due} dû",
+  "@bankReviewPays": {
+    "description": "Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemaining": "Affecter les {amount} restants",
+  "@bankReviewRemaining": {
+    "description": "Assigns what is left of a payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemove": "Retirer {number}",
+  "@bankReviewRemove": {
+    "description": "Takes one invoice out of the payment. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestCredit": "{amount} restent en avoir du client",
+  "@bankReviewRestCredit": {
+    "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestOpen": "Le reste demeure dû : {amount}",
+  "@bankReviewRestOpen": {
+    "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSearch": "Chercher par numéro ou client",
+  "@bankReviewSearch": {
+    "description": "Label of the search over invoices."
+  },
+  "bankReviewSet": "{count, plural, one{{count} facture de {amount} exactement} other{{count} factures, ensemble {amount} exactement}}",
+  "@bankReviewSet": {
+    "description": "Invoices that together owe exactly what was received. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSettles": "Règle {numbers}",
+  "@bankReviewSettles": {
+    "description": "Said after booking: these invoices are paid whole. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewStale": "Le montant dû d'une facture a changé. Rien n'a été enregistré. Vérifiez à nouveau avec les montants actuels.",
+  "@bankReviewStale": {
+    "description": "An invoice owes another amount than the person saw."
+  },
   "bankReviewTitle": "Déjà importé ?",
+  "bankReviewTotals": "{applied} affecté, {rest} non affecté",
+  "@bankReviewTotals": {
+    "description": "What the invoices take together and what is left. Every amount arrives formatted.",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
   "bankSetAsideAction": "Mettre de côté",
   "bankSetAsideBody": "Un mouvement mis de côté n'a pas besoin d'être rapproché. Rien n'est enregistré : ni dépense, ni virement entre comptes, rien dans les livres.",
   "bankSetAsideKindBankFee": "Frais bancaires",
@@ -1737,6 +1962,10 @@
   "bankSetAsideNoteLabel": "Remarque",
   "bankSetAsideNoteRequired": "Dites ce qu'est ce mouvement.",
   "bankSetAsideTitle": "Mettre ce mouvement de côté ?",
+  "bankSplitReviewTitle": "Vérifier le paiement",
+  "@bankSplitReviewTitle": {
+    "description": "Title of the review of a payment from the bank."
+  },
   "bankStatementCounts": "{count, plural, one{{count} mouvement} other{{count} mouvements}}, {open, plural, one{{open} à traiter} other{{open} à traiter}}",
   "bankStatementOriginal": "Télécharger le fichier d'origine",
   "bankStatementPeriod": "{account} · {from} – {to}",

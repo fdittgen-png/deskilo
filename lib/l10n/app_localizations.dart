@@ -5442,6 +5442,36 @@ abstract class AppLocalizations {
   /// **'Suggested: {number} ({why})'**
   String bankLineSuggested(String number, String why);
 
+  /// Why an invoice fits, inside a list of reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'amount equal'**
+  String get bankMarkAmount;
+
+  /// Days between the invoice and the payment, inside a list of reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{same day} one{{count} day apart} other{{count} days apart}}'**
+  String bankMarkDays(int count);
+
+  /// Why an invoice fits, inside a list of reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'number in the text'**
+  String get bankMarkNumber;
+
+  /// Why an invoice fits, inside a list of reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'same payer'**
+  String get bankMarkPayer;
+
+  /// Why an invoice fits, inside a list of reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'reference equal'**
+  String get bankMarkReference;
+
   /// #5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet.
   ///
   /// In en, this message translates to:
@@ -5711,6 +5741,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the customer.'**
   String get bankPayerRequired;
+
+  /// Label of the search over customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a customer'**
+  String get bankPayerSearch;
 
   /// #5136 4a Dialog title: whose payment the money in is.
   ///
@@ -6138,11 +6174,89 @@ abstract class AppLocalizations {
   /// **'A payment that came back?'**
   String get bankReturnTitle;
 
+  /// Adds an invoice to the payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another invoice'**
+  String get bankReviewAdd;
+
+  /// Starts the review again with the amounts of now.
+  ///
+  /// In en, this message translates to:
+  /// **'Review again'**
+  String get bankReviewAgain;
+
+  /// Label of the amount one invoice takes. The invoice number is a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount for {number}'**
+  String bankReviewAmount(String number);
+
+  /// Error under an amount above what the invoice owes.
+  ///
+  /// In en, this message translates to:
+  /// **'More than is open on the invoice.'**
+  String get bankReviewAmountAboveDue;
+
+  /// Error under an amount when all together take more than was received.
+  ///
+  /// In en, this message translates to:
+  /// **'More than is left of this payment.'**
+  String get bankReviewAmountAboveFree;
+
+  /// Error under an amount that is empty or zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero.'**
+  String get bankReviewAmountMissing;
+
+  /// Returns from the list to the review.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the review'**
+  String get bankReviewBack;
+
   /// #2380 Review dialog: why the movement waits.
   ///
   /// In en, this message translates to:
   /// **'Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.'**
   String get bankReviewBody;
+
+  /// Chooses another customer and starts again.
+  ///
+  /// In en, this message translates to:
+  /// **'Change customer'**
+  String get bankReviewChangeCustomer;
+
+  /// Goes back to the list of invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Change invoice'**
+  String get bankReviewChangeInvoice;
+
+  /// Reads the payment again to see whether it was booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get bankReviewCheck;
+
+  /// Main button: books the payment on its invoices. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirm {amount} for {count} invoice} other{Confirm {amount} for {count} invoices}}'**
+  String bankReviewConfirm(int count, String amount);
+
+  /// Main button: books a part of what one invoice owes. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {amount} partial payment'**
+  String bankReviewConfirmPartial(String amount);
+
+  /// Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left as credit'**
+  String bankReviewCreditLeft(String amount);
 
   /// #2380 Review dialog: the same movement read twice.
   ///
@@ -6150,17 +6264,101 @@ abstract class AppLocalizations {
   /// **'It is a duplicate'**
   String get bankReviewDuplicate;
 
+  /// What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{open} open, {applied} applied, {due} still due'**
+  String bankReviewEquation(String open, String applied, String due);
+
   /// #2380 Review dialog: a second genuine movement.
   ///
   /// In en, this message translates to:
   /// **'Keep it'**
   String get bankReviewKeep;
 
+  /// The server has not answered for a while.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet.'**
+  String get bankReviewNoAnswer;
+
+  /// The payment could not be booked, with the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String bankReviewNotSaved(String reason);
+
+  /// Said after a check that found nothing booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked: this payment is not booked yet.'**
+  String get bankReviewNotThere;
+
+  /// Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {numbers}, {due} still due'**
+  String bankReviewPays(String numbers, String due);
+
+  /// Assigns what is left of a payment. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate remaining {amount}'**
+  String bankReviewRemaining(String amount);
+
+  /// Takes one invoice out of the payment. The invoice number is a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {number}'**
+  String bankReviewRemove(String number);
+
+  /// The money no invoice takes stays with the customer. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays as credit of the customer'**
+  String bankReviewRestCredit(String amount);
+
+  /// What the invoice still owes after this payment. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest stays open: {amount}'**
+  String bankReviewRestOpen(String amount);
+
+  /// Label of the search over invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by number or customer'**
+  String get bankReviewSearch;
+
+  /// Invoices that together owe exactly what was received. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice of exactly {amount}} other{{count} invoices, together exactly {amount}}}'**
+  String bankReviewSet(int count, String amount);
+
+  /// Said after booking: these invoices are paid whole. The invoice number is a reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Settles {numbers}'**
+  String bankReviewSettles(String numbers);
+
+  /// An invoice owes another amount than the person saw.
+  ///
+  /// In en, this message translates to:
+  /// **'The open amount of an invoice has changed. Nothing was saved. Review it again with the amounts of now.'**
+  String get bankReviewStale;
+
   /// #2380 Review dialog title.
   ///
   /// In en, this message translates to:
   /// **'Imported already?'**
   String get bankReviewTitle;
+
+  /// What the invoices take together and what is left. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{applied} allocated, {rest} not allocated'**
+  String bankReviewTotals(String applied, String rest);
 
   /// #5136 4b Match task and money-out dialog: the button that sets a movement aside (it needs no match).
   ///
@@ -6233,6 +6431,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set this movement aside?'**
   String get bankSetAsideTitle;
+
+  /// Title of the review of a payment from the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the payment'**
+  String get bankSplitReviewTitle;
 
   /// #2380 Bank statements: the movements of one statement and how many still wait.
   ///

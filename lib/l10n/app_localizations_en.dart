@@ -3653,6 +3653,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get bankMarkAmount => 'amount equal';
+
+  @override
+  String bankMarkDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days apart',
+      one: '$count day apart',
+      zero: 'same day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankMarkNumber => 'number in the text';
+
+  @override
+  String get bankMarkPayer => 'same payer';
+
+  @override
+  String get bankMarkReference => 'reference equal';
+
+  @override
   String get bankMatchAsPayment => 'No invoice yet: a customer\'s payment';
 
   @override
@@ -3825,6 +3849,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankPayerRequired => 'Choose the customer.';
+
+  @override
+  String get bankPayerSearch => 'Search a customer';
 
   @override
   String get bankPayerTitle => 'Whose payment is it?';
@@ -4118,17 +4145,139 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankReturnTitle => 'A payment that came back?';
 
   @override
+  String get bankReviewAdd => 'Add another invoice';
+
+  @override
+  String get bankReviewAgain => 'Review again';
+
+  @override
+  String bankReviewAmount(String number) {
+    return 'Amount for $number';
+  }
+
+  @override
+  String get bankReviewAmountAboveDue => 'More than is open on the invoice.';
+
+  @override
+  String get bankReviewAmountAboveFree => 'More than is left of this payment.';
+
+  @override
+  String get bankReviewAmountMissing => 'Enter an amount above zero.';
+
+  @override
+  String get bankReviewBack => 'Back to the review';
+
+  @override
   String get bankReviewBody =>
       'Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.';
+
+  @override
+  String get bankReviewChangeCustomer => 'Change customer';
+
+  @override
+  String get bankReviewChangeInvoice => 'Change invoice';
+
+  @override
+  String get bankReviewCheck => 'Check again';
+
+  @override
+  String bankReviewConfirm(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirm $amount for $count invoices',
+      one: 'Confirm $amount for $count invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bankReviewConfirmPartial(String amount) {
+    return 'Confirm $amount partial payment';
+  }
+
+  @override
+  String bankReviewCreditLeft(String amount) {
+    return '$amount left as credit';
+  }
 
   @override
   String get bankReviewDuplicate => 'It is a duplicate';
 
   @override
+  String bankReviewEquation(String open, String applied, String due) {
+    return '$open open, $applied applied, $due still due';
+  }
+
+  @override
   String get bankReviewKeep => 'Keep it';
 
   @override
+  String get bankReviewNoAnswer => 'No answer yet.';
+
+  @override
+  String bankReviewNotSaved(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get bankReviewNotThere => 'Checked: this payment is not booked yet.';
+
+  @override
+  String bankReviewPays(String numbers, String due) {
+    return 'Paid on $numbers, $due still due';
+  }
+
+  @override
+  String bankReviewRemaining(String amount) {
+    return 'Allocate remaining $amount';
+  }
+
+  @override
+  String bankReviewRemove(String number) {
+    return 'Remove $number';
+  }
+
+  @override
+  String bankReviewRestCredit(String amount) {
+    return '$amount stays as credit of the customer';
+  }
+
+  @override
+  String bankReviewRestOpen(String amount) {
+    return 'The rest stays open: $amount';
+  }
+
+  @override
+  String get bankReviewSearch => 'Search by number or customer';
+
+  @override
+  String bankReviewSet(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices, together exactly $amount',
+      one: '$count invoice of exactly $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bankReviewSettles(String numbers) {
+    return 'Settles $numbers';
+  }
+
+  @override
+  String get bankReviewStale =>
+      'The open amount of an invoice has changed. Nothing was saved. Review it again with the amounts of now.';
+
+  @override
   String get bankReviewTitle => 'Imported already?';
+
+  @override
+  String bankReviewTotals(String applied, String rest) {
+    return '$applied allocated, $rest not allocated';
+  }
 
   @override
   String get bankSetAsideAction => 'Set aside';
@@ -4166,6 +4315,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankSetAsideTitle => 'Set this movement aside?';
+
+  @override
+  String get bankSplitReviewTitle => 'Review the payment';
 
   @override
   String bankStatementCounts(int count, int open) {

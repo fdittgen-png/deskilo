@@ -5,6 +5,12 @@ part of 'bank_split_review.dart';
 extension _ReviewPages on _BankSplitReviewState {
   String _amount(int cents) => appFormatOf(context).moneyIn(_line.currency).formatMinor(cents);
 
+  /// The day the customer said they paid, and how many invoices that settled.
+  String _declaredDetail(DeclaredPayment p) {
+    final day = appFormatOf(context).dates(DateShape.date);
+    return context.l10n.bankMatchDeclaredLine(p.paidOn == null ? '' : day.format(p.paidOn!), p.invoiceNumbers.length);
+  }
+
   Widget _cancelButton() => TextButton(
     key: const ValueKey('bank-match-cancel'),
     onPressed: () => Navigator.of(context).maybePop(),
@@ -15,7 +21,6 @@ extension _ReviewPages on _BankSplitReviewState {
   Widget _buildList(BuildContext context) {
     final l10n = context.l10n;
     final adds = _step == _Step.add;
-    final day = appFormatOf(context).dates(DateShape.date);
     return TaskChoice(
       key: ValueKey(_step),
       title: adds ? l10n.bankReviewAdd : l10n.bankMatchTitle(_amount(_plan.freeCents)),
@@ -31,7 +36,7 @@ extension _ReviewPages on _BankSplitReviewState {
               ListTile(
                 key: ValueKey('bank-match-declared-${p.id}'),
                 title: Text('${p.payer} · ${_amount(p.amountCents)}'),
-                subtitle: Text(l10n.bankMatchDeclaredLine(p.paidOn == null ? '' : day.format(p.paidOn!), p.invoiceNumbers.length)),
+                subtitle: Text(_declaredDetail(p)),
                 onTap: () {
                   _declared = p;
                   _go(_Step.review);
@@ -124,6 +129,7 @@ extension _ReviewPages on _BankSplitReviewState {
             if (declared != null) ...[
               Text(l10n.bankMatchDeclaredHeading, style: Theme.of(context).textTheme.titleSmall),
               Text('${declared.payer} · ${_amount(declared.amountCents)}', key: ValueKey('bank-review-declared-${declared.id}')),
+              Text(_declaredDetail(declared)),
             ],
             for (final p in _plan.parts) _part(p, enabled: idle),
             if (declared == null) ...[

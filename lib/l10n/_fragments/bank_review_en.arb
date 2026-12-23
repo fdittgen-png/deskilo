@@ -6,7 +6,7 @@
   },
   "bankReviewEquation": "{open} open, {applied} applied, {due} still due",
   "@bankReviewEquation": {
-    "description": "What an invoice owes, what it takes of the payment, what it still owes.",
+    "description": "What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.",
     "placeholders": {
       "open": {
         "type": "String"
@@ -21,7 +21,7 @@
   },
   "bankReviewAmount": "Amount for {number}",
   "@bankReviewAmount": {
-    "description": "Label of the amount one invoice takes.",
+    "description": "Label of the amount one invoice takes. The invoice number is a reference.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -42,7 +42,7 @@
   },
   "bankReviewTotals": "{applied} allocated, {rest} not allocated",
   "@bankReviewTotals": {
-    "description": "What the invoices take together and what is left.",
+    "description": "What the invoices take together and what is left. Every amount arrives formatted.",
     "placeholders": {
       "applied": {
         "type": "String"
@@ -54,7 +54,7 @@
   },
   "bankReviewConfirm": "{count, plural, one{Confirm {amount} for {count} invoice} other{Confirm {amount} for {count} invoices}}",
   "@bankReviewConfirm": {
-    "description": "Main button: books the payment on its invoices.",
+    "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -66,7 +66,7 @@
   },
   "bankReviewConfirmPartial": "Confirm {amount} partial payment",
   "@bankReviewConfirmPartial": {
-    "description": "Main button: books a part of what one invoice owes.",
+    "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -75,7 +75,7 @@
   },
   "bankReviewRestOpen": "The rest stays open: {amount}",
   "@bankReviewRestOpen": {
-    "description": "What the invoice still owes after this payment.",
+    "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -84,7 +84,7 @@
   },
   "bankReviewRestCredit": "{amount} stays as credit of the customer",
   "@bankReviewRestCredit": {
-    "description": "The money no invoice takes stays with the customer.",
+    "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -117,7 +117,7 @@
   },
   "bankReviewRemove": "Remove {number}",
   "@bankReviewRemove": {
-    "description": "Takes one invoice out of the payment.",
+    "description": "Takes one invoice out of the payment. The invoice number is a reference.",
     "placeholders": {
       "number": {
         "type": "String"
@@ -126,7 +126,7 @@
   },
   "bankReviewSet": "{count, plural, one{{count} invoice of exactly {amount}} other{{count} invoices, together exactly {amount}}}",
   "@bankReviewSet": {
-    "description": "Invoices that together owe exactly what was received.",
+    "description": "Invoices that together owe exactly what was received. Every amount arrives formatted.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -192,7 +192,7 @@
   },
   "bankReviewSettles": "Settles {numbers}",
   "@bankReviewSettles": {
-    "description": "Said after booking: these invoices are paid whole.",
+    "description": "Said after booking: these invoices are paid whole. The invoice number is a reference.",
     "placeholders": {
       "numbers": {
         "type": "String"
@@ -201,7 +201,7 @@
   },
   "bankReviewPays": "Paid on {numbers}, {due} still due",
   "@bankReviewPays": {
-    "description": "Said after booking: these invoices are paid in part.",
+    "description": "Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.",
     "placeholders": {
       "numbers": {
         "type": "String"
@@ -213,7 +213,7 @@
   },
   "bankReviewCreditLeft": "{amount} left as credit",
   "@bankReviewCreditLeft": {
-    "description": "Said after booking, behind the invoices: the money that stays credit.",
+    "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -222,7 +222,7 @@
   },
   "bankReviewRemaining": "Allocate remaining {amount}",
   "@bankReviewRemaining": {
-    "description": "Assigns what is left of a payment.",
+    "description": "Assigns what is left of a payment. Every amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
