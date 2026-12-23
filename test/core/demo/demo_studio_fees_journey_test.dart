@@ -19,6 +19,7 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/sessions/presentation/my_session_fees_screen.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -28,6 +29,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
 import '../../helpers/screens/demo_studio.dart';
 
 const _desk = {WorkspacePermission.managePurchases, WorkspacePermission.viewFinances};
@@ -203,6 +206,24 @@ void main() {
     expect((await dalia.mine(demoStudioSpaceId)).single.totalMinor, 8000);
     // who teaches nothing here has nothing to read
     expect(await ada.mine(demoStudioSpaceId), isEmpty);
+  });
+
+  testWidgets('Emil reads his month on his page, and nothing of what the studio does with it', (tester) async {
+    final fixture = _studio();
+    final emil = await _feesAs(fixture, demoStudioEmilMemberId, const {WorkspacePermission.reserveRooms});
+    await pumpApp(
+      tester,
+      const MySessionFeesScreen(),
+      overrides: [
+        ...standardTestOverrides(workspace: fixture.space(DemoSpaceKey.studio).workspaces),
+        sessionFeePortProvider.overrideWithValue(emil),
+      ],
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('£125.00'), findsWidgets);
+    for (final kept in ['Dalia', 'Open the bill', 'Emil Brandt Pilates', 'How it is owed']) {
+      expect(find.textContaining(kept), findsNothing, reason: kept);
+    }
   });
 
   test('Ada reads nothing of Emil\'s own business, and his business nothing of her fees', () async {
