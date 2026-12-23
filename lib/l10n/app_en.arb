@@ -8652,6 +8652,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "You have no plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Open positions",
   "@billOpenPositions": {
     "description": "Bill section header for pending money events that are not on the bill yet"
@@ -26020,6 +26024,10 @@
   "@financesYourCredit": {
     "description": "#3599 Me › Finances, the summary of the Outstanding tab: the heading above what businesses still hold for me, per currency — credit notes not used yet, beyond what I owe the business that issued them."
   },
+  "firstPlanHelper": "The person starts with this plan. You can change it later.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
   "formErrorSummaryGoTo": "Go to the first problem",
   "@formErrorSummaryGoTo": {
     "description": "#3286 form error summary: moves the focus to the first field with a problem"
@@ -36856,6 +36864,15 @@
   "@managedProfileIntro": {
     "description": "#887 managed profiles: managedProfileIntro"
   },
+  "managedProfilePlanWaits": "Managed profile created. The plan of {share} waits for approval.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "managedProfileRevoke": "Revoke handover",
   "@managedProfileRevoke": {
     "description": "#887 managed profiles: managedProfileRevoke"
@@ -42371,6 +42388,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Nothing chosen: new members start without a plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Blocked once used up",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -42403,6 +42424,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "They start without a plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Checking…",
   "@nfcConfigChecking": {
@@ -46041,6 +46066,30 @@
   "@planLevelLabel": {
     "description": "Label of the level dropdown above the live plan"
   },
+  "planLevelMonth": "{share} · {amount} a month",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} a month incl. VAT",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Level",
   "@planLevelTooltip": {
     "description": "Tooltip of the compact level-picker dropdown in the plan header"
@@ -46076,6 +46125,10 @@
   "planNoSeats": "This level has no seats yet.",
   "@planNoSeats": {
     "description": "List-view empty state when the level has no seats (#104)"
+  },
+  "planNone": "No plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
   },
   "planNowButton": "Now",
   "@planNowButton": {
@@ -55521,7 +55574,7 @@
   "@roomRentInvalid": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Rented floor: its rooms are booked only inside a rental",
+  "roomRentLevelExternal": "We rent this floor from someone else",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },
@@ -64612,6 +64665,10 @@
   "@spaceRentalAddLine": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalAllTaken": "Every date is taken. Choose another time or another place.",
+  "@spaceRentalAllTaken": {
+    "description": "A repeated rental without one free date"
+  },
   "spaceRentalAmount": "{line} = {amount}",
   "@spaceRentalAmount": {
     "description": "The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency",
@@ -64686,6 +64743,43 @@
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
+  "@spaceRentalDates": {
+    "description": "How many dates of a repeated rental are booked, before their price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalDatesNoPrice": "No rental price for this length on: {dates}",
+  "@spaceRentalDatesNoPrice": {
+    "description": "Above the Rent out button: dates of a repeated rental that have no price",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesTaken": "{taken, plural, one{{taken} of {all} dates is taken} other{{taken} of {all} dates are taken}}: {dates}",
+  "@spaceRentalDatesTaken": {
+    "description": "Above the price of a repeated rental: the dates the place is already booked on, which are left out",
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesWait": "Choose the last day to see the dates and the price.",
+  "@spaceRentalDatesWait": {
+    "description": "Shown above the Rent out button while the last day of a repeat is missing or not possible"
   },
   "spaceRentalDone": "Rented to {customer}; the price is charged to their account.",
   "@spaceRentalDone": {
@@ -64883,6 +64977,10 @@
   "@spaceRentalPageHint": {
     "description": "Page of renting out: what its Rent out button does"
   },
+  "spaceRentalPageTitle": "Rooms and rentals",
+  "@spaceRentalPageTitle": {
+    "description": "Title of the page of what the business rents out and what it rents, and its menu entry"
+  },
   "spaceRentalPastDay": "Choose today or a later day.",
   "@spaceRentalPastDay": {
     "description": "Problem under the day of the rent-out form when it lies before today"
@@ -64891,6 +64989,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceColumn": "Place",
+  "@spaceRentalPlaceColumn": {
+    "description": "Column: the place rented out"
+  },
   "spaceRentalPlaceSearch": "Search for a place",
   "@spaceRentalPlaceSearch": {
     "description": "Label of the search box over the list of places to rent out"
@@ -64898,6 +65000,10 @@
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalPlacesAndPrices": "Places and prices",
+  "@spaceRentalPlacesAndPrices": {
+    "description": "Heading over the places with their rental prices"
   },
   "spaceRentalPriceChanged": "The price has changed in the meantime. Check the new price, then rent it out.",
   "@spaceRentalPriceChanged": {
@@ -64940,11 +65046,77 @@
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalRentedFloors": "Rented floors",
+  "@spaceRentalRentedFloors": {
+    "description": "Entry of We rent: the floors the business rents from others, with their rooms"
+  },
+  "spaceRentalRepeatBeforeStart": "Choose a last day that is not before the first.",
+  "@spaceRentalRepeatBeforeStart": {
+    "description": "Problem under Last day"
+  },
+  "spaceRentalRepeatMonthly": "Monthly",
+  "@spaceRentalRepeatMonthly": {
+    "description": "Choice of the field Repeats: once a month"
+  },
+  "spaceRentalRepeatOverlap": "This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.",
+  "@spaceRentalRepeatOverlap": {
+    "description": "Problem under Last day: two dates of the repeat would overlap"
+  },
+  "spaceRentalRepeatTooMany": "{count, plural, one{At most {count} date can be rented at once.} other{At most {count} dates can be rented at once.}} Choose an earlier last day.",
+  "@spaceRentalRepeatTooMany": {
+    "description": "Problem under Last day: the repeat holds more dates than one request books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalRepeatUntil": "Last day",
+  "@spaceRentalRepeatUntil": {
+    "description": "Field beside Repeats: the last day a repeated rental may fall on"
+  },
+  "spaceRentalRepeats": "Repeats",
+  "@spaceRentalRepeats": {
+    "description": "Field of the rent-out form: how often the rental is booked again"
+  },
   "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
   "@spaceRentalRoomMembersOnly": {
     "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
     "placeholders": {
       "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesDone": "{count, plural, one{{count} date} other{{count} dates}} rented to {customer}; the price of each is charged to their account.",
+  "@spaceRentalSeriesDone": {
+    "description": "Notice after a repeated rental was booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesLeftOut": "Not booked, the place is taken: {dates}",
+  "@spaceRentalSeriesLeftOut": {
+    "description": "Added to that notice: the dates that were left out",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesRefused": "{date}: {reason} No date was booked.",
+  "@spaceRentalSeriesRefused": {
+    "description": "A repeated rental was refused because of one date: the date and the reason, a whole sentence",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
@@ -64969,6 +65141,14 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalToCome": "Rentals to come",
+  "@spaceRentalToCome": {
+    "description": "Heading over the places rented out from now on"
+  },
+  "spaceRentalToComeNone": "No rental to come.",
+  "@spaceRentalToComeNone": {
+    "description": "Under Rentals to come while there is none"
   },
   "spaceRentalUnitFlat": "booking",
   "@spaceRentalUnitFlat": {
@@ -65002,6 +65182,14 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWeRent": "We rent",
+  "@spaceRentalWeRent": {
+    "description": "Part of that page: the lease and the floors the business rents from others"
+  },
+  "spaceRentalWeRentOut": "We rent out",
+  "@spaceRentalWeRentOut": {
+    "description": "Part of that page: the places, their prices and the rentals to come"
   },
   "spaceRentalWholeFloor": "The whole floor",
   "@spaceRentalWholeFloor": {
@@ -76339,6 +76527,56 @@
   "unblockAction": "Unblock",
   "@unblockAction": {
     "description": "Shown as a text in blocked people card (me)."
+  },
+  "unchosenPlansClear": "Take these plans away",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, one{1 person has no plan now.} other{{count} people have no plan now.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, one{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "The plans are still there. Try again.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "See them",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Plans nobody chose",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, one{1 change waits for a decision.} other{{count} changes wait for a decision.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "unitConversionAuthored": "Written by you",
   "@unitConversionAuthored": {

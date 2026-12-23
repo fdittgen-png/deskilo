@@ -214,7 +214,7 @@ Usted quiere reservar, facturar y gestionar para alguien que aún no tiene cuent
 **Pasos**
 
 1. Active **Perfiles gestionados** en [Funciones](app:/features).
-2. En [Miembros y planes](app:/members), toque **Añadir un perfil gestionado** y rellene la identidad.
+2. En [Miembros y planes](app:/members), toque **Añadir un perfil gestionado** y rellene la identidad. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
 3. Cuando la persona esté lista, abra su página y elija **Entregar a la persona**. Se crea un código personal vinculado al perfil.
 
 **Conviene saber**

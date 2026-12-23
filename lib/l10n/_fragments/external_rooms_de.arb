@@ -19,7 +19,7 @@
   "@roomRentLevels": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Gemietete Etage: Ihre Räume sind nur innerhalb einer Miete buchbar",
+  "roomRentLevelExternal": "Wir mieten diese Etage von jemand anderem",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },

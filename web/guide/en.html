@@ -1867,6 +1867,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.</li>
+<li>Without a plan the page says <strong>You have no plan</strong> and shows no monthly fee and no half-days, only the balance and what you used.</li>
 <li>The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.</li>
 <li>A line marked &quot;pending validation&quot; is waiting for someone to confirm it and is not counted yet.</li>
 <li>Tap the PDF icon beside the month to export the bill.</li>
@@ -2238,7 +2239,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <!-- image: user-money-purchases-rented-rooms -->
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>In the floor plan, mark the floor as rented: under <strong>Floors</strong>, it reads &quot;Rented floor: its rooms are booked only inside a rental&quot;.</li>
+<li>In the floor plan, open <strong>Bookable as a whole</strong> on the floor and switch on <strong>We rent this floor from someone else</strong>; or switch it on in <strong>Rented rooms</strong>, under <strong>Floors</strong>. Its rooms are then booked only inside a rental.</li>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases">Purchases</a>, tap <strong>Rented rooms</strong>, and tap <strong>Rent this room</strong> on a room.</li>
 <li>Choose the <strong>Lessor</strong>, the <strong>First day</strong> and, if it ends, the <strong>Last day (optional)</strong>. Enter the <strong>Cost to the space per month</strong> and the <strong>Fee per half day for a member (optional)</strong>.</li>
 <li>Choose who may book: <strong>Open to every member</strong>, or <strong>Also open to these members</strong>, <strong>Also open to these roles</strong> or <strong>Also open to these plans</strong>, each with its own fee if you wish.</li>
@@ -3066,10 +3067,12 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Switch on <strong>Renting out spaces</strong> (with <strong>Billing customers</strong>) on the features page.</li>
-<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Rental prices</a>, under <strong>Sales &amp; collections</strong> or from its card on the <strong>Master data</strong> page, and tap the place. <strong>Add a price</strong> for each line of its rate card: a <strong>Unit</strong>, the band of counts it covers (<strong>From</strong>, <strong>To</strong>; an empty <strong>To</strong> has no end), whether it is <strong>Per unit</strong> or <strong>In all</strong>, and its <strong>Price</strong>. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.</li>
-<li>In <strong>Rental prices</strong>, tap <strong>Rent out</strong>, then <strong>Rent out</strong> again on the page that opens; or on the plan, tap the place, then <strong>Rent out</strong>. Both open the same form.</li>
+<li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Rooms and rentals</a>, under <strong>Sales &amp; collections</strong> or from the card <strong>Rental prices</strong> on the <strong>Master data</strong> page, and tap the place under <strong>Places and prices</strong>. <strong>Add a price</strong> for each line of its rate card: a <strong>Unit</strong>, the band of counts it covers (<strong>From</strong>, <strong>To</strong>; an empty <strong>To</strong> has no end), whether it is <strong>Per unit</strong> or <strong>In all</strong>, and its <strong>Price</strong>. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.</li>
+<li>On the same page, tap <strong>Rent out</strong>; or on the plan, tap the place, then <strong>Rent out</strong>. Both open the same form.</li>
 <li>Choose the <strong>Customer</strong>, or tap <strong>New customer</strong> to add one, and the <strong>Space to rent out</strong>: a place, a whole floor or a whole site. The list shows what has a price; <strong>Show places without a price</strong> shows the rest.</li>
-<li>Choose the <strong>Day</strong>, <strong>From</strong> and <strong>Until</strong>; or under <strong>Length</strong> a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap <strong>Rent out</strong>.</li>
+<li>Choose the <strong>Day</strong>, <strong>From</strong> and <strong>Until</strong>; or under <strong>Length</strong> a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.</li>
+<li>To rent the place again every week or month, choose <strong>Weekly</strong> or <strong>Monthly</strong> under <strong>Repeats</strong>, and the <strong>Last day</strong>. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.</li>
+<li>Tap <strong>Rent out</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -3079,6 +3082,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.</li>
 <li>The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and <strong>Set the price</strong> opens its rental prices.</li>
 <li>A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with <strong>Record the lease</strong>, or with <strong>It is our own floor</strong> to mark the floor as yours, which makes the place rentable.</li>
+<li>A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: moving or cancelling one leaves the others. A month without that day takes its last day.</li>
+<li>Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.</li>
+<li><strong>Rentals to come</strong> lists the places rented out from now on; tap one to move or cancel it. <strong>We rent</strong>, on the same page, holds what you rent from others: the premises lease and the rented floors.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Set up a seat <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator</span></div></header><div class="body"><p>You want a seat to say which way the chair faces, what comes with it and when it is out of service.</p>
 
@@ -3954,7 +3960,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>Until you choose, new members start at 100% with bookings blocked once the entitlement is used.</li>
+<li>Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.</li>
+<li>Set the percentage to 0 and it reads <strong>No plan</strong>: new members then pay no monthly fee.</li>
+<li>A person you add yourself starts without a plan unless you choose one in the form.</li>
 <li>A member's own subscription is set later, on the member's page.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.members.subscription">A member's subscription</a></p>
@@ -4315,6 +4323,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. <strong>See them</strong> names them; <strong>Take these plans away</strong> ends the plans. Months already invoiced stay as they are.</li>
 <li>A row also shows <strong>max</strong> and <strong>at once</strong> chips when you set a <a href="#user.members.reservation-limit">reservation limit</a> or more than one <a href="#user.members.simultaneous">simultaneous reservation</a>.</li>
 <li>A wall tablet signed in as a kiosk is marked <strong>Device</strong>, and a company you run as a managed profile <strong>Company</strong>. The <strong>People</strong>, <strong>Devices</strong> and <strong>Companies</strong> filters above the list show one kind at a time.</li>
 <li>Depending on the features switched on, the top bar (icon buttons with tooltips) offers <strong>Notify all admins</strong>, <strong>Add a managed profile</strong> and, for owners, <strong>Invite a member</strong> and <strong>Billing</strong>.</li>
@@ -4339,13 +4348,14 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/members">Members &amp; plans</a>, tap <strong>Add a managed profile</strong>.</li>
-<li>Fill in the person's identity and save. The member page then carries a <strong>Managed</strong> chip.</li>
+<li>Fill in the person's identity and save. The member page then carries a <strong>Managed</strong> chip. In a space that books places, <strong>Plan</strong> says what the person starts with: <strong>No plan</strong>, unless you choose a level with its price a month.</li>
 <li>To correct the details later, open the member page and choose <strong>Edit identity</strong>.</li>
 <li>When the person is ready, choose <strong>Hand over to the person</strong>. It creates a personal code bound to this profile.</li>
 <li>Changed your mind before the code was used? Choose <strong>Revoke handover</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>If your space asks for approval of plan changes, a plan you choose here waits for it too: the person has no plan until it is accepted.</li>
 <li>Whoever uses the code takes the profile over, with its reservations, invoices and subscription, once you approve the membership.</li>
 <li>Nobody can send a message to a managed member, because no one would read it.</li>
 <li>The feature must be switched on in <a href="#user.features.switch">Features</a>.</li>

@@ -27,6 +27,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 
 **Conviene saber**
 
+- Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](help:user.members.reservation-limit) o más de una [reserva simultánea](help:user.members.simultaneous).
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
@@ -66,13 +67,14 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 **Pasos**
 
 1. En [Miembros y planes](app:/members), pulse **Añadir un perfil gestionado**.
-2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**.
+2. Rellene la identidad de la persona y guarde. La ficha del miembro lleva entonces una etiqueta **Gestionado**. En un espacio que reserva plazas, **Plan** indica con qué empieza la persona: **Sin plan**, salvo que elija un nivel con su precio al mes.
 3. Para corregir los datos más tarde, abra la ficha del miembro y elija **Editar identidad**.
 4. Cuando la persona esté lista, elija **Entregar a la persona**. Se crea un código personal vinculado a este perfil.
 5. ¿Ha cambiado de opinión antes de que se use el código? Elija **Revocar la entrega**.
 
 **Conviene saber**
 
+- Si su espacio pide aprobación para los cambios de plan, un plan elegido aquí también la espera: hasta entonces la persona no tiene plan.
 - Quien use el código se hace cargo del perfil, con sus reservas, facturas y suscripción, una vez que usted apruebe la membresía.
 - Nadie puede enviar un mensaje a un miembro gestionado, porque nadie lo leería.
 - La función debe estar activada en [Funciones](help:user.features.switch).

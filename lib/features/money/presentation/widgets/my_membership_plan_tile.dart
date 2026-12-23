@@ -4,7 +4,7 @@
 // share) and this month's allowance in half-days, included, used and left.
 // Read from the member's own statement, the one the booking sheet reads for
 // the allowance; no amount is drawn, so it holds with the Money module off.
-// No statement, or one with no allowance, shows nothing. The route hands it to
+// No statement, or one with no plan or no allowance, shows nothing. The route hands it to
 // Settings, which sits below Money in the feature layers.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +24,7 @@ class MyMembershipPlanTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final period = currentPeriod(ref.watch(clockProvider).now());
     return switch (ref.watch(memberStatementProvider(memberId, period))) {
-      AsyncData(value: final s?) when s.capHalfDays > 0 => ListTile(
+      AsyncData(value: final s?) when s.hasPlan && s.capHalfDays > 0 => ListTile(
         key: const ValueKey('settings-membership-plan'),
         leading: const Icon(Icons.card_membership_outlined),
         title: Text(context.l10n.myMembershipPlanShare(ratePercentText(

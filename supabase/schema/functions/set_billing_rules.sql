@@ -8,16 +8,14 @@ CREATE OR REPLACE FUNCTION public.set_billing_rules(p_workspace_id uuid, p_rules
 AS $function$
 begin
   if not (public.has_permission(p_workspace_id, 'workspaceSettings') or public.has_permission(p_workspace_id, 'manageBilling')) then
-    raise exception 'not allowed to change the workspace settings';
+    raise exception 'not allowed to change the workspace settings' using errcode = 'DKN01';
   end if;
-  -- `members_subscription_pct_check` is 1..100, so a stored 0 could
-  -- never be applied to anybody. #1279 S1 is what makes zero legal; the
-  -- "no subscription cannot be pay-as-you-go" pairing belongs with it.
+  -- 0 is "No plan", as members_subscription_pct_check allows it
   if p_rules ? 'new_member_defaults' then
     if (p_rules->'new_member_defaults'->>'subscription_pct') is not null
-       and ((p_rules->'new_member_defaults'->>'subscription_pct')::int < 1
+       and ((p_rules->'new_member_defaults'->>'subscription_pct')::int < 0
             or (p_rules->'new_member_defaults'->>'subscription_pct')::int > 100) then
-      raise exception 'a new member''s subscription is a percentage between 1 and 100';
+      raise exception 'a new member''s subscription is a percentage between 0 and 100' using errcode = 'DKN02', detail = 'share';
     end if;
   end if;
   update public.workspaces set billing_rules = coalesce(p_rules, '{}'::jsonb)

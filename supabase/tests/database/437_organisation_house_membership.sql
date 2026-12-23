@@ -149,13 +149,13 @@ select is((select count(*)::int from public.events e
 select pg_temp.as_user('x');
 set local role authenticated;
 select throws_ok(format('select public.request_house_membership(%L)', pg_temp.id('zurich')),
-  '42501', 'only a member of a house of this organisation asks to join another',
+  'DKN01', 'only a member of a house of this organisation asks to join another',
   'a person in no house of the organisation asks nothing');
 reset role;
 select pg_temp.as_user('b', true);
 set local role authenticated;
 select throws_ok(format('select public.request_house_membership(%L)', pg_temp.id('zurich')),
-  '42501', 'only a person asks to join a house', 'nor does an assistant''s token');
+  'DKN01', 'only a person asks to join a house', 'nor does an assistant''s token');
 reset role;
 select pg_temp.as_user('a');
 set local role authenticated;

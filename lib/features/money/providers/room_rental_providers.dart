@@ -8,6 +8,7 @@ import '../application/room_rental_commands.dart';
 import '../data/supabase_room_rental_repository.dart';
 import '../domain/room_rental.dart';
 import 'credit_providers.dart';
+import 'money_workspace_seam.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 
 // #4690 -- the rooms rented in and the places rented out are read together by the Demo's overrides.
 export 'space_rental_providers.dart' show spaceRentalRepositoryProvider;
@@ -27,6 +28,13 @@ final roomRentalsProvider = FutureProvider.autoDispose
       (ref, workspaceId) =>
           ref.watch(roomRentalRepositoryProvider).fetchOverview(workspaceId),
     );
+
+/// Whether a floor is rented from someone else; null while the business rents no rooms, or while that is not read.
+final rentedFloorProvider = Provider.autoDispose.family<bool?, ({String workspaceId, String levelId})>(
+  (ref, floor) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.externalRooms)
+      ? ref.watch(roomRentalsProvider(floor.workspaceId)).value?.rentsFloor(floor.levelId)
+      : null,
+);
 
 /// The plans a room can be opened to.
 final roomPlansProvider = FutureProvider.autoDispose

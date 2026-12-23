@@ -79,6 +79,9 @@ sealed class Reservation with _$Reservation implements SystemStamped {
     /// target's depth) written when an OWNER deleted the plan object
     /// this reservation pointed at. Null while the target lives.
     String? spaceLabel,
+
+    /// Rented out to a customer at the rental price, rather than booked by a member.
+    @Default(false) bool rented,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Reservation;

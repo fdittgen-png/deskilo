@@ -1867,6 +1867,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.</li>
+<li>Senza piano la pagina dice <strong>Non ha alcun piano</strong> e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.</li>
 <li>La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.</li>
 <li>Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.</li>
 <li>Tocchi l'icona PDF accanto al mese per esportare il conteggio.</li>
@@ -2238,7 +2239,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <!-- image: user-money-purchases-rented-rooms -->
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Nella planimetria, segni il piano come in affitto: sotto <strong>Piani</strong> compare «Piano in affitto: le sue sale si prenotano solo all'interno di una locazione».</li>
+<li>Nella planimetria, apra <strong>Prenotabile per intero</strong> sul piano e attivi <strong>Questo piano ci è affittato da qualcun altro</strong>; oppure lo attivi in <strong>Sale in affitto</strong>, sotto <strong>Piani</strong>. Le sue sale si prenotano allora solo all'interno di una locazione.</li>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases">Acquisti</a>, tocchi <strong>Sale in affitto</strong> e poi <strong>Affittare questa sala</strong> su una sala.</li>
 <li>Scelga il <strong>Locatore</strong>, il <strong>Primo giorno</strong> e, se l'affitto termina, l'<strong>Ultimo giorno (facoltativo)</strong>. Inserisca il <strong>Costo mensile per lo spazio</strong> e la <strong>Tariffa per mezza giornata per un membro (facoltativa)</strong>.</li>
 <li>Scelga chi può prenotare: <strong>Aperta a tutti i membri</strong>, oppure <strong>Aperta anche a questi membri</strong>, <strong>Aperta anche a questi ruoli</strong> o <strong>Aperta anche a questi piani</strong>, ciascuno con la propria tariffa se vuole.</li>
@@ -3066,10 +3067,12 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>Attivi <strong>Affitto di spazi</strong> (con <strong>Clienti fatturati</strong>) nella pagina delle funzioni.</li>
-<li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Tariffe d’affitto</a>, in <strong>Vendite e incassi</strong> o dalla sua scheda nella pagina <strong>Dati di base</strong>, e tocchi lo spazio. <strong>Aggiungi un prezzo</strong> per ogni riga del suo listino: un’<strong>Unità</strong>, la fascia che copre (<strong>Da</strong>, <strong>A</strong>; una <strong>A</strong> vuota non ha fine), <strong>Per unità</strong> o <strong>In tutto</strong>, e il suo <strong>Prezzo</strong>. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.</li>
-<li>In <strong>Tariffe d’affitto</strong>, tocchi <strong>Affitta</strong>, poi ancora <strong>Affitta</strong> nella pagina che si apre; oppure sulla pianta tocchi lo spazio, poi <strong>Affitta</strong>. Entrambi aprono lo stesso modulo.</li>
+<li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/space-rental">Spazi e affitti</a>, in <strong>Vendite e incassi</strong> o dalla scheda <strong>Tariffe d’affitto</strong> nella pagina <strong>Dati di base</strong>, e tocchi lo spazio in <strong>Spazi e tariffe</strong>. <strong>Aggiungi un prezzo</strong> per ogni riga del suo listino: un’<strong>Unità</strong>, la fascia che copre (<strong>Da</strong>, <strong>A</strong>; una <strong>A</strong> vuota non ha fine), <strong>Per unità</strong> o <strong>In tutto</strong>, e il suo <strong>Prezzo</strong>. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.</li>
+<li>Nella stessa pagina, tocchi <strong>Affitta</strong>; oppure sulla pianta tocchi lo spazio, poi <strong>Affitta</strong>. Entrambi aprono lo stesso modulo.</li>
 <li>Scelga il <strong>Cliente</strong>, o tocchi <strong>Nuovo cliente</strong> per aggiungerne uno, e lo <strong>Spazio da affittare</strong>: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; <strong>Mostrare gli spazi senza tariffa</strong> mostra il resto.</li>
-<li>Scelga il <strong>Giorno</strong>, <strong>Dalle</strong> e <strong>Fino alle</strong>; oppure in <strong>Durata</strong> un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)». Tocchi <strong>Affitta</strong>.</li>
+<li>Scelga il <strong>Giorno</strong>, <strong>Dalle</strong> e <strong>Fino alle</strong>; oppure in <strong>Durata</strong> un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)».</li>
+<li>Per affittare di nuovo lo spazio ogni settimana o ogni mese, scelga <strong>Ogni settimana</strong> o <strong>Ogni mese</strong> in <strong>Si ripete</strong>, e l’<strong>Ultimo giorno</strong>. Il modulo nomina le date occupate, per esempio «3 date su 24 sono occupate: …», e mostra il prezzo delle altre insieme.</li>
+<li>Tocchi <strong>Affitta</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
@@ -3079,6 +3082,9 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.</li>
 <li>L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e <strong>Fissare la tariffa</strong> apre le sue tariffe d’affitto.</li>
 <li>Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con <strong>Registrare il contratto</strong>, o con <strong>Il piano è nostro</strong> per indicare che il piano è Suo, il che rende lo spazio affittabile.</li>
+<li>Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.</li>
+<li>Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.</li>
+<li><strong>Affitti in arrivo</strong> mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. <strong>Prendiamo in affitto</strong>, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Configurare un posto <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-admin">Amministratore</span></div></header><div class="body"><p>Vuole che un posto indichi in che direzione guarda la sedia, che cosa lo accompagna e quando è fuori servizio.</p>
 
@@ -3954,7 +3960,9 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
-<li>Finché non sceglie, i nuovi membri partono al 100% con le prenotazioni bloccate una volta esaurito il diritto.</li>
+<li>Finché non sceglie, chi si unisce da sé parte al 100% con le prenotazioni bloccate una volta esaurito il diritto. In uno spazio senza posti da prenotare parte senza piano.</li>
+<li>Porti la percentuale a 0 e si legge <strong>Nessun piano</strong>: i nuovi membri non pagano allora alcun costo mensile.</li>
+<li>Una persona che aggiunge Lei parte senza piano, a meno che non ne scelga uno nel modulo.</li>
 <li>L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.members.subscription">L'abbonamento di un membro</a></p>
@@ -4315,6 +4323,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li>Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. <strong>Vederli</strong> le nomina; <strong>Togliere questi piani</strong> mette fine ai piani. I mesi già fatturati restano invariati.</li>
 <li>Una riga mostra anche gli indicatori <strong>max</strong> e <strong>alla volta</strong> quando ha impostato un <a href="#user.members.reservation-limit">limite di prenotazioni</a> o più di una <a href="#user.members.simultaneous">prenotazione simultanea</a>.</li>
 <li>Un tablet a parete collegato come chiosco è contrassegnato con <strong>Dispositivo</strong>, e un'azienda che Lei gestisce come profilo gestito con <strong>Azienda</strong>. I filtri <strong>Persone</strong>, <strong>Dispositivi</strong> e <strong>Aziende</strong> sopra l'elenco mostrano un solo tipo alla volta.</li>
 <li>In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre <strong>Notifica tutti gli admin</strong>, <strong>Aggiungi un profilo gestito</strong> e, per i proprietari, <strong>Invita un membro</strong> e <strong>Fatturazione</strong>.</li>
@@ -4339,13 +4348,14 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
 <li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/members">Membri e piani</a>, tocchi <strong>Aggiungi un profilo gestito</strong>.</li>
-<li>Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore <strong>Gestito</strong>.</li>
+<li>Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore <strong>Gestito</strong>. In uno spazio che prenota posti, <strong>Piano</strong> indica con cosa inizia la persona: <strong>Nessun piano</strong>, a meno che non scelga un livello con il suo prezzo al mese.</li>
 <li>Per correggere i dati in seguito, apra la pagina del membro e scelga <strong>Modifica identità</strong>.</li>
 <li>Quando la persona è pronta, scelga <strong>Consegna alla persona</strong>. Viene creato un codice personale legato a questo profilo.</li>
 <li>Ha cambiato idea prima che il codice fosse usato? Scelga <strong>Revoca la consegna</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li>Se il Suo spazio richiede l'approvazione dei cambi di piano, anche un piano scelto qui la attende: fino ad allora la persona non ha alcun piano.</li>
 <li>Chi usa il codice rileva il profilo, con le sue prenotazioni, fatture e il suo abbonamento, una volta che Lei approva l'adesione.</li>
 <li>Nessuno può inviare un messaggio a un membro gestito, perché nessuno lo leggerebbe.</li>
 <li>La funzione deve essere attivata in <a href="#un-interruttore-di-funzionalit%C3%A0">Funzionalità</a>.</li>

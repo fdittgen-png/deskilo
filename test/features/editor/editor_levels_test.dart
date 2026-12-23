@@ -4,9 +4,16 @@
 // in the editor. #4795: the levels are a records table; a row's actions
 // are its menu at the desk, its card's buttons on a phone.
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/demo/data/room_rental_repository.dart';
+import 'package:deskilo/features/money/domain/room_level_kind.dart';
+import 'package:deskilo/features/money/domain/room_rental.dart';
+import 'package:deskilo/features/money/providers/room_rental_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_floor_plan_repository.dart';
@@ -17,11 +24,12 @@ import '../../helpers/record_row_action.dart';
 Future<FakeFloorPlanRepository> pumpAsOwner(
   WidgetTester tester, {
   FakeFloorPlanRepository? plans,
+  List<Override> also = const [],
 }) async {
   plans ??= FakeFloorPlanRepository();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(floorPlan: plans),
+      overrides: [...standardTestOverrides(floorPlan: plans), ...also],
       child: const DeskiloApp(),
     ),
   );
@@ -117,6 +125,33 @@ void main() {
 
     expect(plans.levels, isEmpty);
     expect(find.text('Doomed floor'), findsNothing);
+  });
+
+  testWidgets('the form of a floor says whether it is rented from someone else, saved with the rest', (tester) async {
+    final seeded = FakeFloorPlanRepository();
+    await seeded.createLevel('ws-1', 'Ground floor', 0);
+    final level = seeded.levels.single.id;
+    final rooms = FakeRoomRentalRepository(levels: [RoomLevel(id: level, name: 'Ground floor', kind: LevelKind.own)]);
+    await pumpAsOwner(
+      tester,
+      plans: seeded,
+      also: [
+        roomRentalRepositoryProvider.overrideWithValue(rooms),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      ],
+    );
+    await tester.tap(find.byIcon(Icons.design_services_outlined));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tapRowAction(tester, 'editor-level', 'booking', level);
+    await tester.tap(find.byKey(const ValueKey('level-rented-switch')));
+    await tester.pump();
+    expect(rooms.levels.single.kind, LevelKind.own);
+    await tester.tap(find.byKey(const ValueKey('level-booking-save')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(rooms.levels.single.kind, LevelKind.external);
+    expect(find.byKey(const ValueKey('level-booking-save')), findsNothing);
   });
 
   testWidgets(

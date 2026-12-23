@@ -33,6 +33,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
 - Tocchi l'icona PDF accanto al mese per esportare il conteggio.
@@ -580,7 +581,7 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 
 **Passaggi**
 
-1. Nella planimetria, segni il piano come in affitto: sotto **Piani** compare «Piano in affitto: le sue sale si prenotano solo all'interno di una locazione».
+1. Nella planimetria, apra **Prenotabile per intero** sul piano e attivi **Questo piano ci è affittato da qualcun altro**; oppure lo attivi in **Sale in affitto**, sotto **Piani**. Le sue sale si prenotano allora solo all'interno di una locazione.
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.

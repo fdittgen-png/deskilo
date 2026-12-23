@@ -2413,6 +2413,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
 - Touchez l'icône PDF à côté du mois pour exporter la facture.
@@ -2931,7 +2932,7 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 
 **Étapes**
 
-1. Dans le plan, marquez l'étage comme loué : sous **Étages**, il indique « Étage loué : ses salles ne se réservent que dans une location ».
+1. Dans le plan, ouvrez **Réservable en entier** sur l'étage et activez **Cet étage nous est loué par quelqu’un d’autre** ; ou activez-le dans **Salles louées**, sous **Étages**. Ses salles ne se réservent alors que dans une location.
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
@@ -4195,10 +4196,12 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 **Étapes**
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
-2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
-3. Dans **Tarifs de location**, touchez **Louer**, puis encore **Louer** sur la page qui s’ouvre ; ou sur le plan, touchez l’espace, puis **Louer**. Les deux ouvrent le même formulaire.
+2. Ouvrez [Espaces et locations](app:/money/space-rental), sous **Ventes et encaissements** ou depuis la carte **Tarifs de location** de la page **Données de base**, et touchez l’espace sous **Espaces et tarifs**. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur la même page, touchez **Louer** ; ou sur le plan, touchez l’espace, puis **Louer**. Les deux ouvrent le même formulaire.
 4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
-5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ». Touchez **Louer**.
+5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».
+6. Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez **Chaque semaine** ou **Chaque mois** sous **Se répète**, et le **Dernier jour**. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.
+7. Touchez **Louer**.
 
 **Bon à savoir**
 
@@ -4208,6 +4211,9 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
 - Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
 - Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en déplacer ou en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
+- Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
+- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour la déplacer ou l’annuler. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 ### Configurer une place
 
@@ -5395,7 +5401,9 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Bon à savoir**
 
-- Tant que vous n'avez pas choisi, les nouveaux membres commencent à 100 % avec les réservations bloquées une fois le droit épuisé.
+- Tant que vous n'avez pas choisi, une personne qui rejoint l'espace d'elle-même commence à 100 %, avec les réservations bloquées une fois le droit épuisé. Dans un espace sans places à réserver, elle commence sans formule.
+- Mettez le pourcentage à 0 et il affiche **Aucune formule** : les nouveaux membres ne paient alors aucun montant mensuel.
+- Une personne que vous ajoutez vous-même commence sans formule, sauf si vous en choisissez une dans le formulaire.
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](help:user.members.subscription)
@@ -5922,6 +5930,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 
 **Bon à savoir**
 
+- Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](help:user.members.reservation-limit) ou plus d'une [réservation simultanée](help:user.members.simultaneous).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -5959,13 +5968,14 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
 
 **Bon à savoir**
 
+- Si votre espace demande une approbation pour les changements de formule, une formule choisie ici l'attend aussi : jusque-là, la personne n'a pas de formule.
 - Celui qui utilise le code reprend le profil, avec ses réservations, ses factures et son abonnement, dès que vous approuvez l'adhésion.
 - Personne ne peut envoyer de message à un membre géré, puisque personne ne le lirait.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).
@@ -9946,7 +9956,7 @@ Vous voulez réserver, facturer et gérer pour quelqu’un qui n’a pas encore 
 **Étapes**
 
 1. Activez **Profils gérés** dans [Fonctionnalités](app:/features).
-2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité.
+2. Dans [Membres et forfaits](app:/members), touchez **Ajouter un profil géré** et renseignez l’identité. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Quand la personne est prête, ouvrez sa page et choisissez **Remettre à la personne**. Cela crée un code personnel lié au profil.
 
 **Bon à savoir**
