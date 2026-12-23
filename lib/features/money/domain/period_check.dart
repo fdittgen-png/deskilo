@@ -172,8 +172,9 @@ class PeriodCheckSection {
   /// Reads [part] of the answer. A part that is missing, contradicts itself or names a reason this build does not know
   /// is not checked; what it does list is kept and shown.
   factory PeriodCheckSection.read(PeriodCheckPart part, JsonReader? r) {
-    if (r == null)
+    if (r == null) {
       return PeriodCheckSection(part: part, state: PeriodCheckState.notChecked);
+    }
     final wire = PeriodCheckState.of(r.stringOrNull('state'));
     final differences = [
       for (final d in r.list('differences')) PeriodCheckFinding.read(d),
@@ -316,8 +317,9 @@ class PeriodCheck {
     sections[PeriodCheckPart.checks] = sections[PeriodCheckPart.checks]!
         .withoutPayments(paid);
     final digest = r.string('digest');
-    if (digest.isEmpty)
+    if (digest.isEmpty) {
       throw const FormatException('period_check_v1: no digest');
+    }
     return PeriodCheck(
       workspaceId: r.string('workspace_id'),
       issuerSiteId: r.string('issuer_site_id'),
@@ -363,8 +365,9 @@ class PeriodCheck {
     )) {
       return PeriodCheckVerdict.notChecked;
     }
-    if (sections.any((s) => s.state == PeriodCheckState.differences))
+    if (sections.any((s) => s.state == PeriodCheckState.differences)) {
       return PeriodCheckVerdict.differences;
+    }
     final notLogged = section(PeriodCheckPart.exports).notLogged;
     // the server's own word must agree with the parts, else something was not understood
     final expected = notLogged

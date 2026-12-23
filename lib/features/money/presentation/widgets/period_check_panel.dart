@@ -19,11 +19,11 @@ import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/kit/kit_card.dart';
-import '../../../../core/ui/kit/retry_notice.dart';
 import '../../domain/period_check.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/period_check_providers.dart';
+import 'period_check_again.dart';
 import 'period_check_result.dart';
 
 /// The permission the server asks for, by its name in the role matrix.
@@ -267,11 +267,10 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
           ),
         )
       else if (_failed) ...[
-        RetryNotice(
+        PeriodCheckAgain(
           key: const ValueKey('period-check-failed'),
           text: l.periodCheckFailed,
-          retryLabel: l.periodCheckAgain,
-          onRetry: () => _run(siteId),
+          onRun: () => _run(siteId),
         ),
         Align(
           alignment: AlignmentDirectional.centerStart,

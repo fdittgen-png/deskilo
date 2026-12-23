@@ -30,8 +30,9 @@ String periodCheckPartLabel(AppLocalizations l, PeriodCheckPart part) =>
   PeriodCheckSection section, {
   required int differences,
 }) {
-  if (section.notLogged)
+  if (section.notLogged) {
     return (label: l.periodCheckStateNotLogged, tone: StatusTone.neutral);
+  }
   if (section.state == PeriodCheckState.notChecked) {
     return (label: l.periodCheckStateNotChecked, tone: StatusTone.warn);
   }
@@ -167,8 +168,9 @@ String _kind(AppLocalizations l, String wire) =>
 /// Where a line leads: its document, else its customer, else the chart of accounts for an account nobody set.
 String? _pathOf(PeriodCheckFinding f) {
   if (f.documentId case final id?) return Routes.invoice(id);
-  if (f.customerId case final id?)
+  if (f.customerId case final id?) {
     return '$customersPath/${Uri.encodeComponent(id)}';
+  }
   return switch (f.block) {
     PeriodCheckBlock.unmappedRole ||
     PeriodCheckBlock.badAccount => booksStepPath(BookStep.accounts),

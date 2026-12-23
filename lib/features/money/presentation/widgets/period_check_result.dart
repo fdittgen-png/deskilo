@@ -322,8 +322,9 @@ class _LinesState extends State<_Lines> {
     super.didUpdateWidget(old);
     // another check: its list starts short again
     if (!identical(old.lines, widget.lines) &&
-        old.lines.length != widget.lines.length)
+        old.lines.length != widget.lines.length) {
       _all = false;
+    }
   }
 
   @override
