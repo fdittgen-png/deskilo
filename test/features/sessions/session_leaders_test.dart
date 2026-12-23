@@ -246,7 +246,7 @@ void main() {
     expect(find.byTooltip('Move Ana down'), findsOneWidget);
     expect(find.byTooltip('Take Ana out'), findsOneWidget);
     Focus.of(tester.element(find.descendant(of: up, matching: find.byType(Icon)))).requestFocus();
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(_key('leader-ben-leads'), findsOneWidget);
@@ -267,7 +267,7 @@ void main() {
     await tester.pumpAndSettle();
     for (final id in ['ana', 'tom']) {
       await Scrollable.ensureVisible(tester.element(_key('leader-$id-out')), alignment: 0.5);
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(guardProblems(tester, width: 390), isEmpty);
     }
   });

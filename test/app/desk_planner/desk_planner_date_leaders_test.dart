@@ -228,7 +228,7 @@ void main() {
     expect(guardProblems(tester, width: 390), isEmpty);
   });
 
-  group('without the date\'s leaders', () {
+  group('the fields alone', () {
     final date = DateTime(2026, 3, 10);
     final entry = TimetableEntry(
       id: 'e',
@@ -263,7 +263,8 @@ void main() {
       dateOf: (at) => DateTime(at.year, at.month, at.day),
     );
 
-    testWidgets('an older server is offered the practitioner alone, and no places', (tester) async {
+    /// The fields of [session]'s date, with [read] as what the server says of who leads it.
+    Future<PlannerDateForm> pumpFields(WidgetTester tester, PlannedSession session, EntryLeaders? read) async {
       final form = PlannerDateForm.of(session, entry, week);
       addTearDown(form.fields.dispose);
       await pumpApp(
@@ -278,10 +279,15 @@ void main() {
         ),
         overrides: [
           ...standardTestOverrides(),
-          sessionEntryLeadersProvider.overrideWith((ref, _) async => null),
+          sessionEntryLeadersProvider.overrideWith((ref, _) async => read),
         ],
       );
       await tester.pumpAndSettle();
+      return form;
+    }
+
+    testWidgets('an older server is offered the practitioner alone, and no places', (tester) async {
+      final form = await pumpFields(tester, session, null);
       expect(_key('session-places'), findsNothing);
       expect(find.text('Teachers and organisers'), findsNothing);
       await tester.tap(_key('session-practitioner-ben'));
@@ -289,7 +295,7 @@ void main() {
       expect(form.statement()!.change!.toPayload(), {'kind': 'restaffed', 'practitioner_id': 'ben', 'room_id': null});
     });
 
-    test('a new lead concerns the people booked; the people beside the lead do not', () {
+    testWidgets('a new lead asks what becomes of the people booked; the people beside the lead do not', (tester) async {
       final booked = PlannedSession(
         id: 's',
         serviceId: 'yoga',
@@ -303,20 +309,21 @@ void main() {
         booked: 2,
       );
       const ana = SessionLeader('ana');
-      final form = PlannerDateForm.of(booked, entry, week)
-        ..read(
-          const EntryLeaders(
-            leaders: [ana],
-            capacity: 12,
-            maxLeaders: 6,
-            date: DateLeaders(leaders: [ana], capacity: 12, booked: 2),
-          ),
-        );
-      addTearDown(form.fields.dispose);
-      form.name(const [ana, SessionLeader('ben')]);
-      expect(form.touchesPeople, isFalse);
-      form.name(const [SessionLeader('ben'), ana]);
-      expect(form.touchesPeople, isTrue);
+      await pumpFields(
+        tester,
+        booked,
+        const EntryLeaders(
+          leaders: [ana],
+          capacity: 12,
+          maxLeaders: 6,
+          date: DateLeaders(leaders: [ana], capacity: 12, booked: 2),
+        ),
+      );
+      await _tap(tester, _key('session-practitioner-ben'));
+      expect(_key('session-leader-ben'), findsOneWidget);
+      expect(_key('session-booked'), findsNothing);
+      await _tap(tester, _key('session-leader-ben-up'));
+      expect(_key('session-booked'), findsOneWidget);
     });
   });
 }
