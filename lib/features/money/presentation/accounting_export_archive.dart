@@ -18,12 +18,19 @@ import 'accounting_export_handover.dart';
 import 'accounting_export_run.dart';
 import 'accounting_export_swiss.dart';
 import 'bank_reconciliation_archive.dart';
+import 'document_policies.dart';
 import 'e_invoice_identity.dart';
 import 'invoice_actions.dart';
 import 'invoice_original_document.dart';
 
 extension ArchiveAccountingExports on AccountingExportRun {
+  /// Writes the archive of the export year. What its documents are printed
+  /// with, the business's own template among it, is read first and awaited: a
+  /// read that fails is thrown to the export, which says so and offers to try
+  /// again, and nothing is written.
   Future<void> archiveBundleExport() async {
+    await readDocumentPolicies(ref);
+    if (!context.mounted) return;
     await runGuarded(
       context,
       domain: 'money',
