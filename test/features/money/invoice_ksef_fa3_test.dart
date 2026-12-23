@@ -17,6 +17,7 @@ Invoice _invoice({
   double percent = 23,
   String category = 'S',
   String replacesNumber = '',
+  String paymentMethod = '',
 }) {
   final net = percent > 0
       ? vatSplit(gross.abs(), percent).netCents
@@ -57,6 +58,7 @@ Invoice _invoice({
     issuerName: 'Flo',
     signature: 'f' * 64,
     replacesNumber: replacesNumber,
+    paymentMethod: paymentMethod,
   );
 }
 
@@ -83,10 +85,14 @@ XmlDocument _doc({
   Invoice? invoice,
   InvoiceParty buyer = _buyer,
   DateTime? correctedIssuedAt,
+  String iban = '',
+  DateTime? dueDate,
 }) => XmlDocument.parse(
   buildChannelEInvoiceXml(EInvoiceFormat.ksefFa3, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: invoice ?? _invoice(),
     seller: _seller,
     buyer: buyer,
+    iban: iban,
+    dueDate: dueDate,
     lineText: (line) => invoiceLineText(const ReportStrings(), line), reference: ActiveTaxReference.current),
     correctedIssuedAt: correctedIssuedAt),
 );
@@ -96,6 +102,24 @@ extension on XmlDocument {
   Iterable<String> all(String name) =>
       findAllElements(name).map((e) => e.innerText);
 }
+
+/// How FA(3) states each method: the code of FormaPlatnosci, or, for an online wallet, which that list does not hold, the
+/// wallet's name in OpisPlatnosci. "Other", a word of a newer server and no method stay the transfer they were.
+const _payments = <String, ({String? code, String? wallet})>{
+  'bank_transfer': (code: '6', wallet: null),
+  'cash': (code: '1', wallet: null),
+  'card': (code: '2', wallet: null),
+  'paypal': (code: null, wallet: 'PayPal'),
+  'twint': (code: null, wallet: 'TWINT'),
+  'wero': (code: null, wallet: 'Wero'),
+  'lydia': (code: null, wallet: 'Lydia'),
+  'wise': (code: null, wallet: 'Wise'),
+  'other': (code: '6', wallet: null),
+  'a_word_of_a_newer_server': (code: '6', wallet: null),
+  '': (code: '6', wallet: null),
+};
+
+const _account = 'PL61 1090 1014 0000 0712 1981 2874';
 
 void main() {
   test('the header names FA (3), variant 3', () {
@@ -191,6 +215,43 @@ void main() {
     expect(doc.one('P_PMarzyN'), '1');
     expect(doc.one('JST'), '2');
     expect(doc.one('GV'), '2');
+  });
+
+  group('how the invoice is paid', () {
+    for (final MapEntry(key: method, value: stated) in _payments.entries) {
+      final transfer = stated.code == '6';
+
+      test('"$method" is ${stated.code ?? stated.wallet}, the account for a transfer only, the due date always', () {
+        final doc = _doc(
+          invoice: _invoice(paymentMethod: method),
+          iban: _account,
+          dueDate: DateTime(2026, 10, 30),
+        );
+        expect(doc.all('FormaPlatnosci'), [?stated.code]);
+        expect(doc.all('PlatnoscInna'), [if (stated.wallet != null) '1']);
+        expect(doc.all('OpisPlatnosci'), [?stated.wallet]);
+        expect(doc.all('NrRB'), [if (transfer) 'PL61109010140000071219812874']);
+        expect(doc.all('Termin'), ['2026-10-30']);
+      });
+
+      test('"$method" without due date and account ${transfer ? 'states no payment, as before' : 'is still stated'}', () {
+        final doc = _doc(invoice: _invoice(paymentMethod: method));
+        expect(doc.all('Platnosc'), hasLength(transfer ? 0 : 1));
+        expect(doc.all('FormaPlatnosci'), [if (!transfer) ?stated.code]);
+        expect(doc.all('OpisPlatnosci'), [?stated.wallet]);
+      });
+    }
+
+    test('a correction states no payment, whatever the method', () {
+      for (final method in _payments.keys) {
+        final doc = _doc(
+          invoice: _invoice(gross: -24600, replacesNumber: 'FV/2026/09/41', paymentMethod: method),
+          iban: _account,
+          dueDate: DateTime(2026, 10, 30),
+        );
+        expect(doc.all('Platnosc'), isEmpty, reason: method);
+      }
+    });
   });
 
   test(

@@ -27,7 +27,7 @@ import 'ksef_buyer_id.dart';
 const _namespace = 'http://crd.gov.pl/wzor/2025/06/25/13775/';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const plKsefFa3ImplementationVersion = '1';
+const plKsefFa3ImplementationVersion = '2';
 
 /// The FA(3) schema version the profile follows.
 const plKsefFa3FormatVersion = 'FA (3) 1-0E';
@@ -37,6 +37,9 @@ const ksefFa3FormatId = 'ksefFa3';
 
 /// SystemInfo -- the producing system, as KSeF records it.
 const _systemInfo = 'DesKilo';
+
+/// FormaPlatnosci -- the credit transfer (przelew), to the document's account.
+const _transferCode = '6';
 
 /// The KSeF FA(3) invoice profile of Poland. Refuses nothing today: the writer
 /// never refused, and the bytes are pinned (KSeF's own checks follow).
@@ -348,11 +351,25 @@ class _KsefWriter {
     );
   }
 
+  /// How the invoice is paid, as a code of FormaPlatnosci; null for an online
+  /// wallet, which that list does not hold.
+  String? get paymentCode => switch (c.paymentMeans) {
+    DocumentPaymentMeans.cash => '1',
+    DocumentPaymentMeans.card => '2',
+    DocumentPaymentMeans.onlineService => null,
+    DocumentPaymentMeans.creditTransfer || null => _transferCode,
+  };
+
+  /// How and until when the invoice is paid. A transfer without a due date and
+  /// an account says nothing and is left out; any other method is stated.
   void payment() {
     final payable = c.payableMinor;
+    final code = paymentCode;
+    final transfer = code == _transferCode;
     final dueDate = c.dueDate;
     final account = c.iban.replaceAll(' ', '').toUpperCase();
-    if (payable <= 0 || (dueDate == null && account.isEmpty)) return;
+    if (payable <= 0) return;
+    if (transfer && dueDate == null && account.isEmpty) return;
     builder.element(
       'Platnosc',
       nest: () {
@@ -364,8 +381,14 @@ class _KsefWriter {
             },
           );
         }
-        el('FormaPlatnosci', '6'); // credit transfer
-        if (account.length >= 10 && account.length <= 34) {
+        if (code != null) {
+          el('FormaPlatnosci', code);
+        } else {
+          // The schema's own way out of the list: a flag and the name in words.
+          el('PlatnoscInna', '1');
+          el('OpisPlatnosci', _token(c.paymentService, 256, '-'));
+        }
+        if (transfer && account.length >= 10 && account.length <= 34) {
           builder.element(
             'RachunekBankowy',
             nest: () {
