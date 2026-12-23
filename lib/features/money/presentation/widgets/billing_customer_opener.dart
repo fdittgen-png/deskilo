@@ -50,7 +50,7 @@ class BillingCustomerFlow {
       ),
       heard: (
         // a record refused as changed or gone is read again
-        onStale: () => _ref.invalidate(billingCustomersProvider(workspaceId)),
+        onStale: (sheet) => sheet.invalidate(billingCustomersProvider(workspaceId)),
         onSaved: (subjectId) => saved = subjectId,
       ),
     );

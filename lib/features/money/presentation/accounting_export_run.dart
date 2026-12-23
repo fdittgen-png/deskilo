@@ -153,11 +153,13 @@ class AccountingExportRun {
   final formats = exportFormatsOf(ref, country, reference: taxReference);
   final refusals = asked == null ? await _refusals(formats) : const <String, FormatRefusal>{};
   if (!context.mounted) return;
+  // The page may be built again under the open sheet, so a way out of it goes through the router.
+  final router = GoRouter.maybeOf(context);
   final chosen = asked ?? await showAccountingExportSheet(
     context,
     formats: formats,
     refusals: refusals,
-    onFix: (step) => unawaited(context.push(booksStepPath(step))),
+    onFix: (step) => unawaited(router?.push(booksStepPath(step))),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
         ...importNotices(l10n, country, reference: taxReference)],
   );
