@@ -40,6 +40,7 @@ import 'roster_course_owed.dart';
 import 'roster_place_payment.dart';
 import 'session_add_client_sheet.dart';
 import 'session_join_requests_panel.dart';
+import 'session_leader_words.dart';
 import 'session_note_card.dart';
 import 'session_roster_words.dart';
 
@@ -124,10 +125,12 @@ class _Places extends ConsumerWidget {
         e.bookingId: e,
     };
     final unsent = queued.values.where((e) => e.mark == RosterOutboxMark.unsent).length;
-    final where = [
-      if (roster.room case final room? when room.isNotEmpty) room,
-      roster.practitioner,
-    ];
+    final where = sessionWhereAndWho(
+      l10n,
+      room: roster.room,
+      leaders: roster.leaders,
+      practitioner: roster.practitioner,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -140,7 +143,7 @@ class _Places extends ConsumerWidget {
           // #4691 -- the day once, then the times: the start is not said twice.
           '${format.dates(DateShape.weekdayDate).format(format.wall(roster.startsAt))} · '
           '${format.time(roster.startsAt)}–${format.time(roster.endsAt)}\n'
-          '${where.where((w) => w.isNotEmpty).join(' · ')}',
+          '$where',
         ),
         if (roster.closed) ...[
           const FormGap(),

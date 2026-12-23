@@ -45684,6 +45684,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use the teachers and organisers of the timetable';
 
   @override
+  String sessionLeadersLast(String before, String last) {
+    return '$before and $last';
+  }
+
+  @override
+  String sessionLeadersLastBeforeI(String before, String last) {
+    return '$before and $last';
+  }
+
+  @override
   String get sessionLeadersLead => 'Leads the class';
 
   @override
@@ -45694,6 +45704,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sessionLeadersMoveUp(String name) {
     return 'Move $name up';
+  }
+
+  @override
+  String sessionLeadersNameOrganiser(String name) {
+    return '$name, organiser';
+  }
+
+  @override
+  String sessionLeadersNameTeacher(String name) {
+    return '$name, teacher';
+  }
+
+  @override
+  String sessionLeadersNext(String before, String next) {
+    return '$before, $next';
   }
 
   @override
@@ -45709,6 +45734,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionLeadersTitle => 'Teachers and organisers';
+
+  @override
+  String sessionLeadersWith(String names) {
+    return 'with $names';
+  }
 
   @override
   String get sessionMyRoomsGone =>

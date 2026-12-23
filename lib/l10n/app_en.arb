@@ -59952,6 +59952,30 @@
   "@sessionLeadersAsTimetable": {
     "description": "Button in the form of one date: it is led again by the people the timetable names."
   },
+  "sessionLeadersLast": "{before} and {last}",
+  "@sessionLeadersLast": {
+    "description": "the end of a list of names: the names before and the last one",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLastBeforeI": "{before} and {last}",
+  "@sessionLeadersLastBeforeI": {
+    "description": "as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says \"e\" and not \"y\"; the other languages say the same",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
   "sessionLeadersLead": "Leads the class",
   "@sessionLeadersLead": {
     "description": "Under the first name of the list: this teacher leads the class."
@@ -59970,6 +59994,36 @@
     "description": "Button: this person one place further up in the list of who leads the class.",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameOrganiser": "{name}, organiser",
+  "@sessionLeadersNameOrganiser": {
+    "description": "one of several people who lead a class, with their role: an organiser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameTeacher": "{name}, teacher",
+  "@sessionLeadersNameTeacher": {
+    "description": "one of several people who lead a class, with their role: a teacher",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNext": "{before}, {next}",
+  "@sessionLeadersNext": {
+    "description": "a list of names that goes on: the names before and the next one, with another still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "next": {
         "type": "String"
       }
     }
@@ -59994,6 +60048,15 @@
   "sessionLeadersTitle": "Teachers and organisers",
   "@sessionLeadersTitle": {
     "description": "Title of the list of people who lead a class, in the timetable's form and in the form of one date."
+  },
+  "sessionLeadersWith": "with {names}",
+  "@sessionLeadersWith": {
+    "description": "who a class is with, on its card; names is one name or a list already joined",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "sessionMyRoomsGone": "This reservation is no longer there: it was cancelled or moved to another week.",
   "@sessionMyRoomsGone": {

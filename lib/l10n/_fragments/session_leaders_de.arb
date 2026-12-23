@@ -26,5 +26,11 @@
   "sessionDatePlacesBooked": "{count, plural, =0{Noch ist kein Platz gebucht.} one{1 Platz ist gebucht.} other{{count} Plätze sind gebucht.}}",
   "sessionDatePlacesFull": "Alle Plätze sind gebucht: Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.",
   "sessionDatePlacesAsTimetable": "Plätze des Stundenplans übernehmen",
-  "sessionPlannerChangeLeaders": "{service} am {date}: andere Lehrende oder Organisierende"
+  "sessionPlannerChangeLeaders": "{service} am {date}: andere Lehrende oder Organisierende",
+  "sessionLeadersWith": "mit {names}",
+  "sessionLeadersNext": "{before}, {next}",
+  "sessionLeadersLast": "{before} und {last}",
+  "sessionLeadersLastBeforeI": "{before} und {last}",
+  "sessionLeadersNameTeacher": "{name}, Lehrperson",
+  "sessionLeadersNameOrganiser": "{name}, Organisation"
 }

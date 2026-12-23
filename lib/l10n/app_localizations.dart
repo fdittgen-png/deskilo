@@ -71014,6 +71014,18 @@ abstract class AppLocalizations {
   /// **'Use the teachers and organisers of the timetable'**
   String get sessionLeadersAsTimetable;
 
+  /// the end of a list of names: the names before and the last one
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLast(String before, String last);
+
+  /// as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says "e" and not "y"; the other languages say the same
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String sessionLeadersLastBeforeI(String before, String last);
+
   /// Under the first name of the list: this teacher leads the class.
   ///
   /// In en, this message translates to:
@@ -71031,6 +71043,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move {name} up'**
   String sessionLeadersMoveUp(String name);
+
+  /// one of several people who lead a class, with their role: an organiser
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, organiser'**
+  String sessionLeadersNameOrganiser(String name);
+
+  /// one of several people who lead a class, with their role: a teacher
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, teacher'**
+  String sessionLeadersNameTeacher(String name);
+
+  /// a list of names that goes on: the names before and the next one, with another still to come
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String sessionLeadersNext(String before, String next);
 
   /// The role of somebody who helps to run a class without teaching it.
   ///
@@ -71055,6 +71085,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and organisers'**
   String get sessionLeadersTitle;
+
+  /// who a class is with, on its card; names is one name or a list already joined
+  ///
+  /// In en, this message translates to:
+  /// **'with {names}'**
+  String sessionLeadersWith(String names);
 
   /// the reservation a notice leads to is not there any more
   ///

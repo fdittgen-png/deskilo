@@ -161,5 +161,68 @@
         "type": "String"
       }
     }
+  },
+  "sessionLeadersWith": "with {names}",
+  "@sessionLeadersWith": {
+    "description": "who a class is with, on its card; names is one name or a list already joined",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNext": "{before}, {next}",
+  "@sessionLeadersNext": {
+    "description": "a list of names that goes on: the names before and the next one, with another still to come",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLast": "{before} and {last}",
+  "@sessionLeadersLast": {
+    "description": "the end of a list of names: the names before and the last one",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersLastBeforeI": "{before} and {last}",
+  "@sessionLeadersLastBeforeI": {
+    "description": "as sessionLeadersLast, before a name that begins with the sound of i (Inès): Spanish says \"e\" and not \"y\"; the other languages say the same",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameTeacher": "{name}, teacher",
+  "@sessionLeadersNameTeacher": {
+    "description": "one of several people who lead a class, with their role: a teacher",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersNameOrganiser": "{name}, organiser",
+  "@sessionLeadersNameOrganiser": {
+    "description": "one of several people who lead a class, with their role: an organiser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

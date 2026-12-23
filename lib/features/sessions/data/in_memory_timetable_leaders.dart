@@ -49,14 +49,14 @@ List<SessionLeader> leadersOfEntry(TimetableEntry entry) =>
     entry.leaders.isEmpty ? [SessionLeader(entry.practitionerId)] : entry.leaders;
 
 /// The practitioner [change] names for its date; null when it keeps the entry's.
-String? leadOfDate(DateChange? change) => change?.own?.leaders?.leadId ?? switch (change) {
+String? _leadOfDate(DateChange? change) => change?.own?.leaders?.leadId ?? switch (change) {
   DateMoved(:final practitionerId) || DateRestaffed(:final practitionerId) => practitionerId,
   DateCancelled() || DatePlacesSet() || null => null,
 };
 
 /// What [entry]'s date says with [change]: its leaders, its places, and the [booked] ones.
 DateLeaders dateLeadersOf(TimetableEntry entry, DateChange? change, {required int booked}) {
-  final lead = leadOfDate(change);
+  final lead = _leadOfDate(change);
   final held = leadersOfEntry(entry);
   return DateLeaders(
     leaders: change?.own?.leaders ?? (lead == null ? held : held.ledBy(lead)),
@@ -73,7 +73,7 @@ DateLeaders dateLeadersOf(TimetableEntry entry, DateChange? change, {required in
 DateChange dateChangeKept(DateChange change, DateChange? held) {
   final before = held?.own;
   if (change.own != null || before == null || change is DateCancelled) return change;
-  final lead = leadOfDate(change);
+  final lead = _leadOfDate(change);
   final own = DateOwn(
     leaders: lead == null ? before.leaders : before.leaders?.ledBy(lead),
     capacity: before.capacity,

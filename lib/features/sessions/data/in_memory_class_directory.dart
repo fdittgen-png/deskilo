@@ -5,6 +5,7 @@
 import '../../../core/ids/request_id.dart';
 import '../../profile/domain/personal_info.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_leaders.dart';
 import 'class_directory.dart';
 
 final _audiences = Expando<Map<String, String>>('class audiences');
@@ -26,6 +27,7 @@ class InMemoryClassDirectory implements ClassDirectory {
     required this.manager,
     this.zoneOf,
     this.audience = ClassAudience.off,
+    this.leadersOf,
   });
   final SessionBookingPort book;
   final DateTime Function() now;
@@ -39,6 +41,16 @@ class InMemoryClassDirectory implements ClassDirectory {
 
   /// #3634 -- the audience of a class no manager chose one for (the Demo's studio shows its classes to its members).
   final ClassAudience audience;
+
+  /// Who leads the session of an id, in their order; null or an empty answer leaves its practitioner alone.
+  final List<SessionLeader> Function(String sessionId)? leadersOf;
+
+  /// The leaders of [sessionId] by their names among [people]: everybody for the business, else only who agreed.
+  List<SessionLeader> _named(String sessionId, Map<String, SessionTeacher> people) => [
+    for (final l in leadersOf?.call(sessionId) ?? const <SessionLeader>[])
+      if (people[l.practitionerId] case SessionTeacher(:final name, :final agreed) when manager || agreed)
+        SessionLeader(l.practitionerId, role: l.role, name: name),
+  ];
 
   Map<String, String> get choices => _audiences[book] ??= {};
   bool get enabled => choices['$ws/workspace'] == 'on';
@@ -67,6 +79,7 @@ class InMemoryClassDirectory implements ClassDirectory {
         booking: mine?.id, state: mine?.state ?? SessionBookingState.unknown, deadline: mine?.cancelDeadline,
         serviceId: s.serviceId.isEmpty ? null : s.serviceId, level: s.level.isEmpty ? null : s.level,
         teacher: named, practitioner: named == null ? null : s.practitionerId, timeZone: zoneOf?.call(ws),
+        leaders: _named(s.id, teachers),
       ));
     }
     return ClassFeed(

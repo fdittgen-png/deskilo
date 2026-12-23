@@ -4,7 +4,6 @@
 // (the server answers all only to those who may see every practitioner's). A tap opens the session's people.
 // #4691 -- a person who gives no class opens on all of them; at the desk the chosen session's people stand beside the list.
 // #4356 -- the bar offers to book an appointment for a client.
-// #5255 -- on a session of "Mine" still to come, the practitioner asks for a substitute.
 // The requests to join a class waiting for a decision stand above the day, for whoever may decide them.
 // The rooms held stand above it too, and a room is reserved from here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
@@ -33,13 +32,12 @@ import '../../workspace/providers/business_date_provider.dart';
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
 import '../domain/session_room_reservations.dart';
-import '../domain/session_roster.dart';
 import '../providers/session_room_reservation_providers.dart';
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show AppointmentForClientButton;
 import 'session_join_requests_panel.dart';
+import 'session_roster_day_list.dart';
 import 'session_roster_screen.dart' show SessionRosterView;
-import 'session_substitute_sheet.dart';
 import 'widgets/session_room_holds.dart';
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
@@ -194,7 +192,7 @@ class _SessionRosterDayScreenState
         RoomReserveButton(workspaceId: workspaceId, day: day),
         SessionRoomHolds(workspaceId: workspaceId, day: day, weekStart: weekStart, mine: mine),
         const FormGap(),
-        _Day(
+        RosterDayList(
           workspaceId: workspaceId,
           day: day,
           mine: mine,
@@ -333,137 +331,6 @@ class _ScopeChoice extends StatelessWidget {
       ],
       selected: {mine},
       onSelectionChanged: (s) => onChanged(s.first),
-    );
-  }
-}
-
-class _Day extends ConsumerWidget {
-  const _Day({
-    required this.workspaceId,
-    required this.day,
-    required this.mine,
-    this.selected,
-    this.onOpen,
-  });
-
-  final String workspaceId;
-  final DateTime day;
-  final bool mine;
-
-  /// At the desk: the session shown beside the list, and how a tap chooses one (else a tap opens its page).
-  final String? selected;
-  final ValueChanged<String>? onOpen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final key = (workspaceId: workspaceId, day: day, mine: mine);
-    final now = ref.watch(clockProvider).now();
-    return AsyncReadBody<List<RosterDaySession>>.part(
-      value: ref.watch(rosterDayProvider(key)),
-      onRetry: () => ref.invalidate(rosterDayProvider(key)),
-      data: (sessions) => sessions.isEmpty
-          ? Text(
-              context.l10n.sessionRosterNone,
-              key: const ValueKey('roster-none'),
-            )
-          : Column(
-              children: [
-                for (final s in sessions)
-                  _SessionTile(
-                    session: s,
-                    selected: s.id == selected,
-                    onOpen: onOpen,
-                    // #5255 -- the practitioner's own session, still planned and not yet started
-                    onSubstitute: mine && s.state == RosterSessionState.scheduled && s.startsAt.isAfter(now)
-                        ? () => showSubstituteSheet(context, workspaceId: workspaceId, session: s)
-                        : null,
-                  ),
-              ],
-            ),
-    );
-  }
-}
-
-class _SessionTile extends StatelessWidget {
-  const _SessionTile({
-    required this.session,
-    required this.selected,
-    required this.onOpen,
-    this.onSubstitute,
-  });
-
-  final RosterDaySession session;
-  final bool selected;
-  final ValueChanged<String>? onOpen;
-
-  /// Asks for a substitute; null when the session is not the caller's own still to come.
-  final VoidCallback? onSubstitute;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final format = businessClockFormatOf(context);
-    final where = [
-      if (session.room case final room? when room.isNotEmpty) room,
-      session.practitioner,
-    ];
-    void open() => switch (onOpen) {
-      final open? => open(session.id),
-      null => context.push(Routes.sessionRosterOf(session.id)),
-    };
-    final time = format.time(session.startsAt);
-    final tile = ListTile(
-      key: ValueKey('roster-session-${session.id}'),
-      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-      selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
-      selectedColor: Theme.of(context).colorScheme.onPrimaryContainer,
-      leading: Icon(selected ? Icons.check_circle : Icons.groups_outlined),
-      title: Text('${format.time(session.startsAt)} · ${session.service}'),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '${where.where((w) => w.isNotEmpty).join(' · ')}\n'
-            '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
-          ),
-          if (session.capacity > 0)
-            LinearProgressIndicator(value: (session.booked / session.capacity).clamp(0.0, 1.0).toDouble()),
-        ],
-      ),
-      isThreeLine: true,
-      selected: selected,
-      trailing: onOpen == null ? const Icon(Icons.chevron_right) : null,
-      onTap: open,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // one button with one name: the words and the bar inside it are drawn, never announced one by one
-        Semantics(
-          container: true,
-          button: true,
-          selected: selected,
-          label: session.capacity > 0
-              ? l10n.sessionRosterSpoken(session.service, time, session.booked, session.capacity)
-              : '${session.service}, $time',
-          // recorder-key-exempt: the tile inside it is the control and carries the key
-          onTap: open,
-          excludeSemantics: true,
-          child: tile,
-        ),
-        if (onSubstitute case final ask?)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: ValueKey('roster-substitute-${session.id}'),
-              icon: const Icon(Icons.person_search_outlined),
-              onPressed: ask,
-              label: Text(l10n.sessionSubstituteAsk),
-            ),
-          ),
-      ],
     );
   }
 }
