@@ -37,7 +37,7 @@ Future<void> switchWorkspaceFeature(
   required Set<WorkspaceFeature> enabled,
   required WorkspaceFeature feature,
   required bool value,
-  required Map<WorkspaceFeature, FeatureAssessment> assessments,
+  Map<WorkspaceFeature, FeatureAssessment> assessments = featureAssessments,
 }) async {
   final l10n = context.l10n;
   // #800 — switching one ON switches on everything it NEEDS.

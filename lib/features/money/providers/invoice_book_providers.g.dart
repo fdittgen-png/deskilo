@@ -468,7 +468,7 @@ final class CreditNoteRefundsProvider
   }
 }
 
-String _$creditNoteRefundsHash() => r'f9e0ff71515afd696c065be7d6d34345b56facd3';
+String _$creditNoteRefundsHash() => r'512b981967663180caa4a6efccc0dfe7d8df6453';
 
 /// invoiceId → reminder count + last instant (0066), for the archive
 /// badges.
