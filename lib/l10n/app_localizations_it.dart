@@ -8589,6 +8589,62 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String bookingUseBeyond(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mezze giornate oltre il piano',
+      one: '1 mezza giornata oltre il piano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingUseCarnet(int count, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left mezze giornate del carnet',
+      one: '$left mezza giornata del carnet',
+    );
+    return 'Usa $count di $_temp0';
+  }
+
+  @override
+  String bookingUseCharged(String amount) {
+    return 'Fuori dal piano: $amount';
+  }
+
+  @override
+  String bookingUseGranted(int count, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left mezze giornate extra',
+      one: '$left mezza giornata extra',
+    );
+    return 'Usa $count di $_temp0';
+  }
+
+  @override
+  String get bookingUseNone => 'Non usa altre mezze giornate';
+
+  @override
+  String bookingUsePlan(int used, int included) {
+    String _temp0 = intl.Intl.pluralLogic(
+      included,
+      locale: localeName,
+      other: '$included mezze giornate usate',
+      one: '$included mezza giornata usata',
+    );
+    return 'Nel piano: $used di $_temp0';
+  }
+
+  @override
+  String get bookingUseRefusedOfMember =>
+      'Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio.';
+
+  @override
   String get bookingWalkUpTodayError =>
       'Un check-in spontaneo deve iniziare oggi.';
 
@@ -9726,10 +9782,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get carnetName => 'Nome';
 
   @override
+  String get carnetNeverEnds => 'non scade mai';
+
+  @override
   String get carnetNotSaved => 'Il carnet non è stato salvato. Riprovi.';
 
   @override
   String get carnetSell => 'Vendi un carnet';
+
+  @override
+  String get carnetSellChoose => 'Scelga un carnet';
+
+  @override
+  String carnetSellFor(String price) {
+    return 'Vendi per $price';
+  }
 
   @override
   String get carnetSold =>
@@ -9769,6 +9836,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carnetsEmpty => 'Nessun carnet per ora.';
+
+  @override
+  String carnetsNoneToSell(String page) {
+    return 'Non c’è alcun carnet da vendere. I carnet si configurano nella pagina «$page».';
+  }
 
   @override
   String get carnetsTitle => 'Carnet';
@@ -10757,15 +10829,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get consumptionAdd => 'Aggiungi consumo';
 
   @override
+  String consumptionAddFor(String price) {
+    return 'Aggiungi $price';
+  }
+
+  @override
   String consumptionAddForMember(String name) {
     return 'Aggiungi servizio per $name';
   }
 
   @override
+  String get consumptionChooseService => 'Scelga un servizio';
+
+  @override
   String get consumptionNoServices => 'Nessun servizio attivo da registrare.';
 
   @override
-  String get consumptionPeriodLabel => 'Periodo di fatturazione (AAAA-MM)';
+  String get consumptionOtherMonth => 'Un altro mese';
 
   @override
   String get consumptionRecorded =>
@@ -27232,6 +27312,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get kioskBookedWaits => 'Prenotato. L\'azienda deve ancora decidere.';
+
+  @override
   String get kioskCheckIn => 'Check-in';
 
   @override
@@ -32998,6 +33081,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get negotiationAddService => 'Aggiungi un servizio';
+
+  @override
   String get negotiationCardTitle => 'I miei prezzi negoziati';
 
   @override
@@ -33010,21 +33096,29 @@ class AppLocalizationsIt extends AppLocalizations {
   String get negotiationFee => 'Quota mensile';
 
   @override
-  String get negotiationItems => 'Servizi e pacchetti';
-
-  @override
-  String get negotiationItemsHint =>
-      'Un prezzo unitario per questo membro; vuoto mantiene il catalogo.';
-
-  @override
   String get negotiationKeepCurrent => 'Mantieni attuale';
 
   @override
   String get negotiationMineColumn => 'Le mie';
 
   @override
+  String get negotiationNewDiscount => 'Nuovo sconto';
+
+  @override
+  String get negotiationNewPrice => 'Nuovo prezzo';
+
+  @override
   String get negotiationNotProposed =>
       'La proposta non è stata inviata. Resta valido quanto concordato.';
+
+  @override
+  String get negotiationNothingDiffers =>
+      'Ancora nulla differisce dalla tariffa.';
+
+  @override
+  String negotiationNow(String amount) {
+    return 'Ora $amount';
+  }
 
   @override
   String get negotiationOccupation => 'Occupazione';
@@ -33047,7 +33141,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get negotiationProposeHint =>
-      'Lasci un campo vuoto per mantenere la tariffa. Le condizioni passano dalla convalida prima di applicarsi.';
+      'Si propone solo ciò che differisce dalla tariffa. Le condizioni passano dalla convalida prima di applicarsi.';
 
   @override
   String get negotiationProposeTitle => 'Negoziazione di prezzo';
@@ -33061,6 +33155,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get negotiationSubmit => 'Proponi per la convalida';
+
+  @override
+  String negotiationTariff(String amount) {
+    return 'Tariffa $amount';
+  }
 
   @override
   String get negotiationWhoCanSee => 'Chi può vederlo';
@@ -45043,8 +45142,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get seriesPreviewAllowanceBasis =>
-      'Ogni data viene scalata dal pacchetto del proprio mese.';
+  String get seriesPreviewAllowanceBasis => 'Ogni data conta nel proprio mese.';
 
   @override
   String seriesPreviewBookOthers(int count) {
@@ -45076,18 +45174,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get seriesPreviewLoading =>
       'Verifica delle date che possono essere prenotate…';
-
-  @override
-  String seriesPreviewMonthAllowance(String month, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mezze giornate rimaste nel suo pacchetto',
-      one: '1 mezza giornata rimasta nel suo pacchetto',
-      zero: 'nessuna mezza giornata rimasta nel suo pacchetto',
-    );
-    return '$month: $_temp0';
-  }
 
   @override
   String get seriesPreviewNone =>
@@ -62138,18 +62224,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String uxBookingAllowanceLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mezze giornate rimaste nel suo pacchetto questo mese',
-      one: '1 mezza giornata rimasta nel suo pacchetto questo mese',
-      zero: 'Nessuna mezza giornata rimasta nel suo pacchetto questo mese',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String uxBookingAllowanceLeftOfMember(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -62163,7 +62237,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get uxBookingChargePending =>
-      'L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.';
+      'Quanto viene addebitato dipende dal piano del socio e si trova nell’estratto conto.';
 
   @override
   String get uxBookingCheckInHelp =>

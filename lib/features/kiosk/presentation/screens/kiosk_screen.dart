@@ -33,7 +33,7 @@ import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../profile/domain/profile.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/domain/reservation_repository.dart'
-    show KioskIdentity;
+    show KioskAnswer, KioskIdentity;
 import '../../../reservations/domain/space_act.dart';
 import '../../../reservations/presentation/booking_error_text.dart';
 import '../../../reservations/presentation/booking_gate_scope.dart';
@@ -139,7 +139,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
       levelId: levelId,
     );
     if (done == null) return;
-    final (plan, identity) = done;
+    final (plan, identity, waits) = done;
     final booksWindow = plan.booksWindow;
     if (!mounted) return;
     invalidateBookingData(ref);
@@ -168,6 +168,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
         rangeText: booksWindow
             ? bookingRangeText(context, appFormatOf(context), l10n, request.start, request.end)
             : null,
+        waits: waits,
       ),
     ));
   }
@@ -214,9 +215,10 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     );
   }
 
-  /// Identifies the badge and acts in one go; the plan it carried out and
-  /// who acted, or null once the refusal has been told on the wall.
-  Future<(KioskActPlan, KioskIdentity)?> _perform(
+  /// Identifies the badge and acts in one go; the plan it carried out, who
+  /// acted and whether the booking waits for a decision of the business, or
+  /// null once the refusal has been told on the wall.
+  Future<(KioskActPlan, KioskIdentity, bool waits)?> _perform(
     String workspaceId,
     KioskActRequest request, {
     required String title,
@@ -234,6 +236,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     // success card below names WHO acted — the wrong-badge guard
     // without an extra mandatory tap.
     final KioskIdentity identity;
+    final KioskAnswer answer;
     try {
       identity =
           await ref.read(reservationRepositoryProvider).kioskIdentify(
@@ -241,7 +244,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
                 badgeToken: request.badgeToken,
               );
       // #970 — demo mode blurs the name the badge resolved to.
-      await ref.read(reservationRepositoryProvider).kioskAct(
+      answer = await ref.read(reservationRepositoryProvider).kioskAct(
             workspaceId: workspaceId,
             badgeToken: request.badgeToken,
             action: effective.wireName,
@@ -279,7 +282,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
       AppSnack.error(context, message, replace: true);
       return null;
     }
-    return (plan, identity);
+    return (plan, identity, answer.pending);
   }
 
   /// The member whose reservation blocks the requested window on the

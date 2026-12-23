@@ -285,13 +285,13 @@ Sie haben mit einem Mitglied einen Preis vereinbart, der von Ihrem Tarif abweich
 **Schritte**
 
 1. Öffnen Sie die Mitgliederseite, gehen Sie zu **Abrechnung** und tippen Sie auf **Preisverhandlung**.
-2. Füllen Sie nur aus, was abweicht: **Auslastung**, **Monatsbeitrag**, **Überschreitung je halben Tag**, **Rabatt auf Zuschläge** oder einen Stückpreis unter **Leistungen und Pakete**.
+2. Lesen Sie die Tabelle: Die erste Zeile ist der **Monatsbeitrag**, mit dem heutigen Preis des Mitglieds und dem neuen daneben. **Leistung hinzufügen** bringt eine Zeile für eine Leistung oder ein Paket, **Hinzufügen** eine für **Überschreitung je halben Tag** oder **Rabatt auf Zuschläge**. Ändern Sie nur die Preise, die abweichen; die **Auslastung** steht über der Tabelle.
 3. Fügen Sie bei Bedarf eine **Notiz** hinzu.
 4. Tippen Sie auf **Zur Prüfung vorschlagen**.
 
 **Gut zu wissen**
 
-- Ein leer gelassenes Feld behält den Tarif.
+- Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.
 - Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter [Validierungsregeln](help:user.validation.overview) beschrieben.
 - Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und **Wartet auf:** mit den Namen. **Zurückziehen** nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn **Selbst entscheiden**, und das wird festgehalten.
 - Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit **Wer das sehen kann**. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als **Nur lesen**.
@@ -436,6 +436,7 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 
 - Das Paket ist ab dem Moment, in dem es erscheint, eingeschaltet im Verkauf.
 - Ist die Funktion Mehrfachkarten eingeschaltet, steht darunter eine Tabelle **Mehrfachkarten**. Tippen Sie auf eine Mehrfachkarte, um sie zu korrigieren, oder fügen Sie eine auf dieselbe Weise hinzu.
+- Um eine Mehrfachkarte zu verkaufen, öffnen Sie die Seite des Mitglieds und tippen auf **Mehrfachkarte verkaufen**. Wählen Sie sie aus der Liste, die den Preis mit MwSt. und die Gültigkeit zeigt; die Schaltfläche nennt den Betrag, bevor Sie tippen.
 
 **Siehe auch:** [Tagespakete](help:user.money.billing.packages)
 
@@ -497,7 +498,7 @@ Sie verkaufen etwas, das kein Sitzplatz ist: ein Schließfach, Drucken, Kaffee. 
 
 - Eine Leistung wird nie gelöscht, nur deaktiviert, weil Rechnungen auf sie verweisen.
 - Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder **Ausverkauft**.
-- Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite.
+- Um eine für ein Mitglied zu erfassen, nutzen Sie **Leistung hinzufügen** auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit **Anderer Monat** gehen Sie zurück.
 - **Auf unserer öffentlichen Seite zeigen**: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.
 - **Vergleichsbedingungen**: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf **Nicht angegeben** zeigt die Leistung für sich, nie in einer Rangfolge.
 

@@ -1165,4 +1165,4 @@ $function$;
 revoke execute on function public.session_entry_leaders_v1(uuid, uuid, date) from public, anon;
 grant execute on function public.session_entry_leaders_v1(uuid, uuid, date) to authenticated;
 
-select public.set_deskilo_schema_version(1329);
+select public.set_deskilo_schema_version(1330);

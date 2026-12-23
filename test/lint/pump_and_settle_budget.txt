@@ -73,6 +73,11 @@
 # review {"path":"test/features/money/accountant_handoff_flow_test.dart","before":11,"after":13,"invariant":"a business that keeps a book saves its year: the save reads the check again, writes the folder and records the file, settled once before the folder and the record are read; an export with an amount given up and a kept credit is saved, settled once before the message and the file are read","cost":"two tests, about 1 s each locally"}
 # review {"path":"test/features/members/managed_profile_test.dart","before":15,"after":24,"invariant":"the plan of a new person is picked in its menu, saved, and the message says whether it holds or waits","cost":"one settle for each menu, choice and save; the file runs in a few seconds"}
 # review {"path":"test/features/workspace/workspace_settings_screen_test.dart","before":47,"after":49,"invariant":"a save writes no default nobody chose, and the start goes down to no plan","cost":"one settle for each save"}
+# review {"path":"test/features/money/carnets_test.dart","before":0,"after":12,"invariant":"a carnet is sold through its list: the page, the sheet, the choice and the sale each settle once before the amount on the button or the answer is read","cost":"51 tests of the money sheets in under a minute locally"}
+# review {"path":"test/features/money/consumption_sheet_test.dart","before":0,"after":12,"invariant":"a service is chosen from a menu, its quantity changed and its month stepped; each settles once before the amount on the button is read","cost":"51 tests of the money sheets in under a minute locally"}
+# review {"path":"test/features/money/price_negotiations_test.dart","before":18,"after":34,"invariant":"the price table at three widths: a row is brought by a menu, typed into and sent; the menu, its choice and the sheet each settle once before a price is read","cost":"51 tests of the money sheets in under a minute locally"}
+# review {"path":"test/features/money/supply_expense_test.dart","before":0,"after":11,"invariant":"the service of the sheet is chosen from a menu, which opens and closes before the amount is read","cost":"two settles of a menu animation"}
+# review {"path":"test/features/reservations/booking_review_test.dart","before":0,"after":14,"invariant":"what a booking uses is read under the choice, for oneself and for a member, after a moved start and at three widths; each opening and each choice settles once","cost":"part of 43 booking tests in under a minute locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -135,6 +140,8 @@
 17 test/features/money/billing_party_links_screens_test.dart
 11 test/features/money/billing_v2_integration_test.dart
 14 test/features/money/book_profile_sheet_test.dart
+12 test/features/money/carnets_test.dart
+12 test/features/money/consumption_sheet_test.dart
 19 test/features/money/einvoice_inbox_section_test.dart
 23 test/features/money/einvoice_send_test.dart
 17 test/features/money/expense_repartition_test.dart
@@ -154,17 +161,18 @@
 17 test/features/money/invoicing_wizard_test.dart
 31 test/features/money/legal_identity_test.dart
 13 test/features/money/member_tax_certificates_test.dart
-40 test/features/money/money_screen_test.dart
+38 test/features/money/money_screen_test.dart
 44 test/features/money/my_finances_selection_test.dart
 16 test/features/money/number_sequences_screen_test.dart
 12 test/features/money/payment_terms_test.dart
-18 test/features/money/price_negotiations_test.dart
+34 test/features/money/price_negotiations_test.dart
 13 test/features/money/purchase_bill_flow_test.dart
 17 test/features/money/purchase_document_test.dart
 11 test/features/money/purchase_settlement_test.dart
 38 test/features/money/report_designer_test.dart
 16 test/features/money/report_wysiwyg_test.dart
 21 test/features/money/services_screen_test.dart
+11 test/features/money/supply_expense_test.dart
 11 test/features/money/tax_reference_screen_test.dart
 14 test/features/money/vat_declarations_test.dart
 22 test/features/money/vat_screen_test.dart
@@ -182,6 +190,7 @@
 10 test/features/profile/status_text_edit_test.dart
 13 test/features/profile/whatsapp_edit_test.dart
 12 test/features/reservations/booking_gate_test.dart
+14 test/features/reservations/booking_review_test.dart
 37 test/features/reservations/bound_confirmation_switch_test.dart
 13 test/features/reservations/calendar_file_button_test.dart
 13 test/features/reservations/checkin_rides_reservation_test.dart

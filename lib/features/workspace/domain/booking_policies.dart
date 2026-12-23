@@ -42,6 +42,9 @@ enum OutsideHoursMode {
   /// The `booking_rules` string value.
   final String wire;
 
+  /// Whether a booking wholly outside the hours counts nothing.
+  bool get isFree => this == free;
+
   /// Absent/unknown → [charged] (the server does the same).
   static OutsideHoursMode fromWire(Object? value) =>
       resolve(value, gridWithinHours: false);

@@ -12838,6 +12838,48 @@ abstract class AppLocalizations {
   /// **'{minutes, plural, one{Too short — a booking lasts at least {minutes} minute.} other{Too short — a booking lasts at least {minutes} minutes.}}'**
   String bookingTooShortError(int minutes);
 
+  /// under a booking not made yet: half-days beyond the plan when the reader may not see whether a carnet holds them
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 half-day beyond the plan} other{{count} half-days beyond the plan}}'**
+  String bookingUseBeyond(int count);
+
+  /// under a booking not made yet: what it takes of the half-days left on the carnets; count is the share taken, the noun agrees with left [not a count: count]
+  ///
+  /// In en, this message translates to:
+  /// **'Uses {count} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}'**
+  String bookingUseCarnet(int count, int left);
+
+  /// under a booking not made yet: what the half-days beyond the plan cost; amount arrives formatted, with the word on VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the plan: {amount}'**
+  String bookingUseCharged(String amount);
+
+  /// under a booking not made yet: what it takes of the extra half-days granted for the month; count is the share taken, the noun agrees with left [not a count: count]
+  ///
+  /// In en, this message translates to:
+  /// **'Uses {count} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}'**
+  String bookingUseGranted(int count, int left);
+
+  /// under a booking not made yet: its half-day is already used by another booking of the person
+  ///
+  /// In en, this message translates to:
+  /// **'Uses no further half-day'**
+  String get bookingUseNone;
+
+  /// under a booking not made yet: the half-days of the plan used this month with this booking; used is the share taken, the noun agrees with included [not a count: used]
+  ///
+  /// In en, this message translates to:
+  /// **'Within the plan: {used} of {included, plural, one{{included} half-day used} other{{included} half-days used}}'**
+  String bookingUsePlan(int used, int included);
+
+  /// under a booking the desk is about to make: the plan of the member refuses it, and what to do next
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly half-day quota reached. More half-days come from a carnet or a larger plan, on the member’s page.'**
+  String get bookingUseRefusedOfMember;
+
   /// Shown as a text in booking error text (reservations), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -14486,6 +14528,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get carnetName;
 
+  /// After the name of a carnet offered for sale that has no end: its half-days stay until they are used.
+  ///
+  /// In en, this message translates to:
+  /// **'never expires'**
+  String get carnetNeverEnds;
+
   /// Said when saving it failed: what was not saved, and to try again.
   ///
   /// In en, this message translates to:
@@ -14497,6 +14545,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sell a carnet'**
   String get carnetSell;
+
+  /// The button of the task that sells a carnet, switched off, while none is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a carnet'**
+  String get carnetSellChoose;
+
+  /// Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell for {price}'**
+  String carnetSellFor(String price);
 
   /// #1279 carnets: carnetSold
   ///
@@ -14539,6 +14599,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No carnet yet.'**
   String get carnetsEmpty;
+
+  /// Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no carnet to sell. Carnets are set up on the page “{page}”.'**
+  String carnetsNoneToSell(String page);
 
   /// #1279 carnets: carnetsTitle
   ///
@@ -16081,11 +16147,23 @@ abstract class AppLocalizations {
   /// **'Add consumption'**
   String get consumptionAdd;
 
+  /// Button of the sheet that adds a service to a bill, once one is chosen: {price} is the number of units times the unit price, as an amount with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {price}'**
+  String consumptionAddFor(String price);
+
   /// Sheet title / tooltip when an admin records for another member
   ///
   /// In en, this message translates to:
   /// **'Add service for {name}'**
   String consumptionAddForMember(String name);
+
+  /// The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service'**
+  String get consumptionChooseService;
 
   /// Snackbar when the workspace offers no active services
   ///
@@ -16093,11 +16171,11 @@ abstract class AppLocalizations {
   /// **'No active services to record.'**
   String get consumptionNoServices;
 
-  /// Label of the billing-period input; prefilled with the current month
+  /// Button beside the month a service is billed in: shows arrows to choose an earlier month.
   ///
   /// In en, this message translates to:
-  /// **'Billing period (YYYY-MM)'**
-  String get consumptionPeriodLabel;
+  /// **'Another month'**
+  String get consumptionOtherMonth;
 
   /// Snackbar after submitting; the charge stays pending until confirmed
   ///
@@ -41607,6 +41685,12 @@ abstract class AppLocalizations {
   /// **'Held by {name} — you can message them from the app on your phone.'**
   String kioskBlockedContactHint(String name);
 
+  /// On the tablet's receipt after a whole level was booked that waits for a decision of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Booked. The business still decides about it.'**
+  String get kioskBookedWaits;
+
   /// Kiosk seat action: walk-up check-in (or into an existing reservation)
   ///
   /// In en, this message translates to:
@@ -50840,6 +50924,12 @@ abstract class AppLocalizations {
   /// **'Your deal applies since {month}.'**
   String negotiationActiveSince(String month);
 
+  /// price table of a proposal: brings a row for a service or a package
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service'**
+  String get negotiationAddService;
+
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
@@ -50867,18 +50957,6 @@ abstract class AppLocalizations {
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
-  /// **'Services and packages'**
-  String get negotiationItems;
-
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
-  /// **'A unit price for this member; empty keeps the catalogue.'**
-  String get negotiationItemsHint;
-
-  /// Shown as a text in negotiation card (money).
-  ///
-  /// In en, this message translates to:
   /// **'Keep current'**
   String get negotiationKeepCurrent;
 
@@ -50888,11 +50966,35 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get negotiationMineColumn;
 
+  /// price table of a proposal: the field with the proposed discount in percent
+  ///
+  /// In en, this message translates to:
+  /// **'New discount'**
+  String get negotiationNewDiscount;
+
+  /// price table of a proposal: the field with the proposed price; the word on VAT follows it
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get negotiationNewPrice;
+
   /// Shown as a message when a proposed price could not be sent (money).
   ///
   /// In en, this message translates to:
   /// **'The proposal was not sent. What was agreed before still applies.'**
   String get negotiationNotProposed;
+
+  /// price table of a proposal: why the button waits
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing differs from the tariff yet.'**
+  String get negotiationNothingDiffers;
+
+  /// price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Now {amount}'**
+  String negotiationNow(String amount);
 
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
@@ -50933,7 +51035,7 @@ abstract class AppLocalizations {
   /// Shown as a text in negotiation card (money).
   ///
   /// In en, this message translates to:
-  /// **'Leave a field empty to keep the tariff. The deal goes through validation before it applies.'**
+  /// **'Only what differs from the tariff is proposed. The deal goes through validation before it applies.'**
   String get negotiationProposeHint;
 
   /// Shown as a text in negotiation card (money), and 1 other place.
@@ -50959,6 +51061,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Propose for validation'**
   String get negotiationSubmit;
+
+  /// price table of a proposal: the price of the tariff, where the deal of today has another; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Tariff {amount}'**
+  String negotiationTariff(String amount);
 
   /// Shown as a button or chip label in negotiation card (money).
   ///
@@ -69501,7 +69609,7 @@ abstract class AppLocalizations {
   /// #5232 booking sheet: how a repeat uses the monthly allowance.
   ///
   /// In en, this message translates to:
-  /// **'Each date counts against the allowance of its own month.'**
+  /// **'Each date counts in its own month.'**
   String get seriesPreviewAllowanceBasis;
 
   /// Shown as the text in series preview dialog (reservations). Placeholders: {count} (int).
@@ -69527,12 +69635,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking which dates can be booked…'**
   String get seriesPreviewLoading;
-
-  /// #5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).
-  ///
-  /// In en, this message translates to:
-  /// **'{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}'**
-  String seriesPreviewMonthAllowance(String month, int count);
 
   /// Shown as the text in series preview dialog (reservations).
   ///
@@ -95846,12 +95948,6 @@ abstract class AppLocalizations {
   /// **'{pending, plural, one{{pending} to decide} other{{pending} to decide}}, {updates, plural, one{{updates} new} other{{updates} new}}'**
   String uxAttentionSummary(int updates, int pending);
 
-  /// Shown as the text in booking review summary (reservations): half-days left in the member's monthly allowance.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No half-days left in your allowance this month} one{1 half-day left in your allowance this month} other{{count} half-days left in your allowance this month}}'**
-  String uxBookingAllowanceLeft(int count);
-
   /// #4843 on a member's billing tab, for the admin: half-days left in the member's monthly allowance, the figure the booking sheet shows.
   ///
   /// In en, this message translates to:
@@ -95861,7 +95957,7 @@ abstract class AppLocalizations {
   /// Shown as the text in booking review summary (reservations).
   ///
   /// In en, this message translates to:
-  /// **'The charge and allowance used depend on the member’s plan and are settled on the statement.'**
+  /// **'What is charged depends on the member’s plan and stands on the statement.'**
   String get uxBookingChargePending;
 
   /// Shown as the subtitle in booking sheet (reservations).
