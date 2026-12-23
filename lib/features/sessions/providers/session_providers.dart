@@ -79,6 +79,7 @@ export 'session_course_providers.dart'
     show CourseBooked, CourseCancelled, CourseDate, CourseEnrolment, CourseEnrolmentState, SessionCourse, SessionCoursePort,
         sessionCoursePortProvider; // the Demo's courses answer the same port
 export 'session_desk_customer_providers.dart' show deskCustomersPortProvider, deskTasksPortProvider;
+export 'session_fee_providers.dart'; // the Demo answers the same port
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
