@@ -60,8 +60,9 @@ declare
   v_held int;
 begin
   if p_series_id is not null then
+    -- no key update: a booking under way holds the sessions and still has to point its enrolment at this course
     select * into c from public.session_course_series t
-     where t.workspace_id = p_workspace_id and t.id = p_series_id and t.service_id = p_service_id for update;
+     where t.workspace_id = p_workspace_id and t.id = p_series_id and t.service_id = p_service_id for no key update;
     if c.id is null then
       raise exception 'no such course of this service' using errcode = 'DKO01', detail = 'course_series_unknown';
     end if;
@@ -226,7 +227,13 @@ begin
   if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
     raise exception 'session_generate anchor is not found exactly once' using errcode = 'P0001';
   end if;
-  execute replace(v_def, v_old, $n$  -- a course ends after its sessions and the closed days it steps over; the loop below stops at its last session
+  execute replace(v_def, v_old, $n$  -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
+  -- while it holds what the other needs
+  perform 1 from public.sessions t
+   where t.workspace_id = e.workspace_id and t.state = 'scheduled' and t.starts_at > now()
+     and ((t.entry_id = e.id and t.course_series_id is not null) or t.course_series_id = e.course_series_id)
+   order by t.starts_at, t.id for update;
+  -- a course ends after its sessions and the closed days it steps over; the loop below stops at its last session
   p_until := greatest(p_until,
     (select max(t.recurrence_date) from public.sessions t where t.entry_id = e.id and t.state = 'scheduled'),
     case when v_cap is not null then e.valid_from + 7 * (v_cap + (select count(*)::int from public.closure_days c
