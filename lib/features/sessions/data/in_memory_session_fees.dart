@@ -19,7 +19,9 @@ import 'in_memory_fee_lines.dart';
 
 /// The [SessionFeePort] of the Demo and the tests.
 class InMemorySessionFees implements SessionFeePort {
-  InMemorySessionFees(this.books, {List<SessionFeeRule> rules = const [], this.mayRead = true}) : _rules = [...rules];
+  /// The fees of [books], starting with [rules], or going on with what [store] holds.
+  InMemorySessionFees(this.books, {List<SessionFeeRule> rules = const [], this.mayRead = true, SessionFeeStore? store})
+    : _store = store ?? SessionFeeStore(rules);
 
   /// The business the fees are about.
   final FeeBooks books;
@@ -27,12 +29,11 @@ class InMemorySessionFees implements SessionFeePort {
   /// Whether the signed-in person manages the purchases and reads the finances; a teacher reads only [mine].
   bool mayRead;
 
-  final List<SessionFeeRule> _rules;
-  final List<KeptFeeStatement> _statements = [];
+  final SessionFeeStore _store;
 
-  /// What each request was answered, so that one sent again does nothing twice.
-  final Map<String, Object> _answered = {};
-  int _next = 0;
+  List<SessionFeeRule> get _rules => _store.rules;
+  List<KeptFeeStatement> get _statements => _store.statements;
+  Map<String, Object> get _answered => _store.answered;
 
   /// A refusal as the server words it: [reason] in its detail, with what else it says ([more]).
   static PostgrestException _refused(SessionFeeRefusalReason reason, [Map<String, Object?> more = const {}]) =>
@@ -117,7 +118,7 @@ class InMemorySessionFees implements SessionFeePort {
           case null:
         }
         final rule = SessionFeeRule(
-          id: draft.id ?? 'fee-rule-${_next++}',
+          id: draft.id ?? 'fee-rule-${_store.next++}',
           engagementId: engagement.id,
           practitionerId: engagement.practitionerId,
           serviceId: service,
@@ -218,7 +219,7 @@ class InMemorySessionFees implements SessionFeePort {
     final start = DateTime(day.year, day.month);
     if (start.isAfter(books.today())) throw _refused(SessionFeeRefusalReason.periodFuture);
     final held = _statements.where((s) => s.supplierId == supplierId && s.periodStart == start).firstOrNull;
-    final s = held ?? KeptFeeStatement(id: 'fee-statement-${_next++}', supplierId: supplierId, periodStart: start);
+    final s = held ?? KeptFeeStatement(id: 'fee-statement-${_store.next++}', supplierId: supplierId, periodStart: start);
     if (held == null) _statements.add(s);
     if (!s.confirmed) refreshFeeLines(books, _rules, s, _statements);
     return _done(s);
@@ -251,7 +252,7 @@ class InMemorySessionFees implements SessionFeePort {
         final teacher = practitionerId ?? (teachers.length == 1 ? teachers.single : null);
         s.lines.add(
           SessionFeeLine(
-            id: 'fee-line-${_next++}',
+            id: 'fee-line-${_store.next++}',
             kind: FeeLineKind.adjustment,
             practitionerId: teacher,
             practitionerName: books.practitionerNames[teacher],
@@ -292,7 +293,7 @@ class InMemorySessionFees implements SessionFeePort {
       ..removeWhere((l) => l.correctsLineId == line.id)
       ..add(
         SessionFeeLine(
-          id: 'fee-line-${_next++}',
+          id: 'fee-line-${_store.next++}',
           kind: FeeLineKind.correction,
           sessionId: line.sessionId,
           practitionerId: line.practitionerId,
@@ -449,7 +450,7 @@ class InMemorySessionFees implements SessionFeePort {
 
   @override
   Future<List<MyFeeStatement>> mine(String workspaceId) async => [
-    for (final s in _statements.reversed)
+    for (final s in [..._statements]..sort((a, b) => b.periodStart.compareTo(a.periodStart)))
       if (s.confirmed)
         if ([
               for (final l in s.lines)

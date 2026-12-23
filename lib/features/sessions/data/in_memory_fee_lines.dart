@@ -37,6 +37,39 @@ class KeptFeeStatement {
   bool holds(DateTime day) => !day.isBefore(periodStart) && day.isBefore(periodEnd);
 }
 
+/// The rules and the statements of one business, for as long as it is kept: a port made again goes on with them.
+class SessionFeeStore {
+  SessionFeeStore([List<SessionFeeRule> rules = const []]) : rules = [...rules];
+
+  final List<SessionFeeRule> rules;
+  final List<KeptFeeStatement> statements = [];
+
+  /// What each request was answered, so that one sent again does nothing twice.
+  final Map<String, Object> answered = {};
+
+  /// Counts what is made here, for its ids.
+  int next = 0;
+
+  /// Starts with the statement of [supplierId] for [month] confirmed on [confirmedAt], owed by the bill [documentId] the
+  /// business made: its lines are what the sessions and the rules of [books] say.
+  void keepConfirmed(
+    FeeBooks books, {
+    required String supplierId,
+    required DateTime month,
+    required DateTime confirmedAt,
+    required String documentId,
+  }) {
+    final kept = KeptFeeStatement(id: 'fee-statement-${next++}', supplierId: supplierId, periodStart: month);
+    statements.add(kept);
+    refreshFeeLines(books, rules, kept, statements);
+    kept
+      ..confirmed = true
+      ..confirmedAt = confirmedAt
+      ..documentId = documentId
+      ..generated = true;
+  }
+}
+
 typedef _Found = ({GivenSession session, SessionFeeRule? rule, FeeSettleReason? settle});
 
 /// The sessions [s] is about, by their start: a line, or what is missing.

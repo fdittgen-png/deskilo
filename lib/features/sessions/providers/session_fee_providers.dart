@@ -21,6 +21,7 @@ import '../domain/session_fee_statements.dart';
 import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees, mayTeach;
 
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
+export '../data/in_memory_fee_lines.dart' show SessionFeeStore;
 export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
 export '../domain/session_fee_port.dart';
 export '../domain/session_fee_rules.dart';
