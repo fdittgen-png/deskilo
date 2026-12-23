@@ -7,6 +7,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/price_units.dart';
 import '../domain/rental_charges.dart';
 
+/// Reads which bookings' rents stand on an invoice, on the server of the space or on the host a booking was read from.
+const rentalChargesInvoicedRpc = 'rental_charges_invoiced_v1';
+
 /// Reads the rentals' charges from the server, which refuses whoever does not manage billing.
 class SupabaseRentalChargeRepository implements RentalChargeRepository {
   const SupabaseRentalChargeRepository(this._client);
@@ -48,7 +51,7 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
   @override
   Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async {
     final answer = await _client.rpc<Object?>(
-      'rental_charges_invoiced_v1',
+      rentalChargesInvoicedRpc,
       params: {'p_workspace_id': workspaceId, 'p_reservation_ids': ?reservationIds},
     );
     return [

@@ -3754,6 +3754,7 @@ const Set<String> uiKeys = {
   'my-invoices',
   'my-invoices-empty',
   'my-reservation-cancel-confirm',
+  'my-reservation-cancel-invoice',
   'my-reservation-cancel-keep',
   'my-reservation-sheet',
   'my-reservation-sheet-failed',

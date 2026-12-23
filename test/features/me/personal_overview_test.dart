@@ -93,6 +93,9 @@ class _Hosts implements MyReservationsRepository, MyReservationActions {
   ) async => item;
 
   @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async => null;
+
+  @override
   Future<void> cancel(MyReservationsSource source, MyReservationItem item) async {}
 
   @override

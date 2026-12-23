@@ -151,6 +151,15 @@ DemoRentalCharges demoRentalCharges(DemoFixture fixture, DemoSpaceKey key) =>
 /// asks this one: laying the rentals down books places, which a read must not do.
 DemoRentalCharges? demoRentalChargesMade(DemoFixture fixture, DemoSpaceKey key) => _made[fixture]?[key]?.charges;
 
+/// The number of the invoice the rent of [reservationId] stands on in the space [workspaceId]; null when it is on none.
+Future<String?> demoRentInvoiceOf(DemoFixture fixture, String workspaceId, String reservationId) async {
+  for (final key in DemoSpaceKey.values) {
+    final rents = await demoRentalChargesMade(fixture, key)?.onInvoice(workspaceId, reservationIds: [reservationId]);
+    if (rents != null && rents.isNotEmpty) return rents.first.invoiceNumber;
+  }
+  return null;
+}
+
 /// The rentals of [key]'s space in [fixture]'s session.
 FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {

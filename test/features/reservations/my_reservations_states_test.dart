@@ -74,6 +74,9 @@ class _Actions implements MyReservationActions {
   ) async => item;
 
   @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async => null;
+
+  @override
   Future<void> cancel(MyReservationsSource source, MyReservationItem item) async {
     sent.add(item.id);
     await hold.future;
