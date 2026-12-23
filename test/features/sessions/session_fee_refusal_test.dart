@@ -27,7 +27,9 @@ void main() {
         'supabase/schema/functions',
       ).listSync().whereType<File>()) {
         if (!f.path.split('/').last.startsWith('session_fee_')) continue;
-        final refusals = RegExp(r"refuse\('DKO18',[^;]*?reason[\W]+(\w+)");
+        final refusals = RegExp(
+          "refuse\\('${DkCode.dko18}',[^;]*?reason[\\W]+(\\w+)",
+        );
         raised.addAll(
           refusals.allMatches(f.readAsStringSync()).map((m) => m.group(1)!),
         );
