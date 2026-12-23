@@ -228,9 +228,15 @@ class _PaymentsToMatchScreenState extends ConsumerState<PaymentsToMatchScreen> {
     if (rows.isEmpty) {
       return Padding(
         padding: AppSpacing.mdAll,
-        child: QuietLine(
-          l10n.paymentMatchEmpty,
-          key: const ValueKey('payment-match-empty'),
+        // A node of its own, said as soon as the last payment is matched:
+        // without it the words merge into the page and are only drawn.
+        child: Semantics(
+          container: true,
+          liveRegion: true,
+          child: QuietLine(
+            l10n.paymentMatchEmpty,
+            key: const ValueKey('payment-match-empty'),
+          ),
         ),
       );
     }

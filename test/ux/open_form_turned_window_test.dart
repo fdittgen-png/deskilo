@@ -327,7 +327,9 @@ void main() {
         invoicingReceivablesProvider.overrideWithValue([open]),
       ],
       goesDark: true,
-      open: (context, ref) => CustomerActions(context, ref).paymentsToMatch('anna'),
+      // at its address the page stands in the shell, so the turn builds the page itself anew
+      page: const CustomerPaymentsToMatch(customerId: 'anna'),
+      press: () async {},
       entered: () async => expect(money.matched, isEmpty),
       saved: () async {
         if (_key('payment-match-pick-p1').evaluate().isNotEmpty) await _tap(tester, 'payment-match-pick-p1');

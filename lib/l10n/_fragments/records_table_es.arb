@@ -16,6 +16,7 @@
   "recordsSelectRow": "Seleccionar esta fila",
   "recordsMoreActionsFor": "Más acciones para {name}",
   "recordsShownFiltered": "{count, plural, one{{shown} de {count} mostrado} other{{shown} de {count} mostrados}} · filtro: {filter} ·",
+  "recordsNotAllRead": "Aún no se ha leído todo.",
   "recordsShowAll": "Mostrar todo",
   "searchTextClear": "Borrar el texto"
 }
