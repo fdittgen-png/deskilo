@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- (1326) who runs the desk moves a booking of somebody else and gives it new times: the booking keeps its id and its holder
+-- (1327) who runs the desk moves a booking of somebody else and gives it new times: the booking keeps its id and its holder
 -- is told once, by name of who did it, with the place and the times before. A person without the right, the desk of another
 -- business and a booking that does not exist all read DKK29. A rental (DKK46), a started booking (DKK43) and one that waits
 -- for a decision (DKK44) keep their place; a place hidden from the holder is unknown; the holder's quota counts. The same

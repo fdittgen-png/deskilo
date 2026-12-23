@@ -109,6 +109,7 @@ extension on XmlDocument {
 const _paymentCodes = {
   'bank_transfer': 'MP05',
   'cash': 'MP01',
+  'cheque': 'MP02',
   'card': 'MP08',
   'paypal': 'MP05',
   'twint': 'MP05',

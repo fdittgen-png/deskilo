@@ -13,6 +13,8 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_timetable.dart';
+import '../domain/timetable_course.dart';
+import 'in_memory_timetable_course.dart';
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
   /// [today] is the business's day the sessions are made from; [location] its zone; [entries] those each business starts
@@ -32,6 +34,12 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       _dates[e.key] = {...e.value};
     }
   }
+
+  /// Whether a service is offered as a course; null offers every service as a class.
+  Future<bool> Function(String workspaceId, String serviceId)? isCourse;
+
+  /// Told of every course set up or changed with its entry, so that who books it finds it as it is now.
+  Future<void> Function(String workspaceId, TimetableEntry entry)? onCourseSaved;
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -70,6 +78,35 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
             : a.startMinute.compareTo(b.startMinute),
       );
 
+  /// The entry [id] as [draft] makes it, in the place of [before]; its series is the one [held] with the same service, or a
+  /// new one when it gives a [course].
+  static TimetableEntry _entryOf(
+    TimetableEntryDraft draft, {
+    required String id,
+    required TimetableEntry? before,
+    required TimetableEntry? held,
+    required TimetableCourse? course,
+  }) => TimetableEntry(
+    id: id,
+    serviceId: draft.serviceId,
+    practitionerId: draft.practitionerId,
+    roomId: draft.roomId,
+    courseSeriesId: draft.courseSeriesId ?? held?.courseSeriesId ?? (course == null ? null : 'course-$id'),
+    weekday: draft.weekday,
+    startMinute: draft.startMinute,
+    durationMinutes: draft.durationMinutes,
+    bufferBeforeMinutes: draft.bufferBeforeMinutes,
+    bufferAfterMinutes: draft.bufferAfterMinutes,
+    capacity: draft.capacity,
+    validFrom: draft.validFrom,
+    validUntil: draft.validUntil,
+    dstPolicy: draft.dstPolicy,
+    retired: draft.retired,
+    revision: (before?.revision ?? 0) + 1,
+    copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
+    course: course,
+  );
+
   @override
   Future<TimetableSaved> saveEntry(
     String workspaceId,
@@ -100,30 +137,21 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
         details: '${before.revision}',
       );
     }
-    final entry = TimetableEntry(
-      id: before?.id ?? '$workspaceId-entry-${_next++}',
-      serviceId: draft.serviceId,
-      practitionerId: draft.practitionerId,
-      roomId: draft.roomId,
-      courseSeriesId: draft.courseSeriesId,
-      weekday: draft.weekday,
-      startMinute: draft.startMinute,
-      durationMinutes: draft.durationMinutes,
-      bufferBeforeMinutes: draft.bufferBeforeMinutes,
-      bufferAfterMinutes: draft.bufferAfterMinutes,
-      capacity: draft.capacity,
-      validFrom: draft.validFrom,
-      validUntil: draft.validUntil,
-      dstPolicy: draft.dstPolicy,
-      retired: draft.retired,
-      revision: (before?.revision ?? 0) + 1,
-      copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
+    final held = before != null && before.serviceId == draft.serviceId ? before : null;
+    final course = checkedTimetableCourse(
+      draft,
+      held: held,
+      offered: await isCourse?.call(workspaceId, draft.serviceId) ?? false,
+      booked: held == null ? 0 : (booked[held.id] ?? const <DateTime>{}).length,
     );
+    final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
+    final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course);
     if (at >= 0) {
       all[at] = entry;
     } else {
       all.add(entry);
     }
+    if (course != null) await onCourseSaved?.call(workspaceId, entry);
     final day = today();
     final made = draft.retired
         ? 0
@@ -132,6 +160,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
             location: location(),
             from: day,
             until: day.add(Duration(days: 7 * await weeksAhead(workspaceId))),
+            courseSize: course?.occurrences,
           ).length;
     return TimetableSaved(
       entryId: entry.id,
@@ -232,4 +261,5 @@ TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
   retired: e.retired,
   revision: revision,
   copiedFrom: e.copiedFrom,
+  course: e.course,
 );

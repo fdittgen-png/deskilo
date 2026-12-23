@@ -62,6 +62,37 @@ void main() {
     expect(p.totalCents, 1500);
   });
 
+  test('the month: who has a bill, who failed, and a malformed bill that fails its own person only', () {
+    final month = decodeMonthPreviews({
+      'members': [
+        {'member_id': 'a', 'lines': [line()], 'total_cents': 1500},
+        {'member_id': 'b', 'failed': true},
+        {'member_id': 'c', 'lines': 'x', 'total_cents': 0},
+      ],
+    });
+    expect(month.bills.keys, ['a']);
+    expect(month.bills['a']!.totalCents, 1500);
+    expect(month.failed, {'b', 'c'});
+    final nobody = decodeMonthPreviews({'members': <Object?>[]});
+    expect(nobody.bills, isEmpty);
+    expect(nobody.failed, isEmpty);
+  });
+
+  test('the month: an answer that does not say who is in it refuses', () {
+    expect(() => decodeMonthPreviews(null), shape);
+    expect(() => decodeMonthPreviews(<String, Object?>{}), shape);
+    expect(() => decodeMonthPreviews({'members': null}), shape);
+    expect(() => decodeMonthPreviews({'members': [null]}), shape);
+    expect(
+      () => decodeMonthPreviews({
+        'members': [
+          {'lines': <Object?>[], 'total_cents': 0},
+        ],
+      }),
+      shape,
+    );
+  });
+
   test('a missing, null or wrong-type lines/total refuses', () {
     expect(() => decodeInvoicePreview({'total_cents': 0}), shape);
     expect(() => decodeInvoicePreview({'lines': null, 'total_cents': 0}), shape);

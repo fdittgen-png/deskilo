@@ -1,4 +1,4 @@
 {
   "@@locale": "de",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen."
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen."
 }

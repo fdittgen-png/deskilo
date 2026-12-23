@@ -85,11 +85,12 @@ You want the app to match your business before you set anything up. The first st
 **Good to know**
 
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
-- **Coworking space** proposes nothing: the space keeps everything as it was.
+- **Coworking space** proposes its places and what its first day needs. What a business already has is not proposed again.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
-- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](User-Guide#passes-and-memberships)); selling them on an invoice or paying them online is not part of this version.
+- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](User-Guide#offered-as-a-session)).
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)), whole courses, each with its title, its number of sessions and its price ([A course on the timetable](User-Guide#a-course-on-the-timetable)), and, with **Appointments** on, a free time ([Appointments](User-Guide#book-an-appointment)); you can also book for a client ([Book for a client](User-Guide#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](User-Guide#passes-and-memberships)).
+- A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 
@@ -941,7 +942,7 @@ You want one place that says, for the main features, what members get, what it n
 
 | Feature | What it adds for members | What it needs | Who configures |
 |---|---|---|---|
-| **Sites** | Several addresses, each with its own registration. | At least one site | Owner |
+| **Sites** | Several addresses, each with its own registration, with or without places. | At least one site | Owner |
 | **Delete spaces with history** | Owners can delete a place that has past bookings. | | Nobody |
 | **Admins can block seats** | Seats marked not reservable for maintenance. | | Owner |
 | **Working hours** | The working day and exact-hours booking. | | Owner |

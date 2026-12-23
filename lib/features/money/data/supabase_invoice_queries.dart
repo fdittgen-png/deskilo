@@ -3,7 +3,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_match_row.dart';
@@ -229,6 +232,46 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
       },
     );
     return decodeInvoicePreview(raw);
+  }
+
+  @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    final Object? raw;
+    try {
+      raw = await _client.rpc<Object?>(
+        'preview_invoices_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_period': period,
+          'p_member_ids': memberIds,
+        },
+      );
+    } catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
+      TraceLogger.instance.warn('invoicing', 'this server computes the bills of a month one by one', error: e, stackTrace: st);
+      return _previewOneByOne(workspaceId, period, memberIds);
+    }
+    return decodeMonthPreviews(raw);
+  }
+
+  /// The bills of [memberIds] on an installation that is not updated yet: one request after the other, so that a large
+  /// business does not send all of them at the same moment.
+  Future<MonthPreviews> _previewOneByOne(String workspaceId, String period, List<String> memberIds) async {
+    final bills = <String, InvoicePreview>{};
+    final failed = <String>{};
+    for (final id in memberIds) {
+      try {
+        bills[id] = await previewInvoice(workspaceId: workspaceId, memberId: id, period: period);
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('invoicing', 'a bill of the month failed', error: e, stackTrace: st);
+        failed.add(id);
+      }
+    }
+    return (bills: bills, failed: failed);
   }
 
   @override

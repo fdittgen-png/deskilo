@@ -433,7 +433,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 
 | Funzionalità | Che cosa aggiunge per i membri | Di che cosa ha bisogno | Chi configura |
 |---|---|---|---|
-| **Sedi** | Più indirizzi, ciascuno con la propria registrazione. | Almeno una sede | Proprietario |
+| **Sedi** | Più indirizzi, ciascuno con la propria registrazione, con o senza posti. | Almeno una sede | Proprietario |
 | **Eliminare spazi con cronologia** | I proprietari possono eliminare un posto che ha prenotazioni passate. | | Nessuno |
 | **Gli admin possono bloccare i posti** | Posti segnati come non prenotabili per manutenzione. | | Proprietario |
 | **Orari di lavoro** | La giornata lavorativa e la prenotazione a orario esatto. | | Proprietario |

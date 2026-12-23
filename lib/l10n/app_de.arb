@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Kursplatz, {amount}} other{{count} offene Kursplätze, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} offener Platz in Kurs oder Kursreihe, {amount}} other{{count} offene Plätze in Kursen oder Kursreihen, {amount}}}",
   "attentionShareReminders": "{count, plural, one{1 Mahnung von Hand versenden} other{{count} Mahnungen von Hand versenden}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -5835,6 +5835,46 @@
   "countryNameUS": "Vereinigte Staaten",
   "countryUnknownRecovery": "Das Land dieses Workspace ({code}) steht nicht in der Liste der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte wählen Sie das Land in den Workspace-Einstellungen.",
   "countryUnsupportedRecovery": "Das Land dieses Workspace ({code}) erfordert eine neuere Version der App. Die davon abhängigen Angaben werden nicht angeboten: Bitte aktualisieren Sie die App.",
+  "courseAsk": "Kursreihe anfragen",
+  "courseAskNote": "Der Betrieb nimmt Ihre Anfrage an oder lehnt sie ab. Nach der Annahme haben Sie an jedem Termin einen Platz.",
+  "courseBook": "Kursreihe buchen",
+  "courseBookFor": "Kursreihe buchen: {amount}",
+  "courseBooked": "Die Kursreihe ist gebucht.",
+  "courseCancel": "Kursreihe stornieren",
+  "courseCancelBody": "Alle noch offenen Termine von {course} werden aufgegeben.",
+  "courseCancelInTime": "Dafür wird nichts geschuldet.",
+  "courseCancelLate": "Nach den Regeln des Betriebs kann der Betrag von {amount} geschuldet bleiben. Hat die Kursreihe begonnen, bleibt er geschuldet.",
+  "courseCancelLatePaid": "Nach den Regeln des Betriebs können die bezahlten {amount} bei ihm bleiben. Hat die Kursreihe begonnen, bleiben sie dort.",
+  "courseCancelPassed": "Die Frist für eine Stornierung ohne Kosten ist abgelaufen: {date}.",
+  "courseCancelUntil": "Bis {date} kann die Kursreihe storniert werden, ohne dass etwas geschuldet wird.",
+  "courseCancelled": "Die Kursreihe ist storniert.",
+  "courseCancelledCredit": "Die Kursreihe ist storniert. Der Betrieb muss das Bezahlte noch zurückgeben.",
+  "courseCancelledKept": "Die Kursreihe ist storniert. Das Bezahlte bleibt beim Betrieb.",
+  "courseCancelledNothing": "Die Kursreihe ist storniert. Dafür wird nichts geschuldet.",
+  "courseCancelledOpen": "Die Kursreihe ist storniert. {amount} bleibt offen, bis der Betrag am Empfang beglichen ist.",
+  "courseCovered": "Was für einzelne Termine bezahlt wurde, deckt die Kursreihe. Mehr ist nicht zu zahlen.",
+  "courseDatesToCome": "{count, plural, one{{count} Termin noch offen} other{{count} Termine noch offen}}",
+  "courseDeducted": "Für einzelne Termine schon bezahlt: {amount}",
+  "courseEvening": "Nur dieser Termin wird aufgegeben. Der Betrag der Kursreihe ändert sich nicht.",
+  "courseForClient": "Für {name}",
+  "courseFormOccurrences": "Anzahl der Termine",
+  "courseFormPrice": "Preis dieser Kursreihe",
+  "courseFormPriceFree": "Für die ganze Kursreihe. Leer gelassen kostet sie nichts, wie ihre Leistung.",
+  "courseFormPriceHelper": "Für die ganze Kursreihe. Leer gelassen kostet sie {price}, den Preis der Leistung.",
+  "courseFormTitle": "Titel der Kursreihe",
+  "courseFormTitleMissing": "Geben Sie der Kursreihe einen Titel.",
+  "courseFree": "Diese Kursreihe kostet nichts.",
+  "courseGivenUp": "Storniert, Betrag noch offen",
+  "courseJoined": "Ein Platz in dieser Kursreihe ist schon vorhanden.",
+  "courseKeep": "Kursreihe behalten",
+  "courseLook": "Kursreihe ansehen",
+  "courseNext": "Nächster Termin: {date}",
+  "courseNoneToCome": "Diese Kursreihe hat keine Termine mehr.",
+  "courseOpen": "{amount} offen",
+  "courseOwed": "Danach offen: {amount}",
+  "courseOwedNote": "Der Betrag wird dem Betrieb geschuldet und bleibt offen, bis er am Empfang beglichen ist.",
+  "coursePaid": "Bezahlt",
+  "coursePriceLine": "Preis der Kursreihe: {amount}",
   "courtesyHint": "Wird auf Dokumenten vor Ihrem Namen gedruckt. „Keine“ druckt nur den Namen.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -11699,6 +11739,16 @@
   "guideHostDone": "Erledigt",
   "guideHostFillField": "Füllen Sie das hervorgehobene Feld aus und verlassen Sie es.",
   "guideHostFillLabel": "Füllen Sie „{label}“ aus und verlassen Sie dann das Feld.",
+  "guideHostGoOnWithout": "Ohne diesen Schritt weiter",
+  "guideHostGoneThrough": "{count, plural, one{Durchgegangen, {count} Schritt ausgelassen.} other{Durchgegangen, {count} Schritte ausgelassen.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lesen Sie dies und markieren Sie es als erledigt.",
   "guideHostManual": "Erledigen Sie diesen Schritt selbst und markieren Sie ihn als erledigt.",
   "guideHostManualAt": "Führen Sie diesen Schritt auf „{form}“ aus und markieren Sie ihn dann als erledigt.",
@@ -11718,6 +11768,27 @@
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
+  "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Pausiert: Diese Anleitung gehört zu „{business}“, Sie sind jetzt in „{current}“. Gehen Sie zurück zu „{business}“, um fortzufahren.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.",
   "guideHostPausedScope": "Pausiert: Konto oder Workspace hat sich geändert. Die Anleitung geht nur dort weiter, wo sie begann.",
   "guideHostRecovery": "Das wurde abgelehnt. Folgen Sie diesen Schritten und versuchen Sie es dann erneut.",
@@ -11738,6 +11809,7 @@
   "guideHostSkip": "Überspringen",
   "guideHostStatusAcknowledged": "Bestätigt",
   "guideHostStatusDone": "Erledigt",
+  "guideHostStatusPassed": "Nicht gesehen",
   "guideHostStatusPending": "Offen",
   "guideHostStatusSkipped": "Übersprungen",
   "guideHostStatusWaiting": "Wartet",
@@ -13274,13 +13346,13 @@
     }
   },
   "invoiceMatchAction": "Als bezahlt markieren",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchNoPayments": "Keine registrierte Zahlung zum Abgleich — zuerst erfassen oder bestätigen.",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13301,7 +13373,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13784,6 +13856,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Betrag",
+  "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
+  "invoicePaymentDay": "Tag",
+  "invoicePaymentDayRange": "Wählen Sie einen Tag bis heute.",
+  "invoicePaymentLeaves": "{amount} bleibt offen",
+  "invoicePaymentNote": "Notiz (optional)",
+  "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentReceived": "Zahlung erhalten",
+  "invoicePaymentRecorded": "Zahlung erfasst",
+  "invoicePaymentRefused": "Die Zahlung wurde nicht erfasst.",
+  "invoicePaymentTitle": "Zahlung zu {number} erhalten",
+  "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
+  "invoicePaymentWay": "Zahlungsart",
   "invoicePdfActivity": "Buchungen & Zahlungen",
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
@@ -17965,6 +18051,7 @@
   "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
@@ -18906,6 +18993,7 @@
   "paymentMethodBankTransfer": "Überweisung",
   "paymentMethodCard": "Karte",
   "paymentMethodCash": "Bar",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Sonstiges",
   "paymentMethodPaypal": "PayPal",
@@ -21580,6 +21668,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "Dieser Teil hat zu lange gedauert",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Wer: {who}",
   "readinessActorAdministrator": "Eine Datenbankadministration",
   "readinessActorOperator": "Der Serverbetreiber",
@@ -21822,6 +21914,22 @@
   "refusalCounterTenders": "Die Zahlungen begleichen diesen Verkauf nicht genau, oder eine davon wird hier nicht angenommen.",
   "refusalCounterTill": "Die Kasse ist dafür nicht bereit: Öffnen Sie sie zuerst, oder sie ist schon offen oder geschlossen.",
   "refusalCounterUnsupported": "Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.",
+  "refusalCourseDateFull": "{date} ist voll. Eine Kursreihe wird gebucht, wenn jeder Termin einen Platz hat.",
+  "refusalCourseHeld": "Es fanden schon mehr Termine statt oder sind gebucht.",
+  "refusalCourseHeldCount": "{count, plural, one{1 Termin fand schon statt oder ist gebucht} other{{count} Termine fanden schon statt oder sind gebucht}}: Die Kursreihe hat mindestens so viele.",
+  "refusalCourseMalformed": "Die Kursreihe konnte nicht gelesen werden. Öffnen Sie das Formular erneut.",
+  "refusalCourseNoPass": "Eine Kursreihe wird mit einer Rechnung beglichen, nicht mit einer Karte.",
+  "refusalCourseNotOffered": "Diese Leistung wird nicht als Kursreihe angeboten.",
+  "refusalCourseOccurrences": "Eine Kursreihe hat {min} bis {max, plural, one{{max} Termin} other{{max} Termine}}.",
+  "refusalCourseOfferGone": "Der für Sie am {date} gehaltene Platz wird nicht mehr gehalten.",
+  "refusalCourseOnly": "Dieser Termin wird mit der Kursreihe gebucht: {course}.",
+  "refusalCourseOnlyUnnamed": "Ein Termin einer Kursreihe wird mit der Kursreihe gebucht.",
+  "refusalCoursePrice": "Schreiben Sie den Preis als Betrag oder lassen Sie ihn leer.",
+  "refusalCoursePriceChanged": "Der Preis dieser Kursreihe hat sich geändert. Sehen Sie sie noch einmal an und buchen Sie dann.",
+  "refusalCoursePriceNow": "Diese Kursreihe kostet jetzt {price}. Sehen Sie sie noch einmal an und buchen Sie dann.",
+  "refusalCoursePurchaseRunning": "Ein Termin dieser Kursreihe wird gerade online bezahlt. Versuchen Sie es in ein paar Minuten erneut.",
+  "refusalCourseTitle": "Eine Kursreihe hat einen Titel mit höchstens {max, plural, one{{max} Zeichen} other{{max} Zeichen}}.",
+  "refusalCourseUnknown": "Diese Leistung hat keine solche Kursreihe. Laden Sie den Stundenplan neu.",
   "refusalCreditAlreadyUsed": "Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung {number}. Machen Sie das zuerst rückgängig.",
   "@refusalCreditAlreadyUsed": {
     "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
@@ -21968,7 +22076,7 @@
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
   "refusalSessionCompensation": "Eine Entschädigung wird nur auf bezahlte Arrhes gewährt, höchstens in ihrer Höhe, von jemandem, der Rechnungen ausstellt.",
   "refusalSessionConsent": "Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.",
-  "refusalSessionCourseSeriesRequired": "Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.",
+  "refusalSessionCourseSeriesRequired": "Ein Kurs braucht seinen Titel und die Anzahl seiner Termine.",
   "refusalSessionDepositPending": "Sie halten bereits {n, plural, one{1 Termin} other{{n} Termine}} mit unbezahlter Anzahlung. Bezahlen Sie eine Anzahlung oder warten Sie, bis ihre Reservierung endet, um einen weiteren zu buchen.",
   "refusalSessionDepositTooLate": "Diese Zeit ist zu nah, um die Anzahlung vor dem Ende der kostenlosen Stornierung zu bezahlen. Wählen Sie eine spätere Zeit.",
   "refusalSessionDepositUnsupported": "Dieser Termin verlangt eine Anzahlung, und hier kann keine Anzahlung in Rechnung gestellt werden. Buchen Sie eine Leistung ohne Anzahlung oder wenden Sie sich an das Unternehmen.",
@@ -24402,6 +24510,12 @@
   "rosterCannotInvoice": "Diese Stunde kann noch nicht berechnet werden. Es fehlt: {what}.",
   "rosterCharge": "Diese Stunde berechnen",
   "rosterCharged": "{person}: Rechnung {number} ausgestellt, {amount}.",
+  "rosterCourseCannotInvoice": "Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: {what}.",
+  "rosterCourseCharge": "Diese Kursreihe berechnen",
+  "rosterCourseOpen": "Kursreihe: {course} · {price} offen für die ganze Kursreihe",
+  "rosterCourseOwedTitle": "Stornierte Kursreihen, noch offen",
+  "rosterCoursePaid": "Kursreihe: {course} · {paid}",
+  "rosterCourseSettleLost": "Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Kursreihe bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.",
   "rosterOpenNoPass": "Keine Karte · {price} offen",
   "rosterOpenTotal": "{count, plural, one{{count} offen} other{{count} offen}} · {amount}",
   "rosterOpenUnpaid": "Nicht bezahlt · {price} offen",
@@ -25304,6 +25418,10 @@
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
+  "sessionPlannerLoading": "Die Kurse werden geladen…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Neuer Kurs",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
@@ -26363,7 +26481,7 @@
   "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
   "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
   "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
-  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden einmal am Tag gelöscht.",
   "settingHintVatViesEvidenceDays": "Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -34761,7 +34879,7 @@
   "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
   "withdrawalsTitle": "Widerrufsmitteilungen",
   "wizardBack": "Zurück",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardFinish": "Fertig",
   "wizardIssueAll": "{count, plural, one{1 Rechnung ausstellen} other{{count} Rechnungen ausstellen}}",
@@ -34798,7 +34916,7 @@
       }
     }
   },
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",

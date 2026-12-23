@@ -54,7 +54,7 @@ void main() {
       'when their features are on', (tester) async {
     await _open(
       tester,
-      flags: const {'invoicing': true, 'customerQuotes': true, 'billingCustomers': true},
+      flags: const {'invoicing': true, 'standaloneInvoicing': true, 'customerQuotes': true, 'billingCustomers': true},
     );
     await _expandSales(tester);
     expect(find.byKey(const ValueKey('drawer-quotes')), findsOneWidget);
@@ -65,7 +65,7 @@ void main() {
       (tester) async {
     await _open(
       tester,
-      flags: const {'invoicing': true, 'customerQuotes': false, 'billingCustomers': true},
+      flags: const {'invoicing': true, 'standaloneInvoicing': true, 'customerQuotes': false, 'billingCustomers': true},
     );
     await _expandSales(tester);
     expect(find.byKey(const ValueKey('drawer-quotes')), findsNothing);
@@ -76,7 +76,7 @@ void main() {
       (tester) async {
     await _open(
       tester,
-      flags: const {'invoicing': true, 'customerQuotes': true, 'billingCustomers': true},
+      flags: const {'invoicing': true, 'standaloneInvoicing': true, 'customerQuotes': true, 'billingCustomers': true},
       permissions: const {WorkspacePermission.makeReservations},
     );
     expect(find.byKey(const ValueKey('drawer-quotes')), findsNothing);

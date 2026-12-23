@@ -13,8 +13,9 @@
 // A decided price deal applies or ends, and one taken back ends (0137).
 // Effects the Demo does not hold a store for stay the request's status,
 // named in the audit.
+import 'dart:math';
+
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/invoice_commands.dart' show PaymentAllocation;
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -25,6 +26,7 @@ import 'demo_booking_refusal.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
+import 'money/demo_payment_apply.dart' show demoStillDue;
 import 'money/demo_waiting_match.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -128,7 +130,7 @@ void wireDecisionEffects(
         final note = e.payload['note'] as String? ?? '';
         final credit = ledger(e, LedgerKind.credit, LedgerCategory.payment, intOf(e.payload['amount_cents']),
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
-        await _applyDeclared(money, e, credit, note);
+        await _applyDeclared(money, e, credit, note, intOf(e.payload['amount_cents']));
       case EventType.expense:
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
       case EventType.quota:
@@ -205,21 +207,29 @@ Future<void> _applyDeclared(
   WorkspaceEvent e,
   String ledgerId,
   String note,
+  int amountCents,
 ) async {
   final claim = money.claims.remove(e.id);
   if (claim == null) return;
-  int paid(String id) => money.invoiceMatchesStore[id]?.paidCents ?? 0;
-  final parts = <PaymentAllocation>[
-    for (final inv in money.invoices)
-      if (claim.contains(inv.id) && inv.totalCents - paid(inv.id) > 0)
-        (invoiceId: inv.id, amountCents: inv.totalCents - paid(inv.id)),
-  ];
+  // Each invoice takes what is due on it, as far as the payment goes: a part leaves the last one open.
+  var left = amountCents;
+  var isPart = false;
+  final parts = <({String invoiceId, int amountCents})>[];
+  for (final inv in money.invoices) {
+    if (!claim.contains(inv.id)) continue;
+    final due = demoStillDue(money, inv);
+    final part = min(due, left);
+    if (part <= 0) continue;
+    parts.add((invoiceId: inv.id, amountCents: part));
+    left -= part;
+    isPart = isPart || part < due;
+  }
   if (parts.isEmpty) return;
   await money.invoiceCommands.applyPaymentToInvoices(
     workspaceId: e.workspaceId,
     paymentLedgerId: ledgerId,
     allocations: parts,
-    note: note,
+    note: isPart && note.isEmpty ? 'part of a claimed payment' : note,
   );
 }
 

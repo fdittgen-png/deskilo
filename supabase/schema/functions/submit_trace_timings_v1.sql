@@ -9,7 +9,6 @@ AS $function$
 declare
   v_per_hour integer := (public.setting_value(null, 'trace.timings_per_hour') #>> '{}')::integer;
   v_min_ms integer := (public.setting_value(null, 'trace.timing_min_ms') #>> '{}')::integer;
-  v_keep_days integer := (public.setting_value(null, 'trace.timings_retention_days') #>> '{}')::integer;
   v_batch_max integer := (public.setting_value(null, 'trace.timings_batch_max') #>> '{}')::integer;
   v_device text := p_meta ->> 'device_id';
   v_launch text := p_meta ->> 'launch_id';
@@ -44,7 +43,6 @@ begin
   if v_recent >= v_per_hour then
     return 'rate_limited';
   end if;
-  delete from public.trace_timings where reported_at < now() - make_interval(days => v_keep_days);
   insert into public.trace_timings
     (space_id, device_id, launch_id, app_version, schema_version, platform, route, kind, label, started_ms, duration_ms)
   select p_space_id, v_device, v_launch, p_meta ->> 'app_version',

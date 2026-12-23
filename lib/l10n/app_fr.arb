@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours à régler, {amount}} other{{count} places de cours à régler, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours ou de cycle à régler, {amount}} other{{count} places de cours ou de cycle à régler, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -5835,6 +5835,46 @@
   "countryNameUS": "États-Unis",
   "countryUnknownRecovery": "Le pays de cet espace ({code}) ne figure pas dans la liste de l'application. Les informations qui en dépendent ne sont pas proposées : choisissez le pays dans les réglages de l'espace.",
   "countryUnsupportedRecovery": "Le pays de cet espace ({code}) demande une version plus récente de l'application. Les informations qui en dépendent ne sont pas proposées : veuillez mettre l'application à jour.",
+  "courseAsk": "Demander le cycle",
+  "courseAskNote": "L'établissement accepte ou refuse votre demande. Une fois acceptée, vous avez une place à chaque date.",
+  "courseBook": "Réserver le cycle",
+  "courseBookFor": "Réserver le cycle : {amount}",
+  "courseBooked": "Le cycle est réservé.",
+  "courseCancel": "Annuler le cycle",
+  "courseCancelBody": "Toutes les dates à venir de {course} sont abandonnées.",
+  "courseCancelInTime": "Rien n'est dû pour ce cycle.",
+  "courseCancelLate": "Selon les règles de l'établissement, le montant de {amount} peut rester dû. Une fois le cycle commencé, il reste dû.",
+  "courseCancelLatePaid": "Selon les règles de l'établissement, les {amount} payés peuvent lui rester. Une fois le cycle commencé, ils lui restent.",
+  "courseCancelPassed": "Le délai pour annuler sans rien devoir est passé : {date}.",
+  "courseCancelUntil": "Jusqu'au {date}, le cycle peut être annulé sans rien devoir.",
+  "courseCancelled": "Le cycle est annulé.",
+  "courseCancelledCredit": "Le cycle est annulé. L'établissement doit encore rendre ce qui a été payé.",
+  "courseCancelledKept": "Le cycle est annulé. Ce qui a été payé reste à l'établissement.",
+  "courseCancelledNothing": "Le cycle est annulé. Rien n'est dû.",
+  "courseCancelledOpen": "Le cycle est annulé. {amount} reste à régler à l'accueil.",
+  "courseCovered": "Ce qui a été payé pour des dates seules couvre le cycle. Rien de plus n'est dû.",
+  "courseDatesToCome": "{count, plural, one{{count} date à venir} other{{count} dates à venir}}",
+  "courseDeducted": "Déjà payé pour des dates seules : {amount}",
+  "courseEvening": "Seule cette date est abandonnée. Le montant du cycle ne change pas.",
+  "courseForClient": "Pour {name}",
+  "courseFormOccurrences": "Nombre de séances",
+  "courseFormPrice": "Prix de ce cycle",
+  "courseFormPriceFree": "Pour le cycle entier. Laissé vide, il est gratuit, comme sa prestation.",
+  "courseFormPriceHelper": "Pour le cycle entier. Laissé vide, il coûte {price}, le prix de la prestation.",
+  "courseFormTitle": "Titre du cycle",
+  "courseFormTitleMissing": "Donnez un titre au cycle.",
+  "courseFree": "Ce cycle est gratuit.",
+  "courseGivenUp": "Annulé, avec un montant à régler",
+  "courseJoined": "Il y a déjà une place dans ce cycle.",
+  "courseKeep": "Garder le cycle",
+  "courseLook": "Voir le cycle",
+  "courseNext": "Prochaine : {date}",
+  "courseNoneToCome": "Ce cycle n'a plus de dates à venir.",
+  "courseOpen": "{amount} à régler",
+  "courseOwed": "Reste dû : {amount}",
+  "courseOwedNote": "Le montant est dû à l'établissement et reste ouvert jusqu'à son règlement à l'accueil.",
+  "coursePaid": "Payé",
+  "coursePriceLine": "Prix du cycle : {amount}",
   "courtesyHint": "Imprimée devant votre nom sur les documents. « Aucune » n'imprime que le nom.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -11699,6 +11739,16 @@
   "guideHostDone": "Fait",
   "guideHostFillField": "Remplissez le champ mis en évidence, puis quittez-le.",
   "guideHostFillLabel": "Remplissez « {label} », puis quittez le champ.",
+  "guideHostGoOnWithout": "Continuer sans cette étape",
+  "guideHostGoneThrough": "{count, plural, one{Parcouru, {count} étape laissée de côté.} other{Parcouru, {count} étapes laissées de côté.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lisez ceci, puis marquez-le comme fait.",
   "guideHostManual": "Faites cette étape vous-même, puis marquez-la comme faite.",
   "guideHostManualAt": "Effectuez cette étape sur « {form} », puis marquez-la comme faite.",
@@ -11718,6 +11768,27 @@
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
   "guideHostOpenScreen": "Ouvrez l'écran suivant.",
+  "guideHostPausedBack": "En pause : vous êtes de retour dans « {business} ». Le guide peut continuer.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "En pause : ce guide appartient à « {business} » et vous êtes maintenant dans « {current} ». Revenez dans « {business} » pour continuer.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "En pause : l'enregistreur de tâches est désactivé dans cet espace.",
   "guideHostPausedScope": "En pause : le compte ou l'espace a changé. Le guide ne continue que là où il a commencé.",
   "guideHostRecovery": "C'est refusé. Suivez ces étapes, puis réessayez.",
@@ -11738,6 +11809,7 @@
   "guideHostSkip": "Passer",
   "guideHostStatusAcknowledged": "Pris en compte",
   "guideHostStatusDone": "Fait",
+  "guideHostStatusPassed": "Non vue",
   "guideHostStatusPending": "À faire",
   "guideHostStatusSkipped": "Passé",
   "guideHostStatusWaiting": "En attente",
@@ -13274,13 +13346,13 @@
     }
   },
   "invoiceMatchAction": "Marquer comme payée",
-  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre membre : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
+  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
   "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
   "invoiceMatchForce": "Accepter quand même (justifier)",
   "invoiceMatchNoPayments": "Aucun paiement enregistré à rapprocher — enregistrez-le ou confirmez-le d'abord.",
   "invoiceMatchNoteLabel": "Note",
   "invoiceMatchNoteRequired": "Une note est obligatoire.",
-  "invoiceMatchOver": "Le membre a payé {excess} de plus.",
+  "invoiceMatchOver": "Le client a payé {excess} de plus.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13301,7 +13373,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Le membre a payé {missing} de moins — accepter exige une note.",
+  "invoiceMatchUnder": "Le client a payé {missing} de moins — accepter exige une note.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13784,6 +13856,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Montant",
+  "invoicePaymentCredit": "{amount} reste en crédit pour le client",
+  "invoicePaymentDay": "Jour",
+  "invoicePaymentDayRange": "Choisissez un jour jusqu’à aujourd’hui.",
+  "invoicePaymentLeaves": "{amount} reste à payer",
+  "invoicePaymentNote": "Note (facultative)",
+  "invoicePaymentPaysAll": "La facture est payée",
+  "invoicePaymentReceived": "Paiement reçu",
+  "invoicePaymentRecorded": "Paiement enregistré",
+  "invoicePaymentRefused": "Le paiement n’a pas été enregistré.",
+  "invoicePaymentTitle": "Paiement reçu pour {number}",
+  "invoicePaymentUnknown": "La réponse n’est pas arrivée : le paiement est peut-être déjà enregistré. Enregistrez-le de nouveau tel quel : il n’est enregistré qu’une fois.",
+  "invoicePaymentWaits": "Le paiement est enregistré et attend : une seconde personne doit encore le confirmer.",
+  "invoicePaymentWay": "Mode de paiement",
   "invoicePdfActivity": "Mouvements & paiements",
   "invoicePdfAnnex": "Annexe — détails",
   "invoicePdfAttendance": "Présences",
@@ -17965,6 +18051,7 @@
   "negotiationItemsHint": "Un prix unitaire pour ce membre ; vide garde le catalogue.",
   "negotiationKeepCurrent": "Garder l'actuelle",
   "negotiationMineColumn": "Les miennes",
+  "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
   "negotiationOccupation": "Occupation",
   "negotiationOccupationHint": "La part des jours d'ouverture incluse chaque mois ; appliquée au membre une fois validée.",
   "negotiationOnTariff": "Vous êtes au tarif de l'espace.",
@@ -18906,6 +18993,7 @@
   "paymentMethodBankTransfer": "Virement",
   "paymentMethodCard": "Carte",
   "paymentMethodCash": "Espèces",
+  "paymentMethodCheque": "Chèque",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Autre",
   "paymentMethodPaypal": "PayPal",
@@ -21580,6 +21668,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "Cette partie a pris trop de temps",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Qui : {who}",
   "readinessActorAdministrator": "Un administrateur de la base",
   "readinessActorOperator": "L’opérateur du serveur",
@@ -21822,6 +21914,22 @@
   "refusalCounterTenders": "Les règlements ne soldent pas exactement cette vente, ou l'un d'eux n'est pas pris en charge ici.",
   "refusalCounterTill": "La caisse n'est pas prête pour cela : ouvrez-la d'abord, ou elle est déjà ouverte ou fermée.",
   "refusalCounterUnsupported": "Cette opération n'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n'a été numéroté et rien n'a été encaissé.",
+  "refusalCourseDateFull": "Le {date} est complet. Un cycle se réserve quand chaque date a une place.",
+  "refusalCourseHeld": "Plus de séances ont déjà eu lieu ou sont réservées.",
+  "refusalCourseHeldCount": "{count, plural, one{{count} séance a déjà eu lieu ou est réservée} other{{count} séances ont déjà eu lieu ou sont réservées}} : le cycle en compte au moins autant.",
+  "refusalCourseMalformed": "Le cycle n'a pas pu être lu. Rouvrez le formulaire.",
+  "refusalCourseNoPass": "Un cycle se règle par une facture, pas avec une carte.",
+  "refusalCourseNotOffered": "Cette prestation n'est pas proposée comme cycle.",
+  "refusalCourseOccurrences": "Un cycle compte de {min} à {max, plural, one{{max} séance} other{{max} séances}}.",
+  "refusalCourseOfferGone": "La place retenue pour vous le {date} n'est plus retenue.",
+  "refusalCourseOnly": "Cette séance se réserve avec le cycle : {course}.",
+  "refusalCourseOnlyUnnamed": "Une séance d'un cycle se réserve avec le cycle.",
+  "refusalCoursePrice": "Indiquez le prix en montant, ou laissez-le vide.",
+  "refusalCoursePriceChanged": "Le prix de ce cycle a changé. Regardez-le à nouveau, puis réservez.",
+  "refusalCoursePriceNow": "Ce cycle coûte maintenant {price}. Regardez-le à nouveau, puis réservez.",
+  "refusalCoursePurchaseRunning": "Une date de ce cycle est en cours de paiement en ligne. Réessayez dans quelques minutes.",
+  "refusalCourseTitle": "Un cycle a un titre de {max, plural, one{{max} caractère} other{{max} caractères}} au plus.",
+  "refusalCourseUnknown": "Cette prestation n'a pas ce cycle. Rechargez l'emploi du temps.",
   "refusalCreditAlreadyUsed": "Ce paiement ne peut pas être refusé : le crédit qu'il a laissé règle déjà la facture {number}. Annulez d'abord cette affectation.",
   "@refusalCreditAlreadyUsed": {
     "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
@@ -21968,7 +22076,7 @@
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
   "refusalSessionCompensation": "Une indemnité n'est accordée que sur des arrhes payées, au plus leur montant, par une personne qui émet les factures.",
   "refusalSessionConsent": "Seul l'intervenant peut accepter de figurer sur la page publique.",
-  "refusalSessionCourseSeriesRequired": "Un cycle se met à l'emploi du temps avec sa série.",
+  "refusalSessionCourseSeriesRequired": "Un cours a besoin de son titre et de son nombre de séances.",
   "refusalSessionDepositPending": "Vous avez déjà {n, plural, one{{n} rendez-vous} other{{n} rendez-vous}} dont l’acompte n’est pas payé. Payez un acompte, ou attendez la fin de sa réservation, pour en réserver un autre.",
   "refusalSessionDepositTooLate": "Ce créneau est trop proche pour payer son acompte avant la fin de l’annulation gratuite. Choisissez un créneau plus tard.",
   "refusalSessionDepositUnsupported": "Ce rendez-vous demande un acompte, et aucun acompte ne peut être facturé ici. Réservez une prestation sans acompte, ou contactez l’entreprise.",
@@ -24402,6 +24510,12 @@
   "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
   "rosterCharge": "Facturer cette séance",
   "rosterCharged": "{person} : facture {number} émise, {amount}.",
+  "rosterCourseCannotInvoice": "Ce cycle ne peut pas encore être facturé. Il manque : {what}.",
+  "rosterCourseCharge": "Facturer ce cycle",
+  "rosterCourseOpen": "Cycle : {course} · {price} à régler pour le cycle entier",
+  "rosterCourseOwedTitle": "Cycles annulés, encore à régler",
+  "rosterCoursePaid": "Cycle : {course} · {paid}",
+  "rosterCourseSettleLost": "La réponse n'est pas arrivée : on ne sait pas si ce cycle est réglé. Vous pouvez réessayer, rien n'est facturé deux fois.",
   "rosterOpenNoPass": "Sans carte · {price} à régler",
   "rosterOpenTotal": "{count, plural, one{{count} à régler} other{{count} à régler}} · {amount}",
   "rosterOpenUnpaid": "Non réglé · {price} à régler",
@@ -25304,6 +25418,10 @@
   "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
+  "sessionPlannerLoading": "Chargement des cours…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nouveau cours",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",
@@ -26363,7 +26481,7 @@
   "settingHintTraceTimingMinMs": "Une partie d'un formulaire plus rapide que cela n'est pas enregistrée. Le temps d'affichage du formulaire lui-même est toujours conservé.",
   "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
   "settingHintTraceTimingsPerHour": "Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.",
-  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
+  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés une fois par jour.",
   "settingHintVatViesEvidenceDays": "Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -34761,7 +34879,7 @@
   "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
   "withdrawalsTitle": "Avis de rétractation",
   "wizardBack": "Retour",
-  "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
+  "wizardCloseHint": "Un client avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",
   "wizardFinish": "Terminer",
   "wizardIssueAll": "{count, plural, one{Émettre {count} facture} other{Émettre {count} factures}}",
@@ -34798,7 +34916,7 @@
       }
     }
   },
-  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.",
+  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.",
   "wizardMatchNoCredit": "Aucun paiement sur le compte pour l'instant",
   "wizardMatchNone": "Toutes les factures sont payées ou clôturées.",
   "wizardMatchPending": "En attente de validation",

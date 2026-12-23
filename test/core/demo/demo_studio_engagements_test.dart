@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_studio_course.dart';
 import 'package:deskilo/features/sessions/data/in_memory_practitioner_engagements.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_engagements.dart';
 import 'package:deskilo/features/sessions/domain/practitioner_engagements.dart';
@@ -42,7 +43,7 @@ void main() {
     final dalia = await reader.engagements(demoStudioSpaceId, 'demo-studio-dalia');
     final employed = dalia.firstWhere((e) => e.kind == EngagementKind.employee);
     final contracted = dalia.firstWhere((e) => e.kind == EngagementKind.contractor);
-    expect(employed.serviceIds, {demoStudioYogaFlowId, demoStudioPilatesMatId});
+    expect(employed.serviceIds, {demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId});
     expect(contracted.serviceIds, {demoBrightonPrivateLessonId});
     expect(contracted.supplierName, 'Dalia Okafor Coaching');
     final today = DateTime(2026, 12, 21);

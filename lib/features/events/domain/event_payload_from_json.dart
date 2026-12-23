@@ -103,6 +103,12 @@ extension EventPayloadValues on WorkspaceEvent {
   /// A kiosk device was revoked, not enrolled.
   bool get kioskRevoked => payload['change'] == 'revoked';
 
+  /// The way a payment was made, as it was written; null where none was.
+  String? get paymentWay => switch (payload['method']) {
+    final String way => way,
+    _ => null,
+  };
+
   /// #4008 -- this house's welcome decided the join.
   bool get houseWelcomed => payload['by'] == 'house_welcome';
 }

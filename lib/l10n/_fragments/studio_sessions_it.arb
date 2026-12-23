@@ -72,7 +72,7 @@
   "refusalSessionEntryChanged": "Questa voce dell'orario è stata modificata nel frattempo: riaprila per vedere cosa contiene ora.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
-  "refusalSessionCourseSeriesRequired": "Un corso va nell'orario con la sua serie.",
+  "refusalSessionCourseSeriesRequired": "Un corso ha bisogno del titolo e del numero di sessioni.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
@@ -365,6 +365,10 @@
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPlannerOnline": "A distanza",
   "sessionPlannerRoomBooked": "Sala prenotata",
+  "sessionPlannerLoading": "Caricamento delle lezioni…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
   "sessionPlannerCancelled": "Annullata",
   "calendarBoardPlaces": "Posti",

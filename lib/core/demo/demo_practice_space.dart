@@ -31,10 +31,14 @@ class DemoPracticeData with DemoOwnStores {
 
   /// The practice's row and people, beside [home], whose list of spaces it
   /// joins: what the switcher needs at the start.
-  static DemoSpaceListing list({required FakeWorkspaceRepository home}) {
+  static DemoSpaceListing list({
+    required FakeWorkspaceRepository home,
+    required DateTime now,
+  }) {
     final space = FakeWorkspaceRepository(workspaces: home.workspaces);
     home.workspaces.add(demoPracticeSpace());
     seedPracticePeople(space);
+    seedPracticeNewClientPerson(space, now);
     return DemoSpaceListing(demoPracticeSpaceId, space, home);
   }
 
@@ -69,10 +73,10 @@ class DemoPracticeData with DemoOwnStores {
       hourlyBookings: const [],
       vatPercent: demoPracticeVatRates.firstWhere((r) => r.isDefault).percent, // #4833 its default rate in force
       siteRentals: const [],
-    ), words: demoPracticeMoneyWords);
+    ), words: demoPracticeMoneyWords, newcomer: demoPracticeNewClient);
     seedPracticeTaxes(money);
     seedPracticePublicServices(money);
-    seedPracticeNewClient(space, money, now); // #4833 last month's one invoice to issue
+    seedPracticeNewClient(money, now); // #4833 last month's one invoice to issue
     money.accountQueries.statementSource = demoStatementSource(
       space,
       reservations,

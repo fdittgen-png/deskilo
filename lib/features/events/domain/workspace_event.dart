@@ -334,7 +334,9 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
   ///  - never someone who [alreadyDecided] (one decision per validator).
   ///
   /// [alone] is what the server says of this request: whoever asked is the only person who can decide it. Then the owner
-  /// who asked decides it, whatever the rule says of one's own.
+  /// who asked decides it, whatever the rule says of one's own. While somebody else can decide it, an owner's request
+  /// about themselves is not theirs under a rule that asks one person after another, also where the owner may validate
+  /// their own: the server waits for that other person.
   bool isDecidedBy(
     Member me, {
     required ValidationPolicy policy,
@@ -363,11 +365,11 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
     // No self-approval (#434) — one's own event is validated by another
     // person, or expires unvalidated. #840 leaves exactly one door open,
     // and only the owner has the key: a rule that says so explicitly.
-    if (me.id == actorMemberId &&
-        !(me.isOwner && policy.ownerMaySelfValidate)) {
-      return false;
-    }
-    return true;
+    if (me.id != actorMemberId) return true;
+    if (!me.isOwner || !policy.ownerMaySelfValidate) return false;
+    // A rule in sequence keeps the door shut on what the owner asked about themselves; with nobody else to decide it,
+    // [alone] has answered above. What they asked about another person stays theirs.
+    return !policy.sequential || subjectMemberId != me.id;
   }
 
   DateTime? get payloadStart => _payloadTime('starts_at');
