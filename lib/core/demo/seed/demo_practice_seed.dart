@@ -55,8 +55,7 @@ VatRate _rateOfKind(String kindId, {required String id, required double percent}
   return VatRate(id: id, label: kind.label, percent: percent, isDefault: kind.isDefault, groupKey: kind.groupKey);
 }
 
-/// #4833 -- the client who came to the practice last month.
-@visibleForTesting
+/// The client who came to the practice last month: who builds the practice names them to its money.
 const demoPracticeNewClient = 'practice-member-5';
 
 /// The practice's features: a new space's, the kind's profile applied on top
