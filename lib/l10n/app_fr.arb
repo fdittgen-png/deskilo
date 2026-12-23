@@ -17963,6 +17963,7 @@
   "negotiationItemsHint": "Un prix unitaire pour ce membre ; vide garde le catalogue.",
   "negotiationKeepCurrent": "Garder l'actuelle",
   "negotiationMineColumn": "Les miennes",
+  "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
   "negotiationOccupation": "Occupation",
   "negotiationOccupationHint": "La part des jours d'ouverture incluse chaque mois ; appliquée au membre une fois validée.",
   "negotiationOnTariff": "Vous êtes au tarif de l'espace.",
@@ -21579,6 +21580,10 @@
   "readStateOffline": "Pas de connexion. Vérifiez votre réseau et réessayez.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Cette partie a pris trop de temps",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Qui : {who}",
   "readinessActorAdministrator": "Un administrateur de la base",
@@ -25303,6 +25308,10 @@
   "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
+  "sessionPlannerLoading": "Chargement des cours…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nouveau cours",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",

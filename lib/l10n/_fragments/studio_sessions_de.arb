@@ -365,6 +365,10 @@
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPlannerOnline": "Online-Kurse",
   "sessionPlannerRoomBooked": "Raum gebucht",
+  "sessionPlannerLoading": "Die Kurse werden geladen…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerCancelled": "Abgesagt",
   "calendarBoardPlaces": "Plätze",

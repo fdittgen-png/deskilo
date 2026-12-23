@@ -50420,6 +50420,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get negotiationMineColumn;
 
+  /// Shown as a message when a proposed price could not be sent (money).
+  ///
+  /// In en, this message translates to:
+  /// **'The proposal was not sent. What was agreed before still applies.'**
+  String get negotiationNotProposed;
+
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -61554,6 +61560,12 @@ abstract class AppLocalizations {
   /// **'No connection. Check your network and try again.'**
   String get readStateOffline;
 
+  /// A part of a page whose read was stopped at the time limit; the button Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'This part took too long'**
+  String get readStateTooLong;
+
   /// #1636 workspace_readiness
   ///
   /// In en, this message translates to:
@@ -70604,6 +70616,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booked dates kept as they were'**
   String get sessionPlannerKeptTitle;
+
+  /// Said by a screen reader while the planner reads its classes
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the classes…'**
+  String get sessionPlannerLoading;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///

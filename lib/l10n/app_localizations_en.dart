@@ -32337,6 +32337,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationMineColumn => 'Mine';
 
   @override
+  String get negotiationNotProposed =>
+      'The proposal was not sent. What was agreed before still applies.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override
@@ -39298,6 +39302,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection. Check your network and try again.';
 
   @override
+  String get readStateTooLong => 'This part took too long';
+
+  @override
   String readinessActor(String who) {
     return 'Who: $who';
   }
@@ -45281,6 +45288,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerKeptTitle => 'Booked dates kept as they were';
+
+  @override
+  String get sessionPlannerLoading => 'Loading the classes…';
 
   @override
   String get sessionPlannerNew => 'New class';

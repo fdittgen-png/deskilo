@@ -32668,6 +32668,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get negotiationMineColumn => 'Meine';
 
   @override
+  String get negotiationNotProposed =>
+      'Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.';
+
+  @override
   String get negotiationOccupation => 'Auslastung';
 
   @override
@@ -39701,6 +39705,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.';
 
   @override
+  String get readStateTooLong => 'Dieser Teil hat zu lange gedauert';
+
+  @override
   String readinessActor(String who) {
     return 'Wer: $who';
   }
@@ -45749,6 +45756,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerKeptTitle => 'Gebuchte Termine unverändert';
+
+  @override
+  String get sessionPlannerLoading => 'Die Kurse werden geladen…';
 
   @override
   String get sessionPlannerNew => 'Neuer Kurs';

@@ -42,6 +42,9 @@ class SkeletonLine extends StatelessWidget {
   /// About the width of a person's name in a title.
   static const double nameWidth = 144;
 
+  /// About the width of a time or a short count.
+  static const double shortWidth = 48;
+
   final double width;
   final TextStyle? style;
 

@@ -32718,6 +32718,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get negotiationMineColumn => 'Les miennes';
 
   @override
+  String get negotiationNotProposed =>
+      'La proposition n\'a pas été envoyée. Ce qui était convenu reste valable.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override
@@ -39750,6 +39754,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas de connexion. Vérifiez votre réseau et réessayez.';
 
   @override
+  String get readStateTooLong => 'Cette partie a pris trop de temps';
+
+  @override
   String readinessActor(String who) {
     return 'Qui : $who';
   }
@@ -45802,6 +45809,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionPlannerKeptTitle =>
       'Dates réservées gardées telles quelles';
+
+  @override
+  String get sessionPlannerLoading => 'Chargement des cours…';
 
   @override
   String get sessionPlannerNew => 'Nouveau cours';

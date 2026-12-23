@@ -17963,6 +17963,7 @@
   "negotiationItemsHint": "Un precio unitario para este miembro; vacío mantiene el catálogo.",
   "negotiationKeepCurrent": "Mantener la actual",
   "negotiationMineColumn": "Las mías",
+  "negotiationNotProposed": "La propuesta no se ha enviado. Sigue valiendo lo acordado.",
   "negotiationOccupation": "Ocupación",
   "negotiationOccupationHint": "La parte de días abiertos incluida cada mes; se aplica al miembro una vez validada.",
   "negotiationOnTariff": "Está en la tarifa del espacio.",
@@ -21579,6 +21580,10 @@
   "readStateOffline": "Sin conexión. Revise su red e inténtelo de nuevo.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Esta parte ha tardado demasiado",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Quién: {who}",
   "readinessActorAdministrator": "Un administrador de la base de datos",
@@ -25303,6 +25308,10 @@
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
   "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
+  "sessionPlannerLoading": "Cargando las clases…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nueva clase",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerOnline": "En línea",
