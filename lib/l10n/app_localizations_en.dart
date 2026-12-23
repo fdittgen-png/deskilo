@@ -49874,8 +49874,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.';
 
   @override
-  String spaceRentalRepeatTooMany(String count) {
-    return 'At most $count dates can be rented at once. Choose an earlier last day.';
+  String spaceRentalRepeatTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At most $count dates can be rented at once.',
+      one: 'At most $count date can be rented at once.',
+    );
+    return '$_temp0 Choose an earlier last day.';
   }
 
   @override

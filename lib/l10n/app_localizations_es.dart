@@ -50250,8 +50250,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este alquiler dura más que el tiempo hasta la fecha siguiente. Elija una duración más corta o repítalo con menos frecuencia.';
 
   @override
-  String spaceRentalRepeatTooMany(String count) {
-    return 'Se pueden alquilar como máximo $count fechas a la vez. Elija un último día anterior.';
+  String spaceRentalRepeatTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden alquilar como máximo $count fechas a la vez.',
+      one: 'Se puede alquilar como máximo $count fecha a la vez.',
+    );
+    return '$_temp0 Elija un último día anterior.';
   }
 
   @override

@@ -27576,7 +27576,7 @@
   "spaceRentalRepeatBeforeStart": "Scelga un ultimo giorno che non preceda il primo.",
   "spaceRentalRepeatMonthly": "Ogni mese",
   "spaceRentalRepeatOverlap": "Questo affitto dura più del tempo fino alla data successiva. Scelga una durata più breve o lo ripeta meno spesso.",
-  "spaceRentalRepeatTooMany": "Si possono affittare al massimo {count} date in una volta. Scelga un ultimo giorno più vicino.",
+  "spaceRentalRepeatTooMany": "{count, plural, one{Si può affittare al massimo {count} data in una volta.} other{Si possono affittare al massimo {count} date in una volta.}} Scelga un ultimo giorno più vicino.",
   "spaceRentalRepeatUntil": "Ultimo giorno",
   "spaceRentalRepeats": "Si ripete",
   "spaceRentalRoomMembersOnly": "{place} si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.",
