@@ -308,7 +308,7 @@ class _BillRows {
             ReportTableRow([
               '${entry.description.isEmpty ? strings.serviceFallback : entry.description} · '
                   '${strings.onInvoice.replaceFirst('{number}', entry.ownInvoiceNumber ?? '')}',
-              money(entry.amountCents),
+              currency.formatMinor(entry.amountCents),
             ]),
         ],
       ];

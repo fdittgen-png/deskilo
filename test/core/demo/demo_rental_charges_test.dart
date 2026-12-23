@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -214,7 +215,10 @@ void main() {
         .derivedLines(_customer, month)
         .where((l) => l.kind == LedgerCategory.service.name)
         .fold(0, (sum, l) => sum + l.amountCents);
-    int balance() => demoMemberStatement(money, money.accountQueries.statementSource!, _customer, month).balanceCents;
+    Statement statement() =>
+        demoMemberStatement(money, money.accountQueries.statementSource!, _customer, month);
+    // what the month asks besides its plan
+    int balance() => statement().balanceCents + statement().feeCents + statement().overageCents;
     Future<LedgerEntry> rental() async =>
         (await money.accountQueries.fetchLedger(_customer)).singleWhere((e) => e.id == open.chargeId);
 
@@ -236,7 +240,7 @@ void main() {
       ..add(_invoice('1', open.chargeId, 7000, voidedAt: DateTime.utc(2026, 12, 24)));
     expect((lines(), balance()), (7000, -7000));
     final again = sections(await money.accountQueries.fetchLedger(_customer));
-    expect((again.servicesTotalCents, again.invoicedEntries), (7000, isEmpty));
+    expect((again.servicesTotalCents, again.invoicedEntries.length), (7000, 0));
     expect((await waiting())?.chargeId, open.chargeId, reason: 'it can be invoiced by itself again');
   });
 
