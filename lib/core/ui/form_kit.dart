@@ -416,9 +416,13 @@ class _AppFormSheetState extends State<AppFormSheet> {
                       key: widget.submitKey,
                       onPressed: _saving || widget.submitWaits ? null : _submit,
                       child: _saving
-                          ? const SizedBox.square(
+                          ? SizedBox.square(
                               dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              // the button keeps its name while it works
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                semanticsLabel: widget.submitLabel,
+                              ),
                             )
                           : Text(label),
                     ),

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/privacy/recording_banner.dart';
@@ -28,10 +29,27 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/managed_access_editor.dart';
 
 class ManagedProfileScreen extends ConsumerStatefulWidget {
-  const ManagedProfileScreen({super.key, this.memberId});
+  const ManagedProfileScreen({
+    super.key,
+    this.memberId,
+    this.planField,
+    this.waitingPlan,
+  });
 
   /// Null creates a new managed member; set edits that one's identity.
   final String? memberId;
+
+  /// Builds the choice of the plan a new person starts with: the chosen share
+  /// in percent, and what a choice calls.
+  final Widget Function(int share, ValueChanged<int> onChanged)? planField;
+
+  /// Reads the share that waits for a decision for a person just created, in
+  /// percent; null when their plan holds already or none was chosen.
+  final Future<int?> Function(
+    WidgetRef ref,
+    String workspaceId,
+    String memberId,
+  )? waitingPlan;
 
   @override
   ConsumerState<ManagedProfileScreen> createState() =>
@@ -40,6 +58,14 @@ class ManagedProfileScreen extends ConsumerStatefulWidget {
 
 class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   bool _saving = false;
+
+  /// The plan a new person begins with, in percent; 0 is none.
+  int _share = 0;
+
+  /// Whether the business books places: only then is there a plan to choose.
+  bool get _placesOn => ref
+      .read(enabledFeaturesSyncProvider)
+      .contains(WorkspaceFeature.placeBooking);
 
   Future<void> _save(PersonalInfo info) async {
     // #1514 — this form was prefilled from the recording seam.
@@ -51,6 +77,7 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
     String? createdId;
     final repository = ref.read(workspaceRepositoryProvider);
     final editing = widget.memberId;
+    final share = _placesOn ? _share : 0;
     final ok = await runGuarded(
       context,
       domain: 'workspace',
@@ -59,12 +86,23 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
           l10n.workspaceGenericError,
       action: () async {
         if (editing == null) {
-          createdId = await repository.createManagedMember(workspace.id, info);
+          createdId = await repository.createManagedMember(
+            workspace.id,
+            info,
+            share: share,
+          );
         } else {
           await repository.updateManagedIdentity(editing, info);
         }
       },
     );
+    if (!mounted) return;
+    // a plan can wait for somebody's decision: the message then says so
+    final waiting = switch (createdId) {
+      final id? when ok && share > 0 =>
+        await widget.waitingPlan?.call(ref, workspace.id, id),
+      _ => null,
+    };
     if (!mounted) return;
     setState(() => _saving = false);
     if (!ok) return;
@@ -76,9 +114,13 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
     if (editing != null) ref.invalidate(managedIdentityProvider(editing));
     AppSnack.success(
       context,
-      editing == null
-          ? (l10n.managedProfileCreated)
-          : (l10n.managedProfileSaved),
+      switch ((editing, waiting)) {
+        (null, final asked?) => l10n.managedProfilePlanWaits(
+          appFormatOf(context).ratePercent(asked),
+        ),
+        (null, null) => l10n.managedProfileCreated,
+        _ => l10n.managedProfileSaved,
+      },
     );
     if (createdId != null) {
       // Straight to the member page: the next step is the handover.
@@ -105,12 +147,19 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
         workspaceCountry: workspaceCountry,
         saving: _saving,
         intro: l10n.managedProfileIntro,
+        extraSection: widget.memberId == null && _placesOn
+            ? widget.planField?.call(
+                _share,
+                (share) => setState(() => _share = share),
+              )
+            : null,
         onSave: _save,
       );
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    ref.watch(enabledFeaturesSyncProvider); // _placesOn reads it
     final members = ref.watch(workspaceMembersProvider).value ?? const [];
     final existing = members.where((m) => m.id == widget.memberId).firstOrNull;
     final workspaceCountry =

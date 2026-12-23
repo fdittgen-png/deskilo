@@ -21,6 +21,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/settle_invoices.dart';
 import '../../domain/billing_rules.dart';
 import '../../providers/money_providers.dart';
+import '../customer_name_text.dart';
 import '../invoice_status.dart';
 import '../period_label.dart';
 import 'command_unknown_dialog.dart';
@@ -176,7 +177,7 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
                 key: const ValueKey('settlement-member'),
                 value: memberId,
                 label: l10n.invoiceMemberLabel,
-                items: [for (final id in eligible) (id, names[id] ?? id)],
+                items: [for (final id in eligible) (id, customerNameText(context.l10n, names[id]))],
                 onChanged: (v) => setState(() {
                   _memberId = v;
                   _picked.clear();

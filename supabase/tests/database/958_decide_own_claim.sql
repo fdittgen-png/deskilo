@@ -61,7 +61,10 @@ update public.workspaces
  where id = pg_temp.ws();
 -- its first invoice waits for no answer about VAT
 update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.ws();
+-- the owner has had this plan since the first day, not from today
+select set_config('deskilo.term_change_applying', 'on', true);
 update public.members set subscription_pct = 1, joined_at = '2026-01-01', customer_capacity = 'consumer' where id = pg_temp.me();
+select set_config('deskilo.term_change_applying', '', true);
 insert into public.members (workspace_id, user_id, is_owner, is_admin, status, subscription_pct, joined_at, customer_capacity) values
  (pg_temp.ws(), pg_temp.u('a2'), false, true, 'exited', 1, '2026-01-01', 'consumer');
 insert into public.vat_rates (workspace_id, label, percent, is_default) values (pg_temp.ws(), 'Synthetic standard', 20, true);

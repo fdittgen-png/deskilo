@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/organisation.dart';
@@ -96,7 +97,7 @@ class SupabaseOrganisationRepository implements OrganisationRepository {
       final id = JsonReader.of(answer, context: 'house').string('workspace_id');
       return (workspaceId: id, refused: null);
     } on PostgrestException catch (e, st) {
-      if (!const {PgCode.insufficientPrivilege, PgCode.invalidParameterValue, PgCode.objectNotInPrerequisiteState}.contains(e.code)) rethrow;
+      if (!_refusals.contains(e.code)) rethrow;
       TraceLogger.instance.warn(
         'workspace',
         'house refused',
@@ -145,7 +146,7 @@ class SupabaseOrganisationRepository implements OrganisationRepository {
       ).stringOrNull('status');
       return (joined: HouseJoin.of(status), refused: null);
     } on PostgrestException catch (e, st) {
-      if (!const {PgCode.insufficientPrivilege, PgCode.invalidParameterValue, PgCode.objectNotInPrerequisiteState}.contains(e.code)) rethrow;
+      if (!_refusals.contains(e.code)) rethrow;
       TraceLogger.instance.warn(
         'workspace',
         'house membership request refused',
@@ -191,7 +192,7 @@ class SupabaseOrganisationRepository implements OrganisationRepository {
       await _client.rpc<Object?>(name, params: params);
       return null;
     } on PostgrestException catch (e, st) {
-      if (!const {PgCode.insufficientPrivilege, PgCode.invalidParameterValue, PgCode.objectNotInPrerequisiteState}.contains(e.code)) rethrow;
+      if (!_refusals.contains(e.code)) rethrow;
       TraceLogger.instance.warn(
         'workspace',
         'organisation command refused',
@@ -201,6 +202,15 @@ class SupabaseOrganisationRepository implements OrganisationRepository {
       return refusalOf(e.code, e.message);
     }
   }
+
+  /// The codes of an answer that is a refusal, not a fault.
+  static const _refusals = {
+    PgCode.insufficientPrivilege,
+    PgCode.invalidParameterValue,
+    PgCode.objectNotInPrerequisiteState,
+    DkCode.dkn01,
+    DkCode.dkn02,
+  };
 
   /// The refusal the server's [code] and [message] say.
   static OrganisationRefusal refusalOf(String? code, String message) =>

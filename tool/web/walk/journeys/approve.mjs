@@ -98,9 +98,13 @@ async function inviteAdministrator(owner, t) {
 
 /** Joins the business with [code]; that alone lets nobody in. */
 async function join(partner, t, code) {
-  await partner.step('types the code', async (app) => {
+  const typeCode = async (app) => {
     await app.tap(t('meJoinSpace'));
     await app.fill(t('workspaceInviteCodeLabel'), code);
+  };
+  await partner.measure('Join with a code', { fill: typeCode, button: t('invitationReviewButton') });
+  await partner.step('types the code', async (app) => {
+    await typeCode(app);
     await app.tap(t('invitationReviewButton'));
     await app.see(t('invitationReviewTitle'));
     await app.see(BUSINESS);
@@ -131,11 +135,15 @@ async function seesNothingWaiting(person, t) {
 
 /** Records the payment, which counts only when somebody else has accepted it. */
 async function recordPayment(partner, t) {
-  await partner.step('records a payment', async (app) => {
+  const typePayment = async (app) => {
     await openPayments(app, t);
     await app.tap(t('moneyRecordPayment'));
     await app.fill(t('moneyAmountLabel'), PAID);
     await app.fill(t('moneyNoteLabel'), NOTE);
+  };
+  await partner.measure('Payment', { fill: typePayment, button: t('moneySubmitPayment') });
+  await partner.step('records a payment', async (app) => {
+    await typePayment(app);
     await app.tap(t('moneySubmitPayment'));
     await app.see(t('moneyPaymentPending'));
   });
@@ -163,6 +171,7 @@ export default {
     await accept(owner, t);
     // The waiting page may leave by itself once the person is let in, or not: loading it again is the same either way.
     await startOver(partner, t);
+    partner.place = 'business';
 
     // From here on the owner stands on the page of requests and, with live updates, touches nothing until one arrives.
     await recordPayment(partner, t);

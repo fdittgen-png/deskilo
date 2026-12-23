@@ -280,6 +280,12 @@ class RoomRentalsOverview {
   final List<RoomRental> rentals;
   final List<RoomLevel> levels;
   final List<RentableRoom> rooms;
+
+  /// Whether the floor [levelId] is rented from someone else; null for a floor that is not in here.
+  bool? rentsFloor(String levelId) => switch (levels.where((l) => l.id == levelId).firstOrNull?.kind) {
+    null => null,
+    final kind => kind == LevelKind.external,
+  };
 }
 
 /// A rental to record or change; the audience and the fees follow it.

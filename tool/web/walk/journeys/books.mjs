@@ -3,8 +3,8 @@
 // The books of a French office with one site: its accounts, two invoices in the journal, their payment, the VAT return,
 // and a supplier's bill typed by hand, whose VAT comes off what is due.
 import {
-  addBankAccount, addCustomer, clock, createBusiness, expectVatReturn, invoiceByQuote, invoiceNumber, open,
-  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn,
+  addBankAccount, addCustomer, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote, invoiceNumber, open,
+  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity,
 } from '../ways.mjs';
 
 const BUSINESS = 'Cabinet Morel';
@@ -160,10 +160,13 @@ export default {
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, BUSINESS, { country: t('countryNameFR') });
+    // each feature is switched on in the list itself, so this page has no button that ends it
+    await owner.measure('Features', { fill: (app) => findFeature(app, t, t('featureInputVatTitle')) });
     // Without "Standalone invoices" an accepted quote cannot be invoiced, and only the sheet of that invoice says so.
     await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
       'featureStandaloneInvoicingTitle', 'featureInputVatTitle', 'featureAccountingBookTitle', 'featureBankImportTitle',
       'featurePurchasesTitle', 'featureSupplyExpensesTitle']);
+    await owner.measure('Legal identity', { fill: (app) => typeIdentity(app, t), button: t('commonSave') });
     await registerForVat(owner, t);
     await addCustomer(owner, t, {
       name: CUSTOMER, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',

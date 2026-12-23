@@ -33,6 +33,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
 - Touchez l'icône PDF à côté du mois pour exporter la facture.
@@ -580,7 +581,7 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 
 **Étapes**
 
-1. Dans le plan, marquez l'étage comme loué : sous **Étages**, il indique « Étage loué : ses salles ne se réservent que dans une location ».
+1. Dans le plan, ouvrez **Réservable en entier** sur l'étage et activez **Cet étage nous est loué par quelqu’un d’autre** ; ou activez-le dans **Salles louées**, sous **Étages**. Ses salles ne se réservent alors que dans une location.
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
@@ -934,13 +935,14 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 **Étapes**
 
 1. Ouvrez **Factures** et choisissez **Facture client sans mois**.
-2. Choisissez le client, puis la date de la prestation et l'échéance.
+2. Choisissez le **client**. La liste montre d'abord vos clients à facturer, puis les membres ; à partir de huit noms, vous pouvez chercher par nom ou par ville. **Nouveau client**, la dernière ligne, en ajoute un et revient avec lui déjà choisi. Le nom, l'adresse et le numéro de TVA figurent ensuite sous le champ, puis sur la facture vérifiée ; **Modifier** ouvre la fiche d'où ils viennent. Indiquez ensuite la date de la prestation et l'échéance.
 3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres.
 4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
 5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
 
 **Bon à savoir**
 
+- Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
 - Votre brouillon reste tel quel quand vous redimensionnez la fenêtre ou qu'une vérification est refusée. Si la réponse à **Émettre la facture** n'arrive pas, la même confirmation n'émet jamais une seconde facture : cherchez-la à nouveau.

@@ -25,7 +25,8 @@ RentalPlaceKind? _kindOf(String? wire) {
   return null;
 }
 
-class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRentalRepository {
+class SupabaseSpaceRentalRepository 
+    implements SpaceRentalRepository, SiteRentalRepository, RentalSeriesRepository {
   const SupabaseSpaceRentalRepository(this._client);
 
   final SupabaseClient _client;
@@ -161,6 +162,53 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository, SiteRental
     return (
       reservationId: r.string('reservation_id'),
       endsAt: r.dateTime('ends_at'),
+      amountCents: r.integer('amount_cents'),
+    );
+  }
+
+  /// What both calls of a series are asked with.
+  Map<String, Object?> _seriesParams(RentalSeriesAsk ask) => {
+    'p_workspace_id': ask.workspaceId,
+    'p_kind': ask.place.kind.wire,
+    'p_place_id': ask.place.id,
+    'p_starts_at': ask.startsAt.toUtc().toIso8601String(),
+    'p_unit': ask.unit?.wire,
+    'p_units': ask.units,
+    'p_ends_at': ask.endsAt?.toUtc().toIso8601String(),
+    'p_pattern': ask.repeat.name,
+    // a day of the calendar, not an instant
+    'p_until': ask.until.toIso8601String().substring(0, 10),
+  };
+
+  @override
+  Future<RentalSeriesDates> seriesDates(RentalSeriesAsk ask) async {
+    final answer = await _client.rpc<Object?>('space_rental_series_preview_v1', params: _seriesParams(ask));
+    return RentalSeriesDates([
+      for (final row in JsonReader.of(answer, context: 'rental series dates').requiredList('dates'))
+        if (JsonReader.of(row, context: 'rental series date') case final r)
+          (
+            day: DateTime.parse(r.string('day')),
+            taken: r.isTrue('taken'),
+            amountMinor: r.intOrNull('amount_minor'),
+            vatPercent: r.number('vat_percent'),
+          ),
+    ]);
+  }
+
+  @override
+  Future<RentalSeriesBooked> rentSeries(
+    RentalSeriesAsk ask, {
+    required String requestId,
+    required String customerId,
+  }) async {
+    final answer = await _client.rpc<Object?>(
+      'space_rental_book_series_v1',
+      params: {..._seriesParams(ask), 'p_request_id': requestId, 'p_customer_id': customerId},
+    );
+    final r = JsonReader.of(answer, context: 'rental series');
+    return (
+      booked: r.requiredList('reservations').length,
+      taken: [for (final day in r.requiredList('taken')) DateTime.parse('$day')],
       amountCents: r.integer('amount_cents'),
     );
   }

@@ -2518,6 +2518,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
 - Tap the PDF icon beside the month to export the bill.
@@ -3065,7 +3066,7 @@ The space rents rooms from a lessor, and you want members to book them only whil
 
 **Steps**
 
-1. In the floor plan, mark the floor as rented: under **Floors**, it reads "Rented floor: its rooms are booked only inside a rental".
+1. In the floor plan, open **Bookable as a whole** on the floor and switch on **We rent this floor from someone else**; or switch it on in **Rented rooms**, under **Floors**. Its rooms are then booked only inside a rental.
 2. Open [Purchases](https://fdittgen-png.github.io/deskilo/#/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
@@ -3419,13 +3420,14 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 **Steps**
 
 1. Open **Invoices** and choose **A customer invoice without a month**.
-2. Choose the customer, then the service date and the due date.
+2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
 3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
 **Good to know**
 
+- The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
@@ -4407,10 +4409,12 @@ You rent a level, an office, a table or a seat of your business to a company tha
 **Steps**
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
-2. Open [Rental prices](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. In **Rental prices**, tap **Rent out**, then **Rent out** again on the page that opens; or on the plan, tap the place, then **Rent out**. Both open the same form.
+2. Open [Rooms and rentals](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from the card **Rental prices** on the **Master data** page, and tap the place under **Places and prices**. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the same page, tap **Rent out**; or on the plan, tap the place, then **Rent out**. Both open the same form.
 4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
-5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap **Rent out**.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
+6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
+7. Tap **Rent out**.
 
 **Good to know**
 
@@ -4420,6 +4424,9 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
 - A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: moving or cancelling one leaves the others. A month without that day takes its last day.
+- Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- **Rentals to come** lists the places rented out from now on; tap one to move or cancel it. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
@@ -5668,7 +5675,9 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Good to know**
 
-- Until you choose, new members start at 100% with bookings blocked once the entitlement is used.
+- Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.
+- Set the percentage to 0 and it reads **No plan**: new members then pay no monthly fee.
+- A person you add yourself starts without a plan unless you choose one in the form.
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](#a-members-subscription)
@@ -6222,6 +6231,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 
 **Good to know**
 
+- When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](#reservation-limit) or more than one [simultaneous reservation](#simultaneous-reservations).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -6261,13 +6271,14 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 **Steps**
 
 1. In [Members & plans](https://fdittgen-png.github.io/deskilo/#/members), tap **Add a managed profile**.
-2. Fill in the person's identity and save. The member page then carries a **Managed** chip.
+2. Fill in the person's identity and save. The member page then carries a **Managed** chip. In a space that books places, **Plan** says what the person starts with: **No plan**, unless you choose a level with its price a month.
 3. To correct the details later, open the member page and choose **Edit identity**.
 4. When the person is ready, choose **Hand over to the person**. It creates a personal code bound to this profile.
 5. Changed your mind before the code was used? Choose **Revoke handover**.
 
 **Good to know**
 
+- If your space asks for approval of plan changes, a plan you choose here waits for it too: the person has no plan until it is accepted.
 - Whoever uses the code takes the profile over, with its reservations, invoices and subscription, once you approve the membership.
 - Nobody can send a message to a managed member, because no one would read it.
 - The feature must be switched on in [Features](#a-feature-switch).
@@ -8281,16 +8292,41 @@ You hand the year's invoices and payments to your accountant.
 
 1. Open [Invoice register](https://fdittgen-png.github.io/deskilo/#/invoice-register) and tap **Accounting export**.
 2. In **Export for accounting**, choose a format, such as **FEC (France, required in an audit)**, **SAF-T (XML, international)**, **Accounting CSV**, **Audit trail** or **Year archive (zip)**. The list depends on your country; a few countries add their own, such as **DATEV (Buchungsstapel)**.
-3. In **Before you save**, read the check, then tap **Save file and report**.
+3. In **Before you save**, read the check, then tap **Save file and report**. If you keep a book in DesKilo, the accounting CSV first shows [whether the year adds up](#does-the-period-add-up).
 
 **Good to know**
 
+- With the accounting CSV, differences go out only after you tick that you have seen them. If the books changed since the check, run it again. Its result is in the folder as `period-check.json`.
 - Each format says what it claims. "For your accountant to import and review — not a filing" is not a tax return.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
 
 **See also:** [VAT account](#vat-account) · [The invoice register](#the-invoice-register)
+
+<!-- anchor: user.money.accounting.period-check -->
+### Does the period add up?
+
+**Audience:** Owner · Billing administrator
+
+Before figures go to your accountant, you see whether a period adds up: what customers owed at the start, what moved it, and what they owe at the end.
+
+**Steps**
+
+1. Open [Accounting & VAT](https://fdittgen-png.github.io/deskilo/#/money/accounting) and go to **Does the period add up?**.
+2. Tap the dates to choose another period, then tap **Check this period**. A large business waits a few seconds.
+3. Read the first line, then the table of each currency, then the differences. Tap a line to open its document.
+
+**Good to know**
+
+- Five parts are checked: **Customer balances**, **Entries in the books**, **Provider payments**, **Standing checks** and **Sent to the accountant**. The period adds up only when all five do.
+- **Not checked** means that a part could not be read. It never means that the part is right. Run the check again, or choose a shorter period.
+- **Known and correct** lists what looks unusual and is right, such as a tax that belongs to another month.
+- **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
+- The check only shows. It repairs nothing and books nothing.
+- With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
+
+**See also:** [Accounting exports](#accounting-exports) · [Transfers](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.transfers -->
 ### Transfers: the digital link to your accounting system

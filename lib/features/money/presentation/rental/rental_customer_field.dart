@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../domain/billing_customer.dart';
@@ -80,7 +81,7 @@ class RentalCustomerField extends ConsumerWidget {
               label: l10n.invoicingColCustomer,
               helper: offered.isEmpty ? l10n.billingCustomersEmpty : null,
               value: offered.containsKey(value) ? value : null,
-              items: [for (final c in offered.values) (c.subjectId, c.displayName)],
+              items: [for (final c in offered.values) (c.subjectId, customerNameText(l10n, c.displayName))],
               onChanged: (id) {
                 if (offered[id] case final chosen?) onChanged(chosen);
               },

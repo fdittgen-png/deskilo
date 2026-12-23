@@ -152,11 +152,24 @@ void main() {
       calls++;
       return gate.future;
     }, onDispose: () => disposed++);
+    final name = tester
+        .widget<Text>(
+          find.descendant(
+            of: find.byKey(const ValueKey('save')),
+            matching: find.byType(Text),
+          ),
+        )
+        .data!;
     await tester.tap(find.byKey(const ValueKey('save')));
     await tester.pump();
     expect(
       tester.widget<FilledButton>(find.byKey(const ValueKey('save'))).onPressed,
       isNull,
+    );
+    expect(
+      tester.getSemantics(find.byKey(const ValueKey('save'))).label,
+      name,
+      reason: 'a screen reader still hears which button is at work',
     );
     await tester.tap(find.byKey(const ValueKey('save')), warnIfMissed: false);
     await tester.pump();

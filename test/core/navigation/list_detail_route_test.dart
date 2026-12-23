@@ -4,8 +4,11 @@
 // link to A → Close; a reload with A open; A → B → C by the arrow keys →
 // Back; on a large window (the pane) and on a phone (a page). The list's
 // state (its filter) survives every one of them.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/navigation/list_detail_route.dart';
+import 'package:deskilo/core/ui/adaptive/task_surface.dart';
 import 'package:deskilo/core/ui/kit/list_detail_scaffold.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -291,6 +294,31 @@ void main() {
       await _frames(tester);
       expect(_at(r), '/m');
       expect(_k('over-b'), findsOneWidget);
+    });
+  }
+
+  for (final (before, after) in [(desk, phone), (phone, desk)]) {
+    testWidgets('from ${before.width.toInt()} to ${after.width.toInt()} a form over two open records stays, with what was typed', (tester) async {
+      final r = await _pump(tester, '/x/a', before);
+      unawaited(r.push('/x/b'));
+      await _frames(tester);
+      // from the page a person sees: the list on a desk, the record on a phone
+      final page = tester.element(_k(before == desk ? 'row-b' : 'page-b'));
+      unawaited(
+        showTask<void>(
+          page,
+          size: TaskSize.standard,
+          builder: (_) => const Material(child: TextField(key: ValueKey('typed'))),
+        ),
+      );
+      await _frames(tester);
+      await tester.enterText(_k('typed'), '2 chairs');
+      tester.view.physicalSize = after;
+      await _frames(tester);
+      expect(find.text('2 chairs'), findsOneWidget);
+      tester.view.physicalSize = before;
+      await _frames(tester);
+      expect(find.text('2 chairs'), findsOneWidget);
     });
   }
 }

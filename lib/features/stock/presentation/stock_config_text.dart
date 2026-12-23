@@ -13,6 +13,9 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
 
+/// A place by its own code, then its name when it has one (the address is `stockAddress`).
+String stockPlaceCodeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
+
 /// What a screen saves, for the few reasons that read differently by it.
 enum StockSubject {
   /// An item, a place, a variant, a movement: the stock's own words.

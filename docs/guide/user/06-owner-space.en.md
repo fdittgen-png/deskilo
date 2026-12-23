@@ -126,10 +126,12 @@ You rent a level, an office, a table or a seat of your business to a company tha
 **Steps**
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
-2. Open [Rental prices](app:/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. In **Rental prices**, tap **Rent out**, then **Rent out** again on the page that opens; or on the plan, tap the place, then **Rent out**. Both open the same form.
+2. Open [Rooms and rentals](app:/money/space-rental), under **Sales & collections** or from the card **Rental prices** on the **Master data** page, and tap the place under **Places and prices**. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the same page, tap **Rent out**; or on the plan, tap the place, then **Rent out**. Both open the same form.
 4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
-5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap **Rent out**.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
+6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
+7. Tap **Rent out**.
 
 **Good to know**
 
@@ -139,6 +141,9 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
 - A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: moving or cancelling one leaves the others. A month without that day takes its last day.
+- Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- **Rentals to come** lists the places rented out from now on; tap one to move or cancel it. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
@@ -1387,7 +1392,9 @@ You want everyone who joins to begin with the same subscription and the same rul
 
 **Good to know**
 
-- Until you choose, new members start at 100% with bookings blocked once the entitlement is used.
+- Until you choose, whoever joins by themselves starts at 100% with bookings blocked once the entitlement is used. In a space that books no places they start without a plan.
+- Set the percentage to 0 and it reads **No plan**: new members then pay no monthly fee.
+- A person you add yourself starts without a plan unless you choose one in the form.
 - A member's own subscription is set later, on the member's page.
 
 **See also:** [A member's subscription](help:user.members.subscription)

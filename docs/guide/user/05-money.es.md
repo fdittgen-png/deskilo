@@ -33,6 +33,7 @@ Quiere saber cómo va el mes: lo que ha usado, lo que cuesta y lo que queda por 
 **Conviene saber**
 
 - Una mañana o una tarde reservada cuenta como media jornada, por lo que puede ver valores como 0,5 días.
+- Sin plan, la página dice **No tiene ningún plan** y no muestra cuota mensual ni medias jornadas, solo el saldo y lo que ha usado.
 - La tarjeta indica también la regla de su plan. Con pago por uso muestra siempre la tarifa de los días extra; con las otras dos reglas le indica que pida más a un administrador o compre un paquete cuando haya usado todos sus días.
 - Una línea marcada «pendiente de validación» espera a que alguien la confirme y todavía no se cuenta.
 - Pulse el icono PDF junto al mes para exportar la factura.
@@ -580,7 +581,7 @@ El espacio alquila salas a un arrendador, y quiere que los miembros solo las res
 
 **Pasos**
 
-1. En el plano, marque la planta como alquilada: en **Plantas** aparece «Planta alquilada: sus salas solo se reservan dentro de un alquiler».
+1. En el plano, abra **Reservable en su totalidad** en la planta y active **Otra persona nos alquila esta planta**; o actívelo en **Salas alquiladas**, en **Plantas**. Sus salas solo se reservan entonces dentro de un alquiler.
 2. Abra [Compras](app:/money/purchases), toque **Salas alquiladas** y luego **Alquilar esta sala** en una sala.
 3. Elija el **Arrendador**, el **Primer día** y, si el alquiler termina, el **Último día (opcional)**. Introduzca el **Coste mensual para el espacio** y la **Tarifa por media jornada para un miembro (opcional)**.
 4. Elija quién puede reservar: **Abierta a todos los miembros**, o **Abierta también a estos miembros**, **Abierta también a estos roles** o **Abierta también a estos planes**, cada uno con su tarifa si lo desea.
@@ -934,13 +935,14 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 **Pasos**
 
 1. Abra **Facturas** y elija **Factura de cliente sin mes**.
-2. Elija el cliente, después la fecha del servicio y el vencimiento.
+2. Elija el **cliente**. La lista muestra primero sus clientes de facturación y después los miembros; a partir de ocho nombres puede buscar por nombre o ciudad. **Nuevo cliente**, la última fila, añade uno y vuelve con él ya elegido. El nombre, la dirección y el número de IVA aparecen después bajo el campo y de nuevo en la factura comprobada; **Cambiar** abre la ficha de la que proceden. Indique después la fecha del servicio y el vencimiento.
 3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras.
 4. Elija **Revisar la factura**. La vista previa muestra los importes y el impuesto exactamente como se emitirán, o lo que aún falta.
 5. Elija **Emitir la factura** para confirmar. La factura se numera, se guarda tal como se emitió y se abre.
 
 **Conviene saber**
 
+- El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.

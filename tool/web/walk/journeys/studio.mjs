@@ -60,93 +60,120 @@ function timetable() {
 async function openStudio(owner, t) {
   const classes = [t('featureSessionsTitle')];
   const setup = [...classes, t('navLevelSetup')];
+  const typeClass = async (app, name) => {
+    await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
+    await app.tap(t('servicesNew'));
+    await app.fill(t('servicesName'), name);
+    // The fields of a class unfold while the menu still lies over the form, and what stands below them keeps its old
+    // place for whoever reads the page by its nodes: "Save" lay over the new fields. An empty field above them that
+    // takes the cursor moves its label and has the form laid out anew. So price and duration come after the choice.
+    await app.choose(t('servicesOfferedAs'), t('servicesOfferedClass'));
+    await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // a class with a price needs a pass to book
+    await app.fill(t('servicesDuration'), '60');
+    await app.fill(t('servicesUsualCapacity'), '12');
+  };
+  await owner.measure('Service', { fill: (app) => typeClass(app, FIRST), button: t('commonSave') });
   for (const name of [FIRST, SECOND, LATER]) {
     await owner.step('offers "' + name + '" as a class', async (app) => {
-      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
-      await app.tap(t('servicesNew'));
-      await app.fill(t('servicesName'), name);
-      // The fields of a class unfold while the menu still lies over the form, and what stands below them keeps its old
-      // place for whoever reads the page by its nodes: "Save" lay over the new fields. An empty field above them that
-      // takes the cursor moves its label and has the form laid out anew. So price and duration come after the choice.
-      await app.choose(t('servicesOfferedAs'), t('servicesOfferedClass'));
-      await app.fill(t('servicesPrice'), name === LATER ? '0' : '20.00'); // a class with a price needs a pass to book
-      await app.fill(t('servicesDuration'), '60');
-      await app.fill(t('servicesUsualCapacity'), '12');
+      await typeClass(app, name);
       await app.tap(t('commonSave'));
       await app.see(name);
     });
   }
-  await owner.step('adds a teacher', async (app) => {
+  const typeTeacher = async (app) => {
     await open(app, setup, t('sessionPractitionersTitle'));
     await app.tap(t('sessionPractitionerAdd'));
     await app.fill(t('sessionPractitionerName'), TEACHER);
     for (const name of [FIRST, SECOND, LATER]) await app.tap(name);
+  };
+  await owner.measure('Teacher', { fill: typeTeacher, button: SAVE });
+  await owner.step('adds a teacher', async (app) => {
+    await typeTeacher(app);
     await app.tap(SAVE);
     await app.see(TEACHER);
   });
-  await owner.step('adds a room', async (app) => {
+  const typeRoom = async (app) => {
     await open(app, setup, t('sessionRoomsTitle'));
     await app.tap(t('sessionRoomAdd'));
     await app.fill(t('servicesName'), ROOM);
     await app.fill(t('sessionRoomCapacity'), '12');
+  };
+  await owner.measure('Room', { fill: typeRoom, button: SAVE });
+  await owner.step('adds a room', async (app) => {
+    await typeRoom(app);
     await app.tap(SAVE);
     await app.see(ROOM);
   });
+  const typeEntry = async (app, entry) => {
+    await open(app, classes, t('sessionTimetableTitle'));
+    await app.tap(t('sessionTimetableAdd'));
+    await app.tap(entry.service);
+    await app.tap(TEACHER);
+    await app.tap(ROOM);
+    await app.tap(entry.weekday);
+    await app.tap(fixedWords(t('sessionTimetableStarts')));
+    await pickTime(app, entry.minute);
+    await app.fill(t('sessionTimetableDuration'), entry.duration);
+  };
+  // before the hours of the three classes are worked out: from then on every minute counts
+  await owner.measure('Entry of the timetable', { fill: (app) => typeEntry(app, timetable()[0]), button: SAVE });
   for (const entry of timetable()) {
     await owner.step('puts "' + entry.service + '" on the timetable', async (app) => {
-      await open(app, classes, t('sessionTimetableTitle'));
-      await app.tap(t('sessionTimetableAdd'));
-      await app.tap(entry.service);
-      await app.tap(TEACHER);
-      await app.tap(ROOM);
-      await app.tap(entry.weekday);
-      await app.tap(fixedWords(t('sessionTimetableStarts')));
-      await pickTime(app, entry.minute);
-      await app.fill(t('sessionTimetableDuration'), entry.duration);
+      await typeEntry(app, entry);
       await app.tap(SAVE);
       await app.see('Saved: '); // "Saved: 8 sessions for the coming weeks."
     });
   }
   // A new product starts from the last pass, so every number is typed.
-  for (const { name, kind, sessions, price } of [
+  const products = [
     { name: PASS, kind: 'sessionProductKindPass', sessions: '10', price: '160.00' },
     { name: MEMBERSHIP, kind: 'sessionProductKindMembership', price: '75.00' },
     { name: TRIAL, kind: 'sessionProductKindTrial', sessions: '1', price: '10.00' },
-  ]) {
-    await owner.step('sells "' + name + '" from now on', async (app) => {
-      await open(app, setup, t('sessionProductsTitle'));
-      await app.tap(t('sessionProductAdd'));
-      await app.tap(t(kind));
-      await app.fill(t('servicesName'), name);
-      if (sessions) {
-        await app.fill(t('sessionProductSessions'), sessions);
-        await app.fill(t('sessionProductValidity'), '180');
-      }
-      await app.fill(t('servicesPrice'), price);
+  ];
+  const typeProduct = async (app, { name, kind, sessions, price }) => {
+    await open(app, setup, t('sessionProductsTitle'));
+    await app.tap(t('sessionProductAdd'));
+    await app.tap(t(kind));
+    await app.fill(t('servicesName'), name);
+    if (sessions) {
+      await app.fill(t('sessionProductSessions'), sessions);
+      await app.fill(t('sessionProductValidity'), '180');
+    }
+    await app.fill(t('servicesPrice'), price);
+  };
+  await owner.measure('Pass', { fill: (app) => typeProduct(app, products[0]), button: SAVE });
+  for (const product of products) {
+    await owner.step('sells "' + product.name + '" from now on', async (app) => {
+      await typeProduct(app, product);
       await app.tap(SAVE);
-      await app.see(name);
+      await app.see(product.name);
     });
   }
 }
 
 /**
- * Checks [client] in to the class [service] as somebody who walks in; [isNew] adds the person. At this width a class of
- * the roster says that it is a progress bar, not a button, so it is opened by a click on its words.
+ * Fills in that [client] walks in to the class [service]; [isNew] adds the person. At this width a class of the roster
+ * says that it is a progress bar, not a button, so it is opened by a click on its words.
  */
+async function typeWalkIn(app, t, service, client, isNew) {
+  await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
+  await app.see(service);
+  await app.click(service);
+  await app.tap(t('sessionAddClientAction'));
+  await app.fill(t('sessionClientSearch'), client.first);
+  if (isNew) {
+    await app.tap(t('sessionClientNew'));
+    await app.fill(t('personalInfoFirstName'), client.first);
+    await app.fill(t('billingCustomerLastName'), client.last);
+  } else {
+    await app.tap(nameOf(client));
+  }
+}
+
+/** Checks [client] in as typeWalkIn types it. */
 async function walkIn(owner, t, service, client, isNew) {
   await owner.step('checks ' + nameOf(client) + ' in to "' + service + '"', async (app) => {
-    await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
-    await app.see(service);
-    await app.click(service);
-    await app.tap(t('sessionAddClientAction'));
-    await app.fill(t('sessionClientSearch'), client.first);
-    if (isNew) {
-      await app.tap(t('sessionClientNew'));
-      await app.fill(t('personalInfoFirstName'), client.first);
-      await app.fill(t('billingCustomerLastName'), client.last);
-    } else {
-      await app.tap(nameOf(client));
-    }
+    await typeWalkIn(app, t, service, client, isNew);
     await app.tap(t('sessionWalkInSubmit'));
     await app.see(fixedWords(t('sessionWalkInDone')));
   });
@@ -155,12 +182,21 @@ async function walkIn(owner, t, service, client, isNew) {
 /** Sells each client what they came for. The first class was their first visit: only who has visited can buy here. */
 async function sellPasses(owner, t) {
   for (const client of SALES) await walkIn(owner, t, FIRST, client, true);
+  // after the walk-ins, which the class takes only for half an hour; the form for one more person is the same
+  await owner.measure('Walk-in of a new client', {
+    fill: (app) => typeWalkIn(app, t, FIRST, { first: 'Ines', last: 'Caron' }, true), button: t('sessionWalkInSubmit'),
+  });
+  const chooseProduct = async (app, client) => {
+    await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
+    await app.tap(nameOf(client));
+    await app.tap(t('deskTaskSell'));
+    await app.choose(t('deskTaskProduct'), client.product);
+  };
+  // the sheet's own button says the same as the one that opened it
+  await owner.measure('Sale of a pass', { fill: (app) => chooseProduct(app, SALES[0]), button: t('deskTaskSell') });
   for (const client of SALES) {
     await owner.step('sells "' + client.product + '" to ' + nameOf(client), async (app) => {
-      await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
-      await app.tap(nameOf(client));
-      await app.tap(t('deskTaskSell'));
-      await app.choose(t('deskTaskProduct'), client.product);
+      await chooseProduct(app, client);
       await app.tap(t('deskTaskSell')); // the sheet's own button says the same
       await app.see(t('deskTaskSold').split('{name}')[1].replace(/^\.\s*/, '')); // "The invoice has been issued."
     });

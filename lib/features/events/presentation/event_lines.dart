@@ -16,6 +16,7 @@ import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
 import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
+import 'event_person_name.dart';
 import 'event_session_request_line.dart';
 import 'event_session_room_line.dart';
 import 'event_sole_decision_line.dart';
@@ -46,7 +47,7 @@ String eventLine(
   // #5002 -- a day the sentence names is written as the page writes dates
   AppFormat? format,
 }) {
-  final actor = names[event.actorMemberId] ?? '';
+  final actor = event.actorMemberId.isEmpty ? '' : eventPersonName(l10n, names, event.actorMemberId);
   final target = targets[event.payloadTargetId] ?? '';
   final cents = event.payload['amount_cents'] as int?;
   final amount = cents == null ? '' : currency.formatMinor(cents);
@@ -97,7 +98,7 @@ String eventLine(
           l10n.localeName,
           '${event.payload['role_key']}',
         );
-        final member = names[event.subjectMemberId] ?? '';
+        final member = eventPersonName(l10n, names, event.subjectMemberId);
         return event.payload['assign'] == true
             ? (l10n.eventRoleGiven(actor, role, member))
             : (l10n.eventRoleTakenBack(actor, role, member));
@@ -140,7 +141,7 @@ String eventLine(
         ),
     (EventType.priceNegotiation, _) => l10n.eventPriceNegotiationLine(
           actor,
-          names[event.subjectMemberId] ?? '',
+          eventPersonName(l10n, names, event.subjectMemberId),
           [
             if (event.payload['subscription_pct'] != null)
               ratePercentText(event.payload['subscription_pct'] as num, locale: currency.locale),
@@ -182,7 +183,7 @@ String eventLine(
   // it lands on; other types only when an admin acted for someone else.
   // #2085 — a role given or taken back already names its member.
   if (_appendsSubject(event)) {
-    final subject = names[event.subjectMemberId] ?? '';
+    final subject = eventPersonName(l10n, names, event.subjectMemberId);
     line = l10n.eventLineForSubject(line, subject);
   }
   return line;
@@ -459,7 +460,7 @@ String _paymentAttemptUnreadableLine(
   Map<String, String> names,
   MoneyFormat currency,
 ) {
-  final member = names['${event.payload['member_id'] ?? ''}'] ?? '';
+  final member = eventPersonName(l10n, names, '${event.payload['member_id'] ?? ''}');
   final cents = (event.payload['amount_cents'] as num?)?.toInt();
   final amount = cents == null ? '' : currency.formatMinor(cents);
   final provider = '${event.payload['provider'] ?? ''}';

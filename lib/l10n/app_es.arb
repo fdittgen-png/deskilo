@@ -3653,6 +3653,10 @@
   "@billMonthRemaining": {
     "description": "Bill invoice card: what every document of the month still owes in all (#4957)"
   },
+  "billNoPlan": "No tiene ningún plan",
+  "@billNoPlan": {
+    "description": "My finances: said to a member who has no plan"
+  },
   "billOpenPositions": "Partidas pendientes",
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
@@ -6284,6 +6288,7 @@
   "customerSupplierPickTitle": "¿Qué proveedor es este cliente?",
   "customerSupplierQuestion": "¿Este cliente es también uno de sus proveedores?",
   "customerSupplierSuggested": "Mismo nombre que el cliente",
+  "customerWithoutName": "Cliente sin nombre",
   "dashboardTrendDown": "Baja",
   "dashboardTrendFlat": "Sin cambios",
   "dashboardTrendUp": "Sube",
@@ -7376,10 +7381,15 @@
   "discoveryStartBody": "Escriba una ciudad, un servicio o un nombre.",
   "discoveryStartTitle": "¿Qué busca?",
   "discoveryView": "Ver",
+  "documentBuyerChange": "Cambiar",
+  "documentBuyerNoAddress": "Aún sin dirección",
+  "documentCustomerNew": "Nuevo cliente",
+  "documentCustomersNoneFound": "Nadie encontrado.",
   "documentLanguageFollows": "Sigue el idioma de la aplicación",
   "documentLanguageHint": "Los recordatorios, los documentos y los mensajes push se redactan en este idioma. Una vez que elija uno, cambiar el idioma de la aplicación ya no lo modifica.",
   "documentLanguageTitle": "Idioma de cartas y notificaciones",
   "documentLineIncomplete": "la línea {number} no está completa",
+  "documentMembersHeading": "Miembros",
   "documentNoVatExempt": "la venta está exenta",
   "@documentNoVatExempt": {
     "description": "reason in documentNoVatLine: an exempt sale without a frozen legal wording"
@@ -8992,6 +9002,7 @@
       }
     }
   },
+  "eventPersonUnknown": "Persona desconocida",
   "eventPriceNegotiationItems": "{count, plural, one{1 artículo} other{{count} artículos}}",
   "eventPriceNegotiationLine": "{actor} propone condiciones para {member}: {terms}",
   "eventPrivacyIncident": "Se registró un incidente de privacidad: {kind, select, data_breach{una filtración de datos} wrong_invoice{una factura errónea} other{otro incidente}}. {note}",
@@ -11278,6 +11289,10 @@
   "financesWithdrawTitle": "¿Retirar este pago?",
   "financesWithdrawn": "Pago retirado. Sus facturas se pueden pagar de nuevo.",
   "financesYourCredit": "Su saldo a favor",
+  "firstPlanHelper": "La persona empieza con este plan. Puede cambiarlo más tarde.",
+  "@firstPlanHelper": {
+    "description": "under the choice of plan of a person the desk adds"
+  },
   "formErrorSummaryGoTo": "Ir al primer problema",
   "formErrorSummaryTitle": "{count, plural, one{1 campo requiere su atención} other{{count} campos requieren su atención}}",
   "frEReportingBlocked": "El e-reporting de Francia no se escribió: estos documentos no se pueden clasificar con lo que congelaron al emitirse: {documents}. Registre la condición del cliente y corríjalos con una factura rectificativa y una factura nueva; los originales nunca se modifican.",
@@ -11650,11 +11665,17 @@
   "guideStart": "Iniciar la guía",
   "guideStartNotRunnable": "Esta guía nombra pasos que esta versión de la aplicación no conoce; puede leerse, no seguirse.",
   "guideStartRefused": "Esta guía no puede iniciarse aquí: inicie sesión y active la grabadora de tareas en este espacio.",
+  "handoffAcceptDifferences": "He visto las diferencias y envío el archivo con ellas.",
+  "handoffAcceptUnchecked": "Enviar el archivo sin una comprobación completa. El archivo lo indica.",
   "handoffAmountOutOfRange": "{number}: un total demasiado grande para transmitirse con exactitud",
   "handoffBlocked": "Este archivo no puede entregarse hasta que se corrija el origen.",
   "handoffChanged": "Las facturas cambiaron mientras las revisaba. Vuelva a exportar para ver las cuentas actuales.",
+  "handoffCheckAgain": "Repita la comprobación antes de guardar el archivo.",
+  "handoffCheckFailed": "No se pudo leer la comprobación. Repítala.",
+  "handoffCheckOutdated": "Los libros han cambiado desde esta comprobación. Repítala.",
   "handoffDuplicate": "{number}: aparece dos veces en el origen",
   "handoffExcludedSettlements": "{count, plural, one{1 resumen de liquidación omitido: sus facturas ya figuran} other{{count} resúmenes de liquidación omitidos: sus facturas ya figuran}}",
+  "handoffFirstTime": "{count, plural, one{1 documento sale por primera vez.} other{{count} documentos salen por primera vez.}}",
   "handoffIncluded": "{count, plural, one{1 documento en el archivo} other{{count} documentos en el archivo}}",
   "handoffIssued": "Emitidas",
   "handoffMissingCurrency": "{number}: sin moneda",
@@ -16251,6 +16272,15 @@
   "@managedProfileIntro": {
     "description": "#887 managed profiles: managedProfileIntro"
   },
+  "managedProfilePlanWaits": "Perfil gestionado creado. El plan del {share} espera una aprobación.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "managedProfileRevoke": "Revocar la entrega",
   "@managedProfileRevoke": {
     "description": "#887 managed profiles: managedProfileRevoke"
@@ -17875,6 +17905,10 @@
   "@newMemberDefaultsUnset": {
     "description": "#1294 shown when nothing is configured, naming the product defaults"
   },
+  "newMemberDefaultsUnsetNoPlan": "Nada elegido: los nuevos miembros empiezan sin plan.",
+  "@newMemberDefaultsUnsetNoPlan": {
+    "description": "new members: nothing is configured and the business books no places"
+  },
   "newMemberOverageBlocked": "Bloqueado al agotarse",
   "@newMemberOverageBlocked": {
     "description": "#1294 overage policy: blocked once the entitlement is used"
@@ -17907,6 +17941,10 @@
         "type": "String"
       }
     }
+  },
+  "newMembersStartWithoutPlan": "Empiezan sin plan.",
+  "@newMembersStartWithoutPlan": {
+    "description": "setup, new members: what somebody who joins starts with"
   },
   "nfcConfigChecking": "Comprobando…",
   "nfcConfigDeviceOff": "El NFC está desactivado en los ajustes de Android de este dispositivo — actívelo para leer tarjetas RFID.",
@@ -19021,6 +19059,75 @@
   "pendingLastChecked": "Última comprobación {time}",
   "pendingNotUpdated": "Estado no actualizado — no se pudo contactar con el servidor. Su solicitud no ha cambiado.",
   "pendingStillWaiting": "Sigue pendiente de aprobación.",
+  "periodCheckAgain": "Repetir la comprobación",
+  "periodCheckBlockAccount": "La cuenta definida para {role} no se puede usar.",
+  "periodCheckBlockIssuer": "Los documentos sin sede quedan fuera de los libros, el primero {subject}.",
+  "periodCheckBlockRate": "No hay tipo de cambio registrado para {subject}.",
+  "periodCheckBlockRole": "No hay cuenta definida para {role}.",
+  "periodCheckBlockTax": "Un impuesto de {subject} no está clasificado.",
+  "periodCheckBlockUnbalanced": "Las partes de {subject} no suman su total.",
+  "periodCheckCaptured": "{provider}: {amount} del {date} se cobraron y faltan en la cuenta del cliente.",
+  "periodCheckCapturedElsewhere": "Un proveedor de pago cobró un pago que falta en la cuenta del cliente.",
+  "periodCheckChanged": "Los libros han cambiado desde la comprobación del {when}. Este es el nuevo resultado.",
+  "periodCheckChangedAfterSent": "{number} cambió el {date}, después de enviarse.",
+  "periodCheckClean": "El periodo cuadra.",
+  "periodCheckCleanNotLogged": "Todo lo que se puede comprobar cuadra. Lo que se envió al contable no se registra aquí.",
+  "periodCheckClosing": "Pendiente al final",
+  "periodCheckCreditDoesNotAddUp": "Dinero recibido de un cliente: los movimientos no explican lo que queda. {amount} sin explicar.",
+  "periodCheckDifferences": "{count, plural, one{1 diferencia que revisar} other{{count} diferencias que revisar}}",
+  "periodCheckDoesNotAddUp": "{number}: los movimientos no explican lo que queda pendiente al final. {amount} sin explicar.",
+  "periodCheckEntryElsewhere": "Un apunte de una cuenta de cliente pertenece a otro negocio.",
+  "periodCheckExtraPayment": "{number}: un pago adicional no coincide con el dinero recibido.",
+  "periodCheckFailed": "No se pudo leer la comprobación. Repítala o elija un periodo más corto.",
+  "periodCheckIntro": "Compara lo que los clientes debían al principio, lo que cambió y lo que deben al final. Solo muestra; no cambia nada.",
+  "periodCheckInvoiceElsewhere": "{number}: su cliente pertenece a otro negocio.",
+  "periodCheckKnown": "Conocido y correcto",
+  "periodCheckLateVat": "{number}: una corrección de IVA de {amount} cuenta en este periodo.",
+  "periodCheckLateVatPurchase": "Una compra: una corrección de IVA de {amount} cuenta en este periodo.",
+  "periodCheckMatchAmount": "{number}: el importe marcado como pagado no es el del pago.",
+  "periodCheckMatchElsewhere": "{number}: su pago pertenece a otro negocio.",
+  "periodCheckMoveCredited": "Abonos",
+  "periodCheckMoveGrouped": "Pasado a una factura agrupada",
+  "periodCheckMoveInvoiced": "Facturado",
+  "periodCheckMoveOther": "Otros cambios",
+  "periodCheckMoveOverpaid": "Pagado de más",
+  "periodCheckMovePaid": "Pagado",
+  "periodCheckMoveRefunded": "Abonos liquidados",
+  "periodCheckMoveReopened": "Pago deshecho",
+  "periodCheckMoveVoided": "Anulado",
+  "periodCheckMoveWrittenOff": "Dado por perdido",
+  "periodCheckNeverSent": "{number} aún no se ha enviado.",
+  "periodCheckNoNumber": "Un documento",
+  "periodCheckNoPosting": "{number} ({amount}) no tiene asiento contable.",
+  "periodCheckNotChecked": "No se pudo comprobar todo. Esto no significa que el periodo cuadre.",
+  "periodCheckNotLogged": "Este negocio no registra los archivos que entrega, porque los periodos contables y los sistemas contables están desactivados. No se comprueba si cada documento se envió. Es un ajuste, no un error.",
+  "periodCheckNothing": "No hay importes en este periodo.",
+  "periodCheckOpening": "Pendiente al principio",
+  "periodCheckOtherSite": "{number} está en los libros de otra sede.",
+  "periodCheckOtherSites": "{count, plural, one{Se incluye 1 documento de otra sede: {amount} al final.} other{Se incluyen {count} documentos de otras sedes: {amount} al final.}}",
+  "periodCheckPartChecks": "Controles permanentes",
+  "periodCheckPartExports": "Enviado al contable",
+  "periodCheckPartFailed": "Esta parte no se pudo comprobar. Repita la comprobación.",
+  "periodCheckPartPostings": "Asientos contables",
+  "periodCheckPartProvider": "Pagos de proveedores de pago",
+  "periodCheckPartReceivables": "Saldos de clientes",
+  "periodCheckPeriodChange": "Cambiar el periodo",
+  "periodCheckReadAt": "Comprobado el {when}",
+  "periodCheckReconstructed": "Algunas cifras son anteriores al registro de cambios. Se obtuvieron de los documentos.",
+  "periodCheckRun": "Comprobar este periodo",
+  "periodCheckRunning": "Comprobando el periodo…",
+  "periodCheckScope": "Los saldos de clientes, los pagos de proveedores de pago y los controles permanentes abarcan todo el negocio. Los asientos y las exportaciones abarcan solo {site}.",
+  "periodCheckSeeProvider": "{count, plural, one{1 pago figura en los pagos de proveedores de pago.} other{{count} pagos figuran en los pagos de proveedores de pago.}}",
+  "periodCheckShorter": "Elegir un periodo más corto",
+  "periodCheckShowAll": "{count, plural, one{Mostrar 1 línea} other{Mostrar las {count} líneas}}",
+  "periodCheckStateClean": "Cuadra",
+  "periodCheckStateNotChecked": "No comprobado",
+  "periodCheckStateNotLogged": "No registrado",
+  "periodCheckTaxOtherMonth": "{number}: {amount} de impuesto corresponden a otro mes.",
+  "periodCheckTitle": "¿Cuadra el periodo?",
+  "periodCheckUnchanged": "Nada ha cambiado desde la comprobación del {when}.",
+  "periodCheckUnknown": "Algo que esta versión de la aplicación no conoce. Cuenta como no comprobado; actualice la aplicación.",
+  "periodCheckUnspent": "Recibido y aún sin usar: {opening} al principio, {closing} al final",
   "periodReservationsEmpty": "Ninguna reserva en estos meses.",
   "periodReservationsLevel": "Solo en {level}",
   "periodReservationsTitle": "Reservas de {period}",
@@ -19410,6 +19517,30 @@
   "planIncludedHelper": "Dejar vacío para ilimitado",
   "planIncludedLabel": "Medias jornadas incluidas",
   "planLevelLabel": "Planta",
+  "planLevelMonth": "{share} · {amount} al mes",
+  "@planLevelMonth": {
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planLevelMonthVat": "{share} · {amount} al mes, IVA incluido",
+  "@planLevelMonthVat": {
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "planLevelTooltip": "Planta",
   "planListViewTooltip": "Vista de lista",
   "planMakeNotReservable": "Hacer no reservable",
@@ -19419,6 +19550,10 @@
   "planNameLabel": "Nombre",
   "planNoLevels": "El espacio aún no tiene plano.",
   "planNoSeats": "Esta planta aún no tiene asientos.",
+  "planNone": "Sin plan",
+  "@planNone": {
+    "description": "a choice of plan: the person has no plan"
+  },
   "planNowButton": "Ahora",
   "planOccupiedBy": "Ocupado por {name}",
   "planOverageLabel": "Precio por media jornada extra",
@@ -23992,7 +24127,7 @@
   "@roomRentInvalid": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Planta alquilada: sus salas solo se reservan dentro de un alquiler",
+  "roomRentLevelExternal": "Otra persona nos alquila esta planta",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },
@@ -27476,6 +27611,7 @@
   "spaceQrSizeLabel": "Tamaño del código QR",
   "spaceRatingClear": "Sin valoración",
   "spaceRentalAddLine": "Añadir un precio",
+  "spaceRentalAllTaken": "Todas las fechas están ocupadas. Elija otro horario u otro espacio.",
   "spaceRentalAmount": "{line} = {amount}",
   "spaceRentalAmountVat": "{line} = {amount} IVA {rate} incluido (neto {net})",
   "spaceRentalBadBand": "Un tramo empieza en 1 o más y termina en su inicio o después.",
@@ -27486,6 +27622,10 @@
   "spaceRentalBandsOverlap": "Dos tramos de precio de este espacio se solapan para la misma unidad. Haz que cada tramo empiece después de que termine el anterior.",
   "spaceRentalChoosePlace": "Elija lo que alquila.",
   "spaceRentalCustomerGone": "Este cliente está archivado o ya no es un cliente de facturación.",
+  "spaceRentalDates": "{count, plural, one{{count} fecha} other{{count} fechas}}",
+  "spaceRentalDatesNoPrice": "Sin tarifa de alquiler para esta duración el: {dates}",
+  "spaceRentalDatesTaken": "{taken, plural, one{{taken} de {all} fechas está ocupada} other{{taken} de {all} fechas están ocupadas}}: {dates}",
+  "spaceRentalDatesWait": "Elija el último día para ver las fechas y el precio.",
   "spaceRentalDone": "Alquilado a {customer}; el precio se carga en su cuenta.",
   "spaceRentalEndNotAfterStart": "Elija un final posterior al inicio.",
   "spaceRentalEnds": "Termina {when}",
@@ -27518,10 +27658,13 @@
   "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
   "spaceRentalOwnFloor": "La planta es nuestra",
   "spaceRentalPageHint": "Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.",
+  "spaceRentalPageTitle": "Espacios y alquileres",
   "spaceRentalPastDay": "Elija hoy o un día posterior.",
   "spaceRentalPerHalfDay": "Por media jornada",
+  "spaceRentalPlaceColumn": "Espacio",
   "spaceRentalPlaceSearch": "Buscar un espacio",
   "spaceRentalPlaceToRent": "Espacio de alquiler",
+  "spaceRentalPlacesAndPrices": "Espacios y tarifas",
   "spaceRentalPriceChanged": "El precio ha cambiado mientras tanto. Compruebe el nuevo precio y después alquile.",
   "spaceRentalPriceWaits": "Elija un espacio y un horario para ver el precio.",
   "spaceRentalPrices": "Se cobra el total más bajo de estas tarifas para el tiempo elegido: {prices}",
@@ -27531,11 +27674,23 @@
   "spaceRentalRecordLease": "Registrar el contrato",
   "spaceRentalRemoveLine": "Quitar este precio",
   "spaceRentalRentOut": "Alquilar",
+  "spaceRentalRentedFloors": "Plantas alquiladas",
+  "spaceRentalRepeatBeforeStart": "Elija un último día que no sea anterior al primero.",
+  "spaceRentalRepeatMonthly": "Cada mes",
+  "spaceRentalRepeatOverlap": "Este alquiler dura más que el tiempo hasta la fecha siguiente. Elija una duración más corta o repítalo con menos frecuencia.",
+  "spaceRentalRepeatTooMany": "{count, plural, one{Se puede alquilar como máximo {count} fecha a la vez.} other{Se pueden alquilar como máximo {count} fechas a la vez.}} Elija un último día anterior.",
+  "spaceRentalRepeatUntil": "Último día",
+  "spaceRentalRepeats": "Se repite",
   "spaceRentalRoomMembersOnly": "{place} está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.",
+  "spaceRentalSeriesDone": "{count, plural, one{{count} fecha alquilada} other{{count} fechas alquiladas}} a {customer}; el precio de cada una se carga en su cuenta.",
+  "spaceRentalSeriesLeftOut": "No reservadas, el espacio está ocupado: {dates}",
+  "spaceRentalSeriesRefused": "{date}: {reason} No se reservó ninguna fecha.",
   "spaceRentalSetPrice": "Fijar la tarifa",
   "spaceRentalShowUnpriced": "Mostrar los espacios sin tarifa",
   "spaceRentalTaken": "Este espacio ya está reservado durante parte de este tiempo.",
   "spaceRentalTaskTitle": "Alquilar {place}",
+  "spaceRentalToCome": "Próximos alquileres",
+  "spaceRentalToComeNone": "Ningún alquiler próximo.",
   "spaceRentalUnitFlat": "reserva",
   "spaceRentalUnitHalfDay": "media jornada",
   "spaceRentalUnitMonth": "mes",
@@ -27543,6 +27698,8 @@
   "spaceRentalUnitWeek": "semana",
   "spaceRentalUnitYear": "año",
   "spaceRentalUsesParent": "Toma los precios de {parent}",
+  "spaceRentalWeRent": "Tomamos en alquiler",
+  "spaceRentalWeRentOut": "Damos en alquiler",
   "spaceRentalWholeFloor": "Toda la planta",
   "spaceRentalWholeSite": "Sede completa",
   "spaceRentalWithoutPrice": "Sin tarifa",
@@ -32502,6 +32659,56 @@
     "description": "#2359: ukOptionToTaxReference"
   },
   "unblockAction": "Desbloquear",
+  "unchosenPlansClear": "Quitar estos planes",
+  "@unchosenPlansClear": {
+    "description": "members: button, takes away the plans nobody chose"
+  },
+  "unchosenPlansCleared": "{count, plural, one{1 persona ya no tiene plan.} other{{count} personas ya no tienen plan.}}",
+  "@unchosenPlansCleared": {
+    "description": "members: after the plans were taken away",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unchosenPlansExplain": "Estas personas recibieron un plan al ser añadidas. Si quita los planes, los meses ya facturados no cambian.",
+  "@unchosenPlansExplain": {
+    "description": "above the list of people with a plan nobody chose"
+  },
+  "unchosenPlansLine": "{count, plural, one{1 persona tiene un plan que nadie eligió: {amount} al mes} other{{count} personas tienen un plan que nadie eligió: {amount} al mes}}",
+  "@unchosenPlansLine": {
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unchosenPlansNotCleared": "Los planes siguen ahí. Inténtelo de nuevo.",
+  "@unchosenPlansNotCleared": {
+    "description": "members: the plans could not be taken away"
+  },
+  "unchosenPlansSee": "Verlos",
+  "@unchosenPlansSee": {
+    "description": "members: button, lists the people with a plan nobody chose"
+  },
+  "unchosenPlansTitle": "Planes que nadie eligió",
+  "@unchosenPlansTitle": {
+    "description": "title of the list of people with a plan nobody chose"
+  },
+  "unchosenPlansWaiting": "{count, plural, one{1 cambio espera una decisión.} other{{count} cambios esperan una decisión.}}",
+  "@unchosenPlansWaiting": {
+    "description": "members: changes of plan that wait for a decision",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "unitConversionAuthored": "Escrita por usted",
   "@unitConversionAuthored": {
     "description": "#4479 a conversion written by a person"

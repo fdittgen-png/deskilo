@@ -17,11 +17,22 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
   A journey is told (`live`): what another person does then shows after a reload. To see it arrive by itself, start the
   stack with `enabled = true` under `[realtime]`, and leave that change out of the commit.
+- The forms of a journey are measured at 390x844, 768x1024 and 1440x900 (`sizes.mjs`): no control outside the window,
+  nothing that scrolls sideways, the button within reach, at 390 every control at least 44 pixels wide and high, and what
+  was typed still there at the end. A control that a list cuts at its edge is measured after scrolling on.
+- That happens in a second window of the same person, which fills the form in and never presses its button. The journey's
+  own window keeps its size: a form that has been through other sizes may no longer save, and all that comes after it
+  would stay unseen. The second one says it is a tablet: the app makes its buttons smaller on a computer, however narrow
+  the window.
+- A fault of size does not stop the journey, but it turns it red, and so does a form that cannot be opened or measured.
+  One with an open issue is listed in `KNOWN`.
 - A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, the words each page showed
   at that moment, without what stood in its fields, and the buttons and fields it held out of view) and per person a picture, the
-  server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.
+  server calls with their times, and a trace; the second window of a person is "<person>-tablet": `npx --prefix tool/web playwright show-trace <file>`.
 - `--go-on` takes the next steps after one that failed and reports each (`failure-2.txt`, ...). It is for journeys that no
   longer fit the app: one run then shows more than the first difference. The verdict stays that of the first failure.
+- Every night `.github/workflows/browser-walk.yml` walks all journeys, each in a job of its own, a red one twice; the summary
+  of the run has a line for each (`summary.mjs`). Started by hand it takes the names of journeys, and walks only those. A new file in `journeys/` is in it without another change.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.
 
 ## Add a journey
@@ -37,7 +48,10 @@ export default {
       await app.tap(t('overviewTitle'));        // a control, by the words on it
       await app.see(t('overviewNeedsAttention'));
     });
+    const type = (app) => app.fill('Name', 'Ada');
+    await seller.measure('Booking', { fill: type, button: 'Book' });  // its sizes; saves nothing
     await seller.step('books a taken seat', async (app) => {
+      await type(app);
       await app.tap('Book');
     }, { announce: [{ status: 400, path: /rpc\/book/ }] });  // a refusal the step is about
     await buyer.expectAmount('Total', 373680);  // cents, worked out by hand, never read from the app
@@ -45,6 +59,12 @@ export default {
 };
 ```
 
+To see what the app does when the server fails, a step asks for it: `const away = await seller.meet(/rpc\/save$/, { status:
+503 })` refuses that call, `{ late: 30000 }` answers it 30 seconds late, and `await away.over()` ends it. Only these calls
+are no fault of the step (`journeys/trouble.mjs`).
+
+- `measure` starts from the front door of the app, so `fill` opens the page of the form first. Take it before the step
+  that saves the form, and use the same function in both.
 - `t(key, {name: value})` gives the English words of the app (`lib/l10n/app_en.arb`).
 - A control that cannot be found has no accessible name. That is a fault of the app: file it, add no test id.
 - `t` also fills in a plural: `t('deskCustomersSessionsLeft', { name: 'Pass', left: 9 })`.

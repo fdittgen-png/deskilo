@@ -108,14 +108,14 @@ class _OutcomeNote extends StatelessWidget {
             spacing: AppSpacing.sm,
             children: [
               for (final p in last.choices)
-                ActionChip(key: ValueKey('stock-scan-place-${p.id}'), label: Text(p.path.isEmpty ? p.name : p.path), onPressed: () => feed.choosePlace(p)),
+                ActionChip(key: ValueKey('stock-scan-place-${p.id}'), label: Text(p.title), onPressed: () => feed.choosePlace(p)),
             ],
           ),
         ],
       ),
       ScanOutcome.alreadyRead => Text(l10n.stockScanAlreadyRead(last.code ?? ''), key: const ValueKey('stock-scan-already-read')),
       ScanOutcome.refused => Text(
-        last.place == null ? l10n.stockScanRefusedCode(last.code ?? '') : l10n.stockScanRefusedPlace(last.place!.name),
+        last.place == null ? l10n.stockScanRefusedCode(last.code ?? '') : l10n.stockScanRefusedPlace(last.place!.title),
         key: const ValueKey('stock-scan-refused'),
       ),
       _ => const SizedBox.shrink(),
