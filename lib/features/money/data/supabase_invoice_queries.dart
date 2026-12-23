@@ -232,6 +232,23 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
   }
 
   @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    final raw = await _client.rpc<Object?>(
+      'preview_invoices_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_period': period,
+        'p_member_ids': memberIds,
+      },
+    );
+    return decodeMonthPreviews(raw);
+  }
+
+  @override
   Future<Map<String, ({int count, DateTime last})>> fetchInvoiceReminders(
     String workspaceId,
   ) async {

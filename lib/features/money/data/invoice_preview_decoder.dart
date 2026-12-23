@@ -14,6 +14,9 @@ library;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/trace/trace_logger.dart';
+import '../domain/invoice_queries.dart' show InvoicePreview, MonthPreviews;
+
 const _context = 'preview_invoice';
 
 /// The largest integer a JSON number carries without losing a unit
@@ -56,6 +59,34 @@ String _describe(Object? value) =>
     lines: List.unmodifiable(lines),
     totalCents: _exactWholeNumber(reader.raw('total_cents'), key: 'total_cents'),
   );
+}
+
+/// Decodes the raw answer of `preview_invoices_v1`. A person the server could not compute, or whose bill has a shape
+/// this app cannot read, is in `failed` and leaves the others readable; an answer whose list or a person in it cannot
+/// be read at all is a [JsonShapeException], since nobody could say who is missing from it.
+MonthPreviews decodeMonthPreviews(Object? raw) {
+  const context = 'preview_invoices_v1';
+  final members = JsonReader.of(raw, context: context).raw('members');
+  if (members is! List) {
+    throw JsonShapeException(context, 'members', 'List', _describe(members));
+  }
+  final bills = <String, InvoicePreview>{};
+  final failed = <String>{};
+  for (final item in members) {
+    final member = JsonReader.of(item, context: '$context.members');
+    final id = member.string('member_id');
+    if (member.raw('failed') == true) {
+      failed.add(id);
+      continue;
+    }
+    try {
+      bills[id] = decodeInvoicePreview(item);
+    } on JsonShapeException catch (e, st) {
+      TraceLogger.instance.warn('invoicing', 'a bill of the month cannot be read', error: e, stackTrace: st);
+      failed.add(id);
+    }
+  }
+  return (bills: bills, failed: failed);
 }
 
 InvoiceLine _decodeLine(JsonReader line) => InvoiceLine(
