@@ -52,11 +52,11 @@
       }
     }
   },
-  "bookingUseGranted": "Uses {count} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}",
+  "bookingUseGranted": "Uses {taken} of {left, plural, one{{left} extra half-day} other{{left} extra half-days}}",
   "@bookingUseGranted": {
-    "description": "under a booking not made yet: what it takes of the extra half-days granted for the month; count is the share taken, the noun agrees with left [not a count: count]",
+    "description": "under a booking not made yet: what it takes of the extra half-days granted for the month; taken is the share of it, the noun agrees with left [not a count: taken]",
     "placeholders": {
-      "count": {
+      "taken": {
         "type": "int"
       },
       "left": {
@@ -64,11 +64,11 @@
       }
     }
   },
-  "bookingUseCarnet": "Uses {count} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}",
+  "bookingUseCarnet": "Uses {taken} of {left, plural, one{{left} carnet half-day} other{{left} carnet half-days}}",
   "@bookingUseCarnet": {
-    "description": "under a booking not made yet: what it takes of the half-days left on the carnets; count is the share taken, the noun agrees with left [not a count: count]",
+    "description": "under a booking not made yet: what it takes of the half-days left on the carnets; taken is the share of it, the noun agrees with left [not a count: taken]",
     "placeholders": {
-      "count": {
+      "taken": {
         "type": "int"
       },
       "left": {

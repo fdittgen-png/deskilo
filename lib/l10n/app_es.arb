@@ -4492,9 +4492,9 @@
     }
   },
   "bookingUseBeyond": "{count, plural, one{1 media jornada más allá del plan} other{{count} medias jornadas más allá del plan}}",
-  "bookingUseCarnet": "Usa {count} de {left, plural, one{{left} media jornada del bono} other{{left} medias jornadas del bono}}",
+  "bookingUseCarnet": "Usa {taken} de {left, plural, one{{left} media jornada del bono} other{{left} medias jornadas del bono}}",
   "bookingUseCharged": "Fuera del plan: {amount}",
-  "bookingUseGranted": "Usa {count} de {left, plural, one{{left} media jornada extra} other{{left} medias jornadas extra}}",
+  "bookingUseGranted": "Usa {taken} de {left, plural, one{{left} media jornada extra} other{{left} medias jornadas extra}}",
   "bookingUseNone": "No usa ninguna media jornada más",
   "bookingUsePlan": "Dentro del plan: {used} de {included, plural, one{{included} media jornada usada} other{{included} medias jornadas usadas}}",
   "bookingUseRefusedOfMember": "Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro.",
