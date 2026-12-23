@@ -4239,9 +4239,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mehr, als von dieser Zahlung übrig ist.';
 
   @override
-  String get bankReviewAmountMissing => 'Geben Sie einen Betrag über null ein.';
-
-  @override
   String get bankReviewBack => 'Zurück zur Prüfung';
 
   @override
@@ -4253,9 +4250,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReviewChangeInvoice => 'Rechnung ändern';
-
-  @override
-  String get bankReviewCheck => 'Erneut prüfen';
 
   @override
   String bankReviewConfirm(int count, String amount) {

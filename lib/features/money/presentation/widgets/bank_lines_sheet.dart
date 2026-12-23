@@ -387,7 +387,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                       ),
                     for (final i in bankInvoicesFor(item, list.open))
                       BankInvoiceTile(
-                        key: ValueKey('bank-candidate-${i.id}'),
+                        rowKey: ValueKey('bank-candidate-${i.id}'),
                         line: item.line,
                         invoice: i,
                         onTap: _busy ? null : () => _decide(list, item, proposed: i.id),

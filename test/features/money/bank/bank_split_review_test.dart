@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The review of a movement in: an invoice is chosen once, what it takes and
+// The review of a movement in (showBankSplitReview, opened from the page): an invoice is chosen once, what it takes and
 // what is left is read, and it is confirmed from inside. A failure, a silence
 // and an amount that changed each leave the review open and say what is next.
 import 'dart:async';
 
 import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart';
 import 'package:deskilo/features/money/domain/bank/bank_match.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
@@ -98,6 +100,7 @@ void main() {
     Size size = const Size(1200, 2400),
     bool panes = false,
     DateTime? now,
+    String? formats,
   }) async {
     tester.view
       ..physicalSize = size
@@ -132,6 +135,7 @@ void main() {
       ProviderScope(
         overrides: [
           bankStatementRepositoryProvider.overrideWithValue(bank),
+          if (formats != null) appFormatProvider.overrideWithValue(AppFormat(locale: formats, currencyCode: 'EUR')),
           invoicesProvider.overrideWith((ref) async => [...invoices]),
           invoiceMatchesProvider.overrideWith((ref) async => {...money.invoiceMatchesStore}),
         ],
@@ -360,6 +364,22 @@ void main() {
     expect(key('bank-review-part-id-INV-1'), findsOneWidget);
     expect(key('bank-review-part-id-INV-2'), findsOneWidget);
     expect(find.text('Confirm €150.00 for 2 invoices'), findsOneWidget);
+  });
+
+  testWidgets('an amount stands and is read as the business writes it, and says why it is none', (tester) async {
+    await open(tester, [_invoice('A', 20050)], texts: ['A'], formats: 'de_DE');
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    final field = find.descendant(of: key('bank-review-amount-id-A'), matching: find.byType(TextField));
+    expect(tester.widget<TextField>(field).controller!.text, '150,00');
+    await tester.enterText(field, '49,50');
+    await tester.pump();
+    expect(tester.widget<TextField>(field).decoration!.errorText, isNull);
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
+    await tester.enterText(field, '49,505');
+    await tester.pump();
+    expect(tester.widget<TextField>(field).decoration!.errorText, isNotNull);
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
   });
 
   testWidgets('a wrong amount is told at its field and cannot be sent', (tester) async {

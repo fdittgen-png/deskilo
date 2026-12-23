@@ -9,8 +9,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/kit/progress_mark.dart';
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
@@ -178,7 +178,7 @@ mixin BankReviewSending<W extends StatefulWidget> on State<W> {
     final l10n = context.l10n;
     final waits = sending == BankSending.yes;
     final retries = problem != null && !dueChanged;
-    final said = sending == BankSending.unanswered ? l10n.bankReviewCheck : (retries && !waits ? l10n.commonRetry : label);
+    final said = sending == BankSending.unanswered ? l10n.invoiceMonthCheckAgain : (retries && !waits ? l10n.commonRetry : label);
     return FilledButton(
       key: ValueKey(key),
       onPressed: switch (sending) {
@@ -187,7 +187,7 @@ mixin BankReviewSending<W extends StatefulWidget> on State<W> {
         BankSending.no => act,
       },
       child: waits
-          ? Semantics(label: said, child: const SizedBox.square(dimension: AppSpacing.lg, child: CircularProgressIndicator(strokeWidth: 2)))
+          ? Semantics(label: said, child: const ProgressMark())
           : Text(said),
     );
   }

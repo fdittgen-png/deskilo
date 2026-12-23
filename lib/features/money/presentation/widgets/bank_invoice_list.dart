@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/capitalize.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -50,7 +51,7 @@ String _marksText(AppLocalizations l10n, StoredBankLine line, OpenInvoice invoic
         },
     l10n.bankMarkDays(marks.daysApart),
   ].join(', ');
-  return said[0].toUpperCase() + said.substring(1);
+  return capitalizeFirst(said, locale: l10n.localeName);
 }
 
 /// The open invoices [item] can pay, the likely ones first: the suggestions, then the other candidates, then the rest.
@@ -65,7 +66,10 @@ List<OpenInvoice> bankInvoicesFor(BankWorkItem item, List<OpenInvoice> open) => 
 
 /// One open invoice to choose for [line]: its number and what it owes, its customer, and why it fits.
 class BankInvoiceTile extends StatelessWidget {
-  const BankInvoiceTile({required this.line, required this.invoice, required this.onTap, super.key});
+  const BankInvoiceTile({required this.rowKey, required this.line, required this.invoice, required this.onTap, super.key});
+
+  /// The key of the row a person taps: a recording names the tap by it.
+  final Key rowKey;
 
   final StoredBankLine line;
   final OpenInvoice invoice;
@@ -75,6 +79,7 @@ class BankInvoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
+    key: rowKey,
     title: Text(invoice.number),
     subtitle: Text('${invoice.memberName}\n${_marksText(context.l10n, line, invoice)}'),
     isThreeLine: true,
@@ -112,7 +117,7 @@ class _BankInvoiceSearchState extends State<BankInvoiceSearch> {
     final groups = addableInvoices(widget.plan, widget.open, query: _query.text);
     final found = {for (final g in groups) for (final i in g.invoices) i.id};
     Widget tile(OpenInvoice i) => BankInvoiceTile(
-      key: ValueKey('bank-match-invoice-${i.id}'),
+      rowKey: ValueKey('bank-match-invoice-${i.id}'),
       line: widget.line,
       invoice: i,
       onTap: () => widget.onChosen(i),

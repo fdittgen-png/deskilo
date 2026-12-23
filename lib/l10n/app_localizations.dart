@@ -6234,12 +6234,6 @@ abstract class AppLocalizations {
   /// **'More than is left of this payment.'**
   String get bankReviewAmountAboveFree;
 
-  /// Error under an amount that is empty or zero.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter an amount above zero.'**
-  String get bankReviewAmountMissing;
-
   /// Returns from the list to the review.
   ///
   /// In en, this message translates to:
@@ -6263,12 +6257,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change invoice'**
   String get bankReviewChangeInvoice;
-
-  /// Reads the payment again to see whether it was booked.
-  ///
-  /// In en, this message translates to:
-  /// **'Check again'**
-  String get bankReviewCheck;
 
   /// Main button: books the payment on its invoices. Every amount arrives formatted.
   ///

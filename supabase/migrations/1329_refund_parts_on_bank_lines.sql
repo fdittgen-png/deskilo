@@ -135,12 +135,12 @@ revoke execute on function public.bank_refund_facts(uuid, uuid, uuid) from publi
 
 -- ── the movement pays a part ────────────────────────────────────────────────
 -- The movement p_line_id paid back the credit note p_invoice_id: its part p_refund_id, or, where none is named, the one
--- free refund of the movement's amount.
-create function public.bank_line_refund_core(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid)
+-- free refund of the movement's amount. Its two callers check first who asks; p_actor is the member they found.
+create function public.bank_line_refund_core(
+  p_actor uuid, p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_ws uuid;
-  v_me uuid;
   v_line public.bank_statement_lines;
   v_done public.bank_line_links;
   v_invoice public.invoices;
@@ -149,13 +149,11 @@ declare
   v_free uuid[];
   v_link uuid;
 begin
-  select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
-  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = 'DKN01'; end if;
-  v_me := public.bank_import_actor(v_ws, 'recordOutgoingPayments');
   if p_request_id is null then
     raise exception 'a request id is required' using errcode = 'DKB02';
   end if;
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  v_ws := v_line.workspace_id;
   select * into v_done from public.bank_line_links
    where workspace_id = v_ws and request_id = p_request_id;
   if v_done.id is not null then
@@ -227,22 +225,29 @@ begin
   end if;
   perform 1 from public.credit_note_refunds where id = v_free[1] for update;
   insert into public.bank_line_links (workspace_id, line_id, kind, invoice_id, refund_id, request_id, actor_member_id)
-  values (v_ws, p_line_id, 'refund', v_invoice.id, v_free[1], p_request_id, v_me)
+  values (v_ws, p_line_id, 'refund', v_invoice.id, v_free[1], p_request_id, p_actor)
   returning id into v_link;
   update public.bank_statement_lines
-     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = v_me, matched_at = now()
+     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = p_actor, matched_at = now()
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', p_line_id, 'link_id', v_link, 'invoice_id', v_invoice.id,
     'refund_id', v_line.refund_id, 'replayed', false, 'status', public.bank_line_status(v_line));
 end;
 $fn$;
-revoke execute on function public.bank_line_refund_core(uuid, uuid, uuid, uuid) from public, anon, authenticated;
+revoke execute on function public.bank_line_refund_core(uuid, uuid, uuid, uuid, uuid) from public, anon, authenticated;
 
 -- restates 1207
 create or replace function public.reconcile_bank_line_refund_v1(p_line_id uuid, p_invoice_id uuid, p_request_id uuid)
-returns jsonb language sql security definer set search_path = public as $fn$
-  select public.bank_line_refund_core(p_line_id, p_invoice_id, null, p_request_id);
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid;
+begin
+  select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
+  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = 'DKN01'; end if;
+  return public.bank_line_refund_core(
+    public.bank_import_actor(v_ws, 'recordOutgoingPayments'), p_line_id, p_invoice_id, null, p_request_id);
+end;
 $fn$;
 revoke execute on function public.reconcile_bank_line_refund_v1(uuid, uuid, uuid) from public, anon;
 grant execute on function public.reconcile_bank_line_refund_v1(uuid, uuid, uuid) to authenticated;
@@ -251,11 +256,17 @@ grant execute on function public.reconcile_bank_line_refund_v1(uuid, uuid, uuid)
 create function public.reconcile_bank_line_refund_part_v1(
   p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare
+  v_ws uuid;
+  v_me uuid;
 begin
+  select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
+  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = 'DKN01'; end if;
+  v_me := public.bank_import_actor(v_ws, 'recordOutgoingPayments');
   if p_refund_id is null then
     raise exception 'name the part of the refund' using errcode = 'DKB02';
   end if;
-  return public.bank_line_refund_core(p_line_id, p_invoice_id, p_refund_id, p_request_id);
+  return public.bank_line_refund_core(v_me, p_line_id, p_invoice_id, p_refund_id, p_request_id);
 end;
 $fn$;
 revoke execute on function public.reconcile_bank_line_refund_part_v1(uuid, uuid, uuid, uuid) from public, anon;

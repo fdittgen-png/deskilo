@@ -28,10 +28,6 @@
       }
     }
   },
-  "bankReviewAmountMissing": "Saisissez un montant supérieur à zéro.",
-  "@bankReviewAmountMissing": {
-    "description": "Error under an amount that is empty or zero."
-  },
   "bankReviewAmountAboveDue": "Plus que le montant dû sur la facture.",
   "@bankReviewAmountAboveDue": {
     "description": "Error under an amount above what the invoice owes."
@@ -173,10 +169,6 @@
   "bankReviewNoAnswer": "Pas encore de réponse.",
   "@bankReviewNoAnswer": {
     "description": "The server has not answered for a while."
-  },
-  "bankReviewCheck": "Vérifier à nouveau",
-  "@bankReviewCheck": {
-    "description": "Reads the payment again to see whether it was booked."
   },
   "bankReviewNotThere": "Vérifié : ce paiement n'est pas encore enregistré.",
   "@bankReviewNotThere": {

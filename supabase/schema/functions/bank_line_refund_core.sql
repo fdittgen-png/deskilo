@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.bank_line_refund_core(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid)
+CREATE OR REPLACE FUNCTION public.bank_line_refund_core(p_actor uuid, p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -8,7 +8,6 @@ CREATE OR REPLACE FUNCTION public.bank_line_refund_core(p_line_id uuid, p_invoic
 AS $function$
 declare
   v_ws uuid;
-  v_me uuid;
   v_line public.bank_statement_lines;
   v_done public.bank_line_links;
   v_invoice public.invoices;
@@ -17,13 +16,11 @@ declare
   v_free uuid[];
   v_link uuid;
 begin
-  select workspace_id into v_ws from public.bank_statement_lines where id = p_line_id;
-  if v_ws is null then raise exception 'you may not do this for the bank statements' using errcode = 'DKN01'; end if;
-  v_me := public.bank_import_actor(v_ws, 'recordOutgoingPayments');
   if p_request_id is null then
     raise exception 'a request id is required' using errcode = 'DKB02';
   end if;
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  v_ws := v_line.workspace_id;
   select * into v_done from public.bank_line_links
    where workspace_id = v_ws and request_id = p_request_id;
   if v_done.id is not null then
@@ -95,10 +92,10 @@ begin
   end if;
   perform 1 from public.credit_note_refunds where id = v_free[1] for update;
   insert into public.bank_line_links (workspace_id, line_id, kind, invoice_id, refund_id, request_id, actor_member_id)
-  values (v_ws, p_line_id, 'refund', v_invoice.id, v_free[1], p_request_id, v_me)
+  values (v_ws, p_line_id, 'refund', v_invoice.id, v_free[1], p_request_id, p_actor)
   returning id into v_link;
   update public.bank_statement_lines
-     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = v_me, matched_at = now()
+     set invoice_id = v_invoice.id, refund_id = v_free[1], matched_by_member_id = p_actor, matched_at = now()
    where id = p_line_id
   returning * into v_line;
   return jsonb_build_object('id', p_line_id, 'link_id', v_link, 'invoice_id', v_invoice.id,

@@ -36,6 +36,7 @@ import 'bank_out_review.dart';
 import 'bank_payer_dialog.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
+import 'bank_split_review_parts.dart' show BankOtherEnd;
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'purchases_sheet.dart' show showPurchaseDetail;
 

@@ -199,7 +199,7 @@ select is(pg_temp.pay('payer', 'l6', 'cn3', 12) ->> 'status', 'reconciled', 'and
 select is(pg_temp.booked('cn3'), '10000 2026-10-26 RP6', 'its entry carries the day of that movement');
 
 select ok(not has_function_privilege('anon', 'public.reconcile_bank_line_refund_part_v1(uuid, uuid, uuid, uuid)', 'execute')
-          and not has_function_privilege('authenticated', 'public.bank_line_refund_core(uuid, uuid, uuid, uuid)', 'execute')
+          and not has_function_privilege('authenticated', 'public.bank_line_refund_core(uuid, uuid, uuid, uuid, uuid)', 'execute')
           and not has_function_privilege('authenticated', 'public.bank_refund_offers(uuid, text, bigint)', 'execute'),
           'the command is not for a visitor, and its helpers are for nobody');
 

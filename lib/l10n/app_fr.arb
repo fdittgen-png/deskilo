@@ -1844,10 +1844,6 @@
   "@bankReviewAmountAboveFree": {
     "description": "Error under an amount when all together take more than was received."
   },
-  "bankReviewAmountMissing": "Saisissez un montant supérieur à zéro.",
-  "@bankReviewAmountMissing": {
-    "description": "Error under an amount that is empty or zero."
-  },
   "bankReviewBack": "Retour à la vérification",
   "@bankReviewBack": {
     "description": "Returns from the list to the review."
@@ -1860,10 +1856,6 @@
   "bankReviewChangeInvoice": "Changer de facture",
   "@bankReviewChangeInvoice": {
     "description": "Goes back to the list of invoices."
-  },
-  "bankReviewCheck": "Vérifier à nouveau",
-  "@bankReviewCheck": {
-    "description": "Reads the payment again to see whether it was booked."
   },
   "bankReviewConfirm": "{count, plural, one{Confirmer {amount} pour {count} facture} other{Confirmer {amount} pour {count} factures}}",
   "@bankReviewConfirm": {
