@@ -7,6 +7,8 @@
 // fields and the Save button stays in view. The server decides what is saved;
 // a refusal keeps the page open with every entry, and a retry of the same
 // entries sends the same request id, so it never saves twice.
+import 'dart:async';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart'
     show Supplier;
 import 'package:flutter/material.dart';
@@ -17,6 +19,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -27,6 +30,7 @@ import '../../providers/money_providers.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../widgets/purchase_order_form.dart';
+import '../widgets/supplier_order_defaults.dart';
 import 'money_view_data.dart';
 
 /// Where the page goes when it is closed with nothing behind it.
@@ -55,6 +59,36 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     if (mounted) context.go(_ordersAddress);
   });
 
+  /// Lets the open form follow recording as it is now, [filming] or not: the names in the supplier picker and the
+  /// contact the order goes to are those the pages show, the address that is saved stays the true one.
+  Future<void> _followRecording(String workspaceId, {required bool filming}) async {
+    final form = _form;
+    if (form == null) return;
+    setState(() {
+      form.starts.follow(form.fields, filming: filming);
+      form.recipientFrom = null;
+    });
+    final given = form.starts.given;
+    try {
+      final suppliers = await ref.read(suppliersProvider(workspaceId).future);
+      if (!mounted) return;
+      final contact = given == null ? null : await SupplierOrderDefaults.shownContact(ref, workspaceId, given.supplierId);
+      // switched back, or another supplier was chosen, while this was read
+      if (!mounted || ref.read(recordingPrivacyProvider) != filming || form.starts.given != given) return;
+      setState(() {
+        _suppliers = [
+          for (final s in suppliers)
+            if (s.isActive) s,
+        ];
+        if (contact == null) return;
+        form.starts.standInFor(contact, form.fields);
+        form.recipientFrom = contact.name;
+      });
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the open order did not follow recording', error: e, stackTrace: st);
+    }
+  }
+
   @override
   void dispose() {
     _form?.dispose();
@@ -79,6 +113,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         : l10n.purchaseOrderEdit;
     final workspaceId = MoneyViewData.gates(ref).workspace?.id;
     if (workspaceId == null) return _waiting(title);
+    ref.listen(recordingPrivacyProvider, (_, filming) => unawaited(_followRecording(workspaceId, filming: filming)));
     if (_form == null) {
       final suppliers = ref.watch(suppliersProvider(workspaceId));
       final items = ref.watch(servicesProvider);

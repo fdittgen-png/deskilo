@@ -83,10 +83,10 @@ Future<_Business> _business() async {
 /// What the invented person the pages show for the contact is made from.
 String _key(_Business b) => '${b.supplier}/c1';
 
-/// The app of [b], filmed or not.
-List<Override> _overrides(_Business b, {required bool filming}) => [
+/// The app of [b], filmed or not; [recording] is the switch of a test that films only a part of it.
+List<Override> _overrides(_Business b, {required bool filming, RecordingOverride? recording}) => [
   ...standardTestOverrides(supplierContacts: b.contacts),
-  recordingSwitch(start: filming).override,
+  (recording ?? recordingSwitch(start: filming)).override,
   myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases, WorkspacePermission.manageBilling}),
   enabledFeaturesSyncProvider.overrideWithValue({
     WorkspaceFeature.purchases,
@@ -113,9 +113,9 @@ void _tall(WidgetTester tester) {
 }
 
 /// Opens a new order for the supplier of [b] with one line in it.
-Future<void> _startOrder(WidgetTester tester, _Business b, {required bool filming}) async {
+Future<void> _startOrder(WidgetTester tester, _Business b, {required bool filming, RecordingOverride? recording}) async {
   _tall(tester);
-  await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: filming)));
+  await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: filming, recording: recording)));
   await _settle(tester);
   await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
   await _settle(tester);
@@ -184,6 +184,52 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('purchase-order-email')), 'depot@vraie.test');
     await _save(tester);
     expect(b.orders.orders.single.recipientEmail, 'depot@vraie.test');
+  });
+
+  /// Switches filming [on] or off while the form of an order is open.
+  Future<void> film(WidgetTester tester, RecordingOverride recording, {required bool on}) async {
+    final form = find.byKey(const ValueKey('purchase-order-save'));
+    ProviderScope.containerOf(tester.element(form)).read(recording.filming.notifier).turn(on: on);
+    await _settle(tester);
+  }
+
+  testWidgets('an open order follows filming: the invented contact is shown, the true address is saved', (tester) async {
+    final b = await _business();
+    final recording = recordingSwitch();
+    await _startOrder(tester, b, filming: false, recording: recording);
+    expect(_recipient(tester).controller!.text, _contact.email);
+
+    await film(tester, recording, on: true);
+    expect(_recipient(tester).controller!.text, recordingPersonFor(_key(b)).email);
+    expect(_recipient(tester).readOnly, isTrue);
+    expect(find.textContaining(recordingPersonFor(_key(b)).fullName), findsOneWidget);
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+    await _save(tester);
+    expect(b.orders.orders.single.recipientEmail, _contact.email);
+  });
+
+  testWidgets('an open order shows its true contact again when filming ends', (tester) async {
+    final b = await _business();
+    final recording = recordingSwitch(start: true);
+    await _startOrder(tester, b, filming: true, recording: recording);
+    await film(tester, recording, on: false);
+    expect(_recipient(tester).controller!.text, _contact.email);
+    expect(_recipient(tester).readOnly, isFalse);
+    expect(find.textContaining(_contact.name), findsOneWidget);
+    await _save(tester);
+    expect(b.orders.orders.single.recipientEmail, _contact.email);
+  });
+
+  testWidgets('an address typed by hand stays when filming starts, beside the invented contact', (tester) async {
+    final b = await _business();
+    final recording = recordingSwitch();
+    await _startOrder(tester, b, filming: false, recording: recording);
+    await tester.enterText(find.byKey(const ValueKey('purchase-order-email')), 'depot@example.test');
+    await film(tester, recording, on: true);
+    expect(_recipient(tester).controller!.text, 'depot@example.test');
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+    await _save(tester);
+    expect(b.orders.orders.single.recipientEmail, 'depot@example.test');
   });
 
   testWidgets('the mail of an order greets the true contact while filming', (tester) async {

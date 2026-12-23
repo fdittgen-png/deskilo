@@ -63,6 +63,30 @@ class PurchaseOrderStarts {
   /// while the entry holds its own words.
   ({String shown, String sent})? standIn;
 
+  /// The supplier whose preferred contact gave the recipient entry its address, and that address as it is; null while
+  /// no contact gave one.
+  ({String supplierId, String sent})? given;
+
+  /// Lets the recipient entry of [fields] follow recording when it is switched while the form is open: the address a
+  /// contact gave leaves the entry while the app is [filming], still saved, and is back when filming ends. What the
+  /// person typed stays.
+  void follow(FormControllers fields, {required bool filming}) {
+    final address = given;
+    final entry = fields[_recipientField];
+    if (address == null || recipientOf(entry.text) != address.sent) return;
+    // empty until the invented contact is read (standInFor): the true address is gone from the page at once
+    standIn = filming ? (shown: '', sent: address.sent) : null;
+    entry.text = filming ? '' : address.sent;
+  }
+
+  /// Shows the address of the invented [contact] in the recipient entry of [fields] where [follow] emptied it.
+  void standInFor(SupplierContact contact, FormControllers fields) {
+    final hidden = standIn;
+    if (hidden == null) return;
+    standIn = (shown: contact.email, sent: hidden.sent);
+    fields[_recipientField].text = contact.email;
+  }
+
   /// The address an order is saved with when its entry reads [entry]: the true one where an invented one stands for it.
   String recipientOf(String entry) => switch (standIn) {
     final s? when s.shown == entry => s.sent,
@@ -104,7 +128,9 @@ class OrderStartScope {
     // the invented address of the supplier chosen before cannot be edited: it leaves with its supplier, also when nothing is read
     if (order && starts.standIn != null) {
       fields[_recipientField].clear();
-      starts.standIn = null;
+      starts
+        ..standIn = null
+        ..given = null;
     }
     final SupplierDefaults defaults;
     SupplierContact? contact;
@@ -152,6 +178,7 @@ OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefau
   if (email != null) {
     final shown = contact?.email ?? email;
     if (shown != email) scope.starts.standIn = (shown: shown, sent: email);
+    scope.starts.given = (supplierId: scope.supplierId, sent: email);
     recipient.text = shown;
   }
   return (contactName: email == null ? null : contact?.name ?? proposal.contactName, expectedOn: proposal.expectedOn);
