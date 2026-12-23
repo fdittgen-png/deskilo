@@ -94,9 +94,9 @@ final class CommercialLineV1 extends CommercialLine {
   bool get isCorrection => source?.origin == CommercialSourceKind.invoice;
 
   /// The structured invoice can state this line only with a reviewed unit
-  /// code and a source it understands.
+  /// code, or a unit known to have none, and a source it understands.
   bool get exportable =>
-      unit.hasStructuredCode && (source == null || source!.known);
+      (unit.hasStructuredCode || unit.hasNoStandardCode) && (source == null || source!.known);
 
   Map<String, Object?> toJson() => {
     'version': _commercialLineVersion,

@@ -53,6 +53,10 @@ class CommercialUnit {
   /// never defaulted to a generic unit.
   bool get hasStructuredCode => unEceCode.isNotEmpty;
 
+  /// Whether this is a unit the UN/ECE list has no code for, so that its empty code is right: a half day. An empty code
+  /// of any other unit is one nobody reviewed.
+  bool get hasNoStandardCode => code == 'half_day';
+
   Map<String, Object?> toJson() => {
     'code': code,
     'un_ece_code': unEceCode,
