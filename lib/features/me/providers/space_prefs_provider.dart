@@ -72,23 +72,25 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
   }
 
   /// Moves [key] one place within [shown] (the keys of its group as laid out
-  /// now) and keeps that as the person's order.
-  Future<void> move(List<String> shown, String key, int delta) async {
+  /// now) and keeps that as the person's order. [page] is every place as the
+  /// person sees it, which their first move keeps.
+  Future<void> move(List<String> shown, String key, int delta, {required List<String> page}) async {
     if (!await _ready()) return;
     final next = _now.moved(shown, key, delta);
     if (next == null) return;
-    await _set(_now.copyWith(order: _now.withGroupOrder(next)));
+    await _set(_now.placed(next, page: page));
   }
 
   /// A drag: [from] to [to] (the `onReorderItem` indexes, [to] already
-  /// counted without the lifted item) within the group whose keys are [shown].
-  Future<void> reorder(List<String> shown, int from, int to) async {
+  /// counted without the lifted item) within the group whose keys are [shown];
+  /// [page] as for [move].
+  Future<void> reorder(List<String> shown, int from, int to, {required List<String> page}) async {
     if (!await _ready()) return;
     if (from < 0 || from >= shown.length) return;
     final next = [...shown];
     final key = next.removeAt(from);
     next.insert(to.clamp(0, next.length), key);
-    await _set(_now.copyWith(order: _now.withGroupOrder(next)));
+    await _set(_now.placed(next, page: page));
   }
 
   /// Puts [key] in [groupId]: Favorites, Other or one of the own groups.

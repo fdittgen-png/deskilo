@@ -330,6 +330,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
 - **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
+- Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
@@ -353,6 +354,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Bon à savoir**
 
+- Tant que vous n'avez déplacé aucune carte, les espaces utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez une carte appuyée une seconde pour la faire glisser, ou utilisez **Monter** et **Descendre**.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
 - **Quitter cet espace** se trouve dans le même menu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'espace. Les propriétaires transmettent d'abord l'espace.

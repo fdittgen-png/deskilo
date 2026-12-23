@@ -84,5 +84,12 @@
   "meMeetingMoved": "Verschoben auf {day}",
   "meMeetingMoveNotYours": "Nur die organisierende Person kann diesen Termin verschieben",
   "meCalendarUndo": "Rückgängig",
-  "meCalendarNewOn": "Neuer Termin am {day}"
+  "meCalendarNewOn": "Neuer Termin am {day}",
+  "meNeedsBusinessesCount": "{count} zu entscheiden",
+  "meNeedsBusinessesToday": "seit heute",
+  "meNeedsBusinessesYesterday": "seit gestern",
+  "meNeedsBusinessesSince": "seit {date}",
+  "meNeedsVerbOpen": "Öffnen",
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden."
 }

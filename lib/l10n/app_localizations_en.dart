@@ -29835,6 +29835,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMySpaces => 'My places';
 
   @override
+  String meNeedsBusinessesCount(int count) {
+    return '$count to decide';
+  }
+
+  @override
+  String meNeedsBusinessesPartial(int count, String business) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Not everything that waits could be read in $count of your businesses.',
+      one: 'Not everything that waits in $business could be read.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsBusinessesSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get meNeedsBusinessesToday => 'since today';
+
+  @override
+  String get meNeedsBusinessesUnavailable =>
+      'What waits in your businesses could not be read.';
+
+  @override
+  String get meNeedsBusinessesYesterday => 'since yesterday';
+
+  @override
+  String get meNeedsVerbOpen => 'Open';
+
+  @override
   String get meNeedsVerbPay => 'Pay';
 
   @override

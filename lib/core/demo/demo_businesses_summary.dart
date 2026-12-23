@@ -2,7 +2,12 @@
 //
 // #4621 -- the Demo's summary of every business its persona runs, as my_businesses_summary_v1 answers it: today's
 // bookings of each business on the Demo's day, what is owed to it from that business's own overview figure (the one
-// the organisation overview shows, so the two never differ), in its own currency, and why figures are withheld.
+// the organisation overview shows, so the two never differ), in its own currency, and why figures are withheld. Beside
+// it, what waits for the persona in each business, as Me lists it.
+import 'package:deskilo/features/events/domain/workspace_event.dart' show eventsAwaitingDecisionBy, mayDecideAlone;
+import 'package:deskilo/features/me/domain/my_waiting.dart';
+import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
+import 'package:deskilo/features/workspace/domain/member.dart' show Member, MemberStatus;
 import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -18,7 +23,39 @@ import 'demo_spaces.dart';
 List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
   businessesSummaryPortProvider.overrideWith((ref) => DemoBusinessesSummary(fixture)),
   startPageStoreProvider.overrideWithValue(InMemoryStartPageStore()),
+  myWaitingPortProvider.overrideWithValue(DemoMyWaiting(fixture)),
 ];
+
+/// What waits for the persona of [_fixture] in each of their businesses: the requests that business's own inbox asks
+/// them to decide, so that Open shows as many as Me said.
+@visibleForTesting
+class DemoMyWaiting implements MyWaitingPort {
+  DemoMyWaiting(this._fixture);
+
+  final DemoFixture _fixture;
+
+  @override
+  Future<List<BusinessWaiting>> read() async => [
+    for (final member in await _fixture.workspaces.fetchMyMembers())
+      if (member.status == MemberStatus.active) await _of(member),
+  ];
+
+  /// The requests of the one business [member] belongs to, with the time of the oldest.
+  Future<BusinessWaiting> _of(Member member) async {
+    final id = member.workspaceId;
+    final events = _fixture.space(DemoSpaceKey.of(id)).events;
+    final all = await events.fetchEvents(id);
+    final waiting = eventsAwaitingDecisionBy(
+      member,
+      all,
+      policies: await events.fetchValidationPolicies(id),
+      decisions: await events.fetchDecisions(id, [for (final e in all) e.id]),
+      alone: mayDecideAlone(member, all) ? (await events.fetchDecisionOverview(id)).alone : const {},
+    );
+    final times = [for (final e in waiting) e.createdAt]..sort();
+    return BusinessWaiting(workspaceId: id, count: waiting.length, since: times.firstOrNull);
+  }
+}
 
 /// The businesses the persona of [fixture] runs, by name.
 @visibleForTesting

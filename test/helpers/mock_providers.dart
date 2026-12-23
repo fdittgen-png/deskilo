@@ -120,6 +120,7 @@ import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
+import 'package:deskilo/features/me/providers/my_waiting_provider.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart';
 import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
@@ -226,6 +227,7 @@ import 'fake_credit_repository.dart';
 import 'fake_deployment_repository.dart';
 import 'fake_event_repository.dart';
 import 'fake_floor_plan_repository.dart';
+import 'fake_my_waiting.dart';
 import 'fake_notification_service.dart';
 import 'fake_pref_stores.dart';
 import 'fake_profile_repository.dart';
@@ -298,6 +300,7 @@ List<Override> standardTestOverrides({
   String? homeInstallation,
   /// #4007 — the person's organisations; none unless a test gives some.
   FakeOrganisationRepository? organisations,
+  FakeMyWaiting? waiting,
   // #3853 — a test of the stored originals brings its own store.
   InvoiceOriginalRepository? invoiceOriginals,
   ExpenseCategoryRepository? expenseCategories,
@@ -603,6 +606,8 @@ List<Override> standardTestOverrides({
       directoryParticipantRepositoryProvider.overrideWith((ref)=>directoryFake),
       // #1823 — the account layer, in memory; the account is the session's.
       meRepositoryProvider.overrideWith((ref) => meFake),
+      // nothing waits in another business unless a test says so
+      myWaitingPortProvider.overrideWithValue(waiting ?? FakeMyWaiting()),
       // #2563 — the same fake answers leaving a space, on its host.
       workspaceAccessRepositoryProvider.overrideWith((ref) => meFake),
       linkedMeRepositoryProvider

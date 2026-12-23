@@ -30148,6 +30148,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meMySpaces => 'Meine Orte';
 
   @override
+  String meNeedsBusinessesCount(int count) {
+    return '$count zu entscheiden';
+  }
+
+  @override
+  String meNeedsBusinessesPartial(int count, String business) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'In $count Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.',
+      one: 'Nicht alles, was in $business wartet, konnte gelesen werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsBusinessesSince(String date) {
+    return 'seit $date';
+  }
+
+  @override
+  String get meNeedsBusinessesToday => 'seit heute';
+
+  @override
+  String get meNeedsBusinessesUnavailable =>
+      'Was in Ihren Unternehmen wartet, konnte nicht gelesen werden.';
+
+  @override
+  String get meNeedsBusinessesYesterday => 'seit gestern';
+
+  @override
+  String get meNeedsVerbOpen => 'Öffnen';
+
+  @override
   String get meNeedsVerbPay => 'Bezahlen';
 
   @override

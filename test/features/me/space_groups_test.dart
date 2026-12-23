@@ -42,6 +42,19 @@ void main() {
       expect(base.copyWith(sort: SpaceSort.recent).sorted(keys, name), ['a', 'c', 'b']);
     });
 
+    test('until a place is moved the order is the most recently used first; what was never used stays as it came', () {
+      String name(String k) => {'a': 'Zed', 'b': 'Bob', 'c': 'Amy'}[k]!;
+      const untouched = SpacePrefs(lastUsed: {'b': 10, 'c': 30});
+      expect(untouched.shownSort, SpaceSort.recent, reason: 'the menu says so too');
+      expect(untouched.sorted(['a', 'b', 'c'], name), ['c', 'b', 'a']);
+      expect(SpacePrefs.empty.sorted(['a', 'b', 'c'], name), ['a', 'b', 'c']);
+      expect(untouched.movable, isTrue, reason: 'the first move starts from here');
+      const moved = SpacePrefs(order: ['a', 'b', 'c'], lastUsed: {'c': 30});
+      expect(moved.shownSort, SpaceSort.byHand);
+      expect(moved.sorted(['c', 'b', 'a'], name), ['a', 'b', 'c'], reason: 'going into a place no longer moves it');
+      expect(moved.copyWith(sort: SpaceSort.recent).movable, isFalse, reason: 'Recent was chosen over the own order');
+    });
+
     test('everything survives the store, and a bad store reads as empty', () {
       const prefs = SpacePrefs(
         order: ['x'],
@@ -169,6 +182,27 @@ void main() {
     // "Second Space" sorts after the first space's name.
     final stored = await const PrefsSpacePrefsStore().read();
     expect(stored.sort, SpaceSort.alphabet);
+  });
+
+  testWidgets('the first move keeps the order seen, in every group, and makes it the person\'s own', (tester) async {
+    final store = InMemorySpacePrefsStore()
+      ..prefs = const SpacePrefs(sort: SpaceSort.recent, lastUsed: {'space:ws-2': 20, 'space:ws-3': 10});
+    final repo = twoSpaces();
+    repo.workspaces.add(repo.workspaces.last.copyWith(id: 'ws-3', name: 'Third Space'));
+    repo.extraMyMemberships.add(repo.extraMyMemberships.last.copyWith(id: 'member-c', workspaceId: 'ws-3'));
+    final router = await pumpMeApp(tester, workspace: repo, spacePrefs: store);
+    await goTo(tester, router, '/me');
+    expect(_top(tester, 'ws-2'), lessThan(_top(tester, 'ws-3')));
+    expect(_top(tester, 'ws-3'), lessThan(_top(tester, 'ws-1')), reason: 'never entered here');
+
+    await tester.tap(find.byKey(const ValueKey('space-menu-space:ws-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('space-menu-space:ws-1-up')));
+    await tester.pumpAndSettle();
+    expect(store.prefs.sort, SpaceSort.byHand);
+    expect(store.prefs.order, ['space:ws-2', 'space:ws-1', 'space:ws-3']);
+    expect(_top(tester, 'ws-2'), lessThan(_top(tester, 'ws-1')));
+    expect(_top(tester, 'ws-1'), lessThan(_top(tester, 'ws-3')));
   });
 
   testWidgets('a space moves after a full second of holding, not before', (
