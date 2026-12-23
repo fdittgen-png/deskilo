@@ -45,7 +45,7 @@
   "periodCheckMoveWrittenOff": "Dado por perdido",
   "periodCheckMoveOther": "Otros cambios",
   "periodCheckKnown": "Conocido y correcto",
-  "periodCheckShowAll": "Mostrar los {count}",
+  "periodCheckShowAll": "{count, plural, one{Mostrar 1 línea} other{Mostrar las {count} líneas}}",
   "periodCheckDoesNotAddUp": "{number}: los movimientos no explican lo que queda pendiente al final. {amount} sin explicar.",
   "periodCheckCreditDoesNotAddUp": "Dinero recibido de un cliente: los movimientos no explican lo que queda. {amount} sin explicar.",
   "periodCheckNoPosting": "{number} ({amount}) no tiene asiento contable.",

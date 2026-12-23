@@ -34722,7 +34722,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String periodCheckShowAll(int count) {
-    return 'Alle $count anzeigen';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count Zeilen anzeigen',
+      one: '1 Zeile anzeigen',
+    );
+    return '$_temp0';
   }
 
   @override

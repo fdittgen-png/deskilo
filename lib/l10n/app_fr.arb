@@ -19085,7 +19085,7 @@
   "periodCheckScope": "Les soldes des clients, les paiements des prestataires et les contrôles permanents portent sur toute l’entreprise. Les écritures et les exports ne portent que sur {site}.",
   "periodCheckSeeProvider": "{count, plural, one{{count} paiement figure sous les paiements des prestataires.} other{{count} paiements figurent sous les paiements des prestataires.}}",
   "periodCheckShorter": "Choisir une période plus courte",
-  "periodCheckShowAll": "Tout afficher ({count})",
+  "periodCheckShowAll": "{count, plural, one{Afficher {count} ligne} other{Afficher les {count} lignes}}",
   "periodCheckStateClean": "Juste",
   "periodCheckStateNotChecked": "Non vérifié",
   "periodCheckStateNotLogged": "Non enregistré",

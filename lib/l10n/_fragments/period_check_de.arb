@@ -45,7 +45,7 @@
   "periodCheckMoveWrittenOff": "Ausgebucht",
   "periodCheckMoveOther": "Andere Änderungen",
   "periodCheckKnown": "Bekannt und richtig",
-  "periodCheckShowAll": "Alle {count} anzeigen",
+  "periodCheckShowAll": "{count, plural, one{1 Zeile anzeigen} other{Alle {count} Zeilen anzeigen}}",
   "periodCheckDoesNotAddUp": "{number}: Die Bewegungen erklären nicht, was am Ende offen ist. {amount} sind ungeklärt.",
   "periodCheckCreditDoesNotAddUp": "Geld eines Kunden: Die Bewegungen erklären nicht, was davon übrig ist. {amount} sind ungeklärt.",
   "periodCheckNoPosting": "{number} ({amount}) hat keine Buchung.",

@@ -45,7 +45,7 @@
   "periodCheckMoveWrittenOff": "Stralciato",
   "periodCheckMoveOther": "Altre variazioni",
   "periodCheckKnown": "Noto e corretto",
-  "periodCheckShowAll": "Mostra tutti ({count})",
+  "periodCheckShowAll": "{count, plural, one{Mostra 1 riga} other{Mostra tutte le {count} righe}}",
   "periodCheckDoesNotAddUp": "{number}: i movimenti non spiegano quanto è dovuto alla fine. {amount} resta senza spiegazione.",
   "periodCheckCreditDoesNotAddUp": "Denaro ricevuto da un cliente: i movimenti non spiegano quanto ne resta. {amount} resta senza spiegazione.",
   "periodCheckNoPosting": "{number} ({amount}) non ha una registrazione contabile.",

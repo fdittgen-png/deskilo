@@ -19085,7 +19085,7 @@
   "periodCheckScope": "Kundensalden, Zahlungen über Anbieter und laufende Prüfungen gelten für den ganzen Betrieb. Die Buchungen und die Exporte gelten nur für {site}.",
   "periodCheckSeeProvider": "{count, plural, one{1 Zahlung steht unter den Zahlungen über Anbieter.} other{{count} Zahlungen stehen unter den Zahlungen über Anbieter.}}",
   "periodCheckShorter": "Kürzeren Zeitraum wählen",
-  "periodCheckShowAll": "Alle {count} anzeigen",
+  "periodCheckShowAll": "{count, plural, one{1 Zeile anzeigen} other{Alle {count} Zeilen anzeigen}}",
   "periodCheckStateClean": "Geht auf",
   "periodCheckStateNotChecked": "Nicht geprüft",
   "periodCheckStateNotLogged": "Nicht festgehalten",

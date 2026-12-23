@@ -226,7 +226,7 @@
   "@periodCheckKnown": {
     "description": "heading over lines that look unusual and are right"
   },
-  "periodCheckShowAll": "Show all {count}",
+  "periodCheckShowAll": "{count, plural, one{Show 1 line} other{Show all {count} lines}}",
   "@periodCheckShowAll": {
     "description": "button under a long list: shows every line",
     "placeholders": {

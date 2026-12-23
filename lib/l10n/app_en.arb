@@ -45593,7 +45593,7 @@
   "@periodCheckShorter": {
     "description": "button beside a check that could not be read: opens the calendar"
   },
-  "periodCheckShowAll": "Show all {count}",
+  "periodCheckShowAll": "{count, plural, one{Show 1 line} other{Show all {count} lines}}",
   "@periodCheckShowAll": {
     "description": "button under a long list: shows every line",
     "placeholders": {

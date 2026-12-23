@@ -53739,7 +53739,7 @@ abstract class AppLocalizations {
   /// button under a long list: shows every line
   ///
   /// In en, this message translates to:
-  /// **'Show all {count}'**
+  /// **'{count, plural, one{Show 1 line} other{Show all {count} lines}}'**
   String periodCheckShowAll(int count);
 
   /// state of one part without a difference

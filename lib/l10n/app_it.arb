@@ -19085,7 +19085,7 @@
   "periodCheckScope": "I saldi dei clienti, i pagamenti dei fornitori di pagamento e i controlli permanenti riguardano tutta l’attività. Le registrazioni e le esportazioni riguardano solo {site}.",
   "periodCheckSeeProvider": "{count, plural, one{1 pagamento è elencato tra i pagamenti dei fornitori di pagamento.} other{{count} pagamenti sono elencati tra i pagamenti dei fornitori di pagamento.}}",
   "periodCheckShorter": "Scegli un periodo più breve",
-  "periodCheckShowAll": "Mostra tutti ({count})",
+  "periodCheckShowAll": "{count, plural, one{Mostra 1 riga} other{Mostra tutte le {count} righe}}",
   "periodCheckStateClean": "Quadra",
   "periodCheckStateNotChecked": "Non controllato",
   "periodCheckStateNotLogged": "Non registrato",

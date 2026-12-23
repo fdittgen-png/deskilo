@@ -19085,7 +19085,7 @@
   "periodCheckScope": "Los saldos de clientes, los pagos de proveedores de pago y los controles permanentes abarcan todo el negocio. Los asientos y las exportaciones abarcan solo {site}.",
   "periodCheckSeeProvider": "{count, plural, one{1 pago figura en los pagos de proveedores de pago.} other{{count} pagos figuran en los pagos de proveedores de pago.}}",
   "periodCheckShorter": "Elegir un periodo más corto",
-  "periodCheckShowAll": "Mostrar los {count}",
+  "periodCheckShowAll": "{count, plural, one{Mostrar 1 línea} other{Mostrar las {count} líneas}}",
   "periodCheckStateClean": "Cuadra",
   "periodCheckStateNotChecked": "No comprobado",
   "periodCheckStateNotLogged": "No registrado",
