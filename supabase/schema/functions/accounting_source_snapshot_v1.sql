@@ -16,11 +16,11 @@ begin
      or p_workspace_id is null
      or not public.has_permission(p_workspace_id, 'viewFinances') then
     raise exception 'accounting_source_snapshot_v1: not allowed'
-      using errcode = '42501';
+      using errcode = 'DKN01';
   end if;
   if p_from is null or p_to is null or p_to < p_from or p_to - p_from > 366 then
     raise exception 'accounting_source_snapshot_v1: the period must be at most one year'
-      using errcode = '22023';
+      using errcode = 'DKN02', detail = 'period';
   end if;
 
   -- ONE statement: every CTE below reads the same snapshot.
@@ -226,7 +226,7 @@ begin
 
   if v_out is null then
     raise exception 'accounting_source_snapshot_v1: unknown workspace'
-      using errcode = '42501';
+      using errcode = 'DKN01';
   end if;
   return v_out;
 end;

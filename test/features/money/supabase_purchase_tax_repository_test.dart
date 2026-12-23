@@ -4,8 +4,9 @@
 // its typed form.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_purchase_tax_repository.dart';
-import 'package:deskilo/features/money/domain/purchase_tax_points.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -91,13 +92,13 @@ void main() {
       expect(await thrown(why.code), isA<PurchaseTaxRefused>().having((e) => e.why, 'why', why));
     }
     expect(
-      await thrown('DKG11', '{"field": "lines[0].tax_cents", "line_no": 1, "reason": "not_the_rate"}'),
+      await thrown(DkCode.dkg11, '{"field": "lines[0].tax_cents", "line_no": 1, "reason": "not_the_rate"}'),
       isA<PurchaseTaxRefused>().having((e) => (e.field, e.reason), 'field', ('lines[0].tax_cents', 'not_the_rate')),
     );
     expect(
-      await thrown('DKX11', '{"problem": "self", "who": ["Ana"], "more": 2, "limit": 0}'),
+      await thrown(DkCode.dkx11, '{"problem": "self", "who": ["Ana"], "more": 2, "limit": 0}'),
       isA<PurchaseTaxRefused>().having((e) => (e.waits.who.single, e.waits.more), 'waits', ('Ana', 2)),
     );
-    expect(await thrown('42501'), isA<PostgrestException>());
+    expect(await thrown(PgCode.insufficientPrivilege), isA<PostgrestException>());
   });
 }

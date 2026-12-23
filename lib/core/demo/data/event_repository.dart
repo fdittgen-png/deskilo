@@ -16,6 +16,9 @@ import '../../codes/sole_decision_kind.dart';
 import 'event_visibility.dart';
 import 'fixture_clock.dart';
 
+/// A confirmed expense as the VAT return reads it.
+typedef DemoConfirmedExpense = ({String id, DateTime decidedAt, Map<String, Object?> payload});
+
 /// In-memory [EventRepository] mimicking respond_to_event semantics
 /// (incl. the #130 quorum: an accept below required_count stays pending).
 class FakeEventRepository implements EventRepository {
@@ -106,6 +109,13 @@ class FakeEventRepository implements EventRepository {
       createdAt: now(),
     ),
   );
+
+  /// The confirmed expenses with the moment each was decided.
+  Iterable<DemoConfirmedExpense> confirmedExpenses() => [
+    for (final e in events)
+      if (e.type == EventType.expense && e.status == EventStatus.confirmed)
+        if (e.decidedAt case final decided?) (id: e.id, decidedAt: decided, payload: e.payload),
+  ];
 
   /// Files the entry that [actorId] stated the tax of a bill, applied when it is written; answers its id.
   String recordPurchaseTaxQualified(String actorId, Map<String, Object?> payload) {

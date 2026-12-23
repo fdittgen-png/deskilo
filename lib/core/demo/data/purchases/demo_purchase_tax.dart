@@ -4,15 +4,14 @@
 // the app's own; the Demo only tells them what the server would have read.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
-import '../../../../features/events/domain/workspace_event.dart';
-import '../../../../features/money/domain/purchase.dart';
-import '../../../../features/money/domain/vat_input_amounts.dart';
-import '../../../time/workspace_time.dart';
 import '../../demo_workspace_context.dart' show demoTaxReference;
+import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_money.dart';
+import '../event_repository.dart' show DemoConfirmedExpense;
 import '../purchase_repository.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_tax_repository.dart';
+import 'demo_purchases_domain.dart';
 
 /// The id of the settlement a credit note [purchaseId] makes on the bill it is set against.
 String demoCreditAllocationId(String purchaseId) => 'demo-credit-$purchaseId';
@@ -59,9 +58,8 @@ Iterable<VatInputAmount> _inputVat(DemoMoney money, FakePurchaseRepository purch
   final documents = purchases.approvedDocuments();
   return vatInputAmountsOf(
     expenses: [
-      for (final e in money.eventRepository?.events ?? const <WorkspaceEvent>[])
-        if (e.type == EventType.expense && e.status == EventStatus.confirmed)
-          if (e.decidedAt case final decided?) _expense(e, WorkspaceTime.dateOf(decided), documents),
+      for (final e in money.eventRepository?.confirmedExpenses() ?? const <DemoConfirmedExpense>[])
+        _expense(e, documents),
     ],
     purchases: documents,
     functional: purchases.functionalCurrency,
@@ -69,12 +67,12 @@ Iterable<VatInputAmount> _inputVat(DemoMoney money, FakePurchaseRepository purch
   );
 }
 
-/// The expense [e] of [day] with the VAT it states and the lines of its receipt among [documents].
-VatExpense _expense(WorkspaceEvent e, DateTime day, List<PurchaseDetail> documents) {
+/// The expense [e] with the VAT it states and the lines of its receipt among [documents].
+VatExpense _expense(DemoConfirmedExpense e, List<PurchaseDetail> documents) {
   final vat = e.payload['vat'] is Map ? (e.payload['vat'] as Map).cast<String, Object?>() : const <String, Object?>{};
   return (
     id: e.id,
-    on: day,
+    on: demoDayOf(e.decidedAt),
     amountCents: (e.payload['amount_cents'] as num? ?? 0).toInt(),
     percent: (vat['percent'] as num? ?? 0).toDouble(),
     deductiblePct: (vat['deductible_pct'] as num? ?? 100).toDouble(),

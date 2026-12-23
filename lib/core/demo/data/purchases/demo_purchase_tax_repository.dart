@@ -1,16 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's twin of `qualify_purchase_tax_v1` and `vat_input_left_out_v1`: the same fields, reasons and codes.
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-
-import '../../../../features/money/domain/purchase.dart';
-import '../../../../features/money/domain/purchase_tax_points.dart';
-import '../../../../features/money/domain/purchase_tax_repository.dart';
-import '../../../../features/money/domain/vat_period_lock.dart';
-import '../../../time/workspace_time.dart';
+import '../../../data/app_failure_from.dart';
+import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_money.dart';
 import '../purchase_repository.dart';
 import 'demo_purchase_tax.dart';
+import 'demo_purchases_domain.dart';
 
 /// States and lists the tax of the approved bills held in [_purchases], against the filed returns of [_money].
 class DemoPurchaseTaxRepository implements PurchaseTaxRepository {
@@ -70,8 +66,8 @@ class DemoPurchaseTaxRepository implements PurchaseTaxRepository {
           return answer;
         },
       );
-    } on PostgrestException catch (e, st) {
-      Error.throwWithStackTrace(PurchaseTaxRefused.read(e.code, e.details as String?) ?? e, st);
+    } on Object catch (e, st) {
+      Error.throwWithStackTrace(PurchaseTaxRefused.of(appFailureFrom(e)) ?? e, st);
     }
   }
 
@@ -80,10 +76,7 @@ class DemoPurchaseTaxRepository implements PurchaseTaxRepository {
     // Who sees only their own purchases may not read the books.
     if (_purchases.ownOnlyFor?.call() != null) throw const PurchaseTaxRefused(PurchaseTaxRefusal.noRight);
     if (end.isBefore(start)) throw const PurchaseTaxRefused(PurchaseTaxRefusal.badPeriod);
-    final filed = [
-      for (final l in vatPeriodLocksOf(_money.vatDeclarations))
-        if (l.end.isBefore(start)) l,
-    ];
+    final filed = _money.filedPeriods.where((l) => l.end.isBefore(start)).toList();
     final on = demoInputVatOn(_money);
     return [
       for (final d in _purchases.approvedDocuments())
@@ -122,7 +115,7 @@ class DemoPurchaseTaxRepository implements PurchaseTaxRepository {
   /// Refuses a date that has not come yet, and another one for a document that has its own.
   void _checkDate(PurchaseDetail d, DateTime? date) {
     if (date == null) return;
-    if (WorkspaceTime.dateOf(date).isAfter(WorkspaceTime.dateOf(_purchases.clock()))) {
+    if (demoDayOf(date).isAfter(demoDayOf(_purchases.clock()))) {
       throw _wrong('original_date', 'in_future');
     }
     if (d.summary.originalDate case final held? when held != date) throw _wrong('original_date', 'already_stated');

@@ -4,7 +4,7 @@
 // supplier's credit note applied to its bill, a reversal; each guarded by its revision, never beyond what remains,
 // and replayed under its request id.
 import '../../../codes/dk_code.dart';
-import '../../../time/workspace_time.dart';
+import '../book_profile_repository.dart' show demoDayOf;
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
 import 'demo_purchase_tax.dart';
@@ -152,13 +152,13 @@ class DemoPurchaseSettlements {
             amountCents: d.grossCents,
             method: 'credit',
             reference: d.summary.reference,
-            paidOn: WorkspaceTime.dateOf(_b.clock()),
+            paidOn: demoDayOf(_b.clock()),
           ),
         ],
       ),
     );
     _b.held[i] = demoInState(d, PurchaseState.approved);
-    _b.approvedOn[purchaseId] = WorkspaceTime.dateOf(_b.clock());
+    _b.approvedOn[purchaseId] = demoDayOf(_b.clock());
     return PurchaseState.approved;
   }
 

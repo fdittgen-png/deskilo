@@ -14,7 +14,6 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
 import 'package:deskilo/features/money/domain/subscription_levels.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
-import 'package:deskilo/features/money/domain/vat_input_amounts.dart';
 import 'package:deskilo/features/money/domain/vat_period_lock.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -219,6 +218,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// #2357 — the basis the fake prepares on (the server reads the space's).
   VatTaxPointBasis vatReturnBasis = VatTaxPointBasis.invoiceDate;
+  /// The periods whose return is filed.
+  List<VatPeriodLock> get filedPeriods => vatPeriodLocksOf(vatDeclarations);
+
   /// The input VAT of the space's expenses and bills, for the return; none until its purchases are joined.
   Iterable<VatInputAmount> Function() inputVat = () => const [];
 

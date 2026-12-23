@@ -10,8 +10,6 @@ import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
-import 'package:deskilo/features/money/domain/purchase.dart';
-import 'package:deskilo/features/money/domain/purchase_tax_points.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';

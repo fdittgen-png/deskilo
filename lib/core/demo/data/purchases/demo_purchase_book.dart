@@ -23,7 +23,7 @@ abstract class DemoPurchaseBook {
   DateTime Function() clock = () => kTestNow;
 
   /// The country of the business, whose rule says when the tax of a supplier without a country is due.
-  String country = 'FR';
+  String country = '';
 
   /// The country of a supplier by its id; null (a test that wires none) reads as the business's own.
   String? Function(String supplierId)? supplierCountry;

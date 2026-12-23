@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/purchase_commands.dart';
 import '../data/supabase_purchase_repository.dart';
 import '../data/supabase_purchase_tax_repository.dart';
-import '../domain/purchase.dart';
 import '../domain/purchase_tax_repository.dart';
 import 'credit_providers.dart';
 import 'recorded_purchases.dart';

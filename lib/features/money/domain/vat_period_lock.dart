@@ -20,11 +20,13 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import 'vat_input_amounts.dart';
 
+export 'vat_input_amounts.dart' show VatInputAmount;
+
 /// The direction of tax collected on a sale or owed on an acquisition.
-const vatOutputDirection = 'output';
+const _output = 'output';
 
 /// The direction of tax the business deducts.
-const vatInputDirection = 'input';
+const _input = 'input';
 
 /// One document's tax in one direction, at one tax point, rate and category: what a correction compares.
 typedef _TaxKey = (String direction, String id, DateTime on, double percent, String category);
@@ -58,13 +60,13 @@ class VatDeclaredAmount {
     required this.percent,
     required this.grossCents,
     required this.netCents,
-    this.direction = vatOutputDirection,
+    this.direction = _output,
     this.category = '',
   });
 
   final String invoiceId;
 
-  /// [vatOutputDirection] for tax collected or owed, [vatInputDirection] for tax deducted, and what kind of input or acquisition it is.
+  /// 'output' for tax collected or owed, 'input' for tax deducted, and what kind of input or acquisition it is.
   final String direction;
   final String category;
   final DateTime on;
@@ -83,13 +85,13 @@ class VatReturnAmount {
     required this.grossCents,
     required this.netCents,
     this.corrects = '',
-    this.direction = vatOutputDirection,
+    this.direction = _output,
     this.category = '',
   });
 
   final String invoiceId;
 
-  /// [vatOutputDirection] for tax collected or owed, [vatInputDirection] for tax deducted, and what kind of input or acquisition it is.
+  /// 'output' for tax collected or owed, 'input' for tax deducted, and what kind of input or acquisition it is.
   final String direction;
   final String category;
 
@@ -149,10 +151,10 @@ List<VatReturnAmount> vatReturnAmountsOf(
   }
 
   for (final a in ledger) {
-    take((vatOutputDirection, a.invoiceId, a.on, a.percent, ''), a.grossCents, a.netCents);
+    take((_output, a.invoiceId, a.on, a.percent, ''), a.grossCents, a.netCents);
   }
   for (final i in input) {
-    final direction = i.acquisition ? vatOutputDirection : vatInputDirection;
+    final direction = i.acquisition ? _output : _input;
     take((direction, i.documentId, i.on, i.percent, i.category), i.grossCents, i.netCents);
   }
   for (final d in declared) {
@@ -260,13 +262,13 @@ List<VatDeclarationLine> vatReturnLinesOf(
 /// The documents a return of [amounts] counts: those of its sales, not the purchases it deducts or taxes itself.
 Set<String> vatDocumentsOf(Iterable<VatReturnAmount> amounts) => {
   for (final a in amounts)
-    if (a.direction == vatOutputDirection && a.category != VatInputAmount.acquisitionCategory) a.invoiceId,
+    if (a.direction == _output && a.category != VatInputAmount.acquisitionCategory) a.invoiceId,
 };
 
 /// The totals of a return of [lines]: the net of the sales, and the tax due less the tax deducted.
 ({int netCents, int vatCents}) vatReturnTotalsOf(Iterable<VatDeclarationLine> lines) => (
   netCents: lines
-      .where((l) => l.direction == vatOutputDirection && !l.isAcquisition)
+      .where((l) => l.direction == _output && !l.isAcquisition)
       .fold(0, (sum, l) => sum + l.netCents),
-  vatCents: lines.fold(0, (sum, l) => sum + (l.direction == vatOutputDirection ? l.vatCents : -l.vatCents)),
+  vatCents: lines.fold(0, (sum, l) => sum + (l.direction == _output ? l.vatCents : -l.vatCents)),
 );

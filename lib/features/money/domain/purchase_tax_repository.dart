@@ -6,9 +6,14 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/failure/app_failure.dart';
 import 'own_decision.dart';
 import 'purchase_refusal_from_json.dart';
 import 'purchase_tax_points.dart';
+
+export 'purchase.dart';
+export 'purchase_tax_points.dart';
+export 'vat_input_amounts.dart';
 
 /// The rate, the tax and the deductible part of one line, and whether it is a bought service; [isService] null leaves
 /// that as it is.
@@ -76,7 +81,7 @@ enum PurchaseTaxRefusal {
 
 /// A refusal of a [PurchaseTaxRepository]. [field] and [reason] name what is wrong, in the server's words, and [waits]
 /// who can do it instead when the bill is one's own.
-class PurchaseTaxRefused implements Exception {
+class PurchaseTaxRefused implements TypedRefusal {
   const PurchaseTaxRefused(this.why, {this.field = '', this.reason = '', this.waits = noDecisionWaits});
 
   final PurchaseTaxRefusal why;
@@ -84,9 +89,11 @@ class PurchaseTaxRefused implements Exception {
   final String reason;
   final DecisionWaits waits;
 
-  /// The refusal of [code] with its JSON [details]; null for a code that is none of these.
-  static PurchaseTaxRefused? read(String? code, String? details) {
-    final why = PurchaseTaxRefusal.values.where((w) => w.code == code).firstOrNull;
+  /// The refusal [failure] is; null for one with a code that is none of these, or that is no refusal.
+  static PurchaseTaxRefused? of(AppFailure failure) {
+    if (failure is! Refusal) return null;
+    final details = failure.details;
+    final why = PurchaseTaxRefusal.values.where((w) => w.code == failure.code).firstOrNull;
     if (why == null) return null;
     if (why != PurchaseTaxRefusal.field) {
       return PurchaseTaxRefused(why, waits: purchaseRefusalDetailFromJson(details).waits);

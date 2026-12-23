@@ -2,7 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/purchase_tax_points.dart';
+import '../../../core/data/app_failure_from.dart';
 import '../domain/purchase_tax_repository.dart';
 
 /// The tax of approved bills, stated and listed by the server.
@@ -58,7 +58,7 @@ class SupabasePurchaseTaxRepository implements PurchaseTaxRepository {
 
   @override
   Future<List<VatLeftOut>> leftOut(String workspaceId, DateTime start, DateTime end) => _refusing(() async {
-    final rows = await _client.rpc<List<dynamic>>(
+    final rows = await _client.rpc<List<Object?>>(
       'vat_input_left_out_v1',
       params: {'p_workspace_id': workspaceId, 'p_start': _day(start), 'p_end': _day(end)},
     );
@@ -83,8 +83,8 @@ class SupabasePurchaseTaxRepository implements PurchaseTaxRepository {
   static Future<T> _refusing<T>(Future<T> Function() call) async {
     try {
       return await call();
-    } on PostgrestException catch (e, st) {
-      final refused = PurchaseTaxRefused.read(e.code, e.details is String ? e.details as String : null);
+    } on Object catch (e, st) {
+      final refused = PurchaseTaxRefused.of(appFailureFrom(e));
       if (refused == null) rethrow;
       Error.throwWithStackTrace(refused, st);
     }
