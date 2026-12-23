@@ -6,7 +6,7 @@ library;
 /// What the invoice of a class pass needs from its buyer, as a refused purchase names what is missing.
 enum ClassBuyerField { name, street, city, country }
 
-/// The reason of a refused booking; [notBookable] answers a reason this app does not know.
+/// The reason of a refused booking; [other] answers a reason this app does not know.
 enum SessionBookingRefusal {
   notOpen('not_open'),
   closed('closed'),
@@ -64,14 +64,15 @@ enum SessionBookingRefusal {
   requestDecided('request_decided'),
   requestFull('request_full'),
   reasonTooLong('reason_too_long'),
-  notBookable('not_bookable');
+  notBookable('not_bookable'),
+  other('');
 
   const SessionBookingRefusal(this.wire);
 
   /// The reason as the server writes it.
   final String wire;
 
-  /// The refusal [reason] names; [notBookable] for anything else.
+  /// The refusal [reason] names; [other] for anything else.
   static SessionBookingRefusal of(String? reason) =>
-      values.where((r) => r.wire == reason).firstOrNull ?? notBookable;
+      values.where((r) => r.wire == reason).firstOrNull ?? other;
 }

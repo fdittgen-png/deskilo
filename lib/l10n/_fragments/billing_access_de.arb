@@ -40,5 +40,6 @@
   "billingAccessGroupOpen": "Noch offen: {amounts}",
   "billingAccessGroupSettled": "Nichts offen",
   "billingAccessPaymentSoon": "Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.",
-  "billingAccessDeclare": "Als bezahlt melden"
+  "billingAccessDeclare": "Als bezahlt melden",
+  "billingAccessNotChanged": "Das hat nicht funktioniert. Es wurde nichts geändert."
 }

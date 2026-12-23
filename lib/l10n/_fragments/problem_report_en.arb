@@ -22,5 +22,9 @@
   "failureServerNoAnswer": "The server did not answer. We do not know whether it was saved. Look before you try again.",
   "@failureServerNoAnswer": {
     "description": "The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again."
+  },
+  "failureNothingSaved": "Nothing was saved.",
+  "@failureNothingSaved": {
+    "description": "The server refused a change for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

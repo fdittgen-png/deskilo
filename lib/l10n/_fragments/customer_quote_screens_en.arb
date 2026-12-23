@@ -272,5 +272,9 @@
         "type": "String"
       }
     }
+  },
+  "quoteNotChanged": "The quote was not changed.",
+  "@quoteNotChanged": {
+    "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
   }
 }

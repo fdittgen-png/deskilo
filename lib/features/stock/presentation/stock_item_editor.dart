@@ -230,12 +230,14 @@ class _ItemDraft {
   };
 
   Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId) async {
+    var itemSaved = false;
     return guardSave(
       domain: 'stock',
       message: 'the stock settings of an item were not saved',
       requestId: requestId,
       action: () async {
         final saved = await commands.saveItem(workspaceId, current, requestId);
+        itemSaved = true;
         final change = unitsDraft.change;
         if (!change.isEmpty) {
           await afterFirstWrite(
@@ -243,7 +245,7 @@ class _ItemDraft {
           );
         }
       },
-      problem: (e) => stockProblemText(l10n, e),
+      problem: (e) => stockProblemText(l10n, e, notDone: itemSaved ? l10n.stockEditUnitsNotSaved : null),
     );
   }
 

@@ -20,7 +20,7 @@ void main() {
   test('a wrong-typed detail names no reason, and is never thrown', () {
     for (final details in <Object?>['not json', '[1, 2]', '{"reason": 7}', 42, null, {'reason': null}]) {
       final r = SessionRefusal.of(DkCode.dko08, details);
-      expect(r.reason, SessionBookingRefusal.notBookable, reason: '$details');
+      expect(r.reason, SessionBookingRefusal.other, reason: '$details');
       expect(r.full, isFalse);
     }
   });
@@ -29,6 +29,6 @@ void main() {
     expect(SessionRefusal.of('not-a-code', '{"reason": "full"}').kind, SessionRefusalKind.other);
     expect(SessionRefusal.of('not-a-code', '{"reason": "full"}').full, isFalse);
     expect(SessionRefusal.of(null, null).kind, SessionRefusalKind.other);
-    expect(SessionRefusal.of(DkCode.dko08, '{"reason": "next_year"}').reason, SessionBookingRefusal.notBookable);
+    expect(SessionRefusal.of(DkCode.dko08, '{"reason": "next_year"}').reason, SessionBookingRefusal.other);
   });
 }

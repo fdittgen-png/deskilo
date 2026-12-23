@@ -34,7 +34,7 @@
   "financesPaymentReceived": "Pagamento ricevuto · {business} lo sta abbinando",
   "financesDeclareFailed": "Non è stato possibile registrare la dichiarazione. Riprovi.",
   "financesWithdrawFailed": "Non è stato possibile ritirare il pagamento. Riprovi.",
-  "claimRefusedOther": "L’attività ha rifiutato queste fatture per questo pagamento. Aggiorni e riprovi.",
+  "claimRefusedOther": "Non è stato addebitato né modificato nulla.",
   "claimRefusedInput": "L’attività non ha potuto registrare questo pagamento così come è stato inserito. Controlli la data e il modo di pagamento, poi riprovi.",
   "payOnlineStartAgain": "Questo pagamento non può più essere proseguito. Avvii di nuovo il pagamento.",
   "payOnlineClaimsUnsupported": "Il servizio di pagamento di questa attività deve essere aggiornato prima di poter pagare online fatture selezionate.",

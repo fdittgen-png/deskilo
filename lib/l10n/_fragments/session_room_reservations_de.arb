@@ -51,5 +51,6 @@
   "refusalSessionRoomReserved": "Der Raum ist dann reserviert",
   "mcpConfirmRoomForBusiness": "Für die Sitzungen des Unternehmens",
   "mcpConfirmRoomOwnWork": "Für Ihre eigene Arbeit",
-  "sessionRoomClashReserved": "{when}, während der Raum reserviert ist"
+  "sessionRoomClashReserved": "{when}, während der Raum reserviert ist",
+  "refusalSessionRoomReserveOther": "Das ist für diesen Raum oder diese Reservierung nicht möglich."
 }

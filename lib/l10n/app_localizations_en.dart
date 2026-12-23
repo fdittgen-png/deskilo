@@ -6799,6 +6799,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'You may not invite customers to an account here. Nothing was changed.';
 
   @override
+  String get billingAccessNotChanged =>
+      'That did not work. Nothing was changed.';
+
+  @override
   String get billingAccessPaymentSoon =>
       'Pay these invoices online, or declare a payment you already made: the business confirms it.';
 
@@ -7069,8 +7073,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerPhone => 'Phone';
 
   @override
-  String get billingCustomerSaveFailed =>
-      'The customer could not be saved. Try again.';
+  String get billingCustomerSaveFailed => 'The customer was not saved.';
 
   @override
   String get billingCustomerStale =>
@@ -8835,10 +8838,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessLinkEnd => 'End the link';
 
   @override
-  String get businessLinkFailed => 'The link was not saved. Retry.';
+  String get businessLinkFailed => 'The link was not saved.';
 
   @override
-  String get businessLinkGone => 'This link is no longer available.';
+  String get businessLinkGone => 'This customer or this link was not found.';
 
   @override
   String get businessLinkNotAllowed =>
@@ -9798,8 +9801,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get claimRefusedNothingToFree => 'This payment was already withdrawn.';
 
   @override
-  String get claimRefusedOther =>
-      'The business refused these invoices for this payment. Refresh and try again.';
+  String get claimRefusedOther => 'Nothing was charged or changed.';
 
   @override
   String get claimRefusedOtherMonth =>
@@ -17190,6 +17192,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String failureCauseUnknown(String what, String url, String email) {
     return '$what The app could not determine the cause. If it happens again, report it at $url or write to $email.';
   }
+
+  @override
+  String get failureNothingSaved => 'Nothing was saved.';
 
   @override
   String get failureServerNoAnswer =>
@@ -33192,8 +33197,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A person asks to join a house; an assistant cannot ask for them.';
 
   @override
-  String get organisationRefusedOther =>
-      'The organisation could not be changed. Try again.';
+  String get organisationRefusedOther => 'The organisation was not changed.';
 
   @override
   String get organisationRefusedRequestUsed =>
@@ -38701,6 +38705,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You may not do this with quotes in this business.';
 
   @override
+  String get quoteNotChanged => 'The quote was not changed.';
+
+  @override
   String get quoteOpenOrder => 'Open the order';
 
   @override
@@ -39912,6 +39919,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomReserveOther =>
+      'This is not possible for this room or this reservation.';
+
+  @override
   String get refusalSessionRoomReserveOver => 'This reservation is over';
 
   @override
@@ -40068,10 +40079,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionRosterNotNoShow =>
       'Only a person marked as not come can be reported as checked in late.';
-
-  @override
-  String get refusalSessionRosterRefused =>
-      'The roster refused this. Nothing was changed.';
 
   @override
   String get refusalSessionRosterReviewed =>
@@ -51801,9 +51808,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your role may look at the stock but not change it.';
 
   @override
-  String get stockEditNotSaved => 'Nothing was saved. Try again.';
-
-  @override
   String get stockEditPurchasable => 'Can be bought';
 
   @override
@@ -51864,6 +51868,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockEditUnitsHint =>
       'A package holds a number of inventory units; a third of a litre is 1 divided by 3.';
+
+  @override
+  String get stockEditUnitsNotSaved =>
+      'The item was saved, but its units were not changed.';
 
   @override
   String get stockEditUnitsTitle => 'Package units';
@@ -58012,6 +58020,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'There is no free place for this widget on this grid.';
+
+  @override
+  String get tillLayoutNotPublished => 'The layout was not published.';
+
+  @override
+  String get tillLayoutNotSaved => 'The layout was not saved.';
 
   @override
   String get tillLayoutNothingToSell =>

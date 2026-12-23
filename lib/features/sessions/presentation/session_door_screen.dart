@@ -168,7 +168,7 @@ String _refusalText(BuildContext context, DoorRefusal reason, Object error) =>
       DoorRefusal.badgeUnknown => context.l10n.refusalSessionRosterBadgeUnknown,
       DoorRefusal.nothingOpen => context.l10n.refusalSessionRosterNoBooking,
       DoorRefusal.other =>
-        rosterRefusalText(context, error) ?? context.l10n.sessionRosterFailed,
+        rosterRefusalText(context, error) ?? sessionNotDoneText(context.l10n, error),
     };
 
 /// The greeting after a check-in at the door: who was checked in, big enough to notice a wrong badge, gone by itself

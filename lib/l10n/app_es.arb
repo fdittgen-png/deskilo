@@ -3731,6 +3731,7 @@
   "billingAccessNone": "Aún no hay invitaciones.",
   "billingAccessNotACustomer": "Solo se puede invitar a un cliente facturado. No se cambió nada.",
   "billingAccessNotAllowed": "No puede invitar a clientes a una cuenta aquí. No se cambió nada.",
+  "billingAccessNotChanged": "No ha funcionado. No se ha cambiado nada.",
   "billingAccessPaymentSoon": "Pague estas facturas en línea, o declare un pago que ya hizo: el negocio lo confirma.",
   "billingAccessPreviewLine": "{business} le invita a leer las facturas emitidas a nombre de {name}.",
   "billingAccessPreviewUnnamed": "{business} le invita a leer las facturas que emitió a su nombre.",
@@ -3805,7 +3806,7 @@
   "billingCustomerPaymentMethodHelper": "Un pedido nuevo de este cliente toma esta forma.",
   "billingCustomerPaymentMethodNotSaved": "El cliente está guardado, pero no su forma de pago habitual. Vuelva a intentarlo.",
   "billingCustomerPhone": "Teléfono",
-  "billingCustomerSaveFailed": "No se pudo guardar el cliente. Inténtelo de nuevo.",
+  "billingCustomerSaveFailed": "El cliente no se ha guardado.",
   "billingCustomerStale": "Este cliente cambió desde que lo abrió. Ciérrelo y ábralo de nuevo; no se guardó nada.",
   "billingCustomerStreet": "Calle y número",
   "billingCustomerUnarchive": "Recuperar",
@@ -4592,8 +4593,8 @@
   "businessLinkCodesTitle": "Códigos de vínculo para proveedores",
   "businessLinkConfirm": "Confirmar",
   "businessLinkEnd": "Terminar el vínculo",
-  "businessLinkFailed": "El vínculo no se guardó. Vuelva a intentarlo.",
-  "businessLinkGone": "Este vínculo ya no está disponible.",
+  "businessLinkFailed": "El vínculo no se ha guardado.",
+  "businessLinkGone": "No se ha encontrado este cliente o este vínculo.",
   "businessLinkNotAllowed": "Solo un administrador de la empresa responde o solicita un vínculo.",
   "businessLinkRefuse": "Rechazar",
   "businessLinkSaved": "Guardado",
@@ -5206,7 +5207,7 @@
   "claimRefusedNotProcessing": "Este pago ya no está en curso. Actualice para ver en qué estado está.",
   "claimRefusedNotYours": "Una de estas facturas no le corresponde pagarla. No se ha cobrado nada.",
   "claimRefusedNothingToFree": "Este pago ya se retiró.",
-  "claimRefusedOther": "El negocio rechazó estas facturas para este pago. Actualice y vuelva a intentarlo.",
+  "claimRefusedOther": "No se ha cobrado ni cambiado nada.",
   "claimRefusedOtherMonth": "Estas facturas son de otro mes que este pago. No se ha cobrado nada.",
   "claimRefusedRequestChanged": "Este pago ya se envió con otros datos. Compruebe los pagos declarados y vuelva a intentarlo.",
   "claimRefusedStandaloneInMonthly": "Una factura sin mes se paga por separado, aparte de las facturas mensuales. No se ha cobrado nada.",
@@ -9664,6 +9665,7 @@
   "exportValueNameWorkspace": "Espacio de trabajo",
   "failedPartNotShown": "Esta parte no se ha podido mostrar. Vuelva atrás y ábrala de nuevo.",
   "failureCauseUnknown": "{what} La aplicación no ha podido determinar la causa. Si vuelve a ocurrir, notifíquelo en {url} o escriba a {email}.",
+  "failureNothingSaved": "No se ha guardado nada.",
   "failureServerNoAnswer": "El servidor no ha respondido. No sabemos si se ha guardado. Compruébelo antes de intentarlo de nuevo.",
   "failureServerTooSlow": "El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.",
   "favoriteKeptOnDeviceRefused": "Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.",
@@ -18508,7 +18510,7 @@
   "organisationRefusedNotAMember": "Solo un miembro de una casa de esta organización puede pedir unirse a otra.",
   "organisationRefusedNotOwner": "Solo un propietario de este negocio y de la sede puede hacerlo.",
   "organisationRefusedOnlyAPerson": "Una persona pide unirse a una casa; un asistente no puede pedirlo por ella.",
-  "organisationRefusedOther": "No se pudo cambiar la organización. Inténtelo de nuevo.",
+  "organisationRefusedOther": "La organización no se ha modificado.",
   "organisationRefusedRequestUsed": "Esta solicitud ya creó otro negocio. Vuelva a abrir el formulario.",
   "organisationRefusedTwinNeverHead": "Un negocio de prueba nunca es la sede.",
   "organisationRemove": "Sacar de la organización",
@@ -21419,6 +21421,7 @@
   "quoteNewTitle": "Nuevo presupuesto",
   "quoteNoCustomers": "Añada primero un cliente facturado: un presupuesto se hace para uno.",
   "quoteNotAllowedAction": "No puede hacer esto con los presupuestos de este negocio.",
+  "quoteNotChanged": "El presupuesto no se ha modificado.",
   "quoteOpenOrder": "Abrir el pedido",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -21909,6 +21912,7 @@
   "refusalSessionRoomReserveNotLive": "Esta reserva ya no ocupa la sala",
   "refusalSessionRoomReserveNotOwn": "Usted reserva una sala solo para sí mismo, como profesional de esta empresa",
   "refusalSessionRoomReserveNoteLong": "{max, plural, one{La nota admite {max} carácter como máximo} other{La nota admite {max} caracteres como máximo}}",
+  "refusalSessionRoomReserveOther": "Esto no es posible para esta sala o esta reserva.",
   "refusalSessionRoomReserveOver": "Esta reserva ha terminado",
   "refusalSessionRoomReserveOwnWorkClosed": "Esta sala no está abierta al trabajo propio de los profesionales",
   "refusalSessionRoomReservePast": "Ese momento ya ha pasado",
@@ -21938,7 +21942,6 @@
   "refusalSessionRosterNotFromMe": "El registro desde la app no está abierto para esta sesión.",
   "refusalSessionRosterNotHeld": "Esta plaza no está reservada, así que nadie puede registrarse en ella.",
   "refusalSessionRosterNotNoShow": "Solo una persona marcada como no presentada puede comunicarse como registrada tarde.",
-  "refusalSessionRosterRefused": "La lista lo ha rechazado. No se ha cambiado nada.",
   "refusalSessionRosterReviewed": "Este registro tardío ya se revisó.",
   "refusalSessionRosterSpan": "Ese periodo es demasiado largo: elija uno más corto.",
   "refusalSessionRosterTooEarly": "Demasiado pronto: el registro se abre poco antes del inicio y nadie se marca como ausente antes.",
@@ -28567,10 +28570,6 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditNotSaved": "No se guardó nada. Inténtelo de nuevo.",
-  "@stockEditNotSaved": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Se puede comprar",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -28651,6 +28650,10 @@
   "stockEditUnitsHint": "Un envase contiene un número de unidades de inventario; un tercio de litro es 1 dividido entre 3.",
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitsNotSaved": "El artículo se ha guardado, pero sus unidades no se han modificado.",
+  "@stockEditUnitsNotSaved": {
+    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockEditUnitsTitle": "Unidades de envase",
   "@stockEditUnitsTitle": {
@@ -32231,6 +32234,8 @@
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
   "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
+  "tillLayoutNotPublished": "El diseño no se ha publicado.",
+  "tillLayoutNotSaved": "El diseño no se ha guardado.",
   "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutOrientationTall": "Vertical",
   "tillLayoutOrientationWide": "Horizontal",

@@ -193,7 +193,7 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
       return switch (outcome) {
         CommandRefused(:final refusal) => rentalRefusalText(l10n, refusal, place: widget.place.name, format: format),
         CommandUnreached(:final failure) => _unreachedText(l10n, failure),
-        _ => l10n.bookChartRefused,
+        CommandHeld() || CommandDone() => l10n.bookChartRefused,
       };
     }
     ref

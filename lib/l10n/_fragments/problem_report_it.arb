@@ -2,5 +2,6 @@
   "@@locale": "it",
   "failureCauseUnknown": "{what} L'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su {url} o scriva a {email}.",
   "failureServerTooSlow": "Il server è stato troppo lento e si è fermato. Non è stato salvato nulla. Riprovi.",
-  "failureServerNoAnswer": "Il server non ha risposto. Non sappiamo se il salvataggio è avvenuto. Controlli prima di riprovare."
+  "failureServerNoAnswer": "Il server non ha risposto. Non sappiamo se il salvataggio è avvenuto. Controlli prima di riprovare.",
+  "failureNothingSaved": "Non è stato salvato nulla."
 }

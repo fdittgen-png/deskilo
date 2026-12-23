@@ -286,6 +286,23 @@ void main() {
         expect(find.text(_en.failureServerTooSlow), findsNothing);
       });
 
+      testWidgets('an item saved whose units were refused for an unknown cause says that the item was saved', (tester) async {
+        final config = FakeItemConfig()..stopsUnits = const PostgrestException(message: 'refused', code: 'not-a-code');
+        await _open(tester, config, size, held: _manage);
+        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-sale-unit')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-sale-unit')));
+        await _settle(tester);
+        await tester.tap(find.text('l').last);
+        await _settle(tester);
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _settle(tester);
+        expect(config.savedItems, hasLength(1));
+        expect(find.textContaining('The item was saved'), findsOneWidget);
+        expect(find.textContaining('Nothing was saved'), findsNothing);
+      });
+
       testWidgets('a package unit and a code are added to the lists the save sends', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage);

@@ -6858,6 +6858,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qui non è consentito invitare clienti a un account. Non è stato modificato nulla.';
 
   @override
+  String get billingAccessNotChanged =>
+      'Non ha funzionato. Non è stato modificato nulla.';
+
+  @override
   String get billingAccessPaymentSoon =>
       'Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l\'attività lo conferma.';
 
@@ -7131,8 +7135,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerPhone => 'Telefono';
 
   @override
-  String get billingCustomerSaveFailed =>
-      'Non è stato possibile salvare il cliente. Riprovare.';
+  String get billingCustomerSaveFailed => 'Il cliente non è stato salvato.';
 
   @override
   String get billingCustomerStale =>
@@ -8908,11 +8911,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get businessLinkEnd => 'Termina il collegamento';
 
   @override
-  String get businessLinkFailed =>
-      'Il collegamento non è stato salvato. Riprovi.';
+  String get businessLinkFailed => 'Il collegamento non è stato salvato.';
 
   @override
-  String get businessLinkGone => 'Questo collegamento non è più disponibile.';
+  String get businessLinkGone =>
+      'Questo cliente o questo collegamento non è stato trovato.';
 
   @override
   String get businessLinkNotAllowed =>
@@ -9878,8 +9881,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo pagamento è già stato ritirato.';
 
   @override
-  String get claimRefusedOther =>
-      'L’attività ha rifiutato queste fatture per questo pagamento. Aggiorni e riprovi.';
+  String get claimRefusedOther => 'Non è stato addebitato né modificato nulla.';
 
   @override
   String get claimRefusedOtherMonth =>
@@ -17341,6 +17343,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String failureCauseUnknown(String what, String url, String email) {
     return '$what L\'app non è riuscita a determinarne la causa. Se succede ancora, lo segnali su $url o scriva a $email.';
   }
+
+  @override
+  String get failureNothingSaved => 'Non è stato salvato nulla.';
 
   @override
   String get failureServerNoAnswer =>
@@ -33491,7 +33496,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get organisationRefusedOther =>
-      'Non è stato possibile modificare l’organizzazione. Riprovi.';
+      'L’organizzazione non è stata modificata.';
 
   @override
   String get organisationRefusedRequestUsed =>
@@ -39043,6 +39048,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è consentito farlo con i preventivi di questa attività.';
 
   @override
+  String get quoteNotChanged => 'Il preventivo non è stato modificato.';
+
+  @override
   String get quoteOpenOrder => 'Aprire l\'ordine';
 
   @override
@@ -40261,6 +40269,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomReserveOther =>
+      'Non è possibile per questa sala o questa prenotazione.';
+
+  @override
   String get refusalSessionRoomReserveOver => 'Questa prenotazione è terminata';
 
   @override
@@ -40419,10 +40431,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionRosterNotNoShow =>
       'Solo una persona segnata come assente può essere segnalata come arrivata in ritardo.';
-
-  @override
-  String get refusalSessionRosterRefused =>
-      'L\'elenco lo ha rifiutato. Non è stato modificato nulla.';
 
   @override
   String get refusalSessionRosterReviewed =>
@@ -52273,9 +52281,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il ruolo consente di vedere il magazzino ma non di modificarlo.';
 
   @override
-  String get stockEditNotSaved => 'Nulla è stato salvato. Riprovare.';
-
-  @override
   String get stockEditPurchasable => 'Può essere acquistato';
 
   @override
@@ -52336,6 +52341,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stockEditUnitsHint =>
       'Una confezione contiene un numero di unità di magazzino; un terzo di litro è 1 diviso 3.';
+
+  @override
+  String get stockEditUnitsNotSaved =>
+      'L\'articolo è stato salvato, ma le sue unità non sono state modificate.';
 
   @override
   String get stockEditUnitsTitle => 'Unità di confezione';
@@ -58553,6 +58562,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Non c\'è posto libero per questo elemento su questa griglia.';
+
+  @override
+  String get tillLayoutNotPublished => 'Il layout non è stato pubblicato.';
+
+  @override
+  String get tillLayoutNotSaved => 'Il layout non è stato salvato.';
 
   @override
   String get tillLayoutNothingToSell =>

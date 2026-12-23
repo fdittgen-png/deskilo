@@ -350,7 +350,7 @@ void main() {
         expect(find.byKey(const ValueKey('putaway-check')), findsNothing);
         await _tap(tester, 'purchase-order-receive-confirm');
         expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
-        expect(find.text(_en.stockEditNotSaved), findsNothing);
+        expect(find.textContaining(_en.failureNothingSaved), findsNothing);
         await _tap(tester, 'putaway-check');
         final id = w.repo.receipts.single.id;
         expect(tester.widget<Text>(find.byKey(const ValueKey('putaway-check-received-1'))).data, 'Coffee beans: 20 kg of 40 kg received');
