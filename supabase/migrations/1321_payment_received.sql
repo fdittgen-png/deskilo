@@ -129,4 +129,36 @@ grant execute on function public.take_invoice_payment_v1(uuid, uuid, integer, te
 comment on function public.take_invoice_payment_v1(uuid, uuid, integer, text, date, text, uuid) is
   'Records a payment on an invoice: books it on its day and matches it, or leaves it waiting where the business decides its payments. For whoever may issue invoices; one request id books one payment.';
 
+-- ── the owner's own request ───────────────────────────────────────────────
+-- The text of a function with one passage replaced, or null when the passage is not there exactly once.
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then return null; end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
+
+do $patch$
+declare v_def text;
+begin
+  v_def := pg_get_functiondef('public.respond_to_event(uuid, boolean)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$         or (not v_subject_decides and v_pool_size = 0))$o$,
+    $n$         or (not v_subject_decides and v_pool_size = 0)
+         -- "Owner may validate their own": what the owner asked about themselves is theirs to decide, also while somebody
+         -- else could. An assistant acting for them, and a rule that asks one person after another, stay as they were.
+         or (v_caller.is_owner and v_caller.id = v_event.actor_member_id
+             and coalesce(v_policy.owner_may_self_validate, false) and not coalesce(v_policy.sequential, false)
+             and not public.mcp_is_delegated()))$n$);
+  if v_def is null then
+    raise exception 'an anchor of respond_to_event is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+revoke execute on function public.respond_to_event(uuid, boolean) from public, anon;
+grant execute on function public.respond_to_event(uuid, boolean) to authenticated;
+
 select public.set_deskilo_schema_version(1321);

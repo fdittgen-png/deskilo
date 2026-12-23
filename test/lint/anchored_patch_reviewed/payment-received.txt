@@ -1,0 +1,3 @@
+# patches respond_to_event at an asserted anchor: with "Owner may validate their own" the owner decides a request they
+# made about themselves also while somebody else could. pgTAP 974 runs both sides of the switch.
+respond_to_event@1321
