@@ -8,9 +8,9 @@ import '../../../core/trace/traced.dart';
 import '../domain/member_account.dart';
 import '../domain/payment_intent.dart';
 import '../domain/statement.dart';
-import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
+import 'recorded_invoices.dart';
 
 part 'member_account_providers.g.dart';
 
@@ -97,7 +97,7 @@ Future<List<LedgerEntry>> memberLedger(Ref ref, String memberId) => traced(
 /// contains only their own — RLS saw to that before it arrived.
 @riverpod
 Future<List<Invoice>> memberInvoices(Ref ref, String memberId) async {
-  final all = await ref.watch(invoicesProvider.future);
+  final all = await ref.watch(shownInvoicesReadProvider);
   return [
     for (final invoice in all)
       if (invoice.memberId == memberId) invoice,

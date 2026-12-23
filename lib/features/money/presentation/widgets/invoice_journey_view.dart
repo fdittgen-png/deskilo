@@ -80,8 +80,8 @@ InvoiceJourney? _journey(
       : ref.read(eventsProvider).value;
   // #4892 — the archive the invoice's credit notes are read from.
   final invoices = watch
-      ? ref.watch(invoicesProvider).settled
-      : ref.read(invoicesProvider).settled;
+      ? ref.watch(shownInvoicesProvider).settled
+      : ref.read(shownInvoicesProvider).settled;
   final matches = watch
       ? ref.watch(invoiceMatchesProvider).settled
       : ref.read(invoiceMatchesProvider).settled;

@@ -21671,6 +21671,10 @@
   "@recordingPrivacyBadgeHint": {
     "description": "#1514 recording privacy: recordingPrivacyBadgeHint"
   },
+  "recordingPrivacyDocumentRefused": "Non mentre la modalità ripresa è attiva: il documento mostra i dati reali della persona. Lo scarichi o lo condivida, oppure disattivi prima la modalità ripresa.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
+  },
   "recordingPrivacyWriteRefused": "Non mentre la modalità ripresa è attiva: questo modulo mostra una persona inventata, e salvarlo sovrascriverebbe i dati reali di qualcuno. Disattivi prima la modalità ripresa.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"

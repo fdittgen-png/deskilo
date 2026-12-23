@@ -180,7 +180,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
   Widget? _payBack(AppLocalizations l, Invoice invoice) {
     final read = ref.watch(payBackReadProvider);
     if (read.waitOf(invoice.id) != PayBackWait.none) return null;
-    final rests = _busy || read.isRefreshing || ref.watch(invoicesProvider).isLoading;
+    final rests = _busy || read.isRefreshing || ref.watch(shownInvoicesProvider).isLoading;
     return KitActionButton(
       key: const ValueKey('invoice-page-refund'),
       label: l.payBackAction,

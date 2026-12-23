@@ -71,7 +71,7 @@ final invoicingReceivablesProvider = Provider.autoDispose<List<Receivable>?>((
     ref.watch(dunningRulesProvider),
   ];
   if (statuses.any((r) => !r.hasValue)) return null;
-  return switch (ref.watch(invoicesProvider).value) {
+  return switch (ref.watch(shownInvoicesProvider).value) {
     final invoices? => ref.watch(invoicingReaderProvider).read(invoices),
     null => null,
   };
@@ -84,7 +84,7 @@ final invoicingFailedSourcesProvider =
     Provider.autoDispose<Set<InvoicingSource>>(
       (ref) => {
         // #4414 kept: the failed sources, each named by the source banner
-        if (ref.watch(invoicesProvider).hasError) InvoicingSource.invoices,
+        if (ref.watch(shownInvoicesProvider).hasError) InvoicingSource.invoices,
         // #4414 kept: as above
         if (ref.watch(invoiceMatchesProvider).hasError) InvoicingSource.matches,
         // #4414 kept: as above
@@ -183,7 +183,7 @@ final unassignedMoneyProvider = FutureProvider.autoDispose<UnassignedMoney>((
   // Every dependency is registered before the first await: a read that
   // registers one after it fails for good when the business changes while
   // it waits (its ref is gone), and nothing reads it again.
-  final invoicesRead = ref.watch(invoicesProvider.future);
+  final invoicesRead = ref.watch(shownInvoicesReadProvider);
   // A match writes junction rows: it refreshes this answer.
   final matchesRead = ref.watch(invoiceMatchesProvider.future);
   final invoices = await invoicesRead;
@@ -233,7 +233,7 @@ final customerStatementProvider = FutureProvider.autoDispose
       final business = ref.watch(invoicingBusinessProvider);
       final today = statementDayOf(business, ref.watch(clockProvider).now());
       // A match or a new invoice changes the statement: read it again.
-      await ref.watch(invoicesProvider.future);
+      await ref.watch(shownInvoicesReadProvider);
       await ref.watch(invoiceMatchesProvider.future);
       return ref
           .watch(customerStatementReaderProvider)

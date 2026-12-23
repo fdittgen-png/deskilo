@@ -115,7 +115,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     // #3610 — N: a new invoice; /: the search over the list.
     return ShortcutScope(
       handlers: {

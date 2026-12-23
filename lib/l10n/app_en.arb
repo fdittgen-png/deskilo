@@ -52320,6 +52320,10 @@
   "@recordingPrivacyBadgeHint": {
     "description": "#1514 recording privacy: recordingPrivacyBadgeHint"
   },
+  "recordingPrivacyDocumentRefused": "Not while filming mode is on: the document shows the person's real details. Download or share it, or switch filming mode off first.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
+  },
   "recordingPrivacyWriteRefused": "Not while filming mode is on: this form is showing an invented person, and saving it would write that over somebody's real details. Switch filming mode off first.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"

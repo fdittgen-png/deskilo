@@ -14,6 +14,7 @@ import '../domain/invoicing_wizard.dart';
 import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
 import 'money_workspace_seam.dart';
+import 'recorded_invoices.dart';
 
 part 'invoicing_overview_providers.g.dart';
 
@@ -67,7 +68,7 @@ Future<InvoicingOverview> invoicingOverview(Ref ref) async {
   // overview is read again at the business's midnight and on resume (businessDateOfProvider renews then).
   final today = ref.watch(businessDateOfProvider)(ref.read(clockProvider).now());
   final workspaceId = await currentWorkspaceId(ref);
-  final invoices = await ref.watch(invoicesProvider.future);
+  final invoices = await ref.watch(shownInvoicesReadProvider);
   if (workspaceId == null) {
     return (
       period: previousPeriodOf(today),

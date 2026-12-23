@@ -37,11 +37,16 @@ import 'ref_picker_sheet.dart';
 typedef NoteRecordChoices = ({
   List<RefCandidate> candidates,
   Map<String, String> baked,
+  // The baked label with the people as the page names them, where that is another one: while the app is being filmed.
+  Map<String, String> shown,
   // The dimensions the candidates can be filtered by, and how an amount
   // is written for the range filter (#2234).
   List<RefFacet> facets,
   String Function(int cents)? formatAmount,
 });
+
+/// The name [names] has for [id], else [other].
+String _named(Map<String, String> names, String? id, [String other = '']) => names[id] ?? other;
 
 /// Everything of [kind] this member may reference right now.
 ///
@@ -59,10 +64,12 @@ Future<NoteRecordChoices> noteRecordChoices(
   final bakedL10n = referenceL10n(ref, context);
   final candidates = <RefCandidate>[];
   final baked = <String, String>{};
+  final shown = <String, String>{};
+  // the stored label names the true people, whatever the page shows
+  final trueNames = await ref.read(memberNamesAsSentProvider);
   var facets = <RefFacet>[];
   String Function(int cents)? formatAmount;
-  RefFacet facet(String key, String label, {bool quick = false}) =>
-      RefFacet(key: key, label: label, quick: quick);
+  RefFacet facet(String key, String label, {bool quick = false}) => RefFacet(key: key, label: label, quick: quick);
   RefFacetValue month(DateTime at) {
     final id = yearMonth(at.year, at.month);
     return (id: id, label: id);
@@ -82,20 +89,18 @@ Future<NoteRecordChoices> noteRecordChoices(
             (decisions[event.id] ?? const []).isEmpty) {
           continue;
         }
-        final who = names[event.subjectMemberId] ?? '';
-        String label(AppLocalizations strings, String? locale,
-            {AppFormat? reader}) {
+        final who = _named(names, event.subjectMemberId);
+        String label(AppLocalizations strings, String? locale, String person, {AppFormat? reader}) {
           final when = referenceWhen(event.createdAt, locale, reader: reader);
-          return [eventTypeLabel(strings, event.type), who, when]
-              .where((p) => p.isNotEmpty)
-              .join(' · ');
+          return [eventTypeLabel(strings, event.type), person, when].where((p) => p.isNotEmpty).join(' · ');
         }
 
-        baked[event.id] = label(bakedL10n, bakedLocale);
+        baked[event.id] = label(bakedL10n, bakedLocale, _named(trueNames, event.subjectMemberId));
+        shown[event.id] = label(bakedL10n, bakedLocale, who);
         final created = event.createdAt.toLocal();
         candidates.add(refCandidate(
           id: event.id,
-          label: label(l10n, localeName, reader: reader),
+          label: label(l10n, localeName, who, reader: reader),
           icon: noteRecordIcon(kind),
           extraKeywords: event.status.name,
           at: created,
@@ -126,15 +131,15 @@ Future<NoteRecordChoices> noteRecordChoices(
       final moneyOf = moneyFormat(
           ref.read(currentWorkspaceProvider).value?.currencyCode, locale: ref.read(appFormatProvider).locale);
       formatAmount = moneyOf.formatMinor;
-      for (final (:invoice, standing: where) in invoices) {
+      for (final (:invoice, :customer, standing: where) in invoices) {
         // A number, a name and a period: nothing here is translated, so
         // the two languages produce the same words.
-        final label = <String>[
-          invoice.number,
-          names[invoice.memberId] ?? invoice.memberName,
-          invoice.period ?? '',
-        ].where((p) => p.isNotEmpty).join(' · ');
-        baked[invoice.id] = label;
+        String labelOf(String person) =>
+            [invoice.number, person, invoice.period ?? ''].where((p) => p.isNotEmpty).join(' · ');
+        final person = _named(names, invoice.memberId, invoice.memberName);
+        final label = labelOf(person);
+        baked[invoice.id] = labelOf(_named(trueNames, invoice.memberId, customer));
+        shown[invoice.id] = label;
         // Where it stands: still owed, settled, refunded or cancelled —
         // the same derivation the archive and the open cards use.
         final standing = switch (where) {
@@ -143,7 +148,6 @@ Future<NoteRecordChoices> noteRecordChoices(
           NoteInvoiceStanding.refunded => (id: 'refunded', label: l10n.refStatusRefunded),
           NoteInvoiceStanding.cancelled => (id: 'cancelled', label: l10n.refStatusCancelled),
         };
-        final person = names[invoice.memberId] ?? invoice.memberName;
         candidates.add(refCandidate(
           id: invoice.id,
           label: label,
@@ -206,6 +210,7 @@ Future<NoteRecordChoices> noteRecordChoices(
   return (
     candidates: candidates,
     baked: baked,
+    shown: shown,
     facets: facets,
     formatAmount: formatAmount,
   );

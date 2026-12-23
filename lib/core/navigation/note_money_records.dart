@@ -14,7 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum NoteInvoiceStanding { open, paid, refunded, cancelled }
 
 /// One invoice a message can name, with where it stands.
-typedef NoteInvoice = ({Invoice invoice, NoteInvoiceStanding standing});
+typedef NoteInvoice = ({Invoice invoice, String customer, NoteInvoiceStanding standing});
 
 /// The money records a message's references read and open.
 abstract interface class NoteMoneyRecords {

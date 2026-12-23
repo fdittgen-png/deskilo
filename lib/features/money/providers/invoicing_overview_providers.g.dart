@@ -82,10 +82,11 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'8c0c541b40dba350943617a7377bf316a38fca82';
+String _$invoicingOverviewHash() => r'3e5d52bc7d52d2fe6c3336112a9e4fec6eef6feb';
 
 /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes or a retry invalidates it: keyed by the workspace, so a read of another workspace never answers this one.
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
@@ -93,7 +94,8 @@ String _$invoicingOverviewHash() => r'8c0c541b40dba350943617a7377bf316a38fca82';
 final memberMonthPreviewProvider = MemberMonthPreviewFamily._();
 
 /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes or a retry invalidates it: keyed by the workspace, so a read of another workspace never answers this one.
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
@@ -108,7 +110,8 @@ final class MemberMonthPreviewProvider
         $FutureModifier<MemberMonthPreview>,
         $FutureProvider<MemberMonthPreview> {
   /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-  /// invoice, changes may have been missed, the business changes or a retry invalidates it: keyed by the workspace, so a read of another workspace never answers this one.
+  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+  /// keyed by the workspace, so a read of another workspace never answers this one.
   /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
   MemberMonthPreviewProvider._({
@@ -159,7 +162,8 @@ String _$memberMonthPreviewHash() =>
     r'896efe74ae4444c4254c209cf3952e5680f3de1b';
 
 /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes or a retry invalidates it: keyed by the workspace, so a read of another workspace never answers this one.
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
@@ -179,7 +183,8 @@ final class MemberMonthPreviewFamily extends $Family
       );
 
   /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-  /// invoice, changes may have been missed, the business changes or a retry invalidates it: keyed by the workspace, so a read of another workspace never answers this one.
+  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+  /// keyed by the workspace, so a read of another workspace never answers this one.
   /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
 

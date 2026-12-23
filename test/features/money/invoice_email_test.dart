@@ -111,12 +111,13 @@ Future<void> _pump(
   _Mail mail, {
   Future<void> Function(BuildContext, WidgetRef)? onTap,
   Invoice? invoice,
+  bool filming = false,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         invoiceMailProvider.overrideWithValue(mail),
-        enabledFeatureKeysProvider.overrideWithValue({invoiceEmailKey}),
+        enabledFeatureKeysProvider.overrideWithValue({invoiceEmailKey, if (filming) recordingPrivacyKey}),
         // The business's own rules: the due date the e-mail states.
         dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
         invoicePdfTemplateProvider.overrideWith(
@@ -270,6 +271,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(built, 'de');
     expect(mail.sent.single.letter.language, 'de');
+  });
+
+  testWidgets('filmed: the page shows an invented address, and the document leaves as ever', (tester) async {
+    final mail = _Mail(_reachable);
+    await _pump(
+      tester,
+      mail,
+      filming: true,
+      onTap: (c, r) => InvoiceEmailFlow(
+        c,
+        r,
+        languageOf: (_) async => 'fr',
+        documentOf: (_, _) async => (bytes: [1, 2, 3], fileName: 'F-2026-0009.pdf'),
+      ).send(_invoice, InvoiceMailKind.first),
+    );
+    expect(find.textContaining('ana@customer.test'), findsNothing);
+    expect(find.textContaining('@example.test'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('go')));
+    await tester.pumpAndSettle();
+    expect(mail.sent.single.letter.pdfBase64, base64Encode([1, 2, 3]));
+    expect(find.textContaining('ana@customer.test'), findsNothing);
   });
 
   testWidgets('a retry of the same press reuses its attempt id', (

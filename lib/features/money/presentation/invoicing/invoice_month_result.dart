@@ -168,7 +168,7 @@ class MonthResultView extends ConsumerWidget {
     String amount(String id) => money.formatMinor(byId[id]?.totalCents ?? 0);
     // #4737 -- each issued invoice by its number, read from the archive the issue refreshed
     final numbers = {
-      for (final i in ref.watch(invoicesProvider).value ?? const <Invoice>[]) i.id: i.number, // empty-ok: no number until read
+      for (final i in ref.watch(shownInvoicesProvider).value ?? const <Invoice>[]) i.id: i.number, // empty-ok: no number until read
     };
     String issuedDetail(String id) => switch (report.lines[id]?.outcome) {
       CommandDone(:final value) when (numbers[value] ?? '').isNotEmpty => '${numbers[value]} · ${amount(id)}',

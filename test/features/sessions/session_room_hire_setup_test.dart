@@ -53,6 +53,9 @@ FakeBillingCustomerRepository _customers() => FakeBillingCustomerRepository()
   ..seed('ws-1', _customer('c-yoga', 'Yoga Brandt'))
   ..seed('ws-1', _customer('c-atelier', 'Atelier Lumi'));
 
+/// Every feature but the mode for filming, which shows invented names for the customers.
+final _features = WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy);
+
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
@@ -78,7 +81,7 @@ Future<void> _pump(WidgetTester tester, Size size, String route, {Set<WorkspaceP
           practitioners: const {'ws-1': [SessionPractitioner(id: 'emil', displayName: 'Emil Brandt')]},
         ),
       ),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      enabledFeaturesSyncProvider.overrideWithValue(_features),
       myPermissionsProvider.overrideWithValue(permissions),
       openRoomRateCardFromApp,
       spaceRentalRepositoryProvider.overrideWithValue(FakeSpaceRentalRepository()),
@@ -96,7 +99,7 @@ Future<void> _card(WidgetTester tester, RoomHireStore links, {double width = 220
     overrides: [
       ...standardTestOverrides(sessionRoomReservations: _hire(links)),
       billingCustomerRepositoryProvider.overrideWithValue(_customers()),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      enabledFeaturesSyncProvider.overrideWithValue(_features),
       myPermissionsProvider.overrideWithValue(_owner),
     ],
     child: MaterialApp(

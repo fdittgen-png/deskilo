@@ -9,7 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../domain/recapitulative_statement.dart';
-import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 
 /// #2354 — on Invoicing, while an EU sales list is due: something was
@@ -24,7 +24,7 @@ class RecapitulativeNotice extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!enabled) return const SizedBox.shrink();
-    final invoices = ref.watch(invoicesProvider).value;
+    final invoices = ref.watch(shownInvoicesProvider).value;
     if (invoices == null) return const SizedBox.shrink();
     final reference = watchWorkspaceTaxReference(ref);
     if (reference == null) return const SizedBox.shrink();
