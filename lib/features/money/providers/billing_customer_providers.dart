@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4164 A2 -- the seller's billing customers.
+import 'dart:collection' show UnmodifiableListView;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/privacy/recording_providers.dart';
@@ -44,7 +46,14 @@ final billingCustomersProvider = FutureProvider.autoDispose
 
 /// The customers of [read] as a page may show them: each under its invented name while the app is being filmed.
 Future<List<BillingParty>> _shownCustomers(Ref ref, Future<List<BillingParty>> read) =>
-    ref.watch(recordingPrivacyProvider) ? read.then((all) => [for (final p in all) recordingBillingParty(p)]) : read;
+    ref.watch(recordingPrivacyProvider)
+    ? read.then((all) => InventedParties([for (final p in all) recordingBillingParty(p)]))
+    : read;
+
+/// Customers under their invented names: the list says itself that it is no list of true ones.
+class InventedParties extends UnmodifiableListView<BillingParty> {
+  InventedParties(super.source);
+}
 
 /// The billing customers of one workspace with its one-time customers too:
 /// what names an order's customer (its list, its page, its print, its editor)
@@ -60,34 +69,16 @@ final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
-/// The customers of [billingCustomersWithOneTimeProvider] in one value with whether they are the invented ones. While a
-/// read runs, or after it failed, a list keeps the answer before it, which is of the other kind when recording was just
-/// switched: the two are told apart by this value, never by the switch alone.
-final _taggedPartiesProvider = FutureProvider.autoDispose
-    .family<({List<BillingParty> parties, bool invented}), String>(
-      (ref, workspaceId) async {
-        final invented = ref.watch(recordingPrivacyProvider);
-        return (parties: await ref.watch(billingCustomersWithOneTimeProvider(workspaceId).future), invented: invented);
-      },
-      retry: (_, _) => null,
-    );
-
-/// The customers a form is filled from, one-time ones too: only those that belong to recording as it is switched now.
-/// Until they are read it waits, and when they cannot be read it says so, without the answer from before the switch.
-final partiesForFormProvider = Provider.autoDispose.family<AsyncValue<List<BillingParty>>, String>((ref, workspaceId) {
-  final filming = ref.watch(recordingPrivacyProvider);
-  final read = ref.watch(billingCustomersWithOneTimeProvider(workspaceId));
-  final tagged = ref.watch(_taggedPartiesProvider(workspaceId));
-  if (tagged.hasValue && tagged.requireValue.invented == filming) {
-    final parties = tagged.requireValue.parties;
-    // the read itself says a failed refresh too, but it counts only while it holds these same customers
-    return identical(read.value, parties) ? read : AsyncData(parties);
-  }
-  return switch (tagged) {
+/// What a form may be filled from of the customers [read]: only a list that belongs to recording as it is switched now,
+/// [filming] or not. While a read runs, or after it failed, the list before it is still there, and it is of the other
+/// kind when recording was just switched: then the form waits, or is told that the customers cannot be read.
+AsyncValue<List<BillingParty>> partiesForForm(AsyncValue<List<BillingParty>> read, {required bool filming}) {
+  if (read.hasValue && (read.requireValue is InventedParties) == filming) return read;
+  return switch (read) {
     AsyncValue(isLoading: false, :final error?, :final stackTrace) => AsyncError(error, stackTrace ?? StackTrace.empty),
     _ => const AsyncLoading(),
   };
-});
+}
 
 /// The billing customers as the server sent them, for what is no page: a printed quote or order names the true customer
 /// while the app is being filmed too. With [oneTime] the customers met once are there as well.

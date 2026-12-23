@@ -104,11 +104,18 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   @override
   void initState() {
     super.initState();
+    // recording switched while a message is written: the field follows, and what is sent stays the true text
+    ref.listenManual(noteWordsShownProvider, (_, words) => _write(_asSent(_body.text), words: words));
     final seed = widget.seedBody;
     if (seed != null && seed.trim().isNotEmpty) {
       _write(seed, words: ref.read(noteWordsShownProvider));
     }
   }
+
+  /// The words shown of the message [id] answered with this one. They are sent as they are; while the app is being
+  /// filmed the page leaves them out.
+  String _shownQuote(String id, String preview) =>
+      (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(NoteQuoteRef(id: id, preview: preview));
 
   /// Writes [stored] into the field in [words], the stored ones when null, and keeps what each token stands for.
   void _write(String stored, {required NoteWords? words}) {
@@ -194,8 +201,6 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
 
   @override
   Widget build(BuildContext context) {
-    // recording switched while a message is written: the field follows, and what is sent stays the true text
-    ref.listen(noteWordsShownProvider, (_, words) => _write(_asSent(_body.text), words: words));
     final l10n = context.l10n;
     final quoted = widget.quoted;
     final attach = ComposerAttachMenu(
@@ -252,8 +257,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
             child: Row(children: [
               Expanded(
                 child: Text(
-                  // sent as it is; while the app is being filmed the page leaves its words out
-                  (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(NoteQuoteRef(id: quoted.id, preview: quoted.preview)),
+                  _shownQuote(quoted.id, quoted.preview),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
