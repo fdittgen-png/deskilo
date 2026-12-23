@@ -26,7 +26,7 @@ $f$;
 revoke execute on function pg_temp.anchor_replace(text, text, text) from public, anon;
 
 -- ── 1. the charge and its invoice ───────────────────────────────────────────────────────────────────────────────────
--- audience: as the charge (the invoice that bills it)
+-- audience: all row readers (who reads a charge, its member or a finance reader, reads the invoice that bills it)
 alter table public.reservation_charges add column if not exists invoice_id uuid references public.invoices(id);
 -- a charge on an invoice is given back by the invoice, never by a reversal beside it
 alter table public.reservation_charges add constraint reservation_charges_invoiced_not_reversed
@@ -252,7 +252,7 @@ $a$, $b$  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   end if;
   v_lines := v_rentals -> 'lines';
 $b$);
-  if v_def is null then raise exception 'save_standalone_invoice_draft_v1 is not as expected'; end if;
+  if v_def is null then raise exception '1313: a save_standalone_invoice_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -293,7 +293,7 @@ $a$, $b$  perform set_config('deskilo.document_terms', '', true);
    where c.workspace_id = p_workspace_id
      and c.id in (select (l #>> '{commercial,reservation_charge_id}')::uuid from jsonb_array_elements(v_lines) l);
 $b$);
-  if v_def is null then raise exception 'standalone_invoice_issue_core is not as expected'; end if;
+  if v_def is null then raise exception '1313: a standalone_invoice_issue_core anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -354,7 +354,7 @@ begin
 
   if v_counts then
     v_desk :=$b$);
-  if v_def is null then raise exception 'reservation_room_charge is not as expected'; end if;
+  if v_def is null then raise exception '1313: a reservation_room_charge anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -393,7 +393,7 @@ begin
                           where rc.ledger_reversal_id = le.id
                             and public.reservation_charge_month_invoice(rc, p_cutoff) is null)
          and not exists (select 1 from public.ledger_credit_moves cm$b$);
-  if v_def is null then raise exception 'customer_statement_items is not as expected'; end if;
+  if v_def is null then raise exception '1313: a customer_statement_items anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
