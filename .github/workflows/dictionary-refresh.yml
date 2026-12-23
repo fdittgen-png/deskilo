@@ -23,8 +23,9 @@ name: CI · Dictionary refresh
 #    is DISPATCHED explicitly (the one event the token may start).
 #  - Creating pull requests from Actions is a repository setting
 #    (Settings → Actions → "Allow GitHub Actions to create and approve
-#    pull requests"). While it is off the branch is pushed and the
-#    summary names the one command that opens the PR.
+#    pull requests"). While it is off the branch is pushed and the next
+#    batch carries it (tool/factory/lead/dictionary_pickup.sh); the
+#    summary names both schema markers, so a branch nobody takes shows.
 
 on:
   push:
@@ -90,6 +91,7 @@ jobs:
             exit 0
           fi
           marker=$(sed -n 's/.*"schemaMarker": \([0-9]*\).*/\1/p' docs/database/dictionary.json | head -1)
+          committed=$(git show HEAD:docs/database/dictionary.json | sed -n 's/.*"schemaMarker": \([0-9]*\).*/\1/p' | head -1)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
@@ -103,7 +105,7 @@ jobs:
                   --body "The data dictionary regenerated from the migration replay at schema marker $marker (#2088). Nothing else changes." 2>/dev/null | sed -n 's#.*/pull/\([0-9]*\)$#\1#p') || n=""
           fi
           if [ -z "$n" ]; then
-            summary "Branch \`$BRANCH\` is pushed with the refreshed dictionary, but Actions may not create pull requests here. Open it with: \`gh pr create --head $BRANCH --title 'docs(database): refresh dictionary' --body 'Regenerated from the replay (#2088)'\` — or allow Actions to create pull requests in the repository settings."
+            summary "Branch \`$BRANCH\` holds the dictionary at schema marker $marker; master is at $committed. Actions may not create pull requests here: the next batch takes the branch (\`tool/factory/lead/dictionary_pickup.sh\`)."
             exit 0
           fi
           gh pr merge "$n" --auto --squash || summary "Auto-merge could not be enabled on #$n."

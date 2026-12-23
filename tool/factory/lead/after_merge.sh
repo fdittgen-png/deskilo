@@ -9,7 +9,8 @@
 #      it gets a bridge commit with master as second parent, whose tree is r(N+1)'s own: no force push, and its
 #      diff against master is r(N+1)'s items only. The bridge is refused unless r(N+1) holds rN's merged head.
 #      Otherwise r(N+1) opens at master;
-#   5. APPLIED.sha256 records the applied numbers on r(N+1).
+#   5. APPLIED.sha256 records the applied numbers on r(N+1);
+#   6. r(N+1) takes the refreshed data dictionary (dictionary_pickup.sh); a failure there never stops the batch.
 set -u
 N=${1:?batch}; PR=${2:?pr}; M=$((N+1))
 S=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
@@ -60,6 +61,7 @@ if [ -n "$migs" ]; then
   nums=$(for f in $migs; do basename "$f" | cut -d_ -f1; done | paste -sd, - | sed 's/,\([^,]*\)$/ and \1/')
   dart run tool/record_applied_migrations.dart --through "$last" >/dev/null 2>&1 && git add supabase/APPLIED.sha256 && git commit -qm "chore(db): the applied-migrations baseline records $nums, applied to the reference project" && git push -q origin "int/${MS:-v2.2}-r$M" && echo "APPLIED recorded through $last"
 fi
+bash "$S/dictionary_pickup.sh" "int/${MS:-v2.2}-r$M" || echo "dictionary step skipped"
 # 1 Dec (owner yes): the root checkout every session starts in follows master, so CLAUDE.md, AGENT_RULES and the skills
 # are current; a local edit that would be overwritten stops this step and is reported, never discarded.
 if git -C "${FACTORY_ROOT:-$HOME/orgcowrk}" checkout -q --detach origin/master 2>${TMPDIR:-/tmp}/deskilo_root_co.txt; then echo "root checkout at $(git -C "${FACTORY_ROOT:-$HOME/orgcowrk}" rev-parse --short=9 HEAD)"
