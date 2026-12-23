@@ -98,6 +98,9 @@ void main() {
     expect(center.label, 'New invoice');
     await tester.tap(find.byType(ShellCenterButton));
     await tester.pumpAndSettle();
+    // A practice invoices a single service too, so it is asked which kind: here the client's month.
+    await tester.tap(find.byKey(const ValueKey('new-invoice-month')));
+    await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('invoice-member-dropdown')),
       findsOneWidget,

@@ -33,7 +33,7 @@ import 'seed/demo_trade_city_seed.dart';
     newYork: DemoNewYorkData.list(home: home),
     zurich: DemoTradeCityData.list(city: demoZurich, home: home),
     milan: DemoTradeCityData.list(city: demoMilan, home: home),
-    practice: DemoPracticeData.list(home: home),
+    practice: DemoPracticeData.list(home: home, now: today),
     house: DemoHouseData.list(home: home),
     freelancer: DemoFreelancerData.list(home: home),
     shop: DemoShopData.list(home: home),
