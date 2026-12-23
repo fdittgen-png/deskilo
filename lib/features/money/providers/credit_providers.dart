@@ -46,6 +46,12 @@ final spaceCurrencyProvider = Provider.autoDispose<String?>(
   (ref) => ref.watch(currentWorkspaceProvider).value?.currencyCode,
 );
 
+/// Whether the space charges VAT, so that its prices include it; false until the space is read.
+final spaceChargesVatProvider = Provider.autoDispose<bool>((ref) {
+  final workspace = ref.watch(currentWorkspaceProvider).value;
+  return workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
+});
+
 /// Fail closed while identity/workspace is uncertain or the approval grant is gone.
 final purchaseApprovalAccessProvider = Provider.family<bool, String>((
   ref,

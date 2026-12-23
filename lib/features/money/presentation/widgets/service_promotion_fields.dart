@@ -10,7 +10,8 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/item_promotion.dart';
-import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
+import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
+import '../vat_price_label.dart';
 
 /// What the promotion fields hold while the sheet is open; the sheet reads [promotion] when it saves.
 class ServicePromotionDraft extends ChangeNotifier {
@@ -74,7 +75,7 @@ class ServicePromotionFields extends ConsumerWidget {
             currency: ref.watch(spaceCurrencyProvider) ?? '',
             allowNegative: false,
             error: priceProblem ? l10n.servicePromoPriceBelow : null,
-            helper: l10n.priceGrossHint,
+            helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
           ),
           const FormGap(),
           AppDateField(

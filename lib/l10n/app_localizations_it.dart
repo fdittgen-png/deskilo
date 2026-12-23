@@ -36900,8 +36900,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Solo per questo spazio';
 
   @override
-  String get priceGrossHint =>
-      'Prezzo lordo — ciò che paga il membro; l’IVA è compresa.';
+  String get priceGrossHint => 'Prezzo, IVA inclusa';
 
   @override
   String priceUnitDays(int count) {
@@ -45972,6 +45971,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotified =>
       'I membri non vengono avvisati: gli avvisi sono disattivati.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'I clienti non vengono avvisati: gli avvisi sono disattivati.';
 
   @override
   String get sessionPlannerBookedQuestion =>

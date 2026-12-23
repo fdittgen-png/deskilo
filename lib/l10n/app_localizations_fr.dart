@@ -36995,8 +36995,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Uniquement pour cet espace';
 
   @override
-  String get priceGrossHint =>
-      'Prix TTC — ce que paie le membre ; la TVA en fait partie.';
+  String get priceGrossHint => 'Prix, TVA comprise';
 
   @override
   String priceUnitDays(int count) {
@@ -46095,6 +46094,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotified =>
       'Les membres ne sont pas prévenus : les avis sont désactivés.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'Les clients ne sont pas prévenus : les avis sont désactivés.';
 
   @override
   String get sessionPlannerBookedQuestion =>

@@ -36946,8 +36946,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Nur für diesen Arbeitsbereich';
 
   @override
-  String get priceGrossHint =>
-      'Bruttopreis — was das Mitglied zahlt; die USt steckt darin.';
+  String get priceGrossHint => 'Preis inkl. USt';
 
   @override
   String priceUnitDays(int count) {
@@ -46043,6 +46042,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotified =>
       'Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'Die Kundschaft wird nicht benachrichtigt: Die Hinweise sind ausgeschaltet.';
 
   @override
   String get sessionPlannerBookedQuestion =>

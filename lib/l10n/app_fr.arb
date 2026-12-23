@@ -20007,9 +20007,9 @@
   "preferencesScopeHint": "Langue, apparence et formats régionaux. Désactivé : modifier mes valeurs par défaut.",
   "preferencesUseDefaults": "Utiliser mes valeurs par défaut",
   "preferencesWorkspaceOnly": "Uniquement pour cet espace",
-  "priceGrossHint": "Prix TTC — ce que paie le membre ; la TVA en fait partie.",
+  "priceGrossHint": "Prix, TVA comprise",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} jour} other{{count} jours}}",
   "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
@@ -25406,6 +25406,7 @@
   "sessionPlannerBookedMove": "Le déplacer avec les personnes inscrites",
   "sessionPlannerBookedMovedBody": "Déplacés avec les personnes inscrites, qui gardent leur place :",
   "sessionPlannerBookedNotNotified": "Les membres ne sont pas prévenus : les avis sont désactivés.",
+  "sessionPlannerBookedNotNotifiedClients": "Les clients ne sont pas prévenus : les avis sont désactivés.",
   "sessionPlannerBookedQuestion": "Quelqu’un a réservé ce cours. Que devient sa réservation ?",
   "sessionPlannerBookedTitle": "Les cours réservés",
   "sessionPlannerCancelDate": "Annuler cette date",

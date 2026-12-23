@@ -17,6 +17,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/presentation/vat_price_label.dart';
 import '../../../money/presentation/widgets/vat_rate_field.dart';
+import '../../../money/providers/credit_providers.dart' show spaceChargesVatProvider;
 import '../../../money/providers/money_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/accessory.dart';
@@ -186,7 +187,7 @@ abstract final class _AccessoryEditor {
             fieldKey: 'accessorySupplement',
             label: l10n.accessoriesSupplement,
             // #537 — gross, like every DesKilo price.
-            helper: l10n.priceGrossHint,
+            helper: priceVatHint(l10n, chargesVat: ref.read(spaceChargesVatProvider)),
             currency: currency,
             allowNegative: false,
             isRequired: true,

@@ -57186,10 +57186,10 @@ abstract class AppLocalizations {
   /// **'Only for this workspace'**
   String get preferencesWorkspaceOnly;
 
-  /// Helper under price inputs clarifying gross-inclusive pricing (#537)
+  /// Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper.
   ///
   /// In en, this message translates to:
-  /// **'Gross price — what the member pays; VAT is part of it.'**
+  /// **'Price, VAT included'**
   String get priceGrossHint;
 
   /// #4718: a number of uses counted in days.
@@ -71037,6 +71037,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Members are not notified: notices are off.'**
   String get sessionPlannerBookedNotNotified;
+
+  /// The same warning in a business whose people are clients (a practice, a salon): kind_words.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Clients are not notified: notices are off.'**
+  String get sessionPlannerBookedNotNotifiedClients;
 
   /// #3636 the planner: the question a change to a booked class asks
   ///

@@ -20007,9 +20007,9 @@
   "preferencesScopeHint": "Lingua, aspetto e formati regionali. Disattivato: modifica i miei valori predefiniti.",
   "preferencesUseDefaults": "Usa i miei valori predefiniti",
   "preferencesWorkspaceOnly": "Solo per questo spazio",
-  "priceGrossHint": "Prezzo lordo — ciò che paga il membro; l’IVA è compresa.",
+  "priceGrossHint": "Prezzo, IVA inclusa",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} giorno} other{{count} giorni}}",
   "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfait}}",
@@ -25406,6 +25406,7 @@
   "sessionPlannerBookedMove": "Spostarla con le persone iscritte",
   "sessionPlannerBookedMovedBody": "Spostate con le persone iscritte, che mantengono il loro posto:",
   "sessionPlannerBookedNotNotified": "I membri non vengono avvisati: gli avvisi sono disattivati.",
+  "sessionPlannerBookedNotNotifiedClients": "I clienti non vengono avvisati: gli avvisi sono disattivati.",
   "sessionPlannerBookedQuestion": "Qualcuno ha prenotato questa lezione. Che ne è della prenotazione?",
   "sessionPlannerBookedTitle": "Le lezioni prenotate",
   "sessionPlannerCancelDate": "Annulla questa data",

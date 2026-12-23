@@ -36575,8 +36575,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferencesWorkspaceOnly => 'Only for this workspace';
 
   @override
-  String get priceGrossHint =>
-      'Gross price — what the member pays; VAT is part of it.';
+  String get priceGrossHint => 'Price, VAT included';
 
   @override
   String priceUnitDays(int count) {
@@ -45575,6 +45574,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionPlannerBookedNotNotified =>
       'Members are not notified: notices are off.';
+
+  @override
+  String get sessionPlannerBookedNotNotifiedClients =>
+      'Clients are not notified: notices are off.';
 
   @override
   String get sessionPlannerBookedQuestion =>

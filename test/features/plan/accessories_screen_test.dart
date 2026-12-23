@@ -46,6 +46,18 @@ Future<void> pumpSettingsAs(
 }
 
 void main() {
+  for (final (regime, hint) in [('vat_registered', 'Price, VAT included'), ('exempt', null)]) {
+    testWidgets('the supplement says ${hint ?? 'only its name'}: $regime', (tester) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: const {'accessorySupplements': true});
+      workspace.workspaces[0] = workspace.workspaces[0].copyWith(vatRegime: regime);
+      await pumpAccessories(tester, workspace: workspace);
+      await tester.tap(find.byKey(const ValueKey('accessories-new')));
+      await tester.pumpAndSettle();
+      final field = find.descendant(of: find.byKey(const ValueKey('accessories-supplement')), matching: find.byType(TextField));
+      expect(tester.widget<TextField>(field).decoration!.helperText, hint);
+    });
+  }
+
   testWidgets(
       'the catalog lists every accessory with its supplement, inactive marked',
       (tester) async {

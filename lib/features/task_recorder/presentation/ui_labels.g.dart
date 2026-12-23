@@ -3897,6 +3897,7 @@ Map<String, _Getter> _part6() => {
   'sessionBookingWaitingUnnumbered': (l) => l.sessionBookingWaitingUnnumbered,
   'sessionClientNew': (l) => l.sessionClientNew,
   'sessionEngagementKindEmployee': (l) => l.sessionEngagementKindEmployee,
+  'sessionPlannerBookedNotNotifiedClients': (l) => l.sessionPlannerBookedNotNotifiedClients,
   'sessionPlannerEmpty': (l) => l.sessionPlannerEmpty,
   'sessionPlannerPublishLost': (l) => l.sessionPlannerPublishLost,
   'sessionPlannerRoomBooked': (l) => l.sessionPlannerRoomBooked,

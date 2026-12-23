@@ -19554,6 +19554,7 @@ const Set<String> uiLabelKeys = {
   'sessionPlannerBookedMove',
   'sessionPlannerBookedMovedBody',
   'sessionPlannerBookedNotNotified',
+  'sessionPlannerBookedNotNotifiedClients',
   'sessionPlannerBookedQuestion',
   'sessionPlannerBookedTitle',
   'sessionPlannerCancelDate',

@@ -28,9 +28,10 @@ import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, currentWorkspaceProvider, enabledFeaturesSyncProvider, kindFirstSessionOfferProvider,
         readyWorkspaceContextProvider;
-import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
+import '../../providers/credit_providers.dart' show spaceChargesVatProvider, spaceCurrencyProvider;
 import '../../providers/money_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
+import '../vat_price_label.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
 import 'service_category_picker.dart';
 import 'service_offer_terms_fields.dart';
@@ -294,7 +295,7 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
               currency: ref.watch(spaceCurrencyProvider) ?? '',
               allowNegative: false,
               // #537 — kill the net-or-gross ambiguity at the input.
-              helper: l10n.priceGrossHint,
+              helper: priceVatHint(l10n, chargesVat: ref.watch(spaceChargesVatProvider)),
             ),
             const FormGap(),
             AppTextField(

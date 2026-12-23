@@ -20007,9 +20007,9 @@
   "preferencesScopeHint": "Sprache, Darstellung und regionale Formate. Aus: meine Standardwerte bearbeiten.",
   "preferencesUseDefaults": "Meine Standardwerte verwenden",
   "preferencesWorkspaceOnly": "Nur für diesen Arbeitsbereich",
-  "priceGrossHint": "Bruttopreis — was das Mitglied zahlt; die USt steckt darin.",
+  "priceGrossHint": "Preis inkl. USt",
   "@priceGrossHint": {
-    "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+    "description": "Helper under a price field of a business that charges VAT: the price typed there includes it. A business without VAT shows no helper."
   },
   "priceUnitDays": "{count, plural, one{{count} Tag} other{{count} Tage}}",
   "priceUnitFlat": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}",
@@ -25406,6 +25406,7 @@
   "sessionPlannerBookedMove": "Mit den Gebuchten verlegen",
   "sessionPlannerBookedMovedBody": "Mit den Gebuchten verlegt, die ihren Platz behalten:",
   "sessionPlannerBookedNotNotified": "Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.",
+  "sessionPlannerBookedNotNotifiedClients": "Die Kundschaft wird nicht benachrichtigt: Die Hinweise sind ausgeschaltet.",
   "sessionPlannerBookedQuestion": "Jemand hat diesen Kurs gebucht. Was wird aus der Buchung?",
   "sessionPlannerBookedTitle": "Die gebuchten Kurse",
   "sessionPlannerCancelDate": "Diesen Termin absagen",

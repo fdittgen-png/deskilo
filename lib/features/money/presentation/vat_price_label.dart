@@ -2,6 +2,11 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../core/i18n/app_format.dart';
+import '../../../l10n/app_localizations.dart';
+
+/// The hint under a price field: that the VAT is in the price typed there, in a business that charges it. A business that
+/// charges none reads only the field's own label: null.
+String? priceVatHint(AppLocalizations l10n, {required bool chargesVat}) => chargesVat ? l10n.priceGrossHint : null;
 
 /// The VAT annotation a GROSS price should carry on catalogue surfaces
 /// (#537): "· TVA 20 % incl." — resolved from the item's own rate, or
