@@ -38,7 +38,6 @@ const PANTRY_INVOICE = 79343;
 // Five bags of coffee back: 5 × 18.50 = 92.50, VAT 5.09 (5.0875 rounded), credit note 97.59. 793.43 − 97.59 = 695.84.
 const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
-const PICKS_CUSTOMER = 'picks the customer of the second invoice';
 
 /** Opens the form for a credit note on the invoice that is open, and types [quantity] at the line [text]. */
 async function typeCredit(app, t, { text, quantity }) {
@@ -177,12 +176,13 @@ async function invoicePantry(seller, t) {
     await app.fill(t('standaloneInvoiceLinePrice'), line.price, { nth: -1 });
     if (line.rate) await app.choose(t('standaloneInvoiceLineRate'), line.rate, { nth: -1 });
   };
-  // without the customer, whose choice is what this journey is marked for
+  const pickCustomer = (app) => app.choose(t('invoicingColCustomer'), CUSTOMER);
   await seller.measure('Invoice typed by hand', {
-    fill: async (app) => { await start(app); await typeLine(app, PANTRY[0]); }, button: t('standaloneInvoicePreview'),
+    fill: async (app) => { await start(app); await pickCustomer(app); await typeLine(app, PANTRY[0]); },
+    button: t('standaloneInvoicePreview'),
   });
   await seller.step('starts an invoice by hand', start);
-  await seller.step(PICKS_CUSTOMER, (app) => app.choose(t('invoicingColCustomer'), CUSTOMER));
+  await seller.step('picks the customer of the second invoice', pickCustomer);
   for (const [i, line] of PANTRY.entries()) {
     await seller.step('types the line "' + line.text + '"', async (app) => {
       if (i > 0) await app.tap(t('standaloneInvoiceAddLine'));
@@ -239,9 +239,6 @@ async function recordBill(buyer, t) {
 export default {
   name: 'supply',
   people: ['seller', 'buyer'],
-  // The form of an invoice typed by hand shows a customer who is no member as an empty line.
-  expectedToFail: 5453,
-  failsAt: PICKS_CUSTOMER,
   async run({ seller, buyer, t }) {
     await signIn(seller, t);
     await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });

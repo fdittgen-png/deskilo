@@ -81,7 +81,7 @@ jobs:
     outputs:
       skip: ${{ steps.look.outputs.skip }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: look
         if: github.event_name == 'push'
         continue-on-error: true
@@ -125,7 +125,7 @@ jobs:
     env:
       QUEUE_RUN: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
@@ -211,12 +211,12 @@ jobs:
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
       - name: Restore the pinned secret scanner's archive
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/deskilo-toolchain/gitleaks
           key: toolchain-gitleaks-8.30.1-${{ runner.os }}-${{ runner.arch }}
@@ -248,7 +248,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -336,7 +336,7 @@ jobs:
           [ "$code" = 0 ] || exit "$code"
           dart run tool/quality_browser_evidence.dart shard/browser-startup.jsonl
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: staticgate-attempt-${{ github.run_attempt }}
@@ -359,13 +359,13 @@ jobs:
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -467,7 +467,7 @@ jobs:
     if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
@@ -479,7 +479,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -508,7 +508,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-gate-attempt-${{ github.run_attempt }}
@@ -544,7 +544,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -553,7 +553,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -593,7 +593,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-gate2-attempt-${{ github.run_attempt }}
@@ -630,7 +630,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -639,7 +639,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -685,7 +685,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-money-attempt-${{ github.run_attempt }}
@@ -718,7 +718,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -727,7 +727,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -773,7 +773,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-reservations-attempt-${{ github.run_attempt }}
@@ -808,9 +808,9 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # subosito/flutter-action v2.23.0, pinned to its commit.
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -818,7 +818,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -870,7 +870,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-workspace-attempt-${{ github.run_attempt }}
@@ -905,7 +905,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -914,7 +914,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -960,7 +960,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-rest-attempt-${{ github.run_attempt }}
@@ -999,7 +999,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -1008,7 +1008,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -1054,7 +1054,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-money2-attempt-${{ github.run_attempt }}
@@ -1089,7 +1089,7 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -1098,7 +1098,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -1144,7 +1144,7 @@ jobs:
             --sdk "$(flutter --version | head -n 1)" \
             --out shard/envelope.json
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: testshard-core-attempt-${{ github.run_attempt }}
@@ -1193,7 +1193,7 @@ jobs:
       # base the suite ran against (the merge commit of a pull request, the
       # previous commit of a push), so the country-line check reads the same
       # diff the coverage was made of, with no moving origin/<base>.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -1204,7 +1204,7 @@ jobs:
       # #1446 C3 — the packages, keyed on the lockfile: a miss resolves
       # them from pub.dev as before; a hit is the same tree pub would
       # resolve, so nothing about the candidate is inferred from it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
@@ -1214,56 +1214,56 @@ jobs:
       # #2639 — this attempt's seven shards (#3166, #4252), each into the directory
       # the reader expects; a shard this attempt did not produce is looked
       # up in an earlier attempt below (#3735).
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_gate
         if: always()
         continue-on-error: true
         with:
           name: testshard-gate-attempt-${{ github.run_attempt }}
           path: shards/testshard-gate
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_gate2
         if: always()
         continue-on-error: true
         with:
           name: testshard-gate2-attempt-${{ github.run_attempt }}
           path: shards/testshard-gate2
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_money
         if: always()
         continue-on-error: true
         with:
           name: testshard-money-attempt-${{ github.run_attempt }}
           path: shards/testshard-money
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_reservations
         if: always()
         continue-on-error: true
         with:
           name: testshard-reservations-attempt-${{ github.run_attempt }}
           path: shards/testshard-reservations
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_workspace
         if: always()
         continue-on-error: true
         with:
           name: testshard-workspace-attempt-${{ github.run_attempt }}
           path: shards/testshard-workspace
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_rest
         if: always()
         continue-on-error: true
         with:
           name: testshard-rest-attempt-${{ github.run_attempt }}
           path: shards/testshard-rest
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_money2
         if: always()
         continue-on-error: true
         with:
           name: testshard-money2-attempt-${{ github.run_attempt }}
           path: shards/testshard-money2
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: dl_core
         if: always()
         continue-on-error: true
@@ -1394,7 +1394,7 @@ jobs:
             --raw-out report/test-events.jsonl
           cat report/test-timings.md >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-timings-attempt-${{ github.run_attempt }}
@@ -1439,7 +1439,7 @@ jobs:
         continue-on-error: true
         run: dart run tool/test_inventory.dart
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && github.event_name == 'schedule'
         continue-on-error: true
         with:
@@ -1447,7 +1447,7 @@ jobs:
           path: docs/testing/TEST_INVENTORY.md
           if-no-files-found: ignore
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-code-attempt-${{ github.run_attempt }}
@@ -1505,7 +1505,7 @@ jobs:
       DB_VERDICT: ${{ needs.scope.outputs.database }}
       DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The verdict
         run: |
           echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
@@ -1515,7 +1515,7 @@ jobs:
       - name: The verdict artifact
         id: verdict_file
         if: env.DB_REQUIRED != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
@@ -1760,7 +1760,7 @@ jobs:
         if: failure() || steps.migrations.outcome == 'failure' || steps.pgtap.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-database-attempt-${{ github.run_attempt }}
@@ -1812,7 +1812,7 @@ jobs:
       DB_VERDICT: ${{ needs.scope.outputs.database }}
       DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The verdict
         run: |
           echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
@@ -1822,7 +1822,7 @@ jobs:
       - name: The verdict artifact
         id: verdict_file
         if: env.DB_REQUIRED != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
@@ -1880,7 +1880,7 @@ jobs:
         if: failure() || steps.migrations.outcome == 'failure' || steps.race.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-database-races-attempt-${{ github.run_attempt }}
@@ -1921,7 +1921,7 @@ jobs:
       DB_VERDICT: ${{ needs.scope.outputs.database }}
       DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The verdict
         run: |
           echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
@@ -1931,7 +1931,7 @@ jobs:
       - name: The verdict artifact
         id: verdict_file
         if: env.DB_REQUIRED != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
@@ -2008,7 +2008,7 @@ jobs:
         if: failure() || steps.migrations.outcome == 'failure' || steps.lifecycle.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
@@ -2048,7 +2048,7 @@ jobs:
       DB_VERDICT: ${{ needs.scope.outputs.database }}
       DB_REQUIRED: ${{ needs.scope.outputs.database != 'not_applicable' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The verdict
         run: |
           echo "classify: ${{ needs.scope.result }}; database: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
@@ -2058,7 +2058,7 @@ jobs:
       - name: The verdict artifact
         id: verdict_file
         if: env.DB_REQUIRED != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
@@ -2128,7 +2128,7 @@ jobs:
         if: failure() || steps.migrations.outcome == 'failure' || steps.archive.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-database-archive-attempt-${{ github.run_attempt }}
@@ -2168,7 +2168,7 @@ jobs:
       DB_VERDICT: ${{ needs.scope.outputs.topology }}
       DB_REQUIRED: ${{ needs.scope.outputs.topology != 'not_applicable' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The verdict
         run: |
           echo "classify: ${{ needs.scope.result }}; topology: ${DB_VERDICT:-(no verdict)}; running: $DB_REQUIRED"
@@ -2178,7 +2178,7 @@ jobs:
       - name: The verdict artifact
         id: verdict_file
         if: env.DB_REQUIRED != 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
@@ -2294,7 +2294,7 @@ jobs:
         if: failure() || steps.migrations.outcome == 'failure' || steps.topology.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-database-topology-attempt-${{ github.run_attempt }}
@@ -2333,56 +2333,56 @@ jobs:
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # #2639 — this attempt's seven row inputs by exact name, into the
       # flat layout quality_report.sh reads. Never a wildcard: another
       # attempt's rows must not sit beside the current ones. A missing
       # input is a red gate line below, and the report still renders.
       - name: Download the classification
         id: dl_classification
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-classification-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the code rows
         id: dl_code
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-code-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the database rows
         id: dl_database
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-database-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the database race rows
         id: dl_database_races
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-database-races-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the database lifecycle rows
         id: dl_database_lifecycle
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-database-lifecycle-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the database archive rows
         id: dl_database_archive
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-database-archive-attempt-${{ github.run_attempt }}
           path: report
       - name: Download the database topology rows
         id: dl_database_topology
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: quality-database-topology-attempt-${{ github.run_attempt }}
@@ -2412,7 +2412,7 @@ jobs:
         if: always()
         run: bash scripts/quality_report.sh report .github/quality-manifest.psv
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-report-attempt-${{ github.run_attempt }}
