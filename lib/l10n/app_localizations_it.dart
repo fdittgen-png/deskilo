@@ -18879,10 +18879,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureSessionFreelanceFeesDesc =>
-      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+      'Fissi quanto guadagna un insegnante autonomo per sessione o per ora. Ogni mese conferma un rendiconto per fornitore, dovuto una sola volta, che la fattura arrivi prima o dopo. Richiede le fatture dei fornitori.';
 
   @override
-  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+  String get featureSessionFreelanceFeesTitle =>
+      'Compensi degli insegnanti autonomi';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -46966,6 +46967,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Registratore fiscale obbligatorio';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Attendere la fattura dell’insegnante';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Creare il documento da approvare';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mese';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Prenotare un posto';
 
   @override
@@ -47632,6 +47644,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Quanto attende una persona prima di tenere di nuovo una lezione dopo che una delle sue prenotazioni non pagate è scaduta o è stata liberata. 0 lo consente subito.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Creare subito il documento da approvare per l’importo confermato, oppure non crearne nessuno e attendere la fattura dell’insegnante. In entrambi i casi il compenso è dovuto una sola volta.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'Il periodo coperto da un rendiconto dei compensi. Una sessione conta nel periodo del giorno in cui inizia, all’ora dell’azienda.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48372,6 +48392,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Lezioni: attesa prima di tenere di nuovo una lezione';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Compensi: alla conferma di un rendiconto';
+
+  @override
+  String get settingLabelSessionsFeePeriod => 'Compensi: un rendiconto per';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

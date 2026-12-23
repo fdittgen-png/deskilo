@@ -18946,10 +18946,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureSessionFreelanceFeesDesc =>
-      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+      'Fixez ce que gagne un professeur indépendant par séance ou par heure. Chaque mois, vous confirmez un relevé par fournisseur, et il est dû une seule fois, que la facture arrive avant ou après. Nécessite les factures fournisseurs.';
 
   @override
-  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+  String get featureSessionFreelanceFeesTitle =>
+      'Honoraires des professeurs indépendants';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -47097,6 +47098,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Caisse fiscale obligatoire';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Attendre la facture du professeur';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Créer la pièce à approuver';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mois';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Réserver une place';
 
   @override
@@ -47763,6 +47775,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Créer aussitôt la pièce à approuver pour le montant confirmé, ou n’en créer aucune et attendre la facture du professeur. Dans les deux cas, les honoraires sont dus une seule fois.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'La période couverte par un relevé d’honoraires. Une séance compte dans la période du jour où elle commence, à l’heure de l’entreprise.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48499,6 +48519,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Cours : délai avant de réserver à nouveau un cours';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Honoraires : à la confirmation d’un relevé';
+
+  @override
+  String get settingLabelSessionsFeePeriod => 'Honoraires : un relevé pour';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

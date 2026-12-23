@@ -18712,7 +18712,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSessionFreelanceFeesDesc =>
-      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.';
 
   @override
   String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
@@ -46563,6 +46563,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Wait for the teacher’s invoice';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Make the bill to approve';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'A month';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Book a place';
 
   @override
@@ -47227,6 +47238,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -47934,6 +47953,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Teachers’ fees: when a statement is confirmed';
+
+  @override
+  String get settingLabelSessionsFeePeriod =>
+      'Teachers’ fees: one statement for';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

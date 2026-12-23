@@ -18849,10 +18849,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSessionFreelanceFeesDesc =>
-      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+      'Fije lo que gana un profesor autónomo por sesión o por hora. Cada mes confirma una liquidación por proveedor, y se debe una sola vez, llegue la factura antes o después. Requiere las facturas de proveedores.';
 
   @override
-  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+  String get featureSessionFreelanceFeesTitle =>
+      'Honorarios de profesores autónomos';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -46875,6 +46876,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Caja fiscal obligatoria';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Esperar la factura del profesor';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Crear el documento por aprobar';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Un mes';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Reservar una plaza';
 
   @override
@@ -47541,6 +47553,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Cuánto espera una persona antes de reservar de nuevo una clase después de que una de sus reservas sin pagar haya vencido o se haya liberado. 0 lo permite de inmediato.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Crear enseguida el documento por aprobar con el importe confirmado, o no crear ninguno y esperar la factura del profesor. En ambos casos los honorarios se deben una sola vez.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'El período que cubre una liquidación de honorarios. Una sesión cuenta en el período del día en que empieza, según la hora de la empresa.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48282,6 +48302,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Clases: espera antes de reservar de nuevo una clase';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Honorarios: al confirmar una liquidación';
+
+  @override
+  String get settingLabelSessionsFeePeriod =>
+      'Honorarios: una liquidación para';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

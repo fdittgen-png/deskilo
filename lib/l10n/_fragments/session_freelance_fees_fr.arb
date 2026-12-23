@@ -1,5 +1,12 @@
 {
-  "@@locale": "fr",
-  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
-  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills."
+ "@@locale": "fr",
+ "featureSessionFreelanceFeesTitle": "Honoraires des professeurs indépendants",
+ "featureSessionFreelanceFeesDesc": "Fixez ce que gagne un professeur indépendant par séance ou par heure. Chaque mois, vous confirmez un relevé par fournisseur, et il est dû une seule fois, que la facture arrive avant ou après. Nécessite les factures fournisseurs.",
+ "settingLabelSessionsFeePeriod": "Honoraires : un relevé pour",
+ "settingHintSessionsFeePeriod": "La période couverte par un relevé d’honoraires. Une séance compte dans la période du jour où elle commence, à l’heure de l’entreprise.",
+ "settingChoiceSessionsFeePeriodMonth": "Un mois",
+ "settingLabelSessionsFeeOnConfirm": "Honoraires : à la confirmation d’un relevé",
+ "settingHintSessionsFeeOnConfirm": "Créer aussitôt la pièce à approuver pour le montant confirmé, ou n’en créer aucune et attendre la facture du professeur. Dans les deux cas, les honoraires sont dus une seule fois.",
+ "settingChoiceSessionsFeeOnConfirmGenerate": "Créer la pièce à approuver",
+ "settingChoiceSessionsFeeOnConfirmAwait": "Attendre la facture du professeur"
 }

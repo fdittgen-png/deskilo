@@ -1,5 +1,12 @@
 {
-  "@@locale": "it",
-  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
-  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills."
+ "@@locale": "it",
+ "featureSessionFreelanceFeesTitle": "Compensi degli insegnanti autonomi",
+ "featureSessionFreelanceFeesDesc": "Fissi quanto guadagna un insegnante autonomo per sessione o per ora. Ogni mese conferma un rendiconto per fornitore, dovuto una sola volta, che la fattura arrivi prima o dopo. Richiede le fatture dei fornitori.",
+ "settingLabelSessionsFeePeriod": "Compensi: un rendiconto per",
+ "settingHintSessionsFeePeriod": "Il periodo coperto da un rendiconto dei compensi. Una sessione conta nel periodo del giorno in cui inizia, all’ora dell’azienda.",
+ "settingChoiceSessionsFeePeriodMonth": "Un mese",
+ "settingLabelSessionsFeeOnConfirm": "Compensi: alla conferma di un rendiconto",
+ "settingHintSessionsFeeOnConfirm": "Creare subito il documento da approvare per l’importo confermato, oppure non crearne nessuno e attendere la fattura dell’insegnante. In entrambi i casi il compenso è dovuto una sola volta.",
+ "settingChoiceSessionsFeeOnConfirmGenerate": "Creare il documento da approvare",
+ "settingChoiceSessionsFeeOnConfirmAwait": "Attendere la fattura dell’insegnante"
 }

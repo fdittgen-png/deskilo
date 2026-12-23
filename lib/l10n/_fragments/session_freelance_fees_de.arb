@@ -1,5 +1,12 @@
 {
-  "@@locale": "de",
-  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
-  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills."
+ "@@locale": "de",
+ "featureSessionFreelanceFeesTitle": "Honorare freier Lehrkräfte",
+ "featureSessionFreelanceFeesDesc": "Legen Sie fest, was eine freie Lehrkraft je Termin oder je Stunde verdient. Jeden Monat bestätigen Sie eine Abrechnung je Lieferant, und sie wird genau einmal geschuldet, ob die Rechnung vorher oder nachher kommt. Setzt die Lieferantenrechnungen voraus.",
+ "settingLabelSessionsFeePeriod": "Honorare: eine Abrechnung für",
+ "settingHintSessionsFeePeriod": "Der Zeitraum einer Honorarabrechnung. Ein Termin zählt in dem Zeitraum, in dem er nach der Ortszeit des Betriebs beginnt.",
+ "settingChoiceSessionsFeePeriodMonth": "Einen Monat",
+ "settingLabelSessionsFeeOnConfirm": "Honorare: beim Bestätigen einer Abrechnung",
+ "settingHintSessionsFeeOnConfirm": "Sofort einen Beleg zur Genehmigung über den bestätigten Betrag anlegen, oder keinen anlegen und auf die Rechnung der Lehrkraft warten. In beiden Fällen wird das Honorar einmal geschuldet.",
+ "settingChoiceSessionsFeeOnConfirmGenerate": "Beleg zur Genehmigung anlegen",
+ "settingChoiceSessionsFeeOnConfirmAwait": "Auf die Rechnung der Lehrkraft warten"
 }

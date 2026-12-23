@@ -29314,7 +29314,7 @@ abstract class AppLocalizations {
   /// what the feature switch sessionFreelanceFees does, on the features page
   ///
   /// In en, this message translates to:
-  /// **'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.'**
+  /// **'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.'**
   String get featureSessionFreelanceFeesDesc;
 
   /// the name of the feature switch sessionFreelanceFees
@@ -72392,6 +72392,24 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// the choice await of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the teacher’s invoice'**
+  String get settingChoiceSessionsFeeOnConfirmAwait;
+
+  /// the choice generate of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve'**
+  String get settingChoiceSessionsFeeOnConfirmGenerate;
+
+  /// the choice month of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'A month'**
+  String get settingChoiceSessionsFeePeriodMonth;
+
   /// choice of sessions.join_mode: a place is booked
   ///
   /// In en, this message translates to:
@@ -73423,6 +73441,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
+
+  /// what the setting sessions.fee_on_confirm does
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.'**
+  String get settingHintSessionsFeeOnConfirm;
+
+  /// what the setting sessions.fee_period does
+  ///
+  /// In en, this message translates to:
+  /// **'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.'**
+  String get settingHintSessionsFeePeriod;
 
   /// The hint of that setting.
   ///
@@ -74575,6 +74605,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// the name of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: when a statement is confirmed'**
+  String get settingLabelSessionsFeeOnConfirm;
+
+  /// the name of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: one statement for'**
+  String get settingLabelSessionsFeePeriod;
 
   /// The setting: whether people who are no members may buy a pass for a class.
   ///

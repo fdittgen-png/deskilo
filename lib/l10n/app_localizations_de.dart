@@ -18907,10 +18907,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSessionFreelanceFeesDesc =>
-      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+      'Legen Sie fest, was eine freie Lehrkraft je Termin oder je Stunde verdient. Jeden Monat bestätigen Sie eine Abrechnung je Lieferant, und sie wird genau einmal geschuldet, ob die Rechnung vorher oder nachher kommt. Setzt die Lieferantenrechnungen voraus.';
 
   @override
-  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+  String get featureSessionFreelanceFeesTitle => 'Honorare freier Lehrkräfte';
 
   @override
   String get featureSessionNoticesDesc =>
@@ -47037,6 +47037,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fiskalkasse vorgeschrieben';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Auf die Rechnung der Lehrkraft warten';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Beleg zur Genehmigung anlegen';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'Einen Monat';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Platz buchen';
 
   @override
@@ -47701,6 +47712,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Sofort einen Beleg zur Genehmigung über den bestätigten Betrag anlegen, oder keinen anlegen und auf die Rechnung der Lehrkraft warten. In beiden Fällen wird das Honorar einmal geschuldet.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'Der Zeitraum einer Honorarabrechnung. Ein Termin zählt in dem Zeitraum, in dem er nach der Ortszeit des Betriebs beginnt.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48426,6 +48445,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Honorare: beim Bestätigen einer Abrechnung';
+
+  @override
+  String get settingLabelSessionsFeePeriod => 'Honorare: eine Abrechnung für';
 
   @override
   String get settingLabelSessionsGuestPurchases =>
