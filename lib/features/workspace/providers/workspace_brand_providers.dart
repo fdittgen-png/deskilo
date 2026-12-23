@@ -113,19 +113,21 @@ Future<Uint8List?> workspaceEmblemOf(Ref ref, String workspaceId) async {
 /// The active workspace's emblem; null while nothing is loaded.
 @Riverpod(keepAlive: true)
 Future<Uint8List?> workspaceEmblem(Ref ref) async {
-  // #1218 — the dependencies are registered BEFORE the gap: a bare
-  // `ref.watch` on the far side throws outright if this provider was
-  // disposed while the future was in flight.
-  final mine = ref.watch(myWorkspacesProvider.future);
-  final active = ref.watch(activeWorkspaceIdProvider.future);
-  final workspaces = await mine;
-  final chosen = await active;
-  final workspace = workspaces.where((w) => w.id == chosen).firstOrNull ??
-      (workspaces.isEmpty ? null : workspaces.first);
-  if (workspace == null) return null;
-  // Listened to, not read once: a source that changes while the picture is on its way is read again only for a
-  // listener, and without one the answer would never come.
-  return ref.watch(workspaceEmblemOfProvider(workspace.id).future);
+  final mine = ref.watch(myWorkspacesProvider);
+  final active = ref.watch(activeWorkspaceIdProvider);
+  if (!mine.isLoading && !active.isLoading) {
+    final workspaces = mine.requireValue;
+    final chosen = active.requireValue;
+    final workspace = workspaces.where((w) => w.id == chosen).firstOrNull ?? workspaces.firstOrNull;
+    if (workspace == null) return null;
+    // Listened to, not read once: a source that changes while the picture is on its way is read again only for a
+    // listener, and without one the answer would never come.
+    return ref.watch(workspaceEmblemOfProvider(workspace.id).future);
+  }
+  // Either answer brings this here again, before the null below is anybody's.
+  await ref.watch(myWorkspacesProvider.future);
+  await ref.watch(activeWorkspaceIdProvider.future);
+  return null;
 }
 
 /// #1289 — the decision behind choosing an emblem. The re-encode needs
