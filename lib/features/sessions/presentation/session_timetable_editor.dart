@@ -18,6 +18,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/providers/business_day_provider.dart';
 import '../application/session_timetable_commands.dart';
+import '../domain/session_leader_refusal.dart';
 import '../domain/session_timetable.dart';
 import '../providers/session_course_providers.dart' show sessionCoursesProvider;
 import '../providers/session_providers.dart';
@@ -71,6 +72,15 @@ abstract final class TimetableEditor {
       _ => words,
     };
   }
+
+  /// Beside which field the words of [refusal] belong: the course's own, or who leads the class.
+  static FieldErrors _refusedFields(AppLocalizations l10n, TimetableRefusal? refusal) => {
+    ...TimetableCourseDraft.refused(refusal, l10n),
+    if (SessionLeaderRefusal.of(refusal?.details) case final leaders?
+        when leaders.reason != SessionLeaderRefusalReason.placesBooked)
+      // with the day a leader is taken elsewhere
+      'practitioner': _refusalWords(l10n, refusal),
+  };
 
   /// Retires [entry] or brings it back.
   static Future<void> setRetired(
@@ -181,9 +191,15 @@ abstract final class TimetableEditor {
         submitKey: const ValueKey('session-timetable-save'),
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
-        // a refusal about the course is said beside its field
-        refusedFields: () => TimetableCourseDraft.refused(refused, l10n),
+        // a refusal about the course, or about who leads the class, is said beside its field
+        refusedFields: () => _refusedFields(l10n, refused),
         onSubmit: () async {
+          if (held != null) {
+            // saved before the leaders were read, the sheet would name one practitioner where several lead
+            draft.readLeaders(
+              await ref.read(sessionEntryLeadersProvider((workspaceId: workspaceId, entryId: held.id, on: null)).future),
+            );
+          }
           final outcome = await ref
               .read(sessionTimetableCommandsProvider)
               .saveEntry(

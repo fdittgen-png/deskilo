@@ -82,6 +82,7 @@ export 'session_course_providers.dart'
 export 'session_desk_customer_providers.dart' show deskCustomersPortProvider, deskTasksPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;
+export 'session_leader_providers.dart' show sessionMaxLeadersProvider; // the Demo refuses what the sheets do not offer
 export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
 // #3639 -- the notices a person chooses, and where the Demo keeps them
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;

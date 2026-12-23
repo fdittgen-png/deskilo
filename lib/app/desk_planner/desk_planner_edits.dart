@@ -16,11 +16,11 @@ import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/trace/feature_refusals.dart';
 import '../../core/ui/app_snack.dart';
-import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
 import '../../core/ui/open_modal.dart';
 import '../../features/money/providers/business_day_provider.dart';
 import '../../features/sessions/domain/session_change_set.dart';
+import '../../features/sessions/domain/session_leaders.dart' show DateOwn;
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/session_timetable_course_fields.dart' show TimetableCourseDraft;
 import '../../features/sessions/presentation/session_timetable_fields.dart';
@@ -30,10 +30,12 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/operation_context_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
 import '../../l10n/app_localizations.dart';
-import 'desk_planner_booked.dart' show PlannerBookedFormChoice;
+import 'desk_planner_date_form.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
 import 'desk_planner_kept.dart';
 import 'planner_room_holds.dart';
+
+export 'desk_planner_date_form.dart' show PlannerWeek;
 
 /// The words of a planned change: what it does to which class, on which day and at what time.
 class PlanChangeWords {
@@ -90,6 +92,8 @@ class PlanChangeWords {
       _date(to),
       _clock(startMinute),
     ),
+    // the people alone: neither another room nor, perhaps, another lead
+    DateRestaffed(roomId: null, own: DateOwn(leaders: _?)) => l10n.sessionPlannerChangeLeaders(service, date),
     DateRestaffed() => l10n.sessionPlannerChangeRestaffed(service, date),
     DatePlacesSet(:final own) => l10n.sessionPlannerChangePlaces(service, date, own.capacity ?? 0),
   };
@@ -224,16 +228,6 @@ abstract final class PlannerEdits {
 /// class without an end.
 typedef NewClassAt = ({DateTime day, int minute, String? roomId, String? practitionerId, DateTime? until});
 
-/// What a week's edits read: its days, its rooms and practitioners, its columns, and the wall time of an instant.
-typedef PlannerWeek = ({
-  List<DateTime> days,
-  List<SessionRoom> rooms,
-  List<SessionPractitioner> practitioners,
-  PlanColumnSource source,
-  int Function(DateTime instant) minuteOf,
-  DateTime Function(DateTime instant) dateOf,
-});
-
 /// One week's editing: a click, a tap and a drop turned into one change of the draft.
 class PlannerEditor {
   const PlannerEditor({
@@ -267,27 +261,26 @@ class PlannerEditor {
   Future<void> _drop(PlannedSession session, DateTime day, PlanColumn column, DateTime at) async {
     final entry = entries[session.entryId];
     if (entry == null) return;
-    final form = _DateForm.of(session, week)
+    final form = PlannerDateForm.of(session, entry, week)
       ..day = day
       ..minute = week.minuteOf(at);
     if (week.source == PlanColumnSource.rooms && !column.online) form.roomId = column.id;
-    if (week.source == PlanColumnSource.practitioners) form.practitionerId = column.id ?? session.practitionerId;
-    final change = form.change(session);
-    if (change == null) return;
-    await PlannerEdits._planAndSay(context, ref, workspaceId, form.planned(session, entry, change));
+    if (week.source == PlanColumnSource.practitioners) form.leadBy(column.id ?? session.practitionerId);
+    final statement = form.statement();
+    if (statement == null) return;
+    await PlannerEdits._planAndSay(context, ref, workspaceId, form.planned(statement));
   }
 
-  /// The form of [session]'s date: another day of the week, another hour, room or practitioner, or the date cancelled.
+  /// The form of [session]'s date: another day of the week, another hour, room, leaders or places, or the date
+  /// cancelled.
   Future<void> _open(PlannedSession session) async {
     final entry = entries[session.entryId];
     if (entry == null) return;
     final l10n = context.l10n;
     final place = week.rooms.where((r) => r.id == session.roomId).firstOrNull?.place;
     final canReserve = ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking);
-    // #3636 -- a booked date asks what becomes of its people
-    final asksBooked = session.booked > 0;
     final router = GoRouter.of(context);
-    final form = _DateForm.of(session, week);
+    final form = PlannerDateForm.of(session, entry, week);
     final day = businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day);
     await showScopedFormSheet(
       context,
@@ -295,10 +288,11 @@ class PlannerEditor {
         title: l10n.sessionPlannerSessionTitle(session.serviceName, day),
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-session-add'),
+        onDispose: form.fields.dispose,
+        validate: () => form.problems(l10n, week.practitioners),
         onSubmit: () async {
-          final change = form.change(session);
-          if (change == null) return null;
-          return PlannerEdits.plan(ref, l10n, workspaceId, form.planned(session, entry, change));
+          final statement = form.statement();
+          return statement == null ? null : PlannerEdits.plan(ref, l10n, workspaceId, form.planned(statement));
         },
         builder: (context, refresh) => [
           if (place != null && canReserve)
@@ -310,188 +304,9 @@ class PlannerEditor {
                 router.go('/reserve?day=${isoDay(form.sessionDay)}&resource=${place.id}');
               },
             ),
-          _DateFields(form: form, session: session, week: week, refresh: refresh, asksBooked: asksBooked),
+          PlannerDateFields(workspaceId: workspaceId, form: form, week: week, refresh: refresh),
         ],
       ),
     );
   }
-}
-
-/// What a date of a class becomes, as the form or a drop leaves it.
-class _DateForm {
-  _DateForm.of(PlannedSession session, PlannerWeek week)
-    : sessionDay = week.dateOf(session.startsAt),
-      sessionMinute = week.minuteOf(session.startsAt),
-      day = week.dateOf(session.startsAt),
-      minute = week.minuteOf(session.startsAt),
-      roomId = session.roomId,
-      practitionerId = session.practitionerId;
-
-  final DateTime sessionDay;
-  final int sessionMinute;
-  DateTime day;
-  int minute;
-  String? roomId;
-  String practitionerId;
-  bool cancel = false;
-
-  /// #3636 -- what becomes of the people booked on the date.
-  BookedAnswer booked = BookedAnswer.keep;
-
-  /// The change, or null when nothing changed.
-  DateChange? change(PlannedSession session) {
-    if (cancel) return const DateCancelled();
-    final room = roomId != session.roomId ? roomId : null;
-    final practitioner = practitionerId != session.practitionerId ? practitionerId : null;
-    if (day != sessionDay || minute != sessionMinute) {
-      return DateMoved(date: day, startMinute: minute, practitionerId: practitioner, roomId: room);
-    }
-    if (room == null && practitioner == null) return null;
-    return DateRestaffed(practitionerId: practitioner, roomId: room);
-  }
-
-  DatePlanned planned(PlannedSession session, TimetableEntry entry, DateChange change) => DatePlanned(
-    entryId: entry.id,
-    expectedRevision: entry.revision,
-    recurrenceDate: session.recurrenceDate!,
-    change: change,
-    booked: change is DateCancelled && booked == BookedAnswer.move ? BookedAnswer.keep : booked,
-  );
-}
-
-/// The date form's fields: cancel the date, or its day, hour, room and practitioner.
-class _DateFields extends StatelessWidget {
-  const _DateFields({
-    required this.form,
-    required this.session,
-    required this.week,
-    required this.refresh,
-    this.asksBooked = false,
-  });
-
-  final _DateForm form;
-  final PlannedSession session;
-  final PlannerWeek week;
-  final VoidCallback refresh;
-  final bool asksBooked;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final title = Theme.of(context).textTheme.titleSmall;
-    final booked = PlannerBookedFormChoice(
-      answer: form.booked,
-      removes: form.cancel,
-      onChanged: (a) {
-        form.booked = a;
-        refresh();
-      },
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AppSwitchRow(
-          key: const ValueKey('planner-session-cancel'),
-          title: l10n.sessionPlannerCancelDate,
-          value: form.cancel,
-          onChanged: (v) {
-            form.cancel = v;
-            refresh();
-          },
-        ),
-        if (asksBooked) ...[const FormGap(), booked],
-        if (!form.cancel) ...[
-          const FormGap(),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.event_outlined),
-            title: Text(businessClockFormatOf(context).dates(DateShape.weekdayDate).format(form.day)),
-            subtitle: Text(l10n.sessionTimetablePlaces(session.capacity)),
-          ),
-          Text(l10n.sessionTimetableWeekday, style: title),
-          _days(context),
-          const FormGap(),
-          _starts(context),
-          if (session.roomId != null && week.rooms.isNotEmpty) ...[
-            const FormGap(),
-            Text(l10n.sessionRoomsTitle, style: title),
-            _rooms(),
-          ],
-          const FormGap(),
-          Text(l10n.sessionPractitionersTitle, style: title),
-          _practitioners(),
-        ],
-      ],
-    );
-  }
-
-  Widget _days(BuildContext context) {
-    final format = businessClockFormatOf(context);
-    return AppChoiceChips<DateTime>(
-      key: const ValueKey('planner-session-days'),
-      choices: [
-        for (final d in week.days)
-          AppChoice(
-            value: d,
-            label: format.dates(DateShape.weekdayMonthDay).format(d),
-            key: ValueKey('planner-session-day-${d.day}'),
-          ),
-      ],
-      selected: form.day,
-      onSelected: (d) {
-        form.day = d;
-        refresh();
-      },
-    );
-  }
-
-  Widget _starts(BuildContext context) {
-    final at = TimeOfDay(hour: form.minute ~/ Duration.minutesPerHour, minute: form.minute % Duration.minutesPerHour);
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: TextButton.icon(
-        key: const ValueKey('planner-session-starts'),
-        icon: const Icon(Icons.schedule_outlined),
-        label: Text(
-          context.l10n.sessionTimetableStarts(
-            businessClockFormatOf(context).wallTime(DateTime(2000, 1, 1, at.hour, at.minute)),
-          ),
-        ),
-        onPressed: () async {
-          final picked = await showAppTimePicker(context: context, initialTime: at);
-          if (picked == null) return;
-          form.minute = picked.hour * Duration.minutesPerHour + picked.minute;
-          refresh();
-        },
-      ),
-    );
-  }
-
-  Widget _rooms() => AppChoiceChips<String>(
-    key: const ValueKey('planner-session-rooms'),
-    choices: [
-      for (final r in week.rooms)
-        if (!r.retired || r.id == session.roomId)
-          AppChoice(value: r.id, label: r.name, key: ValueKey('planner-session-room-${r.id}')),
-    ],
-    selected: form.roomId,
-    onSelected: (id) {
-      form.roomId = id;
-      refresh();
-    },
-  );
-
-  Widget _practitioners() => AppChoiceChips<String>(
-    key: const ValueKey('planner-session-practitioners'),
-    choices: [
-      for (final p in week.practitioners)
-        if (!p.retired || p.id == session.practitionerId)
-          AppChoice(value: p.id, label: p.displayName, key: ValueKey('planner-session-practitioner-${p.id}')),
-    ],
-    selected: form.practitionerId,
-    onSelected: (id) {
-      form.practitionerId = id;
-      refresh();
-    },
-  );
 }

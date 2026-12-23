@@ -12,5 +12,19 @@
   "refusalSessionLeadersFrozen": "Questa lezione è terminata. Chi l’ha guidata non cambia più.",
   "refusalSessionLeaderTaken": "Una delle persone che guidano questo corso è già occupata a quell’ora.",
   "refusalSessionPlacesBooked": "{count, plural, one{In quella data è già prenotato un posto. Indichi almeno un posto.} other{In quella data sono già prenotati {count} posti. Ne indichi almeno altrettanti.}}",
-  "sessionPlannerChangePlaces": "{service} il {date}: {count, plural, one{un posto} other{{count} posti}}"
+  "sessionPlannerChangePlaces": "{service} il {date}: {count, plural, one{un posto} other{{count} posti}}",
+  "sessionLeadersTitle": "Insegnanti e organizzatori",
+  "sessionLeadersLead": "Guida il corso",
+  "sessionLeadersTeacher": "Insegnante",
+  "sessionLeadersOrganiser": "Organizzatore",
+  "sessionLeadersMoveUp": "Sposta in su {name}",
+  "sessionLeadersMoveDown": "Sposta in giù {name}",
+  "sessionLeadersTakeOut": "Togli {name}",
+  "sessionLeadersAdd": "Aggiungi",
+  "sessionLeadersAsOrganiser": "{name} come organizzatore",
+  "sessionLeadersAsTimetable": "Usa gli insegnanti e gli organizzatori dell’orario",
+  "sessionDatePlacesBooked": "{count, plural, =0{Nessun posto è ancora prenotato.} one{1 posto è prenotato.} other{{count} posti sono prenotati.}}",
+  "sessionDatePlacesFull": "Tutti i posti sono prenotati: nessun altro può prenotare, e chi lo chiede attende un posto.",
+  "sessionDatePlacesAsTimetable": "Usa i posti dell’orario",
+  "sessionPlannerChangeLeaders": "{service} del {date}: altri insegnanti o organizzatori"
 }

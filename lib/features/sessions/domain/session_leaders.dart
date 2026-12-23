@@ -99,6 +99,13 @@ extension SessionLeaderList on List<SessionLeader> {
       ? this
       : [SessionLeader(lead), for (final l in skip(1)) if (l.practitionerId != lead) l];
 
+  /// The list when the class becomes one of [serviceId]: a teacher among [practitioners] who does not give that one
+  /// leaves, the organisers stay.
+  List<SessionLeader> forService(String serviceId, Iterable<SessionPractitioner> practitioners) {
+    final others = {for (final p in practitioners) if (!p.serviceIds.contains(serviceId)) p.id};
+    return _led([for (final l in this) if (!l.teaches || !others.contains(l.practitionerId)) l]);
+  }
+
   static List<SessionLeader> _led(List<SessionLeader> all) {
     final lead = all.indexWhere((l) => l.teaches);
     return lead <= 0 ? all : [all[lead], ...all.take(lead), ...all.skip(lead + 1)];

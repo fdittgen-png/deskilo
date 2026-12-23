@@ -61,6 +61,105 @@
   "sessionPlannerChangePlaces": "{service} on {date}: {count, plural, one{one place} other{{count} places}}",
   "@sessionPlannerChangePlaces": {
     "description": "a planned change of the places of one date",
-    "placeholders": {"service": {"type": "String"}, "date": {"type": "String"}, "count": {"type": "int"}}
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionLeadersTitle": "Teachers and organisers",
+  "@sessionLeadersTitle": {
+    "description": "Title of the list of people who lead a class, in the timetable's form and in the form of one date."
+  },
+  "sessionLeadersLead": "Leads the class",
+  "@sessionLeadersLead": {
+    "description": "Under the first name of the list: this teacher leads the class."
+  },
+  "sessionLeadersTeacher": "Teacher",
+  "@sessionLeadersTeacher": {
+    "description": "The role of somebody who teaches a class."
+  },
+  "sessionLeadersOrganiser": "Organiser",
+  "@sessionLeadersOrganiser": {
+    "description": "The role of somebody who helps to run a class without teaching it."
+  },
+  "sessionLeadersMoveUp": "Move {name} up",
+  "@sessionLeadersMoveUp": {
+    "description": "Button: this person one place further up in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersMoveDown": "Move {name} down",
+  "@sessionLeadersMoveDown": {
+    "description": "Button: this person one place further down in the list of who leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersTakeOut": "Take {name} out",
+  "@sessionLeadersTakeOut": {
+    "description": "Button: this person no longer leads the class.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersAdd": "Add",
+  "@sessionLeadersAdd": {
+    "description": "Above the people who can be added to the list of who leads the class."
+  },
+  "sessionLeadersAsOrganiser": "{name} as organiser",
+  "@sessionLeadersAsOrganiser": {
+    "description": "Choice to add somebody who does not give this class: they join as an organiser.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLeadersAsTimetable": "Use the teachers and organisers of the timetable",
+  "@sessionLeadersAsTimetable": {
+    "description": "Button in the form of one date: it is led again by the people the timetable names."
+  },
+  "sessionDatePlacesBooked": "{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}",
+  "@sessionDatePlacesBooked": {
+    "description": "Under the number of places of one date: how many are booked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDatePlacesFull": "Every place is booked: nobody else can book, and whoever asks waits for a place.",
+  "@sessionDatePlacesFull": {
+    "description": "In the form of one date, when its places are exactly those booked."
+  },
+  "sessionDatePlacesAsTimetable": "Use the places of the timetable",
+  "@sessionDatePlacesAsTimetable": {
+    "description": "Button in the form of one date: it has the number of places the timetable names again."
+  },
+  "sessionPlannerChangeLeaders": "{service} of {date}: other teachers or organisers",
+  "@sessionPlannerChangeLeaders": {
+    "description": "A planned change in the planner's draft: one date of a class is led by other people.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

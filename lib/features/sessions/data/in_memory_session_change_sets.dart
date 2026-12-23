@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
 import '../domain/session_change_set.dart';
+import '../domain/session_date_statement.dart';
 import '../domain/session_timetable.dart';
 import 'in_memory_session_timetable.dart';
 
@@ -106,11 +107,27 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
   }
 
   /// The booked sessions [change] leaves as they are, read before it is applied.
-  Future<List<KeptSession>> _keptBy(String workspaceId, PlanChange change) => switch (change) {
-    EntryPlanned(entryId: final id?) => _timetable.bookedOf(workspaceId, id),
-    EntryPlanned() => Future.value(const <KeptSession>[]),
-    DatePlanned(:final entryId, :final recurrenceDate) => _timetable.bookedOf(workspaceId, entryId, on: recurrenceDate),
+  Future<List<KeptSession>> _keptBy(String workspaceId, PlanChange change) async => switch (change) {
+    EntryPlanned(entryId: final id?) => await _timetable.bookedOf(workspaceId, id),
+    EntryPlanned() => const [],
+    DatePlanned(:final entryId, :final recurrenceDate) when await _touchesPeople(workspaceId, change) =>
+      await _timetable.bookedOf(workspaceId, entryId, on: recurrenceDate),
+    DatePlanned() => const [],
   };
+
+  /// Whether [planned] changes something for the people booked on its date: other places or other people beside the lead
+  /// apply to a booked date too, and keep nothing back.
+  Future<bool> _touchesPeople(String workspaceId, DatePlanned planned) async {
+    final entry = (await _timetable.entries(workspaceId)).where((e) => e.id == planned.entryId).firstOrNull;
+    if (entry == null) return true;
+    final date = planned.recurrenceDate;
+    return dateTouchesPeople(
+      planned.change,
+      entry: entry,
+      recurrenceDate: date,
+      now: DateStand.of(entry, date, _timetable.dateChangesOf(entry.id)[date]),
+    );
+  }
 
   /// Every change checked before any is applied: its entry at the revision it was planned on (or the one an earlier
   /// change of the draft leaves), its shape within the table's bounds. A refusal names the change (hint item:n).

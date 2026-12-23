@@ -45871,6 +45871,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Geben Sie mindestens zwei Buchstaben ein.';
 
   @override
+  String get sessionDatePlacesAsTimetable =>
+      'Plätze des Stundenplans übernehmen';
+
+  @override
+  String sessionDatePlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze sind gebucht.',
+      one: '1 Platz ist gebucht.',
+      zero: 'Noch ist kein Platz gebucht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionDatePlacesFull =>
+      'Alle Plätze sind gebucht: Niemand kann mehr buchen, und wer anfragt, wartet auf einen Platz.';
+
+  @override
   String get sessionEngagementAdd => 'Tätigkeitsverhältnis hinzufügen';
 
   @override
@@ -46121,6 +46141,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionJoinModeSession => 'Art der Teilnahme an dieser Einheit';
 
   @override
+  String get sessionLeadersAdd => 'Hinzufügen';
+
+  @override
+  String sessionLeadersAsOrganiser(String name) {
+    return '$name für die Organisation';
+  }
+
+  @override
+  String get sessionLeadersAsTimetable =>
+      'Lehrende und Organisierende des Stundenplans übernehmen';
+
+  @override
+  String get sessionLeadersLead => 'Leitet den Kurs';
+
+  @override
+  String sessionLeadersMoveDown(String name) {
+    return '$name nach unten';
+  }
+
+  @override
+  String sessionLeadersMoveUp(String name) {
+    return '$name nach oben';
+  }
+
+  @override
+  String get sessionLeadersOrganiser => 'Organisation';
+
+  @override
+  String sessionLeadersTakeOut(String name) {
+    return '$name herausnehmen';
+  }
+
+  @override
+  String get sessionLeadersTeacher => 'Lehrperson';
+
+  @override
+  String get sessionLeadersTitle => 'Lehrende und Organisierende';
+
+  @override
   String get sessionMyRoomsGone =>
       'Diese Reservierung ist nicht mehr da: Sie wurde storniert oder in eine andere Woche verschoben.';
 
@@ -46266,6 +46325,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Geändert: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeLeaders(String service, String date) {
+    return '$service am $date: andere Lehrende oder Organisierende';
   }
 
   @override

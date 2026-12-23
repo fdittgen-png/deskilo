@@ -184,7 +184,7 @@ class PlannerDraftPanel extends ConsumerWidget {
                       },
                     ),
                   ),
-                  if (plannerTouchesBooked(change, sessions))
+                  if (plannerTouchesBooked(change, sessions, entries: words.entries, wall: copy.wall))
                     PlannerBookedQuestion(workspaceId: workspaceId, position: i, change: change),
                 ],
               ],

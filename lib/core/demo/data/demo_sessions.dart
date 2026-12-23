@@ -207,6 +207,8 @@ InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Fu
   dates: demoSessionDateChanges(money.clock()),
 )
   ..practitioners = ((ws) => ref.read(sessionResourceRepositoryProvider).practitioners(ws))
+  // the most the sheets offer, so the Demo refuses what they do not
+  ..maxLeaders = ((ws) => ref.read(sessionMaxLeadersProvider(ws)))
   ..isCourse = ((ws, id) async => money.services.any((s) => s.id == id && s.session.offeredAs?.wire == 'course'))
   ..onCourseSaved = (ws, entry) async {
     final closed = {for (final c in await ref.read(closureDaysProvider.future)) c.day};

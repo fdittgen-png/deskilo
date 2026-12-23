@@ -70600,6 +70600,24 @@ abstract class AppLocalizations {
   /// **'Type at least two letters.'**
   String get sessionClientSearchHint;
 
+  /// Button in the form of one date: it has the number of places the timetable names again.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the places of the timetable'**
+  String get sessionDatePlacesAsTimetable;
+
+  /// Under the number of places of one date: how many are booked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No place is booked yet.} one{1 place is booked.} other{{count} places are booked.}}'**
+  String sessionDatePlacesBooked(int count);
+
+  /// In the form of one date, when its places are exactly those booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Every place is booked: nobody else can book, and whoever asks waits for a place.'**
+  String get sessionDatePlacesFull;
+
   /// #4352 practitioner engagements: the button that adds an engagement
   ///
   /// In en, this message translates to:
@@ -70978,6 +70996,66 @@ abstract class AppLocalizations {
   /// **'Way to join this class'**
   String get sessionJoinModeSession;
 
+  /// Above the people who can be added to the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get sessionLeadersAdd;
+
+  /// Choice to add somebody who does not give this class: they join as an organiser.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} as organiser'**
+  String sessionLeadersAsOrganiser(String name);
+
+  /// Button in the form of one date: it is led again by the people the timetable names.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the teachers and organisers of the timetable'**
+  String get sessionLeadersAsTimetable;
+
+  /// Under the first name of the list: this teacher leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads the class'**
+  String get sessionLeadersLead;
+
+  /// Button: this person one place further down in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} down'**
+  String sessionLeadersMoveDown(String name);
+
+  /// Button: this person one place further up in the list of who leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} up'**
+  String sessionLeadersMoveUp(String name);
+
+  /// The role of somebody who helps to run a class without teaching it.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser'**
+  String get sessionLeadersOrganiser;
+
+  /// Button: this person no longer leads the class.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out'**
+  String sessionLeadersTakeOut(String name);
+
+  /// The role of somebody who teaches a class.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get sessionLeadersTeacher;
+
+  /// Title of the list of people who lead a class, in the timetable's form and in the form of one date.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and organisers'**
+  String get sessionLeadersTitle;
+
   /// the reservation a notice leads to is not there any more
   ///
   /// In en, this message translates to:
@@ -71229,6 +71307,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed: {service}, {day} {time}'**
   String sessionPlannerChangeEntry(String service, String day, String time);
+
+  /// A planned change in the planner's draft: one date of a class is led by other people.
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: other teachers or organisers'**
+  String sessionPlannerChangeLeaders(String service, String date);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
