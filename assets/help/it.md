@@ -1001,7 +1001,10 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Da sapere**
 
 - **Richiedi eliminazione** non elimina nulla: un proprietario o un amministratore decide se il check-in è stato solo dimenticato, nel qual caso la prenotazione resta, oppure se la prenotazione non è mai stata usata, nel qual caso viene rimossa.
-- Un amministratore può rimuovere la prenotazione di un'altra persona con **Rimuovi la prenotazione (scavalca)**; il membro e gli amministratori vengono avvisati.
+- Un amministratore, o chi ha il diritto di gestire le prenotazioni, fa lo stesso con la prenotazione di un'altra persona: dalla pianta, dal Calendario o dalla pagina del membro si apre la stessa scheda. Indica di chi è la prenotazione e offre **Modifica orario**, **Cambia posto** e **Annulla prenotazione**. Il membro viene avvisato. Una prenotazione in affitto si può così solo annullare.
+- Se l'affitto di una prenotazione è già su una fattura, l'app nomina quella fattura prima dell'annullamento.
+- Una prenotazione che attende una decisione conserva fino ad allora il suo posto e i suoi orari. Si può annullare.
+- Dove le prenotazioni di una scrivania intera, di una sala o di un piano richiedono un'approvazione, una prenotazione di questo tipo non riceve più tempo: fare una nuova prenotazione.
 - **Mostra sulla pianta** porta al posto sulla piantina.
 
 **Vedi anche:** [Check-in e check-out](help:user.reserve.check-in) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file) · [Ripetere una prenotazione](help:user.reserve.series)
@@ -1014,7 +1017,7 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
 2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 
@@ -8608,6 +8611,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
+- Si registra anche la pagina di un preventivo, di un ordine, di un articolo o di una fattura. La registrazione dice che era aperto un preventivo, mai quale.
 
 **Vedi anche:** [Riservatezza delle registrazioni](help:user.advanced.recorder-privacy)
 
@@ -8649,6 +8653,8 @@ Vuole che altri seguano un'attività che ha registrato.
 **Da sapere**
 
 - La guida resta sul Suo dispositivo sotto **Guide**. Una guida si può modificare o eliminare: **Elimina questa guida** non tocca la sua registrazione.
+- Una guida contiene al massimo 100 passi. Se la registrazione ne ha di più, l'app dice quanti sono e Lei sceglie quelli da includere in **Scegliere i passi**. La registrazione li conserva tutti.
+- Se qualcosa è stato rifiutato e Lei lo ha ripetuto, la guida lo chiede una volta sola.
 - Un passaggio che prenota attende la risposta reale. Nulla viene fatto al posto del lettore.
 - **Salva la guida** la scrive in un file che può consegnare.
 
@@ -8672,6 +8678,8 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 - Usi **Indietro** e **Salta**, e apra **Tutti i passi** per vedere ciascuno come **Da fare**, **In attesa**, **Fatto**, **Preso atto** o **Saltato**.
 - Un passaggio facoltativo offre **Salta**; ogni altro **Continua senza questo passo**. Può lavorare in un altro ordine: un passaggio che la guida non ha visto è **Non visto**, e alla fine si legge quanti ne sono stati tralasciati.
 - Un passaggio che prenota attende la risposta: **In attesa del risultato…**. Se viene rifiutato, la guida dice che cosa provare; se non è arrivata alcuna risposta, Le chiede di verificare prima di riprovare.
+- Un passaggio su un elemento preciso Le chiede di aprirlo, per esempio «Apra il preventivo desiderato.», e il suo pulsante apre l'elenco. Una volta aperto, la guida vi resta.
+- Se ha scritto qualcosa senza salvarlo, la guida chiede prima di aprire un'altra pagina.
 - **Interrompi la guida** la termina. Nulla viene annullato.
 - La guida appartiene allo spazio in cui ha fatto il suo primo passaggio. In un altro si mette in pausa e li nomina entrambi; torni indietro e tocchi **Riprendi**. Si mette in pausa anche quando cambia l'account o quando il registratore di attività viene disattivato.
 
@@ -10705,7 +10713,8 @@ La notifica push viene inviata solo per le cinque righe contrassegnate «push» 
 | Fonte | Evento | Chi viene informato | Canale | Che cosa può cambiare il membro |
 |---|---|---|---|---|
 | Regole di convalida | Una richiesta ha bisogno di una conferma | Le persone indicate dalla regola (flusso, **Da decidere**); la push va solo al membro a cui la richiesta si riferisce, mai a chi l'ha fatta, quindi i convalidatori ricevono la push solo se sono quel membro. Testo: «Someone needs your confirmation.» | Flusso, campanella; push | Spegnere la push sul dispositivo |
-| Prenotazioni | Un amministratore rimuove o annulla una prenotazione | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Un amministratore annulla la prenotazione di un'altra persona | Il membro spostato e ogni amministratore e proprietario attivo, tranne chi ha agito. Testo: «A reservation was removed by an admin.» | Flusso; push | Spegnere la push sul dispositivo |
+| Prenotazioni | Chi gestisce le prenotazioni cambia il posto o gli orari della prenotazione di un'altra persona | Il membro che la detiene. Testo: «Una delle sue prenotazioni è stata modificata.» | Flusso; push | Spegnere la push sul dispositivo |
 | Solleciti di pagamento | Una fattura è scaduta e scatta un livello di sollecito | Il membro a cui è intestata la fattura. La fattura di un proprietario arriva al proprietario stesso. Testo: «A payment reminder is waiting for you.» | Avviso nel flusso; push | Spegnere la push sul dispositivo |
 | Notifiche tra membri | Un nuovo messaggio | Messaggio diretto: il destinatario. Gruppo: i partecipanti tranne il mittente. Una conversazione silenziata da un membro resta muta per quel membro. Testo: «You have a new message.» | Messaggi, campanella; push | Silenziare, fissare o archiviare una conversazione; spegnere la push |
 | Menzioni nei messaggi | Un messaggio di gruppo nomina qualcuno | Le persone nominate, anche in una conversazione silenziata. Testo: «You were mentioned in a conversation.» | Messaggi; push | Spegnere la push |

@@ -12451,7 +12451,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then
   ///
   /// In en, this message translates to:
-  /// **'This booking is waiting for a decision, so its place can\'t be changed yet.'**
+  /// **'This booking is waiting for a decision, so its place and times can\'t be changed yet.'**
   String get bookingAwaitingDecisionKeepsPlace;
 
   /// #663 - check-in confirmation naming the space
@@ -12513,6 +12513,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More options'**
   String get bookingMoreOptions;
+
+  /// Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}: {name}'**
+  String bookingNextFrom(String time, String name);
 
   /// #1908 — a checkout lost a race: the reservation was already checked out or closed by the day-end sweep
   ///
@@ -12811,7 +12817,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto
   ///
   /// In en, this message translates to:
-  /// **'This space needs an approval: book it instead of moving a booking onto it.'**
+  /// **'This space needs an approval: make a new booking for another place or for more time.'**
   String get bookingSpaceNeedsApprovalNotMoved;
 
   /// Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place
@@ -24931,6 +24937,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed the booking of {target}'**
   String eventReservationModified(String actor, String target);
 
+  /// Feed line when the desk changed somebody's booking: before and after are each a place with its day and times
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changed a booking: {before} is now {after}'**
+  String eventReservationMovedBy(String actor, String before, String after);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -32772,6 +32784,12 @@ abstract class AppLocalizations {
   /// **'Open “{label}”.'**
   String guideHostOpenLabel(String label);
 
+  /// A guide step on the page of one record, while none is open; the kind comes from the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  String guideHostOpenRecord(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32922,6 +32940,12 @@ abstract class AppLocalizations {
   /// **'Waiting for the result…'**
   String get guideHostWaiting;
 
+  /// The page of one record, named after the kind of record it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  String guideRecordKind(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32939,6 +32963,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This guide cannot start here: sign in and turn the task recorder on in this workspace.'**
   String get guideStartRefused;
+
+  /// Title of the choice of steps for a guide from a long recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the steps'**
+  String get guideStepsChooseTitle;
+
+  /// How many steps are chosen for the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}'**
+  String guideStepsChosen(int chosen);
+
+  /// Button that clears the choice of steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none'**
+  String get guideStepsNone;
+
+  /// Button that makes the guide from the chosen steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the guide'**
+  String get guideStepsTake;
+
+  /// Why the steps of a long recording have to be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.'**
+  String guideStepsTooMany(int count, int max);
 
   /// tick before the file may be saved although the check found differences
   ///
@@ -56208,24 +56262,6 @@ abstract class AppLocalizations {
   /// **'Price per extra half-day'**
   String get planOverageLabel;
 
-  /// Snack after an overrule removal (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Reservation removed — {name} was notified.'**
-  String planOverruleDone(String name);
-
-  /// Subtitle under the overrule tile (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'{name} and all admins will be notified.'**
-  String planOverruleHint(String name);
-
-  /// Admin overrule tile: remove another member's reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Remove reservation (overrule)'**
-  String get planOverruleRemove;
-
   /// Label of the recurrence dropdown in the booking sheet
   ///
   /// In en, this message translates to:
@@ -61049,6 +61085,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reservation removed'**
   String get pushCancelledTitle;
+
+  /// Push text when the desk changed the place or the times of somebody's booking
+  ///
+  /// In en, this message translates to:
+  /// **'One of your bookings was changed.'**
+  String get pushChangedBody;
 
   /// #3672 a new invoice told to its customer
   ///
@@ -67145,6 +67187,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When'**
   String get reservationCalendarFileWhen;
+
+  /// The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {what}?'**
+  String reservationCancelQuestion(String what);
 
   /// Snackbar after an own reservation was cancelled from the detail sheet
   ///
@@ -78550,6 +78598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A booking was removed by someone else'**
   String get setupNotificationsEventReservationCancelled;
+
+  /// #3485 setupNotificationsEvent: the label for case 'reservation_changed'.
+  ///
+  /// In en, this message translates to:
+  /// **'A booking was changed by someone else'**
+  String get setupNotificationsEventReservationChanged;
 
   /// #2871 setup run steps: setupNotificationsLeadFixed
   ///

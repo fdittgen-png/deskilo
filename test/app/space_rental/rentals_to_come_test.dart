@@ -31,7 +31,7 @@ class _Charges implements RentalChargeRepository {
   bool failing = false;
 
   @override
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId}) async =>
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async =>
       failing ? throw StateError('not read') : rentals;
 
   @override

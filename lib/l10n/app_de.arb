@@ -4256,7 +4256,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lässt sich ihr Platz noch nicht ändern.",
+  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lassen sich ihr Platz und ihre Zeiten noch nicht ändern.",
   "bookingCheckedInAtUntil": "Auf {space} eingecheckt bis {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4296,6 +4296,7 @@
   "bookingModeCheckInNow": "Jetzt einchecken",
   "bookingModeReserveAhead": "Zeit reservieren",
   "bookingMoreOptions": "Weitere Optionen",
+  "bookingNextFrom": "Ab {time}: {name}",
   "bookingNoLongerCheckedIn": "Diese Reservierung ist nicht mehr eingecheckt — sie wurde inzwischen ausgecheckt oder abgeschlossen.",
   "bookingNoLongerReserved": "Diese Buchung ist nicht mehr reserviert; ein Check-in ist nicht möglich.",
   "@bookingNoLongerReserved": {
@@ -4472,7 +4473,7 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.} other{Sie dürfen {count} Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits {count}.}}",
   "bookingSpaceChainTaken": "Dieser Platz oder ein Bereich, zu dem er gehört, ist in diesem Zeitraum bereits reserviert.",
-  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie ihn, statt eine Buchung dorthin zu verlegen.",
+  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie neu für einen anderen Platz oder für mehr Zeit.",
   "bookingStartedKeepsPlace": "Eine begonnene Buchung behält ihren Platz.",
   "bookingTooLongError": "{minutes, plural, one{Zu lang — eine Buchung dauert höchstens {minutes} Minute.} other{Zu lang — eine Buchung dauert höchstens {minutes} Minuten.}}",
   "@bookingTooLongError": {
@@ -9136,6 +9137,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
+  "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
   "eventRoleDemote": "{actor} beantragt, die Rolle Administrator:in zu entziehen",
   "eventRoleGiven": "{actor} gibt {member} die Rolle {role}",
   "@eventRoleGiven": {
@@ -11767,6 +11769,15 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
+  "guideHostOpenRecord": "{kind, select, bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
   "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
   "@guideHostPausedBack": {
@@ -11822,9 +11833,51 @@
   "guideHostTitle": "Geführte Aufgabe",
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
+  "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
+  "guideStepsChooseTitle": "Schritte auswählen",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} Schritt ausgewählt} other{{chosen} Schritte ausgewählt}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Keine auswählen",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Anleitung erstellen",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "Diese Aufnahme hat {count, plural, one{{count} Schritt} other{{count} Schritte}}, eine Anleitung nimmt höchstens {max, plural, one{{max} Schritt} other{{max} Schritte}} auf. Wählen Sie aus, welche sie enthält. Die Aufnahme behält alle.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "handoffAcceptDifferences": "Ich habe die Abweichungen gesehen und sende die Datei damit.",
   "handoffAcceptUnchecked": "Die Datei ohne vollständige Prüfung senden. In der Datei steht das.",
   "handoffAmountOutOfRange": "{number}: eine Summe, die zu groß ist, um exakt übertragen zu werden",
@@ -19796,9 +19849,6 @@
   "planNowButton": "Jetzt",
   "planOccupiedBy": "Besetzt von {name}",
   "planOverageLabel": "Preis pro zusätzlichem Halbtag",
-  "planOverruleDone": "Reservierung entfernt — {name} wurde benachrichtigt.",
-  "planOverruleHint": "{name} und alle Admins werden benachrichtigt.",
-  "planOverruleRemove": "Reservierung entfernen (übersteuern)",
   "planRepeatLabel": "Wiederholen",
   "planReservationsEmpty": "Keine Reservierungen für diesen Tag.",
   "planReserveButton": "Reservieren",
@@ -21353,6 +21403,7 @@
   "pushAllowAction": "Erlauben",
   "pushCancelledBody": "Eine Reservierung wurde von einem Admin entfernt.",
   "pushCancelledTitle": "Reservierung entfernt",
+  "pushChangedBody": "Eine Ihrer Buchungen wurde geändert.",
   "pushInvoiceIssuedBody": "Eine neue Rechnung wartet auf Sie.",
   "pushMentionBody": "Sie wurden in einer Unterhaltung erwähnt.",
   "pushMessageBody": "Sie haben eine neue Nachricht.",
@@ -23753,6 +23804,7 @@
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
+  "reservationCancelQuestion": "{what} stornieren?",
   "reservationCancelledSnack": "Reservierung storniert.",
   "reservationChangePlace": "Platz ändern",
   "reservationContextChanged": "Der Arbeitsbereich oder das Konto hat gewechselt, während dies geöffnet war. Es wurde nichts gesendet: Öffnen Sie es erneut.",
@@ -27699,6 +27751,7 @@
   "setupNotificationsEventMemberNote": "Eine Nachricht oder eine Ankündigung",
   "setupNotificationsEventPendingRequest": "Eine Anfrage wartet auf eine Entscheidung",
   "setupNotificationsEventReservationCancelled": "Eine Buchung wurde von jemand anderem entfernt",
+  "setupNotificationsEventReservationChanged": "Eine Buchung wurde von jemand anderem geändert",
   "setupNotificationsLeadFixed": "Die Check-in-Erinnerung erscheint {lead} vor Beginn einer Buchung.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Schreibtisch 4",

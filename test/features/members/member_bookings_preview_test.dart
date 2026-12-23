@@ -46,6 +46,7 @@ Future<List<String>> _pump(
               info: upcoming.isEmpty
                   ? null
                   : UpcomingReservation(upcoming.first),
+              waiting: const {},
               upcoming: upcoming,
               targets: const {'seat-1': 'A1'},
               onOpen: (r) => opened.add(r.id),

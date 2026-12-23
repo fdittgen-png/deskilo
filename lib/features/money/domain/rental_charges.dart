@@ -81,7 +81,9 @@ class RentalOnInvoice {
   final String place;
   final DateTime? startsAt;
   final DateTime? endsAt;
-  final int amountCents;
+
+  /// Null for whoever runs the desk without managing billing: they read the invoice's number alone.
+  final int? amountCents;
 
   /// Whether the rental was cancelled after it was invoiced.
   final bool cancelled;
@@ -98,11 +100,12 @@ class RentalOnInvoice {
   bool get awaitsCredit => cancelled && !credited;
 }
 
-/// Reads which rentals are on an invoice and which are not. Only someone who manages billing may.
+/// Reads which rentals are on an invoice and which are not, for whoever manages billing. Of bookings named one by one, the
+/// person they belong to and whoever runs the desk read the invoice too.
 abstract interface class RentalChargeRepository {
   /// The rentals of [workspaceId] that no invoice has taken, the earliest first; those of [memberId] alone when named.
   Future<List<RentalToInvoice>> toInvoice(String workspaceId, {String? memberId});
 
-  /// The rentals of [workspaceId] that are on an invoice, the earliest first; that of [reservationId] alone when named.
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId});
+  /// The rentals of [workspaceId] that are on an invoice, the earliest first; those of [reservationIds] alone when named.
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds});
 }

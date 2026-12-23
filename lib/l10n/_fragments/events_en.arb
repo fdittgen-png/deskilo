@@ -78,6 +78,21 @@
       }
     }
   },
+  "eventReservationMovedBy": "{actor} changed a booking: {before} is now {after}",
+  "@eventReservationMovedBy": {
+    "description": "Feed line when the desk changed somebody's booking: before and after are each a place with its day and times",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "eventReservationCancelled": "{actor} cancelled the booking of {target}",
   "@eventReservationCancelled": {
     "description": "Feed line for a cancelled reservation",
@@ -129,6 +144,10 @@
   "pushCancelledBody": "A reservation was removed by an admin.",
   "@pushCancelledBody": {
     "description": "Push body for the removed-reservation ping — generic, no personal data (#424)"
+  },
+  "pushChangedBody": "One of your bookings was changed.",
+  "@pushChangedBody": {
+    "description": "Push text when the desk changed the place or the times of somebody's booking"
   },
   "eventTypeReservationDelete": "Booking deletion",
   "@eventTypeReservationDelete": {

@@ -70,6 +70,10 @@ insert into listed (sig, reason) values
    'a member''s own request to pause or leave, by login; a customer-only subject has none, and its status never changes by a command (members_customer_frozen)'),
   ('admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid)',
    'checks whether the member it books for has a login: returns the id of the request; a customer-only subject is refused, being no active member'),
+  ('move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)',
+   'writes or checks: returns nothing, or a refusal about a booking the caller may change (booking_change_grant); reads its holder and who acts'),
+  ('update_reservation(uuid,timestamp with time zone,timestamp with time zone)',
+   'writes or checks: returns nothing, or a refusal about a booking the caller may change (booking_change_grant); reads its holder and who acts'),
   ('respond_to_event(uuid,boolean)',
    'the caller''s own rows, by login: a customer-only subject has no login'),
   ('my_inbox()',
@@ -277,7 +281,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 88, 'the list holds 88 reasoned exceptions');
+select ok((select count(*) from listed) = 90, 'the list holds 90 reasoned exceptions');
 
 select * from finish();
 rollback;

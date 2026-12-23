@@ -23,7 +23,7 @@ const demoStudioFeeBillId = 'demo-studio-fee-bill-emil';
 /// The first day of the last full month before [today]: the one the statements are for.
 DateTime demoStudioFeeMonth(DateTime today) => DateTime(today.year, today.month - 1);
 
-/// The fee Emil's engagement starts with: for every service he gives, by the session.
+/// The fee Emil's engagement starts with: for a massage, by the session.
 SessionFeeRule demoStudioFeeRule(DateTime today) => SessionFeeRule(
   id: 'demo-studio-fee-emil',
   engagementId: 'demo-studio-engagement-emil',

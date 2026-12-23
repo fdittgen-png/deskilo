@@ -137,9 +137,12 @@ class DemoMyReservationsRepository implements MyReservationsRepository {
 /// through the same read a host answers. A source naming another
 /// installation is a host this device cannot reach.
 class DemoMyReservationActions implements MyReservationActions {
-  const DemoMyReservationActions(this.pages);
+  const DemoMyReservationActions(this.pages, {this.invoiceNumberOf});
 
   final DemoMyReservationsRepository pages;
+
+  /// The number of the invoice the rent of a booking of a space stands on; null when nothing is rented.
+  final Future<String?> Function(String workspaceId, String reservationId)? invoiceNumberOf;
 
   void _ownHost(MyReservationsSource source) {
     if (source.installationId != pages.installationId) {
@@ -170,6 +173,12 @@ class DemoMyReservationActions implements MyReservationActions {
       if (found.id == item.id) return found;
     }
     throw MyReservationsRefused(MyReservationsFailure.gone, detail: item.id);
+  }
+
+  @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async {
+    _ownHost(source);
+    return invoiceNumberOf?.call(item.workspaceId, item.id);
   }
 
   @override

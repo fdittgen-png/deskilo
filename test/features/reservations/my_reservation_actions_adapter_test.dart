@@ -64,6 +64,7 @@ class _Host {
 
   /// An answer that is not PostgREST's: a gateway's error page, a body that cannot be read.
   ({int status, String body})? raw;
+  List<Map<String, Object?>> charges = [];
   List<Map<String, Object?>> items = [_wire('r-b1', status: 'cancelled')];
 
   late final SupabaseClient client = SupabaseClient(
@@ -97,6 +98,7 @@ class _Host {
     if (name == 'my_reservations_page_v1') {
       return _json({'schema_version': 1, 'items': items, 'has_more': false, 'next': null}, 200, request);
     }
+    if (name == 'rental_charges_invoiced_v1') return _json({'charges': charges}, 200, request);
     return _json(null, 200, request);
   }
 }
@@ -140,6 +142,15 @@ void main() {
     expect(b.received.single.$2, {'p_reservation_id': 'r-b1'});
     expect(a.received, isEmpty, reason: 'inst-a is the signed-in, selected one: never asked');
     expect(resolved.contains(_selected), isFalse);
+  });
+
+  test('the invoice of the rent is read on the row\'s own host, for that booking alone', () async {
+    expect(await actions().invoiceOf(_row, _item), isNull);
+    b.charges = [{'invoice_number': 'INV-7'}];
+    expect(await actions().invoiceOf(_row, _item), 'INV-7');
+    expect(b.received.last.$1, 'rental_charges_invoiced_v1');
+    expect(b.received.last.$2, {'p_workspace_id': _item.workspaceId, 'p_reservation_ids': ['r-b1']});
+    expect(a.received, isEmpty);
   });
 
   test('Check in leaves on the row\'s own host with its id', () async {

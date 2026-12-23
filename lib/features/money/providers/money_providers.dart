@@ -26,6 +26,7 @@ export 'money_command_providers.dart';
 export 'money_queries_providers.dart';
 export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
 export 'recorded_invoices.dart' show shownInvoicesProvider, shownInvoicesReadProvider; // the invoices as the pages show them
+export 'rental_charge_providers.dart' show rentalChargeRepositoryProvider;
 export 'withdrawal_providers.dart';
 
 part 'money_providers.g.dart';

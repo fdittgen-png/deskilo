@@ -47,12 +47,49 @@ abstract final class LeaveGuards {
 
   /// True when the page may be left: no guard on screen holds unsaved work, or the person chose to drop it. A question
   /// already open is the answer to a second call (the router may ask again while it is open), never a silent "leave".
-  static Future<bool> mayLeave() {
+  /// [typedIn] is a page that holds typed text no guard knows of; null when there is none.
+  static Future<bool> mayLeave({BuildContext? typedIn}) {
     final asking = _asking;
     if (asking != null) return asking;
-    final dirty = _onScreen.where((g) => g.mounted && g._active && !g._released && g.widget.isDirty()).firstOrNull;
-    if (dirty == null) return SynchronousFuture(true);
-    return _asking = confirmDiscardChanges(dirty.context).whenComplete(() => _asking = null);
+    final context = _dirty.firstOrNull?.context ?? typedIn;
+    if (context == null) return SynchronousFuture(true);
+    return _asking = confirmDiscardChanges(context).whenComplete(() => _asking = null);
+  }
+
+  /// The guards on screen that hold unsaved work.
+  static Iterable<_UnsavedChangesGuardState> get _dirty =>
+      _onScreen.where((g) => g.mounted && g._active && !g._released && g.widget.isDirty());
+
+  /// Leaves the page by [go] for somebody who is not on it, such as a guide: asks before unsaved work is lost on ANY
+  /// page ([mayLeave], [typedIn]), whether or not its address asks on its way out, and asks once. False when the person
+  /// stays.
+  static Future<bool> leave(VoidCallback go, {BuildContext? typedIn}) {
+    final dirty = _dirty.toList();
+    if (dirty.isEmpty && typedIn == null && _asking == null) {
+      go();
+      return SynchronousFuture(true);
+    }
+    return _leaveAfter(mayLeave(typedIn: typedIn), go, dirty);
+  }
+
+  /// Runs [go] once [asked] allows it. The address's own exit asks the same guards again: until the page is gone they
+  /// have their answer, and a page that stays after all asks anew.
+  static Future<bool> _leaveAfter(
+    Future<bool> asked,
+    VoidCallback go,
+    List<_UnsavedChangesGuardState> dirty,
+  ) async {
+    if (!await asked) return false;
+    for (final guard in dirty) {
+      guard._released = true;
+    }
+    go();
+    await WidgetsBinding.instance.endOfFrame;
+    await WidgetsBinding.instance.endOfFrame;
+    for (final guard in dirty) {
+      guard._released = false;
+    }
+    return true;
   }
 }
 

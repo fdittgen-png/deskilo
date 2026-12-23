@@ -8236,7 +8236,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingAwaitingDecisionKeepsPlace =>
-      'This booking is waiting for a decision, so its place can\'t be changed yet.';
+      'This booking is waiting for a decision, so its place and times can\'t be changed yet.';
 
   @override
   String bookingCheckedInAtUntil(String space, String until) {
@@ -8281,6 +8281,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingMoreOptions => 'More options';
+
+  @override
+  String bookingNextFrom(String time, String name) {
+    return 'From $time: $name';
+  }
 
   @override
   String get bookingNoLongerCheckedIn =>
@@ -8484,7 +8489,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingSpaceNeedsApprovalNotMoved =>
-      'This space needs an approval: book it instead of moving a booking onto it.';
+      'This space needs an approval: make a new booking for another place or for more time.';
 
   @override
   String get bookingStartedKeepsPlace =>
@@ -16202,6 +16207,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor changed a booking: $before is now $after';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor asks to take back the Administrator role';
   }
@@ -20972,6 +20982,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'bill',
+      'booking': 'booking',
+      'conversation': 'conversation',
+      'count': 'stock count',
+      'customer': 'customer',
+      'engagement': 'engagement',
+      'invoice': 'invoice',
+      'item': 'item',
+      'level': 'level',
+      'member': 'member',
+      'movement': 'movement',
+      'order': 'order',
+      'organisation': 'organisation',
+      'place': 'place',
+      'plan': 'plan',
+      'project': 'project',
+      'purchaseOrder': 'purchase order',
+      'quote': 'quote',
+      'report': 'report',
+      'request': 'request',
+      'session': 'session',
+      'step': 'step',
+      'supplier': 'supplier',
+      'till': 'till',
+      'vatReturn': 'VAT return',
+      'other': 'one',
+    });
+    return 'Open the $_temp0 you mean.';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Open the next screen.';
 
   @override
@@ -21061,6 +21104,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideHostWaiting => 'Waiting for the result…';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Bill',
+      'booking': 'Booking',
+      'conversation': 'Conversation',
+      'count': 'Count',
+      'customer': 'Customer',
+      'engagement': 'Engagement',
+      'invoice': 'Invoice',
+      'item': 'Item',
+      'level': 'Level',
+      'member': 'Member',
+      'movement': 'Movement',
+      'order': 'Order',
+      'organisation': 'Organisation',
+      'place': 'Place',
+      'plan': 'Plan',
+      'project': 'Project',
+      'purchaseOrder': 'Purchase order',
+      'quote': 'Quote',
+      'report': 'Report',
+      'request': 'Request',
+      'session': 'Session',
+      'step': 'Step',
+      'supplier': 'Supplier',
+      'till': 'Till',
+      'vatReturn': 'VAT return',
+      'other': 'Record',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Start the guide';
 
   @override
@@ -21070,6 +21146,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
+
+  @override
+  String get guideStepsChooseTitle => 'Choose the steps';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen steps chosen',
+      one: '$chosen step chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'Choose none';
+
+  @override
+  String get guideStepsTake => 'Make the guide';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max steps',
+      one: '$max step',
+    );
+    return 'This recording has $_temp0, and a guide takes $_temp1 at most. Choose the ones it takes. The recording keeps them all.';
+  }
 
   @override
   String get handoffAcceptDifferences =>
@@ -35976,19 +36089,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planOverageLabel => 'Price per extra half-day';
 
   @override
-  String planOverruleDone(String name) {
-    return 'Reservation removed — $name was notified.';
-  }
-
-  @override
-  String planOverruleHint(String name) {
-    return '$name and all admins will be notified.';
-  }
-
-  @override
-  String get planOverruleRemove => 'Remove reservation (overrule)';
-
-  @override
   String get planRepeatLabel => 'Repeat';
 
   @override
@@ -39049,6 +39149,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pushCancelledTitle => 'Reservation removed';
+
+  @override
+  String get pushChangedBody => 'One of your bookings was changed.';
 
   @override
   String get pushInvoiceIssuedBody => 'A new invoice is waiting for you.';
@@ -42984,6 +43087,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservationCalendarFileWhen => 'When';
+
+  @override
+  String reservationCancelQuestion(String what) {
+    return 'Cancel $what?';
+  }
 
   @override
   String get reservationCancelledSnack => 'Reservation cancelled.';
@@ -50577,6 +50685,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'A booking was removed by someone else';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'A booking was changed by someone else';
 
   @override
   String setupNotificationsLeadFixed(String lead) {

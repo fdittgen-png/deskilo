@@ -8290,7 +8290,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingAwaitingDecisionKeepsPlace =>
-      'Esta reserva espera una decisión, así que su lugar aún no se puede cambiar.';
+      'Esta reserva espera una decisión, así que su lugar y su horario aún no se pueden cambiar.';
 
   @override
   String bookingCheckedInAtUntil(String space, String until) {
@@ -8338,6 +8338,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingMoreOptions => 'Más opciones';
+
+  @override
+  String bookingNextFrom(String time, String name) {
+    return 'Desde las $time: $name';
+  }
 
   @override
   String get bookingNoLongerCheckedIn =>
@@ -8542,7 +8547,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingSpaceNeedsApprovalNotMoved =>
-      'Este espacio requiere una aprobación: resérvelo en lugar de trasladar una reserva a él.';
+      'Este espacio requiere una aprobación: haga una nueva reserva para otro lugar o para más tiempo.';
 
   @override
   String get bookingStartedKeepsPlace =>
@@ -16314,6 +16319,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor ha cambiado una reserva: $before ahora es $after';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor pide retirar el rol Administrador/a';
   }
@@ -21120,6 +21130,39 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Abra la factura deseada.',
+      'booking': 'Abra la reserva deseada.',
+      'conversation': 'Abra la conversación deseada.',
+      'count': 'Abra el recuento deseado.',
+      'customer': 'Abra el cliente deseado.',
+      'engagement': 'Abra el servicio deseado.',
+      'invoice': 'Abra la factura deseada.',
+      'item': 'Abra el artículo deseado.',
+      'level': 'Abra la planta deseada.',
+      'member': 'Abra el miembro deseado.',
+      'movement': 'Abra el movimiento deseado.',
+      'order': 'Abra el pedido deseado.',
+      'organisation': 'Abra la organización deseada.',
+      'place': 'Abra el puesto deseado.',
+      'plan': 'Abra el plan deseado.',
+      'project': 'Abra el proyecto deseado.',
+      'purchaseOrder': 'Abra el pedido de compra deseado.',
+      'quote': 'Abra el presupuesto deseado.',
+      'report': 'Abra el informe deseado.',
+      'request': 'Abra la solicitud deseada.',
+      'session': 'Abra la sesión deseada.',
+      'step': 'Abra el paso deseado.',
+      'supplier': 'Abra el proveedor deseado.',
+      'till': 'Abra la caja deseada.',
+      'vatReturn': 'Abra la declaración de IVA deseada.',
+      'other': 'Abra el elemento deseado.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Abra la siguiente pantalla.';
 
   @override
@@ -21209,6 +21252,39 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guideHostWaiting => 'Esperando el resultado…';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Factura',
+      'booking': 'Reserva',
+      'conversation': 'Conversación',
+      'count': 'Recuento',
+      'customer': 'Cliente',
+      'engagement': 'Servicio',
+      'invoice': 'Factura',
+      'item': 'Artículo',
+      'level': 'Planta',
+      'member': 'Miembro',
+      'movement': 'Movimiento',
+      'order': 'Pedido',
+      'organisation': 'Organización',
+      'place': 'Puesto',
+      'plan': 'Plan',
+      'project': 'Proyecto',
+      'purchaseOrder': 'Pedido de compra',
+      'quote': 'Presupuesto',
+      'report': 'Informe',
+      'request': 'Solicitud',
+      'session': 'Sesión',
+      'step': 'Paso',
+      'supplier': 'Proveedor',
+      'till': 'Caja',
+      'vatReturn': 'Declaración de IVA',
+      'other': 'Elemento',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Iniciar la guía';
 
   @override
@@ -21218,6 +21294,43 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'Esta guía no puede iniciarse aquí: inicie sesión y active la grabadora de tareas en este espacio.';
+
+  @override
+  String get guideStepsChooseTitle => 'Elegir los pasos';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen pasos elegidos',
+      one: '$chosen paso elegido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'No elegir ninguno';
+
+  @override
+  String get guideStepsTake => 'Crear la guía';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pasos',
+      one: '$count paso',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max pasos',
+      one: '$max paso',
+    );
+    return 'Esta grabación tiene $_temp0 y una guía admite como máximo $_temp1. Elija los que incluye. La grabación los conserva todos.';
+  }
 
   @override
   String get handoffAcceptDifferences =>
@@ -36218,19 +36331,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planOverageLabel => 'Precio por media jornada extra';
 
   @override
-  String planOverruleDone(String name) {
-    return 'Reserva eliminada — se notificó a $name.';
-  }
-
-  @override
-  String planOverruleHint(String name) {
-    return '$name y todos los admins serán notificados.';
-  }
-
-  @override
-  String get planOverruleRemove => 'Quitar la reserva (anular)';
-
-  @override
   String get planRepeatLabel => 'Repetir';
 
   @override
@@ -39312,6 +39412,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pushCancelledTitle => 'Reserva eliminada';
+
+  @override
+  String get pushChangedBody => 'Se ha cambiado una de sus reservas.';
 
   @override
   String get pushInvoiceIssuedBody => 'Tiene una factura nueva.';
@@ -43277,6 +43380,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationCalendarFileWhen => 'Cuándo';
+
+  @override
+  String reservationCancelQuestion(String what) {
+    return '¿Cancelar $what?';
+  }
 
   @override
   String get reservationCancelledSnack => 'Reserva cancelada.';
@@ -50950,6 +51058,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'Otra persona eliminó una reserva';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'Otra persona cambió una reserva';
 
   @override
   String setupNotificationsLeadFixed(String lead) {
