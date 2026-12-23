@@ -22,6 +22,49 @@ returns boolean language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.period_check_takes_unassigned(uuid, uuid) from public, anon, authenticated;
 
+-- The matches and the payment parts of one customer as they were at an instant: the same rows as before, found faster.
+-- The check asks for them twice for every customer. As SQL functions they were planned again on every call, and the parts
+-- were looked for among those of the whole business; as plpgsql their plans are kept, and `= any (array(...))` has the
+-- index answer whatever the planner expects. 2 000 customers took three times as long before.
+create or replace function public.invoice_member_match_payments_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
+returns setof public.invoice_match_payments language plpgsql stable security definer set search_path = public as $fn$
+begin
+  return query select (jsonb_populate_record(null::public.invoice_match_payments, h.image)).*
+    from (select distinct on (s.subject_id) s.*
+            from (select x.* from public.invoice_match_history x
+                   where x.workspace_id = p_workspace_id and x.subject = 'part' and x.at < p_cutoff
+                     and x.invoice_id = any (array(select i.id from public.invoices i
+                                                    where i.workspace_id = p_workspace_id and i.member_id = p_member_id))
+                  union all
+                  select x.* from public.invoice_match_history x
+                   where x.workspace_id = p_workspace_id and x.subject = 'part' and x.at < p_cutoff
+                     and x.subject_id = any (array(select h2.subject_id from public.invoice_match_history h2
+                                                    where h2.workspace_id = p_workspace_id and h2.subject = 'part'
+                                                      and (h2.image ->> 'payment_ledger_id')::uuid = any (array(
+                                                        select le.id from public.ledger_entries le
+                                                         where le.workspace_id = p_workspace_id and le.member_id = p_member_id
+                                                           and le.kind = 'credit'))))) s
+           order by s.subject_id, s.at desc, s.seq desc) h
+   where h.op <> 'delete';
+end
+$fn$;
+
+create or replace function public.invoice_member_matches_at(p_workspace_id uuid, p_member_id uuid, p_cutoff timestamptz)
+returns setof public.invoice_matches language plpgsql stable security definer set search_path = public as $fn$
+begin
+  return query select (jsonb_populate_record(null::public.invoice_matches, h.image)).*
+    from (select distinct on (x.invoice_id) x.*
+            from (select distinct on (s.subject_id) s.*
+                    from public.invoice_match_history s
+                   where s.workspace_id = p_workspace_id and s.subject = 'match' and s.at < p_cutoff
+                     and s.invoice_id = any (array(select i.id from public.invoices i
+                                                    where i.workspace_id = p_workspace_id and i.member_id = p_member_id))
+                   order by s.subject_id, s.at desc, s.seq desc) x
+           where x.op <> 'delete'
+           order by x.invoice_id, x.at desc, x.seq desc) h;
+end
+$fn$;
+
 -- A customer's statement finds the parts of a payment by the payment that each kept image names. Without an index it reads
 -- the image of every part of the business for every customer, and the check reads every customer twice.
 create index if not exists invoice_match_history_part_payment
