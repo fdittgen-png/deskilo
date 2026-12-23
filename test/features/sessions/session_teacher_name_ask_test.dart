@@ -20,6 +20,9 @@ import '../../helpers/mock_providers.dart';
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+/// The member the tests' business is read as.
+const _me = 'member-1';
+
 final _ask = _key('session-teacher-show-name');
 
 /// Scrolls to [finder] and taps it.
@@ -40,20 +43,7 @@ Future<InMemorySessionResources> _formWithAna(WidgetTester tester, {required boo
       name: 'Yoga', priceCents: 1500, details: const ServiceDetails(durationMinutes: 60));
   await money.commercialTerms.updateService(yoga.id,
       const ServiceChange(session: ServiceSessionFacts(offeredAs: ServiceOffer.klass, usualCapacity: 12)));
-  late InMemorySessionResources resources;
-  final container = ProviderContainer(
-    overrides: [
-      ...standardTestOverrides(
-        money: money,
-        sessionTimetable: InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
-      ),
-      sessionResourceRepositoryProvider.overrideWith((ref) => resources),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
-    ],
-  );
-  addTearDown(container.dispose);
-  final me = await tester.runAsync(() => container.read(myMemberProvider.future));
-  resources = InMemorySessionResources(
+  final resources = InMemorySessionResources(
     offered: (_, _) async => true,
     rooms: {
       'ws-1': const [SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14)],
@@ -63,15 +53,29 @@ Future<InMemorySessionResources> _formWithAna(WidgetTester tester, {required boo
         SessionPractitioner(
           id: 'ana',
           displayName: 'Ana',
-          memberId: mine ? me!.id : 'somebody-else',
+          memberId: mine ? _me : 'somebody-else',
           publicConsent: agreed,
           serviceIds: {yoga.id},
         ),
       ],
     },
   );
-  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const DeskiloApp()));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(
+          money: money,
+          sessionResources: resources,
+          sessionTimetable: InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
+        ),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
   await tester.pumpAndSettle();
+  final container = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+  expect(container.read(myMemberProvider).value?.id, _me, reason: 'the reader of the tests');
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/sessions/timetable'));
   await tester.pumpAndSettle();
   await tester.tap(_key('session-timetable-add'));

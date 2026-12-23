@@ -52,6 +52,7 @@ import '../providers/session_providers.dart' show sessionWeeksAheadProvider;
 import 'appointment_book_button.dart';
 import 'class_day_chips.dart';
 import 'class_price_words.dart';
+import 'column_samples.dart';
 import 'session_booking_act.dart';
 import 'session_join_request_acts.dart';
 import 'session_notices_dialog.dart';
@@ -320,7 +321,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             id: 'time',
             label: l10n.sessionBookingColumnTime,
             flex: 2,
-            sample: _widest(sessions.map(timeOf)),
+            sample: widestSample(sessions.map(timeOf)),
             cell: (_, s) => Text(timeOf(s), key: ValueKey('session-time-${s.id}'), maxLines: 1, softWrap: false),
           ),
           RecordColumn(
@@ -337,7 +338,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             flex: 2,
             shownFrom: WindowClass.expanded,
             sortKey: (s) => s.roomName.toLowerCase(),
-            sample: _widest(sessions.map((s) => s.roomName)),
+            sample: widestSample(sessions.map((s) => s.roomName)),
             cell: (_, s) => Tooltip(
               message: s.roomName,
               excludeFromSemantics: true,
@@ -349,7 +350,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             label: l10n.sessionTimetablePractitioner,
             flex: 2,
             shownFrom: WindowClass.expanded,
-            sample: _widest([...teachers.values, l10n.sessionBookingTeacherNotNamed]),
+            sample: widestSample([...teachers.values, twoLineSample(l10n.sessionBookingTeacherNotNamed)]),
             cell: (context, s) => switch (teachers[s.practitionerId]) {
               final String name when name.isNotEmpty => Text(
                 name,
@@ -373,10 +374,6 @@ class _SessionsState extends ConsumerState<_Sessions> {
           RecordColumn(id: 'act', label: '', flex: 4, hideable: false, cell: (_, s) => row.act(s)),
     ];
   }
-
-  /// #5233 -- the longest of [values], the sample its column is measured by; null when there is none.
-  static String? _widest(Iterable<String> values) =>
-      values.fold<String?>(null, (widest, v) => v.length > (widest?.length ?? 0) ? v : widest);
 
   /// The class's name and, under it, what it costs: the price wraps rather than being cut short.
   static Widget _classCell(BuildContext context, BookableSession s, String? price) {

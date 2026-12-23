@@ -203,23 +203,26 @@ List<Override> _demoDeskOverrides(DemoMoney Function(Ref ref) money) => [
     return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions,
         sold: _demoDeskTasksOf(ref).holdingsOf);
   }),
-  deskTasksPortProvider.overrideWith((ref) => InMemorySessionDeskTasks(
-    today: () => demoDateOf(money(ref).clock()),
-    invoice: (ws, {required requestId, required holderId, required product}) => issueDemoPassInvoice(
-      money(ref),
-      ws,
-      requestId: requestId,
-      holderId: holderId,
-      sold: (
-        name: product.name,
-        priceMinor: product.priceMinor,
-        currency: product.currency,
-        serviceId: product.catalogueItemId ?? '',
+  deskTasksPortProvider.overrideWith((ref) {
+    final books = money(ref);
+    return InMemorySessionDeskTasks(
+      today: () => demoDateOf(books.clock()),
+      invoice: (ws, {required requestId, required holderId, required product}) => issueDemoPassInvoice(
+        books,
+        ws,
+        requestId: requestId,
+        holderId: holderId,
+        sold: (
+          name: product.name,
+          priceMinor: product.priceMinor,
+          currency: product.currency,
+          serviceId: product.catalogueItemId ?? '',
+        ),
       ),
-    ),
-    products: (ws) => ref.read(sessionProductRepositoryProvider).products(ws),
-    invoicesOn: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing),
-  )),
+      products: (ws) => ref.read(sessionProductRepositoryProvider).products(ws),
+      invoicesOn: () => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.standaloneInvoicing),
+    );
+  }),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();
