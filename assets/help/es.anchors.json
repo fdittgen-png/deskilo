@@ -255,6 +255,7 @@
   "user.sessions.requests.decide": "Solicitudes para unirse",
   "user.sessions.book-for-client": "Reservar para un cliente",
   "user.sessions.customers": "Clientes",
+  "user.sessions.fees": "Liquidaciones de honorarios",
   "user.workspace.settings.privacy-records": "Registros de privacidad",
   "user.workspace.settings.units": "Unidades de medida",
   "user.workspace.settings.devices": "Dispositivos",

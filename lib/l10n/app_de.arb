@@ -25312,6 +25312,7 @@
   "sessionFeeMovedAdded": "Neu: {line}",
   "sessionFeeMovedChanged": "Geändert: {line}",
   "sessionFeeMovedGone": "Entfallen: {line}",
+  "sessionFeeMovedShort": "Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen.",
   "sessionFeeNoneYet": "Für {month} gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.",
   "sessionFeeOpenRoster": "Anwesenheit öffnen",
   "sessionFeeOpenTeachers": "Lehrkräfte öffnen",

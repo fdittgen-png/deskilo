@@ -46077,6 +46077,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeMovedShort =>
+      'Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen.';
+
+  @override
   String sessionFeeNoneYet(String month) {
     return 'Für $month gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.';
   }

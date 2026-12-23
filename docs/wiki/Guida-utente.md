@@ -5510,6 +5510,19 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
 
+<!-- anchor: user.sessions.fees -->
+### Rendiconti dei compensi
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Ciò che guadagnano i Suoi professionisti esterni, e un rendiconto per fornitore e mese che dice quanto Lei deve per le sessioni tenute.
+
+**Passaggi**
+
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e indichi l’importo per sessione o per ora.
+2. Quando il mese è finito, apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**.
+3. Definisca ciò che compare in **Sessioni da definire**, poi tocchi **Conferma il rendiconto**. Una domanda dice prima che cosa sarà dovuto.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
 

@@ -59983,6 +59983,10 @@
       }
     }
   },
+  "sessionFeeMovedShort": "The statement changed. Look at it, then try again.",
+  "@sessionFeeMovedShort": {
+    "description": "Said beside a button or in a notice when a fee statement changed since the person read it; what changed is shown on the statement."
+  },
   "sessionFeeNoneYet": "No statement was made for {month} yet. It lists every session the teachers gave, with its fee.",
   "@sessionFeeNoneYet": {
     "description": "what one supplier’s page says before a statement was made; month arrives formatted",

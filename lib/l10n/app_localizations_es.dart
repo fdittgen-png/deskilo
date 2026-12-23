@@ -45921,6 +45921,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeMovedShort =>
+      'La liquidación ha cambiado. Revísela e inténtelo de nuevo.';
+
+  @override
   String sessionFeeNoneYet(String month) {
     return 'Aún no hay liquidación de $month. Recoge cada sesión impartida por los profesores, con sus honorarios.';
   }

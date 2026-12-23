@@ -45605,6 +45605,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeMovedShort =>
+      'The statement changed. Look at it, then try again.';
+
+  @override
   String sessionFeeNoneYet(String month) {
     return 'No statement was made for $month yet. It lists every session the teachers gave, with its fee.';
   }

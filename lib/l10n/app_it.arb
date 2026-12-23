@@ -25312,6 +25312,7 @@
   "sessionFeeMovedAdded": "Nuovo: {line}",
   "sessionFeeMovedChanged": "Modificato: {line}",
   "sessionFeeMovedGone": "Rimosso: {line}",
+  "sessionFeeMovedShort": "Il rendiconto è cambiato. Lo controlli e riprovi.",
   "sessionFeeNoneYet": "Non c’è ancora un rendiconto per {month}. Elenca ogni sessione tenuta dagli insegnanti, con il relativo compenso.",
   "sessionFeeOpenRoster": "Apri le presenze",
   "sessionFeeOpenTeachers": "Apri gli insegnanti",

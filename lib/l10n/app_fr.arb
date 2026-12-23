@@ -25312,6 +25312,7 @@
   "sessionFeeMovedAdded": "Nouveau : {line}",
   "sessionFeeMovedChanged": "Modifié : {line}",
   "sessionFeeMovedGone": "Retiré : {line}",
+  "sessionFeeMovedShort": "Le relevé a changé. Vérifiez-le, puis réessayez.",
   "sessionFeeNoneYet": "Aucun relevé n’est encore établi pour {month}. Il liste chaque séance donnée par les intervenants, avec ses honoraires.",
   "sessionFeeOpenRoster": "Ouvrir les présences",
   "sessionFeeOpenTeachers": "Ouvrir les intervenants",

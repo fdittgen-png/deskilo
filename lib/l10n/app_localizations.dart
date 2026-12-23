@@ -71054,6 +71054,12 @@ abstract class AppLocalizations {
   /// **'Gone: {line}'**
   String sessionFeeMovedGone(String line);
 
+  /// Said beside a button or in a notice when a fee statement changed since the person read it; what changed is shown on the statement.
+  ///
+  /// In en, this message translates to:
+  /// **'The statement changed. Look at it, then try again.'**
+  String get sessionFeeMovedShort;
+
   /// what one supplier’s page says before a statement was made; month arrives formatted
   ///
   /// In en, this message translates to:

@@ -46130,6 +46130,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeMovedShort =>
+      'Le relevé a changé. Vérifiez-le, puis réessayez.';
+
+  @override
   String sessionFeeNoneYet(String month) {
     return 'Aucun relevé n’est encore établi pour $month. Il liste chaque séance donnée par les intervenants, avec ses honoraires.';
   }

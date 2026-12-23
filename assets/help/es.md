@@ -5247,6 +5247,18 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 
+### Liquidaciones de honorarios
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Lo que ganan sus profesionales independientes, y una liquidación por proveedor y mes que dice lo que usted debe por las sesiones impartidas.
+
+**Pasos**
+
+1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** e indique el importe por sesión o por hora.
+2. Cuando el mes haya terminado, abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**.
+3. Resuelva lo que figura en **Sesiones por resolver** y toque **Confirmar la liquidación**. Una pregunta dice antes lo que se deberá.
+
 ### Registros de privacidad
 
 **Público:** Propietario · Administrador/a con el permiso

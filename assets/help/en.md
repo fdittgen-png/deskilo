@@ -5247,6 +5247,18 @@ The people who come to your sessions, as a table: what each holds and until when
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
 
+### Fee statements
+
+**Audience:** Owner · Administrator with the permission
+
+What your freelance teachers earn, and one statement per supplier and month that says what you owe for the sessions they gave.
+
+**Steps**
+
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and give the amount per session or per hour.
+2. Once the month is over, open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**.
+3. Settle the sessions listed under **Sessions to settle**, then tap **Confirm the statement**. A question says what will be owed before anything is.
+
 ### Privacy records
 
 **Audience:** Owner · Administrator with the permission

@@ -255,6 +255,7 @@
   "user.sessions.requests.decide": "Requests to join",
   "user.sessions.book-for-client": "Book for a client",
   "user.sessions.customers": "Clients",
+  "user.sessions.fees": "Fee statements",
   "user.workspace.settings.privacy-records": "Privacy records",
   "user.workspace.settings.units": "Units of measure",
   "user.workspace.settings.devices": "Devices",

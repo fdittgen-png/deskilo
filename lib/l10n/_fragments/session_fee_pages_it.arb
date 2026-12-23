@@ -106,5 +106,6 @@
   "sessionFeeLastDay": "Ultimo giorno",
   "sessionFeeLastDayHint": "Lasci vuoto finché il compenso resta valido.",
   "sessionFeeRuleStart": "Scelga il primo giorno.",
-  "sessionFeeRuleEnd": "L’ultimo giorno non precede il primo né un giorno già rendicontato."
+  "sessionFeeRuleEnd": "L’ultimo giorno non precede il primo né un giorno già rendicontato.",
+  "sessionFeeMovedShort": "Il rendiconto è cambiato. Lo controlli e riprovi."
 }

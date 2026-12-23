@@ -5247,6 +5247,18 @@ Les personnes qui viennent à vos séances, en tableau : ce que chacune détient
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
 - Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
 
+### Relevés d'honoraires
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Ce que gagnent vos intervenants indépendants, et un relevé par fournisseur et par mois qui dit ce que vous devez pour les séances données.
+
+**Étapes**
+
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires** et indiquez le montant par séance ou par heure.
+2. Une fois le mois terminé, ouvrez **Relevés d'honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**.
+3. Réglez ce qui figure sous **Séances à régler**, puis touchez **Confirmer le relevé**. Une question dit d'abord ce qui sera dû.
+
 ### Registres de confidentialité
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation

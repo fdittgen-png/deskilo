@@ -1164,6 +1164,19 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
 - Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
 
+<!-- anchor: user.sessions.fees -->
+### Honorarabrechnungen
+
+**Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
+
+Was Ihre freien Lehrkräfte verdienen, und eine Abrechnung je Lieferant und Monat, die sagt, was Sie für die gegebenen Stunden schulden.
+
+**Schritte**
+
+1. Öffnen Sie die Lehrkraft unter **Fachkräfte**. Tippen Sie unter einem Engagement mit Lieferant auf **Honorar festlegen** und geben Sie den Betrag je Stunde oder je Termin an.
+2. Wenn der Monat vorbei ist, öffnen Sie **Honorarabrechnungen** im Menü, wählen Monat und Lieferant und tippen auf **Abrechnung erstellen**.
+3. Klären Sie, was unter **Zu klärende Stunden** steht, und tippen Sie auf **Abrechnung bestätigen**. Eine Frage sagt vorher, was geschuldet wird.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
 

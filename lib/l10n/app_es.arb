@@ -25312,6 +25312,7 @@
   "sessionFeeMovedAdded": "Nuevo: {line}",
   "sessionFeeMovedChanged": "Cambiado: {line}",
   "sessionFeeMovedGone": "Quitado: {line}",
+  "sessionFeeMovedShort": "La liquidación ha cambiado. Revísela e inténtelo de nuevo.",
   "sessionFeeNoneYet": "Aún no hay liquidación de {month}. Recoge cada sesión impartida por los profesores, con sus honorarios.",
   "sessionFeeOpenRoster": "Abrir la asistencia",
   "sessionFeeOpenTeachers": "Abrir los profesores",

@@ -106,5 +106,6 @@
   "sessionFeeLastDay": "Último día",
   "sessionFeeLastDayHint": "Déjelo vacío mientras sigan vigentes.",
   "sessionFeeRuleStart": "Elija el primer día.",
-  "sessionFeeRuleEnd": "El último día no es anterior al primero ni a un día ya liquidado."
+  "sessionFeeRuleEnd": "El último día no es anterior al primero ni a un día ya liquidado.",
+  "sessionFeeMovedShort": "La liquidación ha cambiado. Revísela e inténtelo de nuevo."
 }

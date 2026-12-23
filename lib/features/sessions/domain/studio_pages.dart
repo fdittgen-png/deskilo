@@ -15,6 +15,19 @@ bool studioPagesShown(
     (permissions.contains(WorkspacePermission.viewRoster) ||
         permissions.contains(WorkspacePermission.manageServices));
 
+/// What a business has on for its teachers' fees: they are owed through the supplier bills.
+const List<WorkspaceFeature> feePageFeatures = [
+  WorkspaceFeature.sessions,
+  WorkspaceFeature.sessionFreelanceFees,
+  WorkspaceFeature.purchases,
+];
+
+/// Whether a person with [permissions] sets fees and confirms their statements: the purchases and the finances are both
+/// theirs, as the server asks.
+bool mayManageFees(Set<WorkspacePermission> permissions) =>
+    permissions.contains(WorkspacePermission.managePurchases) &&
+    permissions.contains(WorkspacePermission.viewFinances);
+
 /// Whether a person with [permissions] is offered the studio's customers table: who books for any practitioner, or a
 /// practitioner who reads rosters, checks people in or books for their own clients. The server decides which customers
 /// and which figures each of them reads; this only decides whether the page is offered.

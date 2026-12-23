@@ -8,8 +8,6 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../money/domain/purchase.dart' show PurchaseKind, PurchaseState, PurchaseSummary;
 import '../../money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider;
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../../workspace/providers/settings_providers.dart' show settingsSetProvider;
 import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
@@ -17,6 +15,7 @@ import '../application/session_fee_commands.dart';
 import '../data/supabase_session_fees.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
+import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees;
 
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
 export '../data/in_memory_session_fees.dart' show InMemorySessionFees;
@@ -33,16 +32,10 @@ final sessionFeeCommandsProvider = Provider<SessionFeeCommands>(
   (ref) => SessionFeeCommands(ref.watch(sessionFeePortProvider)),
 );
 
-/// Whether somebody holding [held] sets fees and confirms statements: both the purchases and the finances are theirs.
-bool mayManageFees(Set<WorkspacePermission> held) =>
-    held.contains(WorkspacePermission.managePurchases) && held.contains(WorkspacePermission.viewFinances);
-
 /// Whether fees are shown to the signed-in person at the desk: the features are on and the rights are theirs.
 final feesShownProvider = Provider.autoDispose<bool>((ref) {
   final on = ref.watch(enabledFeaturesSyncProvider);
-  return on.contains(WorkspaceFeature.sessionFreelanceFees) &&
-      on.contains(WorkspaceFeature.purchases) &&
-      mayManageFees(ref.watch(myPermissionsProvider));
+  return feePageFeatures.every(on.contains) && mayManageFees(ref.watch(myPermissionsProvider));
 });
 
 /// What one teacher earns under each engagement.

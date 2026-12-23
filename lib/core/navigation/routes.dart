@@ -81,6 +81,9 @@ abstract final class Routes {
   static const moneyRepartitionWizard = '/money/repartition-wizard';
   static const moneyStatus = '/money/status';
   static const moneySuppliers = '/money/suppliers';
+
+  /// What the business owes its freelance teachers, by month.
+  static const moneyFeeStatements = '/money/fee-statements';
   /// #4496 -- the bank accounts statements are imported into.
   static const moneyBankAccounts = '/money/bank-accounts';
 

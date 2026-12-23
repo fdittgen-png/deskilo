@@ -106,5 +106,6 @@
   "sessionFeeLastDay": "Dernier jour",
   "sessionFeeLastDayHint": "Laissez vide tant que les honoraires s’appliquent.",
   "sessionFeeRuleStart": "Choisissez le premier jour.",
-  "sessionFeeRuleEnd": "Le dernier jour n’est ni avant le premier, ni avant un jour déjà relevé."
+  "sessionFeeRuleEnd": "Le dernier jour n’est ni avant le premier, ni avant un jour déjà relevé.",
+  "sessionFeeMovedShort": "Le relevé a changé. Vérifiez-le, puis réessayez."
 }

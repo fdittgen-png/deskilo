@@ -46006,6 +46006,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get sessionFeeMovedShort =>
+      'Il rendiconto è cambiato. Lo controlli e riprovi.';
+
+  @override
   String sessionFeeNoneYet(String month) {
     return 'Non c’è ancora un rendiconto per $month. Elenca ogni sessione tenuta dagli insegnanti, con il relativo compenso.';
   }
