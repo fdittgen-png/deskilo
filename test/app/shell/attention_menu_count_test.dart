@@ -8,7 +8,10 @@
 // more requests than one that opens the Overview.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/attention_wiring.dart';
+import 'package:deskilo/app/shell/shell_branch.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/workspace/domain/attention.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -298,6 +301,83 @@ void main() {
     await _settle();
     expect(container.read(attentionMenuCountProvider), 6);
     expect(run.reads(), 2);
+  });
+
+  testWidgets('the work of the invoices is counted at Invoices, not at My '
+      'finances', (tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    WorkspaceEvent waiting(String id, String member) => WorkspaceEvent(
+      id: id,
+      workspaceId: 'ws-1',
+      type: EventType.invoiceWriteoff,
+      action: EventAction.created,
+      status: EventStatus.pending,
+      actorMemberId: 'somebody',
+      subjectMemberId: member,
+      payload: const {},
+      createdAt: _now,
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...standardTestOverrides(
+            workspace: FakeWorkspaceRepository.withWorkspace(
+              featureFlags: const {
+                'workspaceOverview': true,
+                'decisionSurface': true,
+                'invoicing': true,
+                'eventsTab': true,
+              },
+            ),
+          ),
+          webShellProvider.overrideWithValue(true),
+          // A customer's invoice and the person's own, each with a decision.
+          myPendingEventsProvider.overrideWith(
+            (ref) async => [waiting('a', 'customer'), waiting('b', 'member-1')],
+          ),
+          attentionProvider.overrideWith(
+            (ref) async => [
+              ..._lines,
+              const Attention(
+                kind: AttentionKind.month,
+                subject: 'keepOriginals',
+                action: AttentionAction.invoicingTodo,
+                route: '/invoices',
+              ),
+              const Attention(
+                kind: AttentionKind.month,
+                subject: 'issueDrafts',
+                action: AttentionAction.invoicingTodo,
+                route: '/invoices',
+              ),
+            ],
+          ),
+        ],
+        child: const DeskiloApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const PageStorageKey('drawer-group-sales-false')));
+    await tester.pumpAndSettle();
+    String? badgeAt(String key) {
+      final entry = find.byKey(ValueKey(key));
+      expect(entry, findsOneWidget);
+      final badge = find.descendant(of: entry, matching: find.byType(Badge));
+      return badge.evaluate().isEmpty
+          ? null
+          : (tester.widget<Badge>(badge).label! as Text).data;
+    }
+
+    expect(badgeAt('drawer-invoices'), '2');
+    expect(
+      badgeAt('drawer-tab-${ShellBranch.money}'),
+      '1',
+      reason: 'only the decision on the person\'s own invoice',
+    );
   });
 
   testWidgets('the menu entry carries the count its page says', (
