@@ -46646,6 +46646,48 @@ abstract class AppLocalizations {
   /// **'My places'**
   String get meMySpaces;
 
+  /// How many things wait for the person in one of their businesses, after its name on a Needs-you row of Me.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} to decide} other{{count} to decide}}'**
+  String meNeedsBusinessesCount(int count);
+
+  /// Needs you on Me: some lists of one business (named) or of several could not be read. Try again stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Not everything that waits in {business} could be read.} other{Not everything that waits could be read in {count} of your businesses.}}'**
+  String meNeedsBusinessesPartial(int count, String business);
+
+  /// After "2 to decide" on a business row of Me: the day the oldest began to wait.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String meNeedsBusinessesSince(String date);
+
+  /// After "2 to decide" on a business row of Me: the oldest began to wait today.
+  ///
+  /// In en, this message translates to:
+  /// **'since today'**
+  String get meNeedsBusinessesToday;
+
+  /// Needs you on Me: what waits in the businesses of the person could not be read at all. Try again stands beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'What waits in your businesses could not be read.'**
+  String get meNeedsBusinessesUnavailable;
+
+  /// After "2 to decide" on a business row of Me: the oldest began to wait yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'since yesterday'**
+  String get meNeedsBusinessesYesterday;
+
+  /// The button on a Needs-you row for a business in which something waits: opens that business on its list of what needs the person.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get meNeedsVerbOpen;
+
   /// The button on a Needs-you row for a document to pay: opens it with its payment (#4921).
   ///
   /// In en, this message translates to:
