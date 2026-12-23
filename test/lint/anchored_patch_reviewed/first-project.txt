@@ -2,4 +2,4 @@
 # which carries 1295's search for who issues alone; against that body the change is an empty category filed as none, a
 # cost before VAT kept, and the supplier's bill line written by project_bill_line. pgTAP 762 creates, changes and
 # invoices a project without a category and reads the bills of both costs.
-project_work_v1@1316
+project_work_v1@1317
