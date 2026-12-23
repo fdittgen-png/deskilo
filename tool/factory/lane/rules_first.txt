@@ -23,6 +23,7 @@ test/lint/failure_ceilings_test.dart
 test/lint/file_length_test.dart
 test/lint/form_gap_test.dart
 test/lint/format_seam_test.dart
+test/lint/generic_error_test.dart
 test/lint/guide_webmcp_test.dart
 test/lint/help_generated_test.dart
 test/lint/json_decoding_test.dart
