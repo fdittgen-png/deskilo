@@ -11,6 +11,10 @@
   "@setupNotificationsEventReservationCancelled": {
     "description": "#3485 setupNotificationsEvent: the label for case 'reservation_cancelled'."
   },
+  "setupNotificationsEventReservationChanged": "A booking was changed by someone else",
+  "@setupNotificationsEventReservationChanged": {
+    "description": "#3485 setupNotificationsEvent: the label for case 'reservation_changed'."
+  },
   "setupNotificationsEventCheckIn": "A booking is about to start: time to check in",
   "@setupNotificationsEventCheckIn": {
     "description": "#3485 setupNotificationsEvent: the label for case 'check_in'."

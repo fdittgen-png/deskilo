@@ -985,7 +985,10 @@ Ihre Pläne haben sich geändert. Sie können eine Buchung verschieben, verkürz
 **Gut zu wissen**
 
 - **Löschung beantragen** löscht nichts: Ein Inhaber oder Administrator entscheidet, ob das Einchecken nur vergessen wurde, dann bleibt die Buchung, oder ob die Buchung nie genutzt wurde, dann wird sie entfernt.
-- Ein Administrator kann die Buchung eines anderen mit **Reservierung entfernen (übersteuern)** entfernen; das Mitglied und die Administratoren werden informiert.
+- Ein Administrator, oder wer Reservierungen verwalten darf, kann dasselbe mit der Buchung eines anderen tun: Aus dem Plan, dem Kalender oder der Seite des Mitglieds öffnet sich dieselbe Ansicht. Sie nennt, wessen Buchung es ist, und bietet **Zeit ändern**, **Platz ändern** und **Reservierung stornieren**. Das Mitglied wird informiert. Eine gemietete Buchung kann so nur storniert werden.
+- Steht die Miete einer Buchung schon auf einer Rechnung, nennt die App diese Rechnung, bevor die Buchung storniert wird.
+- Eine Buchung, über die noch entschieden wird, behält bis dahin ihren Platz und ihre Zeiten. Stornieren lässt sie sich.
+- Wo Buchungen eines ganzen Tisches, Raums oder einer Etage eine Freigabe brauchen, bekommt eine solche Buchung nicht mehr Zeit: Buchen Sie dafür neu.
 - **Auf dem Plan anzeigen** springt zum Platz auf dem Plan.
 
 **Siehe auch:** [Ein- und Auschecken](help:user.reserve.check-in) · [Eine Buchung im eigenen Kalender speichern](help:user.reserve.calendar-file) · [Eine Buchung wiederholen](help:user.reserve.series)
@@ -998,7 +1001,7 @@ Eine Buchung oder Anfrage lautet **wartet auf Bestätigung**. Das heißt nicht, 
 
 **Schritte**
 
-1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben.
+1. Sehen Sie nach, was wartet: Der Kalender listet es mit den Worten **wartet auf Bestätigung**, und eine an Sie gerichtete Entscheidung steht ganz oben. Die Buchung selbst zeigt **Wartet auf eine Entscheidung** im Kalender, in Ihren Buchungen und auf der Seite des Mitglieds.
 2. Ist es Ihre Entscheidung, tippen Sie im Kalender auf **Annehmen** oder auf das Kreuz.
 3. Warten Sie auf jemand anderen, ist von Ihnen nichts nötig; die Antwort kommt als Benachrichtigung und im Kalender.
 
@@ -10669,7 +10672,8 @@ Push wird nur für die fünf unten mit „Push“ gekennzeichneten Zeilen gesend
 | Quelle | Ereignis | Wer wird informiert | Kanal | Was das Mitglied ändern kann |
 |---|---|---|---|---|
 | Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Zu entscheiden**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
-| Reservierungen | Ein Administrator entfernt eine Buchung oder setzt sich darüber hinweg | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Ein Administrator storniert die Buchung eines anderen | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Wer Reservierungen verwaltet, ändert den Platz oder die Zeiten der Buchung eines anderen | Das Mitglied, dem die Buchung gehört. Text: „Eine Ihrer Buchungen wurde geändert.“ | Feed; Push | Push auf dem Gerät ausschalten |
 | Zahlungserinnerungen | Eine Rechnung ist über das Zahlungsziel hinaus, und eine Mahnstufe wird fällig | Das Mitglied, für das die Rechnung ausgestellt ist. Die eigene Rechnung eines Inhabers erreicht den Inhaber. Text: „Eine Zahlungserinnerung wartet auf Sie.“ | Hinweis im Feed; Push | Push auf dem Gerät ausschalten |
 | Mitglieder-Benachrichtigungen | Eine neue Nachricht | Direktnachricht: der Empfänger. Gruppe: die Teilnehmenden außer dem Absender. Eine von einem Mitglied stummgeschaltete Unterhaltung bleibt für dieses Mitglied still. Text: „Sie haben eine neue Nachricht.“ | Nachrichten, Glocke; Push | Unterhaltung stummschalten, anheften oder archivieren; Push ausschalten |
 | Erwähnungen in Nachrichten | Eine Gruppennachricht nennt jemanden | Die genannten Personen, auch in einer stummgeschalteten Unterhaltung. Text: „Sie wurden in einer Unterhaltung erwähnt.“ | Nachrichten; Push | Push ausschalten |

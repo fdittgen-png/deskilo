@@ -44,6 +44,9 @@ class _NoPlaces implements MyReservationsRepository, MyReservationActions {
   Future<MyReservationItem> view(MyReservationsSource source, MyReservationItem item) async => item;
 
   @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async => null;
+
+  @override
   Future<void> cancel(MyReservationsSource source, MyReservationItem item) async {}
 
   @override

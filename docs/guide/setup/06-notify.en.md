@@ -56,7 +56,8 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 | Source | Event | Who is told | Channel | What the member can change |
 |---|---|---|---|---|
 | Validation rules | A request needs a confirmation | The people the rule names (feed, **To decide**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
-| Reservations | An administrator removes or overrules a booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Reservations | An administrator cancels somebody else's booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
+| Reservations | Whoever manages reservations changes the place or the times of somebody else's booking | The member who holds it. Text: "One of your bookings was changed." | Feed; push | Switch push off on the device |
 | Payment reminders | An invoice is past its term and a reminder level falls due | The member the invoice is for. An owner's own invoice reaches the owner. Text: "A payment reminder is waiting for you." | Feed alert; push | Switch push off on the device |
 | Member notifications | A new message | Direct message: the recipient. Group: the participants except the sender. A conversation muted by a member stays silent for that member. Text: "You have a new message." | Messages, bell; push | Mute, pin or archive a conversation; switch push off |
 | Message mentions | A group message names someone | The people named, even in a muted conversation. Text: "You were mentioned in a conversation." | Messages; push | Switch push off |

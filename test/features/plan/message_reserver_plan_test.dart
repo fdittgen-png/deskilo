@@ -4,7 +4,7 @@
 // ANOTHER member offers opening the conversation with them, the
 // composer seeded with the blocking reservation's [res:] reference.
 // Regular members get it instead of the dead-end info snack; admins get
-// it ON TOP of their existing check-in/overrule actions. The affordance
+// it in the booking's own sheet, beside changing and cancelling it. The affordance
 // rides the messaging feature's own flag (memberNotifications).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,8 +73,8 @@ void main() {
     await tester.tapAt(seatCenter(tester));
     await tester.pumpAndSettle();
 
-    // The admin sheet: overrule stays, the message tile joins it.
-    expect(find.textContaining('Remove reservation'), findsOneWidget);
+    // The booking's own sheet: its cancel stands there, the message tile joins it.
+    expect(find.byKey(const ValueKey('reservation-cancel')), findsOneWidget);
     final tile = find.byKey(const ValueKey('admin-message-reserver'));
     expect(tile, findsOneWidget);
 

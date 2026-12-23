@@ -4256,7 +4256,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "Esta reserva espera una decisión, así que su lugar aún no se puede cambiar.",
+  "bookingAwaitingDecisionKeepsPlace": "Esta reserva espera una decisión, así que su lugar y su horario aún no se pueden cambiar.",
   "bookingCheckedInAtUntil": "Registrado en {space} hasta las {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4296,6 +4296,7 @@
   "bookingModeCheckInNow": "Registrarse ahora",
   "bookingModeReserveAhead": "Reservar un horario",
   "bookingMoreOptions": "Más opciones",
+  "bookingNextFrom": "Desde las {time}: {name}",
   "bookingNoLongerCheckedIn": "Esta reserva ya no está registrada — se cerró mientras tanto.",
   "bookingNoLongerReserved": "Esta reserva ya no está reservada; no se puede registrar la llegada.",
   "@bookingNoLongerReserved": {
@@ -4472,7 +4473,7 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Ya tiene una reserva en ese periodo — un sitio a la vez.} other{Puede tener {count} reservas a la vez, y ya tiene {count} en ese periodo.}}",
   "bookingSpaceChainTaken": "Este espacio, o un espacio que lo contiene, ya está reservado en ese periodo.",
-  "bookingSpaceNeedsApprovalNotMoved": "Este espacio requiere una aprobación: resérvelo en lugar de trasladar una reserva a él.",
+  "bookingSpaceNeedsApprovalNotMoved": "Este espacio requiere una aprobación: haga una nueva reserva para otro lugar o para más tiempo.",
   "bookingStartedKeepsPlace": "Una reserva ya iniciada mantiene su lugar.",
   "bookingTooLongError": "{minutes, plural, one{Demasiado larga — una reserva dura como máximo {minutes} minuto.} other{Demasiado larga — una reserva dura como máximo {minutes} minutos.}}",
   "@bookingTooLongError": {
@@ -9136,6 +9137,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} modificó la reserva de {target}",
+  "eventReservationMovedBy": "{actor} ha cambiado una reserva: {before} ahora es {after}",
   "eventRoleDemote": "{actor} pide retirar el rol Administrador/a",
   "eventRoleGiven": "{actor} da el rol {role} a {member}",
   "@eventRoleGiven": {
@@ -19844,9 +19846,6 @@
   "planNowButton": "Ahora",
   "planOccupiedBy": "Ocupado por {name}",
   "planOverageLabel": "Precio por media jornada extra",
-  "planOverruleDone": "Reserva eliminada — se notificó a {name}.",
-  "planOverruleHint": "{name} y todos los admins serán notificados.",
-  "planOverruleRemove": "Quitar la reserva (anular)",
   "planRepeatLabel": "Repetir",
   "planReservationsEmpty": "No hay reservas para este día.",
   "planReserveButton": "Reservar",
@@ -21401,6 +21400,7 @@
   "pushAllowAction": "Permitir",
   "pushCancelledBody": "Un admin eliminó una reserva.",
   "pushCancelledTitle": "Reserva eliminada",
+  "pushChangedBody": "Se ha cambiado una de sus reservas.",
   "pushInvoiceIssuedBody": "Tiene una factura nueva.",
   "pushMentionBody": "Le han mencionado en una conversación.",
   "pushMessageBody": "Tiene un mensaje nuevo.",
@@ -23801,6 +23801,7 @@
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
+  "reservationCancelQuestion": "¿Cancelar {what}?",
   "reservationCancelledSnack": "Reserva cancelada.",
   "reservationChangePlace": "Cambiar de lugar",
   "reservationContextChanged": "El espacio de trabajo o la cuenta cambió mientras esto estaba abierto. No se envió nada: ábralo de nuevo.",
@@ -27642,6 +27643,7 @@
   "setupNotificationsEventMemberNote": "Un mensaje o un anuncio",
   "setupNotificationsEventPendingRequest": "Una solicitud espera una decisión",
   "setupNotificationsEventReservationCancelled": "Otra persona eliminó una reserva",
+  "setupNotificationsEventReservationChanged": "Otra persona cambió una reserva",
   "setupNotificationsLeadFixed": "El recordatorio de registro aparece {lead} antes de que empiece una reserva.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Escritorio 4",

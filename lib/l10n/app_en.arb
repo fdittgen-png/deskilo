@@ -10821,7 +10821,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place can't be changed yet.",
+  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place and times can't be changed yet.",
   "@bookingAwaitingDecisionKeepsPlace": {
     "description": "Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then"
   },
@@ -10882,6 +10882,18 @@
   "bookingMoreOptions": "More options",
   "@bookingMoreOptions": {
     "description": "Booking sheet: the collapsed line holding the repeat picker and, for operators, taking the seat out of service (#1301)"
+  },
+  "bookingNextFrom": "From {time}: {name}",
+  "@bookingNextFrom": {
+    "description": "Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "bookingNoLongerCheckedIn": "This reservation is no longer checked in — it was checked out or closed in the meantime.",
   "@bookingNoLongerCheckedIn": {
@@ -11132,7 +11144,7 @@
   "@bookingSpaceChainTaken": {
     "description": "#1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period"
   },
-  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: book it instead of moving a booking onto it.",
+  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: make a new booking for another place or for more time.",
   "@bookingSpaceNeedsApprovalNotMoved": {
     "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
   },
@@ -21547,6 +21559,21 @@
         "type": "String"
       },
       "target": {
+        "type": "String"
+      }
+    }
+  },
+  "eventReservationMovedBy": "{actor} changed a booking: {before} is now {after}",
+  "@eventReservationMovedBy": {
+    "description": "Feed line when the desk changed somebody's booking: before and after are each a place with its day and times",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
         "type": "String"
       }
     }
@@ -47731,28 +47758,6 @@
   "@planOverageLabel": {
     "description": "Overage price field label"
   },
-  "planOverruleDone": "Reservation removed — {name} was notified.",
-  "@planOverruleDone": {
-    "description": "Snack after an overrule removal (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "planOverruleHint": "{name} and all admins will be notified.",
-  "@planOverruleHint": {
-    "description": "Subtitle under the overrule tile (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "planOverruleRemove": "Remove reservation (overrule)",
-  "@planOverruleRemove": {
-    "description": "Admin overrule tile: remove another member's reservation (#412)"
-  },
   "planRepeatLabel": "Repeat",
   "@planRepeatLabel": {
     "description": "Label of the recurrence dropdown in the booking sheet"
@@ -51786,6 +51791,10 @@
   "pushCancelledTitle": "Reservation removed",
   "@pushCancelledTitle": {
     "description": "Push title when an admin removed a reservation (#424)"
+  },
+  "pushChangedBody": "One of your bookings was changed.",
+  "@pushChangedBody": {
+    "description": "Push text when the desk changed the place or the times of somebody's booking"
   },
   "pushInvoiceIssuedBody": "A new invoice is waiting for you.",
   "@pushInvoiceIssuedBody": {
@@ -56572,6 +56581,15 @@
   "reservationCalendarFileWhen": "When",
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
+  },
+  "reservationCancelQuestion": "Cancel {what}?",
+  "@reservationCancelQuestion": {
+    "description": "The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "reservationCancelledSnack": "Reservation cancelled.",
   "@reservationCancelledSnack": {
@@ -65563,6 +65581,10 @@
   "setupNotificationsEventReservationCancelled": "A booking was removed by someone else",
   "@setupNotificationsEventReservationCancelled": {
     "description": "#3485 setupNotificationsEvent: the label for case 'reservation_cancelled'."
+  },
+  "setupNotificationsEventReservationChanged": "A booking was changed by someone else",
+  "@setupNotificationsEventReservationChanged": {
+    "description": "#3485 setupNotificationsEvent: the label for case 'reservation_changed'."
   },
   "setupNotificationsLeadFixed": "The check-in reminder appears {lead} before a booking starts.",
   "@setupNotificationsLeadFixed": {

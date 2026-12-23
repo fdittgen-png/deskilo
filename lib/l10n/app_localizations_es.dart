@@ -8290,7 +8290,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingAwaitingDecisionKeepsPlace =>
-      'Esta reserva espera una decisión, así que su lugar aún no se puede cambiar.';
+      'Esta reserva espera una decisión, así que su lugar y su horario aún no se pueden cambiar.';
 
   @override
   String bookingCheckedInAtUntil(String space, String until) {
@@ -8338,6 +8338,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingMoreOptions => 'Más opciones';
+
+  @override
+  String bookingNextFrom(String time, String name) {
+    return 'Desde las $time: $name';
+  }
 
   @override
   String get bookingNoLongerCheckedIn =>
@@ -8542,7 +8547,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bookingSpaceNeedsApprovalNotMoved =>
-      'Este espacio requiere una aprobación: resérvelo en lugar de trasladar una reserva a él.';
+      'Este espacio requiere una aprobación: haga una nueva reserva para otro lugar o para más tiempo.';
 
   @override
   String get bookingStartedKeepsPlace =>
@@ -16311,6 +16316,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String eventReservationModified(String actor, String target) {
     return '$actor modificó la reserva de $target';
+  }
+
+  @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor ha cambiado una reserva: $before ahora es $after';
   }
 
   @override
@@ -36310,19 +36320,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planOverageLabel => 'Precio por media jornada extra';
 
   @override
-  String planOverruleDone(String name) {
-    return 'Reserva eliminada — se notificó a $name.';
-  }
-
-  @override
-  String planOverruleHint(String name) {
-    return '$name y todos los admins serán notificados.';
-  }
-
-  @override
-  String get planOverruleRemove => 'Quitar la reserva (anular)';
-
-  @override
   String get planRepeatLabel => 'Repetir';
 
   @override
@@ -39404,6 +39401,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pushCancelledTitle => 'Reserva eliminada';
+
+  @override
+  String get pushChangedBody => 'Se ha cambiado una de sus reservas.';
 
   @override
   String get pushInvoiceIssuedBody => 'Tiene una factura nueva.';
@@ -43369,6 +43369,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationCalendarFileWhen => 'Cuándo';
+
+  @override
+  String reservationCancelQuestion(String what) {
+    return '¿Cancelar $what?';
+  }
 
   @override
   String get reservationCancelledSnack => 'Reserva cancelada.';
@@ -50613,6 +50618,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'Otra persona eliminó una reserva';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'Otra persona cambió una reserva';
 
   @override
   String setupNotificationsLeadFixed(String lead) {

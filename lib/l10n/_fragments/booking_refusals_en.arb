@@ -45,11 +45,11 @@
   "@bookingStartedKeepsPlace": {
     "description": "Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place"
   },
-  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place can't be changed yet.",
+  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place and times can't be changed yet.",
   "@bookingAwaitingDecisionKeepsPlace": {
     "description": "Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then"
   },
-  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: book it instead of moving a booking onto it.",
+  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: make a new booking for another place or for more time.",
   "@bookingSpaceNeedsApprovalNotMoved": {
     "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
   },

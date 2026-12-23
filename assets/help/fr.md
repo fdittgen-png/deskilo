@@ -985,7 +985,10 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Bon à savoir**
 
 - **Demander la suppression** ne supprime rien : un propriétaire ou un administrateur décide si le check-in a seulement été oublié, auquel cas la réservation reste, ou si la réservation n'a jamais été utilisée, auquel cas elle est supprimée.
-- Un administrateur peut retirer la réservation de quelqu'un d'autre avec **Retirer la réservation (outrepasser)** ; le membre et les administrateurs en sont informés.
+- Un administrateur, ou toute personne qui a le droit de gérer les réservations, fait de même avec la réservation de quelqu'un d'autre : depuis le plan, le Calendrier ou la page du membre, la même fiche s'ouvre. Elle indique à qui est la réservation et propose **Modifier l'horaire**, **Changer de place** et **Annuler la réservation**. Le membre en est informé. Une réservation louée peut seulement être annulée ainsi.
+- Quand le loyer d'une réservation figure déjà sur une facture, l'application nomme cette facture avant l'annulation.
+- Une réservation qui attend une décision garde d'ici là sa place et ses horaires. Elle peut être annulée.
+- Là où la réservation d'un bureau entier, d'une salle ou d'un étage demande une approbation, une telle réservation ne reçoit pas plus de temps : faites une nouvelle réservation.
 - **Voir sur le plan** conduit à la place sur le plan.
 
 **Voir aussi:** [Check-in et check-out](help:user.reserve.check-in) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file) · [Répéter une réservation](help:user.reserve.series)
@@ -998,7 +1001,7 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
 2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
@@ -10669,7 +10672,8 @@ Le push n'est envoyé que pour les cinq lignes marquées « push » ci-dessous. 
 | Source | Événement | Qui est prévenu | Canal | Ce que le membre peut modifier |
 |---|---|---|---|---|
 | Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **À décider**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
-| Réservations | Un administrateur supprime ou écrase une réservation | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | Un administrateur annule la réservation de quelqu'un d'autre | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | La personne qui gère les réservations change la place ou les horaires de la réservation de quelqu'un d'autre | Le membre qui la détient. Texte : « Une de vos réservations a été modifiée. » | Fil ; push | Désactiver le push sur l'appareil |
 | Relances de paiement | Une facture a dépassé son échéance et un niveau de relance arrive à terme | Le membre concerné par la facture. La facture d'un propriétaire revient au propriétaire. Texte : « Une relance de paiement vous attend. » | Alerte dans le fil ; push | Désactiver le push sur l'appareil |
 | Notifications entre membres | Un nouveau message | Message direct : le destinataire. Groupe : les participants sauf l'expéditeur. Une conversation mise en sourdine par un membre reste silencieuse pour lui. Texte : « Vous avez un nouveau message. » | Messages, cloche ; push | Couper, épingler ou archiver une conversation ; désactiver le push |
 | Mentions dans les messages | Un message de groupe nomme quelqu'un | Les personnes nommées, même dans une conversation en sourdine. Texte : « Vous avez été mentionné·e dans une conversation. » | Messages ; push | Désactiver le push |

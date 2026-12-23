@@ -1026,7 +1026,10 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Good to know**
 
 - **Request deletion** does not delete anything: an owner or administrator decides whether the check-in was only forgotten, in which case the booking stays, or whether the booking was never used, in which case it is removed.
-- An administrator can remove someone else's booking with **Remove reservation (overrule)**; the member and the administrators are told.
+- An administrator, or whoever holds the right to manage reservations, does the same with someone else's booking: from the plan, the Calendar or the member's page the booking opens the same sheet, which names whose booking it is and offers **Edit times**, **Change place** and **Cancel reservation**. The member is told. A rented booking can only be cancelled by them.
+- When the rent of a booking already stands on an invoice, the app names that invoice before the booking is cancelled.
+- A booking that waits for a decision keeps its place and times until then. It can be cancelled.
+- Where bookings of a whole desk, room or level need an approval, such a booking does not get more time: make a new booking for it.
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](#check-in-and-check-out) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar) · [Repeat a booking](#repeat-a-booking)
@@ -1040,7 +1043,7 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
 2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 

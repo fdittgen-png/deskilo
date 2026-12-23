@@ -4256,7 +4256,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lässt sich ihr Platz noch nicht ändern.",
+  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lassen sich ihr Platz und ihre Zeiten noch nicht ändern.",
   "bookingCheckedInAtUntil": "Auf {space} eingecheckt bis {until}.",
   "@bookingCheckedInAtUntil": {
     "description": "#663 - check-in confirmation naming the space",
@@ -4296,6 +4296,7 @@
   "bookingModeCheckInNow": "Jetzt einchecken",
   "bookingModeReserveAhead": "Zeit reservieren",
   "bookingMoreOptions": "Weitere Optionen",
+  "bookingNextFrom": "Ab {time}: {name}",
   "bookingNoLongerCheckedIn": "Diese Reservierung ist nicht mehr eingecheckt — sie wurde inzwischen ausgecheckt oder abgeschlossen.",
   "bookingNoLongerReserved": "Diese Buchung ist nicht mehr reserviert; ein Check-in ist nicht möglich.",
   "@bookingNoLongerReserved": {
@@ -4472,7 +4473,7 @@
   },
   "bookingSimultaneousLimit": "{count, plural, one{Sie haben in diesem Zeitraum bereits eine Buchung — ein Platz zur Zeit.} other{Sie dürfen {count} Buchungen gleichzeitig halten, und in diesem Zeitraum haben Sie bereits {count}.}}",
   "bookingSpaceChainTaken": "Dieser Platz oder ein Bereich, zu dem er gehört, ist in diesem Zeitraum bereits reserviert.",
-  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie ihn, statt eine Buchung dorthin zu verlegen.",
+  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie neu für einen anderen Platz oder für mehr Zeit.",
   "bookingStartedKeepsPlace": "Eine begonnene Buchung behält ihren Platz.",
   "bookingTooLongError": "{minutes, plural, one{Zu lang — eine Buchung dauert höchstens {minutes} Minute.} other{Zu lang — eine Buchung dauert höchstens {minutes} Minuten.}}",
   "@bookingTooLongError": {
@@ -9136,6 +9137,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
+  "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
   "eventRoleDemote": "{actor} beantragt, die Rolle Administrator:in zu entziehen",
   "eventRoleGiven": "{actor} gibt {member} die Rolle {role}",
   "@eventRoleGiven": {
@@ -19844,9 +19846,6 @@
   "planNowButton": "Jetzt",
   "planOccupiedBy": "Besetzt von {name}",
   "planOverageLabel": "Preis pro zusätzlichem Halbtag",
-  "planOverruleDone": "Reservierung entfernt — {name} wurde benachrichtigt.",
-  "planOverruleHint": "{name} und alle Admins werden benachrichtigt.",
-  "planOverruleRemove": "Reservierung entfernen (übersteuern)",
   "planRepeatLabel": "Wiederholen",
   "planReservationsEmpty": "Keine Reservierungen für diesen Tag.",
   "planReserveButton": "Reservieren",
@@ -21401,6 +21400,7 @@
   "pushAllowAction": "Erlauben",
   "pushCancelledBody": "Eine Reservierung wurde von einem Admin entfernt.",
   "pushCancelledTitle": "Reservierung entfernt",
+  "pushChangedBody": "Eine Ihrer Buchungen wurde geändert.",
   "pushInvoiceIssuedBody": "Eine neue Rechnung wartet auf Sie.",
   "pushMentionBody": "Sie wurden in einer Unterhaltung erwähnt.",
   "pushMessageBody": "Sie haben eine neue Nachricht.",
@@ -23801,6 +23801,7 @@
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
   },
+  "reservationCancelQuestion": "{what} stornieren?",
   "reservationCancelledSnack": "Reservierung storniert.",
   "reservationChangePlace": "Platz ändern",
   "reservationContextChanged": "Der Arbeitsbereich oder das Konto hat gewechselt, während dies geöffnet war. Es wurde nichts gesendet: Öffnen Sie es erneut.",
@@ -27642,6 +27643,7 @@
   "setupNotificationsEventMemberNote": "Eine Nachricht oder eine Ankündigung",
   "setupNotificationsEventPendingRequest": "Eine Anfrage wartet auf eine Entscheidung",
   "setupNotificationsEventReservationCancelled": "Eine Buchung wurde von jemand anderem entfernt",
+  "setupNotificationsEventReservationChanged": "Eine Buchung wurde von jemand anderem geändert",
   "setupNotificationsLeadFixed": "Die Check-in-Erinnerung erscheint {lead} vor Beginn einer Buchung.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Schreibtisch 4",
