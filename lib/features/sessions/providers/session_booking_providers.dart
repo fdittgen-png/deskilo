@@ -92,7 +92,7 @@ final memberSessionBookingsProvider =
     );
 
 /// #4689 -- the names of [workspaceId]'s practitioners who agreed to be shown, by id: the teacher column of Classes.
-final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
+final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, SessionTeacher>, String>(
   (ref, workspaceId) => ref.watch(sessionBookingPortProvider).teachers(workspaceId),
 );
 

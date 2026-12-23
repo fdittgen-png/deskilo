@@ -267,7 +267,10 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
 /// attendance is closed, with a no-show whose late check-in can be reported. [mine] holds the ids of the sessions of
 /// the practitioner the signed-in person is.
 ({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
-  final minute = DateTime(now.year, now.month, now.day, now.hour, now.minute);
+  // the same instant as [now], whatever the device's zone: the check-in opens and closes by it
+  final minute = now.subtract(
+    Duration(seconds: now.second, milliseconds: now.millisecond, microseconds: now.microsecond),
+  );
   RosterPlace place(String id, String person, RosterPlaceState state, {DateTime? at, String via = 'roster'}) =>
       RosterPlace(
         bookingId: 'demo-roster-booking-$id',
@@ -317,6 +320,8 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
         place('lea', 'Léa Marchand', RosterPlaceState.noShow),
         place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(demoRosterClosedAgo)),
       ], state: RosterSessionState.completed),
+      // next week's evening class, still empty: a client is booked into it without a check-in
+      session('yoga-next-week', 'Yoga flow', 'Inès Morel', demoAt(now.year, now.month, now.day + 7, 18, 30), 12, const []),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
   );
@@ -635,8 +640,13 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
 }
 
 /// The desk's customers of the reference studio on the Demo's day [now], in the desk's scope (the Demo keeps the studio).
-DeskCustomersPort demoDeskCustomersPort(DateTime now) => InMemoryDeskCustomers(DeskCustomers(
-    scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, DeskCustomer.new, DeskHolding.new)));
+/// [made] are the clients made at the desk since, and [rosters] the classes they are checked in to.
+DeskCustomersPort demoDeskCustomersPort(DateTime now, {
+  List<SessionClient> Function()? made,
+  Iterable<SessionRoster> Function()? rosters,
+}) => InMemoryDeskCustomers(DeskCustomers(
+    scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, DeskCustomer.new, DeskHolding.new)),
+    made: made, rosters: rosters);
 
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre
@@ -663,6 +673,7 @@ const _rosterPrices = {
   'demo-roster-session-pilates': _pilatesPrice,
   'demo-roster-session-barre': _barrePrice,
   'demo-roster-session-stretch': 1500,
+  'demo-roster-session-yoga-next-week': _yogaPrice,
 };
 
 /// What paid the places that are paid, by the name in their ids.
