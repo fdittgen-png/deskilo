@@ -3164,7 +3164,7 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Steps**
 
 1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
-2. Money in: tap the movement. Pick the invoice it pays (the suggestions come first, with their reason) and tap **Confirm**. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
 3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
 5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
@@ -3178,8 +3178,11 @@ Each movement of an imported statement waits until a person says what it is. A s
 
 **Good to know**
 
+- While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
+- A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
+- When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
-- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Match to an invoice** gives it to one. A match that made a credit note is not undone this way.
+- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
