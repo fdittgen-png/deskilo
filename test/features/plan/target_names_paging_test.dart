@@ -12,6 +12,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 /// A PostgREST stand-in holding [tables], answering at most [cap] rows.
 SupabaseClient _client(
   Map<String, List<Map<String, Object?>>> tables, {
@@ -36,7 +38,11 @@ SupabaseClient _client(
           .reduce((a, b) => a < b ? a : b);
       final page = offset >= rows.length ? <Map<String, Object?>>[] : rows.sublist(offset, end);
       return http.Response(jsonEncode(page), 200,
-          headers: {'content-type': 'application/json'}, request: request);
+          headers: {
+            'content-type': 'application/json',
+            ...contentRange(page.length, offset: offset, total: rows.length),
+          },
+          request: request);
     }),
   );
 }

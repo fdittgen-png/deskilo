@@ -29,6 +29,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 const _installation = 'inst-w-a';
 
 /// The personal home's platform registry: a 10-day default, a 90-day
@@ -112,11 +114,13 @@ class _Host {
       return http.Response(
         zonesFail
             ? jsonEncode({'code': '57014', 'message': 'timeout'})
-            // a list read pages until an empty page (#4446): the zones are the first page
-            : jsonEncode((int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0) > 0 ? const <Object?>[] : zones),
+            : jsonEncode(zones),
         zonesFail ? 500 : 200,
         request: request,
-        headers: {'content-type': 'application/json'},
+        headers: {
+          'content-type': 'application/json',
+          ...contentRange(zones.length),
+        },
       );
     }
     expect(request.url.path, '/rest/v1/rpc/my_reservations_page_v1');

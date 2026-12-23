@@ -242,7 +242,7 @@ Son 45 − 4 + 4 = 45 funciones activadas. La plantilla no trae identidad alguna
 
 **Público:** Propietario
 
-Usted alquila mesas a miembros y les envía facturas cada mes, en Francia o en Alemania. No hay plantilla lista para usar, así que este perfil es una lista de lo que hay que añadir al conjunto Esencial, en este orden. Todo cuelga de **Pestaña Finanzas** y **Facturas**, que ya están activadas.
+Usted alquila mesas a miembros y les envía facturas cada mes, en un país para el que la aplicación emite facturas. No hay plantilla lista para usar, así que este perfil es una lista de lo que hay que añadir al conjunto Esencial, en este orden. Todo cuelga de **Pestaña Finanzas** y **Facturas**, que ya están activadas.
 
 | # | Active | Por qué | Necesita |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Después añada solo lo que le corresponda:
 **Conviene saber**
 
 - Antes de la primera factura, complete su identidad legal y el IVA. Véase [Identidad legal y facturación](help:setup.money.identity).
-- Emitir aquí solo funciona para espacios en Francia y Alemania.
+- Emitir aquí funciona para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países, conserve aquí los estados de cuenta y emita las facturas fuera de la aplicación.
 - Active estas funciones de una en una y emita antes una factura de prueba en un espacio de prueba. Véase [El orden para activar las cosas](help:setup.features.order).
 
 **Véase también:** [Dinero y facturación](help:setup.money.overview) · [Partir de una plantilla o de cero](help:setup.before.template)
@@ -380,7 +380,7 @@ La aplicación tiene salvaguardas para algunas contradicciones y ninguna para ot
 | Si tiene… | Salvaguarda de la aplicación | Laguna que queda |
 |---|---|---|
 | **Facturas** activadas, sin identidad legal | Se rechaza la emisión, con **Complete estos datos antes de emitir** listando la dirección, el número de IVA, etc. que faltan. La necesidad también aparece en **Configuración de este espacio**, como **La identidad legal y la dirección del espacio**, **Necesario antes de facturar**, y en Lo que le necesita. | La función está activada desde el primer día, así que nada impide invitar a los miembros y llevar un mes antes de que exista la identidad. |
-| Un país distinto de Francia o Alemania | Al emitir, dice que el país «debe ser Francia o Alemania para emitir aquí». | Nada avisa al elegir el país ni al activar la facturación. |
+| Un país fuera de la Unión Europea, el Reino Unido, Suiza y Canadá | Al emitir, dice que el país «debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá para emitir aquí». Conserve aquí los estados de cuenta y emita las facturas fuera de la aplicación. | Nada avisa al elegir el país ni al activar la facturación. |
 | Registrado a efectos del IVA, sin ningún tipo en vigor | Se rechaza la emisión hasta que haya un tipo por defecto en vigor. La descripción de **Gestión del IVA** y el aviso de la pantalla de identidad legal lo dicen. | Con **Gestión del IVA** desactivada, la configuración queda oculta mientras los tipos guardados siguen aplicándose. Compruebe los tipos tras desactivarla. |
 | **Pagos en línea** activados, sin proveedor | Se rechaza un pago en línea nuevo cuando la función está desactivada; el proveedor que falta aparece en **Configuración de este espacio**. | Puede activarla sin proveedor. Conéctelo antes: [Proveedor de pago](help:user.money.payments.provider). |
 | **Modo quiosco** activado, sin credenciales ni miembro de quiosco | **Credenciales RFID / NFC**, **Credenciales QR**, **Fotos de los miembros en el quiosco** e **Iniciar sesión con credencial** no pueden estar activadas sin él. | Nada comprueba que exista un miembro de quiosco ni que se haya emitido una credencial. Véase [Ponga en marcha una tableta de pared](help:user.kiosk.mode). |

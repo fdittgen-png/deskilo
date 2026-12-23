@@ -39,6 +39,17 @@ void main() {
     }
   });
 
+  test('every sample that must be refused is judged by the rule it breaks', () {
+    for (final MapEntry(key: file, value: rule)
+        in refusedEInvoiceSamples.entries) {
+      final calls = script
+          .split('\n')
+          .where((line) => RegExp('refuse[sd] $file ').hasMatch(line));
+      expect(calls, hasLength(1), reason: '$file is judged once');
+      expect(calls.single, contains(rule), reason: '$file breaks $rule');
+    }
+  });
+
   test('the workflow runs the samples test and the script', () {
     expect(
       workflow,

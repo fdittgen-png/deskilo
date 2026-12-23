@@ -34,7 +34,7 @@ runs:
   using: composite
   steps:
     - name: Restore the pinned Gradle distribution
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.cache/deskilo-toolchain/gradle
         key: toolchain-gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}
@@ -45,14 +45,14 @@ runs:
         "$HOME/.gradle" "$HOME/.cache/deskilo-toolchain/gradle"
     - name: Restore and save the Gradle dependency cache
       if: inputs.dependencies == 'save'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.gradle/caches
         key: gradle-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}-${{ hashFiles('pubspec.lock') }}
         restore-keys: gradle-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}-
     - name: Restore the Gradle dependency cache
       if: inputs.dependencies == 'restore'
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       with:
         path: ~/.gradle/caches
         key: gradle-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}-${{ hashFiles('pubspec.lock') }}
