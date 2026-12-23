@@ -272,8 +272,8 @@ class CustomerPage extends StatelessWidget {
 
   /// Where each open document of [c] stands: money on its way (the invoice
   /// is declared or to match, or its match waits for a second approval) is
-  /// to confirm whatever the due date; the rest is late from its due day or
-  /// not yet due. A credit note is not owed by the customer, nor is what
+  /// to confirm whatever the due date; the rest is late from the day after
+  /// its due day, or not yet due. A credit note is not owed by the customer, nor is what
   /// credit notes cover of an invoice: no bucket.
   Map<OwedBucket, ({int count, int minor})> _bucketsOf(
     StatementCurrency c,

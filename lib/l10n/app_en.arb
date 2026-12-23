@@ -41969,7 +41969,7 @@
       }
     }
   },
-  "moneyOverdueBy": "{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}",
+  "moneyOverdueBy": "{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}",
   "@moneyOverdueBy": {
     "description": "Shown as a text in my invoices list (money). Placeholders: {days} (int).",
     "placeholders": {

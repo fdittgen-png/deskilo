@@ -17741,7 +17741,7 @@
   "moneyOpenInvoicesTitle": "Offene Rechnungen",
   "moneyOverage": "{count, plural, one{Mehrnutzung (1 zusätzlicher halber Tag)} other{Mehrnutzung ({count} zusätzliche halbe Tage)}}",
   "moneyOverdueBanner": "{count, plural, one{1 überfällig} other{{count} überfällig}} — {amount} zu begleichen",
-  "moneyOverdueBy": "{days, plural, =0{Heute fällig} one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
+  "moneyOverdueBy": "{days, plural, one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
   "moneyPayNow": "Jetzt zahlen",
   "moneyPaymentDateLabel": "Zahlungsdatum",
   "moneyPaymentPending": "Zahlung eingereicht — wartet auf Bestätigung.",

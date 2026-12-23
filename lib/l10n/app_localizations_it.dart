@@ -31945,7 +31945,6 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Scaduta da $days giorni',
       one: 'Scaduta da 1 giorno',
-      zero: 'Scade oggi',
     );
     return '$_temp0';
   }

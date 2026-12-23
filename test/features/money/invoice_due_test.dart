@@ -219,12 +219,12 @@ void main() {
   });
 
   group('the words', () {
-    test('overdue and due-in read right at 0, 1 and 5 days, in every language', () {
+    test('overdue, due today and due-in read right, in every language', () {
       for (final locale in AppLocalizations.supportedLocales) {
         final words = lookupAppLocalizations(locale);
         final lang = locale.languageCode;
         expect(words.moneyOverdueBy(1), isNot(words.moneyOverdueBy(5)), reason: lang);
-        expect(words.moneyOverdueBy(0), isNot(words.moneyOverdueBy(1)), reason: lang);
+        expect(words.invoicingStatusDueToday, isNot(words.moneyOverdueBy(1)), reason: lang);
         expect(words.moneyDueIn(1), isNot(words.moneyDueIn(5)), reason: lang);
         expect(words.moneyOverdueBy(5), contains('5'), reason: lang);
         expect(words.moneyOverdueBy(1), isNot(contains('1 days')), reason: lang);

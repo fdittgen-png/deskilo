@@ -17741,7 +17741,7 @@
   "moneyOpenInvoicesTitle": "Factures ouvertes",
   "moneyOverage": "{count, plural, one{Dépassement ({count} demi-journée supplémentaire)} other{Dépassement ({count} demi-journées supplémentaires)}}",
   "moneyOverdueBanner": "{count, plural, one{{count} en retard} other{{count} en retard}} — {amount} à régler",
-  "moneyOverdueBy": "{days, plural, =0{Échéance aujourd’hui} one{En retard de 1 jour} other{En retard de {days} jours}}",
+  "moneyOverdueBy": "{days, plural, one{En retard de 1 jour} other{En retard de {days} jours}}",
   "moneyPayNow": "Payer maintenant",
   "moneyPaymentDateLabel": "Date du paiement",
   "moneyPaymentPending": "Paiement soumis — en attente de confirmation.",

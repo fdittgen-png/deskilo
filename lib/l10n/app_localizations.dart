@@ -49391,7 +49391,7 @@ abstract class AppLocalizations {
   /// Shown as a text in my invoices list (money). Placeholders: {days} (int).
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}'**
+  /// **'{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}'**
   String moneyOverdueBy(int days);
 
   /// Shown as a tooltip in my invoices list (money), and 2 other places.

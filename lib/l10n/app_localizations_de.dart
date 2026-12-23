@@ -31983,7 +31983,6 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Überfällig seit $days Tagen',
       one: 'Überfällig seit 1 Tag',
-      zero: 'Heute fällig',
     );
     return '$_temp0';
   }

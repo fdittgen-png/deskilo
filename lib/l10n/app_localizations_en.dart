@@ -31658,7 +31658,6 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Overdue by $days days',
       one: 'Overdue by 1 day',
-      zero: 'Due today',
     );
     return '$_temp0';
   }

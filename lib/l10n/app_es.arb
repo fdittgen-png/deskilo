@@ -17741,7 +17741,7 @@
   "moneyOpenInvoicesTitle": "Facturas abiertas",
   "moneyOverage": "{count, plural, one{Exceso (1 media jornada extra)} other{Exceso ({count} medias jornadas extra)}}",
   "moneyOverdueBanner": "{count, plural, one{1 vencida} other{{count} vencidas}} — {amount} por liquidar",
-  "moneyOverdueBy": "{days, plural, =0{Vence hoy} one{Vencida hace 1 día} other{Vencida hace {days} días}}",
+  "moneyOverdueBy": "{days, plural, one{Vencida hace 1 día} other{Vencida hace {days} días}}",
   "moneyPayNow": "Pagar ahora",
   "moneyPaymentDateLabel": "Fecha del pago",
   "moneyPaymentPending": "Pago enviado — esperando confirmación.",

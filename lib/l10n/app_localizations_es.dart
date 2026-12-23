@@ -31878,7 +31878,6 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Vencida hace $days días',
       one: 'Vencida hace 1 día',
-      zero: 'Vence hoy',
     );
     return '$_temp0';
   }
