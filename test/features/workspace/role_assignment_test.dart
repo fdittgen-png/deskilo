@@ -289,17 +289,15 @@ void main() {
       );
     });
 
-    test('the base is exactly one of owner, co-owner, Administrator or every '
-        'member', () {
+    test('the base is owner, co-owner, Administrator or every member, and a '
+        'co-owner who is an Administrator has both', () {
       expect(accessSources(member: owner, workspace: on).single.kind,
           AccessSourceKind.owner);
-      expect(
-          accessSources(
-                  member: _m('co', coOwner: CoOwnerStatus.active, admin: true),
-                  workspace: on)
-              .single
-              .kind,
-          AccessSourceKind.coOwner);
+      final both = _m('co', coOwner: CoOwnerStatus.active, admin: true);
+      final sources = accessSources(member: both, workspace: on);
+      expect(sources.map((s) => s.kind),
+          [AccessSourceKind.coOwner, AccessSourceKind.administrator]);
+      expect(grantedBy(sources), effectivePermissions(both, on));
       final admin = accessSources(member: _m('a', admin: true), workspace: on);
       expect(admin.single.kind, AccessSourceKind.administrator);
       expect(admin.single.permissions,

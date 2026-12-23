@@ -6,10 +6,11 @@
 // It is built from the same pieces as `effectivePermissions`, so the
 // screen cannot promise anything the gates do not grant:
 //
-//   * the member's base, which is exactly ONE of owner, co-owner,
-//     Administrator or "Every member", as `permissionRoleOf` decides.
-//     "Every member" applies only to members without another base, which
-//     is how `has_permission_raw` has always read the member row;
+//   * the member's base, as `permissionRolesOf` decides: owner, co-owner,
+//     Administrator or "Every member"; a co-owner who is also an
+//     Administrator has one group for each. "Every member" applies only to
+//     members without another base, which is how `has_permission_raw` has
+//     always read the member row;
 //   * then each of the workspace's own roles the member holds, while
 //     `customRoles` is effective and the role is in use.
 import 'member.dart';
@@ -44,17 +45,17 @@ List<AccessSource> accessSources({
   Set<String> heldRoleIds = const {},
 }) {
   if (member == null || member.status != MemberStatus.active) return const [];
-  final base = permissionRoleOf(member);
   final sources = <AccessSource>[
-    AccessSource(
-      switch (base) {
-        PermissionRole.owner => AccessSourceKind.owner,
-        PermissionRole.coOwner => AccessSourceKind.coOwner,
-        PermissionRole.admin => AccessSourceKind.administrator,
-        PermissionRole.member => AccessSourceKind.everyMember,
-      },
-      permissionsForRole(base, workspace),
-    ),
+    for (final base in permissionRolesOf(member))
+      AccessSource(
+        switch (base) {
+          PermissionRole.owner => AccessSourceKind.owner,
+          PermissionRole.coOwner => AccessSourceKind.coOwner,
+          PermissionRole.admin => AccessSourceKind.administrator,
+          PermissionRole.member => AccessSourceKind.everyMember,
+        },
+        permissionsForRole(base, workspace),
+      ),
   ];
   final customOn = workspace != null &&
       effectiveFeatures(resolveEnabledFeatures(workspace.featureFlags))
@@ -66,7 +67,11 @@ List<AccessSource> accessSources({
       continue;
     }
     sources.add(
-      AccessSource(AccessSourceKind.role, role.permissions, role: role),
+      AccessSource(
+        AccessSourceKind.role,
+        withImpliedRights(role.permissions),
+        role: role,
+      ),
     );
   }
   return sources;
