@@ -26,12 +26,12 @@ final supplierCommandProvider = Provider<SupplierCommands>(
 /// The suppliers of one workspace, archived ones included.
 final suppliersProvider = FutureProvider.autoDispose
     .family<List<Supplier>, String>(
-      (ref, workspaceId) {
-        final read = ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
-        if (!ref.watch(recordingPrivacyProvider)) return read;
-        final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
-        return (read, keys).wait.then((r) => [for (final s in r.$1) recordingSupplier(s, r.$2)]);
-      },
+      (ref, workspaceId) => shownWithSuppliers(
+        ref,
+        workspaceId,
+        ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId),
+        (suppliers, keys) => [for (final s in suppliers) recordingSupplier(s, keys)],
+      ),
     );
 
 /// What the invented name of each supplier is made from while the app is being filmed, for every record that names one:
@@ -51,7 +51,8 @@ final recordedSupplierKeysProvider = FutureProvider.autoDispose.family<Map<Strin
 /// makes of them with the keys of the suppliers. A read that fails fails here with the same error.
 Future<T> shownWithSuppliers<T>(Ref ref, String workspaceId, Future<T> read, T Function(T, Map<String, String>) invent) {
   if (!ref.watch(recordingPrivacyProvider)) return read;
-  final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future);
+  // after a failed read nobody waits for the keys: an error of theirs must not stand alone
+  final keys = ref.watch(recordedSupplierKeysProvider(workspaceId).future)..ignore();
   return read.then((sent) async => invent(sent, await keys));
 }
 

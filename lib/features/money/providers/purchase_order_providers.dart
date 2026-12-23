@@ -34,8 +34,11 @@ final purchaseOrdersProvider = FutureProvider.autoDispose
 /// The purchase orders as the server sent them, for what is no page: a printed order and its mail carry the true
 /// supplier while the app is being filmed too.
 final purchaseOrdersAsSentProvider = FutureProvider.autoDispose.family<List<PurchaseOrder>, String>((ref, workspaceId) {
-  // not filming, the pages hold the server's own words: nothing is read twice
-  if (!ref.watch(recordingPrivacyProvider)) return ref.watch(purchaseOrdersProvider(workspaceId).future);
+  // not filming, the pages hold the server's own words: nothing is read twice; filming, the true orders are read again
+  // with those of the page
+  final read = ref.watch(purchaseOrdersProvider(workspaceId).future);
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  read.ignore();
   return ref.watch(purchaseOrderRepositoryProvider).fetchOrders(workspaceId);
 });
 
