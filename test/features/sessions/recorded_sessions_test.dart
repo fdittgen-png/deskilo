@@ -66,7 +66,7 @@ class _Waiting implements SessionEngagementPort {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// The roster of one session of Ana's with one client on it.
+/// The roster of one session of Ana's with one client on it, who also owes a course they gave up.
 class _Roster implements SessionRosterPort {
   @override
   Future<SessionRoster> roster(String workspaceId, String sessionId) async => SessionRoster(
@@ -79,6 +79,14 @@ class _Roster implements SessionRosterPort {
     capacity: 5,
     places: const [
       RosterPlace(bookingId: 'b', memberId: 'm-cleo', person: 'Cleo Vraie', state: RosterPlaceState.booked),
+    ],
+    courseOwed: const [
+      CourseOwed(
+        bookingId: 'owed',
+        memberId: 'm-cleo',
+        person: 'Cleo Vraie',
+        payment: PlacePayment(currency: 'EUR', openMinor: 9000, course: 'Breathwork'),
+      ),
     ],
   );
 
@@ -173,6 +181,8 @@ void main() {
 
     final roster = await _read(c, sessionRosterProvider((workspaceId: 'ws', sessionId: 'x')));
     expect((roster.practitioner, roster.places.single.person), (ana, cleo));
+    final owed = roster.courseOwed.single;
+    expect((owed.person, owed.memberId, owed.payment.openMinor), (cleo, 'm-cleo', 9000), reason: 'what is owed stays');
     expect((await _read(c, sessionClientSearchProvider((workspaceId: 'ws', query: 'cleo')))).single.name, cleo);
   });
 

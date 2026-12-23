@@ -9,6 +9,7 @@ import '../domain/class_feed.dart';
 import '../domain/client_booking.dart';
 import '../domain/my_sessions.dart';
 import '../domain/practitioner_engagements.dart';
+import '../domain/roster_payment.dart';
 import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
 import '../domain/session_desk_customers.dart';
@@ -263,6 +264,15 @@ SessionRoster recordingRoster(SessionRoster r, PractitionerKeys keys) => Session
         checkedInAt: p.checkedInAt,
         checkedInVia: p.checkedInVia,
         payment: p.payment,
+      ),
+  ],
+  courseOwed: [
+    for (final o in r.courseOwed)
+      CourseOwed(
+        bookingId: o.bookingId,
+        memberId: o.memberId,
+        person: recordingName(o.memberId, o.person),
+        payment: o.payment,
       ),
   ],
 );

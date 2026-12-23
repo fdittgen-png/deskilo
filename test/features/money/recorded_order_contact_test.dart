@@ -138,6 +138,17 @@ Future<void Function({required bool on})> _open(WidgetTester tester, Widget page
 /// The contact the order in the host holds.
 OrderContact? _held(WidgetTester tester) => tester.state<_HostState>(find.byType(_Host)).header.contact;
 
+/// Chooses to type another person and types [name] and [email].
+Future<void> _typePerson(WidgetTester tester, {String name = '', String email = ''}) async {
+  await tester.tap(find.byKey(const ValueKey('order-contact')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('order-contact-typed')).last);
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byKey(const ValueKey('order-contact-name')), name);
+  await tester.enterText(find.byKey(const ValueKey('order-contact-email')), email);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('the page of an order names its contact and its addresses as before, and invented ones on film', (tester) async {
     final turn = await _open(tester, Scaffold(body: ListView(children: [OrderSummaryCard(order: _order())])));
@@ -220,15 +231,35 @@ void main() {
 
   testWidgets('a person typed during the recording stays in the fields they are typed in', (tester) async {
     await _open(tester, const _Host(CustomerOrderHeader()), filming: true);
-    await tester.tap(find.byKey(const ValueKey('order-contact')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('order-contact-typed')).last);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('order-contact-name')), 'Ada Film');
-    await tester.enterText(find.byKey(const ValueKey('order-contact-email')), 'ada@film.test');
-    await tester.pumpAndSettle();
+    await _typePerson(tester, name: 'Ada Film', email: 'ada@film.test');
     expect(find.text('Ada Film'), findsOneWidget);
     expect((_held(tester)?.name, _held(tester)?.email), ('Ada Film', 'ada@film.test'));
+  });
+
+  testWidgets('what was typed during one recording is hidden in the next one', (tester) async {
+    final turn = await _open(tester, const _Host(CustomerOrderHeader()), filming: true);
+    await _typePerson(tester, name: 'Ada Film');
+    expect(find.text('Ada Film'), findsOneWidget);
+    turn(on: false);
+    await tester.pumpAndSettle();
+    turn(on: true);
+    await tester.pumpAndSettle();
+    expect(find.text('Ada Film'), findsNothing);
+    expect(find.byKey(const ValueKey('order-contact-filmed')), findsOneWidget);
+    expect(_held(tester)?.name, 'Ada Film');
+  });
+
+  testWidgets('an address typed before the recording is hidden without a name too', (tester) async {
+    final turn = await _open(tester, const _Host(CustomerOrderHeader()));
+    await _typePerson(tester, email: 'marc@lumi.test');
+    expect(_shown(), ['marc@lumi.test']);
+    turn(on: true);
+    await tester.pumpAndSettle();
+    expect(_shown(), isEmpty);
+    expect(find.byKey(const ValueKey('order-contact-email')), findsNothing);
+    turn(on: false);
+    await tester.pumpAndSettle();
+    expect(_shown(), ['marc@lumi.test']);
   });
 
   testWidgets('the share of an order says the address it is meant for, an invented one on film', (tester) async {

@@ -77,7 +77,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
   late bool _typing = _typedOf(widget.header) != null;
   bool _saving = false;
 
-  /// Whether the person in the fields was typed during the recording, so the fields may be filmed.
+  /// Whether the fields hold only what was typed during the recording that runs, so they may be filmed.
   bool _typedOnFilm = false;
 
   /// The person [header] names when it was typed (no contact id); null otherwise.
@@ -94,10 +94,12 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
     super.dispose();
   }
 
+  /// What the fields say, also while the name is still empty.
+  OrderContact get _written =>
+      OrderContact(name: _name.text.trim(), email: _email.text.trim(), phone: _phone.text.trim());
+
   /// The person typed, as the order's copy; null while no name is typed, which names nobody.
-  OrderContact? get _typedContact => _name.text.trim().isEmpty
-      ? null
-      : OrderContact(name: _name.text.trim(), email: _email.text.trim(), phone: _phone.text.trim());
+  OrderContact? get _typedContact => _written.name.isEmpty ? null : _written;
 
   /// The choice [contact] is among [suggestions]: a contact by its id, a card's person by its name, else typed.
   String _choiceOf(OrderContact? contact, List<OrderContactSuggestion> suggestions) {
@@ -112,7 +114,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
 
   /// Hands on the person as the fields now say them, typed by whoever sees the page.
   void _typedNow() {
-    if (ref.read(recordingPrivacyProvider)) _typedOnFilm = true;
+    _typedOnFilm = ref.read(recordingPrivacyProvider);
     widget.onChanged(widget.header.withContact(_typedContact));
   }
 
@@ -194,8 +196,15 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
         ref.watch(orderContactSuggestionsProvider((workspaceId: widget.workspaceId, subjectId: subjectId))).value ??
         const <OrderContactSuggestion>[]; // empty-ok: no suggestion read yet leaves "nobody" and "another person"
     final contact = widget.header.contact;
-    // a person typed before the recording is said in invented words; the order and the fields keep them
-    final hidden = ref.watch(recordingPrivacyProvider) && !_typedOnFilm && _typedContact != null;
+    // what was typed before a recording, a name or only how to reach them, is said in invented words; the order and the
+    // fields keep it
+    final written = _written;
+    final hidden =
+        ref.watch(recordingPrivacyProvider) &&
+        !_typedOnFilm &&
+        [written.name, written.email, written.phone].any((text) => text.isNotEmpty);
+    // a recording that starts later hides what was typed during the one before
+    ref.listen(recordingPrivacyProvider, (_, _) => _typedOnFilm = false);
     final value = _choiceOf(contact, suggestions);
     final items = [
       (_none, l10n.visibilityNobody),
@@ -233,7 +242,7 @@ class _OrderContactInputState extends ConsumerState<OrderContactInput> {
           ),
           if (value == _typed && hidden)
             Text(
-              orderContactLine(l10n, recordingOrderContact(typed!)),
+              orderContactLine(l10n, recordingOrderContact(written)),
               key: const ValueKey('order-contact-filmed'),
             )
           else if (value == _typed) ...[
