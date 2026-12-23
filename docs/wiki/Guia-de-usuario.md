@@ -1111,7 +1111,7 @@ Usted quiere ver una semana o un mes de un vistazo. El Calendario ofrece tres ma
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Esperando su confirmación**.
+Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Por decidir**.
 
 <p><img src="images/user-reserve-calendar-decisions.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -1210,7 +1210,7 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 **Conviene saber**
 
 - Solo se enumeran los miembros activos, por orden alfabético.
-- Los administradores y los propietarios ven además la dirección de correo de cada persona bajo su nombre. Los miembros no: entre miembros, el contacto sigue siendo voluntario.
+- La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
 - Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
 
 **Véase también:** [La página de un miembro](#la-página-de-un-miembro) · [Escribir a un miembro](#escribir-a-un-miembro)
@@ -1274,17 +1274,17 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 **Pasos**
 
 1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events) desde el menú. La página se abre en **Alertas**.
-2. Lea **Esperando su confirmación** arriba del todo: las solicitudes que le necesitan.
+2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
-4. Acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
+4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
 5. Toque **Tipo**, **Fecha** o **Miembro** junto a **Agrupar por** para plegar el flujo en grupos; toque el símbolo de grupo para volver a la lista plana.
 
 **Conviene saber**
 
 - Se crea un evento cada vez que algo se reserva, se cambia o se cancela, se registra un pago o un gasto, se solicitan medias jornadas extra o una eliminación, cambia un rol o alguien se une.
 - Los miembros ven sus propios eventos; los administradores y los propietarios ven los de todos.
-- Su filtro se recuerda. El número del botón Eventos cuenta las novedades y las decisiones que le esperan.
-- **Abrir mi mensajería**, arriba, le lleva a sus [conversaciones](#mensajes).
+- Su filtro se recuerda. El botón Filtrar dice cuántos chips están activos. El número del botón Eventos es lo que usted tiene que decidir más lo nuevo; la página muestra el mismo número.
+- **Abrir mi mensajería**, junto al filtro, le lleva a sus [conversaciones](#mensajes).
 
 **Véase también:** [Aceptar o rechazar una solicitud](#aceptar-o-rechazar-una-solicitud) · [Reglas de validación](#reglas-de-validación-dominio-por-dominio)
 
@@ -1300,7 +1300,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Pasos**
 
 1. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events).
-2. Busque la solicitud bajo **Esperando su confirmación**.
+2. Busque la solicitud bajo **Por decidir**.
 3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
 
 **Conviene saber**
@@ -1638,7 +1638,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
 - La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
-- Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema.
+- Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema. Un navegador que recibió un no ya no vuelve a preguntar: permítalas en los ajustes de la página, junto a su dirección.
 
 **Véase también:** [Eventos y confirmaciones](#eventos-y-confirmaciones) · [Tus datos, tus derechos](#tus-datos-tus-derechos)
 
@@ -2810,7 +2810,7 @@ Hay un gasto en espera y usted decide si el espacio lo paga.
 **Pasos**
 
 1. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events), o pulse **Avisos financieros** en [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money).
-2. Busque, bajo **Esperando su confirmación**, la línea que indica el importe y el miembro.
+2. Busque, bajo **Por decidir**, la línea que indica el importe y el miembro.
 3. Pulse **Aceptar** para confirmarlo, o la cruz para **Rechazar** el gasto.
 
 **Conviene saber**
@@ -6295,7 +6295,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Pasos**
 
 1. Abra [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members) desde el menú.
-2. Lea cada fila: el correo, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
+2. Lea cada fila: el nombre, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
 3. Pulse una fila para abrir la [ficha del miembro](#la-ficha-del-miembro) de esa persona.
 
 **Conviene saber**
@@ -6303,6 +6303,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 - Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
 - Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](#límite-de-reservas) o más de una [reserva simultánea](#reservas-simultáneas).
+- La lista no muestra ninguna dirección de correo; usted encuentra a una persona por su dirección y la lee en su página. En un ordenador, **Columnas**, encima de la tabla, añade la columna del correo solo para usted.
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.
@@ -9062,9 +9063,10 @@ Quiere que le acompañen en una tarea sobre las pantallas reales.
 **Conviene saber**
 
 - Use **Atrás** y **Omitir**, y abra **Todos los pasos** para ver cada uno como **Pendiente**, **Esperando**, **Hecho**, **Confirmado** u **Omitido**.
+- Un paso opcional ofrece **Omitir**; cualquier otro, **Seguir sin este paso**. Puede trabajar en otro orden: un paso que la guía no vio es **No visto**, y al final se dice cuántos quedaron sin hacer.
 - Un paso que reserva espera la respuesta: **Esperando el resultado…**. Si se rechaza, la guía dice qué probar; si no llegó respuesta, le pide que lo compruebe antes de volver a intentarlo.
 - **Detener la guía** la termina. No se deshace nada.
-- La guía se pausa cuando cambia la cuenta o el espacio, o cuando se desactiva el grabador de tareas.
+- La guía pertenece al espacio donde hizo su primer paso. En otro se pausa y nombra los dos; vuelva y pulse **Reanudar**. También se pausa cuando cambia la cuenta o se desactiva el grabador de tareas.
 
 **Véase también:** [El menú circular](#el-menú-circular)
 

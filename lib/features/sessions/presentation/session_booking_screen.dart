@@ -265,6 +265,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
                 : sessions.where((s) => dateOf(s) == selected).toList(),
             chips: exact.isNotEmpty ? const [] : _chipsOf(sessions, teachers),
             keyOf: (s) => s.id,
+            nameOf: (s) => '${s.serviceName}, ${format.shortDate(s.startsAt)} ${format.time(s.startsAt)}',
             searchText: (s) => [
               format.shortDate(s.startsAt),
               format.time(s.startsAt),

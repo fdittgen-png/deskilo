@@ -74,5 +74,37 @@
         "type": "String"
       }
     }
+  },
+  "guideHostGoOnWithout": "Continua senza questo passo",
+  "guideHostGoneThrough": "{count, plural, one{Percorso concluso, {count} passo tralasciato.} other{Percorso concluso, {count} passi tralasciati.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideHostStatusPassed": "Non visto",
+  "guideHostPausedBusiness": "In pausa: questa guida appartiene a «{business}» e ora Lei è in «{current}». Torni in «{business}» per continuare.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBack": "In pausa: Lei è di nuovo in «{business}». La guida può continuare.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   }
 }

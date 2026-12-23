@@ -13,5 +13,9 @@
   "recordsSortBy": "Ordenar por {column}",
   "recordsFailed": "No se ha podido leer la lista.",
   "recordsTryAgain": "Reintentar",
-  "recordsSelectRow": "Seleccionar esta fila"
+  "recordsSelectRow": "Seleccionar esta fila",
+  "recordsMoreActionsFor": "Más acciones para {name}",
+  "recordsShownFiltered": "{count, plural, one{{shown} de {count} mostrado} other{{shown} de {count} mostrados}} · filtro: {filter} ·",
+  "recordsShowAll": "Mostrar todo",
+  "searchTextClear": "Borrar el texto"
 }

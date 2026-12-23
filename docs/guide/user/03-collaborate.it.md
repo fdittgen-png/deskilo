@@ -30,7 +30,7 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 **Da sapere**
 
 - Sono elencati solo i membri attivi, in ordine alfabetico.
-- Gli amministratori e i proprietari vedono anche l'indirizzo e-mail di ciascuno sotto il nome. I membri no: tra membri, il contatto resta su scelta.
+- L'elenco non mostra alcun indirizzo e-mail. Gli amministratori e i proprietari trovano una persona con il suo indirizzo e lo leggono nella pagina di quella persona. I membri non vedono alcun indirizzo: tra membri, il contatto resta su scelta.
 - Se il suo proprietario ha configurato un gruppo WhatsApp, una riga **Apri il gruppo WhatsApp** compare sopra l'elenco.
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
@@ -94,17 +94,17 @@ Vuole vedere che cosa è successo nello spazio di lavoro e che cosa attende una 
 **Passaggi**
 
 1. Tocchi **Eventi** nella barra in alto (l'icona del vassoio con un numero), oppure apra [Eventi](app:/events) dal menu. La pagina si apre su **Avvisi**.
-2. Legga **In attesa della sua conferma** in cima: le richieste che hanno bisogno di Lei.
+2. Legga **Da decidere** in cima: le richieste che hanno bisogno di Lei. Ciò che attende un'altra persona è ripiegato sotto **In attesa di altre persone**; lo tocchi per vedere chi.
 3. Legga il flusso sotto. Ogni riga dice che cosa è successo; una clessidra significa in sospeso, una spunta verde significa confermato. Le righe di denaro mostrano chi le ha convalidate e quando.
-4. Restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
+4. Tocchi **Filtra** e restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
 5. Tocchi **Tipo**, **Data** o **Membro** accanto a **Raggruppa per** per raccogliere il flusso in gruppi; tocchi il simbolo dei gruppi per tornare all'elenco semplice.
 
 **Da sapere**
 
 - Un evento viene creato ogni volta che qualcosa viene prenotato, modificato o annullato, che un pagamento o una spesa viene registrato, che vengono richieste mezze giornate extra o un'eliminazione, che un ruolo cambia o che qualcuno aderisce.
 - I membri vedono i propri eventi; gli amministratori e i proprietari vedono quelli di tutti.
-- Il suo filtro viene ricordato. Il numero sul pulsante Eventi conta i nuovi aggiornamenti e le decisioni che la aspettano.
-- **Apri i miei messaggi** in alto la porta alle sue [conversazioni](help:user.collaborate.messages).
+- Il suo filtro viene ricordato. Il pulsante Filtra dice quanti chip sono attivi. Il numero sul pulsante Eventi è ciò che Lei deve decidere più ciò che è nuovo; la pagina mostra lo stesso numero.
+- **Apri i miei messaggi**, accanto al filtro, la porta alle sue [conversazioni](help:user.collaborate.messages).
 
 **Vedi anche:** [Accettare o rifiutare una richiesta](help:user.collaborate.accept) · [Regole di convalida](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Passaggi**
 
 1. Apra [Eventi](app:/events).
-2. Trovi la richiesta sotto **In attesa della sua conferma**.
+2. Trovi la richiesta sotto **Da decidere**.
 3. Tocchi **Accetta**, oppure la croce rossa per **Rifiuta**.
 
 **Da sapere**
@@ -458,7 +458,7 @@ Vuole sapere che cosa la avvisa e, se preferisce, disattivare gli avvisi su ques
 - Viene avvisato delle richieste in attesa della sua conferma e dei messaggi: nel feed e sulla campanella, con una push quando la sua installazione ha configurato le push e, nell'app installata (non nel browser), con un promemoria sul suo dispositivo 15 minuti prima di una prenotazione per la quale non ha ancora fatto il check-in.
 - DesKilo non invia e-mail proprie: le sole e-mail sono quelle del suo account (conferma di iscrizione, reimpostazione della password).
 - La campanella e l'icona dell'app mostrano lo stesso numero: le sue conferme in sospeso, le novità che non ha ancora aperto e i messaggi non letti rivolti a tutto lo spazio. I messaggi diretti sono contati in [Messaggi](app:/me?tab=messages).
-- Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema.
+- Disattivate, l'app continua a funzionare; nulla viene inviato a questo dispositivo. Non ci sono interruttori separati per categoria. Se il suo sistema blocca le notifiche dell'app, le consenta nelle impostazioni di sistema. Un browser che ha ricevuto un no non lo chiede più: le consenta nelle impostazioni della pagina, accanto al suo indirizzo.
 
 **Vedi anche:** [Eventi e conferme](help:user.collaborate.events) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
 

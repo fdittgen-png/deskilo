@@ -233,6 +233,12 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     );
   }
 
+  /// While the page is seen, the month still to invoice follows the charges and bookings entered since it was read.
+  void _keepMonthCurrent(String? workspaceId, String? period) {
+    if (workspaceId == null || period == null) return;
+    ref.watch(monthBillsFreshProvider((workspaceId: workspaceId, period: period)));
+  }
+
   Widget _home(BuildContext context, List<Invoice> invoices) {
     // #3680 — while a status read is still running, nothing is counted.
     if (ref.watch(invoicingStatusesWaitingProvider)) return const LoadingView();
@@ -263,6 +269,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final creditsKnown = money != null;
     final holdsUnassigned = money?.holdersAmong(receivables) ?? const {};
     final period = overview.value?.period;
+    _keepMonthCurrent(workspace?.id, period);
     final currency = workspace?.currencyCode ?? '';
     // #3853 — the issued invoices whose original waits to be kept
     final withoutOriginal = ref.watch(invoicesWithoutOriginalProvider).value ?? const <Invoice>[]; // empty-ok: until read, no entry asks to keep originals
@@ -397,7 +404,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   void _retryToInvoice(AsyncValue<InvoicingOverview> overview) {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (_partial(overview) && workspace != null) {
-      retryUncheckedPreviews(ref.invalidate, workspace.id, overview.value!);
+      retryUncheckedPreviews(ref.read, ref.invalidate, workspace.id, overview.value!);
     } else {
       ref.invalidate(invoicingOverviewProvider);
     }

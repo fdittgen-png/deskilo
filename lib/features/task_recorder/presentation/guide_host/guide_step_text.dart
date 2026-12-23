@@ -153,3 +153,8 @@ String guideDestinationLabel(AppLocalizations l10n, String route) {
       })
       .join(' › ');
 }
+
+/// The words of the button that leaves [step] undone: skipping what is
+/// optional, or going on without what is not.
+String guideSkipLabel(AppLocalizations l10n, GuideStep step) =>
+    step.optional ? l10n.guideHostSkip : l10n.guideHostGoOnWithout;

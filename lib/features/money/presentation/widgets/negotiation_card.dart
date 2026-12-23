@@ -2,26 +2,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
-import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/dropdown_field.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/read_only_chip.dart';
 import '../../../events/presentation/widgets/waiting_request.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import 'price_negotiation_sheet.dart';
 
 /// #739 — the member's own prices against the workspace tariff, on the
 /// Documents face: what everyone pays, what I pay, since when — and who
@@ -204,228 +198,6 @@ class NegotiationCard extends ConsumerWidget {
   }
 
   static String _occupation(AppFormat f, int? p) => p == null ? '—' : f.ratePercent(p);
-
-  static String _pct(double v) =>
-      v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
-}
-
-/// The proposal sheet an owner or finance admin uses for a member
-/// (#739): each field optional, the tariff shown as placeholder, the
-/// deal goes through validation.
-@visibleForTesting
-Future<void> showPriceNegotiationSheet(
-  BuildContext context,
-  WidgetRef ref, {
-  required String memberId,
-  required String memberName,
-  required MoneyFormat currency,
-  bool readOnly = false,
-}) async {
-  final l10n = context.l10n;
-  final current = await ref.read(priceNegotiationProvider(memberId).future);
-  if (!context.mounted) return;
-  final fee = TextEditingController(
-      text: current.active?.feeCents == null
-          ? ''
-          : centsToMajor(current.active!.feeCents!));
-  final overage = TextEditingController(
-      text: current.active?.overageFeeCents == null
-          ? ''
-          : centsToMajor(current.active!.overageFeeCents!));
-  final discount = TextEditingController(
-      text: current.active?.discountPercent == null
-          ? ''
-          : NegotiationCard._pct(current.active!.discountPercent!));
-  final note = TextEditingController(text: current.active?.note ?? '');
-  // #744 — the occupation and the items.
-  final levels = await ref.read(subscriptionLevelsProvider.future);
-  final services = await ref.read(servicesProvider.future);
-  final packages = await ref.read(packagesProvider.future);
-  if (!context.mounted) return;
-  int? pct = current.active?.subscriptionPct;
-  final options = {...levels.offeredLevels, ?pct}.toList()..sort();
-  final itemCtl = <String, TextEditingController>{
-    for (final s in services)
-      'services:${s.id}': TextEditingController(
-          text: current.active?.itemPrice('services', s.id) == null
-              ? ''
-              : centsToMajor(current.active!.itemPrice('services', s.id)!)),
-    for (final p in packages)
-      'packages:${p.id}': TextEditingController(
-          text: current.active?.itemPrice('packages', p.id) == null
-              ? ''
-              : centsToMajor(current.active!.itemPrice('packages', p.id)!)),
-  };
-  final ok = await showTask<bool>(
-    context,
-    size: TaskSize.standard,
-    builder: (sheetContext) => StatefulBuilder(
-      builder: (sheetContext, setSheetState) => SingleChildScrollView(
-      padding: EdgeInsets.only(
-        left: AppSpacing.lg,
-        right: AppSpacing.lg,
-        top: AppSpacing.lg,
-        bottom: MediaQuery.of(sheetContext).viewInsets.bottom + AppSpacing.lg,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text('${l10n.negotiationProposeTitle} · $memberName',
-              style: Theme.of(sheetContext).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.negotiationProposeHint,
-            style: Theme.of(sheetContext).textTheme.bodySmall,
-          ),
-          if (current.pending != null) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(l10n.negotiationPending, key: const ValueKey('negotiation-sheet-pending'),
-              style: TextStyle(color: Theme.of(sheetContext).colorScheme.error)),
-            // what this sheet read is over once the request is: it closes
-            WaitingPriceDeal(memberId: memberId, currency: currency, onDone: () => Navigator.of(sheetContext).pop()),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          AppDropdownField<int?>(
-            key: const ValueKey('negotiation-occupation'),
-            value: pct,
-            label: l10n.negotiationOccupation,
-            helper: l10n.negotiationOccupationHint,
-            items: [
-              (null, l10n.negotiationKeepCurrent),
-              for (final v in options) (v, appFormatOf(context).ratePercent(v)),
-            ],
-            onChanged: readOnly ? null : (v) => setSheetState(() => pct = v),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppTextField(
-            key: const ValueKey('negotiation-fee'),
-            controller: fee,
-            label: l10n.negotiationFee,
-            readOnly: readOnly,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            hint: currency.formatMinor(current.defaultFeeCents),
-            suffixText: currency.currencyName,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppTextField(
-            key: const ValueKey('negotiation-overage'),
-            controller: overage,
-            label: l10n.negotiationOverage,
-            readOnly: readOnly,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            hint: currency.formatMinor(current.defaultOverageFeeCents),
-            suffixText: currency.currencyName,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppTextField(
-            key: const ValueKey('negotiation-discount'),
-            controller: discount,
-            label: l10n.negotiationDiscount,
-            readOnly: readOnly,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            hint: '0',
-            suffixText: '%',
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppTextField(
-            key: const ValueKey('negotiation-note'),
-            controller: note,
-            label: l10n.invoiceMatchNoteLabel,
-            readOnly: readOnly,
-          ),
-          if (services.isNotEmpty || packages.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            Text(l10n.negotiationItems,
-                style: Theme.of(sheetContext).textTheme.titleSmall),
-            Text(
-              l10n.negotiationItemsHint,
-              style: Theme.of(sheetContext).textTheme.bodySmall,
-            ),
-            for (final s in services)
-              AppTextField(
-                key: ValueKey('negotiation-item-services-${s.id}'),
-                controller: itemCtl['services:${s.id}']!,
-                label: s.name,
-                readOnly: readOnly,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
-                hint: currency.formatMinor(s.priceCents),
-                suffixText: currency.currencyName,
-              ),
-            for (final p in packages)
-              AppTextField(
-                key: ValueKey('negotiation-item-packages-${p.id}'),
-                controller: itemCtl['packages:${p.id}']!,
-                label: p.name,
-                readOnly: readOnly,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
-                hint: currency.formatMinor(p.priceCents),
-                suffixText: currency.currencyName,
-              ),
-          ],
-          const SizedBox(height: AppSpacing.lg),
-          FilledButton(
-            key: const ValueKey('negotiation-submit'),
-            onPressed: readOnly || current.pending != null
-                ? null
-                : () => Navigator.of(sheetContext).pop(true),
-            child: Text(l10n.negotiationSubmit),
-          ),
-        ],
-      ),
-      ),
-    ),
-  );
-  if (ok != true || readOnly || !context.mounted) return;
-  int? cents(String raw) {
-    final t = raw.trim();
-    if (t.isEmpty) return null;
-    // #1140 — the currency's own minor digits, never a literal 100.
-    return appFormatOf(context).parseMinor(t);
-  }
-  final discountPct = parseDecimalInput(discount.text, grouping: false)?.toDouble();
-  final feeCents = cents(fee.text);
-  final overageCents = cents(overage.text);
-  final items = <String, Map<String, int>>{};
-  for (final e in itemCtl.entries) {
-    final v = cents(e.value.text);
-    if (v == null) continue;
-    final kind = e.key.split(':').first;
-    final id = e.key.substring(kind.length + 1);
-    (items[kind] ??= {})[id] = v;
-  }
-  if (feeCents == null &&
-      overageCents == null &&
-      pct == null &&
-      discountPct == null &&
-      items.isEmpty) {
-    return;
-  }
-  if (!await runGuarded(
-    context,
-    domain: 'money',
-    message: 'propose price negotiation failed',
-    errorText: l10n.workspaceGenericError,
-    action: () => ref.read(commercialTermsProvider).proposePriceNegotiation(
-          memberId: memberId,
-          feeCents: feeCents,
-          overageFeeCents: overageCents,
-          discountPercent: discountPct,
-          note: note.text.trim(),
-          subscriptionPct: pct,
-          items: items,
-        ),
-  )) {
-    return;
-  }
-  ref.invalidate(priceNegotiationProvider(memberId));
-  if (!context.mounted) return;
-  AppSnack.success(
-    context,
-    l10n.negotiationProposed,
-  );
 }
 
 /// The member sheet's entry (#739): only an owner or a finance admin,
@@ -468,14 +240,17 @@ class MemberNegotiationTile extends ConsumerWidget {
       // #1182 — its two siblings in the Billing card are `_ManageTile`s,
       // which carry one. Three rows that open a sheet, one affordance.
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showPriceNegotiationSheet(
-        context,
-        ref,
-        memberId: memberId,
-        memberName: memberName,
-        currency: appFormatOf(context).moneyIn(ref.read(currentWorkspaceProvider).value?.currencyCode),
-        readOnly: !canManage,
-      ),
+      onTap: () async {
+        final currency = appFormatOf(context).moneyIn(ref.read(currentWorkspaceProvider).value?.currencyCode);
+        await showPriceNegotiationSheet(
+          context,
+          ref,
+          member: (id: memberId, name: memberName),
+          waitingDeal: (onDone) => WaitingPriceDeal(memberId: memberId, currency: currency, onDone: onDone),
+          currency: currency,
+          readOnly: !canManage,
+        );
+      },
     );
   }
 }

@@ -9,19 +9,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/cache/read_failure.dart';
 import '../../core/calendar/calendar_item.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/kept_unless_refused.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/workspace_calendar.dart';
-import '../../core/ui/async_read_body.dart';
 import '../../core/ui/calendar/calendar_month_grid.dart';
 import '../../core/ui/calendar/calendar_week_strip.dart';
 import '../../core/ui/calendar/period_button.dart';
 import '../../core/ui/edge_fade_scroll.dart';
+import '../../core/ui/kit/skeleton.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
@@ -29,14 +31,16 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/widgets/session_room_holds.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/sessions/providers/session_room_reservation_providers.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart' show InboxFace;
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDeskAnchor;
+import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
 import '../resource_agenda/resource_agenda.dart';
 import 'desk_planner.dart';
 import 'desk_planner_draft.dart' show deskPlannerPublishKey;
 import 'desk_planner_edits.dart';
 import 'planner_overview.dart';
+import 'planner_reads.dart';
 import 'planner_view_control.dart';
 
 /// The address' view parameter: absent, the phone opens on one day.
@@ -50,8 +54,8 @@ class PlannerDayPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+    final calendar = plannerCalendarOf(ref, workspaceId);
     if (calendar == null || workspaceId == null) return const LoadingView();
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final address = DeskPlannerAddress.parse(query, today: today);
@@ -134,6 +138,7 @@ class PlannerDayPage extends ConsumerWidget {
   }
 }
 
+/// The period the address names: one day as a list, or the week, the month and the agenda with a day to open.
 class _Day extends ConsumerWidget {
   const _Day({required this.address, required this.calendar, required this.workspaceId});
 
@@ -151,69 +156,72 @@ class _Day extends ConsumerWidget {
       from: calendar.at(span.from.year, span.from.month, span.from.day),
       to: calendar.at(span.to.year, span.to.month, span.to.day),
     );
-    final sessions = ref.watch(sessionPlanWeekProvider(key));
-    final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
-    return switch ((sessions, rooms, practitioners)) {
-      (AsyncData(value: final sessions), AsyncData(value: final rooms), AsyncData(value: final practitioners)) => _list(
-        context,
-        ref,
-        sessions,
-        rooms,
-        practitioners,
-      ),
-      (AsyncError(:final error), _, _) ||
-      (_, AsyncError(:final error), _) ||
-      (_, _, AsyncError(:final error)) => ReadFailureBanner(
-        error: error,
-        onRetry: () => ref
-          ..invalidate(sessionPlanWeekProvider(key))
-          ..invalidate(sessionRoomsProvider(workspaceId))
-          ..invalidate(sessionPractitionersProvider(workspaceId)),
-      ),
-      _ => const LoadingView(),
-    };
+    final sessions = keptUnlessRefused(ref.watch(sessionPlanWeekProvider(key)));
+    final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
+    final practitioners = keptUnlessRefused(ref.watch(sessionPractitionersProvider(workspaceId)));
+    final read = (sessions: sessions, rooms: rooms, practitioners: practitioners);
+    final reads = <PlannerRead>[
+      (value: sessions, again: () => ref.invalidate(sessionPlanWeekProvider(key))),
+      (value: rooms, again: () => ref.invalidate(sessionRoomsProvider(workspaceId))),
+      (value: practitioners, again: () => ref.invalidate(sessionPractitionersProvider(workspaceId))),
+    ];
+    if (address.view == PlannerView.day) return _list(context, ref, read, reads);
+    final names = _namesOf(read);
+    final online = context.l10n.sessionPlannerOnline;
+    return PlannerReadFrame(
+      reads: reads,
+      child: _overview(context, ref, sessions, span, (s) => [
+            if (s.roomId == null) online else ?names.rooms[s.roomId],
+            ?names.practitioners[s.practitionerId],
+          ].join(' · ')),
+    );
   }
 
-  Widget _list(
-    BuildContext context,
-    WidgetRef ref,
-    List<PlannedSession> sessions,
-    List<SessionRoom> rooms,
-    List<SessionPractitioner> practitioners,
-  ) {
+  /// The rooms' and the practitioners' names by id, as far as they are read.
+  ({Map<String, String> rooms, Map<String, String> practitioners}) _namesOf(_DayRead read) => (
+    rooms: {for (final r in read.rooms.value ?? const <SessionRoom>[]) r.id: r.name}, // empty-ok: a name shows once read
+    practitioners: {
+      for (final p in read.practitioners.value ?? const <SessionPractitioner>[]) p.id: p.displayName, // empty-ok: as above
+    },
+  );
+
+  /// The classes of the day, with the draft's count and Publish below them.
+  Widget _list(BuildContext context, WidgetRef ref, _DayRead read, List<PlannerRead> reads) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final entries = ref.watch(sessionTimetableProvider(workspaceId));
-    final draft = ref.watch(sessionPlanDraftProvider(workspaceId)).value;
-    final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: a name shows once read
+    final entries = keptUnlessRefused(ref.watch(sessionTimetableProvider(workspaceId)));
+    final drafted = keptUnlessRefused(ref.watch(sessionPlanDraftProvider(workspaceId)));
+    final draft = drafted.value;
+    final services = keptUnlessRefused(ref.watch(allServicesProvider)).value ?? const <ServiceItem>[]; // empty-ok: a name shows once read
     final byId = {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}; // empty-ok: read only until read
     final week = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
-    final editor = PlannerEditor(
+    final heldWeek = roomHoldWeek(workspaceId, week.from);
+    final holds = keptUnlessRefused(ref.watch(sessionRoomHoldsProvider(heldWeek)));
+    // The holds say their own failure where they stand. Here they count as something still being read, and as a refusal:
+    // their part would keep the rooms of before on the page.
+    final holdsAside = !holds.hasValue && (firstRead(holds) || classifyReadFailure(holds.error!) == ReadFailure.denied);
+    // a tap opens the class on its room, its practitioner and its line in the timetable: all of them are read first
+    final ready = read.rooms.hasValue && read.practitioners.hasValue && entries.hasValue;
+    final editor = !ready
+        ? null
+        : PlannerEditor(
       context: context,
       ref: ref,
       workspaceId: workspaceId,
       week: (
         days: [for (var d = week.from; d.isBefore(week.to); d = DateTime(d.year, d.month, d.day + 1)) d],
-        rooms: rooms,
-        practitioners: practitioners,
+        rooms: read.rooms.requireValue,
+        practitioners: read.practitioners.requireValue,
         source: address.columns,
         minuteOf: (at) => calendar.wall(at).hour * Duration.minutesPerHour + calendar.wall(at).minute,
         dateOf: calendar.dateOf,
       ),
       entries: byId,
     );
-    final roomNames = {for (final r in rooms) r.id: r.name};
-    final practitionerNames = {for (final p in practitioners) p.id: p.displayName};
-    if (address.view != PlannerView.day) {
-      return _overview(context, ref, sessions, week.from, (s) => [
-            if (s.roomId == null) l10n.sessionPlannerOnline else ?roomNames[s.roomId],
-            ?practitionerNames[s.practitionerId],
-          ].join(' · '));
-    }
-    final ordered = [...sessions]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    final names = _namesOf(read);
+    final ordered = [...?read.sessions.value]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final changes = draft?.changes.length ?? 0;
-    return Column(
+    final frame = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
@@ -221,28 +229,22 @@ class _Day extends ConsumerWidget {
                   children: [
                     // the rooms held that day above its classes: a class is not planned over one
                     RoomReserveButton(workspaceId: workspaceId, day: address.day),
-                    SessionRoomHolds(workspaceId: workspaceId, day: address.day, weekStart: week.from),
-                    if (ordered.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(AppSpacing.xl),
-                        child: Text(
-                          l10n.sessionPlannerDayEmpty,
-                          key: const ValueKey('planner-day-empty'),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                    // while they are read for the first time the line above says so; a spinner here would push the classes
+                    if (!holdsAside)
+                      SessionRoomHolds(workspaceId: workspaceId, day: address.day, weekStart: week.from),
+                    ..._insteadOfClasses(context, read.sessions),
                     for (final s in ordered)
                       _tile(context, s, (
-                        room: s.roomId == null ? l10n.sessionPlannerOnline : roomNames[s.roomId] ?? '',
-                        practitioner: practitionerNames[s.practitionerId] ?? '',
-                        onTap: entries.hasValue && s.entryId != null && s.state == PlannedSessionState.scheduled
+                        room: s.roomId == null ? l10n.sessionPlannerOnline : names.rooms[s.roomId] ?? '',
+                        practitioner: names.practitioners[s.practitionerId] ?? '',
+                        onTap: editor != null && s.entryId != null && s.state == PlannedSessionState.scheduled
                             ? () => editor.actions.onSessionTap(s)
                             : null,
                       )),
                   ],
                 ),
         ),
-        if (draft case final d? when changes > 0)
+        if (draft case final d? when changes > 0 && entries.hasValue)
           _publishBar(
             context,
             changes,
@@ -261,20 +263,59 @@ class _Day extends ConsumerWidget {
           ),
       ],
     );
+    return PlannerReadFrame(
+      reads: [
+        ...reads,
+        (value: entries, again: () => ref.invalidate(sessionTimetableProvider(workspaceId))),
+        (value: drafted, again: () => ref.invalidate(sessionPlanDraftProvider(workspaceId))),
+        if (holdsAside) (value: holds, again: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
+      ],
+      child: frame,
+    );
+  }
+
+  /// What stands where the classes will: their places while they are read, the word that there is none once they are.
+  List<Widget> _insteadOfClasses(BuildContext context, AsyncValue<List<PlannedSession>> sessions) => [
+    if (firstRead(sessions))
+      for (var i = 0; i < 3; i++) _waitingTile(context, i),
+    if (sessions.value?.isEmpty ?? false)
+      Padding(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: Text(
+          context.l10n.sessionPlannerDayEmpty,
+          key: const ValueKey('planner-day-empty'),
+          textAlign: TextAlign.center,
+        ),
+      ),
+  ];
+
+  /// The place of a class while the day is read: a line as high as [_tile], with nothing to press.
+  Widget _waitingTile(BuildContext context, int index) {
+    final theme = Theme.of(context);
+    return ListTile(
+      key: ValueKey('planner-day-waiting-$index'),
+      leading: const SkeletonLine(width: SkeletonLine.shortWidth),
+      title: const Align(alignment: AlignmentDirectional.centerStart, child: SkeletonLine()),
+      subtitle: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: SkeletonLine(style: theme.textTheme.bodyMedium),
+      ),
+    );
   }
 
   /// The week and month views: the days with classes marked, a tap opens that day.
   Widget _overview(
     BuildContext context,
     WidgetRef ref,
-    List<PlannedSession> sessions,
-    DateTime weekStart,
+    AsyncValue<List<PlannedSession>> read,
+    DeskSpan span,
     String Function(PlannedSession) details,
   ) {
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     void open(DateTime day) => context.go(address.copyWith(view: PlannerView.day, day: day).location);
     final counts = <DateTime, int>{};
-    for (final s in sessions.where((s) => !s.state.isOff)) {
+    final sessions = read.value;
+    for (final s in (sessions ?? const <PlannedSession>[]).where((s) => !s.state.isOff)) {
       counts.update(calendar.dateOf(s.startsAt), (n) => n + 1, ifAbsent: () => 1);
     }
     final markers = {for (final day in counts.keys) day: {CalendarKind.session.group}};
@@ -292,7 +333,7 @@ class _Day extends ConsumerWidget {
     return Column(children: [
       if (address.view == PlannerView.week)
         CalendarWeekStrip(
-          weekStart: weekStart,
+          weekStart: span.from,
           selectedDay: address.day,
           today: today,
           groupsByDay: markers,
@@ -304,7 +345,9 @@ class _Day extends ConsumerWidget {
           month: false,
           anchor: address.day,
           today: today,
+          days: [for (var d = span.from; d.isBefore(span.to); d = DateTime(d.year, d.month, d.day + 1)) d],
           sessions: sessions,
+          waiting: firstRead(read),
           dayOf: calendar.dateOf,
           open: open,
           details: details,
@@ -348,6 +391,13 @@ class _Day extends ConsumerWidget {
     );
   }
 }
+
+/// What the page reads of its period: the classes, the rooms and the practitioners.
+typedef _DayRead = ({
+  AsyncValue<List<PlannedSession>> sessions,
+  AsyncValue<List<SessionRoom>> rooms,
+  AsyncValue<List<SessionPractitioner>> practitioners,
+});
 
 /// What a session's line says beside its own facts, and what a tap on it does (null: read only).
 typedef _TileFacts = ({String room, String practitioner, VoidCallback? onTap});

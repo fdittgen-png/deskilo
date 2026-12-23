@@ -33,6 +33,8 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
   longer fit the app: one run then shows more than the first difference. The verdict stays that of the first failure.
 - Every night `.github/workflows/browser-walk.yml` walks all journeys, each in a job of its own, a red one twice; the summary
   of the run has a line for each (`summary.mjs`). Started by hand it takes the names of journeys, and walks only those. A new file in `journeys/` is in it without another change.
+- That summary also counts the calls to the server (`calls.mjs`): how many, which took the longest in all, and which one the
+  server stopped at its time limit. Compare two nights with it before and after a change that is meant to save calls.
 - `node tool/web/walk/run_test.mjs` tests the runner itself, without a browser; the lint tests run it.
 
 ## Add a journey

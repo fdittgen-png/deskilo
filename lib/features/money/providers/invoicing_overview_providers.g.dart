@@ -17,8 +17,8 @@ part of 'invoicing_overview_providers.dart';
 ///    as outstanding. Legacy invoices without a period fall back to
 ///    their stored total.
 ///
-/// Derivations run in parallel; the provider re-evaluates when the
-/// archive changes (issue/void/replace all invalidate invoicesProvider).
+/// The provider re-evaluates when the archive changes (issue/void/replace
+/// all invalidate invoicesProvider); the bills come from [MonthBills].
 
 @ProviderFor(invoicingOverview)
 final invoicingOverviewProvider = InvoicingOverviewProvider._();
@@ -32,8 +32,8 @@ final invoicingOverviewProvider = InvoicingOverviewProvider._();
 ///    as outstanding. Legacy invoices without a period fall back to
 ///    their stored total.
 ///
-/// Derivations run in parallel; the provider re-evaluates when the
-/// archive changes (issue/void/replace all invalidate invoicesProvider).
+/// The provider re-evaluates when the archive changes (issue/void/replace
+/// all invalidate invoicesProvider); the bills come from [MonthBills].
 
 final class InvoicingOverviewProvider
     extends
@@ -54,8 +54,8 @@ final class InvoicingOverviewProvider
   ///    as outstanding. Legacy invoices without a period fall back to
   ///    their stored total.
   ///
-  /// Derivations run in parallel; the provider re-evaluates when the
-  /// archive changes (issue/void/replace all invalidate invoicesProvider).
+  /// The provider re-evaluates when the archive changes (issue/void/replace
+  /// all invalidate invoicesProvider); the bills come from [MonthBills].
   InvoicingOverviewProvider._()
     : super(
         from: null,
@@ -82,121 +82,4 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'3e5d52bc7d52d2fe6c3336112a9e4fec6eef6feb';
-
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
-/// keyed by the workspace, so a read of another workspace never answers this one.
-/// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-/// usage, and never proposes the subscription again.
-
-@ProviderFor(memberMonthPreview)
-final memberMonthPreviewProvider = MemberMonthPreviewFamily._();
-
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
-/// keyed by the workspace, so a read of another workspace never answers this one.
-/// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-/// usage, and never proposes the subscription again.
-
-final class MemberMonthPreviewProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<MemberMonthPreview>,
-          MemberMonthPreview,
-          FutureOr<MemberMonthPreview>
-        >
-    with
-        $FutureModifier<MemberMonthPreview>,
-        $FutureProvider<MemberMonthPreview> {
-  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
-  /// keyed by the workspace, so a read of another workspace never answers this one.
-  /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-  /// usage, and never proposes the subscription again.
-  MemberMonthPreviewProvider._({
-    required MemberMonthPreviewFamily super.from,
-    required (String, String, String) super.argument,
-  }) : super(
-         retry: null,
-         name: r'memberMonthPreviewProvider',
-         isAutoDispose: false,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$memberMonthPreviewHash();
-
-  @override
-  String toString() {
-    return r'memberMonthPreviewProvider'
-        ''
-        '$argument';
-  }
-
-  @$internal
-  @override
-  $FutureProviderElement<MemberMonthPreview> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<MemberMonthPreview> create(Ref ref) {
-    final argument = this.argument as (String, String, String);
-    return memberMonthPreview(ref, argument.$1, argument.$2, argument.$3);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is MemberMonthPreviewProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$memberMonthPreviewHash() =>
-    r'896efe74ae4444c4254c209cf3952e5680f3de1b';
-
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
-/// keyed by the workspace, so a read of another workspace never answers this one.
-/// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-/// usage, and never proposes the subscription again.
-
-final class MemberMonthPreviewFamily extends $Family
-    with
-        $FunctionalFamilyOverride<
-          FutureOr<MemberMonthPreview>,
-          (String, String, String)
-        > {
-  MemberMonthPreviewFamily._()
-    : super(
-        retry: null,
-        name: r'memberMonthPreviewProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: false,
-      );
-
-  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
-  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
-  /// keyed by the workspace, so a read of another workspace never answers this one.
-  /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
-  /// usage, and never proposes the subscription again.
-
-  MemberMonthPreviewProvider call(
-    String workspaceId,
-    String period,
-    String memberId,
-  ) => MemberMonthPreviewProvider._(
-    argument: (workspaceId, period, memberId),
-    from: this,
-  );
-
-  @override
-  String toString() => r'memberMonthPreviewProvider';
-}
+String _$invoicingOverviewHash() => r'fdd678064b0424ea08bbf7d66072ed0de3584186';
