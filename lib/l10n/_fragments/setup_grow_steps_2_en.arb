@@ -108,7 +108,7 @@
   "@setupGrowRemindersPreviewNote": {
     "description": "#2875 setup grow steps: setupGrowRemindersPreviewNote"
   },
-  "setupGrowRemindersFirst": "Reminder 1: {days} days after the invoice, once its payment term has passed.",
+  "setupGrowRemindersFirst": "Reminder 1: once the {days} days to pay have passed.",
   "@setupGrowRemindersFirst": {
     "description": "#2875 setup grow steps: setupGrowRemindersFirst",
     "placeholders": {

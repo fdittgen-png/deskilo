@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3659 (i18n I13) -- when one of MY invoices is late: on the ISSUING
-// business's day, never the device's. The due day counts, as the server and
-// the register rule it (#3285: one rule, `invoiceDue`); a credit note is
+// business's day, never the device's. The due day is not late yet, as the server
+// and the register rule it (#3285: one rule, `invoice_due.dart`); a credit note is
 // money due to me and never late. A business whose calendar is unknown (no
 // zone, or one that is not an IANA name) is never claimed late, and
 // [FinanceInvoiceDue.dueDayUnknownAt] says so instead.
@@ -16,6 +16,13 @@ extension FinanceInvoiceDue on FinanceInvoice {
   bool overdueAt(DateTime now) {
     final today = businessTodayAt(now, timezone).date;
     return _dueApplies && today != null && isOverdueOn(dueOn!, today);
+  }
+
+  /// On its due day at the instant [now], read in [FinanceInvoice.timezone]:
+  /// to be paid today, not late.
+  bool dueTodayAt(DateTime now) {
+    final today = businessTodayAt(now, timezone).date;
+    return _dueApplies && today != null && dueStateOn(dueOn!, today) == DueState.dueToday;
   }
 
   /// A due date this invoice cannot be judged against: neither "late" nor

@@ -14427,7 +14427,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Giorni fino al primo promemoria';
+  String get dunningFirstAfterDays =>
+      'Giorni per pagare prima del primo promemoria';
 
   @override
   String get dunningLevels => 'Numero di livelli di sollecito';
@@ -26275,6 +26276,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'In attesa del pagamento di $name: $amount — scade oggi';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Nota di credito — rimborsi $amount a $name e lo registri';
   }
@@ -26312,6 +26318,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Tocca a Lei: paghi il residuo di $amount';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Tocca a Lei: paghi $amount — scade oggi';
   }
 
   @override
@@ -31947,7 +31958,6 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Scaduta da $days giorni',
       one: 'Scaduta da 1 giorno',
-      zero: 'Scade oggi',
     );
     return '$_temp0';
   }
@@ -47111,7 +47121,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Giorni dopo l\'emissione prima che venga proposto un primo sollecito e prima della scadenza di una fattura senza termine di pagamento.';
+      'Giorni dopo l\'emissione in cui scade una fattura senza termine di pagamento. Il primo sollecito viene proposto il giorno dopo.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47857,7 +47867,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Giorni prima di un primo sollecito';
+      'Giorni per pagare prima del primo sollecito';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -49232,7 +49242,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Promemoria 1: $days giorni dopo la fattura, una volta scaduto il termine di pagamento.';
+    return 'Promemoria 1: una volta trascorsi i $days giorni per pagare.';
   }
 
   @override

@@ -442,6 +442,8 @@ String financeDueText(
       ? l10n.financesDueCalendarUnknown(date)
       : invoice.overdueAt(now)
       ? l10n.financesOverdueSince(date)
+      : invoice.dueTodayAt(now)
+      ? l10n.invoicingStatusDueToday
       : l10n.financesDueOn(date);
   final zone = zoneToNameAt(now, invoice.timezone);
   return zone == null ? text : l10n.financesDueInZone(text, zone);

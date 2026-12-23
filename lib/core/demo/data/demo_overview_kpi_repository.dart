@@ -22,6 +22,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../features/events/domain/workspace_event.dart';
+import '../../../features/money/domain/invoice_due.dart';
 import '../../../features/workspace/domain/kpi_contract.dart';
 import '../../../features/workspace/domain/kpi_overview.dart';
 import '../../../features/workspace/domain/member.dart';
@@ -32,7 +33,7 @@ import 'workspace_repository.dart';
 
 /// Where an invoice stands in the dunning rules (0331), as far as the
 /// overview reads it.
-enum _DunningPhase { settled, unknownMaturity, preDue, overdue }
+enum _DunningPhase { settled, unknownMaturity, preDue, dueToday, overdue }
 
 /// One invoice's state by `invoice_dunning_state_core`.
 typedef _DunningFacts = ({
@@ -92,14 +93,15 @@ int _collectible(Invoice invoice, InvoiceMatch? match, int credited) {
 }
 
 /// The phase of an invoice with [collectible] left, due on [due], on
-/// [today] (0331 `v_phase`): the due day itself is overdue.
+/// [today] (`v_phase`): the due day itself is "due today", not overdue.
 _DunningPhase _phase(int collectible, DateTime? due, DateTime today) {
   if (collectible == 0) return _DunningPhase.settled;
   if (due == null) return _DunningPhase.unknownMaturity;
-  final day = DateTime(today.year, today.month, today.day);
-  return day.isBefore(DateTime(due.year, due.month, due.day))
-      ? _DunningPhase.preDue
-      : _DunningPhase.overdue;
+  return switch (dueStateOn(due, today)) {
+    DueState.beforeTerm => _DunningPhase.preDue,
+    DueState.dueToday => _DunningPhase.dueToday,
+    DueState.late => _DunningPhase.overdue,
+  };
 }
 
 /// `invoice_dunning_state_core` (0331) over the Demo's money, as of [today]:

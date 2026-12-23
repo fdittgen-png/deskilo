@@ -15,7 +15,7 @@ enum StatusTone {
   /// Money on its way, something to confirm.
   info,
 
-  /// Due today, on hold.
+  /// Needs a look soon: on hold, a refund to pay out.
   warn,
 
   /// Paid, done.
