@@ -137,6 +137,7 @@ class _Units extends StatelessWidget {
       error: read.error,
       onRetry: onRetry,
       keyOf: (u) => u.code,
+      nameOf: (u) => measureUnitName(l10n, u),
       searchText: (u) => '${u.code} ${measureUnitName(l10n, u)} ${measureDimensionText(l10n, u.dimension)}',
       onOpen: onEdit,
       empty: const SizedBox.shrink(),

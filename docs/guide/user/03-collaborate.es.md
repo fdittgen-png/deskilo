@@ -30,7 +30,7 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 **Conviene saber**
 
 - Solo se enumeran los miembros activos, por orden alfabético.
-- Los administradores y los propietarios ven además la dirección de correo de cada persona bajo su nombre. Los miembros no: entre miembros, el contacto sigue siendo voluntario.
+- La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
 - Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
 
 **Véase también:** [La página de un miembro](help:user.collaborate.member-page) · [Escribir a un miembro](help:user.collaborate.contact)

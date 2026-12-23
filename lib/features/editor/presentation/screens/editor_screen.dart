@@ -245,6 +245,7 @@ class _LevelsTable extends StatelessWidget {
       error: read.error,
       onRetry: () => commands.ref.invalidate(levelsProvider),
       keyOf: (l) => l.id,
+      nameOf: (l) => l.name,
       searchText: (l) => l.name,
       onOpen: (l) => context.push(Routes.editorLevel(l.id)),
       empty: Center(

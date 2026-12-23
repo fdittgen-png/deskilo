@@ -276,6 +276,7 @@ class _Filers extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(vatFilingProfilesProvider(workspaceId)),
       keyOf: (p) => p.id,
+      nameOf: (p) => '${p.countryCode} ${office(p)}',
       searchText: (p) => '${p.countryCode} ${office(p)}',
       onOpen: (p) {
         if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, businessCountry, p));

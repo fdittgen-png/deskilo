@@ -39760,6 +39760,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordsMoreActions => 'Más acciones';
 
   @override
+  String recordsMoreActionsFor(String name) {
+    return 'Más acciones para $name';
+  }
+
+  @override
   String recordsPartlyRead(int loaded) {
     String _temp0 = intl.Intl.pluralLogic(
       loaded,
@@ -39796,6 +39801,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get recordsShowAll => 'Mostrar todo';
+
+  @override
   String recordsShown(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -39804,6 +39812,17 @@ class AppLocalizationsEs extends AppLocalizations {
       one: '1 mostrado',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recordsShownFiltered(int shown, int count, String filter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown de $count mostrados',
+      one: '$shown de $count mostrado',
+    );
+    return '$_temp0 · filtro: $filter ·';
   }
 
   @override
@@ -44000,6 +44019,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchRecordUnreadable =>
       'Este registro no se puede abrir: no existe o no puede leerlo.';
+
+  @override
+  String get searchTextClear => 'Borrar el texto';
 
   @override
   String get seatDayAhead => 'Por venir';

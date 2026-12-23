@@ -101,6 +101,12 @@ Set<String> _headers(WidgetTester tester) => {
     if (find.text(label.toUpperCase()).evaluate().isNotEmpty) label,
 };
 
+/// Waits for the page to settle after the person's [act].
+Future<void> _settled(WidgetTester tester, Future<void> act) async {
+  await act;
+  await tester.pumpAndSettle();
+}
+
 /// A member of the table, as a row at the desk or a card on a phone.
 Finder _row(String id) => find.byWidgetPredicate(
   (w) =>
@@ -125,11 +131,10 @@ void main() {
       await _open(tester, owner: true, size: Size(width, 900));
       expect(_row('member-2'), findsOneWidget);
       expect(find.textContaining('@'), findsNothing);
-      await tester.enterText(
+      await _settled(tester, tester.enterText(
         find.byKey(const ValueKey('records-filter')),
         'bob@',
-      );
-      await tester.pumpAndSettle();
+      ));
       expect(_row('member-2'), findsOneWidget);
       expect(_row('member-3'), findsNothing);
     });
@@ -139,10 +144,8 @@ void main() {
       'the table keeps that', (tester) async {
     await _open(tester, owner: true);
     expect(_headers(tester), isNot(contains('E-mail')));
-    await tester.tap(find.byKey(const ValueKey('records-columns')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('records-column-email')).first);
-    await tester.pumpAndSettle();
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-columns'))));
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-column-email')).first));
     expect(_headers(tester), contains('E-mail'));
     expect(find.text('bob@example.test'), findsOneWidget);
 
@@ -174,8 +177,7 @@ void main() {
 
   testWidgets('the Pending chip keeps the pending member only', (tester) async {
     await _open(tester, owner: true);
-    await tester.tap(find.byKey(const ValueKey('records-chip-pending')));
-    await tester.pumpAndSettle();
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-chip-pending'))));
     expect(find.byKey(const ValueKey('records-row-member-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
   });

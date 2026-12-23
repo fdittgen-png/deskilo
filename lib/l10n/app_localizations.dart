@@ -61920,6 +61920,12 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get recordsMoreActions;
 
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String recordsMoreActionsFor(String name);
+
   /// #3606 records table
   ///
   /// In en, this message translates to:
@@ -61944,11 +61950,23 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 selected} other{{count} selected}}'**
   String recordsSelected(int count);
 
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get recordsShowAll;
+
   /// #3606 records table
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{1 shown} other{{count} shown}}'**
   String recordsShown(int count);
+
+  /// a records table: how many rows the filter leaves of all of them [not a count: shown]
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·'**
+  String recordsShownFiltered(int shown, int count, String filter);
 
   /// #3606 records table
   ///
@@ -68339,6 +68357,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This record cannot be opened: it does not exist or you may not read it.'**
   String get searchRecordUnreadable;
+
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the text'**
+  String get searchTextClear;
 
   /// #903 seat day timeline: seatDayAhead
   ///

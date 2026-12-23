@@ -166,6 +166,7 @@ class _MembersTable extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(workspaceMembersProvider),
       keyOf: (m) => m.id,
+      nameOf: (m) => view.names[m.id] ?? '',
       searchText: (m) => '${view.names[m.id] ?? ''} ${view.emails[m.id] ?? ''}',
       onOpen: (m) => openRecord(context, membersPath, m.id),
       empty: Center(child: Text(context.l10n.directoryEmpty)),

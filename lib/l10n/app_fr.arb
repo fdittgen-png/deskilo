@@ -21681,11 +21681,14 @@
   "recordsLocationTitle": "Où les registres sont conservés",
   "recordsLocationUndeclared": "Non déclaré par l'exploitant de cette installation : l'application n'indique aucun lieu",
   "recordsMoreActions": "Plus d’actions",
+  "recordsMoreActionsFor": "Plus d’actions pour {name}",
   "recordsPartlyRead": "{loaded, plural, one{{loaded} chargé — tout n’est pas encore lu} other{{loaded} chargés — tout n’est pas encore lu}}",
   "recordsSelectRow": "Sélectionner cette ligne",
   "recordsSelectShown": "{count, plural, =0{Sélectionner les {count} affichés} one{Sélectionner le seul affiché} other{Sélectionner les {count} affichés}}",
   "recordsSelected": "{count, plural, one{{count} sélectionné} other{{count} sélectionnés}}",
+  "recordsShowAll": "Tout afficher",
   "recordsShown": "{count, plural, one{{count} affiché} other{{count} affichés}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} sur {count} affiché} other{{shown} sur {count} affichés}} · filtre : {filter} ·",
   "recordsSortBy": "Trier par {column}",
   "recordsTotalOfSelection": "Total de la sélection",
   "recordsTotalOfShown": "Total des lignes affichées",
@@ -24559,6 +24562,7 @@
   "searchNothing": "Rien trouvé pour « {query} ».",
   "searchRecent": "Récents",
   "searchRecordUnreadable": "Cette fiche ne peut pas être ouverte : elle n'existe pas ou vous ne pouvez pas la lire.",
+  "searchTextClear": "Effacer le texte",
   "seatDayAhead": "À venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"

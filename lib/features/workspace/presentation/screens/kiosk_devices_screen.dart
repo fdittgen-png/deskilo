@@ -194,6 +194,7 @@ class _Devices extends ConsumerWidget {
       error: read.error,
       onRetry: onRetry,
       keyOf: (d) => d.id,
+      nameOf: (d) => d.name,
       searchText: (d) => '${d.name} ${d.enrolledBy}',
       onOpen: (_) {},
       empty: Center(child: Text(l10n.kioskDevicesEmpty, key: const ValueKey('kiosk-devices-empty'))),

@@ -84,7 +84,7 @@ void main() {
         ),
         'person5@',
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Dora'), findsOneWidget);
       expect(find.text('Anna'), findsNothing);
     });

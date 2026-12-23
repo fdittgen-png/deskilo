@@ -30,7 +30,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 **Bon à savoir**
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
-- Les administrateurs et les propriétaires voient aussi l'adresse e-mail de chaque personne sous son nom. Les membres, non : entre membres, le contact reste facultatif.
+- La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
 - Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)

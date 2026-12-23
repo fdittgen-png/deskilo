@@ -21681,11 +21681,14 @@
   "recordsLocationTitle": "Wo die Aufzeichnungen aufbewahrt werden",
   "recordsLocationUndeclared": "Vom Betreiber dieser Installation nicht erklärt: Die App nennt keinen Ort",
   "recordsMoreActions": "Weitere Aktionen",
+  "recordsMoreActionsFor": "Weitere Aktionen für {name}",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsSelectRow": "Diese Zeile auswählen",
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",
   "recordsSelected": "{count, plural, one{1 ausgewählt} other{{count} ausgewählt}}",
+  "recordsShowAll": "Alle anzeigen",
   "recordsShown": "{count, plural, one{1 angezeigt} other{{count} angezeigt}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} von 1 angezeigt} other{{shown} von {count} angezeigt}} · Filter: {filter} ·",
   "recordsSortBy": "Nach {column} sortieren",
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
@@ -24559,6 +24562,7 @@
   "searchNothing": "Nichts gefunden für „{query}“.",
   "searchRecent": "Zuletzt geöffnet",
   "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchTextClear": "Text löschen",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"

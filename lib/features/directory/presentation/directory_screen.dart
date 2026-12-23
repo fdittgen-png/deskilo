@@ -17,6 +17,7 @@ import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/kit/filled_field.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
+import '../../../core/ui/kit/search_field.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/view_toggle.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -194,7 +195,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
     return Padding(
       padding: AppSpacing.mdAll,
       child: FilledField(
-        child: TextField(
+        child: NamedByHint(controller: _search, name: l.meFindPlaceHint, child: TextField(
           key: const ValueKey('directory-portal-search-2'),
           controller: _search,
           autofocus: widget.focusSearch,
@@ -207,8 +208,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
               onPressed: () => _submit(_search.text),
             ),
           ),
-          onSubmitted: _submit,
-        ),
+          onSubmitted: _submit)),
       ),
     );
   }

@@ -40,9 +40,19 @@ void main() {
   testWidgets('without a controller it still reports what is typed', (tester) async {
     String? last;
     await _pump(tester, AppSearchField(hint: 'Find', onChanged: (v) => last = v));
-    await tester.enterText(find.byType(TextField), 'a');
-    expect(last, 'a');
+    final semantics = tester.ensureSemantics();
+    String name() => tester.getSemantics(find.byType(EditableText)).label;
+    expect(name(), 'Find');
     expect(find.byType(IconButton), findsNothing);
+    await tester.enterText(find.byType(TextField), 'a');
+    await tester.pumpAndSettle();
+    expect(last, 'a');
+    // the hint went away with the first letter, the name did not
+    expect(name(), 'Find');
+    await tester.tap(find.byTooltip('Clear the text'));
+    await tester.pump();
+    expect(last, '');
+    semantics.dispose();
   });
 
   testWidgets('an action sits at its end; bare has no border and no icon', (tester) async {

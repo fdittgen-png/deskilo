@@ -20,6 +20,7 @@ import 'package:deskilo/app/desk_calendar/desk_grid_rows.dart';
 import 'package:deskilo/app/desk_calendar/desk_new_booking.dart';
 import 'package:deskilo/app/desk_calendar/desk_week_grid.dart';
 import 'package:deskilo/core/demo/demo_clock.dart';
+import 'package:deskilo/core/ui/kit/records_table_footer.dart';
 import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';

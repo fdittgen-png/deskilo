@@ -96,6 +96,7 @@ class GuestPassRecords extends ConsumerWidget {
       onRetry: () => ref.invalidate(guestPassesSoldProvider(workspaceId)),
       rows: rows,
       keyOf: (p) => p.id,
+      nameOf: holder,
       searchText: (p) => '${holder(p)} ${offerNames[p.offerId] ?? ''}',
       // The guest's invoice is where the pass is read in full.
       onOpen: (p) {
