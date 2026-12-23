@@ -80229,6 +80229,15 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "On documents: {name}",
+  "@vatRateOnDocuments": {
+    "description": "VAT page, under the title of a rate: the name as it is stored, which invoices and other documents print.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatePercentField": "Rate %",
   "@vatRatePercentField": {
     "description": "Rate percentage field"

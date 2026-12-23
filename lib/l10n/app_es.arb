@@ -34292,6 +34292,7 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "En los documentos: {name}",
   "vatRatePercentField": "Tipo %",
   "vatRateRemoveTooltip": "Quitar",
   "vatRateRowName": "Tipo de IVA {name}",

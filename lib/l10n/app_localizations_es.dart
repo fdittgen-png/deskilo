@@ -61921,6 +61921,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatRateNameRequired => 'Un tipo necesita un nombre.';
 
   @override
+  String vatRateOnDocuments(String name) {
+    return 'En los documentos: $name';
+  }
+
+  @override
   String get vatRatePercentField => 'Tipo %';
 
   @override

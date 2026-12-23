@@ -62213,6 +62213,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatRateNameRequired => 'Un taux a besoin d\'un nom.';
 
   @override
+  String vatRateOnDocuments(String name) {
+    return 'Sur les documents : $name';
+  }
+
+  @override
   String get vatRatePercentField => 'Taux %';
 
   @override

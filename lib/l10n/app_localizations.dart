@@ -96046,6 +96046,12 @@ abstract class AppLocalizations {
   /// **'A rate needs a name.'**
   String get vatRateNameRequired;
 
+  /// VAT page, under the title of a rate: the name as it is stored, which invoices and other documents print.
+  ///
+  /// In en, this message translates to:
+  /// **'On documents: {name}'**
+  String vatRateOnDocuments(String name);
+
   /// Rate percentage field
   ///
   /// In en, this message translates to:
