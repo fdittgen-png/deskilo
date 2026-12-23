@@ -225,6 +225,7 @@ constraint bank_line_links.bank_line_links_kind_check CHECK ((kind = ANY (ARRAY[
 constraint bank_line_links.bank_line_links_line_id_fkey FOREIGN KEY (line_id) REFERENCES bank_statement_lines(id) ON DELETE CASCADE
 constraint bank_line_links.bank_line_links_payment_ledger_id_fkey FOREIGN KEY (payment_ledger_id) REFERENCES ledger_entries(id)
 constraint bank_line_links.bank_line_links_pkey PRIMARY KEY (id)
+constraint bank_line_links.bank_line_links_refund_id_fkey FOREIGN KEY (refund_id) REFERENCES credit_note_refunds(id) ON DELETE SET NULL
 constraint bank_line_links.bank_line_links_request UNIQUE (workspace_id, request_id)
 constraint bank_line_links.bank_line_links_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
 constraint bank_line_links.bank_line_links_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -335,6 +336,8 @@ constraint bank_statement_lines.bank_statement_lines_position UNIQUE (statement_
 constraint bank_statement_lines.bank_statement_lines_position_check CHECK (("position" >= 1))
 constraint bank_statement_lines.bank_statement_lines_reference_check CHECK ((reference ~ '^[A-Z0-9]{0,35}$'::text))
 constraint bank_statement_lines.bank_statement_lines_refund_alone CHECK (((amount_cents > 0) OR (invoice_id IS NULL) OR (outgoing_payment_id IS NULL)))
+constraint bank_statement_lines.bank_statement_lines_refund_id_fkey FOREIGN KEY (refund_id) REFERENCES credit_note_refunds(id) ON DELETE SET NULL
+constraint bank_statement_lines.bank_statement_lines_refund_out CHECK (((refund_id IS NULL) OR (amount_cents < 0)))
 constraint bank_statement_lines.bank_statement_lines_remittance_check CHECK ((char_length(remittance) <= 1000))
 constraint bank_statement_lines.bank_statement_lines_resembles_line_id_fkey FOREIGN KEY (resembles_line_id) REFERENCES bank_statement_lines(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_reviewed_by_member_id_fkey FOREIGN KEY (reviewed_by_member_id) REFERENCES members(id) ON DELETE SET NULL
@@ -4686,24 +4689,27 @@ routine public.bank_account_keys(p_account bank_accounts) -> text[] | function |
 routine public.bank_import_actor(p_workspace_id uuid, p_permission text) -> uuid | function | definer | stable | exec:service_role | body:716d86bbf858
 routine public.bank_import_names_unattached_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c21c95cd7c87
 routine public.bank_line_carries(p_line uuid, p_payment uuid) -> boolean | function | definer | stable | exec:service_role | body:c5b6d5cba6ba
-routine public.bank_line_facts(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:cf3fa6093d0a
+routine public.bank_line_facts(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:a25b76d29a77
 routine public.bank_line_hash(p_account text, p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:7a38c4adb37d
 routine public.bank_line_is_unmapped(l bank_statement_lines) -> boolean | function | definer | stable | exec:service_role | body:a59d9af489dc
 routine public.bank_line_left_cents(l bank_statement_lines) -> bigint | function | definer | stable | exec:service_role | body:78a7943a4f77
 routine public.bank_line_money_in(l bank_statement_lines) -> jsonb | function | invoker | stable | exec:service_role | body:6e2cb7e7e553
 routine public.bank_line_out_facts(p_workspace_id uuid, p_payment_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fbd984ba5b4f
 routine public.bank_line_pairable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:a8c62900311d
+routine public.bank_line_refund_core(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:620eb1a4c3d9
 routine public.bank_line_returnable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:d6c43945c150
 routine public.bank_line_status(l bank_statement_lines) -> text | function | definer | stable | exec:service_role | body:b49c0eb85690
-routine public.bank_line_unlink(p_ws uuid, p_me uuid, p_line_id uuid, p_kind text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:1574a1c0e838
+routine public.bank_line_unlink(p_ws uuid, p_me uuid, p_line_id uuid, p_kind text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:dff0535362b3
 routine public.bank_line_unmatch_part(p_ws uuid, p_me uuid, p_line bank_statement_lines, p_invoice_id uuid, p_payment_ledger_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:c235d6d00a02
 routine public.bank_movement_hash(p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:28523268293b
 routine public.bank_original_access(p_workspace_id uuid, p_write boolean) -> boolean | function | definer | stable | exec:authenticated,service_role | body:9f5560438710
 routine public.bank_original_imported(p_name text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:2f8318b4a884
 routine public.bank_original_workspace(p_name text) -> uuid | function | invoker | immutable | exec:authenticated,service_role | body:3c7a058ad2d5
 routine public.bank_receipt_credits(p_ledger_id uuid) -> TABLE(ledger_id uuid, waiting boolean) | function | invoker | stable | exec:service_role | body:46262e36cc9d
+routine public.bank_refund_facts(p_workspace_id uuid, p_invoice_id uuid, p_refund_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:6c93524882ef
+routine public.bank_refund_offers(p_workspace_id uuid, p_currency text, p_amount_cents bigint) -> TABLE(invoice_id uuid, refund_id uuid, paid_at timestamp with time zone) | function | definer | stable | exec:service_role | body:d39f2a7c090a
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
-routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6dc87b9e1d9b
+routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1daeefdc4576
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:331c0898f9fd
@@ -4874,7 +4880,7 @@ routine public.commitment_variance_write(p_workspace_id uuid, p_occurrence_id uu
 routine public.community_field_shown(p_owner uuid, p_field text, p_viewer uuid) -> boolean | function | definer | stable | exec:service_role | body:c139d3230798
 routine public.complete_check_out(p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:bce60bfd206c
 routine public.complete_rights_request(p_request_id uuid, p_outcome jsonb, p_refusal_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c774bc970470
-routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f0e3c92215b7
+routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a623ca1025f
 routine public.compute_vat_return(p_workspace uuid, p_start date, p_end date) -> TABLE(direction text, percent numeric, category text, tax_point date, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint, vat_cents bigint, invoice_count integer) | function | definer | stable | exec:authenticated,service_role | body:aa24ffac9871
 routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:20f005547b90
 routine public.configuration_choice_events_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:e2335e838288
@@ -6251,7 +6257,8 @@ routine public.realtime_deletion_signal() -> trigger | function | definer | vola
 routine public.rebalance_member_credits(p_member_id uuid, p_at timestamp with time zone, p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:58855bd29b68
 routine public.recheck_invoice_payment_part() -> trigger | function | definer | volatile | exec:service_role | body:75ce811c3c9a
 routine public.reconcile_bank_line_out_v1(p_line_id uuid, p_outgoing_payment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3f2120ff75ab
-routine public.reconcile_bank_line_refund_v1(p_line_id uuid, p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ff46c2d0219f
+routine public.reconcile_bank_line_refund_part_v1(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6b6a80474d33
+routine public.reconcile_bank_line_refund_v1(p_line_id uuid, p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b885cd9254ce
 routine public.reconcile_reminder_attempts() -> integer | function | definer | volatile | exec:service_role | body:6061a31874f8
 routine public.reconcile_workspace(p_workspace_id uuid) -> TABLE("check" text, subject uuid, detail text) | function | definer | volatile | exec:authenticated,service_role | body:5cccc13f093d
 routine public.record_accounting_delivery(p_connection_id uuid, p_document_kind text, p_document_id uuid, p_event_date date, p_document_number text, p_period_from date, p_period_to date, p_payload_sha256 text, p_status text, p_remote jsonb, p_error text, p_in_flight_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:aee4aa329b58
