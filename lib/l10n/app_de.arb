@@ -24199,6 +24199,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Kann an Kunden vermietet werden",
   "roomRentEdit": "Miete ändern",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24224,6 +24225,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "An Kunden vermieten",
+  "roomRentFieldCustomersHelp": "Sie können diesen Raum dann an Ihre Kunden vermieten. Prüfen Sie zuerst Ihren Mietvertrag: Ob der Vermieter das erlaubt, regelt der Vertrag. Der Schalter zeigt den Raum niemandem und lässt niemanden selbst buchen.",
   "roomRentFieldEntryFee": "Gebühr pro Halbtag für {name} (leer: die allgemeine Gebühr)",
   "roomRentFieldFee": "Gebühr pro Halbtag für ein Mitglied (optional)",
   "@roomRentFieldFee": {
@@ -27856,6 +27859,7 @@
   "spaceRentalNoMatch": "Kein Mietobjekt mit diesem Namen.",
   "spaceRentalNoPlaces": "Sie haben noch nichts zu vermieten. Legen Sie zuerst eine Etage in Ihrem Plan an.",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalOpenRentedRooms": "Gemietete Räume öffnen",
   "spaceRentalOwnFloor": "Es ist unsere eigene Etage",
   "spaceRentalPageHint": "Vermieten Sie einen Raum, eine Etage oder einen ganzen Standort an einen Kunden und sehen Sie den Preis, bevor Sie bestätigen.",
   "spaceRentalPageTitle": "Räume und Vermietung",
@@ -27881,7 +27885,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Höchstens {count} Termin lässt sich auf einmal vermieten.} other{Höchstens {count} Termine lassen sich auf einmal vermieten.}} Wählen Sie einen früheren letzten Tag.",
   "spaceRentalRepeatUntil": "Letzter Tag",
   "spaceRentalRepeats": "Wiederholt sich",
-  "spaceRentalRoomMembersOnly": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist nur für Mitglieder buchbar. Eine Vermietung an Kunden ist nicht möglich.",
+  "spaceRentalRoomNotOpen": "{place} liegt auf einer Etage, die Sie von jemand anderem mieten, und ist für diesen Kunden nicht offen. Wer die gemieteten Räume verwaltet, kann das ändern.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} Termin} other{{count} Termine}} an {customer} vermietet; der Preis wird je Termin dem Konto belastet.",
   "spaceRentalSeriesLeftOut": "Nicht gebucht, der Platz ist belegt: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} Kein Termin wurde gebucht.",

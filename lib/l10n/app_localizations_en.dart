@@ -43028,6 +43028,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get roomRentCustomersOpen => 'Can be rented out to customers';
+
+  @override
   String get roomRentEdit => 'Change the rental';
 
   @override
@@ -43044,6 +43047,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roomRentFieldCost => 'Cost to the space per month';
+
+  @override
+  String get roomRentFieldCustomers => 'Rent out to customers';
+
+  @override
+  String get roomRentFieldCustomersHelp =>
+      'You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.';
 
   @override
   String roomRentFieldEntryFee(String name) {
@@ -50788,6 +50798,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Renting out spaces is switched off in this business.';
 
   @override
+  String get spaceRentalOpenRentedRooms => 'Open the rented rooms';
+
+  @override
   String get spaceRentalOwnFloor => 'It is our own floor';
 
   @override
@@ -50881,8 +50894,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalRepeats => 'Repeats';
 
   @override
-  String spaceRentalRoomMembersOnly(String place) {
-    return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  String spaceRentalRoomNotOpen(String place) {
+    return '$place is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.';
   }
 
   @override

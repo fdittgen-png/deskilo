@@ -109,6 +109,7 @@ class RoomRental {
     this.period = 'month',
     this.currency = '',
     this.audienceAll = false,
+    this.openToCustomers = false,
     this.audience = const [],
     this.fees = const [],
   });
@@ -130,6 +131,7 @@ class RoomRental {
       period: r.stringOr('period', 'month'),
       currency: r.stringOr('currency'),
       audienceAll: r.boolOr('audience_all', fallback: false),
+      openToCustomers: r.boolOr('open_to_customers', fallback: false),
       audience: [
         for (final a in r.list('audience')) RoomAudienceEntry.fromJson(a),
       ],
@@ -161,6 +163,9 @@ class RoomRental {
 
   /// Every active member may book the room, besides the named [audience].
   final bool audienceAll;
+
+  /// Whether the business may rent the room on to a customer. Nobody sees or books the room themselves through it.
+  final bool openToCustomers;
   final List<RoomAudienceEntry> audience;
   final List<RoomFee> fees;
 
@@ -301,6 +306,7 @@ class RoomRentalCommand {
     this.period = 'month',
     this.revision = 0,
     this.audienceAll = false,
+    this.openToCustomers,
     this.audience = const [],
     this.fees = const [],
   });
@@ -315,6 +321,9 @@ class RoomRentalCommand {
   final String period;
   final int revision;
   final bool audienceAll;
+
+  /// Whether the business may rent the room on to a customer; null keeps what the lease says already.
+  final bool? openToCustomers;
   final List<RoomAudienceEntry> audience;
   final List<RoomFee> fees;
 }

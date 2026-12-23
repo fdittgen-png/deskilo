@@ -38,7 +38,7 @@ String _rentedFloorText(AppLocalizations l10n, RentedFloorRefusal? refusal, Stri
       (rule: RentedFloorRule.notLeased, day: _) => l10n.spaceRentalFloorNotLeased(place),
       (rule: RentedFloorRule.notYetAvailable, :final day?) => l10n.spaceRentalLeaseStarts(place, format.isoDay(day)),
       (rule: RentedFloorRule.noLongerAvailable, :final day?) => l10n.spaceRentalLeaseEnds(place, format.isoDay(day)),
-      (rule: RentedFloorRule.notOpenToCustomer, day: _) => l10n.spaceRentalRoomMembersOnly(place),
+      (rule: RentedFloorRule.notOpenToCustomer, day: _) => l10n.spaceRentalRoomNotOpen(place),
       _ => l10n.spaceRentalLeaseRefuses(place),
     };
 

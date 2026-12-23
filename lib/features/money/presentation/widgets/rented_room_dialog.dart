@@ -15,12 +15,17 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/domain/workspace_feature.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/room_rental.dart';
 import '../../providers/room_rental_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'premises_lease_dialogs.dart';
 import 'room_audience_fees.dart';
 import 'room_audience_pickers.dart';
+
+/// What renting a place out to a customer needs switched on.
+const _customerRentalFeatures = [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers];
 
 /// The word for a rental's status.
 String roomRentalStatusLabel(AppLocalizations l10n, RoomRentalStatus s) =>
@@ -80,6 +85,7 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
   late DateTime? _until = widget.rental?.availableUntil;
   late var _status = widget.rental?.status ?? RoomRentalStatus.draft;
   late var _all = widget.rental?.audienceAll ?? false;
+  late var _toCustomers = widget.rental?.openToCustomers ?? false;
   late final Set<String> _roleIds = {
     for (final e in widget.rental?.audience ?? const <RoomAudienceEntry>[])
       if (e.roleId != null) e.roleId!,
@@ -126,6 +132,9 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
 
   void _edit(VoidCallback change) => setState(change);
 
+  /// Whether the business rents places out to customers at all: only then the form asks whether this room is one of them.
+  bool _rentsToCustomers(Set<WorkspaceFeature> features) => features.containsAll(_customerRentalFeatures);
+
   @override
   void dispose() {
     _cost.dispose();
@@ -167,6 +176,8 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
       costCents: cost,
       revision: r?.revision ?? 0,
       audienceAll: _all,
+      // not asked, not changed: a business that switched the rentals off keeps what its lease says
+      openToCustomers: _rentsToCustomers(ref.read(enabledFeaturesSyncProvider)) ? _toCustomers : null,
       // The roles, plans and members are the pickers'; a half-day fee for
       // one of them is its field's; other units are kept as they are.
       audience: _entries,
@@ -310,6 +321,14 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
                 workspaceId: widget.workspaceId,
                 entries: _entries,
                 controllerFor: _entryFee,
+              ),
+            if (_rentsToCustomers(ref.watch(enabledFeaturesSyncProvider)))
+              AppSwitchRow(
+                key: const ValueKey('room-rent-customers'),
+                title: l10n.roomRentFieldCustomers,
+                subtitle: l10n.roomRentFieldCustomersHelp,
+                value: _toCustomers,
+                onChanged: (v) => _edit(() => _toCustomers = v),
               ),
             if (_invalid)
               Padding(

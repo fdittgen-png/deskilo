@@ -144,6 +144,9 @@
   "@roomRentFieldAll": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "Louer à des clients",
+  "roomRentFieldCustomersHelp": "Vous pouvez alors louer cette salle à vos clients. Vérifiez d’abord votre bail : c’est lui qui dit si le bailleur le permet. Ce réglage ne montre la salle à personne et ne permet à personne de la réserver soi-même.",
+  "roomRentCustomersOpen": "Peut être louée à des clients",
   "roomRentFieldRoles": "Aussi ouverte à ces rôles",
   "@roomRentFieldRoles": {
     "description": "#2575 rented rooms: the roles a room is open to"

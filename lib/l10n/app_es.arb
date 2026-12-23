@@ -24199,6 +24199,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Se puede alquilar a clientes",
   "roomRentEdit": "Cambiar el alquiler",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24224,6 +24225,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "Alquilar a clientes",
+  "roomRentFieldCustomersHelp": "Entonces puede alquilar esta sala a sus clientes. Revise antes su contrato: es el contrato el que dice si el arrendador lo permite. Esta opción no muestra la sala a nadie ni permite que nadie la reserve por su cuenta.",
   "roomRentFieldEntryFee": "Tarifa por media jornada para {name} (vacío: la tarifa general)",
   "roomRentFieldFee": "Tarifa por media jornada para un miembro (opcional)",
   "@roomRentFieldFee": {
@@ -27856,6 +27859,7 @@
   "spaceRentalNoMatch": "Ningún espacio con este nombre.",
   "spaceRentalNoPlaces": "Todavía no tiene ningún espacio para alquilar. Añada primero una planta a su plano.",
   "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
+  "spaceRentalOpenRentedRooms": "Abrir las salas alquiladas",
   "spaceRentalOwnFloor": "La planta es nuestra",
   "spaceRentalPageHint": "Alquile un espacio, una planta o una sede completa a un cliente y vea el precio antes de confirmar.",
   "spaceRentalPageTitle": "Espacios y alquileres",
@@ -27881,7 +27885,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Se puede alquilar como máximo {count} fecha a la vez.} other{Se pueden alquilar como máximo {count} fechas a la vez.}} Elija un último día anterior.",
   "spaceRentalRepeatUntil": "Último día",
   "spaceRentalRepeats": "Se repite",
-  "spaceRentalRoomMembersOnly": "{place} está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.",
+  "spaceRentalRoomNotOpen": "{place} está en una planta que usted alquila a otra persona, y no está abierto a este cliente. Quien gestiona las salas alquiladas puede cambiarlo.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} fecha alquilada} other{{count} fechas alquiladas}} a {customer}; el precio de cada una se carga en su cuenta.",
   "spaceRentalSeriesLeftOut": "No reservadas, el espacio está ocupado: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} No se reservó ninguna fecha.",
