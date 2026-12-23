@@ -780,8 +780,8 @@ Un cycle est une suite de séances que l'on réserve et que l'on règle comme un
 
 1. Proposez la prestation en **Un cycle** (voir [Proposée en séance](help:user.money.services.session)).
 2. Dans **Emploi du temps**, touchez **Ajouter un cours à la semaine** et choisissez cette prestation. Le formulaire demande alors aussi le cycle.
-3. Remplissez **Titre du cours** et **Nombre de séances**.
-4. Dans **Prix de ce cours**, indiquez ce que coûte le cycle entier. Laissé vide, il coûte ce que coûte sa prestation.
+3. Remplissez **Titre du cycle** et **Nombre de séances**.
+4. Dans **Prix de ce cycle**, indiquez ce que coûte le cycle entier. Laissé vide, il coûte ce que coûte sa prestation.
 5. Réglez le jour, l'heure et le **Premier jour**, puis enregistrez.
 
 - Le cycle a une séance par semaine à partir de son premier jour. Un jour de fermeture est sauté : le cycle garde son nombre de séances.

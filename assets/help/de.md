@@ -4877,8 +4877,8 @@ Eine Kursreihe ist eine Folge von Terminen, die man als Ganzes bucht und bezahlt
 
 1. Bieten Sie die Leistung als **Eine Kursreihe** an (siehe [Als Sitzung angeboten](help:user.money.services.session)).
 2. Tippen Sie im **Stundenplan** auf **Kurs zur Woche hinzufügen** und wählen Sie diese Leistung. Das Formular fragt dann auch nach der Kursreihe.
-3. Füllen Sie **Titel des Kurses** und **Anzahl der Termine** aus.
-4. Schreiben Sie unter **Preis dieses Kurses**, was die ganze Kursreihe kostet. Leer gelassen kostet sie so viel wie ihre Leistung.
+3. Füllen Sie **Titel der Kursreihe** und **Anzahl der Termine** aus.
+4. Schreiben Sie unter **Preis dieser Kursreihe**, was die ganze Kursreihe kostet. Leer gelassen kostet sie so viel wie ihre Leistung.
 5. Stellen Sie Tag, Uhrzeit und **Erster Tag** ein und speichern Sie.
 
 - Die Kursreihe hat ab ihrem ersten Tag einen Termin je Woche. Ein Schließtag wird übersprungen: Die Anzahl der Termine bleibt gleich.

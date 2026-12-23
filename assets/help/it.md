@@ -4943,10 +4943,10 @@ Prenota un corso come una cosa sola: un pulsante le dà un posto in ogni data fu
 
 **Passaggi**
 
-1. Apra **Lezioni** e trovi una sessione del corso. Il suo pulsante è **Prenotare il corso**.
+1. Apra **Lezioni** e trovi una sessione del corso. Il suo pulsante è **Prenota il corso**.
 2. Lo tocchi. La finestra indica il corso, ogni data futura e il prezzo dell'intero corso.
-3. Tocchi **Prenotare il corso** nella finestra: ogni data è prenotata. Un corso su richiesta ha invece **Chiedi il corso**, che invia una sola richiesta per tutte le sue date.
-4. Per rinunciare al corso, tocchi **Annullare il corso**.
+3. Tocchi **Prenota il corso** nella finestra: ogni data è prenotata. Un corso su richiesta ha invece **Richiedi il corso**, che invia una sola richiesta per tutte le sue date.
+4. Per rinunciare al corso, tocchi **Annulla il corso**.
 
 **Da sapere**
 
@@ -4975,7 +4975,7 @@ Ad alcune lezioni si partecipa su richiesta: lei chiede, e lo studio accetta o r
 - Le richieste si chiudono 24 ore prima dell’inizio, salvo diversa impostazione (**Corsi: chiusura delle richieste prima dell’inizio**); una richiesta ancora in attesa scade allora.
 - Il messaggio contiene al massimo 280 caratteri, salvo diversa impostazione (**Corsi: lunghezza del messaggio di una richiesta**); con 0 non è offerto alcun messaggio.
 - Una richiesta non accettata lo indica sulla lezione, con il motivo se è stato dato; può chiedere di nuovo.
-- Un corso si chiede una volta, per tutte le sue sessioni, con **Chiedi il corso** ([Prenotare un corso](help:user.sessions.course)).
+- Un corso si chiede una volta, per tutte le sue sessioni, con **Richiedi il corso** ([Prenotare un corso](help:user.sessions.course)).
 - Se la risposta non arriva, invii di nuovo: la richiesta non è mai inviata due volte.
 
 **Vedi anche:** [Lezioni](help:user.sessions.booking)
