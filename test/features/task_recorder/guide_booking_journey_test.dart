@@ -30,6 +30,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/memory_recorder_log_backend.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/reserve_hub.dart' show seatCenter;
+import 'fixtures/guide_player_app.dart' show settleGuide;
 import 'fixtures/recording_fixtures.dart';
 
 class _RefusingRepository extends FakeReservationRepository {
@@ -48,6 +49,50 @@ class _RefusingRepository extends FakeReservationRepository {
     createCalls++;
     throw const PostgrestException(message: 'overlap');
   }
+}
+
+/// Refuses the first booking and accepts every later one.
+class _RefusingOnceRepository extends FakeReservationRepository {
+  bool _refused = false;
+
+  @override
+  Future<String> create({
+    required String workspaceId,
+    String? seatId,
+    String? deskId,
+    String? officeId,
+    String? levelId,
+    required DateTime startsAt,
+    required DateTime endsAt,
+    bool checkIn = false,
+    String? requestId,
+  }) async {
+    if (!_refused) {
+      _refused = true;
+      throw const PostgrestException(message: 'overlap');
+    }
+    return super.create(
+      workspaceId: workspaceId,
+      seatId: seatId,
+      deskId: deskId,
+      officeId: officeId,
+      levelId: levelId,
+      startsAt: startsAt,
+      endsAt: endsAt,
+      checkIn: checkIn,
+      requestId: requestId,
+    );
+  }
+}
+
+/// Starts "Book a place" and marks its introduction as read.
+Future<void> _startBuiltin(WidgetTester tester, ProviderContainer c) async {
+  c
+      .read(guideSessionProvider.notifier)
+      .start(builtinGuide(englishL10n, BuiltinGuide.bookAPlace));
+  await settleGuide(tester);
+  await tester.tap(find.byKey(const ValueKey('guide-host-done')));
+  await settleGuide(tester);
 }
 
 Future<({ProviderContainer container, FakeReservationRepository repo})> _pump(
@@ -158,6 +203,47 @@ void main() {
     expect(find.byKey(const ValueKey('guide-host-completed')), findsOneWidget);
     // The guide booked nothing itself: one create, the person's own.
     expect(hub.repo.createCalls, 1);
+    expect(hub.repo.reservations, hasLength(1));
+    await _done(tester, c);
+  });
+
+  testWidgets('the included guide reaches its end for a person who accepts '
+      "today's date and books, without Skip", (tester) async {
+    final hub = await _pump(tester);
+    final c = hub.container;
+    await _startBuiltin(tester, c);
+    await _openReserve(tester);
+    await _chooseA1(tester);
+    await tester.tap(find.byKey(const ValueKey('booking-confirm')));
+    await settleGuide(tester);
+    expect(_run(c).state, GuideRunState.completed);
+    expect(find.text(englishL10n.guideHostCompleted), findsOneWidget);
+    expect(hub.repo.reservations, hasLength(1));
+    await _done(tester, c);
+  });
+
+  testWidgets('a refused booking, corrected and repeated, is one booking and '
+      'the end of the guide', (tester) async {
+    final hub = await _pump(tester, repo: _RefusingOnceRepository());
+    final c = hub.container;
+    await _startBuiltin(tester, c);
+    await _openReserve(tester);
+    await _chooseA1(tester);
+    await tester.tap(find.byKey(const ValueKey('booking-confirm')));
+    await settleGuide(tester);
+    expect(find.byKey(const ValueKey('guide-host-recovery')), findsOneWidget);
+    // The person repeats it straight away, the advice still showing.
+    // The app's message and the guide's card lie over the button: the message
+    // goes by itself, and folded away the guide goes on listening.
+    await tester.pump(const Duration(seconds: 12));
+    await settleGuide(tester);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('guide-host-minimize')));
+    await settleGuide(tester);
+    await _chooseA1(tester);
+    await tester.tap(find.byKey(const ValueKey('booking-confirm')));
+    await settleGuide(tester);
+    expect(_run(c).state, GuideRunState.completed);
     expect(hub.repo.reservations, hasLength(1));
     await _done(tester, c);
   });

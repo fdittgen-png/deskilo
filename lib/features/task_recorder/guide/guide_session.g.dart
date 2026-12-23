@@ -8,12 +8,15 @@ part of 'guide_session.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Holds the running guide and feeds it what the person really does.
 
 @ProviderFor(GuideSession)
 final guideSessionProvider = GuideSessionProvider._();
 
+/// Holds the running guide and feeds it what the person really does.
 final class GuideSessionProvider
     extends $NotifierProvider<GuideSession, GuideSessionState> {
+  /// Holds the running guide and feeds it what the person really does.
   GuideSessionProvider._()
     : super(
         from: null,
@@ -41,7 +44,9 @@ final class GuideSessionProvider
   }
 }
 
-String _$guideSessionHash() => r'f2f54f7696582516b82927696f97d774fc3c2c44';
+String _$guideSessionHash() => r'e54d095244d57d5eddd36b934239a73247c63af8';
+
+/// Holds the running guide and feeds it what the person really does.
 
 abstract class _$GuideSession extends $Notifier<GuideSessionState> {
   GuideSessionState build();

@@ -9,6 +9,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/ui/kit/skeleton.dart';
 import '../../features/sessions/domain/session_plan.dart';
 
 /// The key of a session's block.
@@ -117,6 +118,29 @@ class PlannerMovable extends StatelessWidget {
       ),
       childWhenDragging: Opacity(opacity: 0.3, child: child),
       child: open,
+    );
+  }
+}
+
+/// The quiet shapes that stand for the classes of [day] while they are read: one in each of its [columns], each [column]
+/// wide, on a grid [height] high. They are set off from day to day so that nobody takes them for a timetable.
+Iterable<Widget> plannerWaitingBlocks(
+  DateTime day, {
+  required int columns,
+  required double column,
+  required double height,
+}) sync* {
+  // content-fit: the height of a class of 45 minutes at a pixel a minute, and an hour between two places
+  const block = 45.0;
+  const hour = 60.0;
+  for (var c = 0; c < columns; c++) {
+    final top = hour * (1 + (day.weekday + c * 2) % 4);
+    if (top + block > height) continue;
+    yield Positioned(
+      top: top,
+      left: c * column + AppSpacing.xs / 2,
+      width: column - AppSpacing.xs,
+      child: const IgnorePointer(child: SkeletonBlock(height: block)),
     );
   }
 }

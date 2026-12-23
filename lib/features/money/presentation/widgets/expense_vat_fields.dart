@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/cache/read_failure.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/help/help_anchors.dart';
@@ -29,6 +28,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/read_failure_words.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -214,12 +214,7 @@ Future<T> whenExpenseVatRead<T>(
   if (!context.mounted) return unopened;
   final l10n = context.l10n;
   if (failed == null && !none) return open();
-  AppSnack.error(context, switch (failed == null ? null : classifyReadFailure(failed)) {
-    null => l10n.expenseCategoriesEmpty,
-    ReadFailure.transient => l10n.readStateOffline,
-    ReadFailure.denied => l10n.readStateDenied,
-    ReadFailure.other => l10n.readStateFailed,
-  });
+  AppSnack.error(context, failed == null ? l10n.expenseCategoriesEmpty : readFailureWords(l10n, failed).text);
   return unopened;
 }
 

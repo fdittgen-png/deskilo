@@ -11697,6 +11697,16 @@
   "guideHostDone": "Hecho",
   "guideHostFillField": "Rellene el campo resaltado y salga de él.",
   "guideHostFillLabel": "Rellene «{label}» y salga del campo.",
+  "guideHostGoOnWithout": "Seguir sin este paso",
+  "guideHostGoneThrough": "{count, plural, one{Recorrido, {count} paso sin hacer.} other{Recorrido, {count} pasos sin hacer.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lea esto y márquelo como hecho.",
   "guideHostManual": "Haga este paso usted mismo y márquelo como hecho.",
   "guideHostManualAt": "Complete este paso en «{form}» y márquelo como hecho.",
@@ -11716,6 +11726,27 @@
   "guideHostNotOnScreen": "Abra la página del paso y siga los pasos anteriores para mostrar este control.",
   "guideHostOpenLabel": "Abra «{label}».",
   "guideHostOpenScreen": "Abra la siguiente pantalla.",
+  "guideHostPausedBack": "En pausa: ha vuelto a «{business}». La guía puede continuar.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "En pausa: esta guía pertenece a «{business}» y ahora está en «{current}». Vuelva a «{business}» para continuar.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "En pausa: la grabadora de tareas está desactivada en este espacio.",
   "guideHostPausedScope": "En pausa: cambió la cuenta o el espacio. La guía solo continúa donde empezó.",
   "guideHostRecovery": "Se rechazó. Siga estos pasos y vuelva a intentarlo.",
@@ -11736,6 +11767,7 @@
   "guideHostSkip": "Omitir",
   "guideHostStatusAcknowledged": "Confirmado",
   "guideHostStatusDone": "Hecho",
+  "guideHostStatusPassed": "No visto",
   "guideHostStatusPending": "Pendiente",
   "guideHostStatusSkipped": "Omitido",
   "guideHostStatusWaiting": "Esperando",
@@ -18002,6 +18034,7 @@
   "negotiationItemsHint": "Un precio unitario para este miembro; vacío mantiene el catálogo.",
   "negotiationKeepCurrent": "Mantener la actual",
   "negotiationMineColumn": "Las mías",
+  "negotiationNotProposed": "La propuesta no se ha enviado. Sigue valiendo lo acordado.",
   "negotiationOccupation": "Ocupación",
   "negotiationOccupationHint": "La parte de días abiertos incluida cada mes; se aplica al miembro una vez validada.",
   "negotiationOnTariff": "Está en la tarifa del espacio.",
@@ -21619,6 +21652,10 @@
   "readStateOffline": "Sin conexión. Revise su red e inténtelo de nuevo.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Esta parte ha tardado demasiado",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Quién: {who}",
   "readinessActorAdministrator": "Un administrador de la base de datos",
@@ -25343,6 +25380,10 @@
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
   "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
+  "sessionPlannerLoading": "Cargando las clases…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nueva clase",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerOnline": "En línea",
@@ -26402,7 +26443,7 @@
   "settingHintTraceTimingMinMs": "Una parte de un formulario que tardó menos no se guarda. El tiempo que tarda el propio formulario en mostrarse siempre se conserva.",
   "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños.",
   "settingHintTraceTimingsPerHour": "Cuántos tiempos de formularios puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los tiempos de formularios para todos.",
-  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.",
+  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan una vez al día.",
   "settingHintVatViesEvidenceDays": "Días que una comprobación válida del NIF-IVA sigue siendo lo bastante reciente para servir de prueba en una nueva factura. Un valor más corto pide una nueva comprobación antes; no prueba que una operación sea válida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

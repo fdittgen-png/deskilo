@@ -29,6 +29,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/action_registry.dart';
 import '../../domain/recording_reference.dart';
 import '../../guide/guide_runner.dart';
@@ -236,7 +237,8 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         ),
         perform: () => setState(() => _minimized = false),
       ),
-      if (run.state == GuideRunState.paused)
+      if (run.state == GuideRunState.paused &&
+          ref.read(guideSessionProvider).canResume)
         GuideBubbleAction(
           id: 'resume',
           icon: Icons.play_arrow,
@@ -269,7 +271,7 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
         GuideBubbleAction(
           id: 'skip',
           icon: Icons.skip_next,
-          label: l10n.guideHostSkip,
+          label: guideSkipLabel(l10n, step),
           perform: notifier.skip,
         ),
       if (running && mainIndex > 0 && !waiting)
