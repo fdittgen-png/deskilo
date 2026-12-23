@@ -102,6 +102,7 @@ DemoRentalBooks _booksOf(DemoFixture fixture, DemoSpaceKey key) => (
     return known.where((c) => c.subjectId == id).firstOrNull?.displayName ?? '';
   },
   place: (place) => _nameOf(fixture.space(key).floorPlan, place),
+  local: (at) => tz.TZDateTime.from(at, _location),
   currency: key.currency,
 );
 

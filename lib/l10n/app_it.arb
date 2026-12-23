@@ -22371,6 +22371,8 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Check-in a breve",
+  "rentalLineHint": "Questa riga viene dal noleggio e non si può modificare qui.",
+  "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
   "repartitionAction": "Ripartisci una spesa",
   "repartitionAmount": "Importo totale",
   "repartitionAmountLabel": "Importo",
@@ -27920,6 +27922,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "questo noleggio non è di questo cliente. Rimuova la riga",
+  "standaloneFieldRentalCancelled": "questo noleggio è stato annullato. Rimuova la riga",
+  "standaloneFieldRentalTwice": "questo noleggio è anche su un’altra riga. Rimuova una delle due",
   "standaloneFieldService": "un servizio del catalogo che è in offerta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28236,6 +28241,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}",
   "standaloneUnitHour": "ora",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

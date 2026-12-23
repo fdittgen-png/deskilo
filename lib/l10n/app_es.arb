@@ -22371,6 +22371,8 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Regístrese pronto",
+  "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
+  "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
   "repartitionAction": "Repartir un gasto",
   "repartitionAmount": "Importe total",
   "repartitionAmountLabel": "Importe",
@@ -27920,6 +27922,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "este alquiler no es de este cliente. Quite la línea",
+  "standaloneFieldRentalCancelled": "este alquiler se canceló. Quite la línea",
+  "standaloneFieldRentalTwice": "este alquiler está también en otra línea. Quite una de las dos",
   "standaloneFieldService": "un servicio del catálogo que está en oferta",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28236,6 +28241,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} medio día} other{{count} medios días}}",
   "standaloneUnitHour": "hora",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

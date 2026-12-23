@@ -41120,6 +41120,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reminderTitle => 'Bald einchecken';
 
   @override
+  String get rentalLineHint =>
+      'Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.';
+
+  @override
+  String rentalLinesTakenOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.',
+      one: 'Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get repartitionAction => 'Ausgabe verteilen';
 
   @override
@@ -51247,6 +51263,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'eine Menge über null mit höchstens sechs Nachkommastellen';
 
   @override
+  String get standaloneFieldRental =>
+      'diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile';
+
+  @override
+  String get standaloneFieldRentalCancelled =>
+      'diese Vermietung wurde storniert. Entfernen Sie die Zeile';
+
+  @override
+  String get standaloneFieldRentalTwice =>
+      'diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden';
+
+  @override
   String get standaloneFieldService =>
       'eine Leistung des Katalogs, die angeboten wird';
 
@@ -51489,6 +51517,21 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$countString Pauschalen',
       one: '$countString Pauschale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitHalfDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Halbtage',
+      one: '$countString Halbtag',
     );
     return '$_temp0';
   }

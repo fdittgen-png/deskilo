@@ -2,13 +2,16 @@
 //
 // The Demo says of a rental's charge what the server says: it waits for an invoice, an invoice takes it, voiding the invoice
 // frees it, and a rental cancelled while invoiced stays on its invoice until a credit note takes the line back.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
+import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _customer = 'demo-customer-lumi';
 final _space = DemoSpaceKey.home.id;
@@ -115,6 +118,65 @@ void main() {
       ..add(_invoice('1', open.chargeId, 7000, voidedAt: DateTime.utc(2026, 12, 24)));
     expect(await invoiced(), isNull);
     expect((await waiting())?.chargeId, open.chargeId);
+  });
+
+  test('a draft line of a rental says what the charge says, and issuing it puts the charge on the invoice', () async {
+    final commands = f.space(DemoSpaceKey.home).money.standaloneInvoiceCommands;
+    final day = commands.today;
+    StandaloneDraft draft(String subject, {int lines = 1}) => StandaloneDraft(
+      subjectMemberId: subject,
+      serviceDate: day,
+      dueOn: day.add(const Duration(days: 30)),
+      lines: [
+        for (var i = 0; i < lines; i++)
+          StandaloneLine(
+            description: 'ignored', quantity: '9', unitCode: 'day', unitLabel: '', unitPrice: '1',
+            reservationChargeId: open.chargeId,
+          ),
+      ],
+    );
+    Matcher refused(String code, String detail) => throwsA(
+      isA<PostgrestException>()
+          .having((e) => e.code, 'code', code)
+          .having((e) => '${e.details}', 'details', contains(detail)),
+    );
+    Future<StandaloneSaved> save(StandaloneDraft d) => commands.saveDraft(workspaceId: _space, draft: d);
+
+    await expectLater(save(draft('someone-else')), refused(DkCode.dki01, 'line_1_rental'));
+    await expectLater(save(draft(_customer, lines: 2)), refused(DkCode.dki01, 'line_2_rental_twice'));
+    final saved = await save(draft(_customer));
+    final line = saved.lines.single;
+    expect((line.quantity, line.unitCode, line.unEceCode, line.unitPrice, line.grossPrice), ('2', 'hour', 'HUR', '35.00', true));
+    // June in Paris is two hours ahead of UTC
+    expect((line.textFacts!['values']! as Map)['from'], endsWith('T10:00'));
+
+    final issued = await commands.issue(
+      workspaceId: _space, draftId: saved.draftId, revision: saved.revision, requestId: 'rental-1',
+    );
+    final on = (await invoiced())!;
+    expect((on.invoiceId, on.amountCents), (issued.invoiceId, 7000));
+    expect(await waiting(), isNull);
+    await expectLater(save(draft(_customer)), refused(DkCode.dki04, issued.number!));
+  });
+
+  test('a draft whose rental was cancelled since names its line', () async {
+    final commands = f.space(DemoSpaceKey.home).money.standaloneInvoiceCommands;
+    final saved = await commands.saveDraft(
+      workspaceId: _space,
+      draft: StandaloneDraft(
+        subjectMemberId: _customer,
+        serviceDate: commands.today,
+        dueOn: commands.today,
+        lines: [
+          StandaloneLine(
+            description: '', quantity: '', unitCode: '', unitLabel: '', unitPrice: '', reservationChargeId: open.chargeId,
+          ),
+        ],
+      ),
+    );
+    await f.reservations.cancel(booking);
+    final preview = await commands.preview(workspaceId: _space, draftId: saved.draftId, revision: saved.revision);
+    expect(preview.missing, contains('line_1_rental_cancelled'));
   });
 
   test('cancelled while invoiced, it awaits its credit until the whole line is credited', () async {

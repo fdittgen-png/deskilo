@@ -22371,6 +22371,8 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Bald einchecken",
+  "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
+  "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
   "repartitionAction": "Ausgabe verteilen",
   "repartitionAmount": "Gesamtbetrag",
   "repartitionAmountLabel": "Betrag",
@@ -27920,6 +27922,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile",
+  "standaloneFieldRentalCancelled": "diese Vermietung wurde storniert. Entfernen Sie die Zeile",
+  "standaloneFieldRentalTwice": "diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden",
   "standaloneFieldService": "eine Leistung des Katalogs, die angeboten wird",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28236,6 +28241,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} Halbtag} other{{count} Halbtage}}",
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

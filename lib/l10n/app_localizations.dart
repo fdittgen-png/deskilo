@@ -63551,6 +63551,18 @@ abstract class AppLocalizations {
   /// **'Check in soon'**
   String get reminderTitle;
 
+  /// Under the line of a rental on a document being composed: it has no fields
+  ///
+  /// In en, this message translates to:
+  /// **'This line comes from the rental and cannot be changed here.'**
+  String get rentalLineHint;
+
+  /// Note in the composer after the customer was changed: the rentals of the previous customer left the document
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}'**
+  String rentalLinesTakenOff(int count);
+
   /// Shown as a text in invoices screen (money).
   ///
   /// In en, this message translates to:
@@ -79097,6 +79109,24 @@ abstract class AppLocalizations {
   /// **'a quantity above zero with at most six decimals'**
   String get standaloneFieldQuantity;
 
+  /// What is wrong with a line, after 'Line 2:': its rental is not this customer's
+  ///
+  /// In en, this message translates to:
+  /// **'this rental is not one of this customer\'s. Remove the line'**
+  String get standaloneFieldRental;
+
+  /// What is wrong with a line, after 'Line 2:': its rental was cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'this rental was cancelled. Remove the line'**
+  String get standaloneFieldRentalCancelled;
+
+  /// What is wrong with a line, after 'Line 2:': its rental is on the document twice
+  ///
+  /// In en, this message translates to:
+  /// **'this rental is on another line too. Remove one of the two'**
+  String get standaloneFieldRentalTwice;
+
   /// #4510 FIN-05 service catalogue as a line source: standaloneFieldService
   ///
   /// In en, this message translates to:
@@ -79462,6 +79492,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
   String standaloneUnitFlatRatesCount(num count);
+
+  /// A line's quantity in half days, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  String standaloneUnitHalfDaysCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///

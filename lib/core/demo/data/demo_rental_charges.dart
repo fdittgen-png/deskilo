@@ -21,12 +21,13 @@ typedef DemoRentalCharge = ({
 });
 
 /// What the charges ask of the space they are in: its invoices, its bookings, the names of its customers and places, and
-/// its currency.
+/// its clock and currency.
 typedef DemoRentalBooks = ({
   Iterable<Invoice> Function() invoices,
   Reservation? Function(String reservationId) booking,
   String Function(String memberId) customer,
   String Function(RentalPlace place) place,
+  DateTime Function(DateTime at) local,
   String currency,
 });
 
@@ -76,6 +77,14 @@ class DemoRentalCharges implements RentalChargeRepository {
 
   /// When the rental of [c] ends, read as its start is.
   DateTime _endOf(DemoRentalCharge c) => books.booking(c.reservationId)?.endsAt ?? c.endsAt;
+
+  /// The charge [chargeId] of [memberId], or null when that customer has none by this id.
+  DemoRentalCharge? chargeOf(String memberId, String chargeId) =>
+      charges.where((c) => c.chargeId == chargeId && c.memberId == memberId).firstOrNull;
+
+  /// When the rental of [c] is, on the business's own clock.
+  ({DateTime from, DateTime until}) localHours(DemoRentalCharge c) =>
+      (from: books.local(_startOf(c)), until: books.local(_endOf(c)));
 
   /// The charges of [workspaceId], the earliest first.
   List<DemoRentalCharge> _of(String workspaceId) => [

@@ -40984,6 +40984,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTitle => 'Regístrese pronto';
 
   @override
+  String get rentalLineHint =>
+      'Esta línea viene del alquiler y no se puede cambiar aquí.';
+
+  @override
+  String rentalLinesTakenOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Se han quitado $count alquileres del documento: pertenecen al cliente anterior.',
+      one: 'El alquiler se ha quitado del documento: pertenece al cliente anterior.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get repartitionAction => 'Repartir un gasto';
 
   @override
@@ -51103,6 +51119,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'una cantidad mayor que cero con seis decimales como máximo';
 
   @override
+  String get standaloneFieldRental =>
+      'este alquiler no es de este cliente. Quite la línea';
+
+  @override
+  String get standaloneFieldRentalCancelled =>
+      'este alquiler se canceló. Quite la línea';
+
+  @override
+  String get standaloneFieldRentalTwice =>
+      'este alquiler está también en otra línea. Quite una de las dos';
+
+  @override
   String get standaloneFieldService =>
       'un servicio del catálogo que está en oferta';
 
@@ -51342,6 +51370,21 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$countString tarifas fijas',
       one: '$countString tarifa fija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitHalfDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString medios días',
+      one: '$countString medio día',
     );
     return '$_temp0';
   }

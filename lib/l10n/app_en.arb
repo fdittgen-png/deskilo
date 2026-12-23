@@ -53580,6 +53580,19 @@
   "@reminderTitle": {
     "description": "Local notification title 15 minutes before a reservation starts"
   },
+  "rentalLineHint": "This line comes from the rental and cannot be changed here.",
+  "@rentalLineHint": {
+    "description": "Under the line of a rental on a document being composed: it has no fields"
+  },
+  "rentalLinesTakenOff": "{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}",
+  "@rentalLinesTakenOff": {
+    "description": "Note in the composer after the customer was changed: the rentals of the previous customer left the document",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "repartitionAction": "Distribute an expense",
   "@repartitionAction": {
     "description": "Shown as a text in invoices screen (money)."
@@ -66225,6 +66238,18 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "this rental is not one of this customer's. Remove the line",
+  "@standaloneFieldRental": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is not this customer's"
+  },
+  "standaloneFieldRentalCancelled": "this rental was cancelled. Remove the line",
+  "@standaloneFieldRentalCancelled": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental was cancelled"
+  },
+  "standaloneFieldRentalTwice": "this rental is on another line too. Remove one of the two",
+  "@standaloneFieldRentalTwice": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is on the document twice"
+  },
   "standaloneFieldService": "a service of the catalogue that is on offer",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -66543,6 +66568,16 @@
   "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
   "@standaloneUnitFlatRatesCount": {
     "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "@standaloneUnitHalfDaysCount": {
+    "description": "A line's quantity in half days, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",

@@ -9,11 +9,13 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../../codes/dk_code.dart';
 import '../../../demo_workspace_context.dart' show demoTaxReference;
 import '../../demo_money.dart';
+import '../../demo_rental_charges.dart';
 import '../../workspace_repository.dart';
 import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
+import 'demo_rental_lines.dart';
 import 'demo_standalone_domain.dart';
 import 'demo_standalone_rules.dart';
 
@@ -32,6 +34,9 @@ class DemoStandaloneBook {
 
   /// The goods ledger the invoices sell from; none refuses a goods line as the server does with the ledger off.
   DemoInvoiceGoods? goods;
+
+  /// The charges of the space's rentals, which a draft line may bill; none refuses such a line as an unknown rental.
+  DemoRentalCharges Function()? rentals;
 
   /// #4561 -- goods leave on deliveries of their own (goodsDelivery on): the issue takes nothing out of the store.
   bool Function() goodsOnDelivery = _never;
@@ -98,13 +103,16 @@ class DemoStandaloneBook {
       if (d.lines.isEmpty) 'lines',
       if (d.dueOn.isBefore(today)) 'due_on_before_issue',
     ];
+    // the charges are read again: a rental may have been invoiced or cancelled since the draft was saved
+    final rental = demoRentalLines(rentals?.call(), d.subjectMemberId, d.lines);
+    missing.addAll(rental.missing);
     final lines = <Map<String, Object?>>[];
-    for (final (i, l) in d.lines.indexed) {
+    for (final (i, l) in rental.lines.indexed) {
       final rate = money.vatRates.where((r) => r.id == l.vatRateId).firstOrNull;
       final built = demoStandaloneLine(
         i + 1,
         l,
-        rate?.percent ?? money.defaultVatPercent,
+        rental.rates[l.reservationChargeId] ?? rate?.percent ?? money.defaultVatPercent,
         currency: currency,
         goods: goods,
         category: tax.categoryOf(workspaceId, d.subjectMemberId, l.supply),

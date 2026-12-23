@@ -45,6 +45,10 @@ String? _lineFactsText(ReportStrings strings, Map<String, Object?>? facts) {
   return null;
 }
 
+/// What the facts [facts] of a rental's line say in the language of [strings]: the place, the day and the hours; null for
+/// facts that cannot be read.
+String? rentalLineText(ReportStrings strings, Map<String, Object?>? facts) => _lineFactsText(strings, facts);
+
 /// When a rental was, in the date and clock format of [locale]: its day once and both hours, or both days with their
 /// hours when it ends on another day.
 String _rentalSpanText(String? locale, DateTime from, DateTime until) {

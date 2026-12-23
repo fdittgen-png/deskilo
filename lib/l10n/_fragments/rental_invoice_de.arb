@@ -1,0 +1,8 @@
+{
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} Halbtag} other{{count} Halbtage}}",
+  "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
+  "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
+  "standaloneFieldRental": "diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile",
+  "standaloneFieldRentalCancelled": "diese Vermietung wurde storniert. Entfernen Sie die Zeile",
+  "standaloneFieldRentalTwice": "diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden"
+}

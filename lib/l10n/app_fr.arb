@@ -22371,6 +22371,8 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Arrivée bientôt",
+  "rentalLineHint": "Cette ligne vient de la location et ne se modifie pas ici.",
+  "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
   "repartitionAction": "Répartir une dépense",
   "repartitionAmount": "Montant total",
   "repartitionAmountLabel": "Montant",
@@ -27920,6 +27922,9 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "cette location n’est pas celle de ce client. Retirez la ligne",
+  "standaloneFieldRentalCancelled": "cette location a été annulée. Retirez la ligne",
+  "standaloneFieldRentalTwice": "cette location figure aussi sur une autre ligne. Retirez l’une des deux",
   "standaloneFieldService": "un service du catalogue qui est proposé",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -28236,6 +28241,7 @@
       }
     }
   },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} demi-journée} other{{count} demi-journées}}",
   "standaloneUnitHour": "heure",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"

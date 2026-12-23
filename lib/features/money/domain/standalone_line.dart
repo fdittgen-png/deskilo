@@ -31,6 +31,8 @@ class StandaloneLine {
     this.price,
     this.policies = const SalesPolicies(),
     this.deliveryAddress,
+    this.reservationChargeId,
+    this.textFacts,
   });
 
   /// The line's own identity, kept across saves; null until the server gave it.
@@ -83,6 +85,16 @@ class StandaloneLine {
 
   /// Where the line's goods go, on a quotation or an order line; null: where the document's go.
   final HandoverAddress? deliveryAddress;
+
+  /// The charge of the rental the line bills; null for any other line. The server writes such a line from its charge, and
+  /// ignores whatever else is sent for it.
+  final String? reservationChargeId;
+
+  /// What the line says as facts (its kind, version and values), so that it reads in any language; null when it has none.
+  final Map<String, Object?>? textFacts;
+
+  /// Whether the line bills a rental: it is read, never edited.
+  bool get isRental => reservationChargeId != null;
 
   /// Whether the line supplies goods, from the stock or not: its way of changing hands is asked for.
   bool get suppliesGoods => supply == 'goods';
@@ -142,6 +154,7 @@ class StandaloneLine {
   /// ([toDatedWire]), an invoice line has none.
   Map<String, Object?> toWire() => {
     if (lineId != null) 'line_id': lineId,
+    if (reservationChargeId != null) 'reservation_charge_id': reservationChargeId,
     'description': description,
     'quantity': quantity,
     'unit': {'code': unitCode, 'label': unitLabel, 'un_ece_code': unEceCode},
@@ -201,6 +214,8 @@ class StandaloneLine {
     final u = r.objectOrNull('unit');
     return StandaloneLine(
       lineId: r.stringOrNull('line_id'),
+      reservationChargeId: r.stringOrNull('reservation_charge_id'),
+      textFacts: r.objectOrNull('text')?.json,
       description: r.stringOr('description'),
       quantity: r.stringOr('quantity'),
       unitCode: u?.stringOr('code') ?? '',
@@ -292,5 +307,7 @@ class _LineCopy {
     price: price,
     policies: policies,
     deliveryAddress: deliveryAddress,
+    reservationChargeId: _from.reservationChargeId,
+    textFacts: _from.textFacts,
   );
 }
