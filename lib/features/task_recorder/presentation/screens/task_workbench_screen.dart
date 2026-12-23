@@ -42,6 +42,7 @@ import '../recorder_pages.dart';
 import '../recorder_target_vocabulary.dart';
 import '../recording_export.dart';
 import '../route_classification.dart' show taskWorkbenchRoute;
+import '../widgets/guide_steps_choice.dart';
 import '../widgets/recording_steps_view.dart';
 import '../widgets/task_outputs_section.dart';
 import 'guide_draft_screen.dart';
@@ -301,10 +302,17 @@ class _TaskWorkbenchScreenState extends ConsumerState<TaskWorkbenchScreen> {
             const SizedBox(height: AppSpacing.md),
             OutlinedButton.icon(
               key: const ValueKey('workbench-create-guide'),
-              onPressed: () => guideDraftPage.open<void>(
-                context,
-                GuideDraftScreen(guide: compileGuide(copy)),
-              ),
+              onPressed: () async {
+                final guide = await guideWithinLimit(
+                  context,
+                  compileGuide(copy),
+                );
+                if (guide == null || !context.mounted) return;
+                await guideDraftPage.open<void>(
+                  context,
+                  GuideDraftScreen(guide: guide),
+                );
+              },
               icon: const Icon(Icons.route_outlined),
               label: Text(l10n.taskGuideCreate),
             ),

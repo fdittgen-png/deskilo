@@ -1026,7 +1026,10 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Bon à savoir**
 
 - **Demander la suppression** ne supprime rien : un propriétaire ou un administrateur décide si le check-in a seulement été oublié, auquel cas la réservation reste, ou si la réservation n'a jamais été utilisée, auquel cas elle est supprimée.
-- Un administrateur peut retirer la réservation de quelqu'un d'autre avec **Retirer la réservation (outrepasser)** ; le membre et les administrateurs en sont informés.
+- Un administrateur, ou toute personne qui a le droit de gérer les réservations, fait de même avec la réservation de quelqu'un d'autre : depuis le plan, le Calendrier ou la page du membre, la même fiche s'ouvre. Elle indique à qui est la réservation et propose **Modifier l'horaire**, **Changer de place** et **Annuler la réservation**. Le membre en est informé. Une réservation louée peut seulement être annulée ainsi.
+- Quand le loyer d'une réservation figure déjà sur une facture, l'application nomme cette facture avant l'annulation.
+- Une réservation qui attend une décision garde d'ici là sa place et ses horaires. Elle peut être annulée.
+- Là où la réservation d'un bureau entier, d'une salle ou d'un étage demande une approbation, une telle réservation ne reçoit pas plus de temps : faites une nouvelle réservation.
 - **Voir sur le plan** conduit à la place sur le plan.
 
 **Voir aussi:** [Check-in et check-out](#check-in-et-check-out) · [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier) · [Répéter une réservation](#répéter-une-réservation)
@@ -1040,7 +1043,7 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
 2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
@@ -4872,15 +4875,15 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Bon à savoir**
 
-- Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
+- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](#cours)) et, avec **Rendez-vous**, une heure libre ([Rendez-vous](#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](#cartes-et-abonnements)).
 - Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
-- Le coworking ne propose rien, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
+- Le coworking propose ses places, et désactiver les places ne supprime rien : réactivez-les et le plan et les réservations reviennent.
 
-- **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique. C’est un type à part entière : **Service** reste inchangé.
-- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La vente au comptoir sera proposée quand elle existera ; les puces RFID sont offertes, jamais proposées.
+- **Indépendant** est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.
+- **Commerce** est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le **type de commerce** — épicerie, boulangerie, boucherie, fleuriste ou supérette : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez **Les marchandises se vendent au poids** dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.
 - Me nomme le type que chacune de vos activités a choisi, à côté de son pays et de sa devise.
 
 **Voir aussi:** [Fonctions](#activer-ou-désactiver-des-processus-entiers)
@@ -6309,6 +6312,7 @@ Vous gérez plus d'une adresse et voulez que chaque étage et chaque membre appa
 
 **Bon à savoir**
 
+- **Sites** n’a pas besoin de places : un studio ou un commerce qui a une deuxième adresse l’active aussi. Seule une activité avec des places a des niveaux à choisir.
 - Le site par défaut porte l'adresse de l'espace. Le site d'attache d'un membre est l'adresse figurant sur ses documents.
 - **Supprimer ce site** renvoie ses étages et ses membres au site par défaut.
 - Un site qui est sa propre entité juridique peut porter son propre numéro d'immatriculation et de TVA.
@@ -9046,6 +9050,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
+- La page d'un devis, d'une commande, d'un article ou d'une facture s'enregistre aussi. L'enregistrement dit qu'un devis était ouvert, jamais lequel.
 
 **Voir aussi:** [Confidentialité des enregistrements](#ce-quun-enregistrement-conserve)
 
@@ -9089,6 +9094,8 @@ Vous voulez que d'autres suivent une tâche que vous avez enregistrée.
 **Bon à savoir**
 
 - Le guide est conservé sur votre appareil sous **Guides**. Un guide peut être modifié ou supprimé : **Supprimer ce guide** ne touche pas à son enregistrement.
+- Un guide contient au plus 100 étapes. Si l'enregistrement en compte davantage, l'application indique combien et vous choisissez celles à reprendre sous **Choisir les étapes**. L'enregistrement les garde toutes.
+- Si une action a été refusée puis refaite, le guide ne la demande qu'une fois.
 - Une étape qui réserve attend la vraie réponse. Rien n'est fait à la place du lecteur.
 - **Enregistrer le guide** l'écrit dans un fichier que vous pouvez transmettre.
 
@@ -9113,6 +9120,8 @@ Vous voulez être guidé dans une tâche sur les vrais écrans.
 - Utilisez **Retour** et **Passer**, et ouvrez **Toutes les étapes** pour voir chacune comme **À faire**, **En attente**, **Fait**, **Pris en compte** ou **Passé**.
 - Une étape facultative propose **Passer** ; toute autre, **Continuer sans cette étape**. Vous pouvez travailler dans un autre ordre : une étape que le guide n'a pas vue est **Non vue**, et la fin dit combien ont été laissées de côté.
 - Une étape qui réserve attend la réponse : **En attente du résultat…**. Si elle est refusée, le guide dit quoi essayer ; si aucune réponse n'est venue, il vous demande de vérifier avant de réessayer.
+- Une étape sur un élément précis vous demande de l'ouvrir, par exemple « Ouvrez le devis voulu. », et son bouton ouvre la liste. Une fois l'élément ouvert, le guide y reste.
+- Si vous avez saisi quelque chose sans l'enregistrer, le guide demande avant d'ouvrir une autre page.
 - **Arrêter le guide** y met fin. Rien n'est annulé.
 - Le guide appartient à l'espace où vous avez fait sa première étape. Dans un autre, il se met en pause et nomme les deux ; revenez et touchez **Reprendre**. Il se met aussi en pause quand le compte change ou quand l'enregistreur de tâches est désactivé.
 

@@ -179,11 +179,12 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>Nothing changes until <strong>Save</strong>. Choosing a kind later proposes again and never switches anything silently.</li>
-<li><strong>Coworking space</strong> proposes nothing: the space keeps everything as it was.</li>
+<li><strong>Coworking space</strong> proposes its places and what its first day needs. What a business already has is not proposed again.</li>
 <li>A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in <strong>Features</strong>.</li>
-<li>Today a business without places gets its services with prices, invoices, online payment, messages and its public page.</li>
-<li>A <strong>Studio</strong>, a <strong>Practice</strong> and a <strong>Salon</strong> also propose <strong>Classes and appointments</strong> and <strong>Session passes</strong>. A studio offers its services as classes first, a practice or a salon as appointments (<a href="en.html#user.money.services.session">Offered as a session</a>).</li>
-<li>With <strong>Classes and appointments</strong> on, members book the classes of the timetable (<a href="en.html#user.sessions.booking">Classes</a>) and whole courses, each with its title, its number of sessions and its price (<a href="en.html#user.sessions.timetable.course">A course on the timetable</a>); booking a single appointment is not part of this version. With <strong>Session passes</strong> on, the till sells passes, trials and single sessions (<a href="en.html#user.sessions.products">Passes and memberships</a>); selling them on an invoice or paying them online is not part of this version.</li>
+<li>Every kind gets what its first day needs: services with categories and prices, <strong>Billing customers</strong>, monthly invoices and <strong>Standalone invoices</strong>, <strong>Credit notes for invoices</strong>, <strong>VAT management</strong>, <strong>Purchases</strong> and <strong>Supplies from expenses</strong>. A <strong>Studio</strong>, a <strong>Practice</strong>, a <strong>Salon</strong> and a <strong>Service business</strong> also get online payment, messages and a public page.</li>
+<li>A <strong>Studio</strong>, a <strong>Practice</strong> and a <strong>Salon</strong> also propose <strong>Classes and appointments</strong>, <strong>Session passes</strong>, <strong>Appointments</strong> and <strong>Session notices</strong>; a studio <strong>Classes on request</strong> and <strong>Room reservations</strong> too. A studio offers its services as classes first, a practice or a salon as appointments (<a href="en.html#user.money.services.session">Offered as a session</a>).</li>
+<li>With <strong>Classes and appointments</strong> on, members book the classes of the timetable (<a href="en.html#user.sessions.booking">Classes</a>), whole courses, each with its title, its number of sessions and its price (<a href="en.html#user.sessions.timetable.course">A course on the timetable</a>), and, with <strong>Appointments</strong> on, a free time (<a href="en.html#user.sessions.appointments">Appointments</a>); you can also book for a client (<a href="en.html#user.sessions.book-for-client">Book for a client</a>). With <strong>Session passes</strong> on, you sell passes, trials and single sessions with their invoice (<a href="en.html#user.sessions.products">Passes and memberships</a>).</li>
+<li>A <strong>Freelancer</strong> and a <strong>Service business</strong> also propose <strong>Customer quotes</strong> and <strong>Service fulfilment</strong>. A <strong>Shop</strong> proposes its stock, its orders and its till. The till (<strong>Counter receipts</strong>, <strong>Till sessions and day close</strong>) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="en.html#user.workspace.settings.business-kind">What kind of business is it? (User Guide)</a> · <a href="en.html#user.features.processes">Switch features on and off</a></p>
 </div></article><article class="section no-media" id="setup.kind.without-places" data-roles="owner coowner"><header><h3>What a business without places does not get <a class="permalink" href="#setup.kind.without-places" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-coowner">Co-owner</span></div></header><div class="body"><p>You run a practice, a studio, a salon, a freelancer's business or another service business, and want to know which steps are not for you. A kind without places switches off everything about places: seats, floor plan, kiosk, rooms.</p>
@@ -1378,7 +1379,7 @@
 <tbody>
 <tr>
 <td><strong>Sites</strong></td>
-<td>Several addresses, each with its own registration.</td>
+<td>Several addresses, each with its own registration, with or without places.</td>
 <td>At least one site</td>
 <td>Owner</td>
 </tr>
@@ -2810,8 +2811,15 @@
 </tr>
 <tr>
 <td>Reservations</td>
-<td>An administrator removes or overrules a booking</td>
+<td>An administrator cancels somebody else's booking</td>
 <td>The member displaced, and every active administrator and owner except the one who acted. Text: &quot;A reservation was removed by an admin.&quot;</td>
+<td>Feed; push</td>
+<td>Switch push off on the device</td>
+</tr>
+<tr>
+<td>Reservations</td>
+<td>Whoever manages reservations changes the place or the times of somebody else's booking</td>
+<td>The member who holds it. Text: &quot;One of your bookings was changed.&quot;</td>
 <td>Feed; push</td>
 <td>Switch push off on the device</td>
 </tr>

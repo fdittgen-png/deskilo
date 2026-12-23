@@ -85,11 +85,12 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 **Conviene saber**
 
 - Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
-- **Espacio de coworking** no propone nada: el espacio se queda como estaba.
+- **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
-- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)) y cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](Guia-de-usuario#un-curso-en-el-horario)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
+- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
+- **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](Guia-de-usuario#un-curso-en-el-horario)), y, con **Citas**, una hora libre ([Citas](Guia-de-usuario#reservar-una-cita)); también puede reservar para un cliente ([Reservar para un cliente](Guia-de-usuario#reservar-para-un-cliente)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)).
+- **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](Guia-de-usuario#qué-tipo-de-negocio-es) · [Activar o desactivar procesos enteros](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 
@@ -941,7 +942,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 
 | Función | Qué aporta a los miembros | Qué necesita | Quién la configura |
 |---|---|---|---|
-| **Sedes** | Varias direcciones, cada una con su propio registro. | Al menos una sede | Propietario |
+| **Sedes** | Varias direcciones, cada una con su propio registro, con o sin plazas. | Al menos una sede | Propietario |
 | **Eliminar espacios con historial** | Los propietarios pueden eliminar un puesto que tiene reservas pasadas. | | Nadie |
 | **Los administradores pueden bloquear sitios** | Asientos marcados como no reservables por mantenimiento. | | Propietario |
 | **Horario de trabajo** | La jornada laboral y la reserva por horas exactas. | | Propietario |
@@ -1837,7 +1838,8 @@ Solo se envía push en las cinco líneas marcadas con «push» más abajo. Cualq
 | Origen | Evento | A quién se avisa | Canal | Qué puede cambiar el miembro |
 |---|---|---|---|---|
 | Reglas de validación | Una solicitud necesita una confirmación | A las personas que nombra la regla (flujo, **Por decidir**); el push va solo al miembro al que se refiere la solicitud, nunca a quien la hizo, de modo que los validadores reciben el push solo cuando son ese miembro. Texto: «Alguien necesita tu confirmación.» | Flujo, campana; push | Desactivar el push en el dispositivo |
-| Reservas | Un administrador elimina o anula una reserva | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reservas | Un administrador cancela la reserva de otra persona | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reservas | Quien gestiona las reservas cambia el lugar o el horario de la reserva de otra persona | Al miembro que la tiene. Texto: «Se ha cambiado una de sus reservas.» | Flujo; push | Desactivar el push en el dispositivo |
 | Recordatorios de pago | Una factura ha superado su plazo y vence un nivel de recordatorio | Al miembro destinatario de la factura. La factura de un propietario llega al propio propietario. Texto: «Tienes un recordatorio de pago.» | Alerta en el flujo; push | Desactivar el push en el dispositivo |
 | Notificaciones entre miembros | Un mensaje nuevo | Mensaje directo: el destinatario. Grupo: los participantes excepto el remitente. Una conversación silenciada por un miembro permanece en silencio para ese miembro. Texto: «Tienes un mensaje nuevo.» | Mensajes, campana; push | Silenciar, fijar o archivar una conversación; desactivar el push |
 | Menciones en mensajes | Un mensaje de grupo nombra a alguien | A las personas nombradas, incluso en una conversación silenciada. Texto: «Te han mencionado en una conversación.» | Mensajes; push | Desactivar el push |

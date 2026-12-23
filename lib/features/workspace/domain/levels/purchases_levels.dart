@@ -31,6 +31,8 @@ const List<SetupLevel> purchasesLevels = [
       WorkspaceFeature.purchaseAnalytics,
       WorkspaceFeature.foreignCurrencyPurchases,
       WorkspaceFeature.purchaseOrders,
+      // what a freelance teacher earns is owed as one bill a month
+      WorkspaceFeature.sessionFreelanceFees,
       // #4184
       WorkspaceFeature.counterReceipts,
       // #4367

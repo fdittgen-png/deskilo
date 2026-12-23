@@ -211,9 +211,9 @@ const Set<String> _knownCodes = {
   DkCode
       .dkk41, // #4690 not a place of this business, or an end before the start
   DkCode.dkk43, // a booking that has started keeps its place
-  DkCode.dkk44, // a booking awaiting a decision keeps its place
+  DkCode.dkk44, // a booking awaiting a decision keeps its place and times
   DkCode
-      .dkk45, // a whole space that needs an approval is booked, not moved onto
+      .dkk45, // a whole space that needs an approval is booked anew, not moved onto or made longer
   DkCode.dkk46, // a rented booking keeps its place: its rent is priced for it
   DkCode.dkk48, // a room of a rented floor that its lease does not allow then
 };

@@ -985,7 +985,10 @@ Sus planes han cambiado. Puede mover una reserva, acortarla, alargarla o cancela
 **Conviene saber**
 
 - **Solicitar eliminación** no elimina nada: un propietario o un administrador decide si solo se olvidó el registro de llegada, en cuyo caso la reserva se mantiene, o si la reserva no se utilizó nunca, en cuyo caso se elimina.
-- Un administrador puede quitar la reserva de otra persona con **Quitar la reserva (anular)**; se avisa al miembro y a los administradores.
+- Un administrador, o quien tenga el derecho de gestionar las reservas, hace lo mismo con la reserva de otra persona: desde el plano, el Calendario o la página del miembro se abre la misma ficha. Indica de quién es la reserva y ofrece **Cambiar horario**, **Cambiar de lugar** y **Cancelar reserva**. Se avisa al miembro. Una reserva alquilada solo se puede cancelar así.
+- Si el alquiler de una reserva ya figura en una factura, la aplicación nombra esa factura antes de cancelar la reserva.
+- Una reserva que espera una decisión conserva hasta entonces su lugar y su horario. Se puede cancelar.
+- Donde las reservas de una mesa entera, una sala o una planta requieren una aprobación, una reserva así no recibe más tiempo: haga una nueva reserva.
 - **Ver en el plano** salta a la plaza en el plano.
 
 **Véase también:** [Registrar la llegada y la salida](help:user.reserve.check-in) · [Guardar una reserva en su propio calendario](help:user.reserve.calendar-file) · [Repetir una reserva](help:user.reserve.series)
@@ -998,7 +1001,7 @@ Una reserva o una solicitud dice **pendiente de confirmación**. No significa qu
 
 **Pasos**
 
-1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece arriba del todo.
+1. Mire qué está esperando: el Calendario lo enumera con las palabras **pendiente de confirmación**, y una decisión dirigida a usted aparece arriba del todo. La propia reserva muestra **A la espera de una decisión** en el Calendario, en sus reservas y en la página del miembro.
 2. Si le toca decidir a usted, toque **Aceptar** o la cruz en el Calendario.
 3. Si espera a otra persona, no tiene que hacer nada; la respuesta llega como notificación y en el Calendario.
 
@@ -4641,15 +4644,15 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Conviene saber**
 
-- Hoy obtiene: sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
+- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
 - Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. **Mostrar todo** lista cada función.
 - Nada cambia hasta **Guardar**; **Cancelar** lo deja todo como está. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - Una función aún no estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- El coworking no propone nada, y desactivar las plazas no borra nada: vuelva a activarlas y el plano y las reservas regresan.
+- El coworking propone sus plazas, y desactivar las plazas no borra nada: vuelva a activarlas y el plano y las reservas regresan.
 
-- **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública. Es un tipo propio: **Servicio** sigue como estaba.
-- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La venta en mostrador se propondrá cuando exista; las etiquetas RFID se ofrecen, nunca se proponen.
+- **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.
+- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
 
 **Véase también:** [Funciones](help:user.features.processes)
@@ -6010,6 +6013,7 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 **Conviene saber**
 
+- **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
@@ -8566,6 +8570,7 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 - Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como **Reservado** o **Rechazado**.
 - El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.
 - Si cambia a otra cuenta o espacio, la grabación termina.
+- También se graba la página de un presupuesto, un pedido, un artículo o una factura. La grabación dice que había un presupuesto abierto, nunca cuál.
 
 **Véase también:** [Privacidad de las grabaciones](help:user.advanced.recorder-privacy)
 
@@ -8607,6 +8612,8 @@ Quiere que otras personas sigan una tarea que usted grabó.
 **Conviene saber**
 
 - La guía se conserva en su dispositivo bajo **Guías**. Una guía se puede editar o eliminar: **Eliminar esta guía** no toca su grabación.
+- Una guía admite como máximo 100 pasos. Si la grabación tiene más, la aplicación indica cuántos y usted elige los que incluye en **Elegir los pasos**. La grabación los conserva todos.
+- Si algo se rechazó y usted lo repitió, la guía lo pide una sola vez.
 - Un paso que reserva espera la respuesta real. No se hace nada por el lector.
 - **Guardar la guía** la escribe en un archivo que puede entregar.
 
@@ -8630,6 +8637,8 @@ Quiere que le acompañen en una tarea sobre las pantallas reales.
 - Use **Atrás** y **Omitir**, y abra **Todos los pasos** para ver cada uno como **Pendiente**, **Esperando**, **Hecho**, **Confirmado** u **Omitido**.
 - Un paso opcional ofrece **Omitir**; cualquier otro, **Seguir sin este paso**. Puede trabajar en otro orden: un paso que la guía no vio es **No visto**, y al final se dice cuántos quedaron sin hacer.
 - Un paso que reserva espera la respuesta: **Esperando el resultado…**. Si se rechaza, la guía dice qué probar; si no llegó respuesta, le pide que lo compruebe antes de volver a intentarlo.
+- Un paso sobre un elemento concreto le pide que lo abra, por ejemplo «Abra el presupuesto deseado.», y su botón abre la lista. Una vez abierto, la guía permanece en él.
+- Si ha escrito algo sin guardarlo, la guía pregunta antes de abrir otra página.
 - **Detener la guía** la termina. No se deshace nada.
 - La guía pertenece al espacio donde hizo su primer paso. En otro se pausa y nombra los dos; vuelva y pulse **Reanudar**. También se pausa cuando cambia la cuenta o se desactiva el grabador de tareas.
 
@@ -8969,11 +8978,12 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 **Conviene saber**
 
 - Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
-- **Espacio de coworking** no propone nada: el espacio se queda como estaba.
+- **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
-- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
+- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
+- **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)), y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
+- **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
@@ -9793,7 +9803,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 
 | Función | Qué aporta a los miembros | Qué necesita | Quién la configura |
 |---|---|---|---|
-| **Sedes** | Varias direcciones, cada una con su propio registro. | Al menos una sede | Propietario |
+| **Sedes** | Varias direcciones, cada una con su propio registro, con o sin plazas. | Al menos una sede | Propietario |
 | **Eliminar espacios con historial** | Los propietarios pueden eliminar un puesto que tiene reservas pasadas. | | Nadie |
 | **Los administradores pueden bloquear sitios** | Asientos marcados como no reservables por mantenimiento. | | Propietario |
 | **Horario de trabajo** | La jornada laboral y la reserva por horas exactas. | | Propietario |
@@ -10662,7 +10672,8 @@ Solo se envía push en las cinco líneas marcadas con «push» más abajo. Cualq
 | Origen | Evento | A quién se avisa | Canal | Qué puede cambiar el miembro |
 |---|---|---|---|---|
 | Reglas de validación | Una solicitud necesita una confirmación | A las personas que nombra la regla (flujo, **Por decidir**); el push va solo al miembro al que se refiere la solicitud, nunca a quien la hizo, de modo que los validadores reciben el push solo cuando son ese miembro. Texto: «Alguien necesita tu confirmación.» | Flujo, campana; push | Desactivar el push en el dispositivo |
-| Reservas | Un administrador elimina o anula una reserva | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reservas | Un administrador cancela la reserva de otra persona | Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.» | Flujo; push | Desactivar el push en el dispositivo |
+| Reservas | Quien gestiona las reservas cambia el lugar o el horario de la reserva de otra persona | Al miembro que la tiene. Texto: «Se ha cambiado una de sus reservas.» | Flujo; push | Desactivar el push en el dispositivo |
 | Recordatorios de pago | Una factura ha superado su plazo y vence un nivel de recordatorio | Al miembro destinatario de la factura. La factura de un propietario llega al propio propietario. Texto: «Tienes un recordatorio de pago.» | Alerta en el flujo; push | Desactivar el push en el dispositivo |
 | Notificaciones entre miembros | Un mensaje nuevo | Mensaje directo: el destinatario. Grupo: los participantes excepto el remitente. Una conversación silenciada por un miembro permanece en silencio para ese miembro. Texto: «Tienes un mensaje nuevo.» | Mensajes, campana; push | Silenciar, fijar o archivar una conversación; desactivar el push |
 | Menciones en mensajes | Un mensaje de grupo nombra a alguien | A las personas nombradas, incluso en una conversación silenciada. Texto: «Te han mencionado en una conversación.» | Mensajes; push | Desactivar el push |

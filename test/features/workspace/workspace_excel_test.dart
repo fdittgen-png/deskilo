@@ -58,7 +58,7 @@ void main() {
       levels: levels,
       plansByLevel: {levels.first.id: plan},
       people: (members: [workspaceRepo.myMember], profilesByUserId: const {}, paymentTermProfiles: const {}),
-      reservations: [
+      bookings: (rentInvoices: const {'res-1': '2026-014'}, rows: [
         Reservation(
           id: 'res-1',
           workspaceId: 'ws-1',
@@ -70,7 +70,7 @@ void main() {
           checkedInAt: start,
           checkedOutAt: start.add(const Duration(hours: 4)),
         ),
-      ],
+      ]),
       ledger: ledger,
       pendingEvents: const [],
       paymentIntents: [
@@ -133,6 +133,7 @@ void main() {
     // The attended reservation appears on BOTH booking tabs, resolved to
     // the seat's name, with the presence duration derived.
     expect(row('Reservations', 1)['space'], plan.seats.first.name);
+    expect(row('Reservations', 1)['invoice'], '2026-014'); // the invoice its rent stands on
     expect(row('Check-ins', 1)['minutes_present'], 240);
 
     // Money in MAJOR units so a column sums without scale-guessing.
@@ -237,7 +238,7 @@ void main() {
       levels: const [],
       plansByLevel: const {},
       people: (members: const [], profilesByUserId: const {}, paymentTermProfiles: const {}),
-      reservations: const [],
+      bookings: (rows: const [], rentInvoices: const {}),
       ledger: const [],
       pendingEvents: const [],
       paymentIntents: const [],
@@ -276,7 +277,7 @@ void main() {
         levels: const [],
         plansByLevel: const {},
         people: (members: [member], profilesByUserId: const {}, paymentTermProfiles: profiles),
-        reservations: const [],
+        bookings: (rows: const [], rentInvoices: const {}),
         ledger: const [],
         pendingEvents: const [],
         paymentIntents: const [],
@@ -316,7 +317,7 @@ void main() {
       levels: const [],
       plansByLevel: const {},
       people: (members: [full, bare], profilesByUserId: const {}, paymentTermProfiles: const {}),
-      reservations: const [],
+      bookings: (rows: const [], rentInvoices: const {}),
       ledger: const [],
       pendingEvents: const [],
       paymentIntents: const [],

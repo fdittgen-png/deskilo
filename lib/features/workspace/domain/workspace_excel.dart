@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-
 import 'package:deskilo_xlsx/deskilo_xlsx.dart';
 import '../../../core/time/workspace_time.dart';
 import '../../events/domain/workspace_event.dart';
@@ -18,7 +17,6 @@ import 'workspace.dart';
 import 'workspace_excel_invoices.dart';
 import 'workspace_excel_member_billing.dart';
 import 'workspace_overview_sheets.dart';
-
 
 /// The data export's workbook (#395): one tab per dataset, one row per
 /// record, every stored detail a client may read.
@@ -35,13 +33,16 @@ import 'workspace_overview_sheets.dart';
 /// The members, their accounts' profiles by user id, and (#4522) member id -> the code of the payment-term profile it names.
 typedef WorkspaceExportPeople = ({List<Member> members, Map<String, Profile> profilesByUserId, Map<String, String> paymentTermProfiles});
 
+/// The bookings of the export, and by booking the number of the invoice its rent stands on.
+typedef WorkspaceExportBookings = ({List<Reservation> rows, Map<String, String> rentInvoices});
+
 List<XlsxSheet> buildWorkspaceExcelExport({
   required Workspace workspace,
   required Set<String> enabledFeatures,
   required List<Level> levels,
   required Map<String, FloorPlan> plansByLevel,
   required WorkspaceExportPeople people,
-  required List<Reservation> reservations,
+  required WorkspaceExportBookings bookings,
   required List<LedgerEntry> ledger,
   required List<WorkspaceEvent> pendingEvents,
   required List<PaymentIntent> paymentIntents,
@@ -56,7 +57,7 @@ List<XlsxSheet> buildWorkspaceExcelExport({
     plansByLevel: plansByLevel,
     members: people.members,
     profilesByUserId: people.profilesByUserId,
-    reservations: reservations,
+    bookings: bookings,
     ledger: ledger,
     pendingEvents: pendingEvents,
     paymentIntents: paymentIntents,
@@ -87,7 +88,7 @@ class _ExcelExport {
     required this.plansByLevel,
     required this.members,
     required this.profilesByUserId,
-    required this.reservations,
+    required this.bookings,
     required this.ledger,
     required this.pendingEvents,
     required this.paymentIntents,
@@ -97,7 +98,7 @@ class _ExcelExport {
     this.memberPaymentTermProfiles = const {},
   })  : levelName = {for (final l in levels) l.id: l.name},
         memberName = workspaceMemberNames(members, profilesByUserId),
-        attended = reservations.where((r) => r.checkedInAt != null).toList();
+        attended = bookings.rows.where((r) => r.checkedInAt != null).toList();
 
   final Workspace workspace;
   final Set<String> enabledFeatures;
@@ -105,7 +106,7 @@ class _ExcelExport {
   final Map<String, FloorPlan> plansByLevel;
   final List<Member> members;
   final Map<String, Profile> profilesByUserId;
-  final List<Reservation> reservations;
+  final WorkspaceExportBookings bookings;
   final List<LedgerEntry> ledger;
   final List<WorkspaceEvent> pendingEvents;
   final List<PaymentIntent> paymentIntents;
@@ -246,13 +247,13 @@ class _ExcelExport {
       XlsxSheet(name: 'Reservations', rows: [
     [
       'id', 'member', 'space', 'starts_at', 'ends_at', 'status',
-      'series_id', 'series_pattern', 'checked_in_at', 'checked_out_at',
+      'series_id', 'series_pattern', 'checked_in_at', 'checked_out_at', 'invoice',
     ],
-    for (final r in reservations)
+    for (final r in bookings.rows)
       [
         r.id, memberName[r.memberId], spaceOf(r), _at(r.startsAt),
         _at(r.endsAt), r.status.name, r.seriesId, r.seriesPattern,
-        _at(r.checkedInAt), _at(r.checkedOutAt),
+        _at(r.checkedInAt), _at(r.checkedOutAt), bookings.rentInvoices[r.id],
       ],
   ]);
 
@@ -493,8 +494,7 @@ List<XlsxSheet> buildWorkspaceExcelDetailSheets(WorkspaceExportDetails d) {
 
 /// #2861 — an instant at the workspace's wall-clock time, so a 09:00
 /// booking in Paris reads 09:00 in the sheet.
-DateTime? _at(DateTime? instant) =>
-    instant == null ? null : WorkspaceTime.wall(instant);
+DateTime? _at(DateTime? instant) => instant == null ? null : WorkspaceTime.wall(instant);
 
 /// #2861 — a calendar day, written without a time.
 XlsxDate? _day(DateTime? day) => day == null ? null : XlsxDate(day);

@@ -98,7 +98,7 @@ class RecorderController {
 
   /// Route context is updated even while paused, before deferred UI capture.
   void setPage(String? page) {
-    _page = page == null ? null : guidePageForTarget(page);
+    _page = guidePageOf(page);
   }
 
   int _startMs = 0;

@@ -686,7 +686,7 @@ Map<String, Set<String>> _writtenNames() {
       levels: const [],
       plansByLevel: const {},
       people: (members: const [], profilesByUserId: const {}, paymentTermProfiles: const {}),
-      reservations: const [],
+      bookings: (rows: const [], rentInvoices: const {}),
       ledger: const [],
       pendingEvents: const [],
       paymentIntents: const [],

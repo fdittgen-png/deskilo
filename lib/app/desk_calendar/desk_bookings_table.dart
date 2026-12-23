@@ -16,6 +16,7 @@ import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/ui/empty_state.dart';
 import '../../core/ui/kit/records_table.dart';
+import '../../features/events/providers/waiting_bookings.dart';
 import '../../features/reservations/domain/booking_price.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
@@ -153,7 +154,15 @@ class _DeskBookingsTableState extends ConsumerState<DeskBookingsTable> {
           label: l10n.calendarDeskColumnState,
           flex: 2,
           sortKey: (r) => r.status.index,
-          cell: (_, r) => Text(myReservationStatusWords(l10n, r.status)),
+          cell: (_, r) => Consumer(
+            builder: (_, ref, _) => Text(
+              myReservationStatusWords(
+                l10n,
+                r.status,
+                waiting: ref.watch(waitingBookingIdsProvider).contains(r.id),
+              ),
+            ),
+          ),
         ),
         if (period != null)
           RecordColumn(

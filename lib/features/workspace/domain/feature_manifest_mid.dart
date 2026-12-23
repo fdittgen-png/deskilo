@@ -237,10 +237,9 @@ const Map<WorkspaceFeature, FeatureManifestEntry> midFeatureManifest = {
   ),
   // #945 — sites: levels grouped by address, a member's home site, the
   // document naming the site it concerns (#946). Off, the workspace has
-  // its one address as before.
+  // its one address as before. Under nothing: a shop or a studio has a second address without places to book.
   WorkspaceFeature.multiSite: FeatureManifestEntry(
     feature: WorkspaceFeature.multiSite,
-    requires: WorkspaceFeature.placeBooking,
     surface: FeatureSurface.settings,
     tier: FeatureTier.platform,
     defaultOn: false,

@@ -105,9 +105,9 @@ extension _RecorderPersistence on RecorderController {
     String? target,
     String? page,
   }) {
-    if (page != null) return isGuideDestination(page) ? page : null;
+    if (page != null) return guidePageOf(page);
     if (action == RecorderActions.uiOpenScreen) {
-      return guidePageForTarget(target);
+      return guidePageOf(target);
     }
     return _page ?? guideSurfaceRoutes[surface];
   }

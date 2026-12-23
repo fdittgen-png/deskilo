@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized(); // the Demo reads its files through it, also when this file runs alone
   final fixture = DemoFixture.build(now: DateTime.utc(2026, 11, 2, 10));
   final spaces = [
     (id: 'ws-1', currency: 'EUR', home: fixture.workspaces, money: fixture.money),

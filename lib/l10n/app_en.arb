@@ -10821,7 +10821,7 @@
   "@bookingAdminNoLevel": {
     "description": "#3810 booking refusal DKK35: an admin may not assign a whole level here"
   },
-  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place can't be changed yet.",
+  "bookingAwaitingDecisionKeepsPlace": "This booking is waiting for a decision, so its place and times can't be changed yet.",
   "@bookingAwaitingDecisionKeepsPlace": {
     "description": "Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then"
   },
@@ -10882,6 +10882,18 @@
   "bookingMoreOptions": "More options",
   "@bookingMoreOptions": {
     "description": "Booking sheet: the collapsed line holding the repeat picker and, for operators, taking the seat out of service (#1301)"
+  },
+  "bookingNextFrom": "From {time}: {name}",
+  "@bookingNextFrom": {
+    "description": "Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "bookingNoLongerCheckedIn": "This reservation is no longer checked in — it was checked out or closed in the meantime.",
   "@bookingNoLongerCheckedIn": {
@@ -11132,7 +11144,7 @@
   "@bookingSpaceChainTaken": {
     "description": "#1908 — the hierarchy guard refused: the seat/desk/office/level or a space containing it is reserved in that period"
   },
-  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: book it instead of moving a booking onto it.",
+  "bookingSpaceNeedsApprovalNotMoved": "This space needs an approval: make a new booking for another place or for more time.",
   "@bookingSpaceNeedsApprovalNotMoved": {
     "description": "Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto"
   },
@@ -21551,6 +21563,21 @@
       }
     }
   },
+  "eventReservationMovedBy": "{actor} changed a booking: {before} is now {after}",
+  "@eventReservationMovedBy": {
+    "description": "Feed line when the desk changed somebody's booking: before and after are each a place with its day and times",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "eventRoleDemote": "{actor} asks to take back the Administrator role",
   "@eventRoleDemote": {
     "description": "Feed line of a role-change event that removes admin",
@@ -25002,6 +25029,14 @@
   "@featureSessionAppointmentsTitle": {
     "description": "#3637 the feature: appointments in a practitioner's free time"
   },
+  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.",
+  "@featureSessionFreelanceFeesDesc": {
+    "description": "what the feature switch sessionFreelanceFees does, on the features page"
+  },
+  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
+  "@featureSessionFreelanceFeesTitle": {
+    "description": "the name of the feature switch sessionFreelanceFees"
+  },
   "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.",
   "@featureSessionNoticesDesc": {
     "description": "#3639 what the feature does"
@@ -27746,6 +27781,15 @@
       }
     }
   },
+  "guideHostOpenRecord": "Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Open the next screen.",
   "@guideHostOpenScreen": {
     "description": "#1867 live guide host"
@@ -27880,6 +27924,15 @@
   "@guideHostWaiting": {
     "description": "#1867 live guide host"
   },
+  "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Start the guide",
   "@guideStart": {
     "description": "#1867 live guide host"
@@ -27891,6 +27944,39 @@
   "guideStartRefused": "This guide cannot start here: sign in and turn the task recorder on in this workspace.",
   "@guideStartRefused": {
     "description": "#1867 live guide host"
+  },
+  "guideStepsChooseTitle": "Choose the steps",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Choose none",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Make the guide",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "handoffAcceptDifferences": "I have seen the differences and send the file with them.",
   "@handoffAcceptDifferences": {
@@ -47672,28 +47758,6 @@
   "@planOverageLabel": {
     "description": "Overage price field label"
   },
-  "planOverruleDone": "Reservation removed — {name} was notified.",
-  "@planOverruleDone": {
-    "description": "Snack after an overrule removal (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "planOverruleHint": "{name} and all admins will be notified.",
-  "@planOverruleHint": {
-    "description": "Subtitle under the overrule tile (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "planOverruleRemove": "Remove reservation (overrule)",
-  "@planOverruleRemove": {
-    "description": "Admin overrule tile: remove another member's reservation (#412)"
-  },
   "planRepeatLabel": "Repeat",
   "@planRepeatLabel": {
     "description": "Label of the recurrence dropdown in the booking sheet"
@@ -51728,6 +51792,10 @@
   "@pushCancelledTitle": {
     "description": "Push title when an admin removed a reservation (#424)"
   },
+  "pushChangedBody": "One of your bookings was changed.",
+  "@pushChangedBody": {
+    "description": "Push text when the desk changed the place or the times of somebody's booking"
+  },
   "pushInvoiceIssuedBody": "A new invoice is waiting for you.",
   "@pushInvoiceIssuedBody": {
     "description": "#3672 a new invoice told to its customer"
@@ -53594,6 +53662,74 @@
   "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
   "@refusalSessionEntryChanged": {
     "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
+  },
+  "refusalSessionFeeBillApproved": "The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice",
+  "@refusalSessionFeeBillApproved": {
+    "description": "refusal DKO18 approved_without_tax, approved_other_amount, two_payables"
+  },
+  "refusalSessionFeeConfirmed": "This statement is confirmed. Correct it on the next one",
+  "@refusalSessionFeeConfirmed": {
+    "description": "refusal DKO18 statement_confirmed"
+  },
+  "refusalSessionFeeCorrectedElsewhere": "Another open statement already corrects this session",
+  "@refusalSessionFeeCorrectedElsewhere": {
+    "description": "refusal DKO18 corrected_elsewhere"
+  },
+  "refusalSessionFeeEntry": "Check the amount, the dates and the text",
+  "@refusalSessionFeeEntry": {
+    "description": "refusal DKO18 basis, amount, dates, label, line_kind, period_missing"
+  },
+  "refusalSessionFeeInvoice": "Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses",
+  "@refusalSessionFeeInvoice": {
+    "description": "refusal DKO18 invoice_other_supplier, invoice_not_live, invoice_linked, invoice_currency, invoice_paid"
+  },
+  "refusalSessionFeeInvoiceApproved": "The approved invoice of this statement cannot be exchanged",
+  "@refusalSessionFeeInvoiceApproved": {
+    "description": "refusal DKO18 document_approved"
+  },
+  "refusalSessionFeeNegative": "A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note",
+  "@refusalSessionFeeNegative": {
+    "description": "refusal DKO18 negative_total"
+  },
+  "refusalSessionFeeNoTeacher": "No freelance teacher works through this supplier",
+  "@refusalSessionFeeNoTeacher": {
+    "description": "refusal DKO18 supplier_without_teacher"
+  },
+  "refusalSessionFeeNotFreelance": "Only a freelance or supplied teacher earns a fee, not an employee or the owner",
+  "@refusalSessionFeeNotFreelance": {
+    "description": "refusal DKO18 engagement_not_freelance"
+  },
+  "refusalSessionFeeNothingToCorrect": "This session was already stated at that fee",
+  "@refusalSessionFeeNothingToCorrect": {
+    "description": "refusal DKO18 nothing_to_correct"
+  },
+  "refusalSessionFeeOther": "The fee was refused",
+  "@refusalSessionFeeOther": {
+    "description": "refusal DKO18 a reason this app does not know"
+  },
+  "refusalSessionFeePeriod": "This period is not over yet",
+  "@refusalSessionFeePeriod": {
+    "description": "refusal DKO18 period_future, period_running"
+  },
+  "refusalSessionFeeRuleOverlap": "Another rule for the same work already runs on one of these days. End it first",
+  "@refusalSessionFeeRuleOverlap": {
+    "description": "refusal DKO18 rule_overlap"
+  },
+  "refusalSessionFeeRuleUsed": "A confirmed statement was made with this rule. End it and add a new one",
+  "@refusalSessionFeeRuleUsed": {
+    "description": "refusal DKO18 rule_used"
+  },
+  "refusalSessionFeeSupplierArchived": "This supplier is archived. Restore it first",
+  "@refusalSessionFeeSupplierArchived": {
+    "description": "refusal DKO18 supplier_archived"
+  },
+  "refusalSessionFeeToSettle": "Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement",
+  "@refusalSessionFeeToSettle": {
+    "description": "refusal DKO18 to_settle"
+  },
+  "refusalSessionFeeUnknown": "This is no longer here. Open the fees again and choose once more",
+  "@refusalSessionFeeUnknown": {
+    "description": "refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business"
   },
   "refusalSessionFreezeOverlap": "These dates overlap a freeze of the same pass.",
   "@refusalSessionFreezeOverlap": {
@@ -56445,6 +56581,15 @@
   "reservationCalendarFileWhen": "When",
   "@reservationCalendarFileWhen": {
     "description": "#1643 calendar file: reservationCalendarFileWhen"
+  },
+  "reservationCancelQuestion": "Cancel {what}?",
+  "@reservationCancelQuestion": {
+    "description": "The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
   "reservationCancelledSnack": "Reservation cancelled.",
   "@reservationCancelledSnack": {
@@ -61741,6 +61886,18 @@
   "@settingChoiceCounterFiscalObligationRegister": {
     "description": "#5230 the counter.fiscal_obligation choice register_required"
   },
+  "settingChoiceSessionsFeeOnConfirmAwait": "Wait for the teacher’s invoice",
+  "@settingChoiceSessionsFeeOnConfirmAwait": {
+    "description": "the choice await of the setting sessions.fee_on_confirm"
+  },
+  "settingChoiceSessionsFeeOnConfirmGenerate": "Make the bill to approve",
+  "@settingChoiceSessionsFeeOnConfirmGenerate": {
+    "description": "the choice generate of the setting sessions.fee_on_confirm"
+  },
+  "settingChoiceSessionsFeePeriodMonth": "A month",
+  "@settingChoiceSessionsFeePeriodMonth": {
+    "description": "the choice month of the setting sessions.fee_period"
+  },
   "settingChoiceSessionsJoinModeDirect": "Book a place",
   "@settingChoiceSessionsJoinModeDirect": {
     "description": "choice of sessions.join_mode: a place is booked"
@@ -62454,6 +62611,14 @@
   "settingHintSessionsClassReholdCooldownMinutes": "How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.",
   "@settingHintSessionsClassReholdCooldownMinutes": {
     "description": "The hint of the wait before the same class is held again."
+  },
+  "settingHintSessionsFeeOnConfirm": "Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.",
+  "@settingHintSessionsFeeOnConfirm": {
+    "description": "what the setting sessions.fee_on_confirm does"
+  },
+  "settingHintSessionsFeePeriod": "The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.",
+  "@settingHintSessionsFeePeriod": {
+    "description": "what the setting sessions.fee_period does"
   },
   "settingHintSessionsGuestPurchases": "Lets any signed-in person buy a pass for a class open to all accounts. They confirm their details for the invoice and become a customer of the business, never a member. Off: members only.",
   "@settingHintSessionsGuestPurchases": {
@@ -63227,6 +63392,14 @@
   "settingLabelSessionsClassReholdCooldownMinutes": "Classes: wait before holding a class again",
   "@settingLabelSessionsClassReholdCooldownMinutes": {
     "description": "The setting: the minutes a person waits before holding any class again after one of their unpaid holds ended."
+  },
+  "settingLabelSessionsFeeOnConfirm": "Teachers’ fees: when a statement is confirmed",
+  "@settingLabelSessionsFeeOnConfirm": {
+    "description": "the name of the setting sessions.fee_on_confirm"
+  },
+  "settingLabelSessionsFeePeriod": "Teachers’ fees: one statement for",
+  "@settingLabelSessionsFeePeriod": {
+    "description": "the name of the setting sessions.fee_period"
   },
   "settingLabelSessionsGuestPurchases": "Classes: sell passes to people who are not members",
   "@settingLabelSessionsGuestPurchases": {
@@ -65408,6 +65581,10 @@
   "setupNotificationsEventReservationCancelled": "A booking was removed by someone else",
   "@setupNotificationsEventReservationCancelled": {
     "description": "#3485 setupNotificationsEvent: the label for case 'reservation_cancelled'."
+  },
+  "setupNotificationsEventReservationChanged": "A booking was changed by someone else",
+  "@setupNotificationsEventReservationChanged": {
+    "description": "#3485 setupNotificationsEvent: the label for case 'reservation_changed'."
   },
   "setupNotificationsLeadFixed": "The check-in reminder appears {lead} before a booking starts.",
   "@setupNotificationsLeadFixed": {

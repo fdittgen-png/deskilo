@@ -301,11 +301,10 @@ StoredRecording recoverRecordingLog(
   }
   final json = {
     'format': taskRecordingFormat,
-    'schema_version': steps.any((s) => s is Map && s.containsKey('page'))
-        ? 3
-        : head['values'] == true
-        ? 2
-        : 1,
+    'schema_version': schemaVersionFor(
+      pages: steps.map((s) => s is Map ? s['page'] as String? : null),
+      capturesValues: head['values'] == true,
+    ),
     'action_contract_version': head['contract'],
     'platform': head['platform'],
     'kind': RecordingKind.source.wire,

@@ -42,6 +42,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
   en: {
     pending_request: "Someone needs your confirmation.",
     reservation_cancelled: "A reservation was removed by an admin.",
+    reservation_changed: "One of your bookings was changed.",
     member_note: "You have a new message.",
     // #2216 -- someone named you in a group conversation.
     member_mention: "You were mentioned in a conversation.",
@@ -73,6 +74,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
   fr: {
     pending_request: "Quelqu'un attend votre confirmation.",
     reservation_cancelled: "Une réservation a été retirée par un admin.",
+    reservation_changed: "Une de vos réservations a été modifiée.",
     member_note: "Vous avez un nouveau message.",
     member_mention: "Vous avez été mentionné dans une conversation.",
     invoice_reminder: "Un rappel de paiement vous attend.",
@@ -95,6 +97,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
   de: {
     pending_request: "Jemand wartet auf Ihre Bestätigung.",
     reservation_cancelled: "Eine Reservierung wurde von einem Admin entfernt.",
+    reservation_changed: "Eine Ihrer Buchungen wurde geändert.",
     member_note: "Sie haben eine neue Nachricht.",
     member_mention: "Sie wurden in einer Unterhaltung erwähnt.",
     invoice_reminder: "Eine Zahlungserinnerung wartet auf Sie.",
@@ -117,6 +120,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
   es: {
     pending_request: "Alguien necesita su confirmación.",
     reservation_cancelled: "Un admin eliminó una reserva.",
+    reservation_changed: "Se ha cambiado una de sus reservas.",
     member_note: "Tiene un mensaje nuevo.",
     member_mention: "Le han mencionado en una conversación.",
     invoice_reminder: "Tiene un recordatorio de pago.",
@@ -139,6 +143,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
   it: {
     pending_request: "Qualcuno attende la sua conferma.",
     reservation_cancelled: "Una prenotazione è stata rimossa da un admin.",
+    reservation_changed: "Una delle sue prenotazioni è stata modificata.",
     member_note: "Ha un nuovo messaggio.",
     member_mention: "È stato menzionato in una conversazione.",
     invoice_reminder: "La attende un promemoria di pagamento.",
@@ -687,7 +692,7 @@ async function deliver(
     // Load the event ourselves — never trust the caller's content.
     const { data: event } = await supabase
       .from("events")
-      .select("id, workspace_id, type, action, status, actor_member_id, subject_member_id")
+      .select("id, workspace_id, type, action, status, actor_member_id, subject_member_id, payload")
       .eq("id", event_id)
       .maybeSingle();
     if (!event) return null;
@@ -696,6 +701,9 @@ async function deliver(
       ? "pending_request"
       : event.type === "reservation" && event.action === "cancelled"
       ? "reservation_cancelled"
+      // the desk changed somebody's booking: only such a change says where and when it stood
+      : event.type === "reservation" && event.action === "modified" && event.payload?.moved_from
+      ? "reservation_changed"
       : event.type === "invoice_reminder"
       ? "invoice_reminder"
       : event.type === "invoice_issued"

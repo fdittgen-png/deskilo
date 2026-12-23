@@ -4,6 +4,8 @@
 // page is worked out from an explicit reference or legacy context. The link
 // remains usable, and an already-open form is preserved when highlighting.
 import 'package:deskilo/features/task_recorder/domain/action_registry.dart';
+import 'package:deskilo/features/task_recorder/domain/recording_reference.dart'
+    show guideEntryOf;
 import 'package:deskilo/features/task_recorder/guide/guide_session.dart';
 import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_host.dart';
 import 'package:deskilo/features/task_recorder/presentation/guide_host/guide_step_text.dart';
@@ -40,7 +42,7 @@ void main() {
       expect(guideStepRoute([open, tap], open), '/me');
     });
 
-    test('a page that needs an id opens its chooser; no invented destination '
+    test('a page that needs an id stays that page; no invented destination '
         'before any page', () {
       final open = _step(
         'g1',
@@ -48,7 +50,8 @@ void main() {
         target: '/member/:memberId',
       );
       final tap = _step('g2', RecorderActions.uiTap, target: 'demo-save');
-      expect(guideStepRoute([open, tap], tap), '/members');
+      expect(guideStepRoute([open, tap], tap), '/member/:memberId');
+      expect(guideEntryOf('/member/:memberId'), '/members');
       expect(guideStepRoute([tap], tap), isNull);
     });
 

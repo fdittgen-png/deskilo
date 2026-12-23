@@ -179,11 +179,12 @@
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Nada cambia hasta <strong>Guardar</strong>. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.</li>
-<li><strong>Espacio de coworking</strong> no propone nada: el espacio se queda como estaba.</li>
+<li><strong>Espacio de coworking</strong> propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.</li>
 <li>Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en <strong>Funciones</strong>.</li>
-<li>Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.</li>
-<li>Un <strong>Estudio</strong>, una <strong>Consulta</strong> y un <strong>Salón</strong> proponen además <strong>Clases y citas</strong> y <strong>Bonos de sesiones</strong>. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas (<a href="es.html">Ofrecido como sesión</a>).</li>
-<li>Con <strong>Clases y citas</strong>, los miembros reservan las clases del horario (<a href="es.html#user.sessions.booking">Clases</a>) y cursos completos, cada uno con su título, su número de sesiones y su precio (<a href="es.html#user.sessions.timetable.course">Un curso en el horario</a>); la reserva de una cita suelta no forma parte de esta versión. Con <strong>Bonos de sesiones</strong>, la caja vende bonos, pruebas y sesiones sueltas (<a href="es.html">Bonos y membresías</a>); venderlos en factura o pagarlos en línea no forma parte de esta versión.</li>
+<li>Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, <strong>Clientes facturados</strong>, facturas del mes y <strong>Facturas independientes</strong>, <strong>Facturas rectificativas</strong>, <strong>Gestión del IVA</strong>, <strong>Compras</strong> y <strong>Suministros desde gastos</strong>. <strong>Estudio</strong>, <strong>Consulta</strong>, <strong>Salón</strong> y <strong>Empresa de servicios</strong> obtienen además pago en línea, mensajes y una página pública.</li>
+<li><strong>Estudio</strong>, <strong>Consulta</strong> y <strong>Salón</strong> proponen además <strong>Clases y citas</strong>, <strong>Bonos de sesiones</strong>, <strong>Citas</strong> y <strong>Avisos de sesión</strong>; un estudio, también <strong>Clases bajo solicitud</strong> y <strong>Reservas de salas</strong>. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas (<a href="es.html">Ofrecido como sesión</a>).</li>
+<li>Con <strong>Clases y citas</strong>, los miembros reservan las clases del horario (<a href="es.html#user.sessions.booking">Clases</a>), cursos completos, cada uno con su título, su número de sesiones y su precio (<a href="es.html#user.sessions.timetable.course">Un curso en el horario</a>), y, con <strong>Citas</strong>, una hora libre (<a href="es.html#user.sessions.appointments">Citas</a>); también puede reservar para un cliente (<a href="es.html#user.sessions.book-for-client">Reservar para un cliente</a>). Con <strong>Bonos de sesiones</strong>, vende bonos, pruebas y sesiones sueltas con su factura (<a href="es.html">Bonos y membresías</a>).</li>
+<li><strong>Profesional independiente</strong> y <strong>Empresa de servicios</strong> proponen además <strong>Presupuestos de clientes</strong> y <strong>Seguimiento de servicios</strong>. <strong>Tienda</strong> propone su stock, sus pedidos y su caja. La caja (<strong>Tickets de caja</strong>, <strong>Sesiones de caja y cierre del día</strong>) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="es.html">¿Qué tipo de negocio es? (Guía de usuario)</a> · <a href="es.html#user.features.processes">Activar o desactivar procesos enteros</a></p>
 </div></article><article class="section no-media" id="setup.kind.without-places" data-roles="owner coowner"><header><h3>Lo que un negocio sin plazas no recibe <a class="permalink" href="#setup.kind.without-places" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-coowner">Copropietario</span></div></header><div class="body"><p>Lleva una consulta, un estudio, un salón, un negocio de profesional independiente u otra empresa de servicios y quiere saber qué pasos no son para usted. Un tipo sin plazas desactiva todo lo relativo a plazas: asientos, plano, quiosco, salas.</p>
@@ -1378,7 +1379,7 @@
 <tbody>
 <tr>
 <td><strong>Sedes</strong></td>
-<td>Varias direcciones, cada una con su propio registro.</td>
+<td>Varias direcciones, cada una con su propio registro, con o sin plazas.</td>
 <td>Al menos una sede</td>
 <td>Propietario</td>
 </tr>
@@ -2810,8 +2811,15 @@
 </tr>
 <tr>
 <td>Reservas</td>
-<td>Un administrador elimina o anula una reserva</td>
+<td>Un administrador cancela la reserva de otra persona</td>
 <td>Al miembro desplazado y a todos los administradores y propietarios activos excepto quien actuó. Texto: «Un administrador ha eliminado una reserva.»</td>
+<td>Flujo; push</td>
+<td>Desactivar el push en el dispositivo</td>
+</tr>
+<tr>
+<td>Reservas</td>
+<td>Quien gestiona las reservas cambia el lugar o el horario de la reserva de otra persona</td>
+<td>Al miembro que la tiene. Texto: «Se ha cambiado una de sus reservas.»</td>
 <td>Flujo; push</td>
 <td>Desactivar el push en el dispositivo</td>
 </tr>
