@@ -25345,6 +25345,12 @@ abstract class AppLocalizations {
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
 
+  /// Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}'**
+  String eventsDecisionsHidden(int count);
+
   /// Empty state of the Events tab
   ///
   /// In en, this message translates to:
@@ -25357,11 +25363,29 @@ abstract class AppLocalizations {
   /// **'All'**
   String get eventsFilterAll;
 
-  /// Header above pinned pending-confirmation cards (spec §8)
+  /// The button in front of the filter chips of the alerts; {count} is how many chips are on.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for your confirmation'**
+  /// **'{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}'**
+  String eventsFilterButton(int count);
+
+  /// How many alerts are new to the reader: under the title of the folded section of requests that wait for others, and in the bar when there is nothing to decide.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} new} other{{count} new}}'**
+  String eventsNewCount(int count);
+
+  /// Header of the first section of the alerts: the requests this person has to decide
+  ///
+  /// In en, this message translates to:
+  /// **'To decide'**
   String get eventsPendingHeader;
+
+  /// Title of the folded section of the alerts with the requests that wait for somebody else, and how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Waiting for others ({count})} other{Waiting for others ({count})}}'**
+  String eventsWaitingForOthers(int count);
 
   /// #4512 expense categories: expenseCategoriesEmpty
   ///
@@ -50888,6 +50912,48 @@ abstract class AppLocalizations {
   /// **'Ungroup'**
   String get notifUngroup;
 
+  /// Settings, state of the notifications on this device: DesKilo runs in a browser that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser does not show notifications for DesKilo'**
+  String get notificationsOffBrowser;
+
+  /// Under that line where the browser was not asked yet: what the button Allow does.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Allow; the browser then asks you once.'**
+  String get notificationsOffBrowserAsk;
+
+  /// Under that line where the browser was told no: it does not ask again, and where its own setting is.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.'**
+  String get notificationsOffBrowserRefused;
+
+  /// Settings, state of the notifications on this device: DesKilo installed on a computer that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer does not show notifications for DesKilo'**
+  String get notificationsOffDesktop;
+
+  /// Under that line: where a computer keeps the setting; not every one lists the app.
+  ///
+  /// In en, this message translates to:
+  /// **'If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.'**
+  String get notificationsOffDesktopHint;
+
+  /// Settings, state of the notifications on this device: an iPhone or iPad that shows none.
+  ///
+  /// In en, this message translates to:
+  /// **'This iPhone or iPad does not show notifications for DesKilo'**
+  String get notificationsOffIphone;
+
+  /// Under that line: the path to the setting on an iPhone or iPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow them in Settings → Notifications → DesKilo.'**
+  String get notificationsOffIphoneHint;
+
   /// Settings warning when Android suppresses the app's notifications (#436)
   ///
   /// In en, this message translates to:
@@ -62010,6 +62076,12 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get recordsMoreActions;
 
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for {name}'**
+  String recordsMoreActionsFor(String name);
+
   /// #3606 records table
   ///
   /// In en, this message translates to:
@@ -62034,11 +62106,23 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 selected} other{{count} selected}}'**
   String recordsSelected(int count);
 
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get recordsShowAll;
+
   /// #3606 records table
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{1 shown} other{{count} shown}}'**
   String recordsShown(int count);
+
+  /// a records table: how many rows the filter leaves of all of them [not a count: shown]
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·'**
+  String recordsShownFiltered(int shown, int count, String filter);
 
   /// #3606 records table
   ///
@@ -68555,6 +68639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This record cannot be opened: it does not exist or you may not read it.'**
   String get searchRecordUnreadable;
+
+  /// a records table or a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the text'**
+  String get searchTextClear;
 
   /// #903 seat day timeline: seatDayAhead
   ///
@@ -94303,7 +94393,7 @@ abstract class AppLocalizations {
   /// Shown as the text in shell app bar (app), and 1 other place. Placeholders: {updates} (int), {pending} (int).
   ///
   /// In en, this message translates to:
-  /// **'{updates, plural, one{1 new update} other{{updates} new updates}} · {pending, plural, one{1 awaiting your decision} other{{pending} awaiting your decision}}'**
+  /// **'{pending, plural, one{{pending} to decide} other{{pending} to decide}}, {updates, plural, one{{updates} new} other{{updates} new}}'**
   String uxAttentionSummary(int updates, int pending);
 
   /// Shown as the text in booking review summary (reservations): half-days left in the member's monthly allowance.
@@ -96100,6 +96190,12 @@ abstract class AppLocalizations {
   /// **'A rate needs a name.'**
   String get vatRateNameRequired;
 
+  /// VAT page, under the title of a rate: the name as it is stored, which invoices and other documents print.
+  ///
+  /// In en, this message translates to:
+  /// **'On documents: {name}'**
+  String vatRateOnDocuments(String name);
+
   /// Rate percentage field
   ///
   /// In en, this message translates to:
@@ -97599,10 +97695,10 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get wizardStepClose;
 
-  /// Shown as the text in wizard progress (core).
+  /// Said by a screen reader after the name and the place of a step of a wizard that is done, in the middle of a sentence.
   ///
   /// In en, this message translates to:
-  /// **'Completed'**
+  /// **'completed'**
   String get wizardStepCompleted;
 
   /// Shown as a text in wizard context (money).
@@ -97610,6 +97706,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Issue'**
   String get wizardStepIssue;
+
+  /// Said by a screen reader after the name and the place of the step of a wizard that is on the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'open now'**
+  String get wizardStepOpen;
+
+  /// Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it. The number arrives formatted: a place in the row, not a count.
+  ///
+  /// In en, this message translates to:
+  /// **'opens after step {number}'**
+  String wizardStepOpensAfter(String number);
+
+  /// Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma. Both numbers arrive formatted: places in the row, not counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, step {number} of {total}'**
+  String wizardStepPlace(String step, String number, String total);
 
   /// Shown as a text in wizard context (money).
   ///
@@ -97629,10 +97743,10 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get wizardStepSend;
 
-  /// Shown as the text in wizard progress (core).
+  /// Said by a screen reader after the name and the place of a step of a wizard that was left out, in the middle of a sentence.
   ///
   /// In en, this message translates to:
-  /// **'Skipped — suggested settings'**
+  /// **'skipped, suggested settings'**
   String get wizardStepSkipped;
 
   /// Shown as a text in wizard context (money), and 1 other place.
@@ -97640,12 +97754,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary'**
   String get wizardStepSummary;
-
-  /// Shown as the text in wizard progress (core).
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet'**
-  String get wizardStepUnavailable;
 
   /// Shown as the text in wizard scaffold (core).
   ///

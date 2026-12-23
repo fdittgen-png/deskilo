@@ -347,6 +347,7 @@ class _Profiles extends ConsumerWidget {
       error: read.error,
       onRetry: () => ref.invalidate(paymentTermProfilesProvider(workspaceId)),
       keyOf: (p) => p.id,
+      nameOf: (p) => paymentTermProfileName(l10n, p),
       searchText: (p) => paymentTermProfileName(l10n, p),
       onOpen: (p) {
         if (!p.retired) unawaited(_Editor.open(context, ref, workspaceId, currency, p));

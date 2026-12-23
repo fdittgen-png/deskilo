@@ -58,4 +58,7 @@ class DeferredNotificationService implements NotificationService {
   @override
   Future<bool?> notificationsEnabled() =>
       _inner?.notificationsEnabled() ?? Future.value(false);
+
+  @override
+  Future<bool> canAskForPermission() => _inner?.canAskForPermission() ?? Future.value(false);
 }

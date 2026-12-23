@@ -3,6 +3,7 @@
 // #3606 — the records table's controller on its own: whatever changes (the
 // query, the rows, the chips), the selection never holds a row the table
 // does not show, and a row taken away by a reload is counted.
+import 'package:deskilo/core/ui/kit/records_table_controller.dart';
 import 'package:deskilo/core/ui/kit/records_table_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 

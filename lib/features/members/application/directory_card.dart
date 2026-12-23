@@ -22,7 +22,6 @@ class DirectoryCard {
   const DirectoryCard({
     required this.member,
     required this.name,
-    this.email = '',
     required this.isSelf,
     required this.profile,
     required this.presence,
@@ -35,9 +34,6 @@ class DirectoryCard {
   final Member member;
   final String name;
 
-  /// The member's email — non-empty only for admin/owner viewers
-  /// (#410, member_emails RPC); '' renders nothing.
-  final String email;
   final bool isSelf;
   final Profile? profile;
   final DirectoryPresence presence;
@@ -69,9 +65,9 @@ class DirectoryCard {
 
   bool get hasChips => showsPresence || showsReservation;
 
-  /// The row's subtitle: email, status line or chips.
-  bool get hasSubtitle =>
-      hasChips || statusText.isNotEmpty || email.isNotEmpty;
+  /// The row's subtitle: status line or chips. Never the address: a list is
+  /// shown to others with the screen, and the person's own page holds it.
+  bool get hasSubtitle => hasChips || statusText.isNotEmpty;
 
   DirectoryRole get role => member.isOwner
       ? DirectoryRole.owner

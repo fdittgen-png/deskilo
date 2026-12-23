@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/row_menu.dart';
+import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/presentation/widgets/conversation_thread.dart' show showConversationThread;
@@ -122,14 +123,12 @@ class _UnifiedInboxState extends ConsumerState<UnifiedInboxView> {
                 AppSpacing.md,
                 0,
               ),
-              child: TextField(
-                key: const ValueKey('unified-inbox-search-field'),
+              child: AppSearchField(
+                fieldKey: const ValueKey('unified-inbox-search-field'),
+                clearKey: const ValueKey('unified-inbox-search-clear'),
                 autofocus: true,
+                hint: l10n.messageSearchTitle,
                 onChanged: (value) => setState(() => _query = value),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: l10n.messageSearchTitle,
-                ),
               ),
             ),
           Expanded(

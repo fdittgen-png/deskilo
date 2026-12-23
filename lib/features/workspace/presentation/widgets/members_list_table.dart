@@ -33,8 +33,8 @@ class MembersListTable extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final names = ref.watch(memberNamesProvider).value ?? const <String, String>{}; // empty-ok: an unread name shows blank
-    // Admin surface (#410): non-admin callers get {} from the server.
-    final emails = ref.watch(memberEmailsProvider).value ?? const <String, String>{}; // empty-ok: no address to show
+    // For the search only, never a word of a row. Non-admin callers get {} from the server.
+    final emails = ref.watch(memberEmailsProvider).value ?? const <String, String>{}; // empty-ok: no address to search by
     // #628 -- the workspace default the per-member permission overrides.
     final policies = ref.watch(bookingPoliciesProvider).value ?? const BookingPolicies();
     String name(Member m) => names[m.id] ?? '';
@@ -86,7 +86,7 @@ class MembersListTable extends ConsumerWidget {
         subtitle: Wrap(
           spacing: AppSpacing.sm,
           children: [
-            ...memberListChips(context, m, emails[m.id] ?? '', policies),
+            ...memberListChips(context, m, policies),
             if (memberPartyLabel(l10n, partyOf(m)) case final party?) Text(party),
             for (final word in _roleWords(l10n, m)) Text(word),
           ],

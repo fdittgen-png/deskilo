@@ -19,6 +19,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../ux/experience_guards.dart';
@@ -100,18 +101,68 @@ Set<String> _headers(WidgetTester tester) => {
     if (find.text(label.toUpperCase()).evaluate().isNotEmpty) label,
 };
 
+/// Waits for the page to settle after the person's [act].
+Future<void> _settled(WidgetTester tester, Future<void> act) async {
+  await act;
+  await tester.pumpAndSettle();
+}
+
+/// A member of the table, as a row at the desk or a card on a phone.
+Finder _row(String id) => find.byWidgetPredicate(
+  (w) =>
+      w.key == ValueKey('records-row-$id') ||
+      w.key == ValueKey('records-card-$id'),
+);
+
 void main() {
-  testWidgets('the owner sees the e-mail, the plan fee and the open amount', (
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('the owner sees the plan fee and the open amount', (
     tester,
   ) async {
     await _open(tester, owner: true);
-    expect(_headers(tester), {
-      'E-mail',
-      'Plan fee',
-      'Open',
-      'Plan and share',
+    expect(_headers(tester), {'Plan fee', 'Open', 'Plan and share'});
+  });
+
+  // The list is shown to others with the screen: no address stands in it.
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('at ${width.toInt()} px no address stands in the list, and a '
+        'search by address finds the person', (tester) async {
+      await _open(tester, owner: true, size: Size(width, 900));
+      expect(_row('member-2'), findsOneWidget);
+      expect(find.textContaining('@'), findsNothing);
+      await _settled(tester, tester.enterText(
+        find.byKey(const ValueKey('records-filter')),
+        'bob@',
+      ));
+      expect(_row('member-2'), findsOneWidget);
+      expect(_row('member-3'), findsNothing);
     });
+  }
+
+  testWidgets('a person switches the address column on for themselves, and '
+      'the table keeps that', (tester) async {
+    await _open(tester, owner: true);
+    expect(_headers(tester), isNot(contains('E-mail')));
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-columns'))));
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-column-email')).first));
+    expect(_headers(tester), contains('E-mail'));
     expect(find.text('bob@example.test'), findsOneWidget);
+
+    // A new start of the app on this device reads the choice back.
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, owner: true);
+    expect(find.text('bob@example.test'), findsOneWidget);
+  });
+
+  testWidgets('who hid the address column before it was off at first does '
+      'not see it now', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'records_columns_members': 'email,visit',
+    });
+    await _open(tester, owner: true);
+    expect(_headers(tester), isNot(contains('E-mail')));
+    expect(find.textContaining('@'), findsNothing);
   });
 
   testWidgets('a member manager without money rights has no such columns', (
@@ -126,8 +177,7 @@ void main() {
 
   testWidgets('the Pending chip keeps the pending member only', (tester) async {
     await _open(tester, owner: true);
-    await tester.tap(find.byKey(const ValueKey('records-chip-pending')));
-    await tester.pumpAndSettle();
+    await _settled(tester, tester.tap(find.byKey(const ValueKey('records-chip-pending'))));
     expect(find.byKey(const ValueKey('records-row-member-3')), findsOneWidget);
     expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
   });

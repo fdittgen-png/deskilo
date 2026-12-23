@@ -21991,6 +21991,15 @@
       }
     }
   },
+  "eventsDecisionsHidden": "{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}",
+  "@eventsDecisionsHidden": {
+    "description": "Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eventsEmpty": "No events yet.",
   "@eventsEmpty": {
     "description": "Empty state of the Events tab"
@@ -21999,9 +22008,36 @@
   "@eventsFilterAll": {
     "description": "Type filter chip showing every event type"
   },
-  "eventsPendingHeader": "Waiting for your confirmation",
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "@eventsFilterButton": {
+    "description": "The button in front of the filter chips of the alerts; {count} is how many chips are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsNewCount": "{count, plural, one{{count} new} other{{count} new}}",
+  "@eventsNewCount": {
+    "description": "How many alerts are new to the reader: under the title of the folded section of requests that wait for others, and in the bar when there is nothing to decide.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsPendingHeader": "To decide",
   "@eventsPendingHeader": {
-    "description": "Header above pinned pending-confirmation cards (spec §8)"
+    "description": "Header of the first section of the alerts: the requests this person has to decide"
+  },
+  "eventsWaitingForOthers": "{count, plural, one{Waiting for others ({count})} other{Waiting for others ({count})}}",
+  "@eventsWaitingForOthers": {
+    "description": "Title of the folded section of the alerts with the requests that wait for somebody else, and how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "expenseCategoriesEmpty": "No category yet.",
   "@expenseCategoriesEmpty": {
@@ -43151,6 +43187,34 @@
   "@notifUngroup": {
     "description": "Shown as a tooltip in events screen (events)."
   },
+  "notificationsOffBrowser": "This browser does not show notifications for DesKilo",
+  "@notificationsOffBrowser": {
+    "description": "Settings, state of the notifications on this device: DesKilo runs in a browser that shows none."
+  },
+  "notificationsOffBrowserAsk": "Tap Allow; the browser then asks you once.",
+  "@notificationsOffBrowserAsk": {
+    "description": "Under that line where the browser was not asked yet: what the button Allow does."
+  },
+  "notificationsOffBrowserRefused": "The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.",
+  "@notificationsOffBrowserRefused": {
+    "description": "Under that line where the browser was told no: it does not ask again, and where its own setting is."
+  },
+  "notificationsOffDesktop": "This computer does not show notifications for DesKilo",
+  "@notificationsOffDesktop": {
+    "description": "Settings, state of the notifications on this device: DesKilo installed on a computer that shows none."
+  },
+  "notificationsOffDesktopHint": "If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.",
+  "@notificationsOffDesktopHint": {
+    "description": "Under that line: where a computer keeps the setting; not every one lists the app."
+  },
+  "notificationsOffIphone": "This iPhone or iPad does not show notifications for DesKilo",
+  "@notificationsOffIphone": {
+    "description": "Settings, state of the notifications on this device: an iPhone or iPad that shows none."
+  },
+  "notificationsOffIphoneHint": "Allow them in Settings → Notifications → DesKilo.",
+  "@notificationsOffIphoneHint": {
+    "description": "Under that line: the path to the setting on an iPhone or iPad."
+  },
   "notificationsSystemOff": "Android is blocking DesKilo notifications",
   "@notificationsSystemOff": {
     "description": "Settings warning when Android suppresses the app's notifications (#436)"
@@ -52441,6 +52505,15 @@
   "@recordsMoreActions": {
     "description": "#3606 records table"
   },
+  "recordsMoreActionsFor": "More actions for {name}",
+  "@recordsMoreActionsFor": {
+    "description": "a records table or a search field",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "recordsPartlyRead": "{loaded, plural, one{1 loaded — not everything is read yet} other{{loaded} loaded — not everything is read yet}}",
   "@recordsPartlyRead": {
     "description": "#3606 records table",
@@ -52472,12 +52545,31 @@
       }
     }
   },
+  "recordsShowAll": "Show all",
+  "@recordsShowAll": {
+    "description": "a records table or a search field"
+  },
   "recordsShown": "{count, plural, one{1 shown} other{{count} shown}}",
   "@recordsShown": {
     "description": "#3606 records table",
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "recordsShownFiltered": "{count, plural, one{{shown} of 1 shown} other{{shown} of {count} shown}} · filter: {filter} ·",
+  "@recordsShownFiltered": {
+    "description": "a records table: how many rows the filter leaves of all of them [not a count: shown]",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "filter": {
+        "type": "String"
       }
     }
   },
@@ -57709,6 +57801,10 @@
   "searchRecordUnreadable": "This record cannot be opened: it does not exist or you may not read it.",
   "@searchRecordUnreadable": {
     "description": "#3610 search (Ctrl/Cmd+K): searchRecordUnreadable"
+  },
+  "searchTextClear": "Clear the text",
+  "@searchTextClear": {
+    "description": "a records table or a search field"
   },
   "seatDayAhead": "Ahead",
   "@seatDayAhead": {
@@ -78872,7 +78968,7 @@
   "@uxAlertsFilterEmpty": {
     "description": "Shown as the text in events screen (events)."
   },
-  "uxAttentionSummary": "{updates, plural, one{1 new update} other{{updates} new updates}} · {pending, plural, one{1 awaiting your decision} other{{pending} awaiting your decision}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} to decide} other{{pending} to decide}}, {updates, plural, one{{updates} new} other{{updates} new}}",
   "@uxAttentionSummary": {
     "description": "Shown as the text in shell app bar (app), and 1 other place. Placeholders: {updates} (int), {pending} (int).",
     "placeholders": {
@@ -80288,6 +80384,15 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "On documents: {name}",
+  "@vatRateOnDocuments": {
+    "description": "VAT page, under the title of a rate: the name as it is stored, which invoices and other documents print.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "vatRatePercentField": "Rate %",
   "@vatRatePercentField": {
     "description": "Rate percentage field"
@@ -81602,13 +81707,41 @@
   "@wizardStepClose": {
     "description": "Shown as a text in wizard context (money)."
   },
-  "wizardStepCompleted": "Completed",
+  "wizardStepCompleted": "completed",
   "@wizardStepCompleted": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is done, in the middle of a sentence."
   },
   "wizardStepIssue": "Issue",
   "@wizardStepIssue": {
     "description": "Shown as a text in wizard context (money)."
+  },
+  "wizardStepOpen": "open now",
+  "@wizardStepOpen": {
+    "description": "Said by a screen reader after the name and the place of the step of a wizard that is on the screen."
+  },
+  "wizardStepOpensAfter": "opens after step {number}",
+  "@wizardStepOpensAfter": {
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it. The number arrives formatted: a place in the row, not a count.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStepPlace": "{step}, step {number} of {total}",
+  "@wizardStepPlace": {
+    "description": "Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma. Both numbers arrive formatted: places in the row, not counts.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "wizardStepRemind": "Remind",
   "@wizardStepRemind": {
@@ -81622,17 +81755,13 @@
   "@wizardStepSend": {
     "description": "Shown as a text in wizard context (money)."
   },
-  "wizardStepSkipped": "Skipped — suggested settings",
+  "wizardStepSkipped": "skipped, suggested settings",
   "@wizardStepSkipped": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that was left out, in the middle of a sentence."
   },
   "wizardStepSummary": "Summary",
   "@wizardStepSummary": {
     "description": "Shown as a text in wizard context (money), and 1 other place."
-  },
-  "wizardStepUnavailable": "Not available yet",
-  "@wizardStepUnavailable": {
-    "description": "Shown as the text in wizard progress (core)."
   },
   "wizardSubmitting": "Submitting",
   "@wizardSubmitting": {
