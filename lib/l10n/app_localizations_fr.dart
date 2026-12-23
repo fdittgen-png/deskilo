@@ -32034,7 +32034,7 @@ class AppLocalizationsFr extends AppLocalizations {
       days,
       locale: localeName,
       other: 'En retard de $days jours',
-      one: 'En retard de 1 jour',
+      one: 'En retard de $days jour',
     );
     return '$_temp0';
   }
