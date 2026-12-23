@@ -3269,14 +3269,18 @@ Oggi ha reso un servizio a un cliente indicato (una consulenza, una lezione, un 
 
 **Passaggi**
 
-1. Apra **Fatture** e scelga **Fattura cliente senza mese**.
+1. Apra **Fatture**, tocchi **Nuova** e scelga **Fattura per beni o servizi**. L’altra scelta, **Fattura del mese di un membro**, vale per un mese di prenotazioni e servizi; se la sua azienda può usarne una sola, si apre subito.
 2. Scelga il **cliente**. L'elenco mostra prima i clienti da fatturare, poi i membri; da otto nomi in su può cercare per nome o città. **Nuovo cliente**, l'ultima riga, ne aggiunge uno e torna con quello già scelto. Nome, indirizzo e partita IVA compaiono poi sotto il campo e di nuovo sulla fattura verificata; **Modifica** apre la scheda da cui provengono. Indichi poi la data della prestazione e la scadenza.
-3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole.
+3. Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole. Un articolo porta il suo prezzo, **Il prezzo include l’imposta** e la sua aliquota. Sotto il prezzo è indicata l’origine: **Prezzo negoziato** con questo cliente o **Prezzo di listino**.
 4. Scelga **Verificare la fattura**. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.
 5. Scelga **Emettere la fattura** per confermare. La fattura viene numerata, conservata così come emessa e aperta.
 
 **Da sapere**
 
+- Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.
+- L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.
+- L’elenco **Unità** contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.
+- Il prezzo concordato con un cliente è letto se l’azienda usa preventivi o ordini; altrimenti la riga prende il prezzo di listino.
 - Lo stesso campo cliente si trova su un preventivo e su un ordine. Un **Cliente senza nome** non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.
 - La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.
 - Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.
