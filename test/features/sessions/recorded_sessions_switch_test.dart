@@ -99,7 +99,7 @@ class _Directory implements ClassDirectory {
     final gate = Completer<void>();
     reads.add(gate);
     await gate.future;
-    final start = DateTime.now().add(const Duration(days: 1));
+    final start = kTestNow.add(const Duration(days: 1));
     return ClassFeed(enabled: true, items: [
       ClassListing(
         id: 'c',

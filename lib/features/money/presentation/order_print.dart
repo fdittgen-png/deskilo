@@ -41,6 +41,7 @@ OrderRevision? orderDocumentRevision(CustomerOrder order) =>
 
 /// The address the share of an order says it is meant for: the one of the contact [header] names, else of the customer
 /// [party]; invented while the app is filmed. It is only shown, the person sharing chooses whom to write to.
+@visibleForTesting
 String? shownOrderShareAddress(WidgetRef ref, CustomerOrderHeader header, BillingParty? party) {
   final filming = ref.read(recordingPrivacyProvider);
   final shown = switch (header.contact) {

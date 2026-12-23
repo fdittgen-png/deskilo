@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
@@ -181,7 +182,7 @@ void main() {
     final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch());
     expect(find.textContaining('Jade'), findsWidgets);
 
-    port.failure = const PostgrestException(message: 'permission denied', code: '42501');
+    port.failure = const PostgrestException(message: 'permission denied', code: PgCode.insufficientPrivilege);
     await _readAgain(tester);
     expect(find.byType(ReadFailureBanner), findsWidgets);
     expect(find.textContaining('Jade'), findsNothing);
