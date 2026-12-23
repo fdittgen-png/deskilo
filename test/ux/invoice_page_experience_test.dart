@@ -11,7 +11,6 @@ import 'package:deskilo/app/theme.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/events/providers/decidable_requests_provider.dart';
-import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/unassigned_money.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/member_account_queries.dart';
