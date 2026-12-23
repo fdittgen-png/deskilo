@@ -10,7 +10,7 @@
             "foreignKeys": 1189
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "78645af6901719a63690cadbacc970d068b82819b19ef5125c1d5914851aa673",
+        "checksum": "c4c945a2d9f2f08f6ff3116e99300ce567955344731bc7093d9f51ba5fccdbb4",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1309,
+        "schemaMarker": 1311,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -17193,7 +17193,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text])))"
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text, 'space_rental_book'::text, 'service_charge'::text, 'move_reservation'::text, 'withdraw_event'::text, 'stuck_decisions'::text])))"
                 },
                 {
                     "name": "command_request_pkey",
