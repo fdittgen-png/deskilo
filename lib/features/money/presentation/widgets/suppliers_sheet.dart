@@ -99,8 +99,7 @@ class SuppliersView extends ConsumerWidget {
         country: MoneyViewData.homeCountry(ref),
         lookupWorkspaceId: lookupOn ? workspaceId : null,
       ),
-      existing: compared.existing,
-      labelOf: compared.labelOf,
+      compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (result == null || !context.mounted) return;

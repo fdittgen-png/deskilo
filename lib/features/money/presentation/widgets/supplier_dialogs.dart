@@ -48,16 +48,15 @@ class SupplierDialogOpenExisting extends SupplierDialogResult {
 /// saved, or null when nothing was sent); null when cancelled. [business] is
 /// the person's own: a new supplier starts in its `country`, and with
 /// `lookupWorkspaceId` the form offers Find by VAT number, which fills the
-/// fields from a registry for review. [existing] is what the duplicate checks
-/// read, [labelOf] how a message names one of them.
+/// fields from a registry for review. [compared] is what the duplicate checks
+/// read and how a message names one of them.
 Future<SupplierDialogResult?> showSupplierDialog(
   BuildContext context,
   Supplier? supplier, {
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId}) business,
-  List<Supplier> existing = const [],
-  SupplierLabel labelOf = supplierOwnLabel,
+  required SuppliersCompared compared,
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
@@ -66,8 +65,8 @@ Future<SupplierDialogResult?> showSupplierDialog(
     onSave: onSave,
     homeCountry: business.country,
     lookupWorkspaceId: business.lookupWorkspaceId,
-    existing: existing,
-    labelOf: labelOf,
+    existing: compared.existing,
+    labelOf: compared.labelOf,
     reference: reference,
   ),
 );

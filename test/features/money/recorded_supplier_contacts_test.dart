@@ -80,8 +80,8 @@ Future<_Business> _business() async {
   return (orders: orders, suppliers: suppliers, contacts: contacts, supplier: id);
 }
 
-/// The invented person the pages show for the contact.
-RecordingPerson _shown(_Business b) => recordingPersonFor('${b.supplier}/c1');
+/// What the invented person the pages show for the contact is made from.
+String _key(_Business b) => '${b.supplier}/c1';
 
 /// The app of [b], filmed or not.
 List<Override> _overrides(_Business b, {required bool filming}) => [
@@ -148,9 +148,9 @@ void main() {
   testWidgets('a new order shows the invented contact and is saved with the true address', (tester) async {
     final b = await _business();
     await _startOrder(tester, b, filming: true);
-    expect(_recipient(tester).controller!.text, _shown(b).email);
+    expect(_recipient(tester).controller!.text, recordingPersonFor(_key(b)).email);
     expect(_recipient(tester).readOnly, isTrue, reason: 'half an invented address would be saved as it stands');
-    expect(find.textContaining(_shown(b).fullName), findsOneWidget);
+    expect(find.textContaining(recordingPersonFor(_key(b)).fullName), findsOneWidget);
     expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
     await _save(tester);
     expect(b.orders.orders.single.recipientEmail, _contact.email);
@@ -173,7 +173,7 @@ void main() {
     }
     expect(_recipient(tester).controller!.text, isEmpty);
     expect(_recipient(tester).readOnly, isFalse);
-    expect(find.textContaining(_shown(b).fullName), findsNothing);
+    expect(find.textContaining(recordingPersonFor(_key(b)).fullName), findsNothing);
   });
 
   testWidgets('without filming a new order shows and keeps the true address, which can be changed', (tester) async {
@@ -210,7 +210,7 @@ void main() {
     }
     await _settle(tester);
     expect(b.orders.mailed!.text, contains(_contact.name));
-    expect(b.orders.mailed!.text, isNot(contains(_shown(b).fullName)));
+    expect(b.orders.mailed!.text, isNot(contains(recordingPersonFor(_key(b)).fullName)));
     expect(b.orders.sends.single.recipient, _contact.email);
   });
 
@@ -234,7 +234,7 @@ void main() {
     await tester.tap(find.text('open'));
     await _settle(tester);
     final tile = find.byKey(const ValueKey('supplier-contact-c1'));
-    final person = _shown(b);
+    final person = recordingPersonFor(_key(b));
     expect(find.descendant(of: tile, matching: find.text(person.fullName)), findsOneWidget);
     expect(find.descendant(of: tile, matching: find.textContaining(person.email)), findsOneWidget);
     for (final real in [_contact.name, _contact.email, _contact.phone]) {

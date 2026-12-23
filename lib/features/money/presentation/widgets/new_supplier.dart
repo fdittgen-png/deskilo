@@ -11,11 +11,11 @@ import '../../providers/supplier_providers.dart';
 import '../invoice_actions.dart' show workspaceTaxReference;
 import '../screens/money_view_data.dart';
 import 'supplier_dialogs.dart';
-import 'supplier_save_step.dart' show SupplierLabel, supplierOwnLabel;
+import 'supplier_save_step.dart' show SuppliersCompared, supplierOwnLabel;
 
 /// What the form of a supplier compares a new one with, the true suppliers of [workspaceId] also while filming, and how
 /// its messages name one of them: as the pages show it.
-Future<({List<Supplier> existing, SupplierLabel labelOf})> suppliersToCompare(WidgetRef ref, String workspaceId) async {
+Future<SuppliersCompared> suppliersToCompare(WidgetRef ref, String workspaceId) async {
   final shownRead = ref.read(suppliersProvider(workspaceId).future)
     ..ignore(); // awaited below; a read that failed is told once, by the line that waits first
   final sent = await ref.read(suppliersAsSentProvider(workspaceId).future);
@@ -55,8 +55,7 @@ class WithNewSupplier extends ConsumerWidget {
       null,
       reference: reference,
       business: (country: MoneyViewData.homeCountry(ref), lookupWorkspaceId: lookupOn ? workspaceId : null),
-      existing: compared.existing,
-      labelOf: compared.labelOf,
+      compared: compared,
       onSave: (draft) => command.save(workspaceId, draft),
     );
     if (!context.mounted) return;

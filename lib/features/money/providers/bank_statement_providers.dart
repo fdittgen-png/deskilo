@@ -8,7 +8,6 @@ import '../../../core/data/unreadable_rows.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/settings/active_settings.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../application/bank_account_commands.dart';
 import '../application/bank_import_commands.dart';
 import '../application/bank_import_preview.dart';
@@ -77,8 +76,8 @@ Future<BankWorkList> bankWorkList(Ref ref, String statementId) async {
   final invoices = ref.watch(invoicesProvider.future);
   final matches = ref.watch(invoiceMatchesProvider.future);
   final window = ref.watch(bankImportSettingsProvider).matchWindowDays;
-  // the statement is one of the business that is open; read, not watched, so that its arrival does not match all again
-  final business = recording ? ref.read(currentWorkspaceProvider).value?.id : null;
+  // the statement is one of the business that is open; its arrival does not match all again
+  final business = recording ? openBusinessId(ref) : null;
   final suppliers = business == null ? null : ref.watch(recordedSupplierPartiesProvider(business).future);
   final read = await lines;
   final billed = await invoices;

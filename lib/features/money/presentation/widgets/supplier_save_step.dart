@@ -20,6 +20,9 @@ import '../../domain/supplier_prefill.dart';
 /// How a message names a supplier that is already there.
 typedef SupplierLabel = String Function(Supplier supplier);
 
+/// The suppliers a draft is compared with, and how a message names one of them.
+typedef SuppliersCompared = ({List<Supplier> existing, SupplierLabel labelOf});
+
 /// The number and the name [supplier] itself holds.
 String supplierOwnLabel(Supplier supplier) => '${supplier.number} · ${supplier.name}';
 
