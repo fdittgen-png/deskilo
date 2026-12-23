@@ -198,13 +198,23 @@ class _PriceFormState extends State<_PriceForm> {
     _ => value.toStringAsFixed(1),
   };
 
-  /// What the row [key] says now; null when it is not there or cannot be read as a number.
-  num? _valueOf(_RowId key) {
+  /// What the row [key] says now, or why it cannot be read; neither when it is not there or empty.
+  ({num? value, AmountInputProblem? problem}) _read(_RowId key) {
     final text = _rows[key]?.field.text.trim() ?? '';
-    if (text.isEmpty) return null;
-    // #1140 — the currency's own minor digits, never a literal 100.
-    return key == _discount ? parseDecimalInput(text, grouping: false) : appFormatOf(context).parseMinor(text);
+    if (text.isEmpty) return (value: null, problem: null);
+    if (key == _discount) {
+      final percent = parseDecimalInput(text, grouping: false);
+      return (value: percent, problem: percent == null ? AmountInputProblem.notANumber : null);
+    }
+    final read = appFormatOf(context).readAmount(text, currency: widget.currency.code, allowNegative: false);
+    return (value: read.minor, problem: read.problem);
   }
+
+  /// What the row [key] says now; null when it is not there, empty or cannot be read.
+  num? _valueOf(_RowId key) => _read(key).value;
+
+  /// Whether a row holds a text that cannot be read: nothing is sent until it is repaired.
+  bool get _unread => _rows.keys.any((key) => _read(key).problem != null);
 
   /// What the row [key] proposes; null when it is equal to the tariff.
   num? _proposed(_RowId key) {
@@ -215,7 +225,7 @@ class _PriceFormState extends State<_PriceForm> {
   /// Takes another occupation: a fee that was the tariff's stays the tariff's.
   void _occupy(int? pct) => setState(() {
     final fee = _rows[_fee]!.field;
-    final wasTariff = fee.text.trim().isEmpty || _proposed(_fee) == null;
+    final wasTariff = _read(_fee).problem == null && _proposed(_fee) == null;
     _pct = pct;
     if (wasTariff) fee.text = _typed(_fee, _tariffFee);
   });
@@ -281,6 +291,7 @@ class _PriceFormState extends State<_PriceForm> {
     String said(num value) => percent ? appFormatOf(context).ratePercent(value) : _price(value);
     final tariff = _tariffOf(key);
     final now = row.held ?? (key == _fee ? _current.defaultFeeCents : tariff ?? 0);
+    final problem = _read(key).problem;
     final newPrice = _chargesVat ? l10n.rosterPriceVat(l10n.negotiationNewPrice) : l10n.negotiationNewPrice;
     return _PriceRowTile(
       key: ValueKey('negotiation-row-form-${_keyOf(key)}'),
@@ -291,6 +302,7 @@ class _PriceFormState extends State<_PriceForm> {
       label: percent ? l10n.negotiationNewDiscount : newPrice,
       unit: percent ? '%' : widget.currency.currencyName,
       field: row.field,
+      error: problem == null ? null : amountInputProblemText(l10n, problem, currency: widget.currency.code),
       readOnly: widget.readOnly,
       onChanged: () => setState(() {}),
     );
@@ -314,7 +326,8 @@ class _PriceFormState extends State<_PriceForm> {
 
   /// The new monthly fee and the button under it.
   List<Widget> _closing(AppLocalizations l10n) {
-    final fee = _valueOf(_fee) ?? _tariffFee;
+    final fee = _read(_fee).problem == null ? _valueOf(_fee) ?? _tariffFee : null;
+    final unread = _unread;
     final proposesNothing = _proposesNothing(_deal());
     return [
       if (fee != null)
@@ -323,11 +336,11 @@ class _PriceFormState extends State<_PriceForm> {
           key: const ValueKey('negotiation-new-fee'),
           style: Theme.of(context).textTheme.titleMedium,
         ),
-      if (proposesNothing) Text(l10n.negotiationNothingDiffers, key: const ValueKey('negotiation-nothing')),
+      if (proposesNothing && !unread) Text(l10n.negotiationNothingDiffers, key: const ValueKey('negotiation-nothing')),
       const SizedBox(height: AppSpacing.sm),
       FilledButton(
         key: const ValueKey('negotiation-submit'),
-        onPressed: widget.readOnly || _current.pending != null || proposesNothing
+        onPressed: widget.readOnly || _current.pending != null || proposesNothing || unread
             ? null
             // read on the tap: the note changes nothing that is drawn, and is part of the deal
             : () => Navigator.of(context).pop(_deal()),
@@ -405,6 +418,7 @@ class _PriceRowTile extends StatelessWidget {
     required this.label,
     required this.unit,
     required this.field,
+    required this.error,
     required this.readOnly,
     required this.onChanged,
   });
@@ -418,6 +432,9 @@ class _PriceRowTile extends StatelessWidget {
   final String label;
   final String unit;
   final TextEditingController field;
+
+  /// Why the text of [field] cannot be read; null when it can.
+  final String? error;
   final bool readOnly;
   final VoidCallback onChanged;
 
@@ -438,6 +455,7 @@ class _PriceRowTile extends StatelessWidget {
       key: fieldKey,
       controller: field,
       label: label,
+      error: error,
       readOnly: readOnly,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       suffixText: unit,

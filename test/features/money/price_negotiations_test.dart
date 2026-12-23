@@ -456,6 +456,47 @@ void main() {
     expect((p.overageFeeCents, p.feeCents, p.discountPercent, p.items.isEmpty), (900, null, null, true));
   });
 
+  testWidgets('a row whose text is no number says so and holds the deal back until it is repaired', (tester) async {
+    final money = await openTable(tester);
+    await add(tester, 'negotiation-add', 'negotiation-add-discount');
+    await add(tester, 'negotiation-add', 'negotiation-add-overage');
+    Future<void> type(String field, String text) async {
+      await tester.ensureVisible(keyed(field));
+      await tester.enterText(keyed(field), text);
+      await tester.pump();
+    }
+
+    bool sendable() => tester.widget<FilledButton>(keyed('negotiation-submit')).onPressed != null;
+    Finder refused(String row) => find.descendant(
+        of: keyed('negotiation-row-form-$row'), matching: find.text('Not an amount. Use digits and one decimal separator.'));
+
+    // another row differs from the tariff all along: only the unread text holds the deal back
+    await type('negotiation-overage', '9');
+    expect(sendable(), isTrue);
+    for (final row in const ['fee', 'discount']) {
+      await type('negotiation-$row', '12o');
+      expect(refused(row), findsOneWidget);
+      expect(sendable(), isFalse, reason: 'the $row cannot be read');
+      await type('negotiation-$row', '');
+      expect(refused(row), findsNothing);
+      expect(sendable(), isTrue, reason: 'an empty $row keeps the tariff');
+    }
+    await type('negotiation-fee', '12o');
+    await tester.ensureVisible(keyed('negotiation-occupation'));
+    for (final target in [keyed('negotiation-occupation'), find.text('75%').last]) {
+      await tester.tap(target);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(refused('fee'), findsOneWidget, reason: 'another occupation does not wipe what was typed');
+    await type('negotiation-fee', '120');
+    await tester.ensureVisible(keyed('negotiation-submit'));
+    await tester.tap(keyed('negotiation-submit'));
+    await tester.pump(const Duration(seconds: 1));
+    final p = money.proposedNegotiations.single;
+    expect((p.feeCents, p.overageFeeCents, p.discountPercent), (12000, 900, null));
+  });
+
   testWidgets('what a deal holds today comes back as rows, with the tariff beside it', (tester) async {
     await openTable(
       tester,
