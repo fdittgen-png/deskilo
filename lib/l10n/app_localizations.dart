@@ -37328,7 +37328,7 @@ abstract class AppLocalizations {
   /// #3349 - matching a payment that was moved to another member
   ///
   /// In en, this message translates to:
-  /// **'This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.'**
+  /// **'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.'**
   String get invoiceMatchCreditMoved;
 
   /// Overpayment resolution: credit note
@@ -37364,7 +37364,7 @@ abstract class AppLocalizations {
   /// Match dialog: overpayment hint
   ///
   /// In en, this message translates to:
-  /// **'The member paid {excess} more.'**
+  /// **'The customer paid {excess} more.'**
   String invoiceMatchOver(String excess);
 
   /// Open card chip while the quorum decides
@@ -37388,7 +37388,7 @@ abstract class AppLocalizations {
   /// Match dialog: underpayment hint
   ///
   /// In en, this message translates to:
-  /// **'The member paid {missing} less — accepting requires a note.'**
+  /// **'The customer paid {missing} less — accepting requires a note.'**
   String invoiceMatchUnder(String missing);
 
   /// Snackbar after a successful match
@@ -97458,7 +97458,7 @@ abstract class AppLocalizations {
   /// Shown as a text in wizard steps payments (money).
   ///
   /// In en, this message translates to:
-  /// **'An invoice is paid once a real payment is matched to it. Rows with credit on the member\'s account are ready.'**
+  /// **'An invoice is paid once a real payment is matched to it. Rows with credit on the customer\'s account are ready.'**
   String get wizardMatchHint;
 
   /// Shown as a text in wizard steps payments (money).

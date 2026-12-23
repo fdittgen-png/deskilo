@@ -24130,7 +24130,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'Este pago se movió a otro miembro, así que no puede pagar esta factura. Recargue y elija otro.';
+      'Este pago se movió a otro cliente, así que no puede pagar esta factura. Recargue y elija otro.';
 
   @override
   String get invoiceMatchCreditNote =>
@@ -24151,7 +24151,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'El miembro pagó $excess de más.';
+    return 'El cliente pagó $excess de más.';
   }
 
   @override
@@ -24167,7 +24167,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'El miembro pagó $missing de menos — aceptar requiere una nota.';
+    return 'El cliente pagó $missing de menos — aceptar requiere una nota.';
   }
 
   @override
@@ -62838,7 +62838,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.';
+      'Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.';
 
   @override
   String get wizardMatchNoCredit => 'Aún no hay pago en la cuenta';

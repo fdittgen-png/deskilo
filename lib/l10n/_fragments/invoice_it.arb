@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Segna come pagata",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "È richiesta una nota.",
-  "invoiceMatchOver": "Il membro ha pagato {excess} in più.",
+  "invoiceMatchOver": "Il cliente ha pagato {excess} in più.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Crea una nota di credito per l'eccedenza",
   "invoiceMatchForce": "Accetta comunque (motivare)",
-  "invoiceMatchUnder": "Il membro ha pagato {missing} in meno — accettare richiede una nota.",
+  "invoiceMatchUnder": "Il cliente ha pagato {missing} in meno — accettare richiede una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -1108,7 +1108,7 @@
   "wizardPaymentsNone": "Nessun pagamento dichiarato attende la sua decisione.",
   "wizardPaymentAccept": "Conferma",
   "wizardPaymentReject": "Rifiuta",
-  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del membro sono pronte.",
+  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del cliente sono pronte.",
   "wizardMatchNone": "Tutte le fatture sono pagate o chiuse.",
   "wizardMatchPending": "In attesa di convalida",
   "wizardMatchCredit": "Credito disponibile: {amount}",

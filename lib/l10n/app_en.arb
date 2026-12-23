@@ -31559,7 +31559,7 @@
   "@invoiceMatchAction": {
     "description": "Open card button + match dialog title/confirm (0067)"
   },
-  "invoiceMatchCreditMoved": "This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.",
+  "invoiceMatchCreditMoved": "This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.",
   "@invoiceMatchCreditMoved": {
     "description": "#3349 - matching a payment that was moved to another member"
   },
@@ -31583,7 +31583,7 @@
   "@invoiceMatchNoteRequired": {
     "description": "Match dialog inline error on the forced paths"
   },
-  "invoiceMatchOver": "The member paid {excess} more.",
+  "invoiceMatchOver": "The customer paid {excess} more.",
   "@invoiceMatchOver": {
     "description": "Match dialog: overpayment hint",
     "placeholders": {
@@ -31612,7 +31612,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "The member paid {missing} less — accepting requires a note.",
+  "invoiceMatchUnder": "The customer paid {missing} less — accepting requires a note.",
   "@invoiceMatchUnder": {
     "description": "Match dialog: underpayment hint",
     "placeholders": {
@@ -81486,7 +81486,7 @@
       }
     }
   },
-  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the member's account are ready.",
+  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the customer's account are ready.",
   "@wizardMatchHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },

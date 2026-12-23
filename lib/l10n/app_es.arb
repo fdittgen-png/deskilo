@@ -13268,13 +13268,13 @@
     }
   },
   "invoiceMatchAction": "Marcar como pagada",
-  "invoiceMatchCreditMoved": "Este pago se movió a otro miembro, así que no puede pagar esta factura. Recargue y elija otro.",
+  "invoiceMatchCreditMoved": "Este pago se movió a otro cliente, así que no puede pagar esta factura. Recargue y elija otro.",
   "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
   "invoiceMatchNoPayments": "No hay pago registrado que conciliar — regístrelo o confírmelo primero.",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "Se requiere una nota.",
-  "invoiceMatchOver": "El miembro pagó {excess} de más.",
+  "invoiceMatchOver": "El cliente pagó {excess} de más.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13295,7 +13295,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "El miembro pagó {missing} de menos — aceptar requiere una nota.",
+  "invoiceMatchUnder": "El cliente pagó {missing} de menos — aceptar requiere una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -34788,7 +34788,7 @@
       }
     }
   },
-  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.",
+  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.",
   "wizardMatchNoCredit": "Aún no hay pago en la cuenta",
   "wizardMatchNone": "Todas las facturas están pagadas o cerradas.",
   "wizardMatchPending": "Pendiente de validación",

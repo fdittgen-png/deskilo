@@ -24246,7 +24246,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'Ce paiement a été déplacé vers un autre membre : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.';
+      'Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.';
 
   @override
   String get invoiceMatchCreditNote => 'Créer un avoir pour l\'excédent';
@@ -24266,7 +24266,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'Le membre a payé $excess de plus.';
+    return 'Le client a payé $excess de plus.';
   }
 
   @override
@@ -24282,7 +24282,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'Le membre a payé $missing de moins — accepter exige une note.';
+    return 'Le client a payé $missing de moins — accepter exige une note.';
   }
 
   @override
@@ -63131,7 +63131,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'Une facture est payée lorsqu\'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.';
+      'Une facture est payée lorsqu\'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.';
 
   @override
   String get wizardMatchNoCredit =>

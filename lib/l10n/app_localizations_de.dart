@@ -24213,7 +24213,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.';
+      'Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.';
 
   @override
   String get invoiceMatchCreditNote =>
@@ -24234,7 +24234,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'Das Mitglied hat $excess mehr gezahlt.';
+    return 'Der Kunde hat $excess mehr gezahlt.';
   }
 
   @override
@@ -24250,7 +24250,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'Das Mitglied hat $missing weniger gezahlt — Akzeptieren erfordert eine Notiz.';
+    return 'Der Kunde hat $missing weniger gezahlt — Akzeptieren erfordert eine Notiz.';
   }
 
   @override
@@ -63055,7 +63055,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.';
+      'Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.';
 
   @override
   String get wizardMatchNoCredit => 'Noch keine Zahlung auf dem Konto';

@@ -13268,13 +13268,13 @@
     }
   },
   "invoiceMatchAction": "Als bezahlt markieren",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchNoPayments": "Keine registrierte Zahlung zum Abgleich — zuerst erfassen oder bestätigen.",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13295,7 +13295,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -34788,7 +34788,7 @@
       }
     }
   },
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",

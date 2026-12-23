@@ -13268,13 +13268,13 @@
     }
   },
   "invoiceMatchAction": "Marquer comme payée",
-  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre membre : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
+  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
   "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
   "invoiceMatchForce": "Accepter quand même (justifier)",
   "invoiceMatchNoPayments": "Aucun paiement enregistré à rapprocher — enregistrez-le ou confirmez-le d'abord.",
   "invoiceMatchNoteLabel": "Note",
   "invoiceMatchNoteRequired": "Une note est obligatoire.",
-  "invoiceMatchOver": "Le membre a payé {excess} de plus.",
+  "invoiceMatchOver": "Le client a payé {excess} de plus.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13295,7 +13295,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Le membre a payé {missing} de moins — accepter exige une note.",
+  "invoiceMatchUnder": "Le client a payé {missing} de moins — accepter exige une note.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -34788,7 +34788,7 @@
       }
     }
   },
-  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.",
+  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.",
   "wizardMatchNoCredit": "Aucun paiement sur le compte pour l'instant",
   "wizardMatchNone": "Toutes les factures sont payées ou clôturées.",
   "wizardMatchPending": "En attente de validation",

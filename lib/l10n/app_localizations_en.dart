@@ -23953,7 +23953,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.';
+      'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.';
 
   @override
   String get invoiceMatchCreditNote => 'Create a credit note for the excess';
@@ -23973,7 +23973,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'The member paid $excess more.';
+    return 'The customer paid $excess more.';
   }
 
   @override
@@ -23989,7 +23989,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'The member paid $missing less — accepting requires a note.';
+    return 'The customer paid $missing less — accepting requires a note.';
   }
 
   @override
@@ -62364,7 +62364,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'An invoice is paid once a real payment is matched to it. Rows with credit on the member\'s account are ready.';
+      'An invoice is paid once a real payment is matched to it. Rows with credit on the customer\'s account are ready.';
 
   @override
   String get wizardMatchNoCredit => 'No payment on the account yet';

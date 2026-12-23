@@ -2939,7 +2939,6 @@ const Set<String> uiKeys = {
   'invoice-preview-unavailable',
   'invoice-process-help',
   'invoice-process-sheet',
-  'invoice-record-payment',
   'invoice-register',
   'invoice-register-button',
   'invoice-register-period',
