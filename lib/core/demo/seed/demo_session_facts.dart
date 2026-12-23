@@ -10,6 +10,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 
 import 'demo_session_seed.dart'
     show demoSessionPractitioners, demoSessionProducts, demoSessionRooms, demoSessionRosters, demoSessionTimetable;
+import 'demo_studio_course.dart' show demoStudioCourseDates, demoStudioCourseEntryId;
 
 /// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
 /// class keeps that date as it was, and the planner names it after Publish (1131).
@@ -17,6 +18,8 @@ Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
   'demo-timetable-yoga-thursday': {
     DateTime(today.year, today.month, today.day - today.weekday + DateTime.thursday + DateTime.daysPerWeek),
   },
+  // two people are in Studio Brighton's course, on each of its evenings
+  demoStudioCourseEntryId: demoStudioCourseDates(today),
 };
 
 /// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:

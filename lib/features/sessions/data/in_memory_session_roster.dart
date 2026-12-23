@@ -17,6 +17,7 @@ import '../domain/session_clients.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_roster_refusal.dart';
 import 'in_memory_place_payments.dart';
+import 'roster_courses.dart';
 
 class InMemorySessionRoster implements SessionRosterPort {
   /// [sessions] with their places; [mine] the ids of those the caller's practitioner gives; [now] the clock;
@@ -38,6 +39,17 @@ class InMemorySessionRoster implements SessionRosterPort {
 
   /// What the classes cost and the people hold; null where a roster tells nobody what a place owes.
   final InMemoryPlacePayments? payments;
+
+  /// The sessions of courses, whose places are kept with their course; null where no course is held.
+  RosterCourses? courses;
+
+  /// The session [sessionId] with its places, of a course or of a class; null when there is none.
+  SessionRoster? _read(String sessionId) => courses?.rosterOf(sessionId) ?? _sessions[sessionId];
+
+  /// Keeps [session] with its places where it is kept.
+  void _keep(SessionRoster session) => courses?.rosterOf(session.sessionId) == null
+      ? _sessions[session.sessionId] = session
+      : courses!.keep(session);
 
   /// How long before its start the staff may check people in; null keeps no such rule.
   Duration? checkInOpens;
@@ -66,7 +78,7 @@ class InMemorySessionRoster implements SessionRosterPort {
 
   /// Puts a booked place of [memberId], named [person], into [sessionId], paid by what they hold or left open.
   RosterPlace bookPlace(String sessionId, {required String bookingId, required String memberId, required String person}) {
-    final session = _sessions[sessionId];
+    final session = _read(sessionId);
     if (session == null) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
     final place = RosterPlace(
       bookingId: bookingId,
@@ -75,7 +87,7 @@ class InMemorySessionRoster implements SessionRosterPort {
       state: RosterPlaceState.booked,
       payment: payments?.placeOf(sessionId, memberId),
     );
-    _sessions[sessionId] = session.withPlaces([...session.places, place]);
+    _keep(session.withPlaces([...session.places, place]));
     return place;
   }
 
@@ -93,39 +105,41 @@ class InMemorySessionRoster implements SessionRosterPort {
   int get answered => _answers.length;
 
   /// #5255 -- [sessionId] when it is a session of the caller's practitioner, else null.
-  SessionRoster? ownSession(String sessionId) => _mine.contains(sessionId) ? _sessions[sessionId] : null;
+  SessionRoster? ownSession(String sessionId) => _mine.contains(sessionId) ? _read(sessionId) : null;
 
   /// The clock the rules read.
   DateTime now() => _now();
 
   /// #5253 -- [sessionId] of any practitioner, else null.
-  SessionRoster? sessionOf(String sessionId) => _sessions[sessionId];
+  SessionRoster? sessionOf(String sessionId) => _read(sessionId);
 
   /// Every session with its places as they stand; the door check-in looks for a person's place among them.
-  Iterable<SessionRoster> get sessions => _sessions.values;
+  Iterable<SessionRoster> get sessions => [..._sessions.values, ...?courses?.rosters];
 
   /// The place of [bookingId], with what would pay it now; null when no session holds it.
   RosterPlace? placeOf(String bookingId) =>
-      _sessions.values.expand((s) => s.places).where((p) => p.bookingId == bookingId).firstOrNull;
+      sessions.expand((s) => s.places).where((p) => p.bookingId == bookingId).firstOrNull;
 
   /// Puts [place] where its booking stands.
   void replacePlace(RosterPlace place) => _put(_find(place.bookingId).$1, place);
 
   /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
   void close(String sessionId) {
-    final s = _sessions[sessionId];
+    final s = _read(sessionId);
     if (s == null) return;
-    _sessions[sessionId] = SessionRoster(
-      sessionId: s.sessionId,
-      startsAt: s.startsAt,
-      endsAt: s.endsAt,
-      state: RosterSessionState.completed,
-      service: s.service,
-      practitioner: s.practitioner,
-      room: s.room,
-      capacity: s.capacity,
-      closesAt: s.closesAt,
-      places: s.places,
+    _keep(
+      SessionRoster(
+        sessionId: s.sessionId,
+        startsAt: s.startsAt,
+        endsAt: s.endsAt,
+        state: RosterSessionState.completed,
+        service: s.service,
+        practitioner: s.practitioner,
+        room: s.room,
+        capacity: s.capacity,
+        closesAt: s.closesAt,
+        places: s.places,
+      ),
     );
   }
 
@@ -141,7 +155,7 @@ class InMemorySessionRoster implements SessionRosterPort {
     }
     return [
       for (final s in [
-        ..._sessions.values,
+        ...sessions,
       ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
         if (!s.startsAt.isBefore(from) &&
             s.startsAt.isBefore(to) &&
@@ -164,16 +178,17 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   @override
-  Future<SessionRoster> roster(String workspaceId, String sessionId) async => switch (_sessions[sessionId]) {
+  Future<SessionRoster> roster(String workspaceId, String sessionId) async => switch (_read(sessionId)) {
     null => throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire),
     final s when tellsMoney?.call() ?? true => s.withPlaces([for (final p in s.places) _withPassHeld(p)]),
-    final s => s.withPlaces([for (final p in s.places) p.withPayment(null)]),
+    final s => s.withPlaces([for (final p in s.places) p.withPayment(null)], courseOwed: const []),
   };
 
   /// [place] saying whether its person holds what would pay it now: a pass sold meanwhile counts.
   RosterPlace _withPassHeld(RosterPlace place) {
     final payment = place.payment;
-    if (payment?.openMinor == null) return place;
+    // no pass pays a course
+    if (payment?.openMinor == null || payment?.course != null) return place;
     return place.withPayment(
       PlacePayment(
         currency: payment!.currency,
@@ -305,7 +320,7 @@ class InMemorySessionRoster implements SessionRosterPort {
           state: RosterPlaceState.booked,
           payment: payments?.placeOf(sessionId, memberId),
         );
-    if (own == null) _sessions[sessionId] = session.withPlaces([...session.places, place]);
+    if (own == null) _keep(session.withPlaces([...session.places, place]));
     if (client is NewClient) onClientMade?.call(SessionClient(memberId: memberId, name: client.display));
     final answer = await checkIn(workspaceId, requestId: '$requestId:in', bookingId: place.bookingId);
     return _answers[requestId] = RosterAnswer(
@@ -318,13 +333,20 @@ class InMemorySessionRoster implements SessionRosterPort {
   /// The place of [bookingId] taken off its session, as a cancelled booking leaves the server's roster; false when no
   /// session holds it (already cancelled, or unknown). The business's cancel sheet in memory calls it.
   bool dropPlace(String bookingId) {
+    if (courses?.holds(bookingId) ?? false) {
+      final held = placeOf(bookingId) != null;
+      courses!.dropped(bookingId);
+      return held;
+    }
     if (placeOf(bookingId) case final p?) payments?.cancelled(p.memberId, p.payment);
-    for (final s in _sessions.values) {
+    for (final s in sessions) {
       if (s.places.any((p) => p.bookingId == bookingId)) {
-        _sessions[s.sessionId] = s.withPlaces([
-          for (final p in s.places)
-            if (p.bookingId != bookingId) p,
-        ]);
+        _keep(
+          s.withPlaces([
+            for (final p in s.places)
+              if (p.bookingId != bookingId) p,
+          ]),
+        );
         return true;
       }
     }
@@ -332,7 +354,7 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   (SessionRoster, RosterPlace) _find(String bookingId) {
-    for (final s in _sessions.values) {
+    for (final s in sessions) {
       for (final p in s.places) {
         if (p.bookingId == bookingId) return (s, p);
       }
@@ -341,10 +363,12 @@ class InMemorySessionRoster implements SessionRosterPort {
   }
 
   void _put(SessionRoster session, RosterPlace place) =>
-      _sessions[session.sessionId] = session.withPlaces([
-        for (final p in session.places)
-          if (p.bookingId == place.bookingId) place else p,
-      ]);
+      _keep(
+        session.withPlaces([
+          for (final p in session.places)
+            if (p.bookingId == place.bookingId) place else p,
+        ]),
+      );
 
   static RosterAnswer _replay(RosterAnswer a) => RosterAnswer(
     bookingId: a.bookingId,

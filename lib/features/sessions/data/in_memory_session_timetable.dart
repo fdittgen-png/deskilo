@@ -13,6 +13,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_timetable.dart';
+import '../domain/timetable_course.dart';
 import 'in_memory_timetable_course.dart';
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
@@ -25,8 +26,6 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     this.productWeeksAhead = 8,
     Map<String, Set<DateTime>> booked = const {},
     Map<String, Map<DateTime, DateChange>> dates = const {},
-    this.isCourse,
-    this.onCourseSaved,
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
        },
@@ -37,10 +36,10 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   }
 
   /// Whether a service is offered as a course; null offers every service as a class.
-  final Future<bool> Function(String workspaceId, String serviceId)? isCourse;
+  Future<bool> Function(String workspaceId, String serviceId)? isCourse;
 
   /// Told of every course set up or changed with its entry, so that who books it finds it as it is now.
-  final void Function(String workspaceId, TimetableEntry entry)? onCourseSaved;
+  Future<void> Function(String workspaceId, TimetableEntry entry)? onCourseSaved;
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -78,6 +77,35 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
             ? a.weekday.compareTo(b.weekday)
             : a.startMinute.compareTo(b.startMinute),
       );
+
+  /// The entry [id] as [draft] makes it, in the place of [before]; its series is the one [held] with the same service, or a
+  /// new one when it gives a [course].
+  static TimetableEntry _entryOf(
+    TimetableEntryDraft draft, {
+    required String id,
+    required TimetableEntry? before,
+    required TimetableEntry? held,
+    required TimetableCourse? course,
+  }) => TimetableEntry(
+    id: id,
+    serviceId: draft.serviceId,
+    practitionerId: draft.practitionerId,
+    roomId: draft.roomId,
+    courseSeriesId: draft.courseSeriesId ?? held?.courseSeriesId ?? (course == null ? null : 'course-$id'),
+    weekday: draft.weekday,
+    startMinute: draft.startMinute,
+    durationMinutes: draft.durationMinutes,
+    bufferBeforeMinutes: draft.bufferBeforeMinutes,
+    bufferAfterMinutes: draft.bufferAfterMinutes,
+    capacity: draft.capacity,
+    validFrom: draft.validFrom,
+    validUntil: draft.validUntil,
+    dstPolicy: draft.dstPolicy,
+    retired: draft.retired,
+    revision: (before?.revision ?? 0) + 1,
+    copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
+    course: course,
+  );
 
   @override
   Future<TimetableSaved> saveEntry(
@@ -117,32 +145,13 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       booked: held == null ? 0 : (booked[held.id] ?? const <DateTime>{}).length,
     );
     final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
-    final entry = TimetableEntry(
-      id: entryId,
-      serviceId: draft.serviceId,
-      practitionerId: draft.practitionerId,
-      roomId: draft.roomId,
-      courseSeriesId: draft.courseSeriesId ?? held?.courseSeriesId ?? (course == null ? null : 'course-$entryId'),
-      weekday: draft.weekday,
-      startMinute: draft.startMinute,
-      durationMinutes: draft.durationMinutes,
-      bufferBeforeMinutes: draft.bufferBeforeMinutes,
-      bufferAfterMinutes: draft.bufferAfterMinutes,
-      capacity: draft.capacity,
-      validFrom: draft.validFrom,
-      validUntil: draft.validUntil,
-      dstPolicy: draft.dstPolicy,
-      retired: draft.retired,
-      revision: (before?.revision ?? 0) + 1,
-      copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
-      course: course,
-    );
+    final entry = _entryOf(draft, id: entryId, before: before, held: held, course: course);
     if (at >= 0) {
       all[at] = entry;
     } else {
       all.add(entry);
     }
-    if (course != null) onCourseSaved?.call(workspaceId, entry);
+    if (course != null) await onCourseSaved?.call(workspaceId, entry);
     final day = today();
     final made = draft.retired
         ? 0

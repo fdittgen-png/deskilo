@@ -25,6 +25,7 @@ import '../demo_space_rentals.dart' show demoStudioRates;
 import 'demo_appointment_deposits.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
+import 'demo_studio_course.dart';
 
 export 'demo_session_facts.dart'; // the booked dates, the setup evidence and whom the engagements name
 
@@ -89,7 +90,9 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
       linkedToMember: true,
       memberId: demoStudioDaliaMemberId,
       publicConsent: true, // #5348: named on the desk's appointments, a column of her own
-      serviceIds: {demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId},
+      serviceIds: {
+        demoStudioYogaFlowId, demoStudioPilatesMatId, demoBrightonPrivateLessonId, demoStudioCourseServiceId,
+      },
       hours: [
         (weekday: DateTime.monday, startMinute: 17 * 60, endMinute: 20 * 60),
         (weekday: DateTime.wednesday, startMinute: 9 * 60, endMinute: 12 * 60),
@@ -130,7 +133,7 @@ final demoPractitionerEngagements = <String, List<PractitionerEngagement>>{
       validFrom: DateTime(2026),
       memberId: demoStudioDaliaMemberId,
       employed: true,
-      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId},
+      serviceIds: const {demoStudioYogaFlowId, demoStudioPilatesMatId, demoStudioCourseServiceId},
     ),
     PractitionerEngagement(
       id: 'demo-studio-engagement-dalia-lessons',
@@ -196,6 +199,7 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
         _studioClass(demoStudioYogaFlowId, day, 18 * 60, 60, 12, from),
       for (final day in [DateTime.tuesday, DateTime.thursday])
         _studioClass(demoStudioPilatesMatId, day, 12 * 60 + 30, 45, 8, from),
+      demoStudioCourseEntry(today),
     ],
   };
 }

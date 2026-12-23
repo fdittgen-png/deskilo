@@ -9,7 +9,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
-import 'package:deskilo/features/sessions/domain/timetable_course.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -38,12 +37,7 @@ Future<void> _tap(WidgetTester tester, String k) async {
 
 /// A timetable whose next save is refused with [refusal], as the server raises it.
 class _Refusing extends InMemorySessionTimetable {
-  _Refusing({
-    required super.today,
-    required super.location,
-    super.entries,
-    super.isCourse,
-  });
+  _Refusing({required super.today, required super.location, super.entries});
 
   PostgrestException? refusal;
 
@@ -98,7 +92,6 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
   final timetable = _Refusing(
     today: () => DateTime(2026, 3, 2),
     location: () => tz.UTC,
-    isCourse: (_, id) async => id == ids.course,
     entries: {
       'ws-1': [
         if (held != null)
@@ -117,7 +110,7 @@ Future<(_Refusing, ({String course, String yoga}))> _pump(
           ),
       ],
     },
-  );
+  )..isCourse = (_, id) async => id == ids.course;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -374,8 +367,7 @@ void main() {
     final timetable = InMemorySessionTimetable(
       today: () => DateTime(2026, 3, 2),
       location: () => tz.UTC,
-      isCourse: (_, id) async => id == 'course',
-    );
+    )..isCourse = (_, id) async => id == 'course';
     TimetableEntryDraft draft(
       String service, {
       TimetableCourse? course,
