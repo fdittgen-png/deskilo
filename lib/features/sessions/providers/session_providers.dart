@@ -43,6 +43,7 @@ export '../data/in_memory_session_room_reservations.dart'
 // #3635 -- the roster's fake and its values, for the Demo through the same one import
 export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
+export '../data/roster_courses.dart' show RosterCourses; // the sessions of courses beside the Demo's rosters
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 export '../domain/appointment_reassign.dart' show AppointmentReassignPort, ReassignedAppointment; // #5348: the Demo's
@@ -50,7 +51,7 @@ export '../domain/appointments.dart'; // #3637: the Demo's appointments answer t
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/my_sessions.dart' show MySessionItem; // #3634: my sessions in Me
 export '../domain/practitioner_engagements.dart' show EngagementKind, PractitionerEngagement; // #4352: the Demo's seed
-export '../domain/roster_payment.dart' show PlacePaidBy, PlacePaidKind, PlacePayment;
+export '../domain/roster_payment.dart' show CourseOwed, PlacePaidBy, PlacePaidKind, PlacePayment, SettleHow;
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
@@ -68,13 +69,18 @@ export '../domain/session_room_reservations.dart'
     show RoomActor, RoomHoldDetails, RoomPurpose, RoomReservationState, RoomReserveRequest, SessionRoomReservationPort;
 export '../domain/session_roster.dart';
 export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #3635: the self check-in's refusals
-export '../domain/session_timetable.dart' show TimetableEntry;
+export '../domain/session_timetable.dart' show TimetableEntry, TimetableOccurrence, occurrencesOf;
+export '../domain/timetable_course.dart' show TimetableCourse;
 export 'class_directory_provider.dart';
 export 'class_price_providers.dart' show ClassPrice, ClassPricePort, InMemoryClassPrices, classPricePortProvider;
 export 'client_booking_providers.dart' show clientBookingPortProvider;
+export 'my_course_providers.dart' show mySessionCoursePortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;
+export 'session_course_providers.dart'
+    show CourseBooked, CourseCancelled, CourseDate, CourseEnrolment, CourseEnrolmentState, SessionCourse, SessionCoursePort,
+        sessionCoursePortProvider; // the Demo's courses answer the same port
 export 'session_desk_customer_providers.dart' show deskCustomersPortProvider, deskTasksPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_join_request_providers.dart' show sessionJoinRequestPortProvider;

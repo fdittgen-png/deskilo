@@ -65,6 +65,11 @@ enum SessionBookingRefusal {
   requestFull('request_full'),
   reasonTooLong('reason_too_long'),
   notBookable('not_bookable'),
+  // a course: one of its sessions booked alone (the detail names the course), its price changed since the person saw it
+  // (the detail names the new one), or one of its dates being paid online at this moment
+  courseOnly('course_only'),
+  priceChanged('price_changed'),
+  purchaseRunning('purchase_running'),
   other('');
 
   const SessionBookingRefusal(this.wire);

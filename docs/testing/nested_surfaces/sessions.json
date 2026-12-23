@@ -10,5 +10,8 @@
     "lib/features/sessions/presentation/session_product_sheet.dart::showScopedFormSheet>inline": 1,
     "lib/features/sessions/presentation/session_timetable_fields.dart::showAppTimePicker>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/sessions/presentation/session_course_entry.dart::showAppDialog>inline": "private to the entry and opened by its button: test/features/sessions/session_course_entry_test.dart opens it, reads the question, keeps the course and gives it up",
+    "lib/features/sessions/presentation/session_course_strip.dart::showTask>_EntrySheet": "private to the strip and opened by a course's line: test/features/sessions/session_course_strip_test.dart opens it at three widths and two text scales and finds the course's entry"
+  }
 }

@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/wall_instant.dart';
+import 'timetable_course.dart';
 
 /// Which offset a wall time the clock skips or repeats takes: the one in force before the change, or after it.
 enum DstPolicy {
@@ -66,6 +67,7 @@ class TimetableEntry {
     this.retired = false,
     this.revision = 1,
     this.copiedFrom,
+    this.course,
   });
 
   factory TimetableEntry.fromRow(Map<String, Object?> row) {
@@ -91,6 +93,10 @@ class TimetableEntry {
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,
       copiedFrom: copiedFromOf(r),
+      course: switch (r.raw('session_course_series')) {
+        null => null,
+        final course => TimetableCourse.fromRow(course),
+      },
     );
   }
 
@@ -125,6 +131,9 @@ class TimetableEntry {
 
   /// The session this entry of one date was copied from (1095); null for an entry written.
   final CopiedFrom? copiedFrom;
+
+  /// The course the entry gives, as it is set up; null for an entry of a class.
+  final TimetableCourse? course;
 
   TimetableEntryDraft get draft => TimetableEntryDraft(
     serviceId: serviceId,
@@ -163,6 +172,7 @@ class TimetableEntryDraft {
     this.dstPolicy = DstPolicy.earlier,
     this.retired = false,
     this.copiedFrom,
+    this.course,
   });
 
   final String serviceId;
@@ -182,6 +192,9 @@ class TimetableEntryDraft {
 
   /// A copy names the session it copies; the server keeps it when the entry changes.
   final CopiedFrom? copiedFrom;
+
+  /// What the entry says of its course; null leaves the course as it is, or for a class.
+  final TimetableCourse? course;
 
   /// The same entry, retired or brought back.
   TimetableEntryDraft retiredAs({required bool retired}) => TimetableEntryDraft(
@@ -220,6 +233,7 @@ class TimetableEntryDraft {
       null => null,
     },
     'dst_policy': dstPolicy.wire,
+    if (course case final c?) 'course': c.toPayload(),
     'retired': retired,
     ..._copiedFromPayload(copiedFrom),
   };

@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
@@ -23,12 +24,14 @@ import '../domain/session_booking.dart' show SessionBookingState;
 import '../domain/session_clients.dart';
 import '../providers/client_booking_providers.dart';
 import '../providers/open_places_providers.dart' show openPlacesProvider;
+import '../providers/session_course_providers.dart';
 import '../providers/session_roster_providers.dart';
 import 'appointment_book_button.dart' show mayBookClassForClient;
 import 'client_place_lines.dart';
 import 'roster_command_notice.dart';
 import 'roster_refusal_text.dart';
 import 'session_client_picker.dart';
+import 'session_course_sheet.dart';
 
 /// Opens the sheet that adds a client to the class [sessionId]; true when the client was added.
 Future<bool> showAddClientSheet(BuildContext context, {required String workspaceId, required String sessionId}) async =>
@@ -123,8 +126,45 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
             client: _picker.choice?.display ?? l10n.sessionAddClientNew,
             onRetry: () => ref.invalidate(clientPlaceProvider(key)),
           ),
+        if (_course() case final course?)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton(
+              key: const ValueKey('add-client-course'),
+              onPressed: () => _bookCourse(course),
+              child: Text(l10n.courseBook),
+            ),
+          ),
       ],
     );
+  }
+
+  /// The course this session is a date of, while the client chosen can still be booked into it by the reader; null for a
+  /// class of its own. A new client has no record yet, so they are added to this date only.
+  SessionCourse? _course() {
+    final client = _picker.chosen;
+    if (client == null || !mayBookClassForClient(ref.watch(myPermissionsProvider))) return null;
+    final key = (workspaceId: widget.workspaceId, memberId: client.memberId);
+    return ref
+        .watch(sessionCoursesProvider(key))
+        .settled
+        ?.where((c) => c.hasDate(widget.sessionId) && !c.joined)
+        .firstOrNull;
+  }
+
+  /// Opens [course] for the client chosen; once it is booked there is nothing left to add here.
+  Future<void> _bookCourse(SessionCourse course) async {
+    final client = _picker.chosen!;
+    final booked = await showCourseSheet(
+      context,
+      workspaceId: widget.workspaceId,
+      courseSeriesId: course.id,
+      memberId: client.memberId,
+      client: client.name,
+    );
+    if (!booked || !mounted) return;
+    _added();
+    Navigator.of(context).pop(true);
   }
 
   /// Does what the sheet said, [act]; null when it is done, else why not.
