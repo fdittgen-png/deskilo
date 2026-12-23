@@ -1166,7 +1166,7 @@
   "wizardTodoNone": "Non resta nulla di aperto.",
   "wizardWhoValidators": "Convalidatori",
   "registerPaymentTitle": "Registra un pagamento",
-  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una vostra regola chieda l'approvazione di qualcun altro. Poi può essere abbinato a una fattura.",
+  "registerPaymentHint": "Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l'approvazione di qualcun altro. Poi può essere abbinato a una fattura.",
   "registerPaymentMember": "Membro",
   "registerPaymentAmount": "Importo",
   "registerPaymentMethod": "Metodo",

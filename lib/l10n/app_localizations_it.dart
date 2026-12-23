@@ -40284,7 +40284,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get registerPaymentHint =>
-      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una vostra regola chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
+      'Un pagamento arrivato allo spazio: lo conferma il membro; per una persona senza account è registrato subito, a meno che una delle sue regole chieda l\'approvazione di qualcun altro. Poi può essere abbinato a una fattura.';
 
   @override
   String get registerPaymentMember => 'Membro';

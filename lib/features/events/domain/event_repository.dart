@@ -8,6 +8,7 @@ import 'validation_policy.dart';
 import 'workspace_event.dart';
 
 export 'request_waits_from_json.dart';
+export 'stuck_decisions_repository.dart';
 
 /// Events boundary. Fetching also triggers the lazy timeout sweep
 /// (spec §8.2) until Epic #9 adds a scheduled runner.

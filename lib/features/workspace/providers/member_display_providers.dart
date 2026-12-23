@@ -23,6 +23,18 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
+/// The ids of the members without an account, as far as the members are read:
+/// nobody can write to them, and they cannot confirm anything.
+final membersWithoutAccountProvider = Provider.autoDispose<Set<String>>(
+  (ref) => switch (ref.watch(workspaceMembersProvider)) {
+    AsyncData(:final value) => {
+      for (final m in value)
+        if (m.isManaged) m.id,
+    },
+    _ => const {},
+  },
+);
+
 /// member id → display name for the active workspace.
 @Riverpod(keepAlive: true)
 Future<Map<String, String>> memberNames(Ref ref) async {

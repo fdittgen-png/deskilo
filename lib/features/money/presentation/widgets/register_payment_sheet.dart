@@ -8,7 +8,6 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
@@ -159,7 +158,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     final record = widget.target?.record;
     // somebody without an account is not said to confirm it
     final noAccount = widget.target == null &&
-        (ref.read(workspaceMembersProvider).settled ?? const <Member>[]).any((m) => m.id == memberId && m.isManaged);
+        ref.read(membersWithoutAccountProvider).contains(memberId);
     String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).

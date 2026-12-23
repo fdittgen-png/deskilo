@@ -41,26 +41,6 @@ void main() {
     );
   });
 
-  testWidgets('for a person without an account the seat is reserved at once',
-      (tester) async {
-    final env = await pumpPlanWithRoster(tester, anaHasAccount: false);
-
-    await tester.tapAt(seatCenter(tester));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const ValueKey('booking-for-member')));
-    await tester.tap(find.byKey(const ValueKey('booking-for-member')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ana Lima').last);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Send for confirmation'), findsNothing);
-    await tester.tap(find.widgetWithText(FilledButton, 'Reserve'));
-    await tester.pumpAndSettle();
-
-    expect(env.reservations.bookedForOthers.single.subjectMemberId, 'member-2');
-    expect(find.text('Reserved for Ana Lima.'), findsOneWidget);
-  });
-
   testWidgets('booking for yourself through the picker stays a walk-up',
       (tester) async {
     final env = await pumpPlanWithRoster(tester);

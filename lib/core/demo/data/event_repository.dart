@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:deskilo/features/events/domain/event_decision.dart';
 import 'package:deskilo/features/events/domain/event_repository.dart';
-import 'package:deskilo/features/events/domain/stuck_decisions_repository.dart';
 import 'package:deskilo/features/events/domain/validation_policy.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -237,6 +236,12 @@ class FakeEventRepository implements EventRepository {
       ?.call()
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
+
+  /// Files [event], a charge or payment just recorded; for a person without an account it stands at once where it may.
+  Future<void> record(WorkspaceEvent event) async {
+    events.add(event);
+    await settleRecorded(event.id);
+  }
 
   /// As settle_recorded_event: confirms the charge or payment [eventId] just recorded for a person without an account,
   /// unless the business has a rule for it that does not let whoever recorded it decide alone. Their yes is on record.

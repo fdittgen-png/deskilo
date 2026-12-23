@@ -53771,7 +53771,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count prestations pour $name, $amount, n’ont jamais été comptabilisées',
-      one: '1 prestation pour $name, $amount, n’a jamais été comptabilisée',
+      one:
+          '$count prestation pour $name, $amount, n’a jamais été comptabilisée',
     );
     return '$_temp0';
   }
@@ -53817,7 +53818,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count demandes attendent encore',
-      one: '1 demande attend encore',
+      one: '$count demande attend encore',
     );
     return '$_temp0.';
   }
@@ -53828,7 +53829,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count demandes attendent encore',
-      one: '1 demande attend encore',
+      one: '$count demande attend encore',
     );
     return '$_temp0 $names.';
   }
@@ -53840,7 +53841,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count paiements de $name, $amount, n’ont jamais été comptabilisés',
-      one: '1 paiement de $name, $amount, n’a jamais été comptabilisé',
+      one: '$count paiement de $name, $amount, n’a jamais été comptabilisé',
     );
     return '$_temp0';
   }

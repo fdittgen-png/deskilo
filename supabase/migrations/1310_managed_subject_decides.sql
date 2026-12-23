@@ -123,7 +123,7 @@ $fn$;
 revoke execute on function public.request_has_its_yeses(public.events) from public, anon, authenticated;
 
 -- Decides the waiting request [p_event_id] for the caller, and applies it once it has every yes it needs.
--- restates 1301
+-- restates 1149: 5 of 216 lines change
 CREATE OR REPLACE FUNCTION public.respond_to_event(p_event_id uuid, p_accept boolean)
  RETURNS void
  LANGUAGE plpgsql

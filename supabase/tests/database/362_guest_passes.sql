@@ -138,9 +138,9 @@ select ok(current_setting('deskilo.gp.s2')::jsonb ->> 'member_id' <> current_set
   'a second pass of the same guest in the month is its own record and its own invoice');
 select ok(exists (select 1 from public.events e
                    where e.id = (current_setting('deskilo.gp.s2')::jsonb ->> 'payment_event_id')::uuid
-                     and e.type = 'payment' and e.status = 'pending'
+                     and e.type = 'payment' and e.status = 'confirmed'
                      and (e.payload ->> 'amount_cents')::int = 4800),
-  'the payment taken at the desk is recorded, pending its decision like every payment');
+  'the payment taken at the desk is recorded and booked: the guest has no account to confirm it');
 
 -- 15-18. refusals
 select pg_temp.act_as(pg_temp.u('a2'));

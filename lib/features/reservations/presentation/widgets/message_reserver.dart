@@ -12,7 +12,6 @@ import '../../../workspace/presentation/reference_locale.dart';
 import '../../../workspace/presentation/widgets/open_conversation.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation.dart';
-import '../booked_for_text.dart';
 
 /// #622 — "message the reserver": when ANOTHER member's reservation
 /// blocks a check-in or booking (scan sheet, Plan tab), the surface
@@ -29,7 +28,7 @@ bool canMessageReserver(WidgetRef ref, Reservation blocking) =>
         .read(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.memberNotifications) &&
     blocking.memberId != ref.read(myMemberProvider).value?.id &&
-    !hasNoAccount(ref, blocking.memberId);
+    !ref.read(membersWithoutAccountProvider).contains(blocking.memberId);
 
 /// The reference label a seeded message carries: who · space · when —
 /// the composer's own reservation-label idiom.

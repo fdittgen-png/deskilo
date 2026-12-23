@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/lexicon.dart';
-import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
@@ -14,11 +13,10 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
 import '../../domain/reservation_repository.dart';
+import '../booked_for_text.dart';
 import 'booking_review_summary.dart';
 import 'booking_sheet/booking_choice.dart';
 import 'booking_sheet/booking_duration_slider.dart';
@@ -204,6 +202,7 @@ class _BookingSheetState extends State<BookingSheet> {
 
   bool get _forOther =>
       _forMemberId != null && _forMemberId != widget.myMemberId;
+
   /// The workspace-local day the booking sits on (canonical windows).
   DateTime get _day => WorkspaceTime.dateOf(widget.start);
 
@@ -366,11 +365,11 @@ class _BookingSheetState extends State<BookingSheet> {
                 ),
               ),
               child: _forOther
-                  ? _BookForOtherLabel(memberId: _forMemberId!, hasScope: _hasProviderScope(context))
+                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: _hasProviderScope(context))
                   : Text(
                       _walkUp
                           ? (lexiconText(context, key: 'planCheckInButton', fallback: l10n.planCheckInButton))
-                          : _reserveText(context, l10n),
+                          : reserveButtonText(context, l10n),
                     ),
             );
 
@@ -485,34 +484,5 @@ class _BookingSheetState extends State<BookingSheet> {
     // snapped result must be rebuilt in that zone, not the device's.
     final m = widget.granularity.snapMinutesOfDay(t.hour * 60 + t.minute);
     return pickedInstantAt(t, m ~/ 60, m % 60);
-  }
-}
-
-/// The word of the button that books.
-String _reserveText(BuildContext context, AppLocalizations l10n) =>
-    lexiconText(context, key: 'planReserveButton', fallback: l10n.planReserveButton);
-
-/// The button's words when booking for [memberId]: a person without an account
-/// cannot confirm the booking, so it is reserved; anybody else is asked.
-class _BookForOtherLabel extends StatelessWidget {
-  const _BookForOtherLabel({required this.memberId, required this.hasScope});
-
-  final String memberId;
-
-  /// Whether the members can be read here.
-  final bool hasScope;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    if (!hasScope) return Text(l10n.planSendForConfirmation);
-    return Consumer(
-      builder: (context, ref, _) => Text(
-        (ref.watch(workspaceMembersProvider).settled ?? const <Member>[])
-                .any((m) => m.id == memberId && m.isManaged)
-            ? _reserveText(context, l10n)
-            : l10n.planSendForConfirmation,
-      ),
-    );
   }
 }
