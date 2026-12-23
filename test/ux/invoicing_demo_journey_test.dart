@@ -10,7 +10,7 @@
 //   * share the due reminders by hand: Review, then Share on each line;
 //   * match the transfer received: Review, the customer's Match, Assign,
 //     Confirm;
-//   * pay out the credit note: Review, the customer, the credit note, Record
+//   * pay out the credit note: Review, the customer, the credit note, Pay
 //     the refund, Confirm — and the home reads "You are all caught up."
 // After each step the figures agree: the owed card moves by exactly the
 // amount the step acted on and nothing else moves, and what the step did is
@@ -329,8 +329,8 @@ void main() {
       received: beforeMatch.received,
     ), reason: 'owed falls by what was matched; it was already received');
 
-    // Pay out the credit note: Review, the customer, the credit note, Record
-    // the refund, Confirm.
+    // Pay out the credit note: Review, the customer, the credit note, Pay
+    // back, Pay back in the form.
     final payout = _Touches();
     final beforePayout = _card(tester);
     await openInvoicingTodo(tester); // #4059
@@ -350,7 +350,7 @@ void main() {
     await payout.on(tester, find.byKey(const ValueKey('invoice-page-refund')));
     await payout.on(
       tester,
-      find.byKey(const ValueKey('invoice-refund-submit')),
+      find.byKey(const ValueKey('pay-back-submit')),
     );
     expect(payout.count, 5, reason: 'pay out a credit note: 5 taps');
     expect(

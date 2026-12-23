@@ -271,6 +271,30 @@ void main() {
       expect(plan.refunds.map((i) => i.id), ['cn']);
     });
 
+    test('a credit note paid back in part stays to be paid back, one paid '
+        'back whole or waiting for a second person does not', () {
+      InvoiceMatch paid(String id, int cents, {String status = 'confirmed'}) =>
+          InvoiceMatch(
+            invoiceId: id,
+            paidCents: cents,
+            resolution: 'refunded',
+            status: status,
+            matchedAt: DateTime.utc(2026, 8, 2),
+          );
+      final plan = closePlan(
+        invoices: [
+          for (final id in ['part', 'whole', 'waits'])
+            _invoice(id, member: 'cara', total: -900),
+        ],
+        matches: {
+          'part': paid('part', 400),
+          'whole': paid('whole', 900),
+          'waits': paid('waits', 400, status: 'pending'),
+        },
+      );
+      expect(plan.refunds.map((i) => i.id), ['part']);
+    });
+
     test('the tally adds up', () {
       const t = WizardTally(issued: 2, reminded: 1, matched: 3);
       expect(t.total, 6);

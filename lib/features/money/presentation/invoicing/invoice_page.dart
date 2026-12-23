@@ -5,7 +5,7 @@
 // the PDF, and "More" with every action the invoice had before (section 4
 // of the final design). The main action sits in a bottom bar under the
 // thumb: Share reminder n (by hand), Confirm / Not received (a declared
-// payment), Match the payment, Record the refund (a credit note) or the
+// payment), Match the payment, Pay back (a credit note) or the
 // e-invoice to fix. A phone opens it as a page; a desk keeps it beside
 // the list ([panel]).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

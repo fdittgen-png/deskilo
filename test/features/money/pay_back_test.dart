@@ -5,7 +5,6 @@
 // one intent whatever happens to the answer or to the page beneath.
 import 'dart:async';
 
-import 'package:deskilo/core/demo/data/money/demo_invoice_action_commands.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
