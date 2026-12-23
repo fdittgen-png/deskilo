@@ -8,7 +8,6 @@ import 'package:deskilo/features/money/domain/accounting_format.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/presentation/accounting_export.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
-import 'package:deskilo/features/money/providers/recorded_invoices.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
