@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Measures every form a journey fills in at the window sizes of a phone, a tablet and a computer. The journey does not
-// ask for it: the driver it works with is wrapped once (measureForms), and the measure is taken when somebody has typed
-// or chosen something and goes on to a button. By then every field is unfolded, there is something to lose, and the
-// button they press is the one that has to be within reach.
+// Measures the forms of the journeys at the window sizes of a phone, a tablet and a computer. A journey names the form
+// and says how it is filled in (Person.measure); that is done once more in a window of its own, which says it is a tablet
+// and never presses the button. Not in the window of the journey: a form that has been through other sizes may no longer
+// save, and then the journey ends there and shows nothing of what comes after.
 import { CONTROLS } from '../app_driver.mjs';
 
-/** The sizes, the journey's own one last: it goes on where the measure ends. A finger needs [touch] pixels. */
+/** The sizes, the one a form is filled in at last. A finger needs [touch] pixels. */
 export const SIZES = [
   { width: 390, height: 844, touch: 44 },
   { width: 768, height: 1024 },
@@ -14,7 +14,7 @@ export const SIZES = [
 ];
 
 /**
- * Faults with an open issue: { form, kind, what, issue }, the words of the form's title ('*' is any form), the kind of
+ * Faults with an open issue: { form, kind, what, issue }, the name the journey gives the form ('*' is any form), the kind of
  * the fault and words of the control it is about. A mark is only for the fault it names, and goes with it.
  */
 export const KNOWN = [];
@@ -22,6 +22,17 @@ export const KNOWN = [];
 const isControl = (n) => CONTROLS.has(n.role) || n.role === 'field' || n.taps;
 const named = (n) => '"' + (n.text.replace(/\s+/g, ' ').slice(0, 60) || 'a ' + (n.role || 'control') + ' without a name') + '"';
 const px = (n) => Math.round(n * 10) / 10;
+
+/**
+ * Whether [n] touches an edge of a list it scrolls in, on a side where the list goes on. The app gives such a control
+ * only the box that is in view, so a button of 48 pixels says 12: its size is known once it is scrolled away from there.
+ */
+export function isCut(n) {
+  return (n.areas ?? []).some((a) => {
+    const [from, to, start, end] = a.down ? [n.y, n.y + n.height, a.y, a.y + a.height] : [n.x, n.x + n.width, a.x, a.x + a.width];
+    return (a.before > 1 && from <= start + 1) || (a.after > 1 && to >= end - 1);
+  });
+}
 
 /**
  * The faults of one look at a page (layout in app_driver.mjs), each as {kind, what, says}. With [touch] every control
@@ -44,7 +55,7 @@ export function sizeFaults(page, { touch, button } = {}) {
       faults.push({ kind: 'outside', what: n.text, says: named(n) + ' stands from ' + px(n.x) + ' to ' + px(right) + (cut ? ', cut off at the edge' : '') });
     }
     const [top, bottom] = [Math.max(0, n.pane?.y ?? 0), Math.min(page.height, n.pane ? n.pane.y + n.pane.height : page.height)];
-    const whole = n.y >= top - 0.5 && n.y + n.height <= bottom + 0.5 && !n.covered && !(n.strip && (n.x < 0 || right > page.width));
+    const whole = n.y >= top - 0.5 && n.y + n.height <= bottom + 0.5 && !isCut(n) && !n.covered && !(n.strip && (n.x < 0 || right > page.width));
     if (touch && whole && Math.min(n.width, n.height) < touch - 0.5) {
       faults.push({ kind: 'small', what: n.text, says: named(n) + ' is ' + px(n.width) + ' by ' + px(n.height) });
     }
@@ -62,18 +73,8 @@ export function sizeFaults(page, { touch, button } = {}) {
 /** What a kind of fault is called in the report. */
 export const KINDS = {
   outside: 'outside the window', small: 'smaller than ' + SIZES[0].touch + ' pixels', sideways: 'scrolls sideways',
-  button: 'main button out of reach', lost: 'typed text lost',
+  button: 'main button out of reach', lost: 'typed text lost', broken: 'could not be measured',
 };
-
-/** The title of the form on [page], the words that stand highest on it, and the names of its fields. */
-export function formOf(page) {
-  const highest = (nodes) => [...nodes].sort((a, b) => a.y - b.y || a.x - b.x)[0]?.text.split('\n')[0].trim();
-  const words = page.nodes.filter((n) => n.whole && n.text && !n.value && !isControl(n));
-  return {
-    title: highest(words.filter((n) => n.role === 'heading')) ?? highest(words.filter((n) => !n.role)) ?? '',
-    fields: [...new Set(page.nodes.filter((n) => n.role === 'field' && n.text).map((n) => n.text))],
-  };
-}
 
 /** What stands in each field of [page]: its name, which one of that name it is, and the value. */
 const valuesOf = (page) => {
@@ -83,87 +84,55 @@ const valuesOf = (page) => {
 };
 
 /**
- * [app] with the measure built in. [found] is told of every form: {form, size, faults, names}, the names being those of
- * all its controls. A form is measured once, and again when it has unfolded other fields; a button that is pressed on
- * it for the first time is looked for at every size.
+ * Measures the form that is open on [app] and named [form] by the journey, at every size: its faults, the names of all its
+ * controls, and in [cut] those that no look showed whole. [button] is the one that ends the form; it is looked for, not
+ * pressed. The window is as large as before in the end, and every field has to hold what was typed.
  */
-export function measureForms(app, found) {
-  const known = [];
-  let typed = null; // where something was entered since the last look: {label, nth}, without a label for a choice
-
-  async function measure(button, options = {}) {
-    if (!typed) return;
-    const last = typed;
-    typed = null;
-    const own = await app.layout();
-    const { title, fields } = formOf(own);
-    if (!fields.length && last.label) fields.push(last.label); // a field that has lost its name once it is filled
-    const seen = known.find((k) => k.title === title && fields.every((f) => k.fields.has(f)));
-    // beside a row or below a group stands no button of the form
-    let words = options.beside || options.below ? null : button;
-    if (words && seen?.buttons.has(words)) words = null;
-    if (seen && !words) return;
-    const form = seen ?? { title, fields: new Set(fields), buttons: new Set() };
-    if (!seen) known.push(form);
-    if (words) form.buttons.add(words);
-
-    const names = new Set();
-    const faults = [];
-    const add = (size, more) => {
-      for (const f of more) {
-        const at = size.width + 'x' + size.height;
-        if (!faults.some((g) => g.size === at && g.kind === f.kind && g.what === f.what)) faults.push({ size: at, ...f });
-      }
-    };
-    const look = (size) => async (page) => {
-      for (const f of formOf(page).fields) form.fields.add(f);
-      for (const n of page.nodes.filter(isControl)) names.add(n.text);
-      add(size, sizeFaults(page, { touch: size.touch }));
-    };
-    const home = { width: own.width, height: own.height };
-    const before = valuesOf(own);
-    try {
-      // a suggestion under a field goes when the cursor leaves it: that one is no button of the form
-      await app.resize(home);
-      if (words && !await app.reaches(words, { ...options, timeout: 3000 })) words = null;
-      for (const size of SIZES) {
-        await app.resize(size);
-        if (!seen) await through(app, look(size));
-        if (words) add(size, sizeFaults({ ...size, document: 0, nodes: [], strips: [] }, { button: { words, reached: await app.reaches(words, options) } }));
-      }
-    } finally {
-      await app.resize(home);
-    }
-    const after = valuesOf(await app.layout());
-    const kept = (f) => after.some((g) => g.text === f.text && g.nth === f.nth && g.value === f.value);
-    for (const f of before.filter((f) => f.value && !kept(f))) {
-      // only the field that has the cursor says for certain what stands in it
-      const now = await app.typedIn(f.text, { nth: f.nth, timeout: 5000 }).catch(() => null);
-      if (now !== f.value) add(home, [{ kind: 'lost', what: f.text, says: named(f) + (now == null ? ' is gone' : ' no longer holds what was typed') }]);
-    }
-    // the cursor goes back to where it was: what the page shows for that field is there again
-    if (last.label) await app.typedIn(last.label, { nth: last.nth, timeout: 5000 }).catch(() => {});
-    found({ form: title, fields: [...form.fields], faults, names: [...names] });
-  }
-
-  return {
-    ...app,
-    async fill(label, value, options) { await app.fill(label, value, options); typed = { label, nth: options?.nth }; },
-    async choose(label, option, options) { await app.choose(label, option, options); typed = {}; },
-    async tap(words, options) { await measure(words, options); return app.tap(words, options); },
-    async upload(words, ...file) { await measure(words); return app.upload(words, ...file); },
-    /** Measures what was filled in and is left without a button of its own, such as for another page of the menu. */
-    leave: () => measure(null),
+export async function measureForm(app, { form, button, ...which }) {
+  const names = new Set();
+  const cut = new Set();
+  const whole = new Set();
+  const faults = [];
+  const add = (size, more) => {
+    const at = size.width + 'x' + size.height;
+    for (const f of more) if (!faults.some((g) => g.size === at && g.kind === f.kind && g.what === f.what)) faults.push({ size: at, ...f });
   };
+  const own = await app.layout();
+  const home = { width: own.width, height: own.height };
+  const before = valuesOf(own);
+  try {
+    for (const size of SIZES) {
+      await app.resize(size);
+      await through(app, (page) => {
+        for (const n of page.nodes.filter(isControl)) {
+          names.add(n.text);
+          (isCut(n) ? cut : whole).add(size.width + ' ' + n.text);
+        }
+        add(size, sizeFaults(page, { touch: size.touch }));
+      });
+      if (button) add(size, sizeFaults({ ...size, document: 0, nodes: [], strips: [] }, { button: { words: button, reached: await app.reaches(button, which) } }));
+    }
+  } finally {
+    await app.resize(home);
+  }
+  const after = valuesOf(await app.layout());
+  const kept = (f) => after.some((g) => g.text === f.text && g.nth === f.nth && g.value === f.value);
+  for (const f of before.filter((f) => f.value && !kept(f))) {
+    // only the field that has the cursor says for certain what stands in it
+    const now = await app.typedIn(f.text, { nth: f.nth, timeout: 5000 }).catch(() => null);
+    if (now !== f.value) add(home, [{ kind: 'lost', what: f.text, says: named(f) + (now == null ? ' is gone' : ' no longer holds what was typed') }]);
+  }
+  return { form, faults, names: [...names], cut: [...cut].filter((n) => !whole.has(n)) };
 }
 
 /** Looks at the page from the top to the end of every list on it that scrolls, and goes back to the top. */
 async function through(app, look) {
-  const first = await app.layout();
-  await look(first);
-  for (const pane of first.panes.filter((p) => p.holds > p.height + 1 && p.height > 100).slice(0, 3)) {
+  const panes = (await app.layout()).panes.filter((p) => p.holds > p.height + 1 && p.height > 100).slice(0, 3);
+  for (const pane of panes) await app.scroll(pane.id, -1e6); // it stands where the last field was filled in
+  look(await app.layout());
+  for (const pane of panes) {
     // a step leaves enough of the last look for a control that was cut by its end
-    for (let i = 0; i < 12 && await app.scroll(pane.id, pane.height * 0.6); i++) await look(await app.layout());
+    for (let i = 0; i < 40 && await app.scroll(pane.id, pane.height * 0.6); i++) look(await app.layout());
     await app.scroll(pane.id, -1e6);
   }
 }
@@ -190,8 +159,8 @@ export function sizesVerdict(measured, known = KNOWN) {
 export function sizeLines(faults) {
   const lines = new Map();
   for (const f of faults) {
-    const line = f.size + ' ' + KINDS[f.kind] + ': ' + f.says + (f.issue ? ' (issue ' + f.issue + ')' : '');
-    lines.set(line, [...new Set([...lines.get(line) ?? [], f.form || 'a form without a title'])]);
+    const line = (f.size ? f.size + ' ' : '') + KINDS[f.kind] + ': ' + f.says + (f.issue ? ' (issue ' + f.issue + ')' : '');
+    lines.set(line, [...new Set([...lines.get(line) ?? [], f.form])]);
   }
   return [...lines].map(([line, forms]) => line + ' -- in ' + forms.map((f) => '"' + f + '"').join(', '));
 }

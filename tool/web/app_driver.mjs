@@ -248,7 +248,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
    */
   function nodes() {
     return current().evaluate(([every, node]) => {
-      const scrolls = (e) => /scroll|auto/.test(e.style.overflowX + e.style.overflowY);
+      // A list that scrolls cuts off what stands out of it. For half a second after every click Flutter sets all of them
+      // to "hidden", to have the mouse for itself; nothing else on the page is.
+      const scrolls = (e) => /scroll|auto|hidden/.test(e.style.overflowX + e.style.overflowY);
+      const sideways = (e) => [...e.children].some((c) => c.tagName === 'FLT-SEMANTICS-SCROLL-OVERFLOW' && c.style.height === '1px');
       const inside = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const shown = (e, x, y) => {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
@@ -263,7 +266,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
       // the nearest list around a node that scrolls up and down: where the wheel is turned to reach it
       const pane = (e) => {
         for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
-          if (/scroll|auto/.test(p.style.overflowY)) {
+          if (/scroll|auto|hidden/.test(p.style.overflowY) && !sideways(p)) {
             const r = p.getBoundingClientRect();
             return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
           }
@@ -295,7 +298,8 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   /**
    * The page as it lies in the window, for measuring: its size and how wide the document is, [strips] that scroll
    * sideways and [panes] that scroll up and down, and in [nodes] every control and field, also one without a name, with
-   * the edges of the pane it lies in. A list that scrolls holds an empty element of the size of all it holds; its style
+   * the edges of the pane it lies in and, in [areas], every list around it with how much it holds [before] and [after]
+   * what is in view. A list that scrolls holds an empty element of the size of all it holds; its style
    * does not tell the two kinds apart while the mouse is at work.
    */
   function layout() {
@@ -313,6 +317,17 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
         return null;
       };
       const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
+      const areas = (e) => {
+        const all = [];
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          const a = area(p);
+          if (!a) continue;
+          const r = box(p);
+          const before = a.down ? p.scrollTop : p.scrollLeft;
+          all.push({ ...r, down: a.down, before, after: a.holds - before - (a.down ? r.height : r.width) });
+        }
+        return all;
+      };
       const lists = [...document.querySelectorAll(node)].map((e) => ({ e, area: area(e), ...box(e) }))
         .filter((l) => l.area && l.width > 0 && l.height > 0);
       return {
@@ -333,6 +348,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
             covered: Boolean(over && !over.contains(e) && !e.contains(over) && (over.ariaLabel || over.textContent).trim()),
             strip: Boolean(around(e, false)),
             pane: pane && box(pane),
+            areas: areas(e),
             ...r,
           };
         }).filter((n) => n.width > 0 && n.height > 0),
@@ -405,7 +421,7 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
       }
       last = null;
       const places = found?.pane ? [found.pane] : await current().evaluate(() => [...document.querySelectorAll('flt-semantics')]
-        .filter((e) => /scroll|auto/.test(e.style.overflowY) && e.scrollHeight > e.clientHeight + 1)
+        .filter((e) => /scroll|auto|hidden/.test(e.style.overflowY) && e.scrollHeight > e.clientHeight + 1)
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width > 0 && r.height > 0)
         .map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 })));
@@ -443,11 +459,16 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     return reach(async () => controlOf(await nodes(), words, which)[0], 'out of view', timeout).then(() => true, () => false);
   }
 
-  /** Opens the list named [label] and picks the entry named [option] in it. */
+  /**
+   * Opens the list named [label], picks the entry named [option] in it and waits until the list has gone: while it folds
+   * it hides the form, and the next words would be found elsewhere, "Customer" in the menu's "Billing customers".
+   */
   async function choose(label, option, { nth } = {}) {
     await tap(label, { nth });
     await sleep(500); // the list unfolds; its entries move until then
     await tap(option);
+    // A field may lose its name once something is chosen in it, so after a while the caller goes on all the same.
+    await until(async () => controlOf(await nodes(), label, { exact: true })[0], '', 3000).catch(() => {});
   }
 
   /** Puts the switch named [label] on or off; one that already stands so is left alone. */

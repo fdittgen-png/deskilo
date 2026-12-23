@@ -31,6 +31,8 @@ export class Person {
     this.calls = [];
     this.pending = 0;
     this.staged = new WeakSet(); // the requests that were made to fail on purpose
+    this.place = 'out'; // how far they are: "out", "me" once signed in, "business" once in one
+    this.sizes = null; // measures a form for this person; run.mjs sets it
     this.since = Date.now();
   }
 
@@ -76,6 +78,16 @@ export class Person {
       if (!live && text.includes('/realtime/v1/websocket')) return;
       failed('console error', text);
     });
+  }
+
+  /**
+   * Measures the form named [form] at the window sizes of sizes.mjs, in a window of its own that this person has open
+   * beside the one of the journey. There [fill] opens the form and types into it, up to [button], the words on the one
+   * that ends it; that one is looked for and not pressed, so nothing is saved. Other options say which button of those
+   * words is meant (controlOf). What is found never stops the journey: it is told at the end.
+   */
+  async measure(form, { fill, ...button }) {
+    await this.sizes?.(form, { fill, ...button });
   }
 
   /**

@@ -6,8 +6,8 @@
 import { amountText } from '../../app_driver.mjs';
 import { fixedWords } from '../guard.mjs';
 import {
-  addBankAccount, addCustomer, createBusiness, invoiceByQuote, invoiceNumber, MORE, open, readStatement, reference,
-  registerForVat, signIn, startOver, switchOn,
+  addBankAccount, addCustomer, createBusiness, invoiceByQuote, invoiceNumber, MORE, nameColumns, open, readStatement,
+  reference, registerForVat, SAVE, signIn, startOver, switchOn, typeBankAccount,
 } from '../ways.mjs';
 
 const RIVOLI = 'Coworking Rivoli';
@@ -68,14 +68,19 @@ const openMovement = (app, cents) => app.tap(euros(cents) + ' ·');
 
 /** The four payments of the statement, each decided on the page of the bank. */
 async function takePayments(owner, t) {
+  await owner.measure('Bank account', { fill: (app) => typeBankAccount(app, t), button: SAVE });
   await addBankAccount(owner, t);
   await startOver(owner, t); // the page of the bank does not know the invoices yet
-  await readStatement(owner, t, [
+  const statement = [
     { amount: plain(INVOICES[0].total), text: WHOLE + ' ' + reference(WHOLE) },
     { amount: plain(PART), text: 'First part of ' + PARTLY },
     { amount: plain(BOTH), text: FIRST_OF_TWO + ' and ' + SECOND_OF_TWO },
     { amount: plain(UNKNOWN), text: 'Thank you' },
-  ]);
+  ];
+  await owner.measure('Columns of a statement', {
+    fill: (app) => nameColumns(app, t, statement), button: t('bankFormatRead'),
+  });
+  await readStatement(owner, t, statement);
   await owner.step('confirms the payment that names its invoice and has its amount', async (app) => {
     const confirm = t('bankConfirmReferences', { count: 1 }); // the other three wait for a decision of their own
     await app.tap(confirm);
@@ -83,11 +88,18 @@ async function takePayments(owner, t) {
     await app.tap(confirm); // the question's own button says the same
     await app.see(t('bankLineMatched', { number: WHOLE }));
   });
-  await owner.step('accepts a payment of part of an invoice', async (app) => {
+  const openBank = (app) => open(app, [t('uxNavFinance')], t('bankStatementsTitle'));
+  const takePart = async (app) => {
     await openMovement(app, PART);
     await app.tap(PARTLY + ' · ' + euros(INVOICES[1].total));
     await app.see(t('invoiceMatchUnder', { missing: euros(STILL_OWED) }));
     await app.fill(t('invoiceMatchNoteLabel'), 'The rest comes next month');
+  };
+  await owner.measure('Payment of part of an invoice', {
+    fill: async (app) => { await openBank(app); await takePart(app); }, button: t('bankMatchConfirm'),
+  });
+  await owner.step('accepts a payment of part of an invoice', async (app) => {
+    await takePart(app);
     await app.tap(t('bankMatchConfirm'));
     await app.see(t('bankLineMatched', { number: PARTLY }));
   });
@@ -101,12 +113,18 @@ async function takePayments(owner, t) {
       count: 1, allocated: euros(INVOICES[2].total), credit: euros(INVOICES[3].total),
     }));
   });
-  await owner.step('sets the payment aside that nobody can place', async (app) => {
+  const sayWhyAside = async (app) => {
     await openMovement(app, UNKNOWN);
     await app.tap(t('bankSetAsideAction'));
     await app.see(t('bankSetAsideTitle'));
     await app.choose(t('bankSetAsideKindLabel'), t('bankSetAsideKindOther'));
     await app.fill(t('bankSetAsideNoteLabel'), 'Sender unknown and the bank is asked');
+  };
+  await owner.measure('Payment set aside', {
+    fill: async (app) => { await openBank(app); await sayWhyAside(app); }, button: t('bankSetAsideAction'),
+  });
+  await owner.step('sets the payment aside that nobody can place', async (app) => {
+    await sayWhyAside(app);
     await app.tap(t('bankSetAsideAction'));
     await app.see(t('bankLineSetAside', { kind: t('bankSetAsideKindOther') }));
   });

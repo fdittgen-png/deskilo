@@ -19,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { appDriver, serve } from '../app_driver.mjs';
 import { assertLocal, endOf, failureReport, stackOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
-import { measureForms, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
-import { enterBusiness } from './ways.mjs';
+import { measureForm, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
+import { arrive, enterBusiness } from './ways.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -52,38 +52,73 @@ async function account({ api, service }, who, journey) {
 }
 
 /**
- * What the browser says it is. The app gives its buttons the room a finger needs only on a phone or a tablet, and asks
- * once, when it starts, whether it is on one: a window made narrow on a computer keeps the small buttons for a mouse.
- * So every journey is walked on a touch device, wide enough for the layout of a computer.
+ * What the browser says it is where forms are measured. The app gives its buttons the room a finger needs only on a
+ * phone or a tablet, and asks once, when it starts, whether it is on one: a window made narrow on a computer keeps the
+ * small buttons for a mouse. The journeys themselves are walked as on a computer.
  */
-const DEVICE = {
+const TABLET = {
   agent: (version) => 'Mozilla/5.0 (Linux; Android 14; Pixel Tablet) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/' + version + ' Safari/537.36',
   platform: 'Linux armv8l',
 };
 
-/**
- * Opens the app for one person: their own context, pointed at the local server before the first page. The forms they
- * fill in are measured on the way; what was found goes to [measured].
- */
-async function open(browser, stack, base, { who, journey, measured }) {
-  const login = await account(stack, who, journey);
-  const { width, height } = SIZES.at(-1);
-  const context = await browser.newContext({
-    viewport: { width, height }, locale: 'en-US', serviceWorkers: 'block', userAgent: DEVICE.agent(browser.version()),
-  });
-  await context.addInitScript(([api, anon, platform]) => {
-    Object.defineProperty(Navigator.prototype, 'platform', { get: () => platform });
-    localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
-    localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));
-  }, [stack.api, stack.anon, DEVICE.platform]);
-  await context.tracing.start({ screenshots: true, snapshots: true });
-  const page = await context.newPage();
-  const person = new Person({ who, ...login, app: measureForms(appDriver(() => page), (form) => measured.push(form)) });
-  person.listen(page, stack.api, { live: stack.live });
+/** Loads the app into [page] from its front door and has it say what it draws. */
+async function load(page, app, base) {
+  await page.goto('about:blank'); // whatever stood open there is left behind
   await page.goto(base);
   await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
-  await person.app.showWords();
+  await app.showWords();
+}
+
+/**
+ * Opens a window of its own for the person [who] with the sign-in [login]: a context pointed at the local server before
+ * the first page. With [tablet] it says that it is one.
+ */
+async function open(browser, stack, base, { who, login, tablet = false }) {
+  const { width, height } = SIZES.at(-1);
+  const context = await browser.newContext({
+    viewport: { width, height }, locale: 'en-US', serviceWorkers: 'block',
+    ...(tablet ? { userAgent: TABLET.agent(browser.version()) } : {}),
+  });
+  await context.addInitScript(([api, anon, platform]) => {
+    if (platform) Object.defineProperty(Navigator.prototype, 'platform', { get: () => platform });
+    localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
+    localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));
+  }, [stack.api, stack.anon, tablet ? TABLET.platform : null]);
+  await context.tracing.start({ screenshots: true, snapshots: true });
+  const page = await context.newPage();
+  const person = new Person({ who, ...login, app: appDriver(() => page) });
+  person.listen(page, stack.api, { live: stack.live });
+  await load(page, person.app, base);
   return { person, context, page };
+}
+
+/**
+ * Measures forms for [person] (Person.measure) in a second window, a tablet's, which [openTablet] opens at the first
+ * one. Each form starts from the front door, so nothing of the one before is left. A form that does not open there, or
+ * whose page has an error on the way, is a fault of its own: otherwise it would pass without having been looked at.
+ */
+function measuring(person, t, base, measured, openTablet) {
+  let tablet = null;
+  return async (form, { fill, ...button }) => {
+    const met = { form, faults: [], names: [], cut: [] };
+    const from = Date.now();
+    try {
+      tablet ??= await openTablet();
+      const { person: second, page } = tablet;
+      await second.take('fills in the form "' + form + '" on a tablet', async (app) => {
+        await load(page, app, base);
+        await arrive(app, t, person);
+        await fill(app);
+        await app.idle();
+        Object.assign(met, await measureForm(app, { form, ...button }));
+      });
+    } catch (e) {
+      met.faults.push({ size: '', kind: 'broken', what: form, says: e.message.split('\n')[0] });
+      await tablet?.keep(form);
+    }
+    met.seconds = Math.round((Date.now() - from) / 1000);
+    measured.push(met);
+  };
 }
 
 /** How many steps may fail before a journey that goes on after a failure ends all the same. */
@@ -120,6 +155,7 @@ function goingOn(person, t, report) {
  */
 async function walk(browser, stack, base, journey, words, { out, goOn }) {
   const opened = [];
+  const tablets = []; // the windows in which forms are measured
   const failures = [];
   const measured = [];
   const dir = path.join(out, journey.name);
@@ -141,7 +177,23 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     if (failures.length === ENOUGH) throw new Error('enough steps failed');
   };
   try {
-    for (const who of journey.people) opened.push(await open(browser, stack, base, { who, journey: journey.name, measured }));
+    for (const who of journey.people) {
+      const login = await account(stack, who, journey.name);
+      const one = await open(browser, stack, base, { who, login });
+      opened.push(one);
+      one.person.sizes = measuring(one.person, words, base, measured, async () => {
+        const second = await open(browser, stack, base, { who: who + '-tablet', login, tablet: true });
+        tablets.push(second);
+        // the picture and the words of a form that could not be measured; the trace has the rest
+        second.keep = async (form) => {
+          const name = path.join(dir, second.person.who + '-' + form.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+          fs.mkdirSync(dir, { recursive: true });
+          await second.page.screenshot({ path: name + '.png' }).catch(() => {});
+          fs.writeFileSync(name + '.txt', (await second.person.app.words().catch(() => [])).join('\n') + '\n');
+        };
+        return second;
+      });
+    }
     if (goOn) for (const { person } of opened) person.goOn = goingOn(person, words, report);
     await journey.run({ t: words, live: stack.live, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
   } catch (e) {
@@ -151,13 +203,18 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
   // a form that does not fit needs its picture as much as a step that failed
   const failed = failures.length > 0 || sizes.faults.length > 0;
   if (failed) fs.mkdirSync(dir, { recursive: true });
-  for (const { person, context } of opened) {
+  for (const { person, context } of [...opened, ...tablets]) {
     if (failed) {
       if (person.traces.length) fs.writeFileSync(path.join(dir, person.who + '.errors.txt'), person.traces.join('\n\n') + '\n');
       fs.writeFileSync(path.join(dir, person.who + '.calls.json'), JSON.stringify(person.calls, null, 1) + '\n');
     }
     await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
     await context.close();
+  }
+  for (const m of measured) {
+    // a control that was cut in every look was not judged; that is said, not passed over
+    const cut = m.cut.length ? ', never whole in view: ' + m.cut.map((n) => JSON.stringify(n.slice(0, 60))).join(', ') : '';
+    console.log('     form "' + m.form + '" (' + m.seconds + ' s): ' + m.names.length + ' controls, ' + m.faults.length + ' faults' + cut);
   }
   if (failed) fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
   return endOf(journey, failures, sizes, measured.length);
