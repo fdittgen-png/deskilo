@@ -44,7 +44,6 @@ import '../routing/demo_routing_features.dart'
         myMemberProvider,
         myPermissionsProvider;
 import '../seed/demo_pass_invoice.dart';
-import '../seed/demo_room_hire_invoice.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -258,12 +257,7 @@ List<Override> _demoRoomOverrides(
       lines: rates,
       finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
       kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
-    ),
-    issue: demoRoomHireIssuer(
-      money(ref),
-      name: demoBrightonRoomHire.name,
-      rooms: {for (final rooms in demoSessionRooms.values) for (final room in rooms) room.id: room.name},
-      serviceId: demoBrightonRoomHire.id,
+      issue: _roomHireIssuer(money(ref)),
     ),
   )),
   // what those rooms cost, asked of the same store
@@ -305,15 +299,36 @@ InMemorySessionRoomReservations demoRoomReservations({
 );
 
 /// How a Demo business hires its rooms out: its [terms], none while it does not; the rate cards ([lines]); who may see the
-/// finances ([finance]); and [kept], the prices so far and whom each practitioner is invoiced as.
+/// finances ([finance]); [kept], the prices so far and whom each practitioner is invoiced as; and how an invoice is made at
+/// once ([issue]).
 typedef DemoHire = ({
   RoomHireRules? Function(String workspaceId) terms,
   RoomRates lines,
   bool Function(String workspaceId) finance,
   RoomHireStore kept,
+  IssueRoomHire? issue,
 });
 
-/// Those rooms with what they cost, as [hiredOut] says; [issue] makes their invoices.
+/// Invoices a hired room among the other invoices of [money], under the name of the service it is invoiced as.
+IssueRoomHire _roomHireIssuer(DemoMoney money) =>
+    (ws, {required memberId, required roomId, required terms, required charge, required requestId}) =>
+        issueDemoInvoiceLine(
+      money,
+      ws,
+      requestId: requestId,
+      memberId: memberId,
+      line: (
+        description: [
+          demoBrightonRoomHire.name,
+          for (final room in demoSessionRooms[ws] ?? const <SessionRoom>[]) if (room.id == roomId) room.name,
+        ].join(': '),
+        minor: charge.amountMinor,
+        currency: charge.currency,
+        serviceId: demoBrightonRoomHire.id,
+      ),
+    );
+
+/// Those rooms with what they cost, as [hiredOut] says.
 @visibleForTesting
 InMemorySessionRoomHire demoRoomHire({
   required RoomCaller Function(String workspaceId) caller,
@@ -322,7 +337,6 @@ InMemorySessionRoomHire demoRoomHire({
   required DemoHire hiredOut,
   Future<List<RoomClass>> Function(String workspaceId, DateTime from, DateTime to)? classes,
   RoomReservationStore? store,
-  IssueRoomHire? issue,
 }) {
   late final InMemorySessionRoomHire hire;
   return hire = InMemorySessionRoomHire(
@@ -340,7 +354,7 @@ InMemorySessionRoomHire demoRoomHire({
     lines: hiredOut.lines,
     rules: hiredOut.terms,
     now: now,
-    issue: issue,
+    issue: hiredOut.issue,
   );
 }
 

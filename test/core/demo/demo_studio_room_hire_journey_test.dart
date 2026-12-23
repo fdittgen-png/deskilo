@@ -52,6 +52,7 @@ InMemorySessionRoomHire _emilsRooms() => demoRoomHire(
     lines: (_) async => demoStudioRates,
     finance: (_) => false,
     kept: demoStudioHire(demoSeedNow),
+    issue: null,
   ),
 );
 

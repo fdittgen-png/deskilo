@@ -92,6 +92,24 @@ final class RoomHirePriced extends RoomHireQuote {
   final RoomHireTerms terms;
 }
 
+/// What a hire's invoice lacks, of the facts the hire itself settles; [unknown] is anything else, worded from the
+/// server's own facts.
+enum RoomHireLack {
+  customer('unknown_subject'),
+  currency('currency'),
+  service('no_hire_service'),
+  unknown(null);
+
+  const RoomHireLack(this.wire);
+
+  /// The server's name of it.
+  final String? wire;
+
+  /// What the server's [facts] name.
+  static RoomHireLack of(String facts) =>
+      values.firstWhere((lack) => lack.wire == facts, orElse: () => unknown);
+}
+
 /// What is charged for a reservation: its hire, or the share of it a late cancellation costs.
 @immutable
 class RoomHireCharge {

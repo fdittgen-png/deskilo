@@ -53,11 +53,11 @@ List<String> roomHireChargeLines(AppLocalizations l10n, AppFormat format, RoomHi
 }
 
 /// What holds the invoice of a hire back and how it is put right, from the [facts] the server names (comma-separated).
-String roomHireHeldWords(AppLocalizations l10n, String facts) => switch (facts) {
-  'unknown_subject' => l10n.sessionRoomHireHeldCustomer,
-  'currency' => l10n.sessionRoomHireHeldCurrency,
-  'no_hire_service' => l10n.sessionRoomHireHeldService(l10n.settingLabelSessionsRoomHireService),
-  _ => standaloneMissingSentence(l10n, facts.split(',')),
+String roomHireHeldWords(AppLocalizations l10n, String facts) => switch (RoomHireLack.of(facts)) {
+  RoomHireLack.customer => l10n.sessionRoomHireHeldCustomer,
+  RoomHireLack.currency => l10n.sessionRoomHireHeldCurrency,
+  RoomHireLack.service => l10n.sessionRoomHireHeldService(l10n.settingLabelSessionsRoomHireService),
+  RoomHireLack.unknown => standaloneMissingSentence(l10n, facts.split(',')),
 };
 
 /// What cancelling costs the practitioner who reads [record] of their own reservation [details]; null for one that never

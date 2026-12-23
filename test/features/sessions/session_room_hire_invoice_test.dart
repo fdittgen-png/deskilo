@@ -10,7 +10,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
-import 'package:deskilo/core/demo/seed/demo_room_hire_invoice.dart';
+import 'package:deskilo/core/demo/seed/demo_pass_invoice.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
@@ -107,8 +107,10 @@ class _Business {
           throw PostgrestException(message: 'invoice_essentials_missing', code: DkCode.dki01, details: facts);
         }
         await gate?.future;
-        final issued = await demoRoomHireIssuer(money, name: 'Room hire', rooms: const {'t': 'Treatment room'})(ws,
-            memberId: memberId, roomId: roomId, terms: terms, charge: charge, requestId: requestId);
+        final issued = await issueDemoInvoiceLine(money, ws,
+            requestId: requestId,
+            memberId: memberId,
+            line: (description: 'Room hire', minor: charge.amountMinor, currency: charge.currency, serviceId: null));
         if (losesAnswer) {
           losesAnswer = false;
           throw TimeoutException('the answer never came');
