@@ -28,10 +28,12 @@ Map<String, List<TaxPointPayment>> demoInvoiceInstalments(DemoMoney m) => {
 
 /// What the books of [m] count of [invoices], all of them when none are named: a grouping stands as the invoices it holds,
 /// each with its share of every payment.
-({List<Invoice> invoices, Map<String, InvoiceMatch> matches, Map<String, List<TaxPointPayment>> instalments}) demoBooksOf(
-  DemoMoney m, [
-  List<Invoice>? invoices,
-]) {
+({
+  List<Invoice> invoices,
+  Map<String, InvoiceMatch> matches,
+  Map<String, List<TaxPointPayment>> instalments,
+})
+demoBooksOf(DemoMoney m, [List<Invoice>? invoices]) {
   final issued = invoices ?? m.invoices;
   final matches = demoBookMatches(m);
   final view = accountingView(issued, matches);
