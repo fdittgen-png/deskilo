@@ -12,6 +12,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/dropdown_field.dart';
+import '../../features/events/domain/request_proposal_from_json.dart';
 import '../../features/events/domain/workspace_event.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/money/domain/fee_band.dart';
@@ -121,7 +122,7 @@ Future<int?> waitingFirstPlan(
       if (e.type == EventType.subscriptionChange &&
           e.subjectMemberId == memberId &&
           e.isPending) {
-        return (e.payload['after'] as num?)?.toInt();
+        return RequestProposal.of(e)?.figures.first.after.toInt();
       }
     }
   } on Object catch (error, stackTrace) {

@@ -192,7 +192,7 @@ end;
 $function$;
 revoke execute on function public.join_workspace(text) from public, anon;
 
--- restates 0781: 3 of 87 lines change
+-- restates 0781: 8 of 88 lines change
 -- Asks for, or gives, membership of a house of the organisation; somebody new starts with new_member_share.
 CREATE OR REPLACE FUNCTION public.request_house_membership(p_house uuid)
  RETURNS jsonb

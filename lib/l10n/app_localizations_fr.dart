@@ -59053,7 +59053,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count personnes n\'ont plus de formule.',
-      one: '1 personne n\'a plus de formule.',
+      one: '$count personne n\'a plus de formule.',
     );
     return '$_temp0';
   }
@@ -59070,7 +59070,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$count personnes ont une formule que personne n\'a choisie : $amount par mois',
       one:
-          '1 personne a une formule que personne n\'a choisie : $amount par mois',
+          '$count personne a une formule que personne n\'a choisie : $amount par mois',
     );
     return '$_temp0';
   }
@@ -59091,7 +59091,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count changements attendent une décision.',
-      one: '1 changement attend une décision.',
+      one: '$count changement attend une décision.',
     );
     return '$_temp0';
   }

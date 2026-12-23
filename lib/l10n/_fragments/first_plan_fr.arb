@@ -43,7 +43,7 @@
   "@newMembersStartWithoutPlan": {
     "description": "setup, new members: what somebody who joins starts with"
   },
-  "unchosenPlansLine": "{count, plural, one{1 personne a une formule que personne n'a choisie : {amount} par mois} other{{count} personnes ont une formule que personne n'a choisie : {amount} par mois}}",
+  "unchosenPlansLine": "{count, plural, one{{count} personne a une formule que personne n'a choisie : {amount} par mois} other{{count} personnes ont une formule que personne n'a choisie : {amount} par mois}}",
   "@unchosenPlansLine": {
     "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
     "placeholders": {
@@ -71,7 +71,7 @@
   "@unchosenPlansExplain": {
     "description": "above the list of people with a plan nobody chose"
   },
-  "unchosenPlansCleared": "{count, plural, one{1 personne n'a plus de formule.} other{{count} personnes n'ont plus de formule.}}",
+  "unchosenPlansCleared": "{count, plural, one{{count} personne n'a plus de formule.} other{{count} personnes n'ont plus de formule.}}",
   "@unchosenPlansCleared": {
     "description": "members: after the plans were taken away",
     "placeholders": {
@@ -80,7 +80,7 @@
       }
     }
   },
-  "unchosenPlansWaiting": "{count, plural, one{1 changement attend une décision.} other{{count} changements attendent une décision.}}",
+  "unchosenPlansWaiting": "{count, plural, one{{count} changement attend une décision.} other{{count} changements attendent une décision.}}",
   "@unchosenPlansWaiting": {
     "description": "members: changes of plan that wait for a decision",
     "placeholders": {
