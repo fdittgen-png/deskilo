@@ -93,7 +93,7 @@ class SupabaseBusinessKindRepository implements BusinessKindRepository {
       );
     } on PostgrestException catch (e, st) {
       if (isMissingFunction(e) && shopType != null) {
-        // a server from before 1329 knows the function without the type: the kind is saved, and the caller says the rest
+        // a server from before 1333 knows the function without the type: the kind is saved, and the caller says the rest
         TraceLogger.instance.warn('workspace', 'the server takes no type of shop with the kind', error: e, stackTrace: st);
         final kindOnly = await applyKind(
           workspaceId,
