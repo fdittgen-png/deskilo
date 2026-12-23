@@ -16,6 +16,7 @@ import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
+import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
 import '../booked_for_text.dart';
 import 'booking_review_summary.dart';
@@ -27,6 +28,7 @@ import 'booking_sheet/booking_repeat_options.dart';
 import 'booking_sheet/booking_series_consequences.dart';
 import 'booking_sheet/booking_sheet_rules.dart';
 import 'booking_sheet_parts.dart';
+import 'next_booking_line.dart';
 
 export 'booking_sheet/booking_choice.dart';
 export 'booking_sheet/booking_series_consequences.dart' show SeriesDraft, SeriesPreviewOf;
@@ -53,6 +55,8 @@ class BookingSheet extends StatefulWidget {
     required this.initialEnd,
     required this.cap,
     required this.capped,
+    this.nextBooking,
+    this.onOpenNext,
     this.granularity = BookingGranularity.flexible,
     this.walkUp = true,
     this.liveWindow = false,
@@ -90,6 +94,11 @@ class BookingSheet extends StatefulWidget {
   final DateTime initialEnd;
   final DateTime? cap;
   final bool capped;
+
+  /// The next booking of the seat, named (when it begins that day) under the times; [onOpenNext] is told when it is asked for, and the
+  /// sheet closes.
+  final Reservation? nextBooking;
+  final VoidCallback? onOpenNext;
 
   /// The workspace booking granularity (#200/0032): drives which period
   /// picker the sheet shows so the choice always fits the configuration.
@@ -207,6 +216,12 @@ class _BookingSheetState extends State<BookingSheet> {
   /// The workspace-local day the booking sits on (canonical windows).
   DateTime get _day => WorkspaceTime.dateOf(widget.start);
 
+  /// The seat's next booking when it begins on the day of the sheet.
+  Reservation? get _nextToday => switch (widget.nextBooking) {
+    final next? when WorkspaceTime.dateOf(next.startsAt) == _day => next,
+    _ => null,
+  };
+
   void _selectWindow(({DateTime start, DateTime end}) w) {
     setState(() {
       _start = w.start;
@@ -247,7 +262,6 @@ class _BookingSheetState extends State<BookingSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final words = l10n;
-    final timeFormat = appFormatOf(context); // #1150
     final gridStep = _gridStep;
     final maxDuration =
         gridStep == null ? 0 : _maxDurationMinutes(gridStep);
@@ -294,13 +308,7 @@ class _BookingSheetState extends State<BookingSheet> {
             if (_hoursWalkUp) _untilTile(l10n),
             if (_offersMemberChoice) _memberPicker(l10n),
 
-            if (_capped && _cap != null)
-              Text(
-                l10n.planCappedByNext(
-                      timeFormat.time(_cap!),
-                    ),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+            NextBookingLine(next: _nextToday, cap: _capped ? _cap : null, onOpen: widget.onOpenNext),
             if (overlap) const BookingOverlapNotice(),
             if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
             if (_showRepeat)

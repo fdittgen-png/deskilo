@@ -8413,7 +8413,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingAwaitingDecisionKeepsPlace =>
-      'This booking is waiting for a decision, so its place can\'t be changed yet.';
+      'This booking is waiting for a decision, so its place and times can\'t be changed yet.';
 
   @override
   String bookingCheckedInAtUntil(String space, String until) {
@@ -8458,6 +8458,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingMoreOptions => 'More options';
+
+  @override
+  String bookingNextFrom(String time, String name) {
+    return 'From $time: $name';
+  }
 
   @override
   String get bookingNoLongerCheckedIn =>
@@ -8661,7 +8666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingSpaceNeedsApprovalNotMoved =>
-      'This space needs an approval: book it instead of moving a booking onto it.';
+      'This space needs an approval: make a new booking for another place or for more time.';
 
   @override
   String get bookingStartedKeepsPlace =>
@@ -16379,6 +16384,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor changed a booking: $before is now $after';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor asks to take back the Administrator role';
   }
@@ -19052,6 +19062,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Appointments';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+
+  @override
   String get featureSessionNoticesDesc =>
       'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.';
 
@@ -21142,6 +21159,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'bill',
+      'booking': 'booking',
+      'conversation': 'conversation',
+      'count': 'stock count',
+      'customer': 'customer',
+      'engagement': 'engagement',
+      'invoice': 'invoice',
+      'item': 'item',
+      'level': 'level',
+      'member': 'member',
+      'movement': 'movement',
+      'order': 'order',
+      'organisation': 'organisation',
+      'place': 'place',
+      'plan': 'plan',
+      'project': 'project',
+      'purchaseOrder': 'purchase order',
+      'quote': 'quote',
+      'report': 'report',
+      'request': 'request',
+      'session': 'session',
+      'step': 'step',
+      'supplier': 'supplier',
+      'till': 'till',
+      'vatReturn': 'VAT return',
+      'other': 'one',
+    });
+    return 'Open the $_temp0 you mean.';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Open the next screen.';
 
   @override
@@ -21231,6 +21281,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideHostWaiting => 'Waiting for the result…';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Bill',
+      'booking': 'Booking',
+      'conversation': 'Conversation',
+      'count': 'Count',
+      'customer': 'Customer',
+      'engagement': 'Engagement',
+      'invoice': 'Invoice',
+      'item': 'Item',
+      'level': 'Level',
+      'member': 'Member',
+      'movement': 'Movement',
+      'order': 'Order',
+      'organisation': 'Organisation',
+      'place': 'Place',
+      'plan': 'Plan',
+      'project': 'Project',
+      'purchaseOrder': 'Purchase order',
+      'quote': 'Quote',
+      'report': 'Report',
+      'request': 'Request',
+      'session': 'Session',
+      'step': 'Step',
+      'supplier': 'Supplier',
+      'till': 'Till',
+      'vatReturn': 'VAT return',
+      'other': 'Record',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Start the guide';
 
   @override
@@ -21240,6 +21323,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
+
+  @override
+  String get guideStepsChooseTitle => 'Choose the steps';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen steps chosen',
+      one: '$chosen step chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'Choose none';
+
+  @override
+  String get guideStepsTake => 'Make the guide';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max steps',
+      one: '$max step',
+    );
+    return 'This recording has $_temp0, and a guide takes $_temp1 at most. Choose the ones it takes. The recording keeps them all.';
+  }
 
   @override
   String get handoffAcceptDifferences =>
@@ -24801,6 +24921,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get invoicePageAmountsWithSalesTax => 'Amounts include sales tax';
+
+  @override
+  String get invoicePageAmountsWithVat => 'Amounts include VAT';
+
+  @override
   String get invoicePageApprovalRecorded =>
       'Your approval is recorded; it waits for the others.';
 
@@ -24995,6 +25121,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoicePageStoryAccount(String name) {
+    return 'In the account of $name';
+  }
+
+  @override
   String invoicePageStoryDeclared(String customer) {
     return '$customer says it is paid';
   }
@@ -25003,8 +25134,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePageStoryDue => 'Due date';
 
   @override
-  String get invoicePageStoryIssued =>
-      'Issued · the customer sees it in their account';
+  String get invoicePageStoryMailed => 'Sent by e-mail';
+
+  @override
+  String get invoicePageStoryMailedAgain => 'Sent again by e-mail';
+
+  @override
+  String get invoicePageStoryNotMailed => 'Issued, not sent by e-mail yet';
 
   @override
   String get invoicePageStoryPaid => 'Paid';
@@ -36135,19 +36271,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planOverageLabel => 'Price per extra half-day';
 
   @override
-  String planOverruleDone(String name) {
-    return 'Reservation removed — $name was notified.';
-  }
-
-  @override
-  String planOverruleHint(String name) {
-    return '$name and all admins will be notified.';
-  }
-
-  @override
-  String get planOverruleRemove => 'Remove reservation (overrule)';
-
-  @override
   String get planRepeatLabel => 'Repeat';
 
   @override
@@ -39210,6 +39333,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushCancelledTitle => 'Reservation removed';
 
   @override
+  String get pushChangedBody => 'One of your bookings was changed.';
+
+  @override
   String get pushInvoiceIssuedBody => 'A new invoice is waiting for you.';
 
   @override
@@ -40034,6 +40160,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordsNotAllRead => 'Not everything is read yet.';
+
+  @override
   String recordsPartlyRead(int loaded) {
     String _temp0 = intl.Intl.pluralLogic(
       loaded,
@@ -40705,6 +40834,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionEntryChanged =>
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
+
+  @override
+  String get refusalSessionFeeBillApproved =>
+      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'This statement is confirmed. Correct it on the next one';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Another open statement already corrects this session';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Check the amount, the dates and the text';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'The approved invoice of this statement cannot be exchanged';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'No freelance teacher works through this supplier';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Only a freelance or supplied teacher earns a fee, not an employee or the owner';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'This session was already stated at that fee';
+
+  @override
+  String get refusalSessionFeeOther => 'The fee was refused';
+
+  @override
+  String get refusalSessionFeePeriod => 'This period is not over yet';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Another rule for the same work already runs on one of these days. End it first';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'A confirmed statement was made with this rule. End it and add a new one';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'This supplier is archived. Restore it first';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'This is no longer here. Open the fees again and choose once more';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -43077,6 +43272,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservationCalendarFileWhen => 'When';
+
+  @override
+  String reservationCancelQuestion(String what) {
+    return 'Cancel $what?';
+  }
 
   @override
   String get reservationCancelledSnack => 'Reservation cancelled.';
@@ -47101,6 +47301,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Wait for the teacher’s invoice';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Make the bill to approve';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'A month';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Book a place';
 
   @override
@@ -47765,6 +47976,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48472,6 +48691,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Teachers’ fees: when a statement is confirmed';
+
+  @override
+  String get settingLabelSessionsFeePeriod =>
+      'Teachers’ fees: one statement for';
 
   @override
   String get settingLabelSessionsGuestPurchases =>
@@ -50219,6 +50446,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'A booking was removed by someone else';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'A booking was changed by someone else';
 
   @override
   String setupNotificationsLeadFixed(String lead) {

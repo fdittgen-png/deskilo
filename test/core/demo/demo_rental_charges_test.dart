@@ -12,6 +12,7 @@ import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -76,7 +77,7 @@ void main() {
       (await charges.toInvoice(_space)).where((c) => c.reservationId == booking).firstOrNull;
 
   /// What the read of the one booking says of its invoice, or null.
-  Future<RentalOnInvoice?> invoiced() async => (await charges.onInvoice(_space, reservationId: booking)).firstOrNull;
+  Future<RentalOnInvoice?> invoiced() async => (await charges.onInvoice(_space, reservationIds: [booking])).firstOrNull;
 
   setUp(() async {
     f = DemoFixture.build();
@@ -121,6 +122,30 @@ void main() {
       ..add(_invoice('1', open.chargeId, 7000, voidedAt: DateTime.utc(2026, 12, 24)));
     expect(await invoiced(), isNull);
     expect((await waiting())?.chargeId, open.chargeId);
+  });
+
+  test('an invoice of its month asks for it already: it is not offered a second time', () async {
+    final month = _invoice('month', 'another-charge', 7000).copyWith(
+      kind: InvoiceKind.full,
+      period: '${f.seededAt.year + 1}-06',
+      issuedAt: DateTime.utc(f.seededAt.year + 1, 7),
+    );
+    f.money.invoices.add(month);
+    expect(await waiting(), isNull);
+
+    f.money.invoices
+      ..remove(month)
+      ..add(month.copyWith(period: '${f.seededAt.year + 1}-05'));
+    expect((await waiting())?.chargeId, open.chargeId, reason: 'another month');
+  });
+
+  test('the desk leaves the place and the times of a rental as they were rented', () async {
+    final bookings = f.spaceReservations.at(DemoSpaceKey.home);
+    final rented = bookings.reservations.singleWhere((r) => r.id == booking);
+    await expectLater(
+      bookings.updateTimes(booking, startsAt: rented.startsAt, endsAt: rented.endsAt.add(const Duration(hours: 1))),
+      throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk46)),
+    );
   });
 
   test('a draft line of a rental says what the charge says, and issuing it puts the charge on the invoice', () async {

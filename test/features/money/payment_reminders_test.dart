@@ -49,7 +49,7 @@ void main() {
           dueReminderLevel(
             issuedAt: issued,
             reminderCount: count,
-            lastReminderAt: last,
+            lastReminderOn: last,
             rules: rules,
             at: (now: now, today: _day(now)),
           );

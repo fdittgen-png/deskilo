@@ -21,6 +21,8 @@ import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../codes/dk_code.dart';
+import 'demo_booking_refusal.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
@@ -95,7 +97,9 @@ void wireDecisionEffects(
     _refundDecided(money, e, accepted: false);
     money.claims.remove(e.id);
   };
-  reservations.onCancelled = events.endBookingRequest;
+  reservations
+    ..onCancelled = events.endBookingRequest
+    ..refuseUndecided = _refuseUndecided(events);
 
   int intOf(Object? v) => (v as num?)?.toInt() ?? 0;
 
@@ -241,3 +245,26 @@ void _grantExtraHalfDays(WorkspaceEvent e, DemoMoney money, DateTime at) {
     lineId: null,
   ));
 }
+
+/// What update_reservation and move_reservation refuse for a decision's sake: a booking that waits for one keeps its place
+/// and times, and a whole space whose bookings need an approval gets shorter but does not grow.
+void Function(Reservation, {DateTime? startsAt, DateTime? endsAt}) _refuseUndecided(FakeEventRepository events) =>
+    (booking, {startsAt, endsAt}) {
+      if (events.events.any((e) => e.reservationId == booking.id && e.isPending)) {
+        throw demoBookingRefusal(
+          message: 'a booking awaiting a decision keeps its place and times',
+          code: DkCode.dkk44,
+        );
+      }
+      final grows = (startsAt?.isBefore(booking.startsAt) ?? false) || (endsAt?.isAfter(booking.endsAt) ?? false);
+      if (booking.seatId == null &&
+          grows &&
+          events.policies.any(
+            (p) => p.workspaceId == booking.workspaceId && p.eventType == EventType.spaceReservation.dbName,
+          )) {
+        throw demoBookingRefusal(
+          message: 'a whole space that needs an approval does not grow',
+          code: DkCode.dkk45,
+        );
+      }
+    };

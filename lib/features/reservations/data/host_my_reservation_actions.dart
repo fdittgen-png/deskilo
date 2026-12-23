@@ -8,11 +8,13 @@
 // commands with the booking's id. A host without the command is the typed
 // refusal; any other answer of the host comes through unchanged, so the
 // row says the host's own reason. Nothing is retried with a fresh id.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/context_clients.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/host_read_rpc.dart';
+import '../../money/data/supabase_rental_charge_repository.dart' show rentalChargesInvoicedRpc;
 import '../domain/my_reservations.dart';
 import 'reservation_refusal_boundary.dart';
 
@@ -67,6 +69,22 @@ class HostMyReservationActions implements MyReservationActions {
           );
         }
       });
+    } finally {
+      host.lease?.release();
+    }
+  }
+
+  @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async {
+    final host = await verifiedPersonalHost(hostOf, source);
+    try {
+      final answer = await host.client.rpc<Object?>(
+        rentalChargesInvoicedRpc,
+        params: {'p_workspace_id': item.workspaceId, 'p_reservation_ids': [item.id]},
+      );
+      final charges = JsonReader.of(answer, context: 'the invoice of a booking').raw('charges');
+      if (charges is! List || charges.isEmpty) return null;
+      return JsonReader.of(charges.first, context: 'the invoice of a booking').string('invoice_number');
     } finally {
       host.lease?.release();
     }

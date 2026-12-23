@@ -985,7 +985,10 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Bon à savoir**
 
 - **Demander la suppression** ne supprime rien : un propriétaire ou un administrateur décide si le check-in a seulement été oublié, auquel cas la réservation reste, ou si la réservation n'a jamais été utilisée, auquel cas elle est supprimée.
-- Un administrateur peut retirer la réservation de quelqu'un d'autre avec **Retirer la réservation (outrepasser)** ; le membre et les administrateurs en sont informés.
+- Un administrateur, ou toute personne qui a le droit de gérer les réservations, fait de même avec la réservation de quelqu'un d'autre : depuis le plan, le Calendrier ou la page du membre, la même fiche s'ouvre. Elle indique à qui est la réservation et propose **Modifier l'horaire**, **Changer de place** et **Annuler la réservation**. Le membre en est informé. Une réservation louée peut seulement être annulée ainsi.
+- Quand le loyer d'une réservation figure déjà sur une facture, l'application nomme cette facture avant l'annulation.
+- Une réservation qui attend une décision garde d'ici là sa place et ses horaires. Elle peut être annulée.
+- Là où la réservation d'un bureau entier, d'une salle ou d'un étage demande une approbation, une telle réservation ne reçoit pas plus de temps : faites une nouvelle réservation.
 - **Voir sur le plan** conduit à la place sur le plan.
 
 **Voir aussi:** [Check-in et check-out](help:user.reserve.check-in) · [Enregistrer une réservation dans votre propre calendrier](help:user.reserve.calendar-file) · [Répéter une réservation](help:user.reserve.series)
@@ -998,7 +1001,7 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
 2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
@@ -7575,6 +7578,8 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
+- Tant que la liste est en cours de lecture, elle indique **Tout n’est pas encore lu.** au lieu d'un nombre ; elle compte quand tout est là.
+- Dans le menu, le nombre à côté de **Factures** compte ce qui vous attend dans les factures de l'entreprise. Celui à côté de **Mes finances** ne concerne que votre propre argent.
 
 **Voir aussi:** [Facturer le mois](help:user.invoicing.month) · [Suivre une facture](help:user.invoicing.open)
 
@@ -7676,7 +7681,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 1. Dans [Facturation](app:/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
-3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
+3. Lisez **Ce qui s’est passé** : l'émission, si et quand elle a été envoyée par e-mail, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
 4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
@@ -7719,6 +7724,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 - Une relance n'est enregistrée sur sa facture que si elle a vraiment été partagée ou envoyée. Un partage que vous avez fermé n'enregistre rien.
 - Si de l'argent reçu n'est pas encore affecté, la file vous demande de le vérifier d'abord (**À vérifier d'abord : argent reçu et non affecté**) : le client a peut-être payé.
 - Quand les relances partent d'elles-mêmes, cette entrée n'est pas dans **À faire** ; **Règles** dit comment elles fonctionnent.
+- **Rapprocher** ouvre les paiements de ce client dans une page au-dessus des relances ; Retour y ramène, telles que vous les avez laissées.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules) · [Relances automatiques](help:user.money.reminders.automatic)
 
@@ -7750,6 +7756,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 - Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
 - Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
+- **Paiements à rapprocher** est une page avec sa propre adresse : Retour ramène d'où vous venez. Après le dernier paiement, elle reste ouverte et dit qu'il n'y a plus rien à rapprocher.
 
 **Voir aussi:** [Suivre une facture](help:user.invoicing.open) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
@@ -7981,6 +7988,7 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
+- Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
 
 **Voir aussi:** [Compte de TVA](help:user.money.vat.account) · [Le registre des factures](help:user.invoicing.register)
 
@@ -8571,6 +8579,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
+- La page d'un devis, d'une commande, d'un article ou d'une facture s'enregistre aussi. L'enregistrement dit qu'un devis était ouvert, jamais lequel.
 
 **Voir aussi:** [Confidentialité des enregistrements](help:user.advanced.recorder-privacy)
 
@@ -8612,6 +8621,8 @@ Vous voulez que d'autres suivent une tâche que vous avez enregistrée.
 **Bon à savoir**
 
 - Le guide est conservé sur votre appareil sous **Guides**. Un guide peut être modifié ou supprimé : **Supprimer ce guide** ne touche pas à son enregistrement.
+- Un guide contient au plus 100 étapes. Si l'enregistrement en compte davantage, l'application indique combien et vous choisissez celles à reprendre sous **Choisir les étapes**. L'enregistrement les garde toutes.
+- Si une action a été refusée puis refaite, le guide ne la demande qu'une fois.
 - Une étape qui réserve attend la vraie réponse. Rien n'est fait à la place du lecteur.
 - **Enregistrer le guide** l'écrit dans un fichier que vous pouvez transmettre.
 
@@ -8635,6 +8646,8 @@ Vous voulez être guidé dans une tâche sur les vrais écrans.
 - Utilisez **Retour** et **Passer**, et ouvrez **Toutes les étapes** pour voir chacune comme **À faire**, **En attente**, **Fait**, **Pris en compte** ou **Passé**.
 - Une étape facultative propose **Passer** ; toute autre, **Continuer sans cette étape**. Vous pouvez travailler dans un autre ordre : une étape que le guide n'a pas vue est **Non vue**, et la fin dit combien ont été laissées de côté.
 - Une étape qui réserve attend la réponse : **En attente du résultat…**. Si elle est refusée, le guide dit quoi essayer ; si aucune réponse n'est venue, il vous demande de vérifier avant de réessayer.
+- Une étape sur un élément précis vous demande de l'ouvrir, par exemple « Ouvrez le devis voulu. », et son bouton ouvre la liste. Une fois l'élément ouvert, le guide y reste.
+- Si vous avez saisi quelque chose sans l'enregistrer, le guide demande avant d'ouvrir une autre page.
 - **Arrêter le guide** y met fin. Rien n'est annulé.
 - Le guide appartient à l'espace où vous avez fait sa première étape. Dans un autre, il se met en pause et nomme les deux ; revenez et touchez **Reprendre**. Il se met aussi en pause quand le compte change ou quand l'enregistreur de tâches est désactivé.
 
@@ -10668,7 +10681,8 @@ Le push n'est envoyé que pour les cinq lignes marquées « push » ci-dessous. 
 | Source | Événement | Qui est prévenu | Canal | Ce que le membre peut modifier |
 |---|---|---|---|---|
 | Règles de validation | Une demande attend une confirmation | Les personnes que la règle désigne (fil, **À décider**) ; le push va seulement au membre concerné par la demande, jamais à celui qui l'a faite, donc les validateurs ne reçoivent un push que s'ils sont ce membre. Texte : « Quelqu'un attend votre confirmation. » | Fil, cloche ; push | Désactiver le push sur l'appareil |
-| Réservations | Un administrateur supprime ou écrase une réservation | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | Un administrateur annule la réservation de quelqu'un d'autre | Le membre déplacé, et chaque administrateur et propriétaire actif sauf celui qui a agi. Texte : « Une réservation a été retirée par un admin. » | Fil ; push | Désactiver le push sur l'appareil |
+| Réservations | La personne qui gère les réservations change la place ou les horaires de la réservation de quelqu'un d'autre | Le membre qui la détient. Texte : « Une de vos réservations a été modifiée. » | Fil ; push | Désactiver le push sur l'appareil |
 | Relances de paiement | Une facture a dépassé son échéance et un niveau de relance arrive à terme | Le membre concerné par la facture. La facture d'un propriétaire revient au propriétaire. Texte : « Une relance de paiement vous attend. » | Alerte dans le fil ; push | Désactiver le push sur l'appareil |
 | Notifications entre membres | Un nouveau message | Message direct : le destinataire. Groupe : les participants sauf l'expéditeur. Une conversation mise en sourdine par un membre reste silencieuse pour lui. Texte : « Vous avez un nouveau message. » | Messages, cloche ; push | Couper, épingler ou archiver une conversation ; désactiver le push |
 | Mentions dans les messages | Un message de groupe nomme quelqu'un | Les personnes nommées, même dans une conversation en sourdine. Texte : « Vous avez été mentionné·e dans une conversation. » | Messages ; push | Désactiver le push |

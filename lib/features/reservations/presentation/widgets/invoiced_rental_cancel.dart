@@ -78,13 +78,13 @@ Future<CancelGoAhead?> askBeforeCancelling(
   };
 }
 
-/// The invoice [reservation]'s rental is on. Null when it is on none, and when that cannot be read (the read is refused to
-/// whoever does not manage billing): not knowing it never keeps a booking from being cancelled.
+/// The invoice [reservation]'s rental is on, read by the person themselves and by the desk alike. Null when it is on none,
+/// and when that cannot be read: not knowing it never keeps a booking from being cancelled.
 Future<RentalOnInvoice?> _invoicedRental(ProviderContainer providers, Reservation reservation) async {
   try {
     final rentals = await providers
         .read(rentalChargeRepositoryProvider)
-        .onInvoice(reservation.workspaceId, reservationId: reservation.id)
+        .onInvoice(reservation.workspaceId, reservationIds: [reservation.id])
         .timeout(_readLimit);
     return rentals.firstOrNull;
   } on Object catch (e, st) {

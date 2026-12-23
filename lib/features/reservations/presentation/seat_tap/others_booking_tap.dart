@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Someone else's booking on a seat: admin actions, a message to the
+// Someone else's booking on a seat: its sheet for the desk, a message to the
 // holder, or who has it until when. The plan's tap on a reserved or
 // occupied seat opens it, and so does that booking's row in the seat-day
 // sheet (#1813) — one answer, whichever way the booking was reached.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/booking_windows.dart';
@@ -14,6 +18,7 @@ import '../../domain/seat_state_logic.dart';
 import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
 import '../widgets/message_reserver.dart';
+import '../widgets/reservation_detail_sheet.dart';
 import 'free_stretch_offer.dart';
 import 'seat_action_scope.dart';
 import 'seat_tap_features.dart';
@@ -34,11 +39,8 @@ Future<void> openOthersBooking(
   final l10n = context.l10n;
   final names = ref.read(memberNamesProvider).value ?? const {};
   final name = names[other.memberId] ?? '';
-  // #687 — admin powers on another member's seat came with the
-  // Plan tab's job: check them in while they are standing there
-  // (#408 — live only, window open, bookForOthers gate) and
-  // overrule, which removes the reservation with a notification
-  // (#412 — any admin, any time). The server re-checks both.
+  // Whoever runs the desk gets the booking's own sheet, as in the calendar, with what only the plan adds: checking the
+  // person in while they stand there (live only, window open). The server judges each act again.
   final windowOpen = other.checkInWindowOpen(
     ref.read(clockProvider).now(),
     granularity: granularity,
@@ -55,28 +57,36 @@ Future<void> openOthersBooking(
     );
   }
   // #2137 — or a member holding manageReservations through a role.
-  final canOverrule = ref.read(actsForReservationsProvider);
+  final runsDesk = ref.read(actsForReservationsProvider);
   // #814 — admins may END a running check-in where the owner's
   // `admin_check_out` policy allows it (gate on).
   final offerCheckOut =
-      canOverrule &&
+      runsDesk &&
       other.status == ReservationStatus.checkedIn &&
       (bookingGateOf(ref)?.policies.adminCheckOut ?? false);
-  if (offerCheckIn || canOverrule) {
-    await runAdminSeatActions(
-      context,
-      ref,
-      seat: seat,
-      other: other,
-      name: name,
-      offerCheckIn: offerCheckIn,
-      offerCheckOut: offerCheckOut,
-      stepMinutes: granularity.stepMinutes,
-      // #622 — admins get the message affordance ON TOP of their
-      // admin actions.
-      offerMessage: canMessageReserver(ref, other),
-      afterWrite: () => invalidateBookingData(ref),
-    );
+  if (offerCheckIn || runsDesk) {
+    final deskActs = [
+      // the part of the browsed window that is still free, beside the booking that takes the rest
+      if (reserveFree case final free?)
+        (
+          key: const ValueKey('reserve-free-stretch'),
+          icon: Icons.event_available_outlined,
+          label: l10n.planReserveFreeStretch(
+            ref.read(appFormatProvider).time(free.window.start),
+            ref.read(appFormatProvider).time(free.window.end),
+          ),
+          run: () => unawaited(free.reserve()),
+        ),
+      ...adminSeatActs(
+        context,
+        ref,
+        of: (seat: seat, other: other, name: name),
+        offers: (checkIn: offerCheckIn, checkOut: offerCheckOut, message: canMessageReserver(ref, other)),
+        stepMinutes: granularity.stepMinutes,
+        afterWrite: () => invalidateBookingData(ref),
+      ),
+    ];
+    await showReservationDetail(context, ref, other, deskActs: deskActs);
     return;
   }
   final template = state == SeatState.occupied

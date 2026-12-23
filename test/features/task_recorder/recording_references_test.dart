@@ -88,12 +88,12 @@ void main() {
     },
   );
 
-  test('a public profile is recorded on its form, Discover', () async {
+  test('a public profile is recorded on its own page, without its id', () async {
     await recorder.start(scope: canaryScope);
     recorder
       ..setPage('/p/:id')
       ..annotate('Read the profile');
-    expect(recorder.snapshot!.steps.single.page, '/discover');
+    expect(recorder.snapshot!.steps.single.page, '/p/:id');
     expect(recorder.state, RecorderState.recording);
   });
 

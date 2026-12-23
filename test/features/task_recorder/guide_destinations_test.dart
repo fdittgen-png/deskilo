@@ -115,7 +115,8 @@ void main() {
   test('destinations reject private identifiers, arbitrary queries and external links', () {
     for (final bad in [
       '/member/private-id',
-      '/member/:memberId',
+      '/money/quotes/:id?tab=secret',
+      '/money/quotes/:other',
       '/me?tab=secret',
       '/reserve?token=secret',
       'https://example.com',

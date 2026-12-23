@@ -879,14 +879,17 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li><strong>Solicitar eliminación</strong> no elimina nada: un propietario o un administrador decide si solo se olvidó el registro de llegada, en cuyo caso la reserva se mantiene, o si la reserva no se utilizó nunca, en cuyo caso se elimina.</li>
-<li>Un administrador puede quitar la reserva de otra persona con <strong>Quitar la reserva (anular)</strong>; se avisa al miembro y a los administradores.</li>
+<li>Un administrador, o quien tenga el derecho de gestionar las reservas, hace lo mismo con la reserva de otra persona: desde el plano, el Calendario o la página del miembro se abre la misma ficha. Indica de quién es la reserva y ofrece <strong>Cambiar horario</strong>, <strong>Cambiar de lugar</strong> y <strong>Cancelar reserva</strong>. Se avisa al miembro. Una reserva alquilada solo se puede cancelar así.</li>
+<li>Si el alquiler de una reserva ya figura en una factura, la aplicación nombra esa factura antes de cancelar la reserva.</li>
+<li>Una reserva que espera una decisión conserva hasta entonces su lugar y su horario. Se puede cancelar.</li>
+<li>Donde las reservas de una mesa entera, una sala o una planta requieren una aprobación, una reserva así no recibe más tiempo: haga una nueva reserva.</li>
 <li><strong>Ver en el plano</strong> salta a la plaza en el plano.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.reserve.check-in">Registrar la llegada y la salida</a> · <a href="#user.reserve.calendar-file">Guardar una reserva en su propio calendario</a> · <a href="#user.reserve.series">Repetir una reserva</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-reserve-change.es.b8fa17aa9.jpg" alt="Cambiar o cancelar una reserva"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Cambiar o cancelar una reserva">⤢</button></figure></div></article><article class="section no-media" id="user.reserve.awaiting" data-roles="member admin owner"><header><h3>Cuando una reserva está pendiente de confirmación <a class="permalink" href="#user.reserve.awaiting" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Miembro</span><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Una reserva o una solicitud dice <strong>pendiente de confirmación</strong>. No significa que algo haya salido mal: alguien tiene todavía que decir que sí.</p>
 <h4 class="lbl lbl-steps">Pasos</h4>
 <ol>
-<li>Mire qué está esperando: el Calendario lo enumera con las palabras <strong>pendiente de confirmación</strong>, y una decisión dirigida a usted aparece arriba del todo.</li>
+<li>Mire qué está esperando: el Calendario lo enumera con las palabras <strong>pendiente de confirmación</strong>, y una decisión dirigida a usted aparece arriba del todo. La propia reserva muestra <strong>A la espera de una decisión</strong> en el Calendario, en sus reservas y en la página del miembro.</li>
 <li>Si le toca decidir a usted, toque <strong>Aceptar</strong> o la cruz en el Calendario.</li>
 <li>Si espera a otra persona, no tiene que hacer nada; la respuesta llega como notificación y en el Calendario.</li>
 </ol>
@@ -5503,6 +5506,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Cada estado es una palabra además de un color: <strong>Vence hoy</strong>, <strong>Pago recibido · por conciliar</strong>, <strong>Esperando la confirmación del cliente</strong>, <strong>En pausa</strong>. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.</li>
 <li>Sus propias facturas están en sus finanzas, en <strong>Mis propias facturas</strong>.</li>
 <li>Una factura nunca se edita ni se borra: una errónea se corrige con una factura sustitutiva.</li>
+<li>Mientras la lista aún se está leyendo, dice <strong>Aún no se ha leído todo.</strong> en lugar de un número; cuenta cuando está completa.</li>
+<li>En el menú, el número junto a <strong>Facturas</strong> cuenta lo que le espera en las facturas de la empresa. El número junto a <strong>Mis finanzas</strong> se refiere solo a su propio dinero.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.invoicing.month">Facturar el mes</a> · <a href="#user.invoicing.open">Seguir una factura</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg" alt="La pantalla de Facturación"></div><button class="zoom" type="button" aria-label="Ampliar la captura: La pantalla de Facturación">⤢</button></figure></div></article><article class="section" id="user.invoicing.month" data-roles="owner billing"><header><h3>Facturar el mes <a class="permalink" href="#user.invoicing.month" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>El mes que acaba de terminar tiene clientes por facturar, y los factura de una vez.</p>
@@ -5575,7 +5580,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ol>
 <li>En <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Facturación</a>, pulse un cliente y después la factura (o púlsela en la lista por <strong>Facturas</strong>).</li>
 <li>Lea arriba lo que queda pendiente del total y cuándo vence, o <strong>Pagada por completo</strong>.</li>
-<li>Lea <strong>Lo que pasó</strong>: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.</li>
+<li>Lea <strong>Lo que pasó</strong>: la emisión, si se envió por correo y cuándo, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.</li>
 <li>Use la acción de abajo: <strong>Pago recibido</strong>, compartir el recordatorio con su nivel, <strong>Confirmar el pago</strong>, <strong>Conciliar el pago</strong> o <strong>Devolver</strong>.</li>
 <li>Pulse <strong>Más</strong> para el PDF (<strong>Ver el PDF</strong>, <strong>Descargar el PDF</strong>, <strong>Compartir el PDF</strong>), <strong>Pausar los recordatorios</strong>, <strong>Conciliar un pago</strong> y las <strong>Correcciones</strong>: <strong>Corregir con una factura sustitutiva</strong>, <strong>Anular esta factura, emitida por error</strong>, <strong>Dar por perdido el resto</strong>.</li>
 </ol>
@@ -5607,6 +5612,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Un recordatorio solo se registra en su factura cuando se compartió o se envió de verdad. Un envío que cerró no registra nada.</li>
 <li>Si hay dinero recibido aún sin asignar, la lista le pide comprobarlo primero (<strong>Compruebe primero: dinero recibido y no asignado</strong>): puede que el cliente ya haya pagado.</li>
 <li>Cuando los recordatorios salen solos, esta entrada no está en <strong>Pendiente</strong>; <strong>Reglas</strong> define cómo funcionan.</li>
+<li><strong>Conciliar</strong> abre los pagos de ese cliente como una página sobre los recordatorios; Atrás vuelve a ellos tal como los dejó.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.reminders.rules">Reglas de recordatorio</a> · <a href="#recordatorios-autom%C3%A1ticos">Recordatorios automáticos</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg" alt="Compartir los recordatorios"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Compartir los recordatorios">⤢</button></figure></div></article><article class="section" id="user.invoicing.payments" data-roles="owner billing"><header><h3>Conciliar un pago recibido <a class="permalink" href="#user.invoicing.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancario, y usted indica qué facturas paga. Para registrar el dinero que llega para una factura, use <strong>Pago recibido</strong> en la factura: véase <a href="#user.invoicing.open">Seguir una factura</a>.</p>
@@ -5628,6 +5634,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Una conciliación puede esperar una segunda aprobación cuando una regla lo pide. Hasta entonces, el saldo a favor que guardó de un pago en exceso figura en la cuenta del cliente, pero no paga nada. Rechazar el pago retira ese saldo a favor y vuelve a abrir la factura.</li>
 <li>Una vez aprobada, una persona asigna ese saldo a favor a una factura; ninguna factura mensual lo descuenta por sí sola. Un pago cuyo saldo a favor ya paga una factura no se puede rechazar hasta que eso se deshaga.</li>
 <li>No se registra nada si algo cambió entretanto: la página vuelve a leer el pago y dice por qué.</li>
+<li><strong>Pagos por conciliar</strong> es una página con su propia dirección: Atrás vuelve al lugar de donde vino. Después del último pago sigue abierta y dice que no queda nada por conciliar.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.invoicing.open">Seguir una factura</a> · <a href="#la-p%C3%A1gina-de-un-cliente-y-su-estado-de-cuenta">La página de un cliente y su estado de cuenta</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" alt="Conciliar un pago recibido"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Conciliar un pago recibido">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg" alt="Conciliar un pago recibido"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Conciliar un pago recibido">⤢</button></figure></div></article><article class="section" id="user.invoicing.refunds" data-roles="owner billing"><header><h3>Pagar una nota de crédito <a class="permalink" href="#user.invoicing.refunds" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>La empresa debe dinero a un cliente por una nota de crédito, y usted registra que se le devolvió.</p>
@@ -5785,6 +5792,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.</li>
 <li>Un archivo queda bloqueado hasta que se corrigen los problemas del origen.</li>
 <li>Algunos formatos señalan que DesKilo no es un programa certificado en su país.</li>
+<li>Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y <strong>Reintentar</strong> empieza de nuevo.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.vat.account">Cuenta de IVA</a> · <a href="#user.invoicing.register">El registro de facturas</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-accounting-export.es.b8fa17aa9.jpg" alt="Exportaciones contables"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Exportaciones contables">⤢</button></figure></div></article><article class="section no-media" id="user.money.accounting.period-check" data-roles="owner billing"><header><h3>¿Cuadra el periodo? <a class="permalink" href="#user.money.accounting.period-check" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-billing">Administrador/a de facturación</span></div></header><div class="body"><p>Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los clientes debían al principio, lo que cambió y lo que deben al final.</p>
@@ -6209,6 +6217,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como <strong>Reservado</strong> o <strong>Rechazado</strong>.</li>
 <li>El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.</li>
 <li>Si cambia a otra cuenta o espacio, la grabación termina.</li>
+<li>También se graba la página de un presupuesto, un pedido, un artículo o una factura. La grabación dice que había un presupuesto abierto, nunca cuál.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#qu%C3%A9-conserva-una-grabaci%C3%B3n">Privacidad de las grabaciones</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-advanced-record.es.b8fa17aa9.jpg" alt="Grabe una tarea"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Grabe una tarea">⤢</button></figure></div></article><article class="section no-media" id="user.advanced.recorder-review" data-roles="all"><header><h3>Revise, edite y exporte una grabación <a class="permalink" href="#user.advanced.recorder-review" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Todos</span></div></header><div class="body"><p>Quiere comprobar lo que se capturó antes de compartirlo.</p>
@@ -6238,6 +6247,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>La guía se conserva en su dispositivo bajo <strong>Guías</strong>. Una guía se puede editar o eliminar: <strong>Eliminar esta guía</strong> no toca su grabación.</li>
+<li>Una guía admite como máximo 100 pasos. Si la grabación tiene más, la aplicación indica cuántos y usted elige los que incluye en <strong>Elegir los pasos</strong>. La grabación los conserva todos.</li>
+<li>Si algo se rechazó y usted lo repitió, la guía lo pide una sola vez.</li>
 <li>Un paso que reserva espera la respuesta real. No se hace nada por el lector.</li>
 <li><strong>Guardar la guía</strong> la escribe en un archivo que puede entregar.</li>
 </ul>
@@ -6255,6 +6266,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Use <strong>Atrás</strong> y <strong>Omitir</strong>, y abra <strong>Todos los pasos</strong> para ver cada uno como <strong>Pendiente</strong>, <strong>Esperando</strong>, <strong>Hecho</strong>, <strong>Confirmado</strong> u <strong>Omitido</strong>.</li>
 <li>Un paso opcional ofrece <strong>Omitir</strong>; cualquier otro, <strong>Seguir sin este paso</strong>. Puede trabajar en otro orden: un paso que la guía no vio es <strong>No visto</strong>, y al final se dice cuántos quedaron sin hacer.</li>
 <li>Un paso que reserva espera la respuesta: <strong>Esperando el resultado…</strong>. Si se rechaza, la guía dice qué probar; si no llegó respuesta, le pide que lo compruebe antes de volver a intentarlo.</li>
+<li>Un paso sobre un elemento concreto le pide que lo abra, por ejemplo «Abra el presupuesto deseado.», y su botón abre la lista. Una vez abierto, la guía permanece en él.</li>
+<li>Si ha escrito algo sin guardarlo, la guía pregunta antes de abrir otra página.</li>
 <li><strong>Detener la guía</strong> la termina. No se deshace nada.</li>
 <li>La guía pertenece al espacio donde hizo su primer paso. En otro se pausa y nombra los dos; vuelva y pulse <strong>Reanudar</strong>. También se pausa cuando cambia la cuenta o se desactiva el grabador de tareas.</li>
 </ul>

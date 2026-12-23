@@ -149,14 +149,36 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     );
   }
 
-  @override
-  Future<void> cancel(String reservationId) async {
+  /// Refuses a change of somebody else's booking by who does not run the desk, as the server does.
+  void _ownOrDesk(String reservationId) {
     final own = reservations
         .any((r) => r.id == reservationId && r.memberId == myMemberId);
     if (!own && !mayActForOthers()) {
       throw demoBookingRefusal(message: 'not your reservation', code: DkCode.dkk29);
     }
+  }
+
+  @override
+  Future<void> cancel(String reservationId) async {
+    _ownOrDesk(reservationId);
     return super.cancel(reservationId);
+  }
+
+  @override
+  Future<void> updateTimes(String reservationId, {required DateTime startsAt, required DateTime endsAt}) async {
+    _ownOrDesk(reservationId);
+    return super.updateTimes(reservationId, startsAt: startsAt, endsAt: endsAt);
+  }
+
+  @override
+  Future<void> movePlace(
+    String reservationId, {
+    required String seatId,
+    DateTime? startsAt,
+    DateTime? endsAt,
+  }) async {
+    _ownOrDesk(reservationId);
+    return super.movePlace(reservationId, seatId: seatId, startsAt: startsAt, endsAt: endsAt);
   }
 
   /// The kiosk books for the badge's member; the sentinel token models a

@@ -879,14 +879,17 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li><strong>Richiedi eliminazione</strong> non elimina nulla: un proprietario o un amministratore decide se il check-in è stato solo dimenticato, nel qual caso la prenotazione resta, oppure se la prenotazione non è mai stata usata, nel qual caso viene rimossa.</li>
-<li>Un amministratore può rimuovere la prenotazione di un'altra persona con <strong>Rimuovi la prenotazione (scavalca)</strong>; il membro e gli amministratori vengono avvisati.</li>
+<li>Un amministratore, o chi ha il diritto di gestire le prenotazioni, fa lo stesso con la prenotazione di un'altra persona: dalla pianta, dal Calendario o dalla pagina del membro si apre la stessa scheda. Indica di chi è la prenotazione e offre <strong>Modifica orario</strong>, <strong>Cambia posto</strong> e <strong>Annulla prenotazione</strong>. Il membro viene avvisato. Una prenotazione in affitto si può così solo annullare.</li>
+<li>Se l'affitto di una prenotazione è già su una fattura, l'app nomina quella fattura prima dell'annullamento.</li>
+<li>Una prenotazione che attende una decisione conserva fino ad allora il suo posto e i suoi orari. Si può annullare.</li>
+<li>Dove le prenotazioni di una scrivania intera, di una sala o di un piano richiedono un'approvazione, una prenotazione di questo tipo non riceve più tempo: fare una nuova prenotazione.</li>
 <li><strong>Mostra sulla pianta</strong> porta al posto sulla piantina.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.reserve.check-in">Check-in e check-out</a> · <a href="#user.reserve.calendar-file">Salvare una prenotazione nel proprio calendario</a> · <a href="#user.reserve.series">Ripetere una prenotazione</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-reserve-change.it.b8fa17aa9.jpg" alt="Modificare o annullare una prenotazione"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Modificare o annullare una prenotazione">⤢</button></figure></div></article><article class="section no-media" id="user.reserve.awaiting" data-roles="member admin owner"><header><h3>Quando una prenotazione è in attesa di conferma <a class="permalink" href="#user.reserve.awaiting" aria-label="link">#</a></h3><div class="roles"><span class="role role-member">Membro</span><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Una prenotazione o una richiesta indica <strong>in attesa di conferma</strong>. Non significa che qualcosa sia andato storto: qualcuno deve ancora dire di sì.</p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Guardi che cosa è in attesa: il Calendario lo elenca con le parole <strong>in attesa di conferma</strong>, e una decisione che Le è destinata sta in cima.</li>
+<li>Guardi che cosa è in attesa: il Calendario lo elenca con le parole <strong>in attesa di conferma</strong>, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra <strong>In attesa di una decisione</strong> nel Calendario, nelle Sue prenotazioni e nella pagina del membro.</li>
 <li>Se spetta a Lei decidere, tocchi <strong>Accetta</strong> o la croce nel Calendario.</li>
 <li>Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.</li>
 </ol>
@@ -5503,6 +5506,8 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Ogni stato è una parola oltre che un colore: <strong>Scade oggi</strong>, <strong>Pagamento ricevuto · da abbinare</strong>, <strong>In attesa della conferma del cliente</strong>, <strong>Sospesa</strong>. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.</li>
 <li>Le sue fatture sono nelle sue finanze, in <strong>Le mie fatture</strong>.</li>
 <li>Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.</li>
+<li>Finché l'elenco è ancora in lettura, indica <strong>Non è ancora stato letto tutto.</strong> al posto di un numero; conta quando c'è tutto.</li>
+<li>Nel menu, il numero accanto a <strong>Fatture</strong> conta ciò che la attende nelle fatture dell'attività. Il numero accanto a <strong>Le mie finanze</strong> riguarda solo il suo denaro.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.invoicing.month">Fatturare il mese</a> · <a href="#user.invoicing.open">Seguire una fattura</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-hub--tasks.en.b37e2c0fb.jpg" alt="La schermata Fatturazione"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: La schermata Fatturazione">⤢</button></figure></div></article><article class="section" id="user.invoicing.month" data-roles="owner billing"><header><h3>Fatturare il mese <a class="permalink" href="#user.invoicing.month" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Il mese appena concluso ha clienti ancora da fatturare, e lei li fattura in una volta.</p>
@@ -5575,7 +5580,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ol>
 <li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Fatturazione</a>, tocchi un cliente e poi la fattura (oppure la tocchi nell'elenco per <strong>Fatture</strong>).</li>
 <li>Legga in alto cosa resta da pagare sul totale e la scadenza, oppure <strong>Pagata per intero</strong>.</li>
-<li>Legga <strong>Cosa è successo</strong>: l'emissione, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.</li>
+<li>Legga <strong>Cosa è successo</strong>: l'emissione, se e quando è stata inviata per e-mail, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.</li>
 <li>Usi l'azione in basso: <strong>Pagamento ricevuto</strong>, condividere il sollecito con il suo livello, <strong>Conferma il pagamento</strong>, <strong>Abbina il pagamento</strong> o <strong>Rimborsare</strong>.</li>
 <li>Tocchi <strong>Altro</strong> per il PDF (<strong>Vedi il PDF</strong>, <strong>Scarica il PDF</strong>, <strong>Condividi il PDF</strong>), <strong>Sospendi i solleciti</strong>, <strong>Abbina un pagamento</strong> e le <strong>Correzioni</strong>: <strong>Correggi con una fattura sostitutiva</strong>, <strong>Annulla questa fattura, emessa per errore</strong>, <strong>Stralcia il resto</strong>.</li>
 </ol>
@@ -5607,6 +5612,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Un sollecito è registrato sulla sua fattura solo quando è stato davvero condiviso o inviato. Una condivisione chiusa non registra niente.</li>
 <li>Se del denaro ricevuto non è ancora assegnato, l'elenco le chiede di verificarlo prima (<strong>Da verificare prima: denaro ricevuto e non assegnato</strong>): il cliente potrebbe aver pagato.</li>
 <li>Quando i solleciti partono da soli, questa voce non è in <strong>Da fare</strong>; <strong>Regole</strong> stabilisce come funzionano.</li>
+<li><strong>Abbina</strong> apre i pagamenti di quel cliente come pagina sopra i solleciti; Indietro torna a questi, come li ha lasciati.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.reminders.rules">Regole di sollecito</a> · <a href="#user.money.reminders.automatic">Solleciti automatici</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-reminders--queue.en.b37e2c0fb.jpg" alt="Condividere i solleciti"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Condividere i solleciti">⤢</button></figure></div></article><article class="section" id="user.invoicing.payments" data-roles="owner billing"><header><h3>Abbinare un pagamento ricevuto <a class="permalink" href="#user.invoicing.payments" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e lei indica quali fatture paga. Per registrare il denaro che arriva per una fattura, usi <strong>Pagamento ricevuto</strong> sulla fattura: vedere <a href="#user.invoicing.open">Seguire una fattura</a>.</p>
@@ -5628,6 +5634,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.</li>
 <li>Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.</li>
 <li>Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.</li>
+<li><strong>Pagamenti da abbinare</strong> è una pagina con un proprio indirizzo: Indietro riporta al punto di partenza. Dopo l'ultimo pagamento resta aperta e dice che non c'è più niente da abbinare.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.invoicing.open">Seguire una fattura</a> · <a href="#user.invoicing.customer">La pagina di un cliente e il suo estratto conto</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" alt="Abbinare un pagamento ricevuto"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Abbinare un pagamento ricevuto">⤢</button></figure><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-payments--assignment.en.b37e2c0fb.jpg" alt="Abbinare un pagamento ricevuto"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Abbinare un pagamento ricevuto">⤢</button></figure></div></article><article class="section" id="user.invoicing.refunds" data-roles="owner billing"><header><h3>Pagare una nota di credito <a class="permalink" href="#user.invoicing.refunds" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>L'attività deve del denaro a un cliente per una nota di credito, e lei registra che gli è stato rimborsato.</p>
@@ -5785,6 +5792,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.</li>
 <li>Un file è bloccato finché non si risolvono i problemi nella fonte.</li>
 <li>Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.</li>
+<li>I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e <strong>Riprova</strong> ricomincia.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.vat.account">Conto IVA</a> · <a href="#user.invoicing.register">Il registro fatture</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-invoicing-accounting-export.it.b8fa17aa9.jpg" alt="Esportazioni contabili"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Esportazioni contabili">⤢</button></figure></div></article><article class="section no-media" id="user.money.accounting.period-check" data-roles="owner billing"><header><h3>Il periodo quadra? <a class="permalink" href="#user.money.accounting.period-check" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span><span class="role role-billing">Amministratore fatturazione</span></div></header><div class="body"><p>Prima che le cifre arrivino al Suo commercialista, vede se un periodo quadra: quanto dovevano i clienti all'inizio, che cosa è cambiato e quanto devono alla fine.</p>
@@ -6209,6 +6217,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come <strong>Prenotato</strong> o <strong>Rifiutato</strong>.</li>
 <li>Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.</li>
 <li>Se passa a un altro account o a un altro spazio, la registrazione termina.</li>
+<li>Si registra anche la pagina di un preventivo, di un ordine, di un articolo o di una fattura. La registrazione dice che era aperto un preventivo, mai quale.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.advanced.recorder-privacy">Riservatezza delle registrazioni</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-advanced-record.it.b8fa17aa9.jpg" alt="Registrare un'attività"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Registrare un'attività">⤢</button></figure></div></article><article class="section no-media" id="user.advanced.recorder-review" data-roles="all"><header><h3>Rivedere, modificare ed esportare una registrazione <a class="permalink" href="#user.advanced.recorder-review" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Tutti</span></div></header><div class="body"><p>Vuole controllare ciò che è stato catturato prima di condividerlo.</p>
@@ -6238,6 +6247,8 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>La guida resta sul Suo dispositivo sotto <strong>Guide</strong>. Una guida si può modificare o eliminare: <strong>Elimina questa guida</strong> non tocca la sua registrazione.</li>
+<li>Una guida contiene al massimo 100 passi. Se la registrazione ne ha di più, l'app dice quanti sono e Lei sceglie quelli da includere in <strong>Scegliere i passi</strong>. La registrazione li conserva tutti.</li>
+<li>Se qualcosa è stato rifiutato e Lei lo ha ripetuto, la guida lo chiede una volta sola.</li>
 <li>Un passaggio che prenota attende la risposta reale. Nulla viene fatto al posto del lettore.</li>
 <li><strong>Salva la guida</strong> la scrive in un file che può consegnare.</li>
 </ul>
@@ -6255,6 +6266,8 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Usi <strong>Indietro</strong> e <strong>Salta</strong>, e apra <strong>Tutti i passi</strong> per vedere ciascuno come <strong>Da fare</strong>, <strong>In attesa</strong>, <strong>Fatto</strong>, <strong>Preso atto</strong> o <strong>Saltato</strong>.</li>
 <li>Un passaggio facoltativo offre <strong>Salta</strong>; ogni altro <strong>Continua senza questo passo</strong>. Può lavorare in un altro ordine: un passaggio che la guida non ha visto è <strong>Non visto</strong>, e alla fine si legge quanti ne sono stati tralasciati.</li>
 <li>Un passaggio che prenota attende la risposta: <strong>In attesa del risultato…</strong>. Se viene rifiutato, la guida dice che cosa provare; se non è arrivata alcuna risposta, Le chiede di verificare prima di riprovare.</li>
+<li>Un passaggio su un elemento preciso Le chiede di aprirlo, per esempio «Apra il preventivo desiderato.», e il suo pulsante apre l'elenco. Una volta aperto, la guida vi resta.</li>
+<li>Se ha scritto qualcosa senza salvarlo, la guida chiede prima di aprire un'altra pagina.</li>
 <li><strong>Interrompi la guida</strong> la termina. Nulla viene annullato.</li>
 <li>La guida appartiene allo spazio in cui ha fatto il suo primo passaggio. In un altro si mette in pausa e li nomina entrambi; torni indietro e tocchi <strong>Riprendi</strong>. Si mette in pausa anche quando cambia l'account o quando il registratore di attività viene disattivato.</li>
 </ul>

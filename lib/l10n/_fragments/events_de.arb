@@ -13,6 +13,7 @@
   "eventTypeAdjustment": "Korrektur",
   "eventReservationCreated": "{actor} hat {target} reserviert",
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
+  "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
   "eventReservationCancelled": "{actor} hat die Reservierung von {target} storniert",
   "eventPaymentSubmitted": "{actor} hat eine Zahlung von {amount} erfasst",
   "eventExpenseSubmitted": "{actor} hat eine Ausgabe von {amount} eingereicht",
@@ -20,6 +21,7 @@
   "pushPendingBody": "Jemand wartet auf Ihre Bestätigung.",
   "pushCancelledTitle": "Reservierung entfernt",
   "pushCancelledBody": "Eine Reservierung wurde von einem Admin entfernt.",
+  "pushChangedBody": "Eine Ihrer Buchungen wurde geändert.",
   "eventTypeReservationDelete": "Buchungslöschung",
   "@eventTypeReservationDelete": {
     "description": "Reservation deletion requests (#492)"

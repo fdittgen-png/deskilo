@@ -1026,7 +1026,10 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Good to know**
 
 - **Request deletion** does not delete anything: an owner or administrator decides whether the check-in was only forgotten, in which case the booking stays, or whether the booking was never used, in which case it is removed.
-- An administrator can remove someone else's booking with **Remove reservation (overrule)**; the member and the administrators are told.
+- An administrator, or whoever holds the right to manage reservations, does the same with someone else's booking: from the plan, the Calendar or the member's page the booking opens the same sheet, which names whose booking it is and offers **Edit times**, **Change place** and **Cancel reservation**. The member is told. A rented booking can only be cancelled by them.
+- When the rent of a booking already stands on an invoice, the app names that invoice before the booking is cancelled.
+- A booking that waits for a decision keeps its place and times until then. It can be cancelled.
+- Where bookings of a whole desk, room or level need an approval, such a booking does not get more time: make a new booking for it.
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](#check-in-and-check-out) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar) · [Repeat a booking](#repeat-a-booking)
@@ -1040,7 +1043,7 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
 2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
@@ -7970,6 +7973,8 @@ You open Invoicing and see what you are owed, what to do next and every customer
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
 - Invoices are never edited or deleted: a wrong one is corrected with a replacement.
+- While the list is still being read it says **Not everything is read yet.** instead of a number, and it counts when all of it is there.
+- In the menu, the number beside **Invoices** counts what waits for you in the invoices of the business. The number beside **My finances** is about your own money only.
 
 **See also:** [Invoice the month](#invoice-the-month) · [Follow one invoice](#follow-one-invoice)
 
@@ -8089,7 +8094,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
-3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
+3. Read **What happened**: issued, whether it was sent by e-mail and when, the due date, each reminder, a payment the customer declared, the payment.
 4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
@@ -8140,6 +8145,7 @@ Reminders are shared by hand in your space, and some are due.
 - A reminder is recorded on its invoice only when it was really shared or sent. A share you closed records nothing.
 - If money received is not assigned yet, the queue asks you to check it first (**Check first: money received and not assigned**): the customer may have paid.
 - When reminders go out by themselves, this entry is not in **To do**; **Rules** sets how they work.
+- **Match** opens the payments of that customer as a page over the reminders; Back returns to them as you left them.
 
 **See also:** [Reminder rules](#reminder-rules) · [Automatic reminders](#automatic-reminders)
 
@@ -8179,6 +8185,7 @@ A payment is already on the customer's account, for example from the bank statem
 - A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
 - Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
+- **Payments to match** is a page with its own address: Back returns to where you came from. After the last payment it stays open and says that nothing is left to match.
 
 **See also:** [Follow one invoice](#follow-one-invoice) · [A customer's page and statement](#a-customers-page-and-statement)
 
@@ -8434,6 +8441,7 @@ You hand the year's invoices and payments to your accountant.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
+- The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
 **See also:** [VAT account](#vat-account) · [The invoice register](#the-invoice-register)
 
@@ -9051,6 +9059,7 @@ You want to capture what you do, so it can become a document or a guide.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
+- The page of one quote, order, item or bill is recorded as well. The recording says that a quote was open, never which one.
 
 **See also:** [Privacy of recordings](#what-a-recording-keeps)
 
@@ -9094,6 +9103,8 @@ You want others to follow a task you recorded.
 **Good to know**
 
 - The guide is kept on your device under **Guides**. A guide can be edited or deleted: **Delete this guide** does not touch its recording.
+- A guide takes at most 100 steps. If the recording has more, the app says how many and you choose the ones to take under **Choose the steps**. The recording keeps them all.
+- If something was refused and you did it again, the guide asks for it once.
 - A step that books waits for the real answer. Nothing is done for the reader.
 - **Save the guide** writes it to a file you can hand over.
 
@@ -9118,6 +9129,8 @@ You want to be walked through a task on the real screens.
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
 - An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
+- A step on one record asks you to open it, for instance “Open the quote you mean.”, and its button opens the list. Once it is open, the guide stays on it.
+- If you typed something that is not saved, the guide asks before it opens another page.
 - **Stop the guide** ends it. Nothing is undone.
 - The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 

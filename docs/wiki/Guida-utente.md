@@ -1026,7 +1026,10 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Da sapere**
 
 - **Richiedi eliminazione** non elimina nulla: un proprietario o un amministratore decide se il check-in è stato solo dimenticato, nel qual caso la prenotazione resta, oppure se la prenotazione non è mai stata usata, nel qual caso viene rimossa.
-- Un amministratore può rimuovere la prenotazione di un'altra persona con **Rimuovi la prenotazione (scavalca)**; il membro e gli amministratori vengono avvisati.
+- Un amministratore, o chi ha il diritto di gestire le prenotazioni, fa lo stesso con la prenotazione di un'altra persona: dalla pianta, dal Calendario o dalla pagina del membro si apre la stessa scheda. Indica di chi è la prenotazione e offre **Modifica orario**, **Cambia posto** e **Annulla prenotazione**. Il membro viene avvisato. Una prenotazione in affitto si può così solo annullare.
+- Se l'affitto di una prenotazione è già su una fattura, l'app nomina quella fattura prima dell'annullamento.
+- Una prenotazione che attende una decisione conserva fino ad allora il suo posto e i suoi orari. Si può annullare.
+- Dove le prenotazioni di una scrivania intera, di una sala o di un piano richiedono un'approvazione, una prenotazione di questo tipo non riceve più tempo: fare una nuova prenotazione.
 - **Mostra sulla pianta** porta al posto sulla piantina.
 
 **Vedi anche:** [Check-in e check-out](#check-in-e-check-out) · [Salvare una prenotazione nel proprio calendario](#salvare-una-prenotazione-nel-proprio-calendario) · [Ripetere una prenotazione](#ripetere-una-prenotazione)
@@ -1040,7 +1043,7 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
 2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 
@@ -7970,6 +7973,8 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 - Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
 - Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.
+- Finché l'elenco è ancora in lettura, indica **Non è ancora stato letto tutto.** al posto di un numero; conta quando c'è tutto.
+- Nel menu, il numero accanto a **Fatture** conta ciò che la attende nelle fatture dell'attività. Il numero accanto a **Le mie finanze** riguarda solo il suo denaro.
 
 **Vedi anche:** [Fatturare il mese](#fatturare-il-mese) · [Seguire una fattura](#seguire-una-fattura)
 
@@ -8089,7 +8094,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 
 1. In [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices), tocchi un cliente e poi la fattura (oppure la tocchi nell'elenco per **Fatture**).
 2. Legga in alto cosa resta da pagare sul totale e la scadenza, oppure **Pagata per intero**.
-3. Legga **Cosa è successo**: l'emissione, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
+3. Legga **Cosa è successo**: l'emissione, se e quando è stata inviata per e-mail, la scadenza, ogni sollecito, un pagamento dichiarato dal cliente, il pagamento.
 4. Usi l'azione in basso: **Pagamento ricevuto**, condividere il sollecito con il suo livello, **Conferma il pagamento**, **Abbina il pagamento** o **Rimborsare**.
 5. Tocchi **Altro** per il PDF (**Vedi il PDF**, **Scarica il PDF**, **Condividi il PDF**), **Sospendi i solleciti**, **Abbina un pagamento** e le **Correzioni**: **Correggi con una fattura sostitutiva**, **Annulla questa fattura, emessa per errore**, **Stralcia il resto**.
 
@@ -8140,6 +8145,7 @@ Nel suo spazio i solleciti si condividono a mano, e alcuni sono dovuti.
 - Un sollecito è registrato sulla sua fattura solo quando è stato davvero condiviso o inviato. Una condivisione chiusa non registra niente.
 - Se del denaro ricevuto non è ancora assegnato, l'elenco le chiede di verificarlo prima (**Da verificare prima: denaro ricevuto e non assegnato**): il cliente potrebbe aver pagato.
 - Quando i solleciti partono da soli, questa voce non è in **Da fare**; **Regole** stabilisce come funzionano.
+- **Abbina** apre i pagamenti di quel cliente come pagina sopra i solleciti; Indietro torna a questi, come li ha lasciati.
 
 **Vedi anche:** [Regole di sollecito](#regole-di-sollecito) · [Solleciti automatici](#solleciti-automatici)
 
@@ -8179,6 +8185,7 @@ Un pagamento è già sul conto del cliente, per esempio dall'estratto conto, e l
 - Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.
 - Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.
 - Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.
+- **Pagamenti da abbinare** è una pagina con un proprio indirizzo: Indietro riporta al punto di partenza. Dopo l'ultimo pagamento resta aperta e dice che non c'è più niente da abbinare.
 
 **Vedi anche:** [Seguire una fattura](#seguire-una-fattura) · [La pagina di un cliente e il suo estratto conto](#la-pagina-di-un-cliente-e-il-suo-estratto-conto)
 
@@ -8434,6 +8441,7 @@ Consegna al Suo commercialista le fatture e i pagamenti dell'anno.
 - DesKilo non tiene una contabilità in partita doppia: i file sono ricostruiti dalle fatture e dai pagamenti e il Suo commercialista li completa.
 - Un file è bloccato finché non si risolvono i problemi nella fonte.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
+- I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
 
 **Vedi anche:** [Conto IVA](#conto-iva) · [Il registro fatture](#il-registro-fatture)
 
@@ -9051,6 +9059,7 @@ Vuole catturare ciò che fa, perché diventi un documento o una guida.
 - Ogni passaggio indica la schermata, l'azione e ciò che l'app ha risposto, come **Prenotato** o **Rifiutato**.
 - Accesso, pagamento, messaggi e altre schermate protette lasciano soltanto un segnaposto.
 - Se passa a un altro account o a un altro spazio, la registrazione termina.
+- Si registra anche la pagina di un preventivo, di un ordine, di un articolo o di una fattura. La registrazione dice che era aperto un preventivo, mai quale.
 
 **Vedi anche:** [Riservatezza delle registrazioni](#che-cosa-conserva-una-registrazione)
 
@@ -9094,6 +9103,8 @@ Vuole che altri seguano un'attività che ha registrato.
 **Da sapere**
 
 - La guida resta sul Suo dispositivo sotto **Guide**. Una guida si può modificare o eliminare: **Elimina questa guida** non tocca la sua registrazione.
+- Una guida contiene al massimo 100 passi. Se la registrazione ne ha di più, l'app dice quanti sono e Lei sceglie quelli da includere in **Scegliere i passi**. La registrazione li conserva tutti.
+- Se qualcosa è stato rifiutato e Lei lo ha ripetuto, la guida lo chiede una volta sola.
 - Un passaggio che prenota attende la risposta reale. Nulla viene fatto al posto del lettore.
 - **Salva la guida** la scrive in un file che può consegnare.
 
@@ -9118,6 +9129,8 @@ Vuole essere accompagnato in un'attività sulle schermate reali.
 - Usi **Indietro** e **Salta**, e apra **Tutti i passi** per vedere ciascuno come **Da fare**, **In attesa**, **Fatto**, **Preso atto** o **Saltato**.
 - Un passaggio facoltativo offre **Salta**; ogni altro **Continua senza questo passo**. Può lavorare in un altro ordine: un passaggio che la guida non ha visto è **Non visto**, e alla fine si legge quanti ne sono stati tralasciati.
 - Un passaggio che prenota attende la risposta: **In attesa del risultato…**. Se viene rifiutato, la guida dice che cosa provare; se non è arrivata alcuna risposta, Le chiede di verificare prima di riprovare.
+- Un passaggio su un elemento preciso Le chiede di aprirlo, per esempio «Apra il preventivo desiderato.», e il suo pulsante apre l'elenco. Una volta aperto, la guida vi resta.
+- Se ha scritto qualcosa senza salvarlo, la guida chiede prima di aprire un'altra pagina.
 - **Interrompi la guida** la termina. Nulla viene annullato.
 - La guida appartiene allo spazio in cui ha fatto il suo primo passaggio. In un altro si mette in pausa e li nomina entrambi; torni indietro e tocchi **Riprendi**. Si mette in pausa anche quando cambia l'account o quando il registratore di attività viene disattivato.
 

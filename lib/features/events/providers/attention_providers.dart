@@ -158,6 +158,7 @@ AttentionReading _readAttention(Ref ref, {required bool duringVisit}) {
   final unread = (messages ? sources.read(ref.watch(unreadNoteIdsProvider)) : null) ?? const {};
   final notes = (messages ? sources.read(ref.watch(myNotesProvider)) : null) ?? const [];
   return sources.reading(_countsIn(workspace,
+    elsewhere: _onInvoices(ref),
     seenFor: switch (sources.read(ref.watch(updatesSeenProvider(scope)))) {
       final state? => duringVisit ? state.visitFor : state.seenFor,
       null => null,
@@ -168,8 +169,22 @@ AttentionReading _readAttention(Ref ref, {required bool duringVisit}) {
       if (n.workspaceId == workspace && n.isBroadcast && unread.contains(n.id)) n.id}));
 }
 
+/// The events about an invoice, whose work is done on the invoicing pages.
+const _invoiceEvents = {EventType.invoicePayment, EventType.invoicePaymentReversed, EventType.invoiceWriteoff,
+  EventType.invoiceReminder, EventType.invoiceIssued, EventType.invoiceIssue, EventType.invoiceVoid, EventType.refund};
+
+/// Tells the events a person finds under Invoices instead of My finances: the ones about somebody else's invoice, for
+/// whoever has the invoicing pages. What is about their own invoice stays at My finances, as everything does for the rest.
+bool Function(WorkspaceEvent) _onInvoices(Ref ref) {
+  final invoices = ref.watch(issuesInvoicesProvider);
+  final me = ref.watch(myMemberProvider).value?.id;
+  return (e) => invoices && _invoiceEvents.contains(e.type) && e.subjectMemberId != me;
+}
+
 /// Counts what waits in [workspace]; [seenFor] says until when a category was read, null while that is not known.
-AttentionCounts _countsIn(String workspace, {required DateTime Function(NotificationCategory)? seenFor,
+/// [elsewhere] names the money events that are not found on My finances: they count in the total alone.
+AttentionCounts _countsIn(String workspace, {required bool Function(WorkspaceEvent) elsewhere,
+    required DateTime Function(NotificationCategory)? seenFor,
     required List<WorkspaceEvent> events, required List<WorkspaceEvent> pending,
     required Set<String> broadcasts}) {
   final pendingIds = {for (final e in pending) if (e.workspaceId == workspace) e.id};
@@ -178,7 +193,7 @@ AttentionCounts _countsIn(String workspace, {required DateTime Function(Notifica
       if (e.workspaceId == workspace && e.createdAt.isAfter(seenFor(categoryOfEvent(e)))) e];
   final updates = {for (final e in newEvents) if (!pendingIds.contains(e.id)) e.id};
   final money = {for (final e in [...newEvents, ...pending])
-    if (e.workspaceId == workspace && categoryOfEvent(e) == NotificationCategory.money) e.id};
+    if (e.workspaceId == workspace && categoryOfEvent(e) == NotificationCategory.money && !elsewhere(e)) e.id};
   return (total: pendingIds.length + updates.length + broadcasts.length,
     updates: updates.length + broadcasts.length, pending: pendingIds.length,
     money: money.length);
