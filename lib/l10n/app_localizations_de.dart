@@ -6675,6 +6675,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billInvoiceTotal => 'Rechnungsbetrag';
 
   @override
+  String get billInvoicedSeparately => 'Separat in Rechnung gestellt';
+
+  @override
+  String get billInvoicedSeparatelyHint =>
+      'Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.';
+
+  @override
   String get billMonthDocuments => 'Belege dieses Monats';
 
   @override
@@ -6682,6 +6689,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billNoPlan => 'Sie haben keinen Tarif';
+
+  @override
+  String billOnInvoiceNumber(String number) {
+    return 'Auf Rechnung $number';
+  }
 
   @override
   String get billOpenPositions => 'Offene Posten';
@@ -41408,6 +41420,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String rentalCancelledOnInvoice(String number) {
+    return 'Storniert, auf Rechnung $number';
+  }
+
+  @override
   String get rentalLineHint =>
       'Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.';
 
@@ -41427,6 +41444,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String rentalOnInvoiceRefused(String place, String day, String number) {
     return '$place vom $day steht auf Rechnung $number.';
   }
+
+  @override
+  String get rentalsCancelledUnread =>
+      'Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.';
 
   @override
   String get repartitionAction => 'Ausgabe verteilen';

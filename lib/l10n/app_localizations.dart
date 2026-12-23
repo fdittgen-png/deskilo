@@ -9887,6 +9887,18 @@ abstract class AppLocalizations {
   /// **'Invoice total'**
   String get billInvoiceTotal;
 
+  /// My finances and the printed bill: heading over the charges of the month that are on an invoice of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced separately'**
+  String get billInvoicedSeparately;
+
+  /// Under that heading: why these amounts are not in the balance
+  ///
+  /// In en, this message translates to:
+  /// **'These amounts are on an invoice of their own. They are not part of this month’s balance.'**
+  String get billInvoicedSeparatelyHint;
+
   /// Bill invoice card title when several documents charge the month (#4957)
   ///
   /// In en, this message translates to:
@@ -9904,6 +9916,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no plan'**
   String get billNoPlan;
+
+  /// My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'On invoice {number}'**
+  String billOnInvoiceNumber(String number);
 
   /// Bill section header for pending money events that are not on the bill yet
   ///
@@ -63983,6 +64001,12 @@ abstract class AppLocalizations {
   /// **'This reservation is on invoice {number}. Cancelling it does not change the invoice.'**
   String rentalCancelOnInvoice(String number);
 
+  /// List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled, on invoice {number}'**
+  String rentalCancelledOnInvoice(String number);
+
   /// Under the line of a rental on a document being composed: it has no fields
   ///
   /// In en, this message translates to:
@@ -64000,6 +64024,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place} of {day} is on invoice {number}.'**
   String rentalOnInvoiceRefused(String place, String day, String number);
+
+  /// List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The cancelled rentals that are still on an invoice could not be read.'**
+  String get rentalsCancelledUnread;
 
   /// Shown as a text in invoices screen (money).
   ///

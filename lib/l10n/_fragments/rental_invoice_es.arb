@@ -8,5 +8,10 @@
   "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
   "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
   "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
-  "rentalCancelCredit": "Abonar la factura"
+  "rentalCancelCredit": "Abonar la factura",
+  "billInvoicedSeparately": "Facturado por separado",
+  "billInvoicedSeparatelyHint": "Estos importes están en una factura propia. No forman parte del saldo de este mes.",
+  "billOnInvoiceNumber": "En la factura {number}",
+  "rentalCancelledOnInvoice": "Cancelado, en la factura {number}",
+  "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura."
 }

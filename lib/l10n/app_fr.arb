@@ -3644,6 +3644,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Facturé séparément",
+  "billInvoicedSeparatelyHint": "Ces montants figurent sur une facture à part. Ils ne font pas partie du solde de ce mois.",
   "billMonthDocuments": "Les documents du mois",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3656,6 +3658,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Sur la facture {number}",
   "billOpenPositions": "Postes en attente",
   "billOutstanding": "À régler",
   "billOverage": "{extra, plural, one{{extra} demi-journée supplémentaire} other{{extra} demi-journées supplémentaires}}",
@@ -22423,9 +22426,11 @@
   "rentalCancelCredit": "Faire un avoir",
   "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
   "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
+  "rentalCancelledOnInvoice": "Annulée, sur la facture {number}",
   "rentalLineHint": "Cette ligne vient de la location et ne se modifie pas ici.",
   "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
   "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
+  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues.",
   "repartitionAction": "Répartir une dépense",
   "repartitionAmount": "Montant total",
   "repartitionAmountLabel": "Montant",

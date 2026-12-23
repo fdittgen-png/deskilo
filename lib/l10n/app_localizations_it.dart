@@ -6667,6 +6667,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billInvoiceTotal => 'Totale fattura';
 
   @override
+  String get billInvoicedSeparately => 'Fatturato separatamente';
+
+  @override
+  String get billInvoicedSeparatelyHint =>
+      'Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.';
+
+  @override
   String get billMonthDocuments => 'I documenti del mese';
 
   @override
@@ -6674,6 +6681,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billNoPlan => 'Non ha alcun piano';
+
+  @override
+  String billOnInvoiceNumber(String number) {
+    return 'Sulla fattura $number';
+  }
 
   @override
   String get billOpenPositions => 'Voci in sospeso';
@@ -41345,6 +41357,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String rentalCancelledOnInvoice(String number) {
+    return 'Annullato, sulla fattura $number';
+  }
+
+  @override
   String get rentalLineHint =>
       'Questa riga viene dal noleggio e non si può modificare qui.';
 
@@ -41364,6 +41381,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String rentalOnInvoiceRefused(String place, String day, String number) {
     return '$place del $day è sulla fattura $number.';
   }
+
+  @override
+  String get rentalsCancelledUnread =>
+      'Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura.';
 
   @override
   String get repartitionAction => 'Ripartisci una spesa';

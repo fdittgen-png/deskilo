@@ -86,6 +86,27 @@ class DemoRentalCharges implements RentalChargeRepository {
   ({DateTime from, DateTime until}) localHours(DemoRentalCharge c) =>
       (from: books.local(_startOf(c)), until: books.local(_endOf(c)));
 
+  /// The ledger's charges of [memberId]'s rentals, each with the number of the invoice of its own it is on, if any. The Demo
+  /// keeps them here and not in its ledger. A cancelled rental on no invoice was given back in full and is left out.
+  List<LedgerEntry> ledgerOf(String memberId) => [
+    for (final c in charges)
+      if (c.memberId == memberId)
+        if ((billedOn(c.chargeId)?.invoice.number, localHours(c).from) case (final number, final day)
+            when number != null || counts(c))
+          LedgerEntry(
+            id: c.chargeId,
+            memberId: memberId,
+            kind: LedgerKind.charge,
+            category: LedgerCategory.service,
+            amountCents: c.quote.amountMinor,
+            description: books.place(c.place),
+            period: '${day.year}-${'${day.month}'.padLeft(2, '0')}',
+            createdAt: c.startsAt,
+            occurredOn: DateTime(day.year, day.month, day.day),
+            ownInvoiceNumber: number,
+          ),
+  ];
+
   /// The charges of [workspaceId], the earliest first.
   List<DemoRentalCharge> _of(String workspaceId) => [
     for (final c in charges)

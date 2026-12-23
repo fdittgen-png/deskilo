@@ -8,5 +8,10 @@
   "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",
   "rentalCancelOnInvoice": "Diese Reservierung steht auf Rechnung {number}. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.",
   "rentalCancelCreditHint": "Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.",
-  "rentalCancelCredit": "Rechnung gutschreiben"
+  "rentalCancelCredit": "Rechnung gutschreiben",
+  "billInvoicedSeparately": "Separat in Rechnung gestellt",
+  "billInvoicedSeparatelyHint": "Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.",
+  "billOnInvoiceNumber": "Auf Rechnung {number}",
+  "rentalCancelledOnInvoice": "Storniert, auf Rechnung {number}",
+  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden."
 }

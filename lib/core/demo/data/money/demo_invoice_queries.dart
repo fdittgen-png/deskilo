@@ -196,7 +196,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
           label: '',
           amountCents: s.deskSupplementCents,
         ),
-      for (final entry in _m.ledger)
+      for (final entry in _m.ledger.followedBy(demoRentalsOfMonth(_m, memberId, period)))
         if (entry.memberId == memberId &&
             entry.period == period &&
             ((entry.kind == LedgerKind.charge &&

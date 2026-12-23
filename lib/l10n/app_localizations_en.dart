@@ -6608,6 +6608,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billInvoiceTotal => 'Invoice total';
 
   @override
+  String get billInvoicedSeparately => 'Invoiced separately';
+
+  @override
+  String get billInvoicedSeparatelyHint =>
+      'These amounts are on an invoice of their own. They are not part of this month’s balance.';
+
+  @override
   String get billMonthDocuments => 'This month\'s documents';
 
   @override
@@ -6615,6 +6622,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billNoPlan => 'You have no plan';
+
+  @override
+  String billOnInvoiceNumber(String number) {
+    return 'On invoice $number';
+  }
 
   @override
   String get billOpenPositions => 'Open positions';
@@ -40990,6 +41002,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String rentalCancelledOnInvoice(String number) {
+    return 'Cancelled, on invoice $number';
+  }
+
+  @override
   String get rentalLineHint =>
       'This line comes from the rental and cannot be changed here.';
 
@@ -41009,6 +41026,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String rentalOnInvoiceRefused(String place, String day, String number) {
     return '$place of $day is on invoice $number.';
   }
+
+  @override
+  String get rentalsCancelledUnread =>
+      'The cancelled rentals that are still on an invoice could not be read.';
 
   @override
   String get repartitionAction => 'Distribute an expense';

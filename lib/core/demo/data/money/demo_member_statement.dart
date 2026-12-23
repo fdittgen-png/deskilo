@@ -119,6 +119,15 @@ DemoStatementSource demoStatementSource(
   );
 }
 
+/// What [memberId]'s rentals were charged, beside the entries of [m]'s own ledger; none where the space rents nothing out.
+Iterable<LedgerEntry> demoRentalLedger(DemoMoney m, String memberId) =>
+    m.standaloneInvoiceCommands.rentals?.call().ledgerOf(memberId) ?? const [];
+
+/// What [memberId]'s rentals add to the month [period]: those on an invoice of their own are left out, of the month's lines
+/// and of its balance alike.
+Iterable<LedgerEntry> demoRentalsOfMonth(DemoMoney m, String memberId, String period) =>
+    demoRentalLedger(m, memberId).where((e) => e.period == period && e.ownInvoiceNumber == null);
+
 /// [memberId]'s statement of [period] over [m]'s money and [source].
 Statement demoMemberStatement(
   DemoMoney m,
@@ -164,6 +173,7 @@ Statement demoMemberStatement(
   final extra = used - included - covered > 0 ? used - included - covered : 0;
   // What an invoice match used of a credit settled that invoice: it does
   // not improve the month a second time (#3671: only what is left counts). Charges always count.
+  final rentals = demoRentalsOfMonth(m, memberId, period).fold(0, (int n, e) => n + e.amountCents);
   final credits = m.ledger
       .where((e) =>
           e.memberId == memberId &&
@@ -174,7 +184,7 @@ Statement demoMemberStatement(
           e.category != LedgerCategory.subscription &&
           (e.kind != LedgerKind.credit || m.remainingOf(e) > 0))
       .fold(0, (int n, e) =>
-          n + (e.kind == LedgerKind.credit ? m.remainingOf(e) : -e.amountCents));
+          n + (e.kind == LedgerKind.credit ? m.remainingOf(e) : -e.amountCents)) - rentals;
   return Statement(
     period: period,
     subscriptionPct: pct,
