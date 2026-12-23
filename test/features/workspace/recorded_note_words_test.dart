@@ -105,13 +105,14 @@ void main() {
   });
 
   /// The composer of a group that stores a mention as plain text, with [people] as its page names them and [names] as
-  /// they are called. Answers what was sent last.
+  /// they are called, null when that cannot be read. Answers what was sent last.
   Future<String? Function()> pumpGroup(
     WidgetTester tester,
     RecordingOverride recorder, {
     required List<({String id, String name})> people,
-    required Map<String, String> names,
+    required Map<String, String>? names,
     String? draft,
+    ValueChanged<String>? onChanged,
   }) async {
     String? sent;
     await pumpApp(
@@ -122,6 +123,7 @@ void main() {
           referencesAllowed: false,
           mentionCandidates: people,
           seedBody: draft,
+          onChanged: onChanged,
           onSend: (body) async {
             sent = body;
             return false;
@@ -131,7 +133,9 @@ void main() {
       overrides: [
         ...standardTestOverrides(),
         recorder.override,
-        memberNamesAsSentProvider.overrideWithValue(Future.value(names)),
+        memberNamesAsSentProvider.overrideWith(
+          (ref) async => names ?? (throw StateError('the names cannot be read')),
+        ),
       ],
     );
     await tester.pumpAndSettle();
@@ -177,6 +181,38 @@ void main() {
     await tester.pumpAndSettle();
     namesNobody();
     await sendsTheDraft();
+  });
+
+  testWidgets('names that cannot be read: nobody is named, and the draft is kept and sent as it was written', (
+    tester,
+  ) async {
+    final recorder = recordingSwitch(start: true);
+    const draft = 'ask @ana de lima today\nmail ana@example.test';
+    String? kept;
+    final sent = await pumpGroup(
+      tester,
+      recorder,
+      draft: draft,
+      // the page still holds the true name
+      people: [(id: 'm-1', name: 'ana de lima')],
+      names: null,
+      onChanged: (text) => kept = text,
+    );
+    final field = tester.widget<EditableText>(find.byType(EditableText).first).controller;
+    expect(field.text, isNot(contains('lima')));
+    await tester.enterText(find.byType(EditableText).first, '${field.text}!');
+    expect(kept, '$draft!');
+
+    await tester.tap(find.byKey(const ValueKey('member-note-mention')));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.alternate_email), findsNWidgets(2), reason: 'the button and the one person');
+    expect(find.textContaining('lima'), findsNothing);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('member-note-send')));
+    await tester.pumpAndSettle();
+    expect(sent(), '$draft!');
   });
 
   testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {

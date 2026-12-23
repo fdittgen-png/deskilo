@@ -94,8 +94,8 @@ mixin ComposerReferencePickers on ConsumerState<MemberNoteComposer> {
       for (final (i, c) in candidates.indexed)
         (
           id: c.id,
-          // a candidate the page still holds under the true name is given an invented one here
-          name: _taking(taken, c.name == stored[i] ? recordingName(c.id, c.name) : c.name),
+          // the page's name is kept only when it is known to be another than the true one: the page may still hold that
+          name: _taking(taken, stored[i] != null && c.name != stored[i] ? c.name : recordingName(c.id, c.name)),
           stored: stored[i],
         ),
     ];

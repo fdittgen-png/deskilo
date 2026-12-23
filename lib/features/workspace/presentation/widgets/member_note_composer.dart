@@ -155,9 +155,11 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
     if (words != null) {
       final tokens = noteTokensIn(stored, words);
       final people = _people;
+      // one true name missing: that person could not be found in the text, so it stays masked as before the read
+      final known = people != null && people.every((person) => person.stored != null);
       final mentions = recordedMentionsIn(
         tokens.text,
-        people == null ? null : {for (final person in people.reversed) ?person.stored: person.name},
+        known ? {for (final person in people.reversed) ?person.stored: person.name} : null,
       );
       _sentTokens
         ..addAll(tokens.stored)
