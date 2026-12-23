@@ -414,6 +414,23 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)
 
+<!-- anchor: user.sessions.my-fees -->
+### Mis honorarios
+
+**Público:** Miembro
+
+Un profesional independiente lee aquí lo que le han reportado sus sesiones de un mes, en cuanto la empresa ha confirmado la liquidación.
+
+**Pasos**
+
+1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
+
+**Conviene saber**
+
+- Usted lee solo sus propias líneas: nada de otro profesional ni ninguna cifra de la empresa.
+- Si algo no es correcto, dígaselo a la empresa. Un mes confirmado no cambia: la corrección figura en la siguiente liquidación.
+
 <!-- anchor: user.profile.profiles -->
 ### Perfiles: una cuenta, varios espacios
 
@@ -5515,13 +5532,26 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Lo que ganan sus profesionales independientes, y una liquidación por proveedor y mes que dice lo que usted debe por las sesiones impartidas.
+Los honorarios son lo que un profesional independiente gana por una sesión o por una hora. Una liquidación por proveedor y mes reúne las sesiones impartidas, dice lo que usted debe por ellas y asegura que lo deba una sola vez.
 
 **Pasos**
 
-1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** e indique el importe por sesión o por hora.
-2. Cuando el mes haya terminado, abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**.
-3. Resuelva lo que figura en **Sesiones por resolver** y toque **Confirmar la liquidación**. Una pregunta dice antes lo que se deberá.
+1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** y elija **Por sesión** o **Por hora**, el importe y el primer día, para todos los servicios o para uno. Cuentan los honorarios vigentes el día de la sesión.
+2. Abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**. Cada sesión es una línea con su día, servicio, minutos, asistencia, tarifa y honorarios; una sesión anulada figura a 0. **Actualizar** vuelve a leer las sesiones y los honorarios.
+3. Mire **Sesiones por resolver**: allí figura una sesión sin relación, sin honorarios o con la asistencia abierta, con el botón que lleva a lo que falta. Resuélvala o déjela para la siguiente liquidación.
+4. Toque **Añadir un ajuste** para un importe aparte de las sesiones, como un desplazamiento. Con un signo menos se descuenta.
+5. Cuando el mes haya terminado, toque **Confirmar la liquidación**. La pregunta dice lo que se deberá. Después las líneas ya no cambian, y cada profesional lee las suyas.
+6. Cuando llegue la factura del proveedor, introdúzcala en **Compras** y toque **Vincular la factura del proveedor** en la liquidación. Puede vincularla antes o después de confirmar.
+
+**Conviene saber**
+
+- Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
+- Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
+- **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
+- Si el cargo se rechazó, no se debe nada por él: toque **Crear el cargo de nuevo** o vincule otra factura.
+- Un mes confirmado queda como está. En la siguiente liquidación, toque **Corregir una sesión anterior**, elija la sesión e indique los honorarios correctos: allí solo se añade el importe que falta o que se pagó de más.
+- Una persona empleada no tiene honorarios ni liquidación. Unos honorarios con los que se pagó una sesión confirmada pueden terminar, pero no modificarse.
+- DesKilo no paga al profesional, no emite su factura y no retiene ningún impuesto.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad

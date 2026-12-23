@@ -414,6 +414,23 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](#tenere-in-ordine-i-propri-spazi)
 
+<!-- anchor: user.sessions.my-fees -->
+### I miei compensi
+
+**Destinatari:** Membro
+
+Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese, appena l'azienda ha confermato il rendiconto.
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **I miei compensi** in alto. Il pulsante compare quando viene confermato un rendiconto con le Sue sessioni.
+2. Legga ogni mese, a partire dal più recente: ogni sessione con giorno, servizio, minuti, presenze, tariffa e compenso, e il totale. Una sessione annullata compare a 0. Le rettifiche e le correzioni indicano a che cosa si riferiscono.
+
+**Da sapere**
+
+- Lei legge solo le proprie righe: nulla di un altro professionista, né alcuna cifra dell'azienda.
+- Se qualcosa non è corretto, lo dica all'azienda. Un mese confermato non cambia: la correzione compare sul rendiconto successivo.
+
 <!-- anchor: user.profile.profiles -->
 ### Profili: un account, più spazi
 
@@ -5515,13 +5532,26 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Ciò che guadagnano i Suoi professionisti esterni, e un rendiconto per fornitore e mese che dice quanto Lei deve per le sessioni tenute.
+Un compenso è ciò che un professionista esterno guadagna per una sessione o per un'ora. Un rendiconto per fornitore e mese raccoglie le sessioni tenute, dice quanto Lei deve e fa sì che lo debba una volta sola.
 
 **Passaggi**
 
-1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e indichi l’importo per sessione o per ora.
-2. Quando il mese è finito, apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**.
-3. Definisca ciò che compare in **Sessioni da definire**, poi tocchi **Conferma il rendiconto**. Una domanda dice prima che cosa sarà dovuto.
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
+5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
+6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
+
+**Da sapere**
+
+- L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
+- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
+- Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
+- Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
+- Un dipendente non ha né compenso né rendiconto. Un compenso con cui è stata pagata una sessione confermata può terminare, ma non cambiare.
+- DesKilo non paga il professionista, non emette la sua fattura e non trattiene imposte.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
