@@ -28,22 +28,34 @@ const _demoKeepsTheDefault = {
 
 final _seamName = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\b');
 
-String _sources(String dir) => [
-  for (final f in handWrittenDartFiles(dir)) f.readAsStringSync(),
+/// The seams defined under lib/, each with the provider it overrides: `final Override x = yProvider.overrideWith(`
+/// (possibly over two lines), or null where it overrides none. Every file is read once, and searched only when it may
+/// define one: a search per seam through all of lib/ took twenty seconds.
+Map<String, String?> _definedSeams() {
+  final mayDefine = RegExp(r'From[A-Z]\w*\s*=');
+  final definition = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\s*=(?:\s*(\w+Provider)\s*\.override)?');
+  final out = <String, String?>{};
+  for (final f in handWrittenDartFiles('lib')) {
+    final text = f.readAsStringSync();
+    if (!text.contains(mayDefine)) continue;
+    for (final m in definition.allMatches(text)) {
+      out[m.group(1)!] ??= m.group(2);
+    }
+  }
+  return out;
+}
+
+/// The Demo's own code as one text.
+String _demoCode() => [
+  for (final f in handWrittenDartFiles('lib/core/demo')) f.readAsStringSync(),
 ].join('\n');
 
 void main() {
   final main = File('lib/main.dart').readAsStringSync();
-  final lib = _sources('lib');
-  final demo = _sources('lib/core/demo');
+  final defined = _definedSeams();
+  final demo = _demoCode();
   final seams = {for (final m in _seamName.allMatches(main)) m.group(1)!}
-    ..removeWhere((s) => !lib.contains(RegExp('\\b$s\\s*=')));
-
-  /// The provider a seam overrides: `final Override x = yProvider.overrideWith(` (possibly over two lines).
-  String? providerOf(String seam) =>
-      RegExp('\\b$seam\\s*=\\s*(\\w+Provider)\\s*\\.override')
-          .firstMatch(lib)
-          ?.group(1);
+    ..retainWhere(defined.containsKey);
 
   /// Whether the Demo overrides [provider] itself (a Demo adapter in place of the app's).
   bool demoOverrides(String? provider) =>
@@ -59,9 +71,9 @@ void main() {
     final missing = [
       for (final seam in seams.toList()..sort())
         if (!RegExp('\\b$seam\\b').hasMatch(demo) &&
-            !demoOverrides(providerOf(seam)) &&
+            !demoOverrides(defined[seam]) &&
             !_demoKeepsTheDefault.containsKey(seam))
-          '$seam (${providerOf(seam) ?? 'provider not found'})',
+          '$seam (${defined[seam] ?? 'provider not found'})',
     ];
     expect(
       missing,
