@@ -62,7 +62,7 @@ Future<ExportSourceBooks?> exportYearBooks(
   return (
     invoices: cut.invoices,
     matches: view.matches,
-    instalments: books.instalments,
+    instalments: accountingInstalments(invoices, books.matches, books.instalments),
     ledger: books.ledger,
     repartitions: books.repartitions,
     bookProfiles: books.bookProfiles,

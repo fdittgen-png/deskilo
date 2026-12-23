@@ -156,7 +156,7 @@ List<SafTLedgerTransaction> safTNettedReceipts(
 /// when it was recorded, or the ledger disagrees with the bank statement it
 /// is reconciled against. #2365 -- a refunded credit note is money OUT: the
 /// receivable it opened is cleared against the bank, the other way round,
-/// one transaction per part paid back, numbered as the parts were recorded.
+/// one transaction per part paid back, and one per payment received, numbered as they were recorded.
 List<SafTLedgerTransaction> safTSettlements(
   Iterable<({Invoice invoice, InvoiceMatch match})> settled,
   SafTLedgerAccounts accounts,
@@ -166,7 +166,11 @@ List<SafTLedgerTransaction> safTSettlements(
       SafTLedgerTransaction(
         id: '${e.invoice.number}-P${money.part == 1 ? '' : money.part}',
         date: money.on,
-        description: '${money.out ? 'Refund' : 'Payment'} ${e.invoice.number}',
+        description: withReceivedOn(
+          '${money.out ? 'Refund' : 'Payment'} ${e.invoice.number}',
+          money.receipt?.receivedOn,
+          'received',
+        ),
         lines: [
           SafTLedgerLine(money.out ? accounts.customers : accounts.bank, money.cents, 0, e.invoice.number),
           SafTLedgerLine(money.out ? accounts.bank : accounts.customers, 0, money.cents, e.invoice.number),
@@ -234,7 +238,7 @@ safTPostedJournals(
                 SafTLedgerTransaction(
                   id: ids[p]!,
                   date: p.date,
-                  description: '${p.kind.wire} ${p.documentNumber}',
+                  description: withReceivedOn('${p.kind.wire} ${p.documentNumber}', p.receivedOn, 'received'),
                   lines: [
                     for (final l in p.lines)
                       SafTLedgerLine(

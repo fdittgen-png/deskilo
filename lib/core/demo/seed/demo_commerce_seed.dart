@@ -74,7 +74,7 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
   final ledger = vatTaxPointLedger(
     view.invoices,
     matches: view.matches,
-    instalments: money.invoiceInstalmentsStore,
+    instalments: accountingInstalments(money.invoices, money.invoiceMatchesStore, money.invoiceInstalmentsStore),
     basis: money.vatReturnBasis,
     reference: demoTaxReference(),
     dayOf: demoDayOf,

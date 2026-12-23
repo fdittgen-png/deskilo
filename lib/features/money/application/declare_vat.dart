@@ -21,6 +21,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:meta/meta.dart';
 
+import '../domain/accounting_view.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/tax_reporting_repository.dart';
 import '../domain/vat_report.dart';
@@ -111,6 +112,8 @@ class VatDeclarations {
   Future<Map<String, InvoiceMatch>> _withRefunds(String workspaceId, Map<String, InvoiceMatch> matches) async =>
       workspaceId.isEmpty ? matches : matchesWithRefunds(matches, await _invoices.fetchCreditNoteRefunds(workspaceId));
 
+  /// [invoices] and [matches] are as issued and paid: a grouping counts here through its invoices.
+  ///
   /// #2355 — the VAT report of [start]..[end] on [basis]: the same tax
   /// points, from the same payments, the declaration sums.
   Future<VatReport> report({
@@ -123,20 +126,23 @@ class VatDeclarations {
     required VatTaxPointBasis basis,
     required TaxReferenceSet reference,
     required DateTime Function(DateTime instant) dayOf,
-  }) async =>
-      buildVatReport(
-        invoices,
-        reference: reference,
-        dayOf: dayOf,
-        start: start,
-        end: end,
-        zeroCategory: zeroCategory,
-        matches: await _withRefunds(workspaceId, matches),
-        instalments: workspaceId.isEmpty
-            ? const {}
-            : await _invoices.fetchInvoiceInstalments(workspaceId),
-        basis: basis,
-      );
+  }) async {
+    final issued = invoices.toList();
+    final view = accountingView(issued, matches);
+    return buildVatReport(
+      view.invoices,
+      reference: reference,
+      dayOf: dayOf,
+      start: start,
+      end: end,
+      zeroCategory: zeroCategory,
+      matches: await _withRefunds(workspaceId, view.matches),
+      instalments: workspaceId.isEmpty
+          ? const {}
+          : accountingInstalments(issued, matches, await _invoices.fetchInvoiceInstalments(workspaceId)),
+      basis: basis,
+    );
+  }
 
   /// The owner filed it with the authority (its portal, or through their
   /// accountant) and records the [receipt] reference it gave. The channel

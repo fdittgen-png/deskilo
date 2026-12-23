@@ -23,12 +23,13 @@ class DemoTaxReporting implements TaxReportingRepository {
 
   /// The return of [start]..[end], filed periods locked (`vat_return_lines`).
   List<VatReturnAmount> _vatReturn(DateTime start, DateTime end) {
-    final view = accountingView(_m.invoices, demoBookMatches(_m));
+    final matches = demoBookMatches(_m);
+    final view = accountingView(_m.invoices, matches);
     return vatReturnAmountsOf(
       vatTaxPointLedger(
         view.invoices,
         matches: view.matches,
-        instalments: _m.invoiceInstalmentsStore,
+        instalments: accountingInstalments(_m.invoices, matches, _m.invoiceInstalmentsStore),
         basis: _m.vatReturnBasis,
         reference: demoTaxReference(),
         dayOf: demoDayOf,
