@@ -7924,6 +7924,8 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
+- Tant que la liste est en cours de lecture, elle indique **Tout n’est pas encore lu.** au lieu d'un nombre ; elle compte quand tout est là.
+- Dans le menu, le nombre à côté de **Factures** compte ce qui vous attend dans les factures de l'entreprise. Celui à côté de **Mes finances** ne concerne que votre propre argent.
 
 **Voir aussi:** [Facturer le mois](#facturer-le-mois) · [Suivre une facture](#suivre-une-facture)
 
@@ -8043,7 +8045,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
-3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
+3. Lisez **Ce qui s’est passé** : l'émission, si et quand elle a été envoyée par e-mail, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
 4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
@@ -8094,6 +8096,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 - Une relance n'est enregistrée sur sa facture que si elle a vraiment été partagée ou envoyée. Un partage que vous avez fermé n'enregistre rien.
 - Si de l'argent reçu n'est pas encore affecté, la file vous demande de le vérifier d'abord (**À vérifier d'abord : argent reçu et non affecté**) : le client a peut-être payé.
 - Quand les relances partent d'elles-mêmes, cette entrée n'est pas dans **À faire** ; **Règles** dit comment elles fonctionnent.
+- **Rapprocher** ouvre les paiements de ce client dans une page au-dessus des relances ; Retour y ramène, telles que vous les avez laissées.
 
 **Voir aussi:** [Règles de relance](#règles-de-relance) · [Relances automatiques](#relances-automatiques)
 
@@ -8133,6 +8136,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 - Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
 - Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
+- **Paiements à rapprocher** est une page avec sa propre adresse : Retour ramène d'où vous venez. Après le dernier paiement, elle reste ouverte et dit qu'il n'y a plus rien à rapprocher.
 
 **Voir aussi:** [Suivre une facture](#suivre-une-facture) · [La page d'un client et son relevé](#la-page-dun-client-et-son-relevé)
 
@@ -8388,6 +8392,7 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
+- Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
 
 **Voir aussi:** [Compte de TVA](#compte-de-tva) · [Le registre des factures](#le-registre-des-factures)
 
