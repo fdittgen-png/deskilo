@@ -85,7 +85,7 @@ class ReceivablesReader {
     final journey = InvoiceJourney.of(
       invoice: invoice,
       match: match,
-      reminder: reminders[invoice.id],
+      reminder: reminderOnDay(reminders[invoice.id], dayOf),
       rules: rules,
       at: (now: now, today: dayOf(now)),
       // #4892 — what the invoice's credit notes took off is not owed.

@@ -283,6 +283,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
       mode: widget.data.mode,
       holdsUnassigned: widget.data.holdsUnassigned,
       remindersKnown: widget.data.creditsKnown,
+      counted: widget.data.listRead,
       filter: filter,
       view: _view,
       query: _query,

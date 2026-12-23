@@ -962,6 +962,8 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.
 - Rechnungen werden nie bearbeitet oder gelöscht: Eine falsche wird mit einer Ersatzrechnung korrigiert.
+- Solange die Liste noch gelesen wird, steht dort **Noch nicht alles gelesen.** statt einer Zahl; gezählt wird, wenn alles da ist.
+- Im Menü zählt die Zahl neben **Rechnungen**, was in den Rechnungen des Betriebs auf Sie wartet. Die Zahl neben **Meine Finanzen** betrifft nur Ihr eigenes Geld.
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month) · [Eine Rechnung verfolgen](help:user.invoicing.open)
 
@@ -1081,7 +1083,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
-3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
+3. Lesen Sie **Was geschah**: die Ausstellung, ob und wann sie per E-Mail gesendet wurde, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
 4. Nutzen Sie die Aktion unten: **Zahlung erhalten**, die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
@@ -1132,6 +1134,7 @@ In Ihrem Raum werden Mahnungen von Hand geteilt, und einige sind fällig.
 - Eine Mahnung wird nur dann an ihrer Rechnung erfasst, wenn sie wirklich geteilt oder gesendet wurde. Ein geschlossenes Teilen erfasst nichts.
 - Ist eingegangenes Geld noch nicht zugeordnet, bittet die Liste Sie, es zuerst zu prüfen (**Zuerst prüfen: Geld eingegangen und nicht zugeordnet**): Der Kunde hat vielleicht bezahlt.
 - Gehen die Mahnungen von selbst hinaus, steht dieser Eintrag nicht in **Zu tun**; **Regeln** legt fest, wie sie funktionieren.
+- **Zuordnen** öffnet die Zahlungen dieses Kunden als Seite über den Mahnungen; Zurück führt zu ihnen, wie Sie sie verlassen haben.
 
 **Siehe auch:** [Mahnregeln](help:user.money.reminders.rules) · [Automatische Mahnungen](help:user.money.reminders.automatic)
 
@@ -1171,6 +1174,7 @@ Eine Zahlung steht schon auf dem Konto des Kunden, zum Beispiel aus dem Kontoaus
 - Eine Zuordnung kann auf eine zweite Freigabe warten, wenn eine Regel es verlangt. Bis dahin steht ein Guthaben, das sie aus einer Überzahlung behalten hat, im Saldo des Kunden, bezahlt aber nichts. Wird die Zahlung abgelehnt, fällt dieses Guthaben weg und die Rechnung ist wieder offen.
 - Nach der Freigabe weist eine Person dieses Guthaben einer Rechnung zu; keine Monatsrechnung zieht es von selbst ab. Eine Zahlung, deren Guthaben schon eine Rechnung bezahlt, lässt sich erst ablehnen, wenn das rückgängig gemacht ist.
 - Hat sich inzwischen etwas geändert, wird nichts erfasst: Die Seite liest die Zahlung neu und sagt, warum.
+- **Zahlungen zuordnen** ist eine Seite mit eigener Adresse: Zurück führt dorthin, woher Sie kamen. Nach der letzten Zahlung bleibt sie offen und sagt, dass nichts mehr zuzuordnen ist.
 
 **Siehe auch:** [Eine Rechnung verfolgen](help:user.invoicing.open) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
@@ -1426,6 +1430,7 @@ Sie übergeben Ihrer Buchhaltung die Rechnungen und Zahlungen des Jahres.
 - DesKilo führt kein doppeltes Hauptbuch: Die Dateien werden aus Rechnungen und Zahlungen neu aufgebaut, und Ihre Buchhaltung vervollständigt sie.
 - Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
+- Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
 
 **Siehe auch:** [Steuerkonto](help:user.money.vat.account) · [Das Rechnungsregister](help:user.invoicing.register)
 

@@ -242,7 +242,7 @@ final class AttentionMenuCountProvider
 }
 
 String _$attentionMenuCountHash() =>
-    r'a3641e8c1c31ccacbb5c4de34426a6108c9b2170';
+    r'0bb52a474bc8a8eaa9978e2702b2e95739b56654';
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.

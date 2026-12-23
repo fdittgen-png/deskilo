@@ -7615,6 +7615,8 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 - Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
 - Una factura nunca se edita ni se borra: una errónea se corrige con una factura sustitutiva.
+- Mientras la lista aún se está leyendo, dice **Aún no se ha leído todo.** en lugar de un número; cuenta cuando está completa.
+- En el menú, el número junto a **Facturas** cuenta lo que le espera en las facturas de la empresa. El número junto a **Mis finanzas** se refiere solo a su propio dinero.
 
 **Véase también:** [Facturar el mes](help:user.invoicing.month) · [Seguir una factura](help:user.invoicing.open)
 
@@ -7716,7 +7718,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 
 1. En [Facturación](app:/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
-3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
+3. Lea **Lo que pasó**: la emisión, si se envió por correo y cuándo, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
 4. Use la acción de abajo: **Pago recibido**, compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
 
@@ -7759,6 +7761,7 @@ En su espacio los recordatorios se comparten a mano, y algunos están pendientes
 - Un recordatorio solo se registra en su factura cuando se compartió o se envió de verdad. Un envío que cerró no registra nada.
 - Si hay dinero recibido aún sin asignar, la lista le pide comprobarlo primero (**Compruebe primero: dinero recibido y no asignado**): puede que el cliente ya haya pagado.
 - Cuando los recordatorios salen solos, esta entrada no está en **Pendiente**; **Reglas** define cómo funcionan.
+- **Conciliar** abre los pagos de ese cliente como una página sobre los recordatorios; Atrás vuelve a ellos tal como los dejó.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules) · [Recordatorios automáticos](help:user.money.reminders.automatic)
 
@@ -7790,6 +7793,7 @@ Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancari
 - Una conciliación puede esperar una segunda aprobación cuando una regla lo pide. Hasta entonces, el saldo a favor que guardó de un pago en exceso figura en la cuenta del cliente, pero no paga nada. Rechazar el pago retira ese saldo a favor y vuelve a abrir la factura.
 - Una vez aprobada, una persona asigna ese saldo a favor a una factura; ninguna factura mensual lo descuenta por sí sola. Un pago cuyo saldo a favor ya paga una factura no se puede rechazar hasta que eso se deshaga.
 - No se registra nada si algo cambió entretanto: la página vuelve a leer el pago y dice por qué.
+- **Pagos por conciliar** es una página con su propia dirección: Atrás vuelve al lugar de donde vino. Después del último pago sigue abierta y dice que no queda nada por conciliar.
 
 **Véase también:** [Seguir una factura](help:user.invoicing.open) · [La página de un cliente y su estado de cuenta](help:user.invoicing.customer)
 
@@ -8021,6 +8025,7 @@ Entrega a su gestor las facturas y los pagos del año.
 - DesKilo no lleva libro de contabilidad por partida doble: los archivos se reconstruyen a partir de las facturas y los pagos, y su gestor los completa.
 - Un archivo queda bloqueado hasta que se corrigen los problemas del origen.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
+- Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y **Reintentar** empieza de nuevo.
 
 **Véase también:** [Cuenta de IVA](help:user.money.vat.account) · [El registro de facturas](help:user.invoicing.register)
 

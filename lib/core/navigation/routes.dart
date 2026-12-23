@@ -207,6 +207,9 @@ abstract final class Routes {
   static String editorLevel(String levelId) => '/editor/level/$levelId';
   static String invoice(String id) => '/invoices/$id';
 
+  /// The payments of [customerId] that wait for an invoice.
+  static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';
+
   /// A new invoice of [customerId] with their rentals that no invoice has taken: those of [reservationIds], or without any
   /// named every one up to today.
   static String invoicingRentalsOf(String customerId, {List<String> reservationIds = const []}) => Uri(

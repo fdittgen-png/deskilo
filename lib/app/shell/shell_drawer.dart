@@ -29,7 +29,7 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/widgets/workspace_emblem.dart';
 import '../../features/workspace/providers/attention_providers.dart'
-    show attentionMenuCountProvider;
+    show attentionMenuCountProvider, invoicesMenuCountProvider;
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_ownership.dart' show RouteOwnership, currentRouteOf;
 import 'desk_rail.dart';
@@ -160,13 +160,24 @@ class ShellDrawer extends ConsumerWidget {
   /// as flyouts. Only with [permanent].
   final bool rail;
 
+  /// Every badge opens the content it counts (#1306 S3): the events
+  /// entry while the bell is on, the Calendar entry when the calendar
+  /// carries the decisions instead.
+  Map<String, int> _badges(WidgetRef ref, Set<WorkspaceFeature> features) => {
+      'drawer-events': ref.watch(shownAttentionProvider).total,
+      'drawer-attention': ref.watch(attentionMenuCountProvider),
+      'drawer-invoices': ref.watch(invoicesMenuCountProvider),
+      'drawer-tab-${ShellBranch.money}': ref.watch(shownAttentionProvider).money,
+      if (decisionSignalOnCalendar(features))
+        'drawer-tab-${ShellBranch.calendar}': pendingEvents,
+  };
+
   // #1306 — the bar's own icon table; one list, one set of icons.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final uri = currentRouteOf(GoRouter.of(context));
     final features = ref.watch(enabledFeaturesSyncProvider);
-    final attention = ref.watch(shownAttentionProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final perms = ref.watch(myPermissionsProvider);
     final menu = ShellMenu.of(
@@ -200,17 +211,8 @@ class ShellDrawer extends ConsumerWidget {
       context.go(Routes.me);
     }
 
-    // Every badge opens the content it counts (#1306 S3): the events
-    // entry while the bell is on, the Calendar entry when the calendar
-    // carries the decisions instead.
     final approvals = _waitingApprovals(ref, workspace?.id, features, perms);
-    final badges = <String, int>{
-      'drawer-events': attention.total,
-      'drawer-attention': ref.watch(attentionMenuCountProvider),
-      'drawer-tab-${ShellBranch.money}': attention.money,
-      if (decisionSignalOnCalendar(features))
-        'drawer-tab-${ShellBranch.calendar}': pendingEvents,
-    };
+    final badges = _badges(ref, features);
     int badgeOf(DrawerEntry e) => badges[e.key] ?? 0;
     Widget tile(DrawerEntry e, [int depth = 0]) => DrawerTile(
       entry: e,

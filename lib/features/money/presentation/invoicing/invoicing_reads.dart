@@ -119,6 +119,21 @@ final invoicingStatusesWaitingProvider = Provider.autoDispose<bool>(
   ].any((r) => !r.hasValue && !r.hasError), // #4414 kept: still reading
 );
 
+/// Whether the list of the invoices and of their customers may be counted: every source of [InvoicingSource.statuses]
+/// answered, and none is being read again. While one is, a customer may still join the list or leave it.
+final invoicingListReadProvider = Provider.autoDispose<bool>(
+  (ref) => [
+    ref.watch(shownInvoicesProvider),
+    ref.watch(invoiceMatchesProvider),
+    ref.watch(invoiceRemindersProvider),
+    ref.watch(dunningHoldsProvider),
+    ref.watch(invoiceTransmissionsProvider),
+    ref.watch(unassignedMoneyProvider),
+    ref.watch(eventsProvider),
+    ref.watch(dunningRulesProvider),
+  ].every((r) => !r.isLoading),
+);
+
 /// Reads [source] again.
 void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
     switch (source) {

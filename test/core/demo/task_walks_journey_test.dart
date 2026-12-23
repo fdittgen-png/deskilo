@@ -172,7 +172,8 @@ void main() {
       findsWidgets,
       reason: 'its number',
     );
-    expect(find.text('Issued · the customer sees it in their account'), findsOneWidget);
+    // Studio Nord has no account: the page does not claim that it sees the invoice.
+    expect(find.text('Issued, not sent by e-mail yet'), findsOneWidget);
   });
 
   testWidgets("walk 3: Bruno's held room request is decided, and he is told", (tester) async {

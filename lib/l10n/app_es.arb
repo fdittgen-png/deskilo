@@ -13606,6 +13606,14 @@
   "invoiceOriginalsKeeping": "{total, plural, one{Conservando el original: {done} de {total}} other{Conservando los originales: {done} de {total}}}",
   "invoiceOriginalsKeptNow": "{count, plural, one{El original de {count} factura está conservado.} other{Los originales de {count} facturas están conservados.}}",
   "invoiceOriginalsNotKeptNow": "{count, plural, one{El original de 1 factura aún no se ha conservado. La factura está emitida; su original se conservará más tarde.} other{Los originales de {count} facturas aún no se han conservado. Las facturas están emitidas; sus originales se conservarán más tarde.}}",
+  "invoicePageAmountsWithSalesTax": "Importes con impuesto sobre las ventas incluido",
+  "@invoicePageAmountsWithSalesTax": {
+    "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
+  },
+  "invoicePageAmountsWithVat": "Importes con IVA incluido",
+  "@invoicePageAmountsWithVat": {
+    "description": "Invoice page, above the lines: the amounts shown include the VAT"
+  },
   "invoicePageApprovalRecorded": "Su aprobación está registrada; espera a los demás.",
   "@invoicePageApprovalRecorded": {
     "description": "#3587 message after Confirm when the declared payment still waits for other approvers"
@@ -13854,6 +13862,15 @@
       }
     }
   },
+  "invoicePageStoryAccount": "En la cuenta de {name}",
+  "@invoicePageStoryAccount": {
+    "description": "Invoice page, story line: the customer has an account and finds the invoice there",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePageStoryDeclared": "{customer} dice haberla pagado",
   "@invoicePageStoryDeclared": {
     "description": "#3587 R1-d story line",
@@ -13867,9 +13884,17 @@
   "@invoicePageStoryDue": {
     "description": "#3587 R1-d story line"
   },
-  "invoicePageStoryIssued": "Emitida · el cliente la ve en su cuenta",
-  "@invoicePageStoryIssued": {
-    "description": "#3587 R1-d story line; no e-mail is sent in release 1"
+  "invoicePageStoryMailed": "Enviada por correo",
+  "@invoicePageStoryMailed": {
+    "description": "Invoice page, story line: the first e-mail with the invoice left"
+  },
+  "invoicePageStoryMailedAgain": "Enviada de nuevo por correo",
+  "@invoicePageStoryMailedAgain": {
+    "description": "Invoice page, story line: the last e-mail with the invoice left, after an earlier one"
+  },
+  "invoicePageStoryNotMailed": "Emitida, aún no enviada por correo",
+  "@invoicePageStoryNotMailed": {
+    "description": "Invoice page, first line of the story: issued, and no e-mail left for a customer without an account"
   },
   "invoicePageStoryPaid": "Pagada",
   "@invoicePageStoryPaid": {
@@ -21854,6 +21879,7 @@
   "recordsLocationUndeclared": "No declarado por el operador de esta instalación: la aplicación no indica ningún lugar",
   "recordsMoreActions": "Más acciones",
   "recordsMoreActionsFor": "Más acciones para {name}",
+  "recordsNotAllRead": "Aún no se ha leído todo.",
   "recordsPartlyRead": "{loaded, plural, one{1 cargado — aún no se ha leído todo} other{{loaded} cargados — aún no se ha leído todo}}",
   "recordsSelectRow": "Seleccionar esta fila",
   "recordsSelectShown": "{count, plural, one{Seleccionar el único mostrado} other{Seleccionar los {count} mostrados}}",

@@ -104,3 +104,10 @@ Future<R?> openLocation<R>(
   if (router != null) return router.push<R>(location);
   return Navigator.of(context).push<R>(MaterialPageRoute<R>(builder: orBuild));
 }
+
+/// Opens the page [build] builds over the full-screen task [task] stands in,
+/// on the task's own navigator. For a page a person also reaches at its
+/// address: the router's pages lie under an open task, so a push of the
+/// address from inside it would not be seen. Back returns to the task.
+Future<R?> openOverTask<R>(BuildContext task, WidgetBuilder build) =>
+    Navigator.of(task).push<R>(MaterialPageRoute<R>(builder: build));

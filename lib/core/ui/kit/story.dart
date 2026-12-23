@@ -89,12 +89,14 @@ class _StoryEntry extends StatelessWidget {
                     line.text,
                     style: isNow ? theme.textTheme.titleSmall : null,
                   ),
-                  Text(
-                    line.when,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                  // Something without a recorded day leaves no empty line.
+                  if (line.when.isNotEmpty)
+                    Text(
+                      line.when,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

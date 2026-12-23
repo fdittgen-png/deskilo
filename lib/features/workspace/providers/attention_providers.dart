@@ -18,6 +18,7 @@
 // unit test rather than read off a screen.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -128,6 +129,13 @@ class AttentionMenuCount extends _$AttentionMenuCount {
   /// list was read once for this business, these features and permissions.
   Map<String, List<Attention>>? _kept;
 
+  /// The lines the number counts, for the entries that count their own part.
+  List<Attention> _lines = const [];
+
+  /// Whether the last lines lead elsewhere than the ones before, so the
+  /// entries that count a part hear of it when the whole number stays.
+  bool _moved = false;
+
   /// The sources to read again: touched by a change, or not readable the
   /// last time.
   final _touched = <String>{};
@@ -164,6 +172,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
     );
     ref.onDispose(_startOver);
     final shown = business == _countedFor ? stateOrNull ?? 0 : 0;
+    if (business != _countedFor || !surfaceOn) _lines = const [];
     _countedFor = business;
     // Nobody sees a count while the surface is off or outside a business,
     // so it costs no read.
@@ -193,8 +202,28 @@ class AttentionMenuCount extends _$AttentionMenuCount {
     _timer?.cancel();
     _changedAt = null;
     _unheardAt = ref.read(clockProvider).now();
-    state = work.length;
+    _show(work);
   }
+
+  /// Makes [lines] the ones counted.
+  void _show(List<Attention> lines) {
+    _moved = !listEquals(
+      [for (final l in _lines) l.route],
+      [for (final l in lines) l.route],
+    );
+    _lines = lines;
+    state = lines.length;
+    _moved = false;
+  }
+
+  @override
+  bool updateShouldNotify(int previous, int next) =>
+      _moved || super.updateShouldNotify(previous, next);
+
+  /// How many of the counted lines open a page under one of [paths].
+  int countAt(Set<String> paths) => _lines
+      .where((l) => paths.any((p) => l.route?.startsWith(p) ?? false))
+      .length;
 
   /// Marks the sources a change of [table] touched and, when the change is
   /// one the count reads after, sets the reading: [menuCountQuiet] after the
@@ -247,7 +276,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
           _touched.add(source.id);
         }
       }
-      state = withoutDoubles([for (final lines in kept.values) ...lines]).length;
+      _show(withoutDoubles([for (final lines in kept.values) ...lines]));
     });
   }
 
@@ -327,3 +356,13 @@ void retryAttention(WidgetRef ref, Attention line) {
   }
   ref.invalidate(attentionProvider);
 }
+
+/// The number on the menu entry Invoices: the lines of What needs you whose
+/// work is done on the invoicing pages. A part of [attentionMenuCountProvider],
+/// so it reads nothing of its own.
+final invoicesMenuCountProvider = Provider.autoDispose<int>((ref) {
+  ref.watch(attentionMenuCountProvider);
+  return ref
+      .read(attentionMenuCountProvider.notifier)
+      .countAt(const {'/invoices', '/invoicing/'});
+});

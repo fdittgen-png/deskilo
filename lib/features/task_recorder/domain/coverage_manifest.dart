@@ -173,6 +173,7 @@ const List<RouteCoverage> routeCoverage = [
   // #3607, #3614 — an open invoice's and a customer's address: the same payment surface.
   RouteCoverage.excluded('/invoices/:id', ProtectedSurface.payment, record: RecordKind.invoice),
   RouteCoverage.excluded('/invoices/customer/:id', ProtectedSurface.payment, record: RecordKind.customer),
+  RouteCoverage.excluded('/invoices/to-match/:id', ProtectedSurface.payment, record: RecordKind.customer),
   RouteCoverage.excluded('/invoice-register', ProtectedSurface.payment),
   RouteCoverage.excluded('/einvoice-config', ProtectedSurface.payment),
   RouteCoverage('/documents', CoverageStatus.planned, owner: '#1884'),
