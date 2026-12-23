@@ -108,10 +108,10 @@ Future<void> walkPracticeOwnerSetup(WidgetTester tester, Size size) async {
   expect(
     find.descendant(
       of: next,
-      matching: find.text(_words.setupStepHintPaymentMethods),
+      matching: find.text(_words.setupStepHintSessionServices),
     ),
     findsOneWidget,
-    reason: 'the practice\'s next step is how members pay (#4223: prices and '
+    reason: 'the practice\'s next step is which of its services is an appointment (#4223: prices and '
         'plans price presence, so a business without places is not asked)',
   );
   expect(

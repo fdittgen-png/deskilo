@@ -31,12 +31,12 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
       ),
       // #4166 — the quotes a business makes to its billing customers, and
       // the one conversion of an accepted quote into an invoice. Asked for,
-      // under invoicing.
+      // under the invoices without a member-month, which an accepted quote becomes.
       WorkspaceFeature.customerQuotes: FeatureManifestEntry(
         feature: WorkspaceFeature.customerQuotes,
         surface: FeatureSurface.money,
         tier: FeatureTier.platform,
-        requires: WorkspaceFeature.invoicing,
+        requires: WorkspaceFeature.standaloneInvoicing,
         defaultOn: false,
       ),
       // #4178 — the engagement a service becomes once it is ordered: its

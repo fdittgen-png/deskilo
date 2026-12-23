@@ -20,6 +20,7 @@ declare
   v_after text;
   v_prior jsonb;
   v_moved text[];
+  v_left_off text[] := '{}';
 begin
   perform public.command_actor(p_workspace, 'manageConfiguration', null,
     'not allowed to change this setting', 'not allowed to change this setting');
@@ -48,6 +49,13 @@ begin
     values (p_workspace, p_request_id, 'kind', 'refused', auth.uid(), v_source, 'profile_changed');
     return jsonb_build_object('request_id', p_request_id, 'replayed', false,
       'kind_stage', 'refused', 'flags_stage', 'none', 'refusal', 'profile_changed');
+  end if;
+  -- a till the country has no rules for is part of the proposal and stays off
+  if not public.country_has_till((select w.country_code from public.workspaces w where w.id = p_workspace)) then
+    select coalesce(array_agg(e.key order by e.key), '{}'::text[]) into v_left_off
+      from jsonb_each(coalesce(p_flags, '{}'::jsonb)) e
+     where e.key in ('counterReceipts', 'counterTillSessions') and e.value = 'true'::jsonb;
+    p_flags := p_flags - v_left_off;
   end if;
   v_before := public.setting_value(p_workspace, 'business.kind') #>> '{}';
   select coalesce(feature_flags, '{}'::jsonb) into v_flags_before from public.workspaces where id = p_workspace;
@@ -100,6 +108,6 @@ begin
             md5(v_flags_after::text));
   end if;
   return jsonb_build_object('request_id', p_request_id, 'replayed', false,
-    'kind_stage', v_kind_outcome, 'flags_stage', v_flags_outcome);
+    'kind_stage', v_kind_outcome, 'flags_stage', v_flags_outcome, 'left_off', to_jsonb(v_left_off));
 end;
 $function$
