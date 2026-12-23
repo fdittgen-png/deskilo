@@ -100,6 +100,7 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
     if (link.workspaceId case final id?) {
       // #3631 — the studio is dormant until its link opens it
       if (id == demoStudioSpaceId) fixture.revealStudio();
+      if (id == demoPilatesSpaceId) fixture.revealPilates();
       // A switch as the space switcher makes it, once the session has
       // resolved its first space: the session's default moves with it, so
       // a later re-resolution (the sign-in settling) does not fall back.

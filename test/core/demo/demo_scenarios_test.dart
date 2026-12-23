@@ -1900,7 +1900,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       InMemorySessionRoomHire as(RoomCaller caller, {bool finance = false}) => demoRoomHire(
           caller: (_) => caller, now: w.f.money.clock, wall: (at) => at.toUtc(), store: store,
           hiredOut: (terms: (_) => demoHireRules('GBP', demoStudioZone), lines: (_) async => demoStudioRates,
-              finance: (_) => finance, kept: hired));
+              finance: (_) => finance, kept: hired, issue: null, bills: (_) => false));
       final emil = as((manages: false, reserves: true, practitionerId: 'demo-studio-emil'));
       final day = demoDateOf(w.f.money.clock()).add(const Duration(days: 3));
       final from = demoAt(day.year, day.month, day.day, 14), to = demoAt(day.year, day.month, day.day, 17);

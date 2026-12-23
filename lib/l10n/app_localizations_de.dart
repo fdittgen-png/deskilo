@@ -12523,6 +12523,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get demoExamplePersonalWho => 'Als Mitglied mehrerer Betriebe';
 
   @override
+  String get demoExamplePilates =>
+      'Sehen, was ein gemieteter Raum einbringt und kostet';
+
+  @override
+  String get demoExamplePilatesWho => 'Als Buchhalter eines Pilateslehrers';
+
+  @override
   String get demoExamplePractice => 'Die Termine des Tages sehen';
 
   @override
@@ -45991,6 +45998,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Stornieren ist kostenlos, bis die Reservierung beginnt.';
 
   @override
+  String get sessionRoomHireHeldCurrency =>
+      'Der Preis wurde in einer anderen Währung vereinbart, als der Betrieb jetzt abrechnet. Stellen Sie die Währung des Betriebs zurück, dann rechnen Sie ab.';
+
+  @override
+  String get sessionRoomHireHeldCustomer =>
+      'Für diese Person ist kein Kunde gewählt. Wählen Sie oben den Kunden, dann rechnen Sie ab.';
+
+  @override
+  String sessionRoomHireHeldService(String setting) {
+    return 'Es ist keine Leistung gewählt, als die Raummiete abgerechnet wird. Wählen Sie sie in den Einstellungen unter „$setting“, dann rechnen Sie ab.';
+  }
+
+  @override
   String get sessionRoomHireHidden =>
       'Es gilt ein Preis. Ihn lesen die Fachkraft und wer die Finanzen sehen darf.';
 
@@ -46008,8 +46028,30 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionRoomHireInvoiceFailed =>
+      'Die Rechnung konnte nicht erstellt werden. Versuchen Sie es noch einmal.';
+
+  @override
   String get sessionRoomHireInvoiceHeld =>
       'Die Rechnung wartet: Es fehlt etwas, das der Betrieb ergänzen muss.';
+
+  @override
+  String get sessionRoomHireInvoiceLost =>
+      'Es ist noch nicht bekannt, ob die Rechnung erstellt wurde. Drücken Sie noch einmal „Jetzt abrechnen“: Sie wird nie doppelt erstellt.';
+
+  @override
+  String get sessionRoomHireInvoiceNow => 'Jetzt abrechnen';
+
+  @override
+  String get sessionRoomHireInvoiceNowHint =>
+      'Erstellt die Rechnung für diese Reservierung sofort.';
+
+  @override
+  String get sessionRoomHireInvoiceOpen => 'Rechnung öffnen';
+
+  @override
+  String get sessionRoomHireInvoiced =>
+      'Diese Reservierung steht auf einer Rechnung.';
 
   @override
   String sessionRoomHireLateNow(String percent) {
@@ -46042,6 +46084,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomHoldsMine => 'Meine Räume diese Woche';
+
+  @override
+  String get sessionRoomHoldsNone => 'An diesem Tag ist kein Raum reserviert.';
 
   @override
   String get sessionRoomHoldsTitle => 'Reservierte Räume';

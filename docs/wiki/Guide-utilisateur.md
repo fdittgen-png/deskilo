@@ -5376,6 +5376,7 @@ Un intervenant qui réserve une salle pour ses propres clients en paie le prix. 
 3. Quand un intervenant réserve une salle pour **Les clients de l’intervenant lui-même**, le formulaire montre le prix, son calcul et jusqu'à quand l'annulation est gratuite. Rien n'est envoyé avant que le prix soit lu.
 4. Touchez la réservation pour lire son prix, ce qui est facturé et la facture. **Annuler la réservation** dit d'abord ce que coûte l'annulation.
 5. Un intervenant qui ne voit pas la liste d'appel ouvre **Mes salles** dans le menu ou dans le calendrier de **Moi**.
+6. Qui émet les factures ouvre **Salles réservées** dans le menu, choisit le jour et touche la salle louée. **Choisir le client** y fixe qui paie. Une fois la salle utilisée, **Facturer maintenant** établit la facture tout de suite au lieu du moment habituel ; son numéro s'affiche alors, et **Ouvrir la facture** l'ouvre.
 
 **Bon à savoir**
 
@@ -5383,6 +5384,8 @@ Un intervenant qui réserve une salle pour ses propres clients en paie le prix. 
 - Le prix est gardé à la réservation : changer les prix ensuite n'y change rien. S'il change pendant que le formulaire est ouvert, vous regardez d'abord le nouveau.
 - Annuler trop tard coûte la part fixée par l'entreprise. Cela ne coûte rien quand l'entreprise annule, ou quand elle a elle-même réservé ou déplacé la salle.
 - Quand l'entreprise réserve une salle pour un intervenant ou déplace sa réservation, il en est averti. L'avis nomme la salle et l'heure, pas le prix, et ouvre la réservation.
+- Qui émet seulement les factures lit pour une salle louée l'intervenant, l'heure et si elle est facturée, pas la note. Toute autre réservation indique **Prise**. Cette personne ne déplace et n'annule rien.
+- Ce qui retient une facture est dit sous **Facturer maintenant** : aucun client choisi, aucun service dans le réglage **Location de salles : service sur la facture**, ou un prix convenu dans une autre devise. Corrigez-le et touchez de nouveau : une facture n'est jamais établie deux fois.
 
 **Voir aussi:** [Réserver une salle](#réserver-une-salle)
 
