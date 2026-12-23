@@ -5,7 +5,7 @@
 -- names its reason and where its goods go, its preview says its figures and leaves nothing behind, and a write-off gives
 -- up what is still due. Two people at once are the race script's: here one session shows the refusals. Rolled back.
 begin;
-select plan(83);
+select plan(84);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -494,6 +494,11 @@ select is((select jsonb_object_agg(m ->> 'invoice_id', (m ->> 'kept_credit_cents
 select ok(exists (select 1 from public.invoice_match_payments p join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'), 'fixture: one was paid from a kept credit');
 select is((select string_agg(distinct pg_temp.run_as(3, format('select public.invoice_paid_from_kept_credit_cents(%L)::text', p.invoice_id)), ',')
              from public.invoice_match_payments p join public.credit_note_refunds r on r.ledger_id = p.payment_ledger_id and r.way = 'credit'), '0', 'a customer is not told it');
+-- three documents above were given a match by hand, with no money behind it: the check has to name them, and no other
+select is((select string_agg(d ->> 'number', ', ' order by d ->> 'number')
+             from jsonb_array_elements(pg_temp.run_as(1, format('select public.period_check_v1(%L, %L, %L, %L)::text', pg_temp.u(101),
+                    (select s.id from public.sites s where s.workspace_id = pg_temp.u(101) and s.is_default), pg_temp.today() - 300, pg_temp.today()))::jsonb
+                  #> '{receivables,differences}') d), 'N-331, N-360, N-390', 'the check of the period names what has no money behind it, and no credit note paid back in parts');
 -- ── the codes of the refusals ──
 select is(array[pg_temp.run_as(1, format('select public.request_refund_v1(%L, %L)::text', pg_temp.u(999), pg_temp.u(1990))),
                 pg_temp.run_as(4, format('select public.request_refund_v1(%L, %L)::text', pg_temp.u(371), pg_temp.u(1991))),

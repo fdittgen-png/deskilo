@@ -696,6 +696,46 @@ begin
     raise exception 'an anchor of invoice_credit_goods_return is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
+  -- the check of a period counts a credit note as used up part by part, each from the moment it stood; what is kept as
+  -- credit is a credit, not money received
+  v_def := pg_get_functiondef('public.period_check_moves(uuid, timestamptz, timestamptz)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$           exists (select 1 from public.ledger_entries l where l.id = m.credit_ledger_id) as has_payout,
+$o$, '');
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$m.at, case when m.resolution = 'refunded' then least(abs(m.paid), -m.total) else -m.total end
+                from matches m where m.total < 0 and (m.resolution <> 'refunded' or m.has_payout)$o$,
+    $n$m.at, -m.total from matches m where m.total < 0 and m.resolution <> 'refunded'
+    union all select r.invoice_id, 'refunded', coalesce(e.decided_at, r.paid_at), least(r.amount_cents, -d.total)
+                from public.credit_note_refunds r join docs d on d.id = r.invoice_id left join public.events e on e.id = r.event_id
+               where r.workspace_id = p_workspace_id and r.status = 'confirmed' and d.total < 0
+                 and exists (select 1 from public.ledger_entries l where l.id = r.ledger_id)$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$case when m.id in (select b.kept_id from backed b) then$o$,
+    $n$case when m.id in (select b.kept_id from backed b)
+                        or exists (select 1 from public.credit_note_refunds r where r.ledger_id = m.id and r.way = 'credit') then$n$);
+  if v_def is null then
+    raise exception 'an anchor of period_check_moves is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
+  -- and asks for the export of the day each part is booked on, changed when the part was decided
+  v_def := pg_get_functiondef('public.period_check_exports(uuid, uuid, date, date, text, datemultirange)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$    -- the match: a payout of a credit note has no part of its own
+$o$, $n$    select d.id, public.posting_day(r.paid_at, p_tz, p_utc_days), greatest(r.paid_at, e.decided_at)
+      from public.credit_note_refunds r join docs d on d.id = r.invoice_id left join public.events e on e.id = r.event_id
+     where r.workspace_id = p_workspace_id and r.status = 'confirmed'
+    union all
+$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$where m.workspace_id = p_workspace_id and m.status = 'confirmed'$o$,
+    $n$where m.workspace_id = p_workspace_id and m.status = 'confirmed'
+       and m.resolution is distinct from 'refunded'$n$);
+  if v_def is null then
+    raise exception 'an anchor of period_check_exports is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
 end
 $patch$;
 
