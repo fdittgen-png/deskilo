@@ -34986,6 +34986,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Als Guthaben für die nächste Rechnung behalten';
 
   @override
+  String get payCodeCopied => 'Zahlungsdaten kopiert';
+
+  @override
+  String get payCodeCopy => 'Zahlungsdaten kopieren';
+
+  @override
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  ) {
+    return 'Empfänger: $name\nKonto: $account\nBetrag: $amount\nReferenz: $number';
+  }
+
+  @override
+  String get payCodeScan => 'Mit der Banking-App scannen';
+
+  @override
+  String get payCodeShow => 'Code für die Banking-App anzeigen';
+
+  @override
   String get payConfigConfigured => 'Eingerichtet';
 
   @override

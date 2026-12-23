@@ -34947,6 +34947,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get payBackWayCredit => 'Tenere come credito per la prossima fattura';
 
   @override
+  String get payCodeCopied => 'Dati di pagamento copiati';
+
+  @override
+  String get payCodeCopy => 'Copia i dati di pagamento';
+
+  @override
+  String payCodeDetails(
+    String name,
+    String account,
+    String amount,
+    String number,
+  ) {
+    return 'Beneficiario: $name\nConto: $account\nImporto: $amount\nRiferimento: $number';
+  }
+
+  @override
+  String get payCodeScan => 'Scansioni con l’app della Sua banca';
+
+  @override
+  String get payCodeShow => 'Mostra il codice per l’app della Sua banca';
+
+  @override
   String get payConfigConfigured => 'Configurato';
 
   @override
