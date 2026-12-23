@@ -831,6 +831,7 @@ You want to book a place on a member's behalf. Administrators can pick the membe
 
 **Good to know**
 
+- For a person without an account the button says **Reserve**: they cannot confirm, so the booking stands at once and a message says who it is reserved for.
 - The member has to accept before the booking exists. They find the request on their Calendar and in their notifications.
 - A booking made for someone else is never checked in and cannot repeat.
 - The **Book for** field only appears if the owner lets administrators book for members. For a whole level, the owner decides who may assign it.
@@ -5932,6 +5933,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Good to know**
 
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
+- When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -10119,7 +10121,7 @@ You want your first members to succeed without asking you. What you tell them in
 
 **Good to know**
 
-- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. A payment you record for somebody without an account waits for your validators instead.
+- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. Somebody without an account cannot confirm: a booking you make for them stands at once, and a charge or payment is booked at once, unless one of your validation rules asks somebody else.
 - Members who do not use push notifications still find everything under **Events**.
 - On the first Reserve visit the **Get started** card shows owners what is still missing. Members have their own short tips. See [The Get started card and the tips](help:user.start.get-started).
 

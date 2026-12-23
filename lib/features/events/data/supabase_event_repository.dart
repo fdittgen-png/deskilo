@@ -10,11 +10,15 @@ import '../domain/event_decision.dart';
 import '../domain/event_repository.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
+import 'supabase_stuck_decisions.dart';
 
-class SupabaseEventRepository implements EventRepository {
+class SupabaseEventRepository with SupabaseStuckDecisions implements EventRepository {
   SupabaseEventRepository(this._client, {required this._sweeps});
 
   final SupabaseClient _client;
+
+  @override
+  SupabaseClient get client => _client;
 
   /// #1909 — one timeout sweep in flight per workspace: concurrent feed
   /// reads (several screens refreshing at once) share it instead of each

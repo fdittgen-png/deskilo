@@ -17,6 +17,7 @@ import '../../../workspace/domain/booking_granularity.dart';
 import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
 import '../../domain/reservation_repository.dart';
+import '../booked_for_text.dart';
 import 'booking_review_summary.dart';
 import 'booking_sheet/booking_choice.dart';
 import 'booking_sheet/booking_duration_slider.dart';
@@ -364,13 +365,13 @@ class _BookingSheetState extends State<BookingSheet> {
                   _forMemberId,
                 ),
               ),
-              child: Text(
-                _forOther
-                    ? (l10n.planSendForConfirmation)
-                    : _walkUp
-                        ? (lexiconText(context, key: 'planCheckInButton', fallback: l10n.planCheckInButton))
-                        : (lexiconText(context, key: 'planReserveButton', fallback: l10n.planReserveButton)),
-              ),
+              child: _forOther
+                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: _hasProviderScope(context))
+                  : Text(
+                      _walkUp
+                          ? (lexiconText(context, key: 'planCheckInButton', fallback: l10n.planCheckInButton))
+                          : reserveButtonText(context, l10n),
+                    ),
             );
 
   Widget _titleRow(AppLocalizations l10n) => Row(children: [

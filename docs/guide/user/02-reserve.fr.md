@@ -320,6 +320,7 @@ Vous voulez réserver une place au nom d'un membre. Les administrateurs peuvent 
 
 **Bon à savoir**
 
+- Pour une personne sans compte, le bouton indique **Réserver** : elle ne peut pas confirmer, la réservation est donc valable aussitôt et un message dit pour qui elle est faite.
 - Le membre doit accepter avant que la réservation existe. Il retrouve la demande dans son Calendrier et dans ses notifications.
 - Une réservation faite pour quelqu'un d'autre n'est jamais pointée et ne peut pas être répétée.
 - Le champ **Réserver pour** n'apparaît que si le propriétaire autorise les administrateurs à réserver pour des membres. Pour un niveau entier, le propriétaire décide qui peut l'attribuer.

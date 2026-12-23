@@ -831,6 +831,7 @@ Vuole prenotare un posto a nome di un membro. Gli amministratori possono sceglie
 
 **Da sapere**
 
+- Per una persona senza account il pulsante dice **Prenota**: non può confermare, quindi la prenotazione vale subito e un messaggio dice per chi è.
 - Il membro deve accettare prima che la prenotazione esista. Trova la richiesta nel suo Calendario e nelle sue notifiche.
 - Una prenotazione fatta per un'altra persona non ha mai il check-in e non può ripetersi.
 - Il campo **Prenota per** compare solo se il proprietario consente agli amministratori di prenotare per i membri. Per un piano intero, è il proprietario a decidere chi può assegnarlo.
@@ -5932,6 +5933,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 **Da sapere**
 
 - Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
+- Quando addebiti o pagamenti di una persona senza account non sono mai stati registrati, una scheda sopra l'elenco dice quanti sono, di chi e l'importo. **Registrali** registra esattamente quell'importo; **Scartali** non registra nulla. Ciò che una delle sue regole di convalida lascia a qualcun altro resta in sospeso, e un messaggio dice chi si attende. Se qualcosa è cambiato da quando ha aperto la pagina, non viene registrato nulla e la scheda mostra il nuovo importo.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
@@ -10119,7 +10121,7 @@ Vuole che i suoi primi membri riescano senza doverle chiedere nulla. Ciò che di
 
 **Da sapere**
 
-- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Un pagamento che registra per qualcuno senza account attende invece i suoi validatori.
+- Quando un amministratore fa qualcosa per un membro, resta in sospeso finché il membro non conferma. Li avvisi, altrimenti la prima prenotazione che fa per qualcuno sembrerà un errore. Una persona senza account non può confermare: la prenotazione che fa per lei vale subito, e un addebito o un pagamento è registrato subito, a meno che una delle sue regole di convalida chieda a qualcun altro.
 - I membri che non usano le notifiche push trovano comunque tutto sotto **Eventi**.
 - Alla prima visita di Prenota, la scheda **Primi passi** mostra ai proprietari che cosa manca ancora. I membri hanno i loro brevi suggerimenti. Veda [La scheda Primi passi e i suggerimenti](help:user.start.get-started).
 

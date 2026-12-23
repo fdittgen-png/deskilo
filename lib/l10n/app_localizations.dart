@@ -54852,6 +54852,12 @@ abstract class AppLocalizations {
   /// **'Book for'**
   String get planBookForLabel;
 
+  /// snackbar after booking for a person without an account: the booking stands
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for {name}.'**
+  String planBookedForDone(String name);
+
   /// Snackbar after booking for another member
   ///
   /// In en, this message translates to:
@@ -62963,10 +62969,16 @@ abstract class AppLocalizations {
   /// **'Payment registered — the member confirms it from their side.'**
   String get registerPaymentDone;
 
+  /// after registering a payment for a person without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Payment registered.'**
+  String get registerPaymentDoneNoAccount;
+
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -83684,6 +83696,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} went out'**
   String stockWhereIsWentOut(String quantity);
+
+  /// members: how many charges for a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 charge for {name}, {amount}, was never booked} other{{count} charges for {name}, {amount}, were never booked}}'**
+  String stuckChargesLine(int count, String name, String amount);
+
+  /// members: button, books what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Book it} other{Book them}}'**
+  String stuckDecisionsBook(int count);
+
+  /// members: after booking what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Booked for {name}.'**
+  String stuckDecisionsBooked(String name);
+
+  /// members: button, drops what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Drop it} other{Drop them}}'**
+  String stuckDecisionsDrop(int count);
+
+  /// members: after dropping what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped. Nothing was booked for {name}.'**
+  String stuckDecisionsDropped(String name);
+
+  /// members: what was never booked could not be booked or dropped
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get stuckDecisionsNotDone;
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}}.'**
+  String stuckDecisionsStayed(int count);
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}} for {names}.'**
+  String stuckDecisionsStayedFor(int count, String names);
+
+  /// members: how many payments of a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 payment from {name}, {amount}, was never booked} other{{count} payments from {name}, {amount}, were never booked}}'**
+  String stuckPaymentsLine(int count, String name, String amount);
 
   /// Shown as the title in process names (workspace).
   ///

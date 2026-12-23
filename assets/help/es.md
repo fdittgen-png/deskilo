@@ -831,6 +831,7 @@ Usted quiere reservar una plaza en nombre de un miembro. Los administradores pue
 
 **Conviene saber**
 
+- Para una persona sin cuenta, el botón dice **Reservar**: no puede confirmar, así que la reserva vale enseguida y un mensaje dice para quién es.
 - El miembro tiene que aceptar antes de que la reserva exista. Encuentra la solicitud en su Calendario y en sus notificaciones.
 - Una reserva hecha para otra persona nunca tiene el registro de llegada hecho y no se puede repetir.
 - El campo **Reservar para** solo aparece si el propietario permite que los administradores reserven para los miembros. Para una planta entera, el propietario decide quién puede asignarla.
@@ -5932,6 +5933,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Conviene saber**
 
 - Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
+- Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](help:user.members.reservation-limit) o más de una [reserva simultánea](help:user.members.simultaneous).
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
@@ -10119,7 +10121,7 @@ Usted quiere que sus primeros miembros lo logren sin preguntarle. Lo que les dig
 
 **Conviene saber**
 
-- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Un pago que registre para alguien sin cuenta espera en su lugar a sus validadores.
+- Cuando un administrador hace algo por un miembro, queda pendiente hasta que el miembro lo confirma. Avíselos, o la primera reserva que haga por alguien parecerá un error. Una persona sin cuenta no puede confirmar: la reserva que haga por ella vale enseguida, y un cargo o un pago se contabiliza enseguida, salvo que una de sus reglas de validación pida a otra persona.
 - Los miembros que no usan notificaciones push encuentran todo igualmente en **Eventos**.
 - En la primera visita a Reservar, la tarjeta **Primeros pasos** muestra a los propietarios lo que aún falta. Los miembros tienen sus propios consejos breves. Véase [La tarjeta Primeros pasos y los consejos](help:user.start.get-started).
 

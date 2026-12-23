@@ -12,6 +12,20 @@ import '../../../features/events/domain/workspace_event.dart';
 import '../../time/calendar_days.dart';
 import '../data/event_repository.dart';
 
+/// A charge recorded for a customer without an account and never booked: the
+/// card above the members offers it.
+WorkspaceEvent _neverBooked(DateTime now, String period) => WorkspaceEvent(
+  id: 'demo-charge-no-account',
+  workspaceId: 'ws-1',
+  type: EventType.serviceCharge,
+  action: EventAction.submitted,
+  actorMemberId: 'member-3',
+  subjectMemberId: 'member-6',
+  payload: {'name': 'Coffee', 'quantity': 4, 'price_cents': 150, 'amount_cents': 600, 'period': period},
+  status: EventStatus.pending,
+  createdAt: now.subtract(const Duration(hours: 40)),
+);
+
 void seedDemoDecisions(FakeEventRepository events, DateTime now) {
   final period = yearMonth(now.year, now.month);
   WorkspaceEvent event(
@@ -41,7 +55,7 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
   );
 
   events.events.addAll([
-    // Waiting for a decision.
+    _neverBooked(now, period),
     event('demo-quota', EventType.quota, 'member-2', {
       'half_days': 4,
       'period': period,
