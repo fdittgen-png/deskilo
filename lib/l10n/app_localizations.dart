@@ -30931,6 +30931,30 @@ abstract class AppLocalizations {
   /// **'The person starts with this plan. You can change it later.'**
   String get firstPlanHelper;
 
+  /// That list when it is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice was issued from such a site.'**
+  String get foreignSiteInvoicesEmpty;
+
+  /// Above that list: what it is and who decides
+  ///
+  /// In en, this message translates to:
+  /// **'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.'**
+  String get foreignSiteInvoicesIntro;
+
+  /// The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Show the invoices ({count})'**
+  String foreignSiteInvoicesOpen(int count);
+
+  /// Title of the list of invoices issued from a site in a country with another currency
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices from a site abroad'**
+  String get foreignSiteInvoicesTitle;
+
   /// #3286 form error summary: moves the focus to the first field with a problem
   ///
   /// In en, this message translates to:

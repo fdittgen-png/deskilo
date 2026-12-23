@@ -11,5 +11,22 @@
   "readinessReasonSiteNeedsHouse": "Una sede si trova in un altro paese la cui valuta non è quella dell’azienda: i suoi membri non vengono fatturati finché non aggiungi una casa all’estero per essa, non le dai il paese dell’azienda o non li assegni a un’altra sede.",
   "@readinessReasonSiteNeedsHouse": {
     "description": "#5113 one issuer country per business: a site that is a house (ADR 0052)"
+  },
+  "foreignSiteInvoicesOpen": "Mostra le fatture ({count})",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "foreignSiteInvoicesTitle": "Fatture di una sede all’estero",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
+  },
+  "foreignSiteInvoicesIntro": "Queste fatture sono state emesse da una sede in un paese con un’altra valuta. Nulla è stato modificato: il commercialista decide se c’è qualcosa da fare.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesEmpty": "Nessuna fattura è stata emessa da una sede di questo tipo.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
   }
 }

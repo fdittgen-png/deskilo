@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../money/presentation/widgets/foreign_site_invoices_page.dart';
 import '../../application/grant_member_essentials.dart';
 import '../../application/set_readiness_aside.dart';
 import '../../domain/workspace_feature.dart';
@@ -163,6 +164,32 @@ class WorkspaceReadinessCard extends ConsumerWidget {
       ..invalidate(workspaceReadinessProvider(workspaceId));
   }
 
+  /// What a section offers under its words: the invoices behind the notice on a site abroad, and setting the section
+  /// aside or taking that back.
+  List<Widget> _sectionActions(BuildContext context, WidgetRef ref, ReadinessSection s) => [
+    if (ReadinessReason.fromWire(s.reason) == ReadinessReason.siteNeedsHouse)
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ForeignSiteInvoicesButton(workspaceId: workspaceId),
+      ),
+    if (s.canSetAside)
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: s.acknowledged
+            ? TextButton.icon(
+                key: ValueKey('workspace-readiness-undo-${s.area.name}'),
+                onPressed: () => _setAside(context, ref, s, undo: true),
+                icon: const Icon(Icons.undo),
+                label: Text(context.l10n.readinessSetAsideUndo),
+              )
+            : TextButton(
+                key: ValueKey('workspace-readiness-later-${s.area.name}'),
+                onPressed: () => _setAside(context, ref, s, undo: false),
+                child: Text(context.l10n.readinessSetAsideAction),
+              ),
+      ),
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!ref
@@ -288,32 +315,7 @@ class WorkspaceReadinessCard extends ConsumerWidget {
                                   ),
                           ].join(' · '),
                         ),
-                        if (s.canSetAside)
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: s.acknowledged
-                                ? TextButton.icon(
-                                    key: ValueKey(
-                                      'workspace-readiness-undo-${s.area.name}',
-                                    ),
-                                    onPressed: () =>
-                                        _setAside(context, ref, s, undo: true),
-                                    icon: const Icon(Icons.undo),
-                                    label: Text(
-                                      l10n.readinessSetAsideUndo,
-                                    ),
-                                  )
-                                : TextButton(
-                                    key: ValueKey(
-                                      'workspace-readiness-later-${s.area.name}',
-                                    ),
-                                    onPressed: () =>
-                                        _setAside(context, ref, s, undo: false),
-                                    child: Text(
-                                      l10n.readinessSetAsideAction,
-                                    ),
-                                  ),
-                          ),
+                        ..._sectionActions(context, ref, s),
                       ],
                     ),
                     trailing:

@@ -19911,6 +19911,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
 
   @override
+  String get foreignSiteInvoicesEmpty =>
+      'Von einem solchen Standort wurde keine Rechnung ausgestellt.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Diese Rechnungen wurden von einem Standort in einem Land mit einer anderen Währung ausgestellt. An ihnen wurde nichts geändert: Ihr Steuerberater entscheidet, ob etwas zu tun ist.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    return 'Rechnungen anzeigen ($count)';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle =>
+      'Rechnungen eines Standorts im Ausland';
+
+  @override
   String get formErrorSummaryGoTo => 'Zum ersten Problem';
 
   @override

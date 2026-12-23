@@ -19710,6 +19710,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'The person starts with this plan. You can change it later.';
 
   @override
+  String get foreignSiteInvoicesEmpty =>
+      'No invoice was issued from such a site.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    return 'Show the invoices ($count)';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Invoices from a site abroad';
+
+  @override
   String get formErrorSummaryGoTo => 'Go to the first problem';
 
   @override

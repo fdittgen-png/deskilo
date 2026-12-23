@@ -351,6 +351,7 @@ const Set<String> demoOverriddenProviders = {
   'eInvoiceTransmissionsProvider', // #2591
   'accountingSourceQueriesProvider', // #2365
   'viesRepositoryProvider', // #2354
+  'foreignSiteInvoicesRepositoryProvider',
   'companyLookupRepositoryProvider', // #2863
   'creditRepositoryProvider',
   'accessoryRepositoryProvider',

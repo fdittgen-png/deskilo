@@ -19950,6 +19950,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'La personne commence avec cette formule. Vous pourrez la changer plus tard.';
 
   @override
+  String get foreignSiteInvoicesEmpty =>
+      'Aucune facture n’a été émise depuis un tel site.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Ces factures ont été émises depuis un site situé dans un pays dont la monnaie est différente. Rien n’y a été modifié : votre comptable décide s’il y a quelque chose à faire.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    return 'Afficher les factures ($count)';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Factures d’un site à l’étranger';
+
+  @override
   String get formErrorSummaryGoTo => 'Aller au premier problème';
 
   @override
