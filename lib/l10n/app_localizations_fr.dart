@@ -40191,6 +40191,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette opération n\'est pas prise en charge pour votre pays dans le cas que vous avez déclaré dans les paramètres : rien n\'a été numéroté et rien n\'a été encaissé.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'Ce paiement ne peut pas être refusé : le crédit qu\'il a laissé règle déjà la facture $number. Annulez d\'abord cette affectation.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'Ce crédit attend l\'approbation de son paiement. Approuvez ou refusez d\'abord ce paiement.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'Cette devise a été retirée et n\'a plus cours légal. Choisissez la devise en usage aujourd\'hui.';
 

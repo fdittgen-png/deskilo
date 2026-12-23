@@ -62273,6 +62273,18 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
+  /// Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice
+  ///
+  /// In en, this message translates to:
+  /// **'This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.'**
+  String refusalCreditAlreadyUsed(String number);
+
+  /// Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet
+  ///
+  /// In en, this message translates to:
+  /// **'This credit waits for the approval of its payment. Approve or reject that payment first.'**
+  String get refusalCreditAwaitsApproval;
+
   /// #5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed
   ///
   /// In en, this message translates to:

@@ -40140,6 +40140,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung $number. Machen Sie das zuerst rückgängig.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'Dieses Guthaben wartet auf die Genehmigung seiner Zahlung. Genehmigen Sie diese Zahlung zuerst oder lehnen Sie sie ab.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.';
 

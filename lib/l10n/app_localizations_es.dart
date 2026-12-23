@@ -40013,6 +40013,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'Este pago no se puede rechazar: el crédito que dejó ya paga la factura $number. Deshaga eso primero.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'Este crédito espera la aprobación de su pago. Apruebe o rechace primero ese pago.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'Esta moneda se retiró y ya no tiene curso legal. Elija la moneda en uso hoy.';
 
