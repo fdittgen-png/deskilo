@@ -14,13 +14,12 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/kit/story.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_due.dart';
 import '../../domain/invoice_mail.dart';
 import '../../providers/invoice_mail_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart';
 import '../dunning_hold_actions.dart';
 import 'invoice_page_parts.dart';
 
