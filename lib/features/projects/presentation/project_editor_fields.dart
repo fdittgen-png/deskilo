@@ -101,7 +101,7 @@ Widget _projectPicker(
 
 /// The day of an entry.
 Widget _day(BuildContext context, ProjectEditorState editor, VoidCallback refresh) =>
-    ProjectStartField(editor: editor, label: context.l10n.sessionHoursExceptionDate, onChanged: refresh);
+    ProjectStartField(key: const ValueKey('project-field-day'), editor: editor, label: context.l10n.sessionHoursExceptionDate, onChanged: refresh);
 
 List<Widget> _timeFields(
   BuildContext context,

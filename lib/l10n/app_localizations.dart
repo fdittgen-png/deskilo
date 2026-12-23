@@ -58032,13 +58032,13 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
   String projectsEntriesOutside(int count);
 
-  /// What an entry costs, before VAT
+  /// What an entry costs, before VAT; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'cost {amount}'**
   String projectsEntryCost(String amount);
 
-  /// What an entry from before costs, with the VAT in it
+  /// What an entry from before costs, with the VAT in it; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'cost {amount} incl. VAT'**
@@ -58085,12 +58085,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duration'**
   String get projectsFieldDuration;
-
-  /// Days, weeks or months, beside the duration
-  ///
-  /// In en, this message translates to:
-  /// **'Unit'**
-  String get projectsFieldDurationUnit;
 
   /// Label of a project's last-day field.
   ///
@@ -58181,12 +58175,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Event'**
   String get projectsKindEvent;
-
-  /// Kind of project entry: a partner (supplier) working on the project.
-  ///
-  /// In en, this message translates to:
-  /// **'Person'**
-  String get projectsKindPartner;
 
   /// Kind of record: a project (editor title).
   ///
@@ -58367,10 +58355,10 @@ abstract class AppLocalizations {
   /// **'= {time}'**
   String projectsTimeRead(String time);
 
-  /// Under the time field: days typed and the hours they mean
+  /// Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 day} other{{days} days}} = {time}'**
+  /// **'{count, plural, one{{days} day} other{{days} days}} = {time}'**
   String projectsTimeReadDays(num count, String days, String time);
 
   /// The time field could not read what was typed
@@ -68865,12 +68853,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get servicesCategory;
-
-  /// Last choice of the category list: makes a new category
-  ///
-  /// In en, this message translates to:
-  /// **'New category'**
-  String get servicesCategoryNew;
 
   /// #4529 service categories: servicesCategoryNone
   ///

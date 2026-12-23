@@ -22,6 +22,8 @@ alter table public.project_entries
  add constraint project_entries_one_cost check(kind not in ('Purchase','Time','Sale')
   or num_nonnulls(cost,cost_net)=(case when supplier is null then 0 else 1 end)),
  add constraint project_entries_no_cost check(kind not in ('Partner','Event') or cost_net is null);
+-- audience: all row readers (no app role reads the table itself; project_work_v1 gives a cost only to whoever manages
+-- purchases)
 
 create function public.project_bill_line(title text, e public.project_entries)
  returns jsonb language plpgsql stable set search_path to 'public'
@@ -165,5 +167,6 @@ begin
  update public.project_entries set invoice=(sale->>'draft_id')::uuid,bill=(buy->>'purchase_id')::uuid where id=e.id;
  return '{}';
 end $function$;
+revoke execute on function public.project_work_v1(uuid, text, jsonb) from public, anon;
 
 select public.set_deskilo_schema_version(1316);

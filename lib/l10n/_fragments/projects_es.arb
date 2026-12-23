@@ -19,7 +19,6 @@
   "projectsKindTime": "Tiempo",
   "projectsKindSale": "Venta",
   "projectsKindPurchase": "Compra",
-  "projectsKindPartner": "Persona",
   "projectsEntryTitle": "{kind} · {label}",
   "projectsReviewInvoice": "Revisar factura",
   "projectsReviewBill": "Revisar factura del proveedor",
@@ -62,7 +61,7 @@
   "projectsTimeHint": "Por ejemplo 2 d, 7,5 h, 1:30 o 90 min",
   "projectsTimeUnread": "Escriba el tiempo como 2 d, 7,5 h, 1:30 o 90 min",
   "projectsTimeRead": "= {time}",
-  "projectsTimeReadDays": "{count, plural, =1{1 día} other{{days} días}} = {time}",
+  "projectsTimeReadDays": "{count, plural, one{{days} día} other{{days} días}} = {time}",
   "projectsHours": "{hours} h",
   "projectsHoursMinutes": "{hours} h {minutes} min",
   "projectsWholeNumber": "Introduzca un número entero positivo",
@@ -78,7 +77,6 @@
   "projectsEntryCostOf": "{cost} ({supplier})",
   "projectsFieldStart": "Inicio",
   "projectsFieldDuration": "Duración",
-  "projectsFieldDurationUnit": "Unidad",
   "projectsFieldHours": "Horas previstas",
   "projectsFieldBudget": "Presupuesto sin IVA"
 }

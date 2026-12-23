@@ -43,7 +43,7 @@ void main() {
     );
     expect(find.text(en.projectsEntryTitle('Time', 'Design')), findsOneWidget);
     expect(
-      find.text(en.projectsAddKind(en.projectsKindPartner)),
+      find.text(en.projectsAddKind(en.refFacetPerson)),
       findsOneWidget,
     );
 

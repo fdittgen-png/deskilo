@@ -2,7 +2,6 @@
 //
 // The form of one service category, opened from the business's list of them and from every field that picks one.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -49,13 +48,4 @@ Future<bool> openServiceCategorySheet(BuildContext context, String workspaceId, 
       ],
     ),
   );
-}
-
-/// Asks for a new category of [workspaceId] and answers it once it is saved and read again; null when none was made.
-Future<ServiceCategory?> addServiceCategory(BuildContext context, WidgetRef ref, String workspaceId) async {
-  final before = await ref.read(serviceCategoriesProvider(workspaceId).future);
-  if (!context.mounted || !await openServiceCategorySheet(context, workspaceId, null) || !context.mounted) return null;
-  final known = {for (final c in before) c.id};
-  final after = await ref.read(serviceCategoriesProvider(workspaceId).future);
-  return after.where((c) => !known.contains(c.id)).firstOrNull;
 }

@@ -33,13 +33,13 @@ import 'package:deskilo/features/money/presentation/widgets/purchase_dialogs.dar
 import 'package:deskilo/features/money/presentation/widgets/purchase_offset_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchase_payment_dialogs.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_dialogs.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart' show invoiceDueDaysProvider;
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
-import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/presentation/project_editor.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/site_edit_dialog.dart';

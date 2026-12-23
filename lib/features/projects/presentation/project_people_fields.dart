@@ -9,13 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_new_item.dart';
-import '../../money/presentation/screens/money_view_data.dart';
 import '../../money/presentation/widgets/new_billing_customer.dart';
 import '../../money/presentation/widgets/new_supplier.dart';
 import '../../money/providers/billing_customer_providers.dart';
 import '../../money/providers/supplier_providers.dart';
-import '../../workspace/domain/workspace_permission.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/project_rules.dart';
 import 'project_contacts.dart';
 import 'project_editor_state.dart';
@@ -45,20 +42,19 @@ class ProjectCustomerField extends ConsumerWidget {
       read: read,
       retryKey: const ValueKey('project-customers-retry'),
       onRetry: () => ref.invalidate(billingCustomersProvider(w)),
-      field: DropdownWithNew(
-        fieldKey: ProjectField.customer,
-        label: l10n.invoicingColCustomer,
-        helper: read.isLoading && !read.hasValue ? l10n.projectsCustomersLoading : null,
-        value: names.containsKey(editor.customer) ? editor.customer : null,
-        items: [for (final c in names.entries) (c.key, c.value)],
-        newLabel: l10n.spaceRentalNewCustomer,
-        onNew: read.hasValue && MoneyViewData.mayManageBillingCustomers(ref)
-            ? () async {
-                final made = await addBillingCustomer(context, ref, w);
-                if (made != null && context.mounted) _choose(made.subjectId);
-              }
-            : null,
-        onChanged: _choose,
+      field: WithNewBillingCustomer(
+        workspaceId: w,
+        onMade: (c) => _choose(c.subjectId),
+        builder: (add) => DropdownWithNew(
+          fieldKey: ProjectField.customer,
+          label: l10n.invoicingColCustomer,
+          helper: read.isLoading && !read.hasValue ? l10n.projectsCustomersLoading : null,
+          value: names.containsKey(editor.customer) ? editor.customer : null,
+          items: [for (final c in names.entries) (c.key, c.value)],
+          newLabel: l10n.spaceRentalNewCustomer,
+          onNew: read.hasValue ? add : null,
+          onChanged: _choose,
+        ),
       ),
     );
   }
@@ -91,23 +87,22 @@ class ProjectSupplierField extends ConsumerWidget {
       read: read,
       retryKey: const ValueKey('project-suppliers-retry'),
       onRetry: () => ref.invalidate(suppliersProvider(w)),
-      field: DropdownWithNew(
-        fieldKey: ProjectField.supplier,
-        label: l10n.projectsFieldSupplier,
-        helper: read.isLoading && !read.hasValue ? l10n.projectsSuppliersLoading : null,
-        value: names.containsKey(editor.supplier) ? editor.supplier : nobody,
-        items: [
-          if (editor.sold) ('', l10n.projectsOwnWork),
-          for (final s in names.entries) (s.key, [s.value, ...partnerRoles(entries, s.key)].join(' · ')),
-        ],
-        newLabel: l10n.projectsNewSupplier,
-        onNew: read.hasValue && ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases)
-            ? () async {
-                final made = await addSupplier(context, ref, w);
-                if (made != null && context.mounted) _choose(made);
-              }
-            : null,
-        onChanged: _choose,
+      field: WithNewSupplier(
+        workspaceId: w,
+        onMade: _choose,
+        builder: (add) => DropdownWithNew(
+          fieldKey: ProjectField.supplier,
+          label: l10n.projectsFieldSupplier,
+          helper: read.isLoading && !read.hasValue ? l10n.projectsSuppliersLoading : null,
+          value: names.containsKey(editor.supplier) ? editor.supplier : nobody,
+          items: [
+            if (editor.sold) ('', l10n.projectsOwnWork),
+            for (final s in names.entries) (s.key, [s.value, ...partnerRoles(entries, s.key)].join(' · ')),
+          ],
+          newLabel: l10n.projectsNewSupplier,
+          onNew: read.hasValue ? add : null,
+          onChanged: _choose,
+        ),
       ),
     );
   }

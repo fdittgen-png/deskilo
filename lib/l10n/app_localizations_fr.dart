@@ -37612,9 +37612,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get projectsFieldDuration => 'Durée';
 
   @override
-  String get projectsFieldDurationUnit => 'Unité';
-
-  @override
   String get projectsFieldEnd => 'Fin';
 
   @override
@@ -37662,9 +37659,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsKindEvent => 'Événement';
-
-  @override
-  String get projectsKindPartner => 'Personne';
 
   @override
   String get projectsKindProject => 'Projet';
@@ -37775,7 +37769,8 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$days jours',
-      one: '1 jour',
+      one: '$days jour',
+      zero: '$days jour',
     );
     return '$_temp0 = $time';
   }
@@ -44530,9 +44525,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get servicesCategory => 'Catégorie';
-
-  @override
-  String get servicesCategoryNew => 'Nouvelle catégorie';
 
   @override
   String get servicesCategoryNone => 'Aucune catégorie';

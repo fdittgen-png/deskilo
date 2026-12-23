@@ -4,6 +4,7 @@
 // choices, what is wrong with them and the draft they describe. The checks are the domain's (project_rules.dart).
 import 'package:flutter/material.dart';
 
+import '../../../core/format/decimal_input.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
@@ -27,10 +28,7 @@ abstract final class ProjectField {
 /// What the editor works on: the book it adds to and the project open on
 /// the page (null on the list).
 class ProjectEditorScope {
-  const ProjectEditorScope({
-    required this.book,
-    this.active,
-  });
+  const ProjectEditorScope({required this.book, this.active});
 
   final ProjectBook book;
   final String? active;
@@ -65,9 +63,7 @@ class ProjectEditorRequest {
 
 /// What the editor holds while it is open: the typed fields and the choices.
 class ProjectEditorState {
-  ProjectEditorState(this.request, this.calendar)
-    : day = request.day,
-      project = request.scope.active {
+  ProjectEditorState(this.request, this.calendar) : day = request.day, project = request.scope.active {
     final changed = request.project;
     if (changed != null) _fill(changed);
     final event = request.event;
@@ -217,26 +213,15 @@ class ProjectEditorState {
     final s = start;
     if (s == null) return kind != ProjectKind.event;
     final t = at!;
-    return projectWall(calendar, s) ==
-        DateTime(day.year, day.month, day.day, t.hour, t.minute);
+    return projectWall(calendar, s) == DateTime(day.year, day.month, day.day, t.hour, t.minute);
   }
 
   /// The problem of every shown field, by its key. [customers] are the ids offered, once they were read: a project whose
   /// customer was archived since is given another.
   FieldErrors problems(AppLocalizations l10n, {Set<String>? customers}) {
     final errors = <String, String>{};
-    void check(
-      String key, {
-      bool optional = false,
-      bool whole = false,
-      bool money = false,
-    }) {
-      final problem = projectFieldProblem(
-        fields[key].text,
-        optional: optional,
-        whole: whole,
-        money: money,
-      );
+    void check(String key, {bool optional = false, bool whole = false, bool money = false}) {
+      final problem = projectFieldProblem(fields[key].text, optional: optional, whole: whole, money: money);
       if (problem != null) errors[key] = projectProblemText(l10n, problem);
     }
 
@@ -290,10 +275,7 @@ class ProjectEditorState {
       customer: customer,
       starts: day,
       ends: end,
-      hours: switch (_amount(ProjectField.hours)) {
-        final h? => num.parse(h),
-        null => null,
-      },
+      hours: parseDecimalInput(fields.text(ProjectField.hours), grouping: false),
       budget: _amount(ProjectField.budget),
     );
   }

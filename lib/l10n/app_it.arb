@@ -20397,7 +20397,6 @@
   "projectsFieldCost": "Costo IVA esclusa",
   "projectsFieldCostHourly": "Costo IVA esclusa / h",
   "projectsFieldDuration": "Durata",
-  "projectsFieldDurationUnit": "Unità",
   "projectsFieldEnd": "Fine",
   "projectsFieldHours": "Ore previste",
   "projectsFieldName": "Nome",
@@ -20413,7 +20412,6 @@
   "projectsHoursMinutes": "{hours} h {minutes} min",
   "projectsInvoice": "Fatturare tempo e vendite",
   "projectsKindEvent": "Evento",
-  "projectsKindPartner": "Persona",
   "projectsKindProject": "Progetto",
   "projectsKindPurchase": "Acquisto",
   "projectsKindSale": "Vendita",
@@ -20443,7 +20441,7 @@
   "projectsTimeHint": "Per esempio 2 g, 7,5 h, 1:30 o 90 min",
   "projectsTimeInvalid": "Scegli un’ora locale valida",
   "projectsTimeRead": "= {time}",
-  "projectsTimeReadDays": "{count, plural, =1{1 giorno} other{{days} giorni}} = {time}",
+  "projectsTimeReadDays": "{count, plural, one{{days} giorno} other{{days} giorni}} = {time}",
   "projectsTimeUnread": "Scriva il tempo come 2 g, 7,5 h, 1:30 o 90 min",
   "projectsTitle": "Progetti · {currency}",
   "projectsUnavailable": "Progetti non disponibili. Controlla l’aggiornamento dello spazio e l’accesso alle fatture.",
@@ -24752,7 +24750,6 @@
   "servicesBufferAfter": "Minuti tenuti liberi dopo (vuoto: quelli dell’attività)",
   "servicesBufferBefore": "Minuti tenuti liberi prima (vuoto: quelli dell’attività)",
   "servicesCategory": "Categoria",
-  "servicesCategoryNew": "Nuova categoria",
   "servicesCategoryNone": "Nessuna categoria",
   "@servicesCategoryNone": {
     "description": "#4529 service categories: servicesCategoryNone"

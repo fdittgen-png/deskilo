@@ -87,9 +87,5 @@
         "type": "String"
       }
     }
-  },
-  "servicesCategoryNew": "New category",
-  "@servicesCategoryNew": {
-    "description": "Last choice of the category list: makes a new category"
   }
 }

@@ -10,10 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_new_item.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/service_category.dart';
 import '../../providers/service_category_providers.dart';
+import '../screens/money_view_data.dart';
 import 'service_category_sheet.dart';
 
 /// Picks one of the service categories of [workspaceId].
@@ -51,9 +50,13 @@ class ServiceCategoryPicker extends ConsumerWidget {
   /// The chosen category, or null for none.
   final ValueChanged<ServiceCategory?> onChanged;
 
-  /// Asks for a new category and chooses it.
+  /// Asks for a new category and chooses it once it is saved and read again with the others.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final made = await addServiceCategory(context, ref, workspaceId);
+    final before = await ref.read(serviceCategoriesProvider(workspaceId).future);
+    if (!context.mounted || !await openServiceCategorySheet(context, workspaceId, null) || !context.mounted) return;
+    final known = {for (final c in before) c.id};
+    final after = await ref.read(serviceCategoriesProvider(workspaceId).future);
+    final made = after.where((c) => !known.contains(c.id)).firstOrNull;
     if (made != null && context.mounted) onChanged(made);
   }
 
@@ -80,10 +83,8 @@ class ServiceCategoryPicker extends ConsumerWidget {
         if (none != null) ('', none),
         for (final c in options) (c.id, c.retired ? l10n.servicesCategoryRetired(c.label) : c.label),
       ],
-      newLabel: l10n.servicesCategoryNew,
-      onNew: read.hasValue && ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings)
-          ? () => _add(context, ref)
-          : null,
+      newLabel: l10n.serviceCategoryAdd,
+      onNew: read.hasValue && MoneyViewData.mayChangeSettings(ref) ? () => _add(context, ref) : null,
       onChanged: failed ? null : (v) => onChanged(options.where((c) => c.id == v).firstOrNull),
     );
     if (error == null) return field;

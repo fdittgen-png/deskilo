@@ -3,10 +3,10 @@
 // On a large window a record's own page draws nothing: its list draws the record beside itself. A plain push of a
 // record's address from any other page therefore changes the address and leaves the old page on screen. No file of lib
 // pushes one: openRecord (its list), openRecordFrom or openRecordOver (any other page) open it.
-import 'dart:io';
-
 import 'package:deskilo/core/navigation/record_addresses.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
 
 /// The one file that may push a record's address: it decides how a record opens.
 const _opener = 'lib/core/navigation/list_detail_route.dart';
@@ -49,8 +49,7 @@ List<String> _recordPushes(String source, Map<String, String> names) => [
 
 void main() {
   final files = {
-    for (final f in Directory('lib').listSync(recursive: true).whereType<File>())
-      if (f.path.endsWith('.dart') && !f.path.contains('/l10n/')) f.path: f.readAsStringSync(),
+    for (final f in handWrittenDartFiles('lib')) f.path: f.readAsStringSync(),
   };
   final names = _names(files.values);
 

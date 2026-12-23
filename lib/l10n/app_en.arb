@@ -49121,7 +49121,7 @@
   },
   "projectsEntryCost": "cost {amount}",
   "@projectsEntryCost": {
-    "description": "What an entry costs, before VAT",
+    "description": "What an entry costs, before VAT; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -49130,7 +49130,7 @@
   },
   "projectsEntryCostGross": "cost {amount} incl. VAT",
   "@projectsEntryCostGross": {
-    "description": "What an entry from before costs, with the VAT in it",
+    "description": "What an entry from before costs, with the VAT in it; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -49191,10 +49191,6 @@
   "projectsFieldDuration": "Duration",
   "@projectsFieldDuration": {
     "description": "How long a project lasts, a number"
-  },
-  "projectsFieldDurationUnit": "Unit",
-  "@projectsFieldDurationUnit": {
-    "description": "Days, weeks or months, beside the duration"
   },
   "projectsFieldEnd": "End",
   "@projectsFieldEnd": {
@@ -49268,10 +49264,6 @@
   "projectsKindEvent": "Event",
   "@projectsKindEvent": {
     "description": "Kind of project entry: a scheduled event."
-  },
-  "projectsKindPartner": "Person",
-  "@projectsKindPartner": {
-    "description": "Kind of project entry: a partner (supplier) working on the project."
   },
   "projectsKindProject": "Project",
   "@projectsKindProject": {
@@ -49429,9 +49421,9 @@
       }
     }
   },
-  "projectsTimeReadDays": "{count, plural, =1{1 day} other{{days} days}} = {time}",
+  "projectsTimeReadDays": "{count, plural, one{{days} day} other{{days} days}} = {time}",
   "@projectsTimeReadDays": {
-    "description": "Under the time field: days typed and the hours they mean",
+    "description": "Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form",
     "placeholders": {
       "count": {
         "type": "num"
@@ -57867,10 +57859,6 @@
   "servicesCategory": "Category",
   "@servicesCategory": {
     "description": "#3552 the service editor: the group the service is listed under"
-  },
-  "servicesCategoryNew": "New category",
-  "@servicesCategoryNew": {
-    "description": "Last choice of the category list: makes a new category"
   },
   "servicesCategoryNone": "No category",
   "@servicesCategoryNone": {

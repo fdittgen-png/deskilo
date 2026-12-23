@@ -17,7 +17,7 @@ String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
       ProjectKind.time => l10n.projectsKindTime,
       ProjectKind.sale => l10n.projectsKindSale,
       ProjectKind.purchase => l10n.projectsKindPurchase,
-      ProjectKind.partner => l10n.projectsKindPartner,
+      ProjectKind.partner => l10n.refFacetPerson,
     };
 
 /// The name of [unit].

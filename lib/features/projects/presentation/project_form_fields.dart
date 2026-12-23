@@ -30,14 +30,14 @@ List<Widget> projectFormFields(BuildContext context, ProjectEditorState editor, 
         editor: editor,
         onChosen: refresh,
       ),
-      second: ProjectStartField(editor: editor, label: l10n.projectsFieldStart, onChanged: refresh),
+      second: ProjectStartField(key: const ValueKey('project-field-day'), editor: editor, label: l10n.projectsFieldStart, onChanged: refresh),
     ),
     FieldPair(
       // the length holds two controls, so it takes the larger part
       firstFlex: 4,
       secondFlex: 5,
-      first: _EndField(editor: editor, onChanged: refresh),
-      second: _DurationField(editor: editor, onChanged: refresh),
+      first: _EndField(key: const ValueKey('project-field-end'), editor: editor, onChanged: refresh),
+      second: _DurationField(key: const ValueKey('project-duration'), editor: editor, onChanged: refresh),
     ),
     FieldPair(
       first: projectNumberField(editor, ProjectField.hours, l10n.projectsFieldHours),
@@ -71,8 +71,7 @@ Widget projectNumberField(ProjectEditorState editor, String key, String label, {
 
 /// The day an entry was done or a project starts. A project's end stays when it moves.
 class ProjectStartField extends StatelessWidget {
-  const ProjectStartField({required this.editor, required this.label, required this.onChanged})
-    : super(key: const ValueKey('project-field-day'));
+  const ProjectStartField({super.key, required this.editor, required this.label, required this.onChanged});
 
   final ProjectEditorState editor;
   final String label;
@@ -100,7 +99,7 @@ class ProjectStartField extends StatelessWidget {
 
 /// A project's last day, which says at once when it lies before the first.
 class _EndField extends StatelessWidget {
-  const _EndField({required this.editor, required this.onChanged}) : super(key: const ValueKey('project-field-end'));
+  const _EndField({super.key, required this.editor, required this.onChanged});
 
   final ProjectEditorState editor;
 
@@ -126,7 +125,7 @@ class _EndField extends StatelessWidget {
 
 /// How long a project lasts: a number and its unit, on one line. It works out the end, and the end works out it.
 class _DurationField extends StatelessWidget {
-  const _DurationField({required this.editor, required this.onChanged});
+  const _DurationField({super.key, required this.editor, required this.onChanged});
 
   final ProjectEditorState editor;
 
@@ -145,6 +144,7 @@ class _DurationField extends StatelessWidget {
             editor,
             ProjectField.duration,
             l10n.projectsFieldDuration,
+            // recorder-key-exempt: projectNumberField keys the field by its name
             onChanged: () {
               editor.changeDuration();
               onChanged();
@@ -156,7 +156,7 @@ class _DurationField extends StatelessWidget {
           flex: 3,
           child: AppDropdownField<ProjectDurationUnit>(
             key: const ValueKey('project-field-unit'),
-            label: l10n.projectsFieldDurationUnit,
+            label: l10n.scheduleUnitLabel,
             value: editor.unit,
             items: [for (final u in ProjectDurationUnit.values) (u, projectUnitName(l10n, u))],
             onChanged: (unit) {
