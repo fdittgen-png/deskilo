@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../features/money/domain/space_rental.dart';
@@ -44,7 +45,7 @@ class RoomRateCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currency = ref.watch(currentWorkspaceProvider).value?.currencyCode;
     return AsyncReadBody<HiredRooms>.part(
-      value: ref.watch(hiredRoomsProvider(workspaceId)),
+      value: ref.watch(hiredRoomsProvider(workspaceId)).settledRead,
       onRetry: () => ref.invalidate(hiredRoomsProvider(workspaceId)),
       data: (hired) => AsyncReadBody<List<PriceRuleLine>>.part(
         value: ref.watch(spaceRentalLinesProvider(workspaceId)),

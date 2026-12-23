@@ -169,7 +169,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final on = ref.watch(sessionRequestsOnProvider);
     if (!on) return const {};
     final business = ref.watch(sessionJoinSettingsProvider(workspaceId)).business;
-    final requests = ref.watch(myJoinRequestsProvider(workspaceId)).value ?? const <JoinRequest>[]; // empty-ok: see above
+    final requests = ref.watch(myJoinRequestsProvider(workspaceId)).settled ?? const <JoinRequest>[]; // empty-ok: see above
     return {
       for (final s in sessions)
         s.id: (

@@ -15,6 +15,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
@@ -179,7 +180,7 @@ class _NextBody extends ConsumerWidget {
           : const SectionLoading(key: ValueKey('me-overview-next-loading'));
     }
     // #3634 -- the classes the person holds a place in, from the same hosts and window.
-    final sessions = ref.watch(mySessionsComposerProvider(query)).value;
+    final sessions = ref.watch(mySessionsComposerProvider(query)).settled;
     final next = nextCommitmentOf(composition, ref.watch(clockProvider).now(), sessions: sessions);
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);

@@ -16,6 +16,7 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../core/ui/app_snack.dart';
@@ -60,7 +61,8 @@ class SessionPractitionersScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AsyncReadBody<List<SessionPractitioner>>.part(
-                    value: ref.watch(sessionPractitionersProvider(workspace.id)),
+                    // an invented name of before must never reach the sheet, nor a true one of before a filmed page
+                    value: ref.watch(sessionPractitionersProvider(workspace.id)).settledRead,
                     onRetry: () => ref.invalidate(sessionPractitionersProvider(workspace.id)),
                     data: (all) => _Practitioners(workspaceId: workspace.id, all: all),
                   ),

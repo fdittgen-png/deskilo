@@ -17,6 +17,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/day_axis.dart';
@@ -231,7 +232,7 @@ class _Week extends ConsumerWidget {
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
     final week = ref.watch(sessionPlanWeekProvider(key));
     final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
+    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).settledRead;
     // the default hours draw the week until the business's own are read; the axis widens to hold every session
     final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not an empty list
     final entries = ref.watch(sessionTimetableProvider(workspaceId));
@@ -302,20 +303,21 @@ class _Week extends ConsumerWidget {
       );
     }
     final heldWeek = roomHoldWeek(workspaceId, span.from);
-    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek));
+    final heldRead = ref.watch(sessionRoomHoldsProvider(heldWeek));
+    final holds = heldRead.settled ?? const <RoomHold>[]; // empty-ok: a failed read is said above
     // Focus one day without narrowing the week available to the move and copy commands.
     final visible = address.view == PlannerView.day ? [address.day] : days;
     Widget gridOf(List<PlanColumn> shown) => DeskPlannerGrid(
       days: visible,
       onDay: openDay,
       focusDay: address.day,
-      axes: _axes(visible, read.sessions, hours, holds.value ?? const []), // empty-ok: a failed read is said above
+      axes: _axes(visible, read.sessions, hours, holds),
       columns: shown,
       source: source,
       sessions: read.sessions,
       roomBooked: read.booked,
       held: (
-        holds: holds.value ?? const [], // empty-ok: a failed read is said above
+        holds: holds,
         onOpen: (h) => RoomHoldSheet.open(context, ref, workspaceId: workspaceId, hold: h),
       ),
       dayOf: calendar.dateOf,
@@ -350,10 +352,10 @@ class _Week extends ConsumerWidget {
       onPick: (f) => context.go(address.copyWith(focus: () => f).location),
     );
     // rooms whose holds could not be read are not shown as free: the failure stands above them, with Try again
-    final grid = !holds.hasError
+    final grid = !heldRead.hasError
         ? board
         : Column(children: [
-            ReadFailureBanner(error: holds.error!, onRetry: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
+            ReadFailureBanner(error: heldRead.error!, onRetry: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
             Expanded(child: board),
           ]);
     if (!editing.ready) return grid;

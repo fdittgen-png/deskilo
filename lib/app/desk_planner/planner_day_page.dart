@@ -14,6 +14,7 @@ import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/time/workspace_calendar.dart';
@@ -153,7 +154,7 @@ class _Day extends ConsumerWidget {
     );
     final sessions = ref.watch(sessionPlanWeekProvider(key));
     final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
+    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId)).settledRead;
     return switch ((sessions, rooms, practitioners)) {
       (AsyncData(value: final sessions), AsyncData(value: final rooms), AsyncData(value: final practitioners)) => _list(
         context,

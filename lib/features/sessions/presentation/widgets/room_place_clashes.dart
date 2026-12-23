@@ -10,6 +10,7 @@ import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/session_resources.dart';
 import '../../providers/session_providers.dart';
@@ -23,7 +24,7 @@ class RoomPlaceClashes extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final clashes = ref.watch(sessionRoomClashesProvider((workspaceId: workspaceId, roomId: roomId))).value;
+    final clashes = ref.watch(sessionRoomClashesProvider((workspaceId: workspaceId, roomId: roomId))).settled;
     if (clashes == null || clashes.isEmpty) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);

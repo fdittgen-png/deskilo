@@ -5,9 +5,7 @@
 import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/sessions/domain/session_engagement_choice.dart';
-import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/presentation/session_practitioners_screen.dart';
-import 'package:deskilo/features/sessions/providers/class_directory_provider.dart';
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart'
     show appointmentServicesProvider, sessionClientSearchProvider, sessionTeachersProvider;

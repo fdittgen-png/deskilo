@@ -16,6 +16,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
@@ -105,7 +106,7 @@ class PractitionerEngagementsFields extends ConsumerWidget {
                 workspaceId: workspaceId,
                 practitionerId: id,
               )),
-            ),
+            ).settledRead,
             onRetry: () => ref.invalidate(
               practitionerEngagementsProvider((
                 workspaceId: workspaceId,

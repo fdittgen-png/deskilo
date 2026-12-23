@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/time/clock.dart';
@@ -89,7 +90,7 @@ class HomeState {
             .value;
   final sessions = window == null
       ? null
-      : ref.watch(mySessionsComposerProvider(MyReservationsQuery(from: window.from, to: window.to))).value;
+      : ref.watch(mySessionsComposerProvider(MyReservationsQuery(from: window.from, to: window.to))).settled;
   final next = composition == null ? null : nextCommitmentOf(composition, now, sessions: sessions);
   if (composition == null || next == null || next.reading) {
     return (next: next, fact: null);

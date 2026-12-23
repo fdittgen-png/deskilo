@@ -11,6 +11,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -54,7 +55,7 @@ class SessionEngagementsWaiting extends ConsumerWidget {
         ),
         const FormGap.small(),
         AsyncReadBody<List<SessionEngagementWaiting>>.part(
-          value: ref.watch(sessionEngagementsWaitingProvider(workspaceId)),
+          value: ref.watch(sessionEngagementsWaitingProvider(workspaceId)).settledRead,
           onRetry: () =>
               ref.invalidate(sessionEngagementsWaitingProvider(workspaceId)),
           data: (waiting) => waiting.isEmpty

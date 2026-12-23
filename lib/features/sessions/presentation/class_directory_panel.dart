@@ -88,6 +88,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   /// The day shown alone, as its chip names it; null shows every day of the page.
   DateTime? day;
+  /// How many reads were begun: only the last one may answer.
+  int _reads = 0;
   ClassDirectory get directory => ref.read(classDirectoryProvider(widget.workspace));
 
   @override
@@ -96,13 +98,15 @@ class _DirectoryState extends ConsumerState<_Directory> {
     unawaited(load());
   }
 
+  /// Reads the page; an answer that comes after a later read was begun is dropped, for it may carry other names.
   Future<void> load() async {
+    final read = ++_reads;
     final next = await AsyncValue.guard(() => ref.read(classFeedReaderProvider(widget.workspace))(offset, booking: widget.booking));
     // the failure is shown by the read body; here it is only traced
     if (next.error case final error?) {
       TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: next.stackTrace);
     }
-    if (mounted) setState(() => feed = next);
+    if (mounted && read == _reads) setState(() => feed = next);
   }
 
   /// Reads the page [delta] rows on (0: the same page again), whatever was sent or bought before, and frees the

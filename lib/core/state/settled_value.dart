@@ -14,4 +14,8 @@ extension SettledValue<T> on AsyncValue<T> {
   /// - a read that failed: null, because the error does not say which question
   ///   the value it still carries answers. The page shows the failure.
   T? get settled => isReloading || hasError ? null : value;
+
+  /// The read itself with no other value in it than [settled], for a page that shows the progress and the failure too:
+  /// while it reads for another input, and after a failed read, what the read held before is gone.
+  AsyncValue<T> get settledRead => isReloading || hasError ? unwrapPrevious() : this;
 }
