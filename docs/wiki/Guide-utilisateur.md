@@ -462,6 +462,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
 - Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Là où le menu montre aussi **Cours et rendez-vous**, les cours à réserver s'appellent **Réserver un cours** : la page porte ce nom et c'est la première page du groupe, son chemin se lit donc **Cours et rendez-vous › Réserver un cours**. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
+- Une entreprise s'ouvre sur la première de ces activités, quel que soit le chemin par lequel vous y entrez : depuis **Me**, depuis **Mes entreprises**, après l'avoir créée ou rejointe, ou au démarrage de l'application. Qui gère une entreprise dont la vue d'ensemble est activée commence par la vue d'ensemble ; sans elle, par l'activité suivante de l'entreprise. Un lien que vous ouvrez passe avant, de même que la dernière page quittée sur cet appareil.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](#style-de-navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
@@ -491,7 +492,7 @@ Vous ouvrez l'espace et voulez voir d'abord ce qui vous attend, puis les chiffre
 
 **Bon à savoir**
 
-- Une activité sans lieux s’ouvre sur **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
+- Dans une activité sans lieux, la page commence par **Votre activité** : **Facturer un client**, **Devis**, **Clients**, **Factures** et **Me**, chacun seulement quand sa fonction est activée et que votre rôle peut l’utiliser.
 - Vous ne voyez que les chiffres que votre rôle peut lire. Un chiffre qui n'a pas pu être lu affiche **Non disponible**, jamais zéro.
 - **Adhésions actives** compte des adhésions, pas des personnes. **Créances échues** laisse de côté les factures sans échéance prouvée ou en attente, et les compte à part. Ce sont des chiffres du jour : aucun historique n'est conservé.
 - **Personnaliser** demande le droit de lire les chiffres de l'espace et le concepteur de rapports.
