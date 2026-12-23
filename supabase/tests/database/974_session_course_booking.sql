@@ -6,7 +6,7 @@
 -- person's lock lets one in, the other reads what the first left). Every path takes its locks in one order: the person, the
 -- sessions, the bookings, the enrolment.
 begin;
-select plan(120);
+select plan(135);
 
 -- the helpers are volatile, so that a call in an assertion reads what the call before it in the same assertion wrote
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
@@ -334,6 +334,18 @@ end $$;
 select is(pg_temp.f(pg_temp.one(3, 1070, pg_temp.s('Offered', 1), 203), 'state'), 'booked', 'an evening offered from a waiting list is still taken alone');
 select is(pg_temp.f(pg_temp.book(4, 1071, 'Offered', 204), 'sessions') || ' ' || pg_temp.held('Offered', 204), '2 2 2', 'or taken with the course');
 
+do $$ begin
+  perform pg_temp.make(303, '{"title": "Expired", "occurrences": 3}', '14:00', 4);
+  insert into public.session_bookings (workspace_id, session_id, member_id, state, offered_until) values
+    (pg_temp.u(101), pg_temp.s('Expired', 2), pg_temp.u(204), 'offered', now() - interval '1 minute');
+end $$;
+select is(pg_temp.book(4, 1072, 'Expired', 204), 'ERR DKO08 ' || (select jsonb_build_object('reason', 'offer_expired', 'starts_at', starts_at)
+  from public.sessions where id = pg_temp.s('Expired', 2))::text, 'an offer that has expired refuses the course, with its date');
+select is((select count(*) from public.session_enrolments where course_series_id = pg_temp.c('Expired')) || ' ' || pg_temp.held('Expired', 204), '0 0 0',
+  'and leaves no enrolment and no place');
+select is((select state || ' ' || (enrolment_id is null) from public.session_bookings where id = pg_temp.b('Expired', 2, 204)), 'offered true',
+  'the offer is left as it was');
+
 -- ── an evening is booked with its course ──
 select set_config('t.only', pg_temp.one(4, 1080, pg_temp.s('Drafted', 1), 204), true);
 select is(current_setting('t.only')::text, 'ERR DKO08 ' || jsonb_build_object('reason', 'course_only', 'course', 'Drafted', 'course_series_id',
@@ -473,6 +485,66 @@ do $$ begin
   perform pg_temp.give_up(3, 1234, pg_temp.b('By evening', 3, 203));
 end $$;
 select is(pg_temp.standing('By evening', 203), 'cancelled 9000 EUR open none person in time let go', 'the last one given up cancels the course by the same rule');
+
+-- an invoice deducted from the course is given back with the course: Nora pays one evening, then books the course
+create function pg_temp.pair(p_title text, p_req int, p_day int) returns void language plpgsql as $f$
+begin
+  perform pg_temp.make(303, jsonb_build_object('title', p_title, 'occurrences', 3), '19:30', p_day);
+  update public.sessions set offered_price_minor = 2000, currency = 'EUR' where course_series_id = pg_temp.c(p_title);
+  perform pg_temp.one(1, p_req, pg_temp.s(p_title, 2), 205);
+  perform pg_temp.settle(p_req + 1, pg_temp.b(p_title, 2, 205), 'invoice');
+  perform pg_temp.book(5, p_req + 2, p_title, 205);
+end $f$;
+-- the credit notes made since the last call, and their sum
+create function pg_temp.credited() returns text language plpgsql as $f$
+declare
+  v_before text := coalesce(nullif(current_setting('t.seen', true), ''), '0 0 0');
+  v_now text := pg_temp.invoices();
+begin
+  perform set_config('t.seen', v_now, true);
+  return (split_part(v_now, ' ', 2)::int - split_part(v_before, ' ', 2)::int) || ' ' || (split_part(v_now, ' ', 3)::int - split_part(v_before, ' ', 3)::int);
+end $f$;
+do $$ begin
+  update public.workspaces set feature_flags = feature_flags || '{"sessionNotices": true}' where id = pg_temp.u(101);
+  perform pg_temp.pair('Pair', 1300, 4); perform pg_temp.pair('Pair off', 1310, 5); perform pg_temp.pair('Pair late', 1320, 6);
+  perform pg_temp.pair('Pair by evening', 1330, 7);
+  perform pg_temp.credited();
+end $$;
+select is(pg_temp.standing('Pair', 205) || ' ' || pg_temp.held('Pair', 205), 'active 7000 EUR open 7000 3 3', 'the course is owed less the invoice of the evening');
+select is(pg_temp.f(pg_temp.give_up(5, 1340, pg_temp.b('Pair', 2, 205)), 'late') || ' ' || pg_temp.credited() || ' ' || pg_temp.standing('Pair', 205),
+  'false 0 0 active 7000 EUR open 7000', 'that evening given up in time: no credit note, and the amount stays');
+select is(pg_temp.f(pg_temp.settle(1341, pg_temp.b('Pair', 1, 205), 'invoice'), 'paid_by.kind'), 'invoice', 'the rest is charged');
+select is(pg_temp.f(pg_temp.cancel(5, 1342, 'Pair', 205), 'credit_open') || ' ' || pg_temp.credited(), 'false 2 -9000',
+  'the course cancelled in time: both invoices are credited, that of the evening given up before too');
+select is((select string_agg(n::text, ' ') from (select count(*) as n from public.invoices c where c.credit_of_invoice_id in
+            ((pg_temp.en('Pair', 205)).paid_ref, (select paid_ref from public.session_bookings where id = pg_temp.b('Pair', 2, 205)))
+            group by c.credit_of_invoice_id) x), '1 1', 'each of them once');
+select is(pg_temp.f(pg_temp.cancel(5, 1343, 'Pair', 205), 'state') || ' ' || pg_temp.credited(), 'cancelled 0 0', 'cancelled again, nothing more is credited');
+do $$ begin
+  perform pg_temp.run_as(1, format('select public.session_exception_save(%L, %L, %s, %L, %L, %L)::text', t.workspace_id, t.id, t.revision,
+    (select recurrence_date from public.sessions where id = pg_temp.s('Pair off', 2)), '{"kind": "cancelled"}', 'cancel'))
+    from public.session_timetable_entries t where t.course_series_id = pg_temp.c('Pair off');
+end $$;
+select is((select state from public.session_bookings where id = pg_temp.b('Pair off', 2, 205)) || ' ' || pg_temp.credited() || ' ' || pg_temp.standing('Pair off', 205),
+  'cancelled 0 0 active 7000 EUR open 7000', 'the business calls that evening off: no credit note, and the amount stays');
+select is((select count(*) || ' ' || count(*) filter (where facts ? 'paid_kind') from public.session_notices
+            where booking_id = pg_temp.b('Pair off', 2, 205) and kind = 'session_called_off'), '1 0', 'and the notice announces no money back');
+do $$ begin perform pg_temp.change('Pair off', '{"retired": true}', 'cancel'); end $$;
+select is(pg_temp.credited() || ' ' || pg_temp.standing('Pair off', 205), '1 -2000 cancelled 7000 EUR open none business in time let go',
+  'the whole course called off: the invoice of the evening is credited once');
+do $$ begin
+  update public.session_enrolments set cancel_deadline = now() - interval '1 minute' where id = (pg_temp.en('Pair late', 205)).id;
+  perform pg_temp.settle(1344, pg_temp.b('Pair late', 1, 205), 'invoice');
+end $$;
+select is(pg_temp.f(pg_temp.cancel(5, 1345, 'Pair late', 205), 'credit_open') || ' ' || pg_temp.credited() || ' ' || pg_temp.standing('Pair late', 205),
+  'false 0 0 cancelled 7000 EUR open none person late kept', 'the course cancelled late with its amount kept: neither invoice is credited');
+do $$ begin
+  perform pg_temp.give_up(5, 1346, pg_temp.b('Pair by evening', 2, 205)); perform pg_temp.give_up(5, 1347, pg_temp.b('Pair by evening', 1, 205));
+end $$;
+select is(pg_temp.credited(), '0 0', 'evenings given up one by one credit nothing');
+do $$ begin perform pg_temp.give_up(5, 1348, pg_temp.b('Pair by evening', 3, 205)); end $$;
+select is(pg_temp.credited() || ' ' || pg_temp.standing('Pair by evening', 205), '1 -2000 cancelled 7000 EUR open none person in time let go',
+  'the last one ends the course, and the invoice is credited once');
 
 -- called off by the business
 do $$ begin

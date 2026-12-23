@@ -48,7 +48,7 @@ begin
     'late', coalesce(v_e.cancelled_late, false), 'side', v_e.cancelled_side, 'sessions', coalesce(cardinality(v_ids), 0),
     'open_minor', public.session_enrolment_open_minor(v_e.id), 'currency', v_e.currency,
     'credit_open', not coalesce(v_e.price_kept, false)
-      and not coalesce((public.session_enrolment_paid_by(v_e.id) ->> 'credited')::boolean, true),
+      and exists (select 1 from public.session_enrolment_charged(v_e.id)),
     'replayed', false));
 end;
 $function$

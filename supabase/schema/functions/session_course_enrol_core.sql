@@ -87,11 +87,16 @@ begin
       end if;
       v_b := public.session_book_core(p_workspace_id, v_id, p_member_id, false);
     elsif v_b.state = 'offered' then
+      if now() > v_b.offered_until then
+        perform public.refuse('DKO08', jsonb_build_object('reason', 'offer_expired', 'starts_at',
+          (select s.starts_at from public.sessions s where s.id = v_id)), 'the place held for this person has gone');
+      end if;
       update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id;
     elsif v_b.paid_kind = 'session_entitlement' then
       perform public.session_entitlement_give_back(p_workspace_id, v_b.id);
     end if;
-    update public.session_bookings set enrolment_id = v_e.id where id = v_b.id;
+    -- a place whose invoice an earlier enrolment keeps stays with that enrolment
+    update public.session_bookings set enrolment_id = v_e.id where id = v_b.id and not public.session_course_keeps_invoice(v_b.id);
   end loop;
   perform set_config('deskilo.session_course_enrolling', '', true);
   return v_e;

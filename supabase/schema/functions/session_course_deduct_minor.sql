@@ -13,5 +13,7 @@ AS $function$
     join public.invoices i on i.id = b.paid_ref and i.voided_at is null and i.currency = p_currency
    where b.workspace_id = p_workspace_id and b.member_id = p_member_id and b.paid_kind = 'invoice'
      and b.state in ('booked', 'attended', 'no_show')
-     and s.course_series_id = p_course_series_id and s.state = 'scheduled' and s.starts_at > now();
+     and s.course_series_id = p_course_series_id and s.state = 'scheduled' and s.starts_at > now()
+     -- an earlier enrolment that kept its amount keeps the invoice too
+     and not public.session_course_keeps_invoice(b.id);
 $function$

@@ -6565,7 +6565,7 @@ routine public.session_book_for_client_options_v1(p_workspace_id uuid) -> jsonb 
 routine public.session_book_for_client_options_v2(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a0174cb7c0b
 routine public.session_book_for_client_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid, p_client jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:76cbb1dc20f9
 routine public.session_book_once_core(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:7d876d8ef521
-routine public.session_booked_call_off(p_s sessions) -> integer | function | definer | volatile | exec:service_role | body:879c8c00a065
+routine public.session_booked_call_off(p_s sessions) -> integer | function | definer | volatile | exec:service_role | body:fb3772c481fd
 routine public.session_booked_moved(p_s sessions) -> integer | function | definer | volatile | exec:service_role | body:02bf9e867783
 routine public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:f9ed10118479
 routine public.session_bookings_notices() -> trigger | function | definer | volatile | exec:service_role | body:41030b721997
@@ -6591,9 +6591,10 @@ routine public.session_client_place_v1(p_workspace_id uuid, p_session_id uuid, p
 routine public.session_clients_core(p_workspace_id uuid, p_query text) -> jsonb | function | definer | stable | exec:service_role | body:063d63b0892b
 routine public.session_clients_v1(p_workspace_id uuid, p_query text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1a563c32fb81
 routine public.session_course_book_v1(p_workspace_id uuid, p_request_id uuid, p_course_series_id uuid, p_member_id uuid, p_agreed_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f6996de96269
-routine public.session_course_cancel_v1(p_workspace_id uuid, p_request_id uuid, p_enrolment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:37e88aaab632
-routine public.session_course_deduct_minor(p_workspace_id uuid, p_course_series_id uuid, p_member_id uuid, p_currency text) -> bigint | function | definer | stable | exec:service_role | body:f1e60ee8e74d
-routine public.session_course_enrol_core(p_workspace_id uuid, p_course_series_id uuid, p_member_id uuid, p_agreed_minor bigint) -> session_enrolments | function | definer | volatile | exec:service_role | body:5cf012ce87e5
+routine public.session_course_cancel_v1(p_workspace_id uuid, p_request_id uuid, p_enrolment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:dfb2e803c84d
+routine public.session_course_deduct_minor(p_workspace_id uuid, p_course_series_id uuid, p_member_id uuid, p_currency text) -> bigint | function | definer | stable | exec:service_role | body:3c4f7df953e2
+routine public.session_course_enrol_core(p_workspace_id uuid, p_course_series_id uuid, p_member_id uuid, p_agreed_minor bigint) -> session_enrolments | function | definer | volatile | exec:service_role | body:f1999c96b0bf
+routine public.session_course_keeps_invoice(p_booking_id uuid) -> boolean | function | definer | stable | exec:service_role | body:7ac8d9306816
 routine public.session_course_owed(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:99eed131c8b0
 routine public.session_course_series_save(p_workspace_id uuid, p_service_id uuid, p_series_id uuid, p_course jsonb) -> uuid | function | definer | volatile | exec:service_role | body:df1adeed63a3
 routine public.session_courses_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:af8e6bbcecfa
@@ -6616,7 +6617,8 @@ routine public.session_desk_customers_v1(p_workspace_id uuid) -> jsonb | functio
 routine public.session_engagement_open_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ac62d20cd644
 routine public.session_engagement_set_v1(p_workspace_id uuid, p_session_id uuid, p_engagement_id uuid, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3ac08b866ac9
 routine public.session_engagements_in_force(p_workspace_id uuid, p_practitioner_id uuid, p_service_id uuid, p_day date) -> uuid[] | function | definer | stable | exec:service_role | body:ab056a3a2d10
-routine public.session_enrolment_end(p_enrolment_id uuid, p_side text) -> void | function | definer | volatile | exec:service_role | body:67708c613759
+routine public.session_enrolment_charged(p_enrolment_id uuid) -> SETOF uuid | function | definer | stable | exec:service_role | body:3efd77fb3c54
+routine public.session_enrolment_end(p_enrolment_id uuid, p_side text) -> void | function | definer | volatile | exec:service_role | body:bf9838b624e5
 routine public.session_enrolment_follow(p_enrolment_id uuid, p_side text) -> void | function | definer | volatile | exec:service_role | body:dbc27a008c19
 routine public.session_enrolment_holds(p_e session_enrolments) -> boolean | function | definer | stable | exec:service_role | body:204580d6eea7
 routine public.session_enrolment_invoice(p_workspace_id uuid, p_request_id uuid, p_enrolment_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:45dc8f445ec8
@@ -6686,13 +6688,13 @@ routine public.session_notice_drop_reason(p_n session_notices) -> text | functio
 routine public.session_notice_push(p_delivery_id uuid) -> void | function | definer | volatile | exec:service_role | body:04b16aea067e
 routine public.session_notice_reconcile() -> integer | function | definer | volatile | exec:service_role | body:fbe87db40a22
 routine public.session_notices_dispatch(p_limit integer) -> jsonb | function | definer | volatile | exec:service_role | body:f87f12b6847e
-routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:f2606d44db36
+routine public.session_offers_tick() -> jsonb | function | definer | volatile | exec:service_role | body:02a5d095deb6
 routine public.session_open_places_v1(p_workspace_id uuid) -> TABLE(currency text, places integer, open_minor bigint, oldest_session_id uuid, oldest_starts_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:d0547d9cc1c1
 routine public.session_pass_ending_drop_reason(p_n session_notices) -> text | function | definer | stable | exec:service_role | body:cf091c970e86
 routine public.session_pass_endings_queue(p_limit integer) -> integer | function | definer | volatile | exec:service_role | body:58cd358a6321
 routine public.session_pass_renewed(p_e session_entitlements) -> boolean | function | definer | stable | exec:service_role | body:d74bbc64804d
 routine public.session_place_invoice(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:2df34f6261c8
-routine public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:7192db0674f5
+routine public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f40005bf91a4
 routine public.session_place_open_minor(p_booking_id uuid) -> bigint | function | definer | stable | exec:service_role | body:a10e1bca733f
 routine public.session_place_paid_by(p_booking_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:6fe877eaf1c0
 routine public.session_place_payment(p_booking_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:043b7a547233

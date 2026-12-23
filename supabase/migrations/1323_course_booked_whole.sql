@@ -314,6 +314,7 @@ end
 $patch$;
 
 -- What the desk reads about the payment of a place: for a place of a course with an amount, that of the course.
+-- restates 1297
 CREATE OR REPLACE FUNCTION public.session_place_payment(p_booking_id uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -347,6 +348,7 @@ end
 $patch$;
 
 -- The places and the courses of a business that are open, by currency: a course counts once, at its first session.
+-- restates 1302
 CREATE OR REPLACE FUNCTION public.session_open_places_v1(p_workspace_id uuid)
  RETURNS TABLE(currency text, places integer, open_minor bigint, oldest_session_id uuid, oldest_starts_at timestamp with time zone)
  LANGUAGE plpgsql
@@ -420,6 +422,7 @@ $function$;
 revoke execute on function public.session_service_invoice(uuid, uuid, uuid, uuid, text, bigint, text, timestamptz) from public, anon, authenticated;
 
 -- The invoice of one place in a class, at the price the class was offered at.
+-- restates 1297
 create or replace function public.session_place_invoice(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid)
 returns uuid language sql security definer set search_path = public as $function$
   select public.session_service_invoice(p_workspace_id, p_request_id, b.member_id, s.service_id, sv.name, s.offered_price_minor,
@@ -458,7 +461,19 @@ end;
 $function$;
 revoke execute on function public.session_invoice_credit(uuid, uuid) from public, anon, authenticated;
 
--- Gives back what an invoice paid for one place, when the rules of the class say that the place costs nothing.
+-- Whether the invoice of a place is part of what was paid for its course: it was taken off the amount of an enrolment that is
+-- active, or that kept its amount. It is given back with the course, not with the place.
+create function public.session_course_keeps_invoice(p_booking_id uuid)
+returns boolean language sql stable security definer set search_path = public as $function$
+  select exists (select 1 from public.session_bookings b join public.session_enrolments e on e.id = b.enrolment_id
+                  where b.id = p_booking_id and b.paid_kind = 'invoice' and e.price_minor is not null
+                    and (e.state = 'active' or e.price_kept));
+$function$;
+revoke execute on function public.session_course_keeps_invoice(uuid) from public, anon, authenticated;
+
+-- Gives back what an invoice paid for one place, when the rules of the class say that the place costs nothing. An invoice
+-- deducted from a course is given back with the course.
+-- restates 1300
 create or replace function public.session_place_invoice_back(p_workspace_id uuid, p_booking_id uuid)
 returns jsonb language plpgsql security definer set search_path = public as $function$
 declare
@@ -475,7 +490,8 @@ begin
                  and (not coalesce(b.cancelled_late, false) or coalesce(r.rules ->> 'late_cost', 'credit') = 'nothing'))
            when 'no_show' then coalesce(r.rules ->> 'no_show_cost', 'credit') = 'nothing'
            else false end;
-  if v_invoice is null or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
+  if v_invoice is null or public.session_course_keeps_invoice(p_booking_id)
+     or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
     return jsonb_build_object('given_back', false);
   end if;
   return public.session_invoice_credit(p_workspace_id, v_invoice);
@@ -718,7 +734,9 @@ returns bigint language sql stable security definer set search_path = public as 
     join public.invoices i on i.id = b.paid_ref and i.voided_at is null and i.currency = p_currency
    where b.workspace_id = p_workspace_id and b.member_id = p_member_id and b.paid_kind = 'invoice'
      and b.state in ('booked', 'attended', 'no_show')
-     and s.course_series_id = p_course_series_id and s.state = 'scheduled' and s.starts_at > now();
+     and s.course_series_id = p_course_series_id and s.state = 'scheduled' and s.starts_at > now()
+     -- an earlier enrolment that kept its amount keeps the invoice too
+     and not public.session_course_keeps_invoice(b.id);
 $function$;
 revoke execute on function public.session_course_deduct_minor(uuid, uuid, uuid, text) from public, anon, authenticated;
 
@@ -818,11 +836,16 @@ begin
       end if;
       v_b := public.session_book_core(p_workspace_id, v_id, p_member_id, false);
     elsif v_b.state = 'offered' then
+      if now() > v_b.offered_until then
+        perform public.refuse('DKO08', jsonb_build_object('reason', 'offer_expired', 'starts_at',
+          (select s.starts_at from public.sessions s where s.id = v_id)), 'the place held for this person has gone');
+      end if;
       update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id;
     elsif v_b.paid_kind = 'session_entitlement' then
       perform public.session_entitlement_give_back(p_workspace_id, v_b.id);
     end if;
-    update public.session_bookings set enrolment_id = v_e.id where id = v_b.id;
+    -- a place whose invoice an earlier enrolment keeps stays with that enrolment
+    update public.session_bookings set enrolment_id = v_e.id where id = v_b.id and not public.session_course_keeps_invoice(v_b.id);
   end loop;
   perform set_config('deskilo.session_course_enrolling', '', true);
   return v_e;
@@ -862,6 +885,7 @@ revoke execute on function public.session_course_book_v1(uuid, uuid, uuid, uuid,
 grant execute on function public.session_course_book_v1(uuid, uuid, uuid, uuid, bigint) to authenticated;
 
 -- Books a course whole without asking which price was seen.
+-- restates 1078
 CREATE OR REPLACE FUNCTION public.book_course_once(p_workspace_id uuid, p_request_id uuid, p_series_id uuid, p_member_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -996,9 +1020,25 @@ grant execute on function public.session_join_request_decide_v1(uuid, uuid, uuid
 
 -- ── cancelling ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
+-- The invoices an enrolment with an amount was paid by that still charge something: its own, and those of single sessions
+-- deducted from the amount. A place given up earlier still names its enrolment, so its invoice is found too.
+create function public.session_enrolment_charged(p_enrolment_id uuid)
+returns setof uuid language sql stable security definer set search_path = public as $function$
+  select i.id
+    from public.session_enrolments e
+    join public.invoices i on i.workspace_id = e.workspace_id and i.voided_at is null
+     and (e.paid_kind = 'invoice' and i.id = e.paid_ref
+          or i.id in (select b.paid_ref from public.session_bookings b where b.enrolment_id = e.id and b.paid_kind = 'invoice'))
+   where e.id = p_enrolment_id and e.price_minor is not null
+     and i.total_cents + coalesce((select sum(c.total_cents) from public.invoices c
+           where c.workspace_id = i.workspace_id and c.credit_of_invoice_id = i.id and c.voided_at is null), 0) > 0
+   order by i.id;
+$function$;
+revoke execute on function public.session_enrolment_charged(uuid) from public, anon, authenticated;
+
 -- Ends an active enrolment. By the business nothing is owed. By the person nothing is owed before the deadline; after it the
 -- late rule the course was booked under decides about the whole amount; once the first session has begun the amount stays.
--- What an invoice charged is credited when nothing is owed.
+-- When nothing is owed, its own invoice and every invoice deducted from its amount are credited whole.
 create function public.session_enrolment_end(p_enrolment_id uuid, p_side text)
 returns void language plpgsql security definer set search_path = public as $function$
 declare
@@ -1021,8 +1061,8 @@ begin
            and (now() >= v_e.first_starts_at or (v_late and coalesce(v_late_cost, 'credit') <> 'nothing'))
    where id = v_e.id
   returning * into v_e;
-  if not v_e.price_kept and not coalesce((public.session_enrolment_paid_by(v_e.id) ->> 'credited')::boolean, true) then
-    perform public.session_invoice_credit(v_e.workspace_id, v_e.paid_ref);
+  if not v_e.price_kept then
+    perform public.session_invoice_credit(v_e.workspace_id, i.id) from public.session_enrolment_charged(v_e.id) as i(id);
   end if;
 end;
 $function$;
@@ -1061,30 +1101,37 @@ begin
 end
 $patch$;
 
--- A session called off by the business does the same, on the business's side: with the timetable, and for too few people.
+-- A session called off by the business does the same, on the business's side: with the timetable, and for too few people. The
+-- notice says that what paid for the place comes back only when it does: not while the course keeps its invoice.
 do $patch$
 declare
   v_def text := pg_get_functiondef('public.session_booked_call_off(sessions)'::regprocedure);
-  v_old text := $o$    v_count := v_count + 1;$o$;
+  v_old text := $o$    perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);$o$;
 begin
   if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
     raise exception 'session_booked_call_off anchor is not found exactly once' using errcode = 'P0001';
   end if;
-  execute replace(v_def, v_old, $n$    perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
-    v_count := v_count + 1;$n$);
+  execute replace(v_def, v_old, $n$    perform public.session_entitlement_give_back(p_s.workspace_id, v_b.id);
+    perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
+    if public.session_course_keeps_invoice(v_b.id) then
+      v_b.paid_kind := null;
+    end if;$n$);
 end
 $patch$;
 
 do $patch$
 declare
   v_def text := pg_get_functiondef('public.session_offers_tick()'::regprocedure);
-  v_old text := $o$      perform public.session_notice(v_b, 'session_called_off', v_s.id::text);$o$;
+  v_old text := $o$      perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);$o$;
 begin
   if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
     raise exception 'session_offers_tick anchor is not found exactly once' using errcode = 'P0001';
   end if;
-  execute replace(v_def, v_old, $n$      perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
-      perform public.session_notice(v_b, 'session_called_off', v_s.id::text);$n$);
+  execute replace(v_def, v_old, $n$      perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
+      perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
+      if public.session_course_keeps_invoice(v_b.id) then
+        v_b.paid_kind := null;
+      end if;$n$);
 end
 $patch$;
 
@@ -1135,7 +1182,7 @@ begin
     'late', coalesce(v_e.cancelled_late, false), 'side', v_e.cancelled_side, 'sessions', coalesce(cardinality(v_ids), 0),
     'open_minor', public.session_enrolment_open_minor(v_e.id), 'currency', v_e.currency,
     'credit_open', not coalesce(v_e.price_kept, false)
-      and not coalesce((public.session_enrolment_paid_by(v_e.id) ->> 'credited')::boolean, true),
+      and exists (select 1 from public.session_enrolment_charged(v_e.id)),
     'replayed', false));
 end;
 $function$;

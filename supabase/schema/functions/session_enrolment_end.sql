@@ -26,8 +26,8 @@ begin
            and (now() >= v_e.first_starts_at or (v_late and coalesce(v_late_cost, 'credit') <> 'nothing'))
    where id = v_e.id
   returning * into v_e;
-  if not v_e.price_kept and not coalesce((public.session_enrolment_paid_by(v_e.id) ->> 'credited')::boolean, true) then
-    perform public.session_invoice_credit(v_e.workspace_id, v_e.paid_ref);
+  if not v_e.price_kept then
+    perform public.session_invoice_credit(v_e.workspace_id, i.id) from public.session_enrolment_charged(v_e.id) as i(id);
   end if;
 end;
 $function$

@@ -20,7 +20,8 @@ begin
                  and (not coalesce(b.cancelled_late, false) or coalesce(r.rules ->> 'late_cost', 'credit') = 'nothing'))
            when 'no_show' then coalesce(r.rules ->> 'no_show_cost', 'credit') = 'nothing'
            else false end;
-  if v_invoice is null or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
+  if v_invoice is null or public.session_course_keeps_invoice(p_booking_id)
+     or (public.session_place_paid_by(p_booking_id) ->> 'credited')::boolean then
     return jsonb_build_object('given_back', false);
   end if;
   return public.session_invoice_credit(p_workspace_id, v_invoice);
