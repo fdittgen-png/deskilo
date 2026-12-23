@@ -4995,7 +4995,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e offre **Le mie** solo se tiene una sala. Le frecce cambiano giorno.
 2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
-4. Quando qualcuno arriva senza prenotazione, tocchi **Aggiungere una persona senza prenotazione**. Digiti almeno due lettere del nome e la scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. Tocchi **Aggiungere e registrare la presenza**: la persona è prenotata nella sessione e la presenza registrata in un solo passaggio.
+4. Quando qualcuno arriva senza prenotazione, o vuole un posto in una sessione in arrivo, tocchi **Aggiungere un cliente**. Digiti almeno due lettere del nome e lo scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**. La scheda dice che cosa accade ora e che cosa paga. Con la registrazione delle presenze aperta, tocchi **Aggiungere e registrare la presenza**: la persona è prenotata e registrata in un solo passaggio. Prima, chi prenota per i clienti tocca **Prenotare**; se la lezione è al completo, **Mettere in lista d’attesa**.
 
 **Da sapere**
 
@@ -5091,17 +5091,20 @@ Accetti o rifiuti le richieste di partecipare a una lezione che attendono una de
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Un professionista prenota dal telefono un appuntamento per un cliente nei propri orari liberi; il personale ne prenota uno con qualsiasi professionista.
+Il personale prenota per qualsiasi cliente una lezione in arrivo, o un appuntamento con qualsiasi professionista; un professionista prenota appuntamenti per i clienti nei propri orari liberi.
 
 **Passaggi**
 
-1. Apra **Elenco presenze** e tocchi **Prenotare per un cliente** nella barra.
-2. Digiti almeno due lettere del nome del cliente e lo scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**.
-3. In **Cosa**, scelga il servizio; in **Con chi**, il professionista.
-4. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
+1. Apra **Elenco presenze** e tocchi **Prenotare per un cliente** nella barra. I servizi sono sotto **Lezioni** e **Appuntamenti**.
+2. Per una lezione, la tocchi, poi una delle sue date in arrivo: ognuna mostra quanti posti sono occupati. Scelga il cliente o tocchi **Nuovo cliente**, legga che cosa accade e che cosa paga, poi tocchi **Prenotare**.
+3. Per un appuntamento, digiti almeno due lettere del nome del cliente e lo scelga, oppure tocchi **Nuovo cliente** e inserisca **Nome** e **Cognome**.
+4. In **Cosa**, scelga il servizio; in **Con chi**, il professionista. Scelga un **Giorno**, poi uno degli **Orari liberi**, e tocchi **Prenota**.
 
 **Da sapere**
 
+- Prenotare una lezione per un cliente richiede **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti**.
+- Prima di prenotare, la scheda indica la tessera o l'abbonamento che paga, o l'importo che resta da saldare. Una lezione al completo mette il cliente in lista d'attesa, che non consuma nulla di una tessera.
+- Una prenotazione non è una visita: il cliente conta come presente dalla registrazione della presenza.
 - Le serve il diritto **Prenotare appuntamenti per i miei clienti** per prenotare con sé stesso come professionista, oppure **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** per prenotare con qualsiasi professionista. Nessuno ha il primo per impostazione predefinita; un proprietario lo assegna nella gestione dei ruoli.
 - Con il diritto per i propri clienti, in **Con chi** è proposto solo Lei, e il server rifiuta qualsiasi altro professionista: «Lei può prenotare solo i propri appuntamenti.»
 - La ricerca mostra solo nomi, con l'ultima volta che ha avuto il cliente in una sessione. Non mostra alcun saldo né alcuna scheda cliente.

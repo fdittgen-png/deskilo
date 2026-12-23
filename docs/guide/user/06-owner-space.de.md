@@ -968,7 +968,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet **Meine** nur an, wenn Sie einen Raum halten. Die Pfeile wechseln den Tag.
 2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status. In einem breiten Fenster stehen sie neben der Liste des Tages; ein weiterer Tipp zeigt die Personen einer anderen Sitzung.
 3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
-4. Kommt jemand ohne Buchung, tippen Sie auf **Spontanen Teilnehmer hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt in die Sitzung gebucht und eingecheckt.
+4. Kommt jemand ohne Buchung oder möchte jemand einen Platz in einer kommenden Sitzung, tippen Sie auf **Kunden hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Das Fenster sagt, was jetzt geschieht und was bezahlt. Ist die Erfassung offen, tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt gebucht und eingecheckt. Davor tippt, wer für Kunden bucht, auf **Buchen**, bei einem vollen Kurs auf **Auf die Warteliste setzen**.
 
 **Gut zu wissen**
 
@@ -1068,17 +1068,20 @@ Nehmen Sie die wartenden Anfragen zur Teilnahme an einem Kurs an oder lehnen Sie
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eigenen freien Zeiten; das Team bucht einen mit jedem Behandler.
+Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem Behandler; ein Behandler bucht Termine für Kunden in seinen eigenen freien Zeiten.
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** und tippen Sie in der Leiste auf **Für einen Kunden buchen**.
-2. Geben Sie mindestens zwei Buchstaben des Kundennamens ein und wählen Sie den Kunden, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein.
-3. Wählen Sie unter **Was** die Leistung und unter **Mit wem** den Behandler.
-4. Wählen Sie einen **Tag**, dann eine der **Freie Zeiten**, und tippen Sie auf **Buchen**.
+1. Öffnen Sie **Teilnehmerliste** und tippen Sie in der Leiste auf **Für einen Kunden buchen**. Die Leistungen stehen unter **Kurse** und **Termine**.
+2. Für einen Kurs tippen Sie auf ihn, dann auf einen seiner kommenden Termine: Jeder zeigt, wie viele Plätze belegt sind. Wählen Sie den Kunden oder tippen Sie auf **Neuer Kunde**, lesen Sie, was geschieht und was bezahlt, und tippen Sie auf **Buchen**.
+3. Für einen Termin geben Sie mindestens zwei Buchstaben des Kundennamens ein und wählen den Kunden, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein.
+4. Wählen Sie unter **Was** die Leistung und unter **Mit wem** den Behandler. Wählen Sie einen **Tag**, dann eine der **Freie Zeiten**, und tippen Sie auf **Buchen**.
 
 **Gut zu wissen**
 
+- Einen Kunden in einen Kurs zu buchen, braucht **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**.
+- Vor dem Buchen nennt das Fenster die Karte oder Mitgliedschaft, die bezahlt, oder den Betrag, der offen bleibt. Ein voller Kurs setzt den Kunden auf die Warteliste; das verbraucht nichts von einer Karte.
+- Eine Buchung ist kein Besuch: Als anwesend gilt der Kunde erst ab der Erfassung.
 - Sie brauchen das Recht **Termine für meine Kunden buchen**, um mit sich selbst als Behandler zu buchen, oder **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**, um mit jedem Behandler zu buchen. Das erste hat niemand standardmäßig; ein Inhaber vergibt es in der Rollenverwaltung.
 - Mit dem Recht für Ihre eigenen Kunden werden unter **Mit wem** nur Sie angeboten, und der Server lehnt jeden anderen Behandler ab: „Sie können nur Ihre eigenen Termine buchen.“
 - Die Suche zeigt nur Namen und wann Sie den Kunden zuletzt in einer Sitzung hatten. Sie zeigt weder Saldo noch Kundenakte.

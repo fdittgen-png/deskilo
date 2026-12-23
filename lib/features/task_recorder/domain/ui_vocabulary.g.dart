@@ -1646,6 +1646,7 @@ const Set<String> uiKeys = {
   'demo-roster-session-pilates',
   'demo-roster-session-stretch',
   'demo-roster-session-yoga',
+  'demo-roster-session-yoga-next-week',
   'demo-sample-batch',
   'demo-savings-statement',
   'demo-schedule-cleaning',
@@ -6687,6 +6688,7 @@ const Set<String> uiKeys = {
   'xero-invoice-confirm',
   'yoga-1',
   'yoga-2',
+  'yoga-next-week',
 };
 
 /// Every interpolated key, its dynamic parts as `{}`.
