@@ -29,6 +29,7 @@ import '../period_label.dart';
 import '../screens/money_view_data.dart';
 import 'invoice_detail_sections.dart';
 import 'invoice_journey_view.dart';
+import 'invoice_payment_code_card.dart';
 import 'invoice_sheet_actions.dart';
 import 'reminder_evidence_list.dart';
 
@@ -313,6 +314,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
                 EventValidationTrail(eventId: eventId),
               const SizedBox(height: AppSpacing.lg),
 
+              if (sections.balance case final balance? when view.payer)
+                InvoicePaymentCodeCard(invoice: invoice, balance: balance),
               // Every permitted action, spelled out. #812 — the one the
               // journey expects from the issuer comes FIRST and filled;
               // otherwise the PDF keeps its historical place.

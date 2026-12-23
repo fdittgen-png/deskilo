@@ -1,0 +1,8 @@
+{
+  "@@locale": "it",
+  "payCodeScan": "Scansiona con l’app della tua banca",
+  "payCodeCopy": "Copia i dati di pagamento",
+  "payCodeCopied": "Dati di pagamento copiati",
+  "payCodeShow": "Mostra il codice per l’app della tua banca",
+  "payCodeDetails": "Beneficiario: {name}\nConto: {account}\nImporto: {amount}\nRiferimento: {number}"
+}

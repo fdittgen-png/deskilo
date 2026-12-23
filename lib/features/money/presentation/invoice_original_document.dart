@@ -293,6 +293,9 @@ class InvoiceDocumentFlow {
   Future<InvoiceRendered> _render(Invoice invoice, {required bool copy}) async {
     final reference = requireWorkspaceTaxReference(ref);
     final workspace = await ref.read(currentWorkspaceProvider.future);
+    // Read before anything is drawn: the payment code asks for what is still owed.
+    await ref.read(invoicesProvider.future);
+    await ref.read(invoiceMatchesProvider.future);
     var xml = '';
     Uint8List? icc;
     if (!copy && workspace != null && context.mounted) {
@@ -327,6 +330,7 @@ class InvoiceDocumentFlow {
         workspace: workspace,
         // #4892 — a copy says what is still owed; the original is as issued.
         balance: copy ? invoiceBalanceFor(ref, invoice) : null,
+        owed: invoiceBalanceFor(ref, invoice),
       ),
     );
     return (pdf: Uint8List.fromList(made.bytes), xml: xml);

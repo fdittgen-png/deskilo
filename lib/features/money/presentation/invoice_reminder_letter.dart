@@ -28,6 +28,7 @@ import 'invoice_documents.dart'
         invoicePdfTemplateFor,
         l10nForLanguage,
         resolveMemberReportLanguage;
+import 'invoice_payment_code.dart';
 import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_image_resolve.dart';
@@ -117,6 +118,8 @@ buildReminderPdfFile(
 }) async {
   // Read before any await: the context is not used across a gap.
   final mark = developmentMark(context, ref);
+  final code = paymentCodeOf(invoice, invoiceBalanceFor(ref, invoice), ref.read(currentWorkspaceProvider).value);
+  final formatLocale = invoiceDocumentLocale(ref, invoice).formatLocale;
   final letter = await reminderLetterReport(
     ref,
     context,
@@ -133,15 +136,16 @@ buildReminderPdfFile(
   final pageLabel = l10n.invoicePdfPage;
   Future<pw.Font> font(String asset) async =>
       pw.Font.ttf(await rootBundle.load(asset));
-  final bytes = await buildBandedLetterPdf(
+  final bytes = await BandedLetter(
     report: report,
     reportImages: await resolveReportImages(ref, report),
+    paymentCode: printedPaymentCode(code, l10n, formatLocale),
     pageLabel: pageLabel,
     documentTitle: '$title ${invoice.number}',
     baseFont: await font('assets/fonts/Roboto-Regular.ttf'),
     boldFont: await font('assets/fonts/Roboto-Bold.ttf'),
     watermark: mark,
-  );
+  ).toPdf();
   return (
     bytes: bytes,
     fileName: '${safeFileSlug('$title ${invoice.number}')}.pdf',

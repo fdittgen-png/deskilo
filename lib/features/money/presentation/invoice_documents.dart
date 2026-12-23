@@ -6,9 +6,9 @@
 // shows a notice; everything here returns a document or a fact about
 // one.
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
+import 'package:deskilo_document_pdf/layout_pdf.dart' show NamedDrawing;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +34,6 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_line_text.dart';
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_pdf_template.dart';
-import '../domain/invoice_print_people.dart';
 import '../domain/invoice_report.dart';
 import '../domain/report_data.dart';
 import '../domain/report_data_balance.dart';
@@ -45,6 +44,8 @@ import '../providers/usage_providers.dart';
 import 'invoice_actions.dart' show requireWorkspaceTaxReference, workspaceTaxReference;
 import 'invoice_document_locale.dart';
 import 'invoice_factur_x_xml.dart';
+import 'invoice_payment_code.dart';
+import 'invoice_pdf_file_options.dart';
 import 'invoice_pdf_file_parts.dart';
 import 'invoice_status.dart';
 import 'period_label.dart';
@@ -56,6 +57,7 @@ import 'swiss_qr_page.dart';
 
 // #3742 — the documents' policies, read before any of them is drawn.
 export 'document_policies.dart' show readDocumentPolicies;
+export 'invoice_pdf_file_options.dart';
 export 'invoice_reminder_letter.dart';
 export 'letter_doc_pdf.dart';
 export 'report_facts_of.dart'
@@ -215,67 +217,6 @@ String developmentMark(BuildContext context, WidgetRef ref) =>
         : '';
 
 
-/// What [buildInvoicePdfFile] renders besides the invoice itself.
-class InvoicePdfFileOptions {
-  const InvoicePdfFileOptions({
-    required this.reference,
-    this.proforma = false,
-    this.copy = false,
-    this.facturXml = '',
-    this.colorProfile,
-    this.template = InvoicePdfTemplate.empty,
-    this.workspace,
-    this.reportImage,
-    this.settledIn = '',
-    this.annexInvoices = const [],
-    this.memberTerms,
-    this.dueAt,
-    this.memberCapacity,
-    this.balance,
-    this.people = const InvoicePrintPeople(),
-  });
-
-  /// The workspace's own tax reference the document's mentions are stated on.
-  final TaxReferenceSet reference;
-  final bool proforma;
-  final bool copy;
-  final String facturXml;
-  final Uint8List? colorProfile;
-  final InvoicePdfTemplate template;
-  final Workspace? workspace;
-
-  /// #488 — resolves ![name] references; null renders without images.
-  final Future<Uint8List?> Function(String name)? reportImage;
-
-  /// #831 — the stamp of a regrouped source ('' otherwise); the callers
-  /// with a ref build it with [settledStampOf].
-  final String settledIn;
-
-  /// #837 — the invoices this one regrouped, appended after its own
-  /// pages as documentation. The caller resolves them, because only it
-  /// holds the archive; each is stamped with this document's number.
-  final List<Invoice> annexInvoices;
-
-  /// Who issued it and for whom; callers with a ref pass [invoicePrintPeopleOf].
-  final InvoicePrintPeople people;
-
-  /// #881 — the member's own conditions; callers holding a ref pass
-  /// memberTermsFor(ref, invoice.memberId).
-  final PaymentTerms? memberTerms;
-
-  /// #910 — the settlement date the document must state; callers
-  /// holding a ref pass invoiceDueAt(ref, invoice).
-  final DateTime? dueAt;
-
-  /// #1916 — an unissued document's customer capacity; callers holding a
-  /// ref pass memberCapacityFor(ref, invoice.memberId).
-  final String? memberCapacity;
-
-  /// #4892 — what the invoice still owes (`invoiceBalanceFor`): once
-  /// something was paid or credited, a copy prints it; null for an original.
-  final InvoiceBalance? balance;
-}
-
 Future<pw.Font> _asset(String asset) async =>
     pw.Font.ttf(await rootBundle.load(asset));
 
@@ -283,13 +224,22 @@ Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
   BuildContext context,
   Invoice invoice,
   InvoicePdfFileOptions options,
-) => traceTask('invoice pdf', () => _invoicePdfFile(context, invoice, options)); // #4731
+) => traceTask('invoice pdf', () async { // #4731
+  final code = invoicePaymentCode(invoice, options);
+  if (code == null) return _invoicePdfFile(context, invoice, options);
+  // The code never costs a page: a document it would lengthen goes out without it.
+  final coded = await _invoicePdfFile(context, invoice, options, code: code);
+  if (pdfPageCount(coded.bytes) == 1 || !context.mounted) return coded;
+  final plain = await _invoicePdfFile(context, invoice, options);
+  return pdfPageCount(coded.bytes) > pdfPageCount(plain.bytes) ? plain : coded;
+});
 
 Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   BuildContext context,
   Invoice invoice,
-  InvoicePdfFileOptions options,
-) async {
+  InvoicePdfFileOptions options, {
+  pw.Widget? code,
+}) async {
   // #3850 — the document's language and conventions: frozen by the server
   // at issue, else the business's; never those of the person printing.
   final workspace = options.workspace;
@@ -317,6 +267,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
     ),
     ...options.people.data,
     ...invoiceBalanceData(said, invoice.currency, options.balance),
+    if (code != null) paymentCodeName: true,
   };
   // #476: a proforma renders its OWN bands when the owner set them —
   // else the invoice's, as it always did.
@@ -383,6 +334,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
         signatureLabel: strings.signature,
         signature: proforma ? '' : invoice.signature,
         lastPage: qrPage,
+        additionalBody: [if (code != null) NamedDrawing(paymentCodeName, code)],
         paper: paper,
         // #3853 — an issued invoice is dated by its issue, a proforma by now
         datedAt: proforma ? null : invoice.issuedAt,
@@ -398,6 +350,7 @@ Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   final words = reportStringsOf(l10n, formatLocale: formatLocale);
   final bytes = await buildInvoicePdf(InvoicePdfRequest(
     qrBillPage: qrPage,
+    paymentCode: code,
     addressWindow: invoiceAddressWindowOf(options, features),
     paper: paper,
     // the plain sheet, where no design renders, says the same of the seller
@@ -459,6 +412,7 @@ Future<({List<int> bytes, String fileName})> buildFacturXFile(
     dueAt: invoiceDueAt(ref, invoice),
     copy: rendersCopy(ref),
     settledIn: settledStampOf(context, ref, invoice),
+    owed: invoiceBalanceFor(ref, invoice),
     facturXml: xml,
     colorProfile: icc.buffer.asUint8List(),
     template: invoicePdfTemplateFor(ref),
