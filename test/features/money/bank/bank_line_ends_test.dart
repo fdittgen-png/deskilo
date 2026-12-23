@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/application/bank_import_commands.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_line_decisions.dart';
+import 'package:deskilo/features/money/presentation/widgets/bank_payer_dialog.dart';
 import 'package:deskilo/features/money/presentation/widgets/bank_lines_sheet.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -261,8 +262,6 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));
       await tester.pumpAndSettle();
       expect(find.text('Choose the customer.'), findsOneWidget, reason: 'nothing is sent without a customer');
-      await tester.tap(find.byKey(const ValueKey('bank-payer-member')));
-      await tester.pumpAndSettle();
       await tester.tap(find.text('Studio Lumen').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-payer-confirm')));

@@ -1,0 +1,232 @@
+{
+  "@@locale": "it",
+  "bankSplitReviewTitle": "Controlla il pagamento",
+  "@bankSplitReviewTitle": {
+    "description": "Title of the review of a payment from the bank."
+  },
+  "bankReviewEquation": "{open} da pagare, {applied} assegnato, {due} ancora da pagare",
+  "@bankReviewEquation": {
+    "description": "What an invoice owes, what it takes of the payment, what it still owes.",
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmount": "Importo per {number}",
+  "@bankReviewAmount": {
+    "description": "Label of the amount one invoice takes.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmountMissing": "Inserisci un importo maggiore di zero.",
+  "@bankReviewAmountMissing": {
+    "description": "Error under an amount that is empty or zero."
+  },
+  "bankReviewAmountAboveDue": "Più di quanto resta da pagare sulla fattura.",
+  "@bankReviewAmountAboveDue": {
+    "description": "Error under an amount above what the invoice owes."
+  },
+  "bankReviewAmountAboveFree": "Più di quanto resta di questo pagamento.",
+  "@bankReviewAmountAboveFree": {
+    "description": "Error under an amount when all together take more than was received."
+  },
+  "bankReviewTotals": "{applied} assegnato, {rest} non assegnato",
+  "@bankReviewTotals": {
+    "description": "What the invoices take together and what is left.",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirm": "{count, plural, one{Conferma {amount} per {count} fattura} other{Conferma {amount} per {count} fatture}}",
+  "@bankReviewConfirm": {
+    "description": "Main button: books the payment on its invoices.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirmPartial": "Conferma il pagamento parziale di {amount}",
+  "@bankReviewConfirmPartial": {
+    "description": "Main button: books a part of what one invoice owes.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestOpen": "Il resto rimane da pagare: {amount}",
+  "@bankReviewRestOpen": {
+    "description": "What the invoice still owes after this payment.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestCredit": "{amount} restano come credito del cliente",
+  "@bankReviewRestCredit": {
+    "description": "The money no invoice takes stays with the customer.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAdd": "Aggiungi un'altra fattura",
+  "@bankReviewAdd": {
+    "description": "Adds an invoice to the payment."
+  },
+  "bankReviewBack": "Torna al controllo",
+  "@bankReviewBack": {
+    "description": "Returns from the list to the review."
+  },
+  "bankReviewChangeInvoice": "Cambia fattura",
+  "@bankReviewChangeInvoice": {
+    "description": "Goes back to the list of invoices."
+  },
+  "bankReviewChangeCustomer": "Cambia cliente",
+  "@bankReviewChangeCustomer": {
+    "description": "Chooses another customer and starts again."
+  },
+  "bankReviewSearch": "Cerca per numero o cliente",
+  "@bankReviewSearch": {
+    "description": "Label of the search over invoices."
+  },
+  "bankPayerSearch": "Cerca un cliente",
+  "@bankPayerSearch": {
+    "description": "Label of the search over customers."
+  },
+  "bankReviewRemove": "Togli {number}",
+  "@bankReviewRemove": {
+    "description": "Takes one invoice out of the payment.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSet": "{count, plural, one{{count} fattura di esattamente {amount}} other{{count} fatture, insieme esattamente {amount}}}",
+  "@bankReviewSet": {
+    "description": "Invoices that together owe exactly what was received.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankMarkAmount": "importo uguale",
+  "@bankMarkAmount": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkNumber": "numero nel testo",
+  "@bankMarkNumber": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkReference": "riferimento uguale",
+  "@bankMarkReference": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkPayer": "stesso pagante",
+  "@bankMarkPayer": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkDays": "{count, plural, =0{stesso giorno} one{{count} giorno di distanza} other{{count} giorni di distanza}}",
+  "@bankMarkDays": {
+    "description": "Days between the invoice and the payment, inside a list of reasons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReviewNotSaved": "Non salvato: {reason}",
+  "@bankReviewNotSaved": {
+    "description": "The payment could not be booked, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewNoAnswer": "Ancora nessuna risposta.",
+  "@bankReviewNoAnswer": {
+    "description": "The server has not answered for a while."
+  },
+  "bankReviewCheck": "Controlla di nuovo",
+  "@bankReviewCheck": {
+    "description": "Reads the payment again to see whether it was booked."
+  },
+  "bankReviewNotThere": "Controllato: questo pagamento non è ancora registrato.",
+  "@bankReviewNotThere": {
+    "description": "Said after a check that found nothing booked."
+  },
+  "bankReviewStale": "L'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlla di nuovo con gli importi attuali.",
+  "@bankReviewStale": {
+    "description": "An invoice owes another amount than the person saw."
+  },
+  "bankReviewAgain": "Ricontrolla",
+  "@bankReviewAgain": {
+    "description": "Starts the review again with the amounts of now."
+  },
+  "bankReviewSettles": "Salda {numbers}",
+  "@bankReviewSettles": {
+    "description": "Said after booking: these invoices are paid whole.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewPays": "Pagato su {numbers}, ancora {due} da pagare",
+  "@bankReviewPays": {
+    "description": "Said after booking: these invoices are paid in part.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewCreditLeft": "{amount} restano come credito",
+  "@bankReviewCreditLeft": {
+    "description": "Said after booking, behind the invoices: the money that stays credit.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemaining": "Assegna i restanti {amount}",
+  "@bankReviewRemaining": {
+    "description": "Assigns what is left of a payment.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -19,6 +19,12 @@ abstract final class BankMovementWords {
     if (line.reference.isNotEmpty) line.reference else if (line.remittance.isNotEmpty) line.remittance,
   ];
 
+  /// Everything the bank said of [line], each on its own: the other party, the reference and the text.
+  static List<String> all(StoredBankLine line) => [
+    for (final words in [line.counterpartyName, line.reference, line.remittance])
+      if (words.isNotEmpty) words,
+  ];
+
   /// What names the movement [line] of a file: the other party, else the remittance text.
   static String ofFile(BankLine line) => line.counterpartyName.isNotEmpty ? line.counterpartyName : line.remittance;
 
