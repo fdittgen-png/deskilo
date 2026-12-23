@@ -436,6 +436,22 @@ await test('after a choice the driver waits until the list has gone and the form
   assert.equal(now, 'form');
 });
 
+await test('a form that is still opening is waited for before the choice', async () => {
+  const menu = node('Billing customers', 700);
+  const nodesOf = { opening: [menu], form: [node('Customer', 100), menu], list: [node('Librairie Sillage', 300)] };
+  let now = 'opening';
+  let looks = 0;
+  const clicked = [];
+  const page = {
+    evaluate: async () => { if (now === 'opening' && ++looks > 3) now = 'form'; return nodesOf[now]; },
+    waitForTimeout: async () => {},
+    mouse: { click: async (x, y) => { clicked.push(y); now = now === 'form' ? 'list' : 'form'; } },
+  };
+  await appDriver(() => page).choose('Customer', 'Librairie Sillage');
+  const middle = (at) => at.y + at.height / 2;
+  assert.deepEqual(clicked, [middle(nodesOf.form[0]), middle(nodesOf.list[0])]);
+});
+
 await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {
   const clips = [];
   const page = (turns) => {

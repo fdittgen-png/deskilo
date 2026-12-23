@@ -23,4 +23,11 @@ mkdir -p "$to/pg/extension"
 cp "$from"/pg/*.mjs "$from/pg/platform.sql" "$to/pg/"
 cp "$from"/pg/extension/* "$to/pg/extension/"
 chmod +x "$to"/*.sh "$to"/db.py
-git status --short "$to"
+# the two scripts of the batches: they name the checkout by FACTORY_ROOT here
+lead=${LEAD_TOOLS:-$HOME/.claude/lead-tools}
+for f in autopilot.sh walk_batch.sh; do
+  { head -1 "$lead/$f"; echo "$licence"; tail -n +2 "$lead/$f" | sed -E -e 's#^cd ~/orgcowrk #cd "${FACTORY_ROOT:-$HOME/orgcowrk}" #' \
+    -e 's#\{REPO_DIR:-#{FACTORY_ROOT:-#' -e 's/ via Fable//; s/Fable, //; s/\(Fable\)/(owner)/'; } > "tool/factory/lead/$f"
+  chmod +x "tool/factory/lead/$f"
+done
+git status --short "$to" tool/factory/lead

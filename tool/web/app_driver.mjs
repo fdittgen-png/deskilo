@@ -466,14 +466,18 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
 
   /**
    * Opens the list named [label], picks the entry named [option] in it and waits until the list has gone: while it folds
-   * it hides the form, and the next words would be found elsewhere, "Customer" in the menu's "Billing customers".
+   * it hides the form, and the next words would be found elsewhere, "Customer" in the menu's "Billing customers". It
+   * waits for that name before the choice as well, because the form may still be opening.
    */
   async function choose(label, option, { nth } = {}) {
+    // Not every list says just its name, and a field may lose it once something is chosen in it; so after a while the
+    // caller goes on all the same.
+    const formIsThere = () => until(async () => controlOf(await nodes(), label, { exact: true })[0], '', 3000).catch(() => {});
+    await formIsThere();
     await tap(label, { nth });
     await sleep(500); // the list unfolds; its entries move until then
     await tap(option);
-    // A field may lose its name once something is chosen in it, so after a while the caller goes on all the same.
-    await until(async () => controlOf(await nodes(), label, { exact: true })[0], '', 3000).catch(() => {});
+    await formIsThere();
   }
 
   /** Puts the switch named [label] on or off; one that already stands so is left alone. */
