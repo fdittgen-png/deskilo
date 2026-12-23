@@ -166,7 +166,7 @@ Future<void> warmLetterDocProviders(WidgetRef ref, String docId) async {
     await quiet(() => ref.read(openWeekdaysProvider.future));
     await floorPlans();
   }
-  await quiet(() => ref.read(memberNamesProvider.future));
+  await quiet(() => ref.read(memberNamesAsSentProvider)); // a letter names the true people
 }
 
 /// #3680 — what Retry asks again: the sources [warmLetterDocProviders] reads.

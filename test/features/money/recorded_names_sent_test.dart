@@ -3,9 +3,12 @@
 // What leaves the app while it is being filmed: the pages show invented people, and a proforma, a delivery note and a
 // stored note carry the true ones. Each value is read once without recording and once with it, and has to be the same;
 // the quick view, which would show the document itself on the page, does not open.
+import 'dart:typed_data';
+
 import 'package:deskilo/core/demo/data/profile_repository.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/share/file_sharer.dart';
 import 'package:deskilo/features/money/presentation/document_policies.dart';
 import 'package:deskilo/features/money/presentation/invoice_pdf_actions.dart';
 import 'package:deskilo/features/money/presentation/invoice_proforma.dart';
@@ -16,6 +19,7 @@ import 'package:deskilo/features/money/providers/recorded_invoices.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/workspace/domain/member_note_refs.dart';
+import 'package:deskilo/features/workspace/presentation/member_admin/member_terms_actions.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/member_note_composer.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -26,6 +30,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/pdf_text.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_workspace_context.dart';
 
@@ -90,6 +95,7 @@ Future<T> _act<T>(
   WidgetTester tester,
   Future<T> Function(BuildContext context, WidgetRef ref) action, {
   required bool recording,
+  FileSharer? share,
 }) async {
   late T given;
   await tester.pumpWidget(const SizedBox());
@@ -112,7 +118,7 @@ Future<T> _act<T>(
       ),
     ),
     overrides: [
-      ...standardTestOverrides(money: _Money(), workspace: _business(), profile: _Profiles()),
+      ...standardTestOverrides(money: _Money(), workspace: _business(), profile: _Profiles(), fileSharer: share),
       invoicesProvider.overrideWith((ref) async => [_invoice]),
       testReadyWorkspaceContext(),
       recordingPrivacyProvider.overrideWithValue(recording),
@@ -164,6 +170,29 @@ void main() {
     final plain = await _act(tester, issuer, recording: false);
     expect(plain, 'Colette MARCHAND');
     expect(await _act(tester, issuer, recording: true), plain);
+  });
+
+  testWidgets('the agreement of a member is printed with the true name, whatever the page calls them', (tester) async {
+    Future<({String fileName, String text})> agreement({required bool recording}) async {
+      late ({String fileName, String text}) saved;
+      await _act(tester, (context, ref) async {
+        final members = await ref.read(workspaceMembersProvider.future);
+        final member = members.firstWhere((m) => m.id == 'member-1');
+        final page = (await ref.read(memberNamesProvider.future))[member.id]!;
+        expect(page, recording ? recordingName(member.id, _colette) : _colette);
+        if (context.mounted) await sendMemberAgreement(context, ref, member, page);
+      }, recording: recording, share: ({required bytes, required fileName, required mimeType, text}) async {
+        saved = (fileName: fileName, text: pdfPageLines(Uint8List.fromList(bytes)).join('\n'));
+        return FileShareOutcome.sent;
+      });
+      return saved;
+    }
+
+    final plain = await agreement(recording: false);
+    expect(plain.text, contains('Colette'));
+    final filmed = await agreement(recording: true);
+    expect(filmed.fileName, plain.fileName);
+    expect(filmed.text, plain.text);
   });
 
   testWidgets('an export reads the true names of the members', (tester) async {
