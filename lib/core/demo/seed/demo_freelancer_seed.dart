@@ -112,7 +112,7 @@ Map<String, bool> _flags() {
   return {
     ...fresh,
     ...proposalFor(
-      profile: demoFreelancerProfile,
+      profile: demoKindProfile('freelancer'),
       raw: resolveEnabledFeatures(fresh),
       country: 'FR',
     ).flags,

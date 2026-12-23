@@ -44,7 +44,6 @@ const List<SetupLevel> bookingsLevels = [
       WorkspaceFeature.spaceRental, // #4690 a place rented out to a customer
       WorkspaceFeature.adminLevelAssign,
       WorkspaceFeature.adminSeatBlocking,
-      WorkspaceFeature.multiSite,
       WorkspaceFeature.publicHolidays,
       WorkspaceFeature.holidayImport,
     },
