@@ -298,6 +298,34 @@ export async function invoiceByQuote(person, t, { customer, lines, total }) {
   await person.expectAmount(fixedWords(t('invoicePageOpenOf')), total);
 }
 
+/**
+ * Opens the form for a credit note on the invoice that is open, types [quantity] at the line [text] and says why. What
+ * follows is the check of its amounts.
+ */
+export async function typeCredit(app, t, { text, quantity }) {
+  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
+  await app.tap(t('invoiceCreditNoteAction'));
+  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
+  await app.choose(t('creditReasonLabel'), t('creditReasonWrongItem'));
+}
+
+/**
+ * Credits [quantity] of the line [text] on the invoice that is open. The check says [cents] under [label], which is what
+ * is to be paid back or still to be paid; then the credit note is issued, and the app says [issued].
+ */
+export async function creditInvoice(person, t, { text, quantity, label, cents, issued }) {
+  await person.step('checks a credit note for ' + quantity + ' of "' + text + '"', async (app) => {
+    await typeCredit(app, t, { text, quantity });
+    await app.tap(t('creditCheckAction'));
+    await app.see(label);
+  });
+  await person.expectAmount(label, cents);
+  await person.step('issues the credit note', async (app) => {
+    await app.tap(t('invoiceCreditNoteSubmit'));
+    await app.see(issued);
+  });
+}
+
 /** The clock of the business, which is in Paris wherever this runs: the date, the weekday and the minute of the day. */
 export function clock(at = new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {

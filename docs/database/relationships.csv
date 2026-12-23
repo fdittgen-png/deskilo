@@ -266,6 +266,11 @@ defined,public.counter_tse_transactions,workspace_id corrects_receipt_id,public.
 defined,public.counter_tse_transactions,workspace_id outage_id,public.counter_tse_outages,workspace_id id,counter_tse_transactions_workspace_id_outage_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_tse_transactions,workspace_id receipt_id,public.counter_receipts,workspace_id id,counter_tse_transactions_workspace_id_receipt_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_tse_transactions,workspace_id till_id,public.counter_tills,workspace_id id,counter_tse_transactions_workspace_id_till_id_fkey,NO ACTION,NO ACTION,true
+defined,public.credit_note_refunds,event_id,public.events,id,credit_note_refunds_event_id_fkey,SET NULL,NO ACTION,true
+defined,public.credit_note_refunds,invoice_id,public.invoices,id,credit_note_refunds_invoice_id_fkey,CASCADE,NO ACTION,true
+defined,public.credit_note_refunds,ledger_id,public.ledger_entries,id,credit_note_refunds_ledger_id_fkey,SET NULL,NO ACTION,true
+defined,public.credit_note_refunds,member_id,public.members,id,credit_note_refunds_member_id_fkey,CASCADE,NO ACTION,true
+defined,public.credit_note_refunds,workspace_id,public.workspaces,id,credit_note_refunds_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.credit_products,vat_rate_id,public.vat_rates,id,credit_products_vat_rate_id_fkey,SET NULL,NO ACTION,true
 defined,public.credit_products,workspace_id,public.workspaces,id,credit_products_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.customer_addresses,workspace_id,public.workspaces,id,customer_addresses_workspace_id_fkey,CASCADE,NO ACTION,true

@@ -10,8 +10,11 @@ python3 -I ~/.claude/lead-tools/trend.py 6 3 --log
 python3 ~/.claude/lead-tools/ci_efficiency.py 3
 tail -40 ~/.claude/lead-tools/ram_log.tsv
 tail -5 ~/.claude/lead-tools/efficiency_log_2026-12-18.md
-df -h ~ | tail -1
+python3 -I ~/.claude/lead-tools/red_master.py
+bash ~/.claude/lead-tools/tmp_tidy.sh
 ```
+
+`red_master.py` names every workflow that is red on master: each has an issue or an owner by the end of the round. `tmp_tidy.sh` removes what stopped runs left in the temporary folder and prints the free disk.
 
 ## Read, in this order
 1. Memory and disk: lowest free memory, jobs that waited, free disk. A problem here ends the search for speed.
