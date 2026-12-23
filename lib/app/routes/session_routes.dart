@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
-import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookForClient;
+import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookClassForClient, mayBookForClient;
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
 import '../../features/sessions/presentation/session_customers_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
@@ -22,7 +22,7 @@ import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../catalogue_editors.dart';
-import '../desk_appointments/appointment_desk_page.dart';
+import '../desk_appointments/book_for_client_page.dart';
 import '../desk_planner/desk_planner.dart';
 import '../resource_agenda/resource_agenda.dart';
 import '../route_access.dart';
@@ -89,17 +89,23 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       serviceId: state.uri.queryParameters[AppointmentBookingScreen.serviceQuery],
     ),
   ),
-  // an appointment booked for a client: whoever books for their own clients or for any practitioner; at the desk
-  // the appointments by practitioner, booked in the panel beside them
+  // a class or an appointment booked for a client: whoever books for their own clients or for any practitioner; at the
+  // desk the list beside a class's dates or the appointments by practitioner. `?service=<service>` opens one of them
   GoRoute(
     path: Routes.sessionAppointmentForClient,
     redirect: env.guard(
       RouteAccess(
         features: const [WorkspaceFeature.sessions, WorkspaceFeature.sessionAppointments],
         when: (c) => mayBookForClient(c.permissions),
+        // the classes are booked for a client with the appointments off too
+        or: RouteAccess(
+          features: const [WorkspaceFeature.sessions],
+          when: (c) => mayBookClassForClient(c.permissions),
+        ),
       ),
     ),
-    builder: (context, state) => const AppointmentForClientPage(),
+    builder: (context, state) =>
+        BookForClientPage(serviceId: state.uri.queryParameters[BookForClientPage.serviceQuery]),
   ),
   // #3635 -- the roster of the day and one session's people: whoever may see the rosters
   GoRoute(

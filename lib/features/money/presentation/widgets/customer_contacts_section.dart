@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -19,6 +20,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/customer_contact_commands.dart';
 import '../../domain/customer_contact.dart';
 import '../../providers/customer_contact_providers.dart';
+import '../../providers/recorded_billing_customers.dart';
 import 'customer_contact_erase_dialog.dart';
 
 /// What a refusal of a contact says.
@@ -161,8 +163,9 @@ class CustomerContactsSection extends ConsumerWidget {
   }
 
   /// One contact: who, what they do and how they are reached; with [canManage] its editor and its two actions.
-  Widget _tile(BuildContext context, WidgetRef ref, CustomerContact c) {
+  Widget _tile(BuildContext context, WidgetRef ref, CustomerContact read) {
     final l10n = context.l10n;
+    final c = ref.watch(recordingPrivacyProvider) ? recordingCustomerContact(read) : read;
     return ListTile(
       key: ValueKey('customer-contact-${c.id}'),
       contentPadding: EdgeInsets.zero,

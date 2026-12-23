@@ -3271,14 +3271,18 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 
 **Pasos**
 
-1. Abra **Facturas** y elija **Factura de cliente sin mes**.
+1. Abra **Facturas**, toque **Nueva** y elija **Factura de bienes o servicios**. La otra opción, **Factura del mes de un miembro**, es para un mes de reservas y servicios; si su empresa solo puede usar una de las dos, se abre directamente.
 2. Elija el **cliente**. La lista muestra primero sus clientes de facturación y después los miembros; a partir de ocho nombres puede buscar por nombre o ciudad. **Nuevo cliente**, la última fila, añade uno y vuelve con él ya elegido. El nombre, la dirección y el número de IVA aparecen después bajo el campo y de nuevo en la factura comprobada; **Cambiar** abre la ficha de la que proceden. Indique después la fecha del servicio y el vencimiento.
-3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras.
+3. Añada las líneas: una descripción, una cantidad, una unidad y un precio. Elegir un artículo del catálogo es opcional; un servicio puntual se escribe con palabras. Un artículo trae su precio, **El precio incluye el impuesto** y su tipo. Bajo el precio figura su origen: **Precio negociado** con este cliente o **Precio de lista**.
 4. Elija **Revisar la factura**. La vista previa muestra los importes y el impuesto exactamente como se emitirán, o lo que aún falta.
 5. Elija **Emitir la factura** para confirmar. La factura se numera, se guarda tal como se emitió y se abre.
 
 **Conviene saber**
 
+- Otro cliente u otra fecha de prestación trae el precio que vale para ellos. Un precio que usted escribió se mantiene, igual que el precio de un borrador guardado. Si un precio no se pudo leer, se dice bajo el precio.
+- El tipo de IVA muestra siempre su cifra y su origen: el artículo, el servicio o el tipo habitual de la empresa. Una empresa que no cobra IVA no ve ningún tipo, solo el motivo vigente.
+- La lista **Unidad** contiene las unidades de su empresa y, con ellas, hora, día, semana, mes, año y tarifa fija. Una línea nueva empieza por pieza.
+- El precio acordado con un cliente se lee si la empresa usa presupuestos o pedidos; si no, la línea toma el precio de lista.
 - El mismo campo de cliente aparece en un presupuesto y en un pedido. Un **Cliente sin nombre** todavía no tiene nombre: elíjalo y se abrirá su ficha para que pueda escribirlo.
 - La factura no tiene mes de facturación: una segunda factura distinta del mismo cliente el mismo mes es una factura propia, y la factura mensual, si la hay, queda intacta.
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
@@ -5003,7 +5007,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y ofrece **Las mías** solo si guarda una sala. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
-4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
+4. Cuando alguien viene sin reserva, o quiere una plaza en una sesión próxima, toque **Añadir un cliente**. Escriba al menos dos letras de su nombre y elija a la persona, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. La ficha dice qué ocurre ahora y qué paga. Con el registro de asistencia abierto, toque **Añadir y registrar la asistencia**: la persona queda reservada y registrada a la vez. Antes, quien reserva para clientes toca **Reservar**; si la clase está completa, **Añadir a la lista de espera**.
 
 **Conviene saber**
 
@@ -5099,17 +5103,20 @@ Acepte o rechace las solicitudes para unirse a una clase que esperan una decisi�
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Un profesional reserva una cita para un cliente desde el teléfono, en sus propias horas libres; el equipo reserva una con cualquier profesional.
+El equipo reserva para cualquier cliente una clase próxima, o una cita con cualquier profesional; un profesional reserva citas para clientes en sus propias horas libres.
 
 **Pasos**
 
-1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra.
-2. Escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
-3. En **Qué**, elija el servicio; en **Con quién**, el profesional.
-4. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra. Los servicios están en **Clases** y **Citas**.
+2. Para una clase, tóquela y luego una de sus próximas fechas: cada una muestra cuántas plazas están ocupadas. Elija al cliente o toque **Nuevo cliente**, lea qué ocurre y qué paga, y toque **Reservar**.
+3. Para una cita, escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
+4. En **Qué**, elija el servicio; en **Con quién**, el profesional. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
 
 **Conviene saber**
 
+- Reservar una clase para un cliente requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**.
+- Antes de reservar, la ficha nombra el bono o la afiliación que paga, o el importe que queda pendiente. Una clase completa pone al cliente en la lista de espera, que no gasta nada de un bono.
+- Una reserva no es una visita: el cliente cuenta como presente desde el registro de su asistencia.
 - Necesita el derecho **Reservar citas para mis clientes** para reservar con usted como profesional, o **Gestionar reservas de otros** o **Gestionar servicios y paquetes** para reservar con cualquier profesional. Nadie tiene el primero por defecto; un propietario lo concede en la gestión de roles.
 - Con el derecho para sus propios clientes, solo usted aparece en **Con quién**, y el servidor rechaza cualquier otro profesional: «Solo puede reservar sus propias citas.»
 - La búsqueda muestra solo nombres, con la última vez que tuvo al cliente en una sesión. No muestra ningún saldo ni expediente.

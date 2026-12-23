@@ -3420,14 +3420,18 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Schritte**
 
-1. Öffnen Sie **Rechnungen** und wählen Sie **Kundenrechnung ohne Monat**.
+1. Öffnen Sie **Rechnungen**, tippen Sie auf **Neu** und wählen Sie **Rechnung für Waren oder Leistungen**. Die andere Möglichkeit, **Monatsrechnung eines Mitglieds**, gilt für einen Monat mit Buchungen und Leistungen; kann Ihr Betrieb nur eine von beiden nutzen, öffnet sie sich sofort.
 2. Wählen Sie den **Kunden**. Die Liste zeigt zuerst Ihre Rechnungskunden, dann die Mitglieder; ab acht Namen können Sie nach Name oder Ort suchen. **Neuer Kunde**, die letzte Zeile, legt einen an und kehrt mit ihm als Auswahl zurück. Name, Adresse und USt-IdNr. stehen danach unter dem Feld und noch einmal auf der geprüften Rechnung; **Ändern** öffnet den Datensatz, aus dem sie stammen. Setzen Sie dann Leistungsdatum und Fälligkeit.
-3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten.
+3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten. Ein Artikel bringt seinen Preis, **Der Preis enthält die Steuer** und seinen Satz mit. Unter dem Preis steht, woher er kommt: **Verhandelter Preis** mit diesem Kunden oder **Listenpreis**.
 4. Wählen Sie **Rechnung prüfen**. Die Vorschau zeigt Beträge und Steuer genau so, wie sie ausgestellt werden, oder was noch fehlt.
 5. Wählen Sie **Rechnung ausstellen**, um zu bestätigen. Die Rechnung wird nummeriert, wie ausgestellt aufbewahrt und geöffnet.
 
 **Gut zu wissen**
 
+- Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
+- Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
+- Der mit einem Kunden vereinbarte Preis wird gelesen, wenn der Betrieb Angebote oder Aufträge nutzt; sonst nimmt die Zeile den Listenpreis.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
 - Die Rechnung hat keinen Abrechnungsmonat: Eine zweite, eigene Rechnung desselben Kunden im selben Monat ist eine eigene Rechnung, und die Monatsrechnung, falls vorhanden, bleibt unberührt.
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
@@ -5257,7 +5261,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben); halten Sie keine Sitzung, öffnet die Liste mit allen und bietet **Meine** nur an, wenn Sie einen Raum halten. Die Pfeile wechseln den Tag.
 2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status. In einem breiten Fenster stehen sie neben der Liste des Tages; ein weiterer Tipp zeigt die Personen einer anderen Sitzung.
 3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
-4. Kommt jemand ohne Buchung, tippen Sie auf **Spontanen Teilnehmer hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt in die Sitzung gebucht und eingecheckt.
+4. Kommt jemand ohne Buchung oder möchte jemand einen Platz in einer kommenden Sitzung, tippen Sie auf **Kunden hinzufügen**. Geben Sie mindestens zwei Buchstaben des Namens ein und wählen Sie die Person, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein. Das Fenster sagt, was jetzt geschieht und was bezahlt. Ist die Erfassung offen, tippen Sie auf **Hinzufügen und erfassen**: Die Person wird in einem Schritt gebucht und eingecheckt. Davor tippt, wer für Kunden bucht, auf **Buchen**, bei einem vollen Kurs auf **Auf die Warteliste setzen**.
 
 **Gut zu wissen**
 
@@ -5357,17 +5361,20 @@ Nehmen Sie die wartenden Anfragen zur Teilnahme an einem Kurs an oder lehnen Sie
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Ein Behandler bucht vom Telefon aus einen Termin für einen Kunden in seinen eigenen freien Zeiten; das Team bucht einen mit jedem Behandler.
+Das Team bucht jeden Kunden in einen kommenden Kurs oder einen Termin mit jedem Behandler; ein Behandler bucht Termine für Kunden in seinen eigenen freien Zeiten.
 
 **Schritte**
 
-1. Öffnen Sie **Teilnehmerliste** und tippen Sie in der Leiste auf **Für einen Kunden buchen**.
-2. Geben Sie mindestens zwei Buchstaben des Kundennamens ein und wählen Sie den Kunden, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein.
-3. Wählen Sie unter **Was** die Leistung und unter **Mit wem** den Behandler.
-4. Wählen Sie einen **Tag**, dann eine der **Freie Zeiten**, und tippen Sie auf **Buchen**.
+1. Öffnen Sie **Teilnehmerliste** und tippen Sie in der Leiste auf **Für einen Kunden buchen**. Die Leistungen stehen unter **Kurse** und **Termine**.
+2. Für einen Kurs tippen Sie auf ihn, dann auf einen seiner kommenden Termine: Jeder zeigt, wie viele Plätze belegt sind. Wählen Sie den Kunden oder tippen Sie auf **Neuer Kunde**, lesen Sie, was geschieht und was bezahlt, und tippen Sie auf **Buchen**.
+3. Für einen Termin geben Sie mindestens zwei Buchstaben des Kundennamens ein und wählen den Kunden, oder tippen Sie auf **Neuer Kunde** und geben Sie **Vorname** und **Nachname** ein.
+4. Wählen Sie unter **Was** die Leistung und unter **Mit wem** den Behandler. Wählen Sie einen **Tag**, dann eine der **Freie Zeiten**, und tippen Sie auf **Buchen**.
 
 **Gut zu wissen**
 
+- Einen Kunden in einen Kurs zu buchen, braucht **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**.
+- Vor dem Buchen nennt das Fenster die Karte oder Mitgliedschaft, die bezahlt, oder den Betrag, der offen bleibt. Ein voller Kurs setzt den Kunden auf die Warteliste; das verbraucht nichts von einer Karte.
+- Eine Buchung ist kein Besuch: Als anwesend gilt der Kunde erst ab der Erfassung.
 - Sie brauchen das Recht **Termine für meine Kunden buchen**, um mit sich selbst als Behandler zu buchen, oder **Reservierungen anderer verwalten** oder **Services & Pakete verwalten**, um mit jedem Behandler zu buchen. Das erste hat niemand standardmäßig; ein Inhaber vergibt es in der Rollenverwaltung.
 - Mit dem Recht für Ihre eigenen Kunden werden unter **Mit wem** nur Sie angeboten, und der Server lehnt jeden anderen Behandler ab: „Sie können nur Ihre eigenen Termine buchen.“
 - Die Suche zeigt nur Namen und wann Sie den Kunden zuletzt in einer Sitzung hatten. Sie zeigt weder Saldo noch Kundenakte.

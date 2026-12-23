@@ -697,7 +697,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "Es gibt keine Leistung, die Sie für einen Kunden buchen können.",
   "appointmentHeldForDeposit": "Reserviert bis {time}: Bezahlen Sie die Anzahlung von {amount} (Rechnung {number}), um ihn zu bestätigen.",
   "appointmentMove": "Verschieben",
   "appointmentMoveTitle": "Einen Termin verschieben",
@@ -5257,6 +5256,9 @@
   "classRequiresPass": "Gültiger Pass erforderlich",
   "classTeacherConsent": "Meine Kurse für alle Deskilo-Konten freigeben",
   "classWorkspacePublic": "Öffentliche Kurse für registrierte Nutzer erlauben",
+  "clientClassDates": "{count, plural, =0{Kein kommender Termin} one{{count} kommender Termin} other{{count} kommende Termine}}",
+  "clientClassNoDates": "Dieser Kurs hat keinen kommenden Termin.",
+  "clientClassTaken": "Belegte Plätze: {taken} von {capacity}",
   "clientConsentByStaff": "Vom Team für den Kunden erfasst: {evidence}",
   "clientConsentBySubject": "Vom Kunden in seinem Konto erfasst",
   "clientConsentDocumentVersion": "Fassung des Dokuments",
@@ -5290,6 +5292,7 @@
   "clientRecordsEmpty": "Noch keine Kundenakte.",
   "clientRecordsNew": "Neue Akte",
   "clientRecordsOpen": "Kundenakten öffnen",
+  "clientServicesNone": "Es kann noch keine Leistung gebucht werden.",
   "closedPageNotOpen": "Diese Seite ist für Sie nicht geöffnet.",
   "closedPageSwitchedOff": "Diese Funktion ist in diesem Betrieb ausgeschaltet.",
   "closureDayImportedFrom": "Importiert aus {source} ({year}, {region}), zuletzt bestätigt am {date}",
@@ -13362,6 +13365,14 @@
   "invoiceMonthTitle": "{month} abrechnen",
   "invoiceMonthUncheckedCount": "{count, plural, one{1 noch nicht geprüft: bleibt bei diesem Lauf außen vor} other{{count} noch nicht geprüft: bleiben bei diesem Lauf außen vor}}",
   "invoiceMonthUnknown": "Nicht bestätigt: Sie könnte existieren. Erneut prüfen.",
+  "invoiceNewGoodsOrServices": "Rechnung für Waren oder Leistungen",
+  "@invoiceNewGoodsOrServices": {
+    "description": "First choice of New invoice: an invoice with its own lines"
+  },
+  "invoiceNewMemberMonth": "Monatsrechnung eines Mitglieds",
+  "@invoiceNewMemberMonth": {
+    "description": "Second choice of New invoice: the bill of one month of a member"
+  },
   "invoiceNoOpen": "Keine offenen Rechnungen.",
   "invoiceNothingToInvoice": "Für diesen Monat wurde nichts erfasst — nichts zu berechnen.",
   "invoiceOpenAge": "{days, plural, one{{days} Tag} other{{days} Tage}}",
@@ -24717,6 +24728,24 @@
       }
     }
   },
+  "sessionAddClientAction": "Kunden hinzufügen",
+  "sessionAddClientBook": "Buchen",
+  "sessionAddClientBooked": "{name} ist gebucht.",
+  "sessionAddClientBooks": "Bucht {name} für {when}",
+  "sessionAddClientChecksIn": "Bucht und erfasst jetzt",
+  "sessionAddClientFull": "Der Kurs ist voll.",
+  "sessionAddClientHasPlace": "{name} hat bereits einen Platz in diesem Kurs.",
+  "sessionAddClientIsWaiting": "{name} steht auf der Warteliste dieses Kurses.",
+  "sessionAddClientNeedsPass": "Nichts bezahlt diesen Kurs: Ohne Karte kann {name} nicht gebucht werden.",
+  "sessionAddClientNew": "den neuen Kunden",
+  "sessionAddClientOpen": "Noch nicht bezahlt · {amount} offen",
+  "sessionAddClientOpens": "Sie können jemanden hinzufügen, sobald die Erfassung öffnet: {when}",
+  "sessionAddClientPays": "Bezahlt mit: {payer}",
+  "sessionAddClientPaysLeft": "{count, plural, one{Bezahlt mit: {payer} · noch {count}} other{Bezahlt mit: {payer} · noch {count}}}",
+  "sessionAddClientReading": "Es wird gelesen, was jetzt geschieht",
+  "sessionAddClientWait": "Auf die Warteliste setzen",
+  "sessionAddClientWaiting": "{name} steht auf der Warteliste, Platz: {position}",
+  "sessionAddClientWaits": "Der Kurs ist voll: {name} kommt auf die Warteliste",
   "sessionBookingBook": "Buchen",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -25643,7 +25672,6 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
   "sessionTimetableWeeksLabel": "Wochen im Voraus",
   "sessionTimetableWeeksRange": "Von {min} bis {max} Wochen.",
-  "sessionWalkInAction": "Spontanen Teilnehmer hinzufügen",
   "sessionWalkInDone": "{name} ist hinzugefügt und erfasst.",
   "sessionWalkInSubmit": "Hinzufügen und erfassen",
   "settingChoiceCounterCommissioningModeEnforce": "Durchsetzen",
@@ -28115,7 +28143,57 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneNoVatCharged": "Es wird keine MwSt. berechnet: {reason}",
+  "@standaloneNoVatCharged": {
+    "description": "Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromItem": "{rate} · vom Artikel",
+  "@standaloneRateFromItem": {
+    "description": "A VAT rate of a line (20 %) that its item brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromService": "{rate} · von der Leistung",
+  "@standaloneRateFromService": {
+    "description": "A VAT rate of a line (20 %) that its service brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateUsual": "{rate} · der übliche Satz des Betriebs",
+  "@standaloneRateUsual": {
+    "description": "The VAT rate a line has when none is chosen: the usual one of the business, with its figure",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneUnitDaysCount": "{count, plural, one{{count} Tag} other{{count} Tage}}",
+  "standaloneUnitFlatRate": "Pauschale",
+  "@standaloneUnitFlatRate": {
+    "description": "Unit of a line sold at one price for the whole"
+  },
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}",
+  "@standaloneUnitFlatRatesCount": {
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitHour": "Stunde",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -28126,11 +28204,41 @@
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
   "standaloneUnitJobsCount": "{count, plural, one{{count} Auftrag} other{{count} Aufträge}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{count} Monat} other{{count} Monate}}",
+  "@standaloneUnitMonthsCount": {
+    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "Stück",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{count} Woche} other{{count} Wochen}}",
+  "@standaloneUnitWeeksCount": {
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitYearsCount": "{count, plural, one{{count} Jahr} other{{count} Jahre}}",
+  "@standaloneUnitYearsCount": {
+    "description": "A line's quantity in years, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "statementDeskAccountCovered": "Ihr Guthaben deckt die offenen Rechnungen",
   "statementDeskAccountInFavour": "Dieser Betrag steht Ihnen zu",
   "statementDeskAccountOwes": "{count, plural, one{Sie schulden noch diesen Betrag: {count} offene Rechnung} other{Sie schulden noch diesen Betrag: {count} offene Rechnungen}}",

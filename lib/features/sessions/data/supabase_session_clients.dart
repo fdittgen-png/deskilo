@@ -30,20 +30,7 @@ class SupabaseSessionClients implements SessionClientsPort {
       'session_book_for_client_options_v1',
       () => _client.rpc<Object?>('session_book_for_client_options_v1', params: {'p_workspace_id': workspaceId}),
     );
-    return [
-      for (final row in rows as List)
-        if (JsonReader.of(row, context: 'session_book_for_client_options_v1') case final r)
-          AppointmentService(
-            id: r.string('id'),
-            name: r.stringOr('name'),
-            durationMinutes: r.intOrNull('duration_minutes') ?? 0,
-            practitioners: [
-              for (final p in r.list('practitioners'))
-                if (JsonReader.of(p, context: 'session_book_for_client_options_v1.practitioners') case final q)
-                  AppointmentPractitioner(id: q.string('id'), name: q.stringOr('name')),
-            ],
-          ),
-    ];
+    return [for (final row in rows as List) clientAppointmentServiceOf(row)];
   }
 
   @override
@@ -70,5 +57,20 @@ class SupabaseSessionClients implements SessionClientsPort {
         ExistingClient() => null,
       },
     }),
+  );
+}
+
+/// A service booked as an appointment, as the options for a client answer it.
+AppointmentService clientAppointmentServiceOf(Object? json) {
+  final r = JsonReader.of(json, context: 'session_book_for_client_options_v1');
+  return AppointmentService(
+    id: r.string('id'),
+    name: r.stringOr('name'),
+    durationMinutes: r.intOrNull('duration_minutes') ?? 0,
+    practitioners: [
+      for (final p in r.list('practitioners'))
+        if (JsonReader.of(p, context: 'session_book_for_client_options_v1.practitioners') case final q)
+          AppointmentPractitioner(id: q.string('id'), name: q.stringOr('name')),
+    ],
   );
 }

@@ -2,7 +2,10 @@
 
 Binding rules for humans and agents live in `docs/AGENT_RULES.md` (hard
 rules, coding, feature-flag lifetime, testing, git, the configurator, reports,
-identity form, one-branch-at-a-time). This file indexes the skills and execution entry points.
+identity form, one-branch-at-a-time). Its first table says what to read for
+which change: `docs/AGENT_RULES.md#what-you-change-what-to-read`. Read the first
+row and the row of your change, not the whole file. This file indexes the skills
+and execution entry points.
 
 ## Project skills (`.claude/skills/`)
 
@@ -26,7 +29,7 @@ identity form, one-branch-at-a-time). This file indexes the skills and execution
 Global skills that also apply: `git-pr-workflow`, `flutter-dart-best-practices`,
 `dart-flutter-mcp`, the platform deployment skills.
 
-Which issue to take next: [#3542](https://github.com/fdittgen-png/deskilo/issues/3542) (the v2 queue: priorities, lanes, standards; v1's #2596 and #1447 are closed; v3 is #3557). Read the selected issue, its later corrections and the current claims.
+Which issue to take next: [#3542](https://github.com/fdittgen-png/deskilo/issues/3542) (the one queue: priorities, lanes, standards). Read the selected issue, its later corrections and the current claims.
 
 Ready, Done, closure (`Refs` vs `Closes`) and the glossary: `docs/AGENT_RULES.md#ready-done-and-closure`.
 

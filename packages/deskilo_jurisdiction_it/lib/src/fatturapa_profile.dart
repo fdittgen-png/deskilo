@@ -23,13 +23,16 @@ import 'package:xml/xml.dart';
 import 'sdi_natura.dart';
 
 /// Bumped in the same commit as any change of the bytes this profile writes.
-const itFatturaPaImplementationVersion = '1';
+const itFatturaPaImplementationVersion = '2';
 
 /// The FatturaPA schema version the profile follows.
 const itFatturaPaFormatVersion = '1.2.3';
 
 /// The id of the format, as `EInvoiceFormat.fatturaPa.name` spells it.
 const fatturaPaFormatId = 'fatturaPa';
+
+/// ModalitaPagamento -- the credit transfer (bonifico), to the document's account.
+const _transferCode = 'MP05';
 
 /// The FatturaPA invoice profile of Italy. Refuses nothing today: the writer
 /// never refused, and the bytes are pinned (SdI's own checks follow).
@@ -358,26 +361,40 @@ class _FatturaPaWriter {
     );
   }
 
-  /// Only an invoice is paid; a credit note settles by refund.
+  /// How the invoice is paid, as a code of ModalitaPagamento. The list has none
+  /// for an online wallet: it stays the transfer, like a document that names no
+  /// method.
+  String get paymentCode => switch (c.paymentMeans) {
+    DocumentPaymentMeans.cash => 'MP01',
+    DocumentPaymentMeans.card => 'MP08',
+    DocumentPaymentMeans.creditTransfer ||
+    DocumentPaymentMeans.onlineService ||
+    null => _transferCode,
+  };
+
+  /// Only an invoice is paid; a credit note settles by refund. The account is
+  /// named where the document states a transfer.
   void payment() {
     final payable = c.payableMinor;
     if (payable <= 0) return;
+    final code = paymentCode;
     builder.element(
       'DatiPagamento',
       nest: () {
-        // TP02 — payment in full; MP05 — credit transfer.
+        // TP02 — payment in full.
         el('CondizioniPagamento', 'TP02');
         builder.element(
           'DettaglioPagamento',
           nest: () {
-            el('ModalitaPagamento', 'MP05');
+            el('ModalitaPagamento', code);
             final dueDate = c.dueDate;
             if (dueDate != null) {
               el('DataScadenzaPagamento', _date(dueDate));
             }
             el('ImportoPagamento', amount(payable));
             final account = c.iban.replaceAll(' ', '').toUpperCase();
-            if (RegExp(r'^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$').hasMatch(account)) {
+            if (code == _transferCode &&
+                RegExp(r'^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$').hasMatch(account)) {
               el('IBAN', account);
             }
           },

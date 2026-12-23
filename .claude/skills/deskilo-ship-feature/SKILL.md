@@ -5,6 +5,8 @@ description: The DesKilo issue-to-merge ritual — claiming work beside other ag
 # Ship a feature in DesKilo
 
 The rules are binding in `docs/AGENT_RULES.md`; this skill is the how.
+Its first table, `docs/AGENT_RULES.md#what-you-change-what-to-read`, names the
+sections your change needs: read the first row and your row, not the whole file.
 Migrations: `deskilo-supabase-migration`.
 
 **Essentials**
@@ -18,8 +20,8 @@ Lessons by topic, with their incidents: [reference.md](reference.md).
 
 ## 0. Before code
 - A GitHub issue exists. Programme selection (what to take next) lives only in
-  [#3542](https://github.com/fdittgen-png/deskilo/issues/3542) (the v2 queue; v1's
-  #2596 and #1447 are closed). Read the selected issue, its later
+  [#3542](https://github.com/fdittgen-png/deskilo/issues/3542), the one queue.
+  Read the selected issue, its later
   corrections and the current claims, not the whole backlog. An already-decomposed
   issue is implemented as it stands; `epic-triage` is only for work that is NOT yet
   a scoped issue and whose size is genuinely unclear. Run `git log origin/master --grep '#N'`
@@ -28,7 +30,8 @@ Lessons by topic, with their incidents: [reference.md](reference.md).
   `gh pr list --author @me` is not "mine". Read `.agent-work/*.json`, the tail of
   `.agent-work` claims, open PRs and the issue's last comments; write your own claim
   (`.agent-work/<issue>.json`).
-- **Own worktree**: `git worktree add /private/tmp/deskilo-<issue> -b <branch> origin/master`,
+- **Own worktree**: `git worktree add <path>/deskilo-<issue> -b <branch> origin/master`,
+  where `<path>` is beside the checkout, or any temporary folder,
   then `python3 scripts/worktree_prepare.py --resolve` in it. This resolves
   the root and independent sibling packages, checks the pinned toolchain and
   refuses a package mapping to another checkout. It never creates a shared
@@ -107,6 +110,8 @@ needs the deployment entity registry (reference.md "Flags").
   its result and restore only unrelated generated output that THIS run deleted
   and which was clean beforehand; never blanket-restore pre-existing work.
   A failed or hanging generator is a blocker to diagnose, not a full-run loop.
+- **File length.** A file over the length budget is split at a real boundary by the
+  change that touches it, never on its own; no forwarding classes to shorten a file.
 - **Never `dart format` an existing file** — the repo is not format-clean and one
   file yields hundreds of churn lines. Format only files you created; hand-place
   edits elsewhere at the surrounding indentation. Never format whole directories.

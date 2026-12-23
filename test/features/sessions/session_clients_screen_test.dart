@@ -9,12 +9,14 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/sessions/data/in_memory_client_booking.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/presentation/session_client_picker.dart';
+import 'package:deskilo/features/sessions/providers/client_booking_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -86,6 +88,7 @@ Future<InMemorySessionRoster> _pump(WidgetTester tester, _Clients clients, Strin
         ...standardTestOverrides(sessionRoster: roster),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
         sessionClientsPortProvider.overrideWithValue(clients),
+        clientBookingPortProvider.overrideWithValue(InMemoryClientBooking(roster, appointments: clients.options)),
         appointmentPortProvider.overrideWithValue(_Times()),
       ],
       child: const DeskiloApp(),
@@ -116,12 +119,12 @@ Future<void> _type(WidgetTester tester, String label, String text) async {
 void main() {
   testWidgets('a new client walks in: added and checked in at once, on the roster', (tester) async {
     final roster = await _pump(tester, _Clients(), Routes.sessionRosterOf(_yoga));
-    await _tap(tester, _key('roster-walk-in'));
+    await _tap(tester, _key('roster-add-client'));
     expect(find.byType(SessionClientPicker), findsOneWidget);
     await _tap(tester, _key('client-new'));
     await tester.enterText(find.widgetWithText(TextField, 'First name'), 'Anna');
     await tester.enterText(find.widgetWithText(TextField, 'Last name'), 'Weber');
-    await _tap(tester, _key('walk-in-submit'));
+    await _tap(tester, _key('add-client-submit'));
     expect(find.text('Anna Weber is added and checked in.'), findsOneWidget);
     final anna = (await roster.roster('ws', _yoga)).places.singleWhere((p) => p.person == 'Anna Weber');
     expect(anna.state, RosterPlaceState.attended);
@@ -131,8 +134,8 @@ void main() {
   testWidgets('a walk-in with no client named sends nothing and says why', (tester) async {
     final roster = await _pump(tester, _Clients(), Routes.sessionRosterOf(_yoga));
     final before = (await roster.roster('ws', _yoga)).places.length;
-    await _tap(tester, _key('roster-walk-in'));
-    await _tap(tester, _key('walk-in-submit'));
+    await _tap(tester, _key('roster-add-client'));
+    await _tap(tester, _key('add-client-submit'));
     expect(find.text('Choose a client, or enter a new client\'s name.'), findsOneWidget);
     expect((await roster.roster('ws', _yoga)).places.length, before);
   });
@@ -142,6 +145,8 @@ void main() {
     final clients = _Clients();
     await _pump(tester, clients, Routes.sessionRoster);
     await _tap(tester, _key('appointment-for-client'));
+    // classes and appointments are both offered: the appointment is chosen from the list
+    await _tap(tester, _key('client-service-svc-massage'));
     expect(_key('appointment-anyone'), findsNothing);
     expect(_key('appointment-practitioner-p-emil'), findsOneWidget);
     await _type(tester, 'Client\'s name', 'cam');
@@ -158,7 +163,7 @@ void main() {
 
   testWidgets('without a client named, nothing is booked', (tester) async {
     final clients = _Clients();
-    await _pump(tester, clients, Routes.sessionAppointmentForClient);
+    await _pump(tester, clients, '${Routes.sessionAppointmentForClient}?service=svc-massage');
     await _tap(tester, _key('appointment-day-1'));
     await _tap(tester, find.byWidgetPredicate(
         (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('appointment-time-')).first);

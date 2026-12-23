@@ -3420,14 +3420,18 @@ Vous avez rendu un service à un client désigné aujourd'hui (une consultation,
 
 **Étapes**
 
-1. Ouvrez **Factures** et choisissez **Facture client sans mois**.
+1. Ouvrez **Factures**, touchez **Nouvelle** et choisissez **Facture de biens ou de services**. L’autre choix, **Facture du mois d’un membre**, concerne un mois de réservations et de services ; si votre entreprise ne peut utiliser que l’un des deux, il s’ouvre directement.
 2. Choisissez le **client**. La liste montre d'abord vos clients à facturer, puis les membres ; à partir de huit noms, vous pouvez chercher par nom ou par ville. **Nouveau client**, la dernière ligne, en ajoute un et revient avec lui déjà choisi. Le nom, l'adresse et le numéro de TVA figurent ensuite sous le champ, puis sur la facture vérifiée ; **Modifier** ouvre la fiche d'où ils viennent. Indiquez ensuite la date de la prestation et l'échéance.
-3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres.
+3. Ajoutez les lignes : une description, une quantité, une unité et un prix. Choisir un article du catalogue est facultatif : une prestation ponctuelle s'écrit en toutes lettres. Un article apporte son prix, **Le prix est TTC** et son taux. Sous le prix figure son origine : **Prix négocié** avec ce client, ou **Prix catalogue**.
 4. Choisissez **Vérifier la facture**. L'aperçu montre les montants et la taxe exactement comme ils seront émis, ou ce qui manque encore.
 5. Choisissez **Émettre la facture** pour confirmer. La facture est numérotée, conservée telle qu'émise et ouverte.
 
 **Bon à savoir**
 
+- Un autre client ou une autre date de prestation apporte le prix qui vaut pour eux. Un prix que vous avez saisi reste, tout comme le prix d’un brouillon enregistré. Un prix qui n’a pas pu être lu est signalé sous le prix.
+- Le taux de TVA montre toujours son chiffre et son origine : l’article, le service ou le taux habituel de l’entreprise. Une entreprise qui ne facture pas de TVA ne voit aucun taux, seulement le motif en vigueur.
+- La liste **Unité** contient les unités de votre entreprise et, avec elles, heure, jour, semaine, mois, année et forfait. Une nouvelle ligne commence à la pièce.
+- Le prix convenu avec un client est lu si l’entreprise utilise les devis ou les commandes ; sinon la ligne prend le prix catalogue.
 - Le même champ client figure sur un devis et sur une commande. Un **Client sans nom** n'a pas encore de nom : choisissez-le, et sa fiche s'ouvre pour que vous puissiez le saisir.
 - La facture n'a pas de mois de facturation : une seconde facture distincte du même client le même mois est sa propre facture, et la facture mensuelle, s'il y en a une, reste intacte.
 - Les montants et la taxe sont toujours calculés par le serveur, jamais repris de l'écran ; le prix est dans la devise de l'établissement.
@@ -5257,7 +5261,7 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose **Les miennes** que si vous gardez une salle. Les flèches passent à un autre jour.
 2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
-4. Quand une personne vient sans réservation, touchez **Ajouter une personne sur place**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. Touchez **Ajouter et pointer** : la personne est inscrite à la séance et pointée en une fois.
+4. Quand une personne vient sans réservation, ou veut une place dans une séance à venir, touchez **Ajouter un client**. Saisissez au moins deux lettres de son nom et choisissez-la, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**. La fiche dit ce qui se passe maintenant et ce qui paie. Dès que le pointage est ouvert, touchez **Ajouter et pointer** : la personne est inscrite et pointée en une fois. Avant, qui réserve pour les clients touche **Réserver** ; si le cours est complet, **Mettre en liste d’attente**.
 
 **Bon à savoir**
 
@@ -5357,17 +5361,20 @@ Acceptez ou refusez les demandes de participation à un cours qui attendent une 
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Un praticien réserve un rendez-vous pour un client depuis son téléphone, dans ses propres créneaux libres ; l'équipe en réserve un avec n'importe quel praticien.
+L'équipe inscrit n'importe quel client à un cours à venir, ou réserve un rendez-vous avec n'importe quel praticien ; un praticien réserve des rendez-vous pour ses clients dans ses propres créneaux libres.
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre.
-2. Saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
-3. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien.
-4. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
+1. Ouvrez **Liste d'appel** et touchez **Réserver pour un client** dans la barre. Les prestations se trouvent sous **Cours** et **Rendez-vous**.
+2. Pour un cours, touchez-le, puis l'une de ses dates à venir : chacune montre combien de places sont prises. Choisissez le client ou touchez **Nouveau client**, lisez ce qui se passe et ce qui paie, puis touchez **Réserver**.
+3. Pour un rendez-vous, saisissez au moins deux lettres du nom du client et choisissez-le, ou touchez **Nouveau client** et saisissez un **Prénom** et un **Nom**.
+4. Sous **Quoi**, choisissez la prestation ; sous **Avec qui**, le praticien. Choisissez un **Jour**, puis l'un des **Créneaux libres**, et touchez **Réserver**.
 
 **Bon à savoir**
 
+- Inscrire un client à un cours demande le droit **Gérer les réservations des autres** ou **Gérer les services et forfaits**.
+- Avant de réserver, la fiche nomme la carte ou l'abonnement qui paie, ou le montant qui reste à régler. Un cours complet met le client en liste d'attente, ce qui ne prend rien sur une carte.
+- Une réservation n'est pas une visite : le client compte comme présent à partir du pointage.
 - Il vous faut le droit **Réserver des rendez-vous pour mes clients** pour réserver avec vous-même comme praticien, ou **Gérer les réservations des autres** ou **Gérer les services et forfaits** pour réserver avec n'importe quel praticien. Personne n'a le premier par défaut ; un propriétaire le donne dans la gestion des rôles.
 - Avec le droit pour vos propres clients, vous seul êtes proposé sous **Avec qui**, et le serveur refuse tout autre praticien : « Vous ne pouvez réserver que vos propres rendez-vous. »
 - La recherche montre seulement des noms, avec la dernière fois que vous avez eu le client en séance. Elle ne montre ni solde ni dossier client.

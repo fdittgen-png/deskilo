@@ -24,6 +24,7 @@ import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
+export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
 export '../data/in_memory_my_sessions.dart' show InMemoryMySessions; // #3634
 export '../data/in_memory_place_payments.dart' show InMemoryPlacePayments; // what paid the places of the Demo's rosters
 export '../data/in_memory_practitioner_engagements.dart' show InMemoryPractitionerEngagements; // #4352
@@ -65,6 +66,7 @@ export '../domain/session_roster_refusal.dart' show SessionRosterRefusal; // #36
 export '../domain/session_timetable.dart' show TimetableEntry;
 export 'class_directory_provider.dart';
 export 'class_price_providers.dart' show ClassPrice, ClassPricePort, InMemoryClassPrices, classPricePortProvider;
+export 'client_booking_providers.dart' show clientBookingPortProvider;
 export 'my_sessions_providers.dart' show mySessionBookingPortProvider, mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart'
     show appointmentPortProvider, appointmentReassignPortProvider, sessionBookingPortProvider, sessionClientsPortProvider;

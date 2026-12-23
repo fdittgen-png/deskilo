@@ -7,14 +7,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/amount_input.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart' show FormGap;
 import '../../domain/line_variant.dart';
 import '../../providers/item_variants_provider.dart';
-import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import 'line_pricing.dart';
 import 'standalone_line_form.dart';
 
@@ -27,7 +24,7 @@ class LineVariantField extends ConsumerWidget {
   final bool enabled;
   final VoidCallback onChanged;
 
-  /// The configured prices of a quotation's or an order's lines; null on an invoice.
+  /// The configured prices of the document's lines; null: none are asked for.
   final LinePricing? pricing;
 
   @override
@@ -52,18 +49,7 @@ class LineVariantField extends ConsumerWidget {
             ? (id) {
                 final picked = variants.where((v) => v.id == id).firstOrNull;
                 form.variantId = picked?.id;
-                if (pricing case final prices?) {
-                  unawaited(prices.ask(form));
-                  onChanged();
-                  return;
-                }
-                final cents = picked?.priceCents;
-                final typed = form.price.text.trim();
-                if (cents != null && (typed.isEmpty || typed == form.autoPrice)) {
-                  final text = amountInputText(cents, currency: ref.read(invoicingBusinessProvider).currency, locale: appFormatOf(context).locale);
-                  form.price.text = text;
-                  form.autoPrice = text;
-                }
+                if (pricing case final prices?) unawaited(prices.ask(form));
                 onChanged();
               }
             : null,

@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/unit_line_prices.dart';
+
 const _mugs = InvoiceGoodsItem(id: 'item-mugs', name: 'Mugs', unit: 'piece');
 const _piece = LineUnit(code: 'piece', label: 'Piece');
 const _box = LineUnit(code: 'box', label: 'Box');
@@ -27,6 +29,10 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final w = _World()..converts = converts;
+  late BuildContext editor;
+  VoidCallback rebuild = () {};
+  final pricing = unitLinePrices(const {'box': '12', 'piece': '1'}, context: () => editor, changed: () => rebuild());
+  addTearDown(pricing.close);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -44,10 +50,6 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
               return true;
             },
           ),
-        itemUnitPriceProvider.overrideWith((ref, key) async => switch (key.unit) {
-          'box' => 1200,
-          _ => 100,
-        }),
       ],
       child: MaterialApp(
         locale: const Locale('en'),
@@ -56,15 +58,20 @@ Future<_World> _pump(WidgetTester tester, StandaloneLineForm form, Size size, {b
         home: Scaffold(
           body: SingleChildScrollView(
             child: StatefulBuilder(
-              builder: (c, setState) => StandaloneLineEditor(
-                index: 0,
-                form: form,
-                rates: const [],
-                goods: const [_mugs],
-                workspaceId: 'ws',
-                onChanged: () => setState(() {}),
-                onRemove: null,
-              ),
+              builder: (c, setState) {
+                editor = c;
+                rebuild = () => setState(() {});
+                return StandaloneLineEditor(
+                  index: 0,
+                  form: form,
+                  rates: const [],
+                  goods: const [_mugs],
+                  workspaceId: 'ws',
+                  pricing: pricing,
+                  onChanged: rebuild,
+                  onRemove: null,
+                );
+              },
             ),
           ),
         ),

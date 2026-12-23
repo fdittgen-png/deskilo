@@ -41,6 +41,12 @@ class InMemoryPlacePayments {
     if (payment?.paidBy?.kind == PlacePaidKind.pass) sold(memberId, 1);
   }
 
+  /// What a place in [sessionId] costs; 0 for a free class.
+  int priceOf(String sessionId) => _prices[sessionId] ?? 0;
+
+  /// How many classes [memberId] has left on what they hold.
+  int leftOf(String? memberId) => _passes[memberId] ?? 0;
+
   /// Whether [memberId] holds a class that would pay a place.
   bool holds(String memberId) => (_passes[memberId] ?? 0) > 0;
 

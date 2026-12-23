@@ -19,7 +19,7 @@ import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/vat_rates_in_force.dart';
-import '../../providers/credit_providers.dart' show businessChargesVatProvider;
+import '../../providers/credit_providers.dart' show businessChargesVatProvider, businessNoVatProvider;
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
@@ -157,6 +157,7 @@ class DocumentComposer extends ConsumerWidget {
     this.lineFacts,
     this.lineFields,
     this.pricing,
+    this.priceFacts,
     this.dateField,
   });
 
@@ -191,8 +192,11 @@ class DocumentComposer extends ConsumerWidget {
   /// none.
   final Widget? Function(int index, StandaloneLineForm line)? lineFields;
 
-  /// The configured prices of the lines of a quotation or an order; null on an invoice, whose lines have none.
+  /// The configured prices of the document's lines; null: none are asked for.
   final LinePricing? pricing;
+
+  /// Where the price of each line comes from, shown under the price; null where [lineFacts] says it.
+  final LineFactsOf<StandaloneLineForm>? priceFacts;
 
   /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
   /// none.
@@ -204,6 +208,14 @@ class DocumentComposer extends ConsumerWidget {
     final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
         .inForceOr(draft.lines.map((line) => line.rateId));
     return ref.watch(businessChargesVatProvider) ? rates : const [];
+  }
+
+  /// Why the business charges no VAT, in its own legal wording where it has one; null when it charges it.
+  String? _noVat(BuildContext context, WidgetRef ref) {
+    final untaxed = ref.watch(businessNoVatProvider);
+    if (untaxed == null) return null;
+    if (untaxed.wording.isNotEmpty) return untaxed.wording;
+    return untaxed.exempt ? context.l10n.documentNoVatExempt : context.l10n.documentNoVatNotSubject;
   }
 
   /// Who the document is for: the shared customer field. A new document starts here.
@@ -230,6 +242,7 @@ class DocumentComposer extends ConsumerWidget {
     final l = context.l10n;
     final p = words.keyPrefix;
     final rates = _ratesOffered(ref);
+    final noVat = _noVat(context, ref);
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
     final goods = featureOn(keys, 'stockManagement', byDefault: false)
@@ -327,6 +340,8 @@ class DocumentComposer extends ConsumerWidget {
             units: units,
             workspaceId: workspaceId,
             pricing: pricing,
+            priceFacts: priceFacts?.call(line) ?? const [],
+            noVat: noVat,
             enabled: !locked,
             onChanged: onChanged,
             onRemove: draft.lines.length > 1

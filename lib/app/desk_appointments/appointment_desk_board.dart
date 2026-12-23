@@ -3,13 +3,11 @@
 // The appointments at the desk: the day or the week with one column per practitioner the caller may book with, the
 // hours down, the appointments drawn where they fall. An appointment tapped opens beside the grid; a practitioner's free
 // time tapped opens "book for a client" in the panel, on that practitioner, day and time. The free times and every rule
-// are the server's: the panel offers the free times it computes, and books through the one command a phone uses. On a
-// phone (below a large window) the way to book for a client stays the page it was.
+// are the server's: the panel offers the free times it computes, and books through the one command a phone uses. The
+// page that books for a client shows it from a large window on.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/help/help_anchors.dart';
-import '../../core/help/help_dot.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/i18n/week_start.dart';
@@ -20,15 +18,11 @@ import '../../core/time/clock.dart';
 import '../../core/time/day_axis.dart';
 import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_calendar.dart';
-import '../../core/ui/adaptive/window_class.dart';
 import '../../core/ui/async_read_body.dart';
-import '../../core/ui/kit/page_bar.dart';
-import '../../core/ui/loading_view.dart';
 import '../../features/sessions/domain/appointment_reassign.dart';
 import '../../features/sessions/domain/appointments.dart';
 import '../../features/sessions/domain/session_booking.dart';
 import '../../features/sessions/domain/session_plan.dart';
-import '../../features/sessions/presentation/appointment_booking_screen.dart';
 import '../../features/sessions/presentation/appointment_picker.dart' show AppointmentDeskStart;
 import '../../features/sessions/presentation/appointment_reassign_sheet.dart';
 import '../../features/sessions/providers/session_booking_providers.dart';
@@ -38,26 +32,34 @@ import '../desk_calendar/desk_calendar.dart' show DeskView, deskSpanOf, shiftDes
 import '../desk_planner/desk_planner_grid.dart';
 import 'appointment_desk_panes.dart';
 
-/// The page that books an appointment for a client, in the window's posture: the grid of appointments with its panel at
-/// the desk, the booking page on a phone.
-class AppointmentForClientPage extends StatelessWidget {
-  const AppointmentForClientPage({super.key});
+/// The appointments of [services] by practitioner at the desk, with the panel beside them.
+class AppointmentDeskBoard extends ConsumerStatefulWidget {
+  const AppointmentDeskBoard({
+    required this.workspaceId,
+    required this.calendar,
+    required this.services,
+    this.first,
+    this.aside,
+    super.key,
+  });
+
+  final String workspaceId;
+  final WorkspaceCalendar calendar;
+
+  /// What the caller may book for a client.
+  final List<AppointmentService> services;
+
+  /// Opens with the panel that books this service, on today; null opens without it.
+  final AppointmentService? first;
+
+  /// What stands beside the grid while no panel does, given the way to book a service there; null for nothing.
+  final Widget Function(BuildContext context, ValueChanged<AppointmentService> book)? aside;
 
   @override
-  Widget build(BuildContext context) => WindowClass.of(context).atLeast(WindowClass.large)
-      ? const AppointmentDeskPage()
-      : const AppointmentBookingScreen(forClient: true);
+  ConsumerState<AppointmentDeskBoard> createState() => _AppointmentDeskBoardState();
 }
 
-/// The appointments by practitioner at the desk, with the panel beside them.
-class AppointmentDeskPage extends ConsumerStatefulWidget {
-  const AppointmentDeskPage({super.key});
-
-  @override
-  ConsumerState<AppointmentDeskPage> createState() => _AppointmentDeskPageState();
-}
-
-class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
+class _AppointmentDeskBoardState extends ConsumerState<AppointmentDeskBoard> {
   /// The day the period is anchored on; null: today on the business's calendar.
   DateTime? _anchor;
   DeskView _view = DeskView.week;
@@ -66,12 +68,16 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
   AppointmentDeskStart? _booking;
   BookableSession? _opened;
 
+  /// The service the panel starts on; null: the first one the practitioner tapped gives.
+  late AppointmentService? _first = widget.first;
+
   /// Each tap opens the panel afresh, so the picker starts again on what was tapped.
   int _opening = 0;
 
   /// Shows [booking] or [opened] in the panel; neither closes it. A booking starts the picker afresh.
-  void _panel({AppointmentDeskStart? booking, BookableSession? opened}) => setState(() {
+  void _panel({AppointmentDeskStart? booking, BookableSession? opened, AppointmentService? first}) => setState(() {
     if (booking != null) _opening++;
+    _first = first;
     _booking = booking;
     _opened = opened;
   });
@@ -101,31 +107,24 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
-    final calendar = ref.watch(readyWorkspaceContextProvider)?.calendar;
-    return Scaffold(
-      appBar: pageBar(
-        context,
-        title: l10n.appointmentForClientAction,
-        actions: [HelpDot(l10n.appointmentForClientAction, anchor: HelpAnchor.sessionBookForClient)],
-      ),
-      body: workspaceId == null || calendar == null
-          ? const LoadingView()
-          : AsyncReadBody(
-              value: ref.watch(bookForClientOptionsProvider(workspaceId)),
-              onRetry: () => ref.invalidate(bookForClientOptionsProvider(workspaceId)),
-              data: (services) => services.isEmpty
-                  ? Center(
-                      child: Text(l10n.appointmentForClientNoServices, key: const ValueKey('appointment-no-services')),
-                    )
-                  : _body(context, workspaceId, calendar, services),
-            ),
-    );
+  void initState() {
+    super.initState();
+    if (widget.first == null) return;
+    _booking = AppointmentDeskStart(day: _today(), onBooked: _close);
   }
 
-  Widget _body(BuildContext context, String workspaceId, WorkspaceCalendar calendar, List<AppointmentService> services) {
+  /// Today on the business's calendar.
+  DateTime _today() => widget.calendar.dateOf(ref.read(clockProvider).now());
+
+  /// Opens the panel on [service], on the day shown.
+  void _bookService(AppointmentService service) => _panel(
+    booking: AppointmentDeskStart(day: _anchor ?? _today(), onBooked: _close),
+    first: service,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final AppointmentDeskBoard(:workspaceId, :calendar, :services) = widget;
     final today = calendar.dateOf(ref.watch(clockProvider).now());
     final anchor = _anchor ?? today;
     final span = deskSpanOf(_view, anchor, weekStartOf(ref.watch(appFormatProvider)));
@@ -143,7 +142,7 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
         child: AppointmentDeskBooking(
           key: ValueKey('appointment-desk-booking-$_opening'),
           workspaceId: workspaceId,
-          services: services,
+          services: [?_first, for (final s in services) if (s.id != _first?.id) s],
           start: start,
         ),
       ),
@@ -162,7 +161,7 @@ class _AppointmentDeskPageState extends ConsumerState<AppointmentDeskPage> {
               : null,
         ),
       ),
-      _ => null,
+      _ => widget.aside?.call(context, _bookService),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

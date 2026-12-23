@@ -58,4 +58,16 @@ enum SessionRosterRefusal {
       });
 
   static final _reasonInText = RegExp(r'"reason"\s*:\s*"(\w+)"');
+
+  /// When the check-in opens, as the detail of a [tooEarly] refusal says; null when it does not, or for another reason.
+  static DateTime? opensAtOf(Object? details) => ofDetails(details) != tooEarly
+      ? null
+      : DateTime.tryParse(switch (details) {
+          final Map<Object?, Object?> map =>
+            JsonReader.of(map, context: 'session_roster_refusal').textOrAbsent('opens_at') ?? '',
+          final String text => _opensInText.firstMatch(text)?.group(1) ?? '',
+          _ => '',
+        });
+
+  static final _opensInText = RegExp(r'"opens_at"\s*:\s*"([^"]+)"');
 }

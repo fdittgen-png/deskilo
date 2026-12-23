@@ -30,7 +30,7 @@ class HostSessionBooking implements SessionBookingPort {
       _on((port) => port.upcoming(workspaceId, from: from, to: to));
 
   @override
-  Future<Map<String, String>> teachers(String workspaceId) => _on((port) => port.teachers(workspaceId));
+  Future<Map<String, SessionTeacher>> teachers(String workspaceId) => _on((port) => port.teachers(workspaceId));
 
   @override
   Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId) =>

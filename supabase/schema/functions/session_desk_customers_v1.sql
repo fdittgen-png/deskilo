@@ -37,7 +37,7 @@ begin
                                       from public.session_bookings b
                                       join public.sessions s on s.id = b.session_id
                                      where b.workspace_id = p_workspace_id and b.member_id = m.id
-                                       and b.state = 'attended' and s.starts_at < now()),
+                                       and b.state = 'attended'),
                      'late_cancellations', (select count(*)
                                               from public.session_bookings b
                                              where b.workspace_id = p_workspace_id and b.member_id = m.id
@@ -69,7 +69,9 @@ begin
               cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
                                            as name) n
              where m.workspace_id = p_workspace_id and m.status = 'active'
-               and (exists (select 1 from public.session_bookings b
+               -- a client made at the desk is one from the start, before any booking or pass
+               and ((m.origin = 'guest' and m.managed_by is not null)
+                    or exists (select 1 from public.session_bookings b
                              where b.workspace_id = p_workspace_id and b.member_id = m.id)
                     or exists (select 1 from public.session_entitlements e
                                 where e.workspace_id = p_workspace_id and e.member_id = m.id
@@ -90,7 +92,7 @@ begin
                                       join public.session_practitioners p on p.id = s.practitioner_id
                                      where b.workspace_id = p_workspace_id and b.member_id = m.id
                                        and p.member_id = v_me
-                                       and b.state = 'attended' and s.starts_at < now())) as row
+                                       and b.state = 'attended')) as row
               from public.members m
               cross join lateral (select coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, '')
                                            as name) n

@@ -91,7 +91,9 @@ if ! tl=$(BASE=$mb HEAD=$sha bash scripts/tool_lines_check.sh 2>&1); then
   echo "preview: an attribution line in a commit message; nothing dispatched:" >&2; echo "$tl" | head -8 >&2; exit 3
 fi
 if gl=$(command -v gitleaks); then
-  GITLEAKS_BIN=$gl bash scripts/secret_scan.sh "$mb" "$sha" > "$work/secrets" 2>&1 \
+  # 22 Dec: the item's own commits only (0.1 s). The scan of the whole tree took 37 s and four cores before every check, for
+  # files int has had scanned already; CI still scans the whole tree of every item.
+  "$gl" git . --config .gitleaks.toml --redact=100 --no-banner --ignore-gitleaks-allow --log-opts="--text $mb..$sha" > "$work/secrets" 2>&1 \
     || { echo "preview: the secret scan found something; nothing dispatched:" >&2; grep -vE '^[[:space:]]*$' "$work/secrets" | tail -15 >&2; exit 3; }
 fi
 # After regen.sh: the test tool leaves a folder in the worktree while it runs, which regen.sh would count as a change.
