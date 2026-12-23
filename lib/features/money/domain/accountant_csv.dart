@@ -239,13 +239,25 @@ String buildAccountantCsv({
       // no ledger to protect, and hiding them would leave an invoice
       // looking unpaid when someone is mid-validation on it.
       _accountantCsvText(match?.status),
-      _accountantCsvText(match?.note),
+      _accountantCsvText(match == null ? null : _paymentNote(match, invoice.currency)),
       _accountantCsvText(_taxComponentsJson(invoice)),
       for (final key in taxKeys)
         _amountText(taxes[invoice.id]![key] ?? 0, invoice.currency),
     ].join(','));
   }
   return buffer.toString();
+}
+
+/// The note of [match]; for a credit note that was paid back in parts or kept as credit it says each part after it, its
+/// day, its amount and whether it was kept: the amount and the day beside it are the sum and the last day.
+String _paymentNote(InvoiceMatch match, String currency) {
+  final parts = match.refunds;
+  if (parts.length < 2 && !parts.any((r) => r.keptAsCredit)) return match.note;
+  return [
+    if (match.note.isNotEmpty) match.note,
+    for (final r in parts)
+      '${isoDay(r.paidAt)} ${_amountText(r.amountCents, currency)}${r.keptAsCredit ? ' kept as credit' : ''}',
+  ].join('; ');
 }
 
 /// 5 -> 5, 9.975 -> 9.975.

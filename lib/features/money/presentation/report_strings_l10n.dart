@@ -9,6 +9,7 @@ import '../../../core/i18n/rate_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/payment_method.dart';
+import 'invoicing/credit_note_words.dart';
 import 'payment_method_labels.dart';
 import 'quotes/quote_text.dart' show composerUnitQuantity;
 
@@ -25,6 +26,7 @@ ReportStrings reportStringsOf(
     localeName: l10n.localeName,
     dateLocale: dateLocale,
     formatLocale: formatLocale,
+    correctionReasonLine: (reason) => l10n.creditReasonPrinted(creditNoteReasonText(l10n, reason)),
     paymentTermsDefault: l10n.invoiceLegalPaymentTermsDefault,
     latePenaltyDefault: l10n.invoiceLegalLatePenaltyDefault,
     recoveryDefault: l10n.invoiceLegalRecoveryDefault,

@@ -436,6 +436,57 @@ class FakeEventRepository implements EventRepository {
 
   var _nextEventId = 1;
 
+  /// Whether a payout of the credit note [invoiceId] waits for its decision.
+  bool refundWaits(String invoiceId) => events.any(
+    (e) =>
+        e.type == EventType.refund &&
+        e.status == EventStatus.pending &&
+        e.payload['invoice_id'] == invoiceId,
+  );
+
+  /// Files the request to pay a credit note back with its [payload]; answers its id.
+  String requestRefund({
+    required String workspaceId,
+    required String subjectMemberId,
+    required DateTime at,
+    required Map<String, Object?> payload,
+  }) => _file(EventType.refund, 'refund', workspaceId, subjectMemberId, at, payload);
+
+  /// Files the request that decides a part of a credit note that was recorded and waits, with its [payload]; answers
+  /// its id.
+  String requestRefundPart({
+    required String workspaceId,
+    required String subjectMemberId,
+    required DateTime at,
+    required Map<String, Object?> payload,
+  }) => _file(EventType.invoicePayment, 'invpay', workspaceId, subjectMemberId, at, payload);
+
+  /// Files a waiting request of [type] by the person who acts; its id starts with [prefix].
+  String _file(
+    EventType type,
+    String prefix,
+    String workspaceId,
+    String subjectMemberId,
+    DateTime at,
+    Map<String, Object?> payload,
+  ) {
+    final id = '$prefix-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: id,
+        workspaceId: workspaceId,
+        type: type,
+        action: EventAction.created,
+        actorMemberId: respondingMemberId,
+        subjectMemberId: subjectMemberId,
+        payload: payload,
+        status: EventStatus.pending,
+        createdAt: at,
+      ),
+    );
+    return id;
+  }
+
   @override
   Future<String> requestInvoiceWriteoff(
     String invoiceId, {

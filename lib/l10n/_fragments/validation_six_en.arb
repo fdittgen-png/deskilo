@@ -10,7 +10,7 @@
   },
   "eventTypeRefund": "Refund",
   "@eventTypeRefund": {
-    "description": "#982 validation domains: eventTypeRefund"
+    "description": "Refund: a kind of request to validate, of note reference and of accounting entry"
   },
   "eventTypeMemberStatusChange": "Membership change",
   "@eventTypeMemberStatusChange": {

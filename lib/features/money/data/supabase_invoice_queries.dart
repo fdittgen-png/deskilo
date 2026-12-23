@@ -149,6 +149,19 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
   }
 
   @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async => creditNoteRefundsByNote([
+    for (final row in await fetchAllPages(
+      table: 'credit_note_refunds',
+      build: () => _client
+          .from('credit_note_refunds')
+          .select('id, invoice_id, amount_cents, paid_at, created_datetime, way, note, status, by_name')
+          .eq('workspace_id', workspaceId)
+          .order('id', ascending: true),
+    ))
+      creditNoteRefundOf(JsonReader(row, context: 'credit_note_refunds')),
+  ]);
+
+  @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(
     String workspaceId,
   ) async {

@@ -24,7 +24,7 @@ Sie möchten wissen, bevor Sie sich darauf verlassen, welche Rechnungen DesKilo 
 
 | Situation | In der App | Außerhalb der App |
 |---|---|---|
-| Ein Space in Frankreich oder Deutschland, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
+| Ein Space in der Europäischen Union, im Vereinigten Königreich, in der Schweiz oder in Kanada, umsatzsteuerpflichtig oder außerhalb des Anwendungsbereichs der Umsatzsteuer | Rechnungen ausgestellt, nummeriert, versendet und verfolgt | — |
 | Ein Platz, ein Büro oder ein Raum, für jeden Kunden, auch im Ausland | Mit Ihrer Umsatzsteuer ausgestellt: Ort der Leistung ist das Gebäude | — |
 | Ein Space in einem anderen Land | Buchungen, Abrechnungen und Zahlungen | Die Rechnungen, mit Ihrer Steuerberatung |
 | Das steuerbefreite Regime | — | Die Rechnungen, mit Ihrer Steuerberatung |
@@ -308,7 +308,7 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 - Nicht der Umsatzsteuer unterliegend: Es wird keine Umsatzsteuer-ID gedruckt; die Registernummer identifiziert Sie.
 - Unter der Grenze für Kleinunternehmer: Ihre Umsatzsteuer-ID, falls Sie eine haben, sonst Ihre Registernummer. Berechnen Sie Umsatzsteuer, wird Ihre Umsatzsteuer-ID verlangt.
 - Die Wahl des Regimes ist eine steuerliche Entscheidung, keine Software-Einstellung. Klären Sie sie mit Ihrer Buchhaltung, bevor Sie Rechnungen ausstellen.
-- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in Frankreich oder Deutschland, an inländische Kunden, gleich welche der drei Antworten Sie geben.
+- In dieser Version stellt die App Rechnungen selbst aus, für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada, an inländische Kunden, gleich welche der drei Antworten Sie geben. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. Anderswo führen Sie die Kontoauszüge hier weiter und stellen Rechnungen außerhalb der App aus.
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
@@ -1019,8 +1019,8 @@ Sie stellen einem Mitglied einen Monat in Rechnung.
 
 - Rechnungen werden aus erfassten Daten abgeleitet und lassen sich nicht von Hand zusammenstellen. Die letzte Zeile ist der **Saldo**.
 - Ein Monat kann pro Mitglied nur einmal abgerechnet werden, und bei einem laufenden Monat werden Sie gewarnt, dass sich Positionen ändern können.
-- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das Frankreich oder Deutschland sein muss).
-- In dieser Version ist das Ausstellen in der App für Spaces in Frankreich oder Deutschland möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
+- Fehlt eine erforderliche Angabe, listet **Vor der Ausstellung bitte ergänzen** sie auf (Adresse, Umsatzsteuer-ID, Befreiungsgrundlage, Steuersatz; auch das Land des Space, das ein Mitgliedstaat der Europäischen Union, das Vereinigte Königreich, die Schweiz oder Kanada sein muss).
+- In dieser Version ist das Ausstellen in der App für Spaces in den Mitgliedstaaten der Europäischen Union, im Vereinigten Königreich, in der Schweiz und in Kanada möglich, auch für Kunden im Ausland: Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt. Ausfuhrrechnungen, Rechnungen an befreite Käufer und eine Steuerschuldnerschaft des Empfängers ohne gültige VIES-Prüfung werden außerhalb der App mit Ihrer Buchhaltung ausgestellt, und eine allgemeine Dienstleistung an einen Kunden im Ausland braucht zuerst dessen Kundeneigenschaft (Unternehmer oder Verbraucher).
 - Eine ausgestellte Rechnung ist signiert und unveränderlich.
 
 **Siehe auch:** [Monatsabschluss-Assistent](help:user.invoicing.wizard)
@@ -1081,7 +1081,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
 3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
-4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Erstattung erfassen**.
+4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
 **Gut zu wissen**
@@ -1188,12 +1188,12 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 1. Suchen Sie in der [Rechnungsstellung](app:/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Ansehen**.
 2. Tippen Sie auf den Kunden und dann auf die Gutschrift: Dort steht **Erstattung offen** und **Der Betrieb schuldet diese Erstattung**.
-3. Zahlen Sie dem Kunden den Betrag aus, tippen Sie dann auf **Erstattung erfassen** und bestätigen Sie.
+3. Tippen Sie auf **Zurückzahlen**, prüfen Sie Betrag, Tag und Art, und tippen Sie dann auf **Zurückzahlen**. [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) erklärt das Formular.
 
 **Gut zu wissen**
 
 - Eine Gutschrift zählt nie zu **Offen an Sie**.
-- Einmal erfasst, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
+- Ist alles zurückgezahlt, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month)
 

@@ -142,6 +142,7 @@ class Posting {
     required this.lines,
     this.valueDate,
     this.bankReference = '',
+    this.part = 1,
   });
 
   final PostingJournal journal;
@@ -159,6 +160,10 @@ class Posting {
 
   /// The reference the bank gave that line; '' when there is none.
   final String bankReference;
+
+  /// Which part of a credit note's refund the entry books, counted as the
+  /// parts were recorded; 1 on every other entry.
+  final int part;
 
   /// Debits equal credits, exactly.
   bool get balanced {
@@ -239,6 +244,7 @@ PostingBlocker _blockerFromJson(JsonReader r) {
   final documentNumber = r.string('document_number');
   final valueDate = r.dateTimeOrNull('value_date');
   final bankReference = r.stringOr('bank_reference');
+  final part = r.intOrNull('part') ?? 1;
   final lines = [
     for (final l in r.list('lines'))
       _lineFromJson(JsonReader.of(l, context: 'posting line'), currency, original),
@@ -260,6 +266,7 @@ PostingBlocker _blockerFromJson(JsonReader r) {
       documentNumber: documentNumber,
       valueDate: valueDate,
       bankReference: bankReference,
+      part: part,
       lines: [for (final l in lines) l!],
     ),
     document: documentId,

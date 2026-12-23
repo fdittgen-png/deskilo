@@ -28,6 +28,8 @@ import '../features/money/domain/line_unit.dart';
 import '../features/money/domain/line_variant.dart';
 import '../features/money/domain/supplier_item_terms.dart';
 import '../features/money/presentation/expense_category_names.dart';
+import '../features/money/presentation/invoicing/credit_goods_places_seam.dart';
+import '../features/money/presentation/invoicing/credit_notes_off_seam.dart';
 import '../features/money/presentation/note_money_records_of_money.dart';
 import '../features/money/presentation/purchase_order_stock_seam.dart';
 import '../features/money/presentation/screens/tax_reference_screen.dart';
@@ -53,6 +55,7 @@ import '../features/stock/domain/group_unit_defaults.dart';
 import '../features/stock/domain/stock_config.dart' show ItemUnitsChange, OwnUnit, StockItemConfig, StockUnitDraft, UnitChange, stockAddressJoint;
 import '../features/stock/domain/unit_conversions.dart';
 import '../features/stock/domain/workspace_units.dart';
+import '../features/stock/presentation/credit_goods_places_impl.dart';
 import '../features/stock/presentation/purchase_order_stock_seam_impl.dart';
 import '../features/stock/presentation/stock_event_names.dart';
 import '../features/stock/providers/stock_providers.dart';
@@ -69,6 +72,7 @@ import '../features/workspace/providers/setting_places_provider.dart';
 import '../features/workspace/providers/setting_services_provider.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import 'billing_place_tariffs.dart';
+import 'credit_note_switch_on.dart';
 import 'stock_expiry_print.dart';
 import 'stock_service_creator.dart';
 
@@ -107,6 +111,10 @@ final List<Override> featureSheetsFromApp = [
   placesInUseProvider.overrideWith((ref) async => (await ref.watch(levelsProvider.future)).length),
   // #4171 — what the stock adds to the order pane (money never imports it).
   purchaseOrderStockSeamProvider.overrideWithValue(const StockPurchaseOrderSeam()),
+  // Credit notes met while they are off are switched on from the invoice.
+  creditNotesSwitchOnProvider.overrideWithValue(switchCreditNotesOn),
+  // The places credited goods can be put at (money never imports the stock).
+  creditGoodsPlacesProvider.overrideWithValue(const StockCreditGoodsPlaces()),
   // #4916 — the places' own prices /billing lists, read from the plan (money never imports it).
   billingPlaceTariffsFromPlan,
   // #4964 — a bill's quantity read in its order line's unit by the business's general conversions (one step).

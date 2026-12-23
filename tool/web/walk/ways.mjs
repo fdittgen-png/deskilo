@@ -373,6 +373,42 @@ export async function readStatement(person, t, lines) {
   });
 }
 
+/**
+ * What [calls] asked of the server: how many they are, the seconds from the first one to the last answer, and what was
+ * asked, the most often asked first.
+ */
+export function costOf(calls) {
+  if (!calls.length) return { calls: 0, seconds: 0, asked: '' };
+  const from = Math.min(...calls.map((c) => c.at));
+  const to = Math.max(...calls.map((c) => c.at + c.ms));
+  const times = new Map();
+  for (const name of calls.map((c) => c.path.split('/').pop())) times.set(name, (times.get(name) ?? 0) + 1);
+  const asked = [...times].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : 1))
+    .map(([name, n]) => (n > 1 ? n + ' ' : '') + name).join(', ');
+  return { calls: calls.length, seconds: Math.round((to - from) / 100) / 10, asked };
+}
+
+/**
+ * Opens the page with the figures of the business and tells what one visit costs. The page reads each figure once and
+ * all its months in one call. It once read every month alone, made 214 calls and stood still after 29 seconds; from
+ * [most] calls on it fails, which some more lists on the page do not reach and one call per month does.
+ */
+export async function visitOverview(person, t, { most = 100 } = {}) {
+  const before = person.calls.length;
+  // the step ends when no call is open any more, so what is counted is the whole visit
+  await person.step('opens the Overview', async (app) => {
+    await app.tap(t('overviewTitle'), { exact: true });
+    await app.see(t('overviewAllIndicators'));
+  });
+  const { calls, seconds, asked } = costOf(person.calls.slice(before));
+  console.log('     Overview: ' + calls + ' calls to the server, ' + seconds + ' s: ' + asked);
+  await person.step('has its figures from a few calls', async () => {
+    if (calls > 0 && calls < most) return;
+    const cost = { expected: 'from 1 to ' + (most - 1) + ' calls', seen: calls + ' calls' };
+    throw Object.assign(new Error('expected ' + cost.expected + ', seen ' + cost.seen), cost);
+  });
+}
+
 /** Prepares the VAT return of this period and compares its two totals: [net] is what was sold before VAT, [vat] its VAT. */
 export async function expectVatReturn(person, t, { net, vat }) {
   await person.step('prepares the VAT return', async (app) => {

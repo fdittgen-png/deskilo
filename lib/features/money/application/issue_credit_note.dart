@@ -5,7 +5,6 @@
 // id, drawn when the person confirmed) is sent once; a lost answer is UNKNOWN,
 // and the only thing offered is to look for the receipt of THAT request. The
 // same request id never credits twice: the server answers the first credit.
-import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -20,14 +19,23 @@ final class CreditNoteAttempt {
     required this.invoiceId,
     required this.requestId,
     required this.lines,
+    this.reason,
+    this.goods,
   });
 
   final String workspaceId;
   final String invoiceId;
   final String requestId;
   final List<({String lineId, String quantity})> lines;
+
+  /// A code of [CreditNoteReason] or the person's own words; null: none given.
+  final String? reason;
+
+  /// Where the credited goods go; null: back where they came from.
+  final CreditNoteGoods? goods;
 }
 
+/// Previews and issues credit notes, and looks for a lost answer.
 class CreditNoteIssuance {
   const CreditNoteIssuance(this._commands, this._queries);
 
@@ -43,9 +51,28 @@ class CreditNoteIssuance {
           invoiceId: attempt.invoiceId,
           requestId: attempt.requestId,
           lines: attempt.lines,
+          reason: attempt.reason,
+          goods: attempt.goods,
         ),
         what: 'invoice credit note failed',
       );
+
+  /// The figures of a credit note over [lines] before it is issued, each of
+  /// them the server's; nothing is kept, so it may be asked again at any time.
+  Future<CommandOutcome<CreditNotePreview>> preview({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) => runCommand(
+    () => _commands.previewCreditNote(
+      workspaceId: workspaceId,
+      invoiceId: invoiceId,
+      lines: lines,
+      goods: goods,
+    ),
+    what: 'invoice credit note preview failed',
+  );
 
   /// Reads THAT request's receipt in [attempt]'s own workspace: the credit
   /// note when it exists, otherwise the same [unknown] it started from.
@@ -78,32 +105,4 @@ class CreditNoteIssuance {
       return CommandUnreached(appFailureFrom(e));
     }
   }
-}
-
-/// Why the server refused a credit note, as the sheet words it.
-enum CreditNoteRefusal {
-  /// A line was already credited meanwhile: less is left than was asked.
-  overLeft,
-
-  /// The invoice was marked erroneous meanwhile.
-  voided,
-
-  /// Credit notes are off for this business.
-  featureOff,
-
-  /// Anything else: the invoice is no longer one a credit note corrects.
-  other,
-}
-
-/// [refusal] in the sheet's terms (DKI01 with its details, DKI03).
-CreditNoteRefusal creditNoteRefusalOf(Refusal refusal) {
-  final details = refusal.details ?? '';
-  return switch (refusal.code) {
-    DkCode.dki03 => CreditNoteRefusal.voided,
-    DkCode.dki01 when details.contains('invoice_feature_disabled') =>
-      CreditNoteRefusal.featureOff,
-    DkCode.dki01 when details.contains('_quantity_over') =>
-      CreditNoteRefusal.overLeft,
-    _ => CreditNoteRefusal.other,
-  };
 }

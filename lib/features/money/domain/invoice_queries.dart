@@ -74,6 +74,10 @@ abstract interface class InvoiceQueries {
   /// quorum decides; a reject deletes the row (the invoice reopens).
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(String workspaceId);
 
+  /// The parts in which each credit note was paid back or kept as credit, by
+  /// credit note, the first day first; the waiting ones are among them.
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId);
+
   /// #2355 — invoiceId → every payment matched to it, one by one
   /// (`invoice_match_payments`, 0101): an invoice paid in instalments
   /// falls into as many VAT periods as it had payments on a receipts

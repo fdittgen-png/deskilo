@@ -4,7 +4,7 @@
 // and a supplier's bill typed by hand, whose VAT comes off what is due.
 import {
   addBankAccount, addCustomer, clock, createBusiness, expectVatReturn, findFeature, invoiceByQuote, invoiceNumber, open,
-  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity,
+  readStatement, reference, registerForVat, SAVE, signIn, startOver, switchOn, typeIdentity, visitOverview,
 } from '../ways.mjs';
 
 const BUSINESS = 'Cabinet Morel';
@@ -163,7 +163,7 @@ export default {
     // Without "Standalone invoices" an accepted quote cannot be invoiced, and only the sheet of that invoice says so.
     await switchOn(owner, t, ['featureBillingCustomersTitle', 'featureCustomerQuotesTitle',
       'featureStandaloneInvoicingTitle', 'featureInputVatTitle', 'featureAccountingBookTitle', 'featureBankImportTitle',
-      'featurePurchasesTitle', 'featureSupplyExpensesTitle']);
+      'featurePurchasesTitle', 'featureSupplyExpensesTitle', 'featureWorkspaceOverviewTitle']);
     await owner.measure('Legal identity', { fill: (app) => typeIdentity(app, t), button: t('commonSave') });
     await registerForVat(owner, t);
     await addCustomer(owner, t, {
@@ -177,6 +177,7 @@ export default {
     // Read before the payment, which adds entries of its own, and before the bill.
     await readJournal(owner, t);
     await bePaid(owner, t);
+    await visitOverview(owner, t); // here the business has sales, a payment and books: the page has figures to read
     // In France VAT on services falls due when they are paid, so the return holds both invoices only now.
     await expectVatReturn(owner, t, { net: NET, vat: VAT });
     await recordBill(owner, t);

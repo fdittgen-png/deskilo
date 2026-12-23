@@ -368,10 +368,6 @@
   "@noteRefValidation": {
     "description": "#842 - attach-menu entry: reference a validation"
   },
-  "noteRefRefund": "Refund",
-  "@noteRefRefund": {
-    "description": "#842 - label of a refund reference"
-  },
   "noteRefPickAlert": "Which alert?",
   "@noteRefPickAlert": {
     "description": "#842 - title of the alert picker"

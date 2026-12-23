@@ -24,7 +24,7 @@ You want to know, before you rely on it, which invoices DesKilo issues itself an
 
 | Situation | In the app | Outside the app |
 |---|---|---|
-| A space in France or Germany, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
+| A space in the European Union, the United Kingdom, Switzerland or Canada, VAT-registered or outside the scope of VAT | Invoices issued, numbered, sent and followed up | — |
 | A desk, an office or a room, whoever the customer is, also abroad | Issued with your VAT: the place of supply is the building | — |
 | A space in another country | Bookings, statements and payments | The invoices, with your accountant |
 | The VAT-exempt regime | — | The invoices, with your accountant |
@@ -308,7 +308,7 @@ You declare how your organisation stands with VAT. The choice decides which numb
 - Outside the scope of VAT: no VAT number is printed; the company registration number identifies you.
 - Below the limit for small businesses: your VAT number if you have one, otherwise your registration number. If you charge VAT, your VAT number is asked for.
 - Choosing the regime is a tax decision, not a software setting. Confirm it with your accountant before you issue invoices.
-- In this version the app issues invoices itself for workspaces in France or Germany, to domestic customers, whichever of the three answers you give.
+- In this version the app issues invoices itself for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, to domestic customers, whichever of the three answers you give. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. Elsewhere, keep statements here and issue invoices outside the app.
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
@@ -1019,8 +1019,8 @@ You invoice a member for a month.
 
 - Invoices are derived from tracked data and cannot be composed by hand. The bottom line is the **Balance due**.
 - A month can only be invoiced once per member, and a month still running warns you that positions may change.
-- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be France or Germany).
-- In this version, issuing in the app is available for workspaces in France or Germany, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
+- If a required detail is missing, **Complete these details before issuing** lists it (address, VAT number, exemption basis, VAT rate; also the workspace country, which must be a member state of the European Union, the United Kingdom, Switzerland or Canada).
+- In this version, issuing in the app is available for workspaces in the member states of the European Union, the United Kingdom, Switzerland and Canada, including for customers abroad: a desk, an office or a room carries your VAT wherever the customer lives. Export and exempt-buyer invoices, and a reverse charge without a valid VIES check, are issued outside the app with your accountant, and a general service to a customer abroad needs the customer's capacity (business or consumer) first.
 - An issued invoice is signed and immutable.
 
 **See also:** [Month-close wizard](help:user.invoicing.wizard)
@@ -1081,7 +1081,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](app:/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Record the refund**.
+4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
 **Good to know**
@@ -1188,12 +1188,12 @@ The business owes a customer money back on a credit note, and you record that it
 
 1. In [Invoicing](app:/invoices), find **Pay out refunds** in **To do** and tap **Review**.
 2. Tap the customer, then the credit note: it reads **Refund owed** and **The business owes this refund**.
-3. Pay the customer back, then tap **Record the refund** and confirm.
+3. Tap **Pay back**, check the amount, the day and the way, then tap **Pay back**. [Pay back a credit note](help:user.money.invoices.pay-back) explains the form.
 
 **Good to know**
 
 - A credit note is never counted in **Owed to you**.
-- Once recorded, the credit note reads **Refunded** and leaves **To do**.
+- Once everything is paid back, the credit note reads **Refunded** and leaves **To do**.
 
 **See also:** [Invoice the month](help:user.invoicing.month)
 

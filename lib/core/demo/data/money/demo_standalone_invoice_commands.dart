@@ -57,11 +57,28 @@ class DemoStandaloneInvoiceCommands extends DemoStandaloneBook
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
   }) => _credit.issue(
     workspaceId,
     invoiceId: invoiceId,
     requestId: requestId,
     lines: lines,
+    reason: reason,
+    goods: goods,
+  );
+
+  @override
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) async => _credit.preview(
+    workspaceId,
+    invoiceId: invoiceId,
+    lines: lines,
+    goods: goods,
   );
 
   /// #4561 -- the item and unit of an issued invoice's goods line, as its draft named them; null for another line.

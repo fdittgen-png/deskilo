@@ -9,10 +9,9 @@ import 'saf_t_line.dart';
 
 /// Which national declaration the file makes about itself (#669).
 ///
-/// One tree, two headers. Every SAF-T variant is a restriction of the
-/// same OECD structure, so a second builder would be a second place for
-/// the invoice mapping to drift — and the mapping is the part that has
-/// to agree with the document the customer holds.
+/// One tree, two headers. Every SAF-T variant is a restriction of the same OECD structure, so a second builder
+/// would be a second place for the invoice mapping to drift — and the mapping is the part that has to agree
+/// with the document the customer holds.
 enum SafTProfile {
   /// The OECD tree with `GeneralLedgerEntries` omitted, saying so in its
   /// own HeaderComment. Claims nothing national.
@@ -20,10 +19,9 @@ enum SafTProfile {
 
   /// Portugal, `TaxAccountingBasis = 'F'` — faturação.
   ///
-  /// This is NOT a partial version of the accounting variant. Portugal
-  /// defines 'F' for systems that issue invoices and keep no books, and
-  /// under 'F' the ledger sections are not merely tolerated as absent —
-  /// they are not part of the declaration at all.
+  /// This is NOT a partial version of the accounting variant. Portugal defines 'F' for systems that issue
+  /// invoices and keep no books, and under 'F' the ledger sections are not merely tolerated as absent — they
+  /// are not part of the declaration at all.
   ///
   /// What this file does NOT do is make its producer certified software.
   /// `SoftwareCertificateNumber` is written as 0, the defined value for
@@ -93,16 +91,19 @@ class SafTWriter {
     ..sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
   late final from = ordered.isEmpty ? createdAt : ordered.first.issuedAt;
   late final to = ordered.isEmpty ? createdAt : ordered.last.issuedAt;
-  // A voided invoice stays in the file (it happened) but carries no value.
+  // A voided invoice stays in the file, without value.
   late final live = ordered.where((i) => !i.isVoided).toList(growable: false);
   late final invoiceTotal = live.fold(0, (sum, i) => sum + i.totalCents);
   late final settled = [
     for (final invoice in ordered)
-      if (matches[invoice.id] case final InvoiceMatch match
-          when !match.pending && !invoice.isVoided)
-        (invoice: invoice, match: match),
+      if (matches[invoice.id] case final match? when !match.pending && !invoice.isVoided) (invoice: invoice, match: match),
   ];
-  late final paidTotal = settled.fold(0, (sum, e) => sum + e.match.paidCents);
+  // the money behind them, one entry per day it moved
+  late final moved = [
+    for (final e in settled)
+      for (final m in moneyMovesOf(e.invoice, e.match)) (invoice: e.invoice, by: e.match.byName, money: m),
+  ];
+  late final paidTotal = moved.fold(0, (sum, e) => sum + e.money.cents);
   // One customer per invoiced member — the snapshot on the document, not
   // the live profile, so a re-export of the same period never changes.
   late final customers = () {
@@ -455,24 +456,26 @@ class SafTWriter {
     });
   }
 
+  /// The payments, one per day money moved.
   void payments() {
     builder.element('Payments', nest: () {
-      tag('NumberOfEntries', '${settled.length}');
+      tag('NumberOfEntries', '${moved.length}');
       tag('TotalDebit', amount(paidTotal));
       tag('TotalCredit', '0.00');
-      settled.forEach(payment);
+      moved.forEach(payment);
     });
   }
 
-  void payment(({Invoice invoice, InvoiceMatch match}) entry) {
+  /// One payment: a further part of a refund adds the suffix of its transaction.
+  void payment(({Invoice invoice, String by, MoneyMove money}) entry) {
     builder.element('Payment', nest: () {
-      tag('PaymentRefNo', entry.invoice.number);
-      tag('TransactionDate', day(entry.match.matchedAt));
+      tag('PaymentRefNo', '${entry.invoice.number}${entry.money.part == 1 ? '' : '-P${entry.money.part}'}');
+      tag('TransactionDate', day(entry.money.on));
       tag('CustomerID', entry.invoice.memberId);
       builder.element('DocumentStatus', nest: () {
         tag('PaymentStatus', 'N');
-        tag('PaymentStatusDate', day(entry.match.matchedAt));
-        tag('SourceID', entry.match.byName);
+        tag('PaymentStatusDate', day(entry.money.on));
+        tag('SourceID', entry.by);
       });
       builder.element('Line', nest: () {
         tag('LineNumber', '1');
@@ -480,12 +483,12 @@ class SafTWriter {
           tag('OriginatingON', entry.invoice.number);
           tag('InvoiceDate', day(entry.invoice.issuedAt));
         });
-        tag('DebitAmount', amount(entry.match.paidCents));
+        tag('DebitAmount', amount(entry.money.cents));
       });
       builder.element('DocumentTotals', nest: () {
         tag('TaxPayable', '0.00');
-        tag('NetTotal', amount(entry.match.paidCents));
-        tag('GrossTotal', amount(entry.match.paidCents));
+        tag('NetTotal', amount(entry.money.cents));
+        tag('GrossTotal', amount(entry.money.cents));
       });
     });
   }

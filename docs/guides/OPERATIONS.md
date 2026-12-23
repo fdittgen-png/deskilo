@@ -94,21 +94,51 @@ sign-up before #1075 built the doctor that catches it.
 Then point the app at the new project and check somebody can sign in
 before you tell anybody it is fixed.
 
-**This procedure is executed on every pull request.** It used to be a
-procedure nobody had ever run — written down, plausible, and unproven,
-which is the state every backup is in until the first restore. The
-`quality · database` job now runs `scripts/restore_check.sh`: it seeds
-`supabase/restore/seed.sql` — two workspaces, a floor plan in each,
-bookings across two months, and an invoice with the ledger row and the
-match that settle it — dumps the database, restores it into a fresh one,
-and then makes the copy prove itself: equal row counts per table,
-`reconcile_workspace()` clean for both workspaces, and no member holding
-another tenant's booking. Then it damages the copy on purpose — deletes a
-row, breaks a match — and requires both to be caught, because a drill
-that has only ever passed cannot be told apart from one that does not
-look. What CI cannot rehearse is the part above that
+**This procedure is executed whenever a change touches the database.** It
+used to be a procedure nobody had ever run — written down, plausible, and
+unproven, which is the state every backup is in until the first restore.
+The `quality · database` job now runs `scripts/restore_check.sh`; a change
+that does not touch the database stands that job down, and the drill with
+it. The drill seeds `supabase/restore/seed.sql` — two workspaces, a floor
+plan in each, bookings across two months, an invoice with the ledger row
+and the match that settle it, an item with its movements, a purchase order
+with its receipt and bill, a delivery and a closed till day — dumps the
+database, restores it into a fresh one, and then makes the copy prove
+itself: equal row counts per table, `reconcile_workspace()` clean for both
+workspaces, every stock balance equal to the sum of its movements, and no
+member holding another tenant's booking. Then it damages the copy on
+purpose — deletes a row, breaks a match, changes a movement — and requires
+all three to be caught, because a drill that has only ever passed cannot be
+told apart from one that does not look. Its last line states the seconds
+and bytes of the dump, the load and the check: they are those of the small
+seed on a CI machine, not of your database. What CI cannot rehearse is the part above that
 touches a real project — storage and the `auth` step — so read those
 twice on the day (#1310).
+
+### What a restore does not undo
+
+The copy is the business as it was at the moment of the backup. Whatever
+was **ended** after that moment is alive again in it:
+
+- a right or a role taken back, a member who left, an administrator removed;
+- a record disposed of or anonymised;
+- a connection ended: an assistant, a linked installation, a provider key
+  that was replaced.
+
+Two lists say what that was. `database_authority_audit` holds the decisions
+about the installation: its administrators, its keys, its connections. The
+activity log of each workspace (the **Events** tab, table `events`) holds
+what was decided inside the business. Read both in the **old** project, or
+in a later export of it, from the time of the backup on: the lists inside
+the copy stop at the backup, like everything else in it. If neither can be
+read, ask the owner of each business what was ended since then.
+
+The person who runs the installation makes the list; the owner of each
+business confirms the part that concerns their business. **Access opens
+only after every line has been done again** — right taken back, record
+disposed of, connection ended. Until then the app keeps pointing at the old
+address and nobody signs in to the copy except the person working on it.
+Keep the list with the date of the restore.
 
 **Local application rehearsal (#1974).** `scripts/restore_check.sh
 --application` also exercises native Auth and private Storage against two
