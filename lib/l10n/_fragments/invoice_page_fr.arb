@@ -162,10 +162,6 @@
   "@invoicePageMatch": {
     "description": "#3587 R1-d bottom bar"
   },
-  "invoicePageRefund": "Enregistrer le remboursement",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageConfirmed": "Paiement confirmé.",
   "@invoicePageConfirmed": {
     "description": "#3587 R1-d message after Confirm"

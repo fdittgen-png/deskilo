@@ -69,7 +69,7 @@ begin
         'overdue_count', (v_overdue ->> 'count')::int,
         'overdue_minor', (v_overdue ->> 'value')::bigint,
         'overdue_quality', coalesce(v_overdue -> 'quality', '[]'::jsonb));
-    exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' or sqlstate '57014' then
+    exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
       -- this business could not be read: its card says so, the others are still read
       v_row := jsonb_build_object('workspace_id', v_ws.id, 'name', v_ws.name, 'currency', v_ws.currency,
                                   'failed', true);

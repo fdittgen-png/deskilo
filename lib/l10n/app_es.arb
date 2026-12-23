@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Justificante de un miembro",
   "acctKindOther": "Otro asiento",
   "acctKindReceipt": "Cobro",
-  "acctKindRefund": "Reembolso",
   "acctKindReimbursement": "Devolución a un miembro",
   "acctKindSupplierBill": "Factura de proveedor",
   "acctKindSupplierCreditNote": "Abono de proveedor",
@@ -6060,6 +6059,22 @@
   "createHostUnreadable": "Esta versión no puede leer el estado de este alojamiento. Actualice la aplicación y vuelva a elegirlo.",
   "createHostUnverified": "Su identidad no se puede verificar allí",
   "createOnHostBanner": "Este espacio se creará en {host}.",
+  "creditCheckAction": "Comprobar los importes",
+  "creditCheckAgain": "Todavía no se ha emitido nada. Compruebe los importes una vez más.",
+  "creditCheckChange": "Cambiar los datos",
+  "creditCheckChanged": "Los importes han cambiado entretanto y no se ha emitido nada. Compruébelos de nuevo.",
+  "creditCheckFailed": "No se pudieron leer los importes, así que todavía no se puede emitir nada. Inténtelo de nuevo.",
+  "creditCheckGoodsBack": "Los productos vuelven a {places}",
+  "creditCheckGoodsKept": "El cliente se queda los productos",
+  "creditCheckGoodsTo": "Los productos van a {place}",
+  "creditCheckLines": "Lo que se abona",
+  "creditCheckPayBack": "Por devolver",
+  "creditCheckStillDue": "Queda por pagar después",
+  "creditCheckTitle": "Comprobar la rectificativa de {number}",
+  "creditGoodsCustomer": "El cliente se los queda",
+  "creditGoodsLabel": "¿Adónde van los productos?",
+  "creditGoodsOrigin": "De vuelta a su ubicación",
+  "creditGoodsPlace": "Otra ubicación",
   "creditMoveAction": "Mover a otro miembro",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6100,8 +6115,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Una factura rectificativa corrige una factura emitida y reduce lo que queda por pagar. ¿Activar las rectificativas para su empresa y continuar?",
+  "creditOffEntry": "Emitir una rectificativa (desactivado)",
+  "creditOffSwitch": "Activar y continuar",
+  "creditOffTitle": "Las facturas rectificativas están desactivadas",
+  "creditOffWho": "El propietario de la empresa puede activar las rectificativas, o una persona con el derecho «{right}».",
+  "creditReasonDamaged": "Dañado",
+  "creditReasonHelper": "El cliente lo lee en la rectificativa.",
+  "creditReasonHint": "Elegir un motivo",
+  "creditReasonLabel": "Motivo",
+  "creditReasonNote": "Su motivo",
+  "creditReasonNoteMissing": "Escriba el motivo con sus propias palabras.",
+  "creditReasonOther": "Otro motivo",
+  "creditReasonPriceAgreed": "Precio acordado después",
+  "creditReasonPrinted": "Motivo de la rectificativa: {reason}",
+  "creditReasonWrongItem": "Artículo equivocado",
+  "creditRefusedAmount": "Introduzca un importe mayor que cero.",
+  "creditRefusedApproval": "Una segunda persona debe aprobar antes esta devolución.",
+  "creditRefusedBeyond": "Es más de lo que queda por devolver. Compruebe de nuevo el importe.",
+  "creditRefusedClosed": "Este día está en un periodo cerrado de los libros. Elija un día del periodo abierto.",
+  "creditRefusedDayBefore": "El día de la devolución no puede ser anterior a la rectificativa.",
+  "creditRefusedDayFuture": "El día de la devolución no puede estar en el futuro.",
+  "creditRefusedGoods": "Elija adónde van los productos.",
+  "creditRefusedPlace": "Esta ubicación no admite productos. Elija otra ubicación activa de su almacén.",
+  "creditRefusedReasonLong": "El motivo es demasiado largo. Use como máximo {max} caracteres.",
+  "creditRefusedWaits": "Una devolución de esta rectificativa ya espera aprobación, o todo está devuelto.",
+  "creditRefusedWay": "Elija cómo se devuelve el dinero.",
   "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
+  "creditStoryKeepWaits": "{amount} por guardar como crédito, a la espera de la segunda aprobación",
+  "creditStoryKept": "{amount} guardados como crédito",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
   "creditStoryToPayBack": "{amount} por devolver",
@@ -6573,6 +6616,8 @@
   "demoExampleCoworkingWho": "Como miembro de un espacio de coworking",
   "demoExamplePersonal": "Sus propias reservas y facturas, en cada espacio",
   "demoExamplePersonalWho": "Como miembro de varios negocios",
+  "demoExamplePilates": "Ver lo que ingresa y cuesta una sala alquilada",
+  "demoExamplePilatesWho": "Como contable de un profesor de pilates",
   "demoExamplePractice": "Ver las citas del día",
   "demoExamplePracticeWho": "Como propietario de una consulta",
   "demoExampleShop": "Encontrar y contar el stock",
@@ -10038,7 +10083,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al lugar del que salieron, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
+  "featureInvoiceCreditNotesDesc": "Corrija una factura sin mes ya emitida con una factura rectificativa: un documento numerado que cita la factura y las líneas y cantidades que abona, a los precios y el IVA facturados. Los bienes que abona vuelven al stock o se quedan con el cliente, nunca más de lo que sigue en manos del cliente. Desactivado: una factura emitida solo puede marcarse como errónea.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -12664,7 +12709,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA, y los bienes abonados vuelven al stock.",
+  "invoiceCreditNoteIntro": "Indique cuánto abonar de cada línea. La factura queda tal como se emitió: la rectificativa la corrige, a sus precios y su IVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13642,10 +13687,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Registrar el reembolso",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Cerrada · resto de {amount} dado por perdido",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13806,27 +13847,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Vista previa: el original es el PDF descargado.",
-  "invoiceRefundButton": "Registrar el reembolso",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Esta nota de crédito significa que el ESPACIO debe {amount} al miembro. Registre el reembolso pagado — el importe se imputa al saldo del miembro y el documento se cierra como Reembolsada.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "A reembolsar",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Reembolso registrado.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Todos los años",
   "invoiceRegisterAmount": "Importe",
   "invoiceRegisterCurrency": "Moneda",
@@ -16979,6 +16999,13 @@
   "meMoneyToReceive": "Por recibir",
   "meMoneyUnavailable": "No disponible: {names}",
   "meMySpaces": "Mis lugares",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} por decidir} other{{count} por decidir}}",
+  "meNeedsBusinessesPartial": "{count, plural, one{No se pudo leer todo lo que espera en {business}.} other{No se pudo leer todo lo que espera en {count} de sus negocios.}}",
+  "meNeedsBusinessesSince": "desde el {date}",
+  "meNeedsBusinessesToday": "desde hoy",
+  "meNeedsBusinessesUnavailable": "No se pudo leer lo que espera en sus negocios.",
+  "meNeedsBusinessesYesterday": "desde ayer",
+  "meNeedsVerbOpen": "Abrir",
   "meNeedsVerbPay": "Pagar",
   "meNeedsVerbReply": "Responder",
   "meNeedsVerbView": "Ver",
@@ -18054,7 +18081,6 @@
   "noteRefPickInvoice": "¿Qué factura?",
   "noteRefPickPayment": "¿Qué pago?",
   "noteRefPickValidation": "¿Qué validación?",
-  "noteRefRefund": "Reembolso",
   "noteRefReservation": "Vincular una reserva",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18724,6 +18750,29 @@
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "payBackAccountUnconfirmed": "No se ha enviado nada: no se ha podido confirmar la cuenta que abrió este formulario. Cierre el formulario y ábralo de nuevo.",
+  "payBackAction": "Devolver",
+  "payBackAmount": "Importe",
+  "payBackAmountHelp": "Todo o una parte",
+  "payBackAtMost": "Se pueden devolver como máximo {amount}.",
+  "payBackDay": "Día",
+  "payBackDayRange": "Elija un día entre el {day} y hoy.",
+  "payBackDone": "Devuelto: {amount}",
+  "payBackIntro": "La empresa debe {amount} al cliente por esta rectificativa.",
+  "payBackKeepAction": "Guardar como crédito",
+  "payBackKeepExplain": "No sale dinero. El importe puede pagar la próxima factura del cliente.",
+  "payBackKept": "Guardado como crédito: {amount}",
+  "payBackLeft": "Después quedarán {amount} por devolver.",
+  "payBackNote": "Nota (opcional)",
+  "payBackNothingLeft": "Después no quedará nada por devolver.",
+  "payBackReading": "Leyendo las devoluciones…",
+  "payBackRecorded": "{amount} quedan registrados. No se ha podido leer si falta la aprobación de una segunda persona.",
+  "payBackTitle": "Devolver la rectificativa {number}",
+  "payBackUnknown": "La respuesta no ha llegado: puede que la devolución ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.",
+  "payBackUnread": "No se ha podido leer lo devuelto ni si una devolución espera a una segunda persona.",
+  "payBackWaits": "Esta devolución espera a una segunda persona. Cuenta cuando se aprueba.",
+  "payBackWay": "Forma de devolución",
+  "payBackWayCredit": "Guardar como crédito para la próxima factura",
   "payConfigConfigured": "Configurado",
   "payConfigIntro": "Introduzca cada proveedor de pago que quiera ofrecer. Las claves se guardan de forma segura en el servidor y no se vuelven a mostrar.",
   "payConfigNotConfigured": "Sin configurar",
@@ -25397,6 +25446,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "El precio se acordó en otra moneda que la que usa ahora la empresa para facturar. Restablezca la moneda de la empresa y luego facture.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "No se ha elegido ningún cliente para esta persona. Elija el cliente arriba y luego facture.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "No se ha elegido el servicio con el que se factura el alquiler de salas. Elíjalo en los ajustes, en «{setting}», y luego facture.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "Se aplica un precio. Lo leen el profesional y quienes pueden ver las finanzas.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -25433,9 +25500,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "No se pudo emitir la factura. Inténtelo de nuevo.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "La factura espera: falta algo que la empresa debe completar.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "Aún no se sabe si se emitió la factura. Pulse otra vez «Facturar ahora»: nunca se emite dos veces.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Facturar ahora",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Emite enseguida la factura de esta reserva.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Abrir la factura",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "Esta reserva está en una factura.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "Es demasiado tarde para cancelar gratis: cancelar cuesta el {percent} del precio.",
   "@sessionRoomHireLateNow": {
@@ -25476,6 +25567,7 @@
   "sessionRoomHoldTaken": "Ocupada",
   "sessionRoomHoldWaits": "Pendiente de aprobación",
   "sessionRoomHoldsMine": "Mis salas de esta semana",
+  "sessionRoomHoldsNone": "No hay ninguna sala reservada este día.",
   "sessionRoomHoldsTitle": "Salas reservadas",
   "sessionRoomKind": "Tipo de sala",
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
@@ -34644,7 +34736,6 @@
       }
     }
   },
-  "wizardRefund": "Reembolsar",
   "wizardRemindAll": "{count, plural, one{Enviar 1 recordatorio} other{Enviar {count} recordatorios}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -34986,6 +35077,8 @@
   "workspaceXmlImportReservationsError": "Este espacio ya tiene reservas, por lo que su plano no se puede sustituir. Solo se puede importar antes de la primera reserva.",
   "workspaceXmlImportSubtitle": "Restaurar los ajustes y el plano desde un archivo exportado. Sustituye el plano actual.",
   "workspaceXmlImportSuccess": "Espacio importado.",
+  "writeoffAmountDue": "Queda por pagar, se cancelará: {amount}",
+  "writeoffAmountUnread": "No se pudo leer lo que queda por pagar, así que todavía no se puede pedir la cancelación. Inténtelo de nuevo.",
   "xeroInvoiceAccountCode": "Código de la cuenta de ventas",
   "xeroInvoiceAccountsIntro": "Xero importa estas facturas como borradores: apruébelas en Xero. La cuenta de ventas y los tipos impositivos son los de su organización: copie sus nombres de Xero.",
   "xeroInvoiceAccountsTitle": "Exportación Xero",

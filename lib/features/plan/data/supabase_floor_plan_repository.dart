@@ -183,7 +183,6 @@ class SupabaseFloorPlanRepository
             .select()
             .eq('level_id', levelId)
             .order('id', ascending: true),
-        countFirstPage: true,
       ),
       // A desk carries no level: the inner embed of its room filters it by
       // the room's level on the server, instead of by room ids the client
@@ -195,7 +194,6 @@ class SupabaseFloorPlanRepository
             .select('*, ${ServerTable.offices}!inner(level_id)')
             .eq('${ServerTable.offices}.level_id', levelId)
             .order('id', ascending: true),
-        countFirstPage: true,
       ).then((rows) => _withoutEmbedded(rows, ServerTable.offices)),
       // A seat reaches its level through its desk and that desk's room.
       fetchAllPages(
@@ -207,7 +205,6 @@ class SupabaseFloorPlanRepository
             )
             .eq('${ServerTable.desks}.${ServerTable.offices}.level_id', levelId)
             .order('id', ascending: true),
-        countFirstPage: true,
       ).then((rows) => _withoutEmbedded(rows, ServerTable.desks)),
       fetchAllPages(
         table: ServerTable.planImages,
@@ -216,7 +213,6 @@ class SupabaseFloorPlanRepository
             .select()
             .eq('level_id', levelId)
             .order('id', ascending: true),
-        countFirstPage: true,
       ),
     ]);
     return {

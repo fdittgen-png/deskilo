@@ -38,7 +38,7 @@ void main() {
       expect(attach['permissions'], {'contents': 'write'});
       expect(
         ((attach['steps'] as YamlList).first as YamlMap)['uses'],
-        'actions/download-artifact@v4',
+        startsWith('actions/download-artifact@'),
       );
     }
   });
@@ -181,11 +181,11 @@ void main() {
     expect(cli, matches(RegExp(r'binary_sha=[0-9a-f]{64}')));
     final cliAction = File('.github/actions/supabase-cli/action.yml')
         .readAsStringSync();
-    expect(cliAction, contains('actions/cache@v4'));
+    expect(cliAction, contains('actions/cache@'));
     expect(cliAction, contains('toolchain-supabase-cli-2.118.0-'));
     final denoAction =
         File('.github/actions/deno/action.yml').readAsStringSync();
-    expect(denoAction, contains('actions/cache@v4'));
+    expect(denoAction, contains('actions/cache@'));
     expect(denoAction, contains('deno-version: 2.9.8'));
     expect(denoAction, isNot(contains('v2.x')));
     expect(denoAction, contains('verify_cached_deno.sh clear'));

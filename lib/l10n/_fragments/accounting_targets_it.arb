@@ -56,7 +56,6 @@
   "acctMapRemoteName": "Nome nel sistema (facoltativo)",
   "acctKindCreditNote": "Nota di credito",
   "acctKindReceipt": "Incasso",
-  "acctKindRefund": "Rimborso",
   "acctKindWriteOff": "Stralcio",
   "acctKindExpense": "Spesa",
   "acctKindSupplierBill": "Fattura fornitore",

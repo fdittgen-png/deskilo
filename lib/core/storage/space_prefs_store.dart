@@ -8,7 +8,7 @@ import '../text/collation.dart';
 import '../trace/trace_logger.dart';
 
 /// How the spaces of Me › Home are sorted. [byHand] is the order the person
-/// set themselves.
+/// set themselves; until they move a first place it reads as [recent].
 enum SpaceSort {
   byHand('hand'),
   recent('recent'),
@@ -69,6 +69,16 @@ class SpacePrefs {
   final Map<String, int> lastUsed;
   final SpaceSort sort;
 
+  /// The sort the list follows, and the one its menu marks: Recent while the
+  /// person never moved a place, because there is no order of theirs yet.
+  SpaceSort get shownSort =>
+      sort == SpaceSort.byHand && order.isEmpty ? SpaceSort.recent : sort;
+
+  /// Whether a place can be moved: in the person's own order, and in Recent
+  /// while they have none, so that the first move starts from what they see.
+  bool get movable =>
+      sort == SpaceSort.byHand || (sort == SpaceSort.recent && order.isEmpty);
+
   /// The group [key] sits in.
   String groupIdOf(String key) {
     if (favorites.contains(key)) return SpaceGroup.favoritesGroup;
@@ -100,15 +110,15 @@ class SpacePrefs {
     return [for (final e in indexed) e.$2];
   }
 
-  /// [keys] in the order [sort] asks for; [nameOf] names a key for the
-  /// alphabet and for ties.
+  /// [keys] in the order [shownSort] asks for; [nameOf] names a key for the
+  /// alphabet and for equal stars. Places never entered on this device keep
+  /// the order they come in, which starts with the one the account was last in.
   List<String> sorted(List<String> keys, String Function(String) nameOf) {
     final base = arrange(keys);
-    if (sort == SpaceSort.byHand) return base;
     int byName(String a, String b) =>
         compareNames(nameOf(a), nameOf(b));
     final out = [...base];
-    switch (sort) {
+    switch (shownSort) {
       case SpaceSort.byHand:
         break;
       case SpaceSort.alphabet:
@@ -116,7 +126,7 @@ class SpacePrefs {
       case SpaceSort.recent:
         out.sort((a, b) {
           final c = (lastUsed[b] ?? 0).compareTo(lastUsed[a] ?? 0);
-          return c != 0 ? c : byName(a, b);
+          return c != 0 ? c : base.indexOf(a) - base.indexOf(b);
         });
       case SpaceSort.rating:
         out.sort((a, b) {
@@ -146,6 +156,14 @@ class SpacePrefs {
       if (!sequence.contains(k)) k,
     ...sequence,
   ];
+
+  /// These preferences after a move: [sequence] is the new order of one group,
+  /// [page] every place as it was shown. The first move of all keeps [page] for
+  /// the other groups; from then on the list is in the person's own order.
+  SpacePrefs placed(List<String> sequence, {required List<String> page}) {
+    final start = order.isEmpty ? copyWith(order: page) : this;
+    return start.copyWith(order: start.withGroupOrder(sequence), sort: SpaceSort.byHand);
+  }
 
   SpacePrefs copyWith({
     List<String>? order,

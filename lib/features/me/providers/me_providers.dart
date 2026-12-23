@@ -44,6 +44,9 @@ import '../domain/workspace_export.dart';
 import 'me_read_retry.dart';
 import 'space_prefs_provider.dart';
 
+export '../domain/my_waiting.dart' show BusinessWaiting, MyWaitingPort;
+export 'my_waiting_provider.dart' show myWaitingPortProvider;
+
 part 'me_providers.g.dart';
 
 /// #1823 — the account layer's calls on this server.

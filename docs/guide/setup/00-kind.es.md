@@ -98,7 +98,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 **Conviene saber**
 
 - La consulta de demostración muestra el resultado: tres años de facturas mensuales por sus propios servicios, en euros con IVA alemán, y un plano vacío.
-- Emitir facturas dentro de DesKilo solo funciona hoy para Francia y Alemania, y la consulta está en Alemania.
+- Emitir facturas dentro de DesKilo funciona para los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, y la consulta está en Alemania.
 - Ningún paso de esta lista espera a una plaza: la consulta puede facturar desde el primer día.
 
 **Véase también:** [Dinero e impuestos](help:setup.money.overview) · [Facturar a mano o automáticamente](help:setup.money.invoicing)

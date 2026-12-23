@@ -47,6 +47,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 /// One fake installation: records what reached it, can hold its reservation
 /// answer back, can be taken down.
 class _Host {
@@ -74,12 +76,15 @@ class _Host {
     authOptions: const AuthClientOptions(autoRefreshToken: false),
   );
 
-  http.Response _json(http.Request request, Object? body, {Map<String, String>? extra}) =>
+  http.Response _json(http.Request request, Object? body) =>
       http.Response(
         jsonEncode(body),
         200,
         request: request,
-        headers: {'content-type': 'application/json', ...?extra},
+        headers: {
+          'content-type': 'application/json',
+          if (body is List) ...contentRange(body.length),
+        },
       );
 
   Future<http.Response> _handle(http.Request request) async {
@@ -88,9 +93,7 @@ class _Host {
     switch (request.url.path) {
       case '/rest/v1/reservations':
         await gate?.future;
-        final isCount = (request.headers['prefer'] ?? '').contains('count=exact');
-        final offset = int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0;
-        final rows = offset > 0 ? <Object>[] : [
+        return _json(request, [
           {
             'id': reservationId,
             'workspace_id': 'ws-1',
@@ -100,13 +103,7 @@ class _Host {
             'status': 'reserved',
             'seat_id': 's-1',
           },
-        ];
-        final body = isCount
-            ? [
-                {'id': reservationId},
-              ]
-            : rows;
-        return _json(request, body, extra: {'content-range': '0-0/1'});
+        ]);
       case '/rest/v1/workspaces':
         await calendarGate?.future;
         return _json(request, {
@@ -116,8 +113,6 @@ class _Host {
           },
         });
       case '/rest/v1/closure_days':
-        // a list read pages until an empty page (#4446): the closure is the first page
-        if ((int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0) > 0) return _json(request, <Object>[]);
         return _json(request, [
           {
             'id': 'closure-$installationId',
@@ -128,8 +123,6 @@ class _Host {
         ]);
       case '/rest/v1/rpc/tax_reference_history':
         if (taxDown) return http.Response('{}', 503, request: request);
-        // read page by page until an empty page: the one row is the first page
-        if ((int.tryParse(request.url.queryParameters['offset'] ?? '') ?? 0) > 0) return _json(request, <Object>[]);
         return _json(request, [
           {
             'id': 'gate-$installationId',

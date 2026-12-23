@@ -98,7 +98,7 @@ Sie möchten eine ganze Einrichtung für ein Unternehmen ohne Plätze sehen, von
 **Gut zu wissen**
 
 - Die Demo-Praxis zeigt das Ergebnis: drei Jahre monatlicher Rechnungen für ihre eigenen Leistungen, in Euro mit deutscher Umsatzsteuer, und einen leeren Raumplan.
-- Rechnungen in DesKilo auszustellen funktioniert heute nur für Frankreich und Deutschland, und die Praxis liegt in Deutschland.
+- Rechnungen in DesKilo auszustellen funktioniert für die Mitgliedstaaten der Europäischen Union, das Vereinigte Königreich, die Schweiz und Kanada, und die Praxis liegt in Deutschland.
 - Kein Schritt dieser Liste wartet auf einen Platz: Die Praxis kann am ersten Tag Rechnungen stellen.
 
 **Siehe auch:** [Geld und Steuern](help:setup.money.overview) · [Rechnungen von Hand oder automatisch](help:setup.money.invoicing)

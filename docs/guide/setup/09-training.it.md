@@ -134,7 +134,7 @@ Fa la prima fattura, in due lingue, nello spazio di prova, con il commercialista
 
 **Da sapere**
 
-- L'app emette fatture solo per Francia e Germania. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
+- L'app emette fatture negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada; altrove conservi qui gli estratti conto ed emetta le fatture fuori dall'app. Rifiuta di emettere quando manca un elemento essenziale e indica che cosa manca.
 - Le fatture in uno spazio di prova portano una filigrana che lo dichiara.
 
 > **Attenzione** Dopo la prima fattura emessa nello spazio reale, la fattura è congelata, il suo numero non può essere riutilizzato e quel mese è bloccato per il membro. Le correzioni passano da un annullamento, una nota di credito o un rimborso.

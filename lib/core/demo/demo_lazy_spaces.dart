@@ -13,6 +13,7 @@ import 'demo_house_space.dart';
 import 'demo_london_space.dart';
 import 'demo_new_york_space.dart';
 import 'demo_persona.dart';
+import 'demo_pilates_space.dart';
 import 'demo_practice_space.dart';
 import 'demo_second_space.dart';
 import 'demo_shop_space.dart';
@@ -39,6 +40,7 @@ typedef DemoListings = ({
   DemoSpaceListing freelancer,
   DemoSpaceListing shop,
   DemoSpaceListing studio,
+  DemoSpaceListing pilates,
 });
 
 class DemoLazySpaces {
@@ -152,6 +154,17 @@ class DemoLazySpaces {
     ),
   );
 
+  /// Emil Brandt Pilates: the business of a practitioner who hires the studio's rooms.
+  late final DemoPilatesData pilates = _space(
+    DemoSpaceKey.pilates,
+    listings.pilates,
+    () => DemoPilatesData.build(
+      listing: listings.pilates,
+      actor: () => activeMemberId,
+      now: _home.seededAt,
+    ),
+  );
+
   /// #4005 — the house abroad the Demo adds: empty, dormant until added.
   late final DemoHouseData house = _space(
     DemoSpaceKey.house,
@@ -195,6 +208,7 @@ class DemoLazySpaces {
     DemoSpaceKey.freelancer => freelancer,
     DemoSpaceKey.shop => shop,
     DemoSpaceKey.studio => studio,
+    DemoSpaceKey.pilates => pilates,
     DemoSpaceKey.twin => twin,
   });
 
@@ -231,11 +245,12 @@ class DemoLazySpaces {
   /// Every space's coherence problems (builds the spaces not yet built; a
   /// space is checked as it is built, and refused if it is not coherent).
   /// #4005 — the house abroad is checked once it is added: dormant, it is
-  /// in no list and holds nothing. #3631 — so is the studio, until its link opens it.
+  /// in no list and holds nothing. #3631 — so are the studio and its tenant's business, until their link opens them.
   List<String> validateAllSpaces() => [
     for (final key in DemoSpaceKey.values)
       if (!(key == DemoSpaceKey.house && listings.house.dormant) &&
-          !(key == DemoSpaceKey.studio && listings.studio.dormant))
+          !(key == DemoSpaceKey.studio && listings.studio.dormant) &&
+          !(key == DemoSpaceKey.pilates && listings.pilates.dormant))
         ...validateDemoFixture(
           workspaces: space(key).workspaces,
           plan: space(key).floorPlan,
@@ -303,6 +318,7 @@ class DemoLazySpaces {
         DemoSpaceKey.freelancer => listings.freelancer,
         DemoSpaceKey.shop => listings.shop,
         DemoSpaceKey.studio => listings.studio,
+        DemoSpaceKey.pilates => listings.pilates,
         DemoSpaceKey.twin => _twinSource.listing,
       };
       return listing == null
@@ -325,6 +341,8 @@ class DemoLazySpaces {
     listings.house,
     listings.freelancer,
     listings.shop,
+    listings.studio,
+    listings.pilates,
     _twinSource.listing,
   ];
 }

@@ -11,7 +11,7 @@ Migrations: `deskilo-supabase-migration`.
 
 **Essentials**
 1. Issue first; claim it; one registry-touching branch at a time, in your own worktree.
-2. Every functionality behind a `WorkspaceFeature` — the §1 checklist in ONE commit.
+2. Every functionality behind a `WorkspaceFeature` — the §1 command and what it leaves to you, in ONE commit.
 3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; every parameter has its point in the configurator in the same item.
 4. One check before READY: `check.sh` (a migration, or more than 500 test files) or `preview.sh` (everything else), §3; the full suite runs in CI only.
 5. `Refs #N` unless the whole acceptance is met; no tool/AI mention anywhere; READY = a refs/ready push the merge queue trains (§5).
@@ -43,41 +43,59 @@ Lessons by topic, with their incidents: [reference.md](reference.md).
 - Flutter **3.47.5** only (`.flutter-version`).
 
 ## 1. The flag ritual (every functionality, forever — AGENT_RULES "Feature management")
-Edit ALL of these in the same commit:
-1. `lib/features/workspace/domain/workspace_feature.dart` — enum value
-   (append at the end) + `featureManifest` entry (`requires:`, default) — the
-   entries live in plain libraries beside it, in display order: `feature_manifest_early/mid/late.dart` (#2386, #4408): append to the late one (a stock flag to `feature_manifest_stock.dart`).
-2. `feature_names.dart` — label; `features_screen.dart` — description.
-3. ARB fragments: keys `featureXxx`, `featureXxxDesc` + the feature's strings (§2 Strings).
-4. Its setup level and reach: a feature belongs to a level (`setup_level_catalogue.dart`) and a
-   setup step reaches its screen (`setup_step_reach.dart`); `setup_step_coverage_test` stays at zero.
-5. `workspace_process.dart` — primary subprocess or explicit internal reason;
-   `dart run tool/build_process_catalogue.dart`.
-   The feature's Demo use case goes into the reference organisation: the head Atelier du Marché (`ws-1`), or the house of the country the feature is tied to, with the reason in `_elsewhere` of `demo_scenarios_test.dart` (a check reads only the business its scenario names).
-6. `lib/features/workspace/domain/feature_lifecycle.dart` — the flag's
-   `featureAssessments` line (#1850): `_legacy`/unreviewed until a review names
-   evidence ids from `docs/product/capabilities.json`; maturity never gates
-   anything. A removed flag's key moves to `retiredFeatureAssessments`.
-7. **A migration** carrying the rows `dart run tool/build_feature_registry_sql.dart` prints
-   (the server's copy of the manifest, #1333; a row insert since 0949, never a restated function). A server gate calls
-   `public.feature_effective(ws, 'key')`, never reads the flag by hand.
-8. Routes: `lib/app/router.dart` GoRoute with a `featureEnabled(...)` redirect + a RouteRule. Every page is reachable
+One command writes every hand-written place of a flag, its test pins and the server's rows, and runs the generators
+those files own (#5035):
+
+```sh
+dart run tool/new_feature.dart <key> --part records [--requires salesOrders] --surface money \
+  --process billingPayments/invoicing --level money/invoices --name "…" --description "…" \
+  [--default-on] [--migration supabase/migrations/NNNN_name.sql]
+```
+
+It checks every argument before it writes: a refusal (exit 2) names the wrong one and nothing was written. The flag is
+off by default and declared beta. Without `--migration` it prints the statements for one.
+
+**Left to you, in the same commit** (the command prints this list too):
+1. The eight translations of its name and description in `lib/l10n/_fragments/`, then
+   `dart run tool/build_arb.dart && flutter gen-l10n`. The feature's other strings: §2 Strings.
+2. Its Demo use case in `test/core/demo/demo_scenarios_test.dart`: in the head of the reference organisation, Atelier du
+   Marché (`ws-1`), or in the house of the country the feature is tied to, with the reason in `_elsewhere` (a check reads
+   only the business its scenario names).
+3. The setup step that reaches its screen (`setup_step_reach.dart`); `setup_step_coverage_test` stays at zero.
+4. The server's gate: `public.feature_effective(ws, 'key')` in every function that acts for the feature, never the flag
+   read by hand.
+5. `supabase/schema` and the instance contract, copied from the database run.
+6. Routes: `lib/app/router.dart` GoRoute with a `featureEnabled(...)` redirect + a RouteRule. Every page is reachable
    from the menu (#4673, `test/lint/route_reachability_test.dart`): a menu entry opens it and its `place:` is that
    entry, or its parent's page links it and the RouteRule names that parent (`openedFrom:`, or a place whose entry
    opens the parent). A page no entry opens and no page links is the bug the lint finds.
-9. Budgets: use `dart run tool/code_health.dart --baseline` and its current
+7. Budgets: use `dart run tool/code_health.dart --baseline` and its current
    reviewed rules. Do not hand-edit a budget or disconnect a configured consumer
    just to satisfy a numeric limit; use a cohesive value/contract instead.
+
+**What the reviewer reads, one line per file:**
+- `workspace_feature.dart`: the value, at the end of the enum.
+- `feature_manifest_<part>.dart`: what the flag requires, its default, and the migration that registers it (`since:`).
+- `feature_names.dart` and `feature_copy.dart`: its name and its description, both from the ARB fragments.
+- `workspace_process.dart`: the subprocess it belongs to; `levels/`: the setup level that lists it.
+- `feature_lifecycle.dart` (#1850): unreviewed until a review names evidence ids from
+  `docs/product/capabilities.json`; maturity never gates anything. A removed flag's key moves to
+  `retiredFeatureAssessments`.
+- The migration: rows inserted into the registry (#1333), never a restated function (since 0949), with the builtin
+  templates and the setup catalogue that name the flag.
+- The pins: `workspace_feature_test`, `features_screen_test`, `setup_step_coverage_test`.
 
 **No count pin to bump** (#2058): `feature_registry_test` checks manifest/name/
 tier/dependency completeness and that every key any migration ever registered is
 live or retired; `route_registry_test` reads the LIVE router and resolves every
 deep link with all features off against a reviewed set — a route no flag owns
-joins that set deliberately. What still pins: a **default-off** flag joins
-`defaultOffFeatures` (`workspace_feature_test`) and `featureManifest.length - N`
-(`features_screen_test`, whose viewport grows with the list); a flag in a process
-moves `process_overview_test`'s fixture; a default-ON child of a default-OFF
-parent breaks `template_contract_test` (reference.md "Flags").
+joins that set deliberately. What still pins, a **default-off** flag's line in
+`defaultOffFeatures` (`workspace_feature_test`) and the count
+`featureManifest.length - N` (`features_screen_test`), the command writes. By
+hand: a flag in one of the four processes `process_overview_test` keeps in its
+fixture (integrations, space, calendar, access) joins that fixture; a default-ON
+child of a default-OFF parent breaks `template_contract_test` (reference.md
+"Flags").
 
 A new kind of master data (a list a picker reads, or a configured list of a
 business) gets its card on the Master data page in the same item: a

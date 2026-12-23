@@ -387,18 +387,7 @@ class DatevWriter {
     if (match == null || match.pending || invoice.totalCents == 0) return;
     // The settlement: money in, receivable cleared. Booked on the day
     // the money moved (0070), not the day it was recorded.
-    book(
-      DatevBooking(
-        cents: match.paidCents,
-        debit: accounts.bank,
-        credit: _customer(invoice.memberId),
-        date: match.matchedAt,
-        documentRef: invoice.number,
-        text: 'Zahlung ${invoice.number}',
-        invoice: invoice,
-        bankInfo: datevBankInfo(match),
-      ),
-    );
+    _bookMoney(invoice, match);
     bookDatevWriteOff(
       book,
       invoice,
@@ -409,22 +398,26 @@ class DatevWriter {
   }
 
   /// #2365 — the refund of a credit note is money OUT: customers debited,
-  /// bank credited, on the day it moved.
+  /// bank credited, each part on the day it moved.
   void _bookRefund(Invoice invoice, InvoiceMatch? match) {
-    final refund = refundedCents(invoice, match);
-    if (refund == 0) return;
-    book(
-      DatevBooking(
-        cents: refund,
-        debit: _customer(invoice.memberId),
-        credit: accounts.bank,
-        date: match!.matchedAt,
+    if (refundedCents(invoice, match) > 0) _bookMoney(invoice, match!);
+  }
+
+  /// The money that moved for [invoice], one booking per day it moved.
+  void _bookMoney(Invoice invoice, InvoiceMatch match) {
+    final customer = _customer(invoice.memberId);
+    for (final money in moneyMovesOf(invoice, match)) {
+      book(DatevBooking(
+        cents: money.cents,
+        debit: money.out ? customer : accounts.bank,
+        credit: money.out ? accounts.bank : customer,
+        date: money.on,
         documentRef: invoice.number,
-        text: 'Erstattung ${invoice.number}',
+        text: '${money.out ? 'Erstattung' : 'Zahlung'} ${invoice.number}',
         invoice: invoice,
         bankInfo: datevBankInfo(match),
-      ),
-    );
+      ));
+    }
   }
 
   /// #936 — the purchases side: reimbursed expenses, by date.

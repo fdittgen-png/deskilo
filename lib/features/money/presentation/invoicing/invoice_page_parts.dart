@@ -19,14 +19,16 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_line_text.dart';
+import '../../providers/bank_statement_providers.dart'
+    show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
-import '../../providers/rental_charge_providers.dart' show mayIssueCreditNotesProvider;
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
+import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
 import 'invoicing_words.dart';
@@ -385,9 +387,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
     // #4558 -- a credit note corrects an issued standalone invoice while a line has something left; an invoice its
     // credit notes correct is never also cancelled. Until the invoices are read no credit note is offered on a guess,
     // and Cancel stays as before: the server refuses a credited invoice in words.
-    final credit = all != null &&
-        ref.watch(mayIssueCreditNotesProvider) &&
-        creditableLines(invoice, all).isNotEmpty;
+    final credit = all != null && creditableLines(invoice, all).isNotEmpty;
+    final creditOn = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoiceCreditNotes);
     final cancel = open && (all == null || creditNotesOf(invoice, all).isEmpty);
     if (!(open || partly || awaitsReplacement || credit)) return const [];
     return [
@@ -401,8 +402,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
       if (credit)
         (
           'invoice-more-credit-note',
-          l.invoiceCreditNoteAction,
-          () => InvoiceCreditNoteSheet(context, invoice, all).show(),
+          creditOn ? l.invoiceCreditNoteAction : l.creditOffEntry,
+          () => _creditNote(context, ref, all, on: creditOn),
         ),
       if (cancel) ...[
         (
@@ -423,6 +424,19 @@ class InvoiceMoreMenu extends ConsumerWidget {
           () => requestInvoiceWriteoffDialog(context, ref, invoice),
         ),
     ];
+  }
+
+  /// Opens the credit note against [all]; while credit notes are not [on],
+  /// after they were switched on right here.
+  Future<void> _creditNote(
+    BuildContext context,
+    WidgetRef ref,
+    Iterable<Invoice> all, {
+    required bool on,
+  }) async {
+    if (!on && !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) return;
+    if (!context.mounted) return;
+    await InvoiceCreditNoteSheet(context, invoice, all).show();
   }
 
   /// The entries in their worded sections; a header has no action.

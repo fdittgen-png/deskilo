@@ -61,7 +61,8 @@ begin
   if v_match.status is distinct from 'confirmed' then
     raise exception 'this refund awaits its validation' using errcode = 'DKB02';
   end if;
-  if v_match.paid_cents <> -v_line.amount_cents then
+  if v_match.paid_cents - coalesce((select sum(r.amount_cents) from public.credit_note_refunds r
+       where r.invoice_id = v_invoice.id and r.status = 'confirmed' and r.way = 'credit'), 0) <> -v_line.amount_cents then
     raise exception 'the refund and the movement differ in amount' using errcode = 'DKB02';
   end if;
   if exists (select 1 from public.bank_statement_lines o

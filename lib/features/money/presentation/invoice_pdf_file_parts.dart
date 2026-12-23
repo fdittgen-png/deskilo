@@ -7,9 +7,11 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/invoice_national_mentions.dart' show creditReasonLine;
 import '../domain/invoice_pdf.dart';
 import '../domain/invoice_report.dart';
 import 'period_label.dart';
+import 'report_strings_l10n.dart' show reportStringsOf;
 
 /// The words the invoice PDF prints, resolved in the document's language:
 /// [l10n] and [localeName] when the caller names one (#3673, the
@@ -69,6 +71,7 @@ InvoicePdfStrings invoicePdfStringsOf(
     issuedOnDated: words.invoicePdfIssuedOnDate('{value}'),
     issuedByNamed: words.invoicePdfIssuedByName('{value}'),
     replacesNumbered: words.invoicePdfReplacesNumber('{value}'),
+    creditReason: creditReasonLine(reportStringsOf(words, formatLocale: printLocale), invoice),
     vatRated: words.vatPdfVatRate('{value}'),
     formatLocale: printLocale,
     // #4892 — the words the bill and the invoice sheet say it with.

@@ -330,6 +330,7 @@ Vous voulez un endroit unique qui montre qui vous êtes et tous les espaces dont
 - Un espace encore **En attente d'approbation** affiche cette mention à la place de votre rôle.
 - Un espace hébergé sur un autre serveur affiche **Ouvrir sur** ce serveur ; l'ouvrir change de serveur et vous demande de vous y connecter.
 - **À venir** montre aussi un cours réservé, pas seulement une place. Tant que l'établissement ouvre le pointage, **S'installer** vous pointe à ce cours ; s'il le refuse (trop tôt, ou l'équipe vous a noté absent), le message dit pourquoi.
+- Si vous faites partie de plusieurs entreprises, **Vous attend** nomme aussi chacune de celles où quelque chose vous attend : combien de choses à décider et depuis quand. **Ouvrir** mène à la liste de cette entreprise. Une entreprise de test est signalée comme telle et vient en dernier.
 
 **Voir aussi:** [Mettre de l'ordre dans vos espaces](help:user.me.organise) · [Profils : un compte, plusieurs espaces](help:user.profile.profiles)
 
@@ -353,6 +354,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Bon à savoir**
 
+- Tant que vous n'avez déplacé aucune carte, les espaces utilisés en dernier sont en tête. Votre premier déplacement garde l'ordre que vous voyez et en fait **Mon ordre**.
 - Dans **Mon ordre**, maintenez une carte appuyée une seconde pour la faire glisser, ou utilisez **Monter** et **Descendre**.
 - Touchez le nom d'un groupe pour le replier. Les groupes que vous avez créés peuvent être renommés ou supprimés depuis leur menu ; **Favoris** et **Autres** sont toujours là.
 - **Quitter cet espace** se trouve dans le même menu. Vous cessez d'être membre ; les réservations, les factures et les messages restent dans l'espace. Les propriétaires transmettent d'abord l'espace.
@@ -3318,7 +3320,10 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
+5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
+6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
 
 **Bon à savoir**
 
@@ -3327,11 +3332,58 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
 - Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
-- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
+- Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
+- Un passage en perte prend le montant qui reste dû après les avoirs.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
-- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+- Si la réponse à **Émettre l’avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les données restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
 
-**Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Des biens sur une facture](help:user.money.invoices.goods)
+**Voir aussi:** [Rembourser un avoir au client](help:user.money.invoices.pay-back) · [Une facture client sans mois](help:user.money.invoices.standalone) · [Des biens sur une facture](help:user.money.invoices.goods)
+
+### Rembourser un avoir au client
+
+**Public:** Administrateur·rice · Propriétaire
+
+L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combien est remboursé, quel jour et de quelle façon, en une fois ou en plusieurs parties.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**. Vous le trouvez aussi sous **À faire**, dans **Rembourser les avoirs**.
+2. Vérifiez le **Montant**. Tout ce qui est dû est proposé ; saisissez moins pour rembourser une partie.
+3. Choisissez le **Jour** : du jour de l'avoir à aujourd'hui.
+4. Choisissez le **Mode de remboursement** : **Espèces**, **Virement**, **Carte** ou **Autre**. Pour ne pas verser d'argent, [gardez le montant en crédit](help:user.money.invoices.keep-credit).
+5. Lisez la ligne du bas : elle dit ce qui restera à rembourser. Touchez **Rembourser**.
+
+**Bon à savoir**
+
+- Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
+- DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
+
+**Voir aussi:** [Avoirs](help:user.money.invoices.credit-note) · [Garder le montant en crédit](help:user.money.invoices.keep-credit)
+
+### Garder le montant en crédit
+
+**Public:** Administrateur·rice · Propriétaire
+
+Le client achètera de nouveau et accepte d'utiliser le montant d'un avoir pour la prochaine facture.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**.
+2. Saisissez le **Montant** : la totalité ou une partie.
+3. Sous **Mode de remboursement**, choisissez **Garder en crédit pour la prochaine facture**, puis touchez **Garder en crédit**.
+4. Une fois la prochaine facture émise, ouvrez-la, choisissez **Plus** → **Rapprocher un paiement**, puis le crédit.
+
+**Bon à savoir**
+
+- Aucun argent ne sort. Le montant ne compte ni comme versé ni, quand il paie la prochaine facture, comme encaissé.
+- Vous choisissez la facture. Le crédit n'est pas déduit d'une facture de lui-même.
+- Pour la seconde personne, les règles sont les mêmes que pour un remboursement.
+
+**Voir aussi:** [Rembourser un avoir au client](help:user.money.invoices.pay-back) · [Rapprocher un paiement reçu](help:user.invoicing.payments)
 
 ### Devis
 
@@ -4215,11 +4267,11 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location jusqu’à une heure donnée est facturée au total le plus bas des lignes de l’espace.
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Si la location est déjà sur une facture, cette facture reste telle quelle : la question avant l’annulation la nomme, et **Faire un avoir** ouvre un avoir pour cette seule location. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
 - Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
-- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en déplacer ou en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
+- Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
-- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour la déplacer ou l’annuler. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
+- **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 ### Configurer une place
 
@@ -5066,6 +5118,7 @@ Un intervenant qui réserve une salle pour ses propres clients en paie le prix. 
 3. Quand un intervenant réserve une salle pour **Les clients de l’intervenant lui-même**, le formulaire montre le prix, son calcul et jusqu'à quand l'annulation est gratuite. Rien n'est envoyé avant que le prix soit lu.
 4. Touchez la réservation pour lire son prix, ce qui est facturé et la facture. **Annuler la réservation** dit d'abord ce que coûte l'annulation.
 5. Un intervenant qui ne voit pas la liste d'appel ouvre **Mes salles** dans le menu ou dans le calendrier de **Moi**.
+6. Qui émet les factures ouvre **Salles réservées** dans le menu, choisit le jour et touche la salle louée. **Choisir le client** y fixe qui paie. Une fois la salle utilisée, **Facturer maintenant** établit la facture tout de suite au lieu du moment habituel ; son numéro s'affiche alors, et **Ouvrir la facture** l'ouvre.
 
 **Bon à savoir**
 
@@ -5073,6 +5126,8 @@ Un intervenant qui réserve une salle pour ses propres clients en paie le prix. 
 - Le prix est gardé à la réservation : changer les prix ensuite n'y change rien. S'il change pendant que le formulaire est ouvert, vous regardez d'abord le nouveau.
 - Annuler trop tard coûte la part fixée par l'entreprise. Cela ne coûte rien quand l'entreprise annule, ou quand elle a elle-même réservé ou déplacé la salle.
 - Quand l'entreprise réserve une salle pour un intervenant ou déplace sa réservation, il en est averti. L'avis nomme la salle et l'heure, pas le prix, et ouvre la réservation.
+- Qui émet seulement les factures lit pour une salle louée l'intervenant, l'heure et si elle est facturée, pas la note. Toute autre réservation indique **Prise**. Cette personne ne déplace et n'annule rien.
+- Ce qui retient une facture est dit sous **Facturer maintenant** : aucun client choisi, aucun service dans le réglage **Location de salles : service sur la facture**, ou un prix convenu dans une autre devise. Corrigez-le et touchez de nouveau : une facture n'est jamais établie deux fois.
 
 **Voir aussi:** [Réserver une salle](help:user.sessions.reserve-room)
 
@@ -6579,7 +6634,7 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 
 | Situation | Dans l'application | Hors de l'application |
 |---|---|---|
-| Un espace en France ou en Allemagne, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
+| Un espace dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, assujetti à la TVA ou hors du champ de la TVA | Factures émises, numérotées, envoyées et suivies | — |
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
 | Le régime d'exonération de TVA | — | Les factures, avec votre comptable |
@@ -6851,7 +6906,7 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 - Hors du champ de la TVA : aucun numéro de TVA n'est imprimé ; c'est le numéro d'immatriculation qui vous identifie.
 - Sous le seuil des petites entreprises : votre numéro de TVA si vous en avez un, sinon votre numéro d'immatriculation. Si vous facturez la TVA, votre numéro de TVA est demandé.
 - Choisir le régime est une décision fiscale, pas un réglage logiciel. Confirmez-le avec votre comptable avant d'émettre des factures.
-- Dans cette version, l'app émet elle-même les factures pour les espaces établis en France ou en Allemagne, à des clients nationaux, quelle que soit votre réponse parmi les trois.
+- Dans cette version, l'app émet elle-même les factures pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, à des clients nationaux, quelle que soit votre réponse parmi les trois. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app.
 
 **Voir aussi:** [Numéro de TVA](help:user.money.vat.number) · [Numéro d'immatriculation](help:user.money.legal.legal-id)
 
@@ -7518,8 +7573,8 @@ Vous facturez un membre pour un mois.
 
 - Les factures sont dérivées des données suivies et ne se composent pas à la main. La dernière ligne est le **Solde**.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
-- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être la France ou l'Allemagne).
-- Dans cette version, l'émission dans l'app est disponible pour les espaces établis en France ou en Allemagne, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
+- Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
+- Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
@@ -7564,7 +7619,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 1. Dans [Facturation](app:/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
 3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Enregistrer le remboursement**.
+4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
 **Bon à savoir**
@@ -7647,12 +7702,12 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 1. Dans [Facturation](app:/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
-3. Remboursez le client, puis touchez **Enregistrer le remboursement** et confirmez.
+3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](help:user.money.invoices.pay-back) explique le formulaire.
 
 **Bon à savoir**
 
 - Un avoir n'est jamais compté dans **À recevoir**.
-- Une fois enregistré, l'avoir indique **Remboursée** et quitte **À faire**.
+- Une fois tout remboursé, l'avoir indique **Remboursée** et quitte **À faire**.
 
 **Voir aussi:** [Facturer le mois](help:user.invoicing.month)
 
@@ -8909,7 +8964,7 @@ Vous voulez voir une configuration complète pour une activité sans places, du 
 **Bon à savoir**
 
 - Le cabinet de démonstration montre le résultat : trois ans de factures mensuelles pour ses propres services, en euros avec la TVA allemande, et un plan vide.
-- L’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne, et le cabinet est en Allemagne.
+- L’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada, et le cabinet est en Allemagne.
 - Aucune étape de cette liste n’attend une place : le cabinet peut facturer dès le premier jour.
 
 **Voir aussi :** [Argent et fiscalité](help:setup.money.overview) · [Facturer à la main ou automatiquement](help:setup.money.invoicing)
@@ -9145,7 +9200,7 @@ Vous voulez que l’espace sache où il vit. Ces quatre choix pèsent plus qu’
 
 **Bon à savoir**
 
-- L’application liste de nombreux pays, mais l’émission de factures dans DesKilo ne fonctionne aujourd’hui que pour la France et l’Allemagne. Ailleurs, vous gardez les relevés et émettez les factures en dehors de l’application.
+- L’application liste de nombreux pays, mais l’émission de factures dans DesKilo fonctionne pour les États membres de l’Union européenne, le Royaume-Uni, la Suisse et le Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, vous gardez les relevés ici et émettez les factures en dehors de l’application.
 - Ce que chaque pays permet dans cette version, opération par opération (déclaration de TVA, factures électroniques, la caisse), figure dans le [tableau de couverture par pays](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/COUNTRY_COVERAGE.md). Un site dans un autre pays avec la devise de l’espace reste un site de cet espace ; une autre devise en fait une maison, une entreprise à part entière avec les règles de son pays : utilisez **Ajouter une maison à l’étranger** (voir [Organisation](help:user.workspace.settings.organisation)).
 - La langue de l’espace n’est pas la langue de votre propre application, qui se trouve dans vos réglages personnels.
 
@@ -9489,7 +9544,7 @@ Cela donne 45 − 4 + 4 = 45 fonctionnalités activées. Le modèle ne contient 
 
 **Public:** Propriétaire
 
-Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, en France ou en Allemagne. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
+Vous louez des bureaux à des membres et leur envoyez des factures chaque mois, dans un pays pour lequel l’application émet des factures. Il n’existe pas de modèle prêt à l’emploi : ce profil est donc la liste de ce qu’il faut ajouter à l’ensemble Essentiel, dans cet ordre. Tout s’y enchaîne à partir de **Onglet Finances** et de **Factures**, qui sont déjà activés.
 
 | N° | Activer | Pourquoi | Nécessite |
 |---|---|---|---|
@@ -9515,7 +9570,7 @@ Ajoutez ensuite seulement ce qui vous concerne :
 **Bon à savoir**
 
 - Avant la première facture, complétez votre identité légale et la TVA. Voir [Identité légale et facturation](help:setup.money.identity).
-- L’émission ici ne fonctionne que pour les espaces en France et en Allemagne.
+- L’émission ici fonctionne pour les espaces situés dans les États membres de l’Union européenne, au Royaume-Uni, en Suisse et au Canada. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d’abord être ouverte pour votre entreprise. Ailleurs, gardez les relevés ici et émettez les factures en dehors de l’application.
 - Activez-les une par une et émettez d’abord une facture d’essai dans un espace de test. Voir [L’ordre d’activation](help:setup.features.order).
 
 **Voir aussi :** [Argent et facturation](help:setup.money.overview) · [Partir d’un modèle ou de rien](help:setup.before.template)
@@ -9623,7 +9678,7 @@ L’application a des garde-fous pour certaines contradictions et aucun pour d�
 | Si vous avez… | Garde-fou dans l’application | Lacune qui subsiste |
 |---|---|---|
 | **Factures** activées, pas d’identité légale | L’émission est refusée, avec **Complétez ces informations avant d'émettre** qui liste l’adresse, le numéro de TVA, etc. manquants. Le besoin apparaît aussi dans **Mise en place de cet espace**, sous **L'identité légale et l'adresse de l'espace**, **Nécessaire avant de facturer**, et dans Ce qui vous attend. | La fonctionnalité est activée dès le premier jour : rien n’empêche donc d’inviter des membres et de faire tourner un mois avant que l’identité existe. |
-| Un pays autre que la France ou l’Allemagne | L’émission dit que le pays « doit être la France ou l’Allemagne pour émettre ici ». | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
+| Un pays hors de l’Union européenne, du Royaume-Uni, de la Suisse et du Canada | L’émission dit que le pays « doit être un État membre de l’Union européenne, le Royaume-Uni, la Suisse ou le Canada pour émettre ici ». Gardez les relevés ici et émettez les factures en dehors de l’application. | Rien ne vous avertit quand vous choisissez le pays ou activez la facturation. |
 | Assujetti à la TVA, aucun taux en vigueur | L’émission est refusée tant qu’aucun taux par défaut n’est en vigueur. La description de **Gestion de la TVA** et l’avertissement de l’écran d’identité légale le disent. | Avec **Gestion de la TVA** désactivée, la configuration est masquée alors que les taux enregistrés continuent de s’appliquer. Vérifiez les taux après l’avoir désactivée. |
 | **Paiements en ligne** activés, pas de prestataire | Un nouveau paiement en ligne est refusé quand la fonctionnalité est désactivée ; l’absence de prestataire apparaît dans **Mise en place de cet espace**. | Vous pouvez l’activer sans prestataire. Connectez-le d’abord : [Prestataire de paiement](help:user.money.payments.provider). |
 | **Mode borne** activé, pas de badges ni de membre borne | **Badges RFID / NFC**, **Badges QR**, **Photos des membres à la borne** et **Connexion par badge** ne peuvent pas être activés sans lui. | Rien ne vérifie qu’un membre borne existe ni qu’un badge a été émis. Voir [Faire tourner une tablette murale](help:user.kiosk.mode). |
@@ -10171,7 +10226,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 |---|---|---|
 | 1. Pas d'argent | L'espace est gratuit, ou les membres sont des amis qui se partagent le loyer en dehors de l'app | Vous laissez désactivées les fonctions financières. Les membres réservent ; personne n'est facturé. |
 | 2. Relevés et paiements, factures à l'extérieur | Vous avez déjà un expert-comptable ou un outil de facturation, ou vous travaillez dans un pays pour lequel DesKilo ne peut pas émettre de factures | Les membres ont un relevé mensuel, vous enregistrez les paiements reçus, et vous exportez les chiffres pour votre expert-comptable. Les factures légales sont produites ailleurs. |
-| 3. Factures émises par DesKilo | Vous êtes en France ou en Allemagne, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
+| 3. Factures émises par DesKilo | Vous êtes dans l'Union européenne, au Royaume-Uni, en Suisse ou au Canada, et vous savez si vous facturez la TVA | DesKilo produit des factures signées et numérotées à partir de ce qui a été réservé, avec votre identité légale imprimée dessus. |
 
 **Étapes**
 
@@ -10181,7 +10236,7 @@ Répondez à deux questions : les membres vous paient-ils pour l'espace, et voul
 
 **Bon à savoir**
 
-- L'émission de factures dans l'app existe aujourd'hui pour un espace situé en **France** ou en **Allemagne**. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles.
+- L'app émet des factures pour un espace situé dans un État membre de l'**Union européenne**, au **Royaume-Uni**, en **Suisse** ou au **Canada**. En Espagne, en Italie, en Pologne et en Roumanie, la plateforme nationale de facturation doit d'abord être ouverte pour votre entreprise. Dans tout autre pays, prenez la voie 2 : les relevés restent disponibles, et vous émettez les factures en dehors de l'app.
 - Le serveur refuse d'émettre, et la liste **Complétez ces informations avant d'émettre** vous dit pourquoi, quand une information manque ou quand le traitement n'est pas géré par DesKilo : ventes transfrontalières, autoliquidation et exportations doivent être examinées et émises hors de l'app, avec votre expert-comptable.
 - Une petite entreprise qui ne facture pas la TVA (franchise en base ; Kleinunternehmer en Allemagne) émet aussi ses factures ici : elles portent la mention prévue par la loi à la place de la TVA.
 - Désactiver une fonction arrête les nouvelles opérations de ce type ; rien n'est supprimé.
@@ -10607,7 +10662,7 @@ Le push ne vient pas avec l'app toute seule. Si votre espace tourne sur l'instal
 - Sans les étapes 1 à 4, rien n'est poussé, quels que soient les interrupteurs. Le fil, la cloche et les messages fonctionnent toujours.
 - La liste de contrôle détaillée s'adresse à l'opérateur : voir [Les plateformes](help:user.advanced.platforms) et [Votre propre serveur](help:user.advanced.own-server).
 - Le texte d'un push ne contient jamais de nom ni d'horaire : c'est voulu, pour la confidentialité.
-- Associez le secret push sur chaque installation : enregistrez d’abord la même valeur aléatoire privée dans Vault sous `deskilo_push_shared_secret`, puis dans `PUSH_SHARED_SECRET` pour la fonction push. Testez un message et un rappel après l’association. Sans le secret, la fonction push n’accepte que l’identifiant de service : messages et rappels ne partent pas tant que le secret n’est pas associé. Ne copiez jamais le secret dans l’application ou le XML de configuration.
+- Associez le secret push sur chaque installation : enregistrez d’abord la même valeur aléatoire privée dans Vault sous `deskilo_push_shared_secret`, puis dans `PUSH_SHARED_SECRET` pour la fonction push. Testez un message et un rappel après l’association. Sans le secret, la fonction push n’accepte que l’identifiant de service : la copie push d’un message ou d’un rappel ne part pas tant que le secret n’est pas associé. Les messages et les rappels eux-mêmes arrivent dans le fil, la cloche et la liste des messages. Ne copiez jamais le secret dans l’application ou le XML de configuration.
 
 **Voir aussi:** [Notifications push sur cet appareil](help:user.privacy.push)
 
@@ -10933,7 +10988,7 @@ Vous voulez savoir lesquelles de vos erreurs l'app vous signalera, et où, pour 
 | La ligne qui empêche une première réservation | Les domaines que la liste marque **Nécessaire pour une première réservation** : un fuseau horaire, une devise, un jour d'ouverture, une place, des membres qui détiennent **Réserver et utiliser les réservations** (un nouvel espace ne leur accorde rien) et, quand une règle de validation, de quelque nature qu'elle soit, demande plus de validateurs qu'il n'en existe, ces validateurs. Le reste est facultatif et peut être mis de côté avec **Plus tard**. | **Avant que quiconque puisse réserver ici**, sur la carte de démarrage de [Réserver](app:/reserve) |
 | La ligne qui empêche une première facture | Quand **Factures** est activé, l'identité légale et l'adresse de l'espace. Aucune facture ne peut être émise sans elles, si bien que le domaine ne peut pas être mis de côté. | **Mise en place de cet espace** : le domaine **L'identité légale et l'adresse de l'espace**, marqué **Nécessaire avant de facturer** ; tant qu'il est la prochaine étape, le titre de la carte indique « Avant de facturer : … » |
 | Ce dont vos fonctions ont encore besoin en local | Les coordonnées bancaires, un prestataire de paiement en ligne, un compte de facturation électronique, un site. L'identité légale n'est pas listée ici : quand **Factures** est activé, elle forme un domaine à part (ci-dessus). | La même carte, domaine **Informations requises par vos fonctionnalités (identité, banque, plateformes)**, avec **Configurer** et **Recommandé** |
-| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays qui soit la France ou l'Allemagne, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
+| Le garde-fou des factures | Une facture est refusée tant qu'elle n'est pas complète : l'adresse de l'espace, son numéro de TVA, un pays pour lequel l'app émet des factures, un fondement légal pour une exonération, le nom, l'adresse et le numéro de TVA du membre en cas d'autoliquidation, un taux de TVA en vigueur, une explication pour chaque ligne facturée à 0 %. Les factures transfrontalières, en autoliquidation, à l'export et exonérées sont refusées : émettez-les en dehors de l'app. | **Complétez ces informations avant d'émettre**, avec la liste des éléments manquants |
 | Le garde-fou du paiement en ligne | Quand **Paiements en ligne** est désactivé, le serveur refuse un nouveau paiement en ligne. Un paiement déjà ouvert se règle encore. | Les écrans de paiement (la ligne de la fonction n'en dit rien) |
 | Le garde-fou de validation | **Validations requises** au-delà du nombre de personnes disponibles, pour tout type de demande. | **Pas assez de validateurs éligibles.** dans l'éditeur de règle ; « Une règle demande plus de validateurs que cet espace n'en compte » dans la liste de préparation, où **Rôles et validation des demandes** devient alors obligatoire |
 | Le verrou de la devise et du pays | Dès que l'espace a émis un document ou enregistré de l'argent, le serveur refuse tout changement de **Devise** ou de **Pays**, depuis le formulaire des réglages, un import ou ailleurs. Le fuseau horaire n'est pas verrouillé. | « La devise et le pays sont figés dès que l'espace a émis un document ou enregistré de l'argent. Rien n'a été enregistré. » quand vous enregistrez [Espace](app:/workspace-settings) |
@@ -10959,7 +11014,7 @@ Vous voulez la liste honnête de ce qui reste de votre responsabilité. Ce sont 
 
 | Erreur | Pourquoi rien ne l'arrête | Comment l'éviter |
 |---|---|---|
-| Choisir un autre pays que la France ou l'Allemagne en attendant des factures | L'app propose de nombreux pays et taux de TVA, mais n'émet de factures que pour la France et l'Allemagne. Rien ne le dit quand vous choisissez le pays. | Décider avant de promettre une facture aux membres. Ailleurs, gardez les relevés dans l'app et émettez les factures en dehors. |
+| Choisir un pays hors de l'Union européenne, du Royaume-Uni, de la Suisse et du Canada en attendant des factures | L'app propose plus de pays et de taux de TVA qu'elle n'émet de factures. En Espagne, en Italie, en Pologne et en Roumanie, elle émet une fois la plateforme nationale de facturation ouverte pour votre entreprise. Rien ne le dit quand vous choisissez le pays. | Décider avant de promettre une facture aux membres. Ailleurs, gardez les relevés dans l'app et émettez les factures en dehors. |
 | Être assujetti à la TVA sans taux en vigueur | L'émission est refusée, mais seulement à la première facture. La description de **Gestion de la TVA** et l'avertissement de l'écran d'identité légale le disent ; rien ne vous arrête plus tôt. Quand **Gestion de la TVA** est désactivée, la configuration est masquée mais les taux enregistrés continuent de s'appliquer. | Ajouter le taux sous [TVA](app:/vat) avant la première clôture de mois, et émettre une facture d'essai. |
 | **Paiements en ligne** activé sans prestataire | Vous pouvez l'activer ; le prestataire manquant n'apparaît que comme un élément de la liste de préparation. | Connecter d'abord le prestataire, puis activer. |
 | **Factures** activé sans identité légale | La fonction est active dès le premier jour. La liste de préparation marque l'identité **Nécessaire avant de facturer** et Ce qui vous attend la signale, mais rien ne vous empêche d'inviter des membres et de faire tourner un mois ; le refus arrive au moment de l'émission. | Renseigner l'identité avant de dire aux membres qu'ils seront facturés. |
@@ -11269,7 +11324,7 @@ Vous établissez la première facture, en deux langues, dans l'espace de test, a
 
 **Bon à savoir**
 
-- L'app n'émet aujourd'hui des factures qu'en France et en Allemagne. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
+- L'app émet des factures dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada ; ailleurs, gardez les relevés ici et émettez les factures en dehors de l'app. Elle refuse d'émettre quand un élément essentiel manque et nomme ce qui manque.
 - Les factures d'un espace de test portent un filigrane qui l'indique.
 
 > **Attention** Après la première facture émise dans l'espace réel, la facture est figée, son numéro ne peut pas être réutilisé et ce mois est verrouillé pour le membre. Les corrections passent par une annulation, un avoir ou un remboursement.

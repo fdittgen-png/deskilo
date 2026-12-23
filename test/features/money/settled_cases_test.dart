@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/money/demo_credit_note_refund.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -60,6 +61,9 @@ void main() {
         final id = 'n${i + 1}';
         notes.add(issue(id, -(n['cents']! as int), n['day'], credits: invoice?.id, cancelled: n['cancelled']));
         final back = n['back'] as Map<String, Object?>?;
+        for (final p in ((n['parts'] ?? const <Object?>[]) as List).cast<Map<String, Object?>>()) {
+          demoRefundPay(money, notes.last, amountCents: p['cents']! as int, way: RefundWay.fromWire(p['way']! as String));
+        }
         if (back != null) money.invoiceMatchesStore[id] = _match(id, back, resolution: 'refunded');
       }
 

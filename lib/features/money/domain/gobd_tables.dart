@@ -145,6 +145,22 @@ List<GobdTable> _invoiceTables(List<Invoice> invoices) => [
   ),
 ];
 
+/// The single payments of the document [id]: its instalments, and the parts of a credit note that was paid back in
+/// several, as they were recorded, each with its way. One payout alone is in `zahlungen` already, unless it was kept as
+/// credit, which only its way says.
+List<({TaxPointPayment payment, RefundWay? way})> _partsOf(GobdRequest r, String id) {
+  final back = r.matches[id]?.refunds ?? const <CreditNoteRefund>[];
+  return [
+    for (final p in r.instalments[id] ?? const <TaxPointPayment>[]) (payment: p, way: null),
+    if (back.length > 1 || back.any((p) => p.keptAsCredit))
+      for (final p in refundsAsRecorded(back)) (payment: TaxPointPayment(p.paidAt, p.amountCents), way: p.way),
+  ];
+}
+
+/// Whether a part of a credit note of [invoices] was kept as credit: only then the single payments tell their way.
+bool _keptAny(GobdRequest r, List<Invoice> invoices) =>
+    invoices.any((i) => r.matches[i.id]?.refunds.any((p) => p.keptAsCredit) ?? false);
+
 /// What was paid on each document, in parts, and written off.
 List<GobdTable> _paymentTables(
   GobdRequest r,
@@ -179,12 +195,12 @@ List<GobdTable> _paymentTables(
       _k('lfd', 'Laufende Nummer', _number),
       _c('datum', 'Tag der Zahlung', _date),
       _c('betrag', 'Betrag', _amount),
+      if (_keptAny(r, invoices)) _c('weg', 'cash, transfer, card, other oder credit (als Guthaben behalten)', _text),
     ],
     rows: [
       for (final i in invoices)
-        for (final (n, p)
-            in (r.instalments[i.id] ?? const <TaxPointPayment>[]).indexed)
-          [i.id, n + 1, p.on, p.cents],
+        for (final (n, p) in _partsOf(r, i.id).indexed)
+          [i.id, n + 1, p.payment.on, p.payment.cents, if (_keptAny(r, invoices)) p.way?.wire ?? ''],
     ],
     foreignKeys: const [
       (['rechnung_id'], _invoices),
@@ -202,7 +218,7 @@ List<GobdTable> _paymentTables(
     rows: [
       for (final (i, m) in matches)
         if (m.writeoffAt case final day?)
-          [i.id, day, i.totalCents - m.paidCents],
+          [i.id, day, writtenOffCents(i, m)],
     ],
     foreignKeys: const [
       (['rechnung_id'], _invoices),

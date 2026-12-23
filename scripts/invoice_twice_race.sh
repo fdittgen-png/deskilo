@@ -9,7 +9,11 @@
 #       refused: one refund paid out, one settlement, one refund event;
 #   (S) two sessions regroup the same two invoices into a settlement: the contender WAITS on the business's lock,
 #       then is refused: one settlement invoice, and both sources name it.
-#   (D) two sessions issue two drafts with the same rental on them: the contender WAITS, then is refused: one invoice,
+#   (P) two people each pay back a part of one credit note, together more than its amount: the second WAITS, then is
+#       refused: one part paid back;
+#   (D) the same by settle_credit_invoice, under a rule with a limit: together never above the limit without a second
+#       person, and never more than is due.
+#   (I) two sessions issue two drafts with the same rental on them: the contender WAITS, then is refused: one invoice,
 #       and the rental is on it.
 # Each winner replayed under its request id answers without a second effect, and another text under that id is
 # refused. A holder that never took its lock, or a contender that never waited, fails the script: nothing here can
@@ -143,6 +147,52 @@ replay "select public.request_refund_v1('$jul', '$ra', 'race');" '"replayed": tr
 expect "the replay paid nothing out again" "$(refunds)" "1/1/1"
 conflict "select public.request_refund_v1('$jul', '$ra', 'another note');"
 
+# (P) two people each pay back 600 of a credit note of 1000: the second waits, then reads what is left and is refused
+pia=$(uid); pcn=$(uid); pa=$(uid); pb=$(uid)
+psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at,
+                             service_date, due_on, site_id)
+select x.id::uuid, '$ws', '$member', i.id, x.number, 'Parts', '[]', x.cents, 'EUR', 'Client', 'Invoice twice', 'Owner', 'sig', 'full',
+       'standalone', x.credits::uuid, now() - x.age, current_date - 2, current_date + 10,
+       (select s.id from public.sites s where s.workspace_id = '$ws' and s.is_default)
+  from public.members i, (values ('$pia', 'P-1', 1000, null, interval '2 days'), ('$pcn', 'P-2', -1000, '$pia', interval '1 day')) x(id, number, cents, credits, age)
+ where i.workspace_id = '$ws' and i.user_id = '$owner';
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution) values ('$ws', '$pia', 1000, 'exact');
+SQL
+race parts "select public.request_refund_v1('$pcn', '$pa', 'race', 600);" "select public.request_refund_v1('$pcn', '$pb', 'race', 600);"
+expect "one part of 600 paid back, and the credit note says the same" \
+  "$(q "select (select string_agg(amount_cents::text, ',') from public.credit_note_refunds where invoice_id = '$pcn') || '/' || paid_cents from public.invoice_matches where invoice_id = '$pcn'")" "600/600"
+expect "one receipt, the holder's, and none for the loser" "$(receipts "$pa" "$pb")" "1/0"
+
+# (D) two people each pay back 600 at once by settle_credit_invoice. The rule wants a second person from a limit on: of a
+# credit note of 3000 the second 600 reaches the limit of 1000 and is refused; of one of 1000 the second 600 is more than
+# what is left, whatever the limit.
+direct_race() { # NAME CREDIT_NOTE_CENTS LIMIT REFUSAL
+  local di dc
+  di=$(uid); dc=$(uid)
+  psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
+delete from public.validation_policies where workspace_id = '$ws';
+insert into public.validation_policies (workspace_id, event_type, required_count, min_amount_cents) values ('$ws', 'refund', 1, $3);
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at,
+                             service_date, due_on, site_id)
+select x.id::uuid, '$ws', '$member', i.id, x.number, 'Direct', '[]', x.cents, 'EUR', 'Client', 'Invoice twice', 'Owner', 'sig', 'full',
+       'standalone', x.credits::uuid, now() - x.age, current_date - 2, current_date + 10,
+       (select s.id from public.sites s where s.workspace_id = '$ws' and s.is_default)
+  from public.members i, (values ('$di', '$1-1', 5000, null, interval '2 days'), ('$dc', '$1-2', -$2, '$di', interval '1 day')) x(id, number, cents, credits, age)
+ where i.workspace_id = '$ws' and i.user_id = '$owner';
+insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution) values ('$ws', '$di', 5000, 'exact');
+SQL
+  race "$1" "select public.settle_credit_invoice('$dc', 'race', 600);" "select public.settle_credit_invoice('$dc', 'race', 600);"
+  grep -q "$4" "$scratch/$1.b" || { echo "::error::$1: refused for another reason than '$4'" >&2; cat "$scratch/$1.b" >&2; exit 1; }
+  expect "$1: one part of 600 paid back, and the credit note says the same" \
+    "$(q "select (select string_agg(amount_cents::text, ',') from public.credit_note_refunds where invoice_id = '$dc') || '/' || paid_cents from public.invoice_matches where invoice_id = '$dc'")" "600/600"
+}
+direct_race limit 3000 1000 'waits for a second person'
+direct_race due 1000 5000 'more is to be paid back than is still due'
+q "delete from public.validation_policies where workspace_id = '$ws'"
+
 # (S) the same two invoices regrouped by two sessions
 sa=$(uid); sb=$(uid)
 settle() { echo "select public.settle_invoices_v1('$ws', '$member', array['$aug', '$jun']::uuid[], '$1', '$2');"; }
@@ -155,7 +205,7 @@ replay "$(settle "$sa" race)" "$made"
 expect "the replay regrouped nothing again" "$(settled)" "1/2"
 conflict "$(settle "$sa" 'another note')"
 
-# (D) one rental on two drafts, both issued at once
+# (I) one rental on two drafts, both issued at once
 tenant=$(uid); level=$(uid); office=$(uid); da=$(uid); db=$(uid)
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 update public.workspaces set legal_id = '30326504500014',

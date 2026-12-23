@@ -206,9 +206,11 @@ List<PersonalSpaceRow> personalSpaceRows(
   ];
 }
 
+/// Favourites, then the default business, then the rest. A default business the person has placed themselves stands
+/// where they put it.
 int _rank(PersonalSpaceRow row, SpacePrefs prefs) => row.favoriteIn(prefs)
     ? 0
-    : (row.sides.any((s) => s.ref.isDefault) ? 1 : 2);
+    : (row.sides.any((s) => s.ref.isDefault) && !prefs.order.contains(row.key) ? 1 : 2);
 
 List<PersonalSpaceRow> _ordered(
     List<PersonalSpaceRow> rows, SpacePrefs prefs) {
@@ -223,12 +225,14 @@ List<PersonalSpaceRow> _ordered(
 }
 
 /// The keys [row] moves among with Move up/down: the cards of its own rank
-/// (favourites among favourites), in the order [rows] (unfiltered) shows.
+/// (favourites among favourites), in the order [rows] (unfiltered) shows; all
+/// of [rows], its group, while the person never moved a place.
 List<String> personalSpaceMoveScope(
   List<PersonalSpaceRow> rows,
   PersonalSpaceRow row,
   SpacePrefs prefs,
 ) {
+  if (prefs.order.isEmpty) return [for (final r in rows) r.key];
   final rank = _rank(row, prefs);
   return [
     for (final r in rows)
@@ -265,7 +269,7 @@ String personalSpaceGroupOf(PersonalSpaceRow row, SpacePrefs prefs) =>
     row.favoriteIn(prefs) ? SpaceGroup.favoritesGroup : prefs.groupIdOf(row.key);
 
 /// [rows] (already in the person's order, [personalSpaceRows]) in their groups: Favorites, the person's own groups,
-/// Other. Each group follows the chosen sort; by hand it keeps [rows]' order. With [keepEmpty] a group with no card
+/// Other. Each group follows the sort shown; by hand it keeps [rows]' order. With [keepEmpty] a group with no card
 /// is listed too, so a place can be carried onto it.
 List<PersonalSpaceGroup> personalSpaceGroups(
   List<PersonalSpaceRow> rows,
@@ -283,7 +287,7 @@ List<PersonalSpaceGroup> personalSpaceGroups(
       if (keepEmpty || members.isNotEmpty)
         (
           id: id,
-          rows: prefs.sort == SpaceSort.byHand
+          rows: prefs.shownSort == SpaceSort.byHand
               ? members
               : [for (final k in prefs.sorted([for (final r in members) r.key], nameOf)) byKey[k]!],
         ),

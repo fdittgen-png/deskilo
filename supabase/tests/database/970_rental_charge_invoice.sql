@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- A rental charge of a customer knows its invoice (1314). Bureau 1 for two hours (48.00) and Parking 1 for a day (72.00) become
+-- A rental charge of a customer knows its invoice (1315). Bureau 1 for two hours (48.00) and Parking 1 for a day (72.00) become
 -- one invoice of 120.00; amount, rate and text come from the charge, whatever the caller sent. A charge that is on an invoice
 -- is refused with the number, also by the preview; a void frees it. A rental cancelled before any invoice leaves the
 -- customer's statement at 0.00, one that a month's invoice took keeps its credit. An invoiced rental is cancelled without a

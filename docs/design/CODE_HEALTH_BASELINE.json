@@ -15,9 +15,7 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 549,
 
-      "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
-      "packages/deskilo_invoice_model/lib/src/invoice.dart": 518,
 
       "packages/deskilo_tax_reference/lib/src/tax_value.dart": 545
     },
@@ -270,7 +268,6 @@
 
       "lib/features/money/presentation/accounting_export_saft_audit.dart": 1,
 
-      "lib/features/money/presentation/invoice_actions.dart": 1,
 
       "lib/features/money/presentation/invoice_einvoice_actions.dart": 3,
 
@@ -817,7 +814,7 @@
     {"id":"lib/features/money/domain/invoice_pdf.dart#buildBandedLetterPdf({required InvoiceReport report,required String pageLabel,Map<String, Uint8List> reportImages,required String documentTitle,required pw.Font baseFont,required pw.Font boldFont,String watermark})","cog":1,"cyc":2,"len":39,"params":7},
     {"id":"lib/features/money/domain/invoicing_wizard.dart#WizardTally.copyWith({int? issued,int? shared,int? reminded,int? paymentsDecided,int? paymentsRegistered,int? matched,int? settled,int? writeoffs,int? refunds})","cog":0,"cyc":10,"len":22,"params":9},
     {"id":"lib/features/money/domain/report_data.dart#legalMentionData(ReportStrings strings,Workspace? workspace,{required TaxReferenceSet reference,InvoiceParty? seller,InvoiceParty? buyer,String clientAddress,String clientName,bool reverseCharged,String counterpartyCategory,List<String> rateExemptionReasons,PaymentTerms? memberTerms,LegalClauseSnapshot? frozen,bool legacy,String? memberCapacity})","cog":3,"cyc":23,"len":118,"params":14},
-    {"id":"lib/features/money/domain/report_data.dart#invoiceReportData(ReportStrings strings,Invoice invoice,{required TaxReferenceSet reference,required bool proforma,required bool copy,Workspace? workspace,PaymentTerms? memberTerms,DateTime? dueAt,String? memberCapacity})","cog":14,"cyc":19,"len":118,"params":9},
+    {"id":"lib/features/money/domain/report_data.dart#invoiceReportData(ReportStrings strings,Invoice invoice,{required TaxReferenceSet reference,required bool proforma,required bool copy,Workspace? workspace,PaymentTerms? memberTerms,DateTime? dueAt,String? memberCapacity})","cog":13,"cyc":18,"len":114,"params":9},
     {"id":"lib/features/money/domain/report_layout/layout_render.dart#buildLayoutPdf({required LayoutDocument document,required Map<String, Object?> data,required String documentTitle,required String pageLabel,required pw.Font baseFont,required pw.Font boldFont,Map<String, Uint8List> images,String watermark,String signatureLabel,String signature,List<pw.Widget> additionalBody,pw.Page? lastPage})","cog":0,"cyc":4,"len":38,"params":12},
     {"id":"lib/features/money/domain/report_letter_layouts.dart#defaultLetterLayoutXml(String kindId,LetterStrings s,{AddressWindow window})","cog":3,"cyc":14,"len":214,"params":3},
     {"id":"lib/features/money/domain/swiss_qr_bill_pdf.dart#swissQrBillPage({required SwissQrBill bill,required SwissQrBillStrings strings,required pw.Font baseFont,required pw.Font boldFont})","cog":12,"cyc":8,"len":274,"params":4},

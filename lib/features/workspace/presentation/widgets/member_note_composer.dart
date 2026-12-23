@@ -149,7 +149,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
         NoteRecordKind.validation => l10n.noteRefValidation,
         NoteRecordKind.invoice => l10n.invoicePdfTitle,
         NoteRecordKind.payment => l10n.eventTypePayment,
-        NoteRecordKind.refund => l10n.noteRefRefund,
+        NoteRecordKind.refund => l10n.eventTypeRefund,
       };
 
   Future<void> _send() async {

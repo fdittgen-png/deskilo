@@ -287,10 +287,6 @@
   "@acctKindReceipt": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
   },
-  "acctKindRefund": "Refund",
-  "@acctKindRefund": {
-    "description": "#2370 Transfers list: the kind of document event a line carried."
-  },
   "acctKindWriteOff": "Write-off",
   "@acctKindWriteOff": {
     "description": "#2370 Transfers list: the kind of document event a line carried."

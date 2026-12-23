@@ -412,5 +412,51 @@
         "example": "Tue, Dec 16"
       }
     }
+  },
+  "meNeedsBusinessesCount": "{count, plural, one{{count} to decide} other{{count} to decide}}",
+  "@meNeedsBusinessesCount": {
+    "description": "How many things wait for the person in one of their businesses, after its name on a Needs-you row of Me.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meNeedsBusinessesToday": "since today",
+  "@meNeedsBusinessesToday": {
+    "description": "After \"2 to decide\" on a business row of Me: the oldest began to wait today."
+  },
+  "meNeedsBusinessesYesterday": "since yesterday",
+  "@meNeedsBusinessesYesterday": {
+    "description": "After \"2 to decide\" on a business row of Me: the oldest began to wait yesterday."
+  },
+  "meNeedsBusinessesSince": "since {date}",
+  "@meNeedsBusinessesSince": {
+    "description": "After \"2 to decide\" on a business row of Me: the day the oldest began to wait.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "meNeedsVerbOpen": "Open",
+  "@meNeedsVerbOpen": {
+    "description": "The button on a Needs-you row for a business in which something waits: opens that business on its list of what needs the person."
+  },
+  "meNeedsBusinessesPartial": "{count, plural, one{Not everything that waits in {business} could be read.} other{Not everything that waits could be read in {count} of your businesses.}}",
+  "@meNeedsBusinessesPartial": {
+    "description": "Needs you on Me: some lists of one business (named) or of several could not be read. Try again stands beside it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "meNeedsBusinessesUnavailable": "What waits in your businesses could not be read.",
+  "@meNeedsBusinessesUnavailable": {
+    "description": "Needs you on Me: what waits in the businesses of the person could not be read at all. Try again stands beside it."
   }
 }

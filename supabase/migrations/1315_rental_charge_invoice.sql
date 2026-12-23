@@ -292,7 +292,7 @@ $a$, $b$  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
   end if;
   v_lines := v_rentals -> 'lines';
 $b$);
-  if v_def is null then raise exception '1314: a save_standalone_invoice_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: a save_standalone_invoice_draft_v1 anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -333,7 +333,7 @@ $a$, $b$  perform set_config('deskilo.document_terms', '', true);
    where c.workspace_id = p_workspace_id
      and c.id in (select (l #>> '{commercial,reservation_charge_id}')::uuid from jsonb_array_elements(v_lines) l);
 $b$);
-  if v_def is null then raise exception '1314: a standalone_invoice_issue_core anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: a standalone_invoice_issue_core anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -394,7 +394,7 @@ begin
 
   if v_counts then
     v_desk :=$b$);
-  if v_def is null then raise exception '1314: a reservation_room_charge anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: a reservation_room_charge anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -433,7 +433,7 @@ begin
                           where rc.ledger_reversal_id = le.id
                             and public.reservation_charge_month_invoice(rc, p_cutoff) is null)
          and not exists (select 1 from public.ledger_credit_moves cm$b$);
-  if v_def is null then raise exception '1314: a customer_statement_items anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: a customer_statement_items anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -458,7 +458,7 @@ $a$, $b$              else jsonb_build_object('text', v_row.text_facts) end
       || case when v_row.rental_charge is null then '{}'::jsonb
               else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end);
 $b$);
-  if v_def is null then raise exception '1314: an invoice_lines_for anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: an invoice_lines_for anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
@@ -475,9 +475,9 @@ $a$, $b$  where le.member_id = p_member_id and le.period = p_period
     and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
     and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
 $b$);
-  if v_def is null then raise exception '1314: the member_statement anchor is not found exactly once' using errcode = 'P0001'; end if;
+  if v_def is null then raise exception '1315: the member_statement anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;
 
-select public.set_deskilo_schema_version(1314);
+select public.set_deskilo_schema_version(1315);
