@@ -13782,7 +13782,6 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
-  "invoicePaymentAddNote": "Notiz hinzufügen",
   "invoicePaymentAmount": "Betrag",
   "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
   "invoicePaymentDay": "Tag",

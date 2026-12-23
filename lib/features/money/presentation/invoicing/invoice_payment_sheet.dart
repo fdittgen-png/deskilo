@@ -34,23 +34,6 @@ import '../payment_method_labels.dart';
 import 'credit_note_held.dart';
 import 'invoicing_reads.dart' show usedPaymentWaysProvider;
 
-/// Records a payment of [invoice]: the one form every entrance leads to. True when it was booked, false when it was
-/// left or waits for a second person.
-Future<bool> receiveInvoicePayment(BuildContext context, WidgetRef ref, Invoice invoice) async {
-  final l10n = context.l10n;
-  final sent = ref.read(outstandingInvoicePaymentsProvider)[invoice.id];
-  final due = _dueOf(ref, invoice);
-  // Settled meanwhile, or not known: nothing to propose. A payment without an answer is still gone on with.
-  if (sent == null && (due == null || due <= 0)) {
-    AppSnack.info(context, l10n.refusalChangedMeanwhile, replace: true);
-    return false;
-  }
-  final sheet = _InvoicePaymentSheet(context, ref, invoice, due: due ?? 0, sent: sent);
-  // The page under the form may be built again (the window changes size), so the form hangs on the navigator.
-  await showScopedFormSheet(sheet.navigator.context, sheet.form);
-  return sheet.booked;
-}
-
 /// What is still due on [invoice]; null while the documents or their payments are not read.
 int? _dueOf(WidgetRef ref, Invoice invoice) {
   final invoices = ref.read(invoicesProvider), matches = ref.read(invoiceMatchesProvider);
@@ -77,8 +60,8 @@ String _refusalText(AppLocalizations l10n, Refusal refusal) => switch (refusal.c
 };
 
 /// The form for a payment of [invoice]: what was entered, and the request whose answer did not come.
-class _InvoicePaymentSheet {
-  _InvoicePaymentSheet(BuildContext context, WidgetRef ref, this.invoice, {required int due, InvoicePaymentRequest? sent})
+class InvoicePaymentForm {
+  InvoicePaymentForm._(BuildContext context, WidgetRef ref, this.invoice, {required int due, InvoicePaymentRequest? sent})
     : l10n = context.l10n,
       _format = appFormatOf(context),
       navigator = Navigator.of(context, rootNavigator: true),
@@ -100,6 +83,22 @@ class _InvoicePaymentSheet {
       ),
       _noteField: sent?.note ?? '',
     });
+  }
+
+  /// Records a payment of [invoice]: the one form every entrance leads to. True when it was booked, false when it was
+  /// left or waits for a second person.
+  static Future<bool> open(BuildContext context, WidgetRef ref, Invoice invoice) async {
+    final sent = ref.read(outstandingInvoicePaymentsProvider)[invoice.id];
+    final due = _dueOf(ref, invoice);
+    // Settled meanwhile, or not known: nothing to propose. A payment without an answer is still gone on with.
+    if (sent == null && (due == null || due <= 0)) {
+      AppSnack.info(context, context.l10n.refusalChangedMeanwhile, replace: true);
+      return false;
+    }
+    final sheet = InvoicePaymentForm._(context, ref, invoice, due: due ?? 0, sent: sent);
+    // The page under the form may be built again (the window changes size), so the form hangs on the navigator.
+    await showScopedFormSheet(sheet.navigator.context, sheet.form);
+    return sheet.booked;
   }
 
   static const _amountField = 'amount', _dayField = 'day', _noteField = 'note';
@@ -217,7 +216,8 @@ class _InvoicePaymentSheet {
     if (context.mounted) _readAgain();
     switch (outcome) {
       case CommandDone(:final value):
-        final waits = value.state == InvoicePaymentState.waiting;
+        // a state this app does not know is not said to be paid either
+        final waits = value.state != InvoicePaymentState.booked;
         booked = !waits;
         if (!context.mounted) return null;
         waits ? AppSnack.info(context, l10n.invoicePaymentWaits) : AppSnack.success(context, _bookedText(value));
@@ -356,7 +356,7 @@ class _InvoicePaymentSheet {
             _noteOpen = true;
             refresh();
           },
-          child: Text(l10n.invoicePaymentAddNote),
+          child: Text(l10n.tillNoteAdd),
         ),
       ),
   ];

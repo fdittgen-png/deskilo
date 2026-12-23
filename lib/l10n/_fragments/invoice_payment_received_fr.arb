@@ -5,7 +5,6 @@
   "invoicePaymentDay": "Jour",
   "invoicePaymentDayRange": "Choisissez un jour jusqu’à aujourd’hui.",
   "invoicePaymentWay": "Mode de paiement",
-  "invoicePaymentAddNote": "Ajouter une note",
   "invoicePaymentNote": "Note (facultative)",
   "invoicePaymentPaysAll": "La facture est payée",
   "invoicePaymentLeaves": "{amount} reste à payer",

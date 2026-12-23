@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/mock_providers.dart' show PinnedDayBoundaries;
+import '../../helpers/real_async.dart';
 
 /// The Demo keeps timers running: a few frames are all a press needs.
 Future<void> _settle(WidgetTester tester) async {
@@ -28,10 +29,9 @@ Future<void> _settle(WidgetTester tester) async {
 
 /// Waits until [done] is true of the page: the Demo's reads are real work, which only real time finishes.
 Future<void> _until(WidgetTester tester, bool Function() done) async {
-  for (var i = 0; i < 50 && !done(); i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
-    await tester.pump(const Duration(milliseconds: 100));
-  }
+  await untilRealAndPumped(tester, done, what: 'what the page reads');
+  // what was read is drawn, and a page that came with it has moved in
+  await _settle(tester);
 }
 
 Finder _k(String key) => find.byKey(ValueKey(key));

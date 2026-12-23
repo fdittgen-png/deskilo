@@ -32411,10 +32411,6 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
-  "invoicePaymentAddNote": "Add a note",
-  "@invoicePaymentAddNote": {
-    "description": "The button that opens the optional note of a payment"
-  },
   "invoicePaymentAmount": "Amount",
   "@invoicePaymentAmount": {
     "description": "The label of the amount the customer paid"

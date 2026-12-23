@@ -13782,7 +13782,6 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
-  "invoicePaymentAddNote": "Ajouter une note",
   "invoicePaymentAmount": "Montant",
   "invoicePaymentCredit": "{amount} reste en crédit pour le client",
   "invoicePaymentDay": "Jour",

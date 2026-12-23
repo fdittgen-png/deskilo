@@ -85,7 +85,8 @@ begin
   insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
                                workspace_name, issuer_name, signature, kind, source, service_date, due_on, issued_at)
   values (pg_temp.u(311), pg_temp.u(102), pg_temp.u(203), pg_temp.u(205), 'E-1', 'Course', '[]'::jsonb, 10000, 'EUR', 'Elsewhere', 'Received 102',
-          'Owner', 'sig', 'full', 'standalone', current_date, current_date, now());
+          'Owner', 'sig', 'full', 'standalone', public.workspace_today(pg_temp.u(102)),
+          public.workspace_today(pg_temp.u(102)), now());
 end
 $seed$;
 

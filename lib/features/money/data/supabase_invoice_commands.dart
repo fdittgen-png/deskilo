@@ -3,7 +3,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/retry.dart';
 import '../../../core/validation/pending_validation.dart';
 import '../domain/billing_rules.dart';
@@ -161,9 +160,8 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
   }
 
   @override
-  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) async {
-    try {
-      return InvoicePaymentTaken.fromJson(await _client.rpc<Object?>('take_invoice_payment_v1', params: {
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) async =>
+      InvoicePaymentTaken.fromJson(await _client.rpc<Object?>('take_invoice_payment_v1', params: {
         'p_workspace_id': payment.workspaceId,
         'p_invoice_id': payment.invoiceId,
         'p_amount_cents': payment.amountCents,
@@ -172,11 +170,6 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
         'p_note': payment.note,
         'p_request_id': payment.requestId,
       }));
-    } catch (e, st) {
-      // trace-exempt: rethrown as the failure the page reads
-      Error.throwWithStackTrace(appFailureFrom(e), st);
-    }
-  }
 
   @override
   Future<PaymentApplied> applyPaymentToInvoices({

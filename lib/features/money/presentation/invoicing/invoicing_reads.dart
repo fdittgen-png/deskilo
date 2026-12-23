@@ -245,7 +245,7 @@ final customerStatementProvider = FutureProvider.autoDispose
 
 /// The ways of the recorded payments this person can read, the newest first; none while they are not read, which only
 /// changes what the form proposes.
-final usedPaymentWaysProvider = Provider.autoDispose<List<Object?>>(
-  // empty-ok: a proposal; without it the form opens on the first way the app offers
-  (ref) => paymentWaysOf(ref.watch(eventsProvider).value ?? const []),
+final usedPaymentWaysProvider = Provider.autoDispose<List<String?>>(
+  // unread, the form opens on the first way the app offers
+  (ref) => paymentWaysOf(ref.watch(eventsProvider).value ?? const []), // empty-ok: only a proposal
 );

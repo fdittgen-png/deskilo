@@ -3,6 +3,7 @@
 // The rules of recording a payment on an invoice, without a page: which button the invoice has first and which come
 // after it, what may be entered, and what the entered amount leads to.
 import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo/features/money/domain/invoice_payment_entry.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,6 +102,12 @@ void main() {
       expect(invoicePaymentLeadsTo(12000, dueCents: 10000), (result: InvoicePaymentResult.credit, cents: 2000));
       expect(invoicePaymentLeadsTo(0, dueCents: 10000), isNull);
       expect(invoicePaymentLeadsTo(null, dueCents: 10000), isNull);
+    });
+
+    test('a state this app does not know is not a booked payment', () {
+      expect(InvoicePaymentState.of('booked'), InvoicePaymentState.booked);
+      expect(InvoicePaymentState.of('waiting'), InvoicePaymentState.waiting);
+      expect(InvoicePaymentState.of('held_by_bank'), InvoicePaymentState.unknown);
     });
 
     test('the way proposed: the invoice, else the last one used, else the first offered', () {

@@ -396,7 +396,7 @@ Future<void> matchInvoiceToPayment(
   );
   if (!context.mounted) return;
   if (receives) {
-    await receiveInvoicePayment(context, ref, invoice);
+    await InvoicePaymentForm.open(context, ref, invoice);
     return;
   }
   if (choice == null) return;

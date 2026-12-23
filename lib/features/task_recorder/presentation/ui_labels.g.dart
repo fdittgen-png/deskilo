@@ -12328,7 +12328,6 @@ Map<String, _Getter> _part21() => {
   'invoiceLegalFormHintAssociation': (l) => l.invoiceLegalFormHintAssociation,
   'invoiceMissingNationalCurrency': (l) => l.invoiceMissingNationalCurrency,
   'invoicePageNowToMatch': (l) => l.invoicePageNowToMatch,
-  'invoicePaymentAddNote': (l) => l.invoicePaymentAddNote,
   'invoicePdfAttendance': (l) => l.invoicePdfAttendance,
   'invoiceProformaNothing': (l) => l.invoiceProformaNothing,
   'invoicePurchaseOrder': (l) => l.invoicePurchaseOrder,

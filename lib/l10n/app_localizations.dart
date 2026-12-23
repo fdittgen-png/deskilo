@@ -38279,12 +38279,6 @@ abstract class AppLocalizations {
   /// **'What happened'**
   String get invoicePageWhatHappened;
 
-  /// The button that opens the optional note of a payment
-  ///
-  /// In en, this message translates to:
-  /// **'Add a note'**
-  String get invoicePaymentAddNote;
-
   /// The label of the amount the customer paid
   ///
   /// In en, this message translates to:

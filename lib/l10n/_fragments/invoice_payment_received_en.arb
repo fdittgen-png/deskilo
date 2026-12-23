@@ -29,10 +29,6 @@
   "@invoicePaymentWay": {
     "description": "The title over the ways a customer can have paid (cash, card, cheque)"
   },
-  "invoicePaymentAddNote": "Add a note",
-  "@invoicePaymentAddNote": {
-    "description": "The button that opens the optional note of a payment"
-  },
   "invoicePaymentNote": "Note (optional)",
   "@invoicePaymentNote": {
     "description": "The label of the optional note of a payment"

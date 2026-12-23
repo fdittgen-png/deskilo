@@ -246,7 +246,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       InvoiceAction.receivePayment => button(
         'invoice-page-receive',
         l.invoicePaymentReceived,
-        () => receiveInvoicePayment(context, ref, invoice),
+        () => InvoicePaymentForm.open(context, ref, invoice),
         main: main,
       ),
       InvoiceAction.shareReminder => button(

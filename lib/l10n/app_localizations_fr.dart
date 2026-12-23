@@ -24965,9 +24965,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get invoicePageWhatHappened => 'Ce qui s’est passé';
 
   @override
-  String get invoicePaymentAddNote => 'Ajouter une note';
-
-  @override
   String get invoicePaymentAmount => 'Montant';
 
   @override

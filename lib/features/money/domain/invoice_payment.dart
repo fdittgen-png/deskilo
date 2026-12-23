@@ -40,15 +40,19 @@ enum InvoicePaymentState {
   booked('booked'),
 
   /// A second person decides it: by a rule of the business, or on one's own invoice.
-  waiting('waiting');
+  waiting('waiting'),
+
+  /// A word of a newer server: not [booked], so the app never says "paid" without knowing it.
+  unknown('');
 
   const InvoicePaymentState(this.wire);
 
+  /// The state as the server writes it.
   final String wire;
 
-  /// The state [wire] names. A word of a newer server reads as waiting: the app never says "paid" without knowing it.
+  /// The state [wire] names, or [unknown].
   static InvoicePaymentState of(String wire) =>
-      values.firstWhere((s) => s.wire == wire, orElse: () => InvoicePaymentState.waiting);
+      values.firstWhere((s) => s.wire == wire, orElse: () => InvoicePaymentState.unknown);
 }
 
 /// What the server answers for a recorded payment. While it waits, the amounts are those of its approval.

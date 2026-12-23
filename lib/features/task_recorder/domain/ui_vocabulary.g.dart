@@ -15007,7 +15007,6 @@ const Set<String> uiLabelKeys = {
   'invoicePageUnreadable',
   'invoicePageView',
   'invoicePageWhatHappened',
-  'invoicePaymentAddNote',
   'invoicePaymentAmount',
   'invoicePaymentDay',
   'invoicePaymentDayRange',
