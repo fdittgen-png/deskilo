@@ -13304,13 +13304,13 @@
     }
   },
   "invoiceMatchAction": "Marcar como pagada",
-  "invoiceMatchCreditMoved": "Este pago se movió a otro miembro, así que no puede pagar esta factura. Recargue y elija otro.",
+  "invoiceMatchCreditMoved": "Este pago se movió a otro cliente, así que no puede pagar esta factura. Recargue y elija otro.",
   "invoiceMatchCreditNote": "Crear una nota de crédito por el exceso",
   "invoiceMatchForce": "Aceptar de todos modos (justificar)",
   "invoiceMatchNoPayments": "No hay pago registrado que conciliar — regístrelo o confírmelo primero.",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "Se requiere una nota.",
-  "invoiceMatchOver": "El miembro pagó {excess} de más.",
+  "invoiceMatchOver": "El cliente pagó {excess} de más.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13331,7 +13331,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "El miembro pagó {missing} de menos — aceptar requiere una nota.",
+  "invoiceMatchUnder": "El cliente pagó {missing} de menos — aceptar requiere una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13814,6 +13814,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Importe",
+  "invoicePaymentCredit": "{amount} queda como saldo a favor del cliente",
+  "invoicePaymentDay": "Día",
+  "invoicePaymentDayRange": "Elija un día hasta hoy.",
+  "invoicePaymentLeaves": "Quedan por pagar {amount}",
+  "invoicePaymentNote": "Nota (opcional)",
+  "invoicePaymentPaysAll": "La factura queda pagada",
+  "invoicePaymentReceived": "Pago recibido",
+  "invoicePaymentRecorded": "Pago registrado",
+  "invoicePaymentRefused": "El pago no se ha registrado.",
+  "invoicePaymentTitle": "Pago recibido de {number}",
+  "invoicePaymentUnknown": "La respuesta no ha llegado: puede que el pago ya esté registrado. Guárdelo de nuevo tal como está: se registra una sola vez.",
+  "invoicePaymentWaits": "El pago está registrado y espera: una segunda persona aún debe confirmarlo.",
+  "invoicePaymentWay": "Cómo se pagó",
   "invoicePdfActivity": "Movimientos y pagos",
   "invoicePdfAnnex": "Anexo — detalles",
   "invoicePdfAttendance": "Asistencias",
@@ -18937,6 +18951,7 @@
   "paymentMethodBankTransfer": "Transferencia",
   "paymentMethodCard": "Tarjeta",
   "paymentMethodCash": "Efectivo",
+  "paymentMethodCheque": "Cheque",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Otro",
   "paymentMethodPaypal": "PayPal",
@@ -34800,7 +34815,7 @@
   "withdrawalsIntro": "Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.",
   "withdrawalsTitle": "Avisos de desistimiento",
   "wizardBack": "Atrás",
-  "wizardCloseHint": "Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
+  "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",
   "wizardFinish": "Terminar",
   "wizardIssueAll": "{count, plural, one{Emitir 1 factura} other{Emitir {count} facturas}}",
@@ -34837,7 +34852,7 @@
       }
     }
   },
-  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.",
+  "wizardMatchHint": "Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.",
   "wizardMatchNoCredit": "Aún no hay pago en la cuenta",
   "wizardMatchNone": "Todas las facturas están pagadas o cerradas.",
   "wizardMatchPending": "Pendiente de validación",

@@ -31,7 +31,11 @@ class MatchInvoiceDialog extends StatefulWidget {
     required this.currency,
     required this.payments,
     this.selected,
+    this.onReceive,
   });
+
+  /// Records a payment instead, offered while there is none to match; null for a person who may not.
+  final VoidCallback? onReceive;
 
   final int dueCents;
   final MoneyFormat currency;
@@ -196,11 +200,21 @@ class _MatchInvoiceDialogState extends State<MatchInvoiceDialog> {
           onPressed: () => Navigator.of(context).pop(),
           child: Text(l10n.commonCancel),
         ),
-        FilledButton(
-          key: const ValueKey('invoice-match-confirm'),
-          onPressed: payment == null ? null : _submit,
-          child: Text(l10n.invoiceMatchAction),
-        ),
+        if (widget.onReceive case final receive? when widget.payments.isEmpty)
+          FilledButton(
+            key: const ValueKey('invoice-match-receive'),
+            onPressed: () {
+              Navigator.of(context).pop();
+              receive();
+            },
+            child: Text(l10n.invoicePaymentReceived),
+          )
+        else
+          FilledButton(
+            key: const ValueKey('invoice-match-confirm'),
+            onPressed: payment == null ? null : _submit,
+            child: Text(l10n.invoiceMatchAction),
+          ),
       ],
     );
   }

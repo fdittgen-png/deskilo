@@ -114,6 +114,7 @@ enum DocumentPaymentMeans {
   creditTransfer,
   card,
   cash,
+  cheque,
 
   /// Through an online wallet, named in [InvoiceDocumentContext.paymentService].
   onlineService,

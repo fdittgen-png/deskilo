@@ -13304,13 +13304,13 @@
     }
   },
   "invoiceMatchAction": "Segna come pagata",
-  "invoiceMatchCreditMoved": "Questo pagamento è stato spostato a un altro membro, quindi non può saldare questa fattura. Ricarichi e ne scelga un altro.",
+  "invoiceMatchCreditMoved": "Questo pagamento è stato spostato a un altro cliente, quindi non può saldare questa fattura. Ricarichi e ne scelga un altro.",
   "invoiceMatchCreditNote": "Crea una nota di credito per l'eccedenza",
   "invoiceMatchForce": "Accetta comunque (motivare)",
   "invoiceMatchNoPayments": "Nessun pagamento registrato da riconciliare — lo registri o lo confermi prima.",
   "invoiceMatchNoteLabel": "Nota",
   "invoiceMatchNoteRequired": "È richiesta una nota.",
-  "invoiceMatchOver": "Il membro ha pagato {excess} in più.",
+  "invoiceMatchOver": "Il cliente ha pagato {excess} in più.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13331,7 +13331,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Il membro ha pagato {missing} in meno — accettare richiede una nota.",
+  "invoiceMatchUnder": "Il cliente ha pagato {missing} in meno — accettare richiede una nota.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13814,6 +13814,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Importo",
+  "invoicePaymentCredit": "{amount} resta come credito del cliente",
+  "invoicePaymentDay": "Giorno",
+  "invoicePaymentDayRange": "Scelga un giorno fino a oggi.",
+  "invoicePaymentLeaves": "Restano da pagare {amount}",
+  "invoicePaymentNote": "Nota (facoltativa)",
+  "invoicePaymentPaysAll": "La fattura è pagata",
+  "invoicePaymentReceived": "Pagamento ricevuto",
+  "invoicePaymentRecorded": "Pagamento registrato",
+  "invoicePaymentRefused": "Il pagamento non è stato registrato.",
+  "invoicePaymentTitle": "Pagamento ricevuto per {number}",
+  "invoicePaymentUnknown": "La risposta non è arrivata: il pagamento potrebbe essere già registrato. Lo salvi di nuovo così com’è: viene registrato una sola volta.",
+  "invoicePaymentWaits": "Il pagamento è registrato e in attesa: una seconda persona deve ancora confermarlo.",
+  "invoicePaymentWay": "Modalità di pagamento",
   "invoicePdfActivity": "Movimenti e pagamenti",
   "invoicePdfAnnex": "Allegato — dettagli",
   "invoicePdfAttendance": "Presenze",
@@ -18937,6 +18951,7 @@
   "paymentMethodBankTransfer": "Bonifico",
   "paymentMethodCard": "Carta",
   "paymentMethodCash": "Contanti",
+  "paymentMethodCheque": "Assegno",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Altro",
   "paymentMethodPaypal": "PayPal",
@@ -34800,7 +34815,7 @@
   "withdrawalsIntro": "Avvisi sugli abbonamenti acquistati online. I rimborsi avvengono fuori dall’app; indichi qui che cosa ne è stato della somma.",
   "withdrawalsTitle": "Avvisi di recesso",
   "wizardBack": "Indietro",
-  "wizardCloseHint": "Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
+  "wizardCloseHint": "Un cliente con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
   "wizardCloseNone": "Niente da raggruppare, stralciare o rimborsare.",
   "wizardFinish": "Fine",
   "wizardIssueAll": "{count, plural, one{Emetti 1 fattura} other{Emetti {count} fatture}}",
@@ -34837,7 +34852,7 @@
       }
     }
   },
-  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del membro sono pronte.",
+  "wizardMatchHint": "Una fattura è pagata quando le viene abbinato un pagamento reale. Le righe con credito sul conto del cliente sono pronte.",
   "wizardMatchNoCredit": "Nessun pagamento sul conto per ora",
   "wizardMatchNone": "Tutte le fatture sono pagate o chiuse.",
   "wizardMatchPending": "In attesa di convalida",

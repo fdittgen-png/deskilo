@@ -366,6 +366,7 @@ class _FatturaPaWriter {
   /// method.
   String get paymentCode => switch (c.paymentMeans) {
     DocumentPaymentMeans.cash => 'MP01',
+    DocumentPaymentMeans.cheque => 'MP02',
     DocumentPaymentMeans.card => 'MP08',
     DocumentPaymentMeans.creditTransfer ||
     DocumentPaymentMeans.onlineService ||

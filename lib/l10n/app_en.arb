@@ -31633,7 +31633,7 @@
   "@invoiceMatchAction": {
     "description": "Open card button + match dialog title/confirm (0067)"
   },
-  "invoiceMatchCreditMoved": "This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.",
+  "invoiceMatchCreditMoved": "This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.",
   "@invoiceMatchCreditMoved": {
     "description": "#3349 - matching a payment that was moved to another member"
   },
@@ -31657,7 +31657,7 @@
   "@invoiceMatchNoteRequired": {
     "description": "Match dialog inline error on the forced paths"
   },
-  "invoiceMatchOver": "The member paid {excess} more.",
+  "invoiceMatchOver": "The customer paid {excess} more.",
   "@invoiceMatchOver": {
     "description": "Match dialog: overpayment hint",
     "placeholders": {
@@ -31686,7 +31686,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "The member paid {missing} less — accepting requires a note.",
+  "invoiceMatchUnder": "The customer paid {missing} less — accepting requires a note.",
   "@invoiceMatchUnder": {
     "description": "Match dialog: underpayment hint",
     "placeholders": {
@@ -32448,6 +32448,80 @@
   "invoicePageWhatHappened": "What happened",
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
+  },
+  "invoicePaymentAmount": "Amount",
+  "@invoicePaymentAmount": {
+    "description": "The label of the amount the customer paid"
+  },
+  "invoicePaymentCredit": "{amount} stays as a credit of the customer",
+  "@invoicePaymentCredit": {
+    "description": "What the entered amount leads to: the customer paid more than was due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentDay": "Day",
+  "@invoicePaymentDay": {
+    "description": "The label of the day the money was received"
+  },
+  "invoicePaymentDayRange": "Choose a day up to today.",
+  "@invoicePaymentDayRange": {
+    "description": "Under the day: it is empty or has not come yet"
+  },
+  "invoicePaymentLeaves": "{amount} stays due",
+  "@invoicePaymentLeaves": {
+    "description": "What the entered amount leads to: a part of the invoice stays due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "invoicePaymentNote": "Note (optional)",
+  "@invoicePaymentNote": {
+    "description": "The label of the optional note of a payment"
+  },
+  "invoicePaymentPaysAll": "The invoice is paid",
+  "@invoicePaymentPaysAll": {
+    "description": "What the entered amount leads to: nothing stays due"
+  },
+  "invoicePaymentReceived": "Payment received",
+  "@invoicePaymentReceived": {
+    "description": "The invoice page's main button, and the button of the match dialog when no payment is there to match: record that this invoice was paid"
+  },
+  "invoicePaymentRecorded": "Payment recorded",
+  "@invoicePaymentRecorded": {
+    "description": "The message after a payment was booked, followed by what it led to"
+  },
+  "invoicePaymentRefused": "The payment was not recorded.",
+  "@invoicePaymentRefused": {
+    "description": "A payment was refused and no known reason applies; followed by how to report it"
+  },
+  "invoicePaymentTitle": "Payment received on {number}",
+  "@invoicePaymentTitle": {
+    "description": "The title of the form that records a payment on an invoice; number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the invoice number, a reference"
+      }
+    }
+  },
+  "invoicePaymentUnknown": "The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.",
+  "@invoicePaymentUnknown": {
+    "description": "The answer to a recorded payment got lost; the form keeps what was sent"
+  },
+  "invoicePaymentWaits": "The payment is recorded and waits: a second person must still confirm it.",
+  "@invoicePaymentWaits": {
+    "description": "The message after a payment was recorded that a second person decides"
+  },
+  "invoicePaymentWay": "How it was paid",
+  "@invoicePaymentWay": {
+    "description": "The title over the ways a customer can have paid (cash, card, cheque)"
   },
   "invoicePdfActivity": "Bookings & payments",
   "@invoicePdfActivity": {
@@ -45473,6 +45547,10 @@
   "paymentMethodCash": "Cash",
   "@paymentMethodCash": {
     "description": "Payment-method chip/label: cash (#154)."
+  },
+  "paymentMethodCheque": "Cheque",
+  "@paymentMethodCheque": {
+    "description": "Payment-method chip/label: a cheque handed over or sent."
   },
   "paymentMethodLydia": "Lydia",
   "@paymentMethodLydia": {
@@ -81523,7 +81601,7 @@
   "@wizardBack": {
     "description": "Shown as a button or chip label in wizard scaffold (core)."
   },
-  "wizardCloseHint": "A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
+  "wizardCloseHint": "A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
   "@wizardCloseHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },
@@ -81579,7 +81657,7 @@
       }
     }
   },
-  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the member's account are ready.",
+  "wizardMatchHint": "An invoice is paid once a real payment is matched to it. Rows with credit on the customer's account are ready.",
   "@wizardMatchHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },

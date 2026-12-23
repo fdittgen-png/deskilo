@@ -28,7 +28,6 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../events/providers/event_providers.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/credit_move_commands.dart';
 import '../application/invoice_action.dart';
 import '../application/payment_candidates.dart';
@@ -38,10 +37,12 @@ import '../domain/dunning.dart';
 import '../domain/invoice_balance.dart' show invoiceBalanceOf;
 import '../providers/credit_move_providers.dart';
 import '../providers/money_providers.dart';
+import '../providers/money_workspace_seam.dart';
 import '../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
+import 'invoicing/invoice_payment_sheet.dart';
 import 'reminder_email_actions.dart';
 import 'sent_invoice.dart';
 import 'widgets/invoice_receipt_action_runner.dart';
@@ -380,6 +381,9 @@ Future<void> matchInvoiceToPayment(
       if (!p.waits) p,
   ];
   if (!context.mounted) return;
+  // With nothing to match, the dialog leads to the form that records the payment on the invoice.
+  final mayReceive = dueCents > 0 && ref.read(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+  var receives = false;
   final choice = await showAppDialog<MatchChoice>(
     context: context,
     builder: (context) => MatchInvoiceDialog(
@@ -387,9 +391,15 @@ Future<void> matchInvoiceToPayment(
       currency: currency,
       payments: payments,
       selected: paymentId,
+      onReceive: mayReceive ? () => receives = true : null,
     ),
   );
-  if (choice == null || !context.mounted) return;
+  if (!context.mounted) return;
+  if (receives) {
+    await InvoicePaymentForm.open(context, ref, invoice);
+    return;
+  }
+  if (choice == null) return;
   var movedMeanwhile = false;
   if (!await runGuarded(
     context,

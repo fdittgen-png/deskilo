@@ -16,7 +16,8 @@ enum PaymentMethod {
   // last.
   wero('wero'),
   lydia('lydia'),
-  wise('wise');
+  wise('wise'),
+  cheque('cheque');
 
   const PaymentMethod(this.wireName);
 

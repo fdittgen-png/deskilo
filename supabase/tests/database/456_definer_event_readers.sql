@@ -118,6 +118,8 @@ insert into listed (sig, reason) values
    'callable by the service role only'),
   ('cancel_reservation(uuid)',
    'writes or checks: returns nothing, or a refusal about the booking the caller acts on'),
+  ('take_invoice_payment_v1(uuid,uuid,integer,text,date,text,uuid)',
+   'writes or checks: the payment it just recorded on the invoice, or the request that payment waits for; a repeat under the same request id returns the answer of the caller''s own first call'),
   ('settle_recorded_event(uuid)',
    'callable by the service role only: confirms the request a command just recorded, and says whether it did'),
   ('stuck_decision_events(uuid,uuid)',
