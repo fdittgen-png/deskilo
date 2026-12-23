@@ -11,5 +11,6 @@
   "refusalSessionLeaderAppointment": "Una cita la da una sola persona.",
   "refusalSessionLeadersFrozen": "Esta sesión ha terminado. Quienes la dirigieron ya no cambian.",
   "refusalSessionLeaderTaken": "Una de las personas que dirigen esta clase ya está ocupada a esa hora.",
-  "refusalSessionPlacesBooked": "{count, plural, one{Ya hay una plaza reservada en esa fecha. Indique al menos una plaza.} other{Ya hay {count} plazas reservadas en esa fecha. Indique al menos esas.}}"
+  "refusalSessionPlacesBooked": "{count, plural, one{Ya hay una plaza reservada en esa fecha. Indique al menos una plaza.} other{Ya hay {count} plazas reservadas en esa fecha. Indique al menos esas.}}",
+  "sessionPlannerChangePlaces": "{service} el {date}: {count, plural, one{una plaza} other{{count} plazas}}"
 }

@@ -2,9 +2,12 @@
 //
 // #3631 (studio S2) -- the timetable of a business: its entries read from their table, written through the server's command
 // (1074, session_entry_save), which makes their sessions in the same transaction; how many weeks ahead, in its setting.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/backend/schema_version.dart' show isMissingFunction;
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
+import '../domain/session_leaders.dart';
 import '../domain/session_timetable.dart';
 import 'supabase_session_booking.dart' show sessionBookingsTable, sessionsTable;
 
@@ -51,6 +54,26 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
       },
     );
     return TimetableSaved.fromJson((answer as Map).cast<String, Object?>());
+  }
+
+  @override
+  Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on}) async {
+    try {
+      return EntryLeaders.fromJson(
+        await _client.rpc<Object?>(
+          'session_entry_leaders_v1',
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_entry_id': entryId,
+            'p_recurrence_date': on == null ? null : isoDay(on),
+          },
+        ),
+      );
+    } on PostgrestException catch (e) {
+      // a server of before the leaders: the caller goes on with the lead alone
+      if (isMissingFunction(e)) return null;
+      rethrow;
+    }
   }
 
   /// #3631 -- the sessions of the entry from [from] on, then those of them somebody holds a place in (a booking not

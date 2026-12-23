@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/wall_instant.dart';
+import 'session_leaders.dart';
 import 'timetable_course.dart';
 
 /// Which offset a wall time the clock skips or repeats takes: the one in force before the change, or after it.
@@ -68,6 +69,7 @@ class TimetableEntry {
     this.revision = 1,
     this.copiedFrom,
     this.course,
+    this.leaders = const [],
   });
 
   factory TimetableEntry.fromRow(Map<String, Object?> row) {
@@ -135,6 +137,9 @@ class TimetableEntry {
   /// The course the entry gives, as it is set up; null for an entry of a class.
   final TimetableCourse? course;
 
+  /// Who leads the entry, the lead first; empty where the entry was read without them.
+  final List<SessionLeader> leaders;
+
   TimetableEntryDraft get draft => TimetableEntryDraft(
     serviceId: serviceId,
     practitionerId: practitionerId,
@@ -173,6 +178,7 @@ class TimetableEntryDraft {
     this.retired = false,
     this.copiedFrom,
     this.course,
+    this.leaders,
   });
 
   final String serviceId;
@@ -196,6 +202,9 @@ class TimetableEntryDraft {
   /// What the entry says of its course; null leaves the course as it is, or for a class.
   final TimetableCourse? course;
 
+  /// Who leads the entry, the practitioner first; null names the practitioner alone and keeps the others.
+  final List<SessionLeader>? leaders;
+
   /// The same entry, retired or brought back.
   TimetableEntryDraft retiredAs({required bool retired}) => TimetableEntryDraft(
     serviceId: serviceId,
@@ -213,12 +222,14 @@ class TimetableEntryDraft {
     dstPolicy: dstPolicy,
     retired: retired,
     copiedFrom: copiedFrom,
+    leaders: leaders,
   );
 
   /// What the server's command reads (session_entry_save's p_entry).
   Map<String, Object?> toPayload() => {
     'service_id': serviceId,
     'practitioner_id': practitionerId,
+    if (leaders case final l?) 'leaders': [for (final leader in l) leader.toPayload()],
     'room_id': roomId,
     'course_series_id': courseSeriesId,
     'weekday': weekday,
@@ -454,6 +465,9 @@ abstract interface class SessionTimetableRepository {
     String? id,
     int? expectedRevision,
   });
+
+  /// Who leads [entryId], and with [on] that date of it with its places; null from a server that knows the lead only.
+  Future<EntryLeaders?> leadersOf(String workspaceId, String entryId, {DateTime? on});
 
   /// How many weeks ahead the sessions are made.
   Future<int> weeksAhead(String workspaceId);

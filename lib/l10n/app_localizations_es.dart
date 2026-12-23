@@ -46129,6 +46129,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangePlaces(String service, String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: 'una plaza',
+    );
+    return '$service el $date: $_temp0';
+  }
+
+  @override
   String sessionPlannerChangeRestaffed(String service, String date) {
     return '$service del $date: otra sala u otro profesional';
   }

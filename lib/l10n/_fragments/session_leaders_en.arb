@@ -57,5 +57,10 @@
         "type": "int"
       }
     }
+  },
+  "sessionPlannerChangePlaces": "{service} on {date}: {count, plural, one{one place} other{{count} places}}",
+  "@sessionPlannerChangePlaces": {
+    "description": "a planned change of the places of one date",
+    "placeholders": {"service": {"type": "String"}, "date": {"type": "String"}, "count": {"type": "int"}}
   }
 }

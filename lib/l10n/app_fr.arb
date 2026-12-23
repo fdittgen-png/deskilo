@@ -25484,6 +25484,7 @@
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} du {date} : au {day} {time}",
   "sessionPlannerChangeNew": "Nouveau : {service}, {day} {time}",
+  "sessionPlannerChangePlaces": "{service} le {date} : {count, plural, one{une place} other{{count} places}}",
   "sessionPlannerChangeRestaffed": "{service} du {date} : une autre salle ou un autre intervenant",
   "sessionPlannerChangeRestored": "{service} du {date} : comme au planning",
   "sessionPlannerConflictChange": "Modification {position} : {what}",

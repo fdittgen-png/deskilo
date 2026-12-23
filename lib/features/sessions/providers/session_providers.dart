@@ -19,6 +19,7 @@ import '../data/supabase_session_timetable.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
 import '../domain/session_engagement_choice.dart';
+import '../domain/session_leaders.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
@@ -161,6 +162,14 @@ final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
 final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
 );
+
+/// Who leads an entry, and with `on` one date of it with its places; null from a server that knows the lead only. Read again
+/// with the timetable.
+final sessionEntryLeadersProvider = FutureProvider.autoDispose
+    .family<EntryLeaders?, ({String workspaceId, String entryId, DateTime? on})>((ref, key) async {
+  await ref.watch(sessionTimetableProvider(key.workspaceId).future);
+  return ref.watch(sessionTimetableRepositoryProvider).leadersOf(key.workspaceId, key.entryId, on: key.on);
+});
 
 /// How many weeks ahead [workspaceId]'s sessions are made.
 final sessionWeeksAheadProvider = FutureProvider.family<int, String>(

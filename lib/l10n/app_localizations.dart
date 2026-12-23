@@ -71247,6 +71247,12 @@ abstract class AppLocalizations {
   /// **'New: {service}, {day} {time}'**
   String sessionPlannerChangeNew(String service, String day, String time);
 
+  /// a planned change of the places of one date
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {date}: {count, plural, one{one place} other{{count} places}}'**
+  String sessionPlannerChangePlaces(String service, String date, int count);
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

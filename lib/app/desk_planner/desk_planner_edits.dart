@@ -91,6 +91,7 @@ class PlanChangeWords {
       _clock(startMinute),
     ),
     DateRestaffed() => l10n.sessionPlannerChangeRestaffed(service, date),
+    DatePlacesSet(:final own) => l10n.sessionPlannerChangePlaces(service, date, own.capacity ?? 0),
   };
 }
 

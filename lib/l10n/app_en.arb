@@ -60162,6 +60162,21 @@
       }
     }
   },
+  "sessionPlannerChangePlaces": "{service} on {date}: {count, plural, one{one place} other{{count} places}}",
+  "@sessionPlannerChangePlaces": {
+    "description": "a planned change of the places of one date",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionPlannerChangeRestaffed": "{service} of {date}: another room or practitioner",
   "@sessionPlannerChangeRestaffed": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
