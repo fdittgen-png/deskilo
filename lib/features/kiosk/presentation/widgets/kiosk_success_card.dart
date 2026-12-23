@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../profile/presentation/widgets/member_avatar.dart';
 
@@ -19,6 +20,7 @@ class KioskSuccessCard extends StatefulWidget {
     required this.avatarPath,
     required this.targetName,
     required this.rangeText,
+    required this.waits,
   });
 
   final String actionLabel;
@@ -32,6 +34,9 @@ class KioskSuccessCard extends StatefulWidget {
   final String? avatarPath;
   final String targetName;
   final String? rangeText;
+
+  /// Whether the booking waits for a decision of the business: the card says so instead of showing it as done.
+  final bool waits;
 
   @override
   State<KioskSuccessCard> createState() => KioskSuccessCardState();
@@ -60,7 +65,7 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
     return AlertDialog(scrollable: true,
       key: const ValueKey('kiosk-success-card'),
       icon: Icon(
-        Icons.check_circle_outline,
+        widget.waits ? Icons.hourglass_top : Icons.check_circle_outline,
         size: 44,
         color: Theme.of(context).colorScheme.primary,
       ),
@@ -94,6 +99,14 @@ class KioskSuccessCardState extends State<KioskSuccessCard> {
               rangeText,
               key: const ValueKey('kiosk-summary-range'),
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+          if (widget.waits) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              context.l10n.kioskBookedWaits,
+              key: const ValueKey('kiosk-summary-waits'),
+              textAlign: TextAlign.center,
             ),
           ],
         ],

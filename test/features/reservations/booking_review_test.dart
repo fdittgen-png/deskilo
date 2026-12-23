@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The booking decision names its resource, person and exact window before
 // ratings; mode changes are visible, and confirmation stays reachable.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
+import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet_parts.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/place_feedback_bar.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_credit_repository.dart';
 import '../../helpers/screens/reserve_hub.dart';
 
 void main() {
@@ -27,10 +32,111 @@ void main() {
     });
   }
 
+  /// A month whose plan holds [included] half-days, [used] of them used, and what one beyond costs.
+  DemoMoney month({int included = 4, int used = 4, OveragePolicy policy = OveragePolicy.blocked}) {
+    final money = DemoMoney();
+    return money
+      ..statement = money.statement.copyWith(
+        includedHalfDays: included,
+        usedHalfDays: used,
+        extraHalfDays: 0,
+        overageCents: 0,
+        overagePolicy: policy,
+        overageRateCents: 1500,
+      );
+  }
+
+  /// The hub with Ines, whose plan is used up, and the ten half-days her carnet has; the sheet is open for her.
+  Future<void> openForInes(
+    WidgetTester tester, {
+    int carnet = 10,
+    OveragePolicy policy = OveragePolicy.blocked,
+    Size size = const Size(390, 1600),
+    bool oneCatalogue = false,
+  }) async {
+    await pumpHub(
+      tester,
+      size: size,
+      money: month(policy: policy),
+      credits: FakeCreditRepository()..balances['member-2'] = carnet,
+      configureWorkspace: (w) {
+        final space = w.workspaces[0];
+        w.workspaces[0] = space.copyWith(vatRegime: 'vat_registered', featureFlags: {...space.featureFlags, 'bookForOthers': true, 'useCatalogue': oneCatalogue});
+        w.memberNames = {'member-1': 'Flo', 'member-2': 'Ines'};
+        w.otherMembers
+          ..clear()
+          ..add(Member(
+            id: 'member-2',
+            workspaceId: 'ws-1',
+            isAdmin: false,
+            isOwner: false,
+            userId: 'user-2',
+            status: MemberStatus.active,
+            subscriptionPct: 0,
+            overagePolicy: policy,
+          ));
+      },
+    );
+    await tester.tapAt(seatCenter(tester));
+    await tester.pumpAndSettle();
+    final member = find.byKey(const ValueKey('booking-for-member'));
+    await tester.ensureVisible(member);
+    await tester.tap(member);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ines').last);
+    await tester.pumpAndSettle();
+  }
+
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('booking for Ines says what it uses of her carnet at ${width.toInt()} px', (tester) async {
+      await openForInes(tester, size: Size(width, 1600));
+      expect(find.text('Ines — Uses 1 of 10 carnet half-days'), findsOneWidget);
+      expect(find.byKey(const ValueKey('booking-charge-context')), findsNothing, reason: 'the line gives the answer');
+      expect(find.textContaining('your'), findsNothing, reason: 'the desk is not the one booked');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('without a carnet the desk reads the refusal before the tap, and what to do next', (tester) async {
+    await openForInes(tester, carnet: 0);
+    expect(
+      find.text('Ines — Monthly half-day quota reached. More half-days come from a carnet or a larger plan, on the member’s page.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('pay-as-you-go reads what the half-day costs, and leaves the carnet alone', (tester) async {
+    await openForInes(tester, policy: OveragePolicy.payg);
+    expect(find.text('Ines — Outside the plan: €15.00 incl. VAT'), findsOneWidget);
+    expect(find.textContaining('carnet'), findsNothing);
+  });
+
+  testWidgets('where other passes may cover a half-day nothing is claimed of a carnet or a refusal', (tester) async {
+    await openForInes(tester, carnet: 0, oneCatalogue: true);
+    expect(find.text('Ines — 1 half-day beyond the plan'), findsOneWidget);
+    expect(find.byKey(const ValueKey('booking-charge-context')), findsOneWidget);
+  });
+
+  testWidgets('From moved to 18:00 keeps the hour that was chosen', (tester) async {
+    await pumpHub(tester, size: const Size(390, 1600), granularity: BookingGranularity.flexible);
+    await tester.tapAt(seatCenter(tester));
+    await tester.pumpAndSettle();
+    BookingTimeTile tile(String which) => tester.widget(find.byKey(ValueKey('booking-$which-tile')));
+    Future<void> pick(String which, int hour) async {
+      tile(which).onPicked(TimeOfDay(hour: hour, minute: 0));
+      await tester.pumpAndSettle();
+    }
+
+    await pick('from', 12);
+    await pick('until', 13);
+    await pick('from', 18);
+    expect((tile('from').value.hour, tile('until').value.hour, tile('until').value.minute), (18, 19, 0));
+  });
+
   testWidgets(
     'real seat entry names its context before feedback and keeps confirm visible',
     (tester) async {
-      await pumpHub(tester, size: const Size(360, 640));
+      await pumpHub(tester, size: const Size(360, 640), money: month(included: 46, used: 12));
       await tester.tapAt(seatCenter(tester));
       await tester.pumpAndSettle();
       final resource = find.byKey(const ValueKey('booking-review-resource'));
@@ -38,10 +144,8 @@ void main() {
       expect(text, contains('Ground floor'));
       expect(text, contains('Window desk'));
       expect(text, contains('A1'));
-      expect(
-        find.byKey(const ValueKey('booking-charge-context')),
-        findsOneWidget,
-      );
+      expect(find.text('Within the plan: 13 of 46 half-days used'), findsOneWidget);
+      expect(find.byKey(const ValueKey('booking-charge-context')), findsNothing);
       // #3066 — the rating is collapsed below the context, one tap away.
       final rate = find.byKey(const ValueKey('booking-rate-place'));
       expect(

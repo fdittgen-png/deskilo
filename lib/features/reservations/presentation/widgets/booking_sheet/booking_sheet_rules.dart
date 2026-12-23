@@ -44,6 +44,18 @@ DateTime endAfterUntilPick(DateTime picked, {required DateTime start, required D
   return end;
 }
 
-/// A picked "from": the end stays, unless the window would be empty -- then it is one [slot] after the start.
-({DateTime start, DateTime end}) windowAfterFromPick(DateTime start, {required DateTime end, required Duration slot}) =>
-    (start: start, end: end.isAfter(start) ? end : start.add(slot));
+/// A picked "from": the [window] keeps its length and moves with it, up to the next booking ([cap]) or the [lastSlot] of
+/// the day, never shorter than one [slot]. A cap before the new start belongs to another gap and limits nothing here.
+({DateTime start, DateTime end}) windowAfterFromPick(
+  DateTime start, {
+  required ({DateTime start, DateTime end}) window,
+  required DateTime? cap,
+  required DateTime lastSlot,
+  required Duration slot,
+}) {
+  var end = start.add(window.end.difference(window.start));
+  if (end.isAfter(lastSlot)) end = lastSlot;
+  if (cap != null && cap.isAfter(start) && end.isAfter(cap)) end = cap;
+  final shortest = start.add(slot);
+  return (start: start, end: end.isBefore(shortest) ? shortest : end);
+}

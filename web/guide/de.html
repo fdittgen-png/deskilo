@@ -684,7 +684,7 @@
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
 <li>Lesen Sie die Zusammenfassung: Workspace, Etage, Tisch und Platz, für wen die Buchung gilt, der Tag, die Stunden und die Wiederholung.</li>
-<li>Passen Sie den Zeitraum an. Bei halben Tagen tippen Sie auf <strong>Vormittag</strong>, <strong>Nachmittag</strong> oder <strong>Ganzer Tag</strong>. In einem Zeitraster legen Sie <strong>Von</strong> und <strong>Bis</strong> fest; in einem Minutenraster bestimmt ein Regler namens <strong>Dauer</strong> die Länge.</li>
+<li>Passen Sie den Zeitraum an. Bei halben Tagen tippen Sie auf <strong>Vormittag</strong>, <strong>Nachmittag</strong> oder <strong>Ganzer Tag</strong>. In einem Zeitraster legen Sie <strong>Von</strong> und <strong>Bis</strong> fest; in einem Minutenraster bestimmt ein Regler namens <strong>Dauer</strong> die Länge. Verschieben Sie <strong>Von</strong>, bleibt die Länge und <strong>Bis</strong> wandert mit, bis zur nächsten Buchung oder zum Ende des Tages.</li>
 <li>Öffnen Sie <strong>Weitere Optionen</strong>, um die Buchung zu wiederholen.</li>
 <li>Fügen Sie den Platz optional mit dem Herz zu Ihren Favoriten hinzu oder bewerten Sie ihn mit den Sternen.</li>
 <li>Tippen Sie auf <strong>Reservieren</strong>.</li>
@@ -692,6 +692,8 @@
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
 <li>Ist der gewählte Zeitraum nicht erlaubt, nennt eine rote Zeile unter dem Zeitraum den Grund, und <strong>Reservieren</strong> bleibt ausgegraut.</li>
+<li>Unter Ihrer Wahl steht, was diese Buchung nutzt: halbe Tage des Tarifs, zum Beispiel „Im Tarif: 13 von 46 halben Tagen genutzt“, halbe Tage einer Mehrfachkarte oder der Betrag für das, was außerhalb des Tarifs liegt. Lässt der Tarif nichts mehr zu, steht es an derselben Stelle, mit dem nächsten Schritt. Buchen Sie für jemand anderen, steht dessen Name davor. Eine Wiederholung sagt es für jeden Monat.</li>
+<li>Fehlt eine Angabe, zum Beispiel weil Sie die Mehrfachkarten des Mitglieds nicht sehen dürfen, sagt das Blatt, dass der Betrag auf der Abrechnung steht.</li>
 <li>Folgt auf demselben Platz eine weitere Buchung, sagt das Blatt, dass der Platz ab dieser Zeit reserviert ist, und beendet Ihre Buchung dort.</li>
 <li>Administratoren sehen <strong>Buchen für</strong> und, um einen Platz zu sperren, <strong>Ressource verwalten</strong>.</li>
 <li>Umfasst der gewählte Zeitraum den jetzigen Moment, erscheint ein Schalter <strong>Sofort einchecken</strong>, standardmäßig aus.</li>
@@ -799,7 +801,7 @@
 </tr>
 <tr>
 <td>Tage in Ihrem Tarif</td>
-<td>Sind die Tage Ihres Tarifs aufgebraucht, gilt die Einstellung des Inhabers für Sie: Buchungen können enden, Sie werden eventuell gebeten, ein Paket zu kaufen, oder die zusätzlichen Tage werden berechnet.</td>
+<td>Sind die Tage Ihres Tarifs aufgebraucht, gilt die Einstellung des Inhabers für Sie: Buchungen können enden, Sie werden eventuell gebeten, ein Paket zu kaufen, oder die zusätzlichen Tage werden berechnet. Was gilt, sagt das Buchungsblatt, bevor Sie auf <strong>Reservieren</strong> tippen.</td>
 </tr>
 </tbody>
 </table>
@@ -4215,6 +4217,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <li>Im Kiosk-Modus zeigt das Tablet nur den Plan. Um ihn zu verlassen, starten Sie das Tablet neu. Um das Konto wieder zu einem normalen Mitglied zu machen, nutzen Sie <strong>Kiosk-Gerät</strong> unter <strong>Einstellungen</strong> auf dem Gerät oder <strong>Kiosk zu Mitglied zurücksetzen</strong> in <strong>Mitglieder &amp; Tarife</strong>.</li>
 <li>Das Blatt, das sich öffnet, nennt die Regel, der es folgt. An einem Schließtag sagt der Kiosk gleich zu Beginn „Der Workspace ist heute geschlossen“.</li>
 <li>Das Badge ist die Bestätigung: Es identifiziert das Mitglied, führt die Aktion aus, und der Bildschirm leert sich für die nächste Person. Ein Platz, den jemand anderes hält, zeigt, wer ihn hält, und verweist Sie auf die App.</li>
+<li>Wo das Unternehmen über ganze Räume und Etagen entscheidet, wartet eine am Tablet gebuchte Etage auf diese Entscheidung, wie in der App. Das Tablet sagt dann <strong>Gebucht. Das Unternehmen entscheidet noch darüber.</strong></li>
 <li>Badges haben ihre eigenen Funktionen, <strong>RFID-/NFC-Badges</strong> und QR-Badges, beide unter <strong>Kiosk-Modus</strong>.</li>
 <li>Ein Wand-Tablet lässt sich hier nicht zeigen: Der Kiosk startet nur auf einem Gerät, das als solches markiert ist.</li>
 <li>Mit <strong>Kurse und Termine</strong> checkt das Tablet auch für Kurse ein. Ein Unternehmen mit Plätzen behält seinen Plan und erhält <strong>Check-in für Kurse</strong> in der Ecke; ein Studio ohne Plätze zeigt nur den Check-in am Eingang. Die Person zeigt ihren Ausweis vor und wird auf ihrem Platz im Kurs eingecheckt, der gerade zum Einchecken offen ist. Ein unbekannter oder entzogener Ausweis, eine Person ohne offenen Kurs und ein Tablet, das kein Kiosk-Gerät mehr ist, werden jeweils mit ihrem Grund abgelehnt. Kommt die Antwort nicht an, kann der Ausweis gefahrlos erneut vorgezeigt werden: Niemand wird doppelt eingecheckt.</li>
@@ -4590,13 +4593,13 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <h4 class="lbl lbl-steps">Schritte</h4>
 <ol>
 <li>Öffnen Sie die Mitgliederseite, gehen Sie zu <strong>Abrechnung</strong> und tippen Sie auf <strong>Preisverhandlung</strong>.</li>
-<li>Füllen Sie nur aus, was abweicht: <strong>Auslastung</strong>, <strong>Monatsbeitrag</strong>, <strong>Überschreitung je halben Tag</strong>, <strong>Rabatt auf Zuschläge</strong> oder einen Stückpreis unter <strong>Leistungen und Pakete</strong>.</li>
+<li>Lesen Sie die Tabelle: Die erste Zeile ist der <strong>Monatsbeitrag</strong>, mit dem heutigen Preis des Mitglieds und dem neuen daneben. <strong>Leistung hinzufügen</strong> bringt eine Zeile für eine Leistung oder ein Paket, <strong>Hinzufügen</strong> eine für <strong>Überschreitung je halben Tag</strong> oder <strong>Rabatt auf Zuschläge</strong>. Ändern Sie nur die Preise, die abweichen; die <strong>Auslastung</strong> steht über der Tabelle.</li>
 <li>Fügen Sie bei Bedarf eine <strong>Notiz</strong> hinzu.</li>
 <li>Tippen Sie auf <strong>Zur Prüfung vorschlagen</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Gut zu wissen</h4>
 <ul>
-<li>Ein leer gelassenes Feld behält den Tarif.</li>
+<li>Eine Zeile, die dem Tarif gleicht, schlägt nichts vor. Was heute vereinbart ist, erscheint wieder als Zeilen, mit dem Tarif daneben. Der neue Monatsbeitrag steht über der Schaltfläche.</li>
 <li>Die Vereinbarung wartet auf die Validierung, bevor sie gilt, wie unter <a href="#validierungsregeln-bereich-f%C3%BCr-bereich">Validierungsregeln</a> beschrieben.</li>
 <li>Solange ein vorgeschlagener Preis wartet, nennen die Preise des Mitglieds, was vorgeschlagen wurde, seit wann und <strong>Wartet auf:</strong> mit den Namen. <strong>Zurückziehen</strong> nimmt Ihren eigenen Vorschlag zurück. Sind Sie Inhaber und kann sonst niemand entscheiden, erledigt ihn <strong>Selbst entscheiden</strong>, und das wird festgehalten.</li>
 <li>Sobald sie aktiv ist, sieht das Mitglied sie auf seiner Finanzseite, mit <strong>Wer das sehen kann</strong>. Personen, die Verhandlungen nur ansehen dürfen, sehen sie als <strong>Nur lesen</strong>.</li>
@@ -4686,6 +4689,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Das Paket ist ab dem Moment, in dem es erscheint, eingeschaltet im Verkauf.</li>
 <li>Ist die Funktion Mehrfachkarten eingeschaltet, steht darunter eine Tabelle <strong>Mehrfachkarten</strong>. Tippen Sie auf eine Mehrfachkarte, um sie zu korrigieren, oder fügen Sie eine auf dieselbe Weise hinzu.</li>
+<li>Um eine Mehrfachkarte zu verkaufen, öffnen Sie die Seite des Mitglieds und tippen auf <strong>Mehrfachkarte verkaufen</strong>. Wählen Sie sie aus der Liste, die den Preis mit MwSt. und die Gültigkeit zeigt; die Schaltfläche nennt den Betrag, bevor Sie tippen.</li>
 </ul>
 <p class="see-also"><strong>Siehe auch:</strong> <a href="#user.money.billing.packages">Tagespakete</a></p>
 <h4>Paketname</h4>
@@ -4722,7 +4726,7 @@ Eine Platzbuchung bietet außerdem <strong>Platz ändern</strong>: Tippen Sie au
 <ul>
 <li>Eine Leistung wird nie gelöscht, nur deaktiviert, weil Rechnungen auf sie verweisen.</li>
 <li>Eine Leistung, die aus einem Bestand stammt, zeigt, wie viele noch übrig sind, oder <strong>Ausverkauft</strong>.</li>
-<li>Um eine für ein Mitglied zu erfassen, nutzen Sie <strong>Leistung hinzufügen</strong> auf seiner Seite.</li>
+<li>Um eine für ein Mitglied zu erfassen, nutzen Sie <strong>Leistung hinzufügen</strong> auf seiner Seite. Wählen Sie die Leistung und die Menge; die Schaltfläche nennt den Betrag. Es gilt der laufende Monat; mit <strong>Anderer Monat</strong> gehen Sie zurück.</li>
 <li><strong>Auf unserer öffentlichen Seite zeigen</strong>: Die öffentliche Seite, ihre Karte in Entdecken und die Suche nach Leistungen zeigen die ersten 12 öffentlichen Leistungen, in der Reihenfolge der Leistungsliste (Kategorie, dann Name). Die Liste nennt, wie viele Leistungen öffentlich sind, und markiert die, die die Seite nicht zeigt.</li>
 <li><strong>Vergleichsbedingungen</strong>: Ist eine Leistung öffentlich, geben Sie an, wofür der Preis gilt, was sie bietet, für wie viele Personen, wer sie nutzen darf und welche Gebühren hinzukommen. Besucher vergleichen ihren Preis nur dann mit dem eines anderen Ortes, wenn jede dieser Angaben gemacht ist, in derselben Währung; eine Angabe auf <strong>Nicht angegeben</strong> zeigt die Leistung für sich, nie in einer Rangfolge.</li>
 </ul>

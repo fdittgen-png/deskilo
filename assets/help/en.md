@@ -756,7 +756,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Steps**
 
 1. Read the summary: the workspace, level, desk and place, who the booking is for, the day, the hours and the repetition.
-2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length.
+2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length. When you move **From**, the length stays and **Until** moves with it, up to the next booking or the end of the day.
 3. Open **More options** to repeat the booking.
 4. Optionally add the place to your favourites with the heart, or rate it with the stars.
 5. Tap **Reserve**.
@@ -764,6 +764,8 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Good to know**
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
+- Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
 - When the chosen period includes this moment, a switch **Check in right away** appears, off by default.
@@ -879,7 +881,7 @@ You tried to book and the app said no, or you wonder what is allowed. Your owner
 | Limits | A booking has a longest horizon (**Too far ahead**, 90 days by default), a shortest and a longest length (**Too short**, **Too long**) and ends on the day it starts. |
 | One place at a time | By default you may hold one booking in a given period: **You already have a booking in that period**. An administrator may allow you more. |
 | Reservation limit | **Reservation limit reached** when you hold the most open bookings you are allowed. |
-| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. |
+| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. The booking sheet says which before you tap **Reserve**. |
 
 **Steps**
 
@@ -5745,6 +5747,7 @@ You want a tablet by the door where people check in with a badge.
 - In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use **Kiosk device** under **Settings** on the device or **Revert kiosk to member** in **Members & plans**.
 - The sheet that opens names the rule it follows. On a closed day the kiosk says **The workspace is closed today** up front.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
+- Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says **Booked. The business still decides about it.**
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.
 - With **Classes and appointments** on, the tablet also checks people in to their session. A business with places keeps its plan and gets **Session check-in** in the corner; a studio without places shows the door check-in alone. The person presents their badge and is checked in to their place in the session open for check-in now. An unknown or withdrawn badge, a person with nothing open now, and a tablet that is no longer a kiosk device are each refused by name. If the answer does not arrive, presenting the badge again is safe: nobody is checked in twice.
@@ -6292,13 +6295,13 @@ You agreed a price with a member that differs from your tariff, and you want it 
 **Steps**
 
 1. Open the member page, go to **Billing** and tap **Price negotiation**.
-2. Fill only what differs: **Occupation**, **Monthly fee**, **Overage per half-day**, **Discount on supplements**, or a unit price under **Services and packages**.
+2. Read the table: the first row is the **Monthly fee**, with what the member pays now and the new price beside it. **Add a service** brings a row for a service or a package, and **Add** one for **Overage per half-day** or **Discount on supplements**. Change only the prices that differ; **Occupation** stands above the table.
 3. Add a **Note** if useful.
 4. Tap **Propose for validation**.
 
 **Good to know**
 
-- A field left empty keeps the tariff.
+- A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
@@ -6433,6 +6436,7 @@ You want to add a block of days to your price list.
 
 - The package is for sale as soon as it appears, switched on.
 - Where the carnets feature is on, a **Carnets** table sits below. Tap a carnet to correct it, or add one in the same way.
+- To sell a carnet, open the member's page and tap **Sell a carnet**. Choose it from the list, which shows its price with VAT and how long it is valid; the button names the amount before you tap it.
 
 **See also:** [Day packages](help:user.money.billing.packages)
 
@@ -6488,7 +6492,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 
 - A service is never deleted, only deactivated, because invoices refer to it.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
-- To record one for a member, use **Add a service** on their page.
+- To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 

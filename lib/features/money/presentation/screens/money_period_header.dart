@@ -5,10 +5,9 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/statement.dart';
+import '../widgets/month_stepper.dart';
 import 'money_screen_ops.dart';
 
 /// The period bar of the Money tab: previous month, the month's name, next
@@ -34,27 +33,16 @@ class MoneyPeriodHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final visible = statement;
-    final monthLabel = appFormatOf(context).dates(DateShape.monthYear).format(ops.month);
     return Row(
       children: [
-        IconButton(
-          key: const ValueKey('money-chevron-left'),
-          tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
-          icon: const Icon(Icons.chevron_left),
-          onPressed: () => ops.shiftMonth(-1),
-        ),
         Expanded(
-          child: Text(
-            monthLabel,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+          child: MonthStepper(
+            month: ops.month,
+            isLatest: ops.isCurrentPeriod,
+            onShift: ops.shiftMonth,
+            previousKey: const ValueKey('money-chevron-left'),
+            nextKey: const ValueKey('money-chevron-right'),
           ),
-        ),
-        IconButton(
-          key: const ValueKey('money-chevron-right'),
-          tooltip: MaterialLocalizations.of(context).nextMonthTooltip,
-          icon: const Icon(Icons.chevron_right),
-          onPressed: ops.isCurrentPeriod ? null : () => ops.shiftMonth(1),
         ),
         if (showExport)
           IconButton(

@@ -169,6 +169,17 @@ begin
       end;
     end loop;
     perform public.assert_member_quota(v_subject.id, v_starts);
+    -- as in create_reservation: a whole space waits for a decision where the business has a rule for it
+    if exists (
+      select 1 from public.validation_policies vp
+      where vp.workspace_id = p_workspace_id
+        and vp.event_type = 'space_reservation'
+    ) then
+      update public.events
+        set status = 'pending', type = 'space_reservation'
+        where reservation_id = v_id and action = 'created';
+      return jsonb_build_object('action', p_action, 'reservation_id', v_id, 'pending', true);
+    end if;
     return jsonb_build_object('action', p_action, 'reservation_id', v_id);
   end if;
 
