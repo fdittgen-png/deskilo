@@ -373,6 +373,9 @@ enum InvoiceAction {
   match,
   payOutRefund,
   fix,
+
+  /// A payment of the invoice is recorded on its page.
+  receivePayment,
 }
 
 /// Whether reminders go out by themselves or are shared by hand
@@ -402,6 +405,30 @@ InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
     _ when reminderToShare(r, mode) => InvoiceAction.shareReminder,
     _ => InvoiceAction.open,
   };
+}
+
+/// The buttons of [r]'s page on [today], the main one first. What came in or
+/// was refused is dealt with first; then a payment is received while something
+/// is due and none waits; the reminder comes last and only once it is late.
+/// [mayIssue] is the right to issue invoices, which records payments too.
+List<InvoiceAction> pageActionsOf(
+  Receivable r,
+  DateTime today,
+  ReminderMode mode, {
+  required bool mayIssue,
+}) {
+  final first = switch (actionOf(r, today, mode)) {
+    // The last two are placed below; an open document has no button of its own.
+    InvoiceAction.issue || InvoiceAction.open || InvoiceAction.shareReminder => null,
+    final action => action,
+  };
+  // A payment to match does not wait for anybody: another one may come in.
+  final waits = r.paymentDeclared || r.awaitingSecondApproval || r.awaitingCustomerConfirmation;
+  return [
+    ?first,
+    if (mayIssue && r.isOutstanding && r.openMinor > 0 && !waits) InvoiceAction.receivePayment,
+    if (first == null && reminderToShare(r, mode) && r.isLateOn(today)) InvoiceAction.shareReminder,
+  ];
 }
 
 /// Amounts per currency and how many invoices they come from.
