@@ -34639,10 +34639,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get payCodeScan => 'Scansiona con l’app della tua banca';
+  String get payCodeScan => 'Scansioni con l’app della Sua banca';
 
   @override
-  String get payCodeShow => 'Mostra il codice per l’app della tua banca';
+  String get payCodeShow => 'Mostra il codice per l’app della Sua banca';
 
   @override
   String get payConfigConfigured => 'Configurato';

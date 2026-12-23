@@ -2,9 +2,6 @@
 import 'dart:typed_data';
 
 import 'package:deskilo_document_model/paper.dart';
-import 'package:deskilo_document_pdf/paper_format.dart';
-import 'package:deskilo_document_pdf/report_block_widgets.dart';
-import 'package:deskilo_document_pdf/report_watermark.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
