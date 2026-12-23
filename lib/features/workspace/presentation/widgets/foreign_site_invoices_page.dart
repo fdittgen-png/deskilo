@@ -67,7 +67,7 @@ class ForeignSiteInvoicesPage extends ConsumerWidget {
     context,
     domain: 'money',
     message: 'more invoices of foreign sites failed',
-    errorText: context.l10n.workspaceGenericError,
+    errorText: context.l10n.assignPaymentReadFailedInvoices,
     action: () => ref.read(foreignSiteInvoicesProvider(workspaceId).notifier).more(),
   );
 
