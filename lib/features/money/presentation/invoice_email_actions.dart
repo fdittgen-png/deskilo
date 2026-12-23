@@ -205,12 +205,13 @@ class InvoiceEmailFlow {
     InvoiceMailSend send, {
     bool? delivered,
   }) async {
+    final recipient = _shown(invoice, send.recipient);
     final answer =
         delivered ??
         await showAppDialog<bool>(
           context: context,
           builder: (dialog) => AlertDialog(
-            content: Text(dialog.l10n.purchaseOrderSendAwaits(_shown(invoice, send.recipient))),
+            content: Text(dialog.l10n.purchaseOrderSendAwaits(recipient)),
             actions: [
               TextButton(
                 key: const ValueKey('invoice-email-decide-lost'),

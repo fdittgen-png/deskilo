@@ -106,7 +106,7 @@ class BankImportPreviewFlow {
       (sheetRef) => bankImportPreviewSheet(
         l10n,
         // while filming the sheet shows invented texts; the import below sends the file itself
-        preview: _ref.read(recordingPrivacyProvider) ? recordingBankPreview(preview) : preview,
+        preview: sheetRef.read(recordingPrivacyProvider) ? recordingBankPreview(preview) : preview,
         accounts: active,
         onImport: (target) async {
           final result = await _import(sheetRef, l10n, (

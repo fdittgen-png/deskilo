@@ -80,10 +80,12 @@ class ReminderEmailFlow {
       await _decide(invoice, reach!.waiting.first);
       return null;
     }
-    return _ask(invoice, reach!.target);
+    final target = reach!.target;
+    return _ask(target, _shown(invoice, target.recipient));
   }
 
-  Future<ReminderChannel?> _ask(Invoice invoice, ReminderMailTarget target) =>
+  /// Asks how the reminder leaves; [recipient] is the address of [target] as the page may show it.
+  Future<ReminderChannel?> _ask(ReminderMailTarget target, String recipient) =>
       showAppSheet<ReminderChannel>(
         context: context,
         showDragHandle: true,
@@ -100,7 +102,7 @@ class ReminderEmailFlow {
                   title: Text(l10n.purchaseOrderSendEmail),
                   subtitle: Text(
                     target.available
-                        ? l10n.reminderEmailTo(_shown(invoice, target.recipient))
+                        ? l10n.reminderEmailTo(recipient)
                         : _unavailable(l10n, target.reason),
                   ),
                   onTap: () => Navigator.of(sheet).pop(ReminderChannel.email),
@@ -247,12 +249,13 @@ class ReminderEmailFlow {
 
   /// A person decides an e-mail nobody could confirm: did it arrive?
   Future<void> _decide(Invoice invoice, ReminderMailSend send) async {
+    final recipient = _shown(invoice, send.recipient);
     final delivered = await showAppDialog<bool>(
       context: context,
       builder: (dialog) {
         final l10n = dialog.l10n;
         return AlertDialog(
-          content: Text(l10n.purchaseOrderSendAwaits(_shown(invoice, send.recipient))),
+          content: Text(l10n.purchaseOrderSendAwaits(recipient)),
           actions: [
             TextButton(
               key: const ValueKey('reminder-email-decide-cancel'),

@@ -62,17 +62,20 @@ class CustomerActions {
   /// The payments [customerId] made that no invoice has taken, each with the
   /// open invoices of the business's currency it could settle; full screen,
   /// with its own messenger.
-  Future<void> paymentsToMatch(String customerId) => showAppDialog<void>(
-    context: context,
-    builder: (_) => AppDialog.fullscreen(
-      child: ScopedMessenger(
-        child: PaymentsToMatchScreen(
-          currency: ref.read(invoicingBusinessProvider).currency,
-          customerId: customerId,
+  Future<void> paymentsToMatch(String customerId) {
+    final currency = ref.read(invoicingBusinessProvider).currency;
+    return showAppDialog<void>(
+      context: context,
+      builder: (_) => AppDialog.fullscreen(
+        child: ScopedMessenger(
+          child: PaymentsToMatchScreen(
+            currency: currency,
+            customerId: customerId,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   /// Runs [customerId]'s [action] on their oldest invoice it concerns.
   /// Nobody is reminded while who holds money is not known; money held
