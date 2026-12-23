@@ -32,6 +32,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_tags.dart';
 import '../providers/stock_providers.dart';
+import 'stock_config_text.dart';
 import 'stock_place_editor.dart';
 import 'stock_read_failed.dart';
 import 'stock_screen_scan.dart';

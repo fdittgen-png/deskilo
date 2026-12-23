@@ -33,9 +33,6 @@ String stockPlaceKindLabel(AppLocalizations l10n, String kind) => switch (StockP
   StockPlaceKind.unknown => kind,
 };
 
-/// A place by its own code, then its name when it has one (the address is `stockAddress`).
-String stockPlaceCodeTitle(StockPlaceConfig p) => p.name.isEmpty ? p.code : '${p.code} · ${p.name}';
-
 /// What a place below a site is used for: picking or reserve.
 String stockPlaceRoleLabel(AppLocalizations l10n, String role) =>
     StockPlaceRole.of(role) == StockPlaceRole.reserve ? l10n.stockPlaceRoleReserve : l10n.stockPlaceRolePicking;

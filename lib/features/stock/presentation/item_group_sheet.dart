@@ -33,7 +33,6 @@ import 'item_group_units.dart';
 import 'label_format_field.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
-import 'stock_place_editor.dart' show stockPlaceCodeTitle;
 import 'stock_quantity_field.dart';
 
 /// What a sheet offers beside the group itself: the places a home zone is chosen from, the VAT rates, and whether the person may see and set what an
