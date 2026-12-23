@@ -18965,6 +18965,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Appointments';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+
+  @override
   String get featureSessionNoticesDesc =>
       'A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.';
 
@@ -21055,6 +21062,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'bill',
+      'booking': 'booking',
+      'conversation': 'conversation',
+      'count': 'stock count',
+      'customer': 'customer',
+      'engagement': 'engagement',
+      'invoice': 'invoice',
+      'item': 'item',
+      'level': 'level',
+      'member': 'member',
+      'movement': 'movement',
+      'order': 'order',
+      'organisation': 'organisation',
+      'place': 'place',
+      'plan': 'plan',
+      'project': 'project',
+      'purchaseOrder': 'purchase order',
+      'quote': 'quote',
+      'report': 'report',
+      'request': 'request',
+      'session': 'session',
+      'step': 'step',
+      'supplier': 'supplier',
+      'till': 'till',
+      'vatReturn': 'VAT return',
+      'other': 'one',
+    });
+    return 'Open the $_temp0 you mean.';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Open the next screen.';
 
   @override
@@ -21144,6 +21184,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideHostWaiting => 'Waiting for the result…';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Bill',
+      'booking': 'Booking',
+      'conversation': 'Conversation',
+      'count': 'Count',
+      'customer': 'Customer',
+      'engagement': 'Engagement',
+      'invoice': 'Invoice',
+      'item': 'Item',
+      'level': 'Level',
+      'member': 'Member',
+      'movement': 'Movement',
+      'order': 'Order',
+      'organisation': 'Organisation',
+      'place': 'Place',
+      'plan': 'Plan',
+      'project': 'Project',
+      'purchaseOrder': 'Purchase order',
+      'quote': 'Quote',
+      'report': 'Report',
+      'request': 'Request',
+      'session': 'Session',
+      'step': 'Step',
+      'supplier': 'Supplier',
+      'till': 'Till',
+      'vatReturn': 'VAT return',
+      'other': 'Record',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Start the guide';
 
   @override
@@ -21153,6 +21226,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
+
+  @override
+  String get guideStepsChooseTitle => 'Choose the steps';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen steps chosen',
+      one: '$chosen step chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'Choose none';
+
+  @override
+  String get guideStepsTake => 'Make the guide';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max steps',
+      one: '$max step',
+    );
+    return 'This recording has $_temp0, and a guide takes $_temp1 at most. Choose the ones it takes. The recording keeps them all.';
+  }
 
   @override
   String get handoffAcceptDifferences =>
@@ -40626,6 +40736,72 @@ class AppLocalizationsEn extends AppLocalizations {
       'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
   @override
+  String get refusalSessionFeeBillApproved =>
+      'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice';
+
+  @override
+  String get refusalSessionFeeConfirmed =>
+      'This statement is confirmed. Correct it on the next one';
+
+  @override
+  String get refusalSessionFeeCorrectedElsewhere =>
+      'Another open statement already corrects this session';
+
+  @override
+  String get refusalSessionFeeEntry =>
+      'Check the amount, the dates and the text';
+
+  @override
+  String get refusalSessionFeeInvoice =>
+      'Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses';
+
+  @override
+  String get refusalSessionFeeInvoiceApproved =>
+      'The approved invoice of this statement cannot be exchanged';
+
+  @override
+  String get refusalSessionFeeNegative =>
+      'A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note';
+
+  @override
+  String get refusalSessionFeeNoTeacher =>
+      'No freelance teacher works through this supplier';
+
+  @override
+  String get refusalSessionFeeNotFreelance =>
+      'Only a freelance or supplied teacher earns a fee, not an employee or the owner';
+
+  @override
+  String get refusalSessionFeeNothingToCorrect =>
+      'This session was already stated at that fee';
+
+  @override
+  String get refusalSessionFeeOther => 'The fee was refused';
+
+  @override
+  String get refusalSessionFeePeriod => 'This period is not over yet';
+
+  @override
+  String get refusalSessionFeeRuleOverlap =>
+      'Another rule for the same work already runs on one of these days. End it first';
+
+  @override
+  String get refusalSessionFeeRuleUsed =>
+      'A confirmed statement was made with this rule. End it and add a new one';
+
+  @override
+  String get refusalSessionFeeSupplierArchived =>
+      'This supplier is archived. Restore it first';
+
+  @override
+  String get refusalSessionFeeToSettle =>
+      'Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement';
+
+  @override
+  String get refusalSessionFeeUnknown =>
+      'This is no longer here. Open the fees again and choose once more';
+
+  @override
   String get refusalSessionFreezeOverlap =>
       'These dates overlap a freeze of the same pass.';
 
@@ -47013,6 +47189,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fiscal register required';
 
   @override
+  String get settingChoiceSessionsFeeOnConfirmAwait =>
+      'Wait for the teacher’s invoice';
+
+  @override
+  String get settingChoiceSessionsFeeOnConfirmGenerate =>
+      'Make the bill to approve';
+
+  @override
+  String get settingChoiceSessionsFeePeriodMonth => 'A month';
+
+  @override
   String get settingChoiceSessionsJoinModeDirect => 'Book a place';
 
   @override
@@ -47677,6 +47864,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsClassReholdCooldownMinutes =>
       'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.';
+
+  @override
+  String get settingHintSessionsFeeOnConfirm =>
+      'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.';
+
+  @override
+  String get settingHintSessionsFeePeriod =>
+      'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.';
 
   @override
   String get settingHintSessionsGuestPurchases =>
@@ -48384,6 +48579,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsClassReholdCooldownMinutes =>
       'Classes: wait before holding a class again';
+
+  @override
+  String get settingLabelSessionsFeeOnConfirm =>
+      'Teachers’ fees: when a statement is confirmed';
+
+  @override
+  String get settingLabelSessionsFeePeriod =>
+      'Teachers’ fees: one statement for';
 
   @override
   String get settingLabelSessionsGuestPurchases =>

@@ -10611,6 +10611,8 @@
   "featureServicesDesc": "Leistungskatalog und Verbrauchserfassung.",
   "featureSessionAppointmentsDesc": "Eine Person bucht einen Termin: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten, berechnet aus den Arbeitszeiten abzüglich dessen, was schon gebucht ist, mit der davor und danach freigehaltenen Zeit. Fragen zwei Personen nach derselben Zeit, bekommt eine sie, der anderen werden die nächsten freien Zeiten angeboten.",
   "featureSessionAppointmentsTitle": "Termine",
+  "featureSessionFreelanceFeesDesc": "Legen Sie fest, was eine freie Lehrkraft je Termin oder je Stunde verdient. Jeden Monat bestätigen Sie eine Abrechnung je Lieferant, und sie wird genau einmal geschuldet, ob die Rechnung vorher oder nachher kommt. Setzt die Lieferantenrechnungen voraus.",
+  "featureSessionFreelanceFeesTitle": "Honorare freier Lehrkräfte",
   "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.",
   "featureSessionNoticesTitle": "Hinweise zu Einheiten",
   "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",
@@ -11802,6 +11804,15 @@
   },
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
+  "guideHostOpenRecord": "{kind, select, bill{Öffnen Sie die gemeinte Rechnung.} booking{Öffnen Sie die gemeinte Buchung.} conversation{Öffnen Sie die gemeinte Unterhaltung.} count{Öffnen Sie die gemeinte Zählung.} customer{Öffnen Sie den gemeinten Kunden.} engagement{Öffnen Sie den gemeinten Auftrag.} invoice{Öffnen Sie die gemeinte Rechnung.} item{Öffnen Sie den gemeinten Artikel.} level{Öffnen Sie die gemeinte Etage.} member{Öffnen Sie das gemeinte Mitglied.} movement{Öffnen Sie die gemeinte Bewegung.} order{Öffnen Sie die gemeinte Bestellung.} organisation{Öffnen Sie die gemeinte Organisation.} place{Öffnen Sie den gemeinten Platz.} plan{Öffnen Sie den gemeinten Tarif.} project{Öffnen Sie das gemeinte Projekt.} purchaseOrder{Öffnen Sie die gemeinte Bestellung.} quote{Öffnen Sie das gemeinte Angebot.} report{Öffnen Sie den gemeinten Bericht.} request{Öffnen Sie die gemeinte Anfrage.} session{Öffnen Sie den gemeinten Termin.} step{Öffnen Sie den gemeinten Schritt.} supplier{Öffnen Sie den gemeinten Lieferanten.} till{Öffnen Sie die gemeinte Kasse.} vatReturn{Öffnen Sie die gemeinte Umsatzsteuererklärung.} other{Öffnen Sie den gemeinten Eintrag.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
   "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
   "@guideHostPausedBack": {
@@ -11857,9 +11868,51 @@
   "guideHostTitle": "Geführte Aufgabe",
   "guideHostUncertain": "Die Antwort kam nicht an. Prüfen Sie, ob es geklappt hat, bevor Sie es erneut versuchen.",
   "guideHostWaiting": "Auf das Ergebnis wird gewartet …",
+  "guideRecordKind": "{kind, select, bill{Rechnung} booking{Buchung} conversation{Unterhaltung} count{Zählung} customer{Kunde} engagement{Auftrag} invoice{Rechnung} item{Artikel} level{Etage} member{Mitglied} movement{Bewegung} order{Bestellung} organisation{Organisation} place{Platz} plan{Tarif} project{Projekt} purchaseOrder{Bestellung} quote{Angebot} report{Bericht} request{Anfrage} session{Termin} step{Schritt} supplier{Lieferant} till{Kasse} vatReturn{Umsatzsteuererklärung} other{Eintrag}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Anleitung starten",
   "guideStartNotRunnable": "Diese Anleitung enthält Schritte, die diese App-Version nicht kennt; sie kann gelesen, aber nicht befolgt werden.",
   "guideStartRefused": "Diese Anleitung kann hier nicht starten: Melden Sie sich an und schalten Sie den Aufgabenrekorder in diesem Workspace ein.",
+  "guideStepsChooseTitle": "Schritte auswählen",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} Schritt ausgewählt} other{{chosen} Schritte ausgewählt}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Keine auswählen",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Anleitung erstellen",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "Diese Aufnahme hat {count, plural, one{{count} Schritt} other{{count} Schritte}}, eine Anleitung nimmt höchstens {max, plural, one{{max} Schritt} other{{max} Schritte}} auf. Wählen Sie aus, welche sie enthält. Die Aufnahme behält alle.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "handoffAcceptDifferences": "Ich habe die Abweichungen gesehen und sende die Datei damit.",
   "handoffAcceptUnchecked": "Die Datei ohne vollständige Prüfung senden. In der Datei steht das.",
   "handoffAmountOutOfRange": "{number}: eine Summe, die zu groß ist, um exakt übertragen zu werden",
@@ -22153,6 +22206,23 @@
   "refusalSessionEngagementNotInForce": "Dieses Tätigkeitsverhältnis ist beendet oder gehört nicht zu dieser Fachkraft",
   "refusalSessionEngagementOverlap": "Diese Person hat zu diesen Daten schon ein Tätigkeitsverhältnis dieser Art",
   "refusalSessionEntryChanged": "Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.",
+  "refusalSessionFeeBillApproved": "Der Beleg dieser Abrechnung ist bereits genehmigt. Erfassen Sie zuerst eine Gutschrift des Lieferanten dafür, dann verknüpfen Sie die Rechnung",
+  "refusalSessionFeeConfirmed": "Diese Abrechnung ist bestätigt. Berichtigen Sie sie auf der nächsten",
+  "refusalSessionFeeCorrectedElsewhere": "Eine andere offene Abrechnung berichtigt diesen Termin bereits",
+  "refusalSessionFeeEntry": "Prüfen Sie den Betrag, die Daten und den Text",
+  "refusalSessionFeeInvoice": "Wählen Sie eine offene, unbezahlte Rechnung dieses Lieferanten in derselben Währung, die keine andere Abrechnung verwendet",
+  "refusalSessionFeeInvoiceApproved": "Die genehmigte Rechnung dieser Abrechnung kann nicht ausgetauscht werden",
+  "refusalSessionFeeNegative": "Eine Abrechnung kann nicht unter null liegen. Behalten Sie den Abzug für eine spätere, oder bitten Sie den Lieferanten um eine Gutschrift",
+  "refusalSessionFeeNoTeacher": "Für diesen Lieferanten arbeitet keine freie Lehrkraft",
+  "refusalSessionFeeNotFreelance": "Nur freie oder gestellte Lehrkräfte erhalten ein Honorar, nicht Angestellte oder der Inhaber",
+  "refusalSessionFeeNothingToCorrect": "Dieser Termin wurde bereits mit diesem Honorar abgerechnet",
+  "refusalSessionFeeOther": "Das Honorar wurde abgelehnt",
+  "refusalSessionFeePeriod": "Dieser Zeitraum ist noch nicht vorbei",
+  "refusalSessionFeeRuleOverlap": "Eine andere Regel für dieselbe Arbeit gilt bereits an einem dieser Tage. Beenden Sie sie zuerst",
+  "refusalSessionFeeRuleUsed": "Mit dieser Regel wurde eine Abrechnung bestätigt. Beenden Sie sie und legen Sie eine neue an",
+  "refusalSessionFeeSupplierArchived": "Dieser Lieferant ist archiviert. Stellen Sie ihn zuerst wieder her",
+  "refusalSessionFeeToSettle": "Einige Termine dieses Zeitraums sind noch nicht abgeschlossen oder haben keinen Vertrag oder kein Honorar. Klären Sie sie, oder lassen Sie sie für eine spätere Abrechnung",
+  "refusalSessionFeeUnknown": "Das gibt es hier nicht mehr. Öffnen Sie die Honorare erneut und wählen Sie noch einmal",
   "refusalSessionFreezeOverlap": "Diese Daten überschneiden sich mit einer Pause derselben Karte.",
   "refusalSessionFreezePast": "Eine Pause beginnt heute oder später.",
   "refusalSessionFreezeRefused": "Diese Karte kann für diese Daten nicht pausiert werden.",
@@ -26076,6 +26146,9 @@
   "settingChoiceCounterCommissioningModeWarn": "Nur warnen",
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
   "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
+  "settingChoiceSessionsFeeOnConfirmAwait": "Auf die Rechnung der Lehrkraft warten",
+  "settingChoiceSessionsFeeOnConfirmGenerate": "Beleg zur Genehmigung anlegen",
+  "settingChoiceSessionsFeePeriodMonth": "Einen Monat",
   "settingChoiceSessionsJoinModeDirect": "Platz buchen",
   "settingChoiceSessionsJoinModeRequest": "Auf Anfrage",
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Per Gutschrift storniert, mit einer nicht steuerbaren Stornoentschädigung",
@@ -26467,6 +26540,8 @@
   "settingHintSessionsCheckInOpensMinutes": "Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.",
   "settingHintSessionsClassMaxUnpaidPurchases": "Wie viele Kursplätze mit unbezahlter Karte eine Person gleichzeitig halten darf. Ein weiterer wird abgelehnt, bis einer bezahlt ist oder seine Reservierung abläuft.",
   "settingHintSessionsClassReholdCooldownMinutes": "Wie lange eine Person wartet, bevor sie erneut einen Kurs hält, nachdem eine ihrer unbezahlten Reservierungen abgelaufen ist oder freigegeben wurde. 0 erlaubt es sofort.",
+  "settingHintSessionsFeeOnConfirm": "Sofort einen Beleg zur Genehmigung über den bestätigten Betrag anlegen, oder keinen anlegen und auf die Rechnung der Lehrkraft warten. In beiden Fällen wird das Honorar einmal geschuldet.",
+  "settingHintSessionsFeePeriod": "Der Zeitraum einer Honorarabrechnung. Ein Termin zählt in dem Zeitraum, in dem er nach der Ortszeit des Betriebs beginnt.",
   "settingHintSessionsGuestPurchases": "Jede angemeldete Person kann eine Karte für einen Kurs kaufen, der allen Konten offensteht. Sie bestätigt ihre Angaben für die Rechnung und wird Kunde des Unternehmens, nie Mitglied. Aus: nur Mitglieder.",
   "settingHintSessionsJoinMode": "Wie eine Person an einem Kurs oder einer Kursreihe teilnimmt, deren Leistung keine eigene Art festlegt: durch Buchen eines Platzes oder durch eine Anfrage, die Sie annehmen oder ablehnen. Eine Einheit kann ihre eigene festlegen.",
   "settingHintSessionsKeptDepositTreatment": "Wie eine bezahlte Anzahlung behandelt wird, wenn der Termin nach Ende der kostenlosen Stornierung abgesagt wird oder die Person nicht kommt: wie berechnet einbehalten, per Gutschrift storniert mit einer nicht steuerbaren Stornoentschädigung, oder per Gutschrift erstattet. Solange Sie nichts gewählt haben, wird sie erstattet. Stimmen Sie die Wahl mit Ihrer Steuerberatung ab.",
@@ -26845,6 +26920,8 @@
   "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Kurse: unbezahlte Plätze, die eine Person halten darf",
   "settingLabelSessionsClassReholdCooldownMinutes": "Kurse: Wartezeit, bevor erneut ein Kurs gehalten wird",
+  "settingLabelSessionsFeeOnConfirm": "Honorare: beim Bestätigen einer Abrechnung",
+  "settingLabelSessionsFeePeriod": "Honorare: eine Abrechnung für",
   "settingLabelSessionsGuestPurchases": "Kurse: Karten an Personen verkaufen, die keine Mitglieder sind",
   "settingLabelSessionsJoinMode": "Kurse: Art der Teilnahme",
   "settingLabelSessionsKeptDepositTreatment": "Termine: einbehaltene Anzahlung",

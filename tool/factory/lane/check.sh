@@ -4,7 +4,8 @@
 # minutes, everything in one go. Run it from the worktree with the work committed; give the command 10 minutes.
 #   1 the generated files and the code health (regen.sh)    2 no attribution line, no secret, no silent undo of the base
 #   3 the analyzer over the whole project                   4 test/lint, test/i18n, the changed tests, the tests that import
-#     or name a changed tool, lane_map.txt's picks and the extras, bundled (tests.sh)     5 the suites of touched packages
+#     or name a changed tool, those that still hold an English text the change took away (word_picks.py), lane_map.txt's
+#     picks and the extras, bundled (tests.sh)     5 the suites of touched packages
 #   6 with SQL: every changed file parses (sql_check.sh); the migrations, the snapshots and the whole pgTAP suite on this
 #     Mac's own database, beside 3 and 4 (db.py; the same SQL is not run twice)
 # 3 and 4 always run to their end, so every red is in one answer. "CHECK GREEN <sha>" is the READY evidence of an item that
@@ -93,6 +94,7 @@ busy() {
 picks=$( { python3 "$T/lane_map_picks.py" "$T/first_tests.txt" "$work/changed"
            grep -E '^test/.*_test\.dart$' "$work/changed" | grep -vE '^test/(lint|i18n|browser|topology)/'
            python3 "$T/tool_picks.py" "$work/changed"
+           python3 "$T/word_picks.py" "$work/changed" "$mb"
            python3 "$T/lane_map_picks.py" "$T/lane_map.txt" "$work/changed"
            printf '%s\n' "$@"; } | awk 'NF' | sort -u | while read -r p; do [[ -e "$p" ]] && echo "$p"; done)
 # A migration handed in behind others not on int yet leaves a gap in the numbers, which this one test counts as an error.

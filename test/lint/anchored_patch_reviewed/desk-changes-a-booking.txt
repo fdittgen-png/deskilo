@@ -2,4 +2,4 @@
 # pg_get_functiondef of the replayed schema), which carries both patches; against it the change is who may change the
 # booking (its holder, or the desk), the booking read under a lock, and the refusals DKK27, DKK35, DKK44, DKK45 and
 # DKK46 in front of the rules of time and place, which stand as they were. pgTAP 975 runs it for the holder and the desk.
-update_reservation@1327
+update_reservation@1328

@@ -78,7 +78,7 @@ import 'package:deskilo/core/demo/seed/demo_organisation_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_order_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
-import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show DemoAppointments, demoHireRules, demoPractitionerEngagements, demoSessionProducts, demoStudioHire, demoStudioZone, demoTreatmentRoomId;
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/directory/application/availability_search.dart';
@@ -1916,6 +1916,18 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       } on PostgrestException {
         return quote is RoomHirePriced && quote.terms.amountMinor == 5400 && read.terms?.amountMinor == 5400;
       }
+    },
+  ),
+  // Freelance fees: who can earn one. A fee is stated for the business behind a freelance teacher, never for an employee.
+  WorkspaceFeature.sessionFreelanceFees: _state(
+    _owner,
+    'Dalia gives the private lessons and Emil his massages as freelancers, each through a supplier a monthly statement '
+        'is owed to; the classes Dalia gives as an employee name no supplier, so they earn no fee',
+    (_) {
+      final engagements = demoPractitionerEngagements[demoStudioSpaceId]!;
+      final freelance = engagements.where((e) => e.kind == EngagementKind.contractor);
+      return freelance.length == 2 && freelance.every((e) => e.supplierId != null) &&
+          engagements.where((e) => e.kind == EngagementKind.employee).every((e) => e.supplierId == null);
     },
   ),
   // Classes on request: Advanced inversions (Dalia, Saturday, six places) is joined on request; one request was accepted,

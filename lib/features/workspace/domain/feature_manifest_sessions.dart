@@ -35,4 +35,15 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     defaultOn: false,
     since: 1286,
   ),
+  // Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and
+  // the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier
+  // bills: the server also asks for purchases.
+  WorkspaceFeature.sessionFreelanceFees: FeatureManifestEntry(
+    feature: WorkspaceFeature.sessionFreelanceFees,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.sessions,
+    defaultOn: false,
+    since: 1327,
+  ),
 };

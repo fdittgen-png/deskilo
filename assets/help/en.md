@@ -8573,6 +8573,7 @@ You want to capture what you do, so it can become a document or a guide.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
+- The page of one quote, order, item or bill is recorded as well. The recording says that a quote was open, never which one.
 
 **See also:** [Privacy of recordings](help:user.advanced.recorder-privacy)
 
@@ -8614,6 +8615,8 @@ You want others to follow a task you recorded.
 **Good to know**
 
 - The guide is kept on your device under **Guides**. A guide can be edited or deleted: **Delete this guide** does not touch its recording.
+- A guide takes at most 100 steps. If the recording has more, the app says how many and you choose the ones to take under **Choose the steps**. The recording keeps them all.
+- If something was refused and you did it again, the guide asks for it once.
 - A step that books waits for the real answer. Nothing is done for the reader.
 - **Save the guide** writes it to a file you can hand over.
 
@@ -8637,6 +8640,8 @@ You want to be walked through a task on the real screens.
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
 - An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
+- A step on one record asks you to open it, for instance “Open the quote you mean.”, and its button opens the list. Once it is open, the guide stays on it.
+- If you typed something that is not saved, the guide asks before it opens another page.
 - **Stop the guide** ends it. Nothing is undone.
 - The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 

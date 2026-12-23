@@ -8573,6 +8573,7 @@ Quiere capturar lo que hace, para que pueda convertirse en un documento o en una
 - Cada paso nombra la pantalla, la acción y lo que respondió la aplicación, como **Reservado** o **Rechazado**.
 - El inicio de sesión, el pago, los mensajes y otras pantallas protegidas dejan solo una marca.
 - Si cambia a otra cuenta o espacio, la grabación termina.
+- También se graba la página de un presupuesto, un pedido, un artículo o una factura. La grabación dice que había un presupuesto abierto, nunca cuál.
 
 **Véase también:** [Privacidad de las grabaciones](help:user.advanced.recorder-privacy)
 
@@ -8614,6 +8615,8 @@ Quiere que otras personas sigan una tarea que usted grabó.
 **Conviene saber**
 
 - La guía se conserva en su dispositivo bajo **Guías**. Una guía se puede editar o eliminar: **Eliminar esta guía** no toca su grabación.
+- Una guía admite como máximo 100 pasos. Si la grabación tiene más, la aplicación indica cuántos y usted elige los que incluye en **Elegir los pasos**. La grabación los conserva todos.
+- Si algo se rechazó y usted lo repitió, la guía lo pide una sola vez.
 - Un paso que reserva espera la respuesta real. No se hace nada por el lector.
 - **Guardar la guía** la escribe en un archivo que puede entregar.
 
@@ -8637,6 +8640,8 @@ Quiere que le acompañen en una tarea sobre las pantallas reales.
 - Use **Atrás** y **Omitir**, y abra **Todos los pasos** para ver cada uno como **Pendiente**, **Esperando**, **Hecho**, **Confirmado** u **Omitido**.
 - Un paso opcional ofrece **Omitir**; cualquier otro, **Seguir sin este paso**. Puede trabajar en otro orden: un paso que la guía no vio es **No visto**, y al final se dice cuántos quedaron sin hacer.
 - Un paso que reserva espera la respuesta: **Esperando el resultado…**. Si se rechaza, la guía dice qué probar; si no llegó respuesta, le pide que lo compruebe antes de volver a intentarlo.
+- Un paso sobre un elemento concreto le pide que lo abra, por ejemplo «Abra el presupuesto deseado.», y su botón abre la lista. Una vez abierto, la guía permanece en él.
+- Si ha escrito algo sin guardarlo, la guía pregunta antes de abrir otra página.
 - **Detener la guía** la termina. No se deshace nada.
 - La guía pertenece al espacio donde hizo su primer paso. En otro se pausa y nombra los dos; vuelva y pulse **Reanudar**. También se pausa cuando cambia la cuenta o se desactiva el grabador de tareas.
 

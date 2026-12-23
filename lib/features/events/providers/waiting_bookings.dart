@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/validation_policy.dart';
+import '../domain/workspace_event.dart';
 import 'event_providers.dart';
 
 export '../domain/workspace_event.dart' show EventStatus, EventType, WorkspaceEvent;

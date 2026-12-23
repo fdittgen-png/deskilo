@@ -428,6 +428,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
+- La page d'un devis, d'une commande, d'un article ou d'une facture s'enregistre aussi. L'enregistrement dit qu'un devis était ouvert, jamais lequel.
 
 **Voir aussi:** [Confidentialité des enregistrements](help:user.advanced.recorder-privacy)
 
@@ -471,6 +472,8 @@ Vous voulez que d'autres suivent une tâche que vous avez enregistrée.
 **Bon à savoir**
 
 - Le guide est conservé sur votre appareil sous **Guides**. Un guide peut être modifié ou supprimé : **Supprimer ce guide** ne touche pas à son enregistrement.
+- Un guide contient au plus 100 étapes. Si l'enregistrement en compte davantage, l'application indique combien et vous choisissez celles à reprendre sous **Choisir les étapes**. L'enregistrement les garde toutes.
+- Si une action a été refusée puis refaite, le guide ne la demande qu'une fois.
 - Une étape qui réserve attend la vraie réponse. Rien n'est fait à la place du lecteur.
 - **Enregistrer le guide** l'écrit dans un fichier que vous pouvez transmettre.
 
@@ -495,6 +498,8 @@ Vous voulez être guidé dans une tâche sur les vrais écrans.
 - Utilisez **Retour** et **Passer**, et ouvrez **Toutes les étapes** pour voir chacune comme **À faire**, **En attente**, **Fait**, **Pris en compte** ou **Passé**.
 - Une étape facultative propose **Passer** ; toute autre, **Continuer sans cette étape**. Vous pouvez travailler dans un autre ordre : une étape que le guide n'a pas vue est **Non vue**, et la fin dit combien ont été laissées de côté.
 - Une étape qui réserve attend la réponse : **En attente du résultat…**. Si elle est refusée, le guide dit quoi essayer ; si aucune réponse n'est venue, il vous demande de vérifier avant de réessayer.
+- Une étape sur un élément précis vous demande de l'ouvrir, par exemple « Ouvrez le devis voulu. », et son bouton ouvre la liste. Une fois l'élément ouvert, le guide y reste.
+- Si vous avez saisi quelque chose sans l'enregistrer, le guide demande avant d'ouvrir une autre page.
 - **Arrêter le guide** y met fin. Rien n'est annulé.
 - Le guide appartient à l'espace où vous avez fait sa première étape. Dans un autre, il se met en pause et nomme les deux ; revenez et touchez **Reprendre**. Il se met aussi en pause quand le compte change ou quand l'enregistreur de tâches est désactivé.
 

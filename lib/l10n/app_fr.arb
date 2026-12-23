@@ -10611,6 +10611,8 @@
   "featureServicesDesc": "Catalogue de services et suivi des consommations.",
   "featureSessionAppointmentsDesc": "Une personne prend rendez-vous : une prestation, un praticien ou n’importe lequel, un jour et l’un des créneaux libres, calculés à partir des horaires du praticien moins ce qui est déjà réservé, avec le temps gardé libre avant et après. Si deux personnes demandent le même créneau, l’une l’obtient et l’autre se voit proposer les créneaux libres suivants.",
   "featureSessionAppointmentsTitle": "Rendez-vous",
+  "featureSessionFreelanceFeesDesc": "Fixez ce que gagne un professeur indépendant par séance ou par heure. Chaque mois, vous confirmez un relevé par fournisseur, et il est dû une seule fois, que la facture arrive avant ou après. Nécessite les factures fournisseurs.",
+  "featureSessionFreelanceFeesTitle": "Honoraires des professeurs indépendants",
   "featureSessionNoticesDesc": "Une personne qui a réservé une séance est avertie dans son compte et par notification : réservation confirmée, rappel avant le début, place gardée pour elle depuis la liste d’attente, séance annulée. Chacun choisit s’il reçoit la confirmation et le rappel. Qui anime une séance est averti quand quelqu’un réserve ou annule après sa limite d’annulation, et quand elle est annulée faute d’inscrits.",
   "featureSessionNoticesTitle": "Avis de séance",
   "featureSessionPassesDesc": "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates.",
@@ -11802,6 +11804,15 @@
   },
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
+  "guideHostOpenRecord": "{kind, select, bill{Ouvrez la facture voulue.} booking{Ouvrez la réservation voulue.} conversation{Ouvrez la conversation voulue.} count{Ouvrez le comptage voulu.} customer{Ouvrez le client voulu.} engagement{Ouvrez la prestation voulue.} invoice{Ouvrez la facture voulue.} item{Ouvrez l’article voulu.} level{Ouvrez l’étage voulu.} member{Ouvrez le membre voulu.} movement{Ouvrez le mouvement voulu.} order{Ouvrez la commande voulue.} organisation{Ouvrez l’organisation voulue.} place{Ouvrez la place voulue.} plan{Ouvrez la formule voulue.} project{Ouvrez le projet voulu.} purchaseOrder{Ouvrez le bon de commande voulu.} quote{Ouvrez le devis voulu.} report{Ouvrez le rapport voulu.} request{Ouvrez la demande voulue.} session{Ouvrez la séance voulue.} step{Ouvrez l’étape voulue.} supplier{Ouvrez le fournisseur voulu.} till{Ouvrez la caisse voulue.} vatReturn{Ouvrez la déclaration de TVA voulue.} other{Ouvrez l’élément voulu.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Ouvrez l'écran suivant.",
   "guideHostPausedBack": "En pause : vous êtes de retour dans « {business} ». Le guide peut continuer.",
   "@guideHostPausedBack": {
@@ -11857,9 +11868,51 @@
   "guideHostTitle": "Tâche guidée",
   "guideHostUncertain": "La réponse n'est pas arrivée. Vérifiez si l'action a eu lieu avant de réessayer.",
   "guideHostWaiting": "En attente du résultat…",
+  "guideRecordKind": "{kind, select, bill{Facture} booking{Réservation} conversation{Conversation} count{Comptage} customer{Client} engagement{Prestation} invoice{Facture} item{Article} level{Étage} member{Membre} movement{Mouvement} order{Commande} organisation{Organisation} place{Place} plan{Formule} project{Projet} purchaseOrder{Bon de commande} quote{Devis} report{Rapport} request{Demande} session{Séance} step{Étape} supplier{Fournisseur} till{Caisse} vatReturn{Déclaration de TVA} other{Élément}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Lancer le guide",
   "guideStartNotRunnable": "Ce guide contient des étapes que cette version de l'application ne connaît pas ; il peut être lu, pas suivi.",
   "guideStartRefused": "Ce guide ne peut pas démarrer ici : connectez-vous et activez l'enregistreur de tâches dans cet espace.",
+  "guideStepsChooseTitle": "Choisir les étapes",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} étape choisie} other{{chosen} étapes choisies}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Ne rien choisir",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Créer le guide",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "Cet enregistrement compte {count, plural, one{{count} étape} other{{count} étapes}} et un guide en contient au plus {max, plural, one{{max}} other{{max}}}. Choisissez celles qu’il reprend. L’enregistrement les garde toutes.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "handoffAcceptDifferences": "J’ai vu les écarts et j’envoie le fichier avec eux.",
   "handoffAcceptUnchecked": "Envoyer le fichier sans vérification complète. Le fichier l’indique.",
   "handoffAmountOutOfRange": "{number} : un total trop grand pour être transmis exactement",
@@ -22153,6 +22206,23 @@
   "refusalSessionEngagementNotInForce": "Cet engagement a pris fin ou n’est pas celui de cet intervenant",
   "refusalSessionEngagementOverlap": "Cette personne a déjà un engagement de ce type à ces dates",
   "refusalSessionEntryChanged": "Cette ligne de l'emploi du temps a été modifiée entre-temps : rouvrez-la pour voir ce qu'elle contient.",
+  "refusalSessionFeeBillApproved": "La pièce de ce relevé est déjà approuvée. Enregistrez d’abord un avoir du fournisseur, puis liez la facture",
+  "refusalSessionFeeConfirmed": "Ce relevé est confirmé. Corrigez-le sur le suivant",
+  "refusalSessionFeeCorrectedElsewhere": "Un autre relevé ouvert corrige déjà cette séance",
+  "refusalSessionFeeEntry": "Vérifiez le montant, les dates et le texte",
+  "refusalSessionFeeInvoice": "Choisissez une facture ouverte et impayée de ce fournisseur, dans la même devise, qu’aucun autre relevé n’utilise",
+  "refusalSessionFeeInvoiceApproved": "La facture approuvée de ce relevé ne peut pas être échangée",
+  "refusalSessionFeeNegative": "Un relevé ne peut pas être négatif. Gardez la déduction pour un relevé ultérieur, ou demandez un avoir au fournisseur",
+  "refusalSessionFeeNoTeacher": "Aucun professeur indépendant ne travaille par ce fournisseur",
+  "refusalSessionFeeNotFreelance": "Seul un professeur indépendant ou mis à disposition perçoit des honoraires, pas un salarié ni le propriétaire",
+  "refusalSessionFeeNothingToCorrect": "Cette séance a déjà été relevée à ce montant",
+  "refusalSessionFeeOther": "Les honoraires ont été refusés",
+  "refusalSessionFeePeriod": "Cette période n’est pas encore terminée",
+  "refusalSessionFeeRuleOverlap": "Une autre règle pour le même travail s’applique déjà un de ces jours. Terminez-la d’abord",
+  "refusalSessionFeeRuleUsed": "Un relevé confirmé a été fait avec cette règle. Terminez-la et ajoutez-en une nouvelle",
+  "refusalSessionFeeSupplierArchived": "Ce fournisseur est archivé. Rétablissez-le d’abord",
+  "refusalSessionFeeToSettle": "Des séances de cette période ne sont pas encore clôturées, ou n’ont ni contrat ni honoraires. Réglez-les, ou laissez-les pour un relevé ultérieur",
+  "refusalSessionFeeUnknown": "Cet élément n’est plus ici. Rouvrez les honoraires et choisissez à nouveau",
   "refusalSessionFreezeOverlap": "Ces dates chevauchent un gel de la même carte.",
   "refusalSessionFreezePast": "Un gel commence aujourd'hui ou plus tard.",
   "refusalSessionFreezeRefused": "Cette carte ne peut pas être gelée pour ces dates.",
@@ -26076,6 +26146,9 @@
   "settingChoiceCounterCommissioningModeWarn": "Avertir seulement",
   "settingChoiceCounterFiscalObligationNone": "Aucune obligation de caisse fiscale",
   "settingChoiceCounterFiscalObligationRegister": "Caisse fiscale obligatoire",
+  "settingChoiceSessionsFeeOnConfirmAwait": "Attendre la facture du professeur",
+  "settingChoiceSessionsFeeOnConfirmGenerate": "Créer la pièce à approuver",
+  "settingChoiceSessionsFeePeriodMonth": "Un mois",
   "settingChoiceSessionsJoinModeDirect": "Réserver une place",
   "settingChoiceSessionsJoinModeRequest": "Sur demande",
   "settingChoiceSessionsKeptDepositTreatmentIndemnity": "Annulé par un avoir, avec une indemnité d’annulation hors champ de la TVA",
@@ -26467,6 +26540,8 @@
   "settingHintSessionsCheckInOpensMinutes": "Combien de minutes avant une séance l'équipe et l'entrée peuvent pointer les personnes.",
   "settingHintSessionsClassMaxUnpaidPurchases": "Nombre de places de cours dont l’abonnement n’est pas encore payé qu’une personne peut réserver en même temps. Une autre est refusée tant qu’aucune n’est payée ou que sa réservation n’a pas expiré.",
   "settingHintSessionsClassReholdCooldownMinutes": "Durée pendant laquelle une personne attend avant de réserver à nouveau un cours après l’expiration ou la libération de l’une de ses réservations impayées. 0 le permet immédiatement.",
+  "settingHintSessionsFeeOnConfirm": "Créer aussitôt la pièce à approuver pour le montant confirmé, ou n’en créer aucune et attendre la facture du professeur. Dans les deux cas, les honoraires sont dus une seule fois.",
+  "settingHintSessionsFeePeriod": "La période couverte par un relevé d’honoraires. Une séance compte dans la période du jour où elle commence, à l’heure de l’entreprise.",
   "settingHintSessionsGuestPurchases": "Permet à toute personne connectée d’acheter un abonnement pour un cours ouvert à tous les comptes. Elle confirme ses coordonnées pour la facture et devient cliente de l’établissement, jamais membre. Désactivé : membres uniquement.",
   "settingHintSessionsJoinMode": "Comment une personne rejoint un cours ou une formation dont la prestation ne fixe pas sa propre manière : en réservant une place, ou en envoyant une demande que vous acceptez ou refusez. Une séance peut fixer la sienne.",
   "settingHintSessionsKeptDepositTreatment": "Comment un acompte payé est traité quand le rendez-vous est annulé après l’annulation gratuite ou que la personne ne vient pas : conservé tel que facturé, annulé par un avoir avec une indemnité d’annulation hors champ de la TVA, ou rendu par un avoir. Tant que vous n’avez pas choisi, il est rendu. Confirmez ce choix avec votre comptable.",
@@ -26845,6 +26920,8 @@
   "settingLabelSessionsCheckInOpensMinutes": "Cours : ouverture du pointage (minutes avant)",
   "settingLabelSessionsClassMaxUnpaidPurchases": "Cours : places impayées qu’une personne peut réserver",
   "settingLabelSessionsClassReholdCooldownMinutes": "Cours : délai avant de réserver à nouveau un cours",
+  "settingLabelSessionsFeeOnConfirm": "Honoraires : à la confirmation d’un relevé",
+  "settingLabelSessionsFeePeriod": "Honoraires : un relevé pour",
   "settingLabelSessionsGuestPurchases": "Cours : vendre des abonnements aux personnes qui ne sont pas membres",
   "settingLabelSessionsJoinMode": "Cours : manière de participer",
   "settingLabelSessionsKeptDepositTreatment": "Rendez-vous : acompte conservé",
