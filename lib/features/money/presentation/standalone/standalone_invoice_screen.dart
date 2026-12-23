@@ -18,6 +18,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -395,8 +396,8 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           icon: Icons.error_outline,
           text: rentalInvoicedText(context, billed),
           actionLabel: mayOpen ? l.standaloneInvoiceOpen : null,
-          // pushed, so that the way back leads to the draft
-          onAction: mayOpen ? () => unawaited(context.push(Routes.invoice(billed.invoiceId))) : null,
+          // over the draft, so that the way back leads to it
+          onAction: mayOpen ? () => openRecordOver(context, Routes.invoice(billed.invoiceId)) : null,
         );
       }
     }
