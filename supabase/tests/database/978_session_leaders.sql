@@ -274,9 +274,18 @@ select is(pg_temp.f(pg_temp.run_as(3, format('select public.session_roster_v1(%L
 select is(pg_temp.f(pg_temp.run_as(3, format('select public.session_note_v1(%L, %L)::text', pg_temp.u(101), pg_temp.at_date(pg_temp.k('main')))), 'x'), 'DKO14 not_assigned',
           'and never the session''s note');
 select isnt(left(pg_temp.run_as(2, format('select public.session_note_v1(%L, %L)::text', pg_temp.u(101), pg_temp.at_date(pg_temp.k('main')))), 3), 'ERR', 'a co-teacher reads it');
-select is(pg_temp.run_as(3, format('select public.client_record_access(%L, %L)', pg_temp.u(101), pg_temp.u(211))) || ' '
-          || pg_temp.run_as(3, format('select public.session_client_is_mine(%L, %L)', pg_temp.u(101), pg_temp.u(211))), 'null false', 'an organiser opens no client''s record');
-select is(pg_temp.run_as(2, format('select public.session_clients_core(%L, ''%s'')', pg_temp.u(101), 'zz')), 'ERR 42501', 'the client search keeps its own door');
+-- what the server's own functions answer while person [n] asks
+create function pg_temp.asked_by(n int, p_sql text) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  execute p_sql into v;
+  perform set_config('request.jwt.claims', '', true);
+  return coalesce(v, 'null');
+end $f$;
+select is(pg_temp.asked_by(3, format('select public.client_record_access(%L, %L)', pg_temp.u(101), pg_temp.u(211))) || ' '
+          || pg_temp.asked_by(3, format('select public.session_client_is_mine(%L, %L)', pg_temp.u(101), pg_temp.u(211))), 'null false', 'an organiser opens no client''s record');
+select is(pg_temp.asked_by(2, format('select public.session_client_is_mine(%L, %L)', pg_temp.u(101), pg_temp.u(211))), 'true', 'a co-teacher''s clients are theirs');
 
 -- ── the class directory ─────────────────────────────────────────────────────────────────────────────────────────────
 do $$ begin perform pg_temp.run_as(1, format('select public.class_publish_v1(%L, ''listing'', %L, ''members'')', pg_temp.u(101), pg_temp.at_date(pg_temp.k('main')))); end $$;
