@@ -347,6 +347,13 @@ void main() {
           expect(find.textContaining('1,200.00'), findsOneWidget);
           expect(find.text('Still to pay after it'), findsOneWidget);
           expect(find.textContaining('2,240.00'), findsOneWidget);
+          for (final (key, label, amount) in [
+            ('total', 'Total', '1,200.00'),
+            ('due', 'Still to pay after it', '2,240.00'),
+          ]) {
+            final read = tester.getSemantics(find.byKey(ValueKey('invoice-credit-check-$key'))).label;
+            expect(read, allOf(startsWith(label), contains(amount)), reason: 'an amount is read with its label');
+          }
           expect(find.text('To pay back'), findsNothing);
           final lines = tester.getRect(find.byKey(const ValueKey('invoice-credit-check-lines')));
           final amounts = tester.getRect(find.byKey(const ValueKey('invoice-credit-check-amounts')));
