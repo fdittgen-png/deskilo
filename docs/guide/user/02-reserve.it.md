@@ -240,7 +240,7 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 **Passaggi**
 
 1. Legga il riepilogo: lo spazio di lavoro, il piano, la scrivania e il posto, per chi è la prenotazione, il giorno, le ore e la ripetizione.
-2. Regoli il periodo. Con le mezze giornate, tocchi **Mattina**, **Pomeriggio** o **Giornata intera**. Su una griglia oraria, imposti **Dalle** e **Fino alle**; su una griglia al minuto un cursore chiamato **Durata** imposta la lunghezza.
+2. Regoli il periodo. Con le mezze giornate, tocchi **Mattina**, **Pomeriggio** o **Giornata intera**. Su una griglia oraria, imposti **Dalle** e **Fino alle**; su una griglia al minuto un cursore chiamato **Durata** imposta la lunghezza. Se sposta **Dalle**, la durata resta e **Fino alle** si sposta con essa, fino alla prenotazione seguente o alla fine della giornata.
 3. Apra **Altre opzioni** per ripetere la prenotazione.
 4. Se vuole, aggiunga il posto ai preferiti con il cuore, oppure lo valuti con le stelle.
 5. Tocchi **Prenota**.
@@ -248,6 +248,8 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 **Da sapere**
 
 - Se il periodo scelto non è consentito, una riga rossa sotto il periodo ne spiega il motivo e **Prenota** resta in grigio.
+- Sotto la Sua scelta si legge che cosa usa questa prenotazione: mezze giornate del piano, per esempio «Nel piano: 13 di 46 mezze giornate usate», mezze giornate di un carnet, oppure l'importo di ciò che è fuori dal piano. Quando il piano non ne ammette altre, lo dice nello stesso punto, con il passo seguente. Se prenota per un'altra persona, il suo nome sta davanti. Una ripetizione lo dice per ogni mese.
+- Quando manca un dato, per esempio perché Lei non può vedere i carnet del membro, la scheda dice che l'importo si trova nell'estratto conto.
 - Se un'altra prenotazione segue sullo stesso posto, la scheda indica che il posto è prenotato da quell'ora e ferma la sua prenotazione lì.
 - Gli amministratori vedono **Prenota per** e, per bloccare un posto, **Gestisci risorsa**.
 - Quando il periodo scelto comprende questo momento, compare un interruttore **Check-in immediato**, disattivato per impostazione predefinita.
@@ -368,7 +370,7 @@ Ha provato a prenotare e l'app ha detto di no, oppure si chiede che cosa sia con
 | Limiti | Una prenotazione ha un orizzonte massimo (**Troppo lontano**, 90 giorni per impostazione predefinita), una durata minima e una massima (**Troppo breve**, **Troppo lunga**) e termina nel giorno in cui inizia. |
 | Un posto alla volta | Per impostazione predefinita può avere una sola prenotazione in un dato periodo: **Ha già una prenotazione in quel periodo**. Un amministratore può consentirne di più. |
 | Limite di prenotazioni | **Limite di prenotazioni raggiunto** quando ha il numero massimo di prenotazioni aperte che le è consentito. |
-| Giorni del suo piano | Quando i giorni del suo piano finiscono, si applica l'impostazione del proprietario per Lei: le prenotazioni possono fermarsi, può esserLe chiesto di acquistare un pacchetto, oppure i giorni in più vengono addebitati. |
+| Giorni del suo piano | Quando i giorni del suo piano finiscono, si applica l'impostazione del proprietario per Lei: le prenotazioni possono fermarsi, può esserLe chiesto di acquistare un pacchetto, oppure i giorni in più vengono addebitati. La scheda di prenotazione lo dice prima che Lei tocchi **Prenota**. |
 
 **Passaggi**
 

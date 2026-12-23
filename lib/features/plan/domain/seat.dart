@@ -53,6 +53,9 @@ GridRect seatFootprintAt({
 sealed class Seat with _$Seat implements SystemStamped {
   const Seat._();
 
+  /// Whether a booking of it uses half-days: a seat does, a meeting room and a parking slot do not.
+  bool get usesHalfDays => resourceKind == ResourceKind.seat;
+
   const factory Seat({
     required String id,
     required String workspaceId,

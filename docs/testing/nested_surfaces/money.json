@@ -128,7 +128,6 @@
     "lib/features/money/presentation/widgets/lease_match_dialog.dart::showAppDialog>_MatchDialog": 1,
     "lib/features/money/presentation/widgets/line_unit_picker.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/member_billing_tiles.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/widgets/member_carnet_tile.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/member_tax_certificates.dart::showAppFormSheet>TaxExemptionCertificateDraft": 1,
     "lib/features/money/presentation/widgets/member_tax_certificates.dart::showTask>_CertificatesSheet": 1,
     "lib/features/money/presentation/widgets/move_credit_dialog.dart::showAppDialog>_MoveCreditDialog": 1,
@@ -169,6 +168,7 @@
   "excluded": {
     "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
     "lib/features/money/presentation/invoicing/invoice_payment_sheet.dart::showScopedFormSheet>inline": "opened from the invoice's main button Payment received and walked in test/features/money/invoice_payment_received_test.dart",
-    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
+    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check",
+    "lib/features/money/presentation/widgets/price_negotiation_sheet.dart::showChoiceMenu>inline": "both menus that bring a row are opened by their buttons and chosen from in test/features/money/price_negotiations_test.dart"
   }
 }

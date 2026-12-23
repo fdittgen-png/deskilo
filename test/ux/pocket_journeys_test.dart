@@ -28,6 +28,7 @@ import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/kiosk/presentation/screens/kiosk_screen.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/domain/reservation_repository.dart' show KioskAnswer;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,7 +77,7 @@ class _SilentOnce extends FakeReservationRepository {
   bool failNext = true;
 
   @override
-  Future<String> kioskAct({
+  Future<KioskAnswer> kioskAct({
     required String workspaceId,
     required String badgeToken,
     required String action,

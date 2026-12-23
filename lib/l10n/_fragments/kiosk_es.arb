@@ -20,6 +20,7 @@
   "kioskBadgeConfirm": "Confirmar",
   "kioskBadgeRejected": "Credencial no reconocida.",
   "kioskDone": "Listo — todo en orden.",
+  "kioskBookedWaits": "Reservado. La empresa aún debe decidirlo.",
   "kioskTapHint": "Toque un asiento para registrarse",
   "badgeSavePdf": "Guardar como PDF",
   "badgeRegisterCard": "Registrar tarjeta",

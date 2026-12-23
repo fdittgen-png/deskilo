@@ -4,11 +4,11 @@
 // button: the dates that book, month by month, the ones that would not, the
 // allowance of every affected month and how it is counted; an unread
 // preview says so instead of guessing; the mode switch names what it drops.
-import 'package:deskilo/features/money/domain/statement.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/reservations/domain/booking_use.dart';
 import 'package:deskilo/features/reservations/domain/reservation_repository.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet.dart';
 import 'package:deskilo/features/reservations/presentation/widgets/booking_sheet/booking_series_consequences.dart';
+import 'package:deskilo/features/reservations/providers/booking_use_provider.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,20 +26,6 @@ Future<SeriesResult> _fiveWednesdays(SeriesDraft draft) async => SeriesResult(
   seriesId: '',
   booked: _wednesdays.where((d) => d.day != 3).toList(),
   skipped: [_wednesdays[3]],
-);
-
-Statement _statement(String period, int remaining) => Statement(
-  period: period,
-  subscriptionPct: 100,
-  feeCents: 0,
-  includedHalfDays: 20,
-  openDays: 20,
-  usedHalfDays: 20 - remaining,
-  extraHalfDays: 0,
-  overageCents: 0,
-  creditsCents: 0,
-  balanceCents: 0,
-  remainingHalfDays: remaining,
 );
 
 Future<List<SeriesDraft>> _pumpSheet(
@@ -205,17 +191,21 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('each affected month shows its own allowance', (tester) async {
+  testWidgets('each affected month says what its dates use', (tester) async {
+    BookingUseAsk? asked;
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          memberStatementProvider('flo', '2026-05')
-              .overrideWith((ref) async => _statement('2026-05', 9)),
-          memberStatementProvider('flo', '2026-06')
-              .overrideWith((ref) async => _statement('2026-06', 20)),
+          bookingUseProvider.overrideWith((ref, ask) {
+            asked = ask;
+            return const [
+              BookingUse(period: '2026-05', withinPlan: (used: 14, included: 20)),
+              BookingUse(period: '2026-06', withinPlan: (used: 20, included: 20), carnet: (count: 1, left: 10)),
+            ];
+          }),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -228,16 +218,17 @@ void main() {
               ),
               preview: _fiveWednesdays,
               dateOf: DateUtils.dateOnly,
-              allowanceMemberId: 'flo',
+              memberId: 'flo',
             ),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(_text(tester, 'booking-series-allowance-2026-05'),
-        'May 2026: 9 half-days left in your allowance');
-    expect(_text(tester, 'booking-series-allowance-2026-06'),
-        'June 2026: 20 half-days left in your allowance');
+    expect(asked?.windows.length, 4, reason: 'the dates that would book, and no other');
+    expect(_text(tester, 'booking-series-use-2026-05'), 'May 2026 — Within the plan: 14 of 20 half-days used');
+    expect(_text(tester, 'booking-series-use-2026-06'),
+        'June 2026 — Within the plan: 20 of 20 half-days used · Uses 1 of 10 carnet half-days');
+    expect(find.byKey(const ValueKey('booking-charge-context')), findsNothing);
   });
 }
