@@ -157,6 +157,14 @@ class SupabaseSessionResources implements SessionResourceRepository {
     return (await practitioners(workspaceId)).firstWhere((p) => p.id == saved);
   }
 
+  /// Written on the practitioner's own row: the table's rule lets nobody but the linked person agree.
+  @override
+  Future<void> agreeToBeNamed(String workspaceId, String id) => _client
+      .from(_practitioners)
+      .update({'public_consent': true})
+      .eq('id', id)
+      .eq('workspace_id', workspaceId);
+
   @override
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt}) => _client
       .from(_practitioners)

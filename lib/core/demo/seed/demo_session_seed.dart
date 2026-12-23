@@ -642,13 +642,15 @@ class DemoAppointments implements AppointmentPort, AppointmentReassignPort {
 }
 
 /// The desk's customers of the reference studio on the Demo's day [now], in the desk's scope (the Demo keeps the studio).
-/// [made] are the clients made at the desk since, and [rosters] the classes they are checked in to.
+/// [made] are the clients made at the desk since, [rosters] the classes they are checked in to, and [sold] what each was
+/// sold or granted since.
 DeskCustomersPort demoDeskCustomersPort(DateTime now, {
   List<SessionClient> Function()? made,
   Iterable<SessionRoster> Function()? rosters,
+  List<DeskHolding> Function(String memberId)? sold,
 }) => InMemoryDeskCustomers(DeskCustomers(
     scope: DeskCustomerScope.all, customers: demoDeskCustomers(now, DeskCustomer.new, DeskHolding.new)),
-    made: made, rosters: rosters);
+    made: made, rosters: rosters, sold: sold);
 
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre

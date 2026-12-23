@@ -4861,6 +4861,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Berührt eine Änderung im Entwurf einen Kurs, den jemand gebucht hat, fragt sie unter ihrer Zeile im **Entwurf** (und im Formular dieses Termins): **Kurs unverändert lassen**, **Mit den Gebuchten verlegen** oder **Für die Gebuchten absagen**. Die Antwort bleibt bei der Änderung und wird beim **Veröffentlichen** angewandt, mit allem anderen oder gar nicht. Verlegen behält jedem seinen Platz und benachrichtigt ihn einmal, im Konto und per Push; Absagen gibt die Gebuchten frei, erstattet, was ihren Platz bezahlt hat (der Kurs kommt auf ihre Karte zurück), und benachrichtigt jede Person einmal. Ein wiederholtes **Veröffentlichen** benachrichtigt niemanden zweimal und erstattet niemandem zweimal. Ein aus dem Stundenplan genommener Termin wird beibehalten oder abgesagt, nie verlegt. Beide Antworten funktionieren immer. Sind die **Hinweise zu Einheiten** ausgeschaltet, wird das Verlegen oder Absagen trotzdem angewandt und niemand benachrichtigt: Die Liste nach dem **Veröffentlichen**, die die unveränderten, verlegten und abgesagten Kurse nennt, sagt dann **Die Mitglieder werden nicht benachrichtigt: Die Hinweise sind ausgeschaltet.**
 - Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
+- Planen Sie einen Kurs, den Sie selbst geben, und haben Sie Ihrer Nennung noch nicht zugestimmt, fragt das Kursformular einmal: **Meinen Namen den Kunden zeigen**. Nur Sie selbst können zustimmen.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
@@ -4874,8 +4875,8 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Karten und Mitgliedschaften**.
 2. Tippen Sie auf **Produkt hinzufügen** und wählen Sie die Art: **Mehrfachkarte**, **Probestunde**, **Einzeltermin** oder **Mitgliedschaft**.
-3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat).
-4. Tragen Sie den **Preis** ein, wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
+3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat). Die Zahlen sind schon ausgefüllt: eine Karte wie die nach Namen erste im Verkauf, sonst 10 Termine und 180 Tage; eine Probestunde oder ein Einzeltermin 1 Termin und 30 Tage. Eine Zahl, die Sie eingegeben haben, bleibt, wenn Sie die Art ändern.
+4. Tragen Sie den **Preis** mit MwSt. ein; der Betrag ohne MwSt. steht darunter. Wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
 
 **Gut zu wissen**
 
@@ -4892,13 +4893,13 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf die Warteliste eines vollen Kurses und stornieren.
+Sie buchen einen Platz in den Kursen der kommenden Wochen (8, wenn das Unternehmen nichts anderes einstellt), setzen sich auf die Warteliste eines vollen Kurses und stornieren.
 
 [Interaktives Beispiel auf Englisch](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=de-class) · Léa bucht einen von zwölf Plätzen. Vergleichen Sie ihre persönliche Bestätigung mit den elf freien Plätzen in der Studioansicht.
 
 **Schritte**
 
-1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Eine Fachkraft wird nur genannt, wenn sie zugestimmt hat. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
+1. Öffnen Sie **Kurse**. Jeder Kurs zeigt Tag und Uhrzeit und wie viele Plätze frei sind oder wie viele warten. Am Computer sind sie eine Tabelle — Tag, Uhrzeit, Kurs, Raum, Fachkraft und Plätze —, am Telefon ist jeder Kurs eine Karte. Hat eine Fachkraft nicht zugestimmt, steht dort **Fachkraft nicht genannt**. Die Tage der nächsten zwei Wochen haben je eine Taste, und **Später** zeigt die Kurse danach. Haben Sie einen Platz, bleiben die freien Plätze angezeigt, Ihr eigener Platz steht in der Zeile darunter. Ein Kurs mit Preis zeigt ihn mit der MwSt., oder **Von Ihrer Karte abgedeckt**, wenn etwas, das Sie besitzen, ihn bezahlt; ein kostenloser Kurs sagt nichts über Geld.
 2. Tippen Sie auf **Buchen** für einen Platz oder auf **Auf die Warteliste**, wenn der Kurs voll ist.
 3. Um einen Platz zurückzugeben, tippen Sie auf **Buchung stornieren**; auf der Warteliste auf **Liste verlassen**.
 
@@ -5062,7 +5063,7 @@ Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken 
 **Gut zu wissen**
 
 - Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
-- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat. Wer zu früh eincheckt, liest, wann es öffnet: **Das Einchecken öffnet um 12:00.**
 - Neben der Ankunftszeit nennt die Teilnehmerliste, wie erfasst wurde, wenn es nicht das Team war: **Über die App eingecheckt** für eine Person, die sich selbst erfasst hat, **Am Eingang eingecheckt** für einen Badge am Tablet am Eingang.
 - Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
 - Nach dem Schließen kann eine als nicht erschienen markierte Person, die doch da war, noch zählen: Tippen Sie in ihrer Zeile auf **Verspätetes Einchecken melden**. Das ist eine Anfrage, über die die Validierenden entscheiden (Validierungsregel **Verspätetes Einchecken in einen Kurs**); die Zeile bleibt **Nicht erschienen**, bis sie angenommen ist. Angenommen, gilt die Person als eingecheckt und was ihr Platz verbraucht hat, kommt einmal zurück; abgelehnt, ändert sich nichts. Ein Platz wird einmal geprüft, und für die Anfrage gibt es keine Frist.
@@ -5187,13 +5188,15 @@ Die Personen, die zu Ihren Terminen kommen, als Tabelle: was jede besitzt und bi
 1. Öffnen Sie **Kunden** im Menü, in der Gruppe des Studios.
 2. Geben Sie einen Teil eines Namens in den Filter ein, um jemanden zu finden, oder tippen Sie auf **Besitzt etwas**, um nur die zu behalten, die gerade eine Karte oder eine Mitgliedschaft besitzen.
 3. Tippen Sie auf die Überschrift einer Spalte, um danach zu sortieren: **Bis** stellt das zuerst Endende nach oben.
+4. Um vor jeder Buchung zu verkaufen, tippen Sie auf **Karte verkaufen**. Geben Sie den Namen des Kunden ein und wählen Sie ihn, wählen Sie das Produkt (jedes zeigt seinen Preis mit MwSt. und was es enthält) und tippen Sie auf **Karte verkaufen**. Die Rechnung wird geschrieben, und die Karte zählt, sobald sie bezahlt ist.
+5. Für jemand Neues tippen Sie auf **Neuer Kunde** (am Telefon unter ⋮) und buchen den ersten Kurs oder Termin. Danach steht die Person in der Liste, und Sie können ihr eine Karte verkaufen.
 
 **Gut zu wissen**
 
 - Mitarbeitende mit **Reservierungen anderer verwalten** oder **Services & Pakete verwalten** sehen alle Kunden: Eine Person erscheint, sobald sie für einen Termin gebucht ist oder etwas besitzt. Unter **Besitzt** zeigt eine Karte die übrigen Termine, eine pausierte den Tag, an dem die Pause endet, und eine verkaufte, noch nicht bezahlte sagt es.
 - Ein Praktiker mit **Teilnehmerlisten der Kurse sehen**, **Anwesenheit in Kursen erfassen** oder **Termine für meine Kunden buchen** sieht nur seine eigenen Kunden, mit ihrem letzten Besuch bei ihm. Er sieht nichts davon, was ein Kunde besitzt, keine späte Absage und kein Nichterscheinen.
 - Die Spalte **Offen** und der Filter **Mit offenem Betrag** erscheinen nur für Personen mit **Workspace-Finanzen einsehen** oder **Rechnungen ausstellen & Zahlungen zuordnen**. Jede Währung steht in ihrer eigenen Zeile; Beträge in zwei Währungen werden nie addiert.
-- Die Tabelle ändert nichts: Eine Karte wird dort verkauft, verschenkt oder pausiert, wo das heute geschieht.
+- Ein fehlendes Produkt legen Sie im Verkauf mit **Neue Karte oder Mitgliedschaft** an, wenn Sie die Leistungen verwalten dürfen. Ein Verkauf schreibt eine Rechnung: Sind Rechnungen an Kunden ausgeschaltet, wird er abgelehnt und sagt es. Bricht die Verbindung ab, tippen Sie erneut auf **Karte verkaufen**: Es wird nur einmal verkauft.
 
 ### Datenschutzverzeichnisse
 

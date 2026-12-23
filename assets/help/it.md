@@ -4861,6 +4861,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Quando una modifica della bozza tocca una lezione che qualcuno ha prenotato, chiede sotto la sua riga nella **Bozza** (e nel modulo di quella data): **Lasciare la lezione com’era**, **Spostarla con le persone iscritte** o **Annullarla per le persone iscritte**. La risposta resta con la modifica e si applica a **Pubblica**, con il resto o per niente. Spostare lascia a ciascuno il suo posto e lo avvisa una volta, nel suo account e con una notifica; annullare libera le persone, restituisce ciò che ha pagato il loro posto (la lezione torna sul loro carnet) e avvisa ciascuna una volta. Un **Pubblica** ripetuto non avvisa nessuno due volte e non rimborsa nessuno due volte. Una data tolta dall’orario si lascia o si annulla, mai si sposta. Le due risposte funzionano sempre. Con gli **Avvisi di sessione** disattivati, lo spostamento o l’annullamento si applica comunque e nessuno viene avvisato: l’elenco dopo **Pubblica**, che nomina le lezioni lasciate, spostate e annullate, indica allora **I membri non vengono avvisati: gli avvisi sono disattivati.**
 - Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
 - **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
+- Quando pianifica una lezione che tiene Lei e non ha ancora accettato di essere mostrato, il modulo della lezione lo chiede una volta: **Mostrare il mio nome ai clienti**. Solo Lei può accettare.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
@@ -4874,8 +4875,8 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 1. Apra **Dati anagrafici** e tocchi **Carnet e abbonamenti**.
 2. Tocchi **Aggiungi un prodotto** e ne scelga il tipo: **Carnet**, **Prova**, **Sessione singola** o **Abbonamento**.
-3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese).
-4. Indichi il **Prezzo**, scelga le **Categorie di servizi coperte** (nessuna: tutti i servizi a sessione) e, se la cassa lo vende, l'articolo come cui è **Venduto in cassa**. Salvi.
+3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese). I numeri sono già compilati: un carnet come il primo in vendita, in ordine di nome, altrimenti 10 sessioni e 180 giorni; una prova o una sessione singola, 1 sessione e 30 giorni. Un numero che ha scritto resta quando cambia il tipo.
+4. Indichi il **Prezzo** con IVA; l'importo senza IVA compare sotto. Scelga le **Categorie di servizi coperte** (nessuna: tutti i servizi a sessione) e, se la cassa lo vende, l'articolo come cui è **Venduto in cassa**. Salvi.
 
 **Da sapere**
 
@@ -4892,13 +4893,13 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lista d'attesa di una lezione al completo e annulla.
+Prenota un posto nelle lezioni delle prossime settimane (8, se l'attività non imposta un altro numero), si iscrive alla lista d'attesa di una lezione al completo e annulla.
 
 [Simulazione in inglese](https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-class) · Léa prenota uno dei dodici posti. Confronta la conferma personale con gli undici posti ancora disponibili per il centro.
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Se un professionista non ha accettato di essere mostrato, si legge **Professionista non indicato**. I giorni delle prossime due settimane hanno un pulsante ciascuno, e **Più tardi** mostra le lezioni successive. Quando ha un posto, i posti rimasti restano mostrati, con il suo posto sulla riga sotto. Una lezione con un prezzo lo mostra con la sua IVA, oppure **Coperta dal Suo carnet** quando qualcosa che possiede la paga; una lezione gratuita non dice nulla di denaro.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
@@ -5062,7 +5063,7 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 **Da sapere**
 
 - Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
-- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente. Chi si registra troppo presto legge quando si apre: **La registrazione si apre alle 12:00.**
 - Accanto all'ora di arrivo, l'elenco dice come è stata registrata la persona quando non è stato il personale: **Registrato dall'app** per chi si è registrato da sé, **Registrato all'ingresso** per un badge al tablet dell'ingresso.
 - Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
 - Dopo la chiusura, una persona segnata come assente che invece era presente può ancora contare: tocchi **Segnala un check-in in ritardo** sulla sua riga. È una richiesta che decidono i validatori (regola di validazione **Check-in in ritardo a un corso**); la riga resta **Non è venuto** finché non viene accettata. Accettata, la persona conta come registrata e ciò che il suo posto ha consumato torna una volta; rifiutata, nulla cambia. Un posto viene esaminato una sola volta, e non c'è un termine per chiederlo.
@@ -5187,13 +5188,15 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 1. Apra **Clienti** dal menu, nel gruppo dello studio.
 2. Scriva parte di un nome nel filtro per trovare qualcuno, oppure tocchi **Possiede qualcosa** per tenere chi possiede ora un carnet o un abbonamento.
 3. Tocchi l'intestazione di una colonna per ordinare: **Fino al** mette in alto ciò che finisce per primo.
+4. Per vendere prima di qualsiasi prenotazione, tocchi **Vendere una tessera**. Scriva il nome del cliente e lo scelga, scelga il prodotto (ognuno mostra il prezzo con IVA e ciò che offre) e tocchi **Vendere una tessera**. La fattura viene emessa, e la tessera vale appena è pagata.
+5. Per una persona nuova, tocchi **Nuovo cliente** (su un telefono, sotto ⋮) e prenoti la sua prima lezione o il suo primo appuntamento. Poi è nell'elenco, e può venderle una tessera.
 
 **Da sapere**
 
 - Il personale con **Gestire le prenotazioni degli altri** o **Gestire servizi e pacchetti** vede tutti i clienti: una persona compare appena è prenotata a una sessione o possiede qualcosa. In **Possiede**, un carnet mostra le sessioni rimaste, uno sospeso il giorno in cui finisce la sospensione, e uno venduto e non ancora pagato lo dice.
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
-- La tabella non cambia nulla: un carnet si vende, si regala o si sospende dove lo si fa oggi.
+- Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
 
 ### Registri della privacy
 

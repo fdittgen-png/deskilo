@@ -9,6 +9,7 @@
 // showAppDateRangePicker or showAppTimePicker, a row's menu with RowMenu. The
 // count stays at zero. A popup route of the app's own, or one of Flutter's
 // built by hand, is a modal too: only the files of [_popupRoutes] have one.
+// What a dialog shows is built from AppDialog, so that its texts reach a screen reader.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -58,6 +59,17 @@ List<String> popupRoutes(Iterable<String> lines) => [
     for (final m in _popupRoute.allMatches(line)) '${i + 1}: ${m.group(1) ?? m.group(2)}',
 ];
 
+/// Flutter's own dialog built in [lines], as `line: name`: its loose texts are drawn in a browser and never heard.
+List<String> plainDialogs(Iterable<String> lines) => [
+  for (final (i, line) in lines.indexed)
+    for (final m in _plainDialog.allMatches(line)) '${i + 1}: ${m.group(0)}',
+];
+
+final _plainDialog = RegExp(r'(?<!\w)Dialog(\.fullscreen)?(?=\()');
+
+/// The one file that builds Flutter's dialog, for every other.
+const _dialog = 'lib/core/ui/app_dialog.dart';
+
 /// The raw modal openers called in [lines], as `line: name`.
 List<String> rawOpeners(Iterable<String> lines) => [
   for (final (i, line) in lines.indexed)
@@ -65,6 +77,17 @@ List<String> rawOpeners(Iterable<String> lines) => [
 ];
 
 void main() {
+  test('a dialog is built from AppDialog, whose texts a screen reader hears', () {
+    expect(plainDialogs(['return Dialog(child: c);', 'Dialog.fullscreen(']), ['1: Dialog', '2: Dialog.fullscreen']);
+    expect(plainDialogs(['AppDialog(child: c)', 'AlertDialog(title: t)', 'showDialog(context: c)', 'is Dialog)']), isEmpty);
+    final found = [
+      for (final f in handWrittenDartFiles('lib'))
+        if (f.path.replaceAll(r'\', '/') != _dialog)
+          for (final hit in plainDialogs(codeLines(f))) '${f.path}:$hit',
+    ];
+    expect(found, isEmpty, reason: 'build it with AppDialog (lib/core/ui/app_dialog.dart)');
+  });
+
   test('a planted raw opener is found; a gated one and a mention in a comment are not', () {
     expect(rawOpeners(['await showDialog<bool>(context: c, builder: b);']), ['1: showDialog']);
     expect(rawOpeners(['showTimePicker(context: c, initialTime: t);']), ['1: showTimePicker']);

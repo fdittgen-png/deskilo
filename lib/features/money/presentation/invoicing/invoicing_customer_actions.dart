@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -63,7 +64,7 @@ class CustomerActions {
   /// with its own messenger.
   Future<void> paymentsToMatch(String customerId) => showAppDialog<void>(
     context: context,
-    builder: (_) => Dialog.fullscreen(
+    builder: (_) => AppDialog.fullscreen(
       child: ScopedMessenger(
         child: PaymentsToMatchScreen(
           currency: ref.read(invoicingBusinessProvider).currency,

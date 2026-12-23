@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What a screen needs to know about a refusal beside its sentence: the moment a check-in opens, and whether a sale was
+// refused because the business writes no invoices to customers.
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
+import '../domain/session_roster_refusal.dart';
+
+/// The reason the server names when the invoices to customers are switched off.
+const saleInvoicesOffReason = 'invoice_feature_disabled';
+
+/// When the check-in opens, where [error] is one that came too early and says so; else null.
+DateTime? checkInOpensAt(Object error) =>
+    serverErrorCode(error) == DkCode.dko14 ? SessionRosterRefusal.opensAtOf(serverErrorDetails(error)) : null;
+
+/// Whether [error] is a sale refused because the invoices to customers are switched off.
+bool saleNeedsInvoices(Object error) =>
+    serverErrorCode(error) == DkCode.dki01 && serverErrorDetails(error) == saleInvoicesOffReason;

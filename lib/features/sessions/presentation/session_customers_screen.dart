@@ -8,6 +8,7 @@
 // the desk's scope opens the customer's pane, and offers the desk's tasks the reader may run.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
@@ -15,9 +16,12 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/list_detail_route.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/storage/pane_width_store.dart';
+import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../core/ui/kit/master_list_page.dart';
+import '../../../core/ui/kit/page_more_menu.dart';
 import '../../../core/ui/kit/records_table.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -28,12 +32,17 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../domain/session_desk_customers.dart';
 import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
+import 'appointment_book_button.dart' show offersBookingForClient;
 import 'session_customer_pane.dart';
 import 'session_desk_task_sheets.dart';
+import 'session_sell_pass_sheet.dart';
 
 /// Whether a person with [permissions] sees the open amount: the finance readers, as on the members' table.
 bool _seesOpenAmount(Set<WorkspacePermission> permissions) =>
     permissions.contains(WorkspacePermission.viewFinances) || permissions.contains(WorkspacePermission.issueInvoices);
+
+/// The action that makes a client, wherever the page's width puts it.
+const _newClientKey = ValueKey('customers-new-client');
 
 /// The studio's customers page: its title, the sentence for the reader's scope, the table, and the customer opened from
 /// it -- beside the table on a large window, as the page below one. The customer is kept by the page, not by an address,
@@ -55,6 +64,25 @@ class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen>
 
   void _close() => setState(() => _open = null);
 
+  /// Books for a client, where a new one is named: the server makes a client only with their first booking. The table is
+  /// read again on the way back, so whoever was made is in it.
+  Future<void> _newClient() async {
+    await context.push(Routes.sessionAppointmentForClient);
+    if (mounted) ref.invalidate(deskCustomersProvider);
+  }
+
+  /// The page's main action: the sale for whoever [sells], else a new client for whoever [books], else none.
+  ListNew? _mainAction(AppLocalizations l10n, String? workspaceId, {required bool sells, required bool books}) {
+    if (sells) {
+      return ListNew(
+        key: const ValueKey('customers-sell'),
+        label: l10n.deskTaskSell,
+        onPressed: workspaceId == null ? null : () => showSellPassSheet(context, workspaceId: workspaceId),
+      );
+    }
+    return books ? ListNew(key: _newClientKey, label: l10n.sessionClientNew, onPressed: _newClient) : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -72,11 +100,24 @@ class _SessionCustomersScreenState extends ConsumerState<SessionCustomersScreen>
       onClose: _close,
       invoicesOf: widget.invoicesOf,
     );
+    final sells = deskTasksOf(ref).contains(DeskTask.sell);
+    final books = offersBookingForClient(ref);
     final page = MasterListPage(
       title: l10n.deskCustomersTitle,
       // the sentence follows what the server gave: a practitioner is told the table holds their own clients
       intro: scope == DeskCustomerScope.own ? l10n.deskCustomersOwnIntro : l10n.deskCustomersIntro,
-      actions: [HelpDot(l10n.deskCustomersTitle, anchor: HelpAnchor.sessionCustomers)],
+      create: _mainAction(l10n, workspaceId, sells: sells, books: books),
+      actions: [
+        if (sells && books)
+          if (WindowClass.of(context) == WindowClass.compact)
+            PageMoreMenu(
+              key: const ValueKey('customers-more'),
+              entries: [PageMoreEntry(key: _newClientKey, label: l10n.sessionClientNew, onSelected: _newClient)],
+            )
+          else
+            TextButton(key: _newClientKey, onPressed: _newClient, child: Text(l10n.sessionClientNew)),
+        HelpDot(l10n.deskCustomersTitle, anchor: HelpAnchor.sessionCustomers),
+      ],
       table: workspaceId == null || read == null
           ? const LoadingView()
           : ListDetailScaffold(

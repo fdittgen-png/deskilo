@@ -48,5 +48,8 @@
   "refusalSessionRosterNoBooking": "No hay ninguna plaza reservada en una sesión abierta ahora.",
   "refusalSessionRosterSpan": "Ese periodo es demasiado largo: elija uno más corto.",
   "refusalSessionRosterRefused": "La lista lo ha rechazado. No se ha cambiado nada.",
-  "sessionRosterChooseOne": "Elija una sesión de la lista para ver quién ha reservado y quién ha venido."
+  "sessionRosterChooseOne": "Elija una sesión de la lista para ver quién ha reservado y quién ha venido.",
+  "sessionRosterOpensAt": "El registro se abre a las {time}.",
+  "sessionRosterOpensOn": "El registro se abre el {when}.",
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}"
 }

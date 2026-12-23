@@ -74,10 +74,13 @@ class ClientPickerController extends ChangeNotifier {
 const Duration _searchPause = AppDurations.searchDebounce;
 
 class SessionClientPicker extends ConsumerStatefulWidget {
-  const SessionClientPicker({required this.workspaceId, required this.controller, super.key});
+  const SessionClientPicker({required this.workspaceId, required this.controller, this.offersNew = true, super.key});
 
   final String workspaceId;
   final ClientPickerController controller;
+
+  /// Whether a client who is not there yet can be named here; false where the command takes an existing one only.
+  final bool offersNew;
 
   @override
   ConsumerState<SessionClientPicker> createState() => _SessionClientPickerState();
@@ -136,15 +139,16 @@ class _SessionClientPickerState extends ConsumerState<SessionClientPicker> {
           ),
           const FormGap.small(),
           if (_asked.length >= clientSearchMinLength) _Found(workspaceId: widget.workspaceId, query: _asked, controller: c),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              key: const ValueKey('client-new'),
-              icon: const Icon(Icons.person_add_alt_outlined),
-              label: Text(l10n.sessionClientNew),
-              onPressed: c.addNew,
+          if (widget.offersNew)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const ValueKey('client-new'),
+                icon: const Icon(Icons.person_add_alt_outlined),
+                label: Text(l10n.sessionClientNew),
+                onPressed: c.addNew,
+              ),
             ),
-          ),
         ],
       );
     },

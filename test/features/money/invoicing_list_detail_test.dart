@@ -9,12 +9,19 @@
 //   and its search;
 // - a direct link to an invoice the list does not show (filtered out) opens
 //   it, and a link to one the reader cannot read says so in words, never an
-//   empty pane.
+//   empty pane;
+// - an invoice issued a moment ago waits for the list that is being read again
+//   instead of being called unreadable.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/loading_view.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,11 +30,16 @@ import '../../helpers/mock_providers.dart';
 
 Finder _k(String key) => find.byKey(ValueKey(key));
 
-Future<(GoRouter, String)> _pump(WidgetTester tester, Size size) async {
+Future<(GoRouter, String)> _pump(
+  WidgetTester tester,
+  Size size, {
+  DemoMoney? demo,
+  List<Override> extra = const [],
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final money = DemoMoney();
+  final money = demo ?? DemoMoney();
   final id = await money.invoiceCommands.createInvoice(
     workspaceId: 'ws-1',
     memberId: 'member-1',
@@ -35,7 +47,7 @@ Future<(GoRouter, String)> _pump(WidgetTester tester, Size size) async {
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(money: money),
+      overrides: [...standardTestOverrides(money: money), ...extra],
       child: const DeskiloApp(),
     ),
   );
@@ -133,5 +145,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(_k('invoicing-panel-not-this-business'), findsOneWidget);
     expect(_k('invoice-page-unreadable'), findsOneWidget);
+  });
+
+  testWidgets('an invoice issued a moment ago waits for the list that is read '
+      'again, and then stands there', (tester) async {
+    final money = DemoMoney();
+    // The first list answers at once, the one after the issue when told.
+    Completer<void>? held;
+    await _pump(
+      tester,
+      const Size(1440, 900),
+      demo: money,
+      extra: [
+        invoicesProvider.overrideWith((ref) async {
+          await held?.future;
+          return money.invoiceQueries.fetchInvoices('ws-1');
+        }),
+      ],
+    );
+    final issued = await money.invoiceCommands.createInvoice(
+      workspaceId: 'ws-1',
+      memberId: 'member-1',
+      period: '2026-01',
+    );
+    held = Completer<void>();
+    final context = tester.element(find.byType(Scaffold).first);
+    ProviderScope.containerOf(context).invalidate(invoicesProvider);
+    GoRouter.of(context).go('/invoices/$issued');
+    // the page shows that it is reading, so nothing settles yet
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(_k('invoicing-panel-$issued'), findsOneWidget);
+    expect(_k('invoice-page-unreadable'), findsNothing);
+
+    held.complete();
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(_k('invoice-page-unreadable'), findsNothing);
+    expect(
+      find.descendant(
+        of: _k('invoice-page-$issued'),
+        matching: find.byType(LoadingView),
+      ),
+      findsNothing,
+      reason: 'the invoice itself is shown',
+    );
   });
 }
