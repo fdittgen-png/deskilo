@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -35,6 +36,9 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String note = '',
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
   }) async {
     final answer = await _client.rpc<Object?>(
       'request_refund_v1',
@@ -42,6 +46,9 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
         'p_invoice_id': invoiceId,
         'p_request_id': requestId,
         'p_note': note,
+        'p_amount_cents': amountCents,
+        'p_day': day == null ? null : isoDay(day),
+        'p_way': way?.wire,
       },
     );
     applyOrPendingVoid(answer);

@@ -276,9 +276,18 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
 
   /// #4558 -- what a credit note gives back comes from the customer into the main store, linked to the credit note.
   @override
-  Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines) async {
+  String get soldFrom => _config.placeMap[DemoStockPlace.main]!.name;
+
+  @override
+  bool takesGoods(String? placeId) => switch (_config.placeMap[placeId]) {
+    final place? => place.active && !place.virtual,
+    null => false,
+  };
+
+  @override
+  Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines, {String? to}) async {
     for (final l in lines) {
-      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer, to: DemoStockPlace.main, reason: 'return_in', causes: {'invoice': creditId}));
+      core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer, to: to ?? DemoStockPlace.main, reason: 'return_in', causes: {'invoice': creditId}));
     }
   }
 

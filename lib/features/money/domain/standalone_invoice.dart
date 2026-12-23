@@ -7,6 +7,7 @@
 // preview is its own answer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'credit_note_check.dart';
 import 'document_handover.dart';
 import 'line_price.dart';
 import 'previewed_document.dart';
@@ -458,12 +459,23 @@ abstract interface class StandaloneInvoiceCommands {
   });
 
   /// #4558 -- issues a credit note of the issued invoice [invoiceId] for [lines] (each a line of it and the quantity
-  /// credited) under [requestId]; the same id never acts twice. Answers the credit note.
+  /// credited) under [requestId]; the same id never acts twice. [reason] is a code of [CreditNoteReason] or a person's own
+  /// words, [goods] where its goods go (null: back where they came from). Answers the credit note.
   Future<StandaloneIssued> issueCreditNote({
     required String workspaceId,
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
+  });
+
+  /// The figures of that credit note before it is issued; nothing is kept.
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
   });
 }
 

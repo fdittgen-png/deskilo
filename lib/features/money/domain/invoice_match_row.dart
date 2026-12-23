@@ -25,6 +25,26 @@ InvoiceMatch invoiceMatchOf(JsonReader row) => InvoiceMatch(
   bankReference: row.stringOrNull('bank_reference'),
 );
 
+/// One `credit_note_refunds` row: a part of a credit note that was given back.
+CreditNoteRefund creditNoteRefundOf(JsonReader row) => CreditNoteRefund(
+  invoiceId: row.string('invoice_id'),
+  amountCents: row.integer('amount_cents'),
+  paidAt: row.dateTime('paid_at'),
+  way: RefundWay.fromWire(row.stringOrNull('way')),
+  note: row.stringOr('note'),
+  pending: MatchStatus.fromWire(row.stringOr('status', 'confirmed')) == MatchStatus.pending,
+  byName: row.stringOr('by_name'),
+);
+
+/// [rows] by their credit note, the first day first.
+Map<String, List<CreditNoteRefund>> creditNoteRefundsByNote(Iterable<CreditNoteRefund> rows) {
+  final out = <String, List<CreditNoteRefund>>{};
+  for (final r in rows.toList()..sort((a, b) => a.paidAt.compareTo(b.paidAt))) {
+    out.putIfAbsent(r.invoiceId, () => []).add(r);
+  }
+  return out;
+}
+
 DateTime? _day(String? iso) => iso == null ? null : DateTime.parse(iso);
 
 /// One `invoice_match_payments` row (#2355): an instalment of [invoiceId], dated on the CALENDAR of

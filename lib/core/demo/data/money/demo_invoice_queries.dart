@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/invoice_match_row.dart';
 import 'package:deskilo/features/money/domain/invoice_queries.dart';
 import 'package:deskilo/features/money/domain/reminder_evidence.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -74,6 +75,9 @@ class DemoInvoiceQueries implements InvoiceQueries {
     ...?buyers.missing?.call(memberId),
   ];
   Future<CommandReceipt> _outcome(String workspaceId, String requestId) async {
+    if (_m.pendingReceipts['$workspaceId|$requestId'] case final event?) {
+      return CommandReceipt(CommandReceiptState.pending, eventId: event);
+    }
     final id = _m.invoiceReceipts['$workspaceId|$requestId'];
     return id == null
         ? const CommandReceipt(CommandReceiptState.notObserved)
@@ -84,6 +88,10 @@ class DemoInvoiceQueries implements InvoiceQueries {
   Future<Map<String, InvoiceMatch>> fetchInvoiceMatches(
     String workspaceId,
   ) async => Map.of(_m.invoiceMatchesStore);
+
+  @override
+  Future<Map<String, List<CreditNoteRefund>>> fetchCreditNoteRefunds(String workspaceId) async =>
+      creditNoteRefundsByNote([for (final parts in _m.creditNoteRefundsStore.values) ...parts]);
 
   @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(

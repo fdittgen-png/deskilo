@@ -67,7 +67,10 @@ InvoiceLifecycle invoiceLifecycleOf(
   if (match != null) {
     switch (match.settles) {
       case MatchResolution.refunded:
-        return InvoiceLifecycle.refunded;
+        // Paid back in part: the rest stays open until all of it is given back.
+        return creditNoteRefundDueCents(invoice, all: all, matches: matches) > 0
+            ? InvoiceLifecycle.open
+            : InvoiceLifecycle.refunded;
       case MatchResolution.unknown:
         // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
         return InvoiceLifecycle.unverified;

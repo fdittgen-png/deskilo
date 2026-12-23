@@ -5,6 +5,7 @@
 // is looked up by the attempt's own request id in the attempt's own workspace.
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_standalone_invoice.dart';
+import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -40,6 +41,16 @@ class _Commands implements StandaloneInvoiceCommands {
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
   }) => throw UnimplementedError();
 
   @override

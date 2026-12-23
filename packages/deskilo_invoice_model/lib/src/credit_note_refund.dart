@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The parts in which a credit note is paid back: how much, on which day, which
+// way, and whether the part stands or waits for a second person.
+import 'package:meta/meta.dart';
+
+/// How a part of a credit note was given back.
+enum RefundWay {
+  cash('cash'),
+  transfer('transfer'),
+  card('card'),
+  other('other'),
+
+  /// Nothing was paid out: the part is kept as credit for the customer's next invoice.
+  credit('credit'),
+
+  /// A way this app does not know; it is told as no way at all.
+  unknown('');
+
+  const RefundWay(this.wire);
+
+  /// The value the server keeps.
+  final String wire;
+
+  /// The way of [wire]; null where nobody was asked for one.
+  static RefundWay? fromWire(String? wire) => wire == null
+      ? null
+      : values.firstWhere((w) => w.wire == wire, orElse: () => unknown);
+}
+
+/// One part of a credit note that was given back, or waits to be.
+@immutable
+class CreditNoteRefund {
+  const CreditNoteRefund({
+    required this.invoiceId,
+    required this.amountCents,
+    required this.paidAt,
+    this.way,
+    this.note = '',
+    this.pending = false,
+    this.byName = '',
+  });
+
+  /// The credit note.
+  final String invoiceId;
+
+  /// What was given back, above zero.
+  final int amountCents;
+
+  /// The day of the part, as an instant of the business's day.
+  final DateTime paidAt;
+
+  /// Null on a part recorded before anybody was asked for its way.
+  final RefundWay? way;
+  final String note;
+
+  /// Whether the part waits for a second person.
+  final bool pending;
+
+  /// Who recorded it.
+  final String byName;
+
+  /// Whether the part stayed with the business as credit: no money moved.
+  bool get keptAsCredit => way == RefundWay.credit;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CreditNoteRefund &&
+      other.invoiceId == invoiceId &&
+      other.amountCents == amountCents &&
+      other.paidAt == paidAt &&
+      other.way == way &&
+      other.note == note &&
+      other.pending == pending &&
+      other.byName == byName;
+
+  @override
+  int get hashCode => Object.hash(invoiceId, amountCents, paidAt, way, note, pending, byName);
+}

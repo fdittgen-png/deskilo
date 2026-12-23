@@ -7,6 +7,7 @@
 // issued invoice (`issue_invoice_credit_note_v1`, 1043), the same way.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/credit_note_check.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
 
@@ -96,6 +97,8 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
   }) async => StandaloneIssued.fromJson(
     await _client.rpc<Object?>(
       'issue_invoice_credit_note_v1',
@@ -106,6 +109,28 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         'p_lines': [
           for (final l in lines) {'line_id': l.lineId, 'quantity': l.quantity},
         ],
+        'p_reason': reason,
+        'p_goods': goods?.toJson(),
+      },
+    ),
+  );
+
+  @override
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) async => CreditNotePreview.fromJson(
+    await _client.rpc<Object?>(
+      'preview_invoice_credit_note_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_invoice_id': invoiceId,
+        'p_lines': [
+          for (final l in lines) {'line_id': l.lineId, 'quantity': l.quantity},
+        ],
+        'p_goods': goods?.toJson(),
       },
     ),
   );

@@ -9,6 +9,7 @@
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
+import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -106,11 +107,21 @@ class _Commands implements StandaloneInvoiceCommands {
   Object? failWith;
 
   @override
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) => throw UnimplementedError();
+
+  @override
   Future<StandaloneIssued> issueCreditNote({
     required String workspaceId,
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
   }) async {
     sent.add(
       '$requestId|${lines.map((l) => '${l.lineId}:${l.quantity}').join(',')}',

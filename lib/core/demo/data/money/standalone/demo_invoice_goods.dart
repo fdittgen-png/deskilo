@@ -37,8 +37,16 @@ abstract interface class DemoInvoiceGoods {
   );
 
   /// #4558 -- the goods a credit note gives back return from the customer to the main store, linked to [creditId].
+  /// [to] is the place they go to instead.
   Future<void> returnOnCredit(
     String creditId,
-    List<({String itemId, ExactQuantity quantity})> lines,
-  );
+    List<({String itemId, ExactQuantity quantity})> lines, {
+    String? to,
+  });
+
+  /// The name of the place goods are sold from.
+  String get soldFrom;
+
+  /// Whether goods may be put in place [placeId]: one of the business's own, in use.
+  bool takesGoods(String? placeId);
 }
