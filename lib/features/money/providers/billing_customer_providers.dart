@@ -3,6 +3,7 @@
 // #4164 A2 -- the seller's billing customers.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
 import '../application/billing_party_link_commands.dart';
@@ -16,6 +17,7 @@ import '../domain/billing_customer.dart';
 import '../domain/billing_party_link.dart';
 import '../domain/party_link.dart';
 import 'credit_providers.dart';
+import 'recorded_billing_customers.dart';
 
 // the persons known at each customer belong with the customers: whoever reads these reads those too
 export 'customer_contact_providers.dart' show InMemoryCustomerContacts, customerContactRepositoryProvider;
@@ -36,10 +38,13 @@ final billingCustomerCommandProvider = Provider<BillingCustomerCommands>(
 /// connection is shown at once and an empty list is never guessed.
 final billingCustomersProvider = FutureProvider.autoDispose
     .family<List<BillingParty>, String>(
-      (ref, workspaceId) =>
-          ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId),
+      (ref, workspaceId) => _shownCustomers(ref, ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId)),
       retry: (_, _) => null,
     );
+
+/// The customers of [read] as a page may show them: each under its invented name while the app is being filmed.
+Future<List<BillingParty>> _shownCustomers(Ref ref, Future<List<BillingParty>> read) =>
+    ref.watch(recordingPrivacyProvider) ? read.then((all) => [for (final p in all) recordingBillingParty(p)]) : read;
 
 /// The billing customers of one workspace with its one-time customers too:
 /// what names an order's customer (its list, its page, its print, its editor)
@@ -50,7 +55,22 @@ final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
       (ref, workspaceId) {
         // read again whenever the customer list is: whoever changes a customer refreshes that list
         ref.watch(billingCustomersProvider(workspaceId));
-        return ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true);
+        return _shownCustomers(ref, ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true));
+      },
+      retry: (_, _) => null,
+    );
+
+/// The billing customers as the server sent them, for what is no page: a printed quote or order names the true customer
+/// while the app is being filmed too. With [oneTime] the customers met once are there as well.
+final billingCustomersAsSentProvider = FutureProvider.autoDispose
+    .family<List<BillingParty>, ({String workspaceId, bool oneTime})>(
+      (ref, key) {
+        final shown = key.oneTime ? billingCustomersWithOneTimeProvider(key.workspaceId) : billingCustomersProvider(key.workspaceId);
+        // not filming, the pages hold the server's own words: nothing is read twice
+        final read = ref.watch(shown.future);
+        if (!ref.watch(recordingPrivacyProvider)) return read;
+        read.ignore();
+        return ref.watch(billingCustomerRepositoryProvider).fetch(key.workspaceId, includeOneTime: key.oneTime);
       },
       retry: (_, _) => null,
     );

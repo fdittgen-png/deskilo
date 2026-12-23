@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -78,13 +79,16 @@ class SuppliersView extends ConsumerWidget {
     WidgetRef ref,
     Supplier? supplier,
   ) async {
+    // the form of a supplier would save the invented one over the true one: it does not open while filming
+    if (supplier != null && refusedWhileRecording(context, ref)) return;
     final reference = workspaceTaxReference(ref);
     if (reference == null) {
       AppSnack.error(context, context.l10n.workspaceTaxContextNotReady);
       return;
     }
     final command = ref.read(supplierCommandProvider);
-    final existing = await ref.read(suppliersProvider(workspaceId).future);
+    // compared with what is typed, never shown as a list: the true suppliers, filmed or not
+    final existing = await ref.read(suppliersAsSentProvider(workspaceId).future);
     if (!context.mounted) return;
     final result = await showSupplierDialog(
       context,
