@@ -60,6 +60,7 @@ final class CommercialLineV1 extends CommercialLine {
     this.taxFacts = const {},
     this.discount,
     this.creditsLineId = '',
+    this.reservationChargeId = '',
   });
 
   /// The line's own identity in its document, scoped to the seller.
@@ -67,6 +68,9 @@ final class CommercialLineV1 extends CommercialLine {
 
   /// #4558 -- on a credit note, the invoice line this line credits; empty on any other line.
   final String creditsLineId;
+
+  /// The rental this line bills, by the id of its charge; empty on any other line.
+  final String reservationChargeId;
   final CommercialDecimal quantity;
   final CommercialUnit unit;
   final CommercialUnitPrice unitPrice;
@@ -98,6 +102,7 @@ final class CommercialLineV1 extends CommercialLine {
     'version': _commercialLineVersion,
     'line_id': lineId,
     if (creditsLineId.isNotEmpty) 'credits_line_id': creditsLineId,
+    if (reservationChargeId.isNotEmpty) 'reservation_charge_id': reservationChargeId,
     if (source != null) 'source_ref': source!.toJson(),
     'quantity': quantity.text,
     'unit': unit.toJson(),
@@ -208,6 +213,7 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     taxFacts: _map(raw['tax_facts']) ?? const {},
     discount: _map(raw['discount']),
     creditsLineId: _text(raw['credits_line_id']),
+    reservationChargeId: _text(raw['reservation_charge_id']),
   );
 }
 

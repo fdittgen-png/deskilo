@@ -7051,6 +7051,7 @@ const List<String> uiKeyPatterns = [
   'cash-reason-use-{}',
   'cash-reason-{}',
   'category-{}',
+  'charge-{}',
   'check-in-sheets-plan-cancel-reservation-button-{}',
   'check-in-sheets-plan-check-in-button-{}',
   'check-in-sheets-plan-check-out-button-{}',
