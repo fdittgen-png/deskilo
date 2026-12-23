@@ -8,14 +8,14 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// A key: any word the walk asks the texts for, and a quoted word with a capital inside, such as a feature in a list.
 final _key = RegExp(r"\bt\(\s*'([A-Za-z0-9_]+)'|'([a-z]+[A-Z][A-Za-z0-9]*)'");
 
 /// The files of the walk that name texts of the app; its own test plays an app with other texts.
-Iterable<File> _walk() => Directory('tool/web/walk')
-    .listSync(recursive: true)
-    .whereType<File>()
-    .where((f) => f.path.endsWith('.mjs') && !f.path.endsWith('run_test.mjs'));
+Iterable<File> _walk() =>
+    filesWithExtension('tool/web/walk', '.mjs', recursive: true).where((f) => !f.path.endsWith('run_test.mjs'));
 
 void main() {
   test('every text the browser walk looks for is a text of the app', () {
