@@ -67,7 +67,7 @@ AS $function$
 $function$;
 revoke execute on function public.session_entitlement_covers(uuid, uuid, uuid) from public, anon, authenticated;
 
--- restates 1236
+-- restates 1123, with the condition 1236 added to it
 CREATE OR REPLACE FUNCTION public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -333,7 +333,7 @@ revoke execute on function public.session_book_for_client_options_v2(uuid) from 
 grant execute on function public.session_book_for_client_options_v2(uuid) to authenticated;
 
 -- ── 4. the clients and the teachers the desk reads ──────────────────────────────────────────────────────────────────
--- restates 1241
+-- restates 1241: 5 of 110 lines change
 CREATE OR REPLACE FUNCTION public.session_desk_customers_v1(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
