@@ -257,6 +257,7 @@ class _MappingDraft {
     return guardSave(
       domain: 'stock',
       message: 'a supplier article was not saved',
+      requestId: requestId,
       action: () async {
         await commands.saveMapping(
           workspaceId,

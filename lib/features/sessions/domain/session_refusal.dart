@@ -43,7 +43,7 @@ class SessionRefusal {
 
   final SessionRefusalKind kind;
 
-  /// The reason of a [SessionRefusalKind.booking]; [SessionBookingRefusal.notBookable] when none is named.
+  /// The reason of a [SessionRefusalKind.booking]; [SessionBookingRefusal.other] when none this app knows is named.
   final SessionBookingRefusal reason;
 
   /// The session is full, and the person may still be offered the waiting list.

@@ -18,7 +18,7 @@
   "organisationRefusedAlreadyInOne": "Dieses Unternehmen gehört bereits zu einer Organisation.",
   "organisationRefusedInNone": "Dieses Unternehmen gehört zu keiner Organisation.",
   "organisationRefusedHeadLeavesLast": "Der Hauptsitz geht zuletzt: Nehmen Sie zuerst die anderen Häuser heraus.",
-  "organisationRefusedOther": "Die Organisation konnte nicht geändert werden. Versuchen Sie es erneut.",
+  "organisationRefusedOther": "Die Organisation wurde nicht geändert.",
   "organisationMakeHead": "Zum Hauptsitz machen",
   "organisationLeave": "Die Organisation verlassen",
   "organisationRefusedNotAHouse": "Der neue Hauptsitz muss ein Haus dieser Organisation sein.",

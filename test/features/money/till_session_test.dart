@@ -7,10 +7,12 @@ import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/trace/refusal_text.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_till.dart';
 import 'package:deskilo/features/money/presentation/till_session.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -100,6 +102,35 @@ class _Port implements TillPort {
     return sold;
   }
 }
+
+/// The till's server with a terminal: each card call is recorded, then fails with the next of [failures].
+class _CardPort extends _Port {
+  final failures = <Exception>[];
+
+  /// The request ids of the cards asked and of the terminal's answers.
+  final asked = <String>[], answers = <String>[];
+
+  /// Fails as the script says, if it still does.
+  void _next() {
+    if (failures.isNotEmpty) throw failures.removeAt(0);
+  }
+
+  @override
+  Future<TillCardAsked> requestCard(String workspaceId, {required String requestId, required String receiptId, required int amountMinor}) async {
+    asked.add(requestId);
+    _next();
+    return TillCardAsked(tenderId: 't-1', providerKey: 'k', amountMinor: amountMinor);
+  }
+
+  @override
+  Future<({String state, String? reconciliation})> resolveCard(String workspaceId, {required String requestId, required String tenderId, required String outcome, String providerRef = ''}) async {
+    answers.add(requestId);
+    _next();
+    return (state: 'accepted', reconciliation: null);
+  }
+}
+
+const _stopped = PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
 
 TillSession _session(TillPort port, {Duration timeout = const Duration(seconds: 20)}) {
   var n = 0;
@@ -195,6 +226,50 @@ void main() {
     expect(s.state.value.sold?.number, 'R-1');
     expect(s.state.value.unconfirmed, isFalse);
     expect(s.state.value.problem, isNull);
+  });
+
+  test('confirming a lost sale that the server stops leaves it unconfirmed under its request id; the next one makes it once', () async {
+    final port = _Port()..failNextFinalize = Exception('connection lost');
+    final s = _session(port);
+    await _ring(s, 'milk');
+    await s.payCash(100);
+    port.refuseNextFinalize = _stopped;
+    await s.confirmSale();
+    expect(s.state.value.unconfirmed, isTrue, reason: 'only the second attempt was undone');
+    expect(knownRefusalText(AppLocalizationsEn(), s.state.value.problem!), AppLocalizationsEn().failureServerNoAnswer);
+    await s.confirmSale();
+    expect(port.finals.map((c) => c.requestId).toSet(), hasLength(1));
+    expect(s.state.value.sold?.number, 'R-1');
+  });
+
+  test('a sale the server stops the first time was not made: nothing waits to be confirmed', () async {
+    final port = _Port()..refuseNextFinalize = _stopped;
+    final s = _session(port);
+    await _ring(s, 'milk');
+    await s.payCash(100);
+    expect(s.state.value.unconfirmed, isFalse);
+    expect(knownRefusalText(AppLocalizationsEn(), s.state.value.problem!), AppLocalizationsEn().failureServerTooSlow);
+  });
+
+  test('a card call stopped after a lost answer keeps its request id and never says that nothing was saved', () async {
+    final port = _CardPort()..failures.addAll([Exception('connection lost'), _stopped]);
+    final s = _session(port);
+    await _ring(s, 'milk');
+    for (var i = 0; i < 3; i++) {
+      await s.payCard();
+      if (i == 1) expect(knownRefusalText(AppLocalizationsEn(), s.state.value.problem!), AppLocalizationsEn().failureServerNoAnswer);
+    }
+    expect(port.asked, hasLength(3));
+    expect(port.asked.toSet(), hasLength(1));
+    expect(s.state.value.card, isNotNull);
+    port.failures.addAll([Exception('connection lost'), _stopped]);
+    for (var i = 0; i < 3; i++) {
+      await s.cardAnswer('accepted');
+      if (i == 1) expect(knownRefusalText(AppLocalizationsEn(), s.state.value.problem!), AppLocalizationsEn().failureServerNoAnswer);
+    }
+    expect(port.answers, hasLength(3));
+    expect(port.answers.toSet(), hasLength(1));
+    expect(s.state.value.sold, isNotNull);
   });
 
   test('the session of a business is kept: opened again while a sale waits, it is the same one, and confirming sells once', () async {

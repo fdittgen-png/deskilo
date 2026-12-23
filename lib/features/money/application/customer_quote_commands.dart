@@ -115,6 +115,8 @@ class CustomerQuoteCommands {
     final known = switch (outcome) {
       CommandDone() => true,
       CommandRefused(refusal: Refusal(cause: QuoteRefusal())) => true,
+      // the server undid it: there is no invoice to look for
+      CommandUnreached(nothingDone: true) => true,
       _ => false,
     };
     return known ? outcome : lookConverted(workspaceId, quoteId, outcome);

@@ -106,7 +106,46 @@ String? _snapshotOf(String name) {
   return file.existsSync() ? file.readAsStringSync() : null;
 }
 
+/// The text of each call of a guard in [source], from the guard's name to its closing bracket.
+Iterable<String> guardedCalls(String source) sync* {
+  for (final start in RegExp(r'(?<!> )\b(?:guardSave|runGuarded)\(').allMatches(source)) {
+    var depth = 1;
+    var end = start.end;
+    while (depth > 0 && end < source.length) {
+      if (source[end] == '(') depth++;
+      if (source[end] == ')') depth--;
+      end++;
+    }
+    yield source.substring(start.start, end);
+  }
+}
+
+/// Whether [call], a guarded write, uses a request id that it neither draws itself nor names to the guard.
+bool hidesItsRequestId(String call) {
+  final keeps = RegExp(r'\b_?requestId(?:Of)?\b|\bidFor\(|\bid\)').hasMatch(call) && call.contains('equestId');
+  if (!keeps || call.contains('newRequestId()') && !call.contains('_requestId') || call.contains('sentRequests.send(')) return false;
+  final names = RegExp(r"message:(?:[^']|'(?:[^'\\]|\\.)*')*?,\s*requestId:").hasMatch(call);
+  return !names;
+}
+
 void main() {
+  test('a guarded write that keeps its request id over a repeat names it to the guard, which then never says of a '
+      'stopped repeat that nothing was saved', () {
+    expect([
+      for (final f in handWrittenDartFiles('lib'))
+        if (!f.path.endsWith('core/trace/guarded.dart'))
+          for (final call in guardedCalls(f.readAsStringSync()))
+            if (hidesItsRequestId(call)) '${f.path}: ${RegExp("message:[^,]*").firstMatch(call)?.group(0)}',
+    ], isEmpty, reason: 'give the guard `requestId:` right after `message:`');
+  });
+
+  test('a planted guarded write that hides its request id is found; one that names or draws it is not', () {
+    expect(hidesItsRequestId("guardSave(message: 'x', action: () => save(requestId))"), isTrue);
+    expect(hidesItsRequestId("guardSave(message: 'x', requestId: requestId, action: () => save(requestId))"), isFalse);
+    expect(hidesItsRequestId("guardSave(message: 'x', action: () => save(newRequestId()))"), isFalse);
+    expect(guardedCalls("a(); runGuarded(b(c), 'd'); e()"), ["runGuarded(b(c), 'd')"]);
+  });
+
   test('every function the app calls that files money, stock or a booking takes a request id, or is listed with its '
       'reason; the list only shrinks (#5143)', () {
     final found = filingWithoutRequestId(

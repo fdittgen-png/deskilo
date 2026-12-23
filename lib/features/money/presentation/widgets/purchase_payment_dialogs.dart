@@ -130,6 +130,7 @@ class _PayDialogState extends ConsumerState<_PayDialog> {
       context,
       domain: 'money',
       message: 'reimbursement record failed',
+      requestId: _requestId,
       errorText: context.l10n.purchasesPayRefused,
       action: () async {
         await ref

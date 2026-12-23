@@ -12,6 +12,7 @@
 // engagement: a member or a supplier of another business, two of one kind at once, one without its link, one ending
 // before it starts.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/failure/problem_report.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -175,8 +176,9 @@ String _placeWords(AppLocalizations l10n, SessionBookingRefusal reason, String? 
   SessionBookingRefusal.ownOnly => l10n.refusalSessionOwnOnly,
   SessionBookingRefusal.clientName => l10n.refusalSessionClientName,
   SessionBookingRefusal.compensation => l10n.refusalSessionCompensation,
-  // not bookable, and the purchase reasons answered above
-  _ => l10n.refusalSessionBookingNotBookable,
+  SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
+  // a reason this app does not know; the purchase, request and reassignment reasons are answered above
+  _ => causeUnknown(l10n, l10n.sessionRosterFailed),
 };
 
 /// The number the refusal's detail names under [key], when it names one.
@@ -206,7 +208,7 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.settled => l10n.refusalRosterPlaceSettled,
   SessionRosterRefusal.nothingOpen => l10n.refusalRosterNothingOpen,
   SessionRosterRefusal.purchaseRunning => l10n.refusalRosterPurchaseRunning,
-  SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
+  SessionRosterRefusal.refused => causeUnknown(l10n, l10n.sessionRosterFailed),
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {

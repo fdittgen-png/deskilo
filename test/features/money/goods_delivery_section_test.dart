@@ -4,6 +4,9 @@
 // line still to deliver; a quantity above what is left is said under its field and nothing is sent; a delivery within
 // it is sent once and the section reads again; a line delivered in full says so; the server's refusal is worded. At 390
 // and 1440.
+import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/features/money/domain/customer_address.dart' show CustomerAddressDraft;
+import 'package:deskilo/features/money/domain/document_handover.dart' show HandoverAddress;
 import 'package:deskilo/features/money/domain/goods_delivery_refusal.dart';
 import 'package:deskilo/features/money/presentation/goods_delivery_section.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
@@ -25,6 +28,9 @@ class _FakePort implements GoodsDeliveryPort {
   final sent = <(Map<String, String>, String)>[];
   String? refuse;
 
+  /// How many deliveries are made before the server stops the next one; null for all.
+  int? stopsAfter;
+
   @override
   Future<List<GoodsDelivery>> deliveries(
     String workspaceId,
@@ -42,6 +48,9 @@ class _FakePort implements GoodsDeliveryPort {
   }) async {
     if (refuse != null) {
       throw PostgrestException(message: 'refused', code: refuse);
+    }
+    if (stopsAfter != null && made.length >= stopsAfter!) {
+      throw const PostgrestException(message: 'stopped', code: PgCode.queryCanceled);
     }
     sent.add(({for (final e in lines.entries) e.key: e.value.text}, requestId));
     made.add(
@@ -68,6 +77,7 @@ Future<void> _pump(
   _FakePort port,
   Size size, {
   bool canDeliver = true,
+  Map<String, HandoverAddress> destinations = const {},
 }) => pumpApp(
   tester,
   Scaffold(
@@ -78,6 +88,7 @@ Future<void> _pump(
         sourceId: 'inv-1',
         lines: _lines,
         canDeliver: canDeliver,
+        destinations: destinations,
       ),
     ),
   ),
@@ -88,9 +99,32 @@ Future<void> _pump(
   ],
 );
 
+/// Lets a sheet open, or an answer arrive and be shown.
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 900)]) {
     group('at ${size.width.toInt()}', () {
+      testWidgets('to two addresses, the second delivery stopped: never that nothing was saved', (tester) async {
+        final port = _FakePort()..stopsAfter = 1;
+        await _pump(tester, port, size, destinations: const {
+          'l1': HandoverAddress(addressId: 'a-1', draft: CustomerAddressDraft(street: 'Harbour 1', city: 'Porto')),
+          'l2': HandoverAddress(addressId: 'a-2', draft: CustomerAddressDraft(street: 'Mill 2', city: 'Porto')),
+        });
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('goods-deliver-submit')));
+        await _frames(tester);
+        expect(port.sent, hasLength(1));
+        expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+        expect(find.text(_en.failureServerTooSlow), findsNothing);
+      });
+
       testWidgets('each field starts with what is left, selected; a line cleared stays', (tester) async {
         final port = _FakePort();
         await _pump(tester, port, size);

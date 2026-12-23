@@ -81,6 +81,7 @@ class _WaitingRequestState extends ConsumerState<WaitingRequest> {
       context,
       domain: 'events',
       message: 'withdraw request failed',
+      requestId: _intent.idFor(_event.id),
       errorText: l10n.requestWithdrawFailed,
       action: () => withdrawEvent(
         ref,

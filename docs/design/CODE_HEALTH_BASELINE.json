@@ -717,7 +717,7 @@
 
       "me": 17,
 
-      "money": 329,
+      "money": 328,
 
       "plan": 61,
 
@@ -737,7 +737,7 @@
   "functions": [
     {"id":"lib/app/entry_intents.dart#EntryIntentDraft.decode(String raw)","cog":17,"cyc":26,"len":58,"params":1},
     {"id":"lib/app/route_policy.dart#resolveDestination(RouteRequest request,RouteFacts facts)","cog":30,"cyc":39,"len":120,"params":2},
-    {"id":"lib/core/backend/connection_outcome.dart#classifyConnectionError(Object error,{required String source,bool afterSend})","cog":23,"cyc":27,"len":55,"params":3},
+    {"id":"lib/core/backend/connection_outcome.dart#classifyConnectionError(Object error,{required String source,bool afterSend})","cog":22,"cyc":26,"len":55,"params":3},
     {"id":"lib/core/backend/native_federation_flow.dart#NativeFederationFlow.complete(Uri callback)","cog":25,"cyc":28,"len":116,"params":1},
     {"id":"lib/core/cache/cached_fetch.dart#cachedFetch({required CacheStore cache,required String key,required Duration ttl,required CacheReadMode mode,required Future<Object?> Function() fetchRaw,required T Function(Object? payload) parse,bool Function(Object? payload)? cacheable})","cog":21,"cyc":14,"len":91,"params":7},
     {"id":"lib/core/demo/data/book_profile_repository.dart#FakeBookProfileRepository.saveBookMapping({required String workspaceId,required String issuerSiteId,required BookRole role,required String accountId,required DateTime effectiveFrom,required int expectedRevision,String? qualifier})","cog":6,"cyc":8,"len":36,"params":7},
@@ -793,7 +793,7 @@
     {"id":"lib/features/mcp/presentation/mcp_consent_screen.dart#_McpConsentScreenState.build(BuildContext context)","cog":39,"cyc":24,"len":144,"params":1},
     {"id":"lib/features/members/presentation/widgets/member_money_card.dart#MemberMoneyCard.build(BuildContext context,WidgetRef ref)","cog":29,"cyc":30,"len":146,"params":2},
     {"id":"lib/features/money/application/book_repartition.dart#Repartitions.book({required String workspaceId,required String title,required int amountCents,required String period,required RepartitionRule rule,required List<RepartitionShare> shares,bool remember})","cog":0,"cyc":1,"len":18,"params":7},
-    {"id":"lib/features/money/application/declare_vat.dart#VatDeclarations.report({required String workspaceId,required Iterable<Invoice> invoices,required Map<String, InvoiceMatch> matches,required DateTime start,required DateTime end,required String zeroCategory,required VatTaxPointBasis basis,required TaxReferenceSet reference,required DateTime Function(DateTime instant) dayOf})","cog":1,"cyc":2,"len":26,"params":9},
+    {"id":"lib/features/money/application/declare_vat.dart#VatDeclarations.report({required String workspaceId,required Iterable<Invoice> invoices,required Map<String, InvoiceMatch> matches,required DateTime start,required DateTime end,required String zeroCategory,required VatTaxPointBasis basis,required TaxReferenceSet reference,required DateTime Function(DateTime instant) dayOf})","cog":0,"cyc":1,"len":25,"params":9},
     {"id":"lib/features/money/application/einvoice_resolve.dart#resolveEInvoice(WidgetRef ref,{required String workspaceId,required String transmissionId,required EInvoiceResolution resolution,required String reason,required String evidence,bool documentRejected})","cog":0,"cyc":1,"len":22,"params":7},
     {"id":"lib/features/money/application/guest_pass_commands.dart#GuestPassCommands.saveOffer(String workspaceId,{String? id,required String name,required GuestPassUnit unit,required int priceCents,String? vatRateId,bool active})","cog":0,"cyc":1,"len":18,"params":7},
     {"id":"lib/features/money/application/jurisdiction/register_context_builder.dart#registerContextOf(Iterable<Invoice> invoices,{required TaxReferenceSet reference,required VatFilingParty party,required DateTime from,required DateTime to,String? thresholdKey,String activity,bool monthly,bool immediateSupply})","cog":4,"cyc":4,"len":42,"params":9},

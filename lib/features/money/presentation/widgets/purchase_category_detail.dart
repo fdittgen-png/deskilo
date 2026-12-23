@@ -61,6 +61,7 @@ class _PurchaseCategoryDetailState extends ConsumerState<PurchaseCategoryDetail>
       context,
       domain: 'money',
       message: 'bill category change failed',
+      requestId: _requestId,
       errorText: context.l10n.purchaseCategoryNotChanged,
       action: () => ref
           .read(purchaseCommandProvider)

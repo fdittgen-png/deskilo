@@ -122,6 +122,23 @@ void main() {
     ConnectionFailureReason r(Object e) =>
         classifyConnectionError(e, source: 'https://t.example').reason;
 
+    test('a server too slow or gone is unavailable, never an answer that cannot be read', () {
+      for (final code in const [
+        PgCode.queryCanceled,
+        PgCode.tooManyConnections,
+        PgCode.pgrstNoConnection,
+        PgCode.pgrstInternalConnection,
+        PgCode.pgrstSchemaCacheConnection,
+        PgCode.pgrstPoolTimeout,
+        PgCode.adminShutdown,
+        PgCode.crashShutdown,
+        PgCode.cannotConnectNow,
+        '08006',
+      ]) {
+        expect(r(PostgrestException(message: 'stopped', code: code)), ConnectionFailureReason.unavailable, reason: code);
+      }
+    });
+
     test('transport and server faults are unavailable', () {
       expect(r(TimeoutException('slow')), ConnectionFailureReason.unavailable);
       expect(

@@ -6,6 +6,7 @@
 // twice. A refusal stays in the sheet in the server's words.
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -17,6 +18,7 @@ import '../../../core/ui/form_kit.dart';
 import '../domain/session_roster.dart';
 import '../domain/session_substitute.dart';
 import '../providers/session_roster_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// Opens the substitute request of [session]; true when the request was sent.
 Future<bool> showSubstituteSheet(
@@ -39,14 +41,18 @@ Future<bool> showSubstituteSheet(
       onSubmit: () async {
         final text = note.text.trim();
         try {
-          await ref
-              .read(sessionSubstitutePortProvider)
-              .ask(workspaceId, requestId: intent.idFor(text), sessionId: session.id, note: text);
+          final requestId = intent.idFor(text);
+          await sentRequests.send(
+            requestId,
+            () => ref
+                .read(sessionSubstitutePortProvider)
+                .ask(workspaceId, requestId: requestId, sessionId: session.id, note: text),
+          );
         } on Object catch (e, st) {
           // a lost answer keeps the request id: sending again asks for the first answer
           if (isTransientNetworkFailure(e)) return l10n.sessionSubstituteLost;
           TraceLogger.instance.warn('sessions', 'the substitute request was refused', error: e, stackTrace: st);
-          return knownRefusalText(l10n, e) ?? l10n.sessionRosterFailed;
+          return knownRefusalText(l10n, e) ?? sessionNotDoneText(l10n, e);
         }
         if (ref.context.mounted) AppSnack.success(ref.context, l10n.sessionSubstituteSent);
         return null;

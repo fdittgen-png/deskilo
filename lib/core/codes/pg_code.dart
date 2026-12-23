@@ -64,6 +64,42 @@ abstract final class PgCode {
   /// PostgREST: a timeout acquiring a connection from the pool.
   static const pgrstPoolTimeout = 'PGRST003';
 
+  /// `query_canceled`: the server stopped the statement, over its time limit.
+  static const queryCanceled = '57014';
+
+  /// `too_many_connections`: the database took no further connection.
+  static const tooManyConnections = '53300';
+
+  /// `admin_shutdown`: the server ended the connection.
+  static const adminShutdown = '57P01';
+
+  /// `crash_shutdown`: the server ended the connection after a crash of its own.
+  static const crashShutdown = '57P02';
+
+  /// `cannot_connect_now`: the server is starting or stopping.
+  static const cannotConnectNow = '57P03';
+
+  /// The codes after which nothing of the request stays: the database undid it, or never began it.
+  static const undidEverything = {
+    queryCanceled,
+    tooManyConnections,
+    pgrstNoConnection,
+    pgrstInternalConnection,
+    pgrstSchemaCacheConnection,
+    pgrstPoolTimeout,
+  };
+
+  /// An SQLSTATE of the class `connection_exception`.
+  static final _connectionException = RegExp(r'^08[0-9A-Z]{3}$');
+
+  /// Whether [code] says the connection to the database broke: whether the request was carried out is unknown.
+  static bool connectionBroke(String? code) =>
+      code != null &&
+      (code == adminShutdown ||
+          code == crashShutdown ||
+          code == cannotConnectNow ||
+          _connectionException.hasMatch(code));
+
   /// PostgREST: the JWT is expired or invalid.
   static const pgrstJwtExpired = 'PGRST301';
 

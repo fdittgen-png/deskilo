@@ -10174,6 +10174,12 @@ abstract class AppLocalizations {
   /// **'You may not invite customers to an account here. Nothing was changed.'**
   String get billingAccessNotAllowed;
 
+  /// The server refused an act on the online access of a customer, or the look at it, for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed.'**
+  String get billingAccessNotChanged;
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -10618,10 +10624,10 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get billingCustomerPhone;
 
-  /// the billing customers screen and editor (#4164)
+  /// The server refused a change of a billing customer for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The customer could not be saved. Try again.'**
+  /// **'The customer was not saved.'**
   String get billingCustomerSaveFailed;
 
   /// the billing customers screen and editor (#4164)
@@ -13318,16 +13324,16 @@ abstract class AppLocalizations {
   /// **'End the link'**
   String get businessLinkEnd;
 
-  /// #4168 a failure that is not a refusal.
+  /// The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The link was not saved. Retry.'**
+  /// **'The link was not saved.'**
   String get businessLinkFailed;
 
-  /// #4168 refusal: the link is unknown to the caller.
+  /// Refusal: the customer or the link is unknown to the person who asks.
   ///
   /// In en, this message translates to:
-  /// **'This link is no longer available.'**
+  /// **'This customer or this link was not found.'**
   String get businessLinkGone;
 
   /// #4168 refusal: no right.
@@ -14726,10 +14732,10 @@ abstract class AppLocalizations {
   /// **'This payment was already withdrawn.'**
   String get claimRefusedNothingToFree;
 
-  /// #3556 Refusal of a payment's invoices whose code this version does not know
+  /// A payment's invoices were refused for a reason this version does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The business refused these invoices for this payment. Refresh and try again.'**
+  /// **'Nothing was charged or changed.'**
   String get claimRefusedOther;
 
   /// #3556 Refusal: the payment's month is not the invoices'
@@ -27085,6 +27091,24 @@ abstract class AppLocalizations {
   /// **'{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.'**
   String failureCauseUnknown(String what, String url, String email);
 
+  /// The server refused a change for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved.'**
+  String get failureNothingSaved;
+
+  /// The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. We do not know whether it was saved. Look before you try again.'**
+  String get failureServerNoAnswer;
+
+  /// The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The server was too slow and stopped. Nothing was saved. Try again.'**
+  String get failureServerTooSlow;
+
   /// Shown as a text in personal space card (me).
   ///
   /// In en, this message translates to:
@@ -29380,7 +29404,7 @@ abstract class AppLocalizations {
   /// #4165 feature switch: featureStandaloneInvoicingDesc
   ///
   /// In en, this message translates to:
-  /// **'Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.'**
+  /// **'Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. It also opens Projects: the time, the sales and the purchases of a customer’s work. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.'**
   String get featureStandaloneInvoicingDesc;
 
   /// #4165 feature switch: featureStandaloneInvoicingTitle
@@ -36302,7 +36326,7 @@ abstract class AppLocalizations {
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
-  /// **'This invoice can no longer be credited.'**
+  /// **'Nothing was recorded for this credit note.'**
   String get invoiceCreditNoteRefusedOther;
 
   /// #4558 the credit note of an issued invoice
@@ -52225,10 +52249,10 @@ abstract class AppLocalizations {
   /// **'A person asks to join a house; an assistant cannot ask for them.'**
   String get organisationRefusedOnlyAPerson;
 
-  /// #4006 — the organisation page: organisationRefusedOther.
+  /// The server refused a change of the organisation for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The organisation could not be changed. Try again.'**
+  /// **'The organisation was not changed.'**
   String get organisationRefusedOther;
 
   /// #4005 — refusal: the request id already made another business.
@@ -54053,6 +54077,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything that can be checked adds up. What was sent to the accountant is not recorded here.'**
   String get periodCheckCleanNotLogged;
+
+  /// a closed period keeps another amount received for an invoice than the payments of its days come to; the number is the invoice, from and to are the days of the closed period, both amounts arrive formatted with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: the closed period {from} to {to} holds {booked} received; the payments of those days come to {paid}.'**
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  );
+
+  /// second sentence under periodCheckClosedReceipt: the two things a person can do; the amount is the difference without its sign, formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen that period and export it again, or have your accountant book the difference of {amount}.'**
+  String periodCheckClosedReceiptHelp(String amount);
 
   /// last row of the table: what customers owe on the last evening of the period
   ///
@@ -57954,12 +57996,6 @@ abstract class AppLocalizations {
   /// **'Could not confirm changes. Check dates, permissions and rates, then refresh.'**
   String get projectsChangeRefused;
 
-  /// Shown under the category picker of a project when none is chosen.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a category'**
-  String get projectsChooseCategory;
-
   /// Shown under the customer picker of a project when none is chosen.
   ///
   /// In en, this message translates to:
@@ -57996,6 +58032,12 @@ abstract class AppLocalizations {
   /// **'Some contacts could not be loaded.'**
   String get projectsContactsPartial;
 
+  /// Under the cost before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier’s bill adds the VAT.'**
+  String get projectsCostHelper;
+
   /// Button that makes the sales draft and the supplier bill draft of a project entry.
   ///
   /// In en, this message translates to:
@@ -58007,6 +58049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create draft'**
   String get projectsCreateDraft;
+
+  /// Under the customer list while it is read
+  ///
+  /// In en, this message translates to:
+  /// **'Loading customers…'**
+  String get projectsCustomersLoading;
 
   /// Shown when the draft of a project entry could not be opened.
   ///
@@ -58026,11 +58074,11 @@ abstract class AppLocalizations {
   /// **'No projects yet.'**
   String get projectsEmpty;
 
-  /// Line under a project's last-day field: the field is optional and a duration wins over it.
+  /// Said under the end of a project when it lies before its start
   ///
   /// In en, this message translates to:
-  /// **'Optional: a duration, when given, takes priority.'**
-  String get projectsEndHelper;
+  /// **'The end is before the start'**
+  String get projectsEndBeforeStart;
 
   /// A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.
   ///
@@ -58038,18 +58086,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 entry falls outside the new dates} other{{count} entries fall outside the new dates}}: move them first.'**
   String projectsEntriesOutside(int count);
 
-  /// Details of a project entry: day, time, minutes and supplier, then its net sale and gross cost on a second line.
+  /// What an entry costs, before VAT; the amount arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{day} {clock} · {minutes} min  {supplier}\nNet sale {sale} · Gross cost {cost}'**
-  String projectsEntryLine(
-    String day,
-    String clock,
-    String minutes,
-    String supplier,
-    String sale,
-    String cost,
-  );
+  /// **'cost {amount}'**
+  String projectsEntryCost(String amount);
+
+  /// What an entry from before costs, with the VAT in it; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'cost {amount} incl. VAT'**
+  String projectsEntryCostGross(String amount);
+
+  /// What an entry costs and who does it
+  ///
+  /// In en, this message translates to:
+  /// **'{cost} ({supplier})'**
+  String projectsEntryCostOf(String cost, String supplier);
+
+  /// How the price of a time entry comes about
+  ///
+  /// In en, this message translates to:
+  /// **'{time} × {price} = {total}'**
+  String projectsEntrySale(String time, String price, String total);
 
   /// Title of a project entry: its kind and its name.
   ///
@@ -58057,35 +58116,29 @@ abstract class AppLocalizations {
   /// **'{kind} · {label}'**
   String projectsEntryTitle(String kind, String label);
 
-  /// Label of a project's optional net sales budget field.
+  /// What a project may come to, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Net sales budget (optional)'**
+  /// **'Budget before VAT'**
   String get projectsFieldBudget;
 
-  /// Label of the supplier's gross price of a sale or purchase.
+  /// What a supplier asks for a sale or a purchase, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Supplier gross'**
+  /// **'Cost before VAT'**
   String get projectsFieldCost;
 
-  /// Label of the supplier's gross hourly price of billable time.
+  /// What a supplier asks for an hour, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Supplier gross / h'**
+  /// **'Cost before VAT / h'**
   String get projectsFieldCostHourly;
 
-  /// Label of a project's optional length field, in the chosen unit.
+  /// How long a project lasts, a number
   ///
   /// In en, this message translates to:
-  /// **'Duration (optional)'**
+  /// **'Duration'**
   String get projectsFieldDuration;
-
-  /// Label of the picker of the unit a project's length is given in.
-  ///
-  /// In en, this message translates to:
-  /// **'Duration unit'**
-  String get projectsFieldDurationUnit;
 
   /// Label of a project's last-day field.
   ///
@@ -58093,11 +58146,11 @@ abstract class AppLocalizations {
   /// **'End'**
   String get projectsFieldEnd;
 
-  /// Label of the minutes field of time or an event.
+  /// The hours planned for a project
   ///
   /// In en, this message translates to:
-  /// **'Minutes'**
-  String get projectsFieldMinutes;
+  /// **'Planned hours'**
+  String get projectsFieldHours;
 
   /// Label of the field naming a project or a project entry.
   ///
@@ -58111,23 +58164,35 @@ abstract class AppLocalizations {
   /// **'Role'**
   String get projectsFieldRole;
 
-  /// Label of the customer's net price of a sale.
+  /// What the customer pays for a sale on a project, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Customer net'**
+  /// **'Price before VAT'**
   String get projectsFieldSell;
 
-  /// Label of the customer's net hourly price of billable time.
+  /// What the customer pays for an hour, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Customer net / h'**
+  /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
+
+  /// The first day of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get projectsFieldStart;
 
   /// Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one.
   ///
   /// In en, this message translates to:
   /// **'Supplier · Deskilo or external'**
   String get projectsFieldSupplier;
+
+  /// The label of the field that takes how long a piece of work took
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get projectsFieldTime;
 
   /// Label of the field naming the kind of work of billable time.
   ///
@@ -58141,16 +58206,17 @@ abstract class AppLocalizations {
   /// **'This project no longer exists.'**
   String get projectsGone;
 
-  /// Line under an open project's title: its customer, category and period.
+  /// A length of time in hours
   ///
   /// In en, this message translates to:
-  /// **'{customer} · {category} · {starts} → {ends}'**
-  String projectsHeaderLine(
-    String customer,
-    String category,
-    String starts,
-    String ends,
-  );
+  /// **'{hours} h'**
+  String projectsHours(String hours);
+
+  /// A length of time in hours and minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String projectsHoursMinutes(String hours, String minutes);
 
   /// Button of a project that puts its open recorded time and sales into one invoice draft and opens it.
   ///
@@ -58163,12 +58229,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Event'**
   String get projectsKindEvent;
-
-  /// Kind of project entry: a partner (supplier) working on the project.
-  ///
-  /// In en, this message translates to:
-  /// **'Partner'**
-  String get projectsKindPartner;
 
   /// Kind of record: a project (editor title).
   ///
@@ -58194,17 +58254,6 @@ abstract class AppLocalizations {
   /// **'Time'**
   String get projectsKindTime;
 
-  /// A project's line in the list: its category, customer and period.
-  ///
-  /// In en, this message translates to:
-  /// **'{category} · {customer} · {starts} → {ends}'**
-  String projectsListLine(
-    String category,
-    String customer,
-    String starts,
-    String ends,
-  );
-
   /// Button that turns a scheduled event into billable time.
   ///
   /// In en, this message translates to:
@@ -58217,11 +58266,29 @@ abstract class AppLocalizations {
   /// **'Projects'**
   String get projectsMenu;
 
+  /// A length of time under an hour
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String projectsMinutes(String minutes);
+
+  /// Opens the fields of a project that are rarely needed
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get projectsMore;
+
   /// Button that opens the editor of a new project.
   ///
   /// In en, this message translates to:
   /// **'New project'**
   String get projectsNew;
+
+  /// Last choice of the supplier list: makes a new supplier
+  ///
+  /// In en, this message translates to:
+  /// **'New supplier'**
+  String get projectsNewSupplier;
 
   /// Stands for a value a project or entry does not have (no customer, no price).
   ///
@@ -58240,6 +58307,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Own work'**
   String get projectsOwnWork;
+
+  /// The first and the last day of a project
+  ///
+  /// In en, this message translates to:
+  /// **'{starts} → {ends}'**
+  String projectsPeriod(String starts, String ends);
 
   /// An open project's figures: logged hours against planned hours, net sales against the budget.
   ///
@@ -58303,7 +58376,7 @@ abstract class AppLocalizations {
   /// Button that opens the editor of a scheduled event on a project.
   ///
   /// In en, this message translates to:
-  /// **'Schedule event'**
+  /// **'New event'**
   String get projectsScheduleEvent;
 
   /// Button choosing the optional start time that shows billable time on the calendar.
@@ -58312,11 +58385,41 @@ abstract class AppLocalizations {
   /// **'Show on calendar (optional)'**
   String get projectsShowOnCalendar;
 
+  /// Under the supplier list while it is read
+  ///
+  /// In en, this message translates to:
+  /// **'Loading suppliers…'**
+  String get projectsSuppliersLoading;
+
+  /// Under the empty time field
+  ///
+  /// In en, this message translates to:
+  /// **'For example 2 d, 7.5 h, 1:30 or 90 min'**
+  String get projectsTimeHint;
+
   /// Shown when the chosen start time is missing or does not exist on that day in the workspace's time zone.
   ///
   /// In en, this message translates to:
   /// **'Choose a valid local time'**
   String get projectsTimeInvalid;
+
+  /// Under the time field: how it was read
+  ///
+  /// In en, this message translates to:
+  /// **'= {time}'**
+  String projectsTimeRead(String time);
+
+  /// Under the time field: days typed and the hours they mean. The days arrive formatted, beside the number that picks the form
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{days} day} other{{days} days}} = {time}'**
+  String projectsTimeReadDays(num count, String days, String time);
+
+  /// The time field could not read what was typed
+  ///
+  /// In en, this message translates to:
+  /// **'Write the time like 2 d, 7.5 h, 1:30 or 90 min'**
+  String get projectsTimeUnread;
 
   /// Title of the projects page; currency is the workspace's currency code.
   ///
@@ -58329,12 +58432,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Projects unavailable. Check the workspace update and invoice access.'**
   String get projectsUnavailable;
-
-  /// Unit of a project's length: hours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours'**
-  String get projectsUnitHours;
 
   /// Unit of a project's length: months.
   ///
@@ -58354,7 +58451,7 @@ abstract class AppLocalizations {
   /// **'∞'**
   String get projectsUnlimited;
 
-  /// Shown under a project field that needs a positive whole number.
+  /// The problem under a number that must be whole
   ///
   /// In en, this message translates to:
   /// **'Enter a positive whole number'**
@@ -61109,6 +61206,12 @@ abstract class AppLocalizations {
   /// **'You may not do this with quotes in this business.'**
   String get quoteNotAllowedAction;
 
+  /// The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The quote was not changed.'**
+  String get quoteNotChanged;
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
@@ -62891,6 +62994,12 @@ abstract class AppLocalizations {
   /// **'{max, plural, one{The note holds at most {max} character} other{The note holds at most {max} characters}}'**
   String refusalSessionRoomReserveNoteLong(int max);
 
+  /// A room reservation, its move or its cancelling refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not possible for this room or this reservation.'**
+  String get refusalSessionRoomReserveOther;
+
   /// cancelling a room reservation refused: it is over
   ///
   /// In en, this message translates to:
@@ -62915,7 +63024,7 @@ abstract class AppLocalizations {
   /// **'{people, plural, one{{people} person is booked — move or call off the sessions first} other{{people} people are booked — move or call off the sessions first}}'**
   String refusalSessionRoomReservePeopleBooked(int people);
 
-  /// a room reservation refused for a reason this app does not know
+  /// A room reservation the server cannot read, or for a purpose this room does not take.
   ///
   /// In en, this message translates to:
   /// **'This room cannot be reserved like this'**
@@ -63064,12 +63173,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only a person marked as not come can be reported as checked in late.'**
   String get refusalSessionRosterNotNoShow;
-
-  /// #3635 refusal DKO14 any other reason
-  ///
-  /// In en, this message translates to:
-  /// **'The roster refused this. Nothing was changed.'**
-  String get refusalSessionRosterRefused;
 
   /// #3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused
   ///
@@ -81128,12 +81231,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Nothing was saved. Try again.'**
-  String get stockEditNotSaved;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Can be bought'**
   String get stockEditPurchasable;
 
@@ -81244,6 +81341,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
+
+  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was saved, but its units were not changed.'**
+  String get stockEditUnitsNotSaved;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -91289,6 +91392,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no free place for this widget on this grid.'**
   String get tillLayoutNoRoom;
+
+  /// The publishing of a till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout was not published.'**
+  String get tillLayoutNotPublished;
+
+  /// A till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout was not saved.'**
+  String get tillLayoutNotSaved;
 
   /// #4543 before publishing a till layout that has nothing to sell
   ///

@@ -3,9 +3,11 @@
 // The rules of the projects editor and of a project's figures, without
 // widgets: what a typed value must be, which day an editor opens on and
 // what a project adds up to.
+import 'dart:math' as math;
+
 import '../../../core/format/decimal_input.dart';
 import 'project.dart';
-import 'project_dates.dart';
+import 'project_dates.dart' show projectDay;
 
 /// What is wrong with one typed value.
 enum ProjectFieldProblem { required, wholeNumber, amount }
@@ -14,6 +16,9 @@ enum ProjectFieldProblem { required, wholeNumber, amount }
 /// [raw] trimmed when it is no number.
 String projectNumberText(String raw) =>
     decimalTextFromInput(raw, grouping: false) ?? raw.trim();
+
+/// [value] as a field holds it: a whole number without decimals.
+String projectNumberInput(num value) => value == value.roundToDouble() ? '${value.round()}' : '$value';
 
 final _amount = RegExp(r'^\d+([.]\d{1,2})?$');
 
@@ -66,6 +71,16 @@ num projectNetSales(List<ProjectEntry> entries) => entries.fold<num>(
       n + (e.sell ?? 0) * (e.kind == ProjectKind.time ? e.minutes / 60 : 1),
 );
 
+/// [price] in the smallest unit of a currency with [digits] decimals.
+int projectMinor(num price, int digits) => (price * math.pow(10, digits)).round();
+
+/// What [entry] comes to at [price], in the smallest unit of a currency with [digits] decimals: a time's price is for an
+/// hour, anything else's for the whole.
+int projectEntryTotal(ProjectEntry entry, num price, int digits) {
+  final unit = projectMinor(price, digits);
+  return entry.kind == ProjectKind.time ? (unit * entry.minutes / 60).round() : unit;
+}
+
 /// The hourly rates already used on [entries], one per kind of work (the
 /// newest entry's): offered again when time is logged.
 List<ProjectEntry> projectRates(List<ProjectEntry> entries) => {
@@ -77,14 +92,3 @@ List<String> partnerRoles(List<ProjectEntry> entries, String supplier) => [
   for (final e in entries)
     if (e.kind == ProjectKind.partner && e.supplier == supplier) e.label,
 ];
-
-/// The end of a new project: [duration] [unit]s from [starts] when a
-/// length in days, weeks or months was given, else the chosen [end].
-DateTime? projectUntil(
-  DateTime starts,
-  int? duration,
-  ProjectDurationUnit unit,
-  DateTime? end,
-) => duration != null && unit != ProjectDurationUnit.hours
-    ? projectEnd(starts, duration, unit)
-    : end;

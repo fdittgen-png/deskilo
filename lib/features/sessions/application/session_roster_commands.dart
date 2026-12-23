@@ -6,6 +6,7 @@
 // ends the intent; the next tap is a new one.
 // #5254 -- a check-in or an attendance mark whose answer is lost goes to the roster's queue (when one is wired) under the
 // same request id: it is delivered when the connection is back, and the place says "not sent yet" until then.
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/roster_outbox.dart';
@@ -138,13 +139,14 @@ class SessionRosterCommands {
     Future<RosterAnswer> Function(String id) send, {
     Future<bool> Function(String id)? keep,
   }) async {
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       final answer = await send(id);
       _pending.remove(intent);
       return RosterCommandDone(answer);
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         // the request id stays: sent again, the server answers what it did the first time
         TraceLogger.instance.warn(
           'sessions',

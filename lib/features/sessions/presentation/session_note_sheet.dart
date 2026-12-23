@@ -13,6 +13,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_note.dart';
 import '../providers/session_note_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// Opens the note of [note]'s session to write it again; true when it was saved.
 Future<bool> showSessionNoteSheet(
@@ -47,7 +48,7 @@ Future<bool> showSessionNoteSheet(
             error: e,
             stackTrace: st,
           );
-          return knownRefusalText(l10n, e) ?? l10n.sessionRosterFailed;
+          return knownRefusalText(l10n, e) ?? sessionNotDoneText(l10n, e);
         }
         ref.invalidate(
           sessionNoteProvider((

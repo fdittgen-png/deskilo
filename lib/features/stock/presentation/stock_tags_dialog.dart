@@ -60,6 +60,7 @@ class _TagsDialogState extends ConsumerState<_TagsDialog> {
     final problem = await guardSave(
       domain: 'stock',
       message: 'a tag was not bound',
+      requestId: _requests.putIfAbsent(code, newRequestId),
       action: () async {
         final answer = await ref.read(stockTagsStoreProvider).bind(
           widget.workspaceId,

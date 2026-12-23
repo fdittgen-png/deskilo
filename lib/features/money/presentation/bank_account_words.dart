@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4496 -- what a refusal of a bank account, or of an import into one, says.
+import '../../../core/failure/problem_report.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_records.dart';
 
@@ -17,5 +18,5 @@ String bankAccountRefusalText(AppLocalizations l10n, BankAccountRefused refused,
       BankAccountRefusal.iban => l10n.bankAccountRefusedIban,
       BankAccountRefusal.taken => l10n.bankAccountRefusedTaken(refused.name),
       BankAccountRefusal.bookAccount => l10n.bankAccountRefusedBookAccount,
-      BankAccountRefusal.other => l10n.bankImportFailed,
+      BankAccountRefusal.other => causeUnknown(l10n, l10n.failureNothingSaved),
     };

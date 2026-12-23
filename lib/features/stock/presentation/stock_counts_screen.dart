@@ -353,6 +353,7 @@ class _CountDraft {
     return guardSave(
       domain: 'stock',
       message: 'a count was not recorded',
+      requestId: requestId,
       action: () async {
         await reversals.recordCount(workspaceId, (
           countId: countId,
