@@ -6,19 +6,26 @@
 // it and land on the stored invoice; an unreadable quantity is refused with
 // its name and nothing is issued; the screen explains itself when the feature
 // is off.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
+import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/date_field.dart';
 import 'package:deskilo/core/ui/dropdown_field.dart';
+import 'package:deskilo/features/money/application/issue_standalone_invoice.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
+import 'package:deskilo/features/money/domain/previewed_document.dart';
+import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/document_customer_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart' show businessChargesVatProvider;
-import 'package:deskilo/features/money/providers/money_providers.dart' show vatRatesProvider;
+import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoiceQueriesProvider, vatRatesProvider;
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -38,6 +45,42 @@ import '../../helpers/real_async.dart';
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Prices that answer when the test says so.
+class _HeldPrices implements LinePriceReader {
+  final asked = <LinePriceQuestion>[];
+  final held = <Completer<String>>[];
+
+  @override
+  Future<ConfiguredLinePrice> linePrice(String workspaceId, LinePriceQuestion question) async {
+    asked.add(question);
+    final answer = Completer<String>();
+    held.add(answer);
+    final price = await answer.future;
+    return ConfiguredLinePrice(unitPrice: price, price: LinePrice(LinePriceSource.list, listUnitPrice: price));
+  }
+}
+
+/// The checks of an invoice, each answered once [answered] is over.
+class _HeldIssuance implements StandaloneIssuance {
+  const _HeldIssuance(this.issuance, this.answered);
+
+  final StandaloneIssuance issuance;
+  final Future<void> answered;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
+  Future<CommandOutcome<({StandaloneSaved basis, PreviewedDocument document})>> check({
+    required String workspaceId,
+    required StandaloneDraft draft,
+  }) async {
+    final outcome = await issuance.check(workspaceId: workspaceId, draft: draft);
+    await answered;
+    return outcome;
   }
 }
 
@@ -145,6 +188,49 @@ void main() {
       expect(find.textContaining('invoice inv-'), findsOneWidget, reason: 'the stored invoice is opened');
     });
   }
+
+  testWidgets('a price that arrives while the invoice is checked makes the answer stale', (tester) async {
+    final prices = _HeldPrices();
+    final answered = Completer<void>();
+    await open(
+      tester,
+      const Size(1440, 2400),
+      extra: [
+        invoiceLinePriceReaderProvider.overrideWithValue(prices),
+        standaloneIssuanceProvider.overrideWith(
+          (ref) => _HeldIssuance(
+            StandaloneIssuance(ref.watch(standaloneInvoiceCommandsProvider), ref.watch(invoiceQueriesProvider)),
+            answered.future,
+          ),
+        ),
+      ],
+    );
+    await chooseCustomer(tester);
+    // an item the Demo keeps in stock and sells: the check accepts no other
+    final goods = tester.widget<AppDropdownField<String?>>(await reveal(tester, 'standalone-line-0-goods'));
+    goods.onChanged!(goods.items.firstWhere((i) => i.$1 != null).$1);
+    await settle(tester);
+    await tester.enterText(await reveal(tester, 'standalone-line-0-quantity'), '2');
+    prices.held.last.complete('4');
+    await settle(tester);
+    expect(find.text('4.00'), findsOneWidget);
+
+    // another service date: its price is on the way while the invoice is checked
+    tester.widget<AppDateField>(await reveal(tester, 'standalone-service-date')).onChanged((date: DateTime(2026, 11, 2), problem: null));
+    await settle(tester);
+    expect(prices.asked.last.onDate, DateTime(2026, 11, 2));
+    await tapVisible(tester, 'standalone-check');
+    prices.held.last.complete('5');
+    await settle(tester);
+    answered.complete();
+    await settle(tester);
+    expect(find.text('5.00'), findsOneWidget);
+    expect(find.byKey(const ValueKey('standalone-preview')), findsNothing, reason: 'it was checked at the price before');
+    expect(tester.getSemantics(await reveal(tester, 'standalone-issue')), isSemantics(isButton: true, isEnabled: false));
+
+    await tapVisible(tester, 'standalone-check');
+    expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
+  });
 
   testWidgets('an unreadable quantity is refused by name and nothing is issued', (tester) async {
     await open(tester, const Size(390, 844));

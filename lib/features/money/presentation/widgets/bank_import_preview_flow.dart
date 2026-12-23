@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/scoped_form_sheet.dart';
@@ -21,6 +22,7 @@ import '../../domain/bank/bank_statement.dart';
 import '../../domain/bank/bank_statement_fit.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_bank_lines.dart';
 import '../bank_account_words.dart';
 import '../bank_labels.dart';
 import 'bank_import_preview_sheet.dart';
@@ -103,7 +105,8 @@ class BankImportPreviewFlow {
       context,
       (sheetRef) => bankImportPreviewSheet(
         l10n,
-        preview: preview,
+        // while filming the sheet shows invented texts; the import below sends the file itself
+        preview: _ref.read(recordingPrivacyProvider) ? recordingBankPreview(preview) : preview,
         accounts: active,
         onImport: (target) async {
           final result = await _import(sheetRef, l10n, (

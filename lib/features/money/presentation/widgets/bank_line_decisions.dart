@@ -88,7 +88,7 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
       return _match(context, ask, offerPayment: line.status == BankLineStatus.open);
     case BankLineStatus.open:
-      return _askOut(context, ask.commands, line, bills: ask.bills);
+      return _askOut(context, ask.commands, ask.item, bills: ask.bills);
     case BankLineStatus.reconciled:
       return _askUndoOut(context, ask.commands, line);
     case BankLineStatus.payout || BankLineStatus.setAside:
@@ -274,15 +274,21 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
 Future<Future<void> Function()?> _askOut(
   BuildContext context,
   BankImportCommands commands,
-  StoredBankLine line, {
+  BankWorkItem item, {
   ({String workspaceId, bool canRecordBill})? bills,
 }) async {
+  final line = item.line;
   final workspaceId = bills?.workspaceId ?? '';
-  final choice = await showBankOutDialog(context, line, canRecordBill: (bills?.canRecordBill ?? false) && workspaceId.isNotEmpty);
+  final choice = await showBankOutDialog(
+    context,
+    line,
+    canRecordBill: (bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
+    suggested: item.suggestedBill,
+  );
   if (choice == null || !context.mounted) return null;
   switch (choice.next) {
     case BankOutNext.recordBill:
-      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: BankBillProposal.of(line));
+      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: item.billProposal);
       // The bill is saved by its own dialog: the list is read again.
       return saved == true ? () async {} : null;
     case BankOutNext.openBill:

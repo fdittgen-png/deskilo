@@ -52,4 +52,21 @@ if grep -q 'could not be fetched at once' "$partial/scan.log" \
   || git -C "$partial/clone" rev-list --objects --missing=print "$base..$head" | grep -q '^?'; then
   echo "The scan left contents of the range to be fetched one by one" >&2; exit 1
 fi
+# A generated file whose text a diff leaves out (`-diff` in .gitattributes) is read all the same.
+cp "$config" "$scratch/.gitleaks.toml"
+printf 'generated.arb -diff\n' > "$scratch/.gitattributes"
+printf 'baseline\n' > "$scratch/generated.arb"
+git -C "$scratch" add .gitattributes generated.arb
+git -C "$scratch" commit --quiet -m generated
+base=$(git -C "$scratch" rev-parse HEAD)
+printf "token = '%s%s';\n" "$prefix" 'AbCdEf0123456789GhIjKlMnOpQrStUvWxYz' > "$scratch/generated.arb"
+git -C "$scratch" commit --quiet -am introduced
+printf 'baseline\n' > "$scratch/generated.arb"
+git -C "$scratch" commit --quiet -am removed
+head=$(git -C "$scratch" rev-parse HEAD)
+set +e
+(cd "$scratch" && env -u GITHUB_EVENT_NAME bash "$here" "$base" "$head") > "$partial/scan.log" 2>&1
+code=$?
+set -e
+[[ "$code" == 1 ]] || { echo "The PR range missed a removed credential in a generated file" >&2; exit 1; }
 echo "Secret-scanner refusal and removed-credential checks passed"

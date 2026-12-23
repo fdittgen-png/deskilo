@@ -831,6 +831,7 @@ You want to book a place on a member's behalf. Administrators can pick the membe
 
 **Good to know**
 
+- For a person without an account the button says **Reserve**: they cannot confirm, so the booking stands at once and a message says who it is reserved for.
 - The member has to accept before the booking exists. They find the request on their Calendar and in their notifications.
 - A booking made for someone else is never checked in and cannot repeat.
 - The **Book for** field only appears if the owner lets administrators book for members. For a whole level, the owner decides who may assign it.
@@ -3270,14 +3271,18 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 
 **Steps**
 
-1. Open **Invoices** and choose **A customer invoice without a month**.
+1. Open **Invoices**, tap **New** and choose **Invoice for goods or services**. The other choice, **Bill of a member’s month**, is for a month of bookings and services; where your business can use only one of them, it opens at once.
 2. Choose the **Customer**. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. **New customer**, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; **Change** opens the record they come from. Then set the service date and the due date.
-3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.
+3. Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words. An item brings its price, **The price includes tax** and its rate. Under the price stands where it comes from: **Negotiated price** for this customer, or **List price**.
 4. Choose **Check the invoice**. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.
 5. Choose **Issue the invoice** to confirm. The invoice is numbered, kept as issued and opened.
 
 **Good to know**
 
+- Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.
+- The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.
+- The **Unit** list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.
+- The price agreed with a customer is read where the business uses quotes or orders; otherwise the line takes the list price.
 - The same customer field stands on a quote and on an order. Somebody listed as **Customer without a name** has no name yet: choose them, and their record opens so that you can enter it.
 - The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
@@ -5002,7 +5007,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
-4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
+4. When someone comes without a booking, or wants a place in a coming session, tap **Add a client**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. The sheet says what happens now and what pays. Once the check-in is open, tap **Add and check in**: the person is booked and checked in at once. Before that, whoever books for clients taps **Book**; in a full class, **Add to the waiting list**.
 
 **Good to know**
 
@@ -5098,17 +5103,20 @@ Accept or decline the requests to join a class that wait for a decision, and set
 
 **Audience:** Member · Administrator · Owner
 
-A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+Staff book any client into a coming class, or an appointment with any practitioner; a practitioner books appointments for clients in their own free times.
 
 **Steps**
 
-1. Open **Roster** and tap **Book for a client** in the bar.
-2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
-3. Under **What**, pick the service; under **With whom**, the practitioner.
-4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+1. Open **Roster** and tap **Book for a client** in the bar. The services stand under **Classes** and **Appointments**.
+2. For a class, tap it, then one of its coming dates: each shows how many places are taken. Pick the client, or tap **New client**, read what happens and what pays, then tap **Book**.
+3. For an appointment, type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+4. Under **What**, pick the service; under **With whom**, the practitioner. Pick a **Day**, then one of the **Free times**, and tap **Book**.
 
 **Good to know**
 
+- Booking a client into a class needs **Manage reservations of others** or **Manage services & packages**.
+- Before you book, the sheet names the pass or membership that pays, or the amount that stays open. A full class puts the client on the waiting list, which takes nothing from a pass.
+- A booking is not a visit: the client counts as present from the check-in on.
 - You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
 - With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
@@ -5932,6 +5940,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Good to know**
 
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
+- When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
@@ -10119,7 +10128,7 @@ You want your first members to succeed without asking you. What you tell them in
 
 **Good to know**
 
-- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. A payment you record for somebody without an account waits for your validators instead.
+- When an administrator does something for a member, it stays pending until the member confirms. Warn them, or the first booking you make for someone will look like a mistake. Somebody without an account cannot confirm: a booking you make for them stands at once, and a charge or payment is booked at once, unless one of your validation rules asks somebody else.
 - Members who do not use push notifications still find everything under **Events**.
 - On the first Reserve visit the **Get started** card shows owners what is still missing. Members have their own short tips. See [The Get started card and the tips](help:user.start.get-started).
 

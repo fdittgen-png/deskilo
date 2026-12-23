@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4442 -- a free line of a quote or an invoice may be sold in a unit of the business's own (kilometres, a drum of cable): the
-// picker lists it after the four it always had, and the line carries its code and its UN/ECE code. With none offered the picker is
-// what it was; a line stored in a unit that is no longer offered keeps it.
+// picker is one list, the business's units and the times and the flat rate of the app, and the line carries its code and its
+// UN/ECE code. A line stored in a unit that is no longer offered keeps it, as it was saved.
+import 'package:deskilo/core/format/decimal_input.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
+import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -67,21 +69,83 @@ void main() {
     final context = await _pump(tester, form, [_piece, _km]);
     await tester.tap(find.byKey(const ValueKey('standalone-line-0-unit')));
     await tester.pumpAndSettle();
-    expect([for (final u in form.extraUnits) u.code], ['km'], reason: 'the piece is already one of the four: it is not listed twice');
-    await tester.tap(find.byType(DropdownMenuItem<String>).last);
+    expect(form.units.where((u) => u.code == 'piece'), hasLength(1), reason: 'the piece is not listed twice');
+    await tester.tap(find.text('km').last);
     await tester.pumpAndSettle();
     final unit = form.toLine(context).toWire()['unit']! as Map;
     expect(unit['code'], 'km');
     expect(unit['un_ece_code'], 'KMT');
   });
 
-  testWidgets('with none offered the picker is what it was', (tester) async {
+  testWidgets('the app adds the times and the flat rate with their UN/ECE codes, and one hour only', (tester) async {
+    final form = StandaloneLineForm();
+    addTearDown(form.dispose);
+    await _pump(tester, form, const [_piece, LineUnit(code: 'h', unEceCode: 'HUR'), _km]);
+    expect(
+      {for (final u in form.units) u.code: u.unEceCode},
+      {'piece': 'C62', 'h': 'HUR', 'km': 'KMT', 'day': 'DAY', 'week': 'WEE', 'month': 'MON', 'year': 'ANN', 'flat': 'LS'},
+    );
+    await tester.tap(find.byKey(const ValueKey('standalone-line-0-unit')));
+    await tester.pumpAndSettle();
+    for (final word in ['hour', 'day', 'week', 'month', 'year', 'flat rate']) {
+      expect(find.text(word), findsOneWidget, reason: word);
+    }
+    expect(find.text('h'), findsNothing);
+  });
+
+  testWidgets('a unit the business has for a week stands for the app\'s', (tester) async {
+    final form = StandaloneLineForm();
+    addTearDown(form.dispose);
+    await _pump(tester, form, const [_piece, LineUnit(code: 'wk', label: 'Working week', unEceCode: 'WEE')]);
+    expect([for (final u in form.units) if (u.unEceCode == 'WEE') u.code], ['wk']);
+  });
+
+  testWidgets('a new line starts as a piece', (tester) async {
+    final form = StandaloneLineForm();
+    addTearDown(form.dispose);
+    final context = await _pump(tester, form, const [_piece]);
+    expect(form.toLine(context).toWire()['unit'], {'code': 'piece', 'label': 'piece', 'un_ece_code': 'C62'});
+  });
+
+  for (final (code, label, un) in [('hour', 'heure', 'HUR'), ('day', 'jour', 'DAY'), ('job', 'forfait', 'LS'), ('drum', 'Drum', 'DR')]) {
+    testWidgets('a line saved in "$code" opens and is saved as it was', (tester) async {
+      final saved = StandaloneLine(
+        description: 'Work',
+        quantity: '3',
+        unitCode: code,
+        unitLabel: label,
+        unEceCode: un,
+        unitPrice: '80',
+        vatRateId: 'rate-1',
+        lineId: 'line-1',
+      );
+      final form = StandaloneLineForm(from: saved);
+      addTearDown(form.dispose);
+      final context = await _pump(tester, form, const [_piece, LineUnit(code: 'h', unEceCode: 'HUR')]);
+      expect(tester.takeException(), isNull);
+      expect(form.toLine(context).toWire(), saved.toWire());
+      if (code == 'hour') expect(form.units.where((u) => u.code == 'h'), isEmpty, reason: 'one hour, the line\'s own');
+    });
+  }
+
+  testWidgets('a quantity shows no empty decimals', (tester) async {
+    final form = StandaloneLineForm(
+      from: const StandaloneLine(description: 'Work', quantity: '16.000000', unitCode: 'hour', unitLabel: 'h', unEceCode: 'HUR', unitPrice: '80'),
+    );
+    addTearDown(form.dispose);
+    final context = await _pump(tester, form, const []);
+    expect(form.quantityField.text, '16');
+    expect(form.toLine(context).quantity, '16');
+    expect(withoutEmptyDecimals('2.50'), '2.5');
+    expect(withoutEmptyDecimals('100'), '100');
+  });
+
+  testWidgets('a unit the business does not have is not offered', (tester) async {
     final form = StandaloneLineForm();
     addTearDown(form.dispose);
     await _pump(tester, form, const []);
     await tester.tap(find.byKey(const ValueKey('standalone-line-0-unit')));
     await tester.pumpAndSettle();
-    expect(form.extraUnits, isEmpty);
     expect(find.text('Drum'), findsNothing);
   });
 }

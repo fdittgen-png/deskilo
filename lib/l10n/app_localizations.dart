@@ -2365,12 +2365,6 @@ abstract class AppLocalizations {
     String number,
   );
 
-  /// #4356 no service the caller may book for a client
-  ///
-  /// In en, this message translates to:
-  /// **'There is no service you can book for a client.'**
-  String get appointmentForClientNoServices;
-
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -15038,6 +15032,24 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// booking for a client: how many coming dates a class has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}'**
+  String clientClassDates(int count);
+
+  /// booking for a client: a class without a coming date
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no coming date.'**
+  String get clientClassNoDates;
+
+  /// booking for a client: the places taken of one date of a class [not a count: taken, capacity], two figures after a label
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken: {taken} of {capacity}'**
+  String clientClassTaken(int taken, int capacity);
+
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
@@ -15235,6 +15247,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the client records'**
   String get clientRecordsOpen;
+
+  /// booking for a client: the business offers no class and no appointment
+  ///
+  /// In en, this message translates to:
+  /// **'No service can be booked yet.'**
+  String get clientServicesNone;
 
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
@@ -37379,6 +37397,18 @@ abstract class AppLocalizations {
   /// **'Could not be confirmed: it may exist. Check again.'**
   String get invoiceMonthUnknown;
 
+  /// First choice of New invoice: an invoice with its own lines
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice for goods or services'**
+  String get invoiceNewGoodsOrServices;
+
+  /// Second choice of New invoice: the bill of one month of a member
+  ///
+  /// In en, this message translates to:
+  /// **'Bill of a member’s month'**
+  String get invoiceNewMemberMonth;
+
   /// Open tab empty state
   ///
   /// In en, this message translates to:
@@ -54852,6 +54882,12 @@ abstract class AppLocalizations {
   /// **'Book for'**
   String get planBookForLabel;
 
+  /// snackbar after booking for a person without an account: the booking stands
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for {name}.'**
+  String planBookedForDone(String name);
+
   /// Snackbar after booking for another member
   ///
   /// In en, this message translates to:
@@ -62963,10 +62999,16 @@ abstract class AppLocalizations {
   /// **'Payment registered — the member confirms it from their side.'**
   String get registerPaymentDone;
 
+  /// after registering a payment for a person without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Payment registered.'**
+  String get registerPaymentDoneNoAccount;
+
   /// Shown as a text in register payment sheet (money).
   ///
   /// In en, this message translates to:
-  /// **'A payment that reached the workspace — the member confirms it, or the validators do when the person has no account; then it can be matched to an invoice.'**
+  /// **'A payment that reached the workspace — the member confirms it; for a person without an account it is booked at once, unless a rule of yours asks somebody else. Then it can be matched to an invoice.'**
   String get registerPaymentHint;
 
   /// Shown as the label of a field in register payment sheet (money).
@@ -68505,6 +68547,114 @@ abstract class AppLocalizations {
   /// **'{action}: {target}'**
   String sessionActOn(String action, String target);
 
+  /// the roster: the one button that adds a client to a class, and the title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client'**
+  String get sessionAddClientAction;
+
+  /// the submit that books the client without checking them in
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get sessionAddClientBook;
+
+  /// notice after booking a client into a class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is booked.'**
+  String sessionAddClientBooked(String name);
+
+  /// adding a client before the check-in opens: a booking only, with the day and time of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Books {name} for {when}'**
+  String sessionAddClientBooks(String name, String when);
+
+  /// adding a client once the check-in is open: booked and checked in in one step
+  ///
+  /// In en, this message translates to:
+  /// **'Books and checks in now'**
+  String get sessionAddClientChecksIn;
+
+  /// adding a client to a full class where nobody can wait
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full.'**
+  String get sessionAddClientFull;
+
+  /// the chosen client is booked in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a place in this class already.'**
+  String sessionAddClientHasPlace(String name);
+
+  /// the chosen client waits for a place in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list of this class.'**
+  String sessionAddClientIsWaiting(String name);
+
+  /// the client holds nothing that pays and the place may not stay open
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays for this class: {name} cannot be booked without a pass.'**
+  String sessionAddClientNeedsPass(String name);
+
+  /// stands for the name of a new client while none is typed, inside "Books {name} for …"
+  ///
+  /// In en, this message translates to:
+  /// **'the new client'**
+  String get sessionAddClientNew;
+
+  /// nothing the client holds pays: the amount of the class stays open; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays yet · {amount} open'**
+  String sessionAddClientOpen(String amount);
+
+  /// for staff who check people in but do not book for clients, before the check-in opens
+  ///
+  /// In en, this message translates to:
+  /// **'You can add somebody once the check-in opens: {when}'**
+  String sessionAddClientOpens(String when);
+
+  /// what pays for the class: the name of the pass or membership
+  ///
+  /// In en, this message translates to:
+  /// **'Pays with: {payer}'**
+  String sessionAddClientPays(String payer);
+
+  /// what pays for the class, with the classes left on it before this booking
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pays with: {payer} · {count} left} other{Pays with: {payer} · {count} left}}'**
+  String sessionAddClientPaysLeft(int count, String payer);
+
+  /// read aloud for the grey line while the sheet asks what adding the client does
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what happens now'**
+  String get sessionAddClientReading;
+
+  /// the submit that puts the client on the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the waiting list'**
+  String get sessionAddClientWait;
+
+  /// notice after a full class put the client on its waiting list [not a count: position], a place in the line
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list, position: {position}'**
+  String sessionAddClientWaiting(String name, int position);
+
+  /// adding a client to a full class that has a waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full: {name} goes on the waiting list'**
+  String sessionAddClientWaits(String name);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -71161,12 +71311,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
-
-  /// #3635 the roster: add someone who walks in
-  ///
-  /// In en, this message translates to:
-  /// **'Add a walk-in'**
-  String get sessionWalkInAction;
 
   /// #3635 the roster: a walk-in added and checked in
   ///
@@ -79098,11 +79242,47 @@ abstract class AppLocalizations {
   /// **'We could not confirm whether the invoice was issued. Look again before issuing anything else.'**
   String get standaloneInvoiceUnknown;
 
+  /// Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT is charged: {reason}'**
+  String standaloneNoVatCharged(String reason);
+
+  /// A VAT rate of a line (20 %) that its item brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the item'**
+  String standaloneRateFromItem(String rate);
+
+  /// A VAT rate of a line (20 %) that its service brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the service'**
+  String standaloneRateFromService(String rate);
+
+  /// The VAT rate a line has when none is chosen: the usual one of the business, with its figure
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · the business’s usual rate'**
+  String standaloneRateUsual(String rate);
+
   /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} day} other{{count} days}}'**
   String standaloneUnitDaysCount(num count);
+
+  /// Unit of a line sold at one price for the whole
+  ///
+  /// In en, this message translates to:
+  /// **'flat rate'**
+  String get standaloneUnitFlatRate;
+
+  /// A line's quantity in flat rates, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
+  String standaloneUnitFlatRatesCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
@@ -79128,6 +79308,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
   String standaloneUnitJobsCount(num count);
 
+  /// A line's quantity in months, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String standaloneUnitMonthsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
@@ -79139,6 +79325,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
+
+  /// A line's quantity in weeks, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String standaloneUnitWeeksCount(num count);
+
+  /// A line's quantity in years, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} year} other{{count} years}}'**
+  String standaloneUnitYearsCount(num count);
 
   /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///
@@ -83684,6 +83882,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{quantity} went out'**
   String stockWhereIsWentOut(String quantity);
+
+  /// members: how many charges for a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 charge for {name}, {amount}, was never booked} other{{count} charges for {name}, {amount}, were never booked}}'**
+  String stuckChargesLine(int count, String name, String amount);
+
+  /// members: button, books what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Book it} other{Book them}}'**
+  String stuckDecisionsBook(int count);
+
+  /// members: after booking what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Booked for {name}.'**
+  String stuckDecisionsBooked(String name);
+
+  /// members: button, drops what was never booked for one person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Drop it} other{Drop them}}'**
+  String stuckDecisionsDrop(int count);
+
+  /// members: after dropping what was never booked for a person
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped. Nothing was booked for {name}.'**
+  String stuckDecisionsDropped(String name);
+
+  /// members: what was never booked could not be booked or dropped
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again.'**
+  String get stuckDecisionsNotDone;
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}}.'**
+  String stuckDecisionsStayed(int count);
+
+  /// members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 request still waits} other{{count} requests still wait}} for {names}.'**
+  String stuckDecisionsStayedFor(int count, String names);
+
+  /// members: how many payments of a person without an account were never booked, and their amount, which arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 payment from {name}, {amount}, was never booked} other{{count} payments from {name}, {amount}, were never booked}}'**
+  String stuckPaymentsLine(int count, String name, String amount);
 
   /// Shown as the title in process names (workspace).
   ///

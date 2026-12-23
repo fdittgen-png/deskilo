@@ -320,6 +320,7 @@ Vuole prenotare un posto a nome di un membro. Gli amministratori possono sceglie
 
 **Da sapere**
 
+- Per una persona senza account il pulsante dice **Prenota**: non può confermare, quindi la prenotazione vale subito e un messaggio dice per chi è.
 - Il membro deve accettare prima che la prenotazione esista. Trova la richiesta nel suo Calendario e nelle sue notifiche.
 - Una prenotazione fatta per un'altra persona non ha mai il check-in e non può ripetersi.
 - Il campo **Prenota per** compare solo se il proprietario consente agli amministratori di prenotare per i membri. Per un piano intero, è il proprietario a decidere chi può assegnarlo.

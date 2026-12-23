@@ -83,14 +83,19 @@ class SupabaseSessionBooking implements SessionBookingPort {
   }
 
   @override
-  Future<Map<String, String>> teachers(String workspaceId) async {
+  Future<Map<String, SessionTeacher>> teachers(String workspaceId) async {
     final rows = await retryTransient(
       'session_teachers_v1',
       () => _client.rpc<Object?>('session_teachers_v1', params: {'p_workspace_id': workspaceId}),
     );
     return {
       for (final t in rows as List)
-        if (JsonReader.of(t, context: 'session_teachers_v1') case final r) r.string('practitioner_id'): r.string('name'),
+        if (JsonReader.of(t, context: 'session_teachers_v1') case final r)
+          // an older server names only the teachers who agreed, and does not say so
+          r.string('practitioner_id'): SessionTeacher(
+            name: r.string('name'),
+            agreed: r.boolOr('agreed', fallback: true),
+          ),
     };
   }
 

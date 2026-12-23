@@ -29,6 +29,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -135,7 +136,10 @@ class _SessionsState extends ConsumerState<_Sessions> {
               if (b.state != SessionBookingState.cancelled) b.sessionId: b,
           },
           // the teacher's name only labels a class: one not read names nobody
-          ref.watch(sessionTeachersProvider(workspaceId)).value ?? const {}, // empty-ok: a name only labels the class
+          {
+            for (final t in (ref.watch(sessionTeachersProvider(workspaceId)).settled ?? const {}).entries) // empty-ok: a label
+              t.key: t.value.name,
+          },
           _joinOf(sessions),
         ),
       ),
