@@ -5,19 +5,20 @@
 import 'dart:async';
 
 import 'package:deskilo/features/profile/domain/personal_info.dart';
-import 'package:deskilo/features/workspace/domain/managed_access.dart';
 import 'package:deskilo/features/workspace/domain/managed_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 
+import 'fake_member_terms.dart';
 import 'fake_workspace_state.dart';
 
-mixin FakeManagedIdentity on FakeWorkspaceState
+mixin FakeManagedIdentity on FakeWorkspaceState, FakeMemberTerms
     implements ManagedIdentityRepository {
   @override
   Future<String> createManagedMember(
     String workspaceId,
     PersonalInfo identity, {
     ManagedAccess access = ManagedAccess.unnarrowed,
+    int share = 0,
   }) async {
     final id = 'managed-${nextManagedId++}';
     otherMembers.add(
@@ -37,10 +38,13 @@ mixin FakeManagedIdentity on FakeWorkspaceState
           countryCode: identity.countryCode.trim().toUpperCase(),
         ),
         managedName: identity.normalized().fullName,
+        subscriptionPct: 0,
         managedAccess: access.toJson(),
       ),
     );
     managedIdentities[id] = identity.normalized();
+    // a plan picked is asked for as any later change of plan
+    if (share > 0) await requestMemberShare(id, share);
     return id;
   }
 

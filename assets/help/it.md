@@ -2413,6 +2413,7 @@ Vuole sapere a che punto è il mese: che cosa ha utilizzato, quanto costa e che 
 **Da sapere**
 
 - Una mattina o un pomeriggio prenotati valgono mezza giornata: può quindi vedere valori come 0,5 giorni.
+- Senza piano la pagina dice **Non ha alcun piano** e non mostra né costo mensile né mezze giornate, solo il saldo e ciò che ha usato.
 - La scheda indica anche la regola del suo piano. Con il pagamento a consumo mostra sempre la tariffa dei giorni extra; con le altre due regole la invita a chiedere a un amministratore o ad acquistare un pacchetto una volta utilizzati tutti i giorni.
 - Una riga contrassegnata come «in attesa di convalida» attende che qualcuno la confermi e non è ancora conteggiata.
 - Tocchi l'icona PDF accanto al mese per esportare il conteggio.
@@ -5395,7 +5396,9 @@ Vuole che chiunque si unisca inizi con lo stesso abbonamento e con la stessa reg
 
 **Da sapere**
 
-- Finché non sceglie, i nuovi membri partono al 100% con le prenotazioni bloccate una volta esaurito il diritto.
+- Finché non sceglie, chi si unisce da sé parte al 100% con le prenotazioni bloccate una volta esaurito il diritto. In uno spazio senza posti da prenotare parte senza piano.
+- Porti la percentuale a 0 e si legge **Nessun piano**: i nuovi membri non pagano allora alcun costo mensile.
+- Una persona che aggiunge Lei parte senza piano, a meno che non ne scelga uno nel modulo.
 - L'abbonamento di un singolo membro si imposta in seguito, nella pagina del membro.
 
 **Vedi anche:** [L'abbonamento di un membro](help:user.members.subscription)
@@ -5922,6 +5925,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 
 **Da sapere**
 
+- Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
@@ -5959,13 +5963,14 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 **Passaggi**
 
 1. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito**.
-2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**.
+2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
 3. Per correggere i dati in seguito, apra la pagina del membro e scelga **Modifica identità**.
 4. Quando la persona è pronta, scelga **Consegna alla persona**. Viene creato un codice personale legato a questo profilo.
 5. Ha cambiato idea prima che il codice fosse usato? Scelga **Revoca la consegna**.
 
 **Da sapere**
 
+- Se il Suo spazio richiede l'approvazione dei cambi di piano, anche un piano scelto qui la attende: fino ad allora la persona non ha alcun piano.
 - Chi usa il codice rileva il profilo, con le sue prenotazioni, fatture e il suo abbonamento, una volta che Lei approva l'adesione.
 - Nessuno può inviare un messaggio a un membro gestito, perché nessuno lo leggerebbe.
 - La funzione deve essere attivata in [Funzionalità](help:user.features.switch).
@@ -9970,7 +9975,7 @@ Vuole prenotare, fatturare e gestire per conto di qualcuno che non ha ancora un 
 **Passaggi**
 
 1. Attivi **Profili gestiti** in [Funzionalità](app:/features).
-2. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito** e compili l’identità.
+2. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito** e compili l’identità. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
 3. Quando la persona è pronta, apra la sua pagina e scelga **Consegna alla persona**. Crea un codice personale legato al profilo.
 
 **Da sapere**

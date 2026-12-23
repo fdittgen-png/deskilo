@@ -59,6 +59,18 @@ select lives_ok($$ select pg_temp.book(12), pg_temp.book(13), pg_temp.book(45) $
   'three half-days across two months, paid by the carnet');
 select is(public.member_credit_balance(current_setting('deskilo.cc.me')::uuid), 0,
   'the carnet is spent');
+reset role;
+-- a member's rule: an owner without a plan has no allowance to use up (966)
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('00000000-0000-4000-8000-000000001372', '00000000-0000-0000-0000-000000000000',
+        'authenticated', 'authenticated', 'carnet-owner@deskilo.test', '', now(), now(), now());
+insert into public.members (workspace_id, user_id, is_owner, is_admin, status)
+values (current_setting('deskilo.cc.ws')::uuid, '00000000-0000-4000-8000-000000001372', true, true, 'active');
+update public.members set is_owner = false, is_admin = true where id = current_setting('deskilo.cc.me')::uuid;
+update public.workspaces set role_permissions = coalesce(role_permissions, '{}'::jsonb)
+       || '{"admin": ["makeReservations"], "member": ["makeReservations"]}'
+ where id = current_setting('deskilo.cc.ws')::uuid;
+select pg_temp.act_as('00000000-0000-4000-8000-000000001371');
 select throws_ok($$ select pg_temp.book(46) $$,
   'half-day quota exceeded — request additional half-days',
   'the fourth is refused, with the message a member without credits gets');

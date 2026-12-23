@@ -33,6 +33,7 @@ You want to know where the month stands: what you used, what it costs and what i
 **Good to know**
 
 - A booked morning or afternoon counts as half a day, so you may see values like 0.5 days.
+- Without a plan the page says **You have no plan** and shows no monthly fee and no half-days, only the balance and what you used.
 - The card also states your plan's rule. With pay as you go it always shows the rate of extra days; with the other two rules it tells you to ask an administrator or to buy a package once all your days are used.
 - A line marked "pending validation" is waiting for someone to confirm it and is not counted yet.
 - Tap the PDF icon beside the month to export the bill.

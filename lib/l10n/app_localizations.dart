@@ -9911,6 +9911,12 @@ abstract class AppLocalizations {
   /// **'Still to pay for the month'**
   String get billMonthRemaining;
 
+  /// My finances: said to a member who has no plan
+  ///
+  /// In en, this message translates to:
+  /// **'You have no plan'**
+  String get billNoPlan;
+
   /// Bill section header for pending money events that are not on the bill yet
   ///
   /// In en, this message translates to:
@@ -30835,6 +30841,12 @@ abstract class AppLocalizations {
   /// **'Your credit'**
   String get financesYourCredit;
 
+  /// under the choice of plan of a person the desk adds
+  ///
+  /// In en, this message translates to:
+  /// **'The person starts with this plan. You can change it later.'**
+  String get firstPlanHelper;
+
   /// #3286 form error summary: moves the focus to the first field with a problem
   ///
   /// In en, this message translates to:
@@ -43220,6 +43232,12 @@ abstract class AppLocalizations {
   /// **'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.'**
   String get managedProfileIntro;
 
+  /// after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Managed profile created. The plan of {share} waits for approval.'**
+  String managedProfilePlanWaits(String share);
+
   /// #887 managed profiles: managedProfileRevoke
   ///
   /// In en, this message translates to:
@@ -49982,6 +50000,12 @@ abstract class AppLocalizations {
   /// **'Nothing chosen — new members start at 100% with bookings blocked once the entitlement is used.'**
   String get newMemberDefaultsUnset;
 
+  /// new members: nothing is configured and the business books no places
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing chosen: new members start without a plan.'**
+  String get newMemberDefaultsUnsetNoPlan;
+
   /// #1294 overage policy: blocked once the entitlement is used
   ///
   /// In en, this message translates to:
@@ -50023,6 +50047,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}'**
   String newMemberSubscriptionValue(String percent);
+
+  /// setup, new members: what somebody who joins starts with
+  ///
+  /// In en, this message translates to:
+  /// **'They start without a plan.'**
+  String get newMembersStartWithoutPlan;
 
   /// While the device NFC status is being read
   ///
@@ -54954,6 +54984,18 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get planLevelLabel;
 
+  /// a plan level with its share and its price a month; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{share} · {amount} a month'**
+  String planLevelMonth(String share, String amount);
+
+  /// a plan level with its share and its price a month, tax included; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{share} · {amount} a month incl. VAT'**
+  String planLevelMonthVat(String share, String amount);
+
   /// Tooltip of the compact level-picker dropdown in the plan header
   ///
   /// In en, this message translates to:
@@ -55007,6 +55049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This level has no seats yet.'**
   String get planNoSeats;
+
+  /// a choice of plan: the person has no plan
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get planNone;
 
   /// Time-scroller button snapping back to live occupancy
   ///
@@ -92277,6 +92325,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unblock'**
   String get unblockAction;
+
+  /// members: button, takes away the plans nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Take these plans away'**
+  String get unchosenPlansClear;
+
+  /// members: after the plans were taken away
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has no plan now.} other{{count} people have no plan now.}}'**
+  String unchosenPlansCleared(int count);
+
+  /// above the list of people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.'**
+  String get unchosenPlansExplain;
+
+  /// members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}'**
+  String unchosenPlansLine(int count, String amount);
+
+  /// members: the plans could not be taken away
+  ///
+  /// In en, this message translates to:
+  /// **'The plans are still there. Try again.'**
+  String get unchosenPlansNotCleared;
+
+  /// members: button, lists the people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'See them'**
+  String get unchosenPlansSee;
+
+  /// title of the list of people with a plan nobody chose
+  ///
+  /// In en, this message translates to:
+  /// **'Plans nobody chose'**
+  String get unchosenPlansTitle;
+
+  /// members: changes of plan that wait for a decision
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change waits for a decision.} other{{count} changes wait for a decision.}}'**
+  String unchosenPlansWaiting(int count);
 
   /// #4479 a conversion written by a person
   ///

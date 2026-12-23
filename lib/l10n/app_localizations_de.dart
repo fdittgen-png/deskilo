@@ -6688,6 +6688,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billMonthRemaining => 'Für den Monat noch zu zahlen';
 
   @override
+  String get billNoPlan => 'Sie haben keinen Tarif';
+
+  @override
   String get billOpenPositions => 'Offene Posten';
 
   @override
@@ -19861,6 +19864,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get financesYourCredit => 'Ihr Guthaben';
 
   @override
+  String get firstPlanHelper =>
+      'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
+
+  @override
   String get formErrorSummaryGoTo => 'Zum ersten Problem';
 
   @override
@@ -28116,6 +28123,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person hat noch kein Konto. Sie buchen, fakturieren und verwalten für sie; übergeben Sie das Profil, wenn sie beitritt.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Verwaltetes Profil angelegt. Der Tarif mit $share wartet auf die Freigabe.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Übergabe zurückziehen';
 
   @override
@@ -32326,6 +32338,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nichts gewählt — neue Mitglieder starten mit 100 %, Buchungen werden gesperrt, sobald das Kontingent aufgebraucht ist.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Nichts gewählt: Neue Mitglieder starten ohne Tarif.';
+
+  @override
   String get newMemberOverageBlocked => 'Gesperrt, sobald aufgebraucht';
 
   @override
@@ -32347,6 +32363,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'Sie starten ohne Tarif.';
 
   @override
   String get nfcConfigChecking => 'Wird geprüft…';
@@ -35469,6 +35488,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planLevelLabel => 'Etage';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount im Monat';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount im Monat inkl. MwSt.';
+  }
+
+  @override
   String get planLevelTooltip => 'Etage';
 
   @override
@@ -35494,6 +35523,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planNoSeats => 'Diese Etage hat noch keine Plätze.';
+
+  @override
+  String get planNone => 'Kein Tarif';
 
   @override
   String get planNowButton => 'Jetzt';
@@ -59450,6 +59482,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get unblockAction => 'Blockierung aufheben';
+
+  @override
+  String get unchosenPlansClear => 'Diese Tarife entfernen';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Personen haben jetzt keinen Tarif mehr.',
+      one: '1 Person hat jetzt keinen Tarif mehr.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'Diese Personen haben beim Hinzufügen einen Tarif erhalten. Wenn Sie die Tarife entfernen, bleiben bereits fakturierte Monate unverändert.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Personen haben einen Tarif, den niemand gewählt hat: $amount im Monat',
+      one:
+          '1 Person hat einen Tarif, den niemand gewählt hat: $amount im Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared =>
+      'Die Tarife bestehen noch. Versuchen Sie es erneut.';
+
+  @override
+  String get unchosenPlansSee => 'Ansehen';
+
+  @override
+  String get unchosenPlansTitle => 'Tarife, die niemand gewählt hat';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Änderungen warten auf eine Entscheidung.',
+      one: '1 Änderung wartet auf eine Entscheidung.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Von Ihnen festgelegt';

@@ -66,8 +66,37 @@ mixin FakeMemberTerms on FakeWorkspaceState, FakeWorkspaceMembers {
     groupId: group,
   );
 
+  /// Asks for the share [pct] for [memberId]: it waits where the business has
+  /// a rule for changes of plan, else it holds as [applyMemberShare] says.
   @override
   Future<MemberTermAnswer> requestMemberShare(String memberId, int pct) async {
+    final before = [myMember, ...otherMembers]
+        .where((m) => m.id == memberId)
+        .firstOrNull
+        ?.subscriptionPct;
+    if (before != null &&
+        (askShareChange?.call(memberId, before: before, after: pct) ?? false)) {
+      return const MemberTermAnswer(state: MemberTermState.pending);
+    }
+    return applyMemberShare(memberId, pct);
+  }
+
+  /// Asks for the share [pct] for each of [people]: for how many it holds
+  /// now, and for how many it waits.
+  Future<({int changed, int waiting})> requestMemberShares(
+    List<String> people,
+    int pct,
+  ) async {
+    var waiting = 0;
+    for (final id in people) {
+      final answer = await requestMemberShare(id, pct);
+      if (answer.state == MemberTermState.pending) waiting++;
+    }
+    return (changed: people.length - waiting, waiting: waiting);
+  }
+
+  /// Gives [memberId] the share [pct] from the first month not invoiced.
+  Future<MemberTermAnswer> applyMemberShare(String memberId, int pct) async {
     final today = _termToday;
     final on = _earliestOpen(memberId, today);
     final dated = _term(memberId, MemberTermKind.share, on, pct: pct);

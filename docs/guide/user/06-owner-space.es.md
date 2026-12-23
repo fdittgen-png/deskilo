@@ -1384,7 +1384,9 @@ Usted quiere que todos los que se unan empiecen con la misma suscripción y la m
 
 **Conviene saber**
 
-- Hasta que usted elija, los nuevos miembros empiezan al 100 % con las reservas bloqueadas una vez agotado el derecho.
+- Hasta que usted elija, quien se une por su cuenta empieza al 100 % con las reservas bloqueadas una vez agotado el derecho. En un espacio sin plazas que reservar empieza sin plan.
+- Ponga el porcentaje a 0 y se lee **Sin plan**: los nuevos miembros no pagan entonces ninguna cuota mensual.
+- Una persona que usted añade empieza sin plan, salvo que elija uno en el formulario.
 - La suscripción propia de cada miembro se fija después, en la página del miembro.
 
 **Véase también:** [La suscripción de un miembro](help:user.members.subscription)

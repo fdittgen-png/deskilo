@@ -6680,6 +6680,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billMonthRemaining => 'Ancora da pagare per il mese';
 
   @override
+  String get billNoPlan => 'Non ha alcun piano';
+
+  @override
   String get billOpenPositions => 'Voci in sospeso';
 
   @override
@@ -19831,6 +19834,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get financesYourCredit => 'Il suo credito';
 
   @override
+  String get firstPlanHelper =>
+      'La persona inizia con questo piano. Può cambiarlo in seguito.';
+
+  @override
   String get formErrorSummaryGoTo => 'Vai al primo problema';
 
   @override
@@ -28073,6 +28080,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa persona non ha ancora un account. Lei prenota, fattura e gestisce per conto suo; le consegni il profilo quando entra.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Profilo gestito creato. Il piano del $share attende un\'approvazione.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Revoca la consegna';
 
   @override
@@ -32291,6 +32303,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Niente scelto: i nuovi membri iniziano al 100 % e le prenotazioni si bloccano una volta esaurito il monte ore.';
 
   @override
+  String get newMemberDefaultsUnsetNoPlan =>
+      'Niente scelto: i nuovi membri iniziano senza piano.';
+
+  @override
   String get newMemberOverageBlocked => 'Bloccato una volta esaurito';
 
   @override
@@ -32312,6 +32328,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String newMemberSubscriptionValue(String percent) {
     return '$percent';
   }
+
+  @override
+  String get newMembersStartWithoutPlan => 'Iniziano senza piano.';
 
   @override
   String get nfcConfigChecking => 'Verifica…';
@@ -35431,6 +35450,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get planLevelLabel => 'Piano';
 
   @override
+  String planLevelMonth(String share, String amount) {
+    return '$share · $amount al mese';
+  }
+
+  @override
+  String planLevelMonthVat(String share, String amount) {
+    return '$share · $amount al mese, IVA inclusa';
+  }
+
+  @override
   String get planLevelTooltip => 'Piano';
 
   @override
@@ -35456,6 +35485,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get planNoSeats => 'Questo piano non ha ancora posti.';
+
+  @override
+  String get planNone => 'Nessun piano';
 
   @override
   String get planNowButton => 'Adesso';
@@ -59359,6 +59391,56 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get unblockAction => 'Sblocca';
+
+  @override
+  String get unchosenPlansClear => 'Togliere questi piani';
+
+  @override
+  String unchosenPlansCleared(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count persone non hanno più un piano.',
+      one: '1 persona non ha più un piano.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansExplain =>
+      'Queste persone hanno ricevuto un piano quando sono state aggiunte. Se toglie i piani, i mesi già fatturati restano invariati.';
+
+  @override
+  String unchosenPlansLine(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count persone hanno un piano che nessuno ha scelto: $amount al mese',
+      one: '1 persona ha un piano che nessuno ha scelto: $amount al mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unchosenPlansNotCleared => 'I piani ci sono ancora. Riprovi.';
+
+  @override
+  String get unchosenPlansSee => 'Vederli';
+
+  @override
+  String get unchosenPlansTitle => 'Piani che nessuno ha scelto';
+
+  @override
+  String unchosenPlansWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche attendono una decisione.',
+      one: '1 modifica attende una decisione.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get unitConversionAuthored => 'Scritta da lei';

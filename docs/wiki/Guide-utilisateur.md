@@ -2518,6 +2518,7 @@ Vous voulez savoir où en est le mois : ce que vous avez utilisé, ce que cela c
 **Bon à savoir**
 
 - Une matinée ou un après-midi réservé compte pour une demi-journée : vous pouvez donc voir des valeurs comme 0,5 jour.
+- Sans formule, la page indique **Vous n'avez pas de formule** et n'affiche ni montant mensuel ni demi-journées, seulement le solde et ce que vous avez utilisé.
 - La carte indique aussi la règle de votre formule. En paiement à l'usage, elle affiche toujours le tarif des jours en plus ; avec les deux autres règles, elle vous invite à demander à un administrateur ou à acheter un forfait une fois tous vos jours utilisés.
 - Une ligne marquée « en attente de validation » attend qu'une personne la confirme et n'est pas encore comptée.
 - Touchez l'icône PDF à côté du mois pour exporter la facture.
@@ -5665,7 +5666,9 @@ Vous voulez que chaque personne qui rejoint l'espace commence avec le même abon
 
 **Bon à savoir**
 
-- Tant que vous n'avez pas choisi, les nouveaux membres commencent à 100 % avec les réservations bloquées une fois le droit épuisé.
+- Tant que vous n'avez pas choisi, une personne qui rejoint l'espace d'elle-même commence à 100 %, avec les réservations bloquées une fois le droit épuisé. Dans un espace sans places à réserver, elle commence sans formule.
+- Mettez le pourcentage à 0 et il affiche **Aucune formule** : les nouveaux membres ne paient alors aucun montant mensuel.
+- Une personne que vous ajoutez vous-même commence sans formule, sauf si vous en choisissez une dans le formulaire.
 - L'abonnement propre à un membre se règle plus tard, sur la page du membre.
 
 **Voir aussi:** [L'abonnement d'un membre](#labonnement-dun-membre)
@@ -6219,6 +6222,7 @@ Vous voulez voir qui fait partie de votre espace, avec quelle formule, et ouvrir
 
 **Bon à savoir**
 
+- Quand des personnes ont une formule complète que personne n'a choisie, une ligne au-dessus de la liste indique leur nombre et le coût mensuel de ces formules. **Les voir** les nomme ; **Retirer ces formules** met fin aux formules. Les mois déjà facturés restent inchangés.
 - Une ligne affiche aussi des pastilles **max** et **à la fois** quand vous avez fixé une [limite de réservations](#limite-de-réservations) ou plus d'une [réservation simultanée](#réservations-simultanées).
 - Une tablette murale connectée en kiosque porte la mention **Appareil**, et une entreprise que vous gérez comme profil géré la mention **Entreprise**. Les filtres **Personnes**, **Appareils** et **Entreprises** au-dessus de la liste n'en montrent qu'une sorte à la fois.
 - Selon les fonctionnalités activées, la barre du haut (des boutons-icônes avec info-bulle) propose **Notifier tous les admins**, **Ajouter un profil géré** et, pour les propriétaires, **Inviter un membre** et **Facturation**.
@@ -6258,13 +6262,14 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 **Étapes**
 
 1. Dans [Membres et forfaits](https://fdittgen-png.github.io/deskilo/#/members), touchez **Ajouter un profil géré**.
-2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**.
+2. Renseignez l'identité de la personne et enregistrez. La page du membre porte alors une pastille **Géré**. Dans un espace qui réserve des places, **Formule** indique avec quoi la personne commence : **Aucune formule**, sauf si vous choisissez un niveau avec son prix par mois.
 3. Pour corriger les informations plus tard, ouvrez la page du membre et choisissez **Modifier l'identité**.
 4. Quand la personne est prête, choisissez **Remettre à la personne**. Cela crée un code personnel lié à ce profil.
 5. Vous avez changé d'avis avant l'utilisation du code ? Choisissez **Annuler la remise**.
 
 **Bon à savoir**
 
+- Si votre espace demande une approbation pour les changements de formule, une formule choisie ici l'attend aussi : jusque-là, la personne n'a pas de formule.
 - Celui qui utilise le code reprend le profil, avec ses réservations, ses factures et son abonnement, dès que vous approuvez l'adhésion.
 - Personne ne peut envoyer de message à un membre géré, puisque personne ne le lirait.
 - La fonctionnalité doit être activée dans [Fonctionnalités](#un-interrupteur-de-fonctionnalité).
