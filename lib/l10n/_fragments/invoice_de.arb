@@ -1120,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardSettle": "{count} zusammenfassen",
   "@wizardSettle": {

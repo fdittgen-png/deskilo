@@ -1120,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Nessun pagamento sul conto per ora",
-  "wizardCloseHint": "Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
+  "wizardCloseHint": "Un cliente con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
   "wizardCloseNone": "Niente da raggruppare, stralciare o rimborsare.",
   "wizardSettle": "Raggruppa {count}",
   "@wizardSettle": {
