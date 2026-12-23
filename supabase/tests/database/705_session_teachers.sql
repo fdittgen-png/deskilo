@@ -38,10 +38,11 @@ insert into public.session_practitioners (id, workspace_id, display_name, public
   (pg_temp.u(503), pg_temp.u(101), 'Chloé', '', true, now() - interval '1 day');
 
 select is(pg_temp.names(2), 'Ana', 'a member reads the name of the teacher who agreed to be shown');
-select is(pg_temp.names(1), 'Ana', 'the owner reads the same names on Classes');
+select is(pg_temp.names(1), 'Ana,Ben', 'the owner, who books for anyone, reads every teacher who still works here');
 select is(pg_temp.names(3), '', 'someone who is not a member of the business reads nothing');
 select is(pg_get_function_result('public.session_teachers_v1(uuid)'::regprocedure),
-          'TABLE(practitioner_id uuid, name text)', 'the name only: nothing else of a teacher is read');
+          'TABLE(practitioner_id uuid, name text, agreed boolean)',
+          'the name and whether the teacher agreed to be shown: nothing else of a teacher is read');
 select ok(not has_function_privilege('anon', 'public.session_teachers_v1(uuid)', 'execute'), 'an anonymous caller may not ask');
 
 select * from finish();

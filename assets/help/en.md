@@ -5003,7 +5003,7 @@ The people booked into a class, who came and who did not: check them in as they 
 1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers **Mine** only while you hold a room. The arrows move to another day.
 2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
-4. When someone comes without a booking, tap **Add a walk-in**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. Tap **Add and check in**: the person is booked into the session and checked in at once.
+4. When someone comes without a booking, or wants a place in a coming session, tap **Add a client**. Type at least two letters of their name and pick them, or tap **New client** and enter a **First name** and a **Last name**. The sheet says what happens now and what pays. Once the check-in is open, tap **Add and check in**: the person is booked and checked in at once. Before that, whoever books for clients taps **Book**; in a full class, **Add to the waiting list**.
 
 **Good to know**
 
@@ -5099,17 +5099,20 @@ Accept or decline the requests to join a class that wait for a decision, and set
 
 **Audience:** Member · Administrator · Owner
 
-A practitioner books an appointment for a client from the phone, in their own free times; staff book one with any practitioner.
+Staff book any client into a coming class, or an appointment with any practitioner; a practitioner books appointments for clients in their own free times.
 
 **Steps**
 
-1. Open **Roster** and tap **Book for a client** in the bar.
-2. Type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
-3. Under **What**, pick the service; under **With whom**, the practitioner.
-4. Pick a **Day**, then one of the **Free times**, and tap **Book**.
+1. Open **Roster** and tap **Book for a client** in the bar. The services stand under **Classes** and **Appointments**.
+2. For a class, tap it, then one of its coming dates: each shows how many places are taken. Pick the client, or tap **New client**, read what happens and what pays, then tap **Book**.
+3. For an appointment, type at least two letters of the client's name and pick them, or tap **New client** and enter a **First name** and a **Last name**.
+4. Under **What**, pick the service; under **With whom**, the practitioner. Pick a **Day**, then one of the **Free times**, and tap **Book**.
 
 **Good to know**
 
+- Booking a client into a class needs **Manage reservations of others** or **Manage services & packages**.
+- Before you book, the sheet names the pass or membership that pays, or the amount that stays open. A full class puts the client on the waiting list, which takes nothing from a pass.
+- A booking is not a visit: the client counts as present from the check-in on.
 - You need the right **Book appointments for my clients** to book with yourself as the practitioner, or **Manage reservations of others** or **Manage services & packages** to book with any practitioner. Nobody holds the first by default; an owner gives it through Role management.
 - With the right for your own clients, only you are offered under **With whom**, and the server refuses any other practitioner: "You can book only your own appointments."
 - The search shows names only, with the last time you had the client in a session. It shows no balance and no client record.
