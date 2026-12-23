@@ -8,6 +8,7 @@
 # A run stopped by the memory guard is tried once more in smaller bundles; its files are never started one by one.
 # Exit: 0 green, 1 red, 2 wrong use, 99 stopped twice by the memory guard (no verdict).
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"   # zsh hands a list of files on as one word
 set -u
 [[ -f scripts/test_shard_run.sh && -f tool/test_bundles.dart ]] || { echo "tests: run it from a DesKilo worktree" >&2; exit 2; }
 [[ $# -gt 0 ]] || { echo "usage: tests.sh <test file or folder>..." >&2; exit 2; }
