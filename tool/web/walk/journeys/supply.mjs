@@ -5,7 +5,8 @@
 // invoice, typed by hand, has two VAT rates and is corrected too.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, createBusiness, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+  addCustomer, createBusiness, creditInvoice, invoiceNumber, MORE, open, registerForVat, SAVE, signIn, switchOn,
+  typeCredit,
 } from '../ways.mjs';
 
 const CUSTOMER = 'Coworking Rivoli';
@@ -40,19 +41,11 @@ const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
 const PICKS_CUSTOMER = 'picks the customer of the second invoice';
 
-/** Opens the form for a credit note on the invoice that is open, and types [quantity] at the line [text]. */
-async function typeCredit(app, t, { text, quantity }) {
-  await app.tap(MORE, { nth: -1 }); // the list of invoices beside it has one of its own, further up
-  await app.tap(t('invoiceCreditNoteAction'));
-  await app.fill(text + ':', quantity); // "Ergonomic chair: up to 6 piece"
-}
-
 /** Credits [quantity] of the line [text] on the invoice that is open, and reads what that leaves. */
 async function credit(seller, t, { text, quantity, credited, owed }) {
-  await seller.step('credits ' + quantity + ' of "' + text + '"', async (app) => {
-    await typeCredit(app, t, { text, quantity });
-    await app.tap(t('invoiceCreditNoteSubmit'));
-    await app.see(t('invoiceCreditNoteIssued').split('{number}')[1].trim()); // "Credit note INV-… issued."
+  await creditInvoice(seller, t, {
+    text, quantity, label: t('creditCheckStillDue'), cents: owed,
+    issued: t('invoiceCreditNoteIssued').split('{number}')[1].trim(), // "Credit note INV-… issued."
   });
   // "€177.60 already settled, €3,559.20 still owed"
   const settled = fixedWords(t('invoicePagePartSettled'));
@@ -255,7 +248,7 @@ export default {
         await app.tap(invoiceNumber(1));
         await typeCredit(app, t, returned);
       },
-      button: t('invoiceCreditNoteSubmit'),
+      button: t('creditCheckAction'),
     });
     await credit(seller, t, returned);
     await signIn(buyer, t);
