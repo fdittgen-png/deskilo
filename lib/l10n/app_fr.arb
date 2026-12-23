@@ -9096,6 +9096,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} a modifié la réservation de {target}",
+  "eventReservationMovedBy": "{actor} a modifié une réservation : {before} devient {after}",
   "eventRoleDemote": "{actor} demande à retirer le rôle Administrateur·rice",
   "eventRoleGiven": "{actor} attribue le rôle {role} à {member}",
   "@eventRoleGiven": {
@@ -21260,6 +21261,7 @@
   "pushAllowAction": "Autoriser",
   "pushCancelledBody": "Une réservation a été retirée par un admin.",
   "pushCancelledTitle": "Réservation retirée",
+  "pushChangedBody": "Une de vos réservations a été modifiée.",
   "pushInvoiceIssuedBody": "Une nouvelle facture vous attend.",
   "pushMentionBody": "Vous avez été mentionné dans une conversation.",
   "pushMessageBody": "Vous avez un nouveau message.",
@@ -27447,6 +27449,7 @@
   "setupNotificationsEventMemberNote": "Un message ou une annonce",
   "setupNotificationsEventPendingRequest": "Une demande attend une décision",
   "setupNotificationsEventReservationCancelled": "Une réservation a été supprimée par quelqu’un d’autre",
+  "setupNotificationsEventReservationChanged": "Une réservation a été modifiée par quelqu’un d’autre",
   "setupNotificationsLeadFixed": "Le rappel d’arrivée apparaît {lead} avant le début d’une réservation.",
   "setupNotificationsLineHow": "{audience} : {channels}",
   "setupNotificationsPreviewPlace": "Bureau 4",

@@ -136,8 +136,10 @@ insert into listed (sig, tables, reason) values
    'writes or checks: books every floor of one building through space_rental_book_v2, returns the reservations'' ids and the total, or a refusal, under the billing right (command_actor, #4994)'),
   ('rental_charge_line(jsonb,reservation_charges)', 'reservations',
    'callable by the service role only: the invoice line of a rental, with its place and its time, for an invoice issued under the billing right'),
-  ('rental_charges_invoiced_v1(uuid,uuid)', 'reservations',
-   'the customers'' billing under the billing right: a rental on an invoice names its place, its time and the invoice'),
+  ('booking_change_told(reservations,uuid,uuid[])', 'reservations',
+   'callable by no client: writes into the event of a change who made it and what the booking was, returns nothing'),
+  ('mcp_op_cancel_reservation(mcp_call_context,jsonb)', 'reservations',
+   'callable by no client: reads the person''s own booking alone, for the invoice its rent stands on'),
   ('rental_charges_open_v1(uuid,uuid)', 'reservations',
    'the customers'' billing under the billing right: a rental to be invoiced names its place and its time'),
   ('reservation_charge_counts(reservation_charges)', 'reservations',
@@ -195,7 +197,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             join pg_temp.readers() r on r.sig = l.sig where r.applies), '',
   'no listed function applies the rules: it leaves the list');
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
-  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), public_availability_free_places(uuid,timestamp with time zone,timestamp with time zone,text,integer), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), session_room_place_clashes_v1(uuid,uuid), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
+  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_change_grant(uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), move_reservation(uuid,uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), public_availability_free_places(uuid,timestamp with time zone,timestamp with time zone,text,integer), rental_charges_invoiced_v1(uuid,uuid,uuid[]), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), session_room_place_clashes_v1(uuid,uuid), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
   'the readers that apply the rules');
 
 create function public.zz_fixture_place_reader(p_ws uuid) returns bigint language sql stable as
@@ -211,7 +213,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
+select ok((select count(*) from listed) = 77, 'the list holds 77 reasoned exceptions');
 
 select * from finish();
 rollback;

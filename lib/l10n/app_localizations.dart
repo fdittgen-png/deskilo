@@ -24691,6 +24691,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed the booking of {target}'**
   String eventReservationModified(String actor, String target);
 
+  /// Feed line when the desk changed somebody's booking: before and after are each a place with its day and times
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changed a booking: {before} is now {after}'**
+  String eventReservationMovedBy(String actor, String before, String after);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -60654,6 +60660,12 @@ abstract class AppLocalizations {
   /// **'Reservation removed'**
   String get pushCancelledTitle;
 
+  /// Push text when the desk changed the place or the times of somebody's booking
+  ///
+  /// In en, this message translates to:
+  /// **'One of your bookings was changed.'**
+  String get pushChangedBody;
+
   /// #3672 a new invoice told to its customer
   ///
   /// In en, this message translates to:
@@ -77232,6 +77244,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A booking was removed by someone else'**
   String get setupNotificationsEventReservationCancelled;
+
+  /// #3485 setupNotificationsEvent: the label for case 'reservation_changed'.
+  ///
+  /// In en, this message translates to:
+  /// **'A booking was changed by someone else'**
+  String get setupNotificationsEventReservationChanged;
 
   /// #2871 setup run steps: setupNotificationsLeadFixed
   ///

@@ -9096,6 +9096,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} hat die Reservierung von {target} geändert",
+  "eventReservationMovedBy": "{actor} hat eine Buchung geändert: {before} ist jetzt {after}",
   "eventRoleDemote": "{actor} beantragt, die Rolle Administrator:in zu entziehen",
   "eventRoleGiven": "{actor} gibt {member} die Rolle {role}",
   "@eventRoleGiven": {
@@ -21260,6 +21261,7 @@
   "pushAllowAction": "Erlauben",
   "pushCancelledBody": "Eine Reservierung wurde von einem Admin entfernt.",
   "pushCancelledTitle": "Reservierung entfernt",
+  "pushChangedBody": "Eine Ihrer Buchungen wurde geändert.",
   "pushInvoiceIssuedBody": "Eine neue Rechnung wartet auf Sie.",
   "pushMentionBody": "Sie wurden in einer Unterhaltung erwähnt.",
   "pushMessageBody": "Sie haben eine neue Nachricht.",
@@ -27447,6 +27449,7 @@
   "setupNotificationsEventMemberNote": "Eine Nachricht oder eine Ankündigung",
   "setupNotificationsEventPendingRequest": "Eine Anfrage wartet auf eine Entscheidung",
   "setupNotificationsEventReservationCancelled": "Eine Buchung wurde von jemand anderem entfernt",
+  "setupNotificationsEventReservationChanged": "Eine Buchung wurde von jemand anderem geändert",
   "setupNotificationsLeadFixed": "Die Check-in-Erinnerung erscheint {lead} vor Beginn einer Buchung.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Schreibtisch 4",

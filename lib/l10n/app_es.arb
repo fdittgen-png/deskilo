@@ -9096,6 +9096,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} modificó la reserva de {target}",
+  "eventReservationMovedBy": "{actor} ha cambiado una reserva: {before} ahora es {after}",
   "eventRoleDemote": "{actor} pide retirar el rol Administrador/a",
   "eventRoleGiven": "{actor} da el rol {role} a {member}",
   "@eventRoleGiven": {
@@ -21260,6 +21261,7 @@
   "pushAllowAction": "Permitir",
   "pushCancelledBody": "Un admin eliminó una reserva.",
   "pushCancelledTitle": "Reserva eliminada",
+  "pushChangedBody": "Se ha cambiado una de sus reservas.",
   "pushInvoiceIssuedBody": "Tiene una factura nueva.",
   "pushMentionBody": "Le han mencionado en una conversación.",
   "pushMessageBody": "Tiene un mensaje nuevo.",
@@ -27447,6 +27449,7 @@
   "setupNotificationsEventMemberNote": "Un mensaje o un anuncio",
   "setupNotificationsEventPendingRequest": "Una solicitud espera una decisión",
   "setupNotificationsEventReservationCancelled": "Otra persona eliminó una reserva",
+  "setupNotificationsEventReservationChanged": "Otra persona cambió una reserva",
   "setupNotificationsLeadFixed": "El recordatorio de registro aparece {lead} antes de que empiece una reserva.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Escritorio 4",

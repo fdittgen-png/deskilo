@@ -16174,6 +16174,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor ha modificato una prenotazione: $before ora è $after';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor chiede di revocare il ruolo Amministratore';
   }
@@ -39127,6 +39132,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pushCancelledTitle => 'Prenotazione rimossa';
 
   @override
+  String get pushChangedBody =>
+      'Una delle sue prenotazioni è stata modificata.';
+
+  @override
   String get pushInvoiceIssuedBody => 'La attende una nuova fattura.';
 
   @override
@@ -50128,6 +50137,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'Qualcun altro ha rimosso una prenotazione';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'Qualcun altro ha modificato una prenotazione';
 
   @override
   String setupNotificationsLeadFixed(String lead) {

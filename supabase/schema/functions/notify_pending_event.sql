@@ -18,6 +18,11 @@ begin
      and (tg_op = 'INSERT'
           or old.actor_member_id = old.subject_member_id) then
     v_kind := 'reservation_cancelled';
+  -- the desk changed the booking: only such a change carries where and when it stood before under this actor
+  elsif new.type = 'reservation' and new.action = 'modified' and new.payload ? 'moved_from'
+     and new.actor_member_id <> new.subject_member_id
+     and (tg_op = 'INSERT' or old.actor_member_id = old.subject_member_id) then
+    v_kind := 'reservation_changed';
   end if;
   if v_kind is not null then
     select * into v_cfg from public.push_config where id;

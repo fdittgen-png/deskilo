@@ -9096,6 +9096,7 @@
     "description": "Reservation deletion requests (#492)"
   },
   "eventReservationModified": "{actor} ha modificato la prenotazione di {target}",
+  "eventReservationMovedBy": "{actor} ha modificato una prenotazione: {before} ora è {after}",
   "eventRoleDemote": "{actor} chiede di revocare il ruolo Amministratore",
   "eventRoleGiven": "{actor} dà il ruolo {role} a {member}",
   "@eventRoleGiven": {
@@ -21260,6 +21261,7 @@
   "pushAllowAction": "Consenti",
   "pushCancelledBody": "Una prenotazione è stata rimossa da un admin.",
   "pushCancelledTitle": "Prenotazione rimossa",
+  "pushChangedBody": "Una delle sue prenotazioni è stata modificata.",
   "pushInvoiceIssuedBody": "La attende una nuova fattura.",
   "pushMentionBody": "È stato menzionato in una conversazione.",
   "pushMessageBody": "Ha un nuovo messaggio.",
@@ -27447,6 +27449,7 @@
   "setupNotificationsEventMemberNote": "Un messaggio o un annuncio",
   "setupNotificationsEventPendingRequest": "Una richiesta attende una decisione",
   "setupNotificationsEventReservationCancelled": "Qualcun altro ha rimosso una prenotazione",
+  "setupNotificationsEventReservationChanged": "Qualcun altro ha modificato una prenotazione",
   "setupNotificationsLeadFixed": "Il promemoria di check-in appare {lead} prima dell’inizio di una prenotazione.",
   "setupNotificationsLineHow": "{audience}: {channels}",
   "setupNotificationsPreviewPlace": "Scrivania 4",

@@ -21316,6 +21316,21 @@
       }
     }
   },
+  "eventReservationMovedBy": "{actor} changed a booking: {before} is now {after}",
+  "@eventReservationMovedBy": {
+    "description": "Feed line when the desk changed somebody's booking: before and after are each a place with its day and times",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "eventRoleDemote": "{actor} asks to take back the Administrator role",
   "@eventRoleDemote": {
     "description": "Feed line of a role-change event that removes admin",
@@ -51373,6 +51388,10 @@
   "@pushCancelledTitle": {
     "description": "Push title when an admin removed a reservation (#424)"
   },
+  "pushChangedBody": "One of your bookings was changed.",
+  "@pushChangedBody": {
+    "description": "Push text when the desk changed the place or the times of somebody's booking"
+  },
   "pushInvoiceIssuedBody": "A new invoice is waiting for you.",
   "@pushInvoiceIssuedBody": {
     "description": "#3672 a new invoice told to its customer"
@@ -64898,6 +64917,10 @@
   "setupNotificationsEventReservationCancelled": "A booking was removed by someone else",
   "@setupNotificationsEventReservationCancelled": {
     "description": "#3485 setupNotificationsEvent: the label for case 'reservation_cancelled'."
+  },
+  "setupNotificationsEventReservationChanged": "A booking was changed by someone else",
+  "@setupNotificationsEventReservationChanged": {
+    "description": "#3485 setupNotificationsEvent: the label for case 'reservation_changed'."
   },
   "setupNotificationsLeadFixed": "The check-in reminder appears {lead} before a booking starts.",
   "@setupNotificationsLeadFixed": {

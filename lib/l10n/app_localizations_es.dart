@@ -16150,6 +16150,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventReservationMovedBy(String actor, String before, String after) {
+    return '$actor ha cambiado una reserva: $before ahora es $after';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor pide retirar el rol Administrador/a';
   }
@@ -39047,6 +39052,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pushCancelledTitle => 'Reserva eliminada';
 
   @override
+  String get pushChangedBody => 'Se ha cambiado una de sus reservas.';
+
+  @override
   String get pushInvoiceIssuedBody => 'Tiene una factura nueva.';
 
   @override
@@ -50041,6 +50049,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get setupNotificationsEventReservationCancelled =>
       'Otra persona eliminó una reserva';
+
+  @override
+  String get setupNotificationsEventReservationChanged =>
+      'Otra persona cambió una reserva';
 
   @override
   String setupNotificationsLeadFixed(String lead) {

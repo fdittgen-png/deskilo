@@ -13,6 +13,7 @@
   "eventTypeAdjustment": "Rettifica",
   "eventReservationCreated": "{actor} ha prenotato {target}",
   "eventReservationModified": "{actor} ha modificato la prenotazione di {target}",
+  "eventReservationMovedBy": "{actor} ha modificato una prenotazione: {before} ora è {after}",
   "eventReservationCancelled": "{actor} ha annullato la prenotazione di {target}",
   "eventPaymentSubmitted": "{actor} ha registrato un pagamento di {amount}",
   "eventExpenseSubmitted": "{actor} ha inviato una spesa di {amount}",
@@ -20,6 +21,7 @@
   "pushPendingBody": "Qualcuno attende la sua conferma.",
   "pushCancelledTitle": "Prenotazione rimossa",
   "pushCancelledBody": "Una prenotazione è stata rimossa da un admin.",
+  "pushChangedBody": "Una delle sue prenotazioni è stata modificata.",
   "eventTypeReservationDelete": "Eliminazione prenotazione",
   "@eventTypeReservationDelete": {
     "description": "Reservation deletion requests (#492)"
