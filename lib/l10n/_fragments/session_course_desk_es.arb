@@ -1,0 +1,9 @@
+{
+  "@@locale": "es",
+  "rosterCourseOpen": "Curso: {course} · {price} pendiente por el curso completo",
+  "rosterCoursePaid": "Curso: {course} · {paid}",
+  "rosterCourseCharge": "Cobrar este curso",
+  "rosterCourseOwedTitle": "Cursos cancelados, aún pendientes",
+  "rosterCourseSettleLost": "La respuesta no ha llegado: no se sabe si este curso está pagado. Puede volver a intentarlo, nada se cobra dos veces.",
+  "rosterCourseCannotInvoice": "Este curso aún no se puede facturar. Falta: {what}."
+}
