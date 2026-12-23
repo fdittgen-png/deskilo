@@ -78,12 +78,6 @@ class ProjectsScreen extends ConsumerWidget {
               onPressed: () => ref.invalidate(projectBookProvider(w)),
               icon: const Icon(Icons.refresh),
             ),
-            IconButton(
-              key: const ValueKey('projects-schedule-event'),
-              tooltip: l10n.projectsScheduleEvent,
-              onPressed: book == null ? null : () => create(ProjectKind.event),
-              icon: const Icon(Icons.event_outlined),
-            ),
             pageBarAction(
               key: const ValueKey('projects-new'),
               label: l10n.projectsNew,
@@ -99,7 +93,11 @@ class ProjectsScreen extends ConsumerWidget {
               builder: (context, id) => ListDetailScaffold(
                 id: 'projects',
                 paneStore: ref.watch(paneWidthStoreProvider),
-                list: _Body(workspaceId: w, contacts: contacts),
+                list: _Body(
+                  workspaceId: w,
+                  contacts: contacts,
+                  onNewEvent: book == null ? null : () => create(ProjectKind.event),
+                ),
                 selected: recordBesideList(context) ? id : null,
                 onClose: () => closeRecord(context, Routes.moneyProjects),
                 onMove: (id) => moveToRecord(context, Routes.moneyProjects, id),
@@ -115,10 +113,13 @@ class ProjectsScreen extends ConsumerWidget {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.workspaceId, required this.contacts});
+  const _Body({required this.workspaceId, required this.contacts, required this.onNewEvent});
 
   final String workspaceId;
   final ProjectContacts contacts;
+
+  /// Plans an event on one of the projects; null until they were read.
+  final VoidCallback? onNewEvent;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,6 +129,19 @@ class _Body extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // worded, and over the list rather than in the bar, where a phone has no room for a second name
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm, top: AppSpacing.xs),
+            child: TextButton.icon(
+              key: const ValueKey('projects-schedule-event'),
+              onPressed: onNewEvent,
+              icon: const Icon(Icons.event_outlined),
+              label: Text(l10n.projectsScheduleEvent),
+            ),
+          ),
+        ),
         if (contacts.partial)
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),

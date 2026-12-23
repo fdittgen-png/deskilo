@@ -48944,7 +48944,7 @@
   "@projectsKindEvent": {
     "description": "Kind of project entry: a scheduled event."
   },
-  "projectsKindPartner": "Partner",
+  "projectsKindPartner": "Person",
   "@projectsKindPartner": {
     "description": "Kind of project entry: a partner (supplier) working on the project."
   },
@@ -49075,7 +49075,7 @@
   "@projectsReviewInvoice": {
     "description": "Button that opens the sales invoice made from a project entry."
   },
-  "projectsScheduleEvent": "Schedule event",
+  "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },

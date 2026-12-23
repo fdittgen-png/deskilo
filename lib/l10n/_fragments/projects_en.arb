@@ -28,7 +28,7 @@
   "@projectsNew": {
     "description": "Button that opens the editor of a new project."
   },
-  "projectsScheduleEvent": "Schedule event",
+  "projectsScheduleEvent": "New event",
   "@projectsScheduleEvent": {
     "description": "Button that opens the editor of a scheduled event on a project."
   },
@@ -103,7 +103,7 @@
   "@projectsKindPurchase": {
     "description": "Kind of project entry: a purchase from a supplier."
   },
-  "projectsKindPartner": "Partner",
+  "projectsKindPartner": "Person",
   "@projectsKindPartner": {
     "description": "Kind of project entry: a partner (supplier) working on the project."
   },

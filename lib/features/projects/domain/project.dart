@@ -19,7 +19,7 @@ enum ProjectKind {
   final String wire;
 
   /// The kinds a person adds to an open project, in the order offered.
-  static const added = [time, sale, purchase, partner];
+  static const added = [time, sale, purchase, partner, event];
 
   /// The entry kind the server named [wire], or null for one this app does
   /// not know.

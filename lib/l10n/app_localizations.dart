@@ -57825,7 +57825,7 @@ abstract class AppLocalizations {
   /// Kind of project entry: a partner (supplier) working on the project.
   ///
   /// In en, this message translates to:
-  /// **'Partner'**
+  /// **'Person'**
   String get projectsKindPartner;
 
   /// Kind of record: a project (editor title).
@@ -57974,7 +57974,7 @@ abstract class AppLocalizations {
   /// Button that opens the editor of a scheduled event on a project.
   ///
   /// In en, this message translates to:
-  /// **'Schedule event'**
+  /// **'New event'**
   String get projectsScheduleEvent;
 
   /// Button choosing the optional start time that shows billable time on the calendar.

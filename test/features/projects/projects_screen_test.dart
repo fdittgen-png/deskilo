@@ -53,6 +53,32 @@ void main() {
     expect(find.text('Website'), findsOneWidget);
   });
 
+  testWidgets('a project offers a time, a sale, a purchase, a person and an event; the event is on this project', (
+    tester,
+  ) async {
+    final door = FakeProjectDoor(projects: [project(), project(id: 'p-2', title: 'Shop')]);
+    await pumpProjects(tester, door, at: '/money/projects/p-1');
+    for (final chip in ['+ Time', '+ Sale', '+ Purchase', '+ Person', '+ Event']) {
+      expect(find.text(chip), findsOneWidget);
+    }
+    await tester.tap(find.text('+ Event'));
+    await settle(tester);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('project-field-project')), matching: find.text('Website')),
+      findsOneWidget,
+    );
+  });
+
+  for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
+    testWidgets('a new event is offered in words at ${size.width.round()} px', (tester) async {
+      await pumpProjects(tester, FakeProjectDoor(), size: size);
+      expect(find.text('New event').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('New event'));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('project-field-project')), findsOneWidget);
+    });
+  }
+
   testWidgets('an entry says its time in hours; a sale has none', (tester) async {
     await pumpProjects(
       tester,

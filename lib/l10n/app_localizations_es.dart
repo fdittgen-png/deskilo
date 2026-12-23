@@ -37262,7 +37262,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsKindEvent => 'Evento';
 
   @override
-  String get projectsKindPartner => 'Socio';
+  String get projectsKindPartner => 'Persona';
 
   @override
   String get projectsKindProject => 'Proyecto';
@@ -37347,7 +37347,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectsReviewInvoice => 'Revisar factura';
 
   @override
-  String get projectsScheduleEvent => 'Programar evento';
+  String get projectsScheduleEvent => 'Nuevo evento';
 
   @override
   String get projectsShowOnCalendar => 'Mostrar en el calendario (opcional)';
