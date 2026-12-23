@@ -4,6 +4,7 @@
 // beside her, and Ada, who owns the studio, organises it: she welcomes the people and gives no service. Emil has no class,
 // no appointment and no room at that time. Nobody is paid or owed anything more for it. Its next date can be booked and has
 // a roster, still empty, so that every page that names the leaders of a class shows the three of them.
+import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
@@ -28,6 +29,7 @@ const demoStudioThursdayLeaders = [
 ];
 
 /// Its next date among the classes that can be booked and on the rosters.
+@visibleForTesting
 const demoStudioLedClassId = 'demo-studio-thursday-mat';
 
 /// When it is, how long it lasts and how many places it has, as the timetable says.
@@ -38,6 +40,7 @@ List<SessionLeader> demoLeadersOfSession(String sessionId) =>
     sessionId == demoStudioLedClassId ? demoStudioThursdayLeaders : const [];
 
 /// The start of its next date seen on [today]: the first Thursday after it, on the studio's clock.
+@visibleForTesting
 DateTime demoStudioLedClassStart(DateTime today) {
   final ahead = (DateTime.thursday - today.weekday - 1) % DateTime.daysPerWeek + 1;
   return tz.TZDateTime(
