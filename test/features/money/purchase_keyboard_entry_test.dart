@@ -6,6 +6,8 @@
 // before anything is saved), Enter to save. No tap, no pointer.
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/presentation/widgets/purchases_sheet.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
@@ -132,6 +134,42 @@ void main() {
     expect(saved.originalDate, day);
     expect(saved.dueOn, DateTime(2030, 3));
     expect(find.byKey(const ValueKey('purchase-save')), findsNothing);
+  });
+
+  testWidgets('the invoice date starts today, and an empty one is said at its field', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = _Recording();
+    final today = DateTime(2030, 2, 3);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          purchaseRepositoryProvider.overrideWithValue(repo),
+          clockProvider.overrideWithValue(FixedClock(today)),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(child: PurchasesView(workspaceId: 'ws', canCapture: true)),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('purchase-add-bill')));
+    await tester.pumpAndSettle();
+    final invoice = find.byKey(const ValueKey('purchase-invoice-date'));
+    expect(tester.widget<AppDateField>(invoice).value, today);
+    await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '12');
+    await tester.enterText(invoice, '');
+    await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
+    await tester.tap(find.byKey(const ValueKey('purchase-save')));
+    await tester.pumpAndSettle();
+    expect(repo.saved, isNull);
+    final l10n = AppLocalizations.of(tester.element(invoice))!;
+    expect(find.descendant(of: invoice, matching: find.text(l10n.dateFieldRequired)), findsOneWidget);
   });
 
   testWidgets('an unreadable date or amount keeps the dialog, saying why', (
