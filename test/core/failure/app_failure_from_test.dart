@@ -6,7 +6,9 @@ import 'dart:io';
 
 import 'package:deskilo/core/cache/read_failure.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/app_failure_from.dart';
+import 'package:deskilo/core/data/server_error.dart' show serverErrorCode;
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
@@ -70,6 +72,74 @@ void main() {
       'refused': TraceLevel.warn,
       'lost': TraceLevel.warn,
     });
+  });
+
+  // every code of the two groups by name, not read from the set under test
+  for (final code in const [
+    PgCode.queryCanceled,
+    PgCode.tooManyConnections,
+    PgCode.pgrstNoConnection,
+    PgCode.pgrstInternalConnection,
+    PgCode.pgrstSchemaCacheConnection,
+    PgCode.pgrstPoolTimeout,
+  ]) {
+    test('$code: the server stopped and undid everything, a transport failure that says so', () async {
+      final f = appFailureFrom(PostgrestException(message: 'stopped', code: code, details: 'connection refused'));
+      expect(
+        f,
+        isA<TransportFailure>()
+            .having((t) => t.code, 'code', code)
+            .having((t) => t.nothingDone, 'nothing done', isTrue)
+            .having((t) => t.status, 'status', isNull),
+      );
+      expect(serverErrorCode(f), code, reason: 'the converted failure still names its code');
+      final out = await runCommand<int>(() async => throw PostgrestException(message: 'stopped', code: code));
+      expect(out, isA<CommandUnreached<int>>().having((u) => u.nothingDone, 'nothing done', isTrue));
+      final look = lookUnreached<int>(PostgrestException(message: 'stopped', code: code));
+      expect(look.nothingDone, isFalse, reason: 'a look that was stopped says nothing about the write it looked for');
+      expect(look.failure, isA<TransportFailure>().having((t) => t.code, 'code', code));
+    });
+  }
+
+  for (final code in const [
+    PgCode.adminShutdown,
+    PgCode.crashShutdown,
+    PgCode.cannotConnectNow,
+    '08000',
+    '08003',
+    '08006',
+    '08001',
+    '08004',
+    '08007',
+  ]) {
+    test('$code: the connection broke, a transport failure whose outcome is unknown', () async {
+      final f = appFailureFrom(PostgrestException(message: 'gone', code: code));
+      expect(
+        f,
+        isA<TransportFailure>()
+            .having((t) => t.code, 'code', code)
+            .having((t) => t.nothingDone, 'nothing done', isFalse),
+      );
+      final out = await runCommand<int>(() async => throw PostgrestException(message: 'gone', code: code));
+      expect(out, isA<CommandUnreached<int>>().having((u) => u.nothingDone, 'nothing done', isFalse));
+    });
+  }
+
+  test('a code that only resembles the two groups stays the refusal it is; no other failure says nothing was done', () {
+    for (final code in const [
+      '57000',
+      PgCode.objectNotInPrerequisiteState,
+      PgCode.uniqueViolation,
+      PgCode.featureNotSupported,
+      '080060',
+      '08',
+    ]) {
+      expect(appFailureFrom(PostgrestException(message: 'no', code: code)), isA<Refusal>(), reason: code);
+    }
+    for (final e in const [PostgrestException(message: 'Bad gateway', code: '502'), SocketException('down')]) {
+      expect(CommandUnreached<int>(appFailureFrom(e)).nothingDone, isFalse, reason: '$e');
+    }
+    expect(const CommandUnreached<int>(Defect('bug')).nothingDone, isFalse);
   });
 
   test('a command answers done, refused or unreached', () async {

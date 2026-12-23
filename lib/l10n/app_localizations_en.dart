@@ -17192,6 +17192,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get failureServerNoAnswer =>
+      'The server did not answer. We do not know whether it was saved. Look before you try again.';
+
+  @override
+  String get failureServerTooSlow =>
+      'The server was too slow and stopped. Nothing was saved. Try again.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Kept on this device only: your account cannot save this place.';
 

@@ -26815,6 +26815,18 @@ abstract class AppLocalizations {
   /// **'{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.'**
   String failureCauseUnknown(String what, String url, String email);
 
+  /// The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. We do not know whether it was saved. Look before you try again.'**
+  String get failureServerNoAnswer;
+
+  /// The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The server was too slow and stopped. Nothing was saved. Try again.'**
+  String get failureServerTooSlow;
+
   /// Shown as a text in personal space card (me).
   ///
   /// In en, this message translates to:

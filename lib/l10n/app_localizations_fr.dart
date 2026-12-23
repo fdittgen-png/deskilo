@@ -17399,6 +17399,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get failureServerNoAnswer =>
+      'Le serveur n\'a pas répondu. Nous ne savons pas si l\'enregistrement a eu lieu. Vérifiez avant de réessayer.';
+
+  @override
+  String get failureServerTooSlow =>
+      'Le serveur a été trop lent et s\'est arrêté. Rien n\'a été enregistré. Réessayez.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Gardé sur cet appareil uniquement : votre compte ne peut pas enregistrer ce lieu.';
 

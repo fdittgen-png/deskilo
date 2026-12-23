@@ -3,6 +3,7 @@
 // #4405 -- the one issue attempt of the invoice screen and of the conversion of an accepted quote: a document is checked, issued once
 // under one request, an answer that did not come is looked for under THAT request, and nothing the server refused stands.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_attempt.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
@@ -73,6 +74,55 @@ void main() {
     final again = await attempt.lookAgain();
     expect(again, isA<CommandUnreached<String>>());
     expect(attempt.isUnknown, isTrue);
+  });
+
+  /// The answer of a server that was too slow and undid everything.
+  const tooSlow = CommandUnreached<String>(
+    TransportFailure('stopped', code: PgCode.queryCanceled, nothingDone: true),
+  );
+
+  test('a server too slow to issue did nothing: nothing to look for, the document stands, the next tap sends the same request', () async {
+    await attempt.check(() async => _checked());
+    final ids = <String>[];
+    final out = await attempt.issue(send: (id) async { ids.add(id); return tooSlow; }, look: (id, u) async => u);
+    expect(out, same(tooSlow));
+    expect(attempt.stopped, isTrue);
+    expect(attempt.isUnknown, isFalse, reason: 'it is certain that nothing was issued');
+    expect(await attempt.lookAgain(), isNull);
+    expect(attempt.basis, 'draft-1');
+    expect(attempt.document?.ready, isTrue);
+    expect(attempt.busy, isFalse);
+    final stoppedWhileSending = <bool>[];
+    await attempt.issue(
+      send: (id) async { ids.add(id); stoppedWhileSending.add(attempt.stopped); return const CommandDone('inv'); },
+      look: (id, u) async => u,
+    );
+    expect(ids[1], ids[0], reason: 'the same request, sent again by the person');
+    expect(stoppedWhileSending, [false], reason: 'the notice leaves with the next tap');
+    expect(attempt.stopped, isFalse);
+  });
+
+  test('an edit or a new check clears that the server was too slow', () async {
+    Future<void> stop() async {
+      await attempt.check(() async => _checked());
+      await attempt.issue(send: (id) async => tooSlow, look: (id, u) async => u);
+      expect(attempt.stopped, isTrue);
+    }
+
+    await stop();
+    attempt.edited();
+    expect(attempt.stopped, isFalse);
+    await stop();
+    await attempt.check(() async => _checked());
+    expect(attempt.stopped, isFalse);
+  });
+
+  test('a look that was stopped leaves the write unknown', () async {
+    await attempt.check(() async => _checked());
+    await attempt.issue(send: (id) async => const CommandUnreached<String>(Defect('lost')), look: (id, u) async => tooSlow);
+    await attempt.lookAgain();
+    expect(attempt.isUnknown, isTrue);
+    expect(attempt.stopped, isFalse);
   });
 
   test('a refusal is a definite no: the checked document no longer stands and the facts it names are kept', () async {

@@ -22959,6 +22959,14 @@
       }
     }
   },
+  "failureServerNoAnswer": "The server did not answer. We do not know whether it was saved. Look before you try again.",
+  "@failureServerNoAnswer": {
+    "description": "The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again."
+  },
+  "failureServerTooSlow": "The server was too slow and stopped. Nothing was saved. Try again.",
+  "@failureServerTooSlow": {
+    "description": "The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved."
+  },
   "favoriteKeptOnDeviceRefused": "Kept on this device only: your account cannot save this place.",
   "@favoriteKeptOnDeviceRefused": {
     "description": "Shown as a text in personal space card (me)."

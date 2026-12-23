@@ -17375,6 +17375,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get failureServerNoAnswer =>
+      'Der Server hat nicht geantwortet. Wir wissen nicht, ob gespeichert wurde. Sehen Sie nach, bevor Sie es noch einmal versuchen.';
+
+  @override
+  String get failureServerTooSlow =>
+      'Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Nur auf diesem Gerät gespeichert: Ihr Konto kann diesen Ort nicht speichern.';
 

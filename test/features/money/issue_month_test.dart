@@ -3,6 +3,7 @@
 // #3587 R1-e -- the month is issued customer by customer, each ONCE; the
 // report says what each one ended as, and a retry touches only those that
 // did not end well.
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
 import 'package:deskilo/features/money/application/issue_month.dart';
@@ -10,6 +11,7 @@ import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_money.dart';
 
@@ -21,9 +23,15 @@ class _Lossy extends FakeInvoiceActionCommands {
   final Set<String> lose = {};
   final List<String> sent = [];
 
+  /// Members the server is too slow for: it stops and undoes everything.
+  final Set<String> stop = {};
+
   @override
   Future<String> createInvoiceOnce(InvoiceIssueCommand c) async {
     sent.add('${c.memberId}:${c.requestId}');
+    if (stop.contains(c.memberId)) {
+      throw const PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
+    }
     final id = await super.createInvoiceOnce(c);
     if (lose.contains(c.memberId)) {
       throw const JsonShapeException('rpc', 'id', 'String', 'null');
@@ -130,6 +138,32 @@ void main() {
     expect(actions.sent.length, before.length + 1, reason: 'only anna again');
     expect(actions.sent.last, startsWith('anna:req-'));
     expect(retried.issued, ['ben'], reason: 'ben stays as he was');
+    expect(repo.invoices, hasLength(2));
+  });
+
+  test('a customer the server was too slow for is not looked for; the retry sends the SAME request again', () async {
+    actions.stop.add('anna');
+    final report = await issueMonth(
+      issuance: issuance,
+      workspaceId: 'ws-1',
+      period: '2026-10',
+      members: {'anna': InvoiceKind.usage, 'ben': InvoiceKind.full},
+      requestId: id,
+    );
+    expect(report.stopped, ['anna']);
+    expect(report.unknown, isEmpty, reason: 'it is certain that nothing was issued');
+    expect(report.refused, isEmpty);
+    expect(report.notDone, ['anna']);
+    expect(report.issued, ['ben']);
+    expect(actions.sent, ['anna:req-1', 'ben:req-2']);
+
+    final still = await retryNotDone(issuance: issuance, report: report, requestId: id);
+    expect(still.stopped, ['anna']);
+    actions.stop.clear();
+    final retried = await retryNotDone(issuance: issuance, report: still, requestId: id);
+    expect(actions.sent, ['anna:req-1', 'ben:req-2', 'anna:req-1', 'anna:req-1']);
+    expect(retried.allIssued, isTrue);
+    expect(retried.lines['anna']?.attempt.kind, InvoiceKind.usage);
     expect(repo.invoices, hasLength(2));
   });
 

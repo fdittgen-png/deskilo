@@ -110,9 +110,10 @@ class MonthResultView extends ConsumerWidget {
     final lines = <ResultLine>[];
     final fixes = <Widget?>[];
     for (final id in report.notDone) {
-      final lost = report.unknown.contains(id);
-      final reason = lost
+      final reason = report.unknown.contains(id)
           ? (text: l10n.invoiceMonthUnknown, missing: const <String>[])
+          : report.stopped.contains(id)
+          ? (text: l10n.failureServerTooSlow, missing: const <String>[])
           : _reasonOf(l10n, id);
       final askOwner = !mayFixBusiness && reason.missing.isNotEmpty && reason.missing.every(isBusinessEssential);
       lines.add((
@@ -143,11 +144,11 @@ class MonthResultView extends ConsumerWidget {
     ),
   };
 
-  /// Retry is for those the server refused or whose answer was lost; a
-  /// request a validator declined is not asked again.
+  /// Retry is for those the server refused, was too slow for, or whose answer
+  /// was lost; a request a validator declined is not asked again.
   Widget? _retry(AppLocalizations l10n) {
-    if (report.refused.isEmpty && report.unknown.isEmpty) return null;
-    final onlyLost = report.refused.isEmpty;
+    final onlyLost = report.refused.isEmpty && report.stopped.isEmpty;
+    if (onlyLost && report.unknown.isEmpty) return null;
     return FilledButton.tonal(
       key: const ValueKey('invoice-month-retry'),
       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),

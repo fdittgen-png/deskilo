@@ -43,6 +43,10 @@ final class IssueAttempt<C, T> {
   /// An issue whose answer did not come: the only thing offered is [lookAgain].
   CommandUnreached<T>? unknown;
 
+  /// The server was too slow for the last issue and undid it: nothing was issued, the checked document still stands, and the next
+  /// [issue] sends the same request. The next edit, check or issue clears it.
+  bool stopped = false;
+
   String? _requestId;
   LookIssue<T>? _look;
 
@@ -61,6 +65,7 @@ final class IssueAttempt<C, T> {
     missing = const [];
     refusal = null;
     checkUnreached = false;
+    stopped = false;
     _requestId = null;
     onChanged();
   }
@@ -70,6 +75,7 @@ final class IssueAttempt<C, T> {
     busy = true;
     refusal = null;
     checkUnreached = false;
+    stopped = false;
     onChanged();
     final outcome = await run();
     busy = false;
@@ -98,9 +104,10 @@ final class IssueAttempt<C, T> {
     if (basis == null) return null;
     final id = _requestId ??= newRequestId();
     _look = look;
+    stopped = false;
     busy = true;
     onChanged();
-    return _settle(await send(id));
+    return _settle(await send(id), sent: true);
   }
 
   /// Reads the receipt of the request that was sent: the document it made, or the same unknown answer.
@@ -111,10 +118,11 @@ final class IssueAttempt<C, T> {
     if (u == null || id == null || look == null) return null;
     busy = true;
     onChanged();
-    return _settle(await look(id, u));
+    return _settle(await look(id, u), sent: false);
   }
 
-  CommandOutcome<T> _settle(CommandOutcome<T> outcome) {
+  /// Keeps what [outcome] says of the issue: [sent] for the answer to the issue itself, not for one to a look at its receipt.
+  CommandOutcome<T> _settle(CommandOutcome<T> outcome, {required bool sent}) {
     busy = false;
     switch (outcome) {
       case CommandRefused(refusal: final r):
@@ -124,6 +132,10 @@ final class IssueAttempt<C, T> {
         missing = keysOf(r);
         document = null;
         basis = null;
+      // a look that was stopped says nothing about the issue it looked for
+      case CommandUnreached(nothingDone: true) when sent:
+        unknown = null;
+        stopped = true;
       case CommandUnreached():
         unknown = outcome;
       case CommandDone() || CommandHeld():

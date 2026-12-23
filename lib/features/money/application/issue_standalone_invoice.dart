@@ -94,7 +94,7 @@ class StandaloneIssuance {
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'standalone receipt unreadable',
           error: e, stackTrace: st);
-      return CommandUnreached(appFailureFrom(e));
+      return lookUnreached(e);
     }
   }
 }

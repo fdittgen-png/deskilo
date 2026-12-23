@@ -12,6 +12,7 @@ import 'dart:io' show SocketException;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
 
 import '../cache/read_failure.dart';
+import '../codes/pg_code.dart';
 import '../failure/app_failure.dart';
 import '../trace/trace_logger.dart';
 import '../validation/pending_validation.dart';
@@ -23,6 +24,10 @@ final _httpStatus = RegExp(r'^\d{3}$');
 ///
 /// - A three-digit code is the gateway's HTTP status: a transport failure (a
 ///   502 or 504 says nothing about the commit).
+/// - A code that says the server stopped and undid everything
+///   ([PgCode.undidEverything]), or that the connection to its database broke
+///   ([PgCode.connectionBroke]): a transport failure too, the first with
+///   [TransportFailure.nothingDone].
 /// - An answer the server sent with its own message is a [Refusal].
 /// - A [StateError] is a local refusal raised before anything was sent.
 /// - A lost socket, a timeout, an authentication fetch that did not answer:
@@ -42,6 +47,10 @@ AppFailure appFailureFrom(Object error) {
   if (code != null && _httpStatus.hasMatch(code)) {
     return TransportFailure(error, status: int.parse(code));
   }
+  final nothingDone = PgCode.undidEverything.contains(code);
+  if (nothingDone || PgCode.connectionBroke(code)) {
+    return TransportFailure(error, code: code, nothingDone: nothingDone);
+  }
   final message = serverErrorMessage(error);
   if (message != null && !isAuthTransportError(error)) {
     return Refusal(code: code, message: message, details: serverErrorDetails(error), cause: error);
@@ -54,6 +63,14 @@ AppFailure appFailureFrom(Object error) {
     _ => Defect(error),
   };
 }
+
+/// What a failed LOOK for an earlier write answers: not reached, and never
+/// [CommandUnreached.nothingDone]. The server that stopped the look undid the
+/// look; the write it was looking for may stand.
+CommandUnreached<T> lookUnreached<T>(Object error) => CommandUnreached(switch (appFailureFrom(error)) {
+  TransportFailure(nothingDone: true, :final cause, :final code) => TransportFailure(cause, code: code),
+  final failure => failure,
+});
 
 /// Runs [action] and answers with its outcome: done, refused (definite), or
 /// not reached. An error of the app is answered as [CommandUnreached] with a

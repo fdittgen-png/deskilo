@@ -20,6 +20,7 @@ import '../../../../core/time/business_day.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/time/workspace_calendar.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -240,8 +241,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
       case CommandRefused(:final refusal):
         setState(() => _leaseMissing = rentedFloorRefusalOf(refusal)?.rule == RentedFloorRule.notLeased);
         return rentalRefusalText(l10n, refusal, place: target.name, format: format);
-      case CommandHeld() || CommandUnreached():
+      case CommandHeld():
         return l10n.bookChartRefused;
+      case CommandUnreached(:final failure):
+        return serverAnswerText(l10n, failure) ?? l10n.bookChartRefused;
     }
   }
 
@@ -273,8 +276,10 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
         };
         final day = rentalSeriesRefusedDay(refusal.details);
         return day == null ? why : l10n.spaceRentalSeriesRefused(rentalDaysText(format, [day]), why);
-      case CommandHeld() || CommandUnreached():
+      case CommandHeld():
         return l10n.bookChartRefused;
+      case CommandUnreached(:final failure):
+        return serverAnswerText(l10n, failure) ?? l10n.bookChartRefused;
     }
   }
 

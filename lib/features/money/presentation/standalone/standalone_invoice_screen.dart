@@ -383,6 +383,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           actionLabel: l.standaloneInvoiceLookAgain,
           onAction: _attempt.busy ? null : _look,
         )
+      else if (_attempt.stopped)
+        InlineBanner(
+          key: const ValueKey('standalone-stopped'),
+          icon: Icons.error_outline,
+          text: l.failureServerTooSlow,
+        )
       else if (_attempt.refused || _attempt.checkUnreached)
         InlineBanner(
           key: const ValueKey('standalone-missing'),

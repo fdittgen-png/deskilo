@@ -13,8 +13,9 @@ import '../../domain/invoice_missing.dart';
 import 'invoice_unknown_outcome_dialog.dart';
 
 /// Sends [attempt] once and tells the person what is true: issued, held for
-/// validation, refused in the server's words, or UNKNOWN — in which case the
-/// dialog offers only to look for the invoice, never to send it again.
+/// validation, refused in the server's words, stopped by a server that was too
+/// slow (nothing was issued), or UNKNOWN — in which case the dialog offers only
+/// to look for the invoice, never to send it again.
 /// Returns whether the invoice is known to exist (the caller refreshes).
 /// #3853 — [afterIssue] runs once the invoice exists, in the same flow: it
 /// keeps the invoice's original.
@@ -26,7 +27,7 @@ Future<bool> runInvoiceIssue(
 }) async {
   final l10n = context.l10n;
   var outcome = await issuance.issue(attempt);
-  if (outcome is CommandUnreached<String>) {
+  if (outcome is CommandUnreached<String> && !outcome.nothingDone) {
     if (!context.mounted) return false;
     final found = await showInvoiceUnknownOutcomeDialog(
       context,
@@ -53,7 +54,7 @@ Future<bool> runInvoiceIssue(
       );
       AppSnack.error(context, invoiceRefusalText(l10n, refusal));
     case CommandUnreached():
-      break;
+      AppSnack.error(context, l10n.failureServerTooSlow);
   }
   return false;
 }

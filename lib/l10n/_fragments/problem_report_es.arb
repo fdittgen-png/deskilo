@@ -1,4 +1,6 @@
 {
   "@@locale": "es",
-  "failureCauseUnknown": "{what} La aplicación no ha podido determinar la causa. Si vuelve a ocurrir, notifíquelo en {url} o escriba a {email}."
+  "failureCauseUnknown": "{what} La aplicación no ha podido determinar la causa. Si vuelve a ocurrir, notifíquelo en {url} o escriba a {email}.",
+  "failureServerTooSlow": "El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.",
+  "failureServerNoAnswer": "El servidor no ha respondido. No sabemos si se ha guardado. Compruébelo antes de intentarlo de nuevo."
 }

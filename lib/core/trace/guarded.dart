@@ -13,6 +13,7 @@ import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
 import 'refusal_text.dart';
+import 'server_answer_text.dart';
 import 'trace_logger.dart';
 import 'workspace_context_not_ready.dart';
 
@@ -108,9 +109,11 @@ Future<bool> runGuarded(
       final stockLink = isTransientNetworkFailure(e) ? null : refusalLinkOf(e);
       AppSnack.error(
         context,
-        isTransientNetworkFailure(e)
-            ? (l10n.errorOffline)
-            : knownRefusalText(l10n, e) ?? errorText,
+        // a server that stopped names itself: the details of its answer may read like a lost connection
+        serverAnswerText(l10n, e) ??
+            (isTransientNetworkFailure(e)
+                ? l10n.errorOffline
+                : knownRefusalText(l10n, e) ?? errorText),
         action: stockLink == null
             ? null
             : SnackBarAction(label: l10n.refusalOpenStock, onPressed: () => context.go(stockLink)),
@@ -122,8 +125,8 @@ Future<bool> runGuarded(
 
 /// #5136 -- the sentence [runGuarded] shows for [error], for a place that says
 /// it itself (a form's problem line, a sheet's own result): held for
-/// validation, the reference it needs not ready, no connection, a refusal the
-/// server worded, else [otherwise].
+/// validation, the reference it needs not ready, a server that was too slow or
+/// went away, no connection, a refusal the server worded, else [otherwise].
 String guardedFailureText(
   AppLocalizations l10n,
   Object error, {
@@ -132,6 +135,8 @@ String guardedFailureText(
   if (error is PendingValidationException) return l10n.validationSentForApproval;
   final unready = _notReadyText(error);
   if (unready != null) return unready(l10n);
+  final answer = serverAnswerText(l10n, error);
+  if (answer != null) return answer;
   if (isTransientNetworkFailure(error)) return l10n.errorOffline;
   return knownRefusalText(l10n, error) ?? otherwise;
 }

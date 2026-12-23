@@ -89,7 +89,7 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
       requestId: _requestId!,
     );
     var outcome = await settlements.settle(attempt);
-    if (outcome is CommandUnreached<String> && mounted) {
+    if (outcome is CommandUnreached<String> && !outcome.nothingDone && mounted) {
       var current = outcome;
       final resolved = await showCommandUnknownDialog<CommandOutcome<String>>(
         context,
@@ -117,7 +117,8 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
         // A definite refusal committed nothing: the next try is a new act.
         _attemptKey = null;
       }
-      AppSnack.error(context, l10n.workspaceGenericError);
+      final stopped = outcome is CommandUnreached<String> && outcome.nothingDone;
+      AppSnack.error(context, stopped ? l10n.failureServerTooSlow : l10n.workspaceGenericError);
       return;
     }
     ref

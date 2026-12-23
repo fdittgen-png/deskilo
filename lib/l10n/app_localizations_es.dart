@@ -17310,6 +17310,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get failureServerNoAnswer =>
+      'El servidor no ha respondido. No sabemos si se ha guardado. Compruébelo antes de intentarlo de nuevo.';
+
+  @override
+  String get failureServerTooSlow =>
+      'El servidor ha tardado demasiado y se ha detenido. No se ha guardado nada. Inténtelo de nuevo.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Guardado solo en este dispositivo: su cuenta no puede guardar este lugar.';
 

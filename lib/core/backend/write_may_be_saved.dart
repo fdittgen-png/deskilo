@@ -6,10 +6,11 @@ import '../failure/app_failure.dart';
 import 'connection_outcome.dart';
 
 /// Whether a write that failed with [error] may be saved all the same: the server's answer was lost, or it came and
-/// could not be read. A refusal the server worded is never one of them.
+/// could not be read. A refusal the server worded is never one of them, nor a server that stopped and undid everything.
 bool writeMayBeSaved(Object error) =>
     leftOutcomeUnknown(error) ||
     switch (appFailureFrom(error)) {
+      TransportFailure(nothingDone: true) => false,
       TransportFailure() || Unreadable() => true,
       Refusal() || Defect() => false,
     };

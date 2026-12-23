@@ -147,7 +147,7 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
         direct: true,
       );
       var outcome = await issuance.issue(attempt);
-      if (outcome is CommandUnreached<String> && mounted) {
+      if (outcome is CommandUnreached<String> && !outcome.nothingDone && mounted) {
         var current = outcome;
         final resolved = await showCommandUnknownDialog<CommandOutcome<String>>(
           context,
@@ -175,10 +175,13 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
         case CommandHeld():
           _requestIds.remove(item.memberId);
           AppSnack.info(context, l10n.validationSentForApproval);
-        case CommandUnreached():
+        case CommandUnreached(:final nothingDone):
           // Retained: the next "issue all" sends the SAME id, which replays
           // the constituent if it did commit.
-          AppSnack.error(context, l10n.wizardIssueFailed(item.memberName));
+          AppSnack.error(
+            context,
+            [l10n.wizardIssueFailed(item.memberName), if (nothingDone) l10n.failureServerTooSlow].join(' '),
+          );
       }
     }
     ref

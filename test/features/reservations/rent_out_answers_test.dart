@@ -192,6 +192,21 @@ void main() {
     }
   });
 
+  testWidgets('a server too slow to rent it out says that nothing was saved; one that went away, that it is not known', (tester) async {
+    var code = PgCode.queryCanceled;
+    await _open(tester, _Rentals(refuse: (_, _, _) => throw PostgrestException(message: 'stopped', code: code)));
+    await _rentOut(tester);
+    expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+    expect(find.text(_en.bookChartRefused), findsNothing);
+    code = PgCode.adminShutdown;
+    await tester.tap(_key('space-rent-out-confirm'));
+    await _frames(tester);
+    expect(
+      find.text('The server did not answer. We do not know whether it was saved. Look before you try again.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('someone who may not change the rented rooms reads the reason and is offered no way there', (tester) async {
     await _open(tester, _Rentals(refuse: _notLeased));
     await _rentOut(tester);

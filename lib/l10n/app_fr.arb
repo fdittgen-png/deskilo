@@ -9664,6 +9664,8 @@
   "exportValueNameWorkspace": "Espace de travail",
   "failedPartNotShown": "Cette partie n'a pas pu être affichée. Revenez en arrière et ouvrez-la de nouveau.",
   "failureCauseUnknown": "{what} L'application n'a pas pu en déterminer la cause. Si cela se reproduit, signalez-le sur {url} ou écrivez à {email}.",
+  "failureServerNoAnswer": "Le serveur n'a pas répondu. Nous ne savons pas si l'enregistrement a eu lieu. Vérifiez avant de réessayer.",
+  "failureServerTooSlow": "Le serveur a été trop lent et s'est arrêté. Rien n'a été enregistré. Réessayez.",
   "favoriteKeptOnDeviceRefused": "Gardé sur cet appareil uniquement : votre compte ne peut pas enregistrer ce lieu.",
   "favoriteKeptOnDeviceUnreachable": "Gardé sur cet appareil uniquement : votre compte n’a pas pu être joint. Réessayez plus tard.",
   "featureAccessorySupplements": "Suppléments d'accessoires",

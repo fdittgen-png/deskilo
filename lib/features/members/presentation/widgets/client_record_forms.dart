@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/server_answer_text.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -22,7 +23,7 @@ import '../../providers/client_record_providers.dart';
 /// The sentence for a command that did not complete; null when it did.
 String? _outcomeText(AppLocalizations l10n, CommandOutcome<Object?> outcome) => switch (outcome) {
   CommandDone() || CommandHeld() => null,
-  CommandUnreached() => l10n.clientRecordNotReached,
+  CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? l10n.clientRecordNotReached,
   CommandRefused() => switch (ClientRecordCommands.refusalOf(outcome)) {
     ClientRecordRefusal.closed => l10n.clientRecordsClosed,
     ClientRecordRefusal.changed => l10n.clientRecordChanged,

@@ -283,6 +283,7 @@ class _InvoiceFromDocumentState
   /// What the document says about a check or an issue that did not go through, in its own words.
   String? _said(AppLocalizations l10n, InvoiceFromDocumentWords words) =>
       _source.refusalText(l10n, _attempt.refusal?.cause) ??
+      (_attempt.stopped ? l10n.failureServerTooSlow : null) ??
       (_attempt.checkUnreached ? words.unreached : null);
 
   @override
