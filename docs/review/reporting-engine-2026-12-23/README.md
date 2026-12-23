@@ -27,7 +27,7 @@ It was written fast to find out whether the new design holds. Its rules and chec
 | `proto_picture.dart` | reads back what a page of a PDF draws, with the element each piece belongs to |
 | `proto_xml.dart`, `proto_pdf.dart` | copies of the two files of the engine, with ids, marks and the new spacing |
 | `design_probe.dart` | the checks P1 to P8 and the times: `design_probe.out.txt`, 8 hold |
-| `bands_probe.dart` | all 40 different shipped band designs, turned and printed: `bands_probe.out.txt` |
+| `bands_probe.dart` | all 40 different shipped band designs, turned and printed with full, long and empty data: `bands_probe.out.txt`, 118 of 120 prints say the same words in the same order |
 | `ui/zz_probe_picture_test.dart` | the same page drawn by Flutter and by the PDF: `picture.out.txt`, `page_compare.png` (left the PDF, right the screen) |
 
 ## Running them

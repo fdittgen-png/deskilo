@@ -340,8 +340,8 @@ class _Box {
   /// A gap that collapses: never first, never last, never twice.
   static List<LayoutElement> _gaps(List<LayoutElement> all) {
     bool gap(LayoutElement e) => e is LayoutSpacer && designProps[e]?['collapse'] == 'true';
-    // a text without a word prints nothing: it takes no room and does not part two gaps
-    bool nothing(LayoutElement e) => e is LayoutText && e.text.trim().isEmpty && designProps[e]?['h'] == null;
+    // a text without a word and a table without a row print nothing: they take no room and do not part two gaps
+    bool nothing(LayoutElement e) => e is LayoutTable && e.rows.isEmpty || e is LayoutText && e.text.trim().isEmpty && designProps[e]?['h'] == null;
     final out = <LayoutElement>[];
     for (final e in all.where((e) => !nothing(e))) { if (!gap(e) || out.isNotEmpty && !gap(out.last)) out.add(e); }
     while (out.isNotEmpty && gap(out.last)) { out.removeLast(); }

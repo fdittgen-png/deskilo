@@ -103,6 +103,6 @@ HOLDS  P6  every element knows its box on every page it reaches
          measured: 41 boxes; the item table: [page 2 from 8.0 to 11.3 mm, page 3 from 8.0 to 11.3 mm]
 HOLDS  P7  what a page draws is known by element, so an element can follow the mouse exactly as it prints
          measured: 328 of 340 pieces belong to an element; the rest is the window, the page number and the watermark
-TIME  filling, laying out, writing and reading back: one page 12.2 ms, three pages 57.3 ms
+TIME  filling, laying out, writing and reading back: one page 13.9 ms, three pages 45.2 ms
 
 8 hold, 0 do not

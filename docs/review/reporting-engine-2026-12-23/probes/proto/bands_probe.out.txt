@@ -1,13 +1,10 @@
 40 different designs, 160 zones, 1348 elements; 5 zones keep <markup>
-113 prints of 120 with the same words in the same order, 13237 words
-496 words stand at another x (middle cells, now in line), 526 closer by whole gaps of 8 pt, 20 at another height
+118 prints of 120 with the same words in the same order, 13237 words
+496 words stand at another x (middle cells, now in line), 526 closer by whole gaps of 8 pt, 0 at another height
 agreement/verbose: another order from the 169th of 208/208 words, at the end of a page
 workspace_configuration/professional: the body stays <markup>
 workspace_configuration/professional: nothing is printed today, the body is empty (E46)
 general_ledger/professional: the body stays <markup>
 trial_balance/professional: the body stays <markup>
 journals/professional: the body stays <markup>
-bank_reconciliation/professional: nothing is printed today, the body is empty (E46)
-delivery_note/professional: nothing is printed today, the body is empty (E46)
 customer_statement/professional: the body stays <markup>
-stock_expiry/professional: nothing is printed today, the body is empty (E46)
