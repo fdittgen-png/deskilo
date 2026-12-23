@@ -5,9 +5,10 @@
 -- and the feature off are refused; a second rental of the same time is refused by the place; a repeated request is
 -- answered once; the customer rents a second place at the same time (one place at a time is a member's own rule, not
 -- a customer's). A place on a rented floor is refused with one code and a reason for each cause, and is rented out once
--- the floor is the business's own. Rolled back.
+-- the floor is the business's own. A series rents the same place out weekly or monthly in one request: the taken dates are
+-- left out and answered, any other refusal books nothing and names its date. Rolled back.
 begin;
-select plan(24);
+select plan(54);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004690' || lpad(n::text, 4, '0'))::uuid;
@@ -146,6 +147,136 @@ select is((select count(*)::int from public.reservations where office_id = pg_te
 delete from public.room_rentals where id = pg_temp.u(314);
 update public.levels set kind = 'own' where id = pg_temp.u(311);
 select is(pg_temp.rented_floor(417, '2027-04-12', 312), 'booked', 'and it is rented out once the floor is the business''s own');
+
+-- ── a series: weekly or monthly until a day, all or nothing apart from the taken dates ──
+insert into public.desks (id, workspace_id, office_id, name, x, y, w, h) values
+  (pg_temp.u(321), pg_temp.u(101), pg_temp.u(302), 'Table', 0, 0, 5, 5);
+insert into public.seats (id, workspace_id, desk_id, name, x, y) values (pg_temp.u(322), pg_temp.u(101), pg_temp.u(321), 'S1', 1, 1);
+-- a second business of a stranger, for a person who has no right here
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values (pg_temp.u(3), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rental4690-3@example.test', '',
+        now(), now(), now());
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+values (pg_temp.u(102), 'Elsewhere', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(3),
+        '{"placeBooking": true, "billingCustomers": true, "spaceRental": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
+  (pg_temp.u(203), pg_temp.u(102), pg_temp.u(3), true, true, 'active', '2026-01-01');
+
+-- Person n rents office out to the customer from starts to ends, repeated until the last day: the answer, or the code, the
+-- refused date, the reason and the bound of the refusal. The preview answers the same for the dates alone.
+create function pg_temp.series(n int, req int, office int, starts text, ends text, pattern text, until date,
+                               customer int default 204, preview boolean default false) returns jsonb language plpgsql as $f$
+declare v jsonb; v_detail text; v_id text := '00000000-0000-4000-8000-00004690';
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', v_id || lpad(n::text, 4, '0'), 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  if preview then
+    v := public.space_rental_series_preview_v1((v_id || '0101')::uuid, 'office', (v_id || lpad(office::text, 4, '0'))::uuid,
+      starts::timestamptz, null, null, ends::timestamptz, pattern, until);
+  else
+    v := public.space_rental_book_series_v1((v_id || '0101')::uuid, (v_id || lpad(req::text, 4, '0'))::uuid,
+      (v_id || lpad(customer::text, 4, '0'))::uuid, 'office', (v_id || lpad(office::text, 4, '0'))::uuid,
+      starts::timestamptz, null, null, ends::timestamptz, pattern, until);
+  end if;
+  reset role;
+  return v;
+exception when others then
+  get stacked diagnostics v_detail = pg_exception_detail;
+  reset role;
+  v := case when v_detail like '{%' then v_detail::jsonb else '{}'::jsonb end;
+  return jsonb_build_object('refused', concat_ws(' | ', sqlstate, v ->> 'series_date', v ->> 'reason', v ->> 'dates'));
+end $f$;
+create function pg_temp.rentals(office int) returns int language sql as $$
+  select count(*)::int from public.reservations r where r.office_id = pg_temp.u(office) and r.rented and r.status = 'reserved';
+$$;
+
+-- three of the 24 Tuesdays are taken: the office itself, a seat in it, and the whole floor
+insert into public.reservations (workspace_id, member_id, office_id, seat_id, level_id, starts_at, ends_at, status) values
+  (pg_temp.u(101), pg_temp.u(201), pg_temp.u(302), null, null, '2027-01-19 11:00+01', '2027-01-19 13:00+01', 'reserved'),
+  (pg_temp.u(101), pg_temp.u(202), null, pg_temp.u(322), null, '2027-02-16 09:00+01', '2027-02-16 11:00+01', 'reserved'),
+  (pg_temp.u(101), pg_temp.u(201), null, null, pg_temp.u(301), '2027-04-06 08:00+02', '2027-04-06 18:00+02', 'reserved');
+create temp table tuesdays as
+  select pg_temp.series(1, null, 302, '2027-01-05 10:00+01', '2027-01-05 12:00+01', 'weekly', '2027-06-15', preview => true) as seen,
+         null::jsonb as booked;
+select is((select count(*)::int from jsonb_array_elements((select seen -> 'dates' from tuesdays))), 24,
+          'the list before saving holds 24 Tuesdays');
+select is(pg_temp.rentals(302), 0, 'and books none of them');
+update tuesdays set booked = pg_temp.series(1, 501, 302, '2027-01-05 10:00+01', '2027-01-05 12:00+01', 'weekly', '2027-06-15');
+select is(pg_temp.rentals(302), 21, 'a series of 24 Tuesdays with 3 taken makes 21 rentals');
+select is((select booked -> 'taken' from tuesdays), '["2027-01-19", "2027-02-16", "2027-04-06"]'::jsonb,
+          'the answer lists the taken dates');
+select is((select jsonb_agg(d ->> 'day' order by d ->> 'day') from tuesdays, jsonb_array_elements(seen -> 'dates') d
+            where (d ->> 'taken')::boolean), (select booked -> 'taken' from tuesdays),
+          'which are the ones the list named before');
+select is((select (booked ->> 'amount_cents')::int from tuesdays), 21 * 6000, 'the answer adds up the booked dates');
+select is((select sum((d ->> 'amount_minor')::int)::int from tuesdays, jsonb_array_elements(seen -> 'dates') d), 21 * 6000,
+          'and the list named the same amount');
+select is((select count(*)::int from public.reservation_charges c join public.reservations r on r.id = c.reservation_id
+            where r.office_id = pg_temp.u(302) and r.starts_at > '2027-01-01' and c.amount_cents = 6000 and c.reversed_at is null), 21,
+          'each date has its own charge');
+select is((select array_agg(distinct to_char(r.starts_at at time zone 'Europe/Paris', 'Dy HH24:MI')) from public.reservations r
+            where r.office_id = pg_temp.u(302) and r.rented and r.status = 'reserved'), array['Tue 10:00'],
+          'ten o''clock stays ten o''clock over the clock change');
+select is((select count(*)::int from public.reservations r where r.office_id = pg_temp.u(302) and r.rented and r.series_id is not null),
+          0, 'a rental carries no series of a member''s, which its own commands would act on');
+select ok(not (select seen::text from tuesdays) ~ (pg_temp.u(201)::text || '|' || pg_temp.u(202)::text || '|member'),
+          'the list does not say who booked a taken date');
+
+-- the same request again, and the same id for another one
+select is((pg_temp.series(1, 501, 302, '2027-01-05 10:00+01', '2027-01-05 12:00+01', 'weekly', '2027-06-15') -> 'reservations'),
+          (select booked -> 'reservations' from tuesdays), 'the same request again answers the first result');
+select is(pg_temp.rentals(302), 21, 'and books nothing');
+select is(pg_temp.series(1, 501, 302, '2027-01-05 10:00+01', '2027-01-05 12:00+01', 'weekly', '2027-06-22') ->> 'refused', 'DKG30',
+          'the same request id with another last day is refused');
+
+-- one date cancelled leaves the others
+update public.reservations set status = 'cancelled' where office_id = pg_temp.u(302) and rented and starts_at = '2027-01-12 10:00+01';
+select is(pg_temp.rentals(302), 20, 'cancelling one date leaves the others');
+select is((select count(*)::int from public.reservation_charges c join public.reservations r on r.id = c.reservation_id
+            where r.office_id = pg_temp.u(302) and r.starts_at > '2027-01-01' and c.reversed_at is null), 20,
+          'and gives back only its own charge');
+
+-- the end of a month, the bounds, and who may
+select is((select jsonb_agg(d ->> 'day') from jsonb_array_elements(pg_temp.series(1, 502, 303, '2027-08-31 10:00+02',
+            '2027-08-31 11:00+02', 'monthly', '2027-11-30') -> 'reservations') d),
+          '["2027-08-31", "2027-09-30", "2027-10-31", "2027-11-30"]'::jsonb,
+          'the 31st of a month without one is its last day');
+select is(jsonb_array_length(pg_temp.series(1, 503, 303, '2028-01-04 10:00+01', '2028-01-04 11:00+01', 'weekly', '2029-02-20')
+            -> 'reservations'), 60, 'sixty dates are booked');
+select is(pg_temp.series(1, 504, 303, '2028-01-05 10:00+01', '2028-01-05 11:00+01', 'weekly', '2029-02-28') ->> 'refused', 'DKK34 | 60',
+          'sixty-one are refused with the bound');
+select is(pg_temp.series(1, 505, 303, '2027-01-05 10:00+01', '2027-01-05 11:00+01', 'weekly', '2027-01-04') ->> 'refused',
+          'DKK41 | series_until_before_start', 'a last day before the first is refused');
+select is(pg_temp.series(1, 506, 303, '2027-01-04 10:00+01', '2027-01-12 10:00+01', 'weekly', '2027-02-01') ->> 'refused',
+          'DKK41 | 2027-01-11 | series_dates_overlap', 'a rental longer than a week does not repeat every week');
+select is(pg_temp.series(1, 507, 303, '2028-01-04 10:00+01', '2028-01-04 11:00+01', 'weekly', '2028-01-18') ->> 'refused',
+          '23P01 | series_all_taken', 'a series without one free date is refused');
+select is(pg_temp.series(2, 508, 303, '2027-02-02 10:00+01', '2027-02-02 11:00+01', 'weekly', '2027-02-16') ->> 'refused', 'DKN01',
+          'a finance reader rents no series out');
+select is(pg_temp.series(3, null, 303, '2027-02-02 10:00+01', '2027-02-02 11:00+01', 'weekly', '2027-02-16', preview => true)
+            ->> 'refused', 'DKN01', 'and a person of another business does not see which dates are taken');
+select is(pg_temp.series(1, 509, 303, '2027-02-02 10:00+01', '2027-02-02 11:00+01', 'weekly', '2027-02-16', customer => 205)
+            ->> 'refused', 'DKK39', 'an archived customer is refused');
+
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u(304), pg_temp.u(101), pg_temp.u(301), 'Unpriced', 40, 0, 10, 10);
+select is(pg_temp.series(1, 512, 304, '2027-02-02 10:00+01', '2027-02-02 11:00+01', 'weekly', '2027-02-16') ->> 'refused',
+          'DKK38 | 2027-02-02 | space_rental_no_fee', 'a date without a price refuses the series and is named');
+select is((select count(*)::int from public.reservations r where r.office_id = pg_temp.u(304)), 0, 'and nothing is booked');
+
+-- a lease that ends in the middle refuses the whole series and names the date it does not cover
+update public.levels set kind = 'external' where id = pg_temp.u(311);
+insert into public.room_rentals (id, workspace_id, office_id, supplier_id, available_from, available_until, currency, status)
+values (pg_temp.u(314), pg_temp.u(101), pg_temp.u(312), pg_temp.u(313), '2027-04-10', '2027-05-31', 'EUR', 'active');
+-- open to every active member: a billing customer without an account is in no room's audience, a member billed as a business is
+update public.room_rentals set audience_all = true where id = pg_temp.u(314);
+insert into public.billing_parties (member_id, workspace_id, company) values (pg_temp.u(202), pg_temp.u(101), 'Member SARL');
+select is(pg_temp.series(1, 510, 312, '2027-05-18 10:00+02', '2027-05-18 12:00+02', 'weekly', '2027-06-15', customer => 202) ->> 'refused',
+          'DKK48 | 2027-06-01 | no_longer_available', 'a lease that ends before one of the dates refuses the series and names it');
+select is((select count(*)::int from public.reservations r where r.office_id = pg_temp.u(312) and r.starts_at > '2027-05-01'), 0,
+          'and the dates before it are not booked either');
+select is(pg_temp.series(1, 511, 301, '2027-07-06 10:00+02', '2027-07-06 12:00+02', 'weekly', '2027-07-20') ->> 'refused', 'DKK41',
+          'a place that is not one of this business is refused');
 
 select * from finish();
 rollback;
