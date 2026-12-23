@@ -141,6 +141,17 @@ void main() {
         const InvoiceStatus(InvoiceStatusKind.partlyPaid, 4000),
       );
       expect(
+        _status(
+          _r(
+            stage: ReceivableStage.partlyPaid,
+            open: 4000,
+            due: DateTime(2026, 11, 10),
+          ),
+        ),
+        const InvoiceStatus(InvoiceStatusKind.dueToday, 4000),
+        reason: 'on the due day: the day, and what is left',
+      );
+      expect(
         _kind(_r(stage: ReceivableStage.partlyPaid, open: 4000, due: _late)),
         InvoiceStatusKind.late,
       );

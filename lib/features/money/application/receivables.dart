@@ -263,8 +263,8 @@ enum InvoiceStatusKind {
 }
 
 /// An invoice's status: its kind, the number its sentence names (days for
-/// dueIn and the late kinds, the open amount for partlyPaid, the paid one for
-/// settledWithCredit; 0 otherwise) and the reminder level for
+/// dueIn and the late kinds, the open amount for partlyPaid and for a partly
+/// paid dueToday, the paid one for settledWithCredit; 0 otherwise) and the reminder level for
 /// [InvoiceStatusKind.lateReminderSent].
 @immutable
 class InvoiceStatus {
@@ -348,8 +348,12 @@ InvoiceStatus invoiceStatusOf(Receivable r, DateTime today) {
     return InvoiceStatus(InvoiceStatusKind.late, -days);
   }
   // Said before "partly paid", as lateness is: today is the last day in time.
+  // What is left of a partly paid one goes with it, so the words say both.
   if (due == DueState.dueToday && r.dueDateSet) {
-    return const InvoiceStatus(InvoiceStatusKind.dueToday);
+    return InvoiceStatus(
+      InvoiceStatusKind.dueToday,
+      r.stage == ReceivableStage.partlyPaid ? r.openMinor : 0,
+    );
   }
   if (r.stage == ReceivableStage.partlyPaid) {
     return InvoiceStatus(InvoiceStatusKind.partlyPaid, r.openMinor);

@@ -122,6 +122,8 @@ class InvoiceSummaryCard extends StatelessWidget {
               StatusChip(
                 label: statusWordsOf(l, format, r, status, today),
                 tone: statusToneOf(status.kind),
+                // Due today with a part paid is long: it wraps, never cut.
+                whole: true,
               ),
             ],
           ),
