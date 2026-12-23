@@ -222,9 +222,10 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   /// the month again. A read that fails issues nothing either, and says so with Try again.
   Future<bool> _stillAsReviewed() async {
     final l10n = context.l10n;
+    final ticked = [for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId];
     final InvoicingOverview now;
     try {
-      now = await ref.refresh(invoicingOverviewProvider.future);
+      now = await overviewAtIssue(ref, widget.workspaceId, widget.period, ticked);
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'month review read failed', error: e, stackTrace: st);
       if (mounted) {
@@ -247,7 +248,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
       reviewed: {for (final e in widget.entries) e.memberId: line(e)},
       currentPeriod: now.period,
       current: {for (final e in now.toInvoice) e.memberId: line(e)},
-      ticked: [for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId],
+      ticked: ticked,
     );
     if (!change.periodMoved && change.changed.isEmpty) return true;
     AppSnack.error(context, l10n.invoiceMonthChangedSinceReview);

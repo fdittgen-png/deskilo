@@ -10,12 +10,15 @@ import 'dart:async';
 
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/issue_invoice.dart';
 import 'package:deskilo/features/money/application/issue_month.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_flow.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_result.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +47,9 @@ class _Repo extends DemoMoney {
   /// A read held until the test lets it answer.
   final Map<String, Completer<void>> held = {};
 
+  /// What each customer's month comes to, for the tests that read the month itself; none fails that read.
+  final Map<String, int> bills = {};
+
   @override
   DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
   late final _invoiceQueries = _RepoInvoiceQueries(this);
@@ -66,7 +72,21 @@ class _RepoInvoiceQueries extends DemoInvoiceQueries {
     if (_o.failing.contains(memberId)) throw StateError('offline');
     return _o.missing[memberId] ?? const [];
   }
+
+  @override
+  Future<({List<InvoiceLine> lines, int totalCents})> previewInvoice({
+    required String workspaceId,
+    required String memberId,
+    required String period,
+  }) async {
+    final cents = _o.bills[memberId] ?? (throw StateError('offline'));
+    return (lines: [InvoiceLine(label: 'Desk', amountCents: cents)], totalCents: cents);
+  }
 }
+
+/// A customer of the business, for the tests that read the month itself.
+Member _customer(String id) =>
+    Member(id: id, workspaceId: 'ws-1', userId: 'u-$id', isAdmin: false, isOwner: false, status: MemberStatus.active);
 
 void main() {
   late _Repo repo;
@@ -106,6 +126,7 @@ void main() {
     Future<void> Function()? onFixBusiness,
     List<ToInvoiceEntry> entries = _entries,
     FakeWorkspaceRepository? workspace,
+    bool readsMonth = false,
   }) async {
     await pumpApp(
       tester,
@@ -113,6 +134,8 @@ void main() {
       Consumer(
         builder: (context, ref, _) {
           ref.watch(authStateProvider);
+          // As the invoicing page under the flow does: its answer is the one the month was reviewed with.
+          if (readsMonth) ref.watch(invoicingOverviewProvider);
           return InvoiceMonthFlow(
             period: '2026-10',
             entries: entries,
@@ -130,10 +153,14 @@ void main() {
           money: repo,
           auth: FakeAuthRepository.signedIn(),
           workspace: workspace ?? FakeWorkspaceRepository.withWorkspace(),
+          clock: readsMonth ? FixedClock(DateTime.utc(2026, 11, 3, 12)) : null,
         ),
-        invoicingOverviewProvider.overrideWith(
-          (ref) async => (period: nowPeriod, toInvoice: nowEntries ?? entries, open: const <OpenInvoiceEntry>[], unchecked: const <String>{}),
-        ),
+        if (readsMonth)
+          workspaceMembersProvider.overrideWith((ref) async => [for (final e in entries) _customer(e.memberId)])
+        else
+          invoicingOverviewProvider.overrideWith(
+            (ref) async => (period: nowPeriod, toInvoice: nowEntries ?? entries, open: const <OpenInvoiceEntry>[], unchecked: const <String>{}),
+          ),
       ],
     );
     await _settle(tester);
@@ -224,6 +251,35 @@ void main() {
       await _settle(tester);
       expect(repo.invoices, hasLength(1));
       expect(find.textContaining('This month changed since you opened it'), findsNothing);
+    });
+
+    testWidgets('the bills are kept between two reads, and asked again at Issue: a charge entered since is seen', (tester) async {
+      repo.bills.addAll({'anna': 12000, 'ben': 4550});
+      await pump(tester, readsMonth: true);
+      repo.bills['anna'] = 15000;
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, isEmpty, reason: 'the person reviewed €120.00');
+      expect(find.textContaining('This month changed since you opened it'), findsOneWidget);
+    });
+
+    testWidgets('the same bills at Issue: the month is issued', (tester) async {
+      repo.bills.addAll({'anna': 12000, 'ben': 4550});
+      await pump(tester, readsMonth: true);
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, hasLength(2));
+    });
+
+    testWidgets('a bill that cannot be read at Issue is a failed read with Try again, not a changed month', (tester) async {
+      repo.bills.addAll({'anna': 12000, 'ben': 4550});
+      await pump(tester, readsMonth: true);
+      repo.bills.remove('anna');
+      await tester.tap(_key('invoice-month-issue'));
+      await _settle(tester);
+      expect(repo.invoices, isEmpty);
+      expect(find.textContaining('This month changed since you opened it'), findsNothing);
+      expect(_key('invoice-month-review-retry'), findsOneWidget);
     });
   });
 
