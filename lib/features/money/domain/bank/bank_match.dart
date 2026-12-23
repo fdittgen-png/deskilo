@@ -149,9 +149,7 @@ class _OpenIndex {
     if (!matchable) return const [];
     final candidates = byCurrency[line.currency] ?? const <OpenInvoice>[];
     if (candidates.isEmpty) return const [];
-    final reference = line.reference.isNotEmpty
-        ? line.reference
-        : structuredReferenceIn(line.remittance) ?? '';
+    final reference = _referenceOf(line);
     final found = <String, BankMatchSuggestion>{};
     void add(OpenInvoice invoice, BankMatchBasis basis) => found.putIfAbsent(
       invoice.id,
@@ -167,8 +165,7 @@ class _OpenIndex {
         if (i.currency == line.currency) add(i, basis);
       }
     }
-    final text = '${line.remittance} ${line.reference} ${line.endToEndId}'
-        .toUpperCase();
+    final text = _textOf(line);
     for (final i in candidates) {
       final n = numbers[i.id];
       if (n != null && _names(text, n)) add(i, BankMatchBasis.invoiceNumber);
@@ -185,7 +182,6 @@ class _OpenIndex {
       if (i.dueCents == line.amountCents &&
           !issued.isBefore(earliest) &&
           !issued.isAfter(line.bookingDate) &&
-          payer.isNotEmpty &&
           payer.intersection(_nameWords(i.memberName)).isNotEmpty) {
         add(i, BankMatchBasis.amount);
       }
@@ -337,3 +333,30 @@ Map<String, int> bankBatchTotals(List<BankWorkItem> batch) {
   }
   return totals;
 }
+
+/// The structured reference [line] carries, or the one in its text; empty when it has none.
+String _referenceOf(StoredBankLine line) =>
+    line.reference.isNotEmpty ? line.reference : structuredReferenceIn(line.remittance) ?? '';
+
+/// Everything the payer wrote on [line], as document numbers are looked for in it.
+String _textOf(StoredBankLine line) => '${line.remittance} ${line.reference} ${line.endToEndId}'.toUpperCase();
+
+/// Whether the text of [line] holds the document number [number] as a word of its own. A number without a digit is no
+/// document number: it would be found in any sentence.
+bool bankTextNames(StoredBankLine line, String number) {
+  final n = number.trim().toUpperCase();
+  return n.contains(RegExp('[0-9]')) && _names(_textOf(line), n);
+}
+
+/// Whether [line] carries the structured reference that [invoice] printed.
+bool bankReferenceNames(StoredBankLine line, OpenInvoice invoice) {
+  final reference = _referenceOf(line);
+  if (isQrReference(reference)) return (invoice.frozenQrr ?? qrrReferenceOf(invoice.number)) == reference;
+  if (isCreditorReference(reference)) return (invoice.frozenRf ?? scorReferenceOf(invoice.number)) == reference;
+  return false;
+}
+
+/// Whether the name the bank gives for [line] shares a word with [customerName]. It is a resemblance: two customers can
+/// both have it, so a list is grouped by the customer's id and never by this.
+bool bankPayerResembles(StoredBankLine line, String customerName) =>
+    _nameWords(line.counterpartyName).intersection(_nameWords(customerName)).isNotEmpty;

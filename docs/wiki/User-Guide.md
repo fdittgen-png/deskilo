@@ -414,6 +414,23 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order)
 
+<!-- anchor: user.sessions.my-fees -->
+### My fees
+
+**Audience:** Member
+
+A freelance teacher reads here what their sessions of a month earned them, as soon as the business has confirmed the statement.
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
+
+**Good to know**
+
+- You read your own lines only: nothing of another teacher, and nothing of the business's figures.
+- If something is wrong, tell the business. A confirmed month does not change: the correction stands on the next statement.
+
 <!-- anchor: user.profile.profiles -->
 ### Profiles: one account, several spaces
 
@@ -3171,22 +3188,25 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Steps**
 
 1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
-2. Money in: tap the movement. Pick the invoice it pays (the suggestions come first, with their reason) and tap **Confirm**. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
 3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
-5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
+5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
 6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
 7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
 8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
 9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
-10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap **Confirm**.
+10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 
 **Good to know**
 
+- While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
+- A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
+- When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
-- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Match to an invoice** gives it to one. A match that made a credit note is not undone this way.
+- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3197,7 +3217,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
 - A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
-- A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.
+- A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
+- A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -5516,6 +5537,32 @@ The people who come to your sessions, as a table: what each holds and until when
 - A practitioner with **See the rosters of classes**, **Check people in to classes** or **Book appointments for my clients** sees their own clients only, with the last visit with them. They see nothing of what a client holds, no late cancellation and no no-show.
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
+
+<!-- anchor: user.sessions.fees -->
+### Fee statements
+
+**Audience:** Owner · Administrator with the permission
+
+A fee is what a freelance teacher earns for a session or an hour. One statement per supplier and month gathers the sessions they gave, says what you owe for them, and makes sure you owe it once.
+
+**Steps**
+
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
+5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
+6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
+
+**Good to know**
+
+- What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
+- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
+- If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
+- A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
+- An employee gets no fee and no statement. A fee that paid a confirmed session can be ended, not changed.
+- DesKilo does not pay the teacher, does not issue the teacher's invoice and withholds no tax.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records

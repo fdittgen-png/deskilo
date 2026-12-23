@@ -23,6 +23,7 @@ begin
         'teacher',case when p_workspace is not null or p.public_consent then p.display_name end,
         'service_id',v.id,'level',nullif(btrim(v.level),''),'time_zone',w.timezone,
         'practitioner',case when p_workspace is not null or p.public_consent then p.id end,
+        'leaders',public.session_leaders_json(s.id,p_workspace is null),
         'start',s.starts_at,'end',s.ends_at,'capacity',s.capacity,'price',s.offered_price_minor,'currency',s.currency,
         'left',greatest(0,s.capacity-public.session_places_taken(s.id)),
         'booking',mine.id,'deadline',mine.cancel_deadline,'state',mine.state,

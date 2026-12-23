@@ -26,7 +26,7 @@
 -- the budget is 400. Its job is to catch a 5x regression on a shared
 -- runner, not to measure the runner.
 begin;
-select plan(18);
+select plan(20);
 
 -- ------------------------------------------------------- the indexes
 select has_index('public', 'reservations', 'reservations_workspace_time_idx',
@@ -294,6 +294,63 @@ select cmp_ok(current_setting('deskilo.scale.split_ms')::int, '<', 1000,
   'a receipt is split over two invoices well inside its budget (the ceiling is loose on purpose)');
 select cmp_ok(current_setting('deskilo.scale.undo_ms')::int, '<', 1000,
   'and one part is undone well inside its budget (the ceiling is loose on purpose)');
+
+-- Beside them 1 000 credit notes, each with one part paid back, and a statement of 200 open movements out. The page of the
+-- statement looks for the refunds each movement can have paid; the command takes one.
+create or replace function pg_temp.seed_refunds() returns void language plpgsql as $refunds$
+declare
+  ws uuid := current_setting('deskilo.scale.ws')::uuid;
+  m uuid := current_setting('deskilo.scale.member')::uuid;
+  st uuid;
+begin
+  insert into public.bank_statements (workspace_id, format, account, currency, source_sha256, period_from, period_to)
+  values (ws, 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('d', 64), '2026-11-01', '2026-11-30')
+  returning id into st;
+  perform set_config('deskilo.scale.refund_statement', st::text, false);
+  alter table public.credit_note_refunds enable always trigger zz_system_columns_stamp;
+  set local session_replication_role = replica;
+  insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency,
+                               member_name, workspace_name, issuer_name, signature, period, kind, source, service_date, due_on)
+  select md5('credit note ' || i)::uuid, ws, m, m, 'SCALE-C-' || i, 'Scale', '[]'::jsonb, -20000, 'EUR', 'Scale', 'Scale',
+         'Scale', 'sig', null, 'full', 'standalone', '2026-10-01', '2026-10-31'
+    from generate_series(1, 1000) i;
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, by_name)
+  select ws, md5('credit note ' || i)::uuid, 5000 + i, 'refunded', '', 'confirmed', 'Scale' from generate_series(1, 1000) i;
+  insert into public.credit_note_refunds (id, workspace_id, invoice_id, member_id, amount_cents, paid_at, way, status, by_name)
+  select md5('refund ' || i)::uuid, ws, md5('credit note ' || i)::uuid, m, 5000 + i, '2026-11-02 10:00+00', 'transfer',
+         'confirmed', 'Scale'
+    from generate_series(1, 1000) i;
+  insert into public.bank_statement_lines (id, statement_id, workspace_id, account, position, booking_date, value_date,
+                                           amount_cents, currency, transaction_id, reference, line_hash, movement_hash)
+  select md5('line out ' || i)::uuid, st, ws, 'FR7630006000011234567890189', i, '2026-11-03', '2026-11-03', -5000 - i, 'EUR',
+         'SO' || i, 'RO' || i, lpad(i::text, 64, 'd'), lpad(i::text, 64, 'd')
+    from generate_series(1, 200) i;
+  set local session_replication_role = origin;
+  analyze public.invoices;
+  analyze public.invoice_matches;
+  analyze public.credit_note_refunds;
+  analyze public.bank_statement_lines;
+end;
+$refunds$;
+do $s$ begin perform pg_temp.seed_refunds(); end $s$;
+
+do $refund$
+declare
+  t0 timestamptz := clock_timestamp();
+  v jsonb;
+begin
+  v := public.bank_statement_lines_v1(current_setting('deskilo.scale.refund_statement')::uuid);
+  perform set_config('deskilo.scale.out_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+  t0 := clock_timestamp();
+  perform public.reconcile_bank_line_refund_part_v1(md5('line out 7')::uuid, md5('credit note 7')::uuid,
+                                                    md5('refund 7')::uuid, md5('refund request')::uuid);
+  perform set_config('deskilo.scale.part_ms', round(extract(epoch from clock_timestamp() - t0) * 1000)::text, false);
+end;
+$refund$;
+select cmp_ok(current_setting('deskilo.scale.out_ms')::int, '<', 4000,
+  'a statement of 200 open movements out is read beside 1 000 credit notes well inside the time a statement has');
+select cmp_ok(current_setting('deskilo.scale.part_ms')::int, '<', 1000,
+  'and one of them pays back a part of a refund well inside its budget (the ceiling is loose on purpose)');
 
 -- ------------------------------------------- a period of 2 000 customers
 -- The month before it is handed to the accountant: every customer owes an invoice of September, pays it on some day of

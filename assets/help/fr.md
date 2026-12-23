@@ -397,6 +397,22 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](help:user.me.organise)
 
+### Mes honoraires
+
+**Public:** Membre
+
+Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rapporté, dès que l'entreprise a confirmé le relevé.
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez l'**Agenda** et touchez **Mes honoraires** en haut. Le bouton apparaît dès qu'un relevé avec vos séances est confirmé.
+2. Lisez chaque mois, le plus récent en premier : chaque séance avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires, puis le total. Une séance annulée figure à 0. Les ajustements et les corrections indiquent leur raison.
+
+**Bon à savoir**
+
+- Vous ne lisez que vos propres lignes : rien d'un autre intervenant, ni aucun chiffre de l'entreprise.
+- Si quelque chose est inexact, dites-le à l'entreprise. Un mois confirmé ne change pas : la correction figure sur le relevé suivant.
+
 ### Profils : un compte, plusieurs espaces
 
 **Public:** Tout le monde
@@ -3033,22 +3049,25 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 **Étapes**
 
 1. Ouvrez [Relevés bancaires](app:/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
-2. Argent reçu : touchez le mouvement. Choisissez la facture qu'il règle (les suggestions d'abord, avec leur raison) et touchez **Confirmer**. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
+2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
 3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
-5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur, et touchez **Confirmer**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
+5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur. DesKilo montre ce que la facture doit, ce que ce mouvement paie et ce qui reste dû. Touchez le bouton qui nomme le montant, par exemple **Confirmer 300,00 € pour la facture F-2041**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
 6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
 7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
 8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
 9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
-10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez **Confirmer**.
+10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
 12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
 
 **Bon à savoir**
 
+- Pendant la vérification d'un paiement, vous pouvez modifier un montant, retirer une facture ou toucher **Ajouter une autre facture**. **Changer de facture** revient à la liste, **Changer de client** recommence avec un autre client.
+- Un paiement qui couvre moins que la facture laisse le reste dû, sans demander de remarque. Ce qui est payé au-delà des factures reste en avoir du client. Pour une seule facture, vous pouvez aussi créer un avoir pour l'excédent, ou accepter quand même le paiement en le justifiant.
+- Si l'enregistrement échoue, la vérification reste ouverte avec tout ce que vous avez saisi : touchez **Réessayer**, le paiement n'est tout de même enregistré qu'une fois. Après **Pas encore de réponse**, touchez **Vérifier à nouveau** : DesKilo relit le mouvement et dit si le paiement est enregistré.
 - Un encaissement qui a payé plusieurs factures, ou laissé un avoir, l'indique : *2 factures · 150,00 € affectés · 0,00 € en avoir*. Touchez un mouvement affecté pour voir chaque facture qu'il a payée, y compris par un avoir, avec son montant et ce qui reste dû ; touchez une facture pour l'ouvrir. **Annuler le rapprochement** y est un bouton à part et demande une raison.
-- Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Rapprocher d'une facture** le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
+- Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Affecter les … restants**, avec le montant, le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
 - Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
@@ -3059,7 +3078,8 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - Deux mouvements appariés comme virement entre vos propres comptes n'enregistrent rien en comptabilité : les deux sont mis de côté comme tel et se nomment l'un l'autre. Les apparier demande à la fois **Émettre les factures et rapprocher les paiements** et **Enregistrer les paiements aux membres**. Rouvrir l'un rouvre les deux.
 - Un retour annule chaque paiement fait par le mouvement sortant, avec votre motif, et une facture qu'il a payée est de nouveau due ; les deux mouvements sont mis de côté comme paiement revenu et se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.
 - Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
-- Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, qui doit être remboursé de ce montant et confirmé. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
+- Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
+- Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
 
 ### Catalogue des abonnements et carnets
@@ -5253,6 +5273,31 @@ Les personnes qui viennent à vos séances, en tableau : ce que chacune détient
 - Un praticien avec **Voir les listes de présence des cours**, **Pointer les présences aux cours** ou **Réserver des rendez-vous pour mes clients** ne voit que ses propres clients, avec leur dernière visite avec lui. Il ne voit rien de ce qu'un client détient, ni annulation tardive ni absence.
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
 - Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
+
+### Relevés d'honoraires
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou une heure. Un relevé par fournisseur et par mois réunit les séances données, dit ce que vous devez et fait en sorte que vous ne le deviez qu'une fois.
+
+**Étapes**
+
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent.
+2. Ouvrez **Relevés d’honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**. Chaque séance est une ligne avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires ; une séance annulée y figure à 0. **Mettre à jour** relit les séances et les honoraires.
+3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Réglez-la, ou laissez-la pour le prochain relevé.
+4. Touchez **Ajouter un ajustement** pour un montant à côté des séances, comme un déplacement. Avec un signe moins, il est déduit.
+5. Une fois le mois terminé, touchez **Confirmer le relevé**. La question dit ce qui sera dû. Ensuite les lignes ne changent plus, et chaque intervenant lit les siennes.
+6. Quand la facture du fournisseur arrive, saisissez-la sous **Achats**, puis touchez **Lier la facture du fournisseur** sur le relevé. Vous pouvez la lier avant ou après la confirmation.
+
+**Bon à savoir**
+
+- L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
+- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
+- Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
+- Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
+- Une personne salariée n'a ni honoraires ni relevé. Des honoraires qui ont servi à une séance confirmée peuvent prendre fin, mais pas être modifiés.
+- DesKilo ne paie pas l'intervenant, n'émet pas sa facture et ne retient aucun impôt.
 
 ### Registres de confidentialité
 

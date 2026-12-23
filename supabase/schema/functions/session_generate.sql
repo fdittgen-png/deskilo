@@ -33,7 +33,11 @@ declare
   v_detail text;
   v_start date;
   v_skipped jsonb := '[]'::jsonb;
+  v_entry_leaders jsonb;
+  v_leaders jsonb;
+  v_capacity int;
 begin
+  perform public.session_timetable_lock((select t.workspace_id from public.session_timetable_entries t where t.id = p_entry_id));
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
   select * into e from public.session_timetable_entries t where t.id = p_entry_id;
   if e.id is null then
@@ -42,6 +46,9 @@ begin
   -- the service first, then the sessions, as a change of its price takes them: a change under way is waited for and then
   -- read, and one that comes while the sessions are made waits and then finds them
   perform 1 from public.services v where v.workspace_id = e.workspace_id and v.id = e.service_id for share;
+  -- everybody it may place, before the first session takes a room
+  perform public.session_entries_lock(array[e.id]);
+  v_entry_leaders := public.session_entry_leaders_list(e.id);
   select w0.timezone into v_zone from public.workspaces w0 where w0.id = e.workspace_id;
   v_today := (now() at time zone v_zone)::date;
   if e.course_series_id is not null then
@@ -104,6 +111,8 @@ begin
           end if;
         else
           v_practitioner := coalesce(x.practitioner_id, e.practitioner_id);
+          v_leaders := public.session_leaders_led_by(coalesce(x.leaders, v_entry_leaders), v_practitioner);
+          v_capacity := coalesce(x.capacity, e.capacity);
           v_room := coalesce(x.room_id, e.room_id);
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
           -- the course follows the entry as the service does; a session that has begun stays in what it was given as
@@ -115,16 +124,20 @@ begin
                                            state, entry_id, recurrence_date, occurrence_index, entry_revision, wall_note)
               values (e.workspace_id, e.service_id, v_practitioner, v_room, e.course_series_id, w.instant,
                       w.instant + make_interval(mins => e.duration_minutes), e.buffer_before_minutes, e.buffer_after_minutes,
-                      tstzrange(w.instant, w.instant, '[)'), e.capacity, 'timetable', 'scheduled', e.id, v_day, 0, e.revision,
+                      tstzrange(w.instant, w.instant, '[)'), v_capacity, 'timetable', 'scheduled', e.id, v_day, 0, e.revision,
                       w.note)
-              on conflict (entry_id, recurrence_date, occurrence_index) where entry_id is not null do nothing;
+              on conflict (entry_id, recurrence_date, occurrence_index) where entry_id is not null do nothing
+              returning * into s;
+              if s.id is not null and jsonb_array_length(v_leaders) > 1 then
+                perform public.session_leaders_write(s.id, v_leaders);
+              end if;
               v_made := v_made + 1;
             elsif s.state = 'scheduled' or (s.state = 'cancelled' and s.state_reason in ('closed', 'exception', 'entry_changed'))
             then
               if s.starts_at is distinct from w.instant
                  or s.ends_at is distinct from w.instant + make_interval(mins => e.duration_minutes)
                  or s.practitioner_id is distinct from v_practitioner or s.room_id is distinct from v_room
-                 or s.service_id is distinct from e.service_id or s.capacity is distinct from e.capacity
+                 or s.service_id is distinct from e.service_id or s.capacity is distinct from v_capacity
                  or s.course_series_id is distinct from v_series
                  or s.buffer_before_minutes is distinct from e.buffer_before_minutes
                  or s.buffer_after_minutes is distinct from e.buffer_after_minutes or s.state <> 'scheduled' then
@@ -139,16 +152,20 @@ begin
                     perform public.session_booked_call_off(s);
                     v_called_off := v_called_off || s.id;
                   end if;
+                  -- the session and its leaders move together: who leads it is judged when both are written
+                  set constraints public.session_leaders_stand, public.session_leaders_stand_on_session deferred;
                   update public.sessions
                      set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
                          starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
                          buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
-                         capacity = e.capacity, course_series_id = v_series,
+                         capacity = v_capacity, course_series_id = v_series,
                          left_course_booked = v_series is null and (left_course_booked or (course_series_id is not null and v_booked)),
                          state = 'scheduled', state_reason = null,
                          entry_revision = e.revision, wall_note = w.note, revision = revision + 1
                    where id = s.id
                   returning * into s;
+                  perform public.session_leaders_write(s.id, v_leaders);
+                  set constraints public.session_leaders_stand, public.session_leaders_stand_on_session immediate;
                   -- #3636 move: the people booked keep their place and are told of the session as it now stands
                   if v_booked and p_booked = 'move' then
                     perform public.session_booked_moved(s);
@@ -156,6 +173,10 @@ begin
                   end if;
                   v_changed := v_changed + 1;
                 end if;
+              elsif public.session_leaders_list(s.id) is distinct from v_leaders then
+                perform public.session_leaders_write(s.id, v_leaders);
+                update public.sessions set revision = revision + 1, entry_revision = e.revision where id = s.id;
+                v_changed := v_changed + 1;
               end if;
             end if;
           exception when sqlstate 'DKO15' then

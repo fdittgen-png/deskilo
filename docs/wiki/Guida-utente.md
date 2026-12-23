@@ -414,6 +414,23 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](#tenere-in-ordine-i-propri-spazi)
 
+<!-- anchor: user.sessions.my-fees -->
+### I miei compensi
+
+**Destinatari:** Membro
+
+Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese, appena l'azienda ha confermato il rendiconto.
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **I miei compensi** in alto. Il pulsante compare quando viene confermato un rendiconto con le Sue sessioni.
+2. Legga ogni mese, a partire dal più recente: ogni sessione con giorno, servizio, minuti, presenze, tariffa e compenso, e il totale. Una sessione annullata compare a 0. Le rettifiche e le correzioni indicano a che cosa si riferiscono.
+
+**Da sapere**
+
+- Lei legge solo le proprie righe: nulla di un altro professionista, né alcuna cifra dell'azienda.
+- Se qualcosa non è corretto, lo dica all'azienda. Un mese confermato non cambia: la correzione compare sul rendiconto successivo.
+
 <!-- anchor: user.profile.profiles -->
 ### Profili: un account, più spazi
 
@@ -3171,22 +3188,25 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 **Passaggi**
 
 1. Apri [Estratti conto](https://fdittgen-png.github.io/deskilo/#/money/bank) e tocca un estratto: i suoi movimenti sono elencati sotto **2 · Assegnare i movimenti**.
-2. Denaro in entrata: tocca il movimento. Scegli la fattura che paga (prima i suggerimenti, con il loro motivo) e tocca **Confermi**. **Confermi 1 abbinamento per riferimento** conferma in un colpo i movimenti il cui riferimento indica una fattura per esattamente quanto deve.
+2. Denaro in entrata: tocca il movimento e scegli la fattura che paga. Le più probabili sono in cima, ognuna con il suo motivo: *Importo uguale, numero nel testo, 2 giorni di distanza*. Si apre **Controlla il pagamento**, che mostra per ogni fattura quanto è aperto, quanto copre questo pagamento e quanto resta. Controlla e tocca il pulsante che indica l'importo, per esempio quello per 150,00 € e 2 fatture. Se alcune fatture danno insieme esattamente l'importo ricevuto, sono già scelte. **Confermi 1 abbinamento per riferimento** conferma in un colpo i movimenti il cui riferimento indica una fattura per esattamente quanto deve.
 3. Denaro in entrata da un cliente ancora senza fattura: tocca **Ancora nessuna fattura: pagamento di un cliente**, scegli il **Cliente** e tocca **Registra il pagamento**. Il movimento si legge allora come pagamento di quel cliente, da assegnare in Fatture.
 4. Un pagamento di un cliente in attesa di assegnazione: toccalo, poi **Apri Fatture** per assegnarlo in **Da fare** a una o più fatture, **Abbina a una fattura** per saldare qui una fattura, oppure **Ritira** se non è denaro di quel cliente.
-5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore, e tocca **Confermi**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
+5. Denaro in uscita: tocca il movimento. Scegli il pagamento già registrato come eseguito oppure, sotto **Fatture aperte che paga**, la fattura del fornitore. DesKilo mostra quanto la fattura deve, quanto paga questo movimento e quanto resta da pagare. Tocca il pulsante che indica l'importo, per esempio **Confermi 300,00 € per la fattura F-2041**. Una fattura è suggerita quando il denaro è andato all'IBAN del fornitore, o il movimento nomina il fornitore, e paga esattamente quanto resta.
 6. Un movimento simile a uno di un altro estratto: toccalo e scegli **È un duplicato** o **Conservarlo**.
 7. Denaro in entrata da un fornitore di pagamenti: tocca il movimento, poi **È arrivato un versamento di un fornitore di pagamenti**. Scegli il versamento e tocca **Segnalo come arrivato**. Un versamento dello stesso importo è suggerito quando solo lui è previsto entro i giorni della finestra di abbinamento.
 8. Una commissione bancaria, un'imposta, un giroconto tra conti propri o un movimento privato: tocca il movimento, poi **Metti da parte**. Scegli **Che cos'è**, aggiungi una **Nota** (necessaria per **Altro**) e tocca **Metti da parte**.
 9. Un incasso che un cliente ha già dichiarato e che avete accettato: toccate il movimento. In **Pagamenti dichiarati dal cliente** il pagamento dello stesso importo compare per primo, con il giorno in cui dice di aver pagato e quante fatture ha saldato; se è l'unico, è già scelto. Toccate **Confermi**.
-10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate **Confermi**.
+10. Un'uscita che ha rimborsato una nota di credito: toccate il movimento, scegliete la nota di credito in **Rimborsi su note di credito** e toccate il pulsante che indica l'importo. Una nota di credito rimborsata in più parti compare una volta per ogni parte: ogni movimento rimborsa una parte, e DesKilo mostra quanto resta da rimborsare.
 11. Un giroconto tra i vostri conti: toccate il movimento che ha lasciato un conto. **Un giroconto tra i Suoi conti?** propone i movimenti degli altri conti dello stesso importo entro i giorni della finestra di abbinamento, prima i bonifici della banca, il primo scelto. Toccate **Abbinarli**, oppure **Decidere diversamente** per passare alle altre scelte.
 12. Denaro tornato: toccate il movimento in entrata. **Un pagamento tornato?** propone i pagamenti usciti dallo stesso conto dello stesso importo, il giorno più vicino per primo, e viene per primo quando l'etichetta della banca indica un addebito diretto respinto. Compilate **Perché è tornato** e toccate **Conferma il ritorno**, oppure **Decidere diversamente** per passare alle altre scelte.
 
 **Da sapere**
 
+- Mentre controlli un pagamento puoi cambiare un importo, togliere una fattura o toccare **Aggiungi un'altra fattura**. **Cambia fattura** torna all'elenco, **Cambia cliente** ricomincia con un altro cliente.
+- Un pagamento che copre meno della fattura lascia aperto il resto, senza chiedere una nota. Quanto è pagato oltre le fatture resta come credito del cliente. Con una sola fattura puoi invece creare una nota di credito per l'eccedenza, o accettare comunque il pagamento con una motivazione.
+- Se il salvataggio non riesce, il controllo resta aperto con tutto ciò che hai inserito: tocca **Riprova**; il pagamento è comunque registrato una sola volta. Dopo **Ancora nessuna risposta**, tocca **Controlla di nuovo**: DesKilo rilegge il movimento e dice se il pagamento è registrato.
 - Un'entrata che ha pagato più fatture, o ha lasciato un credito, lo indica: *2 fatture · 150,00 € assegnati · 0,00 € a credito*. Tocca un movimento assegnato per vedere ogni fattura che ha pagato, anche tramite una nota di credito, con il suo importo e quanto resta da pagare; tocca una fattura per aprirla. **Annulla l'abbinamento** è lì un pulsante a parte e chiede un motivo.
-- Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Abbina a una fattura** glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
+- Una fra più fatture si annulla da sola: tocca il movimento, poi il simbolo di annullamento accanto alla fattura, e di' perché. Quella fattura deve di nuovo l'importo, le altre restano pagate e il denaro è libero per un'altra fattura dello stesso cliente: **Assegna i restanti**, con l'importo, glielo assegna. Un abbinamento che ha creato una nota di credito non si annulla così.
 - Ogni decisione si annulla dal movimento, con un motivo che resta registrato: l'annullamento riapre la fattura o il pagamento in uscita. Annullare una fattura pagata da un movimento la lascia pagata, a meno che tu non attivi anche **Annulla anche il pagamento della fattura: la fattura torna aperta**.
 - **Ritira** annulla il pagamento di un cliente con una correzione sul suo conto e riapre il movimento. Un pagamento già assegnato a una fattura si annulla prima lì.
 - Una fattura è pagata da un movimento alla data valuta della banca, con bonifico, e solo per un importo che la fattura deve ancora.
@@ -3197,7 +3217,8 @@ Ogni movimento di un estratto importato attende che una persona dica che cos'è.
 - Due movimenti abbinati come giroconto tra i vostri conti non registrano nulla in contabilità: entrambi sono messi da parte come tale e si nominano a vicenda. Abbinarli richiede sia **Emettere fatture e riconciliare pagamenti** sia **Registrare i pagamenti ai soci**. Riaprirne uno li riapre entrambi.
 - Un ritorno annulla ogni pagamento fatto dal movimento in uscita, con il vostro motivo, e una fattura che ha pagato torna da pagare; i due movimenti sono messi da parte come pagamento tornato e si nominano a vicenda. Riaprirne uno li riapre entrambi; i pagamenti restano annullati.
 - Un movimento collegato a un pagamento dichiarato non registra nulla di nuovo: il pagamento ha già saldato le sue fatture. Due pagamenti dichiarati dello stesso importo sono mostrati entrambi e nessuno è scelto per voi. **Stacca** riapre il movimento, con un motivo che resta registrato; il pagamento conserva le sue fatture.
-- Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, che deve essere rimborsata per quell'importo e confermata. L'annullamento riapre il movimento con un motivo; il rimborso resta.
+- Una fattura o un rimborso il cui numero si trova nel testo della banca è già scelto quando apri il movimento: controlla l'importo prima di confermare. Se corrisponde solo l'importo, è indicato come **Proposto** e scegli tu.
+- Anche il movimento di un rimborso non registra nulla di nuovo: il rimborso è già registrato sulla nota di credito, e il rimborso stesso, o una sua parte, deve essere confermato per quell'importo. L'annullamento riapre il movimento con un motivo; il rimborso resta.
 - Pagare una fattura o annullare quel pagamento richiede **Registrare i pagamenti ai soci**; abbinare denaro in entrata o registrare il pagamento di un cliente richiede **Emettere fatture e riconciliare pagamenti**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -5516,6 +5537,32 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 - Un professionista con **Vedere gli elenchi dei partecipanti delle lezioni**, **Registrare le presenze alle lezioni** o **Prenotare appuntamenti per i miei clienti** vede solo i propri clienti, con la loro ultima visita con lui. Non vede nulla di ciò che un cliente possiede, né cancellazioni tardive né assenze.
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
+
+<!-- anchor: user.sessions.fees -->
+### Rendiconti dei compensi
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un compenso è ciò che un professionista esterno guadagna per una sessione o per un'ora. Un rendiconto per fornitore e mese raccoglie le sessioni tenute, dice quanto Lei deve e fa sì che lo debba una volta sola.
+
+**Passaggi**
+
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
+5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
+6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
+
+**Da sapere**
+
+- L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
+- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
+- Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
+- Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
+- Un dipendente non ha né compenso né rendiconto. Un compenso con cui è stata pagata una sessione confermata può terminare, ma non cambiare.
+- DesKilo non paga il professionista, non emette la sua fattura e non trattiene imposte.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy

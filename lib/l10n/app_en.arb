@@ -4663,6 +4663,31 @@
       }
     }
   },
+  "bankMarkAmount": "amount equal",
+  "@bankMarkAmount": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkDays": "{count, plural, =0{same day} one{{count} day apart} other{{count} days apart}}",
+  "@bankMarkDays": {
+    "description": "Days between the invoice and the payment, inside a list of reasons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankMarkNumber": "number in the text",
+  "@bankMarkNumber": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkPayer": "same payer",
+  "@bankMarkPayer": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkReference": "reference equal",
+  "@bankMarkReference": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
   "bankMatchAsPayment": "No invoice yet: a customer's payment",
   "@bankMatchAsPayment": {
     "description": "#5136 4a Match task: the button that takes money in as a customer's payment with no invoice yet."
@@ -4740,6 +4765,57 @@
   "bankOutBillsHeading": "Open bills it pays",
   "@bankOutBillsHeading": {
     "description": "#5136 4a Money-out dialog heading: the open bills it may pay."
+  },
+  "bankOutConfirmBill": "Confirm {amount} for bill {number}",
+  "@bankOutConfirmBill": {
+    "description": "Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmPayment": "Confirm {amount} paid to {payee}",
+  "@bankOutConfirmPayment": {
+    "description": "Button that joins the bank movement to a payment recorded as made. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmRefund": "Confirm {amount} refund for {number}",
+  "@bankOutConfirmRefund": {
+    "description": "Button that books the bank movement as the refund of a credit note. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutEquation": "{due} due, {paid} paid, {left} still due",
+  "@bankOutEquation": {
+    "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
   },
   "bankOutExpectedDue": "due {day}",
   "@bankOutExpectedDue": {
@@ -4827,6 +4903,10 @@
   "@bankOutPaymentsHeading": {
     "description": "#5136 4a Money-out dialog heading: the payments reported as made it may reconcile."
   },
+  "bankOutProposed": "Proposed",
+  "@bankOutProposed": {
+    "description": "Marks the bill or refund that most likely fits the bank movement; the person still chooses it."
+  },
   "bankOutRecordBill": "Record the supplier's bill",
   "@bankOutRecordBill": {
     "description": "#5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed."
@@ -4843,13 +4923,24 @@
       }
     }
   },
+  "bankOutRefundPart": "Part of {amount} paid back on {day}, {left} still to pay back",
+  "@bankOutRefundPart": {
+    "description": "A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutRefundsHeading": "Refunds paid on credit notes",
   "@bankOutRefundsHeading": {
     "description": "BK1 #5204 Heading above the refunded credit notes a movement out may have paid back."
-  },
-  "bankOutTitle": "The payment recorded as made",
-  "@bankOutTitle": {
-    "description": "#2380 Reconcile dialog title for money out."
   },
   "bankOutUndoPayment": "Undo a payment",
   "@bankOutUndoPayment": {
@@ -4923,6 +5014,10 @@
   "bankPayerRequired": "Choose the customer.",
   "@bankPayerRequired": {
     "description": "#5136 4a Dialog error: no customer chosen."
+  },
+  "bankPayerSearch": "Search a customer",
+  "@bankPayerSearch": {
+    "description": "Label of the search over customers."
   },
   "bankPayerTitle": "Whose payment is it?",
   "@bankPayerTitle": {
@@ -5289,21 +5384,209 @@
   "@bankReturnTitle": {
     "description": "#5286 Dialog title: this money in may bring back a payment out of the same account."
   },
+  "bankReviewAdd": "Add another invoice",
+  "@bankReviewAdd": {
+    "description": "Adds an invoice to the payment."
+  },
+  "bankReviewAgain": "Review again",
+  "@bankReviewAgain": {
+    "description": "Starts the review again with the amounts of now."
+  },
+  "bankReviewAmount": "Amount for {number}",
+  "@bankReviewAmount": {
+    "description": "Label of the amount one invoice takes. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmountAboveDue": "More than is open on the invoice.",
+  "@bankReviewAmountAboveDue": {
+    "description": "Error under an amount above what the invoice owes."
+  },
+  "bankReviewAmountAboveFree": "More than is left of this payment.",
+  "@bankReviewAmountAboveFree": {
+    "description": "Error under an amount when all together take more than was received."
+  },
+  "bankReviewBack": "Back to the review",
+  "@bankReviewBack": {
+    "description": "Returns from the list to the review."
+  },
   "bankReviewBody": "Another statement holds a movement with the same day, amount and details, and the bank gave neither an identity. Keep it if it is a second payment.",
   "@bankReviewBody": {
     "description": "#2380 Review dialog: why the movement waits."
+  },
+  "bankReviewChangeCustomer": "Change customer",
+  "@bankReviewChangeCustomer": {
+    "description": "Chooses another customer and starts again."
+  },
+  "bankReviewChangeInvoice": "Change invoice",
+  "@bankReviewChangeInvoice": {
+    "description": "Goes back to the list of invoices."
+  },
+  "bankReviewConfirm": "{count, plural, one{Confirm {amount} for {count} invoice} other{Confirm {amount} for {count} invoices}}",
+  "@bankReviewConfirm": {
+    "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirmPartial": "Confirm {amount} partial payment",
+  "@bankReviewConfirmPartial": {
+    "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewCreditLeft": "{amount} left as credit",
+  "@bankReviewCreditLeft": {
+    "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "bankReviewDuplicate": "It is a duplicate",
   "@bankReviewDuplicate": {
     "description": "#2380 Review dialog: the same movement read twice."
   },
+  "bankReviewEquation": "{open} open, {applied} applied, {due} still due",
+  "@bankReviewEquation": {
+    "description": "What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewKeep": "Keep it",
   "@bankReviewKeep": {
     "description": "#2380 Review dialog: a second genuine movement."
   },
+  "bankReviewNoAnswer": "No answer yet.",
+  "@bankReviewNoAnswer": {
+    "description": "The server has not answered for a while."
+  },
+  "bankReviewNotSaved": "Not saved: {reason}",
+  "@bankReviewNotSaved": {
+    "description": "The payment could not be booked, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewNotThere": "Checked: this payment is not booked yet.",
+  "@bankReviewNotThere": {
+    "description": "Said after a check that found nothing booked."
+  },
+  "bankReviewPays": "Paid on {numbers}, {due} still due",
+  "@bankReviewPays": {
+    "description": "Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemaining": "Allocate remaining {amount}",
+  "@bankReviewRemaining": {
+    "description": "Assigns what is left of a payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemove": "Remove {number}",
+  "@bankReviewRemove": {
+    "description": "Takes one invoice out of the payment. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestCredit": "{amount} stays as credit of the customer",
+  "@bankReviewRestCredit": {
+    "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestOpen": "The rest stays open: {amount}",
+  "@bankReviewRestOpen": {
+    "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSearch": "Search by number or customer",
+  "@bankReviewSearch": {
+    "description": "Label of the search over invoices."
+  },
+  "bankReviewSet": "{count, plural, one{{count} invoice of exactly {amount}} other{{count} invoices, together exactly {amount}}}",
+  "@bankReviewSet": {
+    "description": "Invoices that together owe exactly what was received. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSettles": "Settles {numbers}",
+  "@bankReviewSettles": {
+    "description": "Said after booking: these invoices are paid whole. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewStale": "The open amount of an invoice has changed. Nothing was saved. Review it again with the amounts of now.",
+  "@bankReviewStale": {
+    "description": "An invoice owes another amount than the person saw."
+  },
   "bankReviewTitle": "Imported already?",
   "@bankReviewTitle": {
     "description": "#2380 Review dialog title."
+  },
+  "bankReviewTotals": "{applied} allocated, {rest} not allocated",
+  "@bankReviewTotals": {
+    "description": "What the invoices take together and what is left. Every amount arrives formatted.",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
   },
   "bankSetAsideAction": "Set aside",
   "@bankSetAsideAction": {
@@ -5352,6 +5635,10 @@
   "bankSetAsideTitle": "Set this movement aside?",
   "@bankSetAsideTitle": {
     "description": "#5136 4b Dialog title: set a bank movement aside."
+  },
+  "bankSplitReviewTitle": "Review the payment",
+  "@bankSplitReviewTitle": {
+    "description": "Title of the review of a payment from the bank."
   },
   "bankStatementCounts": "{count, plural, one{1 movement} other{{count} movements}}, {open, plural, one{{open} to do} other{{open} to do}}",
   "@bankStatementCounts": {
@@ -43098,6 +43385,18 @@
   "@myReservationsView": {
     "description": "#2553 C3 My reservations: reads one booking again from its own server and shows it."
   },
+  "mySessionFeesIntro": "The statements confirmed for the sessions you gave, the latest month first.",
+  "@mySessionFeesIntro": {
+    "description": "sentence above a teacher’s own fee statements"
+  },
+  "mySessionFeesNone": "No statement of your fees has been confirmed yet.",
+  "@mySessionFeesNone": {
+    "description": "a teacher’s own page while no statement with their sessions was confirmed"
+  },
+  "mySessionFeesTitle": "My fees",
+  "@mySessionFeesTitle": {
+    "description": "title of a teacher’s own page of fee statements, and the button that opens it from their calendar"
+  },
   "mySessionsSourceFailed": "The classes of {source} could not be read.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -53957,6 +54256,47 @@
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
   },
+  "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
+  "@refusalSessionLeadTeacher": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher"
+  },
+  "refusalSessionLeaderAppointment": "An appointment is given by one person.",
+  "@refusalSessionLeaderAppointment": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment"
+  },
+  "refusalSessionLeaderNotActive": "One of the people named is not an active practitioner here. Choose someone else.",
+  "@refusalSessionLeaderNotActive": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderNotActive"
+  },
+  "refusalSessionLeaderService": "One of the teachers does not give this service. Add the service to them, or make them an organiser.",
+  "@refusalSessionLeaderService": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderService"
+  },
+  "refusalSessionLeaderTaken": "One of the people who lead this class is already taken at that time.",
+  "@refusalSessionLeaderTaken": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTaken"
+  },
+  "refusalSessionLeaderTwice": "Someone is named twice. Name everyone who leads the class once.",
+  "@refusalSessionLeaderTwice": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTwice"
+  },
+  "refusalSessionLeaderUnknown": "This person does not teach this session.",
+  "@refusalSessionLeaderUnknown": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderUnknown"
+  },
+  "refusalSessionLeadersFrozen": "This session is over. Who led it stays as it is.",
+  "@refusalSessionLeadersFrozen": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersFrozen"
+  },
+  "refusalSessionLeadersTooMany": "{count, plural, one{One person leads a class here at most.} other{At most {count} people lead a class here.}}",
+  "@refusalSessionLeadersTooMany": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersTooMany",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
@@ -53992,6 +54332,15 @@
   "refusalSessionOwnOnly": "You can book only your own appointments.",
   "@refusalSessionOwnOnly": {
     "description": "#4356 refusal: only one's own appointments"
+  },
+  "refusalSessionPlacesBooked": "{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}",
+  "@refusalSessionPlacesBooked": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "refusalSessionPractitionerBusy": "This practitioner is not free at that time.",
   "@refusalSessionPractitionerBusy": {
@@ -59858,6 +60207,587 @@
   "@sessionEngagementsTitle": {
     "description": "#4352 practitioner engagements: the heading of the engagements on a practitioner's sheet"
   },
+  "sessionFeeAddAdjustment": "Add an adjustment",
+  "@sessionFeeAddAdjustment": {
+    "description": "button and title: adds an amount beside the sessions of a statement"
+  },
+  "sessionFeeAdjustment": "Adjustment",
+  "@sessionFeeAdjustment": {
+    "description": "the mark of a line written by hand beside the sessions"
+  },
+  "sessionFeeAdjustmentHelper": "With a minus sign it is taken off.",
+  "@sessionFeeAdjustmentHelper": {
+    "description": "below the amount of an adjustment"
+  },
+  "sessionFeeAmount": "Amount",
+  "@sessionFeeAmount": {
+    "description": "field: an amount of money"
+  },
+  "sessionFeeAmountMissing": "Enter an amount other than zero.",
+  "@sessionFeeAmountMissing": {
+    "description": "under the field: an adjustment is not zero"
+  },
+  "sessionFeeAttendance": "{attended, plural, one{{attended} person came} other{{attended} people came}} · {booked, plural, one{{booked} place booked} other{{booked} places booked}}",
+  "@sessionFeeAttendance": {
+    "description": "how many of the people booked on a session came",
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "booked": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFeeBasisHour": "Per hour",
+  "@sessionFeeBasisHour": {
+    "description": "a choice: the fee is counted per hour"
+  },
+  "sessionFeeBasisSession": "Per session",
+  "@sessionFeeBasisSession": {
+    "description": "a choice: the fee is counted per session"
+  },
+  "sessionFeeBillAgain": "Make the bill again",
+  "@sessionFeeBillAgain": {
+    "description": "button: makes the bill of a confirmed statement again after it was rejected"
+  },
+  "sessionFeeBillEvidence": "The supplier’s invoice {number} is filed with it.",
+  "@sessionFeeBillEvidence": {
+    "description": "the supplier’s invoice filed beside an approved bill; number is a reference, the invoice's own number as printed on it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeBillGenerated": "By a bill of {amount} the business made itself. It is its own record, not an invoice of the teacher.",
+  "@sessionFeeBillGenerated": {
+    "description": "a statement is owed by a bill the business made itself; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeBillInvoice": "By the supplier’s invoice {number} of {amount}.",
+  "@sessionFeeBillInvoice": {
+    "description": "a statement is owed by the supplier’s invoice; number is its number, amount arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeBillNoNumber": "Bill without a number",
+  "@sessionFeeBillNoNumber": {
+    "description": "a bill without the supplier’s number on it"
+  },
+  "sessionFeeBillOpen": "Open the bill",
+  "@sessionFeeBillOpen": {
+    "description": "button: opens the bill of a statement"
+  },
+  "sessionFeeBillRejectedAwaits": "The bill was rejected or withdrawn. Link another invoice.",
+  "@sessionFeeBillRejectedAwaits": {
+    "description": "why no bill is made again when the business awaits the invoices"
+  },
+  "sessionFeeBillTitle": "How it is owed",
+  "@sessionFeeBillTitle": {
+    "description": "heading: how a statement is owed"
+  },
+  "sessionFeeCalledOff": "Called off",
+  "@sessionFeeCalledOff": {
+    "description": "a session on a fee statement that did not take place"
+  },
+  "sessionFeeChange": "Change the fee",
+  "@sessionFeeChange": {
+    "description": "button and title: changes a fee that paid nothing yet"
+  },
+  "sessionFeeConfirm": "Confirm the statement",
+  "@sessionFeeConfirm": {
+    "description": "button: confirms a fee statement"
+  },
+  "sessionFeeConfirmAwaits": "No bill is made. {amount} is owed once the supplier’s invoice is linked.",
+  "@sessionFeeConfirmAwaits": {
+    "description": "what confirming does when the invoice is awaited; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeConfirmFinal": "After that the lines no longer change, and each teacher reads their own.",
+  "@sessionFeeConfirmFinal": {
+    "description": "the last sentence of the question before a statement is confirmed"
+  },
+  "sessionFeeConfirmLinked": "The linked invoice of {amount} is the bill. No other one is made.",
+  "@sessionFeeConfirmLinked": {
+    "description": "what confirming does when the invoice is linked; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeConfirmMakesBill": "A bill of {amount} is made. A second person approves it, and only then it is owed.",
+  "@sessionFeeConfirmMakesBill": {
+    "description": "what confirming does; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeConfirmNothing": "Nothing is owed, so no bill is made.",
+  "@sessionFeeConfirmNothing": {
+    "description": "what confirming does with a total of zero"
+  },
+  "sessionFeeConfirmOpen": "{count, plural, one{1 session stays open and comes on the next statement.} other{{count} sessions stay open and come on the next statement.}}",
+  "@sessionFeeConfirmOpen": {
+    "description": "how many sessions are left for the next statement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFeeConfirmRunning": "The month is not over: it can be confirmed from {day}.",
+  "@sessionFeeConfirmRunning": {
+    "description": "why a statement cannot be confirmed yet; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeConfirmTitle": "Confirm this fee statement?",
+  "@sessionFeeConfirmTitle": {
+    "description": "the title of the question before a statement is confirmed"
+  },
+  "sessionFeeCorrect": "Correct an earlier session",
+  "@sessionFeeCorrect": {
+    "description": "button and title: corrects a session of a confirmed statement"
+  },
+  "sessionFeeCorrectFee": "The right fee",
+  "@sessionFeeCorrectFee": {
+    "description": "field: what the session should have been paid"
+  },
+  "sessionFeeCorrectFeeMissing": "Enter the fee, zero or more.",
+  "@sessionFeeCorrectFeeMissing": {
+    "description": "under the field: a fee is zero or more"
+  },
+  "sessionFeeCorrectHint": "The confirmed statement stays as it is. The amount missing or paid too much comes on this one.",
+  "@sessionFeeCorrectHint": {
+    "description": "the sentence at the top of the correction form"
+  },
+  "sessionFeeCorrectSession": "Session",
+  "@sessionFeeCorrectSession": {
+    "description": "field: the confirmed session to correct"
+  },
+  "sessionFeeCorrectSessionMissing": "Choose the session.",
+  "@sessionFeeCorrectSessionMissing": {
+    "description": "under the field: no session was chosen"
+  },
+  "sessionFeeCorrection": "Correction of {day}",
+  "@sessionFeeCorrection": {
+    "description": "the mark of a line that corrects a session confirmed before; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeDifferenceAccept": "Accept {amount}",
+  "@sessionFeeDifferenceAccept": {
+    "description": "button: accepts exactly this difference; amount arrives formatted with its currency and sign",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeDifferenceAccepted": "Difference to the statement accepted: {amount}",
+  "@sessionFeeDifferenceAccepted": {
+    "description": "a line on a statement whose difference to the invoice was accepted; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeDifferenceAmount": "Difference",
+  "@sessionFeeDifferenceAmount": {
+    "description": "label: the invoice less the statement"
+  },
+  "sessionFeeDifferenceBack": "Go back",
+  "@sessionFeeDifferenceBack": {
+    "description": "button: leaves a difference undecided"
+  },
+  "sessionFeeDifferenceHint": "If you accept it, the invoice is what is owed. Otherwise nothing changes.",
+  "@sessionFeeDifferenceHint": {
+    "description": "below the amounts of a difference"
+  },
+  "sessionFeeDifferenceInvoice": "Invoice",
+  "@sessionFeeDifferenceInvoice": {
+    "description": "label: the amount of the supplier’s invoice"
+  },
+  "sessionFeeDifferenceOpen": "The linked invoice is {invoice}, the statement {statement}: a difference of {difference} that nobody accepted.",
+  "@sessionFeeDifferenceOpen": {
+    "description": "a warning on a statement whose linked invoice has another amount; amounts arrive formatted with their currency",
+    "placeholders": {
+      "invoice": {
+        "type": "String"
+      },
+      "statement": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeDifferenceStatement": "Statement",
+  "@sessionFeeDifferenceStatement": {
+    "description": "label: the amount of the statement"
+  },
+  "sessionFeeDifferenceTitle": "The amounts differ",
+  "@sessionFeeDifferenceTitle": {
+    "description": "the title of the question about an invoice of another amount than the statement"
+  },
+  "sessionFeeDifferenceWays": "Correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.",
+  "@sessionFeeDifferenceWays": {
+    "description": "below sessionFeeDifferenceOpen on a confirmed statement: the two ways to settle the difference"
+  },
+  "sessionFeeEnd": "End the fee",
+  "@sessionFeeEnd": {
+    "description": "button and title: ends a fee that paid already"
+  },
+  "sessionFeeEndHint": "A confirmed statement paid with this fee until {day}. It can be ended, and another one set from then on.",
+  "@sessionFeeEndHint": {
+    "description": "why a fee is only ended; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeEveryService": "Every service",
+  "@sessionFeeEveryService": {
+    "description": "the services a fee is for: all of them"
+  },
+  "sessionFeeFrom": "from {day}",
+  "@sessionFeeFrom": {
+    "description": "since when a fee applies; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeFromTo": "from {from} to {until}",
+  "@sessionFeeFromTo": {
+    "description": "from when until when a fee applies; days arrive formatted, the last is the last day it applies",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeLabel": "What for",
+  "@sessionFeeLabel": {
+    "description": "field: what an adjustment or a correction is for"
+  },
+  "sessionFeeLabelMissing": "Say what it is for.",
+  "@sessionFeeLabelMissing": {
+    "description": "under the field: an adjustment or a correction needs a name"
+  },
+  "sessionFeeLastDayHint": "Leave it empty while the fee goes on.",
+  "@sessionFeeLastDayHint": {
+    "description": "below the last day of a fee"
+  },
+  "sessionFeeLateCancelled": "{count, plural, one{1 late cancellation} other{{count} late cancellations}}",
+  "@sessionFeeLateCancelled": {
+    "description": "how many people cancelled a session late",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFeeLink": "Link the supplier’s invoice",
+  "@sessionFeeLink": {
+    "description": "button: links the supplier’s invoice to the statement"
+  },
+  "sessionFeeLinkNone": "No bill of this supplier is free to link. Enter the invoice on the purchases page first.",
+  "@sessionFeeLinkNone": {
+    "description": "the choice of the invoice to link, when there is none"
+  },
+  "sessionFeeLinkTitle": "Which invoice is for these fees?",
+  "@sessionFeeLinkTitle": {
+    "description": "the title of the choice of the invoice to link"
+  },
+  "sessionFeeMinutes": "{minutes} min",
+  "@sessionFeeMinutes": {
+    "description": "how long a session took [not a count: minutes]",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFeeMoved": "The statement changed since you read it. The total was {before} and is now {after}. Look at it, then try again.",
+  "@sessionFeeMoved": {
+    "description": "the statement changed while a person worked on it; amounts arrive formatted",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeMovedAdded": "New: {line}",
+  "@sessionFeeMovedAdded": {
+    "description": "a line that came on the statement since it was read; line names it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeMovedChanged": "Changed: {line}",
+  "@sessionFeeMovedChanged": {
+    "description": "a line that changed since it was read; line names it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeMovedGone": "Gone: {line}",
+  "@sessionFeeMovedGone": {
+    "description": "a line that left the statement since it was read; line names it",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeMovedShort": "The statement changed. Look at it, then try again.",
+  "@sessionFeeMovedShort": {
+    "description": "Said beside a button or in a notice when a fee statement changed since the person read it; what changed is shown on the statement."
+  },
+  "sessionFeeNoneYet": "No statement was made for {month} yet. It lists every session the teachers gave, with its fee.",
+  "@sessionFeeNoneYet": {
+    "description": "what one supplier’s page says before a statement was made; month arrives formatted",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeOpenRoster": "Open the attendance",
+  "@sessionFeeOpenRoster": {
+    "description": "button: opens the attendance of the session"
+  },
+  "sessionFeeOpenTeachers": "Open the teachers",
+  "@sessionFeeOpenTeachers": {
+    "description": "button: opens the page of the teachers"
+  },
+  "sessionFeePerHour": "{amount} per hour",
+  "@sessionFeePerHour": {
+    "description": "the rate of a fee; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeePerSession": "{amount} per session",
+  "@sessionFeePerSession": {
+    "description": "the rate of a fee; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeePropose": "Make the statement",
+  "@sessionFeePropose": {
+    "description": "button: makes the fee statement of a supplier for the month"
+  },
+  "sessionFeeRuleEnd": "The last day is not before the first one, nor before a day already paid.",
+  "@sessionFeeRuleEnd": {
+    "description": "under the field: the last day of a fee is too early"
+  },
+  "sessionFeeRuleStart": "Choose the first day.",
+  "@sessionFeeRuleStart": {
+    "description": "under the field: a fee has no first day"
+  },
+  "sessionFeeRulesNone": "No fee is set. The sessions wait on the fee statement until one is.",
+  "@sessionFeeRulesNone": {
+    "description": "beside an engagement without a fee"
+  },
+  "sessionFeeRulesTitle": "Fee",
+  "@sessionFeeRulesTitle": {
+    "description": "heading beside an engagement: what the teacher earns under it"
+  },
+  "sessionFeeSet": "Set a fee",
+  "@sessionFeeSet": {
+    "description": "button and title: sets a fee"
+  },
+  "sessionFeeSettleAttendance": "Its attendance is not closed.",
+  "@sessionFeeSettleAttendance": {
+    "description": "why a session is to settle"
+  },
+  "sessionFeeSettleEngagement": "Nobody said under which engagement it was given.",
+  "@sessionFeeSettleEngagement": {
+    "description": "why a session is to settle"
+  },
+  "sessionFeeSettleGivenAs": "Given as: {kind}",
+  "@sessionFeeSettleGivenAs": {
+    "description": "button: names the engagement a session was given under; kind is the word of the engagement, such as Contractor",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeSettleHint": "They are not on this statement yet. Settle them now, or leave them for the next statement.",
+  "@sessionFeeSettleHint": {
+    "description": "below the heading of the sessions to settle"
+  },
+  "sessionFeeSettleNoChoice": "No engagement of this teacher covers that day. Add one in the teacher’s record.",
+  "@sessionFeeSettleNoChoice": {
+    "description": "why a session without an engagement offers no choice"
+  },
+  "sessionFeeSettleOther": "Something is missing that this version of the app cannot name. Update the app.",
+  "@sessionFeeSettleOther": {
+    "description": "why a session is to settle, for a reason this version of the app does not know"
+  },
+  "sessionFeeSettleRule": "No fee is set for that day.",
+  "@sessionFeeSettleRule": {
+    "description": "why a session is to settle"
+  },
+  "sessionFeeSettleStaff": "Whoever manages the sessions settles this.",
+  "@sessionFeeSettleStaff": {
+    "description": "below a session to settle, for a person without the right to settle it"
+  },
+  "sessionFeeSettleTitle": "Sessions to settle",
+  "@sessionFeeSettleTitle": {
+    "description": "heading of the sessions that are not on the statement yet"
+  },
+  "sessionFeeStandingApproved": "Confirmed, bill approved",
+  "@sessionFeeStandingApproved": {
+    "description": "the state of a confirmed statement whose bill is approved"
+  },
+  "sessionFeeStandingAwaiting": "Confirmed, invoice awaited",
+  "@sessionFeeStandingAwaiting": {
+    "description": "the state of a confirmed statement whose supplier invoice has not come"
+  },
+  "sessionFeeStandingNone": "No statement yet",
+  "@sessionFeeStandingNone": {
+    "description": "the state of a supplier without a statement for the month"
+  },
+  "sessionFeeStandingNothingOwed": "Confirmed, nothing owed",
+  "@sessionFeeStandingNothingOwed": {
+    "description": "the state of a confirmed statement with a total of zero"
+  },
+  "sessionFeeStandingProposed": "Proposed",
+  "@sessionFeeStandingProposed": {
+    "description": "the state of a statement proposed and not confirmed"
+  },
+  "sessionFeeStandingRejected": "Confirmed, bill rejected",
+  "@sessionFeeStandingRejected": {
+    "description": "the state of a confirmed statement whose bill was rejected or withdrawn"
+  },
+  "sessionFeeStandingToApprove": "Confirmed, bill to approve",
+  "@sessionFeeStandingToApprove": {
+    "description": "the state of a confirmed statement whose bill waits for approval"
+  },
+  "sessionFeeStatementTitle": "{supplier} · {month}",
+  "@sessionFeeStatementTitle": {
+    "description": "the title of one fee statement; month arrives formatted, such as November 2026",
+    "placeholders": {
+      "supplier": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFeeSupplierLines": "About no single teacher",
+  "@sessionFeeSupplierLines": {
+    "description": "heading of the lines of a statement that are about no single teacher"
+  },
+  "sessionFeeTakeBack": "Take back",
+  "@sessionFeeTakeBack": {
+    "description": "tooltip: takes an adjustment or a correction back"
+  },
+  "sessionFeeTeacher": "Teacher",
+  "@sessionFeeTeacher": {
+    "description": "field: the teacher an adjustment is about"
+  },
+  "sessionFeeUnanswered": "No answer came. Try again: nothing is done twice.",
+  "@sessionFeeUnanswered": {
+    "description": "a command about fees whose answer did not come"
+  },
+  "sessionFeeUnlinked": "{count, plural, one{1 bill of this supplier belongs to no statement. If it is for these fees, link it first, so they are not owed twice.} other{{count} bills of this supplier belong to no statement. If one is for these fees, link it first, so they are not owed twice.}}",
+  "@sessionFeeUnlinked": {
+    "description": "a warning: the supplier has bills that belong to no fee statement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFeeUnlinkedUnread": "The bills of this supplier could not be read. Check on the purchases page that none is for these fees, so they are not owed twice.",
+  "@sessionFeeUnlinkedUnread": {
+    "description": "a warning in the confirm question: the bills could not be read"
+  },
+  "sessionFeeUpdate": "Bring up to date",
+  "@sessionFeeUpdate": {
+    "description": "button: brings a proposed statement to what the sessions and fees say now"
+  },
+  "sessionFeesEmpty": "No teacher is engaged through a supplier yet. Say so in the teacher’s record, under how the person works for you.",
+  "@sessionFeesEmpty": {
+    "description": "the empty table of the fee statements: no supplier sends a teacher"
+  },
+  "sessionFeesIntro": "What the business owes its freelance teachers for a month: one statement per supplier.",
+  "@sessionFeesIntro": {
+    "description": "the sentence above the table of the fee statements"
+  },
+  "sessionFeesNextMonth": "Next month",
+  "@sessionFeesNextMonth": {
+    "description": "tooltip of the arrow to the month after"
+  },
+  "sessionFeesPreviousMonth": "Previous month",
+  "@sessionFeesPreviousMonth": {
+    "description": "tooltip of the arrow to the month before"
+  },
+  "sessionFeesState": "State",
+  "@sessionFeesState": {
+    "description": "column of the fee statements: how the fees of the month stand"
+  },
+  "sessionFeesTeachers": "Teachers",
+  "@sessionFeesTeachers": {
+    "description": "column of the fee statements: the teachers a supplier sends"
+  },
+  "sessionFeesTitle": "Fee statements",
+  "@sessionFeesTitle": {
+    "description": "the title of the page of the fee statements of a month, and its menu entry"
+  },
+  "sessionFeesToSettleColumn": "To settle",
+  "@sessionFeesToSettleColumn": {
+    "description": "column of the fee statements: how many sessions are still to settle"
+  },
   "sessionHeldEnded": "Ended on {date}",
   "@sessionHeldEnded": {
     "description": "#3633 what I hold",
@@ -62818,6 +63748,10 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Teachers and organisers together. With 1, the teacher leads alone.",
+  "@settingHintSessionsMaxLeaders": {
+    "description": "what the setting sessions.max_leaders does"
+  },
   "settingHintSessionsMaxPlacesPerPerson": "How many classes to come one person may hold at a time. 0 sets no limit.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -63598,6 +64532,10 @@
   "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxLeaders": "Leaders of one class at most",
+  "@settingLabelSessionsMaxLeaders": {
+    "description": "the name of the setting sessions.max_leaders"
   },
   "settingLabelSessionsMaxPlacesPerPerson": "Classes: places one person may hold",
   "@settingLabelSessionsMaxPlacesPerPerson": {

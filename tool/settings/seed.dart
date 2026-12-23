@@ -3653,6 +3653,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
     ),
   ),
   (
+    since: 'session_leaders',
+    row: (
+      key: 'sessions.max_leaders',
+      type: 'int',
+      defaultValue: 6,
+      min: 1,
+      max: 50,
+      unit: '',
+      group: 'business',
+      scopes: ['workspace'],
+      editPermission: 'workspaceSettings',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'class leaders',
+      note: 'How many people may lead one class at most, teachers and organisers together; 1 = the teacher alone.',
+    ),
+  ),
+  (
     since: 'session_fee_statements',
     row: (
       key: 'sessions.fee_period',

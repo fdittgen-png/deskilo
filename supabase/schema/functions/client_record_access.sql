@@ -44,7 +44,8 @@ begin
                       when max(s.starts_at) >= now() - make_interval(months => v_months) then 'appointment_window' end
             from public.sessions s
             join public.session_bookings b on b.workspace_id = s.workspace_id and b.session_id = s.id
-            join public.session_practitioners p on p.workspace_id = s.workspace_id and p.id = s.practitioner_id
+            join public.session_leaders l on l.session_id = s.id and l.role = 'teacher'
+            join public.session_practitioners p on p.workspace_id = s.workspace_id and p.id = l.practitioner_id
            where s.workspace_id = p_workspace_id and s.origin = 'appointment'
              and s.state not in ('draft', 'cancelled', 'expired')
              and b.member_id = p_member_id and b.state in ('booked', 'held', 'attended', 'no_show')

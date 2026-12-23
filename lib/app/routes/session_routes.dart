@@ -11,6 +11,7 @@ import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/sessions/domain/studio_pages.dart' show mayReadDeskCustomers;
 import '../../features/sessions/presentation/appointment_book_button.dart' show mayBookClassForClient, mayBookForClient;
 import '../../features/sessions/presentation/appointment_booking_screen.dart';
+import '../../features/sessions/presentation/my_session_fees_screen.dart';
 import '../../features/sessions/presentation/session_customers_screen.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_my_rooms_screen.dart';
@@ -121,6 +122,14 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       reservationId: state.uri.queryParameters[SessionMyRoomsScreen.reservationQuery],
       at: DateTime.tryParse(state.uri.queryParameters[SessionMyRoomsScreen.atQuery] ?? ''),
     ),
+  ),
+  // a teacher's own fee statements: the server answers each reader the lines about themselves
+  GoRoute(
+    path: Routes.sessionMyFees,
+    redirect: env.guard(
+      const RouteAccess(features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionFreelanceFees]),
+    ),
+    builder: (context, state) => const MySessionFeesScreen(),
   ),
   // the studio's customers: the desk reads every one, a practitioner their own (the server scopes the read)
   GoRoute(

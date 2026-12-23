@@ -211,7 +211,7 @@ mixin DemoBankLineEnds implements BankStatementRepository {
     bool? billPayment,
   });
 
-  /// The Demo's names of its members, wired by its space.
+  /// The Demo's names of the customers who are no members, wired by its space.
   String Function(String memberId) memberName = (_) => '';
 
   /// The space's own purchases, when it keeps any.

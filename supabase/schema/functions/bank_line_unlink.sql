@@ -46,7 +46,7 @@ begin
     returning * into v_line;
   else
     update public.bank_statement_lines
-       set invoice_id = null, matched_by_member_id = null, matched_at = null
+       set invoice_id = null, refund_id = null, matched_by_member_id = null, matched_at = null
      where id = p_line_id
     returning * into v_line;
   end if;
