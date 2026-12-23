@@ -10,6 +10,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 void main() {
   test(
     'every purchase arrives when the server caps below the page size',
@@ -53,7 +55,10 @@ void main() {
             jsonEncode(page),
             200,
             request: request,
-            headers: {'content-type': 'application/json'},
+            headers: {
+              'content-type': 'application/json',
+              ...contentRange(page.length, offset: offset, total: all.length),
+            },
           );
         }),
         authOptions: const AuthClientOptions(autoRefreshToken: false),
@@ -67,8 +72,8 @@ void main() {
       expect(purchases.every((p) => p.supplierId == 's1'), isTrue);
       expect(
         requests,
-        greaterThan(3),
-        reason: 'the read went on to an empty page',
+        3,
+        reason: 'three short pages, and nothing after the last row',
       );
     },
   );

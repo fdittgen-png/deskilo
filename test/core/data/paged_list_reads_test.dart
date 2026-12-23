@@ -15,6 +15,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 /// The server's own cap: never more rows in one answer than this, whatever was asked.
 const _serverCap = 1000;
 
@@ -41,7 +43,10 @@ SupabaseClient _paged(
     return http.Response(
       jsonEncode([for (var i = offset; i < offset + n; i++) row(i)]),
       200,
-      headers: {'content-type': 'application/json'},
+      headers: {
+        'content-type': 'application/json',
+        ...contentRange(n, offset: offset, total: total),
+      },
       request: request,
     );
   }),
@@ -77,8 +82,8 @@ void main() {
     expect(members.last.id, _id(1199));
     expect(
       asked.length,
-      greaterThan(2),
-      reason: 'read page by page, to an empty page',
+      greaterThan(1),
+      reason: 'read page by page, to the last row the server counted',
     );
     expect(
       asked.first.queryParameters['order'],
@@ -114,8 +119,8 @@ void main() {
     );
     expect(
       asked.length,
-      greaterThan(2),
-      reason: 'read page by page, to an empty page',
+      greaterThan(1),
+      reason: 'read page by page, to the last row the server counted',
     );
     expect(asked.first.queryParameters['order'], contains('id'));
   });

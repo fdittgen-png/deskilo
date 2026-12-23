@@ -13,6 +13,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 /// A client that answers every read with an empty list and keeps the order each table was asked in.
 SupabaseClient _client(Map<String, String> orders) => SupabaseClient(
   'http://localhost',
@@ -23,7 +25,7 @@ SupabaseClient _client(Map<String, String> orders) => SupabaseClient(
     return http.Response(
       jsonEncode(const <Object?>[]),
       200,
-      headers: {'content-type': 'application/json'},
+      headers: {'content-type': 'application/json', ...contentRange(0)},
       request: request,
     );
   }),
