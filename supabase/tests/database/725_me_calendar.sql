@@ -4,9 +4,11 @@
 -- that bills them through a grant they accepted they read the invoice on its issue and due days and its reminder, with
 -- its amount; not an invoice voided, not one of a subject they hold no grant for, not one behind a revoked grant.
 -- A stranger reads nothing; an assistant, an anonymous caller and a period that is no period are refused; pages follow
--- one another without a gap or a repeat. Rolled back.
+-- one another without a gap or a repeat. In each business the person leads a class, once, with their role; where they may
+-- read the project book and the book is on, the dated work and the first and last day of each project, by title alone.
+-- Rolled back.
 begin;
-select plan(19);
+select plan(41);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -164,6 +166,193 @@ select is((select string_agg(i ->> 'key', ',' order by n)
              from jsonb_array_elements(pg_temp.cal() -> 'items') with ordinality as e(i, n)),
           'the pages follow one another without a gap or a repeat');
 reset role;
+
+-- ── the classes one leads and the projects, in every business ────────────
+-- Studio (Paris) and Office (New York): the person's own, the book on; Quiet: their own, the book off; Guest: the book on,
+-- the person a plain member. The day everything is counted from is two days ahead of the business's own today.
+create temp table w (name text primary key, id uuid, owner uuid, me uuid);
+create temp table d (n int primary key, day date);
+grant select on w, d to authenticated;
+select set_config('request.jwt.claims', '', true);
+do $seed$
+declare
+  u_p uuid := '00000000-0000-4000-8000-0000047350a4';
+  u_h uuid := '00000000-0000-4000-8000-0000047350a5';
+  r record; v_ws uuid; v_o uuid; v_m uuid;
+begin
+  insert into d select n, (now() at time zone 'UTC')::date + n from generate_series(0, 12) n;
+  insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+  select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+         'mecal-' || u || '@deskilo.test', '', now(), now(), now() from unnest(array[u_p, u_h]) u;
+  for r in select * from (values
+      ('Studio', 'FR', 'EUR', 'Europe/Paris', '{"services": true, "sessions": true, "standaloneInvoicing": true, "purchases": true}'::jsonb, true),
+      ('Office', 'US', 'USD', 'America/New_York', '{"services": true, "sessions": true, "standaloneInvoicing": true}'::jsonb, true),
+      ('Quiet', 'FR', 'EUR', 'Europe/Paris', '{"standaloneInvoicing": false}'::jsonb, true),
+      ('Guest', 'FR', 'EUR', 'Europe/Paris', '{"standaloneInvoicing": true}'::jsonb, false)) v(name, cc, cur, tz, flags, mine) loop
+    insert into public.workspaces (name, country_code, currency_code, timezone, created_by, feature_flags)
+    values (r.name, r.cc, r.cur, r.tz, '00000000-0000-4000-8000-0000047350a2', r.flags) returning id into v_ws;
+    insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)
+    values (v_ws, '00000000-0000-4000-8000-0000047350a2', true, true, 'active', '2026-01-01') returning id into v_o;
+    insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)
+    values (v_ws, u_p, r.mine, r.mine, 'active', '2026-01-01') returning id into v_m;
+    insert into w values (r.name, v_ws, v_o, v_m);
+    insert into public.freelance_projects (id, workspace_id, customer, title, category, starts, ends, budget)
+    values (gen_random_uuid(), v_ws, v_o, 'Fair of ' || r.name, 'Design', (select day from d where n = 2),
+            case when r.name <> 'Office' then (select day from d where n = 6) end, 4321);
+  end loop;
+  insert into public.suppliers (id, workspace_id, supplier_number, name)
+  select '00000000-0000-4000-8000-000004735601', id, '1', 'Partner Nord' from w where name = 'Studio';
+  insert into public.project_entries (id, workspace_id, project, kind, label, supplier, day, at_time, minutes, sell, cost)
+  select e.id::uuid, p.workspace_id, p.id, e.kind, e.label, e.supplier::uuid, d.day,
+         case when e.hour is not null then (d.day + e.hour) at time zone 'Europe/Paris' end, e.minutes, e.sell, e.cost
+    from (values ('00000000-0000-4000-8000-000004735701', 'Event', 'Kick-off', null, 3, time '14:00', 90, null, null),
+                 ('00000000-0000-4000-8000-000004735702', 'Sale', 'Posters', null, 3, null, 1, 120, null),
+                 ('00000000-0000-4000-8000-000004735703', 'Time', 'Partner hours', '00000000-0000-4000-8000-000004735601', 3, null, 60, 90, 40))
+         e(id, kind, label, supplier, n, hour, minutes, sell, cost)
+    join d on d.n = e.n join public.freelance_projects p on p.title = 'Fair of Studio';
+  -- who may issue invoices there, but not read what is bought
+  update public.workspaces set role_permissions = '{"admin": ["issueInvoices"]}' where name = 'Studio';
+  insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)
+  select id, u_h, false, true, 'active', '2026-01-01' from w where name = 'Studio';
+
+  -- a class in each of the first two: the person is its second teacher in one and its organiser in the other
+  insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)
+  select gen_random_uuid(), id, 'Flow ' || name, 1500, 60, 'class', 12, 'on_site' from w where name in ('Studio', 'Office');
+  insert into public.session_rooms (id, workspace_id, name, kind, capacity)
+  select gen_random_uuid(), id, 'Room', 'yoga', 12 from w where name in ('Studio', 'Office');
+  insert into public.session_practitioners (workspace_id, display_name, member_id)
+  select id, 'Lead', owner from w where name in ('Studio', 'Office') union all
+  select id, 'Second', me from w where name in ('Studio', 'Office');
+  insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id)
+  select p.workspace_id, p.id, s.id from public.session_practitioners p join public.services s on s.workspace_id = p.workspace_id
+    join w on w.id = p.workspace_id;
+  insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, origin, state)
+  select w.id, s.id, p.id, rm.id, (d.day + time '10:00') at time zone 'UTC', (d.day + time '11:00') at time zone 'UTC', 8, 'single', 'scheduled'
+    from w join public.services s on s.workspace_id = w.id
+    join public.session_practitioners p on p.workspace_id = w.id and p.display_name = 'Lead'
+    join public.session_rooms rm on rm.workspace_id = w.id join d on d.n = 3;
+  insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position)
+  select w.id, s.id, p.id, case w.name when 'Studio' then 'teacher' else 'organiser' end, 1
+    from w join public.sessions s on s.workspace_id = w.id
+    join public.session_practitioners p on p.workspace_id = w.id and p.display_name = 'Second';
+end $seed$;
+
+create temp table projects as select id from public.freelance_projects;
+grant select on projects to authenticated;
+
+-- the dates of [p_kind], as "business: title state/role on +day" in the order of the calendar; a timed one with its hour
+create function pg_temp.seen(p_kind text, p_items jsonb default null) returns text[] language sql as $f$
+  select coalesce(array_agg((i ->> 'business') || ': ' || (i ->> 'title') || ' ' || coalesce(i ->> 'role', i ->> 'state') || ' +'
+                    || (select n from d where day = (i ->> 'day')::date)
+                    || case when (i ->> 'all_day')::boolean then '' else to_char((i ->> 'at')::timestamptz at time zone 'Europe/Paris', ' HH24:MI') end
+                    order by i ->> 'business', (i ->> 'at')::timestamptz, i ->> 'title'), '{}')
+    from jsonb_array_elements(coalesce(p_items, pg_temp.cal() -> 'items')) i where i ->> 'kind' = p_kind
+$f$;
+-- every date read one page of [p_limit] at a time
+create function pg_temp.paged(p_limit integer) returns jsonb language plpgsql as $f$
+declare v jsonb := pg_temp.cal(p_limit); v_all jsonb := '[]'; n int := 0;
+begin
+  loop
+    v_all := v_all || (v -> 'items'); n := n + 1;
+    exit when jsonb_typeof(v -> 'next') = 'null' or n > 100;
+    v := pg_temp.cal(p_limit, (v -> 'next' ->> 'at')::timestamptz, v -> 'next' ->> 'key');
+  end loop;
+  return v_all;
+end $f$;
+-- the all-day dates a reader whose clock is [p_offset] hours from UTC is answered for the one day +[p_n] of theirs
+create function pg_temp.on_day(p_n int, p_offset int) returns bigint language sql as $f$
+  select count(*) from jsonb_array_elements(public.me_calendar_v1(
+           (select day from d where n = p_n)::timestamp at time zone 'UTC' - make_interval(hours => p_offset),
+           (select day from d where n = p_n + 1)::timestamp at time zone 'UTC' - make_interval(hours => p_offset)) -> 'items') i
+   where (i ->> 'all_day')::boolean and (i ->> 'day')::date = (select day from d where n = p_n)
+$f$;
+-- whether the project book itself answers the caller in [p_name]
+create function pg_temp.book_opens(p_name text) returns boolean language plpgsql as $f$
+begin perform public.project_work_v1((select id from w where name = p_name), 'list', '{}'); return true;
+exception when others then return false; end $f$;
+grant execute on all functions in schema pg_temp to authenticated;
+
+select pg_temp.act('a4');
+set local role authenticated;
+select is((select array_agg(regexp_replace(x, ' \d\d:\d\d$', '')) from unnest(pg_temp.seen('teaching')) x),
+          array['Office: Flow Office organiser +3', 'Studio: Flow Studio teacher +3'],
+          'the classes the person leads in two businesses, each once, with their role');
+select is(pg_temp.seen('project'),
+          array['Office: Fair of Office first +2',
+                'Studio: Fair of Studio first +2', 'Studio: Partner hours entry +3', 'Studio: Posters entry +3',
+                'Studio: Kick-off entry +3 14:00', 'Studio: Fair of Studio last +6'],
+          'the projects of two businesses: a timed entry at its hour, the others all day, the first and the last day, only the '
+          'first of one without an end; none where the book is off or the person may not read it');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'kind' = 'project'
+            and (num_nonnulls(i ->> 'amount_minor', i ->> 'currency', i ->> 'number') > 0 or not (i ->> 'member')::boolean)), 0::bigint,
+          'a project names no amount and no number');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i
+            where i ->> 'kind' = 'project' and not exists (select 1 from projects p where p.id::text = i ->> 'id')), 0::bigint,
+          'and its id is the project a tap opens');
+select is((select count(*) from jsonb_array_elements(pg_temp.cal() -> 'items') i
+            where (i ->> 'all_day')::boolean and i ->> 'until' is not null), 0::bigint, 'an all-day date has no hour to end at');
+select is((select array_agg(w.name order by w.name) from w where pg_temp.book_opens(w.name)), array['Office', 'Studio'],
+          'the same businesses as the project book itself opens in');
+
+-- ── all-day and timed dates paged ──
+select is(jsonb_array_length(pg_temp.paged(1)), 8, 'read one by one, every date comes');
+select is((select count(distinct i ->> 'key') from jsonb_array_elements(pg_temp.paged(1)) i), 8::bigint, 'and none twice');
+select is(pg_temp.seen('project', pg_temp.paged(3)), pg_temp.seen('project'), 'three by three, the same dates');
+
+-- ── a business's day is its own, whatever the reader's clock ──
+select is((select array_agg(pg_temp.on_day(2, h) order by h) from unnest(array[-12, -5, 0, 1, 14]) h), array[2, 2, 2, 2, 2]::bigint[],
+          'the day of both businesses is answered to a reader on any clock');
+select is((select array_agg(pg_temp.on_day(6, h) order by h) from unnest(array[-12, 14]) h), array[1, 1]::bigint[], 'the last day too');
+
+-- ── who may not read what is bought ──
+select pg_temp.act('a5');
+select is(pg_temp.seen('project'),
+          array['Studio: Fair of Studio first +2', 'Studio: Posters entry +3', 'Studio: Kick-off entry +3 14:00', 'Studio: Fair of Studio last +6'],
+          'without the right to purchases a partner''s work stays out, as in the project book');
+select is(pg_temp.seen('teaching'), '{}'::text[], 'and who leads nothing has no class');
+reset role;
+
+-- ── moved ──
+create temp table before as select null::text as key limit 0;
+grant all on before to authenticated;
+select pg_temp.act('a4');
+set local role authenticated;
+do $$ begin insert into before select i ->> 'key' from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'kind' = 'project'; end $$;
+reset role;
+update public.project_entries e set day = d.day, at_time = e.at_time + make_interval(days => 2) from d
+ where d.n = 5 and e.label in ('Kick-off', 'Posters');
+update public.freelance_projects set ends = (select day from d where n = 8) where title = 'Fair of Studio';
+update public.sessions s set starts_at = s.starts_at + make_interval(days => 2), ends_at = s.ends_at + make_interval(days => 2)
+  from w where w.id = s.workspace_id;
+set local role authenticated;
+select is(pg_temp.seen('project'),
+          array['Office: Fair of Office first +2',
+                'Studio: Fair of Studio first +2', 'Studio: Partner hours entry +3', 'Studio: Posters entry +5',
+                'Studio: Kick-off entry +5 14:00', 'Studio: Fair of Studio last +8'], 'what moved shows once, on its new day');
+select is((select array_agg(i ->> 'key' order by i ->> 'key') from jsonb_array_elements(pg_temp.cal() -> 'items') i where i ->> 'kind' = 'project'),
+          (select array_agg(key order by key) from before), 'and keeps its key');
+select is(cardinality(pg_temp.seen('teaching')), 2, 'a class moved shows once');
+reset role;
+
+-- ── access lost ──
+update public.members set is_owner = false, is_admin = false where id = (select me from w where name = 'Studio');
+set local role authenticated;
+select is(pg_temp.seen('project'), array['Office: Fair of Office first +2'], 'without the right, that business''s projects are gone');
+select is((select array_agg(w.name order by w.name) from w where pg_temp.book_opens(w.name)), array['Office'], 'as its project book is');
+reset role;
+update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": false}' where name = 'Office';
+set local role authenticated;
+select is(pg_temp.seen('project'), '{}'::text[], 'the book switched off, no project is left');
+reset role;
+update public.members set status = 'exited' where id = (select me from w where name = 'Studio');
+delete from public.session_leaders l using public.session_practitioners p, w
+ where p.id = l.practitioner_id and p.member_id = w.me and w.name = 'Office';
+set local role authenticated;
+select is(pg_temp.seen('teaching'), '{}'::text[], 'nor a class where the person is no longer a member, or no longer leads');
+select is(pg_temp.refusal_code($$select public.project_book_readable_by((select me from w where name = 'Office'))$$), '42501',
+          'nobody asks for another member whether they may read the book');
+reset role;
+select is(public.project_book_readable_by(null), false, 'and nobody reads none');
 
 select * from finish();
 rollback;
