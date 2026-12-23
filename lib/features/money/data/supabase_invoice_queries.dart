@@ -3,8 +3,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/schema_version.dart' show isMissingFunction;
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
@@ -249,8 +250,8 @@ class SupabaseInvoiceQueries implements InvoiceQueries {
           'p_member_ids': memberIds,
         },
       );
-    } on PostgrestException catch (e, st) {
-      if (!isMissingFunction(e)) rethrow;
+    } catch (e, st) {
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
       TraceLogger.instance.warn('invoicing', 'this server computes the bills of a month one by one', error: e, stackTrace: st);
       return _previewOneByOne(workspaceId, period, memberIds);
     }

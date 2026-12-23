@@ -4,6 +4,7 @@
 // that is not updated yet; and a refusal or a request that was stopped stays a failure, never a second round of requests.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_invoice_queries.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -38,7 +39,7 @@ void main() {
         if (function == 'preview_invoices_v1') return month(request);
         final member = (jsonDecode(request.body) as Map)['p_member_id'];
         return member == 'member-2'
-            ? json(request, 500, {'code': '57014', 'message': 'canceling statement due to statement timeout'})
+            ? json(request, 500, {'code': PgCode.queryCanceled, 'message': 'canceling statement due to statement timeout'})
             : json(request, 200, bill(1200));
       }),
     ),
@@ -67,7 +68,7 @@ void main() {
 
   test('an installation that is not updated yet is asked person by person; a bill that fails names its person', () async {
     final answer = await month(reads((request) => json(request, 404, {
-      'code': 'PGRST202',
+      'code': PgCode.pgrstFunctionNotFound,
       'message': 'Could not find the function public.preview_invoices_v1 in the schema cache',
     })));
     expect(answer.billed, {'member-1', 'member-3'});
@@ -76,7 +77,7 @@ void main() {
   });
 
   test('a request that was refused or stopped is a failure and starts no other request', () async {
-    for (final (status, code) in [(403, '42501'), (500, '57014')]) {
+    for (final (status, code) in [(403, PgCode.insufficientPrivilege), (500, PgCode.queryCanceled)]) {
       asked = [];
       await expectLater(
         month(reads((request) => json(request, status, {'code': code, 'message': 'no'}))),
