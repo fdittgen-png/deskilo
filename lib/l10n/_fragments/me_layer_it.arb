@@ -84,5 +84,12 @@
   "meMeetingMoved": "Spostata al {day}",
   "meMeetingMoveNotYours": "Solo chi la organizza può spostare questa riunione",
   "meCalendarUndo": "Annulla",
-  "meCalendarNewOn": "Nuova riunione il {day}"
+  "meCalendarNewOn": "Nuova riunione il {day}",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} da decidere} other{{count} da decidere}}",
+  "meNeedsBusinessesToday": "da oggi",
+  "meNeedsBusinessesYesterday": "da ieri",
+  "meNeedsBusinessesSince": "dal {date}",
+  "meNeedsVerbOpen": "Apri",
+  "meNeedsBusinessesPartial": "{count, plural, one{Non è stato possibile leggere tutto ciò che attende in {business}.} other{Non è stato possibile leggere tutto ciò che attende in {count} delle Sue attività.}}",
+  "meNeedsBusinessesUnavailable": "Non è stato possibile leggere ciò che attende nelle Sue attività."
 }
