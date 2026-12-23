@@ -329,7 +329,7 @@
   "@refusalSessionAppointmentNotTimetabled": {
     "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
   },
-  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "refusalSessionCourseSeriesRequired": "A course needs its title and its number of sessions.",
   "@refusalSessionCourseSeriesRequired": {
     "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
   },

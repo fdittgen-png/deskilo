@@ -21,6 +21,7 @@ import '../domain/session_booking_refusal.dart';
 import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
+import 'session_course_refusal_words.dart';
 import 'session_room_refusal_words.dart';
 
 void registerSessionRefusals() {
@@ -85,7 +86,8 @@ String _bookedWords(AppLocalizations l10n, String? details) => switch (details) 
 /// A booking refused (1078): the reason the detail names.
 String _bookingWords(AppLocalizations l10n, String? details) {
   final reason = SessionRefusal.of(DkCode.dko08, details).reason;
-  return _purchaseWords(l10n, reason, details) ??
+  return courseBookingWords(l10n, reason, details) ??
+      _purchaseWords(l10n, reason, details) ??
       _reassignWords(l10n, reason) ??
       _requestWords(l10n, reason, details) ??
       _placeWords(l10n, reason, details);
@@ -208,6 +210,7 @@ String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRo
   SessionRosterRefusal.settled => l10n.refusalRosterPlaceSettled,
   SessionRosterRefusal.nothingOpen => l10n.refusalRosterNothingOpen,
   SessionRosterRefusal.purchaseRunning => l10n.refusalRosterPurchaseRunning,
+  SessionRosterRefusal.courseNoPass => l10n.refusalCourseNoPass,
   SessionRosterRefusal.refused => causeUnknown(l10n, l10n.sessionRosterFailed),
 };
 
@@ -233,7 +236,7 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _engagementDates => l10n.refusalSessionEngagementDates,
   _engagementNotInForce => l10n.refusalSessionEngagementNotInForce,
   _engagementFrozen => l10n.refusalSessionEngagementFrozen,
-  _ => l10n.refusalSessionRule,
+  _ => courseRuleWords(l10n, details) ?? l10n.refusalSessionRule,
 };
 
 /// The reason a refusal's detail names (`{"reason": "..."}`, 1073), or null.

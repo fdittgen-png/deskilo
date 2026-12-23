@@ -11193,6 +11193,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get courseFormOccurrences => 'Number of sessions';
+
+  @override
+  String get courseFormPrice => 'Price of this course';
+
+  @override
+  String get courseFormPriceFree =>
+      'For the whole course. Left empty, it costs nothing, as its service does.';
+
+  @override
+  String courseFormPriceHelper(String price) {
+    return 'For the whole course. Left empty, it costs $price, the price of the service.';
+  }
+
+  @override
+  String get courseFormTitle => 'Title of the course';
+
+  @override
+  String get courseFormTitleMissing => 'Give the course a title.';
+
+  @override
   String get courtesyHint =>
       'Printed before your name on documents. \"None\" prints the name alone.';
 
@@ -39927,6 +39948,83 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.';
 
   @override
+  String refusalCourseDateFull(String date) {
+    return '$date is full. A course is booked when every date has a place.';
+  }
+
+  @override
+  String get refusalCourseHeld =>
+      'More sessions than that were held or are booked already.';
+
+  @override
+  String refusalCourseHeldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions were held or are booked already',
+      one: '1 session was held or is booked already',
+    );
+    return '$_temp0: the course has at least as many.';
+  }
+
+  @override
+  String get refusalCourseMalformed =>
+      'The course could not be read. Open the form again.';
+
+  @override
+  String get refusalCourseNoPass =>
+      'A course is settled by an invoice, not by a pass.';
+
+  @override
+  String get refusalCourseNotOffered =>
+      'This service is not offered as a course.';
+
+  @override
+  String refusalCourseOccurrences(int min, int max) {
+    return 'A course has from $min to $max sessions.';
+  }
+
+  @override
+  String refusalCourseOfferGone(String date) {
+    return 'The place held for you on $date is no longer held.';
+  }
+
+  @override
+  String refusalCourseOnly(String course) {
+    return 'This session is booked with the course: $course.';
+  }
+
+  @override
+  String get refusalCourseOnlyUnnamed =>
+      'A session of a course is booked with the course.';
+
+  @override
+  String get refusalCoursePrice =>
+      'Write the price as an amount, or leave it empty.';
+
+  @override
+  String get refusalCoursePriceChanged =>
+      'The price of this course has changed. Look at it again, then book.';
+
+  @override
+  String refusalCoursePriceNow(String price) {
+    return 'This course costs $price now. Look at it again, then book.';
+  }
+
+  @override
+  String get refusalCoursePurchaseRunning =>
+      'One date of this course is being paid online. Try again in a few minutes.';
+
+  @override
+  String refusalCourseTitle(int max) {
+    return 'A course has a title of at most $max characters.';
+  }
+
+  @override
+  String get refusalCourseUnknown =>
+      'This service has no such course. Read the timetable again.';
+
+  @override
   String refusalCreditAlreadyUsed(String number) {
     return 'This payment cannot be rejected: the credit it left already pays invoice $number. Undo that first.';
   }
@@ -40144,7 +40242,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalSessionCourseSeriesRequired =>
-      'A course is put on the timetable as its series.';
+      'A course needs its title and its number of sessions.';
 
   @override
   String refusalSessionDepositPending(int n) {

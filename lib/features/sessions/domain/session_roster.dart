@@ -191,6 +191,7 @@ class SessionRoster {
     required this.places,
     this.room,
     this.closesAt,
+    this.courseOwed = const [],
   });
 
   factory SessionRoster.fromJson(Object? json) {
@@ -206,6 +207,11 @@ class SessionRoster {
       capacity: r.intOrNull('capacity') ?? 0,
       closesAt: r.dateTimeOrNull('closes_at'),
       places: [for (final p in r.list('places')) RosterPlace.fromJson(p)],
+      // left out for a reader who is not told what is owed, and while nobody owes a course they gave up
+      courseOwed: [
+        if (r.json.containsKey('course_owed'))
+          for (final o in r.list('course_owed')) CourseOwed.fromJson(o),
+      ],
     );
   }
 
@@ -225,10 +231,14 @@ class SessionRoster {
   /// The places that owe the class, as far as the roster tells this reader.
   Iterable<RosterPlace> get openPlaces => places.where((p) => p.payment?.openMinor != null);
 
+  /// The courses given up and still owed whose first session this is.
+  final List<CourseOwed> courseOwed;
+
   /// Attendance is closed: nobody is checked in or marked any more.
   bool get closed => state == RosterSessionState.completed;
 
-  SessionRoster withPlaces(List<RosterPlace> next) => SessionRoster(
+  /// The same session with [next] as its places, and [courseOwed] when it changes too.
+  SessionRoster withPlaces(List<RosterPlace> next, {List<CourseOwed>? courseOwed}) => SessionRoster(
     sessionId: sessionId,
     startsAt: startsAt,
     endsAt: endsAt,
@@ -239,6 +249,7 @@ class SessionRoster {
     capacity: capacity,
     closesAt: closesAt,
     places: next,
+    courseOwed: courseOwed ?? this.courseOwed,
   );
 }
 

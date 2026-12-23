@@ -14722,6 +14722,35 @@
       }
     }
   },
+  "courseFormOccurrences": "Number of sessions",
+  "@courseFormOccurrences": {
+    "description": "the timetable form: how many sessions a course has"
+  },
+  "courseFormPrice": "Price of this course",
+  "@courseFormPrice": {
+    "description": "the timetable form: the price of the whole course when it has one of its own"
+  },
+  "courseFormPriceFree": "For the whole course. Left empty, it costs nothing, as its service does.",
+  "@courseFormPriceFree": {
+    "description": "below the price of a course whose service costs nothing: what an empty field stands for"
+  },
+  "courseFormPriceHelper": "For the whole course. Left empty, it costs {price}, the price of the service.",
+  "@courseFormPriceHelper": {
+    "description": "below the price of a course: what an empty field stands for; price arrives formatted with its currency",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "courseFormTitle": "Title of the course",
+  "@courseFormTitle": {
+    "description": "the timetable form: the title of a course"
+  },
+  "courseFormTitleMissing": "Give the course a title.",
+  "@courseFormTitleMissing": {
+    "description": "the timetable form: a course without a title"
+  },
   "courtesyHint": "Printed before your name on documents. \"None\" prints the name alone.",
   "@courtesyHint": {
     "description": "#912 courtesy title: courtesyHint"
@@ -52830,6 +52859,108 @@
   "@refusalCounterUnsupported": {
     "description": "#4184 refusal"
   },
+  "refusalCourseDateFull": "{date} is full. A course is booked when every date has a place.",
+  "@refusalCourseDateFull": {
+    "description": "a course refused: its first full date; date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCourseHeld": "More sessions than that were held or are booked already.",
+  "@refusalCourseHeld": {
+    "description": "a course refused: fewer sessions than were held or are booked, their number unknown"
+  },
+  "refusalCourseHeldCount": "{count, plural, one{1 session was held or is booked already} other{{count} sessions were held or are booked already}}: the course has at least as many.",
+  "@refusalCourseHeldCount": {
+    "description": "a course refused: fewer sessions than were held or are booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalCourseMalformed": "The course could not be read. Open the form again.",
+  "@refusalCourseMalformed": {
+    "description": "a course refused: what was sent could not be read"
+  },
+  "refusalCourseNoPass": "A course is settled by an invoice, not by a pass.",
+  "@refusalCourseNoPass": {
+    "description": "the desk settles a place of a course with a pass: refused"
+  },
+  "refusalCourseNotOffered": "This service is not offered as a course.",
+  "@refusalCourseNotOffered": {
+    "description": "a course refused: the service chosen is no course"
+  },
+  "refusalCourseOccurrences": "A course has from {min} to {max} sessions.",
+  "@refusalCourseOccurrences": {
+    "description": "a course refused: how many sessions it may have",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalCourseOfferGone": "The place held for you on {date} is no longer held.",
+  "@refusalCourseOfferGone": {
+    "description": "a course refused: the place held for the person on one date was given on; date arrives formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCourseOnly": "This session is booked with the course: {course}.",
+  "@refusalCourseOnly": {
+    "description": "a booking refused: a session of a course booked alone; course is its title",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCourseOnlyUnnamed": "A session of a course is booked with the course.",
+  "@refusalCourseOnlyUnnamed": {
+    "description": "a booking refused: a session of a course booked alone, the course not named"
+  },
+  "refusalCoursePrice": "Write the price as an amount, or leave it empty.",
+  "@refusalCoursePrice": {
+    "description": "a course refused: its own price is no amount"
+  },
+  "refusalCoursePriceChanged": "The price of this course has changed. Look at it again, then book.",
+  "@refusalCoursePriceChanged": {
+    "description": "a course refused: its price changed since the person saw it"
+  },
+  "refusalCoursePriceNow": "This course costs {price} now. Look at it again, then book.",
+  "@refusalCoursePriceNow": {
+    "description": "a course refused: its price changed since the person saw it; price arrives formatted with its currency",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCoursePurchaseRunning": "One date of this course is being paid online. Try again in a few minutes.",
+  "@refusalCoursePurchaseRunning": {
+    "description": "a course refused: one of its dates is being paid online at this moment"
+  },
+  "refusalCourseTitle": "A course has a title of at most {max} characters.",
+  "@refusalCourseTitle": {
+    "description": "a course refused: no title, or one too long",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalCourseUnknown": "This service has no such course. Read the timetable again.",
+  "@refusalCourseUnknown": {
+    "description": "a course refused: the entry names a course of another service"
+  },
   "refusalCreditAlreadyUsed": "This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.",
   "@refusalCreditAlreadyUsed": {
     "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
@@ -53088,7 +53219,7 @@
   "@refusalSessionConsent": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionConsent"
   },
-  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "refusalSessionCourseSeriesRequired": "A course needs its title and its number of sessions.",
   "@refusalSessionCourseSeriesRequired": {
     "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
   },

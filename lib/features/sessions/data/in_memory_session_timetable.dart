@@ -13,6 +13,7 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/session_change_set.dart';
 import '../domain/session_timetable.dart';
+import 'in_memory_timetable_course.dart';
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
   /// [today] is the business's day the sessions are made from; [location] its zone; [entries] those each business starts
@@ -24,6 +25,8 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     this.productWeeksAhead = 8,
     Map<String, Set<DateTime>> booked = const {},
     Map<String, Map<DateTime, DateChange>> dates = const {},
+    this.isCourse,
+    this.onCourseSaved,
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
        },
@@ -32,6 +35,12 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       _dates[e.key] = {...e.value};
     }
   }
+
+  /// Whether a service is offered as a course; null offers every service as a class.
+  final Future<bool> Function(String workspaceId, String serviceId)? isCourse;
+
+  /// Told of every course set up or changed with its entry, so that who books it finds it as it is now.
+  final void Function(String workspaceId, TimetableEntry entry)? onCourseSaved;
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -100,12 +109,20 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
         details: '${before.revision}',
       );
     }
+    final held = before != null && before.serviceId == draft.serviceId ? before : null;
+    final course = checkedTimetableCourse(
+      draft,
+      held: held,
+      offered: await isCourse?.call(workspaceId, draft.serviceId) ?? false,
+      booked: held == null ? 0 : (booked[held.id] ?? const <DateTime>{}).length,
+    );
+    final entryId = before?.id ?? '$workspaceId-entry-${_next++}';
     final entry = TimetableEntry(
-      id: before?.id ?? '$workspaceId-entry-${_next++}',
+      id: entryId,
       serviceId: draft.serviceId,
       practitionerId: draft.practitionerId,
       roomId: draft.roomId,
-      courseSeriesId: draft.courseSeriesId,
+      courseSeriesId: draft.courseSeriesId ?? held?.courseSeriesId ?? (course == null ? null : 'course-$entryId'),
       weekday: draft.weekday,
       startMinute: draft.startMinute,
       durationMinutes: draft.durationMinutes,
@@ -118,12 +135,14 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       retired: draft.retired,
       revision: (before?.revision ?? 0) + 1,
       copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
+      course: course,
     );
     if (at >= 0) {
       all[at] = entry;
     } else {
       all.add(entry);
     }
+    if (course != null) onCourseSaved?.call(workspaceId, entry);
     final day = today();
     final made = draft.retired
         ? 0
@@ -132,6 +151,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
             location: location(),
             from: day,
             until: day.add(Duration(days: 7 * await weeksAhead(workspaceId))),
+            courseSize: course?.occurrences,
           ).length;
     return TimetableSaved(
       entryId: entry.id,
@@ -232,4 +252,5 @@ TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
   retired: e.retired,
   revision: revision,
   copiedFrom: e.copiedFrom,
+  course: e.course,
 );

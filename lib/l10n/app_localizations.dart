@@ -16939,6 +16939,42 @@ abstract class AppLocalizations {
   /// **'This workspace\'s country ({code}) needs a newer version of the app. The details that depend on it are not offered: please update the app.'**
   String countryUnsupportedRecovery(String code);
 
+  /// the timetable form: how many sessions a course has
+  ///
+  /// In en, this message translates to:
+  /// **'Number of sessions'**
+  String get courseFormOccurrences;
+
+  /// the timetable form: the price of the whole course when it has one of its own
+  ///
+  /// In en, this message translates to:
+  /// **'Price of this course'**
+  String get courseFormPrice;
+
+  /// below the price of a course whose service costs nothing: what an empty field stands for
+  ///
+  /// In en, this message translates to:
+  /// **'For the whole course. Left empty, it costs nothing, as its service does.'**
+  String get courseFormPriceFree;
+
+  /// below the price of a course: what an empty field stands for; price arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'For the whole course. Left empty, it costs {price}, the price of the service.'**
+  String courseFormPriceHelper(String price);
+
+  /// the timetable form: the title of a course
+  ///
+  /// In en, this message translates to:
+  /// **'Title of the course'**
+  String get courseFormTitle;
+
+  /// the timetable form: a course without a title
+  ///
+  /// In en, this message translates to:
+  /// **'Give the course a title.'**
+  String get courseFormTitleMissing;
+
   /// #912 courtesy title: courtesyHint
   ///
   /// In en, this message translates to:
@@ -62502,6 +62538,102 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
+  /// a course refused: its first full date; date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{date} is full. A course is booked when every date has a place.'**
+  String refusalCourseDateFull(String date);
+
+  /// a course refused: fewer sessions than were held or are booked, their number unknown
+  ///
+  /// In en, this message translates to:
+  /// **'More sessions than that were held or are booked already.'**
+  String get refusalCourseHeld;
+
+  /// a course refused: fewer sessions than were held or are booked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session was held or is booked already} other{{count} sessions were held or are booked already}}: the course has at least as many.'**
+  String refusalCourseHeldCount(int count);
+
+  /// a course refused: what was sent could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The course could not be read. Open the form again.'**
+  String get refusalCourseMalformed;
+
+  /// the desk settles a place of a course with a pass: refused
+  ///
+  /// In en, this message translates to:
+  /// **'A course is settled by an invoice, not by a pass.'**
+  String get refusalCourseNoPass;
+
+  /// a course refused: the service chosen is no course
+  ///
+  /// In en, this message translates to:
+  /// **'This service is not offered as a course.'**
+  String get refusalCourseNotOffered;
+
+  /// a course refused: how many sessions it may have
+  ///
+  /// In en, this message translates to:
+  /// **'A course has from {min} to {max} sessions.'**
+  String refusalCourseOccurrences(int min, int max);
+
+  /// a course refused: the place held for the person on one date was given on; date arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The place held for you on {date} is no longer held.'**
+  String refusalCourseOfferGone(String date);
+
+  /// a booking refused: a session of a course booked alone; course is its title
+  ///
+  /// In en, this message translates to:
+  /// **'This session is booked with the course: {course}.'**
+  String refusalCourseOnly(String course);
+
+  /// a booking refused: a session of a course booked alone, the course not named
+  ///
+  /// In en, this message translates to:
+  /// **'A session of a course is booked with the course.'**
+  String get refusalCourseOnlyUnnamed;
+
+  /// a course refused: its own price is no amount
+  ///
+  /// In en, this message translates to:
+  /// **'Write the price as an amount, or leave it empty.'**
+  String get refusalCoursePrice;
+
+  /// a course refused: its price changed since the person saw it
+  ///
+  /// In en, this message translates to:
+  /// **'The price of this course has changed. Look at it again, then book.'**
+  String get refusalCoursePriceChanged;
+
+  /// a course refused: its price changed since the person saw it; price arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'This course costs {price} now. Look at it again, then book.'**
+  String refusalCoursePriceNow(String price);
+
+  /// a course refused: one of its dates is being paid online at this moment
+  ///
+  /// In en, this message translates to:
+  /// **'One date of this course is being paid online. Try again in a few minutes.'**
+  String get refusalCoursePurchaseRunning;
+
+  /// a course refused: no title, or one too long
+  ///
+  /// In en, this message translates to:
+  /// **'A course has a title of at most {max} characters.'**
+  String refusalCourseTitle(int max);
+
+  /// a course refused: the entry names a course of another service
+  ///
+  /// In en, this message translates to:
+  /// **'This service has no such course. Read the timetable again.'**
+  String get refusalCourseUnknown;
+
   /// Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice
   ///
   /// In en, this message translates to:
@@ -62823,7 +62955,7 @@ abstract class AppLocalizations {
   /// #3631 a refusal of the timetable: refusalSessionCourseSeriesRequired
   ///
   /// In en, this message translates to:
-  /// **'A course is put on the timetable as its series.'**
+  /// **'A course needs its title and its number of sessions.'**
   String get refusalSessionCourseSeriesRequired;
 
   /// #3637 a booking refused: the person holds as many unpaid deposits as the business allows
