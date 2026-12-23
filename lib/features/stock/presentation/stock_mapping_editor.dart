@@ -84,13 +84,8 @@ class _MappingsSheetState extends State<_MappingsSheet> {
   late Future<_Loaded> _loaded = _read();
 
   Future<_Loaded> _read() async {
-    try {
-      final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
-      return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: e, stackTrace: st);
-      rethrow;
-    }
+    final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
+    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
@@ -112,6 +107,7 @@ class _MappingsSheetState extends State<_MappingsSheet> {
         builder: (context, snapshot) {
           final reading = snapshot.connectionState != ConnectionState.done;
           if (snapshot.error case final error? when !reading) {
+            TraceLogger.instance.warn('stock', 'the supplier articles could not be read', error: error, stackTrace: snapshot.stackTrace);
             return ReadFailureBanner(
               key: const ValueKey('stock-mappings-failed'),
               error: error,

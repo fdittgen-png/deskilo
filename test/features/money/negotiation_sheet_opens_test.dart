@@ -55,8 +55,8 @@ Future<void> _page(WidgetTester tester, _Services services) async {
             onPressed: () => showPriceNegotiationSheet(
               context,
               ref,
-              memberId: _member,
-              memberName: 'Ana',
+              member: (id: _member, name: 'Ana'),
+              waitingDeal: (_) => const SizedBox.shrink(),
               currency: moneyFormat('EUR', locale: 'en_GB'),
             ),
             child: const Text('go'),

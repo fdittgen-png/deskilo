@@ -17,7 +17,6 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../events/presentation/widgets/waiting_request.dart';
 import '../../providers/money_providers.dart';
 
 /// What the sheet proposes; a null field keeps the tariff.
@@ -32,22 +31,24 @@ typedef _Deal = ({
 
 /// The proposal sheet an owner or finance admin uses for a member
 /// (#739): each field optional, the tariff shown as placeholder, the
-/// deal goes through validation.
+/// deal goes through validation. [waitingDeal] draws the request that still
+/// waits for a decision, from the feature that owns requests; it calls back
+/// once the request is over, and the sheet closes.
 Future<void> showPriceNegotiationSheet(
   BuildContext context,
   WidgetRef ref, {
-  required String memberId,
-  required String memberName,
+  required ({String id, String name}) member,
   required MoneyFormat currency,
+  required Widget Function(VoidCallback onDone) waitingDeal,
   bool readOnly = false,
 }) async {
   final l10n = context.l10n;
   final deal = await showReadTask<_Deal>(
     context,
     size: TaskSize.standard,
-    title: '${l10n.negotiationProposeTitle} · $memberName',
-    reads: [priceNegotiationProvider(memberId), subscriptionLevelsProvider, servicesProvider, packagesProvider],
-    builder: (_, ref) => _PriceForm(ref: ref, memberId: memberId, currency: currency, readOnly: readOnly),
+    title: '${l10n.negotiationProposeTitle} · ${member.name}',
+    reads: [priceNegotiationProvider(member.id), subscriptionLevelsProvider, servicesProvider, packagesProvider],
+    builder: (_, ref) => _PriceForm(ref: ref, memberId: member.id, currency: currency, readOnly: readOnly, waitingDeal: waitingDeal),
   );
   if (deal == null || readOnly || !context.mounted) return;
   if (deal.feeCents == null &&
@@ -63,7 +64,7 @@ Future<void> showPriceNegotiationSheet(
     message: 'propose price negotiation failed',
     errorText: l10n.workspaceGenericError,
     action: () => ref.read(commercialTermsProvider).proposePriceNegotiation(
-          memberId: memberId,
+          memberId: member.id,
           feeCents: deal.feeCents,
           overageFeeCents: deal.overageCents,
           discountPercent: deal.discountPercent,
@@ -74,19 +75,20 @@ Future<void> showPriceNegotiationSheet(
   )) {
     return;
   }
-  ref.invalidate(priceNegotiationProvider(memberId));
+  ref.invalidate(priceNegotiationProvider(member.id));
   if (!context.mounted) return;
   AppSnack.success(context, l10n.negotiationProposed);
 }
 
 /// The fields of the proposal, filled once from what the sheet has read ([ref]); it pops the [_Deal] to send.
 class _PriceForm extends StatefulWidget {
-  const _PriceForm({required this.ref, required this.memberId, required this.currency, required this.readOnly});
+  const _PriceForm({required this.ref, required this.memberId, required this.currency, required this.readOnly, required this.waitingDeal});
 
   final WidgetRef ref;
   final String memberId;
   final MoneyFormat currency;
   final bool readOnly;
+  final Widget Function(VoidCallback onDone) waitingDeal;
 
   @override
   State<_PriceForm> createState() => _PriceFormState();
@@ -107,7 +109,7 @@ class _PriceFormState extends State<_PriceForm> {
 
   late final _fee = _amount(_current.active?.feeCents);
   late final _overage = _amount(_current.active?.overageFeeCents);
-  late final _discount = TextEditingController(text: _percent(_current.active?.discountPercent));
+  late final _discount = TextEditingController(text: _typedPercent(_current.active?.discountPercent));
   late final _note = TextEditingController(text: _current.active?.note ?? '');
 
   /// The own price of each service and package, by `kind:id` (#744).
@@ -121,7 +123,7 @@ class _PriceFormState extends State<_PriceForm> {
       TextEditingController(text: cents == null ? '' : centsToMajor(cents));
 
   /// [v] as it is typed: without decimals when it has none.
-  static String _percent(double? v) => v == null
+  static String _typedPercent(double? v) => v == null
       ? ''
       : v == v.roundToDouble()
       ? v.toInt().toString()
@@ -177,7 +179,7 @@ class _PriceFormState extends State<_PriceForm> {
             Text(l10n.negotiationPending, key: const ValueKey('negotiation-sheet-pending'),
               style: TextStyle(color: Theme.of(context).colorScheme.error)),
             // what this sheet read is over once the request is: it closes
-            WaitingPriceDeal(memberId: widget.memberId, currency: _currency, onDone: () => Navigator.of(context).pop()),
+            widget.waitingDeal(() => Navigator.of(context).pop()),
           ],
           const SizedBox(height: AppSpacing.md),
           AppDropdownField<int?>(

@@ -240,14 +240,17 @@ class MemberNegotiationTile extends ConsumerWidget {
       // #1182 — its two siblings in the Billing card are `_ManageTile`s,
       // which carry one. Three rows that open a sheet, one affordance.
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showPriceNegotiationSheet(
-        context,
-        ref,
-        memberId: memberId,
-        memberName: memberName,
-        currency: appFormatOf(context).moneyIn(ref.read(currentWorkspaceProvider).value?.currencyCode),
-        readOnly: !canManage,
-      ),
+      onTap: () async {
+        final currency = appFormatOf(context).moneyIn(ref.read(currentWorkspaceProvider).value?.currencyCode);
+        await showPriceNegotiationSheet(
+          context,
+          ref,
+          member: (id: memberId, name: memberName),
+          waitingDeal: (onDone) => WaitingPriceDeal(memberId: memberId, currency: currency, onDone: onDone),
+          currency: currency,
+          readOnly: !canManage,
+        );
+      },
     );
   }
 }

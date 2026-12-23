@@ -31,8 +31,8 @@ Future<void> _openPicker(WidgetTester tester, String formatLocale) async {
             onPressed: () => showPriceNegotiationSheet(
               context,
               ref,
-              memberId: 'member-2',
-              memberName: 'Ana',
+              member: (id: 'member-2', name: 'Ana'),
+              waitingDeal: (_) => const SizedBox.shrink(),
               currency: moneyFormat('EUR', locale: formatLocale),
             ),
             child: const Text('go'),
