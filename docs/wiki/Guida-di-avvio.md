@@ -89,7 +89,7 @@ Vuole che l’app corrisponda alla Sua attività prima di configurare qualsiasi 
 - Una funzione non ancora esaminata come stabile viene attivata solo se la spunta; altrimenti la attivi più tardi in **Funzioni**.
 - Oggi un’attività senza posti ha i suoi servizi con i prezzi, le fatture, il pagamento online, i messaggi e la sua pagina pubblica.
 - Uno **Studio**, un **Ambulatorio** e un **Salone** propongono anche **Lezioni e appuntamenti** e **Carnet di sessioni**. Uno studio offre i suoi servizi prima come lezioni, un ambulatorio o un salone come appuntamenti ([Offerto come sessione](Guida-utente#offerto-come-sessione)).
-- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](Guida-utente#lezioni)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](Guida-utente#carnet-e-abbonamenti)); venderli in fattura o pagarli online non fa parte di questa versione.
+- Con **Lezioni e appuntamenti**, i membri prenotano le lezioni dell’orario ([Lezioni](Guida-utente#lezioni)) e corsi interi, ognuno con il suo titolo, il suo numero di sessioni e il suo prezzo ([Un corso nell’orario](Guida-utente#un-corso-nellorario)); la prenotazione di un singolo appuntamento non fa parte di questa versione. Con **Carnet di sessioni**, la cassa vende carnet, prove e sessioni singole ([Carnet e abbonamenti](Guida-utente#carnet-e-abbonamenti)); venderli in fattura o pagarli online non fa parte di questa versione.
 
 **Vedi anche:** [Che tipo di attività è? (Guida utente)](Guida-utente#che-tipo-di-attività-è) · [Attivare o disattivare interi processi](Guida-utente#attivare-o-disattivare-interi-processi)
 

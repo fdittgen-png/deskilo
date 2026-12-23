@@ -319,6 +319,10 @@ abstract final class HelpAnchor {
   static const serviceSession = 'user.money.services.session';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = 'user.sessions.timetable';
+  /// A course put on the timetable: its title, its number of sessions and its price.
+  static const sessionTimetableCourse = 'user.sessions.timetable.course';
+  /// A course booked whole by the person who comes.
+  static const sessionCourse = 'user.sessions.course';
 
   /// The free-text address a paper document prints.
   static const workspaceAddress = 'user.workspace.settings.address';
