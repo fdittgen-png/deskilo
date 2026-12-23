@@ -133,6 +133,12 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// The permissions that show the card of [kind]: its route's; for the rental prices only those that price, since that
+/// page also opens to who keeps the lease or the rented floors.
+Set<WorkspacePermission> _asked(MasterDataKind kind) => kind == MasterDataKind.spaceRentalFees
+    ? const {WorkspacePermission.manageBilling, WorkspacePermission.manageServices}
+    : routePermissions[kind.route]!;
+
 void main() {
   for (final size in _sizes) {
     final w = size.width.toInt();
@@ -277,7 +283,12 @@ void main() {
 
   test('the page opens to whom one of its kinds opens: its route asks the union of theirs', () {
     expect(routePermissions[Routes.settingsMasterData], {
-      for (final k in MasterDataKind.values) ...routePermissions[k.route]!,
+      for (final k in MasterDataKind.values) ..._asked(k),
     });
+  });
+
+  test('the card of the rental prices is for those who price, not for who only keeps the lease', () {
+    expect(MasterDataKind.spaceRentalFees.opensFor((_) => true, {WorkspacePermission.manageBilling}), isTrue);
+    expect(MasterDataKind.spaceRentalFees.opensFor((_) => true, {WorkspacePermission.manageLease}), isFalse);
   });
 }

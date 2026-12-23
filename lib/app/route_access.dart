@@ -179,7 +179,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/report-editor': {_P.designDocuments, _P.manageDocuments},
   '/billing': {_P.manageBilling},
   // #4690, as set_space_rental_fees_v1; and who prices the rooms practitioners hire (rate_card_access.dart)
-  '/money/space-rental': {_P.manageBilling, _P.manageServices},
+  // and who keeps the lease or the rented floors
+  '/money/space-rental': {_P.manageBilling, _P.manageServices, _P.manageLease, _P.manageSites},
   '/money/catalogue': {_P.manageBilling}, // #4718, as the pricing pages it opens
   '/settings/number-sequences': {_P.manageBilling},
   '/vat': {_P.manageBilling},

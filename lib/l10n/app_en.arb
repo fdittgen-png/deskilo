@@ -55574,7 +55574,7 @@
   "@roomRentInvalid": {
     "description": "#2568 rented rooms"
   },
-  "roomRentLevelExternal": "Rented floor: its rooms are booked only inside a rental",
+  "roomRentLevelExternal": "We rent this floor from someone else",
   "@roomRentLevelExternal": {
     "description": "#2568 rented rooms"
   },
@@ -64665,6 +64665,10 @@
   "@spaceRentalAddLine": {
     "description": "#4720 a place's rate card"
   },
+  "spaceRentalAllTaken": "Every date is taken. Choose another time or another place.",
+  "@spaceRentalAllTaken": {
+    "description": "A repeated rental without one free date"
+  },
   "spaceRentalAmount": "{line} = {amount}",
   "@spaceRentalAmount": {
     "description": "The price of a rental without VAT, its amounts formatted: line is what is counted and its price, amount the total, formatted with the business’s currency",
@@ -64739,6 +64743,43 @@
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
+  "@spaceRentalDates": {
+    "description": "How many dates of a repeated rental are booked, before their price",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalDatesNoPrice": "No rental price for this length on: {dates}",
+  "@spaceRentalDatesNoPrice": {
+    "description": "Above the Rent out button: dates of a repeated rental that have no price",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesTaken": "{taken, plural, one{{taken} of {all} dates is taken} other{{taken} of {all} dates are taken}}: {dates}",
+  "@spaceRentalDatesTaken": {
+    "description": "Above the price of a repeated rental: the dates the place is already booked on, which are left out",
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDatesWait": "Choose the last day to see the dates and the price.",
+  "@spaceRentalDatesWait": {
+    "description": "Shown above the Rent out button while the last day of a repeat is missing or not possible"
   },
   "spaceRentalDone": "Rented to {customer}; the price is charged to their account.",
   "@spaceRentalDone": {
@@ -64936,6 +64977,10 @@
   "@spaceRentalPageHint": {
     "description": "Page of renting out: what its Rent out button does"
   },
+  "spaceRentalPageTitle": "Rooms and rentals",
+  "@spaceRentalPageTitle": {
+    "description": "Title of the page of what the business rents out and what it rents, and its menu entry"
+  },
   "spaceRentalPastDay": "Choose today or a later day.",
   "@spaceRentalPastDay": {
     "description": "Problem under the day of the rent-out form when it lies before today"
@@ -64944,6 +64989,10 @@
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalPlaceColumn": "Place",
+  "@spaceRentalPlaceColumn": {
+    "description": "Column: the place rented out"
+  },
   "spaceRentalPlaceSearch": "Search for a place",
   "@spaceRentalPlaceSearch": {
     "description": "Label of the search box over the list of places to rent out"
@@ -64951,6 +65000,10 @@
   "spaceRentalPlaceToRent": "Space to rent out",
   "@spaceRentalPlaceToRent": {
     "description": "#4994 the label of the rental form field choosing the place or site a business rents out."
+  },
+  "spaceRentalPlacesAndPrices": "Places and prices",
+  "@spaceRentalPlacesAndPrices": {
+    "description": "Heading over the places with their rental prices"
   },
   "spaceRentalPriceChanged": "The price has changed in the meantime. Check the new price, then rent it out.",
   "@spaceRentalPriceChanged": {
@@ -64993,11 +65046,77 @@
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalRentedFloors": "Rented floors",
+  "@spaceRentalRentedFloors": {
+    "description": "Entry of We rent: the floors the business rents from others, with their rooms"
+  },
+  "spaceRentalRepeatBeforeStart": "Choose a last day that is not before the first.",
+  "@spaceRentalRepeatBeforeStart": {
+    "description": "Problem under Last day"
+  },
+  "spaceRentalRepeatMonthly": "Monthly",
+  "@spaceRentalRepeatMonthly": {
+    "description": "Choice of the field Repeats: once a month"
+  },
+  "spaceRentalRepeatOverlap": "This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.",
+  "@spaceRentalRepeatOverlap": {
+    "description": "Problem under Last day: two dates of the repeat would overlap"
+  },
+  "spaceRentalRepeatTooMany": "{count, plural, one{At most {count} date can be rented at once.} other{At most {count} dates can be rented at once.}} Choose an earlier last day.",
+  "@spaceRentalRepeatTooMany": {
+    "description": "Problem under Last day: the repeat holds more dates than one request books",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spaceRentalRepeatUntil": "Last day",
+  "@spaceRentalRepeatUntil": {
+    "description": "Field beside Repeats: the last day a repeated rental may fall on"
+  },
+  "spaceRentalRepeats": "Repeats",
+  "@spaceRentalRepeats": {
+    "description": "Field of the rent-out form: how often the rental is booked again"
+  },
   "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
   "@spaceRentalRoomMembersOnly": {
     "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
     "placeholders": {
       "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesDone": "{count, plural, one{{count} date} other{{count} dates}} rented to {customer}; the price of each is charged to their account.",
+  "@spaceRentalSeriesDone": {
+    "description": "Notice after a repeated rental was booked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesLeftOut": "Not booked, the place is taken: {dates}",
+  "@spaceRentalSeriesLeftOut": {
+    "description": "Added to that notice: the dates that were left out",
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalSeriesRefused": "{date}: {reason} No date was booked.",
+  "@spaceRentalSeriesRefused": {
+    "description": "A repeated rental was refused because of one date: the date and the reason, a whole sentence",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
         "type": "String"
       }
     }
@@ -65022,6 +65141,14 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalToCome": "Rentals to come",
+  "@spaceRentalToCome": {
+    "description": "Heading over the places rented out from now on"
+  },
+  "spaceRentalToComeNone": "No rental to come.",
+  "@spaceRentalToComeNone": {
+    "description": "Under Rentals to come while there is none"
   },
   "spaceRentalUnitFlat": "booking",
   "@spaceRentalUnitFlat": {
@@ -65055,6 +65182,14 @@
         "type": "String"
       }
     }
+  },
+  "spaceRentalWeRent": "We rent",
+  "@spaceRentalWeRent": {
+    "description": "Part of that page: the lease and the floors the business rents from others"
+  },
+  "spaceRentalWeRentOut": "We rent out",
+  "@spaceRentalWeRentOut": {
+    "description": "Part of that page: the places, their prices and the rentals to come"
   },
   "spaceRentalWholeFloor": "The whole floor",
   "@spaceRentalWholeFloor": {

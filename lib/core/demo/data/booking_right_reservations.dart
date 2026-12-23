@@ -216,7 +216,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       // the Demo's bookings raise a place taken at that time as a state error, the server as the exclusion
       Error.throwWithStackTrace(PostgrestException(message: e.message, code: PgCode.exclusionViolation), st);
     }
-    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId);
+    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId, rented: true);
     return id;
   }
 }
