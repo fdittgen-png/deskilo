@@ -107,6 +107,7 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Se ha pagato più di quanto chiedeva una fattura, l'azienda può tenere il resto come Suo credito. Finché questo attende un'approvazione, il credito è nel Suo saldo ma non paga nulla; se il pagamento è rifiutato, il credito viene tolto. Dopo l'approvazione, l'azienda lo assegna a una delle Sue fatture.
 - Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 

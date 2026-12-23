@@ -11,12 +11,12 @@ import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/money/domain/price_units.dart';
-import '../../../features/money/domain/space_rental.dart';
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../../data/app_failure_from.dart';
 import '../../failure/app_failure.dart';
+import 'demo_rental_charges.dart';
+import 'demo_rentals_domain.dart';
 
 /// The server's refusals of a rental, each with its code and its words: a customer not billed here, a place without a price
 /// for the length, and of a whole site a request without a range or prices, floors that are not the site's any more, an
@@ -71,6 +71,9 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   /// Throws the server's refusal of a place that may not be rented out then, before its price is looked for; the Demo's
   /// rented floors, when wired.
   final void Function(RentalPlace place, DateTime startsAt, DateTime endsAt)? refuse;
+
+  /// Keeps what each rental is charged, for the invoices; the Demo's, when wired.
+  DemoRentalCharges? charges;
 
   /// The place [place] belongs to (a seat's table, a table's office, an office's level); null for a level.
   final RentalPlace? Function(RentalPlace place)? parentOf;
@@ -232,8 +235,26 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
       endsAt: end,
       amountCents: q.amountMinor,
     ));
+    charge(workspaceId, ask, id, end, q);
     return (reservationId: id, endsAt: end, amountCents: q.amountMinor);
   }
+
+  /// The VAT inside a rental's amount, in percent: none, unless the space says otherwise.
+  double get chargedVatPercent => 0;
+
+  /// Keeps the charge of the rental [ask], booked as [reservationId] until [end] at the price [quote].
+  void charge(String workspaceId, SpaceRentalAsk ask, String reservationId, DateTime end, RentalQuote quote) =>
+      charges?.charges.add((
+        chargeId: 'charge-${ask.requestId}',
+        workspaceId: workspaceId,
+        reservationId: reservationId,
+        memberId: ask.customerId,
+        place: ask.place,
+        startsAt: ask.startsAt,
+        endsAt: end,
+        quote: quote,
+        vatPercent: chargedVatPercent,
+      ));
 
   /// #4720 -- the Demo's rate cards and rentals: one place of each kind rented to [customerId], each by its own rate
   /// card, and the second seat taking its table's prices; every time in the space's clock, from [today].
@@ -310,6 +331,9 @@ class FakeRentalSeriesRepository extends FakeSpaceRentalRepository implements Re
   /// The space's bookings and VAT, when the Demo wires them. Without them the rentals of the place itself say what is taken,
   /// and no VAT is charged.
   final DemoRentalSpace? space;
+
+  @override
+  double get chargedVatPercent => space?.vatPercent() ?? 0;
 
   final _answered = <String, ({RentalSeriesAsk ask, String customerId, RentalSeriesBooked answer})>{};
 

@@ -94,11 +94,13 @@ List<String> _lineMissing(
       'vat_percent': percent,
       'vat_category': category.isEmpty ? 'S' : category,
       'supply': l.supply,
+      if (l.textFacts != null) 'text': l.textFacts,
       if (sells) 'stock': {'item_id': l.itemId},
       'commercial': {
         'version': 1,
         'line_id': l.lineId,
         if (l.serviceId != null) 'service_id': l.serviceId,
+        if (l.reservationChargeId != null) 'reservation_charge_id': l.reservationChargeId,
         'quantity': qty.value!.text,
         'unit': {
           'code': l.unitCode,

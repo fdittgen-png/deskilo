@@ -7,8 +7,10 @@
 // capacity read must map to a named refusal. Stable codes come with #3657.
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/assign_payment_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _migration = 'supabase/migrations/0718_apply_payment_to_invoices.sql';
 
@@ -92,6 +94,13 @@ void main() {
         StateError('credit already deducted on an issued invoice'),
       ),
       PaymentRefusal.creditDeducted,
+    );
+  });
+
+  test('a credit whose payment waits for its approval is read by its code', () {
+    expect(
+      PaymentRefusal.of(const PostgrestException(message: 'in any words', code: DkCode.dki12)),
+      PaymentRefusal.creditWaits,
     );
   });
 }

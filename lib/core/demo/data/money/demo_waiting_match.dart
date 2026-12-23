@@ -1,0 +1,167 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A payment matched to an invoice in a business that approves its matches, in the Demo: the match waits with its
+// request, a credit it kept of the payment is on the account and pays nothing, and the decision makes it count or undoes
+// it, by the server's rules (match_invoice_part, refuse_waiting_match_credit and release_invoice_payment).
+import 'dart:convert';
+
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../codes/dk_code.dart';
+import '../demo_money.dart';
+
+/// The payments matched to invoice [invoiceId]: its one match, and a row for each payment where rows are kept.
+Iterable<InvoiceMatch> _matchesOf(DemoMoney m, String invoiceId) => [
+  ?m.invoiceMatchesStore[invoiceId],
+  ...?m.invoiceMatchPaymentsStore[invoiceId],
+];
+
+/// Whether credit [creditId] was kept by a match that still waits for its approval, as `match_credit_waits`.
+bool demoCreditWaits(DemoMoney m, String creditId) {
+  final made = m.creditsMade[creditId];
+  if (made == null) return false;
+  // An invoice takes a payment once, so the two together name the match that made the credit.
+  return _matchesOf(m, made.invoiceId).any((p) => p.pending && p.paymentLedgerId == made.paymentId);
+}
+
+/// Refuses (DKI12) the use of credit [creditId] while its match waits; any other credit or payment passes.
+void demoRefuseWaitingCredit(DemoMoney m, String creditId) {
+  if (!demoCreditWaits(m, creditId)) return;
+  throw const PostgrestException(
+    message: 'this credit waits for the approval of its payment: approve or reject that payment first',
+    code: DkCode.dki12,
+  );
+}
+
+/// Keeps the [cents] that [payment] paid above what [invoice] owed as a credit on the account; it remembers both, as the
+/// server's match row does.
+void demoCreditTheRest(DemoMoney m, Invoice invoice, LedgerEntry payment, int cents, String note) {
+  final now = m.clock();
+  // The id holds the payment too: a rejected match takes its credit away, and the count alone would come again.
+  final id = 'ledger-credit-${m.ledger.length + 1}-${payment.id}';
+  m.creditsMade[id] = (paymentId: payment.id, invoiceId: invoice.id);
+  m.ledger.add(
+    LedgerEntry(
+      id: id,
+      memberId: invoice.memberId,
+      kind: LedgerKind.credit,
+      category: LedgerCategory.adjustment,
+      amountCents: cents,
+      description: 'Credit note ${invoice.number}${note.isEmpty ? '' : ' — $note'}',
+      period: yearMonth(now.year, now.month),
+      createdAt: now,
+      // A credit that waits is assigned by a person, also once it is approved: no month deducts it by itself.
+      allocationMode: m.matchPolicyConfigured ? 'explicit' : payment.allocationMode,
+    ),
+  );
+}
+
+/// Files the request that decides a match of [paidCents] on [invoice]; answers its id, as the match keeps it, or null
+/// when no rule asks for an approval or the space has no requests.
+String? demoAskForMatch(DemoMoney m, Invoice invoice, int paidCents, MatchResolution resolution) {
+  final requests = m.eventRepository;
+  if (!m.matchPolicyConfigured || requests == null) return null;
+  final id = 'invpay-${requests.events.length + 1}';
+  requests.events.add(
+    WorkspaceEvent(
+      id: id,
+      workspaceId: invoice.workspaceId,
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      // whoever recorded the match, not the first member
+      actorMemberId: requests.respondingMemberId,
+      subjectMemberId: invoice.memberId,
+      payload: {'invoice_id': invoice.id, 'paid_cents': paidCents, 'resolution': resolution.wire},
+      status: EventStatus.pending,
+      createdAt: m.clock(),
+    ),
+  );
+  return id;
+}
+
+/// Keeps [part], a further payment of an invoice under its standing match, as a row that waits: the match grows only once
+/// the payment is approved.
+void demoAddWaitingPart(DemoMoney m, InvoiceMatch standing, InvoiceMatch part) {
+  final rows = m.invoiceMatchPaymentsStore;
+  rows[part.invoiceId] = [...(rows[part.invoiceId] ?? [standing]), part];
+}
+
+/// The match, or the further payment of one, that waits for request [eventId]; null when none does.
+InvoiceMatch? _waitingPart(DemoMoney m, String eventId) => [
+  ...m.invoiceMatchesStore.values,
+  for (final rows in m.invoiceMatchPaymentsStore.values) ...rows,
+].where((p) => p.pending && p.eventId == eventId).firstOrNull;
+
+/// The credits [part] kept of its payment.
+List<String> _creditsOf(DemoMoney m, InvoiceMatch part) => [
+  for (final MapEntry(key: id, value: made) in m.creditsMade.entries)
+    if (made == (paymentId: part.paymentLedgerId, invoiceId: part.invoiceId)) id,
+];
+
+/// Refuses (DKI13) the rejection of [request] when the credit its match kept already pays an invoice, and names that
+/// invoice: taking the credit back would take its money without a word.
+void demoRefuseTakenCredit(DemoMoney m, WorkspaceEvent request) {
+  final part = _waitingPart(m, request.id);
+  if (part == null) return;
+  final credits = _creditsOf(m, part);
+  for (final invoice in m.invoices) {
+    if (!_matchesOf(m, invoice.id).any((p) => credits.contains(p.paymentLedgerId))) continue;
+    throw PostgrestException(
+      message: 'the credit of this payment already pays an invoice: undo that first',
+      code: DkCode.dki13,
+      details: jsonEncode({'number': invoice.number}),
+    );
+  }
+}
+
+/// What the decision of [request] does to the match that waits for it. [accepted], it counts; else it goes: the credit it
+/// kept, the invoice's payment and what it took of the payment.
+void demoMatchDecided(DemoMoney m, WorkspaceEvent request, {required bool accepted}) {
+  final part = _waitingPart(m, request.id);
+  if (part == null) return;
+  accepted ? _stands(m, part) : _undo(m, part);
+}
+
+/// Makes the waiting [part] count: as the invoice's match, or added to the one that stands.
+void _stands(DemoMoney m, InvoiceMatch part) {
+  final id = part.invoiceId;
+  final standing = m.invoiceMatchesStore[id];
+  final confirmed = MatchStatus.confirmed.wire;
+  if (m.invoiceMatchPaymentsStore[id] case final rows?) {
+    m.invoiceMatchPaymentsStore[id] = [
+      for (final p in rows)
+        if (p.eventId == part.eventId) p.copyWith(status: confirmed) else p,
+    ];
+  }
+  m.invoiceMatchesStore[id] = standing == null || standing.eventId == part.eventId
+      ? (standing ?? part).copyWith(status: confirmed)
+      : standing.copyWith(
+          paidCents: standing.paidCents + part.paidCents,
+          resolution: part.resolution,
+          note: part.note.isEmpty ? standing.note : part.note,
+          paymentLedgerId: part.paymentLedgerId,
+          matchedAt: part.matchedAt,
+          byName: part.byName,
+        );
+}
+
+/// Takes the waiting [part] back: the invoice is open for its amount again and the payment free again.
+void _undo(DemoMoney m, InvoiceMatch part) {
+  final id = part.invoiceId;
+  final credits = _creditsOf(m, part);
+  m.ledger.removeWhere((e) => credits.contains(e.id));
+  credits.forEach(m.creditsMade.remove);
+  if (m.invoiceMatchesStore[id]?.eventId == part.eventId) m.invoiceMatchesStore.remove(id);
+  final rest = [
+    for (final p in m.invoiceMatchPaymentsStore[id] ?? const <InvoiceMatch>[])
+      if (p.eventId != part.eventId) p,
+  ];
+  rest.isEmpty ? m.invoiceMatchPaymentsStore.remove(id) : m.invoiceMatchPaymentsStore[id] = rest;
+  final payment = part.paymentLedgerId;
+  if (payment == null) return;
+  final used = (m.usedPaymentCents[payment] ?? 0) - part.paidCents;
+  used > 0 ? m.usedPaymentCents[payment] = used : m.usedPaymentCents.remove(payment);
+}

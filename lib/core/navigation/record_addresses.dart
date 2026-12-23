@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 /// The lists whose records have an address of their own under them (`<list>/<id>`). On a large window such a record is
 /// drawn beside its list and by nothing else, so another page opens it with `openRecordFrom` or `openRecordOver`

@@ -8636,6 +8636,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Invoiced separately",
+  "@billInvoicedSeparately": {
+    "description": "My finances and the printed bill: heading over the charges of the month that are on an invoice of their own"
+  },
+  "billInvoicedSeparatelyHint": "These amounts are on an invoice of their own. They are not part of this month’s balance.",
+  "@billInvoicedSeparatelyHint": {
+    "description": "Under that heading: why these amounts are not in the balance"
+  },
   "billMonthDocuments": "This month's documents",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -8647,6 +8655,15 @@
   "billNoPlan": "You have no plan",
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
+  },
+  "billOnInvoiceNumber": "On invoice {number}",
+  "@billOnInvoiceNumber": {
+    "description": "My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "billOpenPositions": "Open positions",
   "@billOpenPositions": {
@@ -52679,6 +52696,19 @@
   "@refusalCounterUnsupported": {
     "description": "#4184 refusal"
   },
+  "refusalCreditAlreadyUsed": "This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.",
+  "@refusalCreditAlreadyUsed": {
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalCreditAwaitsApproval": "This credit waits for the approval of its payment. Approve or reject that payment first.",
+  "@refusalCreditAwaitsApproval": {
+    "description": "Refusal DKI12: the credit is what a payment left above its invoice, and that payment still waits for its approval, so the credit pays nothing yet"
+  },
   "refusalCurrencyWithdrawn": "This currency was withdrawn and is no longer legal tender. Choose the currency in use today.",
   "@refusalCurrencyWithdrawn": {
     "description": "#5287 refusal DKR04: a new workspace cannot be created in a currency withdrawn on or before its own day; the form keeps what was typed"
@@ -54083,6 +54113,64 @@
   "reminderTitle": "Check in soon",
   "@reminderTitle": {
     "description": "Local notification title 15 minutes before a reservation starts"
+  },
+  "rentalCancelCredit": "Credit the invoice",
+  "@rentalCancelCredit": {
+    "description": "Button: cancels the reservation, then opens the credit note of its invoice"
+  },
+  "rentalCancelCreditHint": "If you choose “Credit the invoice”, the reservation is cancelled first. Then the credit note opens with this rental filled in.",
+  "@rentalCancelCreditHint": {
+    "description": "Under the question before an invoiced rental is cancelled: what the button rentalCancelCredit does; its text is quoted here"
+  },
+  "rentalCancelOnInvoice": "This reservation is on invoice {number}. Cancelling it does not change the invoice.",
+  "@rentalCancelOnInvoice": {
+    "description": "Asked before a rental is cancelled that is on an invoice; number is the reference of the invoice, as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalCancelledOnInvoice": "Cancelled, on invoice {number}",
+  "@rentalCancelledOnInvoice": {
+    "description": "List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalLineHint": "This line comes from the rental and cannot be changed here.",
+  "@rentalLineHint": {
+    "description": "Under the line of a rental on a document being composed: it has no fields"
+  },
+  "rentalLinesTakenOff": "{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}",
+  "@rentalLinesTakenOff": {
+    "description": "Note in the composer after the customer was changed: the rentals of the previous customer left the document",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalOnInvoiceRefused": "{place} of {day} is on invoice {number}.",
+  "@rentalOnInvoiceRefused": {
+    "description": "Why a rental cannot be invoiced again or moved: the place, the day of the rental (it arrives formatted) and the invoice it is on; number is the reference of the invoice, as F-2026-0012",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
+  "@rentalsCancelledUnread": {
+    "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
   },
   "repartitionAction": "Distribute an expense",
   "@repartitionAction": {
@@ -66775,6 +66863,18 @@
   "@standaloneFieldQuantity": {
     "description": "#4165 standalone invoice composer: standaloneFieldQuantity"
   },
+  "standaloneFieldRental": "this rental is not one of this customer's. Remove the line",
+  "@standaloneFieldRental": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is not this customer's"
+  },
+  "standaloneFieldRentalCancelled": "this rental was cancelled. Remove the line",
+  "@standaloneFieldRentalCancelled": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental was cancelled"
+  },
+  "standaloneFieldRentalTwice": "this rental is on another line too. Remove one of the two",
+  "@standaloneFieldRentalTwice": {
+    "description": "What is wrong with a line, after 'Line 2:': its rental is on the document twice"
+  },
   "standaloneFieldService": "a service of the catalogue that is on offer",
   "@standaloneFieldService": {
     "description": "#4510 FIN-05 service catalogue as a line source: standaloneFieldService"
@@ -67093,6 +67193,16 @@
   "standaloneUnitFlatRatesCount": "{count, plural, one{{count} flat rate} other{{count} flat rates}}",
   "@standaloneUnitFlatRatesCount": {
     "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitHalfDaysCount": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "@standaloneUnitHalfDaysCount": {
+    "description": "A line's quantity in half days, as a person reads it and as the document prints it",
     "placeholders": {
       "count": {
         "type": "num",

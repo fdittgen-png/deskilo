@@ -4,6 +4,7 @@
 // parking area read.
 import 'package:deskilo/app/route_env.dart';
 import 'package:deskilo/app/routes/accounting_book_routes.dart';
+import 'package:deskilo/app/space_rental/rentals_to_come.dart';
 import 'package:deskilo/app/space_rental/space_rental_screen.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
@@ -144,6 +145,7 @@ Future<void> _pump(
           clock: FixedClock(DateTime.utc(2026, 5, 13, 8)),
         ),
         spaceRentalRepositoryProvider.overrideWithValue(rentals),
+        cancelledRentalsOnInvoiceProvider.overrideWith((_, _) async => const []),
         billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()..seed('ws-1', _lumi)),
         roomRentalRepositoryProvider.overrideWithValue(
           FakeRoomRentalRepository(

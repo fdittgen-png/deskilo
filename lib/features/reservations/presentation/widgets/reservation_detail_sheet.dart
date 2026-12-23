@@ -30,6 +30,7 @@ import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
+export 'invoiced_rental_cancel.dart' show askBeforeCancelling;
 export 'own_booking_offers.dart' show OwnBookingOffers, ownBookingOffers;
 export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 

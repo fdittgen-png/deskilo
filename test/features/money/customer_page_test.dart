@@ -265,6 +265,31 @@ void main() {
     expect(assigned?.id, 'p1');
   });
 
+  testWidgets('a credit that waits for an approval stays in the credit line '
+      'and is not offered: the customer is reminded', (tester) async {
+    final entry = LedgerEntry(
+      id: 'kept',
+      memberId: 'kalo',
+      kind: LedgerKind.credit,
+      category: LedgerCategory.adjustment,
+      amountCents: 5000,
+      description: 'Credit note',
+      period: '2026-03',
+      createdAt: DateTime(2026, 3, 20),
+    );
+    await _pump(
+      tester,
+      invoices,
+      credit: {'EUR': 5000},
+      payments: [PaymentLeft.of(entry, const PaymentUse(waiting: {'kept'}))],
+      onAssign: (_) {},
+    );
+    expect(find.descendant(of: _key('customer-page-credit'), matching: find.textContaining('€50.00')), findsOneWidget);
+    expect(_key('customer-page-credit-assign-kept'), findsNothing);
+    expect(find.text('Match the payment'), findsNothing);
+    expect(find.text('Remind'), findsOneWidget);
+  });
+
   testWidgets('while the credit is not read, no Remind is offered', (
     tester,
   ) async {

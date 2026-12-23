@@ -11,7 +11,9 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../domain/invoice_line_text.dart' show lineQuantityText, rentalLineText;
 import '../../domain/previewed_document.dart';
+import '../report_strings_l10n.dart' show reportStringsOf;
 
 /// What the server would freeze: each line with its exact quantity and unit,
 /// the tax and the total, as it answered.
@@ -43,8 +45,7 @@ class PreviewedDocumentCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} '
-                        '${line.exactFacts?.unit.label ?? ''}',
+                        _lineWords(context, line),
                       ),
                     ),
                     Text(format.formatMinor(line.exactFacts?.amounts.netMinor ?? line.amountCents)),
@@ -59,6 +60,15 @@ class PreviewedDocumentCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// What [line] bills and how much of it; a rental in the person's own language and clock.
+  String _lineWords(BuildContext context, InvoiceLine line) {
+    if (line.commercial case CommercialLineV1(:final reservationChargeId) when reservationChargeId.isNotEmpty) {
+      final strings = reportStringsOf(context.l10n, formatLocale: appFormatOf(context).locale);
+      return '${rentalLineText(strings, line.text) ?? line.label} · ${lineQuantityText(strings, line)}';
+    }
+    return '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} ${line.exactFacts?.unit.label ?? ''}';
   }
 
   Widget _row(String label, String value, {bool bold = false}) => Padding(

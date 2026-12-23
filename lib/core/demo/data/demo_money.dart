@@ -301,6 +301,10 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// When true, a payout of a credit note waits for a second person.
   bool refundPolicyConfigured = false;
 
+  /// From what amount in cents a payout waits, as the rule's min_amount_cents: what was already paid back on the credit
+  /// note counts too. Zero: every payout waits.
+  int refundPolicyMinCents = 0;
+
   /// The requests that wait for a second person: workspace and request id, and the event that decides.
   final pendingReceipts = <String, String>{};
 
