@@ -2,9 +2,8 @@
 //
 // #4446, #4401 -- no list read is cut short without a word. PostgREST stops every answer at the project's
 // `max_rows` and says nothing, so a `.from(…).select(…)` with no paging returns a list that looks whole and is not.
-// A table read in a data layer goes through `fetchAllPages` / `fetchAllIn` (page by page to an empty page),
-// `fetchConfigurationList` (the same, refused past the configuration cap), the
-// stock helpers `StockRpc.rows` / `StockRpc.pages`, or carries its own `.limit(` / `.range(` / `.single(` /
+// A table read in a data layer goes through `fetchAllPages` / `fetchAllIn` (page by page to the last row the
+// server counted), `fetchConfigurationList` (the same, refused past the configuration cap), the stock helpers `StockRpc.rows` / `StockRpc.pages`, or carries its own `.limit(` / `.range(` / `.single(` /
 // `.maybeSingle(`. What cannot be fixed yet is docs/design/BOUNDED_READS_BASELINE.txt (`path table`, one line per
 // read), which only shrinks.
 import 'dart:io';
