@@ -196,7 +196,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
 
 /// The timetable of the business whose money is [money] and whose clock is that of [zone], which starts with the Demo's own;
 /// a course put on it is booked in the same book as the classes, and steps over the business's closed days.
-InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Function() zone) => InMemorySessionTimetable(
+InMemorySessionTimetable _demoTimetable(Ref ref, DemoMoney money, tz.Location Function() zone) =>
+    InMemorySessionTimetable(
   today: money.clock,
   location: zone,
   entries: demoSessionTimetable(money.clock()),
@@ -1007,7 +1008,8 @@ DemoSessionCourses _demoCoursesOf(Ref ref, DemoMoney owner) =>
       ..me = (() => ref.read(myMemberProvider).value?.id ?? '')
       ..names = (() => ref.read(memberNamesProvider.future))
       ..heldDates = ((entryId, dates) {
-        if (ref.read(sessionTimetableRepositoryProvider) case final InMemorySessionTimetable t) t.booked[entryId] = dates;
+        final timetable = ref.read(sessionTimetableRepositoryProvider);
+        if (timetable is InMemorySessionTimetable) timetable.booked[entryId] = dates;
       })
       ..vatPercent = () =>
           vatRegimeFromWire(ref.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered

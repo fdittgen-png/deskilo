@@ -86,7 +86,7 @@ class TimetableCourseDraft {
       else if (problems.contains(TimetableCourseProblem.titleTooLong))
         _title: l10n.refusalCourseTitle(TimetableCourseLimits.maxTitle),
       if (problems.contains(TimetableCourseProblem.occurrencesOutOfRange))
-        _occurrences: courseOccurrencesText(l10n),
+        _occurrences: _occurrencesText(l10n),
       if (_priceRead(fields).problem case final p?)
         _price: amountInputProblemText(l10n, p, currency: currency),
     };
@@ -96,31 +96,32 @@ class TimetableCourseDraft {
   static FieldErrors refused(
     TimetableRefusal? refusal,
     AppLocalizations l10n,
-  ) => switch ((refusal?.code, refusal?.details)) {
-    (DkCode.dko01, 'course_title') => {
+  ) => switch ((refusal?.code, TimetableCourseRule.of(refusal?.details))) {
+    (DkCode.dko01, TimetableCourseRule.title) => {
       _title: l10n.refusalCourseTitle(TimetableCourseLimits.maxTitle),
     },
-    (DkCode.dko01, 'course_occurrences') => {
-      _occurrences: courseOccurrencesText(l10n),
+    (DkCode.dko01, TimetableCourseRule.occurrences) => {
+      _occurrences: _occurrencesText(l10n),
     },
     // the hint of this refusal is the number of sessions held or booked, not a day
-    (DkCode.dko01, 'course_occurrences_held') => {
+    (DkCode.dko01, TimetableCourseRule.occurrencesHeld) => {
       _occurrences: switch (int.tryParse(refusal?.day ?? '')) {
         final count? => l10n.refusalCourseHeldCount(count),
         null => l10n.refusalCourseHeld,
       },
     },
-    (DkCode.dko01, 'course_price') => {_price: l10n.refusalCoursePrice},
+    (DkCode.dko01, TimetableCourseRule.price) => {
+      _price: l10n.refusalCoursePrice,
+    },
     _ => const {},
   };
 }
 
 /// How many sessions a course may have, in words.
-String courseOccurrencesText(AppLocalizations l10n) =>
-    l10n.refusalCourseOccurrences(
-      TimetableCourseLimits.minOccurrences,
-      TimetableCourseLimits.maxOccurrences,
-    );
+String _occurrencesText(AppLocalizations l10n) => l10n.refusalCourseOccurrences(
+  TimetableCourseLimits.minOccurrences,
+  TimetableCourseLimits.maxOccurrences,
+);
 
 /// The three fields of a course: its title, how many sessions, and its own price, whose helper names the price of the
 /// service that an empty one stands for.
@@ -149,6 +150,7 @@ class TimetableCourseFields extends StatelessWidget {
           maxLength: TimetableCourseLimits.maxTitle,
           textCapitalization: TextCapitalization.sentences,
         ),
+        const FormGap(),
         AppTextField(
           key: const ValueKey('session-timetable-course-occurrences'),
           controller: fields[_occurrences],

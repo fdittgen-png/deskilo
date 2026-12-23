@@ -7,36 +7,20 @@
 // whose place is settled by one invoice, and Priya Shah, who still owes 90.00. The studio is registered for no VAT, so
 // nothing is added.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
-import '../../../features/money/domain/service_item.dart';
-import '../../../features/sessions/providers/session_providers.dart'
-    show TimetableCourse, TimetableEntry;
 import '../data/demo_money.dart';
 import '../demo_space_ids.dart' show demoStudioSpaceId;
+import 'demo_course_features.dart';
 
 const demoStudioCourseServiceId = 'demo-studio-breathwork';
 const demoStudioCourseSeriesId = 'demo-studio-breathwork-evenings';
 const demoStudioCourseEntryId = 'demo-studio-breathwork-monday';
+@visibleForTesting
 const demoStudioCourseTitle = 'Breathwork: six evenings';
 
 /// What the whole course costs, in pence.
 const demoStudioCoursePriceMinor = 9000;
-
-/// The service of the studio's catalogue that is given as a course, its price that of the whole course.
-const demoBrightonCourse = ServiceItem(
-  id: demoStudioCourseServiceId,
-  workspaceId: demoStudioSpaceId,
-  name: 'Breathwork course',
-  priceCents: demoStudioCoursePriceMinor,
-  active: true,
-  durationMinutes: 60,
-  session: ServiceSessionFacts(
-    offeredAs: ServiceOffer.course,
-    usualCapacity: 8,
-    roomKind: 'Studio',
-    delivery: ServiceDelivery.onSite,
-  ),
-);
 
 /// Who is in the course when the Demo starts: the one settled by an invoice, and the one who still owes it.
 const demoStudioCoursePaid = (
@@ -52,6 +36,7 @@ const demoStudioCourseInvoiceId = 'demo-studio-course-invoice',
     demoStudioCourseInvoiceNumber = 'SB-2026-0002';
 
 /// The first evening of the course, seen on [today]: the first Monday at least two days ahead.
+@visibleForTesting
 DateTime demoStudioCourseStart(DateTime today) {
   final ahead = (DateTime.monday - today.weekday) % DateTime.daysPerWeek;
   return DateTime(

@@ -93,7 +93,7 @@ class TimetableEntry {
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,
       copiedFrom: copiedFromOf(r),
-      course: switch (row['session_course_series']) {
+      course: switch (r.raw('session_course_series')) {
         null => null,
         final course => TimetableCourse.fromRow(course),
       },

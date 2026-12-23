@@ -18,7 +18,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_session_seed.dart' show seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
-import 'seed/demo_studio_course.dart' show demoBrightonCourse, seedStudioCourseInvoice;
+import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
 import 'seed/demo_studio_seed.dart';
 
 class DemoStudioData with DemoOwnStores {

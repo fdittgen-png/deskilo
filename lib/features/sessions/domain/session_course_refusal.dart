@@ -7,6 +7,8 @@ import 'dart:convert' show jsonDecode;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import '../../../core/trace/trace_logger.dart';
+
 /// What the detail of a refused booking, cancellation or settlement says of a course.
 @immutable
 class CourseRefusalFacts {
@@ -31,10 +33,7 @@ class CourseRefusalFacts {
       course: r.textOrAbsent('course'),
       courseSeriesId: r.textOrAbsent('course_series_id'),
       startsAt: DateTime.tryParse(r.textOrAbsent('starts_at') ?? ''),
-      priceMinor: switch (map['price_minor']) {
-        final num n => n.toInt(),
-        _ => null,
-      },
+      priceMinor: r.intOrAbsent('price_minor'),
       currency: r.textOrAbsent('currency'),
     );
   }
@@ -44,7 +43,8 @@ class CourseRefusalFacts {
     if (!text.trimLeft().startsWith('{')) return null;
     try {
       return jsonDecode(text) as Map<Object?, Object?>;
-    } on FormatException {
+    } on FormatException catch (e, st) {
+      TraceLogger.instance.log(TraceLevel.debug, 'sessions', 'course refusal: the detail is no JSON', error: e, stackTrace: st);
       return null;
     }
   }

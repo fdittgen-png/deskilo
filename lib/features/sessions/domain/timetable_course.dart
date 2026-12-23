@@ -19,6 +19,25 @@ enum TimetableCourseProblem {
   occurrencesOutOfRange,
 }
 
+/// The rules of a course a save is refused for, as the server names them in the detail of DKO01.
+enum TimetableCourseRule {
+  malformed('course_malformed'),
+  title('course_title'),
+  occurrences('course_occurrences'),
+  occurrencesHeld('course_occurrences_held'),
+  price('course_price'),
+  notOffered('course_not_offered'),
+  seriesUnknown('course_series_unknown');
+
+  const TimetableCourseRule(this.wire);
+
+  final String wire;
+
+  /// The rule [detail] names; null for a detail that is about no course.
+  static TimetableCourseRule? of(String? detail) =>
+      values.where((rule) => rule.wire == detail).firstOrNull;
+}
+
 /// A course as its timetable entry sets it up.
 @immutable
 class TimetableCourse {

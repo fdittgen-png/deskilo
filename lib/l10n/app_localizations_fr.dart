@@ -40420,7 +40420,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count séances ont déjà eu lieu ou sont réservées',
-      one: '1 séance a déjà eu lieu ou est réservée',
+      one: '$count séance a déjà eu lieu ou est réservée',
     );
     return '$_temp0 : le cours en compte au moins autant.';
   }
@@ -40439,7 +40439,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String refusalCourseOccurrences(int min, int max) {
-    return 'Un cours compte de $min à $max séances.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max séances',
+      one: '$max séance',
+    );
+    return 'Un cours compte de $min à $_temp0.';
   }
 
   @override
@@ -40475,7 +40481,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String refusalCourseTitle(int max) {
-    return 'Un cours a un titre de $max caractères au plus.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères',
+      one: '$max caractère',
+    );
+    return 'Un cours a un titre de $_temp0 au plus.';
   }
 
   @override

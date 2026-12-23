@@ -62574,10 +62574,10 @@ abstract class AppLocalizations {
   /// **'This service is not offered as a course.'**
   String get refusalCourseNotOffered;
 
-  /// a course refused: how many sessions it may have
+  /// a course refused: how many sessions it may have; the least of them is a bound, read as a value. [not a count: min]
   ///
   /// In en, this message translates to:
-  /// **'A course has from {min} to {max} sessions.'**
+  /// **'A course has from {min} to {max, plural, one{{max} session} other{{max} sessions}}.'**
   String refusalCourseOccurrences(int min, int max);
 
   /// a course refused: the place held for the person on one date was given on; date arrives formatted
@@ -62625,7 +62625,7 @@ abstract class AppLocalizations {
   /// a course refused: no title, or one too long
   ///
   /// In en, this message translates to:
-  /// **'A course has a title of at most {max} characters.'**
+  /// **'A course has a title of at most {max, plural, one{{max} character} other{{max} characters}}.'**
   String refusalCourseTitle(int max);
 
   /// a course refused: the entry names a course of another service

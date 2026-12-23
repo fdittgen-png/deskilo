@@ -21834,7 +21834,7 @@
   "refusalCourseMalformed": "Non è stato possibile leggere il corso. Riapra il modulo.",
   "refusalCourseNoPass": "Un corso si salda con una fattura, non con un abbonamento.",
   "refusalCourseNotOffered": "Questo servizio non è offerto come corso.",
-  "refusalCourseOccurrences": "Un corso ha da {min} a {max} sessioni.",
+  "refusalCourseOccurrences": "Un corso ha da {min} a {max, plural, one{{max} sessione} other{{max} sessioni}}.",
   "refusalCourseOfferGone": "Il posto tenuto per lei il {date} non è più tenuto.",
   "refusalCourseOnly": "Questa sessione si prenota con il corso: {course}.",
   "refusalCourseOnlyUnnamed": "Una sessione di un corso si prenota con il corso.",
@@ -21842,7 +21842,7 @@
   "refusalCoursePriceChanged": "Il prezzo di questo corso è cambiato. Lo guardi di nuovo, poi prenoti.",
   "refusalCoursePriceNow": "Questo corso costa ora {price}. Lo guardi di nuovo, poi prenoti.",
   "refusalCoursePurchaseRunning": "Una data di questo corso è in pagamento online. Riprovi tra qualche minuto.",
-  "refusalCourseTitle": "Un corso ha un titolo di {max} caratteri al massimo.",
+  "refusalCourseTitle": "Un corso ha un titolo di {max, plural, one{{max} carattere} other{{max} caratteri}} al massimo.",
   "refusalCourseUnknown": "Questo servizio non ha questo corso. Ricarichi l'orario.",
   "refusalCreditAlreadyUsed": "Questo pagamento non può essere rifiutato: il credito che ha lasciato paga già la fattura {number}. Annulli prima quell'assegnazione.",
   "@refusalCreditAlreadyUsed": {

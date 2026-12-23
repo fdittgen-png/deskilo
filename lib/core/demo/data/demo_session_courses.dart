@@ -16,9 +16,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../seed/demo_course_features.dart';
 import '../seed/demo_pass_invoice.dart' show issueDemoInvoiceLine;
 import '../seed/demo_session_facts.dart' show demoSessionCancelHours;
 import '../seed/demo_session_seed.dart'
@@ -374,12 +374,8 @@ class DemoSessionCourses implements SessionCoursePort, RosterCourses {
     )) {
       throw _refused(SessionBookingRefusal.notOpen);
     }
-    if (now.isAfter(
-      starts.subtract(
-        const Duration(minutes: 1) *
-            SettingDefaults.sessionsBookingClosesMinutes,
-      ),
-    )) {
+    if (starts.difference(now).inMinutes <
+        SettingDefaults.sessionsBookingClosesMinutes) {
       throw _refused(SessionBookingRefusal.closed);
     }
   }

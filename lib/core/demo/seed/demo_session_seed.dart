@@ -10,7 +10,6 @@ import 'dart:convert' show jsonEncode;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../../features/sessions/providers/session_providers.dart';
 import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../text/collation.dart';
@@ -23,6 +22,7 @@ import '../demo_names.dart';
 import '../demo_space_ids.dart';
 import '../demo_space_rentals.dart' show demoStudioRates;
 import 'demo_appointment_deposits.dart';
+import 'demo_course_features.dart';
 import 'demo_session_facts.dart';
 import 'demo_space_seed.dart' show DemoSpace;
 import 'demo_studio_course.dart';

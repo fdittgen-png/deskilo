@@ -28,12 +28,9 @@ final sessionCourseCommandsProvider = Provider<SessionCourseCommands>(
   (ref) => SessionCourseCommands(ref.watch(sessionCoursePortProvider)),
 );
 
-/// Whose courses are read: a business and a member of it; null for the caller.
-typedef SessionCoursesKey = ({String workspaceId, String? memberId});
-
-/// The courses of a business as one person may book them, with the place they have.
+/// The courses of a business as one person may book them, with the place they have; the member null for the caller.
 final sessionCoursesProvider = FutureProvider.autoDispose
-    .family<List<SessionCourse>, SessionCoursesKey>(
+    .family<List<SessionCourse>, ({String workspaceId, String? memberId})>(
       (ref, key) => ref
           .watch(sessionCoursePortProvider)
           .courses(key.workspaceId, memberId: key.memberId),

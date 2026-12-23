@@ -18,24 +18,27 @@ TimetableCourse? checkedTimetableCourse(
 }) {
   final series = draft.courseSeriesId ?? held?.courseSeriesId;
   if (draft.courseSeriesId != null &&
-      draft.courseSeriesId != held?.courseSeriesId)
-    throw _rule('course_series_unknown');
+      draft.courseSeriesId != held?.courseSeriesId) {
+    throw _rule(TimetableCourseRule.seriesUnknown.wire);
+  }
   final course = draft.course;
   if (course == null) {
     if (series == null && offered) throw _rule('course_series_required');
     return draft.courseSeriesId == null ? null : held?.course;
   }
-  if (series == null && !offered) throw _rule('course_not_offered');
+  if (series == null && !offered) {
+    throw _rule(TimetableCourseRule.notOffered.wire);
+  }
   final problems = course.problems;
   if (problems.contains(TimetableCourseProblem.titleMissing) ||
       problems.contains(TimetableCourseProblem.titleTooLong)) {
-    throw _rule('course_title');
+    throw _rule(TimetableCourseRule.title.wire);
   }
-  if (problems.isNotEmpty) throw _rule('course_occurrences');
-  if ((course.priceMinor ?? 0) < 0) throw _rule('course_price');
+  if (problems.isNotEmpty) throw _rule(TimetableCourseRule.occurrences.wire);
+  if ((course.priceMinor ?? 0) < 0) throw _rule(TimetableCourseRule.price.wire);
   if (course.occurrences < (held?.course?.occurrences ?? 0) &&
       course.occurrences < booked) {
-    throw _rule('course_occurrences_held', hint: '$booked');
+    throw _rule(TimetableCourseRule.occurrencesHeld.wire, hint: '$booked');
   }
   return course;
 }

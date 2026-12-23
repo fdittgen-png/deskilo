@@ -21834,7 +21834,7 @@
   "refusalCourseMalformed": "Der Kurs konnte nicht gelesen werden. Öffnen Sie das Formular erneut.",
   "refusalCourseNoPass": "Ein Kurs wird mit einer Rechnung beglichen, nicht mit einer Karte.",
   "refusalCourseNotOffered": "Diese Leistung wird nicht als Kurs angeboten.",
-  "refusalCourseOccurrences": "Ein Kurs hat {min} bis {max} Termine.",
+  "refusalCourseOccurrences": "Ein Kurs hat {min} bis {max, plural, one{{max} Termin} other{{max} Termine}}.",
   "refusalCourseOfferGone": "Der für Sie am {date} gehaltene Platz wird nicht mehr gehalten.",
   "refusalCourseOnly": "Dieser Termin wird mit dem Kurs gebucht: {course}.",
   "refusalCourseOnlyUnnamed": "Ein Termin eines Kurses wird mit dem Kurs gebucht.",
@@ -21842,7 +21842,7 @@
   "refusalCoursePriceChanged": "Der Preis dieses Kurses hat sich geändert. Sehen Sie ihn noch einmal an und buchen Sie dann.",
   "refusalCoursePriceNow": "Dieser Kurs kostet jetzt {price}. Sehen Sie ihn noch einmal an und buchen Sie dann.",
   "refusalCoursePurchaseRunning": "Ein Termin dieses Kurses wird gerade online bezahlt. Versuchen Sie es in ein paar Minuten erneut.",
-  "refusalCourseTitle": "Ein Kurs hat einen Titel mit höchstens {max} Zeichen.",
+  "refusalCourseTitle": "Ein Kurs hat einen Titel mit höchstens {max, plural, one{{max} Zeichen} other{{max} Zeichen}}.",
   "refusalCourseUnknown": "Diese Leistung hat keinen solchen Kurs. Laden Sie den Stundenplan neu.",
   "refusalCreditAlreadyUsed": "Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung {number}. Machen Sie das zuerst rückgängig.",
   "@refusalCreditAlreadyUsed": {

@@ -5,6 +5,7 @@
 // the Tuesday of the week, for that date only.
 import 'package:deskilo/core/demo/data/demo_money.dart'
     show
+        demoBrightonCourse,
         demoBrightonDeepTissueId,
         demoBrightonPrivateLessonId,
         demoBrightonRoomHire,
@@ -15,7 +16,6 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
-import 'package:deskilo/core/demo/seed/demo_studio_course.dart';
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';

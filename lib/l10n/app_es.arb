@@ -21834,7 +21834,7 @@
   "refusalCourseMalformed": "No se pudo leer el curso. Abra de nuevo el formulario.",
   "refusalCourseNoPass": "Un curso se liquida con una factura, no con un bono.",
   "refusalCourseNotOffered": "Este servicio no se ofrece como curso.",
-  "refusalCourseOccurrences": "Un curso tiene de {min} a {max} sesiones.",
+  "refusalCourseOccurrences": "Un curso tiene de {min} a {max, plural, one{{max} sesión} other{{max} sesiones}}.",
   "refusalCourseOfferGone": "La plaza guardada para usted el {date} ya no está guardada.",
   "refusalCourseOnly": "Esta sesión se reserva con el curso: {course}.",
   "refusalCourseOnlyUnnamed": "Una sesión de un curso se reserva con el curso.",
@@ -21842,7 +21842,7 @@
   "refusalCoursePriceChanged": "El precio de este curso ha cambiado. Mírelo de nuevo y luego reserve.",
   "refusalCoursePriceNow": "Este curso cuesta ahora {price}. Mírelo de nuevo y luego reserve.",
   "refusalCoursePurchaseRunning": "Una fecha de este curso se está pagando en línea. Inténtelo de nuevo en unos minutos.",
-  "refusalCourseTitle": "Un curso tiene un título de {max} caracteres como máximo.",
+  "refusalCourseTitle": "Un curso tiene un título de {max, plural, one{{max} carácter} other{{max} caracteres}} como máximo.",
   "refusalCourseUnknown": "Este servicio no tiene ese curso. Vuelva a cargar el horario.",
   "refusalCreditAlreadyUsed": "Este pago no se puede rechazar: el crédito que dejó ya paga la factura {number}. Deshaga eso primero.",
   "@refusalCreditAlreadyUsed": {

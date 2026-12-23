@@ -40391,7 +40391,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String refusalCourseOccurrences(int min, int max) {
-    return 'Ein Kurs hat $min bis $max Termine.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Termine',
+      one: '$max Termin',
+    );
+    return 'Ein Kurs hat $min bis $_temp0.';
   }
 
   @override
@@ -40427,7 +40433,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String refusalCourseTitle(int max) {
-    return 'Ein Kurs hat einen Titel mit höchstens $max Zeichen.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max Zeichen',
+      one: '$max Zeichen',
+    );
+    return 'Ein Kurs hat einen Titel mit höchstens $_temp0.';
   }
 
   @override

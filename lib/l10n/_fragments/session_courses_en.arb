@@ -29,7 +29,7 @@
   "@courseFormPriceFree": {
     "description": "below the price of a course whose service costs nothing: what an empty field stands for"
   },
-  "refusalCourseTitle": "A course has a title of at most {max} characters.",
+  "refusalCourseTitle": "A course has a title of at most {max, plural, one{{max} character} other{{max} characters}}.",
   "@refusalCourseTitle": {
     "description": "a course refused: no title, or one too long",
     "placeholders": {
@@ -38,9 +38,9 @@
       }
     }
   },
-  "refusalCourseOccurrences": "A course has from {min} to {max} sessions.",
+  "refusalCourseOccurrences": "A course has from {min} to {max, plural, one{{max} session} other{{max} sessions}}.",
   "@refusalCourseOccurrences": {
-    "description": "a course refused: how many sessions it may have",
+    "description": "a course refused: how many sessions it may have; the least of them is a bound, read as a value. [not a count: min]",
     "placeholders": {
       "min": {
         "type": "int"

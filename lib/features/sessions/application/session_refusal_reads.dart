@@ -4,6 +4,8 @@
 // refused because the business writes no invoices to customers.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../domain/session_course_refusal.dart';
+import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 
 /// The reason the server names when the invoices to customers are switched off.
@@ -16,3 +18,9 @@ DateTime? checkInOpensAt(Object error) =>
 /// Whether [error] is a sale refused because the invoices to customers are switched off.
 bool saleNeedsInvoices(Object error) =>
     serverErrorCode(error) == DkCode.dki01 && serverErrorDetails(error) == saleInvoicesOffReason;
+
+/// Why something about a course was refused, as [error] says it: the reason, and the facts beside it.
+({Enum? reason, CourseRefusalFacts facts}) courseRefusalOf(Object error) {
+  final details = serverErrorDetails(error);
+  return (reason: SessionRefusal.of(serverErrorCode(error), details).reason, facts: CourseRefusalFacts.of(details));
+}
