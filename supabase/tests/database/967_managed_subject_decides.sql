@@ -3,7 +3,7 @@
 -- person who cannot answer, a rule that finds somebody else still asks them, and what waited before is booked or dropped by
 -- one tap on exactly what was shown.
 begin;
-select plan(93);
+select plan(100);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000546102' || p)::uuid;
@@ -252,6 +252,25 @@ select is(pg_temp.waiting('c6') || ', ' || pg_temp.ledger('c6'), '0, 7 6660', 'a
 select is(pg_temp.as_user('a1', pg_temp.charge('c6','51',1,380,'ec'), true) ->> 'booked', 'false', 'an assistant settles nothing alone');
 select is(pg_temp.decided(pg_temp.newest('service_charge')) || ', ' || pg_temp.ledger('c6'), 'pending -, 7 6660', 'it waits for a person');
 select is(pg_temp.does('a1', format('select to_jsonb(public.settle_recorded_event(%L))', pg_temp.newest('service_charge'))), '42501', 'nobody calls the settling function themselves');
+
+-- ── 9. the same request again, while something else of this person waits for another ────────────────────────────────
+delete from public.events where subject_member_id = pg_temp.u('c6') and status = 'pending';
+update public.members set status = 'active' where id = pg_temp.u('c2');
+select pg_temp.old('c6', 'service_charge', 910); select pg_temp.old('c6', 'service_charge', 920, 'c2');
+update seen set revision = pg_temp.stuck('a2','c6') ->> 'revision';
+select is(pg_temp.as_user('a2', pg_temp.settle('c6', (select revision from seen), true, 'fa')) ->> 'charges_minor', '910', 'Marc books what he may decide');
+select is(pg_temp.waiting('c6'), 1, 'what he recorded himself still waits');
+select is(pg_temp.as_user('a2', pg_temp.settle('c6', (select revision from seen), true, 'fa')) - 'who' - 'booked' - 'payments' - 'payments_minor' - 'member_id',
+  '{"charges": 1, "charges_minor": 910, "stayed": 1, "replayed": true}'::jsonb, 'the same tap again answers the first');
+select is(pg_temp.does('a2', pg_temp.settle('c6', (select revision from seen), true, 'fb')), 'DKN01', 'a new one is refused: the rest is not his');
+delete from public.events where subject_member_id = pg_temp.u('c6') and status = 'pending';
+
+-- ── 10. a payment that belongs to no month ──────────────────────────────────────────────────────────────────────────
+update was set credits = pg_temp.ledger('c6', 'credit');
+select is(pg_temp.does('a1', format('select to_jsonb(public.record_standalone_payment_v1(%L,%L,700,null,null,null,null,%L))',
+  pg_temp.u('b1'), pg_temp.u('c6'), pg_temp.u('fc'))), 'done', 'the owner records it for Hugo');
+select is(pg_temp.waiting('c6'), 0, 'it waits for nobody');
+select isnt(pg_temp.ledger('c6', 'credit'), (select credits from was), 'and is credited');
 
 select * from finish();
 rollback;

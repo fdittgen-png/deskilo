@@ -377,11 +377,25 @@ $o$,
 $n$);
   if v_def is null then raise exception 'record_payment: the place to change is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
+
+  v_def := pg_temp.anchor_replace(
+    pg_get_functiondef('public.record_standalone_payment_v1(uuid, uuid, integer, text, text, date, uuid[], uuid)'::regprocedure),
+    $o$  returning id into v_event_id;
+$o$,
+    $n$  returning id into v_event_id;
+  -- as record_payment; what the holder of a billing access declares is for the business to confirm
+  if v_grant is null then
+    perform public.settle_recorded_event(v_event_id);
+  end if;
+$n$);
+  if v_def is null then raise exception 'record_standalone_payment_v1: the place to change is not found exactly once' using errcode = 'P0001'; end if;
+  execute v_def;
 end;
 $patch$;
 revoke execute on function public.admin_create_reservation_for(uuid, uuid, uuid, timestamptz, timestamptz, uuid) from public, anon;
 revoke execute on function public.record_service_charge_v1(uuid, uuid, uuid, uuid, integer, text, integer) from public, anon;
 revoke execute on function public.record_payment(uuid, uuid, integer, text, text, date, text, uuid[], uuid) from public, anon;
+revoke execute on function public.record_standalone_payment_v1(uuid, uuid, integer, text, text, date, uuid[], uuid) from public, anon;
 
 -- ── 5. what waits for nobody ────────────────────────────────────────────────────────────────────────────────────────
 -- The waiting charges and payments of people without a login that nobody else is going to answer: the business has no rule
@@ -472,15 +486,16 @@ begin
     where e.workspace_id = p_workspace_id and e.subject_member_id = p_member_id and e.status = 'pending'
       and e.type in ('payment', 'service_charge')
     order by e.id for update;
+  -- a repeated request answers the first outcome, whatever still waits for somebody else
+  v_done := public.command_request_begin(p_workspace_id, p_request_id, 'stuck_decisions',
+    md5(jsonb_build_array(auth.uid(), p_member_id, p_revision, p_book)::text));
+  if v_done is not null then return v_done; end if;
   select p into v_seen from jsonb_array_elements(public.stuck_decisions_json(p_workspace_id, v_me)) p
    where p ->> 'member_id' = p_member_id::text;
   if v_seen is null and exists (
        select 1 from public.stuck_decision_events(p_workspace_id, v_me) s where s.subject_member_id = p_member_id) then
     raise exception 'not allowed to decide these requests' using errcode = 'DKN01';
   end if;
-  v_done := public.command_request_begin(p_workspace_id, p_request_id, 'stuck_decisions',
-    md5(jsonb_build_array(auth.uid(), p_member_id, p_revision, p_book)::text));
-  if v_done is not null then return v_done; end if;
   if v_seen is null or v_seen ->> 'revision' is distinct from p_revision then
     raise exception 'what waits for this person changed since it was read' using errcode = 'DK409';
   end if;
