@@ -322,7 +322,7 @@ Hay un gasto en espera y usted decide si el espacio lo paga.
 **Pasos**
 
 1. Abra [Eventos](app:/events), o pulse **Avisos financieros** en [Mis finanzas](app:/money).
-2. Busque, bajo **Esperando su confirmación**, la línea que indica el importe y el miembro.
+2. Busque, bajo **Por decidir**, la línea que indica el importe y el miembro.
 3. Pulse **Aceptar** para confirmarlo, o la cruz para **Rechazar** el gasto.
 
 **Conviene saber**

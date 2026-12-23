@@ -1111,7 +1111,7 @@ Vuole vedere una settimana o un mese a colpo d'occhio. Il Calendario offre tre m
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **In attesa della sua conferma**.
+Le è stato chiesto di confermare qualcosa. Quando qualcosa richiede la sua risposta, viene fissato in cima al Calendario, sotto **Da decidere**.
 
 <p><img src="images/user-reserve-calendar-decisions.it.b8fa17aa9.jpg" width="280"></p>
 
@@ -1274,17 +1274,17 @@ Vuole vedere che cosa è successo nello spazio di lavoro e che cosa attende una 
 **Passaggi**
 
 1. Tocchi **Eventi** nella barra in alto (l'icona del vassoio con un numero), oppure apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events) dal menu. La pagina si apre su **Avvisi**.
-2. Legga **In attesa della sua conferma** in cima: le richieste che hanno bisogno di Lei.
+2. Legga **Da decidere** in cima: le richieste che hanno bisogno di Lei. Ciò che attende un'altra persona è ripiegato sotto **In attesa di altre persone**; lo tocchi per vedere chi.
 3. Legga il flusso sotto. Ogni riga dice che cosa è successo; una clessidra significa in sospeso, una spunta verde significa confermato. Le righe di denaro mostrano chi le ha convalidate e quando.
-4. Restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
+4. Tocchi **Filtra** e restringa il flusso con i chip: **Tutti**, **Messaggi**, **Prenotazione**, **Check-in**, **Denaro**, **Membri**, poi **Non letti** o **Letti**.
 5. Tocchi **Tipo**, **Data** o **Membro** accanto a **Raggruppa per** per raccogliere il flusso in gruppi; tocchi il simbolo dei gruppi per tornare all'elenco semplice.
 
 **Da sapere**
 
 - Un evento viene creato ogni volta che qualcosa viene prenotato, modificato o annullato, che un pagamento o una spesa viene registrato, che vengono richieste mezze giornate extra o un'eliminazione, che un ruolo cambia o che qualcuno aderisce.
 - I membri vedono i propri eventi; gli amministratori e i proprietari vedono quelli di tutti.
-- Il suo filtro viene ricordato. Il numero sul pulsante Eventi conta i nuovi aggiornamenti e le decisioni che la aspettano.
-- **Apri i miei messaggi** in alto la porta alle sue [conversazioni](#messaggi).
+- Il suo filtro viene ricordato. Il pulsante Filtra dice quanti chip sono attivi. Il numero sul pulsante Eventi è ciò che Lei deve decidere più ciò che è nuovo; la pagina mostra lo stesso numero.
+- **Apri i miei messaggi**, accanto al filtro, la porta alle sue [conversazioni](#messaggi).
 
 **Vedi anche:** [Accettare o rifiutare una richiesta](#accettare-o-rifiutare-una-richiesta) · [Regole di convalida](#regole-di-convalida-ambito-per-ambito)
 
@@ -1300,7 +1300,7 @@ Qualcuno Le ha chiesto di confermare qualcosa e Lei vuole rispondere.
 **Passaggi**
 
 1. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events).
-2. Trovi la richiesta sotto **In attesa della sua conferma**.
+2. Trovi la richiesta sotto **Da decidere**.
 3. Tocchi **Accetta**, oppure la croce rossa per **Rifiuta**.
 
 **Da sapere**
@@ -2810,7 +2810,7 @@ Una spesa è in attesa e Lei decide se lo spazio la paga.
 **Passaggi**
 
 1. Apra [Eventi](https://fdittgen-png.github.io/deskilo/#/events), oppure tocchi **Avvisi finanziari** in [Le mie finanze](https://fdittgen-png.github.io/deskilo/#/money).
-2. Cerchi sotto **In attesa della sua conferma** la riga che indica l'importo e il membro.
+2. Cerchi sotto **Da decidere** la riga che indica l'importo e il membro.
 3. Tocchi **Accetta** per confermarla, oppure la croce per **Rifiuta**.
 
 **Da sapere**

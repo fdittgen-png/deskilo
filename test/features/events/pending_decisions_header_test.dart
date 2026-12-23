@@ -46,10 +46,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     final node = tester.getSemantics(
-      find.text('Waiting for your confirmation'),
+      find.text('To decide'),
     );
     expect(node.flagsCollection.isHeader, isTrue);
-    expect(node.label, 'Waiting for your confirmation');
+    expect(node.label, 'To decide');
     handle.dispose();
   });
 

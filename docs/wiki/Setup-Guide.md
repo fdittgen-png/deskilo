@@ -1376,7 +1376,7 @@ You want to be sure that every request you create a rule for can be answered. A 
 1. Open [Validation rules](https://fdittgen-png.github.io/deskilo/#/validation) and read each customised card: "All admins — any 2" means two people.
 2. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members). Count the active owners and administrators. Paused and exited people do not count.
 3. Open **Setting up this space** in [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings). The area **Roles and who validates requests** says "A policy asks for more validators than this space has" when it counts too few. The area then becomes required, whatever the kind of request, and [What needs you](User-Guide#what-needs-you) raises it.
-4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **Waiting for your confirmation** shows what is waiting, and a row shows "1/2 validations".
+4. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** shows what is waiting, and a row shows "1/2 validations".
 
 **Good to know**
 
@@ -1836,7 +1836,7 @@ Push is sent only for the five lines marked "push" below. Every other event (a b
 
 | Source | Event | Who is told | Channel | What the member can change |
 |---|---|---|---|---|
-| Validation rules | A request needs a confirmation | The people the rule names (feed, **Waiting for your confirmation**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
+| Validation rules | A request needs a confirmation | The people the rule names (feed, **To decide**); the push goes only to the member the request is about, never to the person who made it, so validators are pushed only when they are that member. Text: "Someone needs your confirmation." | Feed, bell; push | Switch push off on the device |
 | Reservations | An administrator removes or overrules a booking | The member displaced, and every active administrator and owner except the one who acted. Text: "A reservation was removed by an admin." | Feed; push | Switch push off on the device |
 | Payment reminders | An invoice is past its term and a reminder level falls due | The member the invoice is for. An owner's own invoice reaches the owner. Text: "A payment reminder is waiting for you." | Feed alert; push | Switch push off on the device |
 | Member notifications | A new message | Direct message: the recipient. Group: the participants except the sender. A conversation muted by a member stays silent for that member. Text: "You have a new message." | Messages, bell; push | Mute, pin or archive a conversation; switch push off |
@@ -1945,7 +1945,7 @@ Do this in a test space (see [a safe dry run](#a-safe-dry-run-in-a-test-space)).
 
 1. Message: from the member account, write to the owner in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages). On the owner account, the bell counts it and the conversation shows unread. Open it: the member's message shows a read receipt.
 2. Mention: in a group conversation, name the owner (the mentions feature of messaging must be on). If push is set up, the owner's phone shows "You were mentioned in a conversation."
-3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **Waiting for your confirmation** in [Events](https://fdittgen-png.github.io/deskilo/#/events); answer it and watch the member's feed change.
+3. Decision: as the member, ask to delete a past booking (the **Booking deletion requests** feature must be on). The owner sees it under **To decide** in [Events](https://fdittgen-png.github.io/deskilo/#/events); answer it and watch the member's feed change.
 4. Removal: as the owner, remove a future booking of the member. The member's feed shows it, and a phone with push shows "A reservation was removed by an admin."
 5. Reminder: as the member, book a place that starts in about 20 minutes (a booking starting in under 15 minutes gets no reminder). About 15 minutes before it starts, the member's phone shows the check-in reminder.
 6. Payment reminder: with **Payment reminders** on, switch **Automatic reminders** on in the reminder rules with a short first-reminder delay, issue a trial invoice that has a payment term, wait past the delay, then open Finances as an owner or co-owner; the member's feed shows the alert.
@@ -2362,7 +2362,7 @@ You want a short habit that keeps the space coherent, in ten minutes at month-en
 **Steps**
 
 1. Open **Setting up this space**. Every area still reads **Ready**, or **Not needed here**, or is set aside on purpose.
-2. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **Waiting for your confirmation** is empty or small, and no member has been **Pending** for more than a day or two.
+2. Open [Events](https://fdittgen-png.github.io/deskilo/#/events). **To decide** is empty or small, and no member has been **Pending** for more than a day or two.
 3. Recount the team. Anyone who left or was paused can leave a rule short. See [Avoid requests that wait for ever](#avoid-requests-that-wait-for-ever).
 4. Close the month: closure days are entered, the month-close wizard is run, payment reminders have gone out (automatically each morning, or on opening Finances where the database has no scheduler). See [The month-close wizard](User-Guide#the-month-close-wizard).
 5. Take the data export, and open **Features** to check that no process needs attention after the changes of the month.

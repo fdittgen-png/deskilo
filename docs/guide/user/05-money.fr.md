@@ -322,7 +322,7 @@ Une dépense attend et vous décidez si l'espace la paie.
 **Étapes**
 
 1. Ouvrez [Événements](app:/events), ou touchez **Alertes financières** dans [Mes finances](app:/money).
-2. Cherchez sous **En attente de votre confirmation** la ligne qui indique le montant et le membre.
+2. Cherchez sous **À décider** la ligne qui indique le montant et le membre.
 3. Touchez **Accepter** pour la confirmer, ou la croix pour **Refuser**.
 
 **Bon à savoir**

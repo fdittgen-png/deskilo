@@ -322,7 +322,7 @@ Una spesa è in attesa e Lei decide se lo spazio la paga.
 **Passaggi**
 
 1. Apra [Eventi](app:/events), oppure tocchi **Avvisi finanziari** in [Le mie finanze](app:/money).
-2. Cerchi sotto **In attesa della sua conferma** la riga che indica l'importo e il membro.
+2. Cerchi sotto **Da decidere** la riga che indica l'importo e il membro.
 3. Tocchi **Accetta** per confermarla, oppure la croce per **Rifiuta**.
 
 **Da sapere**

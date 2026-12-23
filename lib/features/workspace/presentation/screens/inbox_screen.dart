@@ -9,6 +9,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../directory/presentation/messenger/space_inquiries_screen.dart';
 import '../../../directory/providers/messenger_providers.dart';
+import '../../../events/presentation/attention_words.dart';
 import '../../../events/presentation/screens/events_screen.dart';
 import '../../../events/providers/attention_providers.dart';
 import '../../domain/workspace_feature.dart';
@@ -80,16 +81,31 @@ class InboxFace extends ConsumerWidget {
     final alerts = features.contains(WorkspaceFeature.eventsTab);
     // Discussions live in the messenger of the Me space; this keeps what
     // belongs to the workspace itself.
-    return Column(
+    if (!alerts) {
+      return const Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            child: Wrap(spacing: AppSpacing.xs, children: _doors),
+          ),
+          Spacer(),
+        ],
+      );
+    }
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _TopRow(alerts: alerts),
-        if (alerts) const Expanded(child: EventsScreen()) else const Spacer(),
+        _AlertsHeader(),
+        Expanded(child: EventsScreen(links: _doors)),
       ],
     );
   }
 }
 
-/// The face's title, with the count of what waits for a decision.
+/// The ways out of this page: the messenger and the requests addressed to this workspace. They stand after the alerts.
+const _doors = <Widget>[_MessengerDoor(), ApplicationRequestsEntry(compact: false), SpaceInquiriesEntry()];
+
+/// The face's title, with the number the button in the bar shows and what it is made of.
 class _AlertsHeader extends ConsumerWidget {
   const _AlertsHeader();
 
@@ -97,29 +113,25 @@ class _AlertsHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final features = ref.watch(enabledFeaturesSyncProvider);
-    final attention = ref.watch(workspaceAttentionProvider);
-    final pending = attention.total;
+    final attention = ref.watch(shownAttentionProvider);
+    final total = attention.total;
     final label = features.contains(WorkspaceFeature.messagesHub)
         ? (l10n.inboxAlertsTab)
         : (l10n.tabEvents);
     return Padding(
       key: const ValueKey('inbox-tab-alerts'),
-      padding: const EdgeInsets.only(left: AppSpacing.sm, right: AppSpacing.md),
-      child: Row(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+      child: Wrap(
+        spacing: AppSpacing.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleSmall,
+          Text(label, style: Theme.of(context).textTheme.titleSmall),
+          if (total > 0) ...[
+            Badge.count(count: total, maxCount: 99),
+            Text(
+              attentionWords(l10n, attention),
+              style: Theme.of(context).textTheme.bodySmall,
             ),
-          ),
-          if (pending > 0) ...[
-            const SizedBox(width: AppSpacing.sm),
-            Tooltip(message: l10n.uxAttentionSummary(attention.updates, attention.pending),
-                child: Badge.count(count: pending, maxCount: 99)),
           ],
         ],
       ),
@@ -127,42 +139,21 @@ class _AlertsHeader extends ConsumerWidget {
   }
 }
 
-/// One door from the workspace to the messenger (Me › Messages), with the
-/// unread count, plus the requests addressed to this workspace.
-class _TopRow extends ConsumerWidget {
-  const _TopRow({required this.alerts});
-
-  final bool alerts;
+/// The door from the workspace to the messenger (Me › Messages), with the unread count.
+class _MessengerDoor extends ConsumerWidget {
+  const _MessengerDoor();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
     final inbox = ref.watch(messengerInboxProvider);
     final unread = inbox.isReloading ? 0 : inbox.value?.unread ?? 0;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-      child: Wrap(
-        spacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          if (alerts) const _AlertsHeader(),
-          TextButton.icon(
-            key: const ValueKey('inbox-messenger-door'),
-            // #4737 -- pushed over the alerts, so going back returns to them
-            onPressed: () => context.push(Routes.meTabMessages),
-            icon: unread > 0
-                ? Badge.count(
-                    count: unread,
-                    maxCount: 99,
-                    child: const Icon(Icons.forum_outlined),
-                  )
-                : const Icon(Icons.forum_outlined),
-            label: Text(l10n.inboxMessengerDoor),
-          ),
-          const ApplicationRequestsEntry(compact: false),
-          const SpaceInquiriesEntry(),
-        ],
-      ),
+    const icon = Icon(Icons.forum_outlined);
+    return TextButton.icon(
+      key: const ValueKey('inbox-messenger-door'),
+      // pushed over the alerts, so going back returns to them
+      onPressed: () => context.push(Routes.meTabMessages),
+      icon: unread > 0 ? Badge.count(count: unread, maxCount: 99, child: icon) : icon,
+      label: Text(context.l10n.inboxMessengerDoor),
     );
   }
 }

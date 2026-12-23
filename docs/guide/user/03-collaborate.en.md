@@ -94,17 +94,17 @@ You want to see what happened in the workspace, and what is waiting for an answe
 **Steps**
 
 1. Tap **Events** in the top bar (the tray icon with a number), or open [Events](app:/events) from the menu. The page opens on **Alerts**.
-2. Read **Waiting for your confirmation** at the top: requests that need you.
+2. Read **To decide** at the top: requests that need you. What waits for somebody else is folded under **Waiting for others**; tap it to see for whom.
 3. Read the feed below. Each row says what happened; an hourglass means pending, a green check means confirmed. Money rows show who validated them and when.
-4. Narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
+4. Tap **Filter** and narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
 5. Tap **Type**, **Date** or **Member** next to **Group by** to fold the feed into groups; tap the group symbol to go back to the flat list.
 
 **Good to know**
 
 - An event is created whenever something is booked, changed or cancelled, a payment or an expense is recorded, extra half-days or a deletion are requested, a role changes or someone joins.
 - Members see their own events; administrators and owners see everyone's.
-- Your filter is remembered. The number on the Events button counts new updates and decisions waiting for you.
-- **Open my messenger** at the top takes you to your [conversations](help:user.collaborate.messages).
+- Your filter is remembered. The Filter button says how many chips are on. The number on the Events button is what you have to decide plus what is new; the page shows the same number.
+- **Open my messenger**, beside the filter, takes you to your [conversations](help:user.collaborate.messages).
 
 **See also:** [Accept or decline a request](help:user.collaborate.accept) · [Validation rules](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Somebody asked you to confirm something, and you want to answer.
 **Steps**
 
 1. Open [Events](app:/events).
-2. Find the request under **Waiting for your confirmation**.
+2. Find the request under **To decide**.
 3. Tap **Accept**, or the red cross to **Decline**.
 
 **Good to know**

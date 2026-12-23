@@ -9286,9 +9286,13 @@
   "eventValidatedBy": "Validado por {name} · {when}",
   "eventValidationStage": "Validación {stage} de {required} solicitada",
   "eventValidations": "{current}/{required, plural, one{1 validación} other{{required} validaciones}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} decisión más, oculta por el filtro. Mostrar todo} other{{count} decisiones más, ocultas por el filtro. Mostrar todo}}",
   "eventsEmpty": "Aún no hay eventos.",
   "eventsFilterAll": "Todos",
-  "eventsPendingHeader": "Esperando su confirmación",
+  "eventsFilterButton": "{count, plural, =0{Filtrar} one{Filtrar ({count})} other{Filtrar ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} novedad} other{{count} novedades}}",
+  "eventsPendingHeader": "Por decidir",
+  "eventsWaitingForOthers": "{count, plural, one{A la espera de otras personas ({count})} other{A la espera de otras personas ({count})}}",
   "expenseCategoriesEmpty": "Todavía no hay ninguna categoría.",
   "@expenseCategoriesEmpty": {
     "description": "#4512 expense categories: expenseCategoriesEmpty"
@@ -33303,7 +33307,7 @@
   "useCatalogueValidMonths": "válido {count, plural, one{{count} mes} other{{count} meses}}",
   "uxAdvancedSection": "Avanzado",
   "uxAlertsFilterEmpty": "Ninguna actualización coincide con estos filtros.",
-  "uxAttentionSummary": "{updates, plural, one{1 novedad} other{{updates} novedades}} · {pending, plural, one{1 decisión pendiente} other{{pending} decisiones pendientes}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} por decidir} other{{pending} por decidir}}, {updates, plural, one{{updates} novedad} other{{updates} novedades}}",
   "@uxAttentionSummary": {
     "placeholders": {
       "updates": {

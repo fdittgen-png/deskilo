@@ -94,17 +94,17 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 **Pasos**
 
 1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](app:/events) desde el menú. La página se abre en **Alertas**.
-2. Lea **Esperando su confirmación** arriba del todo: las solicitudes que le necesitan.
+2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
-4. Acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
+4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
 5. Toque **Tipo**, **Fecha** o **Miembro** junto a **Agrupar por** para plegar el flujo en grupos; toque el símbolo de grupo para volver a la lista plana.
 
 **Conviene saber**
 
 - Se crea un evento cada vez que algo se reserva, se cambia o se cancela, se registra un pago o un gasto, se solicitan medias jornadas extra o una eliminación, cambia un rol o alguien se une.
 - Los miembros ven sus propios eventos; los administradores y los propietarios ven los de todos.
-- Su filtro se recuerda. El número del botón Eventos cuenta las novedades y las decisiones que le esperan.
-- **Abrir mi mensajería**, arriba, le lleva a sus [conversaciones](help:user.collaborate.messages).
+- Su filtro se recuerda. El botón Filtrar dice cuántos chips están activos. El número del botón Eventos es lo que usted tiene que decidir más lo nuevo; la página muestra el mismo número.
+- **Abrir mi mensajería**, junto al filtro, le lleva a sus [conversaciones](help:user.collaborate.messages).
 
 **Véase también:** [Aceptar o rechazar una solicitud](help:user.collaborate.accept) · [Reglas de validación](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Pasos**
 
 1. Abra [Eventos](app:/events).
-2. Busque la solicitud bajo **Esperando su confirmación**.
+2. Busque la solicitud bajo **Por decidir**.
 3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
 
 **Conviene saber**

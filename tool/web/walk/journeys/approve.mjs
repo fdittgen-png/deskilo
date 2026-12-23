@@ -176,6 +176,8 @@ export default {
     // From here on the owner stands on the page of requests and, with live updates, touches nothing until one arrives.
     await recordPayment(partner, t);
     await openRequests(partner, t);
+    // What waits for somebody else stands folded on that page.
+    await partner.step('unfolds what waits for others', (app) => app.tap(t('eventsWaitingForOthers', { count: 1 })));
     await partner.expectAmount(paymentOf(partner, t), PAID_CENTS);
     const waiting = t('decideWaitingFor', { who: nameOf(owner) });
     await partner.step('sees whom the payment waits for', (app) => app.see(waiting));

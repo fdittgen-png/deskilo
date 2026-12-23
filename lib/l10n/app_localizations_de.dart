@@ -16622,13 +16622,58 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventsDecisionsHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Entscheidungen, vom Filter verborgen. Alle zeigen',
+      one: '$count weitere Entscheidung, vom Filter verborgen. Alle zeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get eventsEmpty => 'Noch keine Ereignisse.';
 
   @override
   String get eventsFilterAll => 'Alle';
 
   @override
-  String get eventsPendingHeader => 'Wartet auf Ihre Bestätigung';
+  String eventsFilterButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neu',
+      one: '$count neu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventsPendingHeader => 'Zu entscheiden';
+
+  @override
+  String eventsWaitingForOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wartet auf andere ($count)',
+      one: 'Wartet auf andere ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get expenseCategoriesEmpty => 'Noch keine Kategorie.';
@@ -60938,18 +60983,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String uxAttentionSummary(int updates, int pending) {
     String _temp0 = intl.Intl.pluralLogic(
-      updates,
-      locale: localeName,
-      other: '$updates neue Meldungen',
-      one: '1 neue Meldung',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
       pending,
       locale: localeName,
-      other: '$pending ausstehende Entscheidungen',
-      one: '1 ausstehende Entscheidung',
+      other: '$pending zu entscheiden',
+      one: '$pending zu entscheiden',
     );
-    return '$_temp0 · $_temp1';
+    String _temp1 = intl.Intl.pluralLogic(
+      updates,
+      locale: localeName,
+      other: '$updates neu',
+      one: '$updates neu',
+    );
+    return '$_temp0, $_temp1';
   }
 
   @override

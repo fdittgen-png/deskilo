@@ -25333,6 +25333,12 @@ abstract class AppLocalizations {
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
 
+  /// Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}'**
+  String eventsDecisionsHidden(int count);
+
   /// Empty state of the Events tab
   ///
   /// In en, this message translates to:
@@ -25345,11 +25351,29 @@ abstract class AppLocalizations {
   /// **'All'**
   String get eventsFilterAll;
 
-  /// Header above pinned pending-confirmation cards (spec §8)
+  /// The button in front of the filter chips of the alerts; {count} is how many chips are on.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for your confirmation'**
+  /// **'{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}'**
+  String eventsFilterButton(int count);
+
+  /// How many alerts are new to the reader: under the title of the folded section of requests that wait for others, and in the bar when there is nothing to decide.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} new} other{{count} new}}'**
+  String eventsNewCount(int count);
+
+  /// Header of the first section of the alerts: the requests this person has to decide
+  ///
+  /// In en, this message translates to:
+  /// **'To decide'**
   String get eventsPendingHeader;
+
+  /// Title of the folded section of the alerts with the requests that wait for somebody else, and how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Waiting for others ({count})} other{Waiting for others ({count})}}'**
+  String eventsWaitingForOthers(int count);
 
   /// #4512 expense categories: expenseCategoriesEmpty
   ///
@@ -94183,7 +94207,7 @@ abstract class AppLocalizations {
   /// Shown as the text in shell app bar (app), and 1 other place. Placeholders: {updates} (int), {pending} (int).
   ///
   /// In en, this message translates to:
-  /// **'{updates, plural, one{1 new update} other{{updates} new updates}} · {pending, plural, one{1 awaiting your decision} other{{pending} awaiting your decision}}'**
+  /// **'{pending, plural, one{{pending} to decide} other{{pending} to decide}}, {updates, plural, one{{updates} new} other{{updates} new}}'**
   String uxAttentionSummary(int updates, int pending);
 
   /// Shown as the text in booking review summary (reservations): half-days left in the member's monthly allowance.
