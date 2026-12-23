@@ -3,8 +3,9 @@
 // #4731 T2 -- where a form's time goes, measured on the device: the form's own time runs until its first frame has
 // shown and every provider it started has answered; the spans it waited for are kept above the installation's shortest,
 // the form's own always; what leaves is cleaned as the server cleans it; a form left early is recorded as it stood; the
-// sender sends in batches with the device and launch, drops what cannot go and says so once; and nothing is measured
-// unless somebody is signed in, the business turned form timings on and the Privacy switch allows it.
+// sender sends in batches with the device and launch, every five minutes and when the app goes out of sight, drops what
+// cannot go and says so once; and nothing is measured unless somebody is signed in, the business turned form timings on
+// and the Privacy switch allows it.
 import 'package:deskilo/app/timing_reporting_wiring.dart';
 import 'package:deskilo/core/trace/timings/timing_hooks.dart';
 import 'package:deskilo/core/trace/timings/timing_recorder.dart';
@@ -14,6 +15,7 @@ import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -173,6 +175,64 @@ void main() {
       0,
       reason: 'what could not go is dropped, never resent',
     );
+  });
+
+  /// A sender of [recorder] that notes the size of each batch in [sent] and fails while [offline] says so.
+  TimingSender senderOf(List<int> sent, {int batch = 200, bool Function()? offline}) => TimingSender(
+    recorder: recorder,
+    send: (rows) async {
+      if (offline?.call() ?? false) throw StateError('offline');
+      sent.add(rows.length);
+      // a sending is a server call: it leaves a span of its own behind
+      recorder.span(TimingKind.rpc, 'rpc/submit', clock.now().subtract(const Duration(seconds: 1)));
+      return 'stored';
+    },
+    batchMax: () => batch,
+    warn: (_, [_, _]) {},
+  );
+
+  /// [count] spans that wait to be sent.
+  void waiting(int count) {
+    recorder.open('/bi');
+    for (var i = 0; i < count; i++) {
+      recorder.span(TimingKind.task, 'task $i', clock.now().subtract(const Duration(seconds: 1)));
+    }
+  }
+
+  test('all that waits leaves in batches; what the sendings leave behind waits for the next time', () async {
+    final sent = <int>[];
+    final sender = senderOf(sent, batch: 10);
+    addTearDown(sender.dispose);
+    waiting(25);
+    await sender.flush();
+    expect(sent, [10, 10, 5]);
+    expect(recorder.waiting, 3);
+  });
+
+  test('the first batch that cannot go is dropped and ends the sending', () async {
+    final sent = <int>[];
+    final sender = senderOf(sent, batch: 10, offline: () => true);
+    addTearDown(sender.dispose);
+    waiting(25);
+    await sender.flush();
+    expect(sent, isEmpty);
+    expect(recorder.waiting, 15);
+  });
+
+  testWidgets('what waits leaves after five minutes, and at once when the app goes out of sight', (tester) async {
+    final sent = <int>[];
+    final sender = senderOf(sent);
+    waiting(2);
+    await tester.pump(const Duration(minutes: 4, seconds: 59));
+    expect(sent, isEmpty);
+    await tester.pump(const Duration(seconds: 1));
+    expect(sent, [2]);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.idle();
+    expect(sent, [2, 1]);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    sender.dispose();
   });
 
   group('nothing is measured unless everything allows it', () {

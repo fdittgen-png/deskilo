@@ -9104,9 +9104,10 @@ You want to be walked through a task on the real screens.
 **Good to know**
 
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
+- An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
 - **Stop the guide** ends it. Nothing is undone.
-- The guide pauses when the account or workspace changes, or when the task recorder is turned off.
+- The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 
 **See also:** [The circle menu](#the-circle-menu)
 

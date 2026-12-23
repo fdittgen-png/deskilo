@@ -5,10 +5,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/cache/read_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/read_failure_words.dart';
 
 /// The acts running now in each app (its provider container), by till and act: one at a time each.
 final Expando<Set<String>> _runningIn = Expando('till acts running');
@@ -24,11 +24,7 @@ Future<void> runTillAct(BuildContext context, String key, Future<void> Function(
     TraceLogger.instance.warn('money', 'a till act could not read what it needs', error: e, stackTrace: st);
     if (!context.mounted) return;
     final l10n = context.l10n;
-    AppSnack.error(context, switch (classifyReadFailure(e)) {
-      ReadFailure.transient => l10n.readStateOffline,
-      ReadFailure.denied => l10n.readStateDenied,
-      ReadFailure.other => l10n.readStateFailed,
-    }, action: SnackBarAction(key: ValueKey('till-act-retry-$key'), label: l10n.commonRetry, onPressed: () => runTillAct(context, key, act)));
+    AppSnack.error(context, readFailureWords(l10n, e).text, action: SnackBarAction(key: ValueKey('till-act-retry-$key'), label: l10n.commonRetry, onPressed: () => runTillAct(context, key, act)));
   } finally {
     running.remove(key);
   }

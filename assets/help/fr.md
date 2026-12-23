@@ -8621,9 +8621,10 @@ Vous voulez être guidé dans une tâche sur les vrais écrans.
 **Bon à savoir**
 
 - Utilisez **Retour** et **Passer**, et ouvrez **Toutes les étapes** pour voir chacune comme **À faire**, **En attente**, **Fait**, **Pris en compte** ou **Passé**.
+- Une étape facultative propose **Passer** ; toute autre, **Continuer sans cette étape**. Vous pouvez travailler dans un autre ordre : une étape que le guide n'a pas vue est **Non vue**, et la fin dit combien ont été laissées de côté.
 - Une étape qui réserve attend la réponse : **En attente du résultat…**. Si elle est refusée, le guide dit quoi essayer ; si aucune réponse n'est venue, il vous demande de vérifier avant de réessayer.
 - **Arrêter le guide** y met fin. Rien n'est annulé.
-- Le guide se met en pause quand le compte ou l'espace change, ou quand l'enregistreur de tâches est désactivé.
+- Le guide appartient à l'espace où vous avez fait sa première étape. Dans un autre, il se met en pause et nomme les deux ; revenez et touchez **Reprendre**. Il se met aussi en pause quand le compte change ou quand l'enregistreur de tâches est désactivé.
 
 **Voir aussi:** [Le menu rond](help:user.advanced.guide-circle)
 

@@ -3,7 +3,9 @@
 // The on/off controls the generic recorder layer cannot see as taps: a
 // switch, a checkbox, a choice or filter chip. While a recording captures
 // values their tap is noted, with the state it left them in (step_values.dart).
+// A followed guide hears of their change always (ui_capture/guide_listener.dart).
 import 'package:deskilo_task_recording/step_values.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
@@ -14,6 +16,28 @@ bool _isToggle(Widget w) =>
     w is CheckboxListTile ||
     w is FilterChip ||
     w is ChoiceChip;
+
+/// The on/off control that [from] is or belongs to; null for a button or a
+/// card that only shows one.
+Element? toggleAbove(Element from) {
+  if (_isToggle(from.widget)) return from;
+  Element? found;
+  var steps = 0;
+  from.visitAncestorElements((e) {
+    final w = e.widget;
+    if (_isToggle(w)) found = e;
+    // Another control for taps; a switch's own detector for drags is not one.
+    final another =
+        w is RawGestureDetector &&
+        w.gestures.containsKey(TapGestureRecognizer);
+    return found == null &&
+        !another &&
+        w is! Scrollable &&
+        w is! Scaffold &&
+        ++steps < 40;
+  });
+  return found;
+}
 
 /// The on/off control under the pointer, found from the render objects it
 /// hit: the shallowest toggle above any of them.

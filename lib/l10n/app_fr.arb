@@ -11737,6 +11737,16 @@
   "guideHostDone": "Fait",
   "guideHostFillField": "Remplissez le champ mis en évidence, puis quittez-le.",
   "guideHostFillLabel": "Remplissez « {label} », puis quittez le champ.",
+  "guideHostGoOnWithout": "Continuer sans cette étape",
+  "guideHostGoneThrough": "{count, plural, one{Parcouru, {count} étape laissée de côté.} other{Parcouru, {count} étapes laissées de côté.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lisez ceci, puis marquez-le comme fait.",
   "guideHostManual": "Faites cette étape vous-même, puis marquez-la comme faite.",
   "guideHostManualAt": "Effectuez cette étape sur « {form} », puis marquez-la comme faite.",
@@ -11756,6 +11766,27 @@
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
   "guideHostOpenScreen": "Ouvrez l'écran suivant.",
+  "guideHostPausedBack": "En pause : vous êtes de retour dans « {business} ». Le guide peut continuer.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "En pause : ce guide appartient à « {business} » et vous êtes maintenant dans « {current} ». Revenez dans « {business} » pour continuer.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "En pause : l'enregistreur de tâches est désactivé dans cet espace.",
   "guideHostPausedScope": "En pause : le compte ou l'espace a changé. Le guide ne continue que là où il a commencé.",
   "guideHostRecovery": "C'est refusé. Suivez ces étapes, puis réessayez.",
@@ -11776,6 +11807,7 @@
   "guideHostSkip": "Passer",
   "guideHostStatusAcknowledged": "Pris en compte",
   "guideHostStatusDone": "Fait",
+  "guideHostStatusPassed": "Non vue",
   "guideHostStatusPending": "À faire",
   "guideHostStatusSkipped": "Passé",
   "guideHostStatusWaiting": "En attente",
@@ -18003,6 +18035,7 @@
   "negotiationItemsHint": "Un prix unitaire pour ce membre ; vide garde le catalogue.",
   "negotiationKeepCurrent": "Garder l'actuelle",
   "negotiationMineColumn": "Les miennes",
+  "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
   "negotiationOccupation": "Occupation",
   "negotiationOccupationHint": "La part des jours d'ouverture incluse chaque mois ; appliquée au membre une fois validée.",
   "negotiationOnTariff": "Vous êtes au tarif de l'espace.",
@@ -21619,6 +21652,10 @@
   "readStateOffline": "Pas de connexion. Vérifiez votre réseau et réessayez.",
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
+  },
+  "readStateTooLong": "Cette partie a pris trop de temps",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
   },
   "readinessActor": "Qui : {who}",
   "readinessActorAdministrator": "Un administrateur de la base",
@@ -25365,6 +25402,10 @@
   "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
   "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
   "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
+  "sessionPlannerLoading": "Chargement des cours…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nouveau cours",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",
@@ -26424,7 +26465,7 @@
   "settingHintTraceTimingMinMs": "Une partie d'un formulaire plus rapide que cela n'est pas enregistrée. Le temps d'affichage du formulaire lui-même est toujours conservé.",
   "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
   "settingHintTraceTimingsPerHour": "Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.",
-  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
+  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés une fois par jour.",
   "settingHintVatViesEvidenceDays": "Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

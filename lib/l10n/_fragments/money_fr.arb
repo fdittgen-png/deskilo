@@ -303,6 +303,7 @@
   "negotiationProposeHint": "Laissez un champ vide pour garder le tarif. Les conditions passent par la validation avant de s'appliquer.",
   "negotiationSubmit": "Proposer pour validation",
   "negotiationProposed": "Conditions proposées — en attente de validation.",
+  "negotiationNotProposed": "La proposition n'a pas été envoyée. Ce qui était convenu reste valable.",
   "negotiationPendingBadge": "en attente de validation",
   "negotiationOccupation": "Occupation",
   "negotiationOccupationHint": "La part des jours d'ouverture incluse chaque mois ; appliquée au membre une fois validée.",

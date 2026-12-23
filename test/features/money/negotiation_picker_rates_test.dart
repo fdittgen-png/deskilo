@@ -4,7 +4,7 @@
 // rate through the formatting boundary: the locale's own percent form, never
 // a literal space and sign built into a message.
 import 'package:deskilo/core/i18n/money_format.dart';
-import 'package:deskilo/features/money/presentation/widgets/negotiation_card.dart';
+import 'package:deskilo/features/money/presentation/widgets/price_negotiation_sheet.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,8 +31,8 @@ Future<void> _openPicker(WidgetTester tester, String formatLocale) async {
             onPressed: () => showPriceNegotiationSheet(
               context,
               ref,
-              memberId: 'member-2',
-              memberName: 'Ana',
+              member: (id: 'member-2', name: 'Ana'),
+              waitingDeal: (_) => const SizedBox.shrink(),
               currency: moneyFormat('EUR', locale: formatLocale),
             ),
             child: const Text('go'),

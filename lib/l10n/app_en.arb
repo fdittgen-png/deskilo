@@ -27690,6 +27690,19 @@
       }
     }
   },
+  "guideHostGoOnWithout": "Go on without this",
+  "@guideHostGoOnWithout": {
+    "description": "The button that leaves out a step that is not optional."
+  },
+  "guideHostGoneThrough": "{count, plural, one{Gone through, {count} step left out.} other{Gone through, {count} steps left out.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Read this, then mark it done.",
   "@guideHostInstruction": {
     "description": "#1867 live guide host"
@@ -27737,6 +27750,27 @@
   "@guideHostOpenScreen": {
     "description": "#1867 live guide host"
   },
+  "guideHostPausedBack": "Paused: you are back in “{business}”. The guide can go on.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Paused: this guide belongs to “{business}”, and you are in “{current}” now. Go back to “{business}” to go on.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Paused: the task recorder is turned off in this workspace.",
   "@guideHostPausedFeature": {
     "description": "#1867 live guide host"
@@ -27780,6 +27814,10 @@
   "guideHostStatusDone": "Done",
   "@guideHostStatusDone": {
     "description": "#1867 live guide host"
+  },
+  "guideHostStatusPassed": "Not seen",
+  "@guideHostStatusPassed": {
+    "description": "The state of a guide step the person went past without the app seeing it done."
   },
   "guideHostStatusPending": "To do",
   "@guideHostStatusPending": {
@@ -43058,6 +43096,10 @@
   "@negotiationMineColumn": {
     "description": "Shown as a text in negotiation card (money)."
   },
+  "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
+  "@negotiationNotProposed": {
+    "description": "Shown as a message when a proposed price could not be sent (money)."
+  },
   "negotiationOccupation": "Occupation",
   "@negotiationOccupation": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."
@@ -52315,6 +52357,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "This part took too long",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Who: {who}",
   "@readinessActor": {
     "description": "#1636 workspace_readiness",
@@ -59933,6 +59979,10 @@
   "@sessionPlannerKeptTitle": {
     "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
   },
+  "sessionPlannerLoading": "Loading the classes…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -62527,7 +62577,7 @@
   "@settingHintTraceTimingsPerHour": {
     "description": "#4731 Platform setting trace.timings_per_hour: what it decides, under its name"
   },
-  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted when new ones arrive.",
+  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted once a day.",
   "@settingHintTraceTimingsRetentionDays": {
     "description": "#4731 Platform setting trace.timings_retention_days: what it decides, under its name"
   },

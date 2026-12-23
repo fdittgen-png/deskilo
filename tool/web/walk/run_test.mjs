@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, appDriver, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { askedOf, countOf, heaviest, together } from './calls.mjs';
 import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
 import { measureForm, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
@@ -479,6 +480,26 @@ await test('the table of the night tells green, marked, unstable and red apart, 
   const table = tableOf([lineOf('start', small, small)], [small]);
   assert.match(table, /\| start \| red \| size of its forms \|/);
   assert.match(table, /- 390x844 outside the window: "Save" stands from 300 to 426 -- in "New &#124; room"/);
+});
+
+await test('the calls of a journey are kept by name with their times; one the time limit stopped is named with its step', () => {
+  const call = (path, ms, more = {}) => ({ step: 'saves the match', at: 0, ms, method: 'POST', path, status: 200, ...more });
+  const limit = { status: 500, says: 'canceling statement due to statement timeout' };
+  const owner = { who: 'owner', calls: [call('/rest/v1/rpc/book', 30), call('/rest/v1/members', 10), call('/rest/v1/rpc/match', 8000, limit)] };
+  const guest = { who: 'guest', calls: [call('/rest/v1/rpc/book', 50), call('/auth/v1/token', 5), call('/rest/v1/rpc/book', 30000, { staged: true })] };
+  const asked = askedOf([owner, guest]);
+  assert.deepEqual(asked, {
+    times: { 'rpc/book': [30, 50], members: [10], 'rpc/match': [8000], 'auth/token': [5] }, stopped: ['rpc/match, owner saves the match'],
+  });
+  assert.equal(countOf(asked), 5);
+  const night = together([asked, undefined, askedOf([guest])]);
+  assert.deepEqual([countOf(night), night.stopped.length], [7, 1]);
+  assert.deepEqual(heaviest(night, 2), [{ name: 'rpc/match', calls: 1, within: 8000, all: 8000 }, { name: 'rpc/book', calls: 3, within: 50, all: 130 }]);
+  const table = tableOf([], [{ asked }, resultIn('/nowhere', 'start')]);
+  assert.match(table, /5 calls, 1 stopped by the time limit/);
+  assert.match(table, /\| rpc\/match \| 1 \| 8\.0 s \| 8\.0 s \|/);
+  assert.match(table, /- stopped: rpc\/match, owner saves the match/);
+  assert.doesNotMatch(tableOf([], []), /Calls to the server/);
 });
 
 await test('a visit to the Overview is counted whole, and too many calls or none are a fault', async () => {

@@ -32706,6 +32706,18 @@ abstract class AppLocalizations {
   /// **'Fill in “{label}”, then leave the field.'**
   String guideHostFillLabel(String label);
 
+  /// The button that leaves out a step that is not optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on without this'**
+  String get guideHostGoOnWithout;
+
+  /// The end of a guide of which some steps were left out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Gone through, {count} step left out.} other{Gone through, {count} steps left out.}}'**
+  String guideHostGoneThrough(int count);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32753,6 +32765,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the next screen.'**
   String get guideHostOpenScreen;
+
+  /// A paused guide, back in the business it belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: you are back in “{business}”. The guide can go on.'**
+  String guideHostPausedBack(String business);
+
+  /// A guide is paused because another business was opened; both are named.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: this guide belongs to “{business}”, and you are in “{current}” now. Go back to “{business}” to go on.'**
+  String guideHostPausedBusiness(String business, String current);
 
   /// #1867 live guide host
   ///
@@ -32807,6 +32831,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get guideHostStatusDone;
+
+  /// The state of a guide step the person went past without the app seeing it done.
+  ///
+  /// In en, this message translates to:
+  /// **'Not seen'**
+  String get guideHostStatusPassed;
 
   /// #1867 live guide host
   ///
@@ -50660,6 +50690,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get negotiationMineColumn;
 
+  /// Shown as a message when a proposed price could not be sent (money).
+  ///
+  /// In en, this message translates to:
+  /// **'The proposal was not sent. What was agreed before still applies.'**
+  String get negotiationNotProposed;
+
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -61794,6 +61830,12 @@ abstract class AppLocalizations {
   /// **'No connection. Check your network and try again.'**
   String get readStateOffline;
 
+  /// A part of a page whose read was stopped at the time limit; the button Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'This part took too long'**
+  String get readStateTooLong;
+
   /// #1636 workspace_readiness
   ///
   /// In en, this message translates to:
@@ -70977,6 +71019,12 @@ abstract class AppLocalizations {
   /// **'Booked dates kept as they were'**
   String get sessionPlannerKeptTitle;
 
+  /// Said by a screen reader while the planner reads its classes
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the classes…'**
+  String get sessionPlannerLoading;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -74087,7 +74135,7 @@ abstract class AppLocalizations {
   /// #4731 Platform setting trace.timings_retention_days: what it decides, under its name
   ///
   /// In en, this message translates to:
-  /// **'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.'**
+  /// **'How many days this installation keeps form timings. Older timings are deleted once a day.'**
   String get settingHintTraceTimingsRetentionDays;
 
   /// #2487 retention settings

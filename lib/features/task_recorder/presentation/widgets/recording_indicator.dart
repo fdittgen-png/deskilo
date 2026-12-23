@@ -198,7 +198,12 @@ class _LiveIndicatorState extends ConsumerState<_LiveIndicator> {
       onPointerCancel: _capture.onPointerCancel,
       child: Stack(
         children: [
-          widget.child,
+          // A key that presses a control passes here, for the running guide.
+          Actions(
+            dispatcher: _capture.guideListener.dispatcher,
+            actions: const <Type, Action<Intent>>{},
+            child: widget.child,
+          ),
           Positioned.fill(child: GuideHostLayer(router: widget.router)),
           if (!live &&
               status?.endReason == RecordingEndReason.referenceMissing &&

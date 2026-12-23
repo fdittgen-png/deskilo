@@ -18,6 +18,7 @@ import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
+import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -154,6 +155,9 @@ void main() {
           }),
         ),
         sessionPlanReaderProvider.overrideWithValue(const _NoClasses()),
+        // the floor plan's bookings and the draft answer: a failure of theirs is said on its own
+        roomBookedSpansProvider.overrideWith((ref, _) async => const []),
+        sessionPlanDraftProvider.overrideWith((ref, _) async => null),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
         myPermissionsProvider.overrideWithValue(WorkspacePermission.values.toSet()),
       ],

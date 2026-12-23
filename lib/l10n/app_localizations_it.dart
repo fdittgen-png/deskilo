@@ -21102,6 +21102,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Continua senza questo passo';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Percorso concluso, $count passi tralasciati.',
+      one: 'Percorso concluso, $count passo tralasciato.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction => 'Legga questo, poi lo segni come fatto.';
 
   @override
@@ -21134,6 +21148,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get guideHostOpenScreen => 'Apra la schermata successiva.';
 
   @override
+  String guideHostPausedBack(String business) {
+    return 'In pausa: Lei è di nuovo in «$business». La guida può continuare.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'In pausa: questa guida appartiene a «$business» e ora Lei è in «$current». Torni in «$business» per continuare.';
+  }
+
+  @override
   String get guideHostPausedFeature =>
       'In pausa: il registratore di attività è disattivato in questo spazio.';
 
@@ -21164,6 +21188,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Fatto';
+
+  @override
+  String get guideHostStatusPassed => 'Non visto';
 
   @override
   String get guideHostStatusPending => 'Da fare';
@@ -32796,6 +32823,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get negotiationMineColumn => 'Le mie';
 
   @override
+  String get negotiationNotProposed =>
+      'La proposta non è stata inviata. Resta valido quanto concordato.';
+
+  @override
   String get negotiationOccupation => 'Occupazione';
 
   @override
@@ -39809,6 +39840,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nessuna connessione. Controlli la rete e riprovi.';
 
   @override
+  String get readStateTooLong => 'Questa parte ha richiesto troppo tempo';
+
+  @override
   String readinessActor(String who) {
     return 'Chi: $who';
   }
@@ -45958,6 +45992,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerKeptTitle => 'Date prenotate lasciate com’erano';
 
   @override
+  String get sessionPlannerLoading => 'Caricamento delle lezioni…';
+
+  @override
   String get sessionPlannerNew => 'Nuovo corso';
 
   @override
@@ -48106,7 +48143,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all\'arrivo di nuovi.';
+      'Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati una volta al giorno.';
 
   @override
   String get settingHintVatViesEvidenceDays =>
