@@ -1,0 +1,5 @@
+# restates session_generate (last whole in 1296) from its function snapshot of supabase/schema/functions, which carries the
+# earlier patches (a room held by a reservation is skipped and reported, the price of a class). Against the snapshot the
+# change is the course of a session, compared and written as its service is, and the step that takes the price of a class
+# from a session in a course nobody booked. pgTAP 973 runs every changed branch, 674, 760 and 958 pass unchanged.
+session_generate@1322
