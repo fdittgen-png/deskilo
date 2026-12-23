@@ -22,7 +22,7 @@ export '../../reservations/providers/reservation_providers.dart'
         myReservationsWindowControllerProvider;
 export '../../sessions/application/session_booking_commands.dart'
     show SessionBookingCommands, SessionCommandDone, SessionCommandLost, SessionCommandOutcome, SessionCommandRefused;
-export '../../sessions/providers/my_sessions_providers.dart' show mySessionCommandsProvider, mySessionsComposerProvider;
+export '../../sessions/providers/my_sessions_providers.dart' show mySessionCommandsProvider, mySessionsComposerProvider, shownMySessionsProvider;
 
 /// The commitment a reservation [item] is. [now] decides whether a check-in
 /// is open: the rule IS `Reservation.checkInWindowOpen`, without a

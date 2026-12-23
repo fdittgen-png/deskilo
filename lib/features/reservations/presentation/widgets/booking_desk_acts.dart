@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../seat_tap/seat_tap_features.dart' show memberNamesProvider;
 import 'own_booking_offers.dart';
@@ -55,7 +57,7 @@ class BookingHolderLine extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final name = ref.watch(memberNamesProvider).value?[memberId] ?? '';
+    final name = ref.watch(memberNamesProvider).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value?[memberId] ?? '';
     if (name.isEmpty) return const SizedBox.shrink();
     return ListTile(
       key: const ValueKey('reservation-holder'),

@@ -3,10 +3,13 @@
 // #4518 -- the contacts, the contact roles and the terms of the suppliers of the current business. The Demo overrides the repository.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
 import '../application/supplier_contact_commands.dart';
 import '../data/supabase_supplier_contact_repository.dart';
 import '../domain/supplier_contact.dart';
 import 'credit_providers.dart' show moneyClientProvider;
+import 'recorded_suppliers.dart';
+import 'supplier_providers.dart' show shownWithSuppliers;
 
 export '../data/in_memory_supplier_contact_repository.dart' show InMemorySupplierContacts;
 
@@ -28,9 +31,28 @@ final supplierContactRolesProvider = FutureProvider.autoDispose.family<List<Supp
 
 typedef SupplierKey = ({String workspaceId, String supplierId});
 
-/// Every contact of one supplier, active and retired.
+/// Every contact of one supplier, active and retired, as the pages show them: invented people while the app is filmed.
 final supplierContactsProvider = FutureProvider.autoDispose.family<List<SupplierContact>, SupplierKey>(
-  (ref, key) => ref.watch(supplierContactCommandsProvider).contacts(key.workspaceId, key.supplierId),
+  (ref, key) => shownWithSuppliers(
+    ref,
+    key.workspaceId,
+    ref.watch(supplierContactCommandsProvider).contacts(key.workspaceId, key.supplierId),
+    (contacts, keys) => [for (final c in contacts) recordingSupplierContact(c, keys)],
+  ),
+  retry: (_, _) => null,
+);
+
+/// The contacts of one supplier as the server sent them, for what is no page: the address a new order is saved with, a
+/// printed order and its mail carry the true person while the app is being filmed too.
+final supplierContactsAsSentProvider = FutureProvider.autoDispose.family<List<SupplierContact>, SupplierKey>(
+  (ref, key) {
+    // not filming, the pages hold the server's own words: nothing is read twice; filming, the true contacts are read
+    // again with those of the page
+    final read = ref.watch(supplierContactsProvider(key).future);
+    if (!ref.watch(recordingPrivacyProvider)) return read;
+    read.ignore();
+    return ref.watch(supplierContactCommandsProvider).contacts(key.workspaceId, key.supplierId);
+  },
   retry: (_, _) => null,
 );
 

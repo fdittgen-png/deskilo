@@ -86,7 +86,7 @@ Future<InMemorySessionRoster> _pump(WidgetTester tester, _Clients clients, Strin
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionRoster: roster),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         sessionClientsPortProvider.overrideWithValue(clients),
         clientBookingPortProvider.overrideWithValue(InMemoryClientBooking(roster, appointments: clients.options)),
         appointmentPortProvider.overrideWithValue(_Times()),

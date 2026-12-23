@@ -5,6 +5,7 @@
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/workspace_calendar.dart' show WorkspaceCalendar;
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/operation_context_providers.dart'
@@ -13,6 +14,8 @@ import '../../workspace/providers/workspace_providers.dart' show enabledFeatures
 import '../application/session_room_reservation_commands.dart';
 import '../data/supabase_session_room_reservations.dart';
 import '../domain/session_room_reservations.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 /// Where rooms are reserved. The Demo overrides it.
 final sessionRoomReservationPortProvider = Provider<SessionRoomReservationPort>(
@@ -45,13 +48,27 @@ typedef RoomHoldDays = ({String workspaceId, DateTime from, DateTime to});
 
 /// The rooms held on those days, from midnight to midnight on the business's clock, in the order they start. Read also
 /// while the feature is off: what is reserved then still takes its room and can still be cancelled.
-final sessionRoomHoldsProvider = FutureProvider.autoDispose.family<List<RoomHold>, RoomHoldDays>((ref, days) async {
-  final port = ref.watch(sessionRoomReservationPortProvider);
-  final calendar = await ref.watch(workspaceContextProvider.selectAsync((c) => c?.calendar));
+final sessionRoomHoldsProvider = FutureProvider.autoDispose.family<List<RoomHold>, RoomHoldDays>((ref, days) {
+  final read = _holds(
+    ref.watch(sessionRoomReservationPortProvider),
+    ref.watch(workspaceContextProvider.selectAsync((c) => c?.calendar)),
+    days,
+  );
+  return shownWithPractitioners(
+    ref,
+    days.workspaceId,
+    read,
+    (holds, keys) => [for (final h in holds) recordingRoomHold(h, keys)],
+  );
+});
+
+/// The rooms [port] says are held on [days], cut at the midnights of [business], or of the device where it has none.
+Future<List<RoomHold>> _holds(SessionRoomReservationPort port, Future<WorkspaceCalendar?> business, RoomHoldDays days) async {
+  final calendar = await business;
   DateTime midnight(DateTime d) => calendar?.at(d.year, d.month, d.day) ?? DateTime(d.year, d.month, d.day);
   final holds = await port.holds(days.workspaceId, from: midnight(days.from), to: midnight(days.to));
   return [...holds]..sort((a, b) => a.heldFrom.compareTo(b.heldFrom));
-});
+}
 
 /// Whom the caller may reserve for in the business.
 final roomReserveOptionsProvider = FutureProvider.autoDispose.family<RoomReserveOptions, String>(
