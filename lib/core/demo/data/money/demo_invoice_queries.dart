@@ -208,7 +208,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
                     (entry.category == LedgerCategory.service ||
                         entry.category == LedgerCategory.package ||
                         entry.category == LedgerCategory.adjustment)) ||
-                // 1318 — a credit a person assigns is no line of a month
+                // a credit a person assigns is no line of a month
                 (entry.kind == LedgerKind.credit &&
                     entry.allocationMode == 'legacy' &&
                     (entry.category == LedgerCategory.payment ||

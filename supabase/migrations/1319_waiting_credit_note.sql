@@ -348,4 +348,4 @@ revoke execute on function public.ledger_entries_append_only() from public, anon
 comment on function public.ledger_entries_append_only() is
   'Keeps the ledger append-only: an entry is never edited, and deleted only by a reset or as the credit of a match that is rejected or expires.';
 
-select public.set_deskilo_schema_version(1318);
+select public.set_deskilo_schema_version(1319);

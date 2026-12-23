@@ -3,9 +3,9 @@
 # match is rejected, and a request that cannot be released stays waiting. Restates release_invoice_payment and
 # invoice_lines_for whole from their snapshots (supabase/schema/functions), which carry the earlier patches; against
 # the snapshot of invoice_lines_for two lines are new. pgTAP 972 runs every changed branch.
-apply_payment_to_invoices@1318
-invoice_lines_for@1318
-ledger_entries_append_only@1318
-match_invoice_part@1318
-move_payment_credit_v1@1318
-sweep_pending_events@1318
+apply_payment_to_invoices@1319
+invoice_lines_for@1319
+ledger_entries_append_only@1319
+match_invoice_part@1319
+move_payment_credit_v1@1319
+sweep_pending_events@1319
