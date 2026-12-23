@@ -3,7 +3,7 @@
 -- A receipt above its invoice, the rest kept as the customer's credit and used on a second invoice: the bank account shows
 -- the money once, on the day it came in, and each month's entries balance. Rolled back.
 begin;
-select plan(37);
+select plan(41);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -333,6 +333,28 @@ select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00
   '0 0 6000', 'approved after its month was closed: on the day of the approval');
 select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved(true) $q$, $q$ select pg_temp.months('K') $q$),
   '0 0 10000', 'and it stays there when the rest comes');
+-- day of the entry and the day the money came in, in the books and in the snapshot
+create or replace function pg_temp.came_in(p_doc text) returns text language sql as $f$
+  select concat_ws(' | ', (select string_agg(concat_ws(' ', e ->> 'date', e ->> 'received_on'), ', ' order by e ->> 'date') from jsonb_array_elements(pg_temp.books('2026-11-01','2026-12-31')) e
+                            where e ->> 'document_id' = pg_temp.id(p_doc)::text and e ->> 'journal' = 'bank'),
+                          (select string_agg(concat_ws(' ', r ->> 'day', r ->> 'received_on'), ', ') from jsonb_array_elements(pg_temp.told(p_doc)) r))
+$f$;
+-- a second payment of 20.00 of 13 November that waits too; both are approved on 7 December
+create or replace function pg_temp.second_waits() returns void language plpgsql as $f$
+begin
+  perform pg_temp.receive('2026-11-13 10:00+01', 'P-K3', 2000, 13);
+  perform pg_temp.command(format('select public.match_invoice(%L, %L, ''under_accepted'', ''note'')::text', pg_temp.id('K'), pg_temp.money('P-K3')));
+  perform pg_temp.dated('2026-11-13 10:00+01');
+end
+$f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.after('select pg_temp.approved()', $q$ select pg_temp.came_in('K') $q$), '2026-11-12', 'booked on the day it came in: the entry names no other day');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved() $q$, $q$ select pg_temp.came_in('K') $q$),
+  '2026-12-07 2026-11-12 | 2026-12-07 2026-11-12', 'approved after the closing: the entry of 7 December names the 12 November');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved(true) $q$, $q$ select pg_temp.came_in('K') $q$),
+  '2026-12-07 2026-11-12, 2026-12-08 | 2026-12-07 2026-11-12, 2026-12-08', 'and still does when the rest comes, which names none');
+select is(pg_temp.after('select pg_temp.approved(); select pg_temp.second_waits(); select pg_temp.approved()', $q$ select pg_temp.came_in('K') $q$),
+  '2026-11-12, 2026-12-07 2026-11-13 | 2026-11-12, 2026-12-07 2026-11-13', 'a further payment that waited names its day too');
 select is(pg_temp.after('select pg_temp.approved()', $q$ select pg_temp.months('N') $q$), '0 -5000 0', 'a refund approved while its month is open');
 select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved() $q$, $q$ select current_setting('t.N') || ' ' || pg_temp.months('N') $q$),
   'ERR DKB08 0 0 0', 'and one whose month was closed meanwhile: refused, as before');

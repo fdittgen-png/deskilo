@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.invoice_standing_payments(p_workspace_id uuid)
- RETURNS TABLE(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamp with time zone, moved_money boolean, from_note boolean, payment_ledger_id uuid, from_cents bigint, to_cents bigint)
+ RETURNS TABLE(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamp with time zone, moved_money boolean, from_note boolean, payment_ledger_id uuid, from_cents bigint, to_cents bigint, received_on date)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -55,6 +55,9 @@ AS $function$
            and not exists (select 1 from public.invoice_match_payments k
                             where k.workspace_id = p_workspace_id and k.credit_ledger_id = s.payment_ledger_id),
          exists (select 1 from public.credit_note_refunds r where r.ledger_id = s.payment_ledger_id and r.way = 'credit'),
-         s.payment_ledger_id, s.a, s.b
+         s.payment_ledger_id, s.a, s.b,
+         -- booked on another day than it was recorded, because it waited for its approval: the day the money came in
+         case when s.rank = 1 and public.book_local_day(p_workspace_id, s.moment) <> public.book_local_day(p_workspace_id, s.matched_at)
+              then coalesce(l.occurred_on, public.book_local_day(p_workspace_id, l.created_at)) end
     from standing s left join public.ledger_entries l on l.id = s.payment_ledger_id;
 $function$

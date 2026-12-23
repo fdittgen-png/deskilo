@@ -16,7 +16,7 @@ begin
             from public.invoice_standing_payments(p_workspace_id) x group by 1) s
     join public.invoices i on i.id = s.invoice_id and i.voided_at is null
     join public.invoice_matches m on m.invoice_id = s.invoice_id
-    left join (select q.payer_id, sum(q.cents) as cents, sum(q.over_cents) as over_cents,
+    left join (select q.payer_id, sum(q.cents) as cents, sum(q.over_cents) as over_cents, bool_or(q.facts ? 'received_on') as other_day,
                       jsonb_agg(jsonb_strip_nulls(jsonb_build_object('invoice_id', q.invoice_id, 'day', q.day, 'paid_at', q.paid_at, 'cents', q.cents,
                                   'part', case when q.part > 1 then q.part end, 'clearing', nullif(q.clearing, '[]'::jsonb)) || q.facts)
                                 order by q.paid_at, q.part, src.issued_at, src.number, src.id) filter (where q.cents <> 0) as list
@@ -24,6 +24,7 @@ begin
                 group by 1) r on r.payer_id = s.invoice_id
    -- a credit note is paid out, never received
    where (i.kind = 'settlement' or i.total_cents >= 0)
-     and not (s.n = 1 and s.moved and s.paid_at = m.matched_at and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0);
+     and not (s.n = 1 and s.moved and s.paid_at = m.matched_at and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0
+              and not coalesce(r.other_day, false));
 end
 $function$

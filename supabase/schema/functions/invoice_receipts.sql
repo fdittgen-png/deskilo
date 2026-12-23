@@ -26,7 +26,8 @@ AS $function$
            case when s.provider is not null and not h.grouped and h.cents > 0
                 then jsonb_build_array(jsonb_build_object('provider', s.provider, 'cents', h.cents)) else '[]'::jsonb end as clearing,
            -- a grouping's receipts name no bank line
-           case when h.grouped then '{}'::jsonb else public.payment_bank_facts(p_workspace_id, h.invoice_id, h.payment_ledger_id) end as facts,
+           case when h.grouped then '{}'::jsonb else public.payment_bank_facts(p_workspace_id, h.invoice_id, h.payment_ledger_id) end
+             || case when s.received_on <> s.day then jsonb_build_object('received_on', s.received_on) else '{}'::jsonb end as facts,
            (select m.id from marked m where s.day between m.period_from and m.period_to) as period_id
       from public.invoice_payment_shares(p_workspace_id) h
       join standing s on s.invoice_id = h.payer_id and s."position" = h."position"
