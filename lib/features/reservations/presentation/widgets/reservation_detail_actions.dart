@@ -25,7 +25,7 @@ import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
 import '../booking_error_text.dart';
 // The plan's and the workspace's providers and types, through the seat actions' one door to the other features.
-import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows;
+import '../seat_tap/seat_tap_features.dart' show BookingGranularity, HalfDayWindow, HalfDayWindows, myMemberProvider;
 import 'rental_invoiced_dialog.dart';
 import 'reservation_detail_sheet.dart';
 import 'reservation_edit_pickers.dart';
@@ -154,13 +154,16 @@ class ReservationDetailActions {
 
   /// Same choice flow as the calendar's menu (#118): a single booking
   /// offers one cancel action; a series adds "this and following". A rental on
-  /// an invoice is asked about once, with the invoice named.
+  /// an invoice is asked about once, with the invoice named. The dates after
+  /// it are offered to the booking's own member alone: the server cancels a
+  /// series for nobody else.
   Future<void> cancel(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final r = reservation;
     final goAhead = await askBeforeCancelling(context, r);
     if (goAhead == null || !context.mounted) return;
-    final choice = goAhead.asked && r.seriesId == null ? CancelScope.thisOne : await _askScope(context);
+    final repeats = r.seriesId != null && r.memberId == ref.read(myMemberProvider).value?.id;
+    final choice = goAhead.asked && !repeats ? CancelScope.thisOne : await _askScope(context, repeats: repeats);
     if (choice == null || !context.mounted) return;
     try {
       // #1234 — which occurrences a cancellation touches is a decision,
@@ -193,10 +196,9 @@ class ReservationDetailActions {
     goAhead.cancelled();
   }
 
-  /// Asks what to cancel: this booking, or in a series also those after it.
-  Future<CancelScope?> _askScope(BuildContext context) {
+  /// Asks what to cancel: this booking, or when it [repeats] also those after it.
+  Future<CancelScope?> _askScope(BuildContext context, {required bool repeats}) {
     final l10n = context.l10n;
-    final r = reservation;
     return _ask<CancelScope>(
       context,
       (sheetContext) => SafeArea(
@@ -209,13 +211,11 @@ class ReservationDetailActions {
               ),
               leading: const Icon(Icons.event_busy_outlined),
               title: Text(
-                r.seriesId == null
-                    ? (l10n.planCancelReservationButton)
-                    : (l10n.calendarCancelOccurrence),
+                repeats ? l10n.calendarCancelOccurrence : l10n.planCancelReservationButton,
               ),
               onTap: () => Navigator.of(sheetContext).pop(CancelScope.thisOne),
             ),
-            if (r.seriesId != null)
+            if (repeats)
               ListTile(
                 key: const ValueKey(
                   'reservation-detail-sheet-calendar-cancel-following',

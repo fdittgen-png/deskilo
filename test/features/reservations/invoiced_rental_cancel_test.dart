@@ -188,6 +188,11 @@ _Page _detail({bool rented = true}) => (booking) => _button(
   ),
 );
 
+/// A page whose button opens the booking's own sheet, as every list of bookings does.
+_Page _sheet({bool rented = true, String? seriesId}) => (booking) => _button(
+  (context, ref) => showReservationDetail(context, ref, booking.copyWith(rented: rented, seriesId: seriesId)),
+);
+
 /// Opens the sheet of [_detail] and asks there to cancel the booking.
 Future<void> _cancelInSheet(WidgetTester tester) async {
   await tester.tap(_key('go'));
@@ -244,6 +249,47 @@ void main() {
       }
     });
   }
+
+  testWidgets("the business cancels a customer's rental from its booking, and changes nothing else there", (tester) async {
+    for (final width in const [390.0, 1440.0]) {
+      final status = await _open(tester, _sheet(), width: width);
+      await tester.tap(_key('go'));
+      await _settle(tester);
+      expect(_key('reservation-edit'), findsNothing);
+      expect(_key('reservation-change-place'), findsNothing);
+      await tester.ensureVisible(_key('reservation-cancel'));
+      await tester.tap(_key('reservation-cancel'));
+      await _settle(tester);
+      await tester.tap(_key('rental-cancel-confirm'));
+      await _settle(tester);
+      expect(status(), ReservationStatus.cancelled);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('one date of a repeated rental is cancelled, the others are not offered to the business', (tester) async {
+    final status = await _open(tester, _sheet(seriesId: 'series'), billed: false);
+    await tester.tap(_key('go'));
+    await _settle(tester);
+    await tester.ensureVisible(_key('reservation-cancel'));
+    await tester.tap(_key('reservation-cancel'));
+    await _settle(tester);
+    expect(_key('reservation-detail-sheet-calendar-cancel-following'), findsNothing);
+    await tester.tap(_ordinary);
+    await _settle(tester);
+    expect(status(), ReservationStatus.cancelled);
+  });
+
+  testWidgets('cancelling is not offered without the right, nor on a booking that is no rental', (tester) async {
+    for (final (rented, acts) in const [(true, false), (false, true)]) {
+      await _open(tester, _sheet(rented: rented), overrides: [actsForReservationsProvider.overrideWithValue(acts)]);
+      await tester.tap(_key('go'));
+      await _settle(tester);
+      expect(_key('reservation-detail-sheet-calendar-show-on-plan'), findsOneWidget);
+      expect(_key('reservation-cancel'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('the booking is kept, or cancelled without a credit note', (tester) async {
     final status = await _open(tester, _detail());
