@@ -2,7 +2,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../core/time/calendar_days.dart';
-import '../../events/domain/event_payload_from_json.dart';
 import '../../events/domain/workspace_event.dart';
 import '../domain/dunning.dart';
 import '../domain/invoice_due.dart';
@@ -419,9 +418,3 @@ int invoiceRemainingCents(
   Iterable<Invoice> all = const [],
   Map<String, InvoiceMatch> matches = const {},
 }) => invoiceBalanceOf(invoice, match, all: all, matches: matches).remainingCents;
-
-/// The ways the payments among [events] were made, in their order; the feed has the newest first.
-List<String?> paymentWaysOf(Iterable<WorkspaceEvent> events) => [
-  for (final event in events)
-    if (event.type == EventType.payment) event.paymentWay,
-];

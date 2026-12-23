@@ -27,7 +27,7 @@ import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
 import 'invoice_page_parts.dart';
 import 'invoice_payment_sheet.dart';
-import 'invoicing_reads.dart' show usedPaymentWaysProvider;
+import 'invoicing_reads.dart' show paymentFormWaysProvider;
 import 'pay_back_sheet.dart';
 
 class InvoicePageBar extends ConsumerStatefulWidget {
@@ -241,7 +241,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       mayIssue: ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
     );
     // Read here, so that the form can propose the way used last when it opens.
-    if (actions.contains(InvoiceAction.receivePayment)) ref.watch(usedPaymentWaysProvider);
+    if (actions.contains(InvoiceAction.receivePayment)) ref.watch(paymentFormWaysProvider);
     Widget? shown(InvoiceAction action, {required bool main}) => switch (action) {
       InvoiceAction.receivePayment => button(
         'invoice-page-receive',

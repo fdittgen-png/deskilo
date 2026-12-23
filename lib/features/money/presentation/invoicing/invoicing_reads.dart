@@ -23,7 +23,6 @@ import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
 import '../../providers/rental_charge_providers.dart';
-import '../invoice_journey.dart' show paymentWaysOf;
 import '../widgets/invoice_journey_view.dart';
 import 'invoicing_home.dart' show InvoicingSource;
 import 'receivables_adapter.dart';
@@ -243,9 +242,5 @@ final customerStatementProvider = FutureProvider.autoDispose
           .read(business.id, customerId, today);
     });
 
-/// The ways of the recorded payments this person can read, the newest first; none while they are not read, which only
-/// changes what the form proposes.
-final usedPaymentWaysProvider = Provider.autoDispose<List<String?>>(
-  // unread, the form opens on the first way the app offers
-  (ref) => paymentWaysOf(ref.watch(eventsProvider).value ?? const []), // empty-ok: only a proposal
-);
+/// The ways of paying the payment form of an invoice looks at for its proposal, the newest first.
+final paymentFormWaysProvider = Provider.autoDispose<List<String?>>((ref) => ref.watch(usedPaymentWaysProvider));

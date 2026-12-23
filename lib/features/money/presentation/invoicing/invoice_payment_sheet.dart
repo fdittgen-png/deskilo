@@ -32,7 +32,7 @@ import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
 import '../payment_method_labels.dart';
 import 'credit_note_held.dart';
-import 'invoicing_reads.dart' show usedPaymentWaysProvider;
+import 'invoicing_reads.dart' show paymentFormWaysProvider;
 
 /// What is still due on [invoice]; null while the documents or their payments are not read.
 int? _dueOf(WidgetRef ref, Invoice invoice) {
@@ -72,7 +72,7 @@ class InvoicePaymentForm {
       _noteOpen = sent != null && sent.note.isNotEmpty,
       _way =
           sent?.method ??
-          proposedPaymentMethod(invoiceMethod: invoice.paymentMethod, used: ref.read(usedPaymentWaysProvider)),
+          proposedPaymentMethod(invoiceMethod: invoice.paymentMethod, used: ref.read(paymentFormWaysProvider)),
       _today = ref.read(invoicingBusinessProvider).dayOf(ref.read(clockProvider).now()) {
     _day = (date: sent?.paidOn ?? _today, problem: null);
     _fields = FormControllers({
