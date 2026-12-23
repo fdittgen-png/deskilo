@@ -72,6 +72,10 @@ const List<({String command, String owns})> _order = [
     command: 'dart run tool/build_public_network_contract.dart',
     owns: 'contracts/public_network/generated/*, lib/core/public_network/public_network_operations.dart',
   ),
+  (
+    command: 'dart run tool/build_business_kinds.dart',
+    owns: 'the profiles of the kinds the Demo reads, and the countries with a till',
+  ),
   // The recorder names a control by its key, and by the message it shows.
   (
     command: 'dart run tool/recorder_vocabulary.dart',
@@ -201,6 +205,10 @@ List<Step> preflightSteps(
     if (p.startsWith('supabase/migrations/') || p == 'tool/build_dk_codes.dart') {
       // a migration may raise a code the app reads by its constant (#4417)
       select('dart run tool/build_dk_codes.dart', p);
+    }
+    if (p.startsWith('supabase/migrations/') || p == 'tool/build_business_kinds.dart') {
+      // a migration may change what a kind of business proposes, or where a till can be opened
+      select('dart run tool/build_business_kinds.dart', p);
     }
     if (p.startsWith('supabase/migrations/')) {
       select('dart run tool/record_applied_migrations.dart', p);

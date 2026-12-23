@@ -1,0 +1,16 @@
+{
+  "invoicePaymentReceived": "Zahlung erhalten",
+  "invoicePaymentTitle": "Zahlung zu {number} erhalten",
+  "invoicePaymentAmount": "Betrag",
+  "invoicePaymentDay": "Tag",
+  "invoicePaymentDayRange": "Wählen Sie einen Tag bis heute.",
+  "invoicePaymentWay": "Zahlungsart",
+  "invoicePaymentNote": "Notiz (optional)",
+  "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentLeaves": "{amount} bleibt offen",
+  "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
+  "invoicePaymentRecorded": "Zahlung erfasst",
+  "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
+  "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "invoicePaymentRefused": "Die Zahlung wurde nicht erfasst."
+}

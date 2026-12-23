@@ -149,7 +149,7 @@
   "invoiceMatchAction": "Als bezahlt markieren",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -159,7 +159,7 @@
   },
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -1108,7 +1108,7 @@
   "wizardPaymentsNone": "Keine gemeldete Zahlung wartet auf Sie.",
   "wizardPaymentAccept": "Bestätigen",
   "wizardPaymentReject": "Ablehnen",
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",
   "wizardMatchCredit": "Verfügbares Guthaben: {amount}",
@@ -1120,7 +1120,7 @@
     }
   },
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardSettle": "{count} zusammenfassen",
   "@wizardSettle": {

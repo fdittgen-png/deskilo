@@ -2588,7 +2588,7 @@ You paid by transfer, cash or another way and you want the workspace to know.
 
 1. Open [My finances](https://fdittgen-png.github.io/deskilo/#/money), choose **Payments** and tap **Record a payment**.
 2. Enter the **Amount**.
-3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise** or **Other**. Tap it again to clear it.
+3. Tap how you paid: **Bank transfer**, **Cash**, **PayPal**, **TWINT**, **Card**, **Wero**, **Lydia**, **Wise**, **Cheque** or **Other**. Tap it again to clear it.
 4. Check **Payment date** and **Applies to**, the month this payment settles.
 5. Add a **Note (optional)**, then tap **Submit for confirmation**.
 
@@ -3442,6 +3442,7 @@ You have done a job for a named customer today (a consultation, a lesson, an agr
 - Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.
 - Your draft stays as it is when you resize the window or a check is refused. If an answer to **Issue the invoice** does not arrive, the same confirmation never issues a second invoice: look it up again.
 - Changing the catalogue or the customer afterwards never changes an issued invoice.
+- When the customer pays, open the invoice and tap **Payment received**: see [Follow one invoice](#follow-one-invoice).
 - A line sold from stock starts in the item's sale unit: the **Unit** picker offers the units the item converts from (its sale, purchase and inventory units and those with a conversion to them), the same units the invoice will accept. A line with no item, or an item that is not kept in stock, offers the business's units. The same picker and the same rule serve sales, quotes, purchases, receipts and engagements For a unit the item does not convert from yet, a member who may edit the item has **Add a conversion…** at the end of the list: choose the unit, say how many of the item's unit it holds (1 box = 12 pieces), and the line takes it. Units themselves are made on the Master data page..
 - When your business's address, answer about VAT or number is missing, **Enter it now** opens **What your invoices must state**. It asks only that; tap **Save** and you are back in the invoice.
 
@@ -3581,7 +3582,7 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. The page of the order's invoice has **Record a payment** too, with the same method and what is still open.
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](#follow-one-invoice).
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order (%)**. A quotation has no such discount.
 
@@ -4871,15 +4872,15 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Today you get: your services with prices, invoices, online payment, messages and your public page.
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](#classes)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](#passes-and-memberships)); selling them on an invoice or paying them online is not part of this version.
+- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](#classes)) and, with **Appointments** on, a free time ([Appointments](#book-an-appointment)); you can also book for a client ([Book for a client](#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](#passes-and-memberships)).
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
-- Coworking proposes nothing, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
+- Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
-- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page. It is its own kind: **Service** stays as it was.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The counter sale is proposed when it exists; RFID tags are offered, never proposed.
+- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
@@ -5118,6 +5119,23 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
 
+<!-- anchor: user.sessions.timetable.course -->
+#### A course on the timetable
+
+A course is a run of sessions that people book and owe as one thing: six Monday evenings for one price, for example.
+
+1. Offer the service as **A course** (see [Offered as a session](#offered-as-a-session)).
+2. In **Timetable**, tap **Add a class to the week** and choose that service. The form then also asks for the course.
+3. Fill in the **Title of the course** and the **Number of sessions**.
+4. In **Price of this course**, write what the whole course costs. Left empty, it costs what its service costs.
+5. Set the day, the time and the **First day**, and save.
+
+- The course has one session a week from its first day. A closure day is stepped over: the course keeps its number of sessions.
+- The course has at least as many sessions as were held or are booked already.
+- A new price applies to whoever books from then on. Who has booked keeps the amount they agreed to.
+
+**See also:** [Book a course](#book-a-course) · [Roster](#roster)
+
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
 
@@ -5166,7 +5184,30 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
 - With a screen reader, each button names its class: its day, time, room and practitioner.
-- A course is booked whole: every one of its sessions, or none.
+- A course is booked whole: every one of its sessions, or none ([Book a course](#book-a-course)).
+
+<!-- anchor: user.sessions.course -->
+### Book a course
+
+**Audience:** Member · Administrator · Owner
+
+You book a course as one thing: one button gives you a place on every date to come, for one price.
+
+**Steps**
+
+1. Open **Classes** and find a session of the course. Its button is **Book the course**.
+2. Tap it. The sheet names the course, every date to come and the price of the whole course.
+3. Tap **Book the course** in the sheet: every date is booked. A course joined on request has **Ask for the course** instead, which sends one request for all its dates.
+4. To give the course up, tap **Cancel the course**.
+
+**Good to know**
+
+- A session of a course is booked with the course, not by itself. When one date is full, the message names it and the course is not booked: every date needs a place. A course has no waiting list.
+- The price is owed once, for the whole course, and the studio settles it with you by one invoice. A pass does not pay a course. When the course has begun already, you book the dates still to come at the full price.
+- You can cancel until the deadline of the first session booked with the course: then you owe nothing, and an invoice already issued is credited. After it, the business's rule for late cancellations decides about the whole amount; once that first session has begun, your places to come are freed and the amount stays.
+- Giving up one evening frees your place that evening and changes no amount. When the business calls off one evening of several, it settles that with you.
+
+**See also:** [Classes](#classes) · [Ask to join a class](#ask-to-join-a-class)
 
 <!-- anchor: user.sessions.requests -->
 ### Ask to join a class
@@ -5187,7 +5228,7 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 - Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
 - The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
 - A request not accepted says so on the class, with the reason when one was given; you may ask again.
-- A course is asked for once, for all its sessions.
+- A course is asked for once, for all its sessions, with **Ask for the course** ([Book a course](#book-a-course)).
 - If the answer does not arrive, send again: the request is never sent twice.
 
 **See also:** [Classes](#classes)
@@ -5334,7 +5375,8 @@ The people booked into a class, who came and who did not: check them in as they 
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 - A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
-- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.
+- A place of a course names the course and its one amount, **Course: Breathwork · £90.00 open for the whole course**. **Charge this course** issues one invoice of the whole course; settled from one evening, it is paid on all of them. A pass does not pay a course. A course somebody cancelled and still owes stands below the people of its first session, under **Cancelled courses, still open**, and is charged there.
+- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled. A course counts once, with its whole amount.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
@@ -6267,6 +6309,7 @@ You run more than one address, and want each level and member to belong to the r
 
 **Good to know**
 
+- **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
@@ -8043,15 +8086,21 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
+4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
+
+**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
+
+**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
+
+**When the payment waits.** Without a validation rule for payments, a payment you record for a customer counts at once. With one, it can wait: the page then says **Waiting for the customer to confirm**, or **Waits for a second approval** when the customer has no login. The second person finds it under **Waiting for your confirmation**, see [Accept or decline a request](#accept-or-decline-a-request). A payment on your own invoice waits for somebody else, who taps **Confirm payment** or **Not received** on the invoice; if you are an owner and the rule says **The owner may validate their own** and asks one person only, or nobody else can decide, it counts at once. While a payment waits, no other one can be recorded on that invoice.
 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
-- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**.
+- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
 **See also:** [Share the reminders](#share-the-reminders) · [Match a payment received](#match-a-payment-received)
@@ -8095,7 +8144,7 @@ Reminders are shared by hand in your space, and some are due.
 
 **Audience:** Owner · Billing administrator
 
-A payment arrived on the account and you say which invoices it pays.
+A payment is already on the customer's account, for example from the bank statement, and you say which invoices it pays. To record money that comes in for one invoice, use **Payment received** on the invoice: see [Follow one invoice](#follow-one-invoice).
 
 <p><img src="images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" width="280"></p>
 

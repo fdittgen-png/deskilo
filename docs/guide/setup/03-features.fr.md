@@ -433,7 +433,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 
 | Fonctionnalité | Ce qu’elle apporte aux membres | Ce qu’il faut | Qui configure |
 |---|---|---|---|
-| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement. | Au moins un site | Propriétaire |
+| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement, avec ou sans places. | Au moins un site | Propriétaire |
 | **Supprimer des espaces avec historique** | Les propriétaires peuvent supprimer un lieu qui a des réservations passées. | | Personne |
 | **Les admins peuvent bloquer des places** | Des places marquées non réservables pour maintenance. | | Propriétaire |
 | **Horaires de travail** | La journée de travail et la réservation à l’heure exacte. | | Propriétaire |

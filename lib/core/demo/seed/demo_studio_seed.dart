@@ -31,19 +31,16 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   registered: null,
 ), {
   ...demoKindProfile('studio'),
-  'sessionAppointments': true, // #5348: the desk's appointments, handed over
-  'sessionRequests': true, // Advanced inversions is joined on request
-  'sessionRoomReservations': true, // Emil and Dalia reserve its rooms
-  'standaloneInvoicing': true, // what room hire is invoiced with
   'sessionRoomHire': true, // Emil pays for the rooms he uses for his own clients
 });
 
 /// Ada owns the studio, and one regular comes to its classes; #3642 brings Bruno in as a customer. #4352: Dalia, who
-/// teaches here, is a member too, the employee her engagement names; and so is Emil, who reserves a room for himself.
+/// teaches here, is a member too, the employee her engagement names; and so is Emil, who reserves a room for himself; and
+/// Priya, who is in the breathwork course.
 void seedStudioPeople(FakeWorkspaceRepository space) => seedDemoBusinessPeople(
   space,
   demoStudioSpaceId,
   DemoPersona.owner.person,
   const [('brighton-customer-hughes', 'Ellie Hughes'), (demoStudioDaliaMemberId, 'Dalia Okafor'),
-    (demoStudioEmilMemberId, 'Emil Brandt')],
+    (demoStudioEmilMemberId, 'Emil Brandt'), ('brighton-customer-shah', 'Priya Shah')],
 );

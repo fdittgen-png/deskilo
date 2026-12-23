@@ -98,16 +98,16 @@ export async function createBusiness(person, t, business, { country } = {}) {
  */
 export async function open(app, [group, fold], page) {
   await app.idle();
-  for (let i = 0; i < 3 && !await app.has(page); i++) {
+  for (let i = 0; i < 3 && !await app.has(page, { opens: true }); i++) {
     if (fold && (i > 0 || await app.has(fold, { below: group }))) {
       await app.tap(fold, { below: group, timeout: 5000 }).catch(() => {}); // the group is folded
       await app.idle();
-      if (await app.has(page)) break;
+      if (await app.has(page, { opens: true })) break;
     }
     await app.tap(group);
     await app.idle();
   }
-  await app.tap(page);
+  await app.tap(page, { opens: true });
   await app.idle();
 }
 

@@ -131,9 +131,18 @@ class ServiceSessionFacts {
   /// `sessions.*` setting. Read here so the export writes them; edited by the session settings, never by [toRow].
   final Map<String, Object> ruleOverrides;
 
+  /// The column of public.services with the hours before the start up to which a place is given up without owing it.
+  static const cancelHoursColumn = 'session_cancel_hours';
+
+  /// The service's own hours up to which a place is given up without owing it; null follows the business's setting.
+  int? get cancelHours => switch (ruleOverrides[cancelHoursColumn]) {
+    final num hours => hours.toInt(),
+    _ => null,
+  };
+
   /// The columns of public.services that override a booking rule (1078).
   static const ruleColumns = [
-    'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost', 'session_no_show_cost',
+    'session_opens_days', 'session_closes_minutes', cancelHoursColumn, 'session_late_cost', 'session_no_show_cost',
     'session_max_places', 'session_waiting_list', 'session_promote_until_minutes', 'session_min_participants',
   ];
 

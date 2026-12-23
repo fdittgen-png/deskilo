@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
@@ -157,6 +158,18 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
       },
     );
   }
+
+  @override
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) async =>
+      InvoicePaymentTaken.fromJson(await _client.rpc<Object?>('take_invoice_payment_v1', params: {
+        'p_workspace_id': payment.workspaceId,
+        'p_invoice_id': payment.invoiceId,
+        'p_amount_cents': payment.amountCents,
+        'p_method': payment.method.wireName,
+        'p_paid_on': switch (payment.paidOn) { null => null, final day => isoDay(day) },
+        'p_note': payment.note,
+        'p_request_id': payment.requestId,
+      }));
 
   @override
   Future<PaymentApplied> applyPaymentToInvoices({

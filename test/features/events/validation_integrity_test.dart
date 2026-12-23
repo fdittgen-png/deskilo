@@ -64,6 +64,29 @@ void main() {
       expect(_expenseBy('a').isDecidedBy(admin('a'), policy: policy), isFalse);
     });
 
+    for (final (sequential, others, itself, decides) in [
+      (false, true, false, false),
+      (false, true, true, true),
+      (false, false, false, true),
+      (false, false, true, true),
+      (true, true, false, false),
+      (true, true, true, false),
+      (true, false, false, true),
+      (true, false, true, true),
+    ]) {
+      test('as the server: ${sequential ? 'one after another' : 'at once'}, ${others ? 'somebody else could' : 'nobody '
+          'else could'}, the owner ${itself ? 'may' : 'may not'} validate their own', () {
+        final policy = _policy(ownerMaySelfValidate: itself, sequential: sequential);
+        expect(_expenseBy('o').isDecidedBy(_owner('o'), policy: policy, alone: !others), decides);
+        if (others) expect(_expenseBy('o').isDecidedBy(_owner('p'), policy: policy), isTrue, reason: 'the other owner');
+      });
+    }
+
+    test('what the owner asked about another person stays theirs, also in sequence', () {
+      final asked = _expenseBy('o').copyWith(subjectMemberId: 'member-9');
+      expect(asked.isDecidedBy(_owner('o'), policy: _policy(ownerMaySelfValidate: true, sequential: true)), isTrue);
+    });
+
     test('the exception changes nothing for anyone else\'s event', () {
       final event = _expenseBy('member-9');
       expect(event.isDecidedBy(_owner('o'), policy: _policy()), isTrue);

@@ -356,6 +356,7 @@ class _KsefWriter {
   String? get paymentCode => switch (c.paymentMeans) {
     DocumentPaymentMeans.cash => '1',
     DocumentPaymentMeans.card => '2',
+    DocumentPaymentMeans.cheque => '4',
     DocumentPaymentMeans.onlineService => null,
     DocumentPaymentMeans.creditTransfer || null => _transferCode,
   };
