@@ -50,6 +50,9 @@ class _Repo extends DemoMoney {
   /// What each customer's month comes to, for the tests that read the month itself; none fails that read.
   final Map<String, int> bills = {};
 
+  /// While set, the month's reads wait for it.
+  Completer<void>? heldBills;
+
   @override
   DemoInvoiceQueries get invoiceQueries => _invoiceQueries;
   late final _invoiceQueries = _RepoInvoiceQueries(this);
@@ -79,6 +82,7 @@ class _RepoInvoiceQueries extends DemoInvoiceQueries {
     required String memberId,
     required String period,
   }) async {
+    await _o.heldBills?.future;
     final cents = _o.bills[memberId] ?? (throw StateError('offline'));
     return (lines: [InvoiceLine(label: 'Desk', amountCents: cents)], totalCents: cents);
   }
@@ -271,6 +275,21 @@ void main() {
       expect(repo.invoices, hasLength(2));
     });
 
+    testWidgets('who goes is settled when Issue is pressed: nobody is ticked in while the bills are read again', (tester) async {
+      repo.bills.addAll({'anna': 12000, 'ben': 4550});
+      await pump(tester, readsMonth: true);
+      await tester.tap(_key('invoice-month-select-ben'));
+      await _settle(tester);
+      repo.heldBills = Completer<void>();
+      await tester.tap(_key('invoice-month-issue'));
+      await tester.pump();
+      await tester.tap(_key('invoice-month-select-ben'), warnIfMissed: false);
+      await tester.pump();
+      repo.heldBills!.complete();
+      await _settle(tester);
+      expect(repo.invoices.map((i) => i.memberId), ['anna'], reason: "ben's bill was not read again");
+    });
+
     testWidgets('a bill that cannot be read at Issue is a failed read with Try again, not a changed month', (tester) async {
       repo.bills.addAll({'anna': 12000, 'ben': 4550});
       await pump(tester, readsMonth: true);
@@ -280,6 +299,10 @@ void main() {
       expect(repo.invoices, isEmpty);
       expect(find.textContaining('This month changed since you opened it'), findsNothing);
       expect(_key('invoice-month-review-retry'), findsOneWidget);
+      repo.bills['anna'] = 12000;
+      await tester.tap(_key('invoice-month-review-retry'));
+      await _settle(tester);
+      expect(repo.invoices, hasLength(2), reason: 'the page works again after a check that failed');
     });
   });
 

@@ -199,19 +199,20 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   }
 
   Future<void> _issue() async {
-    if (_state.selected.isEmpty || _state.busy) return;
-    if (!await _stillAsReviewed()) return;
+    // #4945, #4948 -- only named customers whose check answered ready, in the order the list shows them. Taken once, and
+    // the page is locked before the bills are read again: whoever is issued is whoever was read.
+    final going = {for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId: e.kind};
+    if (going.isEmpty || _state.busy) return;
     _state.started();
+    if (!await _stillAsReviewed([...going.keys])) {
+      if (mounted) _state.stopped();
+      return;
+    }
     final report = await issueMonth(
       issuance: _issuance,
       workspaceId: widget.workspaceId,
       period: widget.period,
-      // In the order the list shows them.
-      members: {
-        for (final e in widget.entries)
-          // #4945, #4948 -- checked again at submission: only a named customer whose check answered ready
-          if (_state.isSelected(e.memberId)) e.memberId: e.kind,
-      },
+      members: going,
       onProgress: _progress,
     );
     _finish(report);
@@ -220,9 +221,8 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
   /// #4949 -- the month is issued as it was reviewed, or not at all: the month to close is read again, and when it
   /// moved, or a ticked customer's amount or remaining part changed, nothing is issued and the person is told to read
   /// the month again. A read that fails issues nothing either, and says so with Try again.
-  Future<bool> _stillAsReviewed() async {
+  Future<bool> _stillAsReviewed(List<String> ticked) async {
     final l10n = context.l10n;
-    final ticked = [for (final e in widget.entries) if (_state.isSelected(e.memberId)) e.memberId];
     final InvoicingOverview now;
     try {
       now = await overviewAtIssue(ref, widget.workspaceId, widget.period, ticked);
