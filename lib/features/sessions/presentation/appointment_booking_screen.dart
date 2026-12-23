@@ -5,8 +5,6 @@
 // refused with the next free times, offered here at once. An answer that never came is sent again with the same request
 // (it is never booked twice). Times are the business's, on its clock. Opened to move an appointment ([moving]), it offers
 // that appointment's service only and moves it to the time picked (1196); its deposit and price follow it.
-// #4356 -- opened for a client ([forClient]), staff or a practitioner find the client by name or name a new one, and book
-// with a practitioner they may book with (their own, unless they book for any practitioner): the server checks it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,10 +17,9 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../providers/session_booking_providers.dart';
 import 'appointment_picker.dart';
 
-/// The page that books an appointment: for oneself, for a client, or to move one's own; the picker under its bar does
-/// the booking. On a phone it is the way to book for a client; at the desk that way is the appointments' grid.
+/// The page that books an appointment for oneself, or moves one's own; the picker under its bar does the booking.
 class AppointmentBookingScreen extends ConsumerWidget {
-  const AppointmentBookingScreen({super.key, this.moving, this.serviceId, this.forClient = false});
+  const AppointmentBookingScreen({super.key, this.moving, this.serviceId});
 
   /// The query parameters that open it to move an appointment: the booking, and its service.
   static const moveQuery = 'move';
@@ -34,47 +31,31 @@ class AppointmentBookingScreen extends ConsumerWidget {
   /// The service of the appointment moved: the only one offered while moving.
   final String? serviceId;
 
-  /// #4356 -- booked for a client, not for oneself.
-  final bool forClient;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final memberId = ref.watch(myMemberProvider).value?.id;
-    final services = switch (workspaceId) {
-      null => null,
-      final ws when forClient => bookForClientOptionsProvider(ws),
-      final ws => appointmentServicesProvider(ws),
-    };
+    final services = workspaceId == null ? null : appointmentServicesProvider(workspaceId);
     return Scaffold(
       appBar: pageBar(
         context,
-        title: forClient ? l10n.appointmentForClientAction : moving == null ? l10n.appointmentTitle : l10n.appointmentMoveTitle,
-        actions: [
-          if (forClient)
-            HelpDot(l10n.appointmentForClientAction, anchor: HelpAnchor.sessionBookForClient)
-          else
-            HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments),
-        ],
+        title: moving == null ? l10n.appointmentTitle : l10n.appointmentMoveTitle,
+        actions: [HelpDot(l10n.appointmentTitle, anchor: HelpAnchor.sessionAppointments)],
       ),
-      body: workspaceId == null || services == null || (memberId == null && !forClient)
+      body: workspaceId == null || services == null || memberId == null
           ? const SizedBox.shrink()
           : AsyncReadBody(
               value: ref.watch(services),
               onRetry: () => ref.invalidate(services),
               data: (all) => switch ([for (final s in all) if (moving == null || s.id == serviceId) s]) {
                 final services when services.isEmpty => Center(
-                  child: Text(
-                    forClient ? l10n.appointmentForClientNoServices : l10n.appointmentNoServices,
-                    key: const ValueKey('appointment-no-services'),
-                  ),
+                  child: Text(l10n.appointmentNoServices, key: const ValueKey('appointment-no-services')),
                 ),
                 final services => AppointmentPicker(
                   workspaceId: workspaceId,
                   services: services,
                   moving: moving,
-                  forClient: forClient,
                 ),
               },
             ),

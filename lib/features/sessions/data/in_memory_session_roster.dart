@@ -6,6 +6,8 @@
 // 1178's late check-in (only a no-show of a completed session; one open request per place, which stays a no-show here:
 // nobody decides in memory). #3635 -- a walk-in: booked into a session that has a place and checked in at once, a
 // person already booked checked in on their own place.
+import 'dart:convert' show jsonEncode;
+
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -36,6 +38,46 @@ class InMemorySessionRoster implements SessionRosterPort {
 
   /// What the classes cost and the people hold; null where a roster tells nobody what a place owes.
   final InMemoryPlacePayments? payments;
+
+  /// How long before its start the staff may check people in; null keeps no such rule.
+  Duration? checkInOpens;
+
+  /// Told of every client made by a walk-in or a booking at the desk, so that a search and the clients' list find them.
+  void Function(SessionClient client)? onClientMade;
+
+  /// When the check-in of [session] opens for the staff; its start less nothing where no rule is kept.
+  DateTime opensAt(SessionRoster session) => session.startsAt.subtract(checkInOpens ?? Duration.zero);
+
+  /// Whether the staff may check people in to [session] now.
+  bool checkInOpen(SessionRoster session) => checkInOpens == null || !_now().isBefore(opensAt(session));
+
+  /// Refuses a check-in to [session] before it opens, naming when it does.
+  void _checkOpen(SessionRoster session) {
+    if (checkInOpen(session)) return;
+    throw PostgrestException(
+      message: 'refused',
+      code: DkCode.dko14,
+      details: jsonEncode({
+        'reason': SessionRosterRefusal.tooEarly.wire,
+        'opens_at': opensAt(session).toUtc().toIso8601String(),
+      }),
+    );
+  }
+
+  /// Puts a booked place of [memberId], named [person], into [sessionId], paid by what they hold or left open.
+  RosterPlace bookPlace(String sessionId, {required String bookingId, required String memberId, required String person}) {
+    final session = _sessions[sessionId];
+    if (session == null) throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
+    final place = RosterPlace(
+      bookingId: bookingId,
+      memberId: memberId,
+      person: person,
+      state: RosterPlaceState.booked,
+      payment: payments?.placeOf(sessionId, memberId),
+    );
+    _sessions[sessionId] = session.withPlaces([...session.places, place]);
+    return place;
+  }
 
   /// Whether the reader is told what a place owes and what paid it, as the server decides from their rights; null tells.
   final bool Function()? tellsMoney;
@@ -155,6 +197,7 @@ class InMemorySessionRoster implements SessionRosterPort {
     if (session.closed) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
     }
+    _checkOpen(session);
     if (place.state == RosterPlaceState.attended) {
       return _answers[requestId] = RosterAnswer(
         bookingId: bookingId,
@@ -241,6 +284,8 @@ class InMemorySessionRoster implements SessionRosterPort {
     if (_answers[requestId] case final a?) return _replay(a);
     final session = await roster(workspaceId, sessionId);
     if (session.closed) throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    // refused before anything is booked, as the server undoes the booking with it
+    _checkOpen(session);
     final memberId = switch (client) {
       ExistingClient(:final client) => client.memberId,
       NewClient() => 'walk-in-${_answers.length + 1}',
@@ -261,6 +306,7 @@ class InMemorySessionRoster implements SessionRosterPort {
           payment: payments?.placeOf(sessionId, memberId),
         );
     if (own == null) _sessions[sessionId] = session.withPlaces([...session.places, place]);
+    if (client is NewClient) onClientMade?.call(SessionClient(memberId: memberId, name: client.display));
     final answer = await checkIn(workspaceId, requestId: '$requestId:in', bookingId: place.bookingId);
     return _answers[requestId] = RosterAnswer(
       bookingId: answer.bookingId,

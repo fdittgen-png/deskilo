@@ -5003,7 +5003,7 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y ofrece **Las mías** solo si guarda una sala. Las flechas cambian de día.
 2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
-4. Cuando alguien llegue sin reserva, toque **Añadir a alguien sin reserva**. Escriba al menos dos letras de su nombre y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. Toque **Añadir y registrar la asistencia**: la persona queda reservada en la sesión y registrada de una vez.
+4. Cuando alguien viene sin reserva, o quiere una plaza en una sesión próxima, toque **Añadir un cliente**. Escriba al menos dos letras de su nombre y elija a la persona, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**. La ficha dice qué ocurre ahora y qué paga. Con el registro de asistencia abierto, toque **Añadir y registrar la asistencia**: la persona queda reservada y registrada a la vez. Antes, quien reserva para clientes toca **Reservar**; si la clase está completa, **Añadir a la lista de espera**.
 
 **Conviene saber**
 
@@ -5099,17 +5099,20 @@ Acepte o rechace las solicitudes para unirse a una clase que esperan una decisi�
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Un profesional reserva una cita para un cliente desde el teléfono, en sus propias horas libres; el equipo reserva una con cualquier profesional.
+El equipo reserva para cualquier cliente una clase próxima, o una cita con cualquier profesional; un profesional reserva citas para clientes en sus propias horas libres.
 
 **Pasos**
 
-1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra.
-2. Escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
-3. En **Qué**, elija el servicio; en **Con quién**, el profesional.
-4. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
+1. Abra **Lista de asistencia** y toque **Reservar para un cliente** en la barra. Los servicios están en **Clases** y **Citas**.
+2. Para una clase, tóquela y luego una de sus próximas fechas: cada una muestra cuántas plazas están ocupadas. Elija al cliente o toque **Nuevo cliente**, lea qué ocurre y qué paga, y toque **Reservar**.
+3. Para una cita, escriba al menos dos letras del nombre del cliente y elíjalo, o toque **Nuevo cliente** e introduzca **Nombre** y **Apellidos**.
+4. En **Qué**, elija el servicio; en **Con quién**, el profesional. Elija un **Día**, luego una de las **Horas libres**, y toque **Reservar**.
 
 **Conviene saber**
 
+- Reservar una clase para un cliente requiere **Gestionar reservas de otros** o **Gestionar servicios y paquetes**.
+- Antes de reservar, la ficha nombra el bono o la afiliación que paga, o el importe que queda pendiente. Una clase completa pone al cliente en la lista de espera, que no gasta nada de un bono.
+- Una reserva no es una visita: el cliente cuenta como presente desde el registro de su asistencia.
 - Necesita el derecho **Reservar citas para mis clientes** para reservar con usted como profesional, o **Gestionar reservas de otros** o **Gestionar servicios y paquetes** para reservar con cualquier profesional. Nadie tiene el primero por defecto; un propietario lo concede en la gestión de roles.
 - Con el derecho para sus propios clientes, solo usted aparece en **Con quién**, y el servidor rechaza cualquier otro profesional: «Solo puede reservar sus propias citas.»
 - La búsqueda muestra solo nombres, con la última vez que tuvo al cliente en una sesión. No muestra ningún saldo ni expediente.

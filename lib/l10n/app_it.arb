@@ -697,7 +697,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "Non c'è alcun servizio che Lei possa prenotare per un cliente.",
   "appointmentHeldForDeposit": "Riservato fino alle {time}: paghi l’acconto di {amount} (fattura {number}) per confermarlo.",
   "appointmentMove": "Spostare",
   "appointmentMoveTitle": "Spostare un appuntamento",
@@ -5257,6 +5256,9 @@
   "classRequiresPass": "È necessario un pass valido",
   "classTeacherConsent": "Offri i miei corsi a tutti gli account Deskilo",
   "classWorkspacePublic": "Consenti corsi pubblici per utenti registrati",
+  "clientClassDates": "{count, plural, =0{Nessuna data in arrivo} one{{count} data in arrivo} other{{count} date in arrivo}}",
+  "clientClassNoDates": "Questa lezione non ha date in arrivo.",
+  "clientClassTaken": "Posti occupati: {taken} su {capacity}",
   "clientConsentByStaff": "Registrato dallo staff per il cliente: {evidence}",
   "clientConsentBySubject": "Registrato dal cliente nel suo account",
   "clientConsentDocumentVersion": "Versione del documento",
@@ -5290,6 +5292,7 @@
   "clientRecordsEmpty": "Ancora nessuna scheda cliente.",
   "clientRecordsNew": "Nuova scheda",
   "clientRecordsOpen": "Apri le schede clienti",
+  "clientServicesNone": "Nessun servizio può ancora essere prenotato.",
   "closedPageNotOpen": "Questa pagina non è aperta per lei.",
   "closedPageSwitchedOff": "Questa funzione è disattivata in questa attività.",
   "closureDayImportedFrom": "Importato da {source} ({year}, {region}), confermato l’ultima volta il {date}",
@@ -24691,6 +24694,24 @@
       }
     }
   },
+  "sessionAddClientAction": "Aggiungere un cliente",
+  "sessionAddClientBook": "Prenotare",
+  "sessionAddClientBooked": "La prenotazione di {name} è fatta.",
+  "sessionAddClientBooks": "Prenota per {name}: {when}",
+  "sessionAddClientChecksIn": "Prenota e registra la presenza ora",
+  "sessionAddClientFull": "La lezione è al completo.",
+  "sessionAddClientHasPlace": "{name} ha già un posto in questa lezione.",
+  "sessionAddClientIsWaiting": "{name} è in lista d’attesa per questa lezione.",
+  "sessionAddClientNeedsPass": "Nulla paga questa lezione: senza una tessera non si può prenotare per {name}.",
+  "sessionAddClientNew": "il nuovo cliente",
+  "sessionAddClientOpen": "Ancora nessun pagamento · {amount} da saldare",
+  "sessionAddClientOpens": "Può aggiungere una persona quando si apre la registrazione delle presenze: {when}",
+  "sessionAddClientPays": "Si paga con: {payer}",
+  "sessionAddClientPaysLeft": "{count, plural, one{Si paga con: {payer} · {count} rimasto} other{Si paga con: {payer} · {count} rimasti}}",
+  "sessionAddClientReading": "Lettura di ciò che accade ora",
+  "sessionAddClientWait": "Mettere in lista d’attesa",
+  "sessionAddClientWaiting": "{name} è in lista d’attesa, posizione: {position}",
+  "sessionAddClientWaits": "La lezione è al completo: {name} va in lista d’attesa",
   "sessionBookingBook": "Prenotare",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -25617,7 +25638,6 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Le sessioni si creano con 1 settimana di anticipo} other{Le sessioni si creano con {weeks} settimane di anticipo}}",
   "sessionTimetableWeeksLabel": "Settimane di anticipo",
   "sessionTimetableWeeksRange": "Da {min} a {max} settimane.",
-  "sessionWalkInAction": "Aggiungere una persona senza prenotazione",
   "sessionWalkInDone": "{name} è stato aggiunto e la presenza è registrata.",
   "sessionWalkInSubmit": "Aggiungere e registrare la presenza",
   "settingChoiceCounterCommissioningModeEnforce": "Imporre",

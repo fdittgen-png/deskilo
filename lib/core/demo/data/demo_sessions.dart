@@ -19,7 +19,7 @@
 // themselves are kept by DemoSessionJoinRequests, at the end of this file.
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
-import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderListenableSelect, Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -30,11 +30,19 @@ import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_clock.dart' show demoAt, demoDateOf;
+import '../demo_names.dart';
 import '../demo_space_ids.dart' show demoStudioSpaceId;
 import '../demo_table.dart';
 // the workspace's providers through the Demo's door to the features, which counts its imports once
 import '../routing/demo_routing_features.dart'
-    show WorkspacePermission, currentWorkspaceProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider;
+    show
+        WorkspaceFeature,
+        WorkspacePermission,
+        currentWorkspaceProvider,
+        enabledFeaturesSyncProvider,
+        memberNamesProvider,
+        myMemberProvider,
+        myPermissionsProvider;
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'demo_session_clients.dart';
@@ -75,7 +83,8 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
           )).any((s) => s.id == id && s.session.offered),
     ),
   ),
-  sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)),
+  sessionBookingPortProvider.overrideWith((ref) => _demoSessionBookingOf(money(ref), money(ref).clock)
+    ..namesEveryTeacher = (() => _booksForAnyone(ref))),
   // what those classes cost the person who looks, and what their passes pay
   classPricePortProvider.overrideWith((ref) => InMemoryClassPrices(
     ref.watch(sessionBookingPortProvider),
@@ -85,9 +94,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   sessionJoinRequestPortProvider.overrideWith((ref) => DemoSessionJoinRequests(
     _demoSessionBookingOf(money(ref), money(ref).clock),
     me: () => ref.read(myMemberProvider).value?.id ?? '',
-    decides: () => ref.read(myPermissionsProvider).any(
-      (p) => p == WorkspacePermission.manageReservations || p == WorkspacePermission.manageServices,
-    ),
+    decides: () => _booksForAnyone(ref),
     now: money(ref).clock,
     nameOf: (id) => ref.read(memberNamesProvider).value?[id] ?? '',
   )),
@@ -103,14 +110,36 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   // #3635 #4356 -- the studio's clients, and an appointment booked for one in the same book
   sessionClientsPortProvider.overrideWith((ref) => InMemorySessionClients(ref.watch(appointmentPortProvider),
       returning: demoReturningClients(money(ref).clock(), SessionClient.new))),
-  deskCustomersPortProvider.overrideWith((ref) => demoDeskCustomersPort(money(ref).clock())), // the desk's customers
+  // the desk's customers: the ones made at the desk too, each with the classes they came to
+  deskCustomersPortProvider.overrideWith((ref) {
+    final roster = _demoRosterOf(ref);
+    final clients = _demoClientsOf(ref);
+    return demoDeskCustomersPort(money(ref).clock(), made: () => clients.made, rosters: () => roster.sessions);
+  }),
   // #3635 -- today's rosters: a class under way with each state once; the door's badges resolve over them
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
     final seed = demoSessionRosters(clock());
     return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
       payments: demoRosterPayments(), tellsMoney: () => ref.read(myPermissionsProvider).any(
-        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices));
+        (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
+      ..checkInOpens = const Duration(minutes: SettingDefaults.sessionsCheckInOpensMinutes)
+      ..onClientMade = _demoClientsOf(ref).add;
+  }),
+  // the desk books a client into a class, over the same rosters and the same clients
+  clientBookingPortProvider.overrideWith((ref) {
+    final charged = ref.watch(currentWorkspaceProvider.select(
+        (w) => vatRegimeFromWire(w.value?.vatRegime ?? '') == VatRegime.vatRegistered));
+    return InMemoryClientBooking(
+      _demoRosterOf(ref),
+      // the appointments switched off are not offered, as the server leaves them out
+      appointments: (ws) async => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments)
+          ? _demoClientsOf(ref).options(ws)
+          : const [],
+      vatPercent: charged ? money(ref).vatRates.where((r) => r.isDefault).firstOrNull?.percent : null,
+      passName: DemoNames.of(DemoName.tenClassCard),
+      booksForAnyone: () => _booksForAnyone(ref),
+    );
   }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(
@@ -345,6 +374,23 @@ Future<List<RoomClass>> _demoRoomClasses(
     if (s.roomId case final roomId? when s.state != PlannedSessionState.cancelled && s.endsAt.isAfter(from))
       (roomId: roomId, startsAt: s.startsAt, endsAt: s.endsAt, appointment: false, people: s.booked),
 ];
+
+/// Whether the Demo's person books for anyone, as the server decides it from their rights.
+bool _booksForAnyone(Ref ref) => ref.read(myPermissionsProvider).any(
+  (p) => p == WorkspacePermission.manageReservations || p == WorkspacePermission.manageServices,
+);
+
+/// The Demo's rosters, in memory.
+InMemorySessionRoster _demoRosterOf(Ref ref) => switch (ref.watch(sessionRosterPortProvider)) {
+  final InMemorySessionRoster r => r,
+  _ => throw StateError('the Demo keeps its rosters in memory'),
+};
+
+/// The Demo's clients, in memory.
+InMemorySessionClients _demoClientsOf(Ref ref) => switch (ref.watch(sessionClientsPortProvider)) {
+  final InMemorySessionClients c => c,
+  _ => throw StateError('the Demo keeps its clients in memory'),
+};
 
 class DemoSessionBooking implements SessionBookingPort {
   /// The classes on the clock [now]; [priceOf] is what a service offered as a class costs now, in minor units (0 for any
@@ -585,11 +631,16 @@ class DemoSessionBooking implements SessionBookingPort {
       if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to) && !calledOff.contains(s.id)) _following(s),
   ];
 
-  /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
+  /// Whether the reader is told every teacher's name, as the desk is; null names only those who agreed.
+  bool Function()? namesEveryTeacher;
+
+  /// As `session_teachers_v1`: the reference business's practitioners in use, every one for the desk, and for anybody
+  /// else those who agreed to be shown.
   @override
-  Future<Map<String, String>> teachers(String workspaceId) async => {
+  Future<Map<String, SessionTeacher>> teachers(String workspaceId) async => {
     for (final p in demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[])
-      if (p.publicConsent && !p.retired) p.id: p.displayName,
+      if (!p.retired && (p.publicConsent || (namesEveryTeacher?.call() ?? false)))
+        p.id: SessionTeacher(name: p.displayName, agreed: p.publicConsent),
   };
 
   @override

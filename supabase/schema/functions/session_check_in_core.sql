@@ -11,7 +11,7 @@ declare
   v_b public.session_bookings;
   v_s public.sessions;
   v_me uuid;
-  v_opens interval;
+  v_opens timestamptz;
 begin
   v_done := public.session_request_begin(p_workspace_id, p_request_id, 'check_in',
     md5(concat_ws('|', auth.uid(), p_booking_id, p_via)));
@@ -27,10 +27,9 @@ begin
   if v_s.state <> 'scheduled' then
     perform public.refuse('DKO14', '{"reason": "not_held"}'::jsonb, 'this session is not held');
   end if;
-  v_opens := public.session_setting_minutes(p_workspace_id,
-    case when p_via = 'me' then 'sessions.self_check_in_minutes' else 'sessions.check_in_opens_minutes' end);
-  if now() < v_s.starts_at - v_opens then
-    perform public.refuse('DKO14', '{"reason": "too_early"}'::jsonb, 'the check-in of this session is not open yet');
+  v_opens := public.session_check_in_opens_at(p_workspace_id, v_s.starts_at, p_via);
+  if now() < v_opens then
+    perform public.refuse('DKO14', jsonb_build_object('reason', 'too_early', 'opens_at', v_opens), 'the check-in of this session is not open yet');
   end if;
   if now() > v_s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes') then
     perform public.refuse('DKO14', '{"reason": "closed"}'::jsonb, 'the attendance of this session is closed');

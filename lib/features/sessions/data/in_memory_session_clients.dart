@@ -21,6 +21,15 @@ class InMemorySessionClients implements SessionClientsPort {
   final List<SessionClient> _clients = [];
   final Map<String, ClientAppointmentAnswer> _answers = {};
 
+  /// The clients made here, by an appointment or by [add], in the order they came.
+  final List<SessionClient> made = [];
+
+  /// Keeps [client], made by a booking or a walk-in into a class, so that the search finds them.
+  void add(SessionClient client) {
+    made.add(client);
+    _clients.add(client);
+  }
+
   @override
   Future<List<SessionClient>> find(String workspaceId, String query) async {
     final q = foldForSearch(query.trim());
@@ -58,7 +67,7 @@ class InMemorySessionClients implements SessionClientsPort {
       startsAt: startsAt,
       memberId: memberId,
     );
-    if (client is NewClient) _clients.add(SessionClient(memberId: memberId, name: client.display));
+    if (client is NewClient) add(SessionClient(memberId: memberId, name: client.display));
     return _answers[requestId] =
         ClientAppointmentAnswer(appointment: appointment, memberId: memberId, client: client.display);
   }

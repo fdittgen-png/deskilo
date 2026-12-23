@@ -57,4 +57,14 @@ void main() {
       expect(SessionRosterRefusal.of(''), SessionRosterRefusal.refused);
     },
   );
+
+  test('a check-in too early says when it opens, from a text or a map; anything else says nothing', () {
+    final opens = DateTime.utc(2026, 12, 24, 17);
+    const text = '{"reason": "too_early", "opens_at": "2026-12-24T17:00:00+00:00"}';
+    expect(SessionRosterRefusal.opensAtOf(text), opens);
+    expect(SessionRosterRefusal.opensAtOf({'reason': 'too_early', 'opens_at': '2026-12-24T17:00:00Z'}), opens);
+    expect(SessionRosterRefusal.opensAtOf('{"reason": "too_early"}'), isNull);
+    expect(SessionRosterRefusal.opensAtOf('{"reason": "closed", "opens_at": "2026-12-24T17:00:00Z"}'), isNull);
+    expect(SessionRosterRefusal.opensAtOf(null), isNull);
+  });
 }
