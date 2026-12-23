@@ -5,12 +5,15 @@ import '../../codes/dk_code.dart';
 /// #4156 — a Demo booking refusal, shaped as the real data boundary raises it:
 /// the typed refusal a person's screen reads, from the code (and the words,
 /// where the server has no code of its own) the real server answers with.
+/// [cause] is the server's answer itself, where a screen reads more of it.
 ReservationRefused demoBookingRefusal({
   required String message,
   String? code,
   Object? details,
+  Object? cause,
 }) => ReservationRefused(
   ReservationRefusal.fromServer(code: code, message: message, details: details),
+  cause: cause,
 );
 
 /// #4841 — `enforce_one_place`'s refusal: the member already holds [allowance]

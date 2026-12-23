@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 440,
-            "columns": 7031,
+            "columns": 7033,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1195
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "7add13b42b8b2b22ee5dce75481282d08da5befbd5eaa9faf07f8eea51a4168a",
+        "checksum": "c4a7d29f3312a02ddf46a7e9073ff0ecc1146237411673c3e35a06c7ed2241e2",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1316,
+        "schemaMarker": 1318,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -13336,6 +13336,14 @@
                     "default": "false",
                     "notNull": true,
                     "position": 18
+                },
+                {
+                    "name": "receipts_summed",
+                    "type": "boolean",
+                    "comment": "True for a period closed while an invoice booked the sum of its payments on the day of the last one: its receipts keep those amounts. Never set on a period closed later.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 19
                 }
             ],
             "indexes": [
@@ -36732,7 +36740,7 @@
                 {
                     "name": "category",
                     "type": "text",
-                    "notNull": true,
+                    "notNull": false,
                     "position": 5
                 },
                 {
@@ -68845,6 +68853,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "cost_net",
+                    "type": "numeric(12,2)",
+                    "notNull": false,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -68912,19 +68926,6 @@
                     "definition": "CHECK (((kind <> ALL (ARRAY['Time'::text, 'Sale'::text])) OR (sell IS NOT NULL)))"
                 },
                 {
-                    "name": "project_entries_check2",
-                    "type": "check",
-                    "columns": [
-                        "kind",
-                        "supplier",
-                        "cost"
-                    ],
-                    "inherited": false,
-                    "validated": true,
-                    "deferrable": false,
-                    "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR ((supplier IS NULL) = (cost IS NULL))))"
-                },
-                {
                     "name": "project_entries_check3",
                     "type": "check",
                     "columns": [
@@ -68971,6 +68972,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((cost > (0)::numeric))"
+                },
+                {
+                    "name": "project_entries_cost_net_check",
+                    "type": "check",
+                    "columns": [
+                        "cost_net"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((cost_net > (0)::numeric))"
                 },
                 {
                     "name": "project_entries_invoice_fkey",
@@ -69027,6 +69039,32 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((minutes >= 1) AND (minutes <= 525600)))"
+                },
+                {
+                    "name": "project_entries_no_cost",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "cost_net"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Partner'::text, 'Event'::text])) OR (cost_net IS NULL)))"
+                },
+                {
+                    "name": "project_entries_one_cost",
+                    "type": "check",
+                    "columns": [
+                        "kind",
+                        "cost",
+                        "cost_net",
+                        "supplier"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((kind <> ALL (ARRAY['Purchase'::text, 'Time'::text, 'Sale'::text])) OR (num_nonnulls(cost, cost_net) =\nCASE\n    WHEN (supplier IS NULL) THEN 0\n    ELSE 1\nEND)))"
                 },
                 {
                     "name": "project_entries_pkey",

@@ -7,7 +7,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../reservations/presentation/booking_error_text.dart';
-import '../../../reservations/presentation/widgets/message_reserver.dart';
+import '../../../reservations/presentation/other_booking_actions.dart';
 import '../../../reservations/providers/reservation_providers.dart';
 import '../../domain/seat.dart';
 import 'check_in_sheets.dart';
@@ -15,7 +15,8 @@ import 'check_in_sheets.dart';
 /// The admin actions on ANOTHER member's seat, extracted from PlanScreen
 /// (length budget): the sheet (check in while present, #408; overrule —
 /// remove with notification, #412) plus the repository calls and error
-/// mapping. The server re-checks authorization, window and state.
+/// mapping. The server re-checks authorization, window and state. Removing a
+/// rental that is on an invoice is asked about first.
 ///
 /// [afterWrite] runs once a check-in, check-out or removal succeeded: the
 /// caller refreshes what shows bookings (#2495: so the plan does not
@@ -32,7 +33,6 @@ Future<void> runAdminSeatActions(
   bool offerCheckOut = false,
   required void Function() afterWrite,
 }) async {
-  final l10n = context.l10n;
   final action = await showCheckInOtherSheet(
     context,
     seat: seat,
@@ -55,13 +55,39 @@ Future<void> runAdminSeatActions(
     );
     return;
   }
+  final goAhead = await askBeforeCancelling(context, other, cancelling: action == OtherSeatAction.remove);
+  if (goAhead == null || !context.mounted) return;
+  Future<void> write() => _writeOnOther(ref, action, other.id);
+  if (!await _wroteOnOther(context, action, write, name: name, stepMinutes: stepMinutes)) return;
+  afterWrite();
+  goAhead.cancelled();
+}
+
+/// Runs [write], which does [action] on the reservation of [name]: whether it was done. A removal is confirmed here, and a
+/// refusal said in the server's own reason ([stepMinutes] is the grid it may name).
+Future<bool> _wroteOnOther(
+  BuildContext context,
+  OtherSeatAction action,
+  Future<void> Function() write, {
+  required String name,
+  required int? stepMinutes,
+}) async {
   try {
-    await _writeOnOther(ref, action, other.id);
+    await write();
+    if (action == OtherSeatAction.remove && context.mounted) {
+      AppSnack.success(
+        context,
+        context.l10n.planOverruleDone(name),
+        replace: true,
+      );
+    }
+    return true;
   } on Object catch (e, st) {
     debugPrint('admin ${action.wire} on other failed: $e\n$st');
     TraceLogger.instance.error('plan', 'admin ${action.wire} on other failed',
         error: e, stackTrace: st);
-    if (!context.mounted) return;
+    if (!context.mounted) return false;
+    final l10n = context.l10n;
     AppSnack.error(
       context,
       bookingErrorText(
@@ -72,16 +98,8 @@ Future<void> runAdminSeatActions(
       ),
       replace: true,
     );
-    return;
+    return false;
   }
-  if (action == OtherSeatAction.remove && context.mounted) {
-    AppSnack.success(
-      context,
-      l10n.planOverruleDone(name),
-      replace: true,
-    );
-  }
-  afterWrite();
 }
 
 /// The repository call [action] makes on the reservation [id]; the

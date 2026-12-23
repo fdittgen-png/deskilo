@@ -8,6 +8,7 @@ import '../../../../core/navigation/event_sources.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/time/clock.dart' show clockProvider;
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -51,7 +52,14 @@ class PendingDecisionsSection extends ConsumerWidget {
         ? recordTaskAttempt(ref, RecorderActions.decideEvent,
             payload: {'decision': accept ? 'accept' : 'decline'})
         : null;
-    final reason = await decideEvent(ref, event.id, accept: accept);
+    // A refusal the app knows is said in its own sentence, such as the invoice that already uses a payment's credit.
+    String? sentence;
+    final reason = await decideEvent(
+      ref,
+      event.id,
+      accept: accept,
+      onRefused: (e) => sentence = knownRefusalText(l10n, e),
+    );
     attempt?.resolve(reason == null
         ? RecorderOutcomes.eventDecided
         : RecorderOutcomes.eventNotConfirmed);
@@ -62,7 +70,7 @@ class PendingDecisionsSection extends ConsumerWidget {
       return;
     }
     final base = l10n.workspaceGenericError;
-    AppSnack.error(context, reason.isEmpty ? base : '$base\n$reason');
+    AppSnack.error(context, sentence ?? (reason.isEmpty ? base : '$base\n$reason'));
   }
 
   /// #2573 — the record the request was filed as (an expense's purchase

@@ -55,6 +55,7 @@ begin
       and kind = 'credit' and category in ('payment', 'adjustment')
     for update;
   if v_payment.id is null then raise exception 'unknown payment' using errcode = 'DKB02'; end if;
+  perform public.refuse_waiting_match_credit(p_payment_ledger_id);
   -- A credit already BAKED into an issued invoice (negative line at
   -- derivation) was spent there — it cannot settle a second document.
   if exists (
@@ -109,6 +110,11 @@ begin
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
 
+  v_has_policy := exists (
+    select 1 from public.validation_policies vp
+    where vp.workspace_id = v_invoice.workspace_id
+      and (vp.event_type = 'invoice_payment' or vp.event_type is null));
+
   if p_resolution = 'over_credit_note' then
     insert into public.ledger_entries
       (workspace_id, member_id, kind, category, amount_cents,
@@ -118,14 +124,11 @@ begin
        'adjustment', v_paid - v_due,
        'Credit note ' || v_invoice.number
          || case when v_note = '' then '' else ' — ' || v_note end,
-       to_char(public.workspace_today(v_invoice.workspace_id), 'YYYY-MM'), v_payment.allocation_mode)
+       to_char(public.workspace_today(v_invoice.workspace_id), 'YYYY-MM'),
+       -- a credit that waits is assigned by a person: no month deducts it by itself
+       case when v_has_policy then 'explicit' else v_payment.allocation_mode end)
     returning id into v_credit_id;
   end if;
-
-  v_has_policy := exists (
-    select 1 from public.validation_policies vp
-    where vp.workspace_id = v_invoice.workspace_id
-      and (vp.event_type = 'invoice_payment' or vp.event_type is null));
 
   insert into public.events
     (workspace_id, type, action, actor_member_id, subject_member_id,

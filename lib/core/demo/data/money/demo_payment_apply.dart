@@ -12,6 +12,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
 import '../demo_money.dart';
+import 'demo_waiting_match.dart';
 
 /// What [DemoInvoiceCommands.matchInvoice] takes.
 typedef DemoMatch = Future<void> Function({
@@ -42,6 +43,7 @@ Future<PaymentApplied> applyPaymentInDemo(
       )
       .firstOrNull;
   if (payment == null) throw StateError('unknown payment');
+  demoRefuseWaitingCredit(m, payment.id);
   final left = m.remainingOf(payment);
   if ({for (final a in allocations) a.invoiceId}.length != allocations.length) {
     throw StateError('an invoice appears twice');

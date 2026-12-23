@@ -50,6 +50,35 @@ void main() {
     );
   });
 
+  group('a rental says the place, the day and the hours', () {
+    Map<String, Object?> rental(String from, String until, {String place = 'Bureau 1'}) => {
+      'kind': 'rental',
+      'version': 1,
+      'values': {'place': place, 'from': from, 'until': until},
+    };
+
+    test('in the language and the format of the document', () {
+      final facts = rental('2026-12-23T10:00', '2026-12-23T12:00');
+      expect(invoiceLineText(en, _line(facts)), 'Bureau 1, 23 Dec 2026, 10:00–12:00');
+      expect(invoiceLineText(fr, _line(facts)), 'Bureau 1, 23 déc. 2026, 10:00–12:00');
+    });
+
+    test('with both days when it ends on another one', () {
+      expect(
+        invoiceLineText(en, _line(rental('2026-12-23T09:00', '2026-12-25T18:00'))),
+        'Bureau 1, 23 Dec 2026, 09:00 – 25 Dec 2026, 18:00',
+      );
+    });
+
+    test('without the comma of a place that has no name, and not at all without its hours', () {
+      expect(
+        invoiceLineText(en, _line(rental('2026-12-23T10:00', '2026-12-23T12:00', place: ''))),
+        '23 Dec 2026, 10:00–12:00',
+      );
+      expect(invoiceLineText(en, _line(rental('2026-12-23T10:00', 'later'))), _label);
+    });
+  });
+
   test('what this reader cannot read prints the frozen label', () {
     for (final facts in <Map<String, Object?>>[
       {..._roomDay, 'kind': 'from_a_later_version'},

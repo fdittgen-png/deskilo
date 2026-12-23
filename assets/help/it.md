@@ -2487,6 +2487,7 @@ Ha pagato con bonifico, in contanti o in un altro modo e vuole che lo spazio lo 
 **Da sapere**
 
 - Il pagamento non è definitivo quando lo invia. Resta «in attesa di convalida» finché le persone scelte dallo spazio non lo confermano, secondo le [Regole di convalida](help:user.validation.overview). Solo allora salda il Suo saldo.
+- Se ha pagato più di quanto chiedeva una fattura, l'azienda può tenere il resto come Suo credito. Finché questo attende un'approvazione, il credito è nel Suo saldo ma non paga nulla; se il pagamento è rifiutato, il credito viene tolto. Dopo l'approvazione, l'azienda lo assegna a una delle Sue fatture.
 - Finché il pagamento attende, dice **In attesa di:** con i nomi. Se Lei è il proprietario e nessun altro può decidere, offre **Decidere da sé**, e la decisione viene registrata come presa da soli.
 - La data del pagamento non può essere nel futuro. **Si applica a** può arrivare fino a un mese avanti, per pagare in anticipo.
 
@@ -4267,11 +4268,11 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto fino a un orario, al totale più basso delle righe dello spazio.
 - Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
 - L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
-- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Se l’affitto è già su una fattura, quella fattura resta com’è: la domanda prima dell’annullamento la nomina, e **Stornare la fattura** apre una nota di credito solo per questo affitto. Uno spazio senza tariffa per quella durata non può essere affittato: l’attività lo dice, e **Fissare la tariffa** apre le sue tariffe d’affitto.
 - Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
-- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: spostarne o annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
+- Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
-- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per spostarlo o annullarlo. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
+- **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 ### Configurare un posto
 
@@ -7691,7 +7692,8 @@ Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
 - Ciò che resta del pagamento rimane come credito del cliente, e il foglio dice quanto.
 - Una fattura pagata in parte richiede una nota.
-- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede.
+- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.
+- Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.
 - Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)

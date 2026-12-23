@@ -12,6 +12,7 @@ import '../demo_money.dart';
 import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
 import 'demo_member_statement.dart';
+import 'demo_waiting_match.dart';
 
 /// #2591 — the demo's invoice reads, answered from one space's in-memory
 /// money store ([DemoMoney]); every other port of that space reads
@@ -45,6 +46,12 @@ class DemoInvoiceQueries implements InvoiceQueries {
   ) async => [
     for (final e in _m.usedPaymentCents.entries) (e.key, e.value),
   ];
+
+  @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => {
+    for (final id in _m.creditsMade.keys)
+      if (demoCreditWaits(_m, id)) id,
+  };
 
   @override
   Future<ReceiptDay?> creditReceiptDay({required String workspaceId, required String creditLedgerId}) async {
@@ -194,14 +201,16 @@ class DemoInvoiceQueries implements InvoiceQueries {
           label: '',
           amountCents: s.deskSupplementCents,
         ),
-      for (final entry in _m.ledger)
+      for (final entry in _m.ledger.followedBy(demoRentalsOfMonth(_m, memberId, period)))
         if (entry.memberId == memberId &&
             entry.period == period &&
             ((entry.kind == LedgerKind.charge &&
                     (entry.category == LedgerCategory.service ||
                         entry.category == LedgerCategory.package ||
                         entry.category == LedgerCategory.adjustment)) ||
+                // a credit a person assigns is no line of a month
                 (entry.kind == LedgerKind.credit &&
+                    entry.allocationMode == 'legacy' &&
                     (entry.category == LedgerCategory.payment ||
                         entry.category == LedgerCategory.expense ||
                         entry.category == LedgerCategory.adjustment))))

@@ -1920,6 +1920,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Su pago no es definitivo al enviarlo. Queda como «pendiente de validación» hasta que lo confirmen las personas que el espacio haya elegido, según lo definido en las <a href="#reglas-de-validaci%C3%B3n-dominio-por-dominio">Reglas de validación</a>. Solo entonces salda su saldo.</li>
+<li>Si pagó más de lo que pedía una factura, la empresa puede guardar el resto como saldo a su favor. Mientras eso espera una aprobación, el saldo a favor figura en su cuenta, pero no paga nada; si el pago se rechaza, se retira. Una vez aprobado, la empresa lo asigna a una de sus facturas.</li>
 <li>Mientras su pago espera, dice <strong>A la espera de:</strong> con los nombres. Si usted es el propietario y nadie más puede decidir, ofrece <strong>Decidirlo usted mismo</strong>, y la decisión queda registrada como tomada a solas.</li>
 <li>La fecha de su pago no puede estar en el futuro. <strong>Se aplica a</strong> puede llegar hasta un mes por adelantado, para pagar con antelación.</li>
 </ul>
@@ -3126,11 +3127,11 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler hasta una hora concreta, al total más bajo de las líneas del espacio.</li>
 <li>Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.</li>
 <li>El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.</li>
-<li>Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y <strong>Fijar la tarifa</strong> abre sus tarifas de alquiler.</li>
+<li>Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Si el alquiler ya está en una factura, esa factura queda como está: la pregunta antes de cancelar la nombra, y <strong>Abonar la factura</strong> abre un abono solo para este alquiler. Un espacio sin tarifa para esa duración no se puede alquilar: la tarea lo dice, y <strong>Fijar la tarifa</strong> abre sus tarifas de alquiler.</li>
 <li>Un espacio en una planta que usted alquila a otra persona es solo para miembros y no se puede alquilar a un cliente. Cuando no hay un contrato activo registrado, la tarea lo dice; quien puede gestionar las salas alquiladas sigue con <strong>Registrar el contrato</strong>, o con <strong>La planta es nuestra</strong> para marcar la planta como suya, lo que permite alquilar el espacio.</li>
-<li>Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: mover o cancelar una deja las demás. Un mes sin ese día toma su último día.</li>
+<li>Un alquiler repetido tiene como máximo 60 fechas. Cada una conserva su hora y es una reserva con su propio cargo: cancelar una deja las demás. Un mes sin ese día toma su último día.</li>
 <li>Solo se omiten las fechas ocupadas. Si una fecha se rechaza por otro motivo, por ejemplo porque falta una tarifa, no se reserva ninguna y el formulario la nombra. Una sede completa no se repite.</li>
-<li><strong>Próximos alquileres</strong> muestra los espacios alquilados a partir de ahora; toque uno para moverlo o cancelarlo. <strong>Tomamos en alquiler</strong>, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.</li>
+<li><strong>Próximos alquileres</strong> muestra los espacios alquilados a partir de ahora; toque uno para cancelarlo. Para otra hora u otro espacio, cancélelo y alquile de nuevo el espacio. <strong>Tomamos en alquiler</strong>, en la misma página, reúne lo que usted alquila a otros: el contrato del local y las plantas alquiladas.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Configurar un asiento <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span><span class="role role-admin">Administrador/a</span></div></header><div class="body"><p>Usted quiere que un asiento indique hacia dónde mira la silla, qué incluye y cuándo está fuera de servicio.</p>
 
@@ -5579,7 +5580,8 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>Lo que queda del pago se queda como saldo a favor del cliente, y la hoja dice cuánto.</li>
 <li>Una factura pagada en parte necesita una nota.</li>
-<li>Una conciliación puede esperar una segunda aprobación cuando una regla lo pide.</li>
+<li>Una conciliación puede esperar una segunda aprobación cuando una regla lo pide. Hasta entonces, el saldo a favor que guardó de un pago en exceso figura en la cuenta del cliente, pero no paga nada. Rechazar el pago retira ese saldo a favor y vuelve a abrir la factura.</li>
+<li>Una vez aprobada, una persona asigna ese saldo a favor a una factura; ninguna factura mensual lo descuenta por sí sola. Un pago cuyo saldo a favor ya paga una factura no se puede rechazar hasta que eso se deshaga.</li>
 <li>No se registra nada si algo cambió entretanto: la página vuelve a leer el pago y dice por qué.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.invoicing.open">Seguir una factura</a> · <a href="#la-p%C3%A1gina-de-un-cliente-y-su-estado-de-cuenta">La página de un cliente y su estado de cuenta</a></p>

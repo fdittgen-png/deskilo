@@ -31,6 +31,13 @@ abstract interface class InvoiceQueries {
   /// left of a payment.
   Future<List<(String, int)>> fetchConsumedPaymentIds(String workspaceId);
 
+  /// The account credits kept by a match that still waits for its approval:
+  /// each is on the account and pays nothing until then. The match's request
+  /// says whether it waits; for a person who may not read that request its
+  /// credit is not named here and counts as free. The server then refuses its
+  /// use (DKI12), which the app says in a sentence.
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId);
+
   /// The day the money of account credit [creditLedgerId] was received: of
   /// the payment whose match made it, followed back through any credit in
   /// between. Null when no match made the credit.

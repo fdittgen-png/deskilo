@@ -12,13 +12,14 @@ import '../../../../core/ui/app_snack.dart';
 import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
 import '../booking_trace_points.dart';
+import '../widgets/invoiced_rental_cancel.dart';
 import '../widgets/reservation_detail_sheet.dart'
     show ownBookingRemovalOf, requestBookingDeletion;
 import 'seat_action_scope.dart';
 import 'seat_tap_features.dart';
 
 /// My own booking [mine] on [seat], acted on through the context it was opened
-/// in (#4157).
+/// in (#4157). Cancelling a rental that is on an invoice is asked about first.
 Future<void> openMySeat(
   SeatActionScope scope,
   Seat seat,
@@ -66,6 +67,8 @@ Future<void> openMySeat(
     await requestBookingDeletion(context, ref, mine, bound: bound);
     return;
   }
+  final goAhead = await askBeforeCancelling(context, mine, cancelling: action == MySeatAction.cancel);
+  if (goAhead == null || !context.mounted) return;
   // #1881 — the attempt before the command, its real answer after.
   final command = myReservationCommand(action);
   final recorded = command == null
@@ -101,5 +104,7 @@ Future<void> openMySeat(
     return;
   }
   // #4157 — a later switch does not make its answer the new context's.
-  if (context.mounted && await bound.isCurrent()) invalidateBookingData(ref);
+  if (!context.mounted || !await bound.isCurrent()) return;
+  invalidateBookingData(ref);
+  goAhead.cancelled();
 }

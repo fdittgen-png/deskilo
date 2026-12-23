@@ -6675,6 +6675,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billInvoiceTotal => 'Rechnungsbetrag';
 
   @override
+  String get billInvoicedSeparately => 'Separat in Rechnung gestellt';
+
+  @override
+  String get billInvoicedSeparatelyHint =>
+      'Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.';
+
+  @override
   String get billMonthDocuments => 'Belege dieses Monats';
 
   @override
@@ -6682,6 +6689,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billNoPlan => 'Sie haben keinen Tarif';
+
+  @override
+  String billOnInvoiceNumber(String number) {
+    return 'Auf Rechnung $number';
+  }
 
   @override
   String get billOpenPositions => 'Offene Posten';
@@ -40216,6 +40228,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Vorgang wird für Ihr Land in dem in den Einstellungen erklärten Fall nicht unterstützt: Es wurde nichts nummeriert und nichts angenommen.';
 
   @override
+  String refusalCreditAlreadyUsed(String number) {
+    return 'Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung $number. Machen Sie das zuerst rückgängig.';
+  }
+
+  @override
+  String get refusalCreditAwaitsApproval =>
+      'Dieses Guthaben wartet auf die Genehmigung seiner Zahlung. Genehmigen Sie diese Zahlung zuerst oder lehnen Sie sie ab.';
+
+  @override
   String get refusalCurrencyWithdrawn =>
       'Diese Währung wurde abgeschafft und ist kein gesetzliches Zahlungsmittel mehr. Wählen Sie die heute gültige Währung.';
 
@@ -41486,6 +41507,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reminderTitle => 'Bald einchecken';
+
+  @override
+  String get rentalCancelCredit => 'Rechnung gutschreiben';
+
+  @override
+  String get rentalCancelCreditHint =>
+      'Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.';
+
+  @override
+  String rentalCancelOnInvoice(String number) {
+    return 'Diese Reservierung steht auf Rechnung $number. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.';
+  }
+
+  @override
+  String rentalCancelledOnInvoice(String number) {
+    return 'Storniert, auf Rechnung $number';
+  }
+
+  @override
+  String get rentalLineHint =>
+      'Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.';
+
+  @override
+  String rentalLinesTakenOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.',
+      one: 'Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rentalOnInvoiceRefused(String place, String day, String number) {
+    return '$place vom $day steht auf Rechnung $number.';
+  }
+
+  @override
+  String get rentalsCancelledUnread =>
+      'Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.';
 
   @override
   String get repartitionAction => 'Ausgabe verteilen';
@@ -51656,6 +51719,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'eine Menge über null mit höchstens sechs Nachkommastellen';
 
   @override
+  String get standaloneFieldRental =>
+      'diese Vermietung gehört nicht zu diesem Kunden. Entfernen Sie die Zeile';
+
+  @override
+  String get standaloneFieldRentalCancelled =>
+      'diese Vermietung wurde storniert. Entfernen Sie die Zeile';
+
+  @override
+  String get standaloneFieldRentalTwice =>
+      'diese Vermietung steht auch in einer anderen Zeile. Entfernen Sie eine der beiden';
+
+  @override
   String get standaloneFieldService =>
       'eine Leistung des Katalogs, die angeboten wird';
 
@@ -51898,6 +51973,21 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$countString Pauschalen',
       one: '$countString Pauschale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitHalfDaysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Halbtage',
+      one: '$countString Halbtag',
     );
     return '$_temp0';
   }

@@ -24,11 +24,12 @@ LedgerEntry _pay(
   String member = 'anna',
   int cents = 12000,
   String period = '2026-03',
+  LedgerCategory category = LedgerCategory.payment,
 }) => LedgerEntry(
   id: id,
   memberId: member,
   kind: LedgerKind.credit,
-  category: LedgerCategory.payment,
+  category: category,
   amountCents: cents,
   description: 'Transfer',
   period: period,
@@ -62,6 +63,7 @@ class _Repo extends DemoMoney {
   int workspaceReads = 0;
   int memberReads = 0;
   List<(String, int)> junction = [];
+  Set<String> waiting = {};
 
   @override
   DemoMemberAccountQueries get accountQueries => _accountQueries;
@@ -100,6 +102,9 @@ class _RepoInvoiceQueries extends DemoInvoiceQueries {
   Future<List<(String, int)>> fetchConsumedPaymentIds(
     String workspaceId,
   ) async => _o.junction;
+
+  @override
+  Future<Set<String>> fetchWaitingCreditIds(String workspaceId) async => _o.waiting;
 }
 
 class _Moves implements CreditMoveRepository {
@@ -192,11 +197,42 @@ void main() {
     final use = paymentUseOf(
       junction: [('a', 100), ('a', 200), ('b', 1000)],
       moved: {'m'},
+      waiting: const {'w'},
     );
     expect(use.remainingOf(_pay('free', cents: 1000)), 1000);
     expect(use.remainingOf(_pay('a', cents: 1000)), 700);
     expect(use.remainingOf(_pay('b', cents: 1000)), 0);
     expect(use.remainingOf(_pay('m', cents: 1000)), 0);
+    expect(use.remainingOf(_pay('w', cents: 1000)), 1000, reason: 'it waits, and it is on the account');
+  });
+
+  test('a credit that waits for an approval is in the balance and is offered '
+      'nowhere; once approved it is offered', () async {
+    repo.ledger.addAll([
+      _pay('kept', cents: 3000, category: LedgerCategory.adjustment),
+      _pay('benkept', member: 'ben', cents: 3000, category: LedgerCategory.adjustment),
+      _pay('benpaid', member: 'ben', cents: 5000),
+    ]);
+    repo.waiting = {'kept', 'benkept'};
+    final receivables = [_inv('a1'), _inv('b1', customer: 'ben')];
+    final c = container();
+    var money = await read(c);
+    expect(money.creditOf('anna'), {'EUR': 3000}, reason: 'the balance counts it');
+    expect(money.creditOf('ben'), {'EUR': 8000});
+    expect(money.holdersAmong(receivables), {'ben'}, reason: 'anna has nothing to assign');
+    expect(money.toMatch(receivables).map((r) => r.payment.id), ['benpaid']);
+    TodoKind? todo(Receivable r) =>
+        todoKindOf(r, ReminderMode.byHand, holdsUnassigned: money.holdersAmong(receivables));
+    expect(todo(receivables.first), isNot(TodoKind.matchPayments));
+    expect(todo(receivables.last), TodoKind.matchPayments);
+
+    repo.waiting = {};
+    c.invalidate(unassignedMoneyProvider);
+    money = await read(c);
+    expect(money.creditOf('anna'), {'EUR': 3000});
+    expect(money.holdersAmong(receivables), {'anna', 'ben'});
+    expect(money.toMatch(receivables).map((r) => r.payment.id).toSet(), {'kept', 'benkept', 'benpaid'});
+    expect(todo(receivables.first), TodoKind.matchPayments);
   });
 
   test('one read of the workspace ledger for fifty customers, and a '
