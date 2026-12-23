@@ -139,13 +139,11 @@ void main() {
       final entry = _key('customer-rentals-c-1');
       Finder within(String text) => find.descendant(of: entry, matching: find.text(text));
       expect(within('Atelier Plume'), findsOneWidget);
-      if (width == 390) {
-        expect(within('2 rentals · €120.00 incl. VAT'), findsOneWidget);
-      } else {
-        expect(within('2 rentals'), findsOneWidget);
-        expect(within('€120.00 incl. VAT'), findsOneWidget);
-        expect(tester.getSize(entry).height, lessThan(80), reason: 'one row');
-      }
+      expect(within('2 rentals · €120.00 incl. VAT'), findsOneWidget);
+      final button = tester.getRect(_key('customer-rentals-invoice-c-1'));
+      final name = tester.getRect(within('Atelier Plume'));
+      // the card has its button below the words, the row beside them
+      expect(button.top >= name.bottom, width == 390);
       // every rental of the other customer is still to come
       expect(_key('customer-rentals-c-2'), findsNothing);
       expect(tester.takeException(), isNull);
@@ -167,8 +165,8 @@ void main() {
 
   testWidgets('two customers are two entries, and without VAT the amount stands alone', (tester) async {
     await _pump(tester, _Charges([_rental('1', 'Studio Nord', vat: 0), _rental('2', 'Atelier Plume')]));
-    expect(find.descendant(of: _key('customer-rentals-c-2'), matching: find.text('€60.00')), findsOneWidget);
-    expect(find.descendant(of: _key('customer-rentals-c-1'), matching: find.text('€60.00 incl. VAT')), findsOneWidget);
+    expect(find.descendant(of: _key('customer-rentals-c-2'), matching: find.text('1 rental · €60.00')), findsOneWidget);
+    expect(find.descendant(of: _key('customer-rentals-c-1'), matching: find.text('1 rental · €60.00 incl. VAT')), findsOneWidget);
   });
 
   for (final width in [390.0, 1440.0]) {
@@ -211,8 +209,7 @@ void main() {
       _rental('3', 'Studio Nord'),
     ]);
     await _pump(tester, charges, path: '/customer', width: 768);
-    expect(find.text('1 rental'), findsOneWidget);
-    expect(find.text('€60.00 incl. VAT'), findsOneWidget);
+    expect(find.text('1 rental · €60.00 incl. VAT'), findsOneWidget);
     await tester.tap(_key('customer-rentals-invoice-c-1'));
     await tester.pumpAndSettle();
     expect(find.text('/invoicing/standalone/new?customer=c-1&rental=due'), findsOneWidget);
