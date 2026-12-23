@@ -10,10 +10,17 @@
 --     the price of its service (session_prices_follow), both only while nobody booked it.
 --   * A booked session follows the answer given with the change: kept, it stays as it was booked and is named in
 --     "affected"; moved, it goes with the people in it, at the price they booked; cancelled, it goes without them.
+--   * A session that leaves its course with people in it keeps no price, so that they owe nothing more; it is remembered
+--     (sessions.left_course_booked), and session_book_core takes a new booking of it once it has the price of its service.
 --   * A session that has begun is left in what it was given as.
 --   * The sessions of entries changed earlier follow when the timetable is next made, as every other change does.
 
--- restates 1296: 21 of 202 lines change
+-- audience: all row readers (that a session left its course while booked is as readable as its course and its price)
+alter table public.sessions add column left_course_booked boolean not null default false;
+-- the stamp trigger rebuilds a row from its compiled form; recompile it now that sessions has a new column
+alter function public.system_columns_stamp() cost 100;
+
+-- restates 1296: 23 of 204 lines change
 CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -143,7 +150,9 @@ begin
                      set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
                          starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
                          buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
-                         capacity = e.capacity, course_series_id = v_series, state = 'scheduled', state_reason = null,
+                         capacity = e.capacity, course_series_id = v_series,
+                         left_course_booked = v_series is null and (left_course_booked or (course_series_id is not null and v_booked)),
+                         state = 'scheduled', state_reason = null,
                          entry_revision = e.revision, wall_note = w.note, revision = revision + 1
                    where id = s.id
                   returning * into s;
@@ -217,5 +226,24 @@ begin
 end;
 $function$;
 revoke execute on function public.session_generate(uuid, date, text) from public, anon, authenticated;
+
+-- A session that left its course with people in it has no price until the last of them has gone: a new booking waits for it.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.session_book_core(uuid, uuid, uuid, boolean, boolean, timestamptz, boolean)'::regprocedure);
+  v_old text := $o$  if not p_at_door and public.session_join_mode(v_s) = 'request'$o$;
+begin
+  if (length(v_def) - length(replace(v_def, v_old, ''))) / length(v_old) <> 1 then
+    raise exception 'session_book_core anchor is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute replace(v_def, v_old, $n$  -- it left its course with people in it, who owe nothing more: its price comes when the last of them has gone
+  if v_s.left_course_booked and v_s.course_series_id is null and v_s.offered_price_minor is null
+     and exists (select 1 from public.services sv where sv.workspace_id = p_workspace_id and sv.id = v_s.service_id
+                                                    and sv.offered_as = 'class' and sv.price_cents > 0) then
+    perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this session has no price yet');
+  end if;
+$n$ || v_old);
+end
+$patch$;
 
 select public.set_deskilo_schema_version(1322);

@@ -129,7 +129,9 @@ begin
                      set service_id = e.service_id, practitioner_id = v_practitioner, room_id = v_room,
                          starts_at = w.instant, ends_at = w.instant + make_interval(mins => e.duration_minutes),
                          buffer_before_minutes = e.buffer_before_minutes, buffer_after_minutes = e.buffer_after_minutes,
-                         capacity = e.capacity, course_series_id = v_series, state = 'scheduled', state_reason = null,
+                         capacity = e.capacity, course_series_id = v_series,
+                         left_course_booked = v_series is null and (left_course_booked or (course_series_id is not null and v_booked)),
+                         state = 'scheduled', state_reason = null,
                          entry_revision = e.revision, wall_note = w.note, revision = revision + 1
                    where id = s.id
                   returning * into s;

@@ -4,7 +4,7 @@
 -- A booked session follows the answer the person gives (keep, move, cancel), one that has begun stays as it was, and the
 -- timetable made again changes nothing. Rolled back.
 begin;
-select plan(34);
+select plan(44);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009731' || lpad(n::text, 4, '0'))::uuid;
@@ -199,6 +199,30 @@ select is(pg_temp.counted(704, 604), '4 in it, 4 free of a price, 4 in all', 'an
 select is(jsonb_array_length(pg_temp.turn(705, 301, null, 'keep') -> 'affected'), 4, 'Theo booked the course: all four are named');
 select is(pg_temp.counted(705, 605), '4 in it, 4 free of a price, ' || (select count(*) from public.sessions
             where entry_id = pg_temp.u(705) and state = 'scheduled') || ' in all', 'and stay in it as he booked them');
+
+select is(jsonb_array_length(pg_temp.turn(705, 301, null, 'move') -> 'moved'), 4, 'moved: all four are named');
+select is(pg_temp.course_of(pg_temp.s(705, 0)) || ', ' || pg_temp.price(pg_temp.s(705, 0)) || ', '
+          || pg_temp.booking_of(4, pg_temp.s(705, 0)), 'no course, no price -, booked', 'they are classes, and he keeps his places as agreed');
+select is((select count(*)::int from public.session_bookings b where b.member_id = pg_temp.u(204) and b.state = 'booked'
+             and public.session_place_open_minor(b.id) is not null), 0, 'he owes nothing for them');
+select is(pg_temp.f(pg_temp.book(2, 1030, pg_temp.s(705, 0)), 'state'), 'DKO08 not_bookable', 'a new booking waits until the class has its price');
+select is(pg_temp.f(pg_temp.run_as(1, format('select public.book_session_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
+    pg_temp.s(705, 0), pg_temp.u(202))), 'state'), 'DKO08 not_bookable', 'at the desk too');
+do $$ begin
+  perform pg_temp.cancel(4, 1032, pg_temp.s(705, 0));
+  perform pg_temp.generate(705);
+end $$;
+select is(pg_temp.price(pg_temp.s(705, 0)), '1800 EUR', 'once he cancels, the class has its price');
+select is(pg_temp.f(pg_temp.book(3, 1033, pg_temp.s(705, 0)), 'state'), 'DKO03 nothing_to_take', 'Lena has nothing that pays it');
+select is(pg_temp.f(pg_temp.book(2, 1034, pg_temp.s(705, 0)), 'state'), 'booked', 'Camille books it');
+select is(pg_temp.left_on(2), 9, 'from her pass');
+-- a class that was never in a course and was booked while it was free is booked as before
+do $$ begin
+  update public.sessions set offered_price_minor = null, currency = null where id = pg_temp.s(702, 0);
+  insert into public.session_bookings (workspace_id, session_id, member_id, state) values
+    (pg_temp.u(101), pg_temp.s(702, 0), pg_temp.u(204), 'booked');
+end $$;
+select is(pg_temp.f(pg_temp.book(3, 1035, pg_temp.s(702, 0)), 'state'), 'booked', 'and one never in a course is booked as before');
 
 -- ── a session that has begun ──
 select is(pg_temp.turn(706, 303, 606, 'keep') ->> 'error', null, 'a class given today becomes a course');
