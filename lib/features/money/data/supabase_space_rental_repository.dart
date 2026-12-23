@@ -206,16 +206,22 @@ class SupabaseSpaceRentalRepository
       params: {..._seriesParams(ask), 'p_request_id': requestId, 'p_customer_id': customerId},
     );
     final r = JsonReader.of(answer, context: 'rental series');
+    final reservations = [
+      for (final row in r.requiredList('reservations'))
+        if (JsonReader.of(row, context: 'rental series booking') case final b)
+          (reservationId: b.string('reservation_id'), startsAt: b.dateTime('starts_at')),
+    ];
     return (
-      booked: r.requiredList('reservations').length,
+      booked: reservations.length,
+      reservations: reservations,
       taken: [for (final day in r.requiredList('taken')) DateTime.parse('$day')],
       amountCents: r.integer('amount_cents'),
     );
   }
 
   @override
-  Future<void> rentSite(SiteRental ask) async {
-    await _client.rpc<Object?>('site_rental_book_v1', params: {
+  Future<List<String>> rentSite(SiteRental ask) async {
+    final answer = await _client.rpc<Object?>('site_rental_book_v1', params: {
       'p_workspace_id': ask.workspaceId,
       'p_request_id': ask.requestId,
       'p_customer_id': ask.customerId,
@@ -224,5 +230,6 @@ class SupabaseSpaceRentalRepository
       'p_ends_at': ask.to.toUtc().toIso8601String(),
       'p_levels': ask.prices,
     });
+    return [for (final id in JsonReader.of(answer, context: 'site rental').requiredList('reservations')) '$id'];
   }
 }

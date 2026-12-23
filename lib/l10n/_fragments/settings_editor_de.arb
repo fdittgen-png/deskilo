@@ -28,11 +28,11 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Tage bis zur ersten Mahnung",
+  "settingLabelDunningFirstAfterDays": "Tage zum Bezahlen vor der ersten Mahnung",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
-  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, bis eine erste Mahnung vorgeschlagen wird und bis eine Rechnung ohne Zahlungsfrist fällig wird.",
+  "settingHintDunningFirstAfterDays": "Tage nach der Ausstellung, nach denen eine Rechnung ohne Zahlungsfrist fällig ist. Die erste Mahnung wird am Tag danach vorgeschlagen.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },

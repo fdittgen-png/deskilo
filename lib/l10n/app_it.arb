@@ -946,6 +946,7 @@
   "@attentionFileVatReturns": {
     "description": "What needs you: the line for VAT returns saved and not filed"
   },
+  "attentionInvoiceRentals": "{count, plural, one{Fatturare gli affitti di {count} cliente} other{Fatturare gli affitti di {count} clienti}}",
   "attentionIssue": "{count, plural, one{Fatturare il mese a 1 membro} other{Fatturare il mese a {count} membri}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue"
@@ -1004,6 +1005,7 @@
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
   },
+  "attentionRentalsUnread": "Non è stato possibile leggere gli affitti da fatturare",
   "attentionReorderStock": "{count, plural, one{Ordinare {count} articolo al punto di riordino} other{Ordinare {count} articoli al punto di riordino}}",
   "@attentionReorderStock": {
     "description": "What needs you: the line for goods at or below their reorder point, to order"
@@ -7705,7 +7707,7 @@
   "dunningAutomaticHint": "Una volta al giorno, le fatture oltre la scadenza registrata passano da sole al livello di sollecito successivo — per l'importo ancora dovuto, mai mentre un pagamento è in attesa o la fattura è sospesa. Le fatture senza scadenza registrata restano a Lei. Disattivato: invia Lei ogni sollecito.",
   "dunningBetweenDays": "Giorni tra i solleciti",
   "dunningDueChip": "Sollecito {level} da inviare",
-  "dunningFirstAfterDays": "Giorni fino al primo promemoria",
+  "dunningFirstAfterDays": "Giorni per pagare prima del primo promemoria",
   "dunningLevels": "Numero di livelli di sollecito",
   "dunningSaved": "Regole di sollecito salvate.",
   "dunningSettingsTitle": "Regole di sollecito",
@@ -14335,6 +14337,7 @@
   "@invoicingSourceReminders": {
     "description": "#3587 a source name"
   },
+  "invoicingSourceRentals": "L’elenco degli affitti da fatturare",
   "invoicingSourceToInvoice": "Il mese da fatturare",
   "@invoicingSourceToInvoice": {
     "description": "#3587 a source name"
@@ -14455,6 +14458,7 @@
     "description": "#3587 status"
   },
   "invoicingSummaryToReview": "{count, plural, =0{niente da controllare} one{1 da controllare} other{{count} da controllare}}",
+  "invoicingSummaryUnread": "lettura incompleta",
   "invoicingTodo": "Da fare",
   "@invoicingTodo": {
     "description": "#3587 the To do card's heading"
@@ -14817,6 +14821,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "In attesa del pagamento di {name}: {amount} — scade oggi",
   "journeyIssuerRefunds": "Nota di credito — rimborsi {amount} a {name} e lo registri",
   "@journeyIssuerRefunds": {
     "placeholders": {
@@ -14875,6 +14880,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Tocca a Lei: paghi {amount} — scade oggi",
   "journeyMemberRefund": "Lo spazio le deve {amount} — niente da pagare",
   "@journeyMemberRefund": {
     "placeholders": {
@@ -17742,7 +17748,7 @@
   "moneyOpenInvoicesTitle": "Fatture aperte",
   "moneyOverage": "{count, plural, one{Eccedenza (1 mezza giornata extra)} other{Eccedenza ({count} mezze giornate extra)}}",
   "moneyOverdueBanner": "{count, plural, one{1 scaduta} other{{count} scadute}} — {amount} da regolare",
-  "moneyOverdueBy": "{days, plural, =0{Scade oggi} one{Scaduta da 1 giorno} other{Scaduta da {days} giorni}}",
+  "moneyOverdueBy": "{days, plural, one{Scaduta da 1 giorno} other{Scaduta da {days} giorni}}",
   "moneyPayNow": "Paga ora",
   "moneyPaymentDateLabel": "Data del pagamento",
   "moneyPaymentPending": "Pagamento inviato — in attesa di conferma.",
@@ -22455,6 +22461,7 @@
     "description": "#1922 reminder evidence: reminderStatusUnknown"
   },
   "reminderTitle": "Check-in a breve",
+  "rentOutAndInvoice": "Affitta e fattura",
   "rentalCancelCredit": "Stornare la fattura",
   "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
   "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
@@ -22463,6 +22470,13 @@
   "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
   "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
   "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura.",
+  "rentalsDueCount": "{count, plural, one{{count} affitto} other{{count} affitti}}",
+  "rentalsDueInvoice": "Fattura",
+  "rentalsDueWithVat": "{amount} IVA inclusa",
+  "rentalsGone": "{count, plural, one{Manca un noleggio: nel frattempo è stato fatturato o annullato.} other{Mancano {count} noleggi: nel frattempo sono stati fatturati o annullati.}}",
+  "rentalsNoneLeft": "Nessun noleggio è più in attesa di fattura: nel frattempo sono stati fatturati o annullati.",
+  "rentalsTakeOver": "{count, plural, one{{amount} non ancora fatturati (1 noleggio): includere} other{{amount} non ancora fatturati ({count} noleggi): includere}}",
+  "rentalsToInvoiceUnread": "Non è stato possibile leggere i noleggi non ancora fatturati.",
   "repartitionAction": "Ripartisci una spesa",
   "repartitionAmount": "Importo totale",
   "repartitionAmountLabel": "Importo",
@@ -24223,6 +24237,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Può essere affittata ai clienti",
   "roomRentEdit": "Modificare la locazione",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24248,6 +24263,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "Affittare ai clienti",
+  "roomRentFieldCustomersHelp": "Può allora affittare questa sala ai Suoi clienti. Controlli prima il Suo contratto: è il contratto a dire se il locatore lo permette. Questa opzione non mostra la sala a nessuno e non permette a nessuno di prenotarla da sé.",
   "roomRentFieldEntryFee": "Tariffa per mezza giornata per {name} (vuoto: la tariffa generale)",
   "roomRentFieldFee": "Tariffa per mezza giornata per un membro (facoltativa)",
   "@roomRentFieldFee": {
@@ -26072,7 +26089,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione prima che venga proposto un primo sollecito e prima della scadenza di una fattura senza termine di pagamento.",
+  "settingHintDunningFirstAfterDays": "Giorni dopo l'emissione in cui scade una fattura senza termine di pagamento. Il primo sollecito viene proposto il giorno dopo.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -26450,7 +26467,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Giorni prima di un primo sollecito",
+  "settingLabelDunningFirstAfterDays": "Giorni per pagare prima del primo sollecito",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -27158,7 +27175,7 @@
   "setupGrowNumberingNothingTaken": "Solo un'anteprima: un numero viene preso quando si emette una fattura, mai prima.",
   "setupGrowNumberingPreviewNote": "La Sua prossima fattura riporterà il numero",
   "setupGrowRemindersAuto": "L'app invia ogni promemoria da sola una volta al giorno, per l'importo ancora dovuto.",
-  "setupGrowRemindersFirst": "Promemoria 1: {days} giorni dopo la fattura, una volta scaduto il termine di pagamento.",
+  "setupGrowRemindersFirst": "Promemoria 1: una volta trascorsi i {days} giorni per pagare.",
   "setupGrowRemindersManual": "Lei invia ogni promemoria personalmente; l'app mostra quando ne è dovuto uno.",
   "setupGrowRemindersNext": "Promemoria {level}: {days} giorni dopo il precedente.",
   "setupGrowRemindersNoTerms": "Non sono ancora scritte condizioni di pagamento: la lettera non ne cita nessuna.",
@@ -27880,6 +27897,7 @@
   "spaceRentalNoMatch": "Nessuno spazio con questo nome.",
   "spaceRentalNoPlaces": "Non ha ancora uno spazio da affittare. Aggiunga prima un piano alla sua pianta.",
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalOpenRentedRooms": "Aprire le sale in affitto",
   "spaceRentalOwnFloor": "Il piano è nostro",
   "spaceRentalPageHint": "Affitti uno spazio, un piano o un’intera sede a un cliente e veda il prezzo prima di confermare.",
   "spaceRentalPageTitle": "Spazi e affitti",
@@ -27905,7 +27923,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Si può affittare al massimo {count} data in una volta.} other{Si possono affittare al massimo {count} date in una volta.}} Scelga un ultimo giorno più vicino.",
   "spaceRentalRepeatUntil": "Ultimo giorno",
   "spaceRentalRepeats": "Si ripete",
-  "spaceRentalRoomMembersOnly": "{place} si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.",
+  "spaceRentalRoomNotOpen": "{place} si trova su un piano che Lei prende in affitto da altri, e non è aperto a questo cliente. Chi gestisce le sale in affitto può cambiarlo.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} data affittata} other{{count} date affittate}} a {customer}; il prezzo di ciascuna è addebitato sul suo conto.",
   "spaceRentalSeriesLeftOut": "Non prenotate, lo spazio è occupato: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} Nessuna data è stata prenotata.",
