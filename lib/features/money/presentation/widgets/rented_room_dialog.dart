@@ -17,6 +17,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/room_rental.dart';
 import '../../providers/room_rental_providers.dart';
+import '../../providers/space_rental_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'premises_lease_dialogs.dart';
 import 'room_audience_fees.dart';
@@ -80,6 +81,7 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
   late DateTime? _until = widget.rental?.availableUntil;
   late var _status = widget.rental?.status ?? RoomRentalStatus.draft;
   late var _all = widget.rental?.audienceAll ?? false;
+  late var _toCustomers = widget.rental?.openToCustomers ?? false;
   late final Set<String> _roleIds = {
     for (final e in widget.rental?.audience ?? const <RoomAudienceEntry>[])
       if (e.roleId != null) e.roleId!,
@@ -167,6 +169,8 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
       costCents: cost,
       revision: r?.revision ?? 0,
       audienceAll: _all,
+      // not asked, not changed: a business that switched the rentals off keeps what its lease says
+      openToCustomers: ref.read(rentsToCustomersProvider) ? _toCustomers : null,
       // The roles, plans and members are the pickers'; a half-day fee for
       // one of them is its field's; other units are kept as they are.
       audience: _entries,
@@ -310,6 +314,14 @@ class _RentedRoomDialogState extends ConsumerState<_RentedRoomDialog> {
                 workspaceId: widget.workspaceId,
                 entries: _entries,
                 controllerFor: _entryFee,
+              ),
+            if (ref.watch(rentsToCustomersProvider))
+              AppSwitchRow(
+                key: const ValueKey('room-rent-customers'),
+                title: l10n.roomRentFieldCustomers,
+                subtitle: l10n.roomRentFieldCustomersHelp,
+                value: _toCustomers,
+                onChanged: (v) => _edit(() => _toCustomers = v),
               ),
             if (_invalid)
               Padding(

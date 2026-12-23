@@ -2940,11 +2940,13 @@ The space rents rooms from a lessor, and you want members to book them only whil
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
-5. Set the **Status** to **Active: bookable** and tap **Save**.
+5. To rent the room on to your customers, switch on **Rent out to customers**. The switch is there when the space rents places out to customers. Check your lease first: whether the lessor allows it is a matter of the lease.
+6. Set the **Status** to **Active: bookable** and tap **Save**.
 
 **Good to know**
 
 - A rented room can be booked only inside its rental period, and only by the people you chose. Nobody else sees it.
+- **Rent out to customers** shows the room to nobody and lets nobody book it themselves: only whoever rents places out books it for a customer, inside the rental period. Switched off again, the rentals already booked stay; new ones are refused.
 - While the status is **Draft: not bookable**, nobody can book it. Once the rental **Ended**, the room is not bookable again until a new rental starts.
 - The monthly cost appears in **Commitments**, to be matched to the lessor's bills.
 - Managing rented rooms needs **Manage sites and edit the floor plan**; the space must have **Rented rooms** switched on.
@@ -4260,7 +4262,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
 5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
 6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
-7. Tap **Rent out**.
+7. Tap **Rent out**. With **Rent out and invoice** the place is rented out in the same way, and a new invoice for this customer opens with the rental.
 
 **Good to know**
 
@@ -4269,9 +4271,10 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
-- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 ### Set up a seat
@@ -7521,6 +7524,7 @@ You open Invoicing and see what you are owed, what to do next and every customer
 
 **Good to know**
 
+- A customer with rentals up to today that are on no invoice has an entry of their own under **To do**: their name, the number of rentals, the amount and **Invoice**. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.
 - A credit note the business owes is never counted as owed to you: it waits in **Pay out refunds**.
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.

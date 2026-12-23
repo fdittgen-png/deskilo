@@ -131,7 +131,7 @@ You rent a level, an office, a table or a seat of your business to a company tha
 4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
 5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.
 6. To rent the place again every week or month, choose **Weekly** or **Monthly** under **Repeats**, and the **Last day**. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.
-7. Tap **Rent out**.
+7. Tap **Rent out**. With **Rent out and invoice** the place is rented out in the same way, and a new invoice for this customer opens with the rental.
 
 **Good to know**
 
@@ -140,9 +140,10 @@ You rent a level, an office, a table or a seat of your business to a company tha
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and **Credit the invoice** opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.
-- A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
+- A place on a floor you rent from someone else is rented to a customer only when its lease says so, with **Rent out to customers**. If it does not, the task says so, and whoever may manage the rented rooms goes on with **Open the rented rooms**. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with **Record the lease**, or with **It is our own floor** to mark the floor as yours, which makes the place rentable.
 - A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.
 - Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.
+- With **Rent out and invoice**, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under **To do** in [Invoicing](app:/invoices).
 - **Rentals to come** lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. **We rent**, on the same page, holds what you rent from others: the premises lease and the rented floors.
 
 <!-- anchor: user.space.editor.seat -->

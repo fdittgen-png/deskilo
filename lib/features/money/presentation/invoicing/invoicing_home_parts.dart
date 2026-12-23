@@ -87,6 +87,7 @@ class InvoicingFailedSource extends ConsumerWidget {
       InvoicingSource.toInvoice => l.invoicingSourceToInvoice,
       InvoicingSource.declarations => l.invoicingSourceDeclarations,
       InvoicingSource.rules => l.dunningSettingsTitle,
+      InvoicingSource.rentals => l.invoicingSourceRentals,
     };
     return DecoratedBox(
       key: ValueKey('invoicing-failed-${source.name}'),

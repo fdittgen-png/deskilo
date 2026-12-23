@@ -8,6 +8,7 @@
 // none of them (as overview_today_wiring.dart does for the Today cards).
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../features/workspace/providers/attention_changes.dart';
 import '../features/workspace/providers/attention_sources.dart';
 import '../features/workspace/providers/workspace_attention_sources.dart';
 import 'attention_sources/event_attention_source.dart';
@@ -32,4 +33,33 @@ final List<Override> attentionFromFeatures = [
     ...installationAttentionSources,
     ...yoursAttentionSources,
   ]),
+  attentionTablesProvider.overrideWithValue(_attentionTables),
 ];
+
+/// The tables that touch a source beyond those its own reads are declared
+/// for, by the source's id: what the menu's count reads again after a change
+/// of one of them.
+///
+/// A source that is neither here nor reads something a table invalidates (the
+/// inbox of e-invoices, the stock counts, the requests about a person's data)
+/// has no change feed: the count takes its new answer from the Overview and
+/// from What needs you, and reads it itself after changes that may have been
+/// missed.
+const _attentionTables = {
+  // the row of the business says both
+  'features': {'workspaces'},
+  'language': {'workspaces'},
+  // money received and not yet assigned to an invoice
+  'invoicing': {'ledger_entries'},
+  // a rental made, cancelled, or taken by an invoice
+  'rentals': {'reservations', 'invoices'},
+  'reversals': {'payment_intents'},
+  // a place paid and a line matched are both booked as an entry
+  'openClassPlaces': {'ledger_entries'},
+  'bankLines': {'ledger_entries'},
+  'myDocuments': {'invoices'},
+  // the notice that an item runs low is an event
+  'stockLow': {'events'},
+  // somebody not known to the person yet opened a conversation with them
+  'messageRequests': {'conversations', 'conversation_participants'},
+};

@@ -67,6 +67,9 @@ DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
 /// (demo_space_stores.dart): a switch of persona rebuilds this scope and
 /// reaches the same stores again (#3865).
 List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
+  // The rentals stand before the first page is drawn: laid down when a page first asks for them, the occupancy and the
+  // calendar would say one figure before that page and another after it.
+  demoSpaceRentals(fixture, DemoSpaceKey.home);
   final stores = fixture.stores;
   final DemoSpaces<DemoPurchasing> buying = demoMapSpaces(stores, (s) => s.buying);
   final DemoSpaces<DemoSpaceBooks> figures = demoMapSpaces(stores, (s) => s.figures);

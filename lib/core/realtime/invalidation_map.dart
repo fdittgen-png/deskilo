@@ -18,7 +18,9 @@ class TableInvalidation {
 
 /// Emitted by the sync layer instead of a table name when events may
 /// have been MISSED (channel re-joined after an error, app resumed):
-/// the receiver refreshes every mapped table instead of one.
+/// the receiver refreshes every mapped table instead of one, and what a
+/// feature declared for this signal itself: caches no single table may
+/// refresh, which must still not outlive changes nobody heard of.
 const kResyncSignal = '*';
 
 

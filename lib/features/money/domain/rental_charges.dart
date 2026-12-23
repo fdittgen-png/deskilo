@@ -45,6 +45,17 @@ class RentalToInvoice {
   final String currency;
 }
 
+/// Those of [rentals] that are invoiced now: the ones that began on or before [today], the business's own day. Later dates of
+/// a repeated rental stay for a later invoice. [dayOf] answers the business's day of an instant.
+List<RentalToInvoice> rentalsDue(
+  Iterable<RentalToInvoice> rentals, {
+  required DateTime today,
+  required DateTime Function(DateTime instant) dayOf,
+}) => [
+  for (final r in rentals)
+    if (!dayOf(r.startsAt).isAfter(today)) r,
+];
+
 /// A rental that is on an issued invoice, and what became of both since.
 class RentalOnInvoice {
   const RentalOnInvoice({
