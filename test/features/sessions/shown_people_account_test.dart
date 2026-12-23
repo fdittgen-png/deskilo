@@ -9,13 +9,30 @@ import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/core/session/session_source.dart';
 import 'package:deskilo/core/state/keeps_shown_people.dart';
 import 'package:deskilo/core/state/settled_value.dart';
+import 'package:deskilo/features/sessions/domain/my_sessions.dart' show MySessionsComposition;
+import 'package:deskilo/features/sessions/domain/session_resources.dart' show SessionPractitioner;
 import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart' show sessionPractitionersProvider;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
-/// Lets the streams and reads answer, the tries a read of the bookings makes again (200 and 400 ms) included.
-Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 750));
+import '../../helpers/real_async.dart';
+
+/// Waits until the session names [account] and [read] has ended: with a failure when [failed], else with an answer.
+Future<void> _until<T>(
+  ProviderContainer container,
+  String account,
+  AsyncValue<T> Function() read, {
+  required bool failed,
+}) => untilReal(
+  () =>
+      container.read(sessionStateProvider).value == account &&
+      !read().isLoading &&
+      read().hasError == failed &&
+      (failed || read().hasValue),
+  what: failed ? 'the failed read' : 'the read',
+);
 
 void main() {
   test('the bookings of the account before are not shown when the read of the next account fails', () async {
@@ -36,19 +53,19 @@ void main() {
     addTearDown(container.dispose);
     final query = HostQuery(from: DateTime(2026, 12), to: DateTime(2027));
     final shown = container.listen(shownMySessionsProvider(query), (_, _) {});
+    AsyncValue<MySessionsComposition> composed() => container.read(mySessionsComposerProvider(query));
     accounts.add('first');
-    await _settle();
+    await untilReal(() => shown.read()?.principal == 'first', what: 'the bookings of the first account');
     expect(shown.read()?.principal, 'first');
 
     offline = true;
     container.invalidate(mySessionsSourcesProvider);
-    await _settle();
+    await _until(container, 'first', composed, failed: true);
     expect(shown.read()?.principal, 'first', reason: 'the same account goes on with what it read');
 
     accounts.add('second');
-    await _settle();
-    final read = container.read(mySessionsComposerProvider(query));
-    expect(read.value?.principal, 'first', reason: 'the failed read still carries them');
+    await _until(container, 'second', composed, failed: true);
+    expect(composed().value?.principal, 'first', reason: 'the failed read still carries them');
     expect(shown.read(), isNull);
   });
 
@@ -72,14 +89,37 @@ void main() {
     addTearDown(container.dispose);
     final shown = container.listen(page, (_, _) {});
     accounts.add('first');
-    await _settle();
+    await _until(container, 'first', () => container.read(list), failed: false);
     offline = true;
     container.invalidate(list);
-    await _settle();
+    await _until(container, 'first', () => container.read(list), failed: true);
     expect(shown.read(), ['Jade']);
 
     accounts.add('second');
-    await _settle();
+    await _until(container, 'second', () => container.read(list), failed: true);
     expect(shown.read(), isNull);
+  });
+
+  test('the practitioners read for one account are gone with the page, not kept for the next account', () async {
+    var offline = false;
+    final practitioners = sessionPractitionersProvider('ws');
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        practitioners.overrideWith(
+          (ref) async => offline ? throw http.ClientException('connection closed') : const <SessionPractitioner>[],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final page = container.listen(practitioners, (_, _) {});
+    await container.read(practitioners.future);
+    page.close();
+    await container.pump();
+
+    offline = true;
+    final again = container.listen(practitioners, (_, _) {});
+    await untilReal(() => again.read().hasError, what: 'the failed read');
+    expect(again.read().hasValue, isFalse);
   });
 }

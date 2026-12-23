@@ -113,7 +113,7 @@ final sessionRoomClashesProvider =
 });
 
 /// The practitioners of [workspaceId], retired ones included, by name; invented people while the app is being filmed.
-final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
+final sessionPractitionersProvider = FutureProvider.autoDispose.family<List<SessionPractitioner>, String>(
   (ref, workspaceId) => shownWithClients(
     ref,
     ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),

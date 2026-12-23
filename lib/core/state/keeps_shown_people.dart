@@ -9,7 +9,8 @@ import '../session/session_source.dart';
 final keepsShownPeopleProvider = NotifierProvider.autoDispose<KeepsShownPeople, bool>(KeepsShownPeople.new);
 
 /// Remembers the account the open pages began with. The lists are kept by business, not by account, so a failed read
-/// cannot say whose list it still carries; the pages closed, the lists and this memory are gone together.
+/// cannot say whose list it still carries; the pages closed, the lists and this memory are gone together. A list of people
+/// shown beside this one therefore never outlives its pages (an autoDispose provider).
 class KeepsShownPeople extends Notifier<bool> {
   /// The first account seen, null until the session is read.
   String? _account;

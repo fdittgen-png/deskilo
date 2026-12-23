@@ -13,7 +13,7 @@ import 'session_providers.dart' show sessionPractitionersProvider, sessionResour
 
 /// What the invented name of each practitioner of a business is made from, for every record that names one. It never
 /// fails: somebody who may not read the list, or no list at all, leaves each record the key it carries itself.
-final _recordedPractitionerKeysProvider = FutureProvider.family<PractitionerKeys, String>((ref, workspaceId) async {
+final _recordedPractitionerKeysProvider = FutureProvider.autoDispose.family<PractitionerKeys, String>((ref, workspaceId) async {
   // the true names are read again whenever the pages read theirs: a practitioner may have been renamed
   ref.watch(sessionPractitionersProvider(workspaceId).future).ignore();
   final practitioners = _orNone(
@@ -58,7 +58,13 @@ Future<T> shownWithClients<T>(Ref ref, Future<T> read, T Function(T sent) invent
 /// read, so [ref] may be gone: whoever asked is then gone too, and the records keep the keys they carry.
 Future<Map<String, PractitionerKeys>> practitionerKeysOf(Ref ref, Set<String> workspaces) async {
   if (!ref.mounted) return const {};
-  final reads = [for (final id in workspaces) ref.read(_recordedPractitionerKeysProvider(id).future)];
-  final keys = await Future.wait(reads);
-  return Map.fromIterables(workspaces, keys);
+  // held until they answered: a list nobody listens to is dropped before that, and one held longer outlives its pages
+  final held = [for (final id in workspaces) ref.listen(_recordedPractitionerKeysProvider(id).future, (_, _) {})];
+  try {
+    return Map.fromIterables(workspaces, await Future.wait([for (final keys in held) keys.read()]));
+  } finally {
+    for (final keys in held) {
+      keys.close();
+    }
+  }
 }
