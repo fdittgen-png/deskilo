@@ -104,8 +104,10 @@ select is(pg_temp.receipt('INV-A') ->> 'date', pg_temp.receipt('INV-B') ->> 'dat
 select is(pg_temp.receipt('INV-A') ->> 'date', '2026-03-20', 'and it is not the value date');
 select ok(not (pg_temp.receipt('INV-C') ?| array['value_date', 'bank_reference']),
           'C: a payment no line explains, whatever a stale line says, carries neither key');
-select ok(not (pg_temp.receipt('INV-D') ?| array['value_date', 'bank_reference']),
-          'D: two instalment lines are ambiguous and carry neither key');
+select is((select string_agg(concat_ws(' ', p ->> 'value_date', p ->> 'bank_reference'), ', ' order by p ->> 'bank_reference')
+             from jsonb_array_elements(current_setting('t.r')::jsonb -> 'postings') p
+            where p ->> 'document_number' = 'INV-D' and p ->> 'kind' = 'receipt'),
+          '2026-03-10 D1, 2026-03-11 D2', 'D: each of two payments carries the date and reference of its own line');
 select is((select string_agg((l ->> 'role') || ':' || (l ->> 'debit_cents') || '/' || (l ->> 'credit_cents'), ',' order by n)
              from jsonb_array_elements(pg_temp.receipt('INV-A') -> 'lines') with ordinality z(l, n)),
           'bank:12000/0,customers:0/12000', 'A: the lines of the entry are what they were');

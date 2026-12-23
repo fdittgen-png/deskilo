@@ -12,22 +12,26 @@ AS $function$
      where m.workspace_id = p_workspace_id and m.status <> 'pending' and m.paid_cents <> 0
   ), recorded as materialized (
     select p.id, p.invoice_id, p.payment_ledger_id, p.amount_cents::bigint as amount, p.matched_at,
-           -- The first payment is booked on the day it was recorded, unless it waited for an approval; a later one when
-           -- it was decided.
-           case when row_number() over (partition by p.invoice_id order by p.matched_at, p.id) = 1
-                     and not coalesce(e.decided_at > e.created_at, false)
+           -- The first payment is booked on the day it was recorded, unless its month was closed while it waited for the
+           -- approval; a later one when it was decided.
+           case when row_number() over (partition by p.invoice_id order by p.matched_at, p.id) = 1 and not w.late
                 then p.matched_at else coalesce(e.decided_at, p.matched_at) end as moment,
-           coalesce(e.status, '') = 'pending' as waiting
+           w.late, coalesce(e.status, '') = 'pending' as waiting
       from public.invoice_match_payments p left join public.events e on e.id = p.event_id
+      cross join lateral (
+        select exists (select 1 from public.book_periods bp
+                        where bp.workspace_id = p_workspace_id and bp.closed_at < e.decided_at
+                          and (bp.reopened_at is null or bp.reopened_at > e.decided_at)
+                          and public.book_local_day(p_workspace_id, p.matched_at) between bp.period_from and bp.period_to) as late) w
      where p.workspace_id = p_workspace_id
   ), listed as (
-    select r.invoice_id, r.payment_ledger_id, r.amount, m.paid, m.matched_at as match_at, r.moment, 1 as rank, r.matched_at, r.id
+    select r.invoice_id, r.payment_ledger_id, r.amount, m.paid, m.matched_at as match_at, r.moment, r.late, 1 as rank, r.matched_at, r.id
       from recorded r join matches m on m.invoice_id = r.invoice_id
      where not r.waiting and m.paid > 0
     union all
     -- What no payment explains, as on old records, comes first, on the day of the match. Without any payment the match
     -- itself names the money.
-    select m.invoice_id, case when x.n = 0 then m.payment_ledger_id end, m.paid - x.sum, m.paid, m.matched_at, m.matched_at, 0, m.matched_at, null
+    select m.invoice_id, case when x.n = 0 then m.payment_ledger_id end, m.paid - x.sum, m.paid, m.matched_at, m.matched_at, false, 0, m.matched_at, null
       from matches m
       cross join lateral (select count(*) as n, case when m.paid > 0 then coalesce(sum(r.amount), 0) else 0 end::bigint as sum
                             from recorded r where r.invoice_id = m.invoice_id and not r.waiting) x
@@ -45,7 +49,7 @@ AS $function$
   )
   select s.invoice_id, s.pos, s.b - s.a,
          -- the match carries the day of its last payment, so an invoice paid once keeps the day it always had
-         case when s.pos = s.n then s.match_at else s.moment end,
+         case when s.pos = s.n and not s.late then s.match_at else s.moment end,
          -- A credit is money that came in before. The credit named on a payment itself is what was kept of it.
          l.category is distinct from 'adjustment'
            and not exists (select 1 from public.invoice_match_payments k

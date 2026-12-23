@@ -3,7 +3,7 @@
 -- A receipt above its invoice, the rest kept as the customer's credit and used on a second invoice: the bank account shows
 -- the money once, on the day it came in, and each month's entries balance. Rolled back.
 begin;
-select plan(29);
+select plan(37);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -288,5 +288,53 @@ select is((select string_agg(concat_ws(' ', r ->> 'day', r ->> 'cents', r ->> 'p
 select is((select string_agg(concat_ws(' ', r ->> 'day', r ->> 'cents'), ', ') from jsonb_array_elements(pg_temp.told('G')) r),
   '2026-11-17 6000, 2026-11-17 9000', 'a grouping: the receipt of each of its invoices');
 select is(pg_temp.run_as(1, format('select count(*)::text from public.invoice_receipts(%L, ''2026-01-01'', ''2026-12-31'')', pg_temp.u(10))), 'ERR 42501', 'the functions behind it answer no person');
+
+-- ── each receipt carries the facts of its own bank line ──
+insert into public.bank_statements (id, workspace_id, format, account, currency, source_sha256, period_from, period_to)
+values (pg_temp.u(91), pg_temp.u(10), 'camt053', 'FR7630006000011234567890189', 'EUR', repeat('a', 64), '2026-12-01', '2026-12-31');
+insert into public.bank_statement_lines (statement_id, workspace_id, account, position, booking_date, value_date, amount_cents, currency, reference, line_hash, payment_ledger_id, invoice_id)
+values (pg_temp.u(91), pg_temp.u(10), 'FR7630006000011234567890189', 1, '2026-12-07', '2026-12-07', 4000, 'EUR', 'R2', repeat('1', 64), pg_temp.money('P-C2'), pg_temp.id('C'));
+select is((select string_agg(concat_ws(' ', e ->> 'date', e ->> 'value_date', e ->> 'bank_reference'), ', ' order by e ->> 'date')
+             from jsonb_array_elements(pg_temp.books('2026-11-01','2026-12-31')) e where e ->> 'document_id' = pg_temp.id('C')::text and e ->> 'journal' = 'bank'),
+  '2026-11-15, 2026-12-06 2026-12-07 R2', 'only the payment on the bank line carries its date and reference');
+select is((select string_agg(concat_ws(' ', r ->> 'day', r ->> 'value_date', r ->> 'bank_reference'), ', ') from jsonb_array_elements(pg_temp.told('C')) r),
+  '2026-11-15, 2026-12-06 2026-12-07 R2', 'and so says the snapshot');
+
+-- ── a payment that waits for an approval while its month is closed ──
+do $f$
+begin
+  perform pg_temp.bill('2026-11-02 10:00+01', 'K', 10000, 13);
+  perform pg_temp.bill('2026-11-02 11:00+01', 'N', -5000, 13);
+  update public.members set is_admin = true where id = pg_temp.u(12);
+  insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(10), 'invoice_payment', 1);
+  perform pg_temp.receive('2026-11-12 10:00+01', 'P-K', 6000, 13);
+  perform pg_temp.command(format('select public.match_invoice(%L, %L, ''under_accepted'', ''note'')::text', pg_temp.id('K'), pg_temp.money('P-K')));
+  perform public.credit_note_refund_pay(pg_temp.id('N'), 'note', 5000, null, 'transfer');
+  perform pg_temp.dated('2026-11-12 10:00+01');
+end
+$f$;
+-- both are approved on 7 December; then the rest of the invoice comes in, approved at once
+create or replace function pg_temp.approved(p_rest boolean default false) returns void language plpgsql as $f$
+declare e record;
+begin
+  for e in select id, payload from public.events where workspace_id = pg_temp.u(10) and type = 'invoice_payment' and status = 'pending' order by id loop
+    perform set_config('t.' || (e.payload ->> 'number'), coalesce(pg_temp.run_as(2, format('select public.respond_to_event(%L, true)::text', e.id)), ''), true);
+  end loop;
+  perform pg_temp.dated('2026-12-07 10:00+01');
+  if p_rest then
+    delete from public.validation_policies where workspace_id = pg_temp.u(10);
+    perform pg_temp.part('2026-12-08 10:00+01', 'K', 'P-K2', 4000, 'exact');
+  end if;
+end
+$f$;
+select is(pg_temp.after('select pg_temp.approved()', $q$ select pg_temp.months('K') $q$), '0 6000 0', 'approved while its month is open: on the day it came in');
+select is(pg_temp.after('select pg_temp.approved(true)', $q$ select pg_temp.months('K') $q$), '0 6000 4000', 'and it stays there when the rest comes');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved() $q$, $q$ select pg_temp.months('K') $q$),
+  '0 0 6000', 'approved after its month was closed: on the day of the approval');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved(true) $q$, $q$ select pg_temp.months('K') $q$),
+  '0 0 10000', 'and it stays there when the rest comes');
+select is(pg_temp.after('select pg_temp.approved()', $q$ select pg_temp.months('N') $q$), '0 -5000 0', 'a refund approved while its month is open');
+select is(pg_temp.after($q$ select pg_temp.close('2026-11-01', '2026-12-05 10:00+01', false); select pg_temp.approved() $q$, $q$ select current_setting('t.N') || ' ' || pg_temp.months('N') $q$),
+  'ERR DKB08 0 0 0', 'and one whose month was closed meanwhile: refused, as before');
 select * from finish();
 rollback;

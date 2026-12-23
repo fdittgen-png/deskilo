@@ -212,21 +212,22 @@ begin
     , receipts as (
       -- one receipt per payment that moved money, on its day; a grouping's are spread over its invoices
       select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, r.cents as paid, r.cents as bank, 0::bigint as writeoff_cents,
-             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part, r.facts
         from public.invoice_receipts(p_workspace_id, p_from, p_to) r
         join public.invoices inv on inv.id = r.invoice_id
        where r.cents <> 0
          and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
     )
-    select own.*, 1::bigint as part from own union all select * from refunds union all select * from receipts
-    union all select alloc.*, 1::bigint from alloc where paid > 0
+    select own.*, 1::bigint as part, null::jsonb as facts from own union all select refunds.*, null::jsonb from refunds union all select * from receipts
+    union all select alloc.*, 1::bigint, null::jsonb from alloc where paid > 0
   loop
     v_day := public.posting_day(m.matched_at, v_tz, v_utc_days);
     if v_day between p_from and p_to and m.bank <> 0 then
-      v_postings := v_postings || public.posting_bank_entry(p_workspace_id, m.id, public.posting_entry('bank',
+      v_postings := v_postings || (select case when m.facts is null then public.posting_bank_entry(p_workspace_id, m.id, y.entry)
+                                               else jsonb_build_array((y.entry -> 0) || m.facts) end from (select public.posting_entry('bank',
         case when m.bank < 0 then 'refund' else 'receipt' end, v_day, m.id, m.number, m.currency,
         public.provider_clearing_lines(p_issuer_site_id, v_day, m.bank, m.clearing)
-        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)));
+        || public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)) as entry) y);
       -- a further part says which one it is; every other entry stays as it was
       if m.part > 1 then
         v_postings := jsonb_set(v_postings, '{-1,part}', to_jsonb(m.part));

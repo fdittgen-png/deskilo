@@ -8,6 +8,8 @@
 --     of the customer books no receipt: that money came in earlier, with the payment the credit was kept from.
 --   * The payments of invoices grouped into one are spread over them one by one, the oldest invoice first, for the books
 --     and for the tax due on payment. What a grouping was paid above its total stands with its last invoice, in the books.
+--   * A receipt carries the day and the reference of its own bank line.
+--   * A payment approved after its month was closed is booked on the day of the approval, never in the closed month.
 --   * A month that is closed when this file runs keeps the amounts its files had; the check of the period names them.
 
 -- ── the mark on the months closed under the former rule ──────────────────
@@ -40,22 +42,26 @@ language sql stable security definer set search_path to 'public' as $function$
      where m.workspace_id = p_workspace_id and m.status <> 'pending' and m.paid_cents <> 0
   ), recorded as materialized (
     select p.id, p.invoice_id, p.payment_ledger_id, p.amount_cents::bigint as amount, p.matched_at,
-           -- The first payment is booked on the day it was recorded, unless it waited for an approval; a later one when
-           -- it was decided.
-           case when row_number() over (partition by p.invoice_id order by p.matched_at, p.id) = 1
-                     and not coalesce(e.decided_at > e.created_at, false)
+           -- The first payment is booked on the day it was recorded, unless its month was closed while it waited for the
+           -- approval; a later one when it was decided.
+           case when row_number() over (partition by p.invoice_id order by p.matched_at, p.id) = 1 and not w.late
                 then p.matched_at else coalesce(e.decided_at, p.matched_at) end as moment,
-           coalesce(e.status, '') = 'pending' as waiting
+           w.late, coalesce(e.status, '') = 'pending' as waiting
       from public.invoice_match_payments p left join public.events e on e.id = p.event_id
+      cross join lateral (
+        select exists (select 1 from public.book_periods bp
+                        where bp.workspace_id = p_workspace_id and bp.closed_at < e.decided_at
+                          and (bp.reopened_at is null or bp.reopened_at > e.decided_at)
+                          and public.book_local_day(p_workspace_id, p.matched_at) between bp.period_from and bp.period_to) as late) w
      where p.workspace_id = p_workspace_id
   ), listed as (
-    select r.invoice_id, r.payment_ledger_id, r.amount, m.paid, m.matched_at as match_at, r.moment, 1 as rank, r.matched_at, r.id
+    select r.invoice_id, r.payment_ledger_id, r.amount, m.paid, m.matched_at as match_at, r.moment, r.late, 1 as rank, r.matched_at, r.id
       from recorded r join matches m on m.invoice_id = r.invoice_id
      where not r.waiting and m.paid > 0
     union all
     -- What no payment explains, as on old records, comes first, on the day of the match. Without any payment the match
     -- itself names the money.
-    select m.invoice_id, case when x.n = 0 then m.payment_ledger_id end, m.paid - x.sum, m.paid, m.matched_at, m.matched_at, 0, m.matched_at, null
+    select m.invoice_id, case when x.n = 0 then m.payment_ledger_id end, m.paid - x.sum, m.paid, m.matched_at, m.matched_at, false, 0, m.matched_at, null
       from matches m
       cross join lateral (select count(*) as n, case when m.paid > 0 then coalesce(sum(r.amount), 0) else 0 end::bigint as sum
                             from recorded r where r.invoice_id = m.invoice_id and not r.waiting) x
@@ -73,7 +79,7 @@ language sql stable security definer set search_path to 'public' as $function$
   )
   select s.invoice_id, s.pos, s.b - s.a,
          -- the match carries the day of its last payment, so an invoice paid once keeps the day it always had
-         case when s.pos = s.n then s.match_at else s.moment end,
+         case when s.pos = s.n and not s.late then s.match_at else s.moment end,
          -- A credit is money that came in before. The credit named on a payment itself is what was kept of it.
          l.category is distinct from 'adjustment'
            and not exists (select 1 from public.invoice_match_payments k
@@ -129,11 +135,28 @@ revoke execute on function public.invoice_payment_shares(uuid) from public, anon
 comment on function public.invoice_payment_shares(uuid) is
   'The payments of a workspace spread over the invoices they pay, one row per payment and invoice, numbered per invoice. Internal: it checks no permission, its callers do.';
 
+-- The day and the reference of the one bank line a payment came in on; nothing where there is none, or more than one.
+create or replace function public.payment_bank_facts(p_workspace_id uuid, p_invoice_id uuid, p_payment_ledger_id uuid)
+returns jsonb language sql stable security definer set search_path to 'public' as $function$
+  select coalesce((
+    select jsonb_build_object('value_date', min(l.value_date))
+           || case when min(l.reference) <> '' then jsonb_build_object('bank_reference', min(l.reference)) else '{}'::jsonb end
+      from public.bank_statement_lines l
+     where l.workspace_id = p_workspace_id and l.payment_ledger_id = p_payment_ledger_id
+       -- a payment named only by an old match never carried them
+       and exists (select 1 from public.invoice_match_payments p
+                    where p.workspace_id = p_workspace_id and p.invoice_id = p_invoice_id and p.payment_ledger_id = p_payment_ledger_id)
+    having count(*) = 1), '{}'::jsonb);
+$function$;
+revoke execute on function public.payment_bank_facts(uuid, uuid, uuid) from public, anon, authenticated;
+comment on function public.payment_bank_facts(uuid, uuid, uuid) is
+  'Value date and reference of the bank line one payment of an invoice came in on. Internal: it checks no permission, its callers do.';
+
 -- The receipts of the books on the days asked for: cents is what the books show, own_cents what the payment itself is.
 -- The two differ only in a period closed under the former rule.
 create or replace function public.invoice_receipts(p_workspace_id uuid, p_from date, p_to date)
 returns table(payer_id uuid, grouped boolean, invoice_id uuid, part bigint, paid_at timestamptz, day date, cents bigint, own_cents bigint,
-              over_cents bigint, clearing jsonb, period_id uuid)
+              over_cents bigint, clearing jsonb, facts jsonb, period_id uuid)
 language sql stable security definer set search_path to 'public' as $function$
   with zone as materialized (
     select coalesce(nullif(w.timezone, ''), 'UTC') as tz,
@@ -154,6 +177,8 @@ language sql stable security definer set search_path to 'public' as $function$
            -- a grouping paid through a provider is booked on the bank account
            case when s.provider is not null and not h.grouped and h.cents > 0
                 then jsonb_build_array(jsonb_build_object('provider', s.provider, 'cents', h.cents)) else '[]'::jsonb end as clearing,
+           -- a grouping's receipts name no bank line
+           case when h.grouped then '{}'::jsonb else public.payment_bank_facts(p_workspace_id, h.invoice_id, h.payment_ledger_id) end as facts,
            (select m.id from marked m where s.day between m.period_from and m.period_to) as period_id
       from public.invoice_payment_shares(p_workspace_id) h
       join standing s on s.invoice_id = h.payer_id and s."position" = h."position"
@@ -177,10 +202,12 @@ language sql stable security definer set search_path to 'public' as $function$
      where k.day between k.period_from and k.period_to and k.day between p_from and p_to
   )
   select o.payer_id, o.grouped, o.invoice_id, o.part, o.paid_at, o.day, case when o.period_id is null then o.cents else 0 end, o.cents,
-         o.over_cents, o.clearing, o.period_id
+         o.over_cents, o.clearing, o.facts, o.period_id
     from own o
   union all
-  select k.payer_id, t.grouped, t.invoice_id, 1, k.paid_at, k.day, x.cents, 0, 0, case when t.grouped then '[]'::jsonb else k.clearing end, k.period_id
+  select k.payer_id, t.grouped, t.invoice_id, 1, k.paid_at, k.day, x.cents, 0, 0, case when t.grouped then '[]'::jsonb else k.clearing end,
+         -- a sum of payments names the bank line only where the invoice has one, as before
+         case when t.grouped then '{}'::jsonb else public.bank_line_facts(p_workspace_id, t.invoice_id) end, k.period_id
     from kept k
     join public.invoice_payment_targets(p_workspace_id) t on t.payer_id = k.payer_id
     cross join lateral (select case when t.grouped then greatest(least(t.owed_cents, k.sum - t.signed_from), 0) else k.sum end as cents) x
@@ -202,18 +229,19 @@ begin
   end if;
   return query
   select s.invoice_id, coalesce(r.list, '[]'::jsonb)
-    from (select x.invoice_id, count(*) as n, bool_and(x.moved_money) as moved, sum(x.cents) as cents
+    from (select x.invoice_id, count(*) as n, bool_and(x.moved_money) as moved, sum(x.cents) as cents, max(x.paid_at) as paid_at
             from public.invoice_standing_payments(p_workspace_id) x group by 1) s
     join public.invoices i on i.id = s.invoice_id and i.voided_at is null
+    join public.invoice_matches m on m.invoice_id = s.invoice_id
     left join (select q.payer_id, sum(q.cents) as cents, sum(q.over_cents) as over_cents,
                       jsonb_agg(jsonb_strip_nulls(jsonb_build_object('invoice_id', q.invoice_id, 'day', q.day, 'paid_at', q.paid_at, 'cents', q.cents,
-                                  'part', case when q.part > 1 then q.part end, 'clearing', nullif(q.clearing, '[]'::jsonb)))
+                                  'part', case when q.part > 1 then q.part end, 'clearing', nullif(q.clearing, '[]'::jsonb)) || q.facts)
                                 order by q.paid_at, q.part, src.issued_at, src.number, src.id) filter (where q.cents <> 0) as list
                  from public.invoice_receipts(p_workspace_id, '1900-01-01', '9999-12-31') q join public.invoices src on src.id = q.invoice_id
                 group by 1) r on r.payer_id = s.invoice_id
    -- a credit note is paid out, never received
    where (i.kind = 'settlement' or i.total_cents >= 0)
-     and not (s.n = 1 and s.moved and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0);
+     and not (s.n = 1 and s.moved and s.paid_at = m.matched_at and coalesce(r.cents, 0) = s.cents and coalesce(r.over_cents, 0) = 0);
 end
 $function$;
 revoke execute on function public.invoice_receipt_lists(uuid) from public, anon;
@@ -252,19 +280,44 @@ begin
     $n$    , receipts as (
       -- one receipt per payment that moved money, on its day; a grouping's are spread over its invoices
       select inv.id, inv.number, inv.currency, inv.total_cents, inv.vat_totals, r.cents as paid, r.cents as bank, 0::bigint as writeoff_cents,
-             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part
+             r.paid_at as matched_at, null::timestamptz as writeoff_at, r.clearing, r.part, r.facts
         from public.invoice_receipts(p_workspace_id, p_from, p_to) r
         join public.invoices inv on inv.id = r.invoice_id
        where r.cents <> 0
          and (r.grouped or (inv.total_cents >= 0 and (inv.site_id = p_issuer_site_id or (inv.site_id is null and v_default))))
     )
-    select own.*, 1::bigint as part from own union all select * from refunds union all select * from receipts$n$);
+    select own.*, 1::bigint as part, null::jsonb as facts from own union all select refunds.*, null::jsonb from refunds union all select * from receipts$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$    union all select alloc.*, 1::bigint from alloc where paid > 0$o$,
+    $n$    union all select alloc.*, 1::bigint, null::jsonb from alloc where paid > 0$n$);
+  -- a receipt brings the facts of its own bank line; a refund looks them up by its document
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$      v_postings := v_postings || public.posting_bank_entry(p_workspace_id, m.id, public.posting_entry('bank',$o$,
+    $n$      v_postings := v_postings || (select case when m.facts is null then public.posting_bank_entry(p_workspace_id, m.id, y.entry)
+                                               else jsonb_build_array((y.entry -> 0) || m.facts) end from (select public.posting_entry('bank',$n$);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)));$o$,
+    $n$public.posting_line(p_issuer_site_id, 'customers', null, v_day, m.bank, false)) as entry) y);$n$);
   -- two receipts of one invoice on one day stand in the order of the payments
   v_def := pg_temp.anchor_replace(v_def,
     $o$                      (p ->> 'document_number'))$o$,
     $n$                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))$n$);
   if v_def is null then
     raise exception 'an anchor of compute_postings is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
+  -- approved after its month was closed, a payment is booked on the day of the approval, like every further payment
+  v_def := pg_get_functiondef('public.book_period_match_guard()'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$  v_at := coalesce(new.writeoff_at, new.matched_at);$o$,
+    $n$  if tg_op = 'UPDATE' and old.status = 'pending' and new.status = 'confirmed' and new.matched_at = old.matched_at
+     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, new.matched_at)) then
+    new.matched_at := now();
+  end if;
+  v_at := coalesce(new.writeoff_at, new.matched_at);$n$);
+  if v_def is null then
+    raise exception 'an anchor of book_period_match_guard is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.invoice_receipts(p_workspace_id uuid, p_from date, p_to date)
- RETURNS TABLE(payer_id uuid, grouped boolean, invoice_id uuid, part bigint, paid_at timestamp with time zone, day date, cents bigint, own_cents bigint, over_cents bigint, clearing jsonb, period_id uuid)
+ RETURNS TABLE(payer_id uuid, grouped boolean, invoice_id uuid, part bigint, paid_at timestamp with time zone, day date, cents bigint, own_cents bigint, over_cents bigint, clearing jsonb, facts jsonb, period_id uuid)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -25,6 +25,8 @@ AS $function$
            -- a grouping paid through a provider is booked on the bank account
            case when s.provider is not null and not h.grouped and h.cents > 0
                 then jsonb_build_array(jsonb_build_object('provider', s.provider, 'cents', h.cents)) else '[]'::jsonb end as clearing,
+           -- a grouping's receipts name no bank line
+           case when h.grouped then '{}'::jsonb else public.payment_bank_facts(p_workspace_id, h.invoice_id, h.payment_ledger_id) end as facts,
            (select m.id from marked m where s.day between m.period_from and m.period_to) as period_id
       from public.invoice_payment_shares(p_workspace_id) h
       join standing s on s.invoice_id = h.payer_id and s."position" = h."position"
@@ -48,10 +50,12 @@ AS $function$
      where k.day between k.period_from and k.period_to and k.day between p_from and p_to
   )
   select o.payer_id, o.grouped, o.invoice_id, o.part, o.paid_at, o.day, case when o.period_id is null then o.cents else 0 end, o.cents,
-         o.over_cents, o.clearing, o.period_id
+         o.over_cents, o.clearing, o.facts, o.period_id
     from own o
   union all
-  select k.payer_id, t.grouped, t.invoice_id, 1, k.paid_at, k.day, x.cents, 0, 0, case when t.grouped then '[]'::jsonb else k.clearing end, k.period_id
+  select k.payer_id, t.grouped, t.invoice_id, 1, k.paid_at, k.day, x.cents, 0, 0, case when t.grouped then '[]'::jsonb else k.clearing end,
+         -- a sum of payments names the bank line only where the invoice has one, as before
+         case when t.grouped then '{}'::jsonb else public.bank_line_facts(p_workspace_id, t.invoice_id) end, k.period_id
     from kept k
     join public.invoice_payment_targets(p_workspace_id) t on t.payer_id = k.payer_id
     cross join lateral (select case when t.grouped then greatest(least(t.owed_cents, k.sum - t.signed_from), 0) else k.sum end as cents) x
