@@ -9854,6 +9854,8 @@ Vous voulez que chaque rôle détienne ce dont il a besoin, et rien d’autre. C
 | Personnes | **Gérer les membres**, **Consulter les données personnelles des membres** |
 | Réservations et lieu | **Gérer les réservations des autres**, **Opérer le kiosque et les badges**, **Gérer les sites et modifier le plan** |
 | Argent : lire et approuver | **Consulter les finances de l'espace**, **Approuver les dépenses**, **Gérer les services et forfaits**, **Consulter les accords commerciaux**, **Gérer les accords commerciaux**, **Demander un changement de conditions de paiement**, **Exporter la comptabilité et les données** |
+| La caisse | **Disposer les caisses**, **Modifier un prix à la caisse**, **Accorder une remise au-delà de la limite à la caisse** |
+| Cours | **Voir les listes de présence des cours**, **Pointer les présences aux cours** |
 | Documents et chiffres | **Gérer la bibliothèque de documents**, **Consulter les chiffres de l'espace** |
 | Les deux côtés d’un espace | **Déployer en développement**, **Entrer dans l'espace de production** |
 
