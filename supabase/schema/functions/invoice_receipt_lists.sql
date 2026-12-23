@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.invoice_receipt_lists(p_workspace_id uuid)
 AS $function$
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'viewFinances') then
-    raise exception 'you may not read the books' using errcode = '42501';
+    raise exception 'you may not read the books' using errcode = 'DKN01';
   end if;
   return query
   select s.invoice_id, coalesce(r.list, '[]'::jsonb)

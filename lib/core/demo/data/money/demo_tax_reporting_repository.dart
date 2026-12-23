@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/money/domain/accounting_view.dart';
 import 'package:deskilo/features/money/domain/tax_reporting_repository.dart';
 import 'package:deskilo/features/money/domain/vat_period_lock.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -23,13 +22,12 @@ class DemoTaxReporting implements TaxReportingRepository {
 
   /// The return of [start]..[end], filed periods locked (`vat_return_lines`).
   List<VatReturnAmount> _vatReturn(DateTime start, DateTime end) {
-    final matches = demoBookMatches(_m);
-    final view = accountingView(_m.invoices, matches);
+    final books = demoBooksOf(_m);
     return vatReturnAmountsOf(
       vatTaxPointLedger(
-        view.invoices,
-        matches: view.matches,
-        instalments: accountingInstalments(_m.invoices, matches, demoInvoiceInstalments(_m)),
+        books.invoices,
+        matches: books.matches,
+        instalments: books.instalments,
         basis: _m.vatReturnBasis,
         reference: demoTaxReference(),
         dayOf: demoDayOf,

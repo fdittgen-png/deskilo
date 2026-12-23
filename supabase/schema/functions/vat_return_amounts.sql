@@ -219,7 +219,7 @@ begin
           v_day := case when v_month is not null
                          and v_month[2]::int between 1 and 12
                         then (make_date(v_month[1]::int, v_month[2]::int, 1)
-                              + interval '1 month' - interval '1 day')::date
+                              + make_interval(months => 1) - make_interval(days => 1))::date
                         else v_issued end;
           v_stop := make_date(extract(year from v_day)::int + 1, 12, 31);
         elsif inv.total_cents >= 0 and v_backstop = 'one_year_after_issue' then
@@ -240,7 +240,7 @@ begin
         v_month := regexp_match(coalesce(inv.period, ''), '^(\d{4})-(\d{2})');
         v_stop := case when v_month is not null and v_month[2]::int between 1 and 12
                        then (make_date(v_month[1]::int, v_month[2]::int, 1)
-                             + interval '1 month' - interval '1 day')::date
+                             + make_interval(months => 1) - make_interval(days => 1))::date
                        else v_issued end;
         for k in 1 .. coalesce(array_length(v_pay_on, 1), 0) loop
           exit when v_pay_on[k] >= v_stop;

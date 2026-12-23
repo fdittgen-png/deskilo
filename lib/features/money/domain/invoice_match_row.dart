@@ -28,11 +28,11 @@ InvoiceMatch invoiceMatchOf(JsonReader row) => InvoiceMatch(
   writeoffCents: row.intOrNull('writeoff_cents'),
   // Told on the accounting source's rows only, where the match is more than one plain payment: an empty list is an
   // answer (nothing was received), a missing one is none.
-  receipts: row.raw('receipts') is List ? row.objects('receipts', invoiceReceiptOf) : null,
+  receipts: row.raw('receipts') is List ? row.objects('receipts', _receiptOf) : null,
 );
 
 /// One element of a match's `receipts` in `accounting_source_snapshot_v1`. Its days are calendar days of the business.
-InvoiceReceipt invoiceReceiptOf(JsonReader row) => InvoiceReceipt(
+InvoiceReceipt _receiptOf(JsonReader row) => InvoiceReceipt(
   invoiceId: row.string('invoice_id'),
   day: DateTime.parse(row.string('day')),
   cents: row.integer('cents'),

@@ -6,7 +6,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/money/domain/accounting_view.dart';
 import '../../../features/money/domain/book_chart.dart';
 import '../../../features/money/domain/book_profile_repository.dart';
 import '../../../features/money/domain/posting_rules.dart';
@@ -20,7 +19,7 @@ import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
 import 'demo_money.dart';
-import 'money/demo_book_matches.dart' show demoBookMatches;
+import 'money/demo_book_matches.dart' show demoBooksOf;
 import 'purchase_exchange_rates.dart';
 import 'purchase_repository.dart';
 
@@ -237,11 +236,11 @@ class FakeBookProfileRepository implements BookProfileRepository {
     ];
     // As the server does: every payment stands in the period of its own day, whatever day its invoice has, and the
     // payments of a grouping with the invoices they pay.
-    final view = accountingView(await m.invoiceQueries.fetchInvoices(workspaceId), demoBookMatches(m));
+    final books = demoBooksOf(m, await m.invoiceQueries.fetchInvoices(workspaceId));
     final sold = [
       for (final x in postingsOf(
-        invoices: view.invoices,
-        matches: view.matches,
+        invoices: books.invoices,
+        matches: books.matches,
         book: book,
         groupOf: (t) => ActiveTaxReference.current.groupOfRate(country, t.percent, t.category),
       ).postings)

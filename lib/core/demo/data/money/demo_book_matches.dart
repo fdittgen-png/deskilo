@@ -26,6 +26,22 @@ Map<String, List<TaxPointPayment>> demoInvoiceInstalments(DemoMoney m) => {
     id: [for (final p in rows) TaxPointPayment(p.matchedAt, p.paidCents)],
 };
 
+/// What the books of [m] count of [invoices], all of them when none are named: a grouping stands as the invoices it holds,
+/// each with its share of every payment.
+({List<Invoice> invoices, Map<String, InvoiceMatch> matches, Map<String, List<TaxPointPayment>> instalments}) demoBooksOf(
+  DemoMoney m, [
+  List<Invoice>? invoices,
+]) {
+  final issued = invoices ?? m.invoices;
+  final matches = demoBookMatches(m);
+  final view = accountingView(issued, matches);
+  return (
+    invoices: view.invoices,
+    matches: view.matches,
+    instalments: accountingInstalments(issued, matches, demoInvoiceInstalments(m)),
+  );
+}
+
 /// The receipts behind [match] of [invoice], one per payment that brought money: what was paid from a credit of the
 /// customer came in earlier. Null for one plain payment, a match that waits and a credit note, as on the server.
 List<InvoiceReceipt>? _receiptsOf(DemoMoney m, Invoice? invoice, InvoiceMatch match) {
