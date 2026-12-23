@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 440,
-            "columns": 7030,
+            "columns": 7031,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1194
+            "foreignKeys": 1195
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "7aa3b748782aeeaf4295fb82337eb22b71d89813990a3dadd625f3d489b85ad4",
+        "checksum": "7add13b42b8b2b22ee5dce75481282d08da5befbd5eaa9faf07f8eea51a4168a",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1314,
+        "schemaMarker": 1316,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -77792,9 +77792,29 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 23
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
+                {
+                    "name": "reservation_charges_invoice",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX reservation_charges_invoice ON public.reservation_charges USING btree (invoice_id) WHERE (invoice_id IS NOT NULL)"
+                },
+                {
+                    "name": "reservation_charges_ledger_charge",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX reservation_charges_ledger_charge ON public.reservation_charges USING btree (ledger_charge_id)"
+                },
                 {
                     "name": "reservation_charges_member",
                     "valid": true,
@@ -77815,6 +77835,13 @@
                     "unique": true,
                     "primary": true,
                     "definition": "CREATE UNIQUE INDEX reservation_charges_pkey ON public.reservation_charges USING btree (id)"
+                },
+                {
+                    "name": "reservation_charges_reversal",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX reservation_charges_reversal ON public.reservation_charges USING btree (ledger_reversal_id) WHERE (ledger_reversal_id IS NOT NULL)"
                 }
             ],
             "constraints": [
@@ -77853,6 +77880,41 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((ledger_reversal_id IS NULL) = (reversed_at IS NULL)))"
+                },
+                {
+                    "name": "reservation_charges_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "invoice_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (invoice_id) REFERENCES invoices(id)",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "reservation_charges_invoiced_not_reversed",
+                    "type": "check",
+                    "columns": [
+                        "invoice_id",
+                        "reversed_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((invoice_id IS NULL) OR (reversed_at IS NULL)))"
                 },
                 {
                     "name": "reservation_charges_period_check",
