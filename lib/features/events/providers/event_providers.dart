@@ -19,7 +19,7 @@ import '../domain/workspace_event.dart';
 // #3587 — a decision on an event, for the screens that already read events
 // through these providers (the invoice page confirms a declared payment).
 export '../application/decide_event.dart' show answerEvent, decideEvent, decideEventAndRead, withdrawEvent;
-export 'waiting_bookings.dart';
+export 'waiting_bookings.dart' show spacesNeedApprovalProvider, waitingBookingIdsProvider;
 
 part 'event_providers.g.dart';
 
