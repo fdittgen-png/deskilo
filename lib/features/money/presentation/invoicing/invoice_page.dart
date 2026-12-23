@@ -19,6 +19,7 @@ import '../../../../core/shortcuts/app_shortcuts.dart';
 import '../../../../core/shortcuts/shortcut_scope.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bar_title.dart';
 import '../../../../core/ui/kit/kit_card.dart';
@@ -62,7 +63,7 @@ Future<void> openInvoicePage(BuildContext context, String invoiceId) =>
       context: context,
       // Its own messenger: what an action says is said once, on the page,
       // not also on the home under it.
-      builder: (_) => Dialog.fullscreen(
+      builder: (_) => AppDialog.fullscreen(
         child: ScopedMessenger(child: InvoicePage(invoiceId: invoiceId)),
       ),
     );
