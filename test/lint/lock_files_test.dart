@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// A lock file names every package that its pubspec asks for, also through the packages of this repository it uses. The
-// component catalogue has one of its own and is built once a week: a package the app had taken on was missing there, and
-// nobody saw it for days.
+// A lock file names every package its pubspec asks for, also through the packages of this repository that it uses. The
+// component catalogue has one of its own and is built once a week: a package the app had taken on was missing there,
+// and nobody saw it for days.
 // test-inventory: structure is the invariant — pub reads these files, the app never does.
 import 'dart:io';
 
