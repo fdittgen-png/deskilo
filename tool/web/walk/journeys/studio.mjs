@@ -124,7 +124,7 @@ async function openStudio(owner, t) {
       await app.see('Saved: '); // "Saved: 8 sessions for the coming weeks."
     });
   }
-  // A new product starts from the last pass, so every number is typed.
+  // A new product starts with the numbers of its kind; every number is typed all the same.
   const products = [
     { name: PASS, kind: 'sessionProductKindPass', sessions: '10', price: '160.00' },
     { name: MEMBERSHIP, kind: 'sessionProductKindMembership', price: '75.00' },
@@ -152,13 +152,12 @@ async function openStudio(owner, t) {
 }
 
 /**
- * Fills in that [client] walks in to the class [service]; [isNew] adds the person. At this width a class of the roster
- * says that it is a progress bar, not a button, so it is opened by a click on its words.
+ * Fills in that [client] walks in to the class [service]; [isNew] adds the person. A class of the
+ * roster is a button named by its service, its start and its places, so it is opened by its name.
  */
 async function typeWalkIn(app, t, service, client, isNew) {
   await open(app, [t('featureSessionsTitle')], t('sessionRosterTitle'));
-  await app.see(service);
-  await app.click(service);
+  await app.tap(service);
   await app.tap(t('sessionAddClientAction'));
   await app.fill(t('sessionClientSearch'), client.first);
   if (isNew) {
@@ -189,7 +188,9 @@ async function sellPasses(owner, t) {
   const chooseProduct = async (app, client) => {
     await open(app, [t('featureSessionsTitle')], t('deskCustomersTitle'));
     await app.tap(nameOf(client));
-    await app.tap(t('deskTaskSell'));
+    // the page has a sale of its own at its head: this one is the client's, further down beside "Grant for free"
+    await app.see(t('deskTaskGrant'));
+    await app.tap(t('deskTaskSell'), { nth: -1 });
     await app.choose(t('deskTaskProduct'), client.product);
   };
   // the sheet's own button says the same as the one that opened it

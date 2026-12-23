@@ -44028,6 +44028,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingLateTitle => 'Cancel this late?';
 
   @override
+  String get sessionBookingLater => 'Later';
+
+  @override
   String sessionBookingLeaveBody(String session) {
     return '$session\n\nYou give up your turn on the list.';
   }
@@ -44043,7 +44046,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The answer did not arrive. Sending it again is safe: nothing is booked twice.';
 
   @override
-  String get sessionBookingNone => 'No class is planned in the next two weeks.';
+  String sessionBookingNone(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'No class is planned in the next $weeks weeks.',
+      one: 'No class is planned in the next week.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionBookingPlacesLeft(int count) {
@@ -44060,14 +44071,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingSendAgain => 'Send again';
 
   @override
-  String get sessionBookingSubtitle =>
-      'The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.';
+  String sessionBookingSubtitle(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'The classes of the next $weeks weeks.',
+      one: 'The classes of the next week.',
+    );
+    return '$_temp0 Book a place, join the waiting list of a full class, or cancel.';
+  }
 
   @override
   String get sessionBookingTakePlace => 'Take the place';
 
   @override
-  String get sessionBookingTeacherNotNamed => 'Not named';
+  String get sessionBookingTeacherNotNamed => 'Teacher not named';
 
   @override
   String get sessionBookingTitle => 'Classes';
@@ -44812,6 +44830,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionProductNew => 'New pass or membership';
 
   @override
+  String sessionProductPriceNet(String amount) {
+    return '$amount without VAT';
+  }
+
+  @override
+  String sessionProductPriceVat(String rate) {
+    return 'Price, VAT included ($rate)';
+  }
+
+  @override
+  String get sessionProductPriceVatAny => 'Price, VAT included';
+
+  @override
   String get sessionProductQuota => 'Sessions per period';
 
   @override
@@ -45489,6 +45520,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRosterOpensAt(String time) {
+    return 'Check-in opens at $time.';
+  }
+
+  @override
+  String sessionRosterOpensOn(String when) {
+    return 'Check-in opens on $when.';
+  }
+
+  @override
   String get sessionRosterParticipants => 'Participants';
 
   @override
@@ -45508,6 +45549,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterSendAgain => 'Send again';
+
+  @override
+  String sessionRosterSpoken(
+    String service,
+    String time,
+    int booked,
+    int capacity,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked',
+      one: '$booked',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity places',
+      one: '$capacity place',
+    );
+    return '$service, $time, $_temp0 of $_temp1';
+  }
 
   @override
   String get sessionRosterStateAttended => 'Came';
@@ -45532,6 +45595,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRosterViaMe => 'Checked in from the app';
+
+  @override
+  String get sessionSaleClientNeeded => 'Please choose the client.';
+
+  @override
+  String get sessionSaleInvoicesOff =>
+      'A sale writes an invoice, and invoices to customers are switched off.';
+
+  @override
+  String get sessionSaleNewClientNote =>
+      'Someone new becomes a client with their first booking. Then you can sell them a pass.';
+
+  @override
+  String get sessionSaleOpenFeatures => 'Open Features to switch them on';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
@@ -45596,6 +45673,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sessionSubstituteSent =>
       'Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.';
+
+  @override
+  String get sessionTeacherNameShown => 'Clients now see your name.';
+
+  @override
+  String get sessionTeacherShowName => 'Show my name to clients';
+
+  @override
+  String get sessionTeacherShowNameNote =>
+      'Until then, clients read that the teacher is not named.';
 
   @override
   String get sessionTimetableAdd => 'Add a class to the week';

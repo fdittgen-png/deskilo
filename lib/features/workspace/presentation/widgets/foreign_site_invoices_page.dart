@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -25,7 +26,7 @@ Future<void> _openForeignSiteInvoices(BuildContext context, String workspaceId) 
       ? await showAppDialog<String>(
           context: context,
           builder: (_) =>
-              Dialog.fullscreen(child: ScopedMessenger(child: ForeignSiteInvoicesPage(workspaceId: workspaceId))),
+              AppDialog.fullscreen(child: ScopedMessenger(child: ForeignSiteInvoicesPage(workspaceId: workspaceId))),
         )
       : await showTask<String>(
           context,

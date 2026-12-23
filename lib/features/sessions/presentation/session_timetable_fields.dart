@@ -23,6 +23,7 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show readyWorkspaceContextProvider;
 import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
+import 'session_teacher_name_ask.dart';
 
 /// The fields of an entry's sheet: the class, who gives it and where, the day and time, the duration and places, the first
 /// and last day, and what a clock change does.
@@ -152,6 +153,7 @@ class _WhoAndWhere extends ConsumerWidget {
           Text(l10n.sessionTimetableNoPractitionerGives, key: const ValueKey('session-timetable-no-practitioner'))
         else if (outside)
           Text(l10n.sessionTimetableOutsideHours(chosen.displayName), key: const ValueKey('session-timetable-outside-hours')),
+        SessionTeacherNameAsk(workspaceId: f.workspaceId, practitioner: chosen),
         if (draft.roomNeeded) ...[
           const FormGap(),
           _ChipGroup(

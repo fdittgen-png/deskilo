@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/ui/app_dialog.dart';
 import '../../../../core/ui/kit/result_page.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/guest_pass_commands.dart';
@@ -84,7 +85,7 @@ Future<void> revokeGuestPasses(
   if (!context.mounted) return;
   await showAppDialog<void>(
     context: context,
-    builder: (dialog) => Dialog.fullscreen(
+    builder: (dialog) => AppDialog.fullscreen(
       child: Scaffold(
         body: SafeArea(
           child: ResultPage(

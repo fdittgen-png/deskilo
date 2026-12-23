@@ -40,6 +40,14 @@ bool mayBookClassForClient(Set<WorkspacePermission> permissions) =>
     permissions.contains(WorkspacePermission.manageReservations) ||
     permissions.contains(WorkspacePermission.manageServices);
 
+/// Whether the reader can book for a client now: an appointment while the appointments are on, a class for whoever books
+/// for anyone.
+bool offersBookingForClient(WidgetRef ref) {
+  final held = ref.watch(myPermissionsProvider);
+  return mayBookClassForClient(held) ||
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) && mayBookForClient(held);
+}
+
 /// The way from Roster to booking for a client: an appointment while the appointments are on, a class for whoever books
 /// for anyone, also with the appointments off.
 class AppointmentForClientButton extends ConsumerWidget {
@@ -47,12 +55,7 @@ class AppointmentForClientButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final held = ref.watch(myPermissionsProvider);
-    final appointments =
-        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionAppointments) && mayBookForClient(held);
-    if (!appointments && !mayBookClassForClient(held)) {
-      return const SizedBox.shrink();
-    }
+    if (!offersBookingForClient(ref)) return const SizedBox.shrink();
     return IconButton(
       key: const ValueKey('appointment-for-client'),
       tooltip: context.l10n.appointmentForClientAction,

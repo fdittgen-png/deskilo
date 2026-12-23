@@ -226,5 +226,41 @@
   "sessionRosterChooseOne": "Choose a session in the list to see who is booked and who came.",
   "@sessionRosterChooseOne": {
     "description": "#4691 at the desk, beside the day list before a session is chosen"
+  },
+  "sessionRosterOpensAt": "Check-in opens at {time}.",
+  "@sessionRosterOpensAt": {
+    "description": "a check-in refused because it is too early, on the day of the class; {time} is a time of day",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterOpensOn": "Check-in opens on {when}.",
+  "@sessionRosterOpensOn": {
+    "description": "a check-in refused because it is too early, on another day than today; {when} is a day and a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterSpoken": "{service}, {time}, {booked, plural, one{{booked}} other{{booked}}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
+  "@sessionRosterSpoken": {
+    "description": "the name a screen reader says for a class of the roster: its service, its start and how many places are booked",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "booked": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
   }
 }

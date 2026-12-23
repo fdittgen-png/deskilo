@@ -1,0 +1,218 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The sale of a pass at the desk, before any booking: the client first, unless the sale was opened from one, then the
+// product with its price and what it gives. The product missing can be made from here by whoever may make one. The
+// sale writes an invoice: refused while the invoices to customers are switched off, whoever may switch them on is shown
+// the page. An answer that was lost is asked for again by the same button, and the pass is sold once.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/i18n/app_format.dart';
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
+import '../../../core/trace/refusal_text.dart';
+import '../../../core/ui/adaptive/task_surface.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../workspace/domain/workspace_permission.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myPermissionsProvider;
+import '../application/session_refusal_reads.dart' show saleNeedsInvoices;
+import '../domain/class_price.dart';
+import '../domain/session_desk_customers.dart';
+import '../domain/session_desk_tasks.dart';
+import '../providers/session_desk_customer_providers.dart';
+import '../providers/session_holding_providers.dart';
+import '../providers/session_product_providers.dart';
+import '../providers/session_product_vat_providers.dart';
+import 'class_price_words.dart';
+import 'session_client_picker.dart';
+import 'session_product_sheet.dart';
+import 'session_product_words.dart';
+
+/// Opens the sale in [workspaceId], to [customer] when it was opened from one; true when a pass was sold.
+Future<bool> showSellPassSheet(BuildContext context, {required String workspaceId, DeskCustomer? customer}) async =>
+    await showTask<bool>(
+      context,
+      size: TaskSize.standard,
+      builder: (_) => _SellPassSheet(workspaceId: workspaceId, customer: customer),
+    ) ??
+    false;
+
+/// The price of [p] as its invoice will say it, and what it gives: "€120.00 incl. VAT 20% · 10 sessions, valid 180 days".
+String _productOffer(AppLocalizations l10n, AppFormat format, SessionProduct p, SessionProductVat vat) => [
+  classAmountText(
+    l10n,
+    format,
+    ClassPrice(
+      sessionId: '',
+      priceMinor: p.priceMinor,
+      currency: p.currency,
+      vatCharged: vat.charged,
+      vatPercent: vat.percentOf(p.catalogueItemId),
+    ),
+  ),
+  sessionProductLineTerms(l10n, p),
+].join(' · ');
+
+/// The sale's form: the client, then the product.
+class _SellPassSheet extends ConsumerStatefulWidget {
+  const _SellPassSheet({required this.workspaceId, this.customer});
+
+  final String workspaceId;
+
+  /// Who buys, when the sale was opened from them; null asks for the client first.
+  final DeskCustomer? customer;
+
+  @override
+  ConsumerState<_SellPassSheet> createState() => _SellPassSheetState();
+}
+
+class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
+  final _picker = ClientPickerController();
+  String? _product;
+
+  /// The sale was refused because the business writes no invoices to customers.
+  bool _invoicesOff = false;
+
+  @override
+  void dispose() {
+    _picker.dispose();
+    super.dispose();
+  }
+
+  /// The products on sale, by name; null while they are read.
+  List<SessionProduct>? get _onSale =>
+      ref.read(sessionProductsProvider(widget.workspaceId)).settled?.where((p) => p.active).toList();
+
+  /// The product to sell: the one chosen, or the only one there is.
+  String? get _chosen {
+    final sold = _onSale ?? const []; // empty-ok: nothing is chosen before the products are read
+    if (sold.any((p) => p.id == _product)) return _product;
+    return sold.length == 1 ? sold.single.id : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final products = ref.watch(sessionProductsProvider(widget.workspaceId));
+    final held = ref.watch(myPermissionsProvider);
+    return AppFormSheet(
+      title: l10n.deskTaskSell,
+      submitLabel: l10n.deskTaskSell,
+      submitKey: const ValueKey('desk-task-sell-submit'),
+      validate: () => {
+        if (widget.customer == null && _picker.chosen == null) 'client': l10n.sessionSaleClientNeeded,
+        if (_chosen == null) 'choice': l10n.deskTaskProductMissing,
+      },
+      onSubmit: _sell,
+      builder: (context, refresh) => [
+        Text(l10n.deskTaskSellNote),
+        const FormGap(),
+        if (widget.customer case final customer?)
+          Text(customer.name, style: Theme.of(context).textTheme.titleMedium)
+        else ...[
+          SessionClientPicker(workspaceId: widget.workspaceId, controller: _picker, offersNew: false),
+          Text(l10n.sessionSaleNewClientNote, style: Theme.of(context).textTheme.bodySmall),
+        ],
+        const FormGap(),
+        AsyncReadBody<List<SessionProduct>>.part(
+          value: products,
+          onRetry: () => ref.invalidate(sessionProductsProvider(widget.workspaceId)),
+          data: (all) => _productField(l10n, [for (final p in all) if (p.active) p], refresh),
+        ),
+        if (held.contains(WorkspacePermission.manageServices))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const ValueKey('sell-pass-new-product'),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.sessionProductNew),
+              onPressed: _newProduct,
+            ),
+          ),
+        if (_invoicesOff && held.contains(WorkspacePermission.manageConfiguration))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              key: const ValueKey('sell-pass-open-features'),
+              onPressed: () => context.push(Routes.features),
+              child: Text(l10n.sessionSaleOpenFeatures),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// The choice among [sold], each with its price and what it gives; said so when nothing is on sale.
+  Widget _productField(AppLocalizations l10n, List<SessionProduct> sold, VoidCallback refresh) {
+    if (sold.isEmpty) return Text(l10n.sessionProductsEmpty, key: const ValueKey('sell-pass-no-product'));
+    final format = appFormatOf(context);
+    final vat = ref.watch(sessionProductVatProvider);
+    final offers = {for (final p in sold) p.id: _productOffer(l10n, format, p, vat)};
+    return AppDropdownField<String>(
+      key: const ValueKey('desk-task-sell-choice'),
+      fieldKey: 'choice',
+      label: l10n.deskTaskProduct,
+      value: _chosen,
+      items: [for (final p in sold) (p.id, p.name)],
+      details: (id) => offers[id],
+      // the closed field names the product alone, so what it costs stands under it
+      helper: offers[_chosen],
+      itemKey: (id) => ValueKey('desk-task-choice-$id'),
+      onChanged: (id) {
+        _product = id;
+        refresh();
+      },
+    );
+  }
+
+  /// Makes a product without leaving the sale, and chooses it.
+  Future<void> _newProduct() async {
+    final before = {for (final p in _onSale ?? const <SessionProduct>[]) p.id}; // empty-ok: then the first new one is chosen
+    final currency = ref.read(currentWorkspaceProvider).settled?.currencyCode;
+    if (currency == null) return;
+    await SessionProductSheet.open(context, ref, widget.workspaceId, currency, null);
+    if (!mounted) return;
+    final now = await ref.read(sessionProductsProvider(widget.workspaceId).future);
+    final made = now.where((p) => p.active && !before.contains(p.id)).firstOrNull;
+    if (mounted && made != null) setState(() => _product = made.id);
+  }
+
+  /// Sells the product to the client; null when it is sold, else why not.
+  Future<String?> _sell() async {
+    final l10n = context.l10n;
+    final buyer = switch (widget.customer) {
+      final c? => (id: c.memberId, name: c.name),
+      null => switch (_picker.chosen) {
+        final c? => (id: c.memberId, name: c.name),
+        null => null,
+      },
+    };
+    final product = _chosen;
+    if (buyer == null || product == null) return l10n.sessionSaleClientNeeded;
+    final error = await ref.read(deskTaskCommandsProvider).send(widget.workspaceId, (
+      task: DeskTask.sell,
+      memberId: buyer.id,
+      choice: product,
+      reason: '',
+      from: null,
+      to: null,
+    ));
+    if (!mounted) return null;
+    if (error != null) {
+      setState(() => _invoicesOff = saleNeedsInvoices(error));
+      return knownRefusalText(l10n, error) ?? l10n.sessionSaveFailed;
+    }
+    ref
+      ..invalidate(deskCustomersProvider(widget.workspaceId))
+      ..invalidate(memberSessionHoldingsProvider((workspaceId: widget.workspaceId, memberId: buyer.id)));
+    AppSnack.success(context, l10n.deskTaskSold(buyer.name), replace: true);
+    return null;
+  }
+}

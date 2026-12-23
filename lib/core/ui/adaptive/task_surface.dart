@@ -30,6 +30,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_dialog.dart';
 import '../kit/kit_metrics.dart';
 import '../open_modal.dart';
 import 'task_session.dart';
@@ -317,7 +318,7 @@ class _TaskPresenterState extends State<_TaskPresenter> {
 
   Widget _dialog(Widget body) => FadeTransition(
     opacity: _curve,
-    child: Dialog(
+    child: AppDialog(
       key: const ValueKey('task-dialog'),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
