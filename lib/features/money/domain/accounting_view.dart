@@ -141,7 +141,7 @@ List<({String invoiceId, int payment, int cents, int over})> groupingShares(Invo
 }
 
 /// [instalments] as the tax due on payment reads them: the payments of a grouping, credits included, stand with the
-/// invoices they pay, each on its day. [invoices] and [matches] are those [accountingView] is given. Every other
+/// invoices they pay, each on its day, up to what is confirmed as paid. [invoices] and [matches] are those [accountingView] is given. Every other
 /// invoice keeps its own instalments.
 Map<String, List<TaxPointPayment>> accountingInstalments(
   Iterable<Invoice> invoices,
@@ -155,11 +155,20 @@ Map<String, List<TaxPointPayment>> accountingInstalments(
     final match = matches[invoice.id];
     if (told.isEmpty || invoice.isVoided || match == null || match.pending) continue;
     final rest = match.paidCents - told.fold<int>(0, (sum, p) => sum + p.cents);
-    final payments = [
+    // The list also holds a payment that still waits for its approval, so together they count for no more than what
+    // is paid. It carries only day and amount: a waiting payment older than a confirmed one takes its place.
+    final payments = <TaxPointPayment>[];
+    var left = match.paidCents;
+    for (final p in [
       // What no payment explains, as on old records, comes first, on the day of the match.
       if (rest > 0) TaxPointPayment(match.matchedAt, rest),
       ...[...told]..sort((a, b) => a.on.compareTo(b.on)),
-    ];
+    ]) {
+      if (left <= 0) break;
+      final take = p.cents < left ? p.cents : left;
+      payments.add(TaxPointPayment(p.on, take));
+      left -= take;
+    }
     for (final s in groupingShares(invoice, [for (final p in payments) p.cents])) {
       if (s.cents > 0) out.putIfAbsent(s.invoiceId, () => []).add(TaxPointPayment(payments[s.payment].on, s.cents));
     }

@@ -91,6 +91,20 @@ void main() {
     expect(less.matches.containsKey('b'), isFalse);
   });
 
+  test('a payment of the grouping that still waits for its approval counts for no tax', () {
+    // 20.00 are confirmed; the list also holds 30.00 that nobody has approved yet.
+    final told = {
+      's': [TaxPointPayment(DateTime.utc(2026, 9, 20), 3000), TaxPointPayment(DateTime.utc(2026, 9, 5), 2000)],
+    };
+    final out = accountingInstalments([a, b, s], {'s': _match('s', 2000, resolution: 'under_accepted')}, told);
+    expect({
+      for (final MapEntry(key: id, value: payments) in out.entries)
+        id: [for (final p in payments) (p.on.day, p.cents)],
+    }, {
+      'a': [(5, 2000)],
+    });
+  });
+
   test('a pending match allocates nothing; an unpaid or voided settlement '
       'leaves its sources open', () {
     expect(accountingView([a, b, s], {'s': _match('s', 5000, status: 'pending')})
