@@ -16458,13 +16458,58 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventsDecisionsHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more to decide, hidden by the filter. Show all',
+      one: '$count more to decide, hidden by the filter. Show all',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get eventsEmpty => 'No events yet.';
 
   @override
   String get eventsFilterAll => 'All';
 
   @override
-  String get eventsPendingHeader => 'Waiting for your confirmation';
+  String eventsFilterButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filter ($count)',
+      one: 'Filter ($count)',
+      zero: 'Filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventsNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+      one: '$count new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventsPendingHeader => 'To decide';
+
+  @override
+  String eventsWaitingForOthers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Waiting for others ($count)',
+      one: 'Waiting for others ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get expenseCategoriesEmpty => 'No category yet.';
@@ -20714,6 +20759,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Go on without this';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gone through, $count steps left out.',
+      one: 'Gone through, $count step left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction => 'Read this, then mark it done.';
 
   @override
@@ -20743,6 +20802,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostOpenScreen => 'Open the next screen.';
+
+  @override
+  String guideHostPausedBack(String business) {
+    return 'Paused: you are back in “$business”. The guide can go on.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'Paused: this guide belongs to “$business”, and you are in “$current” now. Go back to “$business” to go on.';
+  }
 
   @override
   String get guideHostPausedFeature =>
@@ -20775,6 +20844,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Done';
+
+  @override
+  String get guideHostStatusPassed => 'Not seen';
 
   @override
   String get guideHostStatusPending => 'To do';
@@ -23953,7 +24025,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.';
+      'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.';
 
   @override
   String get invoiceMatchCreditNote => 'Create a credit note for the excess';
@@ -23973,7 +24045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'The member paid $excess more.';
+    return 'The customer paid $excess more.';
   }
 
   @override
@@ -23989,7 +24061,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'The member paid $missing less — accepting requires a note.';
+    return 'The customer paid $missing less — accepting requires a note.';
   }
 
   @override
@@ -24617,6 +24689,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePageWhatHappened => 'What happened';
+
+  @override
+  String get invoicePaymentAmount => 'Amount';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount stays as a credit of the customer';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Day';
+
+  @override
+  String get invoicePaymentDayRange => 'Choose a day up to today.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return '$amount stays due';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Note (optional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'The invoice is paid';
+
+  @override
+  String get invoicePaymentReceived => 'Payment received';
+
+  @override
+  String get invoicePaymentRecorded => 'Payment recorded';
+
+  @override
+  String get invoicePaymentRefused => 'The payment was not recorded.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Payment received on $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'The payment is recorded and waits: a second person must still confirm it.';
+
+  @override
+  String get invoicePaymentWay => 'How it was paid';
 
   @override
   String get invoicePdfActivity => 'Bookings & payments';
@@ -32292,6 +32414,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationMineColumn => 'Mine';
 
   @override
+  String get negotiationNotProposed =>
+      'The proposal was not sent. What was agreed before still applies.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override
@@ -32544,6 +32670,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifUngroup => 'Ungroup';
+
+  @override
+  String get notificationsOffBrowser =>
+      'This browser does not show notifications for DesKilo';
+
+  @override
+  String get notificationsOffBrowserAsk =>
+      'Tap Allow; the browser then asks you once.';
+
+  @override
+  String get notificationsOffBrowserRefused =>
+      'The browser was told no and does not ask again. Open the settings of this page, beside its address, and allow notifications there.';
+
+  @override
+  String get notificationsOffDesktop =>
+      'This computer does not show notifications for DesKilo';
+
+  @override
+  String get notificationsOffDesktopHint =>
+      'If DesKilo is listed in the notification settings of this computer, allow it there. Everything stays available in the app.';
+
+  @override
+  String get notificationsOffIphone =>
+      'This iPhone or iPad does not show notifications for DesKilo';
+
+  @override
+  String get notificationsOffIphoneHint =>
+      'Allow them in Settings → Notifications → DesKilo.';
 
   @override
   String get notificationsSystemOff =>
@@ -34200,6 +34354,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentMethodCash => 'Cash';
+
+  @override
+  String get paymentMethodCheque => 'Cheque';
 
   @override
   String get paymentMethodLydia => 'Lydia';
@@ -39225,6 +39382,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection. Check your network and try again.';
 
   @override
+  String get readStateTooLong => 'This part took too long';
+
+  @override
   String readinessActor(String who) {
     return 'Who: $who';
   }
@@ -39528,6 +39688,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordsMoreActions => 'More actions';
 
   @override
+  String recordsMoreActionsFor(String name) {
+    return 'More actions for $name';
+  }
+
+  @override
   String recordsPartlyRead(int loaded) {
     String _temp0 = intl.Intl.pluralLogic(
       loaded,
@@ -39564,6 +39729,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordsShowAll => 'Show all';
+
+  @override
   String recordsShown(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -39572,6 +39740,17 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 shown',
     );
     return '$_temp0';
+  }
+
+  @override
+  String recordsShownFiltered(int shown, int count, String filter) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown of $count shown',
+      one: '$shown of 1 shown',
+    );
+    return '$_temp0 · filter: $filter ·';
   }
 
   @override
@@ -43857,6 +44036,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This record cannot be opened: it does not exist or you may not read it.';
 
   @override
+  String get searchTextClear => 'Clear the text';
+
+  @override
   String get seatDayAhead => 'Ahead';
 
   @override
@@ -45186,6 +45368,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerKeptTitle => 'Booked dates kept as they were';
+
+  @override
+  String get sessionPlannerLoading => 'Loading the classes…';
 
   @override
   String get sessionPlannerNew => 'New class';
@@ -47328,7 +47513,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.';
+      'How many days this installation keeps form timings. Older timings are deleted once a day.';
 
   @override
   String get settingHintVatViesEvidenceDays =>
@@ -60357,18 +60542,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String uxAttentionSummary(int updates, int pending) {
     String _temp0 = intl.Intl.pluralLogic(
-      updates,
-      locale: localeName,
-      other: '$updates new updates',
-      one: '1 new update',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
       pending,
       locale: localeName,
-      other: '$pending awaiting your decision',
-      one: '1 awaiting your decision',
+      other: '$pending to decide',
+      one: '$pending to decide',
     );
-    return '$_temp0 · $_temp1';
+    String _temp1 = intl.Intl.pluralLogic(
+      updates,
+      locale: localeName,
+      other: '$updates new',
+      one: '$updates new',
+    );
+    return '$_temp0, $_temp1';
   }
 
   @override
@@ -61464,6 +61649,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatRateNameRequired => 'A rate needs a name.';
 
   @override
+  String vatRateOnDocuments(String name) {
+    return 'On documents: $name';
+  }
+
+  @override
   String get vatRatePercentField => 'Rate %';
 
   @override
@@ -62282,7 +62472,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.';
+      'A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.';
 
   @override
   String get wizardCloseNone => 'Nothing to regroup, write off or refund.';
@@ -62325,7 +62515,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'An invoice is paid once a real payment is matched to it. Rows with credit on the member\'s account are ready.';
+      'An invoice is paid once a real payment is matched to it. Rows with credit on the customer\'s account are ready.';
 
   @override
   String get wizardMatchNoCredit => 'No payment on the account yet';
@@ -62434,10 +62624,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepClose => 'Close';
 
   @override
-  String get wizardStepCompleted => 'Completed';
+  String get wizardStepCompleted => 'completed';
 
   @override
   String get wizardStepIssue => 'Issue';
+
+  @override
+  String get wizardStepOpen => 'open now';
+
+  @override
+  String wizardStepOpensAfter(String number) {
+    return 'opens after step $number';
+  }
+
+  @override
+  String wizardStepPlace(String step, String number, String total) {
+    return '$step, step $number of $total';
+  }
 
   @override
   String get wizardStepRemind => 'Remind';
@@ -62449,13 +62652,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepSend => 'Send';
 
   @override
-  String get wizardStepSkipped => 'Skipped — suggested settings';
+  String get wizardStepSkipped => 'skipped, suggested settings';
 
   @override
   String get wizardStepSummary => 'Summary';
-
-  @override
-  String get wizardStepUnavailable => 'Not available yet';
 
   @override
   String get wizardSubmitting => 'Submitting';

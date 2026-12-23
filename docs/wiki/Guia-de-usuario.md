@@ -1111,7 +1111,7 @@ Usted quiere ver una semana o un mes de un vistazo. El Calendario ofrece tres ma
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Esperando su confirmación**.
+Se le ha pedido que confirme algo. Cuando algo necesita su respuesta, queda fijado arriba del todo en el Calendario, bajo **Por decidir**.
 
 <p><img src="images/user-reserve-calendar-decisions.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -1210,7 +1210,7 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 **Conviene saber**
 
 - Solo se enumeran los miembros activos, por orden alfabético.
-- Los administradores y los propietarios ven además la dirección de correo de cada persona bajo su nombre. Los miembros no: entre miembros, el contacto sigue siendo voluntario.
+- La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
 - Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
 
 **Véase también:** [La página de un miembro](#la-página-de-un-miembro) · [Escribir a un miembro](#escribir-a-un-miembro)
@@ -1274,17 +1274,17 @@ Usted quiere ver lo que ha ocurrido en el espacio y lo que espera una respuesta.
 **Pasos**
 
 1. Toque **Eventos** en la barra superior (el icono de bandeja con un número), o abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events) desde el menú. La página se abre en **Alertas**.
-2. Lea **Esperando su confirmación** arriba del todo: las solicitudes que le necesitan.
+2. Lea **Por decidir** arriba del todo: las solicitudes que le necesitan. Lo que espera a otra persona está plegado bajo **A la espera de otras personas**; tóquelo para ver a quién.
 3. Lea el flujo de debajo. Cada fila dice lo que ha ocurrido; un reloj de arena significa pendiente, una marca verde significa confirmado. Las filas de dinero muestran quién las validó y cuándo.
-4. Acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
+4. Toque **Filtrar** y acote el flujo con los chips: **Todos**, **Mensajes**, **Reserva**, **Registros**, **Dinero**, **Miembros**, y después **No leídos** o **Leído**.
 5. Toque **Tipo**, **Fecha** o **Miembro** junto a **Agrupar por** para plegar el flujo en grupos; toque el símbolo de grupo para volver a la lista plana.
 
 **Conviene saber**
 
 - Se crea un evento cada vez que algo se reserva, se cambia o se cancela, se registra un pago o un gasto, se solicitan medias jornadas extra o una eliminación, cambia un rol o alguien se une.
 - Los miembros ven sus propios eventos; los administradores y los propietarios ven los de todos.
-- Su filtro se recuerda. El número del botón Eventos cuenta las novedades y las decisiones que le esperan.
-- **Abrir mi mensajería**, arriba, le lleva a sus [conversaciones](#mensajes).
+- Su filtro se recuerda. El botón Filtrar dice cuántos chips están activos. El número del botón Eventos es lo que usted tiene que decidir más lo nuevo; la página muestra el mismo número.
+- **Abrir mi mensajería**, junto al filtro, le lleva a sus [conversaciones](#mensajes).
 
 **Véase también:** [Aceptar o rechazar una solicitud](#aceptar-o-rechazar-una-solicitud) · [Reglas de validación](#reglas-de-validación-dominio-por-dominio)
 
@@ -1300,7 +1300,7 @@ Alguien le ha pedido que confirme algo, y usted quiere responder.
 **Pasos**
 
 1. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events).
-2. Busque la solicitud bajo **Esperando su confirmación**.
+2. Busque la solicitud bajo **Por decidir**.
 3. Toque **Aceptar**, o la cruz roja para **Rechazar**.
 
 **Conviene saber**
@@ -1638,7 +1638,7 @@ Usted quiere saber qué le avisa y, si lo prefiere, desactivar los avisos en est
 - Se le avisa de las solicitudes que esperan su confirmación y de los mensajes: en el feed y en la campana, por push cuando su instalación tiene el push configurado y, en la app instalada (no en el navegador), con un recordatorio en su dispositivo 15 minutos antes de una reserva en la que aún no ha registrado su entrada.
 - DesKilo no envía correos electrónicos propios: los únicos son los de su cuenta (confirmación de alta, restablecimiento de contraseña).
 - La campana y el icono de la app muestran el mismo número: sus confirmaciones pendientes, las novedades que aún no ha abierto y los mensajes sin leer dirigidos a todo el espacio. Los mensajes directos se cuentan en [Mensajes](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
-- Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema.
+- Desactivado, la app sigue funcionando; no se envía nada a este dispositivo. No hay interruptores distintos por categoría. Si su sistema bloquea las notificaciones de la app, permítalas en los ajustes del sistema. Un navegador que recibió un no ya no vuelve a preguntar: permítalas en los ajustes de la página, junto a su dirección.
 
 **Véase también:** [Eventos y confirmaciones](#eventos-y-confirmaciones) · [Tus datos, tus derechos](#tus-datos-tus-derechos)
 
@@ -2588,7 +2588,7 @@ Ha pagado por transferencia, en efectivo o de otra manera y quiere que el espaci
 
 1. Abra [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money), elija **Pagos** y pulse **Registrar un pago**.
 2. Introduzca el **Importe**.
-3. Pulse cómo ha pagado: **Transferencia**, **Efectivo**, **PayPal**, **TWINT**, **Tarjeta**, **Wero**, **Lydia**, **Wise** u **Otro**. Púlselo de nuevo para quitarlo.
+3. Pulse cómo ha pagado: **Transferencia**, **Efectivo**, **PayPal**, **TWINT**, **Tarjeta**, **Wero**, **Lydia**, **Wise**, **Cheque** u **Otro**. Púlselo de nuevo para quitarlo.
 4. Compruebe **Fecha del pago** y **Se aplica a**, el mes que salda este pago.
 5. Añada una **Nota (opcional)** y pulse **Enviar para confirmación**.
 
@@ -2810,7 +2810,7 @@ Hay un gasto en espera y usted decide si el espacio lo paga.
 **Pasos**
 
 1. Abra [Eventos](https://fdittgen-png.github.io/deskilo/#/events), o pulse **Avisos financieros** en [Mis finanzas](https://fdittgen-png.github.io/deskilo/#/money).
-2. Busque, bajo **Esperando su confirmación**, la línea que indica el importe y el miembro.
+2. Busque, bajo **Por decidir**, la línea que indica el importe y el miembro.
 3. Pulse **Aceptar** para confirmarlo, o la cruz para **Rechazar** el gasto.
 
 **Conviene saber**
@@ -3442,6 +3442,7 @@ Hoy ha prestado un servicio a un cliente concreto (una consulta, una clase, un e
 - Los importes y el impuesto los calcula siempre el servidor, nunca se toman de la pantalla; el precio está en la moneda del negocio.
 - Su borrador se conserva al cambiar el tamaño de la ventana o si se rechaza una comprobación. Si la respuesta a **Emitir la factura** no llega, la misma confirmación nunca emite una segunda factura: búsquela de nuevo.
 - Cambiar después el catálogo o el cliente nunca modifica una factura emitida.
+- Cuando el cliente pague, abra la factura y pulse **Pago recibido**: véase [Seguir una factura](#seguir-una-factura).
 - Una línea vendida de las existencias empieza en la unidad de venta del artículo: el selector **Unidad** ofrece las unidades a las que el artículo se convierte (sus unidades de venta, de compra y de inventario y las que se convierten a ellas), las mismas que aceptará la factura. Una línea sin artículo, o un artículo sin gestión de stock, ofrece las unidades del negocio. El mismo selector y la misma regla sirven para ventas, presupuestos, compras, recepciones y servicios Para una unidad a la que el artículo aún no se convierte, un miembro que puede editar el artículo tiene **Añadir una conversión…** al final de la lista: elija la unidad, indique cuántas unidades del artículo contiene (1 caja = 12 piezas) y la línea la toma. Las unidades se crean en la página Datos maestros..
 - Cuando falta la dirección, la respuesta sobre el IVA o un número de su empresa, **Introducirlo ahora** abre **Lo que sus facturas deben indicar**. Solo pide eso; pulse **Guardar** y volverá a la factura.
 
@@ -3581,7 +3582,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
 
-**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. La página de la factura del pedido también tiene **Registrar un pago**, con la misma forma de pago y lo que queda abierto.
+**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](#seguir-una-factura).
 
 **Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido (%)**. Un presupuesto no tiene este descuento.
 
@@ -6296,7 +6297,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 **Pasos**
 
 1. Abra [Miembros y planes](https://fdittgen-png.github.io/deskilo/#/members) desde el menú.
-2. Lea cada fila: el correo, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
+2. Lea cada fila: el nombre, la parte del plan (o **Sin suscripción**), el rol y un estado cuando no es el habitual: **Pendiente**, **En pausa** o **Salido**.
 3. Pulse una fila para abrir la [ficha del miembro](#la-ficha-del-miembro) de esa persona.
 
 **Conviene saber**
@@ -6304,6 +6305,7 @@ Quiere ver quién está en su espacio, con qué plan, y abrir a cualquier person
 - Cuando hay personas con un plan completo que nadie eligió, una línea encima de la lista dice cuántas son y cuánto cuestan esos planes al mes. **Verlos** las nombra; **Quitar estos planes** pone fin a los planes. Los meses ya facturados no cambian.
 - Cuando hay cargos o pagos de una persona sin cuenta que nunca se contabilizaron, una tarjeta encima de la lista dice cuántos son, de quién y el importe. **Contabilizarlos** contabiliza exactamente ese importe; **Descartarlos** no contabiliza nada. Lo que una de sus reglas de validación deja a otra persona sigue pendiente, y un mensaje dice a quién espera. Si algo cambió desde que abrió la página, no se contabiliza nada y la tarjeta muestra el importe nuevo.
 - Una fila muestra también las etiquetas **máx.** y **a la vez** cuando ha fijado un [límite de reservas](#límite-de-reservas) o más de una [reserva simultánea](#reservas-simultáneas).
+- La lista no muestra ninguna dirección de correo; usted encuentra a una persona por su dirección y la lee en su página. En un ordenador, **Columnas**, encima de la tabla, añade la columna del correo solo para usted.
 - Una tableta de pared conectada como quiosco lleva la marca **Dispositivo**, y una empresa que usted gestiona como perfil gestionado la marca **Empresa**. Los filtros **Personas**, **Dispositivos** y **Empresas** encima de la lista muestran un solo tipo a la vez.
 - Según las funciones activadas, la barra superior (botones de icono con descripción emergente) ofrece **Notificar a todos los admins**, **Añadir un perfil gestionado** y, para los propietarios, **Invitar a un miembro** y **Facturación**.
 - Los administradores también acceden a esta pantalla; los controles que cambian el dinero o los roles quedan en manos del propietario.
@@ -8043,15 +8045,21 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
 3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
-4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
+4. Use la acción de abajo: **Pago recibido**, compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
+
+**Registrar un pago.** El cliente paga en el mostrador o el dinero está en su cuenta: pulse **Pago recibido** en la factura. El **Importe** es lo que queda pendiente y el **Día** es hoy; cámbielos si fue distinto, pero el día nunca es posterior a hoy. Elija **Cómo se pagó**: **Efectivo**, **Tarjeta**, **Transferencia**, **Cheque** u otra forma; la acordada en la factura, o la última usada, ya está elegida. Pulse **Añadir una nota** si la necesita y después **Guardar**. La factura de un pedido se paga igual, en su propia página.
+
+**Una parte, o más de lo pendiente.** Antes de guardar, el formulario dice a qué lleva el importe: **La factura queda pagada**, cuánto queda por pagar o cuánto queda como saldo a favor del cliente. Después de una parte, **Pago recibido** sigue en la página para el resto. Un saldo a favor paga otra factura cuando usted lo concilia con ella.
+
+**Cuando el pago espera.** Sin una regla de validación para los pagos, un pago que usted registra para un cliente cuenta enseguida. Con una regla puede esperar: la página dice entonces **Esperando la confirmación del cliente** o, si el cliente no tiene acceso, **Espera una segunda aprobación**. La segunda persona lo encuentra bajo **Esperando su confirmación**, véase [Aceptar o rechazar una solicitud](#aceptar-o-rechazar-una-solicitud). Un pago de su propia factura espera a otra persona, que pulsa **Confirmar el pago** o **No recibido** en la factura; si usted es propietario y la regla dice **La propiedad puede validar lo propio** y pide una sola persona, o si nadie más puede decidir, cuenta enseguida. Mientras un pago espera, no se puede registrar otro en esa factura.
 
 **Conviene saber**
 
 - **Por correo** envía la factura al correo de contacto del cliente, y **Volver a enviar** la envía una vez más. Un correo aceptado por el proveedor no prueba que se haya leído.
 - En pausa, no sale ningún recordatorio hasta que la reanude.
 - La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
-- Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**.
+- Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
 - **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
 **Véase también:** [Compartir los recordatorios](#compartir-los-recordatorios) · [Conciliar un pago recibido](#conciliar-un-pago-recibido)
@@ -8095,7 +8103,7 @@ En su espacio los recordatorios se comparten a mano, y algunos están pendientes
 
 **Público:** Propietario · Administrador/a de facturación
 
-Ha llegado un pago a la cuenta y usted indica qué facturas paga.
+Un pago ya está en la cuenta del cliente, por ejemplo desde el extracto bancario, y usted indica qué facturas paga. Para registrar el dinero que llega para una factura, use **Pago recibido** en la factura: véase [Seguir una factura](#seguir-una-factura).
 
 <p><img src="images/user-invoicing-payments--payment.en.b37e2c0fb.jpg" width="280"></p>
 
@@ -9063,9 +9071,10 @@ Quiere que le acompañen en una tarea sobre las pantallas reales.
 **Conviene saber**
 
 - Use **Atrás** y **Omitir**, y abra **Todos los pasos** para ver cada uno como **Pendiente**, **Esperando**, **Hecho**, **Confirmado** u **Omitido**.
+- Un paso opcional ofrece **Omitir**; cualquier otro, **Seguir sin este paso**. Puede trabajar en otro orden: un paso que la guía no vio es **No visto**, y al final se dice cuántos quedaron sin hacer.
 - Un paso que reserva espera la respuesta: **Esperando el resultado…**. Si se rechaza, la guía dice qué probar; si no llegó respuesta, le pide que lo compruebe antes de volver a intentarlo.
 - **Detener la guía** la termina. No se deshace nada.
-- La guía se pausa cuando cambia la cuenta o el espacio, o cuando se desactiva el grabador de tareas.
+- La guía pertenece al espacio donde hizo su primer paso. En otro se pausa y nombra los dos; vuelva y pulse **Reanudar**. También se pausa cuando cambia la cuenta o se desactiva el grabador de tareas.
 
 **Véase también:** [El menú circular](#el-menú-circular)
 

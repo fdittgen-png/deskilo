@@ -39,7 +39,16 @@ class FakeNotificationService implements NotificationService {
   }
 
   @override
-  Future<bool?> notificationsEnabled() async => true;
+  Future<bool?> notificationsEnabled() async => enabled;
+
+  /// What the device answers when asked whether it shows notifications.
+  bool? enabled = true;
+
+  /// Whether the device can still be asked.
+  bool askable = true;
+
+  @override
+  Future<bool> canAskForPermission() async => askable;
 
   /// Every syncPendingNotifications call (#432); last = current mirror.
   final pendingSyncs = <List<PendingNotice>>[];

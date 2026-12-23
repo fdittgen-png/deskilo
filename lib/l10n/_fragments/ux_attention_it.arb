@@ -1,4 +1,4 @@
 {
-  "uxAttentionSummary": "{updates, plural, one{1 novità} other{{updates} novità}} · {pending, plural, one{1 decisione in attesa} other{{pending} decisioni in attesa}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} da decidere} other{{pending} da decidere}}, {updates, plural, one{{updates} novità} other{{updates} novità}}",
   "@uxAttentionSummary": {"placeholders": {"updates": {"type": "int"}, "pending": {"type": "int"}}}
 }

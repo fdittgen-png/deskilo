@@ -30,7 +30,7 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 **Gut zu wissen**
 
 - Es werden nur aktive Mitglieder aufgelistet, in alphabetischer Reihenfolge.
-- Administratoren und Inhaber sehen unter dem Namen auch die E-Mail-Adresse jeder Person. Mitglieder nicht: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
+- In der Liste steht keine E-Mail-Adresse. Administratoren und Inhaber finden eine Person über ihre Adresse und lesen sie auf der Seite der Person. Mitglieder sehen keine Adresse: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
 - Hat Ihr Inhaber eine WhatsApp-Gruppe eingerichtet, steht über der Liste eine Zeile **WhatsApp-Gruppe öffnen**.
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
@@ -94,17 +94,17 @@ Sie möchten sehen, was im Workspace geschehen ist und was auf eine Antwort wart
 **Schritte**
 
 1. Tippen Sie in der oberen Leiste auf **Ereignisse** (das Ablagesymbol mit einer Zahl) oder öffnen Sie [Ereignisse](app:/events) im Menü. Die Seite öffnet sich auf **Hinweise**.
-2. Lesen Sie oben **Wartet auf Ihre Bestätigung**: Anfragen, die Sie brauchen.
+2. Lesen Sie oben **Zu entscheiden**: Anfragen, die Sie brauchen. Was auf jemand anderen wartet, ist unter **Wartet auf andere** zugeklappt; tippen Sie darauf, um zu sehen, auf wen.
 3. Lesen Sie den Verlauf darunter. Jede Zeile sagt, was geschehen ist; eine Sanduhr bedeutet ausstehend, ein grüner Haken bedeutet bestätigt. Geldzeilen zeigen, wer sie validiert hat und wann.
-4. Grenzen Sie den Verlauf mit den Chips ein: **Alle**, **Nachrichten**, **Reservierung**, **Check-ins**, **Finanzen**, **Mitglieder**, dann **Ungelesen** oder **Gelesen**.
+4. Tippen Sie auf **Filter** und grenzen Sie den Verlauf mit den Chips ein: **Alle**, **Nachrichten**, **Reservierung**, **Check-ins**, **Finanzen**, **Mitglieder**, dann **Ungelesen** oder **Gelesen**.
 5. Tippen Sie neben **Gruppieren nach** auf **Typ**, **Datum** oder **Mitglied**, um den Verlauf in Gruppen zu falten; tippen Sie auf das Gruppensymbol, um zur flachen Liste zurückzukehren.
 
 **Gut zu wissen**
 
 - Ein Ereignis entsteht, sobald etwas gebucht, geändert oder storniert wird, eine Zahlung oder Ausgabe erfasst wird, zusätzliche halbe Tage oder eine Löschung beantragt werden, sich eine Rolle ändert oder jemand beitritt.
 - Mitglieder sehen ihre eigenen Ereignisse; Administratoren und Inhaber sehen die aller.
-- Ihr Filter wird gemerkt. Die Zahl an der Schaltfläche Ereignisse zählt neue Mitteilungen und auf Sie wartende Entscheidungen.
-- **Meine Nachrichten öffnen** oben führt Sie zu Ihren [Unterhaltungen](help:user.collaborate.messages).
+- Ihr Filter wird gemerkt. Die Schaltfläche Filter sagt, wie viele Chips an sind. Die Zahl an der Schaltfläche Ereignisse ist das, was Sie zu entscheiden haben, plus das, was neu ist; die Seite zeigt dieselbe Zahl.
+- **Meine Nachrichten öffnen** neben dem Filter führt Sie zu Ihren [Unterhaltungen](help:user.collaborate.messages).
 
 **Siehe auch:** [Eine Anfrage annehmen oder ablehnen](help:user.collaborate.accept) · [Validierungsregeln](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Jemand hat Sie gebeten, etwas zu bestätigen, und Sie möchten antworten.
 **Schritte**
 
 1. Öffnen Sie [Ereignisse](app:/events).
-2. Suchen Sie die Anfrage unter **Wartet auf Ihre Bestätigung**.
+2. Suchen Sie die Anfrage unter **Zu entscheiden**.
 3. Tippen Sie auf **Annehmen** oder auf das rote Kreuz, um **Ablehnen** zu wählen.
 
 **Gut zu wissen**
@@ -458,7 +458,7 @@ Sie möchten wissen, was Sie alarmiert, und auf diesem Gerät Benachrichtigungen
 - Sie werden über Anfragen benachrichtigt, die auf Ihre Bestätigung warten, und über Nachrichten: im Feed und an der Glocke, per Push, wenn Ihre Installation Push eingerichtet hat, und in der installierten App (nicht im Browser) mit einer Erinnerung auf Ihrem Gerät 15 Minuten vor einer Buchung, für die Sie noch nicht eingecheckt haben.
 - DesKilo versendet keine eigenen E-Mails: Die einzigen E-Mails sind die Ihres Kontos (Bestätigung der Anmeldung, Zurücksetzen des Passworts).
 - Die Glocke und das App-Symbol zeigen dieselbe Zahl: Ihre ausstehenden Bestätigungen, die Neuigkeiten, die Sie noch nicht geöffnet haben, und ungelesene Nachrichten an den ganzen Space. Direktnachrichten werden unter [Nachrichten](app:/me?tab=messages) gezählt.
-- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen.
+- Ist es aus, funktioniert die App weiter; an dieses Gerät wird nichts gesendet. Es gibt keine getrennten Schalter je Kategorie. Blockiert Ihr System die Benachrichtigungen der App, erlauben Sie sie in den Systemeinstellungen. Ein Browser, der ein Nein bekommen hat, fragt nicht noch einmal: Erlauben Sie sie in den Einstellungen der Seite, neben ihrer Adresse.
 
 **Siehe auch:** [Ereignisse und Bestätigungen](help:user.collaborate.events) · [Ihre Daten, Ihre Rechte](help:user.privacy.consent)
 

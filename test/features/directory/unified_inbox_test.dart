@@ -361,6 +361,9 @@ void main() {
     expect(find.byKey(const ValueKey('inbox-entry-c-ana')), findsOneWidget);
     expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsNothing);
     expect(find.byKey(const ValueKey('inbox-entry-c-inq')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('unified-inbox-search-clear')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('inbox-entry-c-space')), findsOneWidget);
   });
 
   testWidgets('pin lifts a row to the top; archive moves it to Archived and '

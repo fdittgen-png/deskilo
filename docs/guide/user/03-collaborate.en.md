@@ -30,7 +30,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 **Good to know**
 
 - Only active members are listed, in alphabetical order.
-- Administrators and owners also see each person's e-mail address under the name. Members do not: between members, contact stays opt-in.
+- No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
 - If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
@@ -94,17 +94,17 @@ You want to see what happened in the workspace, and what is waiting for an answe
 **Steps**
 
 1. Tap **Events** in the top bar (the tray icon with a number), or open [Events](app:/events) from the menu. The page opens on **Alerts**.
-2. Read **Waiting for your confirmation** at the top: requests that need you.
+2. Read **To decide** at the top: requests that need you. What waits for somebody else is folded under **Waiting for others**; tap it to see for whom.
 3. Read the feed below. Each row says what happened; an hourglass means pending, a green check means confirmed. Money rows show who validated them and when.
-4. Narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
+4. Tap **Filter** and narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
 5. Tap **Type**, **Date** or **Member** next to **Group by** to fold the feed into groups; tap the group symbol to go back to the flat list.
 
 **Good to know**
 
 - An event is created whenever something is booked, changed or cancelled, a payment or an expense is recorded, extra half-days or a deletion are requested, a role changes or someone joins.
 - Members see their own events; administrators and owners see everyone's.
-- Your filter is remembered. The number on the Events button counts new updates and decisions waiting for you.
-- **Open my messenger** at the top takes you to your [conversations](help:user.collaborate.messages).
+- Your filter is remembered. The Filter button says how many chips are on. The number on the Events button is what you have to decide plus what is new; the page shows the same number.
+- **Open my messenger**, beside the filter, takes you to your [conversations](help:user.collaborate.messages).
 
 **See also:** [Accept or decline a request](help:user.collaborate.accept) · [Validation rules](help:user.validation.overview)
 
@@ -120,7 +120,7 @@ Somebody asked you to confirm something, and you want to answer.
 **Steps**
 
 1. Open [Events](app:/events).
-2. Find the request under **Waiting for your confirmation**.
+2. Find the request under **To decide**.
 3. Tap **Accept**, or the red cross to **Decline**.
 
 **Good to know**
@@ -458,7 +458,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
 - The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](app:/me?tab=messages).
-- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
+- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](help:user.collaborate.events) · [Your data, your rights](help:user.privacy.consent)
 

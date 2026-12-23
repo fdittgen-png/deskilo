@@ -828,6 +828,7 @@ defined,public.session_deposits,workspace_id reconciled_by,public.members,worksp
 defined,public.session_deposits,workspace_id remainder_invoice_id,public.invoices,workspace_id id,session_deposits_remainder_invoice,NO ACTION,NO ACTION,true
 defined,public.session_deposits,workspace_id session_id,public.sessions,workspace_id id,session_deposits_workspace_id_session_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_enrolments,workspace_id,public.workspaces,id,session_enrolments_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.session_enrolments,workspace_id cancelled_by,public.members,workspace_id id,session_enrolments_cancelled_by_member,SET NULL (cancelled_by),NO ACTION,true
 defined,public.session_enrolments,workspace_id course_series_id,public.session_course_series,workspace_id id,session_enrolments_workspace_id_course_series_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_enrolments,workspace_id member_id,public.members,workspace_id id,session_enrolments_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_entitlement_freezes,workspace_id,public.workspaces,id,session_entitlement_freezes_workspace_id_fkey,CASCADE,NO ACTION,true

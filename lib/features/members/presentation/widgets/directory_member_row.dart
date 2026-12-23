@@ -132,13 +132,6 @@ class DirectoryMemberRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (card.email.isNotEmpty)
-          Text(
-            card.email,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: muted,
-          ),
         if (card.statusText.isNotEmpty)
           Text(
             card.statusText,

@@ -56,6 +56,16 @@ class _InvoiceReads implements InvoiceQueries {
   }
 
   @override
+  Future<MonthPreviews> previewMonth({
+    required String workspaceId,
+    required String period,
+    required List<String> memberIds,
+  }) async {
+    calls.add('month:${memberIds.join(',')}:$period');
+    return (bills: const <String, InvoicePreview>{}, failed: const <String>{});
+  }
+
+  @override
   Future<List<String>> invoiceIssueReadiness({
     required String workspaceId,
     required String memberId,

@@ -13,6 +13,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/day_axis.dart';
+import '../../core/ui/kit/skeleton.dart';
 import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import 'desk_planner_block.dart';
@@ -64,6 +65,7 @@ class DeskPlannerGrid extends StatelessWidget {
     this.actions,
     this.roomBooked = const [],
     this.held,
+    this.waiting = false,
     super.key,
   });
 
@@ -85,6 +87,10 @@ class DeskPlannerGrid extends StatelessWidget {
 
   /// null: the week is read only.
   final PlannerActions? actions;
+
+  /// Whether the classes are still being read: quiet shapes stand where they will be. With no [columns] yet each day is
+  /// one column whose name is still to come.
+  final bool waiting;
 
   /// #4690 1b -- when the placed rooms' places are booked on the floor plan: shown in the rooms' columns only.
   final List<RoomBookedSpan> roomBooked;
@@ -122,7 +128,7 @@ class DeskPlannerGrid extends StatelessWidget {
             width: _Metrics.ruler + dayWidth * days.length,
             child: Column(
               children: [
-                _Headers(focusDay: focusDay, onDay: onDay, days: days, axes: axes, columns: columns, dayWidth: dayWidth, column: column),
+                _Headers(focusDay: focusDay, onDay: onDay, days: days, axes: axes, columns: columns, waiting: waiting, dayWidth: dayWidth, column: column),
                 Expanded(
                   child: SingleChildScrollView(
                     child: SizedBox(
@@ -147,6 +153,7 @@ class DeskPlannerGrid extends StatelessWidget {
                               height: height,
                               otherName: otherName,
                               held: _heldOn(day, axes[i], column, height),
+                              waiting: waiting,
                             ),
                         ],
                       ),
@@ -169,6 +176,7 @@ class _Headers extends StatelessWidget {
     required this.days,
     required this.axes,
     required this.columns,
+    required this.waiting,
     required this.dayWidth,
     required this.column,
   });
@@ -178,6 +186,7 @@ class _Headers extends StatelessWidget {
   final List<DateTime> days;
   final List<DayAxis> axes;
   final List<PlanColumn> columns;
+  final bool waiting;
   final double dayWidth;
   final double column;
 
@@ -230,6 +239,10 @@ class _Headers extends StatelessWidget {
                   height: _Metrics.columnHeader,
                   child: Row(
                     children: [
+                      if (columns.isEmpty && waiting)
+                        Expanded(
+                          child: Center(child: SkeletonLine(width: SkeletonLine.shortWidth, style: theme.textTheme.labelMedium)),
+                        ),
                       for (final c in columns)
                         SizedBox(
                           width: column,
@@ -296,6 +309,7 @@ class _Day extends StatelessWidget {
     required this.otherName,
     this.booked = const [],
     this.held = const [],
+    this.waiting = false,
   });
 
   final DateTime day;
@@ -311,6 +325,9 @@ class _Day extends StatelessWidget {
 
   /// The blocks of the rooms held that day.
   final List<Widget> held;
+
+  /// Whether the day's classes are still being read.
+  final bool waiting;
 
   /// The column and the instant a point of this day falls on, on the quarter hour.
   (PlanColumn, DateTime)? _at(Offset local) {
@@ -372,6 +389,7 @@ class _Day extends StatelessWidget {
             ),
           ..._bookedBlocks(theme, format, l10n.sessionPlannerRoomBooked),
           ...held,
+          if (waiting) ...plannerWaitingBlocks(day, columns: columns.isEmpty ? 1 : columns.length, column: column, height: height),
           for (final s in sessions)
             if (columns.indexWhere((c) => c.id == planColumnIdOf(source, s)) case final at when at >= 0)
               Positioned(

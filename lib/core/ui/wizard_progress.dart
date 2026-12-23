@@ -21,12 +21,20 @@ class WizardProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String status(int i) => switch (states[i]) {
-      WizardStepState.completed => l10n.wizardStepCompleted,
-      WizardStepState.skipped => l10n.wizardStepSkipped,
-      WizardStepState.unavailable => l10n.wizardStepUnavailable,
-      WizardStepState.available => '',
-    };
+    // What a screen reader says of a step, in one sentence: its name, its place, and its state in words. A closed step
+    // names the step before it: with that one done it is open for certain, whatever the caller asks of the others.
+    String spoken(int i) => [
+      l10n.wizardStepPlace(steps[i].label, '${i + 1}', '${steps.length}'),
+      if (i == index)
+        l10n.wizardStepOpen
+      else
+        ...switch (states[i]) {
+          WizardStepState.completed => [l10n.wizardStepCompleted],
+          WizardStepState.skipped => [l10n.wizardStepSkipped],
+          WizardStepState.unavailable => [l10n.wizardStepOpensAfter('$i')],
+          WizardStepState.available => const <String>[],
+        },
+    ].join(', ');
     IconData icon(int i) => switch (states[i]) {
       WizardStepState.completed => Icons.check,
       WizardStepState.skipped => Icons.skip_next_outlined,
@@ -38,8 +46,9 @@ class WizardProgress extends StatelessWidget {
       final compact = WindowClass.ofWidth(box.maxWidth) == WindowClass.compact ||
           MediaQuery.textScalerOf(context).scale(1) > 1.3;
       final items = [for (final (i, step) in steps.indexed)
-        Semantics(container: true, key: ValueKey('wizard-step-${step.name}'),
-          selected: i == index, value: status(i), child: TextButton.icon(
+        // One stop per step: the sentence and the button are read together, and the visible name is not read twice.
+        MergeSemantics(key: ValueKey('wizard-step-${step.name}'), child: Semantics(
+          selected: i == index, label: spoken(i), child: TextButton.icon(
           onPressed: onStepTap == null || states[i] == WizardStepState.unavailable
               ? null : () => onStepTap!(i),
           icon: Icon(i == index ? Icons.radio_button_checked : icon(i)),
@@ -50,7 +59,7 @@ class WizardProgress extends StatelessWidget {
             foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer)
             : TextButton.styleFrom(
                 minimumSize: const Size(0, KitMetrics.minTarget)),
-          label: Text(step.label))),
+          label: ExcludeSemantics(child: Text(step.label))))),
       ];
       if (compact) {
         return ExpansionTile(

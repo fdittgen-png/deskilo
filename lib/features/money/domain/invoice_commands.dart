@@ -4,6 +4,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'billing_rules.dart';
 import 'command_receipt.dart';
+import 'invoice_payment.dart';
+
+export 'invoice_payment.dart';
 
 /// One part of a payment: [amountCents] of it settles [invoiceId] (#3671).
 typedef PaymentAllocation = ({String invoiceId, int amountCents});
@@ -138,6 +141,12 @@ abstract interface class InvoiceCommands {
     String note = '',
     int? amountCents,
   });
+
+  /// Records that an invoice was paid, in one step (RPC
+  /// `take_invoice_payment_v1`): books the payment on its day and matches it.
+  /// Where a second person decides it, the answer says that it waits. A
+  /// refusal is thrown as a `Refusal` (AppFailure) with the server's code.
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment);
 
   /// Settles several invoices with ONE payment (RPC
   /// `apply_payment_to_invoices`, #3671): each of [allocations] is the part

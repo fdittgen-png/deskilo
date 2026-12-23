@@ -215,18 +215,20 @@ void main() {
       expect(run.uncertain, isTrue);
     });
 
-    test('skipped is never done; foreign and late events change nothing', () {
+    test('skipped is never done; a confirmed command counts out of order; '
+        'after the end nothing does', () {
       token = run.onAction(
         RecorderActions.confirmBooking,
-      ); // not the current step
+      ); // far beyond the current step
       expect(run.current!.action, RecorderActions.openReserve);
       run.skip();
       expect(run.statusOf('g1'), GuideStepStatus.skipped);
       run.onOutcome(
         RecorderOutcomes.bookingConfirmed,
         token: token,
-      ); // nothing waits
-      expect(run.statusOf('g6'), GuideStepStatus.pending);
+      );
+      expect(run.statusOf('g6'), GuideStepStatus.done);
+      expect(run.current!.id, 'g2');
       run
         ..stop()
         ..onAction(RecorderActions.selectDate);

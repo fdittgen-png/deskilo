@@ -100,6 +100,7 @@ class DocumentsTable extends StatelessWidget {
       error: read.error,
       onRetry: onRetry,
       keyOf: (d) => d.id,
+      nameOf: (d) => d.title,
       searchText: (d) => d.title,
       onOpen: onOpen,
       empty: EmptyState(

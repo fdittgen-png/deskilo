@@ -9288,9 +9288,13 @@
   "eventValidatedBy": "Bestätigt von {name} · {when}",
   "eventValidationStage": "Freigabe {stage} von {required} angefragt",
   "eventValidations": "{current}/{required, plural, one{1 Bestätigung} other{{required} Bestätigungen}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} weitere Entscheidung, vom Filter verborgen. Alle zeigen} other{{count} weitere Entscheidungen, vom Filter verborgen. Alle zeigen}}",
   "eventsEmpty": "Noch keine Ereignisse.",
   "eventsFilterAll": "Alle",
-  "eventsPendingHeader": "Wartet auf Ihre Bestätigung",
+  "eventsFilterButton": "{count, plural, =0{Filter} one{Filter ({count})} other{Filter ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} neu} other{{count} neu}}",
+  "eventsPendingHeader": "Zu entscheiden",
+  "eventsWaitingForOthers": "{count, plural, one{Wartet auf andere ({count})} other{Wartet auf andere ({count})}}",
   "expenseCategoriesEmpty": "Noch keine Kategorie.",
   "@expenseCategoriesEmpty": {
     "description": "#4512 expense categories: expenseCategoriesEmpty"
@@ -11693,6 +11697,16 @@
   "guideHostDone": "Erledigt",
   "guideHostFillField": "Füllen Sie das hervorgehobene Feld aus und verlassen Sie es.",
   "guideHostFillLabel": "Füllen Sie „{label}“ aus und verlassen Sie dann das Feld.",
+  "guideHostGoOnWithout": "Ohne diesen Schritt weiter",
+  "guideHostGoneThrough": "{count, plural, one{Durchgegangen, {count} Schritt ausgelassen.} other{Durchgegangen, {count} Schritte ausgelassen.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lesen Sie dies und markieren Sie es als erledigt.",
   "guideHostManual": "Erledigen Sie diesen Schritt selbst und markieren Sie ihn als erledigt.",
   "guideHostManualAt": "Führen Sie diesen Schritt auf „{form}“ aus und markieren Sie ihn dann als erledigt.",
@@ -11712,6 +11726,27 @@
   "guideHostNotOnScreen": "Öffnen Sie die Seite des Schritts und folgen Sie den vorherigen Schritten, um dieses Bedienelement anzuzeigen.",
   "guideHostOpenLabel": "Öffnen Sie „{label}“.",
   "guideHostOpenScreen": "Öffnen Sie den nächsten Bildschirm.",
+  "guideHostPausedBack": "Pausiert: Sie sind wieder in „{business}“. Die Anleitung kann weitergehen.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "Pausiert: Diese Anleitung gehört zu „{business}“, Sie sind jetzt in „{current}“. Gehen Sie zurück zu „{business}“, um fortzufahren.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.",
   "guideHostPausedScope": "Pausiert: Konto oder Workspace hat sich geändert. Die Anleitung geht nur dort weiter, wo sie begann.",
   "guideHostRecovery": "Das wurde abgelehnt. Folgen Sie diesen Schritten und versuchen Sie es dann erneut.",
@@ -11732,6 +11767,7 @@
   "guideHostSkip": "Überspringen",
   "guideHostStatusAcknowledged": "Bestätigt",
   "guideHostStatusDone": "Erledigt",
+  "guideHostStatusPassed": "Nicht gesehen",
   "guideHostStatusPending": "Offen",
   "guideHostStatusSkipped": "Übersprungen",
   "guideHostStatusWaiting": "Wartet",
@@ -13268,13 +13304,13 @@
     }
   },
   "invoiceMatchAction": "Als bezahlt markieren",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchNoPayments": "Keine registrierte Zahlung zum Abgleich — zuerst erfassen oder bestätigen.",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13295,7 +13331,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13778,6 +13814,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Betrag",
+  "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
+  "invoicePaymentDay": "Tag",
+  "invoicePaymentDayRange": "Wählen Sie einen Tag bis heute.",
+  "invoicePaymentLeaves": "{amount} bleibt offen",
+  "invoicePaymentNote": "Notiz (optional)",
+  "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentReceived": "Zahlung erhalten",
+  "invoicePaymentRecorded": "Zahlung erfasst",
+  "invoicePaymentRefused": "Die Zahlung wurde nicht erfasst.",
+  "invoicePaymentTitle": "Zahlung zu {number} erhalten",
+  "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
+  "invoicePaymentWay": "Zahlungsart",
   "invoicePdfActivity": "Buchungen & Zahlungen",
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
@@ -17959,6 +18009,7 @@
   "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
@@ -18125,6 +18176,13 @@
   "notifGroupByUser": "Mitglied",
   "notifSortByDate": "Nach Datum sortieren",
   "notifUngroup": "Gruppierung aufheben",
+  "notificationsOffBrowser": "Dieser Browser zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffBrowserAsk": "Tippen Sie auf Erlauben; der Browser fragt Sie dann einmal.",
+  "notificationsOffBrowserRefused": "Der Browser hat ein Nein bekommen und fragt nicht noch einmal. Öffnen Sie die Einstellungen dieser Seite neben ihrer Adresse und erlauben Sie dort Benachrichtigungen.",
+  "notificationsOffDesktop": "Dieser Computer zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffDesktopHint": "Steht DesKilo in den Benachrichtigungs-Einstellungen dieses Computers, erlauben Sie es dort. In der App bleibt alles verfügbar.",
+  "notificationsOffIphone": "Dieses iPhone oder iPad zeigt keine Benachrichtigungen von DesKilo",
+  "notificationsOffIphoneHint": "Erlauben Sie sie unter Einstellungen → Mitteilungen → DesKilo.",
   "notificationsSystemOff": "Android blockiert DesKilo-Benachrichtigungen",
   "notificationsSystemOffHint": "Erlauben Sie sie unter System-Einstellungen → Apps → DesKilo → Benachrichtigungen — das Icon-Badge braucht sie.",
   "numberSequenceCreditNoteUnsaved": "Noch nicht gespeichert: Bis diese Serie gespeichert ist, erhalten Gutschriften Rechnungsnummern.",
@@ -18893,6 +18951,7 @@
   "paymentMethodBankTransfer": "Überweisung",
   "paymentMethodCard": "Karte",
   "paymentMethodCash": "Bar",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Sonstiges",
   "paymentMethodPaypal": "PayPal",
@@ -21569,6 +21628,10 @@
   "@readStateOffline": {
     "description": "#3061 shared read-failure messages: connectivity and denied access"
   },
+  "readStateTooLong": "Dieser Teil hat zu lange gedauert",
+  "@readStateTooLong": {
+    "description": "A part of a page whose read was stopped at the time limit; the button Try again stands beside it"
+  },
   "readinessActor": "Wer: {who}",
   "readinessActorAdministrator": "Eine Datenbankadministration",
   "readinessActorOperator": "Der Serverbetreiber",
@@ -21694,11 +21757,14 @@
   "recordsLocationTitle": "Wo die Aufzeichnungen aufbewahrt werden",
   "recordsLocationUndeclared": "Vom Betreiber dieser Installation nicht erklärt: Die App nennt keinen Ort",
   "recordsMoreActions": "Weitere Aktionen",
+  "recordsMoreActionsFor": "Weitere Aktionen für {name}",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsSelectRow": "Diese Zeile auswählen",
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",
   "recordsSelected": "{count, plural, one{1 ausgewählt} other{{count} ausgewählt}}",
+  "recordsShowAll": "Alle anzeigen",
   "recordsShown": "{count, plural, one{1 angezeigt} other{{count} angezeigt}}",
+  "recordsShownFiltered": "{count, plural, one{{shown} von 1 angezeigt} other{{shown} von {count} angezeigt}} · Filter: {filter} ·",
   "recordsSortBy": "Nach {column} sortieren",
   "recordsTotalOfSelection": "Summe der Auswahl",
   "recordsTotalOfShown": "Summe der angezeigten Zeilen",
@@ -24604,6 +24670,7 @@
   "searchNothing": "Nichts gefunden für „{query}“.",
   "searchRecent": "Zuletzt geöffnet",
   "searchRecordUnreadable": "Dieser Eintrag lässt sich nicht öffnen: Es gibt ihn nicht, oder Sie dürfen ihn nicht lesen.",
+  "searchTextClear": "Text löschen",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -25288,6 +25355,10 @@
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.",
   "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
+  "sessionPlannerLoading": "Die Kurse werden geladen…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Neuer Kurs",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
@@ -26347,7 +26418,7 @@
   "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
   "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
   "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
-  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden einmal am Tag gelöscht.",
   "settingHintVatViesEvidenceDays": "Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -33321,7 +33392,7 @@
   "useCatalogueValidMonths": "gültig {count, plural, one{{count} Monat} other{{count} Monate}}",
   "uxAdvancedSection": "Erweitert",
   "uxAlertsFilterEmpty": "Keine Meldungen entsprechen diesen Filtern.",
-  "uxAttentionSummary": "{updates, plural, one{1 neue Meldung} other{{updates} neue Meldungen}} · {pending, plural, one{1 ausstehende Entscheidung} other{{pending} ausstehende Entscheidungen}}",
+  "uxAttentionSummary": "{pending, plural, one{{pending} zu entscheiden} other{{pending} zu entscheiden}}, {updates, plural, one{{updates} neu} other{{updates} neu}}",
   "@uxAttentionSummary": {
     "placeholders": {
       "updates": {
@@ -34299,6 +34370,7 @@
   "@vatRateNameRequired": {
     "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
+  "vatRateOnDocuments": "Auf Dokumenten: {name}",
   "vatRatePercentField": "Satz %",
   "vatRateRemoveTooltip": "Entfernen",
   "vatRateRowName": "Umsatzsteuersatz {name}",
@@ -34743,7 +34815,7 @@
   "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
   "withdrawalsTitle": "Widerrufsmitteilungen",
   "wizardBack": "Zurück",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardFinish": "Fertig",
   "wizardIssueAll": "{count, plural, one{1 Rechnung ausstellen} other{{count} Rechnungen ausstellen}}",
@@ -34780,7 +34852,7 @@
       }
     }
   },
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",
@@ -34838,14 +34910,16 @@
     }
   },
   "wizardStepClose": "Abschließen",
-  "wizardStepCompleted": "Abgeschlossen",
+  "wizardStepCompleted": "abgeschlossen",
   "wizardStepIssue": "Ausstellen",
+  "wizardStepOpen": "jetzt geöffnet",
+  "wizardStepOpensAfter": "öffnet sich nach Schritt {number}",
+  "wizardStepPlace": "{step}, Schritt {number} von {total}",
   "wizardStepRemind": "Mahnen",
   "wizardStepReview": "Prüfen",
   "wizardStepSend": "Versenden",
-  "wizardStepSkipped": "Übersprungen — vorgeschlagene Einstellungen",
+  "wizardStepSkipped": "übersprungen, vorgeschlagene Einstellungen",
   "wizardStepSummary": "Zusammenfassung",
-  "wizardStepUnavailable": "Noch nicht verfügbar",
   "wizardSubmitting": "Wird gesendet",
   "wizardSummaryHint": "Was dieser Lauf getan hat",
   "wizardTallyDecided": "Bestätigte oder abgelehnte Zahlungen",

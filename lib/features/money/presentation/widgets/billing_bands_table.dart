@@ -80,6 +80,7 @@ class BillingBandsTable extends StatelessWidget {
         tableId: 'billing-bands',
         rows: rows,
         keyOf: (b) => '${b.index}',
+        nameOf: range,
         searchText: range,
         onOpen: (b) => onOpen(b.index),
         empty: const SizedBox.shrink(),
