@@ -11697,6 +11697,16 @@
   "guideHostDone": "Fait",
   "guideHostFillField": "Remplissez le champ mis en évidence, puis quittez-le.",
   "guideHostFillLabel": "Remplissez « {label} », puis quittez le champ.",
+  "guideHostGoOnWithout": "Continuer sans cette étape",
+  "guideHostGoneThrough": "{count, plural, one{Parcouru, {count} étape laissée de côté.} other{Parcouru, {count} étapes laissées de côté.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Lisez ceci, puis marquez-le comme fait.",
   "guideHostManual": "Faites cette étape vous-même, puis marquez-la comme faite.",
   "guideHostManualAt": "Effectuez cette étape sur « {form} », puis marquez-la comme faite.",
@@ -11716,6 +11726,27 @@
   "guideHostNotOnScreen": "Ouvrez la page de l’étape, puis suivez les étapes précédentes pour afficher ce contrôle.",
   "guideHostOpenLabel": "Ouvrez « {label} ».",
   "guideHostOpenScreen": "Ouvrez l'écran suivant.",
+  "guideHostPausedBack": "En pause : vous êtes de retour dans « {business} ». Le guide peut continuer.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "En pause : ce guide appartient à « {business} » et vous êtes maintenant dans « {current} ». Revenez dans « {business} » pour continuer.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "En pause : l'enregistreur de tâches est désactivé dans cet espace.",
   "guideHostPausedScope": "En pause : le compte ou l'espace a changé. Le guide ne continue que là où il a commencé.",
   "guideHostRecovery": "C'est refusé. Suivez ces étapes, puis réessayez.",
@@ -11736,6 +11767,7 @@
   "guideHostSkip": "Passer",
   "guideHostStatusAcknowledged": "Pris en compte",
   "guideHostStatusDone": "Fait",
+  "guideHostStatusPassed": "Non vue",
   "guideHostStatusPending": "À faire",
   "guideHostStatusSkipped": "Passé",
   "guideHostStatusWaiting": "En attente",

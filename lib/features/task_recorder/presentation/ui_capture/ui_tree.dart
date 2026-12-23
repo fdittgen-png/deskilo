@@ -50,37 +50,51 @@ Element? controlNamed(String target) {
 
 /// The innermost gesture detector under the pointer that handles taps: the hit render objects are matched to
 /// their elements in one walk, deepest first.
-Element? tappedElement(HitTestResult result) {
+Element? tappedElement(HitTestResult result) => tapDetectorsIn(result).firstOrNull;
+
+/// The gesture detector for taps that [listener] belongs to: what a button's ink builds, whose listener sits
+/// directly inside it.
+Element? _tapDetectorOf(Element listener) {
+  Element? detector;
+  listener.visitAncestorElements((parent) {
+    final w = parent.widget;
+    if (w is RawGestureDetector && w.gestures.containsKey(TapGestureRecognizer)) detector = parent;
+    return false;
+  });
+  return detector;
+}
+
+/// The first gesture detector for taps inside [root]: the focus of a button lies just around its own.
+Element? tapDetectorWithin(Element root) {
+  Element? found;
+  var seen = 0;
+  walkElements((e) {
+    if (e.widget is Listener) found = _tapDetectorOf(e);
+    return found == null && ++seen < 60;
+  }, from: root);
+  return found;
+}
+
+/// Every gesture detector for taps under the pointer, innermost first.
+List<Element> tapDetectorsIn(HitTestResult result) {
   final hit = <RenderObject, int>{};
   var depth = 0;
   for (final entry in result.path) {
     final target = entry.target;
     if (target is RenderObject) hit.putIfAbsent(target, () => depth++);
   }
-  Element? best;
-  var bestDepth = 1 << 30;
+  final found = <({int at, Element detector})>[];
   void visit(Element e) {
     if (e is RenderObjectElement && e.widget is Listener) {
       final at = hit[e.renderObject];
-      if (at != null && at < bestDepth) {
-        Element? detector;
-        e.visitAncestorElements((parent) {
-          final w = parent.widget;
-          if (w is RawGestureDetector && w.gestures.containsKey(TapGestureRecognizer)) {
-            detector = parent;
-          }
-          return false;
-        });
-        if (detector != null) {
-          best = detector;
-          bestDepth = at;
-        }
-      }
+      final detector = at == null ? null : _tapDetectorOf(e);
+      if (at != null && detector != null) found.add((at: at, detector: detector));
     }
   }
 
   walkElements(visit);
-  return best;
+  found.sort((a, b) => a.at.compareTo(b.at));
+  return [for (final f in found) f.detector];
 }
 
 /// The control's string key: the nearest above [from] within the control (the walk stops at another control, a

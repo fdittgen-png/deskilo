@@ -257,5 +257,43 @@
         "type": "String"
       }
     }
+  },
+  "guideHostGoOnWithout": "Go on without this",
+  "@guideHostGoOnWithout": {
+    "description": "The button that leaves out a step that is not optional."
+  },
+  "guideHostGoneThrough": "{count, plural, one{Gone through, {count} step left out.} other{Gone through, {count} steps left out.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guideHostStatusPassed": "Not seen",
+  "@guideHostStatusPassed": {
+    "description": "The state of a guide step the person went past without the app seeing it done."
+  },
+  "guideHostPausedBusiness": "Paused: this guide belongs to “{business}”, and you are in “{current}” now. Go back to “{business}” to go on.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBack": "Paused: you are back in “{business}”. The guide can go on.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   }
 }

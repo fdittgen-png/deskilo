@@ -20974,6 +20974,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Ohne diesen Schritt weiter';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Durchgegangen, $count Schritte ausgelassen.',
+      one: 'Durchgegangen, $count Schritt ausgelassen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction =>
       'Lesen Sie dies und markieren Sie es als erledigt.';
 
@@ -21007,6 +21021,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guideHostOpenScreen => 'Öffnen Sie den nächsten Bildschirm.';
 
   @override
+  String guideHostPausedBack(String business) {
+    return 'Pausiert: Sie sind wieder in „$business“. Die Anleitung kann weitergehen.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'Pausiert: Diese Anleitung gehört zu „$business“, Sie sind jetzt in „$current“. Gehen Sie zurück zu „$business“, um fortzufahren.';
+  }
+
+  @override
   String get guideHostPausedFeature =>
       'Pausiert: Der Aufgabenrekorder ist in diesem Workspace ausgeschaltet.';
 
@@ -21037,6 +21061,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Erledigt';
+
+  @override
+  String get guideHostStatusPassed => 'Nicht gesehen';
 
   @override
   String get guideHostStatusPending => 'Offen';

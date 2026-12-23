@@ -20759,6 +20759,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guideHostGoOnWithout => 'Go on without this';
+
+  @override
+  String guideHostGoneThrough(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gone through, $count steps left out.',
+      one: 'Gone through, $count step left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostInstruction => 'Read this, then mark it done.';
 
   @override
@@ -20788,6 +20802,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostOpenScreen => 'Open the next screen.';
+
+  @override
+  String guideHostPausedBack(String business) {
+    return 'Paused: you are back in “$business”. The guide can go on.';
+  }
+
+  @override
+  String guideHostPausedBusiness(String business, String current) {
+    return 'Paused: this guide belongs to “$business”, and you are in “$current” now. Go back to “$business” to go on.';
+  }
 
   @override
   String get guideHostPausedFeature =>
@@ -20820,6 +20844,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHostStatusDone => 'Done';
+
+  @override
+  String get guideHostStatusPassed => 'Not seen';
 
   @override
   String get guideHostStatusPending => 'To do';

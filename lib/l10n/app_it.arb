@@ -11697,6 +11697,16 @@
   "guideHostDone": "Fatto",
   "guideHostFillField": "Compili il campo evidenziato, poi esca.",
   "guideHostFillLabel": "Compili «{label}», poi esca dal campo.",
+  "guideHostGoOnWithout": "Continua senza questo passo",
+  "guideHostGoneThrough": "{count, plural, one{Percorso concluso, {count} passo tralasciato.} other{Percorso concluso, {count} passi tralasciati.}}",
+  "@guideHostGoneThrough": {
+    "description": "The end of a guide of which some steps were left out.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "guideHostInstruction": "Legga questo, poi lo segni come fatto.",
   "guideHostManual": "Esegua Lei questo passo, poi lo segni come fatto.",
   "guideHostManualAt": "Completi questo passaggio su «{form}», poi lo contrassegni come fatto.",
@@ -11716,6 +11726,27 @@
   "guideHostNotOnScreen": "Apra la pagina del passaggio e segua i passaggi precedenti per mostrare questo controllo.",
   "guideHostOpenLabel": "Apra «{label}».",
   "guideHostOpenScreen": "Apra la schermata successiva.",
+  "guideHostPausedBack": "In pausa: Lei è di nuovo in «{business}». La guida può continuare.",
+  "@guideHostPausedBack": {
+    "description": "A paused guide, back in the business it belongs to.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "guideHostPausedBusiness": "In pausa: questa guida appartiene a «{business}» e ora Lei è in «{current}». Torni in «{business}» per continuare.",
+  "@guideHostPausedBusiness": {
+    "description": "A guide is paused because another business was opened; both are named.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostPausedFeature": "In pausa: il registratore di attività è disattivato in questo spazio.",
   "guideHostPausedScope": "In pausa: l'account o lo spazio è cambiato. La guida continua solo dove è iniziata.",
   "guideHostRecovery": "È stato rifiutato. Segua questi passi, poi riprovi.",
@@ -11736,6 +11767,7 @@
   "guideHostSkip": "Salta",
   "guideHostStatusAcknowledged": "Preso atto",
   "guideHostStatusDone": "Fatto",
+  "guideHostStatusPassed": "Non visto",
   "guideHostStatusPending": "Da fare",
   "guideHostStatusSkipped": "Saltato",
   "guideHostStatusWaiting": "In attesa",

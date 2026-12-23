@@ -179,12 +179,20 @@ List<TaskOutputGenerator> taskOutputGenerators(Ref ref) =>
 final guideReplayFactsProvider = Provider<GuideReplayFacts?>((ref) {
   final scope = ref.watch(recorderScopeProvider);
   if (scope == null) return null;
-  final member = ref.watch(myMemberProvider).value;
+  final member = ref.watch(myMemberProvider);
+  // On the way from one business to another the old one is still held as the
+  // value: until the new one is there, the business is unknown.
+  final workspace = ref.watch(currentWorkspaceProvider);
+  final open = workspace.isLoading ? null : workspace.value;
   return GuideReplayFacts(
     accountDigest: scope.digest,
-    workspaceId: ref.watch(currentWorkspaceProvider).value?.id,
+    workspaceId: open?.id,
+    workspaceName: open?.name,
     featureOn: ref.watch(taskRecorderAvailableProvider),
-    activeMember: member != null && member.status.name == 'active',
+    activeMember:
+        member.isLoading ||
+        !member.hasValue ||
+        member.value?.status.name == 'active',
     actsForReservations: ref.watch(actsForReservationsProvider),
   );
 });
