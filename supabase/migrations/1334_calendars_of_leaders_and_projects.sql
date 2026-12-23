@@ -583,4 +583,4 @@ revoke execute on function public.calendar_items(uuid, timestamptz, timestamptz,
 revoke execute on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer) from public, anon, authenticated;
 revoke execute on function public.me_calendar_feed_read_v1(text) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1333);
+select public.set_deskilo_schema_version(1334);
