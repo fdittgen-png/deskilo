@@ -166,7 +166,7 @@ class ShellDrawer extends ConsumerWidget {
     final theme = Theme.of(context);
     final uri = currentRouteOf(GoRouter.of(context));
     final features = ref.watch(enabledFeaturesSyncProvider);
-    final attention = ref.watch(workspaceAttentionProvider);
+    final attention = ref.watch(shownAttentionProvider);
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final perms = ref.watch(myPermissionsProvider);
     final menu = ShellMenu.of(

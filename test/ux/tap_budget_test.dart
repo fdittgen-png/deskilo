@@ -125,7 +125,7 @@ void main() {
     );
     final taps = Taps();
 
-    expect(find.text('Waiting for your confirmation'), findsOneWidget,
+    expect(find.text('To decide'), findsOneWidget,
         reason: 'the thing needing a decision is PINNED rather than found '
             '— that is what makes the next tap the last one');
 

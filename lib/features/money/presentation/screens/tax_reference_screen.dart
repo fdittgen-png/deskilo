@@ -125,6 +125,7 @@ class _TaxReferenceScreenState extends ConsumerState<TaxReferenceScreen> {
                 tableId: 'tax-reference',
                 rows: rows,
                 keyOf: id,
+                nameOf: (r) => '${r.country} ${r.key}',
                 searchText: (r) => '${r.country} ${r.key} ${value(r)} ${r.source}',
                 onOpen: (r) => _openForm(r.domain, from: r),
                 empty: EmptyState(

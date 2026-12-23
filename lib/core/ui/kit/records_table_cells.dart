@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import 'records_table_model.dart';
+import 'search_field.dart';
 
 /// The filter field's width beside the chips.
 const double _filterWidth = 280;
@@ -34,15 +35,14 @@ class RecordsFilterField extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     width: _filterWidth,
-    child: TextField(
-      key: fieldKey ?? const ValueKey('records-filter'),
+    child: AppSearchField(
+      fieldKey: fieldKey ?? const ValueKey('records-filter'),
+      clearKey: const ValueKey('records-filter-clear'),
       controller: controller,
       focusNode: focusNode,
-      decoration: InputDecoration(
-        prefixIcon: const Icon(Icons.filter_list),
-        hintText: hint ?? context.l10n.recordsFilter,
-        isDense: true,
-      ),
+      icon: Icons.filter_list,
+      hint: hint ?? context.l10n.recordsFilter,
+      dense: true,
       onChanged: onChanged,
     ),
   );
@@ -179,3 +179,10 @@ Map<String, double> _recordColumnMins<T>(
   final mins = _recordColumnMins(context, wanted);
   return (columns: columnsFitting(wanted, mins, available), mins: mins);
 }
+
+/// [child], laid out at least [height] tall: a box shorter than that scrolls it.
+Widget atLeastHigh(double height, Widget child) => LayoutBuilder(
+  builder: (context, box) => box.maxHeight >= height
+      ? child
+      : SingleChildScrollView(child: SizedBox(height: height, child: child)),
+);

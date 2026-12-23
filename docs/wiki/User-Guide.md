@@ -1111,7 +1111,7 @@ You want to see a week or a month at a glance. The Calendar offers three ways to
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **Waiting for your confirmation**.
+You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
 
 <p><img src="images/user-reserve-calendar-decisions.en.b8fa17aa9.jpg" width="280"></p>
 
@@ -1210,7 +1210,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 **Good to know**
 
 - Only active members are listed, in alphabetical order.
-- Administrators and owners also see each person's e-mail address under the name. Members do not: between members, contact stays opt-in.
+- No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
 - If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
 
 **See also:** [A member's page](#a-members-page) · [Writing to a member](#writing-to-a-member)
@@ -1274,17 +1274,17 @@ You want to see what happened in the workspace, and what is waiting for an answe
 **Steps**
 
 1. Tap **Events** in the top bar (the tray icon with a number), or open [Events](https://fdittgen-png.github.io/deskilo/#/events) from the menu. The page opens on **Alerts**.
-2. Read **Waiting for your confirmation** at the top: requests that need you.
+2. Read **To decide** at the top: requests that need you. What waits for somebody else is folded under **Waiting for others**; tap it to see for whom.
 3. Read the feed below. Each row says what happened; an hourglass means pending, a green check means confirmed. Money rows show who validated them and when.
-4. Narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
+4. Tap **Filter** and narrow the feed with the chips: **All**, **Messages**, **Reservation**, **Check-ins**, **Money**, **Members**, then **Unread** or **Read**.
 5. Tap **Type**, **Date** or **Member** next to **Group by** to fold the feed into groups; tap the group symbol to go back to the flat list.
 
 **Good to know**
 
 - An event is created whenever something is booked, changed or cancelled, a payment or an expense is recorded, extra half-days or a deletion are requested, a role changes or someone joins.
 - Members see their own events; administrators and owners see everyone's.
-- Your filter is remembered. The number on the Events button counts new updates and decisions waiting for you.
-- **Open my messenger** at the top takes you to your [conversations](#messages).
+- Your filter is remembered. The Filter button says how many chips are on. The number on the Events button is what you have to decide plus what is new; the page shows the same number.
+- **Open my messenger**, beside the filter, takes you to your [conversations](#messages).
 
 **See also:** [Accept or decline a request](#accept-or-decline-a-request) · [Validation rules](#validation-rules-domain-by-domain)
 
@@ -1300,7 +1300,7 @@ Somebody asked you to confirm something, and you want to answer.
 **Steps**
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events).
-2. Find the request under **Waiting for your confirmation**.
+2. Find the request under **To decide**.
 3. Tap **Accept**, or the red cross to **Decline**.
 
 **Good to know**
@@ -1638,7 +1638,7 @@ You want to know what alerts you, and to switch alerts off on this device if you
 - You are alerted to requests waiting for your confirmation and to messages: in the feed and on the bell, by push when your installation has push set up, and, in the installed app (not in the browser), by a reminder on your device 15 minutes before a booking you have not checked in to yet.
 - DesKilo sends no e-mail of its own: the only e-mails are your account's (sign-up confirmation, password reset).
 - The bell and the app icon show the same number: your pending confirmations, the updates you have not opened yet and unread messages to the whole space. Direct messages are counted in [Messages](https://fdittgen-png.github.io/deskilo/#/me?tab=messages).
-- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings.
+- Off, the app keeps working; nothing is sent to this device. There are no separate switches per category. If your system blocks the app's notifications, allow them in the system settings. A browser that was told no does not ask again: allow them in the settings of the page, beside its address.
 
 **See also:** [Events & confirmations](#events--confirmations) · [Your data, your rights](#your-data-your-rights)
 
@@ -2810,7 +2810,7 @@ An expense is waiting and you decide whether the workspace pays it.
 **Steps**
 
 1. Open [Events](https://fdittgen-png.github.io/deskilo/#/events), or tap **Finance alerts** in [My finances](https://fdittgen-png.github.io/deskilo/#/money).
-2. Look under **Waiting for your confirmation** for the line naming the amount and the member.
+2. Look under **To decide** for the line naming the amount and the member.
 3. Tap **Accept** to confirm it, or the cross to **Decline** it.
 
 **Good to know**
@@ -6295,7 +6295,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Steps**
 
 1. Open [Members & plans](https://fdittgen-png.github.io/deskilo/#/members) from the menu.
-2. Read each row: the e-mail, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
+2. Read each row: the name, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
 3. Tap a row to open that person's [member page](#the-member-page).
 
 **Good to know**
@@ -6303,6 +6303,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](#reservation-limit) or more than one [simultaneous reservation](#simultaneous-reservations).
+- No e-mail address stands in the list; you find a person by their address and read it on their page. On a computer, **Columns** above the table adds the e-mail column, for you alone.
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.

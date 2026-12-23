@@ -50,6 +50,48 @@ void main() {
   );
 
   testWidgets(
+    'every row holds its switch without a mouse, named after its feature',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      SharedPreferences.setMockInitialValues({});
+      final asked = <(WorkspaceFeature, bool)>[];
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: FeaturesTable(
+            raw: const {WorkspaceFeature.accessorySupplements},
+            country: 'FR',
+            query: 'Accessory supplements',
+            onChanged: (f, {required value}) => asked.add((f, value)),
+          ),
+        ),
+        size: const Size(1440, 900),
+      );
+      await tester.pumpAndSettle();
+
+      final control = find.byKey(
+        const ValueKey('features-table-switch-accessorySupplements'),
+      );
+      expect(tester.widget<Switch>(control).value, isTrue);
+      expect(
+        tester.getSemantics(control),
+        isSemantics(
+          label: 'Accessory supplements',
+          hasToggledState: true,
+          isToggled: true,
+        ),
+      );
+      expect(
+        find.byTooltip('More actions for Accessory supplements'),
+        findsOneWidget,
+      );
+      await tester.tap(control);
+      expect(asked, [(WorkspaceFeature.accessorySupplements, false)]);
+      semantics.dispose();
+    },
+  );
+
+  testWidgets(
     'the table opens on the feature a card names, its filter showing it',
     (tester) async {
       SharedPreferences.setMockInitialValues({});

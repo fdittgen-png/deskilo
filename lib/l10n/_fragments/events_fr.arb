@@ -1,6 +1,6 @@
 {
   "@@locale": "fr",
-  "eventsPendingHeader": "En attente de votre confirmation",
+  "eventsPendingHeader": "À décider",
   "eventAccept": "Accepter",
   "eventReject": "Refuser",
   "eventDecidedAccepted": "Accepté : {what}",
@@ -130,5 +130,9 @@
   "eventOutcomeRejected": "Refusé",
   "eventOutcomeWithdrawn": "Retiré",
   "eventLineForSubject": "{line} pour {name}",
-  "eventLineRepeated": "{line} ×{count}"
+  "eventLineRepeated": "{line} ×{count}",
+  "eventsWaitingForOthers": "{count, plural, one{En attente d'autres personnes ({count})} other{En attente d'autres personnes ({count})}}",
+  "eventsNewCount": "{count, plural, one{{count} nouveauté} other{{count} nouveautés}}",
+  "eventsFilterButton": "{count, plural, =0{Filtrer} one{Filtrer ({count})} other{Filtrer ({count})}}",
+  "eventsDecisionsHidden": "{count, plural, one{{count} autre décision, masquée par le filtre. Tout afficher} other{{count} autres décisions, masquées par le filtre. Tout afficher}}"
 }

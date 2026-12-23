@@ -10,6 +10,7 @@ import '../../../core/storage/space_prefs_store.dart';
 import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/ui/kit/search_field.dart';
 
 /// Search, sort and a new group, on one line.
 class MeSpacesToolbar extends StatelessWidget {
@@ -33,20 +34,13 @@ class MeSpacesToolbar extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: TextField(
-              key: const ValueKey('me-spaces-search'),
+            child: AppSearchField(
+              fieldKey: const ValueKey('me-spaces-search'),
+              clearKey: const ValueKey('me-spaces-search-clear'),
+              hint: l10n.meSpacesSearch,
+              dense: true,
+              pill: true,
               onChanged: onQuery,
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                isDense: true,
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.meSpacesSearch,
-                filled: true,
-                border: const OutlineInputBorder(
-                  borderRadius: AppRadius.xlAll,
-                  borderSide: BorderSide.none,
-                ),
-              ),
             ),
           ),
           MeSpacesSortMenu(sort: sort, onSort: onSort),

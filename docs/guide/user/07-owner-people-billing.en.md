@@ -22,7 +22,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 **Steps**
 
 1. Open [Members & plans](app:/members) from the menu.
-2. Read each row: the e-mail, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
+2. Read each row: the name, the plan share (or **No subscription**), the role, and a status when it is not the usual one: **Pending**, **Paused** or **Exited**.
 3. Tap a row to open that person's [member page](help:user.members.page).
 
 **Good to know**
@@ -30,6 +30,7 @@ You want to see who is in your space, on which plan, and open anyone to change t
 - When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. **See them** names them; **Take these plans away** ends the plans. Months already invoiced stay as they are.
 - When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. **Book them** books exactly that amount; **Drop them** books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.
 - A row also shows **max** and **at once** chips when you set a [reservation limit](help:user.members.reservation-limit) or more than one [simultaneous reservation](help:user.members.simultaneous).
+- No e-mail address stands in the list; you find a person by their address and read it on their page. On a computer, **Columns** above the table adds the e-mail column, for you alone.
 - A wall tablet signed in as a kiosk is marked **Device**, and a company you run as a managed profile **Company**. The **People**, **Devices** and **Companies** filters above the list show one kind at a time.
 - Depending on the features switched on, the top bar (icon buttons with tooltips) offers **Notify all admins**, **Add a managed profile** and, for owners, **Invite a member** and **Billing**.
 - Administrators reach this screen too; the controls that change money or roles stay with the owner.

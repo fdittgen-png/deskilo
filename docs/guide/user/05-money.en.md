@@ -322,7 +322,7 @@ An expense is waiting and you decide whether the workspace pays it.
 **Steps**
 
 1. Open [Events](app:/events), or tap **Finance alerts** in [My finances](app:/money).
-2. Look under **Waiting for your confirmation** for the line naming the amount and the member.
+2. Look under **To decide** for the line naming the amount and the member.
 3. Tap **Accept** to confirm it, or the cross to **Decline** it.
 
 **Good to know**

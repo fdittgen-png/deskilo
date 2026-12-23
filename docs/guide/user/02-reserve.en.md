@@ -563,7 +563,7 @@ You want to see a week or a month at a glance. The Calendar offers three ways to
 
 **Audience:** Member · Administrator · Owner
 
-You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **Waiting for your confirmation**.
+You were asked to confirm something. When something needs your answer, it is pinned at the top of the Calendar, under **To decide**.
 
 <p><img src="images/user-reserve-calendar-decisions.en.jpg" width="280"></p>
 

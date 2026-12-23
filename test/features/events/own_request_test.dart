@@ -24,6 +24,7 @@ import '../../helpers/fake_floor_plan_repository.dart';
 import '../../helpers/go_route.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
+import '../../helpers/screens/events.dart' show openWaitingForOthers;
 import '../../helpers/screens/members_screen.dart' show openSheet;
 
 /// The widths of the acceptance: a phone and a desk.
@@ -140,6 +141,12 @@ final _accept = find.byKey(const ValueKey('pending-decisions-section-event-accep
 /// [text] inside the record.
 Finder _says(String text) => find.descendant(of: _record, matching: find.textContaining(text));
 
+/// Opens the alerts and, where the request waits for somebody else, the folded section it stands in.
+Future<void> _openAlerts(WidgetTester tester) async {
+  await openAlertsTab(tester);
+  if (_accept.evaluate().isEmpty) await openWaitingForOthers(tester);
+}
+
 Future<void> _tap(WidgetTester tester, Finder what) async {
   await tester.ensureVisible(what);
   await tester.pumpAndSettle();
@@ -153,7 +160,7 @@ void main() {
 
     testWidgets('$at: it says what was proposed and names whom it waits for', (tester) async {
       await _pump(tester, size, others: [_member('member-2', owner: true)]);
-      await openAlertsTab(tester);
+      await _openAlerts(tester);
       expect(_says('€180.00 instead of €220.00 a month, from '), findsOneWidget);
       expect(_says('Waiting for: Ana'), findsOneWidget);
       expect(_accept, findsNothing, reason: 'with a second person nobody decides their own');
@@ -163,7 +170,7 @@ void main() {
 
     testWidgets('$at: taken back after one question', (tester) async {
       final (events, _) = await _pump(tester, size, others: [_member('member-2', owner: true)]);
-      await openAlertsTab(tester);
+      await _openAlerts(tester);
       await _tap(tester, _withdraw);
       await _tap(tester, find.text('Cancel').last);
       expect(events.withdrawnWith, isEmpty, reason: 'nothing happens without a yes');
@@ -180,7 +187,7 @@ void main() {
     testWidgets('$at: alone, the owner decides it, and it is recorded once', (tester) async {
       // somebody kept without a login is nobody who could decide
       final (events, _) = await _pump(tester, size, others: [_member('member-2', owner: true, user: '')]);
-      await openAlertsTab(tester);
+      await _openAlerts(tester);
       expect(_says('Nobody else can decide this request.'), findsOneWidget);
       expect(_says('Waiting for'), findsNothing);
       await _tap(tester, _accept);
@@ -213,7 +220,7 @@ void main() {
 
   testWidgets('a rule for two people stays as it is and is said to be short', (tester) async {
     await _pump(tester, _sizes.first, required: 2);
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     expect(_accept, findsNothing);
     expect(_says('2 approvals, but nobody can approve'), findsOneWidget);
     expect(_withdraw, findsOneWidget);
@@ -228,7 +235,7 @@ void main() {
       container.read(invalidationLookupProvider)(table).providers.forEach(container.invalidate);
     }
     await tester.pumpAndSettle();
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     expect(_accept, findsNothing, reason: 'the owner does not answer for a person with an account');
     expect(_says('Waiting for: Bo'), findsOneWidget);
     expect(_says('is not active at the moment'), findsOneWidget);
@@ -241,7 +248,7 @@ void main() {
 
   testWidgets('decided by somebody meanwhile: said, and the list shows the decision', (tester) async {
     final (events, _) = await _pump(tester, _sizes.first, others: [_member('member-2', owner: true)]);
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     events.events[0] = events.events[0].copyWith(status: EventStatus.rejected);
     await _tap(tester, _withdraw);
     await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
@@ -253,7 +260,7 @@ void main() {
 
   testWidgets('a withdrawal that failed: trying again sends the same request id', (tester) async {
     final (events, _) = await _pump(tester, _sizes.first, others: [_member('member-2', owner: true)]);
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     events.unreachable = true;
     await _tap(tester, _withdraw);
     await _tap(tester, find.byKey(const ValueKey('request-withdraw-confirm')));
@@ -275,7 +282,7 @@ void main() {
       others: [_member('member-2', owner: true)],
       repository: _Events()..failOverview = true,
     );
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     final retry = find.descendant(of: _record, matching: find.byKey(const ValueKey('inline-banner-action')));
     expect(retry, findsOneWidget);
     expect(_accept, findsNothing);
@@ -286,7 +293,7 @@ void main() {
 
   testWidgets('a second owner joins: the next look no longer offers the decision', (tester) async {
     final (_, workspace) = await _pump(tester, _sizes.last);
-    await openAlertsTab(tester);
+    await _openAlerts(tester);
     expect(_accept, findsOneWidget);
     workspace.otherMembers.add(_member('member-2', owner: true));
     final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
@@ -295,6 +302,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(_accept, findsNothing);
+    await openWaitingForOthers(tester);
     expect(_says('Waiting for: Ana'), findsOneWidget);
   });
 
