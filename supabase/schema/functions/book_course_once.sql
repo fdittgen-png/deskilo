@@ -9,9 +9,6 @@ AS $function$
 declare
   v_done jsonb;
   v_enrolment uuid;
-  v_session uuid;
-  v_b public.session_bookings;
-  v_count int := 0;
 begin
   if not public.feature_effective(p_workspace_id, 'sessions') then
     perform public.refuse('DKN01', null, 'the sessions are off');
@@ -25,21 +22,9 @@ begin
   if v_done is not null then
     return v_done;
   end if;
-  insert into public.session_enrolments (workspace_id, course_series_id, member_id)
-  values (p_workspace_id, p_series_id, p_member_id) returning id into v_enrolment;
-  -- the occurrences in a fixed order: two enrolments into one course lock them the same way
-  for v_session in select s.id from public.sessions s
-                    where s.workspace_id = p_workspace_id and s.course_series_id = p_series_id and s.state = 'scheduled'
-                    order by s.starts_at, s.id
-  loop
-    v_b := public.session_book_core(p_workspace_id, v_session, p_member_id, false);
-    update public.session_bookings set enrolment_id = v_enrolment where id = v_b.id;
-    v_count := v_count + 1;
-  end loop;
-  if v_count = 0 then
-    perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this course has no session to book');
-  end if;
+  v_enrolment := (public.session_course_enrol_core(p_workspace_id, p_series_id, p_member_id, null)).id;
   return public.session_request_end(p_workspace_id, p_request_id, jsonb_build_object('enrolment_id', v_enrolment,
-    'sessions', v_count, 'replayed', false));
+    'sessions', (select count(*) from public.session_bookings b
+                  where b.workspace_id = p_workspace_id and b.enrolment_id = v_enrolment), 'replayed', false));
 end;
 $function$

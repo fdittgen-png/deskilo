@@ -48,6 +48,17 @@ begin
     select cs.occurrences into v_cap from public.session_course_series cs where cs.id = e.course_series_id;
   end if;
 
+  -- the sessions of a course are locked first and by their start, as booking the course locks them: neither waits for the other
+  -- while it holds what the other needs
+  perform 1 from public.sessions t
+   where t.workspace_id = e.workspace_id and t.state = 'scheduled' and t.starts_at > now()
+     and ((t.entry_id = e.id and t.course_series_id is not null) or t.course_series_id = e.course_series_id)
+   order by t.starts_at, t.id for update;
+  -- a course ends after its sessions and the closed days it steps over; the loop below stops at its last session
+  p_until := greatest(p_until,
+    (select max(t.recurrence_date) from public.sessions t where t.entry_id = e.id and t.state = 'scheduled'),
+    case when v_cap is not null then e.valid_from + 7 * (v_cap + (select count(*)::int from public.closure_days c
+      where c.workspace_id = e.workspace_id and c.day >= e.valid_from)) end);
   if e.retired_at is null then
     -- the first recurrence date to look at: today for a weekly entry (the past is left as it is), the first day for a course,
     -- whose sessions are counted from it (at most as many as its series holds, so the walk stays short)

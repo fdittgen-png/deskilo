@@ -11,6 +11,7 @@ AS $function$
    where b.id = p_booking_id and s.offered_price_minor > 0 and s.origin <> 'appointment'
      and b.state in ('booked', 'attended', 'no_show')
      and public.session_place_paid_by(b.id) is null
+     and not exists (select 1 from public.session_enrolments e where e.id = b.enrolment_id and e.price_minor is not null)
      -- the rules the place was booked under say what a no-show costs
      and not (b.state = 'no_show' and exists (
            select 1 from public.session_rule_versions r

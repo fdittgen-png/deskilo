@@ -21,12 +21,19 @@ begin
        where b.workspace_id = p_workspace_id and b.state in ('booked', 'attended', 'no_show')
          and s.offered_price_minor > 0 and s.state in ('scheduled', 'completed') -- the sessions that have a roster
          and not (b.paid_kind is not distinct from 'session_entitlement'
-                  and exists (select 1 from public.session_entitlement_uses u where u.id = b.paid_ref)))
-    select k.currency, count(*)::int, sum(o.minor)::bigint,
-           (array_agg(k.session_id order by k.starts_at, k.session_id))[1], min(k.starts_at)
-      from candidate k, lateral (select public.session_place_open_minor(k.id) as minor) o
+                  and exists (select 1 from public.session_entitlement_uses u where u.id = b.paid_ref))),
+    owed as materialized (
+      select k.session_id, k.starts_at, k.currency, public.session_place_open_minor(k.id) as minor from candidate k
+      union all
+      -- a course is one place, at its first session
+      select s.id, s.starts_at, e.currency, public.session_enrolment_open_minor(e.id)
+        from public.session_enrolments e join public.sessions s on s.id = public.session_enrolment_session(e.id)
+       where e.workspace_id = p_workspace_id and e.price_minor > 0 and (e.state = 'active' or e.price_kept))
+    select o.currency, count(*)::int, sum(o.minor)::bigint,
+           (array_agg(o.session_id order by o.starts_at, o.session_id))[1], min(o.starts_at)
+      from owed o
      where o.minor is not null
-     group by k.currency
-     order by k.currency;
+     group by o.currency
+     order by o.currency;
 end;
 $function$
