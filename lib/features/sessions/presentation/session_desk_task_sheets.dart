@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The desk's four tasks on a customer, each a short form: sell a pass, grant one for free (saying why), freeze one for
+// The desk's four tasks on a customer, each a short form: sell a pass (a sheet of its own), grant one for free (saying why), freeze one for
 // dates, give a session back (saying why). Opened from a row of the customers table or from the customer's pane. What
 // a task offers is read before it opens (the products on sale, what the customer holds), so its choices hold still
 // while it is open. The commands keep one request id per intent: the same content sent again after a lost answer is
@@ -26,6 +26,7 @@ import '../domain/session_desk_tasks.dart';
 import '../providers/session_desk_customer_providers.dart';
 import '../providers/session_holding_providers.dart';
 import '../providers/session_product_providers.dart';
+import 'session_sell_pass_sheet.dart';
 
 /// The words of a task's name: its menu entry, its sheet's title and its button.
 String deskTaskLabel(AppLocalizations l10n, DeskTask task) => switch (task) {
@@ -66,6 +67,8 @@ abstract final class DeskTaskSheet {
     required DeskCustomer customer,
     String? entitlementId,
   }) async {
+    // a sale has a form of its own, the same whether it starts from a client or from the page
+    if (task == DeskTask.sell) return showSellPassSheet(context, workspaceId: workspaceId, customer: customer);
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
     final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
@@ -105,7 +108,7 @@ abstract final class DeskTaskSheet {
   }
 }
 
-/// What [task] offers: the active products for a sale or a grant; the passes held now for a freeze; each session a
+/// What [task] offers: the active products for a grant; the passes held now for a freeze; each session a
 /// held pass paid for and still counts, the latest first, for a give-back (a revoked one gets nothing back), only those
 /// of the pass [only] when the give-back was opened from it.
 Future<List<_Choice>> _choicesOf(
@@ -116,7 +119,7 @@ Future<List<_Choice>> _choicesOf(
   AppFormat format, {
   String? only,
 }) async {
-  if (task == DeskTask.sell || task == DeskTask.grant) {
+  if (task == DeskTask.grant) {
     final products = await ref.read(sessionProductsProvider(held.workspaceId).future);
     return [
       for (final p in products)
@@ -174,7 +177,6 @@ class _DeskTaskForm {
       validate: () => {for (final e in problems().entries) e.key: _problemText(l10n, e.value)},
       onSubmit: () => _send(commands, l10n),
       builder: (context, refresh) => [
-        if (task == DeskTask.sell) Text(l10n.deskTaskSellNote),
         if (task == DeskTask.giveBack) Text(l10n.deskTaskGiveBackNote),
         const FormGap(),
         AppDropdownField<String>(

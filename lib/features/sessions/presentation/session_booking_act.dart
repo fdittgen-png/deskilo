@@ -21,7 +21,6 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/refusal_text.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
@@ -32,6 +31,7 @@ import '../providers/class_price_providers.dart' show classPricesProvider;
 import '../providers/session_booking_providers.dart';
 import 'appointment_booking_screen.dart' show AppointmentBookingScreen;
 import 'class_unpaid_booking.dart';
+import 'roster_refusal_text.dart';
 import 'session_join_request_acts.dart';
 
 /// The class [session] in words a screen reader says with each act: its name, day, time, room and [teacher].
@@ -192,7 +192,7 @@ class SessionActs {
       case SessionCommandRefused(:final error) when booked != null && UnpaidBooking.refuses(error):
         await UnpaidBooking(context, ref, workspaceId: workspaceId, session: booked).say(error);
       case SessionCommandRefused(:final error):
-        AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionBookingFailed);
+        AppSnack.error(context, rosterRefusalText(context, error) ?? l10n.sessionBookingFailed);
       case SessionCommandLost():
         AppSnack.error(
           context,

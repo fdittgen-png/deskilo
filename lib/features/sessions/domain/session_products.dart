@@ -230,6 +230,20 @@ enum SessionProductProblem { name, sessions, quota, validity, price }
 /// #4803 -- what a new product starts from: the business's own products, or nothing.
 typedef SessionProductLike = ({int? sessions, int? validityDays, int? quota});
 
+/// The numbers a product starts with: its sessions and its days, each null where the kind has none.
+typedef SessionProductStart = ({int? sessions, int? validityDays});
+
+/// The numbers a product's form asks and a person may have typed.
+enum SessionProductNumber { sessions, validityDays }
+
+/// What a new product of a kind starts with when the business sells none like it yet; every number may be changed.
+abstract final class SessionProductStarts {
+  static const SessionProductStart pass = (sessions: 10, validityDays: 180);
+
+  /// A trial and a single session alike.
+  static const SessionProductStart one = (sessions: 1, validityDays: 30);
+}
+
 /// The rules of a product, the same as the table's checks (1073).
 abstract final class SessionProductRules {
   /// #4803 -- the sessions and days of the first active pass of [catalogue] (read by name), and the quota of its first active
@@ -238,6 +252,30 @@ abstract final class SessionProductRules {
     final pass = catalogue.where((p) => p.active && p.kind == SessionProductKind.sessionPass).firstOrNull;
     final membership = catalogue.where((p) => p.active && p.kind == SessionProductKind.membership && p.quota != null).firstOrNull;
     return (sessions: pass?.sessions, validityDays: pass?.validityDays, quota: membership?.quota);
+  }
+
+  /// The numbers a new product of [kind] starts with: a pass follows the business's own pass in [like].
+  static SessionProductStart startOf(SessionProductKind kind, SessionProductLike like) => switch (kind) {
+    SessionProductKind.sessionPass => (
+      sessions: like.sessions ?? SessionProductStarts.pass.sessions,
+      validityDays: like.validityDays ?? SessionProductStarts.pass.validityDays,
+    ),
+    SessionProductKind.trial || SessionProductKind.singleSession => SessionProductStarts.one,
+    SessionProductKind.membership => (sessions: null, validityDays: null),
+  };
+
+  /// The numbers after the kind became [kind]: its start, except those the person [typed], which stay as [shown].
+  static SessionProductStart restart(
+    SessionProductKind kind,
+    SessionProductLike like, {
+    required SessionProductStart shown,
+    required Set<SessionProductNumber> typed,
+  }) {
+    final start = startOf(kind, like);
+    return (
+      sessions: typed.contains(SessionProductNumber.sessions) ? shown.sessions : start.sessions,
+      validityDays: typed.contains(SessionProductNumber.validityDays) ? shown.validityDays : start.validityDays,
+    );
   }
 
   static Set<SessionProductProblem> problems(SessionProductDraft draft) {

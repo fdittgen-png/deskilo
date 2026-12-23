@@ -137,6 +137,28 @@ class InMemorySessionResources implements SessionResourceRepository {
     return saved;
   }
 
+  /// Keeps the agreement of [id], as the server does for the person themselves.
+  @override
+  Future<void> agreeToBeNamed(String workspaceId, String id) async {
+    final all = _practitioners[workspaceId] ?? [];
+    final at = all.indexWhere((p) => p.id == id);
+    if (at < 0) return;
+    final p = all[at];
+    all[at] = SessionPractitioner(
+      id: p.id,
+      displayName: p.displayName,
+      publicLines: p.publicLines,
+      publicConsent: true,
+      linkedToMember: p.linkedToMember,
+      memberId: p.memberId,
+      serviceIds: p.serviceIds,
+      hours: p.hours,
+      exceptions: p.exceptions,
+      retired: p.retired,
+      revision: p.revision + 1,
+    );
+  }
+
   @override
   Future<void> setPractitionerRetired(String workspaceId, String id, {required DateTime? retiredAt}) async {
     final all = _practitioners[workspaceId] ?? [];

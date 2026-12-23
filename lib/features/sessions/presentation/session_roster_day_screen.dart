@@ -7,6 +7,7 @@
 // #5255 -- on a session of "Mine" still to come, the practitioner asks for a substitute.
 // The requests to join a class waiting for a decision stand above the day, for whoever may decide them.
 // The rooms held stand above it too, and a room is reserved from here.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -42,9 +43,20 @@ import 'session_substitute_sheet.dart';
 import 'widgets/session_room_holds.dart';
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
-  const SessionRosterDayScreen({super.key, this.initialDay});
+  const SessionRosterDayScreen({super.key, this.initialDay, this.mine, this.sessionId});
 
+  /// The query parameters of its address: the day shown, and whether the reader chose their own classes or all.
+  static const dayQuery = 'day';
+  static const mineQuery = 'mine';
+
+  /// The day it opens on; null is today.
   final DateTime? initialDay;
+
+  /// The scope the reader chose before; null while they chose none.
+  final bool? mine;
+
+  /// The class the address names, its people beside the day's list; null shows the day alone.
+  final String? sessionId;
 
   @override
   ConsumerState<SessionRosterDayScreen> createState() =>
@@ -66,15 +78,35 @@ class _SessionRosterDayScreenState
   }
 
   /// The scope the person chose; until then, theirs when they give classes, all of them when they give none.
-  bool? _mine;
+  late bool? _mine = widget.mine;
 
-  /// At the desk, the session whose people stand beside the day's list.
-  String? _selected;
+  /// The query that brings back the day [offset] days from today in the scope chosen.
+  Map<String, String> _query(int offset) {
+    final today = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+    return {
+      SessionRosterDayScreen.dayQuery: isoDay(addCalendarDays(today, offset)),
+      if (_mine case final mine?) SessionRosterDayScreen.mineQuery: '$mine',
+    };
+  }
 
-  void _moveDay(int by) => setState(() {
-    _offset += by;
-    _selected = null;
-  });
+  /// Shows the people of the class [id] beside the list, under the class's own address: Back returns to the day,
+  /// however many classes were looked at.
+  void _openBeside(String id) {
+    final address = Uri(path: Routes.sessionRosterOf(id), queryParameters: _query(_offset)).toString();
+    widget.sessionId == null ? context.push(address) : context.replace(address);
+  }
+
+  /// Shows the day [offset] days from today; the address of a class no longer shown gives way to the day's.
+  void _show(int offset, bool? mine) {
+    setState(() {
+      _offset = offset;
+      _mine = mine;
+    });
+    if (widget.sessionId == null) return;
+    context.replace(Uri(path: Routes.sessionRoster, queryParameters: _query(offset)).toString());
+  }
+
+  void _moveDay(int by) => _show(_offset + by, _mine);
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +138,7 @@ class _SessionRosterDayScreenState
                   day: addCalendarDays(today, _offset),
                   teaches: teaches,
                   // content-fit: a list of 400 beside a session's people that keep a form column's width
-                  beside: box.maxWidth >= _besideFrom,
+                  beside: box.maxWidth >= rosterBesideFrom,
                 ),
               ),
             ),
@@ -154,10 +186,7 @@ class _SessionRosterDayScreenState
           _ScopeChoice(
             key: const ValueKey('roster-scope-choice'),
             mine: mine,
-            onChanged: (value) => setState(() {
-              _mine = value;
-              _selected = null;
-            }),
+            onChanged: (value) => _show(_offset, value),
           ),
         ],
         // the requests to join waiting for whoever may decide them, whatever their day
@@ -169,8 +198,8 @@ class _SessionRosterDayScreenState
           workspaceId: workspaceId,
           day: day,
           mine: mine,
-          selected: beside ? _selected : null,
-          onOpen: beside ? (id) => setState(() => _selected = id) : null,
+          selected: beside ? widget.sessionId : null,
+          onOpen: beside ? _openBeside : null,
         ),
       ],
     );
@@ -185,7 +214,7 @@ class _SessionRosterDayScreenState
         ),
       );
     }
-    final selected = _selected;
+    final selected = widget.sessionId;
     return Padding(
       padding: AppSpacing.gutterAll,
       child: Row(
@@ -228,7 +257,7 @@ class _SessionRosterDayScreenState
 }
 
 /// From this width the day's list and one session's people stand side by side.
-const double _besideFrom = 840;
+const double rosterBesideFrom = 840;
 
 /// The day's list beside the people.
 const double _listWidth = 400;
@@ -378,7 +407,12 @@ class _SessionTile extends StatelessWidget {
       if (session.room case final room? when room.isNotEmpty) room,
       session.practitioner,
     ];
-    return ListTile(
+    void open() => switch (onOpen) {
+      final open? => open(session.id),
+      null => context.push(Routes.sessionRosterOf(session.id)),
+    };
+    final time = format.time(session.startsAt);
+    final tile = ListTile(
       key: ValueKey('roster-session-${session.id}'),
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       selectedTileColor: Theme.of(context).colorScheme.primaryContainer,
@@ -395,25 +429,41 @@ class _SessionTile extends StatelessWidget {
           ),
           if (session.capacity > 0)
             LinearProgressIndicator(value: (session.booked / session.capacity).clamp(0.0, 1.0).toDouble()),
-          if (onSubstitute case final ask?)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: ValueKey('roster-substitute-${session.id}'),
-                icon: const Icon(Icons.person_search_outlined),
-                onPressed: ask,
-                label: Text(l10n.sessionSubstituteAsk),
-              ),
-            ),
         ],
       ),
       isThreeLine: true,
       selected: selected,
       trailing: onOpen == null ? const Icon(Icons.chevron_right) : null,
-      onTap: () => switch (onOpen) {
-        final open? => open(session.id),
-        null => context.push(Routes.sessionRosterOf(session.id)),
-      },
+      onTap: open,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // one button with one name: the words and the bar inside it are drawn, never announced one by one
+        Semantics(
+          container: true,
+          button: true,
+          selected: selected,
+          label: session.capacity > 0
+              ? l10n.sessionRosterSpoken(session.service, time, session.booked, session.capacity)
+              : '${session.service}, $time',
+          // recorder-key-exempt: the tile inside it is the control and carries the key
+          onTap: open,
+          excludeSemantics: true,
+          child: tile,
+        ),
+        if (onSubstitute case final ask?)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: ValueKey('roster-substitute-${session.id}'),
+              icon: const Icon(Icons.person_search_outlined),
+              onPressed: ask,
+              label: Text(l10n.sessionSubstituteAsk),
+            ),
+          ),
+      ],
     );
   }
 }
