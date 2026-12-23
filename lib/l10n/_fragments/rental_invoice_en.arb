@@ -65,5 +65,35 @@
   "rentalCancelCredit": "Credit the invoice",
   "@rentalCancelCredit": {
     "description": "Button: cancels the reservation, then opens the credit note of its invoice"
+  },
+  "billInvoicedSeparately": "Invoiced separately",
+  "@billInvoicedSeparately": {
+    "description": "My finances and the printed bill: heading over the charges of the month that are on an invoice of their own"
+  },
+  "billInvoicedSeparatelyHint": "These amounts are on an invoice of their own. They are not part of this month’s balance.",
+  "@billInvoicedSeparatelyHint": {
+    "description": "Under that heading: why these amounts are not in the balance"
+  },
+  "billOnInvoiceNumber": "On invoice {number}",
+  "@billOnInvoiceNumber": {
+    "description": "My finances and the printed bill: which invoice a charge is on",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalCancelledOnInvoice": "Cancelled, on invoice {number}",
+  "@rentalCancelledOnInvoice": {
+    "description": "List of rentals: a cancelled rental whose invoice is not credited yet",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
+  "@rentalsCancelledUnread": {
+    "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
   }
 }

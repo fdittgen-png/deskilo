@@ -3,10 +3,12 @@
 // The Demo says of a rental's charge what the server says: it waits for an invoice, an invoice takes it, voiding the invoice
 // frees it, and a rental cancelled while invoiced stays on its invoice until a credit note takes the line back.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/money/demo_member_statement.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
+import 'package:deskilo/features/money/domain/bill_sections.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -202,5 +204,45 @@ void main() {
     f.money.invoices.add(_invoice('1', open.chargeId, 7000, voidedAt: DateTime.utc(2026, 12, 24)));
     expect(await waiting(), isNull);
     expect(await invoiced(), isNull);
+  });
+
+  test('the month of a customer who became a member leaves an invoiced rental out, and counts it after a void', () async {
+    final money = f.money;
+    final month = '${f.seededAt.year + 1}-06';
+    // the reads of a member's month; the server asks nothing about who the person was when the place was rented
+    int lines() => money.invoiceQueries
+        .derivedLines(_customer, month)
+        .where((l) => l.kind == LedgerCategory.service.name)
+        .fold(0, (sum, l) => sum + l.amountCents);
+    int balance() => demoMemberStatement(money, money.accountQueries.statementSource!, _customer, month).balanceCents;
+    Future<LedgerEntry> rental() async =>
+        (await money.accountQueries.fetchLedger(_customer)).singleWhere((e) => e.id == open.chargeId);
+
+    expect((lines(), balance()), (7000, -7000));
+    expect((await rental()).ownInvoiceNumber, isNull);
+
+    money.invoices.add(_invoice('1', open.chargeId, 7000));
+    expect((lines(), balance()), (0, 0));
+    final shown = await rental();
+    expect((shown.period, shown.amountCents, shown.ownInvoiceNumber), (month, 7000, 'F-1'));
+    BillSections sections(List<LedgerEntry> ledger) => buildBillSections(
+      period: month, memberId: _customer, ledger: ledger, pendingEvents: const [], nowPeriod: month,
+    );
+    final apart = sections(await money.accountQueries.fetchLedger(_customer));
+    expect((apart.servicesTotalCents, apart.invoicedEntries.single.id), (0, open.chargeId));
+
+    money.invoices
+      ..removeWhere((i) => i.id == '1')
+      ..add(_invoice('1', open.chargeId, 7000, voidedAt: DateTime.utc(2026, 12, 24)));
+    expect((lines(), balance()), (7000, -7000));
+    final again = sections(await money.accountQueries.fetchLedger(_customer));
+    expect((again.servicesTotalCents, again.invoicedEntries), (7000, isEmpty));
+    expect((await waiting())?.chargeId, open.chargeId, reason: 'it can be invoiced by itself again');
+  });
+
+  test('a rental cancelled before any invoice is in no month', () async {
+    await f.reservations.cancel(booking);
+    final ledger = await f.money.accountQueries.fetchLedger(_customer);
+    expect(ledger.where((e) => e.id == open.chargeId), isEmpty);
   });
 }

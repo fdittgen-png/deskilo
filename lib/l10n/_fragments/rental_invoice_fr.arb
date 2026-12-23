@@ -8,5 +8,10 @@
   "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
   "rentalCancelOnInvoice": "Cette réservation est sur la facture {number}. L’annuler ne change pas la facture.",
   "rentalCancelCreditHint": "Si vous choisissez « Faire un avoir », la réservation est d’abord annulée. L’avoir s’ouvre ensuite, avec cette location déjà remplie.",
-  "rentalCancelCredit": "Faire un avoir"
+  "rentalCancelCredit": "Faire un avoir",
+  "billInvoicedSeparately": "Facturé séparément",
+  "billInvoicedSeparatelyHint": "Ces montants figurent sur une facture à part. Ils ne font pas partie du solde de ce mois.",
+  "billOnInvoiceNumber": "Sur la facture {number}",
+  "rentalCancelledOnInvoice": "Annulée, sur la facture {number}",
+  "rentalsCancelledUnread": "Les locations annulées qui figurent encore sur une facture n’ont pas pu être lues."
 }

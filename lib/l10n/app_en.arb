@@ -8640,6 +8640,14 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Invoiced separately",
+  "@billInvoicedSeparately": {
+    "description": "My finances and the printed bill: heading over the charges of the month that are on an invoice of their own"
+  },
+  "billInvoicedSeparatelyHint": "These amounts are on an invoice of their own. They are not part of this month’s balance.",
+  "@billInvoicedSeparatelyHint": {
+    "description": "Under that heading: why these amounts are not in the balance"
+  },
   "billMonthDocuments": "This month's documents",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -8651,6 +8659,15 @@
   "billNoPlan": "You have no plan",
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
+  },
+  "billOnInvoiceNumber": "On invoice {number}",
+  "@billOnInvoiceNumber": {
+    "description": "My finances and the printed bill: which invoice a charge is on",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
   "billOpenPositions": "Open positions",
   "@billOpenPositions": {
@@ -53597,6 +53614,15 @@
       }
     }
   },
+  "rentalCancelledOnInvoice": "Cancelled, on invoice {number}",
+  "@rentalCancelledOnInvoice": {
+    "description": "List of rentals: a cancelled rental whose invoice is not credited yet",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "rentalLineHint": "This line comes from the rental and cannot be changed here.",
   "@rentalLineHint": {
     "description": "Under the line of a rental on a document being composed: it has no fields"
@@ -53624,6 +53650,10 @@
         "type": "String"
       }
     }
+  },
+  "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
+  "@rentalsCancelledUnread": {
+    "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
   },
   "repartitionAction": "Distribute an expense",
   "@repartitionAction": {

@@ -134,6 +134,7 @@ class DemoMemberAccountQueries implements MemberAccountQueries {
     // #3292 — one member's entries, as the server's `member_id` filter reads.
     for (final e in _m.ledger)
       if (e.memberId == memberId) e,
+    ...demoRentalLedger(_m, memberId),
   ];
 
   @override

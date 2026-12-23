@@ -3645,6 +3645,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Separat in Rechnung gestellt",
+  "billInvoicedSeparatelyHint": "Diese Beträge stehen auf einer eigenen Rechnung. Sie gehören nicht zum Saldo dieses Monats.",
   "billMonthDocuments": "Belege dieses Monats",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3657,6 +3659,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Auf Rechnung {number}",
   "billOpenPositions": "Offene Posten",
   "billOutstanding": "Offen",
   "billOverage": "{extra, plural, one{{extra} zusätzlicher halber Tag} other{{extra} zusätzliche halbe Tage}}",
@@ -22374,9 +22377,11 @@
   "rentalCancelCredit": "Rechnung gutschreiben",
   "rentalCancelCreditHint": "Wenn Sie „Rechnung gutschreiben“ wählen, wird zuerst die Reservierung storniert. Danach öffnet sich die Gutschrift, in der diese Vermietung schon eingetragen ist.",
   "rentalCancelOnInvoice": "Diese Reservierung steht auf Rechnung {number}. Wenn Sie sie stornieren, bleibt die Rechnung unverändert.",
+  "rentalCancelledOnInvoice": "Storniert, auf Rechnung {number}",
   "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
   "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
   "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",
+  "rentalsCancelledUnread": "Die stornierten Vermietungen, die noch auf einer Rechnung stehen, konnten nicht gelesen werden.",
   "repartitionAction": "Ausgabe verteilen",
   "repartitionAmount": "Gesamtbetrag",
   "repartitionAmountLabel": "Betrag",

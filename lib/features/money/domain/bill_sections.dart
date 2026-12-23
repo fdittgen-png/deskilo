@@ -28,6 +28,7 @@ class BillSections {
     required this.packageEntries,
     required this.openPositions,
     required this.creditEntries,
+    this.invoicedEntries = const [],
   });
 
   /// Confirmed service consumptions of the period (name ×qty descriptions).
@@ -42,6 +43,10 @@ class BillSections {
   /// Confirmed credits of the period: payments, expense reimbursements and
   /// crediting adjustments.
   final List<LedgerEntry> creditEntries;
+
+  /// Charges of the period that are on an invoice of their own: shown with
+  /// that invoice's number, and in no total and no balance of the month.
+  final List<LedgerEntry> invoicedEntries;
 
   int get servicesTotalCents =>
       serviceEntries.fold(0, (sum, e) => sum + e.amountCents);
@@ -71,7 +76,10 @@ String currentPeriod(DateTime now) => DateFormat('yyyy-MM').format(now);
 ///    [period] is [nowPeriod], because on confirmation they post to the
 ///    then-current period (migrations 0008/0009/0016);
 ///  * credits: confirmed ledger credits (payment / expense / adjustment)
-///    booked to [period].
+///    booked to [period];
+///  * invoiced: charges booked to [period] that are on an invoice of their
+///    own. They are in no other section, as the server's month leaves them
+///    out of its lines and its balance.
 BillSections buildBillSections({
   required String period,
   required String memberId,
@@ -81,10 +89,16 @@ BillSections buildBillSections({
 }) {
   final now = nowPeriod;
 
+  final invoiced = [
+    for (final entry in ledger)
+      if (entry.period == period && entry.ownInvoiceNumber != null) entry,
+  ];
+
   final services = [
     for (final entry in ledger)
       if (entry.period == period &&
           entry.kind == LedgerKind.charge &&
+          entry.ownInvoiceNumber == null &&
           entry.category == LedgerCategory.service)
         entry,
   ];
@@ -93,6 +107,7 @@ BillSections buildBillSections({
     for (final entry in ledger)
       if (entry.period == period &&
           entry.kind == LedgerKind.charge &&
+          entry.ownInvoiceNumber == null &&
           entry.category == LedgerCategory.package)
         entry,
   ];
@@ -124,5 +139,6 @@ BillSections buildBillSections({
     packageEntries: packages,
     openPositions: open,
     creditEntries: credits,
+    invoicedEntries: invoiced,
   );
 }

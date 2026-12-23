@@ -3645,6 +3645,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Facturado por separado",
+  "billInvoicedSeparatelyHint": "Estos importes están en una factura propia. No forman parte del saldo de este mes.",
   "billMonthDocuments": "Los documentos del mes",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3657,6 +3659,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "En la factura {number}",
   "billOpenPositions": "Partidas pendientes",
   "billOutstanding": "Pendiente",
   "billOverage": "{extra, plural, one{{extra} media jornada extra} other{{extra} medias jornadas extra}}",
@@ -22374,9 +22377,11 @@
   "rentalCancelCredit": "Abonar la factura",
   "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
   "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
+  "rentalCancelledOnInvoice": "Cancelado, en la factura {number}",
   "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
   "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
   "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
+  "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura.",
   "repartitionAction": "Repartir un gasto",
   "repartitionAmount": "Importe total",
   "repartitionAmountLabel": "Importe",

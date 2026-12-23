@@ -8,5 +8,10 @@
   "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
   "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
   "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
-  "rentalCancelCredit": "Stornare la fattura"
+  "rentalCancelCredit": "Stornare la fattura",
+  "billInvoicedSeparately": "Fatturato separatamente",
+  "billInvoicedSeparatelyHint": "Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.",
+  "billOnInvoiceNumber": "Sulla fattura {number}",
+  "rentalCancelledOnInvoice": "Annullato, sulla fattura {number}",
+  "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura."
 }

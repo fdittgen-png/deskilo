@@ -3645,6 +3645,8 @@
   "@billInvoiceTotal": {
     "description": "Bill invoice card: face value line; issue date renders as detail"
   },
+  "billInvoicedSeparately": "Fatturato separatamente",
+  "billInvoicedSeparatelyHint": "Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.",
   "billMonthDocuments": "I documenti del mese",
   "@billMonthDocuments": {
     "description": "Bill invoice card title when several documents charge the month (#4957)"
@@ -3657,6 +3659,7 @@
   "@billNoPlan": {
     "description": "My finances: said to a member who has no plan"
   },
+  "billOnInvoiceNumber": "Sulla fattura {number}",
   "billOpenPositions": "Voci in sospeso",
   "billOutstanding": "Aperto",
   "billOverage": "{extra, plural, one{{extra} mezza giornata extra} other{{extra} mezze giornate extra}}",
@@ -22374,9 +22377,11 @@
   "rentalCancelCredit": "Stornare la fattura",
   "rentalCancelCreditHint": "Se sceglie «Stornare la fattura», prima viene annullata la prenotazione. Poi si apre la nota di credito con questo noleggio già compilato.",
   "rentalCancelOnInvoice": "Questa prenotazione è sulla fattura {number}. Annullarla non cambia la fattura.",
+  "rentalCancelledOnInvoice": "Annullato, sulla fattura {number}",
   "rentalLineHint": "Questa riga viene dal noleggio e non si può modificare qui.",
   "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
   "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
+  "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura.",
   "repartitionAction": "Ripartisci una spesa",
   "repartitionAmount": "Importo totale",
   "repartitionAmountLabel": "Importo",
