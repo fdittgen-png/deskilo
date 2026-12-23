@@ -6,9 +6,10 @@
 -- answered once; the customer rents a second place at the same time (one place at a time is a member's own rule, not
 -- a customer's). A place on a rented floor is refused with one code and a reason for each cause, and is rented out once
 -- the floor is the business's own. A series rents the same place out weekly or monthly in one request: the taken dates are
--- left out and answered, any other refusal books nothing and names its date. Rolled back.
+-- left out and answered, any other refusal books nothing and names its date; a class or a practitioner's reservation of a
+-- room on the place takes a date like a booking does. Rolled back.
 begin;
-select plan(54);
+select plan(60);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004690' || lpad(n::text, 4, '0'))::uuid;
@@ -257,6 +258,47 @@ select is(pg_temp.series(3, null, 303, '2027-02-02 10:00+01', '2027-02-02 11:00+
             ->> 'refused', 'DKN01', 'and a person of another business does not see which dates are taken');
 select is(pg_temp.series(1, 509, 303, '2027-02-02 10:00+01', '2027-02-02 11:00+01', 'weekly', '2027-02-16', customer => 205)
             ->> 'refused', 'DKK39', 'an archived customer is refused');
+
+-- a class and a practitioner's reservation hold the room on the cabin: those dates are taken like booked ones
+update public.workspaces set feature_flags = feature_flags || '{"services": true, "sessions": true}' where id = pg_temp.u(101);
+select set_config('request.jwt.claims', '', true);
+insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery) values
+  (pg_temp.u(331), pg_temp.u(101), 'Yoga', 1500, 60, 'class', 12, 'on_site');
+insert into public.session_practitioners (id, workspace_id, display_name) values (pg_temp.u(332), pg_temp.u(101), 'Ana');
+insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
+  (pg_temp.u(101), pg_temp.u(332), pg_temp.u(331));
+insert into public.session_rooms (id, workspace_id, name, capacity, place_kind, place_id) values
+  (pg_temp.u(333), pg_temp.u(101), 'Salle Cabine', 12, 'office', pg_temp.u(303));
+-- the class ends before ten, the time kept free after it does not
+insert into public.sessions (workspace_id, service_id, practitioner_id, room_id, starts_at, ends_at, buffer_before_minutes,
+                             buffer_after_minutes, capacity, origin, state) values
+  (pg_temp.u(101), pg_temp.u(331), pg_temp.u(332), pg_temp.u(333), '2027-03-09 08:45+01', '2027-03-09 09:45+01', 0, 30, 8, 'single',
+   'scheduled');
+-- one that still waits for its approval holds the room, a cancelled one does not
+insert into public.session_room_reservations (workspace_id, room_id, practitioner_id, purpose, state, state_reason, cancelled_at,
+                                              starts_at, ends_at, occupied) values
+  (pg_temp.u(101), pg_temp.u(333), pg_temp.u(332), 'own_work', 'requested', null, null, '2027-03-16 10:30+01', '2027-03-16 12:00+01',
+   tstzrange('2027-03-16 10:30+01', '2027-03-16 12:00+01', '[)')),
+  (pg_temp.u(101), pg_temp.u(333), pg_temp.u(332), 'own_work', 'cancelled', 'cancelled', now(), '2027-03-23 10:00+01',
+   '2027-03-23 12:00+01', tstzrange('2027-03-23 10:00+01', '2027-03-23 12:00+01', '[)'));
+create temp table held as
+  select pg_temp.series(1, null, 303, '2027-03-02 10:00+01', '2027-03-02 11:00+01', 'weekly', '2027-03-23', preview => true) as seen,
+         null::jsonb as booked;
+select is((select jsonb_agg(d ->> 'day' order by d ->> 'day') from held, jsonb_array_elements(seen -> 'dates') d
+            where (d ->> 'taken')::boolean), '["2027-03-09", "2027-03-16"]'::jsonb,
+          'the list names the date of a class and the one of a practitioner''s reservation as taken');
+select is((select array_agg(distinct k order by k) from held, jsonb_array_elements(seen -> 'dates') d, jsonb_object_keys(d) k),
+          array['amount_minor', 'day', 'ends_at', 'starts_at', 'taken', 'vat_percent'], 'and says neither who nor what holds them');
+select is(pg_temp.series(1, 513, 303, '2027-03-09 10:00+01', '2027-03-09 11:00+01', 'weekly', '2027-03-16') ->> 'refused',
+          '23P01 | series_all_taken', 'a series whose every date is held by one or the other is refused as taken on every date');
+update held set booked = pg_temp.series(1, 514, 303, '2027-03-02 10:00+01', '2027-03-02 11:00+01', 'weekly', '2027-03-23');
+select is((select booked -> 'taken' from held), (select jsonb_agg(d ->> 'day' order by d ->> 'day')
+            from held, jsonb_array_elements(seen -> 'dates') d where (d ->> 'taken')::boolean),
+          'the booking leaves out the dates the list named');
+select is((select jsonb_agg(d ->> 'day') from held, jsonb_array_elements(booked -> 'reservations') d),
+          '["2027-03-02", "2027-03-23"]'::jsonb, 'and books the others');
+select ok(not has_function_privilege('authenticated', 'public.space_rental_place_held(uuid, text, uuid, tstzrange)', 'execute'),
+          'nobody asks past the billing right whether a place is held');
 
 insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
   (pg_temp.u(304), pg_temp.u(101), pg_temp.u(301), 'Unpriced', 40, 0, 10, 10);

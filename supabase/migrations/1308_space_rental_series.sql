@@ -4,7 +4,8 @@
 --
 -- A place is rented out to a customer every week or every month until a day, in one request:
 --   * space_rental_book_series_v1 books every free date, each as a rental with its own charge, and answers the taken ones.
---     A date is left out only because the place is taken then; any other refusal books nothing and names its date.
+--     A date is left out only because the place is held then, by a booking, a class or a practitioner's reservation of a room
+--     on it; any other refusal books nothing and names its date.
 --   * space_rental_series_preview_v1 answers the same dates before that, free or taken, with their amounts.
 --   * what one rental and a series both need stands in functions of its own; space_rental_book_v2 calls them and answers,
 --     refuses and stores its request as before.
@@ -211,7 +212,8 @@ begin
         'starts_at', v_date.starts_at, 'ends_at', v_date.ends_at, 'amount_cents', v_charge.amount_cents);
       v_total := v_total + v_charge.amount_cents;
     exception
-      when exclusion_violation then
+      -- a booking holds the place then, or a class or a practitioner's reservation does (reservation_shared_room_guard)
+      when exclusion_violation or sqlstate 'DKK37' then
         v_taken := v_taken || to_jsonb(v_date.on_day);
       when others then
         -- the refusal keeps its code and its words, and says which date it is about
@@ -230,6 +232,31 @@ begin
   return public.command_request_end(p_workspace_id, p_request_id,
     jsonb_build_object('reservations', v_booked, 'taken', v_taken, 'amount_cents', v_total));
 end $$;
+
+-- Whether a place is held during a time, and nothing about by whom or what for. It asks what the guards of a booking ask: a
+-- live booking of the place, of one it is in, or of one in it (its own constraints and reservation_hierarchy_guard); and a
+-- class that occupies a room on such a place, or a practitioner's reservation or a block of that room, requested ones
+-- included, each with its time kept free (reservation_shared_room_guard).
+create function public.space_rental_place_held(p_workspace_id uuid, p_kind text, p_place_id uuid, p_span tstzrange)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.reservations r
+     where r.workspace_id = p_workspace_id and r.status in ('reserved', 'checked_in')
+       and tstzrange(r.starts_at, r.ends_at) && p_span
+       and public.places_meet(p_kind, p_place_id,
+             case when r.seat_id is not null then 'seat' when r.desk_id is not null then 'desk'
+                  when r.office_id is not null then 'office' else 'level' end,
+             coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id)))
+  or exists (
+    select 1 from public.sessions s join public.session_rooms rm on rm.id = s.room_id
+     where s.workspace_id = p_workspace_id and public.session_state_occupies(s.state) and rm.place_id is not null
+       and s.occupied && p_span and public.places_meet(p_kind, p_place_id, rm.place_kind, rm.place_id))
+  or exists (
+    select 1 from public.session_room_reservations x
+      join public.session_rooms rm on rm.workspace_id = x.workspace_id and rm.id = x.room_id
+     where x.workspace_id = p_workspace_id and x.state in ('requested', 'reserved') and rm.place_id is not null
+       and x.occupied && p_span and public.places_meet(p_kind, p_place_id, rm.place_kind, rm.place_id))
+$$;
 
 -- The dates space_rental_book_series_v1 would book, for whoever may book them: of each its day, its time, whether the place
 -- is taken then, and for a free one the amount with the VAT inside it. No price for the length is no amount. A taken date
@@ -253,16 +280,8 @@ begin
     into v_dates
     from public.space_rental_series_windows(p_workspace_id, p_kind, p_starts_at, p_unit, p_units, p_ends_at, p_pattern,
                                             p_until) w
-    -- the bookings the place's own constraints and reservation_hierarchy_guard refuse: of the place, of one it is in, or
-    -- of one in it
-    cross join lateral (select exists (
-      select 1 from public.reservations r
-       where r.workspace_id = p_workspace_id and r.status in ('reserved', 'checked_in')
-         and tstzrange(r.starts_at, r.ends_at) && tstzrange(w.starts_at, w.ends_at)
-         and public.places_meet(p_kind, p_place_id,
-               case when r.seat_id is not null then 'seat' when r.desk_id is not null then 'desk'
-                    when r.office_id is not null then 'office' else 'level' end,
-               coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id))) as taken) t;
+    cross join lateral (select public.space_rental_place_held(p_workspace_id, p_kind, p_place_id,
+                                                              tstzrange(w.starts_at, w.ends_at)) as taken) t;
   return jsonb_build_object('dates', v_dates);
 end $$;
 
@@ -275,6 +294,7 @@ revoke execute on function public.space_rental_put(uuid, uuid, text, uuid, times
   from public, anon, authenticated;
 revoke execute on function public.space_rental_series_windows(uuid, text, timestamptz, text, int, timestamptz, text, date)
   from public, anon, authenticated;
+revoke execute on function public.space_rental_place_held(uuid, text, uuid, tstzrange) from public, anon, authenticated;
 revoke execute on function public.space_rental_book_v2(uuid, uuid, uuid, text, uuid, timestamptz, text, int, timestamptz)
   from public, anon;
 revoke execute on function public.space_rental_book_series_v1(uuid, uuid, uuid, text, uuid, timestamptz, text, int, timestamptz, text, date)

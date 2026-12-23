@@ -38,7 +38,8 @@ begin
         'starts_at', v_date.starts_at, 'ends_at', v_date.ends_at, 'amount_cents', v_charge.amount_cents);
       v_total := v_total + v_charge.amount_cents;
     exception
-      when exclusion_violation then
+      -- a booking holds the place then, or a class or a practitioner's reservation does (reservation_shared_room_guard)
+      when exclusion_violation or sqlstate 'DKK37' then
         v_taken := v_taken || to_jsonb(v_date.on_day);
       when others then
         -- the refusal keeps its code and its words, and says which date it is about
