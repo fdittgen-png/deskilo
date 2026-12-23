@@ -77,7 +77,7 @@
   "spaceRentalRepeatMonthly": "Monatlich",
   "spaceRentalRepeatUntil": "Letzter Tag",
   "spaceRentalRepeatBeforeStart": "Wählen Sie einen letzten Tag, der nicht vor dem ersten liegt.",
-  "spaceRentalRepeatTooMany": "Höchstens {count} Termine lassen sich auf einmal vermieten. Wählen Sie einen früheren letzten Tag.",
+  "spaceRentalRepeatTooMany": "{count, plural, one{Höchstens {count} Termin lässt sich auf einmal vermieten.} other{Höchstens {count} Termine lassen sich auf einmal vermieten.}} Wählen Sie einen früheren letzten Tag.",
   "spaceRentalRepeatOverlap": "Diese Vermietung dauert länger als die Zeit bis zum nächsten Termin. Wählen Sie eine kürzere Dauer oder wiederholen Sie seltener.",
   "spaceRentalDatesWait": "Wählen Sie den letzten Tag, um Termine und Preis zu sehen.",
   "spaceRentalDates": "{count, plural, one{{count} Termin} other{{count} Termine}}",

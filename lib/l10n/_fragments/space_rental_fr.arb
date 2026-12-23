@@ -77,7 +77,7 @@
   "spaceRentalRepeatMonthly": "Chaque mois",
   "spaceRentalRepeatUntil": "Dernier jour",
   "spaceRentalRepeatBeforeStart": "Choisissez un dernier jour qui ne précède pas le premier.",
-  "spaceRentalRepeatTooMany": "{count} dates au plus peuvent être louées en une fois. Choisissez un dernier jour plus proche.",
+  "spaceRentalRepeatTooMany": "{count, plural, one{{count} date au plus peut être louée en une fois.} other{{count} dates au plus peuvent être louées en une fois.}} Choisissez un dernier jour plus proche.",
   "spaceRentalRepeatOverlap": "Cette location dure plus longtemps que l’intervalle jusqu’à la date suivante. Choisissez une durée plus courte ou une répétition moins fréquente.",
   "spaceRentalDatesWait": "Choisissez le dernier jour pour voir les dates et le prix.",
   "spaceRentalDates": "{count, plural, one{{count} date} other{{count} dates}}",
