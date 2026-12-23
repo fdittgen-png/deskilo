@@ -24,6 +24,7 @@ begin
     if v_tell then
       perform public.session_notice(v_b, 'session_called_off', p_s.id::text);
     end if;
+    perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
     v_count := v_count + 1;
   end loop;
   return v_count;

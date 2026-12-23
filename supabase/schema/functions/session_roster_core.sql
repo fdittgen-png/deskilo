@@ -32,6 +32,7 @@ begin
              order by coalesce(nullif(public.account_display_name(m.user_id), ''), m.managed_name, ''), b.id)
         from public.session_bookings b join public.members m on m.id = b.member_id
        where b.workspace_id = p_workspace_id and b.session_id = v_s.id
-         and b.state in ('booked', 'held', 'attended', 'no_show')), '[]'::jsonb));
+         and b.state in ('booked', 'held', 'attended', 'no_show')), '[]'::jsonb))
+    || case when v_money then public.session_course_owed(p_workspace_id, v_s.id) else '{}'::jsonb end;
 end;
 $function$
