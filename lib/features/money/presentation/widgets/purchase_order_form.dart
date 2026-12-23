@@ -84,7 +84,7 @@ class PurchaseOrderForm {
   String? recipientFrom;
 
   /// #4521 -- what each line and the expected day were started from (see `startFromSupplier`).
-  late final PurchaseOrderStarts starts = PurchaseOrderStarts(lines, stored: order != null);
+  late final PurchaseOrderStarts starts = PurchaseOrderStarts.of(order, lines);
   DateTime? expectedOn;
   DateInputProblem? expectedProblem;
   int lines;

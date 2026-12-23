@@ -2,15 +2,20 @@
 //
 // The contacts of a supplier while the app is being filmed: the pages show invented people, a new order is saved with
 // the true address and its document greets the true contact.
+import 'dart:async';
+
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart';
+import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_contacts_dialog.dart';
+import 'package:deskilo/features/money/providers/pickable_units_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_item_terms_provider.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -52,12 +57,22 @@ class _Orders extends FakePurchaseOrderRepository {
   }
 }
 
+/// The suppliers of the demonstration, which cannot be read while [failing].
+class _Suppliers extends FakeSupplierRepository {
+  /// Whether a read fails.
+  bool failing = false;
+
+  @override
+  Future<List<Supplier>> fetchSuppliers(String workspaceId) async =>
+      failing ? throw StateError('the suppliers are not there') : await super.fetchSuppliers(workspaceId);
+}
+
 /// A business with one supplier, whose preferred contact is [_contact].
-typedef _Business = ({_Orders orders, FakeSupplierRepository suppliers, InMemorySupplierContacts contacts, String supplier});
+typedef _Business = ({_Orders orders, _Suppliers suppliers, InMemorySupplierContacts contacts, String supplier});
 
 /// Builds the business of a test.
 Future<_Business> _business() async {
-  final suppliers = FakeSupplierRepository();
+  final suppliers = _Suppliers();
   final id = await suppliers.save('ws', const SupplierDraft(name: 'Papeterie Vraie'));
   final contacts = InMemorySupplierContacts();
   for (final ws in ['ws', 'ws-1']) {
@@ -83,8 +98,15 @@ Future<_Business> _business() async {
 /// What the invented person the pages show for the contact is made from.
 String _key(_Business b) => '${b.supplier}/c1';
 
-/// The app of [b], filmed or not; [recording] is the switch of a test that films only a part of it.
-List<Override> _overrides(_Business b, {required bool filming, RecordingOverride? recording}) => [
+/// The app of [b], filmed or not; [recording] is the switch of a test that films only a part of it, [items] what a line
+/// may name, whose terms at the supplier are [terms].
+List<Override> _overrides(
+  _Business b, {
+  required bool filming,
+  RecordingOverride? recording,
+  List<ServiceItem> items = const [],
+  Future<SupplierItemTerms?>? terms,
+}) => [
   ...standardTestOverrides(supplierContacts: b.contacts),
   (recording ?? recordingSwitch(start: filming)).override,
   myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases, WorkspacePermission.manageBilling}),
@@ -95,7 +117,17 @@ List<Override> _overrides(_Business b, {required bool filming, RecordingOverride
   }),
   supplierRepositoryProvider.overrideWithValue(b.suppliers),
   purchaseOrderRepositoryProvider.overrideWithValue(b.orders),
-  servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
+  servicesProvider.overrideWith((ref) async => items),
+  // the stock knows nothing of the items
+  for (final ws in ['ws', 'ws-1'])
+    for (final item in items) ...[
+      for (final supplier in [null, b.supplier])
+        itemOrderUnitsProvider((workspaceId: ws, itemId: item.id, supplierId: supplier)).overrideWith((ref) async => null),
+      supplierItemTermsProvider((workspaceId: ws, supplierId: b.supplier, itemId: item.id)).overrideWith((ref) {
+        ref.keepAlive(); // the read goes on while no page listens to it
+        return terms ?? Future.value();
+      }),
+    ],
 ];
 
 /// Lets the reads of a page answer.
@@ -136,6 +168,18 @@ Future<void> _startOrder(WidgetTester tester, _Business b, {required bool filmin
 TextField _recipient(WidgetTester tester) => tester.widget<TextField>(
   find.descendant(of: find.byKey(const ValueKey('purchase-order-email')), matching: find.byType(TextField)),
 );
+
+/// An item a line of an order may name.
+const _towels = ServiceItem(id: 'towels', workspaceId: 'ws', name: 'Towels', priceCents: 1250, active: true);
+
+/// Picks the item [_towels] in the first line of the form that is open.
+Future<void> _pickTowels(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('purchase-order-item-0')));
+  await tester.tap(find.byKey(const ValueKey('purchase-order-item-0')));
+  await _settle(tester);
+  await tester.tap(find.text(_towels.name).last);
+  await _settle(tester);
+}
 
 /// Saves the form that is open.
 Future<void> _save(WidgetTester tester) async {
@@ -230,6 +274,83 @@ void main() {
     expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
     await _save(tester);
     expect(b.orders.orders.single.recipientEmail, 'depot@example.test');
+  });
+
+  testWidgets('an open order hides its suppliers while they cannot be read, and names them when filming ends', (tester) async {
+    final b = await _business();
+    final recording = recordingSwitch();
+    await _startOrder(tester, b, filming: false, recording: recording);
+    b.suppliers.failing = true;
+    await film(tester, recording, on: true);
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+    expect(find.textContaining(b.suppliers.suppliers.single.number), findsWidgets, reason: 'the choice stays');
+    expect(_recipient(tester).controller!.text, recordingPersonFor(_key(b)).email, reason: 'read apart from the suppliers');
+    b.suppliers.failing = false;
+    await film(tester, recording, on: false);
+    expect(find.textContaining('Papeterie Vraie'), findsWidgets);
+    expect(_recipient(tester).controller!.text, _contact.email);
+  });
+
+  for (final (address, shown) in [(_contact.email, true), ('depot@vraie.test', false)]) {
+    testWidgets('an open draft to $address hides the address while filming and keeps it when saved', (tester) async {
+      final b = await _business();
+      final recording = recordingSwitch();
+      await b.orders.save(
+        'ws',
+        'seed',
+        PurchaseOrderDraft(
+          supplierId: b.supplier,
+          recipientEmail: address,
+          lines: const [PurchaseOrderLineDraft(description: 'Paper towels', quantity: 12, unitPriceCents: 150)],
+        ),
+      );
+      _tall(tester);
+      await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: false, recording: recording, items: const [_towels])));
+      await _settle(tester);
+      final reference = b.orders.orders.single.reference;
+      await openOrder(tester, reference);
+      await tester.tap(find.byKey(ValueKey('purchase-order-edit-$reference')));
+      await _settle(tester);
+      expect(_recipient(tester).controller!.text, address);
+
+      await film(tester, recording, on: true);
+      // the contact stands in for an address of the contact only
+      expect(_recipient(tester).controller!.text, shown ? recordingPersonFor(_key(b)).email : isEmpty);
+      expect(_recipient(tester).readOnly, isTrue);
+      expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+      // a line that names an item starts from the supplier: the address of the order is not touched by it
+      await _pickTowels(tester);
+      await tester.enterText(find.byKey(const ValueKey('purchase-order-qty-0')), '7');
+      await _save(tester);
+      expect(b.orders.orders.single.lines.single.quantity, 7);
+      expect(b.orders.orders.single.recipientEmail, address);
+    });
+  }
+
+  testWidgets('filming that starts while an order reads its supplier shows the invented contact', (tester) async {
+    final b = await _business();
+    final recording = recordingSwitch();
+    final terms = Completer<SupplierItemTerms?>();
+    _tall(tester);
+    await tester.pumpWidget(
+      purchaseOrdersApp(_overrides(b, filming: false, recording: recording, items: const [_towels], terms: terms.future)),
+    );
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+    await _settle(tester);
+    await _pickTowels(tester);
+    await tester.tap(find.byKey(const ValueKey('purchase-order-supplier')));
+    await _settle(tester);
+    await tester.tap(find.textContaining(b.suppliers.suppliers.single.number).last);
+    await _settle(tester);
+    expect(_recipient(tester).controller!.text, isEmpty, reason: 'the supplier is still being read');
+
+    await film(tester, recording, on: true);
+    terms.complete(null);
+    await _settle(tester);
+    expect(_recipient(tester).controller!.text, recordingPersonFor(_key(b)).email);
+    expect(_recipient(tester).readOnly, isTrue);
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
   });
 
   testWidgets('the mail of an order greets the true contact while filming', (tester) async {

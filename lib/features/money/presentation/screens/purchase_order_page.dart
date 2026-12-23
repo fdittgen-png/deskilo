@@ -61,31 +61,55 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
 
   /// Lets the open form follow recording as it is now, [filming] or not: the names in the supplier picker and the
   /// contact the order goes to are those the pages show, the address that is saved stays the true one.
-  Future<void> _followRecording(String workspaceId, {required bool filming}) async {
+  void _followRecording(String workspaceId, {required bool filming}) {
     final form = _form;
     if (form == null) return;
     setState(() {
       form.starts.follow(form.fields, filming: filming);
       form.recipientFrom = null;
+      // the true names leave the page at once, the choice stays by its id; a read that fails leaves them hidden
+      if (filming) _suppliers = [for (final s in _suppliers) Supplier(id: s.id, number: s.number, name: '')];
     });
-    final given = form.starts.given;
+    unawaited(_nameSuppliers(workspaceId, filming: filming));
+    unawaited(_nameContact(workspaceId, form, filming: filming));
+  }
+
+  /// Whether what was read while the app was [filming], or not, is still what the page shows.
+  bool _stillShows({required bool filming}) => mounted && ref.read(recordingPrivacyProvider) == filming;
+
+  /// Puts the suppliers as the pages show them now into the picker.
+  Future<void> _nameSuppliers(String workspaceId, {required bool filming}) async {
     try {
       final suppliers = await ref.read(suppliersProvider(workspaceId).future);
-      if (!mounted) return;
-      final contact = given == null ? null : await SupplierOrderDefaults.shownContact(ref, workspaceId, given.supplierId);
-      // switched back, or another supplier was chosen, while this was read
-      if (!mounted || ref.read(recordingPrivacyProvider) != filming || form.starts.given != given) return;
+      if (!_stillShows(filming: filming)) return;
       setState(() {
         _suppliers = [
           for (final s in suppliers)
             if (s.isActive) s,
         ];
-        if (contact == null) return;
+      });
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the suppliers of the open order were not read', error: e, stackTrace: st);
+    }
+  }
+
+  /// Names the contact behind the address [form] was given, as the pages show it now; an address that is not the
+  /// preferred contact's names nobody and stays hidden while filming.
+  Future<void> _nameContact(String workspaceId, PurchaseOrderForm form, {required bool filming}) async {
+    final given = form.starts.given;
+    if (given == null || !MoneyViewData.gates(ref).supplierContactsOn) return;
+    try {
+      final sent = await SupplierOrderDefaults.read(ref, workspaceId, given.supplierId);
+      if (!mounted || sent.email != given.sent) return;
+      final contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, given.supplierId);
+      // another supplier may have been chosen while this was read
+      if (contact == null || !_stillShows(filming: filming) || form.starts.given != given) return;
+      setState(() {
         form.starts.standInFor(contact, form.fields);
         form.recipientFrom = contact.name;
       });
     } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'the open order did not follow recording', error: e, stackTrace: st);
+      TraceLogger.instance.warn('money', 'the contact of the open order was not read', error: e, stackTrace: st);
     }
   }
 
@@ -113,7 +137,7 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
         : l10n.purchaseOrderEdit;
     final workspaceId = MoneyViewData.gates(ref).workspace?.id;
     if (workspaceId == null) return _waiting(title);
-    ref.listen(recordingPrivacyProvider, (_, filming) => unawaited(_followRecording(workspaceId, filming: filming)));
+    ref.listen(recordingPrivacyProvider, (_, filming) => _followRecording(workspaceId, filming: filming));
     if (_form == null) {
       final suppliers = ref.watch(suppliersProvider(workspaceId));
       final items = ref.watch(servicesProvider);

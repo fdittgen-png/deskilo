@@ -11,8 +11,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_proposals.dart';
 import '../../domain/supplier_contact.dart';
 import '../../domain/supplier_item_terms.dart';
@@ -53,8 +55,15 @@ class LineStart {
 
 /// What each line of a form was started from, parallel to its items; and the expected day, while it is still the one proposed.
 class PurchaseOrderStarts {
-  /// [stored]: the lines of an order already saved, whose VAT is decided.
-  PurchaseOrderStarts(int lines, {bool stored = false}) : _lines = List.generate(lines, (_) => stored ? const LineStart(vatDecided: true) : LineStart.none);
+  /// The starts of [lines] lines of [order], null for a new one. The VAT of an order already saved is decided, and the
+  /// address it goes to is given.
+  PurchaseOrderStarts.of(PurchaseOrder? order, int lines)
+    : stored = order != null,
+      given = order == null || order.recipientEmail.isEmpty ? null : (supplierId: order.supplierId, sent: order.recipientEmail),
+      _lines = List.generate(lines, (_) => order == null ? LineStart.none : const LineStart(vatDecided: true));
+
+  /// Whether the order was saved before: then it keeps its address when another supplier is chosen.
+  final bool stored;
 
   final List<LineStart> _lines;
   DateTime? expectedProposed;
@@ -63,13 +72,13 @@ class PurchaseOrderStarts {
   /// while the entry holds its own words.
   ({String shown, String sent})? standIn;
 
-  /// The supplier whose preferred contact gave the recipient entry its address, and that address as it is; null while
-  /// no contact gave one.
+  /// The address the recipient entry was given, as it is, and the supplier it belongs to: by the preferred contact, or by
+  /// the order as it was stored; null while the person is the only one who wrote there.
   ({String supplierId, String sent})? given;
 
   /// Lets the recipient entry of [fields] follow recording when it is switched while the form is open: the address a
-  /// contact gave leaves the entry while the app is [filming], still saved, and is back when filming ends. What the
-  /// person typed stays.
+  /// contact or the stored order gave leaves the entry while the app is [filming], still saved, and is back when filming
+  /// ends. What the person typed stays.
   void follow(FormControllers fields, {required bool filming}) {
     final address = given;
     final entry = fields[_recipientField];
@@ -125,8 +134,9 @@ class OrderStartScope {
   Future<OrderStartResult?> start(BuildContext context, WidgetRef ref, {required bool order, required bool Function() stillCurrent}) async {
     final locale = appFormatOf(context).locale;
     final snapshot = [...itemIds];
-    // the invented address of the supplier chosen before cannot be edited: it leaves with its supplier, also when nothing is read
-    if (order && starts.standIn != null) {
+    // the invented address of the supplier chosen before cannot be edited: it leaves with its supplier, also when nothing is read;
+    // the address of a stored order is the order's own
+    if (order && starts.standIn != null && !starts.stored && starts.given?.supplierId != supplierId) {
       fields[_recipientField].clear();
       starts
         ..standIn = null
@@ -135,6 +145,7 @@ class OrderStartScope {
     final SupplierDefaults defaults;
     SupplierContact? contact;
     final terms = <SupplierItemTerms?>[];
+    var filming = ref.read(recordingPrivacyProvider);
     try {
       defaults = MoneyViewData.gates(ref).supplierContactsOn
           ? await SupplierOrderDefaults.read(ref, workspaceId, supplierId)
@@ -142,6 +153,11 @@ class OrderStartScope {
       if (order && defaults.email != null) contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, supplierId);
       for (final item in snapshot) {
         terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplierId, itemId: item)).future));
+      }
+      // filming was switched while this was read: the contact is the one the pages show now
+      while (contact != null && ref.read(recordingPrivacyProvider) != filming) {
+        filming = !filming;
+        contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, supplierId);
       }
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
@@ -168,7 +184,8 @@ OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefau
   final recipient = scope.fields[_recipientField];
   final expectedOn = scope.expectedOn;
   final proposal = proposeOrder(
-    entry: (recipient: recipient.text, expectedOn: expectedOn, expectedIsProposed: expectedOn != null && expectedOn == scope.starts.expectedProposed),
+    // an address that is only hidden is there all the same: no other one is proposed
+    entry: (recipient: scope.starts.recipientOf(recipient.text), expectedOn: expectedOn, expectedIsProposed: expectedOn != null && expectedOn == scope.starts.expectedProposed),
     defaults: defaults,
     lineLeads: scope.starts.leads,
     today: SupplierOrderDefaults.today(ref),
