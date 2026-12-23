@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { amountText, centsAfter, centsIn, esc, fileOf, serve } from '../app_driver.mjs';
-import { assertLocal, faultsOf, stackOf } from './guard.mjs';
+import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
+import { assertLocal, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
+import { enterBusiness } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
 let passed = 0;
@@ -82,6 +83,42 @@ await test('a refusal is a fault unless the step announced it; an answer of 500 
   assert.deepEqual(faultsOf({ errors: [], calls }, announced), ['POST /rest/v1/rpc/book answered 500']);
 });
 
+await test('a refusal the app counts on is known by its call and its message; any other one of that call is a fault', () => {
+  const said = (path, says, status = 400) => faultsOf({ errors: [], calls: [{ method: 'POST', path, status, says }] });
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'not a member of the workspace'), []);
+  assert.deepEqual(said('/rest/v1/rpc/my_settings', 'no such setting'), ['POST /rest/v1/rpc/my_settings answered 400 "no such setting"']);
+  assert.equal(said('/rest/v1/rpc/my_settings', 'not a member of the workspace', 403).length, 1);
+  assert.equal(said('/rest/v1/rpc/book', 'not a member of the workspace').length, 1);
+  assert.deepEqual([messageIn('{"code":"P0001","message":"no"}'), messageIn('{}'), messageIn('<html>')], ['no', '', '']);
+});
+
+await test('a refused call is kept with what the server says, and counts as open until that is read', async () => {
+  const owner = someone({});
+  const on = {};
+  owner.listen({ on: (event, act) => { on[event] = act; } }, 'http://127.0.0.1:1');
+  const request = { url: () => 'http://127.0.0.1:1/rest/v1/rpc/book?key=k', method: () => 'POST' };
+  on.request(request);
+  const read = on.response({ request: () => request, status: () => 400, text: async () => '{"message":"the seat is taken"}' });
+  assert.equal(owner.pending, 1);
+  await read;
+  assert.equal(owner.pending, 0);
+  assert.deepEqual([owner.calls[0].path, owner.calls[0].says], ['/rest/v1/rpc/book', 'the seat is taken']);
+});
+
+await test('after a reload the business is entered only when the page is not in it already', async () => {
+  const t = (key) => key;
+  const page = (words) => {
+    const tapped = [];
+    const see = async (asked) => { if (!words.includes(asked)) throw new Error('no'); };
+    return { tapped, see, tap: async (asked) => { tapped.push(asked); }, sleep: async () => {} };
+  };
+  const [inside, outside] = [page(['spaceBackToMe']), page(['meTestBusiness'])];
+  await enterBusiness(inside, t);
+  await enterBusiness(outside, t);
+  assert.deepEqual([inside.tapped, outside.tapped], [[], ['meTestBusiness']]);
+  await assert.rejects(enterBusiness(page([]), t, { timeout: 0 }), /neither the business nor the way into it/);
+});
+
 await test('a wrong figure names the person, the label, the expected and the seen amount', async () => {
   const owner = someone({ amount: async () => 373600 });
   await assert.rejects(owner.expectAmount('Total', 373680), { message: 'owner reads "Total": expected 3,736.80, seen 3,736.00' });
@@ -106,6 +143,84 @@ await test('an error of the page fails the step it came in, and only that one', 
   const owner = someone({});
   await assert.rejects(owner.step('books', async () => { owner.errors.push('page error: no'); }), /owner books: page error: no/);
   await owner.step('goes on', async () => {});
+});
+
+await test('with goOn a failed step does not end the journey and can be taken once more', async () => {
+  const owner = someone({});
+  const met = [];
+  owner.goOn = (failure, again) => { met.push(failure.step); return again(); };
+  let tries = 0;
+  assert.equal(await owner.step('books', async () => { if (tries++ === 0) throw new Error('no'); return 'booked'; }), 'booked');
+  assert.deepEqual([met, owner.taken], [['books'], 1]);
+});
+
+await test('the amount before a label is the last one before it', () => {
+  assert.equal(centsBefore('€177.60 already settled, €3,559.20 still owed', 'already settled'), 17760);
+  assert.equal(centsBefore('already settled, €3,559.20', 'already settled'), null);
+});
+
+/** A node of a page as the driver reads it, in view and in the row at [y]. */
+const node = (text, y, more = {}) => ({ text, y, x: 0, width: 100, height: 20, role: 'button', shown: true, whole: true, ...more });
+
+await test('a control is found by its whole name first, by the name of a field with its value, and in its row', () => {
+  const all = [node('Unit price', 0), node('Unit\npiece', 20), node('Unit', 40, { role: '' })];
+  assert.equal(controlOf(all, 'Unit')[0].y, 20);
+  const rows = [node('Sales', 0, { role: '', typed: true }), node('More', 0), node('Sales', 30, { role: 'cell' }), node('More', 30)];
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Sales' }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { nth: -1 }).map((n) => n.y), [30]);
+  assert.deepEqual(controlOf(rows, 'More', { beside: 'Stock' }), []);
+  const menu = [node('Sales', 0), node('Setup\n3', 50), node('Cash', 100), node('Setup\n2', 150), node('Workspace setup', 200)];
+  assert.deepEqual(controlOf(menu, 'Setup', { below: 'Cash' }).map((n) => n.y), [150]);
+  assert.deepEqual(controlOf(menu.slice(2), 'Setup', { below: 'Workspace setup' }), []);
+  const order = [node('To deliver 1', 0, { role: 'checkbox' }), node('Deliver', 90)];
+  assert.deepEqual(controlOf(order, 'Deliver', { exact: true }).map((n) => n.y), [90]);
+  assert.deepEqual(controlOf(order.slice(0, 1), 'Deliver', { exact: true }), []);
+  const talked = [node('Overview of Stock', 0, { role: 'cell' }), node('More', 0), node('Stock and its places', 50, { role: 'cell' }), node('More', 50)];
+  assert.deepEqual(controlOf(talked, 'More', { beside: 'Stock' }).map((n) => n.y), [50]);
+  const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
+  assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
+});
+
+await test('a field is found by its whole name, then by a longer one, never by what stands in it', () => {
+  const all = [node('Price', 0, { role: 'field', typed: true }), node('Unit price', 20, { role: 'field' }), node('Price', 40, { role: 'field' })];
+  assert.deepEqual(fieldsOf(all, 'Price').map((n) => n.y), [40]);
+  assert.deepEqual(fieldsOf(all.slice(0, 2), 'Price').map((n) => n.y), [20]);
+  assert.deepEqual(fieldsOf(all.slice(0, 1), 'Price'), []);
+});
+
+await test('a failed journey reports the words on each page, not what stands in a field or out of view', () => {
+  const words = wordsOf([node('Save', 40, { off: true }), node('Total\n120.00', 20, { role: '' }), node('a secret', 0, { typed: true }),
+    node('Below', 990, { shown: false }), node('Total 120.00 Save', 20, { whole: false })]);
+  assert.deepEqual(words, ['Total 120.00', 'button: Save (switched off)']);
+  assert.equal(failureReport('supply', 'no control "Send"', [{ who: 'seller', words }, { who: 'buyer', words: [] }]),
+    'supply: no control "Send"\n\nThe page of seller says:\n  Total 120.00\n  button: Save (switched off)\n'
+    + '\nThe page of buyer says:\n  (nothing)\n');
+});
+
+await test('the report also names the buttons and fields that are not in view', () => {
+  const page = [node('Save', 0), node('Save', 950, { shown: false }), node('Send', 990, { shown: false, off: true }),
+    node('Note', 960, { role: 'field', shown: false }), node('Total 5', 970, { role: '', shown: false })];
+  assert.deepEqual(unseenOf(page), ['field: Note', 'button: Send (switched off)']);
+  assert.equal(failureReport('supply', 'no', [{ who: 'seller', words: ['button: Save'], unseen: ['field: Note'] }]),
+    'supply: no\n\nThe page of seller says:\n  button: Save\nand holds, not in view:\n  field: Note\n');
+});
+
+await test('a journey marked with an open issue is red when it passes, or fails at another step', () => {
+  const failure = { step: 'counts', text: 'owner counts: 10' };
+  const red = (journey, end) => verdictOf(journey, end).red;
+  assert.deepEqual([red({}, null), red({}, failure)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1 }, failure), red({ expectedToFail: 1 }, null)], [false, true]);
+  assert.deepEqual([red({ expectedToFail: 1, failsAt: 'counts' }, failure), red({ expectedToFail: 1, failsAt: 'pays' }, failure)], [false, true]);
+  assert.equal(red({ expectedToFail: 1 }, { text: 'the walk itself failed' }), true);
+  assert.match(verdictOf({ expectedToFail: 1 }, null).note, /issue 1: take the mark off/);
+});
+
+await test('the words of the app are filled in, with their plural', () => {
+  const t = wordsFrom({ left: '{name}: {left, plural, one{1 session left} other{{left} sessions left}}', open: 'open of {total} · due {date}' });
+  assert.equal(t('left', { name: 'Pass', left: 9 }), 'Pass: 9 sessions left');
+  assert.equal(t('left', { name: 'Trial', left: 1 }), 'Trial: 1 session left');
+  assert.equal(fixedWords(t('open')), 'open of');
+  assert.throws(() => t('gone'), /no words "gone"/);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

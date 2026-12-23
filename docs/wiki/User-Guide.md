@@ -4408,12 +4408,14 @@ You rent a level, an office, a table or a seat of your business to a company tha
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
 2. Open [Rental prices](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
-3. On the plan, tap the place, then **Rent out**. Pick the start, the billing customer and the **Length**: **As picked**, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap **Rent out**.
+3. In **Rental prices**, tap **Rent out**, then **Rent out** again on the page that opens; or on the plan, tap the place, then **Rent out**. Both open the same form.
+4. Choose the **Customer**, or tap **New customer** to add one, and the **Space to rent out**: a place, a whole floor or a whole site. The list shows what has a price; **Show places without a price** shows the rest.
+5. Choose the **Day**, **From** and **Until**; or under **Length** a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”. Tap **Rent out**.
 
 **Good to know**
 
 - A table, an office or a seat without prices of its own is not priced by its parent unless you switch on **Use the prices of …** on its rate card.
-- A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
+- A length is charged in its unit, by the line whose band holds the count; a rental until a time is charged the lowest total of the place's lines.
 - The bands of one unit must not overlap; the rate card says so before it is saved.
 - The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
 - The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out: the task says so, and **Set the price** opens its rental prices.

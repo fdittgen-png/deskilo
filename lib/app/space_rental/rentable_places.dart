@@ -1,17 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What may have a rate card: every level of the business with its offices, tables and seats, and the rooms practitioners
-// hire. Read by the page of the rate cards and by a room's own card, so both name a place and its prices alike.
+// hire. Read by the page of the rate cards, by a room's own card and by the form that rents a place out, so all name a
+// place and its prices alike.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/domain/space_rental.dart';
+import '../../features/money/providers/space_rental_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
+import '../../features/reservations/domain/rent_out_places.dart';
+import '../../features/reservations/providers/rent_out_places_provider.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'rate_card_access.dart';
 
-/// What a rate card is for: the place, its name, where it sits, and the place it may take its prices from.
-typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
+export '../../features/reservations/domain/rent_out_places.dart' show RentablePlace;
 
 /// The rooms practitioners hire, and the practitioners who may have a price of their own.
 typedef HiredRooms = ({List<RentablePlace> rooms, List<({String id, String name})> practitioners});
@@ -74,4 +78,34 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((
     }
   }
   return out;
+});
+
+/// Gives the form that rents a place out what the business can rent: its whole sites and its places, and what has a price.
+final Override rentOutPlacesFromApp = rentOutPlacesProvider.overrideWith((ref, workspaceId) async {
+  final wholeSites = ref.watch(spaceRentalRepositoryProvider) is SiteRentalRepository;
+  final reads = (
+    ref.watch(rentablePlacesProvider.future),
+    ref.watch(spaceRentalLinesProvider(workspaceId).future),
+    ref.watch(spaceRentalFallbacksProvider(workspaceId).future),
+    ref.watch(levelsProvider.future),
+    ref.watch(sitesProvider.future),
+  );
+  // waited for together: the first failure is the one said
+  await Future.wait<Object?>([reads.$1, reads.$2, reads.$3, reads.$4, reads.$5]);
+  final levels = await reads.$4;
+  return RentOutPlaces.of(
+    places: await reads.$1,
+    lines: await reads.$2,
+    fallbacks: await reads.$3,
+    sites: [
+      if (wholeSites)
+        for (final site in await reads.$5)
+          // a floor without a site belongs to the default one
+          if ({
+            for (final level in levels)
+              if (level.siteId == site.id || (level.siteId == null && site.isDefault)) level.id: level.name,
+          } case final floors when floors.isNotEmpty)
+            (id: site.id, name: site.name, floors: floors),
+    ],
+  );
 });

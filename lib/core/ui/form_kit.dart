@@ -175,6 +175,7 @@ class AppFormSheet extends StatefulWidget {
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
+    this.pinned,
     this.refusedFields,
   });
 
@@ -183,6 +184,10 @@ class AppFormSheet extends StatefulWidget {
   /// What a long task's form comes to: drawn after the fields when the
   /// page has no room beside them; never in a sheet, dialog or panel.
   final Widget? summary;
+
+  /// What the form comes to, kept in view just above the buttons while the
+  /// fields scroll (a price); built again with the fields.
+  final WidgetBuilder? pinned;
 
   /// The fields. [refresh] rebuilds the sheet after a choice changes what
   /// it shows (a toggle revealing more fields).
@@ -239,6 +244,9 @@ class _AppFormSheetState extends State<AppFormSheet> {
     }
     super.dispose();
   }
+
+  // content-fit: the most of the room above the keyboard the pinned part takes; more than that scrolls inside it
+  static const double _pinnedShare = 0.4;
 
   Future<void> _submit() async {
     if (_saving) return;
@@ -366,6 +374,13 @@ class _AppFormSheetState extends State<AppFormSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (widget.pinned case final pinned?) ...[
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: (media.size.height - media.viewInsets.bottom) * _pinnedShare),
+                    child: SingleChildScrollView(child: Builder(builder: pinned)),
+                  ),
+                  const FormGap(),
+                ],
                 if (_problem != null) ...[
                   InlineBanner(
                     key: widget.errorKey,

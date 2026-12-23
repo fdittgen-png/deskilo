@@ -3,22 +3,28 @@
 // One person of a journey: an account of their own in a browser context of their own. Every step they take is checked
 // for errors of the page, refused or failed calls and a page that stays loading.
 import { amountText } from '../app_driver.mjs';
-import { faultsOf } from './guard.mjs';
+import { faultsOf, messageIn } from './guard.mjs';
 
 /** A step that went wrong, with who took it and the words of the step. */
 export class StepFailure extends Error {
   constructor(who, step, reason) {
     super(who + ' ' + step + ': ' + reason);
     this.name = 'StepFailure';
+    this.step = step;
   }
 }
 
 export class Person {
-  /** [app] is the driver of this person's page (tool/web/app_driver.mjs). */
-  constructor({ who, email, password, app }) {
-    Object.assign(this, { who, email, password, app });
+  /**
+   * [app] is the driver of this person's page (tool/web/app_driver.mjs). With [goOn] a failed step does not end the
+   * journey: goOn(failure, again) decides how it goes on and may take the step once more.
+   */
+  constructor({ who, email, password, app, goOn }) {
+    Object.assign(this, { who, email, password, app, goOn });
     this.step_ = null;
+    this.taken = 0; // how many steps so far
     this.errors = [];
+    this.traces = []; // each error whole, for the report of a failed journey
     this.calls = [];
     this.pending = 0;
     this.since = Date.now();
@@ -31,35 +37,58 @@ export class Person {
   listen(page, api, { live = true } = {}) {
     const started = new Map();
     const ours = (request) => request.url().startsWith(api);
-    const done = (request, status) => {
+    const done = (request, status, says) => {
       if (!started.has(request)) return;
       const from = started.get(request);
       started.delete(request);
       this.pending--;
       this.calls.push({
         step: this.step_, at: from - this.since, ms: Date.now() - from, method: request.method(),
-        path: new URL(request.url()).pathname, status,
+        path: new URL(request.url()).pathname, status, ...(says ? { says } : {}),
       });
     };
     page.on('request', (r) => { if (ours(r)) { started.set(r, Date.now()); this.pending++; } });
-    page.on('response', (r) => { if (ours(r.request())) done(r.request(), r.status()); });
+    page.on('response', async (r) => {
+      if (!ours(r.request())) return;
+      if (r.status() < 400) return done(r.request(), r.status());
+      // why it was refused stands in the answer; until that is read the call counts as open
+      done(r.request(), r.status(), messageIn(await r.text().catch(() => '')));
+    });
     // status 0: no answer; a page that is left behind ends its calls this way, so it is kept and not judged
     page.on('requestfailed', (r) => { if (ours(r)) done(r, 0); });
-    page.on('pageerror', (e) => this.errors.push('page error: ' + e.message.split('\n')[0]));
+    // an address is kept without its query: it may hold a key
+    const bare = (text) => text.replace(/\?[^\s']*/g, '');
+    const failed = (kind, text) => {
+      this.errors.push(kind + ': ' + bare(text.split('\n')[0]));
+      this.traces.push(this.step_ + '\n' + bare(text));
+    };
+    page.on('pageerror', (e) => failed('page error', e.message + '\n' + (e.stack ?? '')));
     page.on('console', (m) => {
       // the browser repeats every refused call here; the call itself is judged by its status
-      const text = m.text().split('\n')[0].replace(/\?[^\s']*/g, ''); // an address without its query: it may hold a key
+      const text = m.text();
       if (m.type() !== 'error' || text.startsWith('Failed to load resource')) return;
       if (!live && text.includes('/realtime/v1/websocket')) return;
-      this.errors.push('console error: ' + text);
+      failed('console error', text);
     });
   }
 
   /**
    * Takes one step, named in the words of the person ("signs in"). [announce] lists refusals the step is about, such
-   * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step.
+   * as {status: 400, path: /rpc\/book_seat_v1/}; any other answer from 400 on fails the step, but for the few the app
+   * counts on everywhere (HANDLED in guard.mjs).
    */
-  async step(words, act, { announce = [] } = {}) {
+  async step(words, act, options) {
+    this.taken++;
+    try {
+      return await this.take(words, act, options);
+    } catch (failure) {
+      if (!this.goOn) throw failure;
+      return this.goOn(failure, () => this.take(words, act, options));
+    }
+  }
+
+  /** Takes the step once; what goes wrong in it is a StepFailure. */
+  async take(words, act, { announce = [] } = {}) {
     this.step_ = words;
     const met = { errors: this.errors.length, calls: this.calls.length };
     try {
@@ -73,10 +102,10 @@ export class Person {
     }
   }
 
-  /** Reads the amount beside [label] and compares it with [cents], a figure worked out by hand. */
-  expectAmount(label, cents) {
+  /** Reads the amount beside [label] and compares it with [cents], a figure worked out by hand. [where]: app.amount. */
+  expectAmount(label, cents, where = {}) {
     return this.step('reads "' + label + '"', async (app) => {
-      const seen = await app.amount(label);
+      const seen = await app.amount(label, where);
       if (seen !== cents) throw new Error('expected ' + amountText(cents) + ', seen ' + amountText(seen));
     });
   }
