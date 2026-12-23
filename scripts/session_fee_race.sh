@@ -42,10 +42,13 @@ values ('$service', '$ws', 'Massage', 6000, 60, 'class', 10, 'online');
 insert into public.session_practitioners (id, workspace_id, display_name) values ('$emil', '$ws', 'Emil'), ('$noor', '$ws', 'Noor');
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id)
 values ('$ws', '$emil', '$service'), ('$ws', '$noor', '$service');
+-- a contract and its supplier are written together: the link is checked when the transaction ends
+begin;
 insert into public.session_practitioner_engagements (id, workspace_id, practitioner_id, kind, valid_from)
 values ('$emil_contract', '$ws', '$emil', 'contractor', '2026-01-01'), ('$noor_contract', '$ws', '$noor', 'contractor', '2026-01-01');
 insert into public.session_practitioner_engagement_suppliers (engagement_id, workspace_id, supplier_id)
 values ('$emil_contract', '$ws', '$emil_supplier'), ('$noor_contract', '$ws', '$noor_supplier');
+commit;
 insert into public.session_fee_rules (workspace_id, engagement_id, basis, amount_minor, currency, valid_from)
 values ('$ws', '$emil_contract', 'session', 2500, 'EUR', '2026-01-01'), ('$ws', '$noor_contract', 'session', 2500, 'EUR', '2026-01-01');
 -- two hours each, on the tenth and the eleventh of the month before this one
