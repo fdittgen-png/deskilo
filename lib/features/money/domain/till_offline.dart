@@ -75,7 +75,7 @@ List<({String percent, int taxMinor})>? offlineVatSplit(List<OfflineLine> lines)
     gross[rate] = (gross[rate] ?? 0) + l.amountMinor;
   }
   return [
-    for (final MapEntry(key: rate, value: g) in gross.entries) (percent: rate, taxMinor: _taxIn(g, _hundredths(rate)!)),
+    for (final MapEntry(key: rate, value: g) in gross.entries) (percent: rate, taxMinor: taxInGross(g, _hundredths(rate)!)),
   ];
 }
 
@@ -94,7 +94,7 @@ int? _hundredths(String rate) {
 }
 
 /// The tax contained in [gross] at [p] hundredths of a percent, half up (away from zero).
-int _taxIn(int gross, int p) {
+int taxInGross(int gross, int p) {
   final d = 10000 + p;
   final t = (2 * gross.abs() * p + d) ~/ (2 * d);
   return gross < 0 ? -t : t;

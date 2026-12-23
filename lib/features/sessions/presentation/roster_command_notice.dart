@@ -6,11 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/trace/refusal_text.dart';
+
 import '../../../core/ui/app_snack.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/session_roster_commands.dart';
 import '../providers/session_roster_providers.dart';
+import 'roster_refusal_text.dart';
 
 /// Sends [send] for [person] and says how it ended; [done] words its success. It reads through [container], so a notice
 /// may still send it when the row or the sheet it came from is gone.
@@ -33,7 +34,7 @@ Future<void> runRosterCommand(
     case RosterCommandRefused(:final error):
       // a refusal may mean the roster moved (the attendance closed meanwhile): read it again
       container.invalidate(sessionRosterProvider);
-      AppSnack.error(context, knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed);
+      AppSnack.error(context, rosterRefusalText(context, error) ?? l10n.sessionRosterFailed);
     case RosterCommandQueued():
       // kept on the device: the place says so, and the roster's next read sends it
       container.invalidate(rosterOutboxEntriesProvider);

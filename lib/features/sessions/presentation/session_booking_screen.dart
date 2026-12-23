@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3632 (studio S3) -- Classes: the business's sessions of the next two weeks, how many places each has left, and what
+// #3632 (studio S3) -- Classes: the business's sessions of the weeks its timetable makes ahead, how many places each has left, and what
 // the person holds in each. They book a place, join the waiting list of a full class, take a place held for them, or
 // cancel (told first when it is late). Every rule is the server's (1078); a refusal is worded by the sessions' refusal
 // table, and an answer that never came is sent again with the same request (it is never booked twice).
@@ -31,9 +31,10 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/calendar_days.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/async_read_body.dart';
-import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/kit/records_table.dart';
@@ -47,7 +48,9 @@ import '../domain/studio_pages.dart';
 import '../providers/class_price_providers.dart';
 import '../providers/session_booking_providers.dart';
 import '../providers/session_join_request_providers.dart';
+import '../providers/session_providers.dart' show sessionWeeksAheadProvider;
 import 'appointment_book_button.dart';
+import 'class_day_chips.dart';
 import 'class_price_words.dart';
 import 'session_booking_act.dart';
 import 'session_join_request_acts.dart';
@@ -56,6 +59,9 @@ import 'session_notices_dialog.dart';
 /// The booking page's address: the day to show and the session to bring forward.
 const _dayParam = 'day';
 const _sessionParam = 'session';
+
+/// How many days from today on have a chip of their own; the classes after them share "Later".
+const _daysWithChip = 14;
 
 class SessionBookingScreen extends ConsumerWidget {
   const SessionBookingScreen({super.key, this.query = const {}});
@@ -108,6 +114,16 @@ class _Sessions extends ConsumerStatefulWidget {
 
 class _SessionsState extends ConsumerState<_Sessions> {
   late DateTime? _day = DateTime.tryParse(widget.query[_dayParam] ?? '');
+
+  /// Whether the classes after the days with a chip of their own are shown alone.
+  bool _later = false;
+
+  /// Shows the classes of [day] (null: of every day), or with [later] those after the days with a chip.
+  void _choose(DateTime? day, {bool later = false}) {
+    _day = day;
+    _later = later;
+  }
+
   bool _focused = true;
   String get workspaceId => widget.workspaceId;
   String get memberId => widget.memberId;
@@ -115,7 +131,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
   @override
   void didUpdateWidget(_Sessions oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.workspaceId != workspaceId || oldWidget.memberId != memberId) _day = null;
+    if (oldWidget.workspaceId != workspaceId || oldWidget.memberId != memberId) _choose(null);
   }
 
   @override
@@ -193,17 +209,19 @@ class _SessionsState extends ConsumerState<_Sessions> {
     final exact = _focused && focus != null
         ? sessions.where((s) => s.id == focus || mine[s.id]?.id == focus).toList()
         : const <BookableSession>[];
-    final counts = <DateTime, int>{};
-    for (final s in sessions) {
-      counts.update(dateOf(s), (n) => n + 1, ifAbsent: () => 1);
-    }
-    final days = counts.keys.toList()..sort();
+    final days = {for (final s in sessions) dateOf(s)};
+    final today = DateUtils.dateOnly(format.wall(ref.watch(clockProvider).now()));
+    final laterFrom = addCalendarDays(today, _daysWithChip);
+    bool isLater(BookableSession s) => !dateOf(s).isBefore(laterFrom);
+    final later = _later && sessions.any(isLater);
+    // the weeks the classes were read for: read before them, so known here
+    final weeks = ref.watch(sessionWeeksAheadProvider(workspaceId)).settled;
     final read = ref.watch(classPricesProvider(workspaceId));
     // a read that failed says no price at all, whatever was read before: what a pass covers may have changed
     // #4414 kept: the banner above the classes shows the failed read
     final prices = read.hasError ? null : read.value;
     String? priceOf(BookableSession s) => classPriceText(l10n, format, prices?[s.id]);
-    final selected = counts.containsKey(_day) ? _day : null;
+    final selected = days.contains(_day) ? _day : null;
     SessionBookingAct act(BookableSession s) => SessionBookingAct(
       session: s,
       mine: mine[s.id],
@@ -218,29 +236,17 @@ class _SessionsState extends ConsumerState<_Sessions> {
       children: [
         if (exact.isNotEmpty)
           ActionChip(key: const ValueKey('session-booking-all'), label: Text(l10n.calendarDeskAll), onPressed: () => setState(() => _focused = false))
-        else
-          Text(l10n.sessionBookingSubtitle),
+        else if (weeks != null)
+          Text(l10n.sessionBookingSubtitle(weeks)),
         if (days.length > 1 && exact.isEmpty)
-          EdgeFadeScroll(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Row(
-              children: [
-                for (final day in <DateTime?>[null, ...days])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                    child: ChoiceChip(
-                      key: ValueKey('class-date-$day'),
-                      showCheckmark: false,
-                      selected: day == selected,
-                      label: Text(
-                        day == null ? l10n.calendarDeskAll : format.dates(DateShape.weekdayMonthDay).format(day),
-                      ),
-                      avatar: CircleAvatar(child: Text('${counts[day] ?? sessions.length}')),
-                      onSelected: (choose) => setState(() => _day = choose ? day : null),
-                    ),
-                  ),
-              ],
-            ),
+          ClassDayChips(
+            days: [for (final s in sessions) dateOf(s)],
+            selected: selected,
+            format: format,
+            onChanged: (day) => setState(() => _choose(day)),
+            laterFrom: laterFrom,
+            later: later,
+            onLater: () => setState(() => _choose(null, later: true)),
           ),
         if (read.hasError) // #4414 kept: ClassPricesUnread shows it with ReadFailureBanner
           ClassPricesUnread(error: read.error!, onRetry: () => ref.invalidate(classPricesProvider(workspaceId))),
@@ -250,6 +256,8 @@ class _SessionsState extends ConsumerState<_Sessions> {
             tableId: 'session-booking',
             rows: exact.isNotEmpty
                 ? exact
+                : later
+                ? sessions.where(isLater).toList()
                 : selected == null
                 ? sessions
                 : sessions.where((s) => dateOf(s) == selected).toList(),
@@ -265,7 +273,7 @@ class _SessionsState extends ConsumerState<_Sessions> {
             ].join(' '),
             // a class has no page of its own: its act is in its row
             onOpen: (s) => context.go(Routes.calendarSessionsOn(dateOf(s))),
-            empty: Text(l10n.sessionBookingNone, key: const ValueKey('session-booking-none')),
+            empty: Text(weeks == null ? '' : l10n.sessionBookingNone(weeks), key: const ValueKey('session-booking-none')),
             cardBuilder: (context, s) =>
                 _SessionTile(
                   session: s,
@@ -460,7 +468,8 @@ class _SessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = businessClockFormatOf(context);
-    final where = [session.roomName, ?teacher].where((p) => p.isNotEmpty).join(' · ');
+    final named = (teacher ?? '').isEmpty ? context.l10n.sessionBookingTeacherNotNamed : teacher;
+    final where = [if (session.roomName.isNotEmpty) session.roomName, named].join(' · ');
     return ListTile(
       key: ValueKey('session-${session.id}'),
       contentPadding: EdgeInsets.zero,
@@ -468,7 +477,7 @@ class _SessionTile extends StatelessWidget {
       subtitle: Text(
         [
           format.datesAndTime(DateShape.weekdayDate, session.startsAt),
-          if (where.isNotEmpty) where,
+          where,
           ?price,
           sessionPlacesText(context.l10n, session),
           if (join?.onRequest ?? false) context.l10n.sessionRequestOnRequest,

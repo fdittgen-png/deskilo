@@ -12,6 +12,7 @@
 // engagement: a member or a supplier of another business, two of one kind at once, one without its link, one ending
 // before it starts.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart' show serverErrorCode, serverErrorDetails;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -21,7 +22,18 @@ import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 import 'session_room_refusal_words.dart';
 
-void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
+void registerSessionRefusals() {
+  FeatureRefusals.register(_sessionWords);
+  FeatureRefusals.register(_saleWords);
+}
+
+/// A sale refused because the business writes no invoices to customers; any other invoice refusal is not the studio's.
+String? _saleWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dki01 && details == _invoicesOff ? l10n.sessionSaleInvoicesOff : null;
+
+/// Whether [error] is a sale refused because the invoices to customers are switched off.
+bool saleNeedsInvoices(Object error) =>
+    serverErrorCode(error) == DkCode.dki01 && serverErrorDetails(error) == _invoicesOff;
 
 String? _sessionWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dko01 => _ruleWords(l10n, details),
@@ -231,6 +243,8 @@ String? _reasonOf(String? details) => RegExp(r'"reason":\s*"(\w+)"').firstMatch(
 
 // the details 1065 raises, as the server writes them
 const _roomTaken = 'room_taken';
+// a sale needs an invoice, and the business writes none
+const _invoicesOff = 'invoice_feature_disabled';
 // a session on a room reserved then
 const _roomReserved = 'room_reserved';
 const _roomRequired = 'room_required';

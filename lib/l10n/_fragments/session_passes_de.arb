@@ -47,5 +47,8 @@
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
   },
-  "sessionProductEditedInCatalogue": "seine Bedingungen werden im Katalog der Mitgliedschaften und Karten geändert"
+  "sessionProductEditedInCatalogue": "seine Bedingungen werden im Katalog der Mitgliedschaften und Karten geändert",
+  "sessionProductPriceVat": "Preis inkl. MwSt. ({rate})",
+  "sessionProductPriceVatAny": "Preis inkl. MwSt.",
+  "sessionProductPriceNet": "{amount} ohne MwSt."
 }

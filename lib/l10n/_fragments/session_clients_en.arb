@@ -252,5 +252,37 @@
         "type": "int"
       }
     }
+  },
+  "sessionBookingLater": "Later",
+  "@sessionBookingLater": {
+    "description": "the last day chip of the class list: every class after the next two weeks"
+  },
+  "sessionTeacherShowName": "Show my name to clients",
+  "@sessionTeacherShowName": {
+    "description": "the class form, asked once of a person who gives the class themselves and has not agreed to be named"
+  },
+  "sessionTeacherShowNameNote": "Until then, clients read that the teacher is not named.",
+  "@sessionTeacherShowNameNote": {
+    "description": "under \"Show my name to clients\" in the class form"
+  },
+  "sessionTeacherNameShown": "Clients now see your name.",
+  "@sessionTeacherNameShown": {
+    "description": "said after a teacher agreed to be named"
+  },
+  "sessionSaleInvoicesOff": "A sale writes an invoice, and invoices to customers are switched off.",
+  "@sessionSaleInvoicesOff": {
+    "description": "a sale refused because the business has invoices to customers switched off"
+  },
+  "sessionSaleOpenFeatures": "Open Features to switch them on",
+  "@sessionSaleOpenFeatures": {
+    "description": "the link under the refused sale, for whoever may change the features"
+  },
+  "sessionSaleNewClientNote": "Someone new becomes a client with their first booking. Then you can sell them a pass.",
+  "@sessionSaleNewClientNote": {
+    "description": "the sheet that sells a pass, under the search for the client"
+  },
+  "sessionSaleClientNeeded": "Please choose the client.",
+  "@sessionSaleClientNeeded": {
+    "description": "under the search of the sheet that sells a pass when no client is chosen"
   }
 }

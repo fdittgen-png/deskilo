@@ -57776,6 +57776,10 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLater": "Later",
+  "@sessionBookingLater": {
+    "description": "the last day chip of the class list: every class after the next two weeks"
+  },
   "sessionBookingLeaveBody": "{session}\n\nYou give up your turn on the list.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -57797,9 +57801,14 @@
   "@sessionBookingLost": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "No class is planned in the next two weeks.",
+  "sessionBookingNone": "{weeks, plural, one{No class is planned in the next week.} other{No class is planned in the next {weeks} weeks.}}",
   "@sessionBookingNone": {
-    "description": "#3632 the booking page"
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
   },
   "sessionBookingPlacesLeft": "{count, plural, one{{count} place left} other{{count} places left}}",
   "@sessionBookingPlacesLeft": {
@@ -57814,15 +57823,20 @@
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.",
+  "sessionBookingSubtitle": "{weeks, plural, one{The classes of the next week.} other{The classes of the next {weeks} weeks.}} Book a place, join the waiting list of a full class, or cancel.",
   "@sessionBookingSubtitle": {
-    "description": "#3632 the booking page"
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
   },
   "sessionBookingTakePlace": "Take the place",
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingTeacherNotNamed": "Not named",
+  "sessionBookingTeacherNotNamed": "Teacher not named",
   "@sessionBookingTeacherNotNamed": {
     "description": "#5233 Classes: the teacher cell of a class whose teacher is not named (none, or not agreed to be shown)"
   },
@@ -58839,6 +58853,28 @@
   "@sessionProductNew": {
     "description": "#3633 the session products editor"
   },
+  "sessionProductPriceNet": "{amount} without VAT",
+  "@sessionProductPriceNet": {
+    "description": "under the price field of a pass or membership: the amount without the VAT inside it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionProductPriceVat": "Price, VAT included ({rate})",
+  "@sessionProductPriceVat": {
+    "description": "the price field of a pass or membership in a business that charges VAT; {rate} is a formatted percent",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionProductPriceVatAny": "Price, VAT included",
+  "@sessionProductPriceVatAny": {
+    "description": "the price field of a pass or membership in a business that charges VAT while its rate is not known"
+  },
   "sessionProductQuota": "Sessions per period",
   "@sessionProductQuota": {
     "description": "#3633 the session products editor"
@@ -59763,6 +59799,24 @@
       }
     }
   },
+  "sessionRosterOpensAt": "Check-in opens at {time}.",
+  "@sessionRosterOpensAt": {
+    "description": "a check-in refused because it is too early, on the day of the class; {time} is a time of day",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterOpensOn": "Check-in opens on {when}.",
+  "@sessionRosterOpensOn": {
+    "description": "a check-in refused because it is too early, on another day than today; {when} is a day and a time",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sessionRosterParticipants": "Participants",
   "@sessionRosterParticipants": {
     "description": "#3635 the roster: the people of a session (a lexicon key of the sessions surface)"
@@ -59791,6 +59845,24 @@
   "sessionRosterSendAgain": "Send again",
   "@sessionRosterSendAgain": {
     "description": "#3635 the roster: send a command again"
+  },
+  "sessionRosterSpoken": "{service}, {time}, {booked} of {capacity, plural, one{1 place} other{{capacity} places}}",
+  "@sessionRosterSpoken": {
+    "description": "the name a screen reader says for a class of the roster: its service, its start and how many places are booked",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "booked": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
   },
   "sessionRosterStateAttended": "Came",
   "@sessionRosterStateAttended": {
@@ -59823,6 +59895,22 @@
   "sessionRosterViaMe": "Checked in from the app",
   "@sessionRosterViaMe": {
     "description": "#3635 the roster: the person checked themselves in from the app"
+  },
+  "sessionSaleClientNeeded": "Please choose the client.",
+  "@sessionSaleClientNeeded": {
+    "description": "under the search of the sheet that sells a pass when no client is chosen"
+  },
+  "sessionSaleInvoicesOff": "A sale writes an invoice, and invoices to customers are switched off.",
+  "@sessionSaleInvoicesOff": {
+    "description": "a sale refused because the business has invoices to customers switched off"
+  },
+  "sessionSaleNewClientNote": "Someone new becomes a client with their first booking. Then you can sell them a pass.",
+  "@sessionSaleNewClientNote": {
+    "description": "the sheet that sells a pass, under the search for the client"
+  },
+  "sessionSaleOpenFeatures": "Open Features to switch them on",
+  "@sessionSaleOpenFeatures": {
+    "description": "the link under the refused sale, for whoever may change the features"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
@@ -59920,6 +60008,18 @@
   "sessionSubstituteSent": "Your request for a substitute was sent. You remain the practitioner of this session until a planner changes it.",
   "@sessionSubstituteSent": {
     "description": "#5255 after the substitute request was sent"
+  },
+  "sessionTeacherNameShown": "Clients now see your name.",
+  "@sessionTeacherNameShown": {
+    "description": "said after a teacher agreed to be named"
+  },
+  "sessionTeacherShowName": "Show my name to clients",
+  "@sessionTeacherShowName": {
+    "description": "the class form, asked once of a person who gives the class themselves and has not agreed to be named"
+  },
+  "sessionTeacherShowNameNote": "Until then, clients read that the teacher is not named.",
+  "@sessionTeacherShowNameNote": {
+    "description": "under \"Show my name to clients\" in the class form"
   },
   "sessionTimetableAdd": "Add a class to the week",
   "@sessionTimetableAdd": {

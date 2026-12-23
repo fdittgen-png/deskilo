@@ -24796,6 +24796,7 @@
   "@sessionBookingLateTitle": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingLater": "Más tarde",
   "sessionBookingLeaveBody": "{session}\n\nRenuncia a su turno en la lista.",
   "@sessionBookingLeaveBody": {
     "description": "#4816 the booking page: the class (name, day, time, room) and what leaving the list does",
@@ -24817,7 +24818,7 @@
   "@sessionBookingLost": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingNone": "No hay ninguna clase prevista en las próximas dos semanas.",
+  "sessionBookingNone": "{weeks, plural, one{No hay ninguna clase prevista en la próxima semana.} other{No hay ninguna clase prevista en las próximas {weeks} semanas.}}",
   "@sessionBookingNone": {
     "description": "#3632 the booking page"
   },
@@ -24834,7 +24835,7 @@
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingSubtitle": "Las clases de las próximas dos semanas. Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
+  "sessionBookingSubtitle": "{weeks, plural, one{Las clases de la próxima semana.} other{Las clases de las próximas {weeks} semanas.}} Reserve una plaza, apúntese a la lista de espera de una clase completa o cancele.",
   "@sessionBookingSubtitle": {
     "description": "#3632 the booking page"
   },
@@ -24842,7 +24843,7 @@
   "@sessionBookingTakePlace": {
     "description": "#3632 the booking page"
   },
-  "sessionBookingTeacherNotNamed": "No indicado",
+  "sessionBookingTeacherNotNamed": "Profesional no indicado",
   "sessionBookingTitle": "Clases",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -25139,6 +25140,9 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Alguien cambió este producto desde que lo abrió: se ha vuelto a leer.",
   "sessionProductNew": "Nuevo bono o membresía",
+  "sessionProductPriceNet": "{amount} sin IVA",
+  "sessionProductPriceVat": "Precio, IVA incluido ({rate})",
+  "sessionProductPriceVatAny": "Precio, IVA incluido",
   "sessionProductQuota": "Sesiones por periodo",
   "sessionProductQuotaLabel": "Sesiones permitidas",
   "sessionProductQuotaMonth": "Por mes",
@@ -25487,12 +25491,15 @@
   "sessionRosterNone": "No hay clases este día.",
   "sessionRosterNotSent": "Aún no enviado",
   "sessionRosterNotSentCount": "{count, plural, one{{count} cambio aún no enviado} other{{count} cambios aún no enviados}}",
+  "sessionRosterOpensAt": "El registro se abre a las {time}.",
+  "sessionRosterOpensOn": "El registro se abre el {when}.",
   "sessionRosterParticipants": "Participantes",
   "sessionRosterPeopleNone": "Todavía no hay nadie reservado en esta sesión.",
   "sessionRosterPreviousDay": "Día anterior",
   "sessionRosterQueued": "{person}: aún no enviado. Se enviará en cuanto vuelva la conexión.",
   "sessionRosterReportLate": "Comunicar un registro tardío",
   "sessionRosterSendAgain": "Enviar de nuevo",
+  "sessionRosterSpoken": "{service}, {time}, {booked} de {capacity, plural, one{1 plaza} other{{capacity} plazas}}",
   "sessionRosterStateAttended": "Presente",
   "sessionRosterStateBooked": "Reservado",
   "sessionRosterStateHeld": "Plaza reservada",
@@ -25501,6 +25508,10 @@
   "sessionRosterUndo": "Deshacer",
   "sessionRosterViaDoor": "Registrado en la entrada",
   "sessionRosterViaMe": "Registrado desde la app",
+  "sessionSaleClientNeeded": "Elija el cliente.",
+  "sessionSaleInvoicesOff": "Una venta emite una factura, y las facturas a clientes están desactivadas.",
+  "sessionSaleNewClientNote": "Una persona nueva pasa a ser cliente con su primera reserva. Después puede venderle un bono.",
+  "sessionSaleOpenFeatures": "Abrir Funciones para activarlas",
   "sessionSaveFailed": "No se pudo guardar.",
   "sessionSubscriptionCancelledFrom": "Cancelado desde el {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -25566,6 +25577,9 @@
   "sessionSubstituteNoteHelper": "Opcional: lo que deben saber las personas que planifican las sesiones.",
   "sessionSubstituteSend": "Enviar la solicitud",
   "sessionSubstituteSent": "Su solicitud de un sustituto se ha enviado. Usted sigue siendo quien imparte esta sesión hasta que la planificación lo cambie.",
+  "sessionTeacherNameShown": "Los clientes ven ahora su nombre.",
+  "sessionTeacherShowName": "Mostrar mi nombre a los clientes",
+  "sessionTeacherShowNameNote": "Hasta entonces, los clientes leen que el profesional no está indicado.",
   "sessionTimetableAdd": "Añadir una clase a la semana",
   "sessionTimetableAddOn": "Añadir una clase el {day}",
   "sessionTimetableAddShort": "Añadir",

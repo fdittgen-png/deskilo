@@ -204,5 +204,27 @@
   "sessionProductEditedInCatalogue": "its terms are changed in the passes and memberships catalogue",
   "@sessionProductEditedInCatalogue": {
     "description": "#4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it"
+  },
+  "sessionProductPriceVat": "Price, VAT included ({rate})",
+  "@sessionProductPriceVat": {
+    "description": "the price field of a pass or membership in a business that charges VAT; {rate} is a formatted percent",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionProductPriceVatAny": "Price, VAT included",
+  "@sessionProductPriceVatAny": {
+    "description": "the price field of a pass or membership in a business that charges VAT while its rate is not known"
+  },
+  "sessionProductPriceNet": "{amount} without VAT",
+  "@sessionProductPriceNet": {
+    "description": "under the price field of a pass or membership: the amount without the VAT inside it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -9,18 +9,23 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/l10n/lexicon.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
+import 'package:deskilo/features/sessions/presentation/roster_refusal_text.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/my_business_kind_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 
@@ -195,6 +200,74 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a class is one button named by its service, its time and its places, and its bar is not announced', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester);
+    final names = RegExp(r'^.+, \d\d:\d\d, 4 of 12 places$');
+    final node = tester.getSemantics(_key('roster-session-$_yoga'));
+    final data = node.getSemanticsData();
+    expect(data.label, matches(names));
+    expect(data.flagsCollection.isButton, isTrue);
+    expect(data.hasAction(SemanticsAction.tap), isTrue);
+    expect(node.childrenCount, 0, reason: 'neither the words nor the bar are said again inside it');
+    final bar = find.descendant(of: _key('roster-session-$_yoga'), matching: find.byType(LinearProgressIndicator));
+    expect(bar, findsOneWidget, reason: 'the bar is still drawn');
+    semantics.dispose();
+  });
+
+  testWidgets('at the desk a class opened has its own address, and Back returns to the day', (tester) async {
+    await _pump(tester, size: const Size(1440, 900), route: '${Routes.sessionRoster}?mine=false');
+    final router = GoRouter.of(tester.element(_key('roster-choose-one')));
+    String path() => router.state.uri.path;
+    expect(path(), Routes.sessionRoster);
+    await tester.tap(_key('roster-session-$_yoga'));
+    await tester.pumpAndSettle();
+    expect(path(), Routes.sessionRosterOf(_yoga));
+    await tester.tap(_key('roster-session-$_barre'));
+    await tester.pumpAndSettle();
+    expect(path(), Routes.sessionRosterOf(_barre));
+    expect(_key('roster-beside-$_barre'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(path(), Routes.sessionRoster, reason: 'one step back, however many classes were looked at');
+    expect(_key('roster-choose-one'), findsOneWidget);
+    expect(_key('roster-session-$_barre'), findsOneWidget, reason: 'the day still shows every class');
+  });
+
+  testWidgets('a check-in that comes too early says when it opens, and without a time only that it is too early', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: standardTestOverrides(),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    PostgrestException refused(String details) =>
+        PostgrestException(message: 'refused', code: DkCode.dko14, details: details);
+    final opens = kTestNow.toUtc().add(const Duration(minutes: 5)).toIso8601String();
+    expect(
+      rosterRefusalText(context, refused('{"reason": "too_early", "opens_at": "$opens"}')),
+      matches(RegExp(r'^Check-in opens at \d\d:\d\d\.$')),
+    );
+    final old = rosterRefusalText(context, refused('{"reason": "too_early"}'));
+    expect(old, isNotNull);
+    expect(old, isNot(contains('opens at')));
+  });
 
   testWidgets(
     'a day without a session says so, and the days move forward and back',

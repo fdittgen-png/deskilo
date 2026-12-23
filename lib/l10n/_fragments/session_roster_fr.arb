@@ -48,5 +48,8 @@
   "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
   "refusalSessionRosterSpan": "Cette période est trop longue : choisissez-en une plus courte.",
   "refusalSessionRosterRefused": "La liste d'appel l'a refusé. Rien n'a été modifié.",
-  "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu."
+  "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu.",
+  "sessionRosterOpensAt": "Le pointage ouvre à {time}.",
+  "sessionRosterOpensOn": "Le pointage ouvre le {when}.",
+  "sessionRosterSpoken": "{service}, {time}, {booked} sur {capacity, plural, one{1 place} other{{capacity} places}}"
 }
