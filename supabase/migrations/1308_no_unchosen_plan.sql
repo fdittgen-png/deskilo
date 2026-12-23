@@ -839,4 +839,4 @@ $fn$;
 revoke execute on function public.unchosen_plans_clear_v1(uuid, text, uuid[]) from public, anon;
 grant execute on function public.unchosen_plans_clear_v1(uuid, text, uuid[]) to authenticated;
 
-select public.set_deskilo_schema_version(1307);
+select public.set_deskilo_schema_version(1308);
