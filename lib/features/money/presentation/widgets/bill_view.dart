@@ -110,11 +110,7 @@ class BillView extends StatelessWidget {
       if (showStatement) ...[
         // At-a-glance usage for the current month (days included, used and
         // left) — the member's answer to "how much can I still book?".
-        BillEntitlementCard(statement: statement, money: currency.formatMinor),
-        BillSubscriptionCard(
-            statement: statement,
-            money: currency.formatMinor,
-            association: association),
+        ..._planCards(currency.formatMinor),
         if (sections.serviceEntries.isNotEmpty)
           BillServicesCard(sections: sections, money: currency.formatMinor),
         if (sections.packageEntries.isNotEmpty)
@@ -152,6 +148,20 @@ class BillView extends StatelessWidget {
       ],
     );
   }
+
+  /// The plan's cards: the allowance and the plan with what was used beyond
+  /// it. Without a plan it says so, and only what there is follows.
+  List<Widget> _planCards(String Function(int cents) money) => [
+    if (!statement.hasPlan) const BillNoPlanCard(),
+    if (statement.hasAllowance)
+      BillEntitlementCard(statement: statement, money: money),
+    if (statement.hasPlan || BillSubscriptionCard.hasExtras(statement))
+      BillSubscriptionCard(
+        statement: statement,
+        money: money,
+        association: association,
+      ),
+  ];
 
   /// What the member still has to pay for this month: the invoice
   /// remainder once a document covers it, the ledger deficit before.

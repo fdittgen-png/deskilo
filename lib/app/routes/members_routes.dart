@@ -16,10 +16,12 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/members_screen.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../desk_members/first_plan_field.dart';
 import '../desk_members/member_record.dart';
 import '../desk_members/members_desk.dart';
 import '../desk_members/plans_desk.dart';
 import '../desk_members/privacy_desk.dart';
+import '../desk_members/unchosen_plans_notice.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -48,7 +50,12 @@ List<RouteBase> membersRoutes(RouteEnv env) {
         ),
       ),
       builder: (context, state) =>
-          ManagedProfileScreen(memberId: state.uri.queryParameters['member']),
+          ManagedProfileScreen(
+            memberId: state.uri.queryParameters['member'],
+            planField: (share, onChanged) =>
+                FirstPlanField(share: share, onChanged: onChanged),
+            waitingPlan: waitingFirstPlan,
+          ),
     ),
     // #3278 — the personal data admin: rights requests and privacy incidents.
     GoRoute(
@@ -103,6 +110,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       redirect: env.guard(_membersAccess),
       builder: (context, state) => MembersScreen(
         desk: const MembersDesk(),
+        notice: const UnchosenPlansNotice(),
         deskActions: [
           Consumer(
             builder: (context, ref, _) =>

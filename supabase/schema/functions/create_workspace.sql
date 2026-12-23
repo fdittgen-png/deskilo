@@ -37,8 +37,8 @@ begin
      from public.currency_reference c
     where c.code = upper(p_currency_code)
       and c.withdrawn_on <= public.workspace_today(ws_id);
-  insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
-  values (ws_id, auth.uid(), true, true, 'founder');
+  insert into public.members (workspace_id, user_id, is_admin, is_owner, origin, subscription_pct)
+  values (ws_id, auth.uid(), true, true, 'founder', 0);
   update public.members set member_number = public.next_document_number(ws_id, 'member')
     where workspace_id = ws_id and user_id = auth.uid();
   -- the site that stands for the business itself: its first document already has an issuer
@@ -51,8 +51,8 @@ begin
     values (p_name, upper(p_country_code), upper(p_currency_code), p_timezone,
             auth.uid(), v_other, v_pair, v_flags)
     returning id into twin_id;
-    insert into public.members (workspace_id, user_id, is_admin, is_owner, origin)
-    values (twin_id, auth.uid(), true, true, 'founder');
+    insert into public.members (workspace_id, user_id, is_admin, is_owner, origin, subscription_pct)
+    values (twin_id, auth.uid(), true, true, 'founder', 0);
     update public.members set member_number = public.next_document_number(twin_id, 'member')
       where workspace_id = twin_id and user_id = auth.uid();
     perform public.ensure_default_site(twin_id);

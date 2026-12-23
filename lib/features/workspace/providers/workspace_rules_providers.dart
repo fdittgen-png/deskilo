@@ -12,6 +12,7 @@ import '../domain/booking_policies.dart';
 import '../domain/closure_day.dart';
 import '../domain/new_member_defaults.dart';
 import '../domain/work_hours_provenance.dart';
+import '../domain/workspace_feature.dart';
 import 'operation_context_providers.dart';
 import 'workspace_core_providers.dart';
 
@@ -47,14 +48,18 @@ Future<BookingPolicies> bookingPolicies(Ref ref) async {
 }
 
 /// #1294 — how a newly joining member starts, as the active workspace
-/// says. The product defaults (100 %, blocked) while nothing is
-/// configured, which is what the server applies too.
+/// says. While nothing is configured, what the server applies: the full
+/// plan where places are booked, no plan where they are not.
 @riverpod
 Future<NewMemberDefaults> newMemberDefaults(Ref ref) async {
+  // all are watched before the first wait
   final repository = ref.watch(workspaceRepositoryProvider);
+  final enabled = ref.watch(enabledFeaturesProvider.future);
   final workspaceId = await currentWorkspaceRowId(ref);
   if (workspaceId == null) return const NewMemberDefaults();
-  return repository.fetchNewMemberDefaults(workspaceId);
+  final placesOn = (await enabled).contains(WorkspaceFeature.placeBooking);
+  final stored = await repository.fetchNewMemberDefaults(workspaceId);
+  return stored.forPlaces(placesOn: placesOn);
 }
 
 /// Working day of the active workspace (#446); [WorkHours.defaults]

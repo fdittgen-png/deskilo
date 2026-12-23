@@ -27,6 +27,7 @@ Vuole vedere chi fa parte del Suo spazio, con quale piano, e aprire chiunque per
 
 **Da sapere**
 
+- Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. **Vederli** le nomina; **Togliere questi piani** mette fine ai piani. I mesi già fatturati restano invariati.
 - Una riga mostra anche gli indicatori **max** e **alla volta** quando ha impostato un [limite di prenotazioni](help:user.members.reservation-limit) o più di una [prenotazione simultanea](help:user.members.simultaneous).
 - Un tablet a parete collegato come chiosco è contrassegnato con **Dispositivo**, e un'azienda che Lei gestisce come profilo gestito con **Azienda**. I filtri **Persone**, **Dispositivi** e **Aziende** sopra l'elenco mostrano un solo tipo alla volta.
 - In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre **Notifica tutti gli admin**, **Aggiungi un profilo gestito** e, per i proprietari, **Invita un membro** e **Fatturazione**.
@@ -66,13 +67,14 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 **Passaggi**
 
 1. In [Membri e piani](app:/members), tocchi **Aggiungi un profilo gestito**.
-2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**.
+2. Compili l'identità della persona e salvi. La pagina del membro riporta quindi un indicatore **Gestito**. In uno spazio che prenota posti, **Piano** indica con cosa inizia la persona: **Nessun piano**, a meno che non scelga un livello con il suo prezzo al mese.
 3. Per correggere i dati in seguito, apra la pagina del membro e scelga **Modifica identità**.
 4. Quando la persona è pronta, scelga **Consegna alla persona**. Viene creato un codice personale legato a questo profilo.
 5. Ha cambiato idea prima che il codice fosse usato? Scelga **Revoca la consegna**.
 
 **Da sapere**
 
+- Se il Suo spazio richiede l'approvazione dei cambi di piano, anche un piano scelto qui la attende: fino ad allora la persona non ha alcun piano.
 - Chi usa il codice rileva il profilo, con le sue prenotazioni, fatture e il suo abbonamento, una volta che Lei approva l'adesione.
 - Nessuno può inviare un messaggio a un membro gestito, perché nessuno lo leggerebbe.
 - La funzione deve essere attivata in [Funzionalità](help:user.features.switch).

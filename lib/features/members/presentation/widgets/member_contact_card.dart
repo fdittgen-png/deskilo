@@ -60,8 +60,8 @@ class MemberContactCard extends ConsumerWidget {
       if (phone.isNotEmpty) (Icons.chat_outlined, phone),
       // Membership facts, for the people who administer them. The plan
       // share is what a fee conversation starts from, and it is nowhere
-      // else on this sheet.
-      if (isSelf || isAdmin)
+      // else on this sheet. Who has no plan has no such row.
+      if ((isSelf || isAdmin) && member.subscriptionPct > 0)
         (
           Icons.pie_chart_outline,
           l10n.memberPlanShare(appFormatOf(context).ratePercent(member.subscriptionPct)),

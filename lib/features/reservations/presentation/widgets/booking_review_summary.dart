@@ -160,7 +160,7 @@ class BookingAllowanceLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
       switch (ref.watch(memberStatementProvider(memberId, period))) {
-        AsyncData(value: final s?) => Text(
+        AsyncData(value: final s?) when s.hasAllowance => Text(
             context.l10n.uxBookingAllowanceLeft(s.remainingHalfDays),
             key: const ValueKey('booking-allowance-left'),
           ),
