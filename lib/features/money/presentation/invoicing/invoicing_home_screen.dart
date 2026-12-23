@@ -116,7 +116,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     return ShortcutScope(
       handlers: {
         AppShortcutId.newRecord: () =>
-            unawaited(showNewInvoice(context, ref)),
+            unawaited(NewInvoiceOpener(ref).open(context)),
         AppShortcutId.filter: () => setState(() => _searchOpen = true),
       },
       child: Scaffold(
@@ -136,13 +136,13 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
             IconButton(
               key: const ValueKey('invoicing-new'),
               tooltip: l.invoicingNew,
-              onPressed: () => showNewInvoice(context, ref),
+              onPressed: () => NewInvoiceOpener(ref).open(context),
               icon: const Icon(Icons.add),
             )
           else
             OutlinedButton.icon(
               key: const ValueKey('invoicing-new'),
-              onPressed: () => showNewInvoice(context, ref),
+              onPressed: () => NewInvoiceOpener(ref).open(context),
               icon: const Icon(Icons.add),
               label: Text(l.invoicingNew),
             ),
@@ -316,7 +316,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
           InvoicingSource.toInvoice => _retryToInvoice(overview),
           _ => retryInvoicingSource(ref, source),
         },
-        onNewInvoice: () => showNewInvoice(context, ref),
+        onNewInvoice: () => NewInvoiceOpener(ref).open(context),
         onRemind: (id) {
           if (byId[id] case final invoice?) {
             unawaited(remindInvoice(context, ref, invoice));

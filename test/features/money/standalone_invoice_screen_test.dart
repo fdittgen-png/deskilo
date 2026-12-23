@@ -226,7 +226,7 @@ void main() {
     await settle(tester);
     expect(find.text('5.00'), findsOneWidget);
     expect(find.byKey(const ValueKey('standalone-preview')), findsNothing, reason: 'it was checked at the price before');
-    expect(tester.widget<FilledButton>(await reveal(tester, 'standalone-issue')).onPressed, isNull);
+    expect(tester.getSemantics(await reveal(tester, 'standalone-issue')), isSemantics(isButton: true, isEnabled: false));
 
     await tapVisible(tester, 'standalone-check');
     expect(await reveal(tester, 'standalone-preview'), findsOneWidget);

@@ -220,7 +220,7 @@ class ShellScreen extends ConsumerWidget {
               // stay visible and functional on the hub. #3551 — without
               // places it opens the invoice form where the person is.
               onReservePressed: newInvoice
-                  ? () => showNewInvoice(context, ref)
+                  ? () => NewInvoiceOpener(ref).open(context)
                   : () => navigationShell.goBranch(
                       ShellBranch.reserve,
                       initialLocation:

@@ -45,7 +45,7 @@ Future<void> _new(
             builder: (context, ref, _) {
               final me = ref.watch(myMemberProvider);
               ref.watch(currentWorkspaceProvider);
-              return TextButton(onPressed: me.hasValue ? () => showNewInvoice(context, ref) : null, child: const Text('go'));
+              return TextButton(onPressed: me.hasValue ? () => NewInvoiceOpener(ref).open(context) : null, child: const Text('go'));
             },
           ),
         ),

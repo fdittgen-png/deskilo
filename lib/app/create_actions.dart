@@ -36,7 +36,7 @@ List<NewAction> createActions(BuildContext context, WidgetRef ref, {required Wid
       NewAction(
         id: 'new-invoice',
         label: l10n.invoiceCreate,
-        run: (at) => unawaited(showNewInvoice(at, appRef)),
+        run: (at) => unawaited(NewInvoiceOpener(appRef).open(at)),
       ),
     if (wsId != null && features.contains(_F.purchases) && perms.contains(_P.managePurchases))
       NewAction(
