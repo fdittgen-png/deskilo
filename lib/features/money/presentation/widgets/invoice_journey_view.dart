@@ -97,6 +97,7 @@ InvoiceJourney? _journey(
     reminder: reminder,
     rules: rules,
     at: (now: now, today: dayOf(now)),
+    dayOf: dayOf,
     facts: withCredits(
       journeyFactsOf(
         invoice,

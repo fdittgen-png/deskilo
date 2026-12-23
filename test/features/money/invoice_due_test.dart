@@ -42,6 +42,7 @@ InvoiceJourney _journey(Invoice i, DateTime now, DunningRules rules) =>
       invoice: i,
       rules: rules,
       at: (now: now, today: _day(now)),
+      dayOf: _day,
       match: null,
       reminder: null,
       facts: journeyFactsOf(i, null, const []),

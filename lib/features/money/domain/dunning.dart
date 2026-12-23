@@ -115,17 +115,19 @@ class DunningRules {
 /// starts the day after its frozen [dueOn] (#1913), or after the term of
 /// [DunningRules.firstAfterDays] where none was recorded; every further
 /// level waits [DunningRules.betweenDays]
-/// after the PREVIOUS reminder. [at] carries the business's calendar day
-/// (#3659): the due day is the issuing business's, never the device's.
+/// calendar days after the PREVIOUS reminder, whatever the hour it was sent
+/// at, as the server's `invoice_dunning_state` counts them. [at] carries the
+/// business's calendar day (#3659) and [lastReminderOn] is the business's day
+/// of the last reminder: neither is ever the device's.
 int? dueReminderLevel({
   required DateTime issuedAt,
   required int reminderCount,
-  required DateTime? lastReminderAt,
+  required DateTime? lastReminderOn,
   required DunningRules rules,
   required BusinessMoment at,
   DateTime? dueOn,
 }) {
-  final (:now, :today) = at;
+  final today = at.today;
   if (reminderCount >= rules.levels) return null;
   // A reminder sent by hand before the term does not open the next level early.
   if (!invoiceDue(
@@ -137,7 +139,7 @@ int? dueReminderLevel({
     return null;
   }
   if (reminderCount == 0) return 1;
-  final since = lastReminderAt ?? issuedAt;
-  if (now.difference(since).inDays < rules.betweenDays) return null;
+  final since = lastReminderOn ?? issuedAt;
+  if (calendarDaysBetween(since, today) < rules.betweenDays) return null;
   return reminderCount + 1;
 }

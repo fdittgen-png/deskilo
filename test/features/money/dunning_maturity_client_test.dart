@@ -3,10 +3,13 @@
 // #1913 — the app reads the due date the server froze at issue and the
 // amount that is still owed, so the journey, the printed document and the
 // reminder never disagree with `invoice_dunning_state`.
+import 'package:deskilo/core/time/business_day.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/presentation/invoice_journey.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 
 Map<String, dynamic> _row(Map<String, dynamic> extra) => {
   'id': 'i1',
@@ -26,6 +29,8 @@ Map<String, dynamic> _row(Map<String, dynamic> extra) => {
 };
 
 void main() {
+  setUpAll(tzdata.initializeTimeZones);
+
   group('the frozen maturity travels with the invoice', () {
     test('an embedded object gives the due date and its basis', () {
       final invoice = Invoice.fromRow(
@@ -69,7 +74,7 @@ void main() {
     int? level(DateTime now, {DateTime? dueOn}) => dueReminderLevel(
       issuedAt: DateTime(2026, 9, 1, 10),
       reminderCount: 0,
-      lastReminderAt: null,
+      lastReminderOn: null,
       rules: rules,
       at: (now: now, today: _day(now)),
       dueOn: dueOn,
@@ -96,6 +101,40 @@ void main() {
       // date says not yet.
       expect(level(DateTime(2026, 9, 5)), 1);
       expect(level(DateTime(2026, 9, 5), dueOn: DateTime(2026, 10)), isNull);
+    });
+  });
+
+  group('the next reminder counts the business\'s calendar days', () {
+    /// The level due at [now] when the first reminder left at [sent], both
+    /// read on the calendar of [zone].
+    int? level(String zone, DateTime sent, DateTime now) {
+      DateTime dayOf(DateTime instant) => businessTodayAt(instant, zone).date!;
+      return InvoiceJourney.of(
+        invoice: Invoice.fromRow(_row(const {'invoice_maturities': {'due_on': '2026-10-01', 'basis': 'document_term'}})),
+        match: null,
+        reminder: (count: 1, last: sent),
+        rules: const DunningRules(betweenDays: 14),
+        at: (now: now, today: dayOf(now)),
+        dayOf: dayOf,
+      ).reminderDue;
+    }
+
+    for (final zone in ['Europe/Zurich', 'America/Los_Angeles']) {
+      test('sent at 23:30 in $zone: due when the fourteenth day starts', () {
+        final at = tz.getLocation(zone);
+        final sent = tz.TZDateTime(at, 2026, 11, 20, 23, 30).toUtc();
+        expect(level(zone, sent, tz.TZDateTime(at, 2026, 12, 3, 23, 59).toUtc()), isNull);
+        // Thirteen days and forty minutes later, and fourteen calendar days.
+        expect(level(zone, sent, tz.TZDateTime(at, 2026, 12, 4, 0, 10).toUtc()), 2);
+      });
+    }
+
+    test('one instant is another day in each zone, whatever the device\'s zone is', () {
+      // The 21st in Zurich, still the 20th in Los Angeles; the device can be in one of them at most.
+      final sent = DateTime.utc(2026, 11, 20, 23, 30);
+      final now = DateTime.utc(2026, 12, 4, 12);
+      expect(level('Europe/Zurich', sent, now), isNull);
+      expect(level('America/Los_Angeles', sent, now), 2);
     });
   });
 

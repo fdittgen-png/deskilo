@@ -323,12 +323,15 @@ class InvoiceJourney {
     };
   }
 
+  /// Reads where [invoice] stands. [dayOf] turns an instant into the
+  /// business's calendar day; the last reminder is counted from that day.
   static InvoiceJourney of({
     required Invoice invoice,
     required InvoiceMatch? match,
     required ({int count, DateTime last})? reminder,
     required DunningRules rules,
     required BusinessMoment at,
+    required DateTime Function(DateTime instant) dayOf,
     InvoiceJourneyFacts facts = noJourneyFacts,
     String replacedByNumber = '',
   }) {
@@ -376,7 +379,7 @@ class InvoiceJourney {
               dueOn: invoice.dueOn,
               issuedAt: invoice.issuedAt,
               reminderCount: count,
-              lastReminderAt: reminder?.last,
+              lastReminderOn: reminder == null ? null : dayOf(reminder.last),
               rules: rules,
               at: at,
             )
