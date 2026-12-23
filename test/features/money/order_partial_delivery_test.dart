@@ -104,7 +104,8 @@ Future<void> _pump(
       if (orders != null) customerOrderRepositoryProvider.overrideWithValue(orders),
       enabledFeaturesSyncProvider.overrideWithValue({
         for (final f in WorkspaceFeature.values)
-          if (deliveries || f != WorkspaceFeature.goodsDelivery) f,
+          // nobody is filming: a customer's form can be saved
+          if (f != WorkspaceFeature.recordingPrivacy && (deliveries || f != WorkspaceFeature.goodsDelivery)) f,
       }),
     ],
   );

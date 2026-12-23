@@ -21,7 +21,6 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/privacy/recording_banner.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
-import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:flutter/material.dart';
