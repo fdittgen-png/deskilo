@@ -176,6 +176,32 @@ $patch$;
 revoke execute on function public.respond_to_event(uuid, boolean) from public, anon;
 grant execute on function public.respond_to_event(uuid, boolean) to authenticated;
 
+-- What waits for the signed-in person counts exactly what the function above takes from them.
+do $patch$
+declare v_def text;
+begin
+  v_def := pg_get_functiondef('public.my_waiting_v1()'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$                    -- the owner decides what they did to somebody else where the rule of the business lets them
+                    or (me.is_owner and e.actor_member_id = me.id and e.subject_member_id <> me.id
+                        and coalesce((select vp.owner_may_self_validate
+$o$,
+    $n$                    -- the owner decides their own where the rule of the business lets them; what is about themselves not
+                    -- where the rule asks one person after another, and never through an assistant
+                    or (me.is_owner and e.actor_member_id = me.id
+                        and coalesce((select vp.owner_may_self_validate
+                                         and (e.subject_member_id <> me.id
+                                              or (not coalesce(vp.sequential, false) and not public.mcp_is_delegated()))
+$n$);
+  if v_def is null then
+    raise exception 'an anchor of my_waiting_v1 is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+revoke execute on function public.my_waiting_v1() from public, anon;
+grant execute on function public.my_waiting_v1() to authenticated;
+
 -- ── the statement after a write-off ───────────────────────────────────────
 -- What of a credit note its invoice used up, once the rest of that invoice was written off before p_cutoff: the invoice
 -- takes its credit notes first, the oldest first, and only what they have beyond it is still a credit. 0 for any other.
