@@ -9,6 +9,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:meta/meta.dart';
 
+import '../domain/payment_intent.dart' show PaymentAllocationMode;
 import 'receivables.dart';
 
 /// How much of each payment the matches have used (#3671): the sum of the
@@ -110,7 +111,9 @@ List<PaymentLeft> unmatchedPaymentsOf({
   required List<Invoice> invoices,
 }) {
   // A credit booked to be assigned by a person is a line of no invoice.
-  bool baked(LedgerEntry entry) => entry.allocationMode == 'legacy' && invoices.any(
+  bool byMonth(LedgerEntry entry) =>
+      PaymentAllocationMode.fromWire(entry.allocationMode) == PaymentAllocationMode.legacy;
+  bool baked(LedgerEntry entry) => byMonth(entry) && invoices.any(
     (i) =>
         i.memberId == memberId &&
         !i.isVoided &&

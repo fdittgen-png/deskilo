@@ -18,7 +18,7 @@
   },
   "refusalCreditAlreadyUsed": "Diese Zahlung kann nicht abgelehnt werden: Ihr Guthaben bezahlt bereits die Rechnung {number}. Machen Sie das zuerst rückgängig.",
   "@refusalCreditAlreadyUsed": {
-    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice",
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
     "placeholders": {
       "number": {
         "type": "String"

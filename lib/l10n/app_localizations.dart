@@ -62358,7 +62358,7 @@ abstract class AppLocalizations {
   /// **'This operation is not supported for your country under the case you declared in the settings: nothing was numbered and nothing was taken.'**
   String get refusalCounterUnsupported;
 
-  /// Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice
+  /// Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice
   ///
   /// In en, this message translates to:
   /// **'This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.'**

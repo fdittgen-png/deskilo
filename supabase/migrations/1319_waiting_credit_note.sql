@@ -233,6 +233,7 @@ begin
   return v_lines;
 end;
 $function$;
+revoke execute on function public.invoice_lines_for(uuid, text) from public, anon, authenticated;
 comment on function public.invoice_lines_for(uuid, text) is
   'The lines of a member''s month: fees, charges, and the credits the month deducts by itself. A credit whose match waits for its approval is left out.';
 

@@ -21797,7 +21797,7 @@
   "refusalCounterUnsupported": "Esta operación no está soportada para su país en el caso que declaró en los ajustes: no se numeró nada y no se cobró nada.",
   "refusalCreditAlreadyUsed": "Este pago no se puede rechazar: el crédito que dejó ya paga la factura {number}. Deshaga eso primero.",
   "@refusalCreditAlreadyUsed": {
-    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice",
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
     "placeholders": {
       "number": {
         "type": "String"

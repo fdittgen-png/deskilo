@@ -52677,7 +52677,7 @@
   },
   "refusalCreditAlreadyUsed": "This payment cannot be rejected: the credit it left already pays invoice {number}. Undo that first.",
   "@refusalCreditAlreadyUsed": {
-    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice",
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
     "placeholders": {
       "number": {
         "type": "String"

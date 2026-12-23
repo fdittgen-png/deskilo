@@ -18,7 +18,7 @@
   },
   "refusalCreditAlreadyUsed": "Questo pagamento non può essere rifiutato: il credito che ha lasciato paga già la fattura {number}. Annulli prima quell'assegnazione.",
   "@refusalCreditAlreadyUsed": {
-    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the number of that invoice",
+    "description": "Refusal DKI13: a payment is rejected while the credit it left already pays another invoice; number is the reference of that invoice",
     "placeholders": {
       "number": {
         "type": "String"
