@@ -99,7 +99,7 @@ void main() {
       int? level(DateTime today) => dueReminderLevel(
             issuedAt: DateTime.utc(2026, 10, 13, 9),
             reminderCount: 0,
-            lastReminderAt: null,
+            lastReminderOn: null,
             rules: DunningRules.defaults,
             at: (now: _justAfterZurichMidnight, today: today),
             dueOn: DateTime(2026, 11, 11),

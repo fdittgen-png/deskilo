@@ -24,6 +24,8 @@ ReportBands professionalReportBands({
         ReportDocument.quote ||
         // #4623 — an order confirmation states its own reference and dates.
         ReportDocument.order ||
+        // a purchase order states its supplier, its own number and its dates.
+        ReportDocument.purchaseOrder ||
         // #4561 — a delivery note states its own date and the document it delivers.
         ReportDocument.deliveryNote ||
         ReportDocument.biAnalytics ||
