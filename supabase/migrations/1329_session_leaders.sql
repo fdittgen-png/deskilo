@@ -17,14 +17,12 @@
 -- the practitioners by their id, the sessions, the rooms. A command that makes many sessions takes every practitioner it may
 -- place before the first of them, because each session it makes takes a room, and a room comes last.
 
--- BEGIN SETTING ROWS
 insert into public.setting_definitions
   (key, type, default_value, min_value, max_value, unit, group_key, scopes,
    edit_permission, floor_value, editable, choices, source, note)
 values
 ('sessions.max_leaders', 'int', '6'::jsonb, 1, 50, '', 'business', array['workspace'], 'workspaceSettings', null, true, null, 'class leaders', 'How many people may lead one class at most, teachers and organisers together; 1 = the teacher alone.')
 on conflict (key) do nothing;
--- END SETTING ROWS
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$

@@ -40634,6 +40634,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business sells its passes to its clients only.';
 
   @override
+  String get refusalSessionLeadTeacher =>
+      'A class is led by a teacher. Put a teacher first.';
+
+  @override
+  String get refusalSessionLeaderAppointment =>
+      'An appointment is given by one person.';
+
+  @override
+  String get refusalSessionLeaderNotActive =>
+      'One of the people named is not an active practitioner here. Choose someone else.';
+
+  @override
+  String get refusalSessionLeaderService =>
+      'One of the teachers does not give this service. Add the service to them, or make them an organiser.';
+
+  @override
+  String get refusalSessionLeaderTaken =>
+      'One of the people who lead this class is already taken at that time.';
+
+  @override
+  String get refusalSessionLeaderTwice =>
+      'Someone is named twice. Name everyone who leads the class once.';
+
+  @override
+  String get refusalSessionLeaderUnknown =>
+      'This person does not teach this session.';
+
+  @override
+  String get refusalSessionLeadersFrozen =>
+      'This session is over. Who led it stays as it is.';
+
+  @override
+  String refusalSessionLeadersTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At most $count people lead a class here.',
+      one: 'One person leads a class here at most.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
 
@@ -40667,6 +40710,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'You can book only your own appointments.';
+
+  @override
+  String refusalSessionPlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count places are already booked on that date. Set at least that many.',
+      one: 'One place is already booked on that date. Set at least one place.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionPractitionerBusy =>
@@ -47703,6 +47758,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'credit: the session the booking used stays spent; nothing: it comes back.';
 
   @override
+  String get settingHintSessionsMaxLeaders =>
+      'Teachers and organisers together. With 1, the teacher leads alone.';
+
+  @override
   String get settingHintSessionsMaxPlacesPerPerson =>
       'How many classes to come one person may hold at a time. 0 sets no limit.';
 
@@ -48415,6 +48474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsLateCancelCost =>
       'Classes: what a late cancellation costs';
+
+  @override
+  String get settingLabelSessionsMaxLeaders => 'Leaders of one class at most';
 
   @override
   String get settingLabelSessionsMaxPlacesPerPerson =>

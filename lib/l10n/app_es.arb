@@ -22113,6 +22113,15 @@
   "refusalSessionGiveBackRevoked": "Este bono se ha retirado: no se puede devolver ninguna sesión en él.",
   "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
   "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
+  "refusalSessionLeadTeacher": "Una clase la dirige un docente. Ponga a un docente en primer lugar.",
+  "refusalSessionLeaderAppointment": "Una cita la da una sola persona.",
+  "refusalSessionLeaderNotActive": "Una de las personas nombradas no está activa aquí. Elija a otra persona.",
+  "refusalSessionLeaderService": "Uno de los docentes no da este servicio. Añádaselo, o nómbrelo organizador.",
+  "refusalSessionLeaderTaken": "Una de las personas que dirigen esta clase ya está ocupada a esa hora.",
+  "refusalSessionLeaderTwice": "Hay una persona nombrada dos veces. Nombre una sola vez a cada responsable de la clase.",
+  "refusalSessionLeaderUnknown": "Esta persona no enseña en esta sesión.",
+  "refusalSessionLeadersFrozen": "Esta sesión ha terminado. Quienes la dirigieron ya no cambian.",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Aquí una sola persona puede dirigir una clase.} other{Aquí pueden dirigir una clase {count} personas como máximo.}}",
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
   "refusalSessionNoRoom": "No hay ninguna sala libre a esa hora.",
   "@refusalSessionNoRoom": {
@@ -22131,6 +22140,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
+  "refusalSessionPlacesBooked": "{count, plural, one{Ya hay una plaza reservada en esa fecha. Indique al menos una plaza.} other{Ya hay {count} plazas reservadas en esa fecha. Indique al menos esas.}}",
   "refusalSessionPractitionerBusy": "Este profesional no está libre a esa hora.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"
@@ -26432,6 +26442,7 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Docentes y organizadores juntos. Con 1, el docente está solo.",
   "settingHintSessionsMaxPlacesPerPerson": "Cuántas clases próximas puede tener una persona a la vez. 0 no fija límite.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -26812,6 +26823,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsMaxLeaders": "Responsables por clase como máximo",
   "settingLabelSessionsMaxPlacesPerPerson": "Clases: plazas por persona",
   "@settingLabelSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"

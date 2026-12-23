@@ -53712,6 +53712,47 @@
   "@refusalSessionGuestPurchaseOff": {
     "description": "A purchase refused: the business does not sell passes to people who are not its clients."
   },
+  "refusalSessionLeadTeacher": "A class is led by a teacher. Put a teacher first.",
+  "@refusalSessionLeadTeacher": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher"
+  },
+  "refusalSessionLeaderAppointment": "An appointment is given by one person.",
+  "@refusalSessionLeaderAppointment": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment"
+  },
+  "refusalSessionLeaderNotActive": "One of the people named is not an active practitioner here. Choose someone else.",
+  "@refusalSessionLeaderNotActive": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderNotActive"
+  },
+  "refusalSessionLeaderService": "One of the teachers does not give this service. Add the service to them, or make them an organiser.",
+  "@refusalSessionLeaderService": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderService"
+  },
+  "refusalSessionLeaderTaken": "One of the people who lead this class is already taken at that time.",
+  "@refusalSessionLeaderTaken": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTaken"
+  },
+  "refusalSessionLeaderTwice": "Someone is named twice. Name everyone who leads the class once.",
+  "@refusalSessionLeaderTwice": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTwice"
+  },
+  "refusalSessionLeaderUnknown": "This person does not teach this session.",
+  "@refusalSessionLeaderUnknown": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeaderUnknown"
+  },
+  "refusalSessionLeadersFrozen": "This session is over. Who led it stays as it is.",
+  "@refusalSessionLeadersFrozen": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersFrozen"
+  },
+  "refusalSessionLeadersTooMany": "{count, plural, one{One person leads a class here at most.} other{At most {count} people lead a class here.}}",
+  "@refusalSessionLeadersTooMany": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionLeadersTooMany",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "refusalSessionMemberLink": "A practitioner is linked to a member from the member's own record.",
   "@refusalSessionMemberLink": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionMemberLink"
@@ -53747,6 +53788,15 @@
   "refusalSessionOwnOnly": "You can book only your own appointments.",
   "@refusalSessionOwnOnly": {
     "description": "#4356 refusal: only one's own appointments"
+  },
+  "refusalSessionPlacesBooked": "{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}",
+  "@refusalSessionPlacesBooked": {
+    "description": "a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "refusalSessionPractitionerBusy": "This practitioner is not free at that time.",
   "@refusalSessionPractitionerBusy": {
@@ -62585,6 +62635,10 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Teachers and organisers together. With 1, the teacher leads alone.",
+  "@settingHintSessionsMaxLeaders": {
+    "description": "what the setting sessions.max_leaders does"
+  },
   "settingHintSessionsMaxPlacesPerPerson": "How many classes to come one person may hold at a time. 0 sets no limit.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -63365,6 +63419,10 @@
   "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxLeaders": "Leaders of one class at most",
+  "@settingLabelSessionsMaxLeaders": {
+    "description": "the name of the setting sessions.max_leaders"
   },
   "settingLabelSessionsMaxPlacesPerPerson": "Classes: places one person may hold",
   "@settingLabelSessionsMaxPlacesPerPerson": {
