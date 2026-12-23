@@ -80,9 +80,16 @@ typedef InvoicingBusiness = ({
 });
 
 /// Whether the open business charges VAT, so a line has a rate to pick; true while the business is not read yet.
-final businessChargesVatProvider = Provider.autoDispose<bool>((ref) {
-  final regime = ref.watch(currentWorkspaceProvider).value?.vatRegime;
-  return regime == null || vatRegimeFromWire(regime) == VatRegime.vatRegistered;
+final businessChargesVatProvider = Provider.autoDispose<bool>((ref) => ref.watch(businessNoVatProvider) == null);
+
+/// Why the open business charges no VAT: whether it is exempt (else it is not subject to it) and its own legal wording,
+/// empty for none. Null when it charges VAT, or is not read yet.
+final businessNoVatProvider = Provider.autoDispose<({bool exempt, String wording})?>((ref) {
+  final workspace = ref.watch(currentWorkspaceProvider).value;
+  if (workspace == null) return null;
+  final regime = vatRegimeFromWire(workspace.vatRegime);
+  if (regime == VatRegime.vatRegistered) return null;
+  return (exempt: regime == VatRegime.exempt, wording: workspace.taxExemptionReason.trim());
 });
 
 /// #3587 — the [InvoicingBusiness] in scope.

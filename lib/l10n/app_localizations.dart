@@ -37331,6 +37331,18 @@ abstract class AppLocalizations {
   /// **'Could not be confirmed: it may exist. Check again.'**
   String get invoiceMonthUnknown;
 
+  /// First choice of New invoice: an invoice with its own lines
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice for goods or services'**
+  String get invoiceNewGoodsOrServices;
+
+  /// Second choice of New invoice: the bill of one month of a member
+  ///
+  /// In en, this message translates to:
+  /// **'Bill of a member’s month'**
+  String get invoiceNewMemberMonth;
+
   /// Open tab empty state
   ///
   /// In en, this message translates to:
@@ -78468,11 +78480,47 @@ abstract class AppLocalizations {
   /// **'We could not confirm whether the invoice was issued. Look again before issuing anything else.'**
   String get standaloneInvoiceUnknown;
 
+  /// Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason
+  ///
+  /// In en, this message translates to:
+  /// **'No VAT is charged: {reason}'**
+  String standaloneNoVatCharged(String reason);
+
+  /// A VAT rate of a line (20 %) that its item brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the item'**
+  String standaloneRateFromItem(String rate);
+
+  /// A VAT rate of a line (20 %) that its service brought
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · from the service'**
+  String standaloneRateFromService(String rate);
+
+  /// The VAT rate a line has when none is chosen: the usual one of the business, with its figure
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} · the business’s usual rate'**
+  String standaloneRateUsual(String rate);
+
   /// #5281 a quote or order line's quantity in days, as a person reads it and as the document prints it (2 days, 1.5 days)
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} day} other{{count} days}}'**
   String standaloneUnitDaysCount(num count);
+
+  /// Unit of a line sold at one price for the whole
+  ///
+  /// In en, this message translates to:
+  /// **'flat rate'**
+  String get standaloneUnitFlatRate;
+
+  /// A line's quantity in flat rates, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} flat rate} other{{count} flat rates}}'**
+  String standaloneUnitFlatRatesCount(num count);
 
   /// #4165 standalone invoice composer: standaloneUnitHour
   ///
@@ -78498,6 +78546,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
   String standaloneUnitJobsCount(num count);
 
+  /// A line's quantity in months, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String standaloneUnitMonthsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
@@ -78509,6 +78563,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
   String standaloneUnitPiecesCount(num count);
+
+  /// A line's quantity in weeks, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String standaloneUnitWeeksCount(num count);
+
+  /// A line's quantity in years, as a person reads it and as the document prints it
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} year} other{{count} years}}'**
+  String standaloneUnitYearsCount(num count);
 
   /// #5222 Note under the across-months tile when open invoices remain and the credit on account covers them exactly.
   ///

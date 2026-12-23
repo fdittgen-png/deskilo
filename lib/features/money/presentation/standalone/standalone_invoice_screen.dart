@@ -16,6 +16,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -30,6 +31,7 @@ import '../../domain/payment_term_profile.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
+import '../../providers/invoice_line_price_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
@@ -40,6 +42,7 @@ import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
+import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
 import 'standalone_line_form.dart';
@@ -80,6 +83,19 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   /// Whether the engagement is still being read: the composer waits, so its customer field opens on that customer.
   bool _waiting = false;
 
+  /// The configured prices of the lines, asked for the invoice's customer and its service date.
+  late final LinePricing _prices = LinePricing(
+    read: (question) =>
+        ref.read(invoiceLinePriceReaderProvider).linePrice(ref.read(invoicingBusinessProvider).id, question),
+    document: () => (memberId: _doc.subject, onDate: _doc.startDate, currency: null, discount: null),
+    format: () => appFormatOf(context),
+    currency: ref.read(invoicingBusinessProvider).currency,
+    changed: _priceArrived,
+  );
+
+  /// Whether a price arrived while the invoice was being checked: the answer is then of the lines before it.
+  bool _priceMoved = false;
+
   @override
   void initState() {
     super.initState();
@@ -94,6 +110,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         ..replaceLines(project.saved.lines);
       _doc.reference.text = project.reference;
       _doc.order.text = project.order;
+      // a saved line does not say where its price comes from: it is the one agreed on, and stays
+      for (final line in _doc.lines) {
+        if (line.sells) line.priced = LinePrice.manual;
+      }
       return;
     }
     final id = widget.engagementId;
@@ -134,8 +154,27 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
 
   @override
   void dispose() {
+    _prices.close();
     _doc.dispose();
     super.dispose();
+  }
+
+  /// Takes an edit: the prices are asked again when the customer or the service date changed, and the checked invoice
+  /// is dropped.
+  void _edited() {
+    _prices.documentChanged(_doc.lines);
+    _attempt.edited();
+  }
+
+  /// Shows a price that arrived. It makes a checked invoice stale as an edit does, but never touches a request under
+  /// way: one that is being issued, or whose answer did not come, keeps its identity.
+  void _priceArrived() {
+    if (!mounted) return;
+    if (_attempt.busy || _attempt.isUnknown) {
+      setState(() => _priceMoved = true);
+    } else {
+      _attempt.edited();
+    }
   }
 
   /// The due date proposed until a person sets one: after the payment terms in force -- the profile the invoice names
@@ -168,10 +207,12 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   Future<void> _check(String workspaceId) async {
     final draft = _draft(ref.read(businessDayProvider), _attempt.basis ?? _projectBasis);
     if (draft == null) return;
+    _priceMoved = false;
     await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
     // the identities the server kept for the lines, so the next save keeps them
     if (widget.projectDraft != null) _projectBasis = _attempt.basis ?? _projectBasis;
     if (mounted) _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);
+    if (mounted && _priceMoved) _attempt.edited();
   }
 
   Future<void> _issue(String workspaceId) async {
@@ -313,8 +354,11 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       endShown: _due(today),
       locked: locked,
       pieces: true,
-      onChanged: _attempt.edited,
+      onChanged: _edited,
       onReferenceChanged: _attempt.edited,
+      pricing: _prices,
+      priceFacts: (line) =>
+          _prices.facts(l, line, key: 'standalone-line-${_doc.lines.indexOf(line)}-price-source'),
     );
   }
 

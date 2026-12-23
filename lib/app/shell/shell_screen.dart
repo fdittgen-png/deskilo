@@ -9,7 +9,7 @@ import '../../core/l10n/lexicon.dart';
 import '../../core/motion/motion.dart';
 import '../../features/events/providers/attention_providers.dart';
 import '../../features/events/providers/event_providers.dart';
-import '../../features/money/presentation/widgets/invoice_form_sheet.dart';
+import '../../features/money/presentation/widgets/new_invoice_choice.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'desk_scaffold.dart';
@@ -220,7 +220,7 @@ class ShellScreen extends ConsumerWidget {
               // stay visible and functional on the hub. #3551 — without
               // places it opens the invoice form where the person is.
               onReservePressed: newInvoice
-                  ? () => showInvoiceIssueSheet(context, ref)
+                  ? () => showNewInvoice(context, ref)
                   : () => navigationShell.goBranch(
                       ShellBranch.reserve,
                       initialLocation:

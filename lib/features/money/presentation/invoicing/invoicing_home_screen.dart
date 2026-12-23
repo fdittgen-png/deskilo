@@ -46,7 +46,7 @@ import '../../providers/recorded_payments_providers.dart';
 import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
-import '../widgets/invoice_form_sheet.dart';
+import '../widgets/new_invoice_choice.dart';
 import 'invoice_month_flow.dart';
 import 'invoice_page.dart';
 import 'invoicing_customer_actions.dart';
@@ -116,7 +116,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     return ShortcutScope(
       handlers: {
         AppShortcutId.newRecord: () =>
-            unawaited(showInvoiceIssueSheet(context, ref)),
+            unawaited(showNewInvoice(context, ref)),
         AppShortcutId.filter: () => setState(() => _searchOpen = true),
       },
       child: Scaffold(
@@ -136,13 +136,13 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
             IconButton(
               key: const ValueKey('invoicing-new'),
               tooltip: l.invoicingNew,
-              onPressed: () => showInvoiceIssueSheet(context, ref),
+              onPressed: () => showNewInvoice(context, ref),
               icon: const Icon(Icons.add),
             )
           else
             OutlinedButton.icon(
               key: const ValueKey('invoicing-new'),
-              onPressed: () => showInvoiceIssueSheet(context, ref),
+              onPressed: () => showNewInvoice(context, ref),
               icon: const Icon(Icons.add),
               label: Text(l.invoicingNew),
             ),
@@ -316,7 +316,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
           InvoicingSource.toInvoice => _retryToInvoice(overview),
           _ => retryInvoicingSource(ref, source),
         },
-        onNewInvoice: () => showInvoiceIssueSheet(context, ref),
+        onNewInvoice: () => showNewInvoice(context, ref),
         onRemind: (id) {
           if (byId[id] case final invoice?) {
             unawaited(remindInvoice(context, ref, invoice));

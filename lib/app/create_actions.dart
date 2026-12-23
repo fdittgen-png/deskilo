@@ -9,7 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/l10n/context_l10n.dart';
-import '../features/money/presentation/widgets/invoice_form_sheet.dart';
+import '../features/money/presentation/widgets/new_invoice_choice.dart';
 import '../features/money/presentation/widgets/purchase_dialogs.dart';
 import '../features/money/providers/purchase_providers.dart';
 import '../features/workspace/domain/invite_uri.dart';
@@ -36,7 +36,7 @@ List<NewAction> createActions(BuildContext context, WidgetRef ref, {required Wid
       NewAction(
         id: 'new-invoice',
         label: l10n.invoiceCreate,
-        run: (at) => unawaited(showInvoiceIssueSheet(at, appRef)),
+        run: (at) => unawaited(showNewInvoice(at, appRef)),
       ),
     if (wsId != null && features.contains(_F.purchases) && perms.contains(_P.managePurchases))
       NewAction(

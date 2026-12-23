@@ -24278,6 +24278,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Non confirmée : elle existe peut-être. Vérifiez à nouveau.';
 
   @override
+  String get invoiceNewGoodsOrServices => 'Facture de biens ou de services';
+
+  @override
+  String get invoiceNewMemberMonth => 'Facture du mois d’un membre';
+
+  @override
   String get invoiceNoOpen => 'Aucune facture en cours.';
 
   @override
@@ -50793,6 +50799,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous n’avons pas pu confirmer l’émission de la facture. Vérifiez à nouveau avant d’en émettre une autre.';
 
   @override
+  String standaloneNoVatCharged(String reason) {
+    return 'Aucune TVA n’est facturée : $reason';
+  }
+
+  @override
+  String standaloneRateFromItem(String rate) {
+    return '$rate · de l’article';
+  }
+
+  @override
+  String standaloneRateFromService(String rate) {
+    return '$rate · du service';
+  }
+
+  @override
+  String standaloneRateUsual(String rate) {
+    return '$rate · le taux habituel de l’entreprise';
+  }
+
+  @override
   String standaloneUnitDaysCount(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -50803,6 +50829,24 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$countString jours',
       one: '$countString jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get standaloneUnitFlatRate => 'forfait';
+
+  @override
+  String standaloneUnitFlatRatesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString forfaits',
+      one: '$countString forfait',
     );
     return '$_temp0';
   }
@@ -50844,6 +50888,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String standaloneUnitMonthsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString mois',
+      one: '$countString mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'pièce';
 
   @override
@@ -50857,6 +50916,36 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$countString pièces',
       one: '$countString pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitWeeksCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString semaines',
+      one: '$countString semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitYearsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString années',
+      one: '$countString année',
     );
     return '$_temp0';
   }
