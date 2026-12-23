@@ -21,9 +21,7 @@ begin
   if v_s.id is null or v_s.state not in ('scheduled', 'completed') then
     perform public.refuse('DKO14', '{"reason": "unknown"}'::jsonb, 'no such session');
   end if;
-  if not v_any and not exists (select 1 from public.session_practitioners p
-                                where p.workspace_id = p_workspace_id and p.id = v_s.practitioner_id
-                                  and p.member_id = public.session_caller_member(p_workspace_id)) then
+  if not v_any and not public.session_leads(v_s.id, public.session_caller_member(p_workspace_id), true) then
     perform public.refuse('DKO14', '{"reason": "not_assigned"}'::jsonb, 'this session is another practitioner''s');
   end if;
   return v_s;

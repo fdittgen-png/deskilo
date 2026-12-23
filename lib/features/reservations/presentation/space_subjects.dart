@@ -2,9 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/state/settled_value.dart';
-import '../../workspace/domain/member.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
+import '../providers/reservation_workspace_seam.dart';
 
 /// Who a WHOLE SPACE may be reserved for (#687), in one place.
 ///

@@ -6,6 +6,9 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 import '../../../core/privacy/recording_privacy.dart';
+import '../domain/premises_lease.dart';
+import '../domain/room_rental.dart';
+import '../domain/supplier_contact.dart';
 
 /// Supplier id → the key its invented name is made from, for the suppliers of [links] that are a person of the business.
 Map<String, String> recordingSupplierKeys(Iterable<SupplierPartyMember> links) {
@@ -16,6 +19,101 @@ Map<String, String> recordingSupplierKeys(Iterable<SupplierPartyMember> links) {
   }
   return keys;
 }
+
+/// The person [contact] known at a supplier, invented under the key the supplier has in [keys] and the contact's own id;
+/// the role stays, the note becomes a reference.
+SupplierContact recordingSupplierContact(SupplierContact contact, Map<String, String> keys) {
+  // two contacts of one supplier are two people, and neither is the supplier
+  final key = '${keys[contact.supplierId] ?? contact.supplierId}/${contact.id}';
+  final shown = recordingContact(key, email: contact.email, phone: contact.phone);
+  return SupplierContact(
+    id: contact.id,
+    supplierId: contact.supplierId,
+    name: recordingName(key, contact.name),
+    roleId: contact.roleId,
+    email: shown.email,
+    phone: shown.phone,
+    note: recordingReference(contact.note),
+    preferred: contact.preferred,
+    retired: contact.retired,
+  );
+}
+
+/// The source record [review] waits on, its name and number invented under its own id: whose supplier it is, is what a
+/// person still decides. The decision names the record by its id, so it works on the true one.
+SupplierReview recordingSupplierReview(SupplierReview review) => SupplierReview(
+  id: review.id,
+  reason: review.reason,
+  sourceName: recordingName(review.id, review.sourceName),
+  sourceIdentifier: recordingRegistration(review.id, vatId: review.sourceIdentifier, legalId: '').vatId,
+  candidateIds: review.candidateIds,
+);
+
+/// The bank details [revision] of the supplier [supplierId], holder and account invented under its key in [keys]; the
+/// bank's code and what the check said about the account are references.
+SupplierBankRevision recordingSupplierBank(SupplierBankRevision revision, String supplierId, Map<String, String> keys) {
+  final key = keys[supplierId] ?? supplierId;
+  return SupplierBankRevision(
+    revision: revision.revision,
+    accountHolder: recordingName(key, revision.accountHolder),
+    iban: recordingAccount(key, revision.iban),
+    bic: recordingReference(revision.bic),
+    validation: revision.validation,
+    detail: recordingReference(revision.detail),
+    changedAt: revision.changedAt,
+  );
+}
+
+/// [lease] with its lessor invented under the key the supplier has in [keys], and why it ended as a reference. What its
+/// form saves again stays as it is: the premises, the floors and the note on the indexation.
+PremisesLease recordingLease(PremisesLease lease, Map<String, String> keys) => PremisesLease(
+  id: lease.id,
+  revision: lease.revision,
+  supplierId: lease.supplierId,
+  supplierName: recordingName(keys[lease.supplierId] ?? lease.supplierId, lease.supplierName),
+  premises: lease.premises,
+  coveredLevels: lease.coveredLevels,
+  areaM2: lease.areaM2,
+  siteId: lease.siteId,
+  responsibleMemberId: lease.responsibleMemberId,
+  contractDocumentId: lease.contractDocumentId,
+  startsOn: lease.startsOn,
+  fixedUntil: lease.fixedUntil,
+  noticeMonths: lease.noticeMonths,
+  noticeDeadline: lease.noticeDeadline,
+  indexationNote: lease.indexationNote,
+  depositCents: lease.depositCents,
+  status: lease.status,
+  noticeGivenOn: lease.noticeGivenOn,
+  effectiveEnd: lease.effectiveEnd,
+  terminationReason: recordingReference(lease.terminationReason),
+  depositDueBackCents: lease.depositDueBackCents,
+  occurrencesAfterEnd: lease.occurrencesAfterEnd,
+  terms: lease.terms,
+  settlements: lease.settlements,
+);
+
+/// [rental] with its lessor invented under the key the supplier has in [keys]; the room, its price and who may book it
+/// stay.
+RoomRental recordingRoomRental(RoomRental rental, Map<String, String> keys) => RoomRental(
+  id: rental.id,
+  revision: rental.revision,
+  officeId: rental.officeId,
+  officeName: rental.officeName,
+  supplierId: rental.supplierId,
+  supplierName: recordingName(keys[rental.supplierId] ?? rental.supplierId, rental.supplierName),
+  availableFrom: rental.availableFrom,
+  availableUntil: rental.availableUntil,
+  status: rental.status,
+  costKind: rental.costKind,
+  costCents: rental.costCents,
+  period: rental.period,
+  currency: rental.currency,
+  audienceAll: rental.audienceAll,
+  openToCustomers: rental.openToCustomers,
+  audience: rental.audience,
+  fees: rental.fees,
+);
 
 /// [supplier] with everything it could be found by replaced, under the invented name of [keys]. Its number, country,
 /// region and state stay; an empty field stays empty.

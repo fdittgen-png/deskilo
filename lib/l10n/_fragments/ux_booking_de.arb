@@ -2,11 +2,17 @@
   "uxWorkspaceTime": "Ortszeit des Arbeitsbereichs",
   "uxDeviceTime": "Ihre Ortszeit",
   "uxBookingFor": "Buchung für",
-  "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
+  "uxBookingChargePending": "Was berechnet wird, hängt vom Tarif des Mitglieds ab und steht auf der Abrechnung.",
   "uxBookingModesHelp": "Reservieren behält den gewählten Zeitraum. Jetzt einchecken wechselt zum aktuellen Zeitraum und meldet Sie als anwesend.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxManageResource": "Ressource verwalten",
-  "uxBookingAllowanceLeft": "{count, plural, =0{Kein halber Tag mehr in Ihrem Kontingent diesen Monat} one{1 halber Tag übrig in Ihrem Kontingent diesen Monat} other{{count} halbe Tage übrig in Ihrem Kontingent diesen Monat}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Kein halber Tag mehr im Kontingent diesen Monat} one{1 halber Tag übrig im Kontingent diesen Monat} other{{count} halbe Tage übrig im Kontingent diesen Monat}}",
-  "uxBookingModeDropsRepeat": "Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen."
+  "uxBookingModeDropsRepeat": "Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen.",
+  "bookingUsePlan": "Im Tarif: {used} von {included, plural, one{{included} halben Tag genutzt} other{{included} halben Tagen genutzt}}",
+  "bookingUseGranted": "Nutzt {taken} von {left, plural, one{{left} zusätzlichen halben Tag} other{{left} zusätzlichen halben Tagen}}",
+  "bookingUseCarnet": "Nutzt {taken} von {left, plural, one{{left} halben Tag der Mehrfachkarte} other{{left} halben Tagen der Mehrfachkarte}}",
+  "bookingUseCharged": "Außerhalb des Tarifs: {amount}",
+  "bookingUseBeyond": "{count, plural, one{1 halber Tag über den Tarif hinaus} other{{count} halbe Tage über den Tarif hinaus}}",
+  "bookingUseNone": "Nutzt keinen weiteren halben Tag",
+  "bookingUseRefusedOfMember": "Monatliches Halbtage-Kontingent erreicht. Weitere halbe Tage gibt es mit einer Mehrfachkarte oder einem größeren Tarif, auf der Seite des Mitglieds."
 }

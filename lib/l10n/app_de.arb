@@ -1533,6 +1533,31 @@
   "bankLineReview": "Möglicherweise bereits importiert: prüfen",
   "bankLineSetAside": "Beiseitegelegt: {kind}",
   "bankLineSuggested": "Vorschlag: {number} ({why})",
+  "bankMarkAmount": "Betrag gleich",
+  "@bankMarkAmount": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkDays": "{count, plural, =0{gleicher Tag} one{{count} Tag Abstand} other{{count} Tage Abstand}}",
+  "@bankMarkDays": {
+    "description": "Days between the invoice and the payment, inside a list of reasons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankMarkNumber": "Nummer im Text",
+  "@bankMarkNumber": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkPayer": "gleicher Zahler",
+  "@bankMarkPayer": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkReference": "Referenz gleich",
+  "@bankMarkReference": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
   "bankMatchAsPayment": "Noch keine Rechnung: Zahlung eines Kunden",
   "bankMatchAsPayout": "Eine Auszahlung eines Anbieters ist eingegangen",
   "bankMatchConfirm": "Bestätigen",
@@ -1546,6 +1571,57 @@
   "bankOutBillDue": "fällig am {day}",
   "bankOutBillLeft": "{what} · {amount} offen",
   "bankOutBillsHeading": "Offene Rechnungen, die sie bezahlt",
+  "bankOutConfirmBill": "{amount} für Rechnung {number} bestätigen",
+  "@bankOutConfirmBill": {
+    "description": "Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmPayment": "{amount} an {payee} bestätigen",
+  "@bankOutConfirmPayment": {
+    "description": "Button that joins the bank movement to a payment recorded as made. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmRefund": "Erstattung von {amount} für {number} bestätigen",
+  "@bankOutConfirmRefund": {
+    "description": "Button that books the bank movement as the refund of a credit note. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutEquation": "{due} fällig, {paid} bezahlt, {left} noch fällig",
+  "@bankOutEquation": {
+    "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutExpectedDue": "fällig am {day}",
   "bankOutExpectedFitExact": "der Betrag der Abbuchung",
   "bankOutExpectedFitLess": "{difference} weniger als erwartet",
@@ -1558,10 +1634,28 @@
   "bankOutNone": "Keine Zahlung dieses Betrags ist als geleistet erfasst.",
   "bankOutOpenBill": "Rechnung öffnen",
   "bankOutPaymentsHeading": "Als geleistet gemeldete Zahlungen",
+  "bankOutProposed": "Vorgeschlagen",
+  "@bankOutProposed": {
+    "description": "Marks the bill or refund that most likely fits the bank movement; the person still chooses it."
+  },
   "bankOutRecordBill": "Lieferantenrechnung erfassen",
   "bankOutRefundLine": "Gutschrift {number} · erstattet am {day}",
+  "bankOutRefundPart": "Teil von {amount} am {day} erstattet, {left} noch zu erstatten",
+  "@bankOutRefundPart": {
+    "description": "A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutRefundsHeading": "Erstattungen auf Gutschriften",
-  "bankOutTitle": "Die als geleistet erfasste Zahlung",
   "bankOutUndoPayment": "Eine Zahlung rückgängig machen",
   "bankPageBack": "Zurück zu den Auszügen",
   "bankPageChoose": "Importieren Sie eine Datei oder wählen Sie einen Auszug: Seine Bewegungen erscheinen hier zur Zuordnung.",
@@ -1578,6 +1672,10 @@
   "bankPayerBody": "Das Geld wird als Zahlung dieses Kunden erfasst, noch ohne Rechnung. Es wartet dann in Rechnungen unter Zu tun, wo es einer oder mehreren Rechnungen zugeordnet wird.",
   "bankPayerConfirm": "Zahlung erfassen",
   "bankPayerRequired": "Wählen Sie den Kunden.",
+  "bankPayerSearch": "Kunden suchen",
+  "@bankPayerSearch": {
+    "description": "Label of the search over customers."
+  },
   "bankPayerTitle": "Wessen Zahlung ist das?",
   "bankPayoutBody": "Die Bewegung wird als Eingang dieser Auszahlung markiert. Die darin enthaltenen Zahlungen sind durch die Abrechnung des Anbieters beglichen, die die Auszahlung auch in die Bücher einträgt: Hier wird nichts gebucht.",
   "bankPayoutConfirm": "Als eingegangen markieren",
@@ -1721,10 +1819,198 @@
   "bankReturnReasonLabel": "Warum sie zurückkam",
   "bankReturnReasonRequired": "Sagen Sie, warum die Zahlung zurückkam",
   "bankReturnTitle": "Eine zurückgekommene Zahlung?",
+  "bankReviewAdd": "Weitere Rechnung hinzufügen",
+  "@bankReviewAdd": {
+    "description": "Adds an invoice to the payment."
+  },
+  "bankReviewAgain": "Erneut prüfen",
+  "@bankReviewAgain": {
+    "description": "Starts the review again with the amounts of now."
+  },
+  "bankReviewAmount": "Betrag für {number}",
+  "@bankReviewAmount": {
+    "description": "Label of the amount one invoice takes. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmountAboveDue": "Mehr, als auf der Rechnung offen ist.",
+  "@bankReviewAmountAboveDue": {
+    "description": "Error under an amount above what the invoice owes."
+  },
+  "bankReviewAmountAboveFree": "Mehr, als von dieser Zahlung übrig ist.",
+  "@bankReviewAmountAboveFree": {
+    "description": "Error under an amount when all together take more than was received."
+  },
+  "bankReviewBack": "Zurück zur Prüfung",
+  "@bankReviewBack": {
+    "description": "Returns from the list to the review."
+  },
   "bankReviewBody": "Ein anderer Auszug enthält eine Bewegung mit demselben Tag, Betrag und denselben Angaben, und die Bank hat keiner von beiden eine Kennung gegeben. Behalten Sie sie, wenn es eine zweite Zahlung ist.",
+  "bankReviewChangeCustomer": "Kunden ändern",
+  "@bankReviewChangeCustomer": {
+    "description": "Chooses another customer and starts again."
+  },
+  "bankReviewChangeInvoice": "Rechnung ändern",
+  "@bankReviewChangeInvoice": {
+    "description": "Goes back to the list of invoices."
+  },
+  "bankReviewConfirm": "{count, plural, one{{amount} für {count} Rechnung bestätigen} other{{amount} für {count} Rechnungen bestätigen}}",
+  "@bankReviewConfirm": {
+    "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirmPartial": "Teilzahlung von {amount} bestätigen",
+  "@bankReviewConfirmPartial": {
+    "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewCreditLeft": "{amount} bleiben Guthaben",
+  "@bankReviewCreditLeft": {
+    "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewDuplicate": "Es ist ein Duplikat",
+  "bankReviewEquation": "{open} offen, {applied} zugeordnet, {due} noch offen",
+  "@bankReviewEquation": {
+    "description": "What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewKeep": "Behalten",
+  "bankReviewNoAnswer": "Noch keine Antwort.",
+  "@bankReviewNoAnswer": {
+    "description": "The server has not answered for a while."
+  },
+  "bankReviewNotSaved": "Nicht gespeichert: {reason}",
+  "@bankReviewNotSaved": {
+    "description": "The payment could not be booked, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewNotThere": "Geprüft: Diese Zahlung ist noch nicht gebucht.",
+  "@bankReviewNotThere": {
+    "description": "Said after a check that found nothing booked."
+  },
+  "bankReviewPays": "Gezahlt auf {numbers}, noch {due} offen",
+  "@bankReviewPays": {
+    "description": "Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemaining": "Restliche {amount} zuordnen",
+  "@bankReviewRemaining": {
+    "description": "Assigns what is left of a payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemove": "{number} entfernen",
+  "@bankReviewRemove": {
+    "description": "Takes one invoice out of the payment. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestCredit": "{amount} bleiben als Guthaben des Kunden",
+  "@bankReviewRestCredit": {
+    "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestOpen": "Der Rest bleibt offen: {amount}",
+  "@bankReviewRestOpen": {
+    "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSearch": "Nach Nummer oder Kunde suchen",
+  "@bankReviewSearch": {
+    "description": "Label of the search over invoices."
+  },
+  "bankReviewSet": "{count, plural, one{{count} Rechnung über genau {amount}} other{{count} Rechnungen, zusammen genau {amount}}}",
+  "@bankReviewSet": {
+    "description": "Invoices that together owe exactly what was received. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSettles": "Begleicht {numbers}",
+  "@bankReviewSettles": {
+    "description": "Said after booking: these invoices are paid whole. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewStale": "Der offene Betrag einer Rechnung hat sich geändert. Nichts wurde gespeichert. Prüfen Sie erneut mit den jetzigen Beträgen.",
+  "@bankReviewStale": {
+    "description": "An invoice owes another amount than the person saw."
+  },
   "bankReviewTitle": "Bereits importiert?",
+  "bankReviewTotals": "{applied} zugeordnet, {rest} nicht zugeordnet",
+  "@bankReviewTotals": {
+    "description": "What the invoices take together and what is left. Every amount arrives formatted.",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
   "bankSetAsideAction": "Beiseitelegen",
   "bankSetAsideBody": "Eine beiseitegelegte Bewegung braucht keine Zuordnung. Es wird nichts erfasst: keine Ausgabe, kein Übertrag zwischen Konten, nichts in den Büchern.",
   "bankSetAsideKindBankFee": "Bankgebühr",
@@ -1737,6 +2023,10 @@
   "bankSetAsideNoteLabel": "Notiz",
   "bankSetAsideNoteRequired": "Sagen Sie, was diese Bewegung ist.",
   "bankSetAsideTitle": "Diese Bewegung beiseitelegen?",
+  "bankSplitReviewTitle": "Zahlung prüfen",
+  "@bankSplitReviewTitle": {
+    "description": "Title of the review of a payment from the bank."
+  },
   "bankStatementCounts": "{count, plural, one{1 Bewegung} other{{count} Bewegungen}}, {open, plural, one{{open} offen} other{{open} offen}}",
   "bankStatementOriginal": "Originaldatei herunterladen",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -4491,6 +4781,13 @@
       }
     }
   },
+  "bookingUseBeyond": "{count, plural, one{1 halber Tag über den Tarif hinaus} other{{count} halbe Tage über den Tarif hinaus}}",
+  "bookingUseCarnet": "Nutzt {taken} von {left, plural, one{{left} halben Tag der Mehrfachkarte} other{{left} halben Tagen der Mehrfachkarte}}",
+  "bookingUseCharged": "Außerhalb des Tarifs: {amount}",
+  "bookingUseGranted": "Nutzt {taken} von {left, plural, one{{left} zusätzlichen halben Tag} other{{left} zusätzlichen halben Tagen}}",
+  "bookingUseNone": "Nutzt keinen weiteren halben Tag",
+  "bookingUsePlan": "Im Tarif: {used} von {included, plural, one{{included} halben Tag genutzt} other{{included} halben Tagen genutzt}}",
+  "bookingUseRefusedOfMember": "Monatliches Halbtage-Kontingent erreicht. Weitere halbe Tage gibt es mit einer Mehrfachkarte oder einem größeren Tarif, auf der Seite des Mitglieds.",
   "bookingWalkUpTodayError": "Ein spontaner Check-in muss heute beginnen.",
   "booksApplyFrom": "Konten ab {day} anwenden",
   "booksExportYear": "Dateien für {year}",
@@ -5141,11 +5438,28 @@
     "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Name",
+  "carnetNeverEnds": "läuft nie ab",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Mehrfachkarte verkaufen",
+  "carnetSellChoose": "Mehrfachkarte wählen",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Für {price} verkaufen",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "carnetSold": "Mehrfachkarte verkauft — einmal auf der Monatsabrechnung berechnet.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} Halbtag · {price}} other{{halfDays} Halbtage · {price}}}",
   "carnetValidMonths": "{months, plural, one{{months} Monat gültig} other{{months} Monate gültig}}",
@@ -5156,6 +5470,15 @@
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Noch keine Mehrfachkarte.",
+  "carnetsNoneToSell": "Es gibt keine Mehrfachkarte zu verkaufen. Mehrfachkarten werden auf der Seite „{page}“ eingerichtet.",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "carnetsTitle": "Mehrfachkarten",
   "cashHubInOut": "Ein- und Ausgänge nach Monat",
   "cashHubToPay": "Zu zahlen",
@@ -5559,9 +5882,11 @@
   "consentWhoBodyPublic": "Ein öffentliches Profil bleibt aus, bis Sie es veröffentlichen: Dann liest jeder mit dem Link Ihren Namen, Beruf und Ihre Kurzbiografie — nie Ihre Kontaktdaten, Ihre Anwesenheit oder Ihre Spaces —, bis Sie es zurückziehen. Einstellungen → Datenschutz & Daten nennt die Personen und listet, wer tatsächlich nachgesehen hat.",
   "consentWhoTitle": "Wer was sehen kann",
   "consumptionAdd": "Verbrauch erfassen",
+  "consumptionAddFor": "{price} hinzufügen",
   "consumptionAddForMember": "Leistung für {name} erfassen",
+  "consumptionChooseService": "Leistung wählen",
   "consumptionNoServices": "Keine aktiven Leistungen vorhanden.",
-  "consumptionPeriodLabel": "Abrechnungszeitraum (JJJJ-MM)",
+  "consumptionOtherMonth": "Anderer Monat",
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
@@ -15212,6 +15537,7 @@
     }
   },
   "kioskBlockedContactHint": "Belegt von {name} — Sie können der Person über die App auf Ihrem Handy schreiben.",
+  "kioskBookedWaits": "Gebucht. Das Unternehmen entscheidet noch darüber.",
   "kioskCheckIn": "Einchecken",
   "kioskCheckInRightAway": "Sofort einchecken",
   "@kioskCheckInRightAway": {
@@ -18028,6 +18354,9 @@
   "myReservationsUnnamedPlace": "(Platz ohne Namen)",
   "myReservationsUnsupported": "Dieser Server listet Reservierungen für den persönlichen Bereich noch nicht auf.",
   "myReservationsView": "Ansehen",
+  "mySessionFeesIntro": "Die bestätigten Abrechnungen der Stunden, die Sie gegeben haben, der neueste Monat zuerst.",
+  "mySessionFeesNone": "Es wurde noch keine Abrechnung Ihrer Honorare bestätigt.",
+  "mySessionFeesTitle": "Meine Honorare",
   "mySessionsSourceFailed": "Die Kurse von {source} konnten nicht gelesen werden.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -18121,26 +18450,58 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
+  "negotiationAddService": "Leistung hinzufügen",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "Meine verhandelten Preise",
   "negotiationDefaultColumn": "Tarif",
   "negotiationDiscount": "Rabatt auf Zuschläge",
   "negotiationFee": "Monatsbeitrag",
-  "negotiationItems": "Leistungen und Pakete",
-  "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNewDiscount": "Neuer Rabatt",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "Neuer Preis",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
+  "negotiationNothingDiffers": "Noch weicht nichts vom Tarif ab.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Jetzt {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
   "negotiationOverage": "Überschreitung je halben Tag",
   "negotiationPending": "Konditionen warten auf Prüfung.",
   "negotiationPendingBadge": "wartet auf Prüfung",
-  "negotiationProposeHint": "Ein leeres Feld behält den Tarif. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.",
+  "negotiationProposeHint": "Vorgeschlagen wird nur, was vom Tarif abweicht. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.",
   "negotiationProposeTitle": "Preisverhandlung",
   "negotiationProposed": "Konditionen vorgeschlagen — warten auf Prüfung.",
   "negotiationReadOnly": "Nur lesen",
   "negotiationSubmit": "Zur Prüfung vorschlagen",
+  "negotiationTariff": "Tarif {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationWhoCanSee": "Wer das sehen kann",
   "newConversationNoMembers": "Noch niemand sonst hier.",
   "@newConversationNoMembers": {
@@ -22190,6 +22551,15 @@
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
+  "refusalSessionLeadTeacher": "Einen Kurs leitet eine Lehrperson. Setzen Sie eine Lehrperson an die erste Stelle.",
+  "refusalSessionLeaderAppointment": "Einen Einzeltermin gibt eine einzige Person.",
+  "refusalSessionLeaderNotActive": "Eine der genannten Personen ist hier nicht aktiv. Wählen Sie jemand anderen.",
+  "refusalSessionLeaderService": "Eine der Lehrpersonen gibt diese Leistung nicht. Ordnen Sie ihr die Leistung zu, oder nennen Sie sie als Organisierende.",
+  "refusalSessionLeaderTaken": "Eine der Personen, die diesen Kurs leiten, ist zu dieser Zeit schon vergeben.",
+  "refusalSessionLeaderTwice": "Jemand ist doppelt genannt. Nennen Sie alle, die den Kurs leiten, nur einmal.",
+  "refusalSessionLeaderUnknown": "Diese Person unterrichtet diesen Termin nicht.",
+  "refusalSessionLeadersFrozen": "Dieser Termin ist vorbei. Wer ihn geleitet hat, bleibt so.",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Hier leitet höchstens eine Person einen Kurs.} other{Hier leiten höchstens {count} Personen einen Kurs.}}",
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
   "refusalSessionNoRoom": "Zu dieser Zeit ist kein Raum frei.",
   "@refusalSessionNoRoom": {
@@ -22208,6 +22578,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
+  "refusalSessionPlacesBooked": "{count, plural, one{An diesem Tag ist schon ein Platz gebucht. Geben Sie mindestens einen Platz an.} other{An diesem Tag sind schon {count} Plätze gebucht. Geben Sie mindestens so viele an.}}",
   "refusalSessionPractitionerBusy": "Dieser Behandler ist zu dieser Zeit nicht frei.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"
@@ -24876,12 +25247,11 @@
   "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
   "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
-  "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
+  "seriesPreviewAllowanceBasis": "Jeder Termin zählt in seinem eigenen Monat.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
   "seriesPreviewCount": "{count, plural, =0{Kein Termin wird gebucht} one{1 Termin wird gebucht} other{{count} Termine werden gebucht}}",
   "seriesPreviewFailing": "Diese Termine können nicht gebucht werden:",
   "seriesPreviewLoading": "Es wird geprüft, welche Termine gebucht werden können…",
-  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{kein halber Tag mehr in Ihrem Kontingent} one{1 halber Tag übrig in Ihrem Kontingent} other{{count} halbe Tage übrig in Ihrem Kontingent}}",
   "seriesPreviewNone": "Keiner dieser Termine kann gebucht werden.",
   "seriesPreviewUnavailable": "Die Termine konnten gerade nicht geprüft werden. Sie werden beim Reservieren erneut geprüft.",
   "seriesSkippedTitle": "Übersprungen (bereits belegt):",
@@ -25328,6 +25698,111 @@
   "sessionEngagementWaitingTitle": "Termine ohne Tätigkeitsverhältnis",
   "sessionEngagementsHint": "Wie diese Person für den Betrieb arbeitet. Mehrere können gleichzeitig laufen, jedes mit seinen Daten.",
   "sessionEngagementsTitle": "Tätigkeitsverhältnisse",
+  "sessionFeeAddAdjustment": "Anpassung hinzufügen",
+  "sessionFeeAdjustment": "Anpassung",
+  "sessionFeeAdjustmentHelper": "Mit Minuszeichen wird der Betrag abgezogen.",
+  "sessionFeeAmount": "Betrag",
+  "sessionFeeAmountMissing": "Geben Sie einen Betrag ungleich null ein.",
+  "sessionFeeAttendance": "{attended, plural, one{{attended} Person da} other{{attended} Personen da}} · {booked, plural, one{{booked} Platz gebucht} other{{booked} Plätze gebucht}}",
+  "sessionFeeBasisHour": "Je Stunde",
+  "sessionFeeBasisSession": "Je Termin",
+  "sessionFeeBillAgain": "Beleg neu erstellen",
+  "sessionFeeBillEvidence": "Die Rechnung {number} des Lieferanten liegt bei.",
+  "sessionFeeBillGenerated": "Durch einen eigenen Beleg des Betriebs über {amount}. Er ist keine Rechnung der Lehrkraft.",
+  "sessionFeeBillInvoice": "Durch die Rechnung {number} des Lieferanten über {amount}.",
+  "sessionFeeBillNoNumber": "Beleg ohne Nummer",
+  "sessionFeeBillOpen": "Beleg öffnen",
+  "sessionFeeBillRejectedAwaits": "Der Beleg wurde abgelehnt oder zurückgezogen. Verknüpfen Sie eine andere Rechnung.",
+  "sessionFeeBillTitle": "Wie es geschuldet ist",
+  "sessionFeeCalledOff": "Ausgefallen",
+  "sessionFeeChange": "Honorar ändern",
+  "sessionFeeConfirm": "Abrechnung bestätigen",
+  "sessionFeeConfirmAwaits": "Es entsteht kein Beleg. {amount} sind geschuldet, sobald die Rechnung des Lieferanten verknüpft ist.",
+  "sessionFeeConfirmFinal": "Danach ändern sich die Zeilen nicht mehr, und jede Lehrkraft liest ihre eigenen.",
+  "sessionFeeConfirmLinked": "Die verknüpfte Rechnung über {amount} ist der Beleg. Es entsteht kein weiterer.",
+  "sessionFeeConfirmMakesBill": "Es entsteht ein Beleg über {amount}. Eine zweite Person genehmigt ihn, erst dann ist er geschuldet.",
+  "sessionFeeConfirmNothing": "Es ist nichts geschuldet, daher entsteht kein Beleg.",
+  "sessionFeeConfirmOpen": "{count, plural, one{1 Stunde bleibt offen und kommt auf die nächste Abrechnung.} other{{count} Stunden bleiben offen und kommen auf die nächste Abrechnung.}}",
+  "sessionFeeConfirmRunning": "Der Monat läuft noch: Bestätigen geht ab dem {day}.",
+  "sessionFeeConfirmTitle": "Diese Honorarabrechnung bestätigen?",
+  "sessionFeeCorrect": "Frühere Stunde korrigieren",
+  "sessionFeeCorrectFee": "Richtiges Honorar",
+  "sessionFeeCorrectFeeMissing": "Geben Sie das Honorar ein, null oder mehr.",
+  "sessionFeeCorrectHint": "Die bestätigte Abrechnung bleibt, wie sie ist. Der fehlende oder zu viel gezahlte Betrag kommt auf diese.",
+  "sessionFeeCorrectSession": "Stunde",
+  "sessionFeeCorrectSessionMissing": "Wählen Sie die Stunde.",
+  "sessionFeeCorrection": "Korrektur vom {day}",
+  "sessionFeeDifferenceAccept": "{amount} annehmen",
+  "sessionFeeDifferenceAccepted": "Angenommene Differenz zur Abrechnung: {amount}",
+  "sessionFeeDifferenceAmount": "Differenz",
+  "sessionFeeDifferenceBack": "Zurück",
+  "sessionFeeDifferenceHint": "Wenn Sie sie annehmen, ist die Rechnung geschuldet. Sonst ändert sich nichts.",
+  "sessionFeeDifferenceInvoice": "Rechnung",
+  "sessionFeeDifferenceOpen": "Die verknüpfte Rechnung beträgt {invoice}, die Abrechnung {statement}: eine Differenz von {difference}, die niemand angenommen hat.",
+  "sessionFeeDifferenceStatement": "Abrechnung",
+  "sessionFeeDifferenceTitle": "Die Beträge weichen ab",
+  "sessionFeeDifferenceWays": "Korrigieren Sie den Beleg, solange er nicht genehmigt ist, oder übernehmen Sie die Differenz als Anpassung in die nächste Abrechnung.",
+  "sessionFeeEnd": "Honorar beenden",
+  "sessionFeeEndHint": "Eine bestätigte Abrechnung hat dieses Honorar bis {day} verwendet. Es kann beendet und danach ein neues festgelegt werden.",
+  "sessionFeeEveryService": "Alle Leistungen",
+  "sessionFeeFrom": "ab {day}",
+  "sessionFeeFromTo": "vom {from} bis {until}",
+  "sessionFeeLabel": "Wofür",
+  "sessionFeeLabelMissing": "Geben Sie an, wofür.",
+  "sessionFeeLastDayHint": "Leer lassen, solange das Honorar gilt.",
+  "sessionFeeLateCancelled": "{count, plural, one{1 späte Absage} other{{count} späte Absagen}}",
+  "sessionFeeLink": "Rechnung des Lieferanten verknüpfen",
+  "sessionFeeLinkNone": "Kein Beleg dieses Lieferanten ist frei. Erfassen Sie die Rechnung zuerst bei den Einkäufen.",
+  "sessionFeeLinkTitle": "Welche Rechnung ist für diese Honorare?",
+  "sessionFeeMinutes": "{minutes} Min.",
+  "sessionFeeMoved": "Die Abrechnung hat sich geändert, seit Sie sie gelesen haben. Die Summe war {before} und ist jetzt {after}. Sehen Sie sie an und versuchen Sie es erneut.",
+  "sessionFeeMovedAdded": "Neu: {line}",
+  "sessionFeeMovedChanged": "Geändert: {line}",
+  "sessionFeeMovedGone": "Entfallen: {line}",
+  "sessionFeeMovedShort": "Die Abrechnung hat sich geändert. Bitte prüfen und erneut versuchen.",
+  "sessionFeeNoneYet": "Für {month} gibt es noch keine Abrechnung. Sie führt jede gegebene Stunde der Lehrkräfte mit ihrem Honorar auf.",
+  "sessionFeeOpenRoster": "Anwesenheit öffnen",
+  "sessionFeeOpenTeachers": "Lehrkräfte öffnen",
+  "sessionFeePerHour": "{amount} je Stunde",
+  "sessionFeePerSession": "{amount} je Termin",
+  "sessionFeePropose": "Abrechnung erstellen",
+  "sessionFeeRuleEnd": "Der letzte Tag liegt nicht vor dem ersten und nicht vor einem schon abgerechneten Tag.",
+  "sessionFeeRuleStart": "Wählen Sie den ersten Tag.",
+  "sessionFeeRulesNone": "Kein Honorar festgelegt. Bis dahin bleiben die Stunden auf der Abrechnung offen.",
+  "sessionFeeRulesTitle": "Honorar",
+  "sessionFeeSet": "Honorar festlegen",
+  "sessionFeeSettleAttendance": "Die Anwesenheit ist nicht abgeschlossen.",
+  "sessionFeeSettleEngagement": "Es fehlt die Angabe, in welcher Zusammenarbeit sie gegeben wurde.",
+  "sessionFeeSettleGivenAs": "Gegeben als: {kind}",
+  "sessionFeeSettleHint": "Sie stehen noch nicht auf dieser Abrechnung. Klären Sie sie jetzt, oder lassen Sie sie für die nächste.",
+  "sessionFeeSettleNoChoice": "Keine Zusammenarbeit dieser Lehrkraft gilt an diesem Tag. Fügen Sie eine bei der Lehrkraft hinzu.",
+  "sessionFeeSettleOther": "Es fehlt etwas, das diese Version der App nicht benennen kann. Aktualisieren Sie die App.",
+  "sessionFeeSettleRule": "Für diesen Tag ist kein Honorar festgelegt.",
+  "sessionFeeSettleStaff": "Das klärt, wer die Stunden verwaltet.",
+  "sessionFeeSettleTitle": "Zu klärende Stunden",
+  "sessionFeeStandingApproved": "Bestätigt, Beleg genehmigt",
+  "sessionFeeStandingAwaiting": "Bestätigt, Rechnung erwartet",
+  "sessionFeeStandingNone": "Noch keine Abrechnung",
+  "sessionFeeStandingNothingOwed": "Bestätigt, nichts geschuldet",
+  "sessionFeeStandingProposed": "Vorgeschlagen",
+  "sessionFeeStandingRejected": "Bestätigt, Beleg abgelehnt",
+  "sessionFeeStandingToApprove": "Bestätigt, Beleg zu genehmigen",
+  "sessionFeeStatementTitle": "{supplier} · {month}",
+  "sessionFeeSupplierLines": "Ohne einzelne Lehrkraft",
+  "sessionFeeTakeBack": "Zurücknehmen",
+  "sessionFeeTeacher": "Lehrkraft",
+  "sessionFeeUnanswered": "Es kam keine Antwort. Versuchen Sie es erneut: Nichts wird doppelt ausgeführt.",
+  "sessionFeeUnlinked": "{count, plural, one{1 Beleg dieses Lieferanten gehört zu keiner Abrechnung. Ist er für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.} other{{count} Belege dieses Lieferanten gehören zu keiner Abrechnung. Ist einer für diese Honorare, verknüpfen Sie ihn zuerst, damit sie nicht doppelt geschuldet sind.}}",
+  "sessionFeeUnlinkedUnread": "Die Belege dieses Lieferanten konnten nicht gelesen werden. Prüfen Sie bei den Einkäufen, dass keiner für diese Honorare ist, damit sie nicht doppelt geschuldet sind.",
+  "sessionFeeUpdate": "Aktualisieren",
+  "sessionFeesEmpty": "Noch keine Lehrkraft ist über einen Lieferanten beauftragt. Geben Sie es bei der Lehrkraft an, unter der Art der Zusammenarbeit.",
+  "sessionFeesIntro": "Was der Betrieb seinen freiberuflichen Lehrkräften für einen Monat schuldet: eine Abrechnung je Lieferant.",
+  "sessionFeesNextMonth": "Nächster Monat",
+  "sessionFeesPreviousMonth": "Vorheriger Monat",
+  "sessionFeesState": "Stand",
+  "sessionFeesTeachers": "Lehrkräfte",
+  "sessionFeesTitle": "Honorarabrechnungen",
+  "sessionFeesToSettleColumn": "Zu klären",
   "sessionHeldEnded": "Abgelaufen am {date}",
   "@sessionHeldEnded": {
     "description": "#3633 what I hold",
@@ -26509,6 +26984,7 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Lehrende und Organisierende zusammen. Bei 1 leitet die Lehrperson allein.",
   "settingHintSessionsMaxPlacesPerPerson": "Wie viele kommende Kurse eine Person gleichzeitig halten darf. 0 setzt keine Grenze.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -26889,6 +27365,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsMaxLeaders": "Leitende je Kurs höchstens",
   "settingLabelSessionsMaxPlacesPerPerson": "Kurse: Plätze pro Person",
   "@settingLabelSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -33668,9 +34145,8 @@
       }
     }
   },
-  "uxBookingAllowanceLeft": "{count, plural, =0{Kein halber Tag mehr in Ihrem Kontingent diesen Monat} one{1 halber Tag übrig in Ihrem Kontingent diesen Monat} other{{count} halbe Tage übrig in Ihrem Kontingent diesen Monat}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Kein halber Tag mehr im Kontingent diesen Monat} one{1 halber Tag übrig im Kontingent diesen Monat} other{{count} halbe Tage übrig im Kontingent diesen Monat}}",
-  "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
+  "uxBookingChargePending": "Was berechnet wird, hängt vom Tarif des Mitglieds ab und steht auf der Abrechnung.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxBookingFor": "Buchung für",
   "uxBookingModeDropsRepeat": "Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen.",

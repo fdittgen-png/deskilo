@@ -42,7 +42,9 @@ begin
   end if;
   if new.engagement_id is null or not new.engagement_id = any(v_in_force) then
     -- exactly one in force is taken without a question; with two or more nothing is guessed
-    new.engagement_id := case when cardinality(v_in_force) = 1 then v_in_force[1] end;
+    new.engagement_id := case when cardinality(v_in_force) = 1 then v_in_force[1]
+      else (select l.engagement_id from public.session_leaders l
+             where l.session_id = new.id and l.practitioner_id = new.practitioner_id and l.engagement_id = any (v_in_force)) end;
   end if;
   return new;
 end;

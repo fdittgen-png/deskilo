@@ -30,7 +30,8 @@ begin
                         'minutes', (extract(epoch from s.ends_at - s.starts_at) / 60)::int, 'service', sv.name)
                       order by s.starts_at, s.id)
                  from public.sessions s join public.services sv on sv.id = s.service_id
-                where s.workspace_id = l.workspace_id and s.practitioner_id = l.practitioner_id
+                where s.workspace_id = l.workspace_id and exists (select 1 from public.session_leaders t
+                    where t.session_id = s.id and t.practitioner_id = l.practitioner_id and t.role = 'teacher')
                   and s.state in ('scheduled', 'held_for_payment', 'completed') and s.ends_at <= now()
                   and (s.starts_at at time zone v_tz)::date between p_from and p_to), '[]'::jsonb))
            order by p.display_name, l.id)

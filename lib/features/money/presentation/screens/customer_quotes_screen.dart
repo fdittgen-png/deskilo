@@ -17,6 +17,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -97,7 +99,7 @@ class _Body extends ConsumerWidget {
     final quotes = ref.watch(customerQuotesProvider(workspaceId));
     // empty-ok: the names only label the rows; without them a row names no customer
     final names = quoteCustomerNames(
-      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
+      ref.watch(billingCustomersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const [], // empty-ok: the names only label the rows
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

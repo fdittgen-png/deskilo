@@ -96,7 +96,7 @@ class FakeBankStatementRepository
         .map(withExpectedCandidates)
         .map((l) => demoWithAllocations(money, l, paymentsByLine[l.id] ?? l.declaredPayment?.id)))
       if (l.status != BankLineStatus.open)
-        l
+        withRefundLeft(l)
       else if (l.isMoneyIn)
         // #5136 L6, BK1 (#5213)
         l.copyWith(payoutCandidates: payoutCandidatesOf(l, allLines), declaredCandidates: declaredCandidatesOf(l))

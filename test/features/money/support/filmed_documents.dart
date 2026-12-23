@@ -11,6 +11,7 @@ import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/ui/app_text_field.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
@@ -68,17 +69,19 @@ Future<DemoMoney> filmedBooks() async {
       postalCode: '34120',
       country: 'FR',
       email: 'colette@marchand.example',
+      memberNumber: 'M-0042',
     ),
   );
   return money;
 }
 
-/// Taps [action] on a filmed page over the books of [filmedBooks] and answers the files that were saved. [then] is tapped
-/// one after the other in what the action opens. [business] stands in for the one with [features] in [country].
+/// Taps [action] on a filmed page over the books of [filmedBooks] and answers the files that were saved. [typed] is what
+/// the fields of the opened form are given, by key, before [then] is tapped one after the other in it. [business] stands in for the one with [features] in [country].
 Future<List<SavedDocument>> filmed(
   WidgetTester tester,
   Future<void> Function(BuildContext context, WidgetRef ref) action, {
   List<String> then = const [],
+  Map<String, String> typed = const {},
   Set<String> features = const {},
   String country = 'FR',
   FakeWorkspaceRepository? business,
@@ -125,6 +128,13 @@ Future<List<SavedDocument>> filmed(
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('go')));
   await tester.pumpAndSettle();
+  for (final MapEntry(:key, value: text) in typed.entries) {
+    // a field is known by its own key, or by the key it reports its errors under
+    await tester.enterText(
+      find.byWidgetPredicate((w) => w.key == ValueKey(key) || (w is AppTextField && w.fieldKey == key)),
+      text,
+    );
+  }
   for (final key in then) {
     await tester.ensureVisible(find.byKey(ValueKey(key)));
     await tester.tap(find.byKey(ValueKey(key)));

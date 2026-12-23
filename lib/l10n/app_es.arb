@@ -1533,6 +1533,31 @@
   "bankLineReview": "Posiblemente ya importado: revíselo",
   "bankLineSetAside": "Apartado: {kind}",
   "bankLineSuggested": "Propuesta: {number} ({why})",
+  "bankMarkAmount": "importe igual",
+  "@bankMarkAmount": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkDays": "{count, plural, =0{mismo día} one{{count} día de diferencia} other{{count} días de diferencia}}",
+  "@bankMarkDays": {
+    "description": "Days between the invoice and the payment, inside a list of reasons.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankMarkNumber": "número en el texto",
+  "@bankMarkNumber": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkPayer": "mismo pagador",
+  "@bankMarkPayer": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
+  "bankMarkReference": "referencia igual",
+  "@bankMarkReference": {
+    "description": "Why an invoice fits, inside a list of reasons."
+  },
   "bankMatchAsPayment": "Aún sin factura: pago de un cliente",
   "bankMatchAsPayout": "Ha llegado una liquidación de un proveedor",
   "bankMatchConfirm": "Confirmar",
@@ -1546,6 +1571,57 @@
   "bankOutBillDue": "vence el {day}",
   "bankOutBillLeft": "{what} · quedan {amount}",
   "bankOutBillsHeading": "Facturas abiertas que paga",
+  "bankOutConfirmBill": "Confirmar {amount} para la factura {number}",
+  "@bankOutConfirmBill": {
+    "description": "Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference; the amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmPayment": "Confirmar {amount} pagado a {payee}",
+  "@bankOutConfirmPayment": {
+    "description": "Button that joins the bank movement to a payment recorded as made. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmRefund": "Confirmar el reembolso de {amount} para {number}",
+  "@bankOutConfirmRefund": {
+    "description": "Button that books the bank movement as the refund of a credit note. The amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutEquation": "{due} por pagar, {paid} pagado, {left} aún por pagar",
+  "@bankOutEquation": {
+    "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutExpectedDue": "vence el {day}",
   "bankOutExpectedFitExact": "el importe del cargo",
   "bankOutExpectedFitLess": "{difference} menos de lo previsto",
@@ -1558,10 +1634,28 @@
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
   "bankOutOpenBill": "Abrir la factura",
   "bankOutPaymentsHeading": "Pagos declarados como hechos",
+  "bankOutProposed": "Propuesto",
+  "@bankOutProposed": {
+    "description": "Marks the bill or refund that most likely fits the bank movement; the person still chooses it."
+  },
   "bankOutRecordBill": "Registrar la factura del proveedor",
   "bankOutRefundLine": "Rectificativa {number} · reembolsada el {day}",
+  "bankOutRefundPart": "Parte de {amount} reembolsada el {day}, {left} aún por reembolsar",
+  "@bankOutRefundPart": {
+    "description": "A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutRefundsHeading": "Reembolsos de facturas rectificativas",
-  "bankOutTitle": "El pago registrado como realizado",
   "bankOutUndoPayment": "Deshacer un pago",
   "bankPageBack": "Volver a los extractos",
   "bankPageChoose": "Importe un archivo o elija un extracto: sus movimientos aparecen aquí para asignarlos.",
@@ -1578,6 +1672,10 @@
   "bankPayerBody": "El dinero se registra como pago de este cliente, aún sin factura. Después espera en Facturas, Pendiente, donde se asigna a una o varias facturas.",
   "bankPayerConfirm": "Registrar el pago",
   "bankPayerRequired": "Elija el cliente.",
+  "bankPayerSearch": "Buscar un cliente",
+  "@bankPayerSearch": {
+    "description": "Label of the search over customers."
+  },
   "bankPayerTitle": "¿De quién es este pago?",
   "bankPayoutBody": "El movimiento se marca como la llegada de esta liquidación. Los pagos que contiene quedan saldados por el informe del proveedor, que también registra la liquidación en los libros: aquí no se registra nada.",
   "bankPayoutConfirm": "Marcarla como recibida",
@@ -1721,10 +1819,198 @@
   "bankReturnReasonLabel": "Por qué se devolvió",
   "bankReturnReasonRequired": "Indique por qué se devolvió el pago",
   "bankReturnTitle": "¿Un pago devuelto?",
+  "bankReviewAdd": "Añadir otra factura",
+  "@bankReviewAdd": {
+    "description": "Adds an invoice to the payment."
+  },
+  "bankReviewAgain": "Revisar de nuevo",
+  "@bankReviewAgain": {
+    "description": "Starts the review again with the amounts of now."
+  },
+  "bankReviewAmount": "Importe para {number}",
+  "@bankReviewAmount": {
+    "description": "Label of the amount one invoice takes. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAmountAboveDue": "Más de lo pendiente en la factura.",
+  "@bankReviewAmountAboveDue": {
+    "description": "Error under an amount above what the invoice owes."
+  },
+  "bankReviewAmountAboveFree": "Más de lo que queda de este pago.",
+  "@bankReviewAmountAboveFree": {
+    "description": "Error under an amount when all together take more than was received."
+  },
+  "bankReviewBack": "Volver a la revisión",
+  "@bankReviewBack": {
+    "description": "Returns from the list to the review."
+  },
   "bankReviewBody": "Otro extracto contiene un movimiento con el mismo día, importe y datos, y el banco no dio identificador a ninguno de los dos. Consérvelo si se trata de un segundo pago.",
+  "bankReviewChangeCustomer": "Cambiar cliente",
+  "@bankReviewChangeCustomer": {
+    "description": "Chooses another customer and starts again."
+  },
+  "bankReviewChangeInvoice": "Cambiar factura",
+  "@bankReviewChangeInvoice": {
+    "description": "Goes back to the list of invoices."
+  },
+  "bankReviewConfirm": "{count, plural, one{Confirmar {amount} para {count} factura} other{Confirmar {amount} para {count} facturas}}",
+  "@bankReviewConfirm": {
+    "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewConfirmPartial": "Confirmar el pago parcial de {amount}",
+  "@bankReviewConfirmPartial": {
+    "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewCreditLeft": "{amount} quedan como saldo a favor",
+  "@bankReviewCreditLeft": {
+    "description": "Said after booking, behind the invoices: the money that stays credit. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewDuplicate": "Es un duplicado",
+  "bankReviewEquation": "{open} pendiente, {applied} asignado, {due} aún pendiente",
+  "@bankReviewEquation": {
+    "description": "What an invoice owes, what it takes of the payment, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "open": {
+        "type": "String"
+      },
+      "applied": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
   "bankReviewKeep": "Conservarlo",
+  "bankReviewNoAnswer": "Aún no hay respuesta.",
+  "@bankReviewNoAnswer": {
+    "description": "The server has not answered for a while."
+  },
+  "bankReviewNotSaved": "No guardado: {reason}",
+  "@bankReviewNotSaved": {
+    "description": "The payment could not be booked, with the reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewNotThere": "Comprobado: este pago aún no está registrado.",
+  "@bankReviewNotThere": {
+    "description": "Said after a check that found nothing booked."
+  },
+  "bankReviewPays": "Pagado en {numbers}, aún {due} pendiente",
+  "@bankReviewPays": {
+    "description": "Said after booking: these invoices are paid in part. Every amount arrives formatted. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemaining": "Asignar los {amount} restantes",
+  "@bankReviewRemaining": {
+    "description": "Assigns what is left of a payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRemove": "Quitar {number}",
+  "@bankReviewRemove": {
+    "description": "Takes one invoice out of the payment. The invoice number is a reference.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestCredit": "{amount} quedan como saldo a favor del cliente",
+  "@bankReviewRestCredit": {
+    "description": "The money no invoice takes stays with the customer. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewRestOpen": "El resto queda pendiente: {amount}",
+  "@bankReviewRestOpen": {
+    "description": "What the invoice still owes after this payment. Every amount arrives formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSearch": "Buscar por número o cliente",
+  "@bankReviewSearch": {
+    "description": "Label of the search over invoices."
+  },
+  "bankReviewSet": "{count, plural, one{{count} factura de exactamente {amount}} other{{count} facturas, juntas exactamente {amount}}}",
+  "@bankReviewSet": {
+    "description": "Invoices that together owe exactly what was received. Every amount arrives formatted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewSettles": "Salda {numbers}",
+  "@bankReviewSettles": {
+    "description": "Said after booking: these invoices are paid whole. The invoice number is a reference.",
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewStale": "El importe pendiente de una factura ha cambiado. No se guardó nada. Revise de nuevo con los importes actuales.",
+  "@bankReviewStale": {
+    "description": "An invoice owes another amount than the person saw."
+  },
   "bankReviewTitle": "¿Ya importado?",
+  "bankReviewTotals": "{applied} asignado, {rest} sin asignar",
+  "@bankReviewTotals": {
+    "description": "What the invoices take together and what is left. Every amount arrives formatted.",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
   "bankSetAsideAction": "Apartar",
   "bankSetAsideBody": "Un movimiento apartado no necesita conciliarse. No se registra nada: ni gasto, ni traspaso entre cuentas, nada en los libros.",
   "bankSetAsideKindBankFee": "Comisión bancaria",
@@ -1737,6 +2023,10 @@
   "bankSetAsideNoteLabel": "Nota",
   "bankSetAsideNoteRequired": "Diga qué es este movimiento.",
   "bankSetAsideTitle": "¿Apartar este movimiento?",
+  "bankSplitReviewTitle": "Revisar el pago",
+  "@bankSplitReviewTitle": {
+    "description": "Title of the review of a payment from the bank."
+  },
   "bankStatementCounts": "{count, plural, one{1 movimiento} other{{count} movimientos}}, {open, plural, one{{open} pendiente} other{{open} pendientes}}",
   "bankStatementOriginal": "Descargar el archivo original",
   "bankStatementPeriod": "{account} · {from} – {to}",
@@ -4491,6 +4781,13 @@
       }
     }
   },
+  "bookingUseBeyond": "{count, plural, one{1 media jornada más allá del plan} other{{count} medias jornadas más allá del plan}}",
+  "bookingUseCarnet": "Usa {taken} de {left, plural, one{{left} media jornada del bono} other{{left} medias jornadas del bono}}",
+  "bookingUseCharged": "Fuera del plan: {amount}",
+  "bookingUseGranted": "Usa {taken} de {left, plural, one{{left} media jornada extra} other{{left} medias jornadas extra}}",
+  "bookingUseNone": "No usa ninguna media jornada más",
+  "bookingUsePlan": "Dentro del plan: {used} de {included, plural, one{{included} media jornada usada} other{{included} medias jornadas usadas}}",
+  "bookingUseRefusedOfMember": "Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro.",
   "bookingWalkUpTodayError": "Un check-in espontáneo debe empezar hoy.",
   "booksApplyFrom": "Aplicar las cuentas desde el {day}",
   "booksExportYear": "Archivos de {year}",
@@ -5141,11 +5438,28 @@
     "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Nombre",
+  "carnetNeverEnds": "no caduca",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "El carnet no se guardó. Inténtelo de nuevo.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Vender un bono",
+  "carnetSellChoose": "Elija un bono",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Vender por {price}",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "carnetSold": "Bono vendido — cobrado una vez en la factura del mes.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} media jornada · {price}} other{{halfDays} medias jornadas · {price}}}",
   "carnetValidMonths": "{months, plural, one{válido {months} mes} other{válido {months} meses}}",
@@ -5156,6 +5470,15 @@
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Aún no hay bonos.",
+  "carnetsNoneToSell": "No hay ningún bono que vender. Los bonos se configuran en la página «{page}».",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "carnetsTitle": "Bonos",
   "cashHubInOut": "Entradas y salidas por mes",
   "cashHubToPay": "Por pagar",
@@ -5559,9 +5882,11 @@
   "consentWhoBodyPublic": "Un perfil público está desactivado hasta que lo publica: entonces cualquiera con el enlace lee su nombre, su profesión y su biografía — nunca sus datos de contacto, su presencia ni sus espacios — hasta que lo retire. Ajustes → Privacidad y datos nombra a las personas y lista quién miró realmente.",
   "consentWhoTitle": "Quién puede ver qué",
   "consumptionAdd": "Añadir consumo",
+  "consumptionAddFor": "Añadir {price}",
   "consumptionAddForMember": "Añadir servicio para {name}",
+  "consumptionChooseService": "Elija un servicio",
   "consumptionNoServices": "No hay servicios activos que registrar.",
-  "consumptionPeriodLabel": "Período de facturación (AAAA-MM)",
+  "consumptionOtherMonth": "Otro mes",
   "consumptionRecorded": "Consumo registrado — pendiente de confirmación.",
   "consumptionRefusedInactive": "Este servicio ya no se ofrece. No se registró nada.",
   "consumptionRefusedPeriod": "El periodo de facturación debe ser un mes (AAAA-MM). No se registró nada.",
@@ -15212,6 +15537,7 @@
     }
   },
   "kioskBlockedContactHint": "Ocupado por {name} — puede escribirle desde la aplicación en su teléfono.",
+  "kioskBookedWaits": "Reservado. La empresa aún debe decidirlo.",
   "kioskCheckIn": "Registrarse",
   "kioskCheckInRightAway": "Registrarse ahora mismo",
   "@kioskCheckInRightAway": {
@@ -18028,6 +18354,9 @@
   "myReservationsUnnamedPlace": "(sitio sin nombre)",
   "myReservationsUnsupported": "Este servidor aún no lista las reservas para el espacio personal.",
   "myReservationsView": "Ver",
+  "mySessionFeesIntro": "Las liquidaciones confirmadas de las sesiones que usted ha dado, con el mes más reciente primero.",
+  "mySessionFeesNone": "Todavía no se ha confirmado ninguna liquidación de sus honorarios.",
+  "mySessionFeesTitle": "Mis honorarios",
   "mySessionsSourceFailed": "No se han podido leer las clases de {source}.",
   "@mySessionsSourceFailed": {
     "description": "#3634 in Me's list, under Classes: the classes of one connected business (or app) could not be read; Try again follows",
@@ -18121,26 +18450,58 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Sus condiciones se aplican desde {month}.",
+  "negotiationAddService": "Añadir un servicio",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "Mis precios negociados",
   "negotiationDefaultColumn": "Tarifa",
   "negotiationDiscount": "Descuento en suplementos",
   "negotiationFee": "Cuota mensual",
-  "negotiationItems": "Servicios y paquetes",
-  "negotiationItemsHint": "Un precio unitario para este miembro; vacío mantiene el catálogo.",
   "negotiationKeepCurrent": "Mantener la actual",
   "negotiationMineColumn": "Las mías",
+  "negotiationNewDiscount": "Descuento nuevo",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "Precio nuevo",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "La propuesta no se ha enviado. Sigue valiendo lo acordado.",
+  "negotiationNothingDiffers": "Todavía nada difiere de la tarifa.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Ahora {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationOccupation": "Ocupación",
   "negotiationOccupationHint": "La parte de días abiertos incluida cada mes; se aplica al miembro una vez validada.",
   "negotiationOnTariff": "Está en la tarifa del espacio.",
   "negotiationOverage": "Exceso por medio día",
   "negotiationPending": "Unas condiciones esperan validación.",
   "negotiationPendingBadge": "pendiente de validación",
-  "negotiationProposeHint": "Deje un campo vacío para mantener la tarifa. Las condiciones pasan por validación antes de aplicarse.",
+  "negotiationProposeHint": "Solo se propone lo que difiere de la tarifa. Las condiciones pasan por validación antes de aplicarse.",
   "negotiationProposeTitle": "Negociación de precios",
   "negotiationProposed": "Condiciones propuestas — pendientes de validación.",
   "negotiationReadOnly": "Solo lectura",
   "negotiationSubmit": "Proponer para validación",
+  "negotiationTariff": "Tarifa {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationWhoCanSee": "Quién puede verlo",
   "newConversationNoMembers": "Aún no hay nadie más.",
   "@newConversationNoMembers": {
@@ -22190,6 +22551,15 @@
   "refusalSessionGiveBackRevoked": "Este bono se ha retirado: no se puede devolver ninguna sesión en él.",
   "refusalSessionGiveBackUpcoming": "Esta reserva aún no ha tenido lugar: cancélela en su lugar, lo que devuelve su sesión.",
   "refusalSessionGuestPurchaseOff": "Este negocio solo vende sus bonos a sus clientes.",
+  "refusalSessionLeadTeacher": "Una clase la dirige un docente. Ponga a un docente en primer lugar.",
+  "refusalSessionLeaderAppointment": "Una cita la da una sola persona.",
+  "refusalSessionLeaderNotActive": "Una de las personas nombradas no está activa aquí. Elija a otra persona.",
+  "refusalSessionLeaderService": "Uno de los docentes no da este servicio. Añádaselo, o nómbrelo organizador.",
+  "refusalSessionLeaderTaken": "Una de las personas que dirigen esta clase ya está ocupada a esa hora.",
+  "refusalSessionLeaderTwice": "Hay una persona nombrada dos veces. Nombre una sola vez a cada responsable de la clase.",
+  "refusalSessionLeaderUnknown": "Esta persona no enseña en esta sesión.",
+  "refusalSessionLeadersFrozen": "Esta sesión ha terminado. Quienes la dirigieron ya no cambian.",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Aquí una sola persona puede dirigir una clase.} other{Aquí pueden dirigir una clase {count} personas como máximo.}}",
   "refusalSessionMemberLink": "Un profesional se vincula a un miembro desde la ficha del miembro.",
   "refusalSessionNoRoom": "No hay ninguna sala libre a esa hora.",
   "@refusalSessionNoRoom": {
@@ -22208,6 +22578,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Solo puede reservar sus propias citas.",
+  "refusalSessionPlacesBooked": "{count, plural, one{Ya hay una plaza reservada en esa fecha. Indique al menos una plaza.} other{Ya hay {count} plazas reservadas en esa fecha. Indique al menos esas.}}",
   "refusalSessionPractitionerBusy": "Este profesional no está libre a esa hora.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"
@@ -24876,12 +25247,11 @@
   "sellerFactsTitle": "Lo que sus facturas deben indicar",
   "sellerFactsVatIdFormat": "Esto no parece un número de IVA: compruebe las letras y las cifras.",
   "seriesBookedCount": "{count, plural, one{1 reserva creada} other{{count} reservas creadas}}",
-  "seriesPreviewAllowanceBasis": "Cada fecha se descuenta del bono de su propio mes.",
+  "seriesPreviewAllowanceBasis": "Cada fecha cuenta en su propio mes.",
   "seriesPreviewBookOthers": "{count, plural, one{Reservar la otra fecha} other{Reservar las otras {count} fechas}}",
   "seriesPreviewCount": "{count, plural, =0{No se reservará ninguna fecha} one{Se reservará 1 fecha} other{Se reservarán {count} fechas}}",
   "seriesPreviewFailing": "Estas fechas no se pueden reservar:",
   "seriesPreviewLoading": "Comprobando qué fechas se pueden reservar…",
-  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no quedan medias jornadas en su bono} one{queda 1 media jornada en su bono} other{quedan {count} medias jornadas en su bono}}",
   "seriesPreviewNone": "Ninguna de estas fechas se puede reservar.",
   "seriesPreviewUnavailable": "No se han podido comprobar las fechas en este momento. Se comprobarán de nuevo al reservar.",
   "seriesSkippedTitle": "Omitidas (ya ocupadas):",
@@ -25328,6 +25698,111 @@
   "sessionEngagementWaitingTitle": "Sesiones a la espera de un vínculo",
   "sessionEngagementsHint": "Cómo trabaja esta persona para el negocio. Pueden correr varios a la vez, cada uno con sus fechas.",
   "sessionEngagementsTitle": "Vínculos",
+  "sessionFeeAddAdjustment": "Añadir un ajuste",
+  "sessionFeeAdjustment": "Ajuste",
+  "sessionFeeAdjustmentHelper": "Con el signo menos se descuenta.",
+  "sessionFeeAmount": "Importe",
+  "sessionFeeAmountMissing": "Introduzca un importe distinto de cero.",
+  "sessionFeeAttendance": "{attended, plural, one{{attended} asistente} other{{attended} asistentes}} · {booked, plural, one{{booked} inscrito} other{{booked} inscritos}}",
+  "sessionFeeBasisHour": "Por hora",
+  "sessionFeeBasisSession": "Por sesión",
+  "sessionFeeBillAgain": "Crear el cargo de nuevo",
+  "sessionFeeBillEvidence": "La factura {number} del proveedor queda adjunta.",
+  "sessionFeeBillGenerated": "Por un cargo de {amount} creado por la empresa. Es su propio registro, no una factura del profesor.",
+  "sessionFeeBillInvoice": "Por la factura {number} del proveedor, de {amount}.",
+  "sessionFeeBillNoNumber": "Factura sin número",
+  "sessionFeeBillOpen": "Abrir el cargo",
+  "sessionFeeBillRejectedAwaits": "La factura se rechazó o se retiró. Vincule otra.",
+  "sessionFeeBillTitle": "Cómo se debe",
+  "sessionFeeCalledOff": "Anulada",
+  "sessionFeeChange": "Cambiar los honorarios",
+  "sessionFeeConfirm": "Confirmar la liquidación",
+  "sessionFeeConfirmAwaits": "No se crea ningún cargo. Se deben {amount} cuando se vincule la factura del proveedor.",
+  "sessionFeeConfirmFinal": "Después las líneas ya no cambian y cada profesor lee las suyas.",
+  "sessionFeeConfirmLinked": "La factura vinculada de {amount} es el cargo. No se crea otro.",
+  "sessionFeeConfirmMakesBill": "Se crea un cargo de {amount}. Una segunda persona lo aprueba y solo entonces se debe.",
+  "sessionFeeConfirmNothing": "No se debe nada, así que no se crea ningún cargo.",
+  "sessionFeeConfirmOpen": "{count, plural, one{1 sesión queda pendiente y va en la siguiente liquidación.} other{{count} sesiones quedan pendientes y van en la siguiente liquidación.}}",
+  "sessionFeeConfirmRunning": "El mes no ha terminado: se puede confirmar desde el {day}.",
+  "sessionFeeConfirmTitle": "¿Confirmar esta liquidación de honorarios?",
+  "sessionFeeCorrect": "Corregir una sesión anterior",
+  "sessionFeeCorrectFee": "Honorarios correctos",
+  "sessionFeeCorrectFeeMissing": "Introduzca los honorarios, cero o más.",
+  "sessionFeeCorrectHint": "La liquidación confirmada queda como está. El importe que falta o sobra figura en esta.",
+  "sessionFeeCorrectSession": "Sesión",
+  "sessionFeeCorrectSessionMissing": "Elija la sesión.",
+  "sessionFeeCorrection": "Corrección del {day}",
+  "sessionFeeDifferenceAccept": "Aceptar {amount}",
+  "sessionFeeDifferenceAccepted": "Diferencia aceptada con la liquidación: {amount}",
+  "sessionFeeDifferenceAmount": "Diferencia",
+  "sessionFeeDifferenceBack": "Volver",
+  "sessionFeeDifferenceHint": "Si la acepta, se debe la factura. Si no, nada cambia.",
+  "sessionFeeDifferenceInvoice": "Factura",
+  "sessionFeeDifferenceOpen": "La factura vinculada es de {invoice} y la liquidación de {statement}: una diferencia de {difference} que nadie ha aceptado.",
+  "sessionFeeDifferenceStatement": "Liquidación",
+  "sessionFeeDifferenceTitle": "Los importes difieren",
+  "sessionFeeDifferenceWays": "Corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.",
+  "sessionFeeEnd": "Terminar los honorarios",
+  "sessionFeeEndHint": "Una liquidación confirmada usó estos honorarios hasta el {day}. Puede terminarlos y fijar otros a partir de entonces.",
+  "sessionFeeEveryService": "Todos los servicios",
+  "sessionFeeFrom": "desde el {day}",
+  "sessionFeeFromTo": "del {from} al {until}",
+  "sessionFeeLabel": "Motivo",
+  "sessionFeeLabelMissing": "Indique el motivo.",
+  "sessionFeeLastDayHint": "Déjelo vacío mientras sigan vigentes.",
+  "sessionFeeLateCancelled": "{count, plural, one{1 cancelación tardía} other{{count} cancelaciones tardías}}",
+  "sessionFeeLink": "Vincular la factura del proveedor",
+  "sessionFeeLinkNone": "No hay ninguna factura de este proveedor disponible. Regístrela antes en las compras.",
+  "sessionFeeLinkTitle": "¿Qué factura es de estos honorarios?",
+  "sessionFeeMinutes": "{minutes} min",
+  "sessionFeeMoved": "La liquidación ha cambiado desde que la leyó. El total era {before} y ahora es {after}. Revísela y vuelva a intentarlo.",
+  "sessionFeeMovedAdded": "Nuevo: {line}",
+  "sessionFeeMovedChanged": "Cambiado: {line}",
+  "sessionFeeMovedGone": "Quitado: {line}",
+  "sessionFeeMovedShort": "La liquidación ha cambiado. Revísela e inténtelo de nuevo.",
+  "sessionFeeNoneYet": "Aún no hay liquidación de {month}. Recoge cada sesión impartida por los profesores, con sus honorarios.",
+  "sessionFeeOpenRoster": "Abrir la asistencia",
+  "sessionFeeOpenTeachers": "Abrir los profesores",
+  "sessionFeePerHour": "{amount} por hora",
+  "sessionFeePerSession": "{amount} por sesión",
+  "sessionFeePropose": "Preparar la liquidación",
+  "sessionFeeRuleEnd": "El último día no es anterior al primero ni a un día ya liquidado.",
+  "sessionFeeRuleStart": "Elija el primer día.",
+  "sessionFeeRulesNone": "No hay honorarios fijados. Hasta entonces las sesiones quedan pendientes en la liquidación.",
+  "sessionFeeRulesTitle": "Honorarios",
+  "sessionFeeSet": "Fijar honorarios",
+  "sessionFeeSettleAttendance": "La asistencia no está cerrada.",
+  "sessionFeeSettleEngagement": "Falta indicar con qué relación se impartió.",
+  "sessionFeeSettleGivenAs": "Impartida como: {kind}",
+  "sessionFeeSettleHint": "Aún no están en esta liquidación. Resuélvalas ahora o déjelas para la siguiente.",
+  "sessionFeeSettleNoChoice": "Ninguna relación de este profesor cubre ese día. Añada una en su ficha.",
+  "sessionFeeSettleOther": "Falta algo que esta versión de la aplicación no sabe nombrar. Actualice la aplicación.",
+  "sessionFeeSettleRule": "No hay honorarios fijados para ese día.",
+  "sessionFeeSettleStaff": "Lo resuelve quien gestiona las sesiones.",
+  "sessionFeeSettleTitle": "Sesiones por resolver",
+  "sessionFeeStandingApproved": "Confirmada, cargo aprobado",
+  "sessionFeeStandingAwaiting": "Confirmada, se espera la factura",
+  "sessionFeeStandingNone": "Aún sin liquidación",
+  "sessionFeeStandingNothingOwed": "Confirmada, nada que pagar",
+  "sessionFeeStandingProposed": "Propuesta",
+  "sessionFeeStandingRejected": "Confirmada, cargo rechazado",
+  "sessionFeeStandingToApprove": "Confirmada, cargo por aprobar",
+  "sessionFeeStatementTitle": "{supplier} · {month}",
+  "sessionFeeSupplierLines": "Sin profesor concreto",
+  "sessionFeeTakeBack": "Retirar",
+  "sessionFeeTeacher": "Profesor",
+  "sessionFeeUnanswered": "No llegó respuesta. Inténtelo de nuevo: nada se hace dos veces.",
+  "sessionFeeUnlinked": "{count, plural, one{1 factura de este proveedor no pertenece a ninguna liquidación. Si es de estos honorarios, vincúlela antes para no deberlos dos veces.} other{{count} facturas de este proveedor no pertenecen a ninguna liquidación. Si una es de estos honorarios, vincúlela antes para no deberlos dos veces.}}",
+  "sessionFeeUnlinkedUnread": "No se han podido leer las facturas de este proveedor. Compruebe en las compras que ninguna sea de estos honorarios, para no deberlos dos veces.",
+  "sessionFeeUpdate": "Actualizar",
+  "sessionFeesEmpty": "Ningún profesor está contratado a través de un proveedor. Indíquelo en la ficha del profesor, donde consta cómo trabaja para usted.",
+  "sessionFeesIntro": "Lo que la empresa debe a sus profesores autónomos por un mes: una liquidación por proveedor.",
+  "sessionFeesNextMonth": "Mes siguiente",
+  "sessionFeesPreviousMonth": "Mes anterior",
+  "sessionFeesState": "Estado",
+  "sessionFeesTeachers": "Profesores",
+  "sessionFeesTitle": "Liquidaciones de honorarios",
+  "sessionFeesToSettleColumn": "Por resolver",
   "sessionHeldEnded": "Terminó el {date}",
   "@sessionHeldEnded": {
     "description": "#3633 what I hold",
@@ -26509,6 +26984,7 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Docentes y organizadores juntos. Con 1, el docente está solo.",
   "settingHintSessionsMaxPlacesPerPerson": "Cuántas clases próximas puede tener una persona a la vez. 0 no fija límite.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -26889,6 +27365,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsMaxLeaders": "Responsables por clase como máximo",
   "settingLabelSessionsMaxPlacesPerPerson": "Clases: plazas por persona",
   "@settingLabelSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -33668,9 +34145,8 @@
       }
     }
   },
-  "uxBookingAllowanceLeft": "{count, plural, =0{No quedan medias jornadas en su bono este mes} one{Queda 1 media jornada en su bono este mes} other{Quedan {count} medias jornadas en su bono este mes}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No quedan medias jornadas en el bono este mes} one{Queda 1 media jornada en el bono este mes} other{Quedan {count} medias jornadas en el bono este mes}}",
-  "uxBookingChargePending": "El importe y el uso de la cuota dependen del plan del miembro y se liquidan en el extracto.",
+  "uxBookingChargePending": "Lo que se cobra depende del plan del miembro y figura en el extracto.",
   "uxBookingCheckInHelp": "Marcar también mi presencia al confirmar esta reserva.",
   "uxBookingFor": "Reserva para",
   "uxBookingModeDropsRepeat": "Registrarse ahora reserva solo el intervalo actual; la repetición no se conserva.",

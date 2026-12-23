@@ -290,6 +290,8 @@ abstract final class SettingDefaults {
   static const String sessionsKeptDepositTreatment = '';
   /// `sessions.late_cancel_cost`
   static const String sessionsLateCancelCost = 'credit';
+  /// `sessions.max_leaders`
+  static const int sessionsMaxLeaders = 6;
   /// `sessions.max_places_per_person`
   static const int sessionsMaxPlacesPerPerson = 0;
   /// `sessions.min_participants`

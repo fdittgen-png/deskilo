@@ -18,6 +18,9 @@ import 'task_surface.dart';
 /// the form in a state of its own, so they exist only while the form is shown. The reads belong to the sheet: closed
 /// while they run, nothing listens to them any more.
 ///
+/// [ownFrame]: what [builder] makes has a title, a margin and buttons of its own (an `AppFormSheet`); the frame of this
+/// task then stands only while it reads.
+///
 /// Try again repeats only what failed. Once the form stands it stays, whatever is read again behind it.
 Future<R?> showReadTask<R>(
   BuildContext context, {
@@ -25,6 +28,7 @@ Future<R?> showReadTask<R>(
   required String title,
   required List<ProviderBase<AsyncValue<Object?>>> reads,
   required Widget Function(BuildContext context, WidgetRef ref) builder,
+  bool ownFrame = false,
 }) {
   final container = ProviderScope.containerOf(context, listen: false);
   return showTask<R>(
@@ -32,18 +36,19 @@ Future<R?> showReadTask<R>(
     size: size,
     builder: (_) => UncontrolledProviderScope(
       container: container,
-      child: _ReadTask(title: title, reads: reads, builder: builder),
+      child: _ReadTask(title: title, reads: reads, builder: builder, ownFrame: ownFrame),
     ),
   );
 }
 
 /// What [showReadTask] puts on its surface.
 class _ReadTask extends ConsumerStatefulWidget {
-  const _ReadTask({required this.title, required this.reads, required this.builder});
+  const _ReadTask({required this.title, required this.reads, required this.builder, required this.ownFrame});
 
   final String title;
   final List<ProviderBase<AsyncValue<Object?>>> reads;
   final Widget Function(BuildContext context, WidgetRef ref) builder;
+  final bool ownFrame;
 
   @override
   ConsumerState<_ReadTask> createState() => _ReadTaskState();
@@ -59,6 +64,7 @@ class _ReadTaskState extends ConsumerState<_ReadTask> {
     // An answer from before that is being read again is waited out: a form starts from what holds now.
     _filled = _filled || answers.every((a) => a.value.hasValue && !a.value.isLoading && !a.value.hasError);
     final failed = [for (final a in answers) if (a.value.hasError && !a.value.isLoading) a];
+    if (_filled && widget.ownFrame) return widget.builder(context, ref);
     return ReadTaskFrame(
       title: widget.title,
       child: _filled

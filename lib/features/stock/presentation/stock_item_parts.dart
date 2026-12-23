@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
 import '../../../core/ui/kit/kit_metrics.dart';
 import '../../money/domain/service_item.dart';
@@ -179,7 +180,7 @@ class StockItemSuppliersSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final key = (workspaceId: workspaceId, itemId: row.itemId);
-    final read = ref.watch(stockItemMappingsProvider(key));
+    final read = ref.watch(stockItemMappingsProvider(key)).settledRead;
     return StockItemSection(
       key: const ValueKey('stock-item-section-suppliers'),
       title: l10n.stockItemSectionSuppliers,

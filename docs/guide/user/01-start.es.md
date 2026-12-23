@@ -353,6 +353,23 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Véase también:** [Mantener sus espacios en orden](help:user.me.organise)
 
+<!-- anchor: user.sessions.my-fees -->
+### Mis honorarios
+
+**Público:** Miembro
+
+Un profesional independiente lee aquí lo que le han reportado sus sesiones de un mes, en cuanto la empresa ha confirmado la liquidación.
+
+**Pasos**
+
+1. En **Yo**, abra el **Calendario** y toque **Mis honorarios** arriba. El botón aparece cuando se confirma una liquidación con sus sesiones.
+2. Lea cada mes, el más reciente primero: cada sesión con su día, servicio, minutos, asistencia, tarifa y honorarios, y el total. Una sesión anulada figura a 0. Los ajustes y las correcciones indican a qué se deben.
+
+**Conviene saber**
+
+- Usted lee solo sus propias líneas: nada de otro profesional ni ninguna cifra de la empresa.
+- Si algo no es correcto, dígaselo a la empresa. Un mes confirmado no cambia: la corrección figura en la siguiente liquidación.
+
 <!-- anchor: user.profile.profiles -->
 ### Perfiles: una cuenta, varios espacios
 

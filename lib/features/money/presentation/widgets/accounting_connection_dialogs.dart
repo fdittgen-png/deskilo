@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -114,14 +116,10 @@ class _MappingsView extends ConsumerWidget {
     }
     final c = loaded.value?.where((x) => x.id == connectionId).firstOrNull;
     if (c == null) return const LoadingView();
-    final choices = ref
-            .watch(
-              accountingMapChoicesProvider((
-                workspaceId: workspaceId,
-                issuerSiteId: c.issuerSiteId,
-              )),
-            )
-            .value ??
+    final read = ref.watch(accountingMapChoicesProvider((workspaceId: workspaceId, issuerSiteId: c.issuerSiteId)));
+    // read again with every change of the records: the choices stay meanwhile, unless the app is filmed
+    final shown = ref.watch(keepsShownPeopleProvider) ? read : read.settledRead;
+    final choices = shown.value ??
         const AccountingMapChoices(); // empty-ok: a record not read is named by its key, never offered
     Future<void> edit([AccountingMap? map]) async {
       final saved = await showTask<bool>(
@@ -309,14 +307,10 @@ class _MapDialogState extends ConsumerState<_MapDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final choices = ref
-            .watch(
-              accountingMapChoicesProvider((
-                workspaceId: widget.workspaceId,
-                issuerSiteId: widget.issuerSiteId,
-              )),
-            )
-            .value ??
+    final read = ref.watch(accountingMapChoicesProvider((workspaceId: widget.workspaceId, issuerSiteId: widget.issuerSiteId)));
+    // read again with every change of the records: the choices stay meanwhile, unless the app is filmed
+    final shown = ref.watch(keepsShownPeopleProvider) ? read : read.settledRead;
+    final choices = shown.value ??
         const AccountingMapChoices(); // empty-ok: nothing is offered until the records are read
     final editing = widget.map != null;
     final picked = choices.find(_kind, _localId)?.localId;

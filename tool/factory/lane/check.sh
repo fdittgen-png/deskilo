@@ -19,6 +19,8 @@
 # Exit: 0 green; 1 red; 2 wrong use; 4 generated files were rebuilt: commit them and run it again; 6 in CI;
 # 75 no verdict: the memory guard stopped the tests or the analyzer, and nothing else is red.
 # EDIT RULE: never rewrite this file in place; write a copy, check it with bash -n, and mv it over this file.
+# zsh hands a list of files on as one word, so a call as "zsh check.sh" goes on in bash.
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 set -u
 T=$HOME/.claude/lane-tools
 [[ -f tool/preflight.dart ]] || { echo "check: run it from a DesKilo worktree" >&2; exit 2; }

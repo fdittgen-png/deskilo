@@ -353,6 +353,23 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](help:user.me.organise)
 
+<!-- anchor: user.sessions.my-fees -->
+### Mes honoraires
+
+**Public:** Membre
+
+Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rapporté, dès que l'entreprise a confirmé le relevé.
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez l'**Agenda** et touchez **Mes honoraires** en haut. Le bouton apparaît dès qu'un relevé avec vos séances est confirmé.
+2. Lisez chaque mois, le plus récent en premier : chaque séance avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires, puis le total. Une séance annulée figure à 0. Les ajustements et les corrections indiquent leur raison.
+
+**Bon à savoir**
+
+- Vous ne lisez que vos propres lignes : rien d'un autre intervenant, ni aucun chiffre de l'entreprise.
+- Si quelque chose est inexact, dites-le à l'entreprise. Un mois confirmé ne change pas : la correction figure sur le relevé suivant.
+
 <!-- anchor: user.profile.profiles -->
 ### Profils : un compte, plusieurs espaces
 

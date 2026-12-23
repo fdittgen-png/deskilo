@@ -3,6 +3,8 @@
 // The bank movements as the pages show them while the app is being filmed, and the one place a page takes a movement's
 // text from. Everything here runs after the matching, which reads the bank's own words: what a page suggests does not
 // depend on filming, and nothing made here is stored, imported or exported.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/text/collation.dart';
 import '../application/bank_import_preview.dart';
@@ -19,8 +21,21 @@ abstract final class BankMovementWords {
     if (line.reference.isNotEmpty) line.reference else if (line.remittance.isNotEmpty) line.remittance,
   ];
 
+  /// Everything the bank said of [line], each on its own: the other party, the reference and the text.
+  static List<String> all(StoredBankLine line) => [
+    for (final words in [line.counterpartyName, line.reference, line.remittance])
+      if (words.isNotEmpty) words,
+  ];
+
   /// What names the movement [line] of a file: the other party, else the remittance text.
   static String ofFile(BankLine line) => line.counterpartyName.isNotEmpty ? line.counterpartyName : line.remittance;
+
+  /// What the bank wrote on the movement [line] of a file beside [ofFile]: the reference and the text, each on its own.
+  /// A label that only puts the kind of the movement before the other party says nothing more and is left out.
+  static List<String> besideFile(BankLine line) => [
+    for (final words in [line.reference, line.remittance])
+      if (words.isNotEmpty && words != ofFile(line) && !(line.kind != null && words.endsWith(ofFile(line)))) words,
+  ];
 
   /// The other party of [line], a movement offered beside another one; none when the bank named nobody.
   static List<String> ofPair(BankPairLine line) => [if (line.counterpartyName.isNotEmpty) line.counterpartyName];
@@ -35,11 +50,36 @@ String _partyKey(String account, String name) {
 /// The key of a person known by [name] alone.
 String _nameKey(String name) => 'name:${foldForSearch(name.trim().replaceAll(RegExp(r'\s+'), ' '))}';
 
+/// The supplier key of the other party of a movement by what the bank says of it, from [recordingSupplierParties] and
+/// what the movements [parties] add: an account that stands beside a supplier's name once is that supplier's everywhere.
+Map<String, String> _supplierParties(Map<String, String> suppliers, Iterable<({String account, String name})> parties) => {
+  ...suppliers,
+  for (final p in parties) _partyKey(p.account, p.name): ?suppliers[_nameKey(p.name)],
+};
+
+/// The key of the other party [account] and [name] of a movement: the supplier [suppliers] knows it as, else its own.
+String _keyOfParty(Map<String, String> suppliers, String account, String name) {
+  final party = _partyKey(account, name);
+  return suppliers[_nameKey(name)] ?? suppliers[party] ?? party;
+}
+
+/// What the invented name of each of [suppliers] is made from, by the name the bank writes: a movement of a supplier
+/// then has the name of the supplier's own page. [keys] is supplier id → key.
+Map<String, String> recordingSupplierParties(Iterable<Supplier> suppliers, Map<String, String> keys) => {
+  for (final s in suppliers)
+    if (s.name.trim().isNotEmpty) _nameKey(s.name): keys[s.id] ?? s.id,
+};
+
+/// The key of somebody a document knows by [name] alone: the supplier of that name in [suppliers], which is
+/// [recordingSupplierParties], else the name itself, so that one sender keeps one invented name.
+String recordingPartyKey(Map<String, String> suppliers, String name) => _keyOfParty(suppliers, '', name);
+
 /// The people of a set of movements read together: a name that stands in several places of them, as the other party and
 /// as the payee of a payment, is one person.
 class _RecordedPeople {
-  _RecordedPeople(List<StoredBankLine> lines, Iterable<OpenInvoice> open, this._memberOfInvoice)
-    : _open = {for (final i in open) i.id: i.memberId} {
+  _RecordedPeople(List<StoredBankLine> lines, Iterable<OpenInvoice> open, this._memberOfInvoice, Map<String, String> suppliers)
+    : _open = {for (final i in open) i.id: i.memberId},
+      _suppliers = _supplierParties(suppliers, [for (final l in lines) (account: l.counterpartyIban, name: l.counterpartyName)]) {
     for (final line in lines) {
       final key = _byLine[line.id] = keyOf(line);
       if (line.counterpartyName.trim().isNotEmpty) _byName.putIfAbsent(_nameKey(line.counterpartyName), () => key);
@@ -48,6 +88,7 @@ class _RecordedPeople {
 
   final Map<String, String> _open;
   final Map<String, String> _memberOfInvoice;
+  final Map<String, String> _suppliers;
   final _byLine = <String, String>{};
   final _byName = <String, String>{};
 
@@ -58,7 +99,7 @@ class _RecordedPeople {
   };
 
   /// The key of the other party of [line]: the member it is attached to, by a payment or an invoice, as in the lists of
-  /// names; else its account, else its name.
+  /// names; else the supplier it is; else its account, else its name.
   String keyOf(StoredBankLine line) {
     for (final member in [
       line.paymentMemberId,
@@ -68,13 +109,13 @@ class _RecordedPeople {
     ]) {
       if (member != null && member.isNotEmpty) return member;
     }
-    return _partyKey(line.counterpartyIban, line.counterpartyName);
+    return _keyOfParty(_suppliers, line.counterpartyIban, line.counterpartyName);
   }
 
   /// The invented name of somebody known by [real] alone; [lineId] is the movement that names them, if it is one.
   String named(String real, {String? lineId}) {
     final key = _nameKey(real);
-    return recordingName(_byLine[lineId] ?? _byName[key] ?? key, real);
+    return recordingName(_byLine[lineId] ?? _suppliers[key] ?? _byName[key] ?? key, real);
   }
 }
 
@@ -136,6 +177,7 @@ StoredBankLine _recordedLine(StoredBankLine line, _RecordedPeople people) {
     expectedCandidates: [for (final e in line.expectedCandidates) _recordedExpected(e, people)],
     allocations: line.allocations,
     creditLeftCents: line.creditLeftCents,
+    refund: line.refund,
   );
 }
 
@@ -216,12 +258,17 @@ BankMatchSuggestion? _recordedSuggestion(BankMatchSuggestion? s) =>
     s == null ? null : BankMatchSuggestion(_recordedInvoice(s.invoice), s.basis);
 
 /// The matched list [work] as a recording may show it: the same movements with the same suggestions, everybody in them
-/// replaced. [memberOfInvoice] is who each invoice bills, for a movement whose invoice is no longer open.
+/// replaced. [memberOfInvoice] is who each invoice bills, for a movement whose invoice is no longer open; [suppliers] is
+/// [recordingSupplierParties].
 ///
 /// A bill recorded from a movement starts with its amount and day alone: its text would be saved, so neither the
 /// bank's words nor invented ones stand in it.
-BankWorkList recordingBankWork(BankWorkList work, {Map<String, String> memberOfInvoice = const {}}) {
-  final people = _RecordedPeople([for (final i in work.items) i.line], work.open, memberOfInvoice);
+BankWorkList recordingBankWork(
+  BankWorkList work, {
+  Map<String, String> memberOfInvoice = const {},
+  Map<String, String> suppliers = const {},
+}) {
+  final people = _RecordedPeople([for (final i in work.items) i.line], work.open, memberOfInvoice, suppliers);
   BankWorkItem shown(BankWorkItem item) {
     final bill = item.suggestedBill;
     final proposal = item.billProposal;
@@ -240,23 +287,28 @@ BankWorkList recordingBankWork(BankWorkList work, {Map<String, String> memberOfI
 }
 
 /// The [preview] of a file as a recording may show it: what it proposes and already holds is what was found in the
-/// file; what is imported is the file, never this.
-BankImportPreview recordingBankPreview(BankImportPreview preview) => BankImportPreview(
-  statement: preview.statement,
-  account: preview.account,
-  lines: [
-    for (final l in preview.lines)
-      BankPreviewLine(
-        _recordedFileLine(l.line),
-        proposal: _recordedSuggestion(l.proposal),
-        alreadyImported: l.alreadyImported,
-      ),
-  ],
-);
+/// file; what is imported is the file, never this. [suppliers] is [recordingSupplierParties].
+BankImportPreview recordingBankPreview(BankImportPreview preview, {Map<String, String> suppliers = const {}}) {
+  final known = _supplierParties(suppliers, [
+    for (final l in preview.lines) (account: l.line.counterpartyIban, name: l.line.counterpartyName),
+  ]);
+  return BankImportPreview(
+    statement: preview.statement,
+    account: preview.account,
+    lines: [
+      for (final l in preview.lines)
+        BankPreviewLine(
+          _recordedFileLine(l.line, known),
+          proposal: _recordedSuggestion(l.proposal),
+          alreadyImported: l.alreadyImported,
+        ),
+    ],
+  );
+}
 
 /// The movement [l] of a file with its texts replaced, its other party under the name the imported movement gets.
-BankLine _recordedFileLine(BankLine l) {
-  final party = _partyKey(l.counterpartyIban, l.counterpartyName);
+BankLine _recordedFileLine(BankLine l, Map<String, String> suppliers) {
+  final party = _keyOfParty(suppliers, l.counterpartyIban, l.counterpartyName);
   return BankLine(
     position: l.position,
     bookingDate: l.bookingDate,
@@ -273,15 +325,15 @@ BankLine _recordedFileLine(BankLine l) {
   );
 }
 
-/// The bank lines of a purchase as a recording may show them.
-PurchaseBankLines recordingPurchaseBankLines(PurchaseBankLines lines) {
+/// The bank lines of a purchase as a recording may show them; [suppliers] is [recordingSupplierParties].
+PurchaseBankLines recordingPurchaseBankLines(PurchaseBankLines lines, {Map<String, String> suppliers = const {}}) {
   PurchaseBankLine shown(PurchaseBankLine l) => PurchaseBankLine(
     id: l.id,
     statementId: l.statementId,
     bookingDate: l.bookingDate,
     amountCents: l.amountCents,
     currency: l.currency,
-    counterpartyName: recordingName(_nameKey(l.counterpartyName), l.counterpartyName),
+    counterpartyName: recordingName(_keyOfParty(suppliers, '', l.counterpartyName), l.counterpartyName),
     reference: recordingReference(l.reference),
     paidCents: l.paidCents,
   );

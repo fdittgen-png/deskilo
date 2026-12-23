@@ -17,7 +17,6 @@
     "lib/features/money/presentation/invoice_followup_actions.dart::showTask>inline": 1,
     "lib/features/money/presentation/invoice_original_document.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_pdf_actions.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/invoicing/invoicing_home_screen.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoicing/reminder_queue_mail.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/orders/order_page_parts.dart::showAppDialog>_CancelDialog": 1,
     "lib/features/money/presentation/reminder_email_actions.dart::showAppDialog>inline": 2,
@@ -87,7 +86,6 @@
     "lib/features/money/presentation/widgets/bank_import_preview_flow.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/widgets/bank_line_dialogs.dart::showAppDialog>_BankUndoDialog": 1,
     "lib/features/money/presentation/widgets/bank_line_dialogs.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/widgets/bank_match_task.dart::showTask>_BankMatchTask": 1,
     "lib/features/money/presentation/widgets/bank_statements_sheet.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/bank_statements_sheet.dart::showAppSheet>inline": 1,
     "lib/features/money/presentation/widgets/billing_access_accept_dialog.dart::showAppDialog>_AcceptDialog": 1,
@@ -130,7 +128,6 @@
     "lib/features/money/presentation/widgets/lease_match_dialog.dart::showAppDialog>_MatchDialog": 1,
     "lib/features/money/presentation/widgets/line_unit_picker.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/member_billing_tiles.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/widgets/member_carnet_tile.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/member_tax_certificates.dart::showAppFormSheet>TaxExemptionCertificateDraft": 1,
     "lib/features/money/presentation/widgets/member_tax_certificates.dart::showTask>_CertificatesSheet": 1,
     "lib/features/money/presentation/widgets/move_credit_dialog.dart::showAppDialog>_MoveCreditDialog": 1,
@@ -150,7 +147,6 @@
     "lib/features/money/presentation/widgets/purchase_release_dialog.dart::showAppDialog>_ReleaseDialog": 1,
     "lib/features/money/presentation/widgets/purchase_reverse_dialog.dart::showAppDialog>_ReverseDialog": 1,
     "lib/features/money/presentation/widgets/purchases_sheet.dart::showAppSheet>_PurchaseDetailView": 2,
-    "lib/features/money/presentation/widgets/register_payment_sheet.dart::showTask>_RegisterPaymentSheet": 1,
     "lib/features/money/presentation/widgets/rented_room_dialog.dart::showTask>_RentedRoomDialog": 1,
     "lib/features/money/presentation/widgets/report_editor_dialogs.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/widgets/report_field_picker.dart::showTask>_FieldPickerSheet": 1,
@@ -172,6 +168,7 @@
   "excluded": {
     "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
     "lib/features/money/presentation/invoicing/invoice_payment_sheet.dart::showScopedFormSheet>inline": "opened from the invoice's main button Payment received and walked in test/features/money/invoice_payment_received_test.dart",
-    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
+    "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check",
+    "lib/features/money/presentation/widgets/price_negotiation_sheet.dart::showChoiceMenu>inline": "both menus that bring a row are opened by their buttons and chosen from in test/features/money/price_negotiations_test.dart"
   }
 }

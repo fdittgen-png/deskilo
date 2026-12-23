@@ -6,8 +6,10 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/roster_outbox.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
@@ -19,9 +21,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/in_memory_roster_outbox_store.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/recording_switch.dart';
 
 const _yoga = 'demo-roster-session-yoga';
 const _jade = 'demo-roster-booking-jade';
@@ -34,6 +39,9 @@ class _Flaky implements SessionRosterPort {
   final InMemorySessionRoster _inner;
   bool offline = false;
 
+  /// What reading the people of a class fails with; null, it answers.
+  Object? failure;
+
   Future<RosterAnswer> _send(Future<RosterAnswer> Function() act) =>
       offline ? Future.error(Exception('ClientException: connection closed')) : act();
 
@@ -42,7 +50,11 @@ class _Flaky implements SessionRosterPort {
       _inner.day(workspaceId, from: from, to: to, mine: mine);
 
   @override
-  Future<SessionRoster> roster(String workspaceId, String sessionId) => _inner.roster(workspaceId, sessionId);
+  Future<SessionRoster> roster(String workspaceId, String sessionId) =>
+      switch (failure) {
+        null => _inner.roster(workspaceId, sessionId),
+        final error => Future.error(error),
+      };
 
   @override
   Future<RosterAnswer> checkIn(String workspaceId, {required String requestId, required String bookingId}) =>
@@ -69,7 +81,8 @@ class _Flaky implements SessionRosterPort {
   }) => _inner.walkIn(workspaceId, requestId: requestId, sessionId: sessionId, client: client);
 }
 
-Future<_Flaky> _pump(WidgetTester tester, InMemoryRosterOutboxStore store) async {
+/// Opens the roster of the yoga class; [filming] says whether the app is being filmed, else the features decide it.
+Future<_Flaky> _pump(WidgetTester tester, InMemoryRosterOutboxStore store, {RecordingOverride? filming}) async {
   tester.view.physicalSize = const Size(1024, 1366);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -81,6 +94,7 @@ Future<_Flaky> _pump(WidgetTester tester, InMemoryRosterOutboxStore store) async
         ...standardTestOverrides(sessionRoster: port),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
         rosterOutboxStoreProvider.overrideWithValue(store),
+        ?filming?.override,
         rosterOutboxOwnerProvider.overrideWithValue(
           (ws) => RosterOutboxOwner(installation: 'host.test', account: 'user-1', workspaceId: ws),
         ),
@@ -95,6 +109,15 @@ Future<_Flaky> _pump(WidgetTester tester, InMemoryRosterOutboxStore store) async
 }
 
 Finder _key(String k) => find.byKey(ValueKey(k));
+
+/// Reads the people of the yoga class again, as coming back to the page does.
+Future<void> _readAgain(WidgetTester tester) async {
+  ProviderScope.containerOf(
+    tester.element(find.byType(Scaffold).first),
+    listen: false,
+  ).invalidate(sessionRosterProvider((workspaceId: 'ws-1', sessionId: _yoga)));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('a lost check-in waits as "not sent yet" and is sent once the connection is back', (tester) async {
@@ -138,6 +161,41 @@ void main() {
     await tester.tap(_key('roster-review-seen-$_hugo'));
     await tester.pumpAndSettle();
     expect(_key('roster-needs-review-$_hugo'), findsNothing);
+  });
+
+  testWidgets('people read before the connection went stay on the roster and can be checked in', (tester) async {
+    final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch());
+    expect(find.textContaining('Jade'), findsWidgets);
+
+    port
+      ..failure = http.ClientException('connection closed')
+      ..offline = true;
+    await _readAgain(tester);
+    expect(find.byType(ReadFailureBanner), findsWidgets);
+    expect(find.textContaining('Jade'), findsWidgets);
+    await tester.tap(_key('roster-checkin-$_jade'));
+    await tester.pumpAndSettle();
+    expect(_key('roster-not-sent-$_jade'), findsOneWidget);
+  });
+
+  testWidgets('a roster the server refuses to read again shows nobody', (tester) async {
+    final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch());
+    expect(find.textContaining('Jade'), findsWidgets);
+
+    port.failure = const PostgrestException(message: 'permission denied', code: PgCode.insufficientPrivilege);
+    await _readAgain(tester);
+    expect(find.byType(ReadFailureBanner), findsWidgets);
+    expect(find.textContaining('Jade'), findsNothing);
+  });
+
+  testWidgets('while the app is filmed a roster that cannot be read again shows nobody', (tester) async {
+    final port = await _pump(tester, InMemoryRosterOutboxStore(), filming: recordingSwitch(start: true));
+    expect(_key('roster-checkin-$_jade'), findsOneWidget);
+
+    port.failure = http.ClientException('connection closed');
+    await _readAgain(tester);
+    expect(find.byType(ReadFailureBanner), findsOneWidget);
+    expect(_key('roster-checkin-$_jade'), findsNothing);
   });
 }
 

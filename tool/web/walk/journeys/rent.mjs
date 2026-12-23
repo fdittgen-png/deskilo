@@ -4,7 +4,7 @@
 // invoice, once.
 import { fixedWords } from '../guard.mjs';
 import {
-  addCustomer, createBusiness, invoiceNumber, open, registerForVat, signIn, startOver, switchOn,
+  addCustomer, clock, createBusiness, invoiceNumber, open, pickTime, registerForVat, signIn, startOver, switchOn, typedDate,
 } from '../ways.mjs';
 
 const TENANT = 'Atelier Plume';
@@ -73,10 +73,12 @@ async function setPrice(owner, t, { place, unit, price }) {
 
 /**
  * Fills in, from the page of rooms and rentals, that the customer rents [place] for [count] times [unit]. [entry] is its
- * line in the form's list, which stands under the name of its floor. The start stays as offered, the next full hour, and
- * the end is a length: so it works at any hour, past midnight too.
+ * line in the form's list, which stands under the name of its floor. It starts with the hour that runs now: the form
+ * offers the next one, which is tomorrow's late in the evening, and rent is invoiced from its first day on. The end is a
+ * length, so it may lie past midnight.
  */
 async function typeRental(app, t, { place, entry, unit, count }) {
+  const now = clock();
   await app.tap(t('spaceRentalRentOut'));
   await app.see(t('spaceRentalPriceWaits'));
   await app.idle(); // the customers are read meanwhile
@@ -85,6 +87,9 @@ async function typeRental(app, t, { place, entry, unit, count }) {
   await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
   await app.tap(entry, { exact: true }); // the page beside the form names the same place, with its floor before it
   await app.see(t('spaceRentalTaskTitle', { place }));
+  await app.fill(t('appointmentDay'), typedDate(now.date));
+  await app.tap(t('labelWithValue', { label: t('planFromLabel'), value: '' }).trim()); // "From: 3:00 PM"
+  await pickTime(app, now.minute - now.minute % 60);
   await app.choose(t('spaceRentalLength'), unit);
   await app.fill(t('spaceRentalLengthCount'), String(count));
 }
