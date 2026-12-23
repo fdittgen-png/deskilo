@@ -101,7 +101,7 @@ class _BillDialogState extends ConsumerState<_BillDialog> {
     _gross.text = centsToMajor(p.grossCents);
     _description.text = p.description;
     _invoiceDate = (date: p.day, problem: null);
-    unawaited(ref.read(suppliersProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
+    unawaited(ref.read(suppliersAsSentProvider(widget.workspaceId).future).then((all) { // the one supplier the payee names
       final id = p.supplierAmong([for (final s in all) if (s.isActive) (id: s.id, name: s.name)]);
       if (mounted && id != null && _supplierId == null) _pickSupplier(id);
     }));

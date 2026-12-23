@@ -1676,7 +1676,7 @@ You decide how late is late, and who does the chasing.
 **Steps**
 
 1. Switch on **Payment reminders** in [Features](User-Guide#a-feature-switch). It sits under **Invoices**.
-2. Set the number of levels and the delays in [Reminder rules](User-Guide#reminder-rules): days until the first reminder, days between reminders.
+2. Set the number of levels and the delays in [Reminder rules](User-Guide#reminder-rules): days to pay before the first reminder, days between reminders.
 3. Decide whether reminders leave on their own: switch **Automatic reminders** on in the same dialog (see [Automatic reminders](User-Guide#automatic-reminders)); the feature **Automatic payment reminders** must be on too.
 
 **Good to know**

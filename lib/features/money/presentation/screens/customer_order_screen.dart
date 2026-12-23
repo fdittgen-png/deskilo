@@ -42,6 +42,7 @@ import '../orders/order_one_time_customer.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
+import '../sent_invoice.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderScreen extends ConsumerStatefulWidget {
@@ -308,7 +309,8 @@ class _Content extends ConsumerWidget {
             lines: goodsLinesOfQuote(inForce.lines),
             canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
             sourceNumber: order.reference ?? '',
-            customer: (name: names[order.subjectId] ?? '', address: ''),
+            customer: () => SentInvoice(context, ref)
+                .customerNamed(workspaceId, order.subjectId, names[order.subjectId] ?? ''),
             delivery: order.delivery,
             destinations: lineDestinations(inForce.header.handover, inForce.lines),
             canTrack: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),

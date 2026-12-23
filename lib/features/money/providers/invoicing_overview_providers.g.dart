@@ -82,18 +82,20 @@ final class InvoicingOverviewProvider
   }
 }
 
-String _$invoicingOverviewHash() => r'fe9184a8d1b67b7580a8e048bc3617e650f28b7f';
+String _$invoicingOverviewHash() => r'3e5d52bc7d52d2fe6c3336112a9e4fec6eef6feb';
 
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-/// it: keyed by the workspace, so a read of another workspace never answers this one.
+/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
 @ProviderFor(memberMonthPreview)
 final memberMonthPreviewProvider = MemberMonthPreviewFamily._();
 
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-/// it: keyed by the workspace, so a read of another workspace never answers this one.
+/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
@@ -107,8 +109,9 @@ final class MemberMonthPreviewProvider
     with
         $FutureModifier<MemberMonthPreview>,
         $FutureProvider<MemberMonthPreview> {
-  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-  /// it: keyed by the workspace, so a read of another workspace never answers this one.
+  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+  /// keyed by the workspace, so a read of another workspace never answers this one.
   /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
   MemberMonthPreviewProvider._({
@@ -156,10 +159,11 @@ final class MemberMonthPreviewProvider
 }
 
 String _$memberMonthPreviewHash() =>
-    r'12a69eaa216ca2131207b2ef56ede437c46797bc';
+    r'896efe74ae4444c4254c209cf3952e5680f3de1b';
 
-/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-/// it: keyed by the workspace, so a read of another workspace never answers this one.
+/// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+/// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+/// keyed by the workspace, so a read of another workspace never answers this one.
 /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
 /// usage, and never proposes the subscription again.
 
@@ -178,8 +182,9 @@ final class MemberMonthPreviewFamily extends $Family
         isAutoDispose: false,
       );
 
-  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until the archive changes or a retry invalidates
-  /// it: keyed by the workspace, so a read of another workspace never answers this one.
+  /// #4946 -- [memberId]'s [period] in [workspaceId], read once and kept until another part of the month is left to
+  /// invoice, changes may have been missed, the business changes, or a retry or the moment of issuing invalidates it:
+  /// keyed by the workspace, so a read of another workspace never answers this one.
   /// #4947 -- what is still to invoice, by the server's rule: a month whose subscription went ahead still lists its
   /// usage, and never proposes the subscription again.
 

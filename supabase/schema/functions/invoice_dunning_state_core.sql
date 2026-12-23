@@ -77,6 +77,7 @@ begin
     when v_collectible = 0 then 'settled'
     when v_mat.due_on is null then 'unknown_maturity'
     when v_today < v_mat.due_on then 'pre_due'
+    when v_today = v_mat.due_on then 'due_today'
     else 'overdue' end;
 
   v_level := case

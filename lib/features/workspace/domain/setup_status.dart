@@ -167,6 +167,10 @@ class SetupStatus {
     return null;
   }
 
+  /// Whether the setup is done: the space chose at least one milestone and
+  /// reached every one it chose. An answer without milestones says nothing.
+  bool get finished => nextMilestone == null && milestones.any((m) => m.applies);
+
   /// #3076 — the goal the space chose: the last milestone the status marks
   /// as applying, derived, never stored; null when none applies.
   SetupMilestoneStatus? get goal {

@@ -115,7 +115,9 @@ class RentalsToCome extends ConsumerWidget {
     if (!context.mounted) return;
     ref
       ..invalidate(rentalsToComeProvider(workspaceId))
-      ..invalidate(cancelledRentalsOnInvoiceProvider(workspaceId));
+      ..invalidate(cancelledRentalsOnInvoiceProvider(workspaceId))
+      // a cancelled rental is no longer to be invoiced
+      ..invalidate(rentalsToInvoiceProvider(workspaceId));
   }
 
   /// Reads the booking of the cancelled rental [row], which the list does not hold. Null when it cannot be read or is gone;

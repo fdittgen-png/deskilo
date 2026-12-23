@@ -22,7 +22,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_return_documents.dart';
-import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../../providers/vat_declaration_providers.dart';
 
 /// The return [declarationId] at its address.
@@ -149,7 +149,7 @@ class _Documents extends ConsumerWidget {
     }
     final invoices = {
       for (final i
-          in ref.watch(invoicesProvider).value ??
+          in ref.watch(shownInvoicesProvider).value ??
               const <
                 Invoice
               >[]) // empty-ok: a number is a label; an unread one is left blank

@@ -28,11 +28,11 @@
   "@settingGroupDunning": {
     "description": "#2484 settings: Settings group title."
   },
-  "settingLabelDunningFirstAfterDays": "Días antes de un primer recordatorio",
+  "settingLabelDunningFirstAfterDays": "Días para pagar antes del primer recordatorio",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
-  "settingHintDunningFirstAfterDays": "Días tras la emisión antes de proponer un primer recordatorio y antes del vencimiento de una factura sin plazo de pago.",
+  "settingHintDunningFirstAfterDays": "Días tras la emisión en los que vence una factura sin plazo de pago. El primer recordatorio se propone al día siguiente.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },

@@ -80,8 +80,8 @@ InvoiceJourney? _journey(
       : ref.read(eventsProvider).value;
   // #4892 — the archive the invoice's credit notes are read from.
   final invoices = watch
-      ? ref.watch(invoicesProvider).settled
-      : ref.read(invoicesProvider).settled;
+      ? ref.watch(shownInvoicesProvider).settled
+      : ref.read(shownInvoicesProvider).settled;
   final matches = watch
       ? ref.watch(invoiceMatchesProvider).settled
       : ref.read(invoiceMatchesProvider).settled;
@@ -276,18 +276,12 @@ String invoiceMoveText(
   final name = invoice.clientName;
   final owed = currency.formatMinor(journey.remainingCents);
   final due = dateFormat.format(journey.dueOn);
-  final late = -journey.daysToTerm;
   final declared = currency.formatMinor(journey.facts.declaredCents);
   final recorded = currency.formatMinor(journey.facts.recordedForMemberCents);
   final registered = currency.formatMinor(journey.facts.registeredCents);
   final refund = currency.formatMinor(-invoice.totalCents);
   return switch (journey.move) {
-    InvoiceMove.memberPays when journey.overdue => issuer
-        ? (l10n.journeyIssuerMemberPaysOverdue(name, owed, late))
-        : (l10n.journeyMemberPaysOverdue(owed, late)),
-    InvoiceMove.memberPays => issuer
-        ? (l10n.journeyIssuerMemberPays(name, owed, due))
-        : (l10n.journeyMemberPays(owed, due)),
+    InvoiceMove.memberPays => _memberPaysText(context, journey, name: name, owed: owed, due: due, issuer: issuer),
     InvoiceMove.memberPaysRemainder => issuer
         ? (l10n.journeyIssuerMemberPaysRemainder(name, owed))
         : (l10n.journeyMemberPaysRemainder(owed)),
@@ -470,3 +464,26 @@ final declaredPaymentDecisionProvider =
             }
           },
     );
+
+/// The line of an unpaid invoice: days late, due today, or its due day in
+/// [due]; said to the business ([issuer]) or to the customer.
+String _memberPaysText(
+  BuildContext context,
+  InvoiceJourney journey, {
+  required String name,
+  required String owed,
+  required String due,
+  required bool issuer,
+}) {
+  final l10n = context.l10n;
+  final late = -journey.daysToTerm;
+  if (journey.overdue) {
+    return issuer
+        ? l10n.journeyIssuerMemberPaysOverdue(name, owed, late)
+        : l10n.journeyMemberPaysOverdue(owed, late);
+  }
+  if (journey.dueToday) {
+    return issuer ? l10n.journeyIssuerMemberPaysToday(name, owed) : l10n.journeyMemberPaysToday(owed);
+  }
+  return issuer ? l10n.journeyIssuerMemberPays(name, owed, due) : l10n.journeyMemberPays(owed, due);
+}

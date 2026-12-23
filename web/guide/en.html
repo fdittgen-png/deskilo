@@ -1937,7 +1937,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>The statuses are <strong>Open</strong>, <strong>Awaiting validation</strong>, <strong>Paid</strong>, <strong>Partially paid</strong>, <strong>Partially paid · remainder cancelled</strong> and <strong>Refunded</strong>. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received.</li>
+<li>The statuses are <strong>Open</strong>, <strong>Awaiting validation</strong>, <strong>Paid</strong>, <strong>Partially paid</strong>, <strong>Partially paid · remainder cancelled</strong> and <strong>Refunded</strong>. An open invoice says when it is due or how many days it is overdue, and how many reminders you have received. On the due day itself it says <strong>Due today</strong>; it is overdue from the day after.</li>
 <li>Tap the payment icon on an open invoice to go to <strong>Payments</strong>.</li>
 <li>If the list is empty, the workspace has not invoiced you yet; it invoices a month once it closes.</li>
 <li>Invoices cannot be edited. A wrong invoice is marked <strong>Erroneous</strong> and replaced by a new one, and the erroneous one leaves your list. When invoices are regrouped into one, the regrouped invoice replaces them in your list.</li>
@@ -2247,11 +2247,13 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/money/purchases">Purchases</a>, tap <strong>Rented rooms</strong>, and tap <strong>Rent this room</strong> on a room.</li>
 <li>Choose the <strong>Lessor</strong>, the <strong>First day</strong> and, if it ends, the <strong>Last day (optional)</strong>. Enter the <strong>Cost to the space per month</strong> and the <strong>Fee per half day for a member (optional)</strong>.</li>
 <li>Choose who may book: <strong>Open to every member</strong>, or <strong>Also open to these members</strong>, <strong>Also open to these roles</strong> or <strong>Also open to these plans</strong>, each with its own fee if you wish.</li>
+<li>To rent the room on to your customers, switch on <strong>Rent out to customers</strong>. The switch is there when the space rents places out to customers. Check your lease first: whether the lessor allows it is a matter of the lease.</li>
 <li>Set the <strong>Status</strong> to <strong>Active: bookable</strong> and tap <strong>Save</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>A rented room can be booked only inside its rental period, and only by the people you chose. Nobody else sees it.</li>
+<li><strong>Rent out to customers</strong> shows the room to nobody and lets nobody book it themselves: only whoever rents places out books it for a customer, inside the rental period. Switched off again, the rentals already booked stay; new ones are refused.</li>
 <li>While the status is <strong>Draft: not bookable</strong>, nobody can book it. Once the rental <strong>Ended</strong>, the room is not bookable again until a new rental starts.</li>
 <li>The monthly cost appears in <strong>Commitments</strong>, to be matched to the lessor's bills.</li>
 <li>Managing rented rooms needs <strong>Manage sites and edit the floor plan</strong>; the space must have <strong>Rented rooms</strong> switched on.</li>
@@ -3119,7 +3121,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>Choose the <strong>Customer</strong>, or tap <strong>New customer</strong> to add one, and the <strong>Space to rent out</strong>: a place, a whole floor or a whole site. The list shows what has a price; <strong>Show places without a price</strong> shows the rest.</li>
 <li>Choose the <strong>Day</strong>, <strong>From</strong> and <strong>Until</strong>; or under <strong>Length</strong> a unit, and how many of it, for example 1 month. The form shows the time and the price with its VAT, for example “2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)”.</li>
 <li>To rent the place again every week or month, choose <strong>Weekly</strong> or <strong>Monthly</strong> under <strong>Repeats</strong>, and the <strong>Last day</strong>. The form names the dates that are taken, for example “3 of 24 dates are taken: …”, and shows the price of the others together.</li>
-<li>Tap <strong>Rent out</strong>.</li>
+<li>Tap <strong>Rent out</strong>. With <strong>Rent out and invoice</strong> the place is rented out in the same way, and a new invoice for this customer opens with the rental.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
@@ -3128,9 +3130,10 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>The bands of one unit must not overlap; the rate card says so before it is saved.</li>
 <li>The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.</li>
 <li>The customer is charged on their account; cancelling the booking takes the charge back. When the rental is already on an invoice, that invoice stays as it is: the question before cancelling names it, and <strong>Credit the invoice</strong> opens a credit note for this rental alone. A place without a price for that length cannot be rented out: the task says so, and <strong>Set the price</strong> opens its rental prices.</li>
-<li>A place on a floor you rent from someone else is for members only and cannot be rented to a customer. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with <strong>Record the lease</strong>, or with <strong>It is our own floor</strong> to mark the floor as yours, which makes the place rentable.</li>
+<li>A place on a floor you rent from someone else is rented to a customer only when its lease says so, with <strong>Rent out to customers</strong>. If it does not, the task says so, and whoever may manage the rented rooms goes on with <strong>Open the rented rooms</strong>. When no active lease is recorded, the task says so; whoever may manage the rented rooms goes on with <strong>Record the lease</strong>, or with <strong>It is our own floor</strong> to mark the floor as yours, which makes the place rentable.</li>
 <li>A repeated rental holds at most 60 dates. Each keeps its time of day and is a booking with its own charge: cancelling one leaves the others. A month without that day takes its last day.</li>
 <li>Only dates that are taken are left out. When a date is refused for another reason, such as a missing price, no date is booked and the form names it. A whole site does not repeat.</li>
+<li>With <strong>Rent out and invoice</strong>, the invoice of a repeated rental takes the dates in the month of the first one. Later dates wait: once their day has come, the customer is under <strong>To do</strong> in <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>.</li>
 <li><strong>Rentals to come</strong> lists the places rented out from now on; tap one to cancel it. For another time or place, cancel it and rent the place out again. <strong>We rent</strong>, on the same page, holds what you rent from others: the premises lease and the rented floors.</li>
 </ul>
 </div></article><article class="section" id="user.space.editor.seat" data-roles="owner admin"><header><h3>Set up a seat <a class="permalink" href="#user.space.editor.seat" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span><span class="role role-admin">Administrator</span></div></header><div class="body"><p>You want a seat to say which way the chair faces, what comes with it and when it is out of service.</p>
@@ -4950,7 +4953,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>Left empty, invoices print &quot;Payment on receipt.&quot;</li>
 <li>A member can have their own payment terms; those print on that member's documents instead.</li>
-<li>Reminders do not read this text: they count from the invoice date plus <strong>Days until the first reminder</strong> in the reminder rules. The payment terms are only what the document prints.</li>
+<li>Reminders do not read this text: they count from the invoice date plus <strong>Days to pay before the first reminder</strong> in the reminder rules. The payment terms are only what the document prints. The first one is due the day after that.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.reminders.rules">Reminder rules</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-legal-payment-terms--f.en.b8fa17aa9.jpg" alt="Payment terms"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Payment terms">⤢</button></figure></div></article><article class="section" id="user.money.legal.late-penalty" data-roles="owner"><header><h3>Late-payment penalty <a class="permalink" href="#user.money.legal.late-penalty" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Owner</span></div></header><div class="body"><p>You state the penalty for late payment.</p>
@@ -5456,8 +5459,9 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>A customer with rentals up to today that are on no invoice has an entry of their own under <strong>To do</strong>: their name, the number of rentals, the amount and <strong>Invoice</strong>. The button opens a new invoice with these rentals; the customer's page shows the same line. Later dates of a repeated rental wait until their day has come.</li>
 <li>A credit note the business owes is never counted as owed to you: it waits in <strong>Pay out refunds</strong>.</li>
-<li>Every status is a word as well as a colour: <strong>Due today</strong>, <strong>Payment received · to match</strong>, <strong>Waiting for the customer to confirm</strong>, <strong>On hold</strong>.</li>
+<li>Every status is a word as well as a colour: <strong>Due today</strong>, <strong>Payment received · to match</strong>, <strong>Waiting for the customer to confirm</strong>, <strong>On hold</strong>. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.</li>
 <li>Your own invoices are in your finances, under <strong>My own invoices</strong>.</li>
 <li>Invoices are never edited or deleted: a wrong one is corrected with a replacement.</li>
 </ul>
@@ -5668,7 +5672,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>In <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/invoices">Invoicing</a>, tap <strong>More</strong> and <strong>Reminder rules</strong>.</li>
-<li>Set <strong>Number of reminder levels</strong>, <strong>Days until the first reminder</strong> and <strong>Days between reminders</strong>.</li>
+<li>Set <strong>Number of reminder levels</strong>, <strong>Days to pay before the first reminder</strong> and <strong>Days between reminders</strong>.</li>
 <li>Tap <strong>Save</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>

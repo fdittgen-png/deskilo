@@ -31,7 +31,7 @@ Future<void> openFocusedInvoice(
       ref.read(financeCurrentTargetProvider) == target;
   ref.read(invoiceFocusProvider.notifier).clear();
   ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.invoices);
-  final invoiceAnswer = ref.read(invoicesProvider.future);
+  final invoiceAnswer = ref.read(shownInvoicesReadProvider);
   final matchAnswer = ref.read(invoiceMatchesProvider.future)..ignore();
   final invoices = await invoiceAnswer;
   final invoice = invoices.where((i) => i.id == focus.invoiceId).firstOrNull;

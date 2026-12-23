@@ -394,7 +394,7 @@ void main() {
     );
     expect(floor('{"reason": "not_yet_available", "date": "2027-04-10"}'), _en.spaceRentalLeaseStarts('Parking', '10 Apr 2027'));
     expect(floor('{"reason": "no_longer_available", "date": "2027-08-31"}'), _en.spaceRentalLeaseEnds('Parking', '31 Aug 2027'));
-    expect(floor('{"reason": "not_open_to_customer"}'), _en.spaceRentalRoomMembersOnly('Parking'));
+    expect(floor('{"reason": "not_open_to_customer"}'), _en.spaceRentalRoomNotOpen('Parking'));
     for (final unread in ['{"reason": "something_new"}', '{"reason": "not_yet_available"}', 'no details', '[]']) {
       expect(floor(unread), _en.spaceRentalLeaseRefuses('Parking'));
     }

@@ -120,7 +120,7 @@ insert into listed (sig, tables, reason) values
    'the reading rule itself: whether the caller sees a room'),
   ('save_cost_allocation_rule_v1(uuid,uuid,integer,jsonb,uuid)', 'desks,levels,offices,seats',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on'),
-  ('save_room_rental_v1(uuid,uuid,uuid,date,date,text,bigint,text,text,uuid,integer,boolean)', 'levels,offices',
+  ('save_room_rental_v1(uuid,uuid,uuid,date,date,text,bigint,text,text,uuid,integer,boolean,boolean)', 'levels,offices',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the right to manage the rooms'),
   ('seat_is_resource(uuid)', 'seats',
    'callable by the service role only'),

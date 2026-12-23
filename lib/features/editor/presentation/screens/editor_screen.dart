@@ -136,11 +136,12 @@ class _LevelCommands {
 
   Future<void> delete(Level level) async {
     final l10n = context.l10n;
+    final question = deleteLevelConfirmText(ref, l10n);
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.commonDelete),
-        content: Text(deleteLevelConfirmText(ref, l10n)),
+        content: Text(question),
         actions: [
           TextButton(
             key: const ValueKey('editor-delete-cancel'),

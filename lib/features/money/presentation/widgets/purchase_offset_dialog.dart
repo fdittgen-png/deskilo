@@ -137,7 +137,7 @@ class _OffsetDialogState extends ConsumerState<_OffsetDialog> {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(widget.claim.currency);
     // #3680 — the open invoices to offset are read, never assumed none.
-    final invoicesRead = ref.watch(invoicesProvider);
+    final invoicesRead = ref.watch(shownInvoicesProvider);
     final matchesRead = ref.watch(invoiceMatchesProvider);
     final standIn = ReadsAnswer.of([invoicesRead, matchesRead]).standIn(
       onRetry: () => ref

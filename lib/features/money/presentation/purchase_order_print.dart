@@ -58,7 +58,7 @@ class PurchaseOrderPrint {
     ({String name, Map<String, Object?> data}) letterhead,
   ) async {
     await readDocumentPolicies(ref); // #3742 — the template and rules, read
-    final suppliers = await ref.read(suppliersProvider(workspaceId).future);
+    final suppliers = await ref.read(suppliersAsSentProvider(workspaceId).future);
     if (!context.mounted) return null;
     // #3850 — a supplier has no language: the order is written in the
     // business's document language and its country's conventions, whoever

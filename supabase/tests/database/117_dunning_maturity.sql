@@ -2,8 +2,8 @@
 -- #1913: whether a reminder is due follows the invoice's frozen maturity
 -- and what is still collectible, never the invoice's age. Issued
 -- 1 September with a 30-day term, the invoice is not overdue on
--- 20 September and is on 1 October in Paris — already at 23:30 UTC the
--- evening before. Month end and 29 February come out of the calendar,
+-- 20 September, is due today on 1 October in Paris — already at 23:30 UTC
+-- the evening before — and overdue on 2 October. Month end and 29 February come out of the calendar,
 -- not 30-day arithmetic. An explicit term, the unconfigured default and
 -- an invoice from before the migration are three different outcomes, and
 -- only the first lets the sweep escalate. 120 with 60 confirmed is 60
@@ -15,7 +15,7 @@
 -- total. A second sweep adds nothing, and a space that never chose
 -- automation is not swept.
 begin;
-select plan(30);
+select plan(33);
 
 -- a1 owner of b1 · a2 member A of b1 · a3 plain member C of b1 ·
 -- a4 owner of the foreign b2 · a5 owner of b3 (no term configured).
@@ -78,8 +78,13 @@ update public.invoice_maturities set basis = 'unknown', due_on = null, terms_day
 select is((select due_on from public.invoice_maturities where invoice_id = '00000000-0000-4000-8000-0000001913d1'), '2026-10-01'::date,
   'issued 1 September with a 30-day term: due 1 October');
 select is(pg_temp.st('d1', '2026-09-20 12:00+02')->>'phase', 'pre_due', '20 September is not overdue');
-select is(pg_temp.st('d1', '2026-10-01 00:30+02')->>'phase', 'overdue', '1 October is');
-select is(pg_temp.st('d1', '2026-09-30 23:30+00')->>'level_due', '1', 'already at 23:30 UTC the evening before, in Paris');
+select is(pg_temp.st('d1', '2026-10-01 00:30+02')->>'phase', 'due_today', 'on 1 October it is due today');
+select is(pg_temp.st('d1', '2026-09-30 23:30+00')->>'phase', 'due_today', 'already at 23:30 UTC the evening before, in Paris');
+select is((select (s->'level_due', s->'days_overdue', s->'automatic_allowed')::text from pg_temp.st('d1', '2026-10-01 23:59+02') s),
+  '(null,null,false)', 'the whole due day has no reminder level, no days overdue and nothing automatic');
+select is((select (s->>'phase', s->>'level_due', s->>'days_overdue', s->>'automatic_allowed')::text from pg_temp.st('d1', '2026-10-02 00:30+02') s),
+  '(overdue,1,1,true)', 'on 2 October it is overdue by one day, and the first reminder is due');
+select is(pg_temp.st('d1', '2026-10-01 21:30+00')->>'phase', 'due_today', 'but not yet at 23:30 Paris time on the due day');
 select is(pg_temp.st('d1', '2026-09-30 21:30+00')->>'phase', 'pre_due', 'but not at 23:30 Paris time');
 select is((select due_on from public.invoice_maturities where invoice_id = '00000000-0000-4000-8000-0000001913d2'), '2026-03-02'::date,
   '31 January + 30 days is 2 March');

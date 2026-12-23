@@ -330,6 +330,7 @@ class _MessageActionRun {
       case _Action.info:
         onInfo?.call();
       case _Action.copy:
+        // a copy leaves the app: it keeps the true names while the page is being filmed too
         await Clipboard.setData(ClipboardData(text: notePlainText(message.body)));
         if (context.mounted) {
           AppSnack.success(context, l10n.paymentCopied,

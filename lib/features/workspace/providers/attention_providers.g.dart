@@ -161,12 +161,16 @@ abstract class _$ShownAttention extends $Notifier<AsyncValue<List<Attention>>> {
 /// list live. The list watches every source's reads, so a page that keeps it
 /// reads all the sources again on each change of the open business; the menu
 /// is on every page, and with it every save would. Instead the count:
-/// - reads the list once when it starts, for each business, and lets it go;
+/// - reads the list once when it starts, for each business, and lets it go,
+///   keeping what each source answered;
 /// - takes each new answer of the list while a page (the Overview,
 ///   What needs you) keeps the list live anyway, at no cost;
-/// - reads once more when it is invalidated: by the realtime changes that
-///   invalidate the list, or when the features or permissions that decide
-///   which sources open change.
+/// - after a change, reads only the sources the change touched, once
+///   [menuCountQuiet] has passed without another and never twice within
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
+/// - starts over, at once, when the business, the features or the
+///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 
 @ProviderFor(AttentionMenuCount)
@@ -179,12 +183,16 @@ final attentionMenuCountProvider = AttentionMenuCountProvider._();
 /// list live. The list watches every source's reads, so a page that keeps it
 /// reads all the sources again on each change of the open business; the menu
 /// is on every page, and with it every save would. Instead the count:
-/// - reads the list once when it starts, for each business, and lets it go;
+/// - reads the list once when it starts, for each business, and lets it go,
+///   keeping what each source answered;
 /// - takes each new answer of the list while a page (the Overview,
 ///   What needs you) keeps the list live anyway, at no cost;
-/// - reads once more when it is invalidated: by the realtime changes that
-///   invalidate the list, or when the features or permissions that decide
-///   which sources open change.
+/// - after a change, reads only the sources the change touched, once
+///   [menuCountQuiet] has passed without another and never twice within
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
+/// - starts over, at once, when the business, the features or the
+///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 final class AttentionMenuCountProvider
     extends $NotifierProvider<AttentionMenuCount, int> {
@@ -195,12 +203,16 @@ final class AttentionMenuCountProvider
   /// list live. The list watches every source's reads, so a page that keeps it
   /// reads all the sources again on each change of the open business; the menu
   /// is on every page, and with it every save would. Instead the count:
-  /// - reads the list once when it starts, for each business, and lets it go;
+  /// - reads the list once when it starts, for each business, and lets it go,
+  ///   keeping what each source answered;
   /// - takes each new answer of the list while a page (the Overview,
   ///   What needs you) keeps the list live anyway, at no cost;
-  /// - reads once more when it is invalidated: by the realtime changes that
-  ///   invalidate the list, or when the features or permissions that decide
-  ///   which sources open change.
+  /// - after a change, reads only the sources the change touched, once
+  ///   [menuCountQuiet] has passed without another and never twice within
+  ///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+  ///   sources that no change reports on;
+  /// - starts over, at once, when the business, the features or the
+  ///   permissions that decide which sources open change.
   /// Between those, it keeps its last value.
   AttentionMenuCountProvider._()
     : super(
@@ -230,7 +242,7 @@ final class AttentionMenuCountProvider
 }
 
 String _$attentionMenuCountHash() =>
-    r'c77cc1ce78f3308ccb855f1325ebee67e3e06342';
+    r'a3641e8c1c31ccacbb5c4de34426a6108c9b2170';
 
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
@@ -239,12 +251,16 @@ String _$attentionMenuCountHash() =>
 /// list live. The list watches every source's reads, so a page that keeps it
 /// reads all the sources again on each change of the open business; the menu
 /// is on every page, and with it every save would. Instead the count:
-/// - reads the list once when it starts, for each business, and lets it go;
+/// - reads the list once when it starts, for each business, and lets it go,
+///   keeping what each source answered;
 /// - takes each new answer of the list while a page (the Overview,
 ///   What needs you) keeps the list live anyway, at no cost;
-/// - reads once more when it is invalidated: by the realtime changes that
-///   invalidate the list, or when the features or permissions that decide
-///   which sources open change.
+/// - after a change, reads only the sources the change touched, once
+///   [menuCountQuiet] has passed without another and never twice within
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
+/// - starts over, at once, when the business, the features or the
+///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 
 abstract class _$AttentionMenuCount extends $Notifier<int> {

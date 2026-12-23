@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/money_format.dart';
+import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../core/trace/traced.dart';
 import '../domain/price_negotiation.dart';
@@ -23,6 +25,7 @@ export 'money_catalogue_providers.dart';
 export 'money_command_providers.dart';
 export 'money_queries_providers.dart';
 export 'payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
+export 'recorded_invoices.dart' show shownInvoicesProvider, shownInvoicesReadProvider; // the invoices as the pages show them
 export 'withdrawal_providers.dart';
 
 part 'money_providers.g.dart';
@@ -79,9 +82,15 @@ Future<RepartitionRule> repartitionRule(Ref ref) async {
 }
 
 /// member id -> name, for the lists that name a member (the To-pay claims).
+///
+/// When recording is switched on, the names read before it stay until the new ones are there: each is shown as the
+/// invented one at once, which is the same one the read then brings.
 @riverpod
-Map<String, String> memberLabels(Ref ref) =>
-    ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
+Map<String, String> memberLabels(Ref ref) {
+  final names = ref.watch(memberNamesProvider).value ?? const {}; // empty-ok: names are labels; an unread one is left blank, never a figure
+  if (!ref.watch(recordingPrivacyProvider)) return names;
+  return {for (final MapEntry(key: id, value: name) in names.entries) id: recordingName(id, name)};
+}
 
 /// #4561 -- whether the business delivers its goods apart from its invoices (`goodsDelivery`): an issue then takes
 /// nothing out of the store.

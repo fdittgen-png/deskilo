@@ -256,7 +256,7 @@ Sie bestimmen, ab wann eine Zahlung überfällig ist und wer nachfasst.
 **Schritte**
 
 1. Schalten Sie **Mahnwesen** unter [Funktionen](help:user.features.switch) ein. Es liegt unter **Rechnungen**.
-2. Legen Sie in den [Mahnregeln](help:user.money.reminders.rules) die Zahl der Stufen und die Fristen fest: Tage bis zur ersten Mahnung, Tage zwischen den Mahnungen.
+2. Legen Sie in den [Mahnregeln](help:user.money.reminders.rules) die Zahl der Stufen und die Fristen fest: Tage zum Bezahlen vor der ersten Mahnung, Tage zwischen den Mahnungen.
 3. Entscheiden Sie, ob Mahnungen von selbst hinausgehen: Schalten Sie im selben Dialog **Automatische Mahnungen** ein (siehe [Automatische Mahnungen](help:user.money.reminders.automatic)); auch die Funktion **Automatische Zahlungserinnerungen** muss eingeschaltet sein.
 
 **Gut zu wissen**

@@ -5,6 +5,7 @@
 // said, and the amount of each row in its own currency. No row is dropped or
 // repeated between pages, and a failed page is not an empty list.
 import 'package:deskilo/core/backend/operation_context.dart';
+import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/features/money/domain/business_payables.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
 import 'package:deskilo/features/money/domain/supplier_balance.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
+import '../../helpers/recording_switch.dart';
 
 ReceivableInvoiceRow _row(String id, int due) => ReceivableInvoiceRow(
   invoiceId: id,
@@ -138,6 +140,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('business-detail-failed')), findsNothing);
     expect(find.byKey(const ValueKey('business-detail-row-a')), findsOneWidget);
+  });
+
+  testWidgets('while the app is being filmed, a row names its customer by an invented name only', (tester) async {
+    final repo = _Receivables([
+      ReceivablesPage(rows: [_row('a', 100)], next: null),
+    ]);
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: BusinessDetailSheet(detail: ReceivablesDetail(_target, 'Studio A', 'EUR', null)),
+      ),
+      overrides: [
+        businessReceivablesRepositoryProvider.overrideWithValue(repo),
+        recordingSwitch(start: true).override,
+      ],
+      size: const Size(800, 1200),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Customer a'), findsNothing);
+    expect(find.textContaining(recordingName('Customer a', 'Customer a')), findsOneWidget);
   });
 
   testWidgets('a refused read is said and shows no row', (tester) async {

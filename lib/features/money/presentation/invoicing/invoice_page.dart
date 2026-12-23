@@ -32,6 +32,7 @@ import '../../../../core/ui/scoped_messenger.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../application/receivables.dart';
+import '../../domain/invoice_due.dart';
 import '../../providers/money_providers.dart';
 import '../dunning_hold_actions.dart';
 import '../invoice_email_actions.dart';
@@ -127,7 +128,7 @@ class InvoicePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final read = ref.watch(invoicesProvider);
+    final read = ref.watch(shownInvoicesProvider);
     final invoices = read.value;
     final invoice = invoices?.where((i) => i.id == invoiceId).firstOrNull;
     // #3680 — the status is stated once the match is read (a failed read is
@@ -455,6 +456,8 @@ class InvoicePage extends ConsumerWidget {
     final due = r.dueOn;
     return due == null
         ? l.invoicePageNowWaiting
+        : dueStateOn(due, today) == DueState.dueToday
+        ? l.invoicingStatusDueToday
         : l.invoicePageNowDue(format.dates(DateShape.monthDay).format(due));
   }
 }

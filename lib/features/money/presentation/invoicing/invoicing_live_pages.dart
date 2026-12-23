@@ -19,6 +19,7 @@ import '../customer_statement_period_print.dart';
 import '../customer_statement_print.dart';
 import 'assign_payment_sheet.dart';
 import 'customer_page.dart';
+import 'customer_rentals_entry.dart';
 import 'invoicing_reads.dart';
 import 'reminder_queue_screen.dart';
 
@@ -90,6 +91,7 @@ class LiveCustomerPage extends ConsumerWidget {
               text: context.l10n.invoicingUnassignedUnreadable,
             )
           : null,
+      rentals: RentalsOfCustomer(customerId: customerId),
       receivables: now.receivables ?? const [],
       today: now.today,
       mode: now.mode,

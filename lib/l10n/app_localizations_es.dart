@@ -1986,6 +1986,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturar los alquileres de $count clientes',
+      one: 'Facturar los alquileres de $count cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2164,6 +2175,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Su acceso a los asistentes termina pronto: vuelva a solicitarlo';
+
+  @override
+  String get attentionRentalsUnread =>
+      'No se han podido leer los alquileres por facturar';
 
   @override
   String attentionReorderStock(int count) {
@@ -14404,7 +14419,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Días hasta el primer recordatorio';
+  String get dunningFirstAfterDays =>
+      'Días para pagar antes del primer recordatorio';
 
   @override
   String get dunningLevels => 'Número de niveles de recordatorio';
@@ -25531,6 +25547,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingSourceReminders => 'El historial de recordatorios';
 
   @override
+  String get invoicingSourceRentals => 'La lista de alquileres por facturar';
+
+  @override
   String get invoicingSourceToInvoice => 'El mes por facturar';
 
   @override
@@ -25638,6 +25657,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'lectura incompleta';
 
   @override
   String get invoicingTodo => 'Pendiente';
@@ -26230,6 +26252,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Esperando el pago de $name: $amount — vence hoy';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Nota de crédito — reembolse $amount a $name y regístrelo';
   }
@@ -26266,6 +26293,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Le toca: pague el resto de $amount';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Le toca: pague $amount — vence hoy';
   }
 
   @override
@@ -31880,7 +31912,6 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Vencida hace $days días',
       one: 'Vencida hace 1 día',
-      zero: 'Vence hoy',
     );
     return '$_temp0';
   }
@@ -39705,6 +39736,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El modo grabación está activo: cada nombre, correo electrónico, número de teléfono, dirección y fotografía en pantalla pertenece a una persona inventada. El plano, las reservas y los importes sí son los de este espacio. Desactívelo en los Ajustes cuando termine de grabar.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'No mientras el modo grabación esté activo: el documento muestra los datos reales de la persona. Descárguelo o compártalo, o desactive antes el modo grabación.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'No mientras el modo grabación esté activo: este formulario muestra una persona inventada, y guardarlo sobrescribiría los datos reales de alguien. Desactive antes el modo grabación.';
 
@@ -41349,6 +41384,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTitle => 'Regístrese pronto';
 
   @override
+  String get rentOutAndInvoice => 'Alquilar y facturar';
+
+  @override
   String get rentalCancelCredit => 'Abonar la factura';
 
   @override
@@ -41389,6 +41427,56 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'No se han podido leer los alquileres cancelados que siguen en una factura.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alquileres',
+      one: '$count alquiler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Facturar';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount IVA incluido';
+  }
+
+  @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Faltan $count alquileres: se han facturado o cancelado entretanto.',
+      one: 'Falta un alquiler: se ha facturado o cancelado entretanto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'Ya no hay ningún alquiler pendiente de factura: se han facturado o cancelado entretanto.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount aún sin facturar ($count alquileres): incluir',
+      one: '$amount aún sin facturar (1 alquiler): incluir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'No se han podido leer los alquileres aún sin facturar.';
 
   @override
   String get repartitionAction => 'Repartir un gasto';
@@ -43392,6 +43480,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get roomRentCustomersOpen => 'Se puede alquilar a clientes';
+
+  @override
   String get roomRentEdit => 'Cambiar el alquiler';
 
   @override
@@ -43408,6 +43499,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roomRentFieldCost => 'Coste mensual para el espacio';
+
+  @override
+  String get roomRentFieldCustomers => 'Alquilar a clientes';
+
+  @override
+  String get roomRentFieldCustomersHelp =>
+      'Entonces puede alquilar esta sala a sus clientes. Revise antes su contrato: es el contrato el que dice si el arrendador lo permite. Esta opción no muestra la sala a nadie ni permite que nadie la reserve por su cuenta.';
 
   @override
   String roomRentFieldEntryFee(String name) {
@@ -47020,7 +47118,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Días tras la emisión antes de proponer un primer recordatorio y antes del vencimiento de una factura sin plazo de pago.';
+      'Días tras la emisión en los que vence una factura sin plazo de pago. El primer recordatorio se propone al día siguiente.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47769,7 +47867,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Días antes de un primer recordatorio';
+      'Días para pagar antes del primer recordatorio';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -49145,7 +49243,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Recordatorio 1: $days días después de la factura, una vez vencido su plazo de pago.';
+    return 'Recordatorio 1: una vez pasados los $days días para pagar.';
   }
 
   @override
@@ -51230,6 +51328,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El alquiler de espacios está desactivado en esta empresa.';
 
   @override
+  String get spaceRentalOpenRentedRooms => 'Abrir las salas alquiladas';
+
+  @override
   String get spaceRentalOwnFloor => 'La planta es nuestra';
 
   @override
@@ -51323,8 +51424,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalRepeats => 'Se repite';
 
   @override
-  String spaceRentalRoomMembersOnly(String place) {
-    return '$place está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.';
+  String spaceRentalRoomNotOpen(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y no está abierto a este cliente. Quien gestiona las salas alquiladas puede cambiarlo.';
   }
 
   @override

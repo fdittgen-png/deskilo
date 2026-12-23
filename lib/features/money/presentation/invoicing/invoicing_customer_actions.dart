@@ -62,17 +62,20 @@ class CustomerActions {
   /// The payments [customerId] made that no invoice has taken, each with the
   /// open invoices of the business's currency it could settle; full screen,
   /// with its own messenger.
-  Future<void> paymentsToMatch(String customerId) => showAppDialog<void>(
-    context: context,
-    builder: (_) => AppDialog.fullscreen(
-      child: ScopedMessenger(
-        child: PaymentsToMatchScreen(
-          currency: ref.read(invoicingBusinessProvider).currency,
-          customerId: customerId,
+  Future<void> paymentsToMatch(String customerId) {
+    final currency = ref.read(invoicingBusinessProvider).currency;
+    return showAppDialog<void>(
+      context: context,
+      builder: (_) => AppDialog.fullscreen(
+        child: ScopedMessenger(
+          child: PaymentsToMatchScreen(
+            currency: currency,
+            customerId: customerId,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   /// Runs [customerId]'s [action] on their oldest invoice it concerns.
   /// Nobody is reminded while who holds money is not known; money held
@@ -92,7 +95,7 @@ class CustomerActions {
         ? ReminderMode.automatic
         : ReminderMode.byHand;
     final id = _oldestConcerned(receivables, customerId, action, mode);
-    final invoices = ref.read(invoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
+    final invoices = ref.read(shownInvoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
     final invoice = invoices.where((i) => i.id == id).firstOrNull;
     if (invoice == null || !context.mounted) return;
     switch (action) {

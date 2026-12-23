@@ -85,7 +85,7 @@ class InvoiceExposure {
     open.sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
     final overdue = [
       for (final i in open)
-        // #3285 — the one due rule: the frozen date wins, the due day counts.
+        // #3285 — the one due rule: the frozen date wins, the due day is not late.
         if (invoiceDue(
           dueOn: i.dueOn,
           issuedAt: i.issuedAt,
@@ -108,7 +108,7 @@ class InvoiceExposure {
 
 /// The member's exposure from the providers, or null while loading.
 InvoiceExposure? watchExposure(WidgetRef ref, String memberId, String currency) {
-  final invoices = ref.watch(invoicesProvider).value;
+  final invoices = ref.watch(shownInvoicesProvider).value;
   // #3680 — nor while the matches are not read: an unread match is not
   // "overdue".
   final matches = ref.watch(invoiceMatchesProvider).value;
