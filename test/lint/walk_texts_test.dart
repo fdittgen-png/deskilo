@@ -32,6 +32,6 @@ void main() {
       }
     }
     expect(asked.length, greaterThan(200), reason: 'the walk names its texts by key');
-    expect(gone, isEmpty, reason: 'the walk would look for these in vain: name the new text and take the steps the page now asks for');
+    expect(gone, isEmpty, reason: 'the walk looks for these in vain: name the new text, take the steps the page now asks for');
   });
 }
