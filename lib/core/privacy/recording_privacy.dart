@@ -167,30 +167,37 @@ String recordingReference(String real) {
   return 'REF ${part(10)}-${part(11)}';
 }
 
-/// [recordingIdentity] for a record that is no profile: the fields a caller has, an absent one stays empty.
+/// Where the record [key] is reached, invented as [recordingIdentity] invents it, for a record that is no profile; an
+/// absent field stays empty.
 PersonalInfo recordingContact(
   String key, {
-  String firstName = '',
-  String lastName = '',
   String street = '',
   String postalCode = '',
   String phone = '',
   String email = '',
-  String vatId = '',
-  String legalId = '',
 }) => recordingIdentity(
   key,
   PersonalInfo(
-    firstName: firstName,
-    lastName: lastName,
     street: street,
     postalCode: postalCode,
     phone: phone,
     email: email,
-    vatId: vatId,
-    legalId: legalId,
   ),
 );
+
+/// The first and the last name of the person [key], invented as [recordingIdentity] invents them; a record without
+/// either, such as a company, gets none.
+({String firstName, String lastName}) recordingFullName(String key, {required String firstName, required String lastName}) {
+  final shown = recordingIdentity(key, PersonalInfo(firstName: firstName, lastName: lastName));
+  return (firstName: shown.firstName, lastName: shown.lastName);
+}
+
+/// The numbers a public register knows the record [key] by, invented as [recordingIdentity] invents them; an absent one
+/// stays empty.
+({String vatId, String legalId}) recordingRegistration(String key, {required String vatId, required String legalId}) {
+  final shown = recordingIdentity(key, PersonalInfo(vatId: vatId, legalId: legalId));
+  return (vatId: shown.vatId, legalId: shown.legalId);
+}
 
 /// [real], with every field that identifies a human replaced.
 ///

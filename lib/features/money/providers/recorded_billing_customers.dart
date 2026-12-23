@@ -14,15 +14,13 @@ BillingParty recordingBillingParty(BillingParty party) {
   final id = party.subjectId;
   final shown = recordingContact(
     id,
-    firstName: d.firstName,
-    lastName: d.lastName,
     street: d.street,
     postalCode: d.postalCode,
     phone: d.phone,
     email: d.email,
-    vatId: d.vatId,
-    legalId: d.legalId,
   );
+  final person = recordingFullName(id, firstName: d.firstName, lastName: d.lastName);
+  final registered = recordingRegistration(id, vatId: d.vatId, legalId: d.legalId);
   return BillingParty(
     subjectId: id,
     revision: party.revision,
@@ -34,17 +32,17 @@ BillingParty recordingBillingParty(BillingParty party) {
     group: party.group,
     draft: BillingPartyDraft(
       courtesy: d.courtesy,
-      firstName: shown.firstName,
+      firstName: person.firstName,
       // written as [recordingName] writes it, so that the list and a document say the same name
-      lastName: shown.lastName.toUpperCase(),
+      lastName: person.lastName.toUpperCase(),
       company: recordingName(id, d.company),
       street: shown.street,
       postalCode: shown.postalCode,
       city: recordingTown(id, d.city),
       subdivision: d.subdivision,
       countryCode: d.countryCode,
-      vatId: shown.vatId,
-      legalId: shown.legalId,
+      vatId: registered.vatId,
+      legalId: registered.legalId,
       email: shown.email,
       phone: shown.phone,
     ),
