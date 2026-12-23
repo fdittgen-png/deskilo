@@ -8386,6 +8386,8 @@ Avant que les chiffres partent chez votre comptable, vous voyez si une période 
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
+- Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
 - La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
 - Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
 
