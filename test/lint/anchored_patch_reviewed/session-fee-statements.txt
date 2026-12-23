@@ -1,3 +1,3 @@
 # Patches sessions_engagement at one asserted anchor: a completed session given under no engagement, or under "not stated",
 # may still be told the one in force on its day; one that has an engagement keeps it as before. pgTAP 975 runs both branches.
-sessions_engagement@1328
+sessions_engagement@1327
