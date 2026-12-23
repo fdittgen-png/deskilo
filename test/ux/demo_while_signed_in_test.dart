@@ -392,7 +392,7 @@ void main() {
 
     await tester.tap(find.byKey(DemoControls.leaveKey));
     await _settle(tester);
-    expect(live.location, '/reserve');
+    expect(live.location, '/calendar', reason: 'the start page of who runs the business');
   });
 
   testWidgets('the older /auth?demo=1 link opens the same entry for a '
