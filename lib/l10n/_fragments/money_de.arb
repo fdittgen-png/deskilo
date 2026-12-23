@@ -277,7 +277,7 @@
   "moneyOpenInvoicesTitle": "Offene Rechnungen",
   "moneyOpenInvoicesSummary": "{count, plural, one{1 offen} other{{count} offen}} · {amount} fällig",
   "moneyDueIn": "{days, plural, one{Fällig in 1 Tag} other{Fällig in {days} Tagen}}",
-  "moneyOverdueBy": "{days, plural, =0{Heute fällig} one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
+  "moneyOverdueBy": "{days, plural, one{Überfällig seit 1 Tag} other{Überfällig seit {days} Tagen}}",
   "moneyNothingOpen": "Nichts offen — Sie sind auf dem Laufenden.",
   "moneyStatementPdf": "Monatsabrechnung (PDF)",
   "moneyRemindedTimes": "Gemahnt ×{count}",

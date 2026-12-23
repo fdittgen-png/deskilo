@@ -2512,7 +2512,7 @@ Vuole trovare una fattura, vedere se è pagata e ottenerne il PDF.
 
 **Da sapere**
 
-- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto.
+- Gli stati sono **Aperta**, **In attesa di convalida**, **Pagata**, **Parzialmente pagata**, **Parzialmente pagata · saldo annullato** e **Rimborsata**. Una fattura aperta indica la scadenza o i giorni di ritardo e quanti solleciti ha ricevuto. Il giorno stesso della scadenza indica **Scade oggi**; è in ritardo dal giorno dopo.
 - Tocchi l'icona del pagamento su una fattura aperta per passare a **Pagamenti**.
 - Se l'elenco è vuoto, lo spazio non Le ha ancora fatturato nulla; fattura un mese solo dopo la sua chiusura.
 - Le fatture non si possono modificare. Una fattura sbagliata è contrassegnata come **Errata** e sostituita da una nuova, e quella errata scompare dal Suo elenco. Quando più fatture vengono raggruppate in una, la fattura raggruppata le sostituisce nel suo elenco.
@@ -6780,7 +6780,7 @@ Indica entro quando le fatture sono da pagare.
 
 - Lasciato vuoto, le fatture stampano «Pagamento al ricevimento.»
 - Un membro può avere condizioni di pagamento proprie; queste vengono stampate sui documenti di quel membro.
-- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni fino al primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa.
+- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni per pagare prima del primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
@@ -7522,7 +7522,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 **Da sapere**
 
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
-- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**.
+- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
 - Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.
 
@@ -7826,7 +7826,7 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi **Altro** e **Regole di sollecito**.
-2. Imposti **Numero di livelli di sollecito**, **Giorni fino al primo promemoria** e **Giorni tra i solleciti**.
+2. Imposti **Numero di livelli di sollecito**, **Giorni per pagare prima del primo promemoria** e **Giorni tra i solleciti**.
 3. Tocchi **Salva**.
 
 **Da sapere**
@@ -10455,7 +10455,7 @@ Decide quando un pagamento è in ritardo e chi si occupa di sollecitare.
 **Passaggi**
 
 1. Attivi **Solleciti di pagamento** in [Funzionalità](help:user.features.switch). Si trova sotto **Fatture**.
-2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni fino al primo sollecito, giorni tra un sollecito e l'altro.
+2. Imposti il numero di livelli e i tempi nelle [Regole di sollecito](help:user.money.reminders.rules): giorni per pagare prima del primo sollecito, giorni tra un sollecito e l'altro.
 3. Decida se i solleciti partono da soli: attivi **Solleciti automatici** nella stessa finestra (vedi [Solleciti automatici](help:user.money.reminders.automatic)); deve essere attiva anche la funzione **Solleciti di pagamento automatici**.
 
 **Da sapere**

@@ -264,7 +264,7 @@ class InvoiceJourney {
   /// the same clock #726 reads.
   final DateTime dueOn;
 
-  /// Days until the term (positive) or past it (zero or negative).
+  /// Days until the term (positive), 0 on the due day, past it (negative).
   final int daysToTerm;
 
   /// The reminder level the rules say is due now, or null.
@@ -280,10 +280,13 @@ class InvoiceJourney {
   bool get closed => move == InvoiceMove.none;
 
   /// Past the term while the member still has to pay.
-  bool get overdue =>
-      (move == InvoiceMove.memberPays ||
-          move == InvoiceMove.memberPaysRemainder) &&
-      daysToTerm <= 0;
+  bool get overdue => _memberOwes && dueStateOf(daysToTerm) == DueState.late;
+
+  /// On the due day while the member still has to pay: not late.
+  bool get dueToday => _memberOwes && dueStateOf(daysToTerm) == DueState.dueToday;
+
+  bool get _memberOwes =>
+      move == InvoiceMove.memberPays || move == InvoiceMove.memberPaysRemainder;
 
   /// The state of every step, in journey order.
   Map<InvoiceStep, InvoiceStepState> get steps {

@@ -14314,7 +14314,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Days until the first reminder';
+  String get dunningFirstAfterDays => 'Days to pay before the first reminder';
 
   @override
   String get dunningLevels => 'Number of reminder levels';
@@ -26049,6 +26049,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Waiting for $name\'s payment of $amount — due today';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Credit note — refund $amount to $name and record it';
   }
@@ -26085,6 +26090,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Your move: pay the remaining $amount';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Your move: pay $amount — due today';
   }
 
   @override
@@ -31660,7 +31670,6 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Overdue by $days days',
       one: 'Overdue by 1 day',
-      zero: 'Due today',
     );
     return '$_temp0';
   }
@@ -46712,7 +46721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+      'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47445,7 +47454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Days before a first reminder';
+      'Days to pay before the first reminder';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -48784,7 +48793,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Reminder 1: $days days after the invoice, once its payment term has passed.';
+    return 'Reminder 1: once the $days days to pay have passed.';
   }
 
   @override

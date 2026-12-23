@@ -18946,7 +18946,7 @@
       }
     }
   },
-  "dunningFirstAfterDays": "Days until the first reminder",
+  "dunningFirstAfterDays": "Days to pay before the first reminder",
   "@dunningFirstAfterDays": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
@@ -34321,6 +34321,18 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Waiting for {name}'s payment of {amount} — due today",
+  "@journeyIssuerMemberPaysToday": {
+    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "journeyIssuerRefunds": "Credit note — refund {amount} to {name} and record it",
   "@journeyIssuerRefunds": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).",
@@ -34382,6 +34394,15 @@
   "journeyMemberPaysRemainder": "Your move: pay the remaining {amount}",
   "@journeyMemberPaysRemainder": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyMemberPaysToday": "Your move: pay {amount} — due today",
+  "@journeyMemberPaysToday": {
+    "description": "Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -41965,7 +41986,7 @@
       }
     }
   },
-  "moneyOverdueBy": "{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}",
+  "moneyOverdueBy": "{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}",
   "@moneyOverdueBy": {
     "description": "Shown as a text in my invoices list (money). Placeholders: {days} (int).",
     "placeholders": {
@@ -61416,7 +61437,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
+  "settingHintDunningFirstAfterDays": "Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -62189,7 +62210,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Days before a first reminder",
+  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -63765,7 +63786,7 @@
   "@setupGrowRemindersAuto": {
     "description": "#2875 setup grow steps: setupGrowRemindersAuto"
   },
-  "setupGrowRemindersFirst": "Reminder 1: {days} days after the invoice, once its payment term has passed.",
+  "setupGrowRemindersFirst": "Reminder 1: once the {days} days to pay have passed.",
   "@setupGrowRemindersFirst": {
     "description": "#2875 setup grow steps: setupGrowRemindersFirst",
     "placeholders": {

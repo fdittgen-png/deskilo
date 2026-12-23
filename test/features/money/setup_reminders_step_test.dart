@@ -84,8 +84,7 @@ void main() {
     );
     expect(
       _text(tester, 'setup-reminders-level-1'),
-      'Reminder 1: ${SettingDefaults.dunningFirstAfterDays} days after the '
-      'invoice, once its payment term has passed.',
+      'Reminder 1: once the ${SettingDefaults.dunningFirstAfterDays} days to pay have passed.',
     );
     expect(
       _text(tester, 'setup-reminders-level-2'),

@@ -175,7 +175,7 @@ Indica entro quando le fatture sono da pagare.
 
 - Lasciato vuoto, le fatture stampano «Pagamento al ricevimento.»
 - Un membro può avere condizioni di pagamento proprie; queste vengono stampate sui documenti di quel membro.
-- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni fino al primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa.
+- I solleciti non leggono questo testo: contano dalla data della fattura più **Giorni per pagare prima del primo promemoria** nelle regole di sollecito. Le condizioni di pagamento sono solo ciò che il documento stampa. Il primo è previsto il giorno dopo.
 
 **Vedi anche:** [Regole di sollecito](help:user.money.reminders.rules)
 
@@ -958,7 +958,7 @@ Apre la fatturazione e vede cosa le è dovuto, cosa resta da fare e le fatture d
 **Da sapere**
 
 - Una nota di credito che l'attività deve non conta mai in ciò che le è dovuto: attende in **Pagare i rimborsi**.
-- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**.
+- Ogni stato è una parola oltre che un colore: **Scade oggi**, **Pagamento ricevuto · da abbinare**, **In attesa della conferma del cliente**, **Sospesa**. Una fattura è in ritardo dal giorno dopo la scadenza: solo allora conta i giorni di ritardo e solo allora viene proposto un sollecito.
 - Le sue fatture sono nelle sue finanze, in **Le mie fatture**.
 - Una fattura non si modifica né si cancella: una sbagliata si corregge con una fattura sostitutiva.
 
@@ -1316,7 +1316,7 @@ Decide quando e con quale frequenza si sollecita una fattura scaduta.
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi **Altro** e **Regole di sollecito**.
-2. Imposti **Numero di livelli di sollecito**, **Giorni fino al primo promemoria** e **Giorni tra i solleciti**.
+2. Imposti **Numero di livelli di sollecito**, **Giorni per pagare prima del primo promemoria** e **Giorni tra i solleciti**.
 3. Tocchi **Salva**.
 
 **Da sapere**
