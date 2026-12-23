@@ -5376,6 +5376,7 @@ Un profesional que reserva una sala para sus propios clientes paga su precio. Lo
 3. Cuando un profesional reserva una sala para **Clientes propios del profesional**, el formulario muestra el precio, cómo se calcula y hasta cuándo la cancelación es gratuita. No se envía nada antes de haber leído el precio.
 4. Toque la reserva para leer su precio, lo cobrado y la factura. **Cancelar la reserva** dice primero lo que cuesta cancelar.
 5. Un profesional que no ve la lista de asistencia abre **Mis salas** desde el menú o desde el calendario de **Yo**.
+6. Quien emite las facturas abre **Salas reservadas** en el menú, elige el día y toca la sala alquilada. **Elegir el cliente** fija allí quién paga. Una vez usada la sala, **Facturar ahora** hace la factura enseguida en lugar de en el momento habitual; su número aparece entonces allí, y **Abrir la factura** la abre.
 
 **Conviene saber**
 
@@ -5383,6 +5384,8 @@ Un profesional que reserva una sala para sus propios clientes paga su precio. Lo
 - El precio se guarda al reservar: cambiar los precios después no lo cambia. Si cambia mientras el formulario está abierto, mire primero el nuevo.
 - Cancelar demasiado tarde cuesta la parte que fijó la empresa. No cuesta nada cuando cancela la empresa, o cuando ella misma reservó o movió la sala.
 - Cuando la empresa reserva una sala para un profesional o mueve su reserva, se le avisa. El aviso nombra la sala y la hora, no el precio, y abre la reserva.
+- Quien solo emite facturas lee de una sala alquilada el profesional, la hora y si está facturada, no la nota. Cualquier otra reserva dice **Ocupada**. Esa persona no mueve ni cancela nada.
+- Lo que retiene una factura se dice debajo de **Facturar ahora**: no se ha elegido cliente, no hay servicio en el ajuste **Alquiler de salas: servicio en la factura**, o el precio se acordó en otra moneda. Corríjalo y toque de nuevo: una factura nunca se hace dos veces.
 
 **Véase también:** [Reservar una sala](#reservar-una-sala)
 

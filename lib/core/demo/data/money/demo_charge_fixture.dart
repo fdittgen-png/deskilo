@@ -13,7 +13,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../demo_space_ids.dart';
 
 /// The businesses of the Demo that sell no places: the practice, the
-/// freelancer, the shop and the studio. Nobody there holds a subscription, and
+/// freelancer, the shop, the studio and its tenant's own business. Nobody there holds a subscription, and
 /// nobody (the owner least of all) owes anything merely for being a member: a
 /// member owes only the charges the ledger holds for the month (a service, a
 /// package, an adjustment). Every other space is a coworking, whose members
@@ -24,6 +24,7 @@ const _ledgerChargesOnly = {
   demoFreelancerSpaceId,
   demoShopSpaceId,
   demoStudioSpaceId,
+  demoPilatesSpaceId,
 };
 
 /// Whether a member of the space [workspaceId] holds a subscription in

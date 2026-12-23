@@ -1034,6 +1034,7 @@ A practitioner who reserves a room for their own clients pays its price. They re
 3. When a practitioner reserves a room for **The practitioner’s own clients**, the sheet shows the price, how it came about and until when cancelling is free. Nothing is sent before the price was read.
 4. Tap the reservation to read its price, what is charged and the invoice it is on. **Cancel the reservation** says first what cancelling costs.
 5. A practitioner who does not see the roster opens **My rooms** from the menu or from the calendar in **Me**.
+6. Whoever issues invoices opens **Rooms reserved** from the menu, chooses the day and taps the room hired. **Choose the customer** says there who pays. Once the room was used, **Invoice now** makes its invoice at once instead of at the usual time; its number then stands there, and **Open the invoice** opens it.
 
 **Good to know**
 
@@ -1041,6 +1042,8 @@ A practitioner who reserves a room for their own clients pays its price. They re
 - The price is kept when the room is reserved: changing the prices later changes nothing about it. If it changes while the sheet is open, you are asked to look at the new price first.
 - Cancelling too late costs the share the business set. It costs nothing when the business cancels, or when the business reserved or moved the room itself.
 - When the business reserves a room for a practitioner or moves their reservation, the practitioner is told. The notice names the room and the time, not the price, and opens the reservation.
+- Whoever only issues invoices reads of a hired room the practitioner, the time and whether it is invoiced, not the note. Every other reservation reads **Taken**. They neither move nor cancel anything.
+- What holds an invoice back is said under **Invoice now**: no customer is chosen, no service is chosen in the setting **Room hire: service on the invoice**, or the price was agreed in another currency. Put it right and tap again: an invoice is never made twice.
 
 **See also:** [Reserve a room](#reserve-a-room)
 

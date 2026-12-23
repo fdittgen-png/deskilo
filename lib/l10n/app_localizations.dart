@@ -18889,6 +18889,18 @@ abstract class AppLocalizations {
   /// **'As a member of several businesses'**
   String get demoExamplePersonalWho;
 
+  /// the Demo entry's examples: the business of a practitioner who hires a room
+  ///
+  /// In en, this message translates to:
+  /// **'See what a hired room earns and costs'**
+  String get demoExamplePilates;
+
+  /// the Demo entry's examples: who looks at the business of a practitioner who hires a room
+  ///
+  /// In en, this message translates to:
+  /// **'As the bookkeeper of a Pilates teacher'**
+  String get demoExamplePilatesWho;
+
   /// #4952 the Demo entry's examples: demoExamplePractice
   ///
   /// In en, this message translates to:
@@ -70946,6 +70958,24 @@ abstract class AppLocalizations {
   /// **'Cancelling is free until the reservation starts.'**
   String get sessionRoomHireFreeUntilStart;
 
+  /// the invoice of a hired room is held back: its price is in another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The price was agreed in another currency than the business invoices in now. Set the currency of the business back, then invoice.'**
+  String get sessionRoomHireHeldCurrency;
+
+  /// the invoice of a hired room is held back: nobody to invoice it to
+  ///
+  /// In en, this message translates to:
+  /// **'No customer is chosen for this practitioner. Choose the customer above, then invoice.'**
+  String get sessionRoomHireHeldCustomer;
+
+  /// the invoice of a hired room is held back: no service; setting is the name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'No service is chosen that room hire is invoiced as. Choose it in the settings under “{setting}”, then invoice.'**
+  String sessionRoomHireHeldService(String setting);
+
   /// a price applies to a room, and its reader may not read which
   ///
   /// In en, this message translates to:
@@ -70970,11 +71000,47 @@ abstract class AppLocalizations {
   /// **'On invoice {number}'**
   String sessionRoomHireInvoice(String number);
 
+  /// the invoice of a hired room was not made
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice could not be made. Try again.'**
+  String get sessionRoomHireInvoiceFailed;
+
   /// the invoice of a hired room cannot be made until the business completes something
   ///
   /// In en, this message translates to:
   /// **'The invoice waits: something is missing that the business has to complete.'**
   String get sessionRoomHireInvoiceHeld;
+
+  /// the answer about the invoice of a hired room never came
+  ///
+  /// In en, this message translates to:
+  /// **'It is not known yet whether the invoice was made. Press “Invoice now” again: it is never made twice.'**
+  String get sessionRoomHireInvoiceLost;
+
+  /// button: make the invoice of a hired room at once
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice now'**
+  String get sessionRoomHireInvoiceNow;
+
+  /// what the button Invoice now does
+  ///
+  /// In en, this message translates to:
+  /// **'Makes the invoice of this reservation at once.'**
+  String get sessionRoomHireInvoiceNowHint;
+
+  /// button: open the invoice a hired room is on
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invoice'**
+  String get sessionRoomHireInvoiceOpen;
+
+  /// a hired room is on an invoice whose number its reader is not told here
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is on an invoice.'**
+  String get sessionRoomHireInvoiced;
 
   /// the moment to cancel a room for nothing has passed; what cancelling it costs now
   ///
@@ -71029,6 +71095,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My rooms this week'**
   String get sessionRoomHoldsMine;
+
+  /// whoever invoices the rooms hired: no room is reserved on the day chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No room is reserved on this day.'**
+  String get sessionRoomHoldsNone;
 
   /// the day page and the planner: the heading over the rooms held that day
   ///

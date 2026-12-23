@@ -5118,6 +5118,7 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 3. Reserviert eine Fachkraft einen Raum für **Eigene Kunden der Fachkraft**, zeigt das Formular den Preis, wie er zustande kommt und bis wann Stornieren kostenlos ist. Nichts wird gesendet, bevor der Preis gelesen ist.
 4. Tippen Sie auf die Reservierung, um den Preis, das Berechnete und die Rechnung zu lesen. **Reservierung stornieren** sagt zuerst, was die Stornierung kostet.
 5. Eine Fachkraft, die die Teilnehmerliste nicht sieht, öffnet **Meine Räume** im Menü oder im Kalender unter **Ich**.
+6. Wer Rechnungen ausstellt, öffnet **Reservierte Räume** im Menü, wählt den Tag und tippt auf den gemieteten Raum. **Kunden wählen** legt dort fest, wer zahlt. Nach der Nutzung erstellt **Jetzt abrechnen** die Rechnung sofort statt zum üblichen Zeitpunkt; ihre Nummer steht dann dort, und **Rechnung öffnen** öffnet sie.
 
 **Gut zu wissen**
 
@@ -5125,6 +5126,8 @@ Eine Fachkraft, die einen Raum für eigene Kunden reserviert, zahlt seinen Preis
 - Der Preis wird bei der Reservierung festgehalten: Spätere Preisänderungen ändern ihn nicht. Ändert er sich, während das Formular offen ist, sehen Sie sich zuerst den neuen an.
 - Eine zu späte Stornierung kostet den Anteil, den der Betrieb festgelegt hat. Sie kostet nichts, wenn der Betrieb storniert oder den Raum selbst reserviert oder verschoben hat.
 - Reserviert der Betrieb einen Raum für eine Fachkraft oder verschiebt er ihre Reservierung, wird sie benachrichtigt. Die Mitteilung nennt Raum und Zeit, nicht den Preis, und öffnet die Reservierung.
+- Wer nur Rechnungen ausstellt, liest bei einem gemieteten Raum die Fachkraft, die Zeit und ob er abgerechnet ist, nicht die Notiz. Bei jeder anderen Reservierung steht **Belegt**. Verschieben oder stornieren kann diese Person nichts.
+- Was eine Rechnung aufhält, steht unter **Jetzt abrechnen**: kein Kunde gewählt, keine Leistung in der Einstellung **Raummiete: Leistung auf der Rechnung**, oder der Preis wurde in einer anderen Währung vereinbart. Beheben Sie es und tippen Sie noch einmal: Eine Rechnung wird nie doppelt erstellt.
 
 **Siehe auch:** [Raum reservieren](help:user.sessions.reserve-room)
 

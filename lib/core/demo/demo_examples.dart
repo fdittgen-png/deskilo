@@ -36,6 +36,15 @@ enum DemoExample {
     ),
   ),
 
+  /// The sales of a practitioner who hires a room of that studio, for the keeper of his books.
+  pilates(
+    DemoLink(
+      persona: DemoPersona.member,
+      workspaceId: demoPilatesSpaceId,
+      to: '/invoices',
+    ),
+  ),
+
   /// The practice owner's calendar of appointments.
   practice(
     DemoLink(
