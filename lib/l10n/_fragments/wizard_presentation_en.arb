@@ -1,15 +1,39 @@
 {
-  "wizardStepCompleted": "Completed",
+  "wizardStepPlace": "{step}, step {number} of {total}",
+  "@wizardStepPlace": {
+    "description": "Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardStepCompleted": "completed",
   "@wizardStepCompleted": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is done, in the middle of a sentence."
   },
-  "wizardStepSkipped": "Skipped — suggested settings",
+  "wizardStepSkipped": "skipped, suggested settings",
   "@wizardStepSkipped": {
-    "description": "Shown as the text in wizard progress (core)."
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that was left out, in the middle of a sentence."
   },
-  "wizardStepUnavailable": "Not available yet",
-  "@wizardStepUnavailable": {
-    "description": "Shown as the text in wizard progress (core)."
+  "wizardStepOpensAfter": "opens after step {number}",
+  "@wizardStepOpensAfter": {
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "wizardStepOpen": "open now",
+  "@wizardStepOpen": {
+    "description": "Said by a screen reader after the name and the place of the step of a wizard that is on the screen."
   },
   "wizardSubmitting": "Submitting",
   "@wizardSubmitting": {

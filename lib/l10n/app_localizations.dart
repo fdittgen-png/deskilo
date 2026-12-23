@@ -97503,10 +97503,10 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get wizardStepClose;
 
-  /// Shown as the text in wizard progress (core).
+  /// Said by a screen reader after the name and the place of a step of a wizard that is done, in the middle of a sentence.
   ///
   /// In en, this message translates to:
-  /// **'Completed'**
+  /// **'completed'**
   String get wizardStepCompleted;
 
   /// Shown as a text in wizard context (money).
@@ -97514,6 +97514,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Issue'**
   String get wizardStepIssue;
+
+  /// Said by a screen reader after the name and the place of the step of a wizard that is on the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'open now'**
+  String get wizardStepOpen;
+
+  /// Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'opens after step {number}'**
+  String wizardStepOpensAfter(int number);
+
+  /// Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, step {number} of {total}'**
+  String wizardStepPlace(String step, int number, int total);
 
   /// Shown as a text in wizard context (money).
   ///
@@ -97533,10 +97551,10 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get wizardStepSend;
 
-  /// Shown as the text in wizard progress (core).
+  /// Said by a screen reader after the name and the place of a step of a wizard that was left out, in the middle of a sentence.
   ///
   /// In en, this message translates to:
-  /// **'Skipped — suggested settings'**
+  /// **'skipped, suggested settings'**
   String get wizardStepSkipped;
 
   /// Shown as a text in wizard context (money), and 1 other place.
@@ -97544,12 +97562,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary'**
   String get wizardStepSummary;
-
-  /// Shown as the text in wizard progress (core).
-  ///
-  /// In en, this message translates to:
-  /// **'Not available yet'**
-  String get wizardStepUnavailable;
 
   /// Shown as the text in wizard scaffold (core).
   ///

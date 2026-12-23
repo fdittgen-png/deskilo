@@ -62401,10 +62401,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepClose => 'Close';
 
   @override
-  String get wizardStepCompleted => 'Completed';
+  String get wizardStepCompleted => 'completed';
 
   @override
   String get wizardStepIssue => 'Issue';
+
+  @override
+  String get wizardStepOpen => 'open now';
+
+  @override
+  String wizardStepOpensAfter(int number) {
+    return 'opens after step $number';
+  }
+
+  @override
+  String wizardStepPlace(String step, int number, int total) {
+    return '$step, step $number of $total';
+  }
 
   @override
   String get wizardStepRemind => 'Remind';
@@ -62416,13 +62429,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepSend => 'Send';
 
   @override
-  String get wizardStepSkipped => 'Skipped — suggested settings';
+  String get wizardStepSkipped => 'skipped, suggested settings';
 
   @override
   String get wizardStepSummary => 'Summary';
-
-  @override
-  String get wizardStepUnavailable => 'Not available yet';
 
   @override
   String get wizardSubmitting => 'Submitting';
