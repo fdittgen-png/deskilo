@@ -18,7 +18,7 @@
   "organisationRefusedAlreadyInOne": "Cette entreprise est déjà dans une organisation.",
   "organisationRefusedInNone": "Cette entreprise n’est dans aucune organisation.",
   "organisationRefusedHeadLeavesLast": "La tête part en dernier : retirez d’abord les autres maisons.",
-  "organisationRefusedOther": "L’organisation n’a pas pu être modifiée. Réessayez.",
+  "organisationRefusedOther": "L’organisation n’a pas été modifiée.",
   "organisationMakeHead": "En faire la tête",
   "organisationLeave": "Quitter l’organisation",
   "organisationRefusedNotAHouse": "La nouvelle tête doit être une maison de cette organisation.",

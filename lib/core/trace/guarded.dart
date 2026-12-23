@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../backend/sent_requests.dart';
 import '../data/app_failure_from.dart';
 import '../failure/app_failure.dart';
 import '../failure/problem_report.dart';
@@ -13,6 +14,7 @@ import '../ui/app_snack.dart';
 import '../validation/pending_validation.dart';
 import 'referenced_invoice_unknown.dart';
 import 'refusal_text.dart';
+import 'server_answer_text.dart';
 import 'trace_logger.dart';
 import 'workspace_context_not_ready.dart';
 
@@ -45,12 +47,16 @@ GuardedCommandWatcher? guardedCommandWatcher;
 ///     errorText: context.l10n.workspaceGenericError,
 ///     action: () => repo.replaceFeeBands(id, bands))) return;
 /// ```
+///
+/// [requestId] is the id a repeat of this action is sent under again: after an answer that did not come, a repeat the
+/// server stopped does not say that nothing was saved.
 Future<bool> runGuarded(
   BuildContext context, {
   required String domain,
   required String message,
   required Future<void> Function() action,
   String? errorText,
+  String? requestId,
 }) async {
   // #1012 — every guarded action leaves its start and its end in the
   // trace, so a button that "does nothing" shows a start with no end,
@@ -60,7 +66,7 @@ Future<bool> runGuarded(
   final watcher = guardedCommandWatcher;
   final watched = watcher?.started(domain, message);
   try {
-    await action();
+    await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
     if (watched != null) watcher?.ended(watched);
     return true;
@@ -108,9 +114,11 @@ Future<bool> runGuarded(
       final stockLink = isTransientNetworkFailure(e) ? null : refusalLinkOf(e);
       AppSnack.error(
         context,
-        isTransientNetworkFailure(e)
-            ? (l10n.errorOffline)
-            : knownRefusalText(l10n, e) ?? errorText,
+        // a server that stopped names itself: the details of its answer may read like a lost connection
+        serverAnswerText(l10n, e) ??
+            (isTransientNetworkFailure(e)
+                ? l10n.errorOffline
+                : knownRefusalText(l10n, e) ?? errorText),
         action: stockLink == null
             ? null
             : SnackBarAction(label: l10n.refusalOpenStock, onPressed: () => context.go(stockLink)),
@@ -122,8 +130,8 @@ Future<bool> runGuarded(
 
 /// #5136 -- the sentence [runGuarded] shows for [error], for a place that says
 /// it itself (a form's problem line, a sheet's own result): held for
-/// validation, the reference it needs not ready, no connection, a refusal the
-/// server worded, else [otherwise].
+/// validation, the reference it needs not ready, a server that was too slow or
+/// went away, no connection, a refusal the server worded, else [otherwise].
 String guardedFailureText(
   AppLocalizations l10n,
   Object error, {
@@ -132,6 +140,8 @@ String guardedFailureText(
   if (error is PendingValidationException) return l10n.validationSentForApproval;
   final unready = _notReadyText(error);
   if (unready != null) return unready(l10n);
+  final answer = serverAnswerText(l10n, error);
+  if (answer != null) return answer;
   if (isTransientNetworkFailure(error)) return l10n.errorOffline;
   return knownRefusalText(l10n, error) ?? otherwise;
 }
@@ -160,19 +170,21 @@ Future<String?> guardSubmit(
 /// [domain]/[message]. It answers instead of showing a snackbar: null when
 /// [action] succeeded, else [problem]'s sentence for what it threw, which a
 /// sheet says under its fields (or the caller shows). The one place a save
-/// catches, so a screen never writes its own try/catch.
+/// catches, so a screen never writes its own try/catch. [requestId] as in
+/// [runGuarded].
 Future<String?> guardSave({
   required String domain,
   required String message,
   required Future<void> Function() action,
   required String Function(Object error) problem,
+  String? requestId,
 }) async {
   final what = message.replaceFirst(RegExp(r'\s+failed$'), '');
   TraceLogger.instance.log(TraceLevel.info, domain, '$what — started');
   final watcher = guardedCommandWatcher;
   final watched = watcher?.started(domain, message);
   try {
-    await action();
+    await (requestId == null ? action() : sentRequests.send(requestId, action));
     TraceLogger.instance.log(TraceLevel.info, domain, '$what — done');
     if (watched != null) watcher?.ended(watched);
     return null;

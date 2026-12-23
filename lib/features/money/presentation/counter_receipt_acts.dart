@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/ids/request_id.dart';
@@ -50,7 +51,7 @@ class CounterReceiptActs extends ConsumerWidget {
       context,
       book: book,
       sale: receipt,
-      correct: (id, lines, reason) => _port(ref).correct(workspaceId, requestId: id, originalId: receipt.id, lines: lines, reason: reason),
+      correct: (id, lines, reason) => sentRequests.send(id, () => _port(ref).correct(workspaceId, requestId: id, originalId: receipt.id, lines: lines, reason: reason)),
     );
     if (number != null && context.mounted) _done(context, ref, context.l10n.counterSaleCorrected(number));
   }
@@ -62,7 +63,7 @@ class CounterReceiptActs extends ConsumerWidget {
       correction: receipt,
       tillId: sale?.tillId,
       paidByCard: sale?.tenders.any((t) => t.kind == TenderKind.card.wire) ?? false,
-      refund: (id, part) => _port(ref).refund(workspaceId, requestId: id, correctionId: receipt.id, parts: [part]),
+      refund: (id, part) => sentRequests.send(id, () => _port(ref).refund(workspaceId, requestId: id, correctionId: receipt.id, parts: [part])),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleRefundDone);
   }
@@ -72,7 +73,7 @@ class CounterReceiptActs extends ConsumerWidget {
       context,
       correction: receipt,
       sale: book.byId(receipt.correctsId ?? ''),
-      takeBack: (id, lines) => _port(ref).returnGoods(workspaceId, requestId: id, correctionId: receipt.id, lines: lines),
+      takeBack: (id, lines) => sentRequests.send(id, () => _port(ref).returnGoods(workspaceId, requestId: id, correctionId: receipt.id, lines: lines)),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleReturnDone);
   }
@@ -83,7 +84,7 @@ class CounterReceiptActs extends ConsumerWidget {
       tender: t,
       currency: receipt.currency,
       resolve: (id, outcome, providerRef) =>
-          _port(ref).resolveTender(workspaceId, requestId: id, tenderId: t.id, outcome: outcome, providerRef: providerRef),
+          sentRequests.send(id, () => _port(ref).resolveTender(workspaceId, requestId: id, tenderId: t.id, outcome: outcome, providerRef: providerRef)),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleRecordAnswer);
   }
@@ -93,7 +94,8 @@ class CounterReceiptActs extends ConsumerWidget {
   Future<void> _act(BuildContext context, WidgetRef ref, String what, Future<String> Function(String requestId) act) async {
     final l10n = context.l10n;
     try {
-      final said = await act(_onceIds['$what|${receipt.id}|${receipt.revision}'] ??= newRequestId());
+      final id = _onceIds['$what|${receipt.id}|${receipt.revision}'] ??= newRequestId();
+      final said = await sentRequests.send(id, () => act(id));
       if (context.mounted) _done(context, ref, said);
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'counter $what refused', error: e, stackTrace: st);

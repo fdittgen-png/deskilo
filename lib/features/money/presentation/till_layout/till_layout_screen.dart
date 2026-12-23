@@ -105,12 +105,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     } on TillLayoutRefused catch (e, st) {
       TraceLogger.instance.warn('till', 'a till layout was refused: ${e.kind.name}', error: e, stackTrace: st);
       if (!mounted) return;
-      final l10n = context.l10n;
-      AppSnack.error(context, switch (e.kind) {
-        TillLayoutRefusalKind.stale => l10n.tillLayoutStale,
-        TillLayoutRefusalKind.invalid => l10n.tillLayoutInvalid(e.reason),
-        TillLayoutRefusalKind.other => l10n.tillDrawerFailed,
-      });
+      AppSnack.error(context, tillLayoutRefusalText(context.l10n, e, publish: publish));
     } finally {
       if (mounted) _edit.running(on: false);
     }

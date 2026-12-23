@@ -73,6 +73,7 @@ class _NoticeDialogState extends ConsumerState<_NoticeDialog> {
       context,
       domain: 'money',
       message: 'lease notice failed',
+      requestId: _requestId,
       errorText: context.l10n.leaseNoticeRefused,
       action: () async {
         await ref

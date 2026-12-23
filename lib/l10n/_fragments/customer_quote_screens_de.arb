@@ -48,5 +48,6 @@
   "quoteDecisionByIssuer": "Von Ihnen als Aussteller festgehalten: {source}, am {date}. Es ist Ihr Vermerk der Antwort, nicht die Unterschrift des Kunden.",
   "quoteReferenceLine": "Referenz des Kunden: {value}",
   "quoteOrderLine": "Bestellnummer: {value}",
-  "quoteRevisionLine": "Revision {revision} · {status}"
+  "quoteRevisionLine": "Revision {revision} · {status}",
+  "quoteNotChanged": "Das Angebot wurde nicht geändert."
 }

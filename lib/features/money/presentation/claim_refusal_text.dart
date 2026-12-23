@@ -3,6 +3,7 @@
 // #3556 (1b) — each refusal of a payment's claim in its own words: what was
 // refused and what the person can do, never a general error. Nothing was
 // charged or recorded when one is shown.
+import '../../../core/failure/problem_report.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/payment_claims.dart';
 
@@ -24,5 +25,5 @@ String claimRefusalText(AppLocalizations l10n, ClaimRefusal r) => switch (r) {
   ClaimRefusal.standaloneInMonthly => l10n.claimRefusedStandaloneInMonthly,
   ClaimRefusal.monthlyInStandalone => l10n.claimRefusedMonthlyInStandalone,
   ClaimRefusal.input => l10n.claimRefusedInput,
-  ClaimRefusal.other => l10n.claimRefusedOther,
+  ClaimRefusal.other => causeUnknown(l10n, l10n.claimRefusedOther),
 };

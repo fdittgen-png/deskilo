@@ -8915,6 +8915,10 @@
   "@billingAccessNotAllowed": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessNotChanged": "That did not work. Nothing was changed.",
+  "@billingAccessNotChanged": {
+    "description": "The server refused an act on the online access of a customer, or the look at it, for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "billingAccessPaymentSoon": "Pay these invoices online, or declare a payment you already made: the business confirms it.",
   "@billingAccessPaymentSoon": {
     "description": "the billing access of a customer to their own invoices (#4164)"
@@ -9302,9 +9306,9 @@
   "@billingCustomerPhone": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerSaveFailed": "The customer could not be saved. Try again.",
+  "billingCustomerSaveFailed": "The customer was not saved.",
   "@billingCustomerSaveFailed": {
-    "description": "the billing customers screen and editor (#4164)"
+    "description": "The server refused a change of a billing customer for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "billingCustomerStale": "This customer changed since you opened it. Close it and open it again; nothing was saved.",
   "@billingCustomerStale": {
@@ -11571,13 +11575,13 @@
   "@businessLinkEnd": {
     "description": "#4168 ends a link, from either side."
   },
-  "businessLinkFailed": "The link was not saved. Retry.",
+  "businessLinkFailed": "The link was not saved.",
   "@businessLinkFailed": {
-    "description": "#4168 a failure that is not a refusal."
+    "description": "The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
-  "businessLinkGone": "This link is no longer available.",
+  "businessLinkGone": "This customer or this link was not found.",
   "@businessLinkGone": {
-    "description": "#4168 refusal: the link is unknown to the caller."
+    "description": "Refusal: the customer or the link is unknown to the person who asks."
   },
   "businessLinkNotAllowed": "Only an administrator of the business answers or asks for a link.",
   "@businessLinkNotAllowed": {
@@ -12798,9 +12802,9 @@
   "@claimRefusedNothingToFree": {
     "description": "#3556 Refusal: the payment was already withdrawn"
   },
-  "claimRefusedOther": "The business refused these invoices for this payment. Refresh and try again.",
+  "claimRefusedOther": "Nothing was charged or changed.",
   "@claimRefusedOther": {
-    "description": "#3556 Refusal of a payment's invoices whose code this version does not know"
+    "description": "A payment's invoices were refused for a reason this version does not know. Followed by the sentence that the cause is not known."
   },
   "claimRefusedOtherMonth": "These invoices are of another month than this payment. Nothing was charged.",
   "@claimRefusedOtherMonth": {
@@ -23181,6 +23185,18 @@
       }
     }
   },
+  "failureNothingSaved": "Nothing was saved.",
+  "@failureNothingSaved": {
+    "description": "The server refused a change for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "failureServerNoAnswer": "The server did not answer. We do not know whether it was saved. Look before you try again.",
+  "@failureServerNoAnswer": {
+    "description": "The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again."
+  },
+  "failureServerTooSlow": "The server was too slow and stopped. Nothing was saved. Try again.",
+  "@failureServerTooSlow": {
+    "description": "The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved."
+  },
   "favoriteKeptOnDeviceRefused": "Kept on this device only: your account cannot save this place.",
   "@favoriteKeptOnDeviceRefused": {
     "description": "Shown as a text in personal space card (me)."
@@ -30713,7 +30729,7 @@
   "@invoiceCreditNoteRefusedOff": {
     "description": "#4558 the credit note of an issued invoice"
   },
-  "invoiceCreditNoteRefusedOther": "This invoice can no longer be credited.",
+  "invoiceCreditNoteRefusedOther": "Nothing was recorded for this credit note.",
   "@invoiceCreditNoteRefusedOther": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -44243,9 +44259,9 @@
   "@organisationRefusedOnlyAPerson": {
     "description": "#4008 — a member of one house asks to join another: organisationRefusedOnlyAPerson."
   },
-  "organisationRefusedOther": "The organisation could not be changed. Try again.",
+  "organisationRefusedOther": "The organisation was not changed.",
   "@organisationRefusedOther": {
-    "description": "#4006 — the organisation page: organisationRefusedOther."
+    "description": "The server refused a change of the organisation for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "organisationRefusedRequestUsed": "This request already made another business. Open the form again.",
   "@organisationRefusedRequestUsed": {
@@ -51685,6 +51701,10 @@
   "@quoteNotAllowedAction": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteNotChanged": "The quote was not changed.",
+  "@quoteNotChanged": {
+    "description": "The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "quoteOpenOrder": "Open the order",
   "@quoteOpenOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
@@ -53097,6 +53117,10 @@
       }
     }
   },
+  "refusalSessionRoomReserveOther": "This is not possible for this room or this reservation.",
+  "@refusalSessionRoomReserveOther": {
+    "description": "A room reservation, its move or its cancelling refused for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
   "refusalSessionRoomReserveOver": "This reservation is over",
   "@refusalSessionRoomReserveOver": {
     "description": "cancelling a room reservation refused: it is over"
@@ -53120,7 +53144,7 @@
   },
   "refusalSessionRoomReserveRefused": "This room cannot be reserved like this",
   "@refusalSessionRoomReserveRefused": {
-    "description": "a room reservation refused for a reason this app does not know"
+    "description": "A room reservation the server cannot read, or for a purpose this room does not take."
   },
   "refusalSessionRoomReserveTakenAppointment": "Room taken {from}–{until} by an appointment",
   "@refusalSessionRoomReserveTakenAppointment": {
@@ -53274,10 +53298,6 @@
   "refusalSessionRosterNotNoShow": "Only a person marked as not come can be reported as checked in late.",
   "@refusalSessionRosterNotNoShow": {
     "description": "#3635 refusal DKO14 not_no_show"
-  },
-  "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
-  "@refusalSessionRosterRefused": {
-    "description": "#3635 refusal DKO14 any other reason"
   },
   "refusalSessionRosterReviewed": "This late check-in was already reviewed.",
   "@refusalSessionRosterReviewed": {
@@ -68049,10 +68069,6 @@
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditNotSaved": "Nothing was saved. Try again.",
-  "@stockEditNotSaved": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Can be bought",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -68133,6 +68149,10 @@
   "stockEditUnitsHint": "A package holds a number of inventory units; a third of a litre is 1 divided by 3.",
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
+  },
+  "stockEditUnitsNotSaved": "The item was saved, but its units were not changed.",
+  "@stockEditUnitsNotSaved": {
+    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockEditUnitsTitle": "Package units",
   "@stockEditUnitsTitle": {
@@ -76231,6 +76251,14 @@
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {
     "description": "#4448 the till layout editor"
+  },
+  "tillLayoutNotPublished": "The layout was not published.",
+  "@tillLayoutNotPublished": {
+    "description": "The publishing of a till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
+  },
+  "tillLayoutNotSaved": "The layout was not saved.",
+  "@tillLayoutNotSaved": {
+    "description": "A till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "tillLayoutNothingToSell": "This layout has no item key and no category key: the till and its board keep the keys they make from your items. Publish it anyway?",
   "@tillLayoutNothingToSell": {

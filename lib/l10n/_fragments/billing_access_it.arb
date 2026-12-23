@@ -40,5 +40,6 @@
   "billingAccessGroupOpen": "Ancora aperto: {amounts}",
   "billingAccessGroupSettled": "Nulla di aperto",
   "billingAccessPaymentSoon": "Paghi queste fatture online, oppure dichiari un pagamento già effettuato: l'attività lo conferma.",
-  "billingAccessDeclare": "Dichiari come pagato"
+  "billingAccessDeclare": "Dichiari come pagato",
+  "billingAccessNotChanged": "Non ha funzionato. Non è stato modificato nulla."
 }

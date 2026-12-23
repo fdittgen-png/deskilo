@@ -145,6 +145,7 @@ class _ImportDialogState extends ConsumerState<_ImportDialog> {
       context,
       domain: 'money',
       message: 'valuation stage failed',
+      requestId: _requestId,
       errorText: context.l10n.valuationRefused,
       action: () async {
         accepted =
@@ -323,6 +324,7 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
       context,
       domain: 'money',
       message: 'valuation confirm failed',
+      requestId: _requestId,
       errorText: context.l10n.valuationRefused,
       action: () async {
         accepted =

@@ -11,6 +11,8 @@ import 'dart:io';
 import 'package:deskilo/app/webmcp_confirmations.dart';
 import 'package:deskilo/app/webmcp_reads.dart';
 import 'package:deskilo/app/webmcp_wiring.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
@@ -48,6 +50,7 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../helpers/until_true.dart';
 
@@ -111,12 +114,16 @@ class _Invoices implements InvoiceCommands {
 
   final issued = <InvoiceIssueCommand>[];
 
+  /// What the server answers instead of issuing, while set.
+  PostgrestException? answer;
+
   @override
   Future<void> voidInvoice(String invoiceId) async => voided.add(invoiceId);
 
   @override
   Future<String> issueInvoiceWithReceipt(InvoiceIssueCommand command) async {
     issued.add(command);
+    if (answer case final answer?) throw answer;
     return 'i9';
   }
 
@@ -893,6 +900,56 @@ void main() {
       'period': '2026-13',
     });
     expect((bad['error']! as Map)['code'], 'validation_error');
+  });
+
+  test('a server too slow to issue: the agent is told nothing was saved, and the same request_id is sent again when it asks', () async {
+    final c = await armed();
+    final input = {
+      'request_id': '6f1c6c1e-3b8a-4c55-9d4e-2f8b2a7c9e11',
+      'workspace_id': 'ws-1',
+      'member_id': 'member-1',
+      'period': '2026-09',
+      'kind': 'full',
+    };
+    await call('deskilo_request_invoice_issue', input);
+    c
+        .read(webMcpConfirmationsProvider.notifier)
+        .decide(c.read(webMcpConfirmationsProvider)!.key, accept: true);
+    invoiceCommands.answer = const PostgrestException(message: 'statement timeout', code: PgCode.queryCanceled);
+    final stopped = await call('deskilo_request_invoice_issue', input);
+    final error = stopped['error']! as Map;
+    expect(error['code'], 'conflict');
+    expect(
+      error['message'],
+      'The server was too slow and stopped. Nothing was saved: ask again with the same request_id.',
+    );
+    expect(invoiceCommands.issued, hasLength(1), reason: 'never sent again by itself');
+
+    invoiceCommands.answer = null;
+    final done = await call('deskilo_request_invoice_issue', input);
+    expect(done['ok'], isTrue, reason: '$done');
+    expect(invoiceCommands.issued.map((i) => i.requestId), [input['request_id'], input['request_id']]);
+  });
+
+  test('an issue the workspace refused is answered again, not sent again', () async {
+    final c = await armed();
+    final input = {
+      'request_id': '6f1c6c1e-3b8a-4c55-9d4e-2f8b2a7c9e12',
+      'workspace_id': 'ws-1',
+      'member_id': 'member-1',
+      'period': '2026-09',
+      'kind': 'full',
+    };
+    await call('deskilo_request_invoice_issue', input);
+    c
+        .read(webMcpConfirmationsProvider.notifier)
+        .decide(c.read(webMcpConfirmationsProvider)!.key, accept: true);
+    invoiceCommands.answer = const PostgrestException(message: 'no', code: DkCode.dki07);
+    for (var i = 0; i < 2; i++) {
+      final refused = await call('deskilo_request_invoice_issue', input);
+      expect((refused['error']! as Map)['code'], 'denied');
+    }
+    expect(invoiceCommands.issued, hasLength(1));
   });
 
   test('a place is described as the facade does, never by a seat name', () async {

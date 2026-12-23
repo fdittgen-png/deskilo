@@ -6863,6 +6863,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie dürfen hier keine Kunden zu einem Konto einladen. Nichts wurde geändert.';
 
   @override
+  String get billingAccessNotChanged =>
+      'Das hat nicht funktioniert. Es wurde nichts geändert.';
+
+  @override
   String get billingAccessPaymentSoon =>
       'Bezahlen Sie diese Rechnungen online, oder melden Sie eine bereits geleistete Zahlung: Der Betrieb bestätigt sie.';
 
@@ -7138,8 +7142,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerPhone => 'Telefon';
 
   @override
-  String get billingCustomerSaveFailed =>
-      'Der Kunde konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+  String get billingCustomerSaveFailed => 'Der Kunde wurde nicht gespeichert.';
 
   @override
   String get billingCustomerStale =>
@@ -8920,11 +8923,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get businessLinkEnd => 'Verknüpfung beenden';
 
   @override
-  String get businessLinkFailed =>
-      'Die Verknüpfung wurde nicht gespeichert. Erneut versuchen.';
+  String get businessLinkFailed => 'Die Verknüpfung wurde nicht gespeichert.';
 
   @override
-  String get businessLinkGone => 'Diese Verknüpfung ist nicht mehr verfügbar.';
+  String get businessLinkGone =>
+      'Dieser Kunde oder diese Verknüpfung wurde nicht gefunden.';
 
   @override
   String get businessLinkNotAllowed =>
@@ -9897,7 +9900,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get claimRefusedOther =>
-      'Der Betrieb hat diese Rechnungen für diese Zahlung abgelehnt. Aktualisieren Sie und versuchen Sie es erneut.';
+      'Es wurde nichts belastet und nichts geändert.';
 
   @override
   String get claimRefusedOtherMonth =>
@@ -17539,6 +17542,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get failureNothingSaved => 'Es wurde nichts gespeichert.';
+
+  @override
+  String get failureServerNoAnswer =>
+      'Der Server hat nicht geantwortet. Wir wissen nicht, ob gespeichert wurde. Sehen Sie nach, bevor Sie es noch einmal versuchen.';
+
+  @override
+  String get failureServerTooSlow =>
+      'Der Server war zu langsam und hat abgebrochen. Es wurde nichts gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Nur auf diesem Gerät gespeichert: Ihr Konto kann diesen Ort nicht speichern.';
 
@@ -23549,7 +23563,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'Diese Rechnung kann nicht mehr gutgeschrieben werden.';
+      'Zu dieser Gutschrift wurde nichts gespeichert.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>
@@ -33721,7 +33735,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get organisationRefusedOther =>
-      'Die Organisation konnte nicht geändert werden. Versuchen Sie es erneut.';
+      'Die Organisation wurde nicht geändert.';
 
   @override
   String get organisationRefusedRequestUsed =>
@@ -39394,6 +39408,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.';
 
   @override
+  String get quoteNotChanged => 'Das Angebot wurde nicht geändert.';
+
+  @override
   String get quoteOpenOrder => 'Auftrag öffnen';
 
   @override
@@ -40618,6 +40635,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomReserveOther =>
+      'Das ist für diesen Raum oder diese Reservierung nicht möglich.';
+
+  @override
   String get refusalSessionRoomReserveOver => 'Diese Reservierung ist vorbei';
 
   @override
@@ -40777,10 +40798,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionRosterNotNoShow =>
       'Nur eine als nicht erschienen markierte Person kann als verspätet eingecheckt gemeldet werden.';
-
-  @override
-  String get refusalSessionRosterRefused =>
-      'Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.';
 
   @override
   String get refusalSessionRosterReviewed =>
@@ -52679,10 +52696,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
   @override
-  String get stockEditNotSaved =>
-      'Nichts wurde gespeichert. Bitte erneut versuchen.';
-
-  @override
   String get stockEditPurchasable => 'Kann eingekauft werden';
 
   @override
@@ -52743,6 +52756,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockEditUnitsHint =>
       'Eine Verpackung enthält eine Anzahl Lagereinheiten; ein Drittel Liter ist 1 geteilt durch 3.';
+
+  @override
+  String get stockEditUnitsNotSaved =>
+      'Der Artikel wurde gespeichert, seine Einheiten wurden aber nicht geändert.';
 
   @override
   String get stockEditUnitsTitle => 'Verpackungseinheiten';
@@ -58984,6 +59001,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Auf diesem Raster ist kein freier Platz für dieses Element.';
+
+  @override
+  String get tillLayoutNotPublished => 'Das Layout wurde nicht veröffentlicht.';
+
+  @override
+  String get tillLayoutNotSaved => 'Das Layout wurde nicht gespeichert.';
 
   @override
   String get tillLayoutNothingToSell =>

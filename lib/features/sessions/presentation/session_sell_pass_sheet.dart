@@ -14,6 +14,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/trace/server_answer_text.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -207,7 +208,7 @@ class _SellPassSheetState extends ConsumerState<_SellPassSheet> {
     if (!mounted) return null;
     if (error != null) {
       setState(() => _invoicesOff = saleNeedsInvoices(error));
-      return knownRefusalText(l10n, error) ?? l10n.sessionSaveFailed;
+      return serverAnswerText(l10n, error) ?? knownRefusalText(l10n, error) ?? l10n.sessionSaveFailed;
     }
     ref
       ..invalidate(deskCustomersProvider(widget.workspaceId))

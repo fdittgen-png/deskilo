@@ -8,6 +8,7 @@
 // is off.
 import 'dart:async';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/seed/demo_second_space_seed.dart';
@@ -36,6 +37,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/real_async.dart';
@@ -81,6 +83,41 @@ class _HeldIssuance implements StandaloneIssuance {
     final outcome = await issuance.check(workspaceId: workspaceId, draft: draft);
     await answered;
     return outcome;
+  }
+}
+
+/// A server too slow for the first issue: it stops and undoes everything. It saves and previews as the Demo does.
+class _SlowIssue implements StandaloneInvoiceCommands {
+  _SlowIssue(this.commands, this.sent);
+
+  final StandaloneInvoiceCommands commands;
+
+  /// The request ids received, in order.
+  final List<String> sent;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+
+  @override
+  Future<StandaloneSaved> saveDraft({required String workspaceId, required StandaloneDraft draft}) =>
+      commands.saveDraft(workspaceId: workspaceId, draft: draft);
+
+  @override
+  Future<PreviewedDocument> preview({required String workspaceId, required String draftId, required int revision}) =>
+      commands.preview(workspaceId: workspaceId, draftId: draftId, revision: revision);
+
+  @override
+  Future<StandaloneIssued> issue({
+    required String workspaceId,
+    required String draftId,
+    required int revision,
+    required String requestId,
+  }) async {
+    sent.add(requestId);
+    if (sent.length == 1) {
+      throw const PostgrestException(message: 'statement timeout', code: PgCode.queryCanceled);
+    }
+    return commands.issue(workspaceId: workspaceId, draftId: draftId, revision: revision, requestId: requestId);
   }
 }
 
@@ -186,6 +223,37 @@ void main() {
       expect(find.textContaining('1.5'), findsWidgets, reason: 'the exact quantity the server froze');
       await tapVisible(tester, 'standalone-issue');
       expect(find.textContaining('invoice inv-'), findsOneWidget, reason: 'the stored invoice is opened');
+    });
+  }
+
+  for (final size in const [Size(390, 844), Size(768, 1024), Size(1440, 900)]) {
+    testWidgets('${size.width.toInt()} wide: a server too slow to issue is said, the checked invoice stands, Issue sends it again', (tester) async {
+      final sent = <String>[];
+      await open(
+        tester,
+        size,
+        extra: [
+          standaloneIssuanceProvider.overrideWith(
+            (ref) => StandaloneIssuance(
+              _SlowIssue(ref.watch(standaloneInvoiceCommandsProvider), sent),
+              ref.watch(invoiceQueriesProvider),
+            ),
+          ),
+        ],
+      );
+      await chooseCustomer(tester);
+      await fillLine(tester, quantity: '1.5');
+      await tapVisible(tester, 'standalone-check');
+      await tapVisible(tester, 'standalone-issue');
+      expect(sent, hasLength(1), reason: 'never sent again by itself');
+      expect(find.byKey(const ValueKey('standalone-unknown')), findsNothing, reason: 'there is nothing to look for');
+      expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
+      expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tapVisible(tester, 'standalone-issue');
+      expect(sent, hasLength(2));
+      expect(sent.last, sent.first);
+      expect(find.textContaining('invoice inv-'), findsOneWidget);
     });
   }
 

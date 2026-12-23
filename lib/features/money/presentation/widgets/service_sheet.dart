@@ -71,6 +71,7 @@ abstract final class ServiceEditor {
       context,
       domain: 'money',
       message: 'service save failed',
+      requestId: requestId,
       errorText: l10n.servicesSaveFailed,
       action: () => ref
           .read(saveServiceProvider)

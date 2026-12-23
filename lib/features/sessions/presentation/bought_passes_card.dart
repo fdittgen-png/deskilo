@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
@@ -121,8 +122,11 @@ class _WithdrawDialogState extends State<WithdrawDialog> {
       problem = null;
     });
     try {
-      final notice = await widget.port.send(widget.pass.workspace,
-          requestId: request, purchase: widget.pass.purchaseId, statement: words.text.trim());
+      final notice = await sentRequests.send(
+        request,
+        () => widget.port.send(widget.pass.workspace,
+            requestId: request, purchase: widget.pass.purchaseId, statement: words.text.trim()),
+      );
       if (mounted) setState(() => received = notice);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('sessions', 'a withdrawal notice was not sent', error: e, stackTrace: st);

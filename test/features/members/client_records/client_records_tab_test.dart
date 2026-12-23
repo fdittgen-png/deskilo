@@ -40,6 +40,13 @@ Future<FakeClientRecordRepository> _pump(WidgetTester tester, {Set<String> close
   return repo;
 }
 
+/// Enough frames for a sheet to open or leave.
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   testWidgets('a writer opens a record and adds a note, shown when the record is read again', (tester) async {
     final repo = await _pump(tester);
@@ -76,6 +83,26 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
     await tester.pumpAndSettle();
+    expect(repo.records.length, before + 1);
+  });
+
+  testWidgets('a server too slow to save says that nothing was saved, and the next save opens the record', (tester) async {
+    final repo = await _pump(tester);
+    final before = repo.records.length;
+    repo.stop = true;
+    await tester.tap(find.byKey(const ValueKey('client-records-new')));
+    await _frames(tester);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('client-record-purpose')), matching: find.byType(EditableText)),
+      'Treatment follow-up',
+    );
+    await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
+    await _frames(tester);
+    expect(find.text('The server was too slow and stopped. Nothing was saved. Try again.'), findsOneWidget);
+    expect(find.text(_en.clientRecordNotReached), findsNothing);
+    repo.stop = false;
+    await tester.tap(find.byKey(const ValueKey('client-record-create-save')));
+    await _frames(tester);
     expect(repo.records.length, before + 1);
   });
 

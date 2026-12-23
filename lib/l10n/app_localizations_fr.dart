@@ -6874,6 +6874,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous ne pouvez pas inviter de clients à un compte ici. Rien n\'a été modifié.';
 
   @override
+  String get billingAccessNotChanged =>
+      'Cela n\'a pas fonctionné. Rien n\'a été modifié.';
+
+  @override
   String get billingAccessPaymentSoon =>
       'Payez ces factures en ligne, ou déclarez un paiement déjà effectué : l\'entreprise le confirme.';
 
@@ -7147,8 +7151,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerPhone => 'Téléphone';
 
   @override
-  String get billingCustomerSaveFailed =>
-      'Le client n\'a pas pu être enregistré. Réessayez.';
+  String get billingCustomerSaveFailed => 'Le client n\'a pas été enregistré.';
 
   @override
   String get billingCustomerStale =>
@@ -8930,10 +8933,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get businessLinkEnd => 'Mettre fin au lien';
 
   @override
-  String get businessLinkFailed => 'Le lien n’a pas été enregistré. Réessayez.';
+  String get businessLinkFailed => 'Le lien n’a pas été enregistré.';
 
   @override
-  String get businessLinkGone => 'Ce lien n’est plus disponible.';
+  String get businessLinkGone => 'Ce client ou ce lien est introuvable.';
 
   @override
   String get businessLinkNotAllowed =>
@@ -9908,8 +9911,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get claimRefusedNothingToFree => 'Ce paiement a déjà été retiré.';
 
   @override
-  String get claimRefusedOther =>
-      'L’entreprise a refusé ces factures pour ce paiement. Actualisez et réessayez.';
+  String get claimRefusedOther => 'Rien n’a été débité ni modifié.';
 
   @override
   String get claimRefusedOtherMonth =>
@@ -17564,6 +17566,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get failureNothingSaved => 'Rien n\'a été enregistré.';
+
+  @override
+  String get failureServerNoAnswer =>
+      'Le serveur n\'a pas répondu. Nous ne savons pas si l\'enregistrement a eu lieu. Vérifiez avant de réessayer.';
+
+  @override
+  String get failureServerTooSlow =>
+      'Le serveur a été trop lent et s\'est arrêté. Rien n\'a été enregistré. Réessayez.';
+
+  @override
   String get favoriteKeptOnDeviceRefused =>
       'Gardé sur cet appareil uniquement : votre compte ne peut pas enregistrer ce lieu.';
 
@@ -23582,7 +23595,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceCreditNoteRefusedOther =>
-      'Cette facture ne peut plus être créditée.';
+      'Rien n’a été enregistré pour cet avoir.';
 
   @override
   String get invoiceCreditNoteRefusedOver =>
@@ -33772,8 +33785,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une personne demande à rejoindre une maison ; un assistant ne peut pas le faire à sa place.';
 
   @override
-  String get organisationRefusedOther =>
-      'L’organisation n’a pas pu être modifiée. Réessayez.';
+  String get organisationRefusedOther => 'L’organisation n’a pas été modifiée.';
 
   @override
   String get organisationRefusedRequestUsed =>
@@ -39447,6 +39459,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous ne pouvez pas faire cela avec les devis de cette activité.';
 
   @override
+  String get quoteNotChanged => 'Le devis n\'a pas été modifié.';
+
+  @override
   String get quoteOpenOrder => 'Ouvrir la commande';
 
   @override
@@ -40666,6 +40681,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalSessionRoomReserveOther =>
+      'Ce n\'est pas possible pour cette salle ou cette réservation.';
+
+  @override
   String get refusalSessionRoomReserveOver => 'Cette réservation est terminée';
 
   @override
@@ -40824,10 +40843,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalSessionRosterNotNoShow =>
       'Seule une personne marquée absente peut être signalée comme arrivée en retard.';
-
-  @override
-  String get refusalSessionRosterRefused =>
-      'La liste d\'appel l\'a refusé. Rien n\'a été modifié.';
 
   @override
   String get refusalSessionRosterReviewed =>
@@ -52766,9 +52781,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre rôle peut consulter le stock mais pas le modifier.';
 
   @override
-  String get stockEditNotSaved => 'Rien n’a été enregistré. Réessayez.';
-
-  @override
   String get stockEditPurchasable => 'Peut être acheté';
 
   @override
@@ -52829,6 +52841,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockEditUnitsHint =>
       'Un conditionnement contient un nombre d’unités de stock ; un tiers de litre est 1 divisé par 3.';
+
+  @override
+  String get stockEditUnitsNotSaved =>
+      'L\'article a été enregistré, mais ses unités n\'ont pas été modifiées.';
 
   @override
   String get stockEditUnitsTitle => 'Unités de conditionnement';
@@ -59060,6 +59076,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutNoRoom =>
       'Il n\'y a pas de place libre pour cet élément sur cette grille.';
+
+  @override
+  String get tillLayoutNotPublished => 'La disposition n\'a pas été publiée.';
+
+  @override
+  String get tillLayoutNotSaved => 'La disposition n\'a pas été enregistrée.';
 
   @override
   String get tillLayoutNothingToSell =>

@@ -34,6 +34,7 @@ import '../domain/session_roster.dart';
 import '../providers/open_places_providers.dart' show openPlacesProvider;
 import '../providers/place_settlement_providers.dart';
 import '../providers/session_roster_providers.dart';
+import 'roster_refusal_text.dart';
 import 'session_desk_task_sheets.dart';
 
 /// What paid for a place, in words.
@@ -227,7 +228,7 @@ class RosterPlacePayment extends ConsumerWidget {
   static String _refusalWords(AppLocalizations l10n, Object error) {
     final missing = standaloneRefusalKeys(error);
     return missing.isEmpty
-        ? knownRefusalText(l10n, error) ?? l10n.sessionRosterFailed
+        ? knownRefusalText(l10n, error) ?? sessionNotDoneText(l10n, error)
         : l10n.rosterCannotInvoice(missing.map((k) => invoiceMissingLabel(l10n, k)).join(', '));
   }
 }

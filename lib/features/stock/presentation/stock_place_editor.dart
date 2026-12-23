@@ -107,6 +107,7 @@ class _PlaceDraft {
     return guardSave(
       domain: 'stock',
       message: 'a place was not saved',
+      requestId: requestId,
       action: () async {
         await commands.savePlace(
           workspaceId,

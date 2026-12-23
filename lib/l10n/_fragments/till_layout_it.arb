@@ -102,5 +102,7 @@
   "tillLayoutBoardOver": "Più grande di quanto mostra un terminale di cassa ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale di questa cassa tiene il suo ultimo layout finché questo non ci sta.",
   "tillLayoutOrientationWide": "Orizzontale",
   "tillLayoutOrientationTall": "Verticale",
-  "tillLayoutTurnedNote": "Non ancora disposto così: parte dalla griglia «{size}», ruotata, e viene tenuto appena la modifica."
+  "tillLayoutTurnedNote": "Non ancora disposto così: parte dalla griglia «{size}», ruotata, e viene tenuto appena la modifica.",
+  "tillLayoutNotSaved": "Il layout non è stato salvato.",
+  "tillLayoutNotPublished": "Il layout non è stato pubblicato."
 }

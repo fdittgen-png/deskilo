@@ -148,9 +148,9 @@
   "@billingCustomerGone": {
     "description": "the billing customers screen and editor (#4164)"
   },
-  "billingCustomerSaveFailed": "The customer could not be saved. Try again.",
+  "billingCustomerSaveFailed": "The customer was not saved.",
   "@billingCustomerSaveFailed": {
-    "description": "the billing customers screen and editor (#4164)"
+    "description": "The server refused a change of a billing customer for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "billingCustomerLinkTarget": "This code opens no request: it may be mistyped, used, expired or revoked, or your own business's. Ask the business for a new code. Nothing was saved.",
   "@billingCustomerLinkTarget": {

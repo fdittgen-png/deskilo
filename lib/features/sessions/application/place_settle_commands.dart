@@ -5,6 +5,7 @@
 // answer or a refusal ends the intent.
 import 'dart:async' show TimeoutException;
 
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/roster_payment.dart';
@@ -49,13 +50,14 @@ class PlaceSettleCommands {
   /// Settles [bookingId] by [how].
   Future<PlaceSettleOutcome> settle(String workspaceId, {required String bookingId, required SettleHow how}) async {
     final intent = '$bookingId:${how.wire}';
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       final paid = await _port.settle(workspaceId, requestId: id, bookingId: bookingId, how: how);
       _pending.remove(intent);
       return PlaceSettled(paid);
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         TraceLogger.instance.warn('sessions', 'the settlement of a place lost its answer', error: e, stackTrace: st);
         return const PlaceSettleLost();
       }

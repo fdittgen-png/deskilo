@@ -3,6 +3,7 @@
 // The business cancels a booking from its sheet, with recovery after a lost answer: one request id per intent (this
 // booking), kept until the server has answered, so a resend gets the first answer and never cancels or compensates
 // twice. An answer or a refusal ends the intent.
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/business_cancel.dart';
@@ -47,6 +48,7 @@ class BusinessCancelCommands {
   /// Cancels [bookingId] as the business, with [compensationMinor] on arrhes (0 for none). A resend after a lost answer
   /// keeps the first request id, so the server answers what it did then, whatever amount is sent again.
   Future<BusinessCancelOutcome> cancel(String workspaceId, {required String bookingId, required int compensationMinor}) async {
+    final again = _pending.containsKey(bookingId);
     final id = _pending[bookingId] ??= _newId();
     try {
       final answer = await _port.cancel(
@@ -58,7 +60,7 @@ class BusinessCancelCommands {
       _pending.remove(bookingId);
       return BusinessCancelDone(answer);
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         TraceLogger.instance.warn('sessions', 'a cancellation by the business lost its answer', error: e, stackTrace: st);
         return BusinessCancelLost(e);
       }

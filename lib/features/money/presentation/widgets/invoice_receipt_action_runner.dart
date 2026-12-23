@@ -9,7 +9,8 @@ import '../../application/invoice_action.dart';
 import 'command_unknown_dialog.dart';
 
 /// #2585 C2 — sends [attempt] once and tells the person what is true: done,
-/// held for validation, refused (or declined), or UNKNOWN — in which case the
+/// held for validation, refused (or declined), stopped by a server that was too
+/// slow (nothing was done), or UNKNOWN — in which case the
 /// dialog offers only to look for the receipt of THIS request, never to send
 /// the act again. Returns whether the act is known to have been applied.
 /// [refusalText] words a refusal the act knows (null: [failureText]).
@@ -23,7 +24,7 @@ Future<bool> runInvoiceReceiptAction(
 }) async {
   final l10n = context.l10n;
   var outcome = await actions.run(attempt);
-  if (outcome is CommandUnreached<void>) {
+  if (outcome is CommandUnreached<void> && !outcome.nothingDone) {
     if (!context.mounted) return false;
     var current = outcome;
     final resolved = await showCommandUnknownDialog<CommandOutcome<void>>(
@@ -61,7 +62,7 @@ Future<bool> runInvoiceReceiptAction(
             : refusalText?.call(refusal) ?? failureText,
       );
     case CommandUnreached():
-      break;
+      AppSnack.error(context, l10n.failureServerTooSlow);
   }
   return false;
 }

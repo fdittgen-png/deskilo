@@ -175,16 +175,18 @@ class _ConsumptionEntry {
     final unit = unitOf(service);
     if (unit == null) return l10n.readStateFailed;
     var outcome = ConsumptionOutcome.filed;
+    final requestId = _intent.idFor('${service.id}|$quantity|$period|$unit');
     final problem = await guardSave(
       domain: 'money',
       message: 'record service charge failed',
+      requestId: requestId,
       action: () async => outcome = await scope.read(consumptionsProvider).record(
         workspaceId: workspaceId,
         subjectMemberId: subjectMemberId,
         service: service,
         quantity: quantity,
         period: period,
-        shown: (requestId: _intent.idFor('${service.id}|$quantity|$period|$unit'), unitCents: unit),
+        shown: (requestId: requestId, unitCents: unit),
       ),
       problem: (e) {
         if (changedUnitPrice(e) case final applies?) {

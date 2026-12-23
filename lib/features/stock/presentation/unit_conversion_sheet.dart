@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/format/decimal_input.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -63,10 +64,13 @@ Future<void> showUnitConversionSheet(
       onSubmit: () async {
         final fraction = factorOfQuantity(factor()!)!;
         try {
-          await port.save(
-            workspaceId,
-            requestId: requestId,
-            conversion: UnitConversion(fromUnit: from!, toUnit: to!, factorNum: fraction.num, factorDen: fraction.den),
+          await sentRequests.send(
+            requestId,
+            () => port.save(
+              workspaceId,
+              requestId: requestId,
+              conversion: UnitConversion(fromUnit: from!, toUnit: to!, factorNum: fraction.num, factorDen: fraction.den),
+            ),
           );
           await onDone();
           return null;

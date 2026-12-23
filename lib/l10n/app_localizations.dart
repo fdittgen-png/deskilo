@@ -10174,6 +10174,12 @@ abstract class AppLocalizations {
   /// **'You may not invite customers to an account here. Nothing was changed.'**
   String get billingAccessNotAllowed;
 
+  /// The server refused an act on the online access of a customer, or the look at it, for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed.'**
+  String get billingAccessNotChanged;
+
   /// the billing access of a customer to their own invoices (#4164)
   ///
   /// In en, this message translates to:
@@ -10618,10 +10624,10 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get billingCustomerPhone;
 
-  /// the billing customers screen and editor (#4164)
+  /// The server refused a change of a billing customer for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The customer could not be saved. Try again.'**
+  /// **'The customer was not saved.'**
   String get billingCustomerSaveFailed;
 
   /// the billing customers screen and editor (#4164)
@@ -13318,16 +13324,16 @@ abstract class AppLocalizations {
   /// **'End the link'**
   String get businessLinkEnd;
 
-  /// #4168 a failure that is not a refusal.
+  /// The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The link was not saved. Retry.'**
+  /// **'The link was not saved.'**
   String get businessLinkFailed;
 
-  /// #4168 refusal: the link is unknown to the caller.
+  /// Refusal: the customer or the link is unknown to the person who asks.
   ///
   /// In en, this message translates to:
-  /// **'This link is no longer available.'**
+  /// **'This customer or this link was not found.'**
   String get businessLinkGone;
 
   /// #4168 refusal: no right.
@@ -14726,10 +14732,10 @@ abstract class AppLocalizations {
   /// **'This payment was already withdrawn.'**
   String get claimRefusedNothingToFree;
 
-  /// #3556 Refusal of a payment's invoices whose code this version does not know
+  /// A payment's invoices were refused for a reason this version does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The business refused these invoices for this payment. Refresh and try again.'**
+  /// **'Nothing was charged or changed.'**
   String get claimRefusedOther;
 
   /// #3556 Refusal: the payment's month is not the invoices'
@@ -27085,6 +27091,24 @@ abstract class AppLocalizations {
   /// **'{what} The app could not determine the cause. If it happens again, report it at {url} or write to {email}.'**
   String failureCauseUnknown(String what, String url, String email);
 
+  /// The server refused a change for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved.'**
+  String get failureNothingSaved;
+
+  /// The connection to the database broke while a request was on its way: whether it was saved is unknown, so the reader looks for it before sending it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. We do not know whether it was saved. Look before you try again.'**
+  String get failureServerNoAnswer;
+
+  /// The server stopped a request over its time limit, or could not reach its database, and undid everything: it is certain that nothing was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The server was too slow and stopped. Nothing was saved. Try again.'**
+  String get failureServerTooSlow;
+
   /// Shown as a text in personal space card (me).
   ///
   /// In en, this message translates to:
@@ -36302,7 +36326,7 @@ abstract class AppLocalizations {
   /// #4558 the credit note of an issued invoice
   ///
   /// In en, this message translates to:
-  /// **'This invoice can no longer be credited.'**
+  /// **'Nothing was recorded for this credit note.'**
   String get invoiceCreditNoteRefusedOther;
 
   /// #4558 the credit note of an issued invoice
@@ -52225,10 +52249,10 @@ abstract class AppLocalizations {
   /// **'A person asks to join a house; an assistant cannot ask for them.'**
   String get organisationRefusedOnlyAPerson;
 
-  /// #4006 — the organisation page: organisationRefusedOther.
+  /// The server refused a change of the organisation for a reason the app does not know. Followed by the sentence that the cause is not known.
   ///
   /// In en, this message translates to:
-  /// **'The organisation could not be changed. Try again.'**
+  /// **'The organisation was not changed.'**
   String get organisationRefusedOther;
 
   /// #4005 — refusal: the request id already made another business.
@@ -61127,6 +61151,12 @@ abstract class AppLocalizations {
   /// **'You may not do this with quotes in this business.'**
   String get quoteNotAllowedAction;
 
+  /// The server refused a change of a quote for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The quote was not changed.'**
+  String get quoteNotChanged;
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
@@ -62909,6 +62939,12 @@ abstract class AppLocalizations {
   /// **'{max, plural, one{The note holds at most {max} character} other{The note holds at most {max} characters}}'**
   String refusalSessionRoomReserveNoteLong(int max);
 
+  /// A room reservation, its move or its cancelling refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not possible for this room or this reservation.'**
+  String get refusalSessionRoomReserveOther;
+
   /// cancelling a room reservation refused: it is over
   ///
   /// In en, this message translates to:
@@ -62933,7 +62969,7 @@ abstract class AppLocalizations {
   /// **'{people, plural, one{{people} person is booked — move or call off the sessions first} other{{people} people are booked — move or call off the sessions first}}'**
   String refusalSessionRoomReservePeopleBooked(int people);
 
-  /// a room reservation refused for a reason this app does not know
+  /// A room reservation the server cannot read, or for a purpose this room does not take.
   ///
   /// In en, this message translates to:
   /// **'This room cannot be reserved like this'**
@@ -63082,12 +63118,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only a person marked as not come can be reported as checked in late.'**
   String get refusalSessionRosterNotNoShow;
-
-  /// #3635 refusal DKO14 any other reason
-  ///
-  /// In en, this message translates to:
-  /// **'The roster refused this. Nothing was changed.'**
-  String get refusalSessionRosterRefused;
 
   /// #3635 refusal DKO14 reviewed: a late check-in for a place already accepted or refused
   ///
@@ -81146,12 +81176,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Nothing was saved. Try again.'**
-  String get stockEditNotSaved;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Can be bought'**
   String get stockEditPurchasable;
 
@@ -81262,6 +81286,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
+
+  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The item was saved, but its units were not changed.'**
+  String get stockEditUnitsNotSaved;
 
   /// #4169 the stock editors: a label or message
   ///
@@ -91307,6 +91337,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is no free place for this widget on this grid.'**
   String get tillLayoutNoRoom;
+
+  /// The publishing of a till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout was not published.'**
+  String get tillLayoutNotPublished;
+
+  /// A till layout was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'The layout was not saved.'**
+  String get tillLayoutNotSaved;
 
   /// #4543 before publishing a till layout that has nothing to sell
   ///
