@@ -28,8 +28,6 @@ class InMemorySessionRoster implements SessionRosterPort {
     this.badgeHolder,
     this.payments,
     this.tellsMoney,
-    this.checkInOpens,
-    this.onClientMade,
   }) {
     for (final s in sessions) {
       _sessions[s.sessionId] = s;
@@ -42,10 +40,10 @@ class InMemorySessionRoster implements SessionRosterPort {
   final InMemoryPlacePayments? payments;
 
   /// How long before its start the staff may check people in; null keeps no such rule.
-  final Duration? checkInOpens;
+  Duration? checkInOpens;
 
   /// Told of every client made by a walk-in or a booking at the desk, so that a search and the clients' list find them.
-  final void Function(SessionClient client)? onClientMade;
+  void Function(SessionClient client)? onClientMade;
 
   /// When the check-in of [session] opens for the staff; its start less nothing where no rule is kept.
   DateTime opensAt(SessionRoster session) => session.startsAt.subtract(checkInOpens ?? Duration.zero);

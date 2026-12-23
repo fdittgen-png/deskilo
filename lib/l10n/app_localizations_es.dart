@@ -1423,10 +1423,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get appointmentForClientNoServices =>
-      'No hay ningún servicio que pueda reservar para un cliente.';
-
-  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Reservada hasta las $time: pague el anticipo de $amount (factura $number) para confirmarla.';
   }
@@ -10069,6 +10065,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'Permitir clases públicas para usuarios registrados';
 
   @override
+  String clientClassDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fechas próximas',
+      one: '$count fecha próxima',
+      zero: 'Ninguna fecha próxima',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientClassNoDates => 'Esta clase no tiene ninguna fecha próxima.';
+
+  @override
+  String clientClassTaken(int taken, int capacity) {
+    return 'Plazas ocupadas: $taken de $capacity';
+  }
+
+  @override
   String clientConsentByStaff(String evidence) {
     return 'Registrado por el equipo para el cliente: $evidence';
   }
@@ -10178,6 +10194,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Abrir los expedientes';
+
+  @override
+  String get clientServicesNone =>
+      'Todavía no se puede reservar ningún servicio.';
 
   @override
   String get closedPageNotOpen => 'Esta página no está abierta para usted.';
@@ -43708,6 +43728,89 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionAddClientAction => 'Añadir un cliente';
+
+  @override
+  String get sessionAddClientBook => 'Reservar';
+
+  @override
+  String sessionAddClientBooked(String name) {
+    return 'La reserva de $name está hecha.';
+  }
+
+  @override
+  String sessionAddClientBooks(String name, String when) {
+    return 'Reserva para $name: $when';
+  }
+
+  @override
+  String get sessionAddClientChecksIn =>
+      'Reserva y registra la asistencia ahora';
+
+  @override
+  String get sessionAddClientFull => 'La clase está completa.';
+
+  @override
+  String sessionAddClientHasPlace(String name) {
+    return '$name ya tiene plaza en esta clase.';
+  }
+
+  @override
+  String sessionAddClientIsWaiting(String name) {
+    return '$name está en la lista de espera de esta clase.';
+  }
+
+  @override
+  String sessionAddClientNeedsPass(String name) {
+    return 'Nada paga esta clase: sin un bono no se puede reservar para $name.';
+  }
+
+  @override
+  String get sessionAddClientNew => 'el nuevo cliente';
+
+  @override
+  String sessionAddClientOpen(String amount) {
+    return 'Aún no hay pago · $amount pendiente';
+  }
+
+  @override
+  String sessionAddClientOpens(String when) {
+    return 'Puede añadir a alguien cuando se abra el registro de asistencia: $when';
+  }
+
+  @override
+  String sessionAddClientPays(String payer) {
+    return 'Se paga con: $payer';
+  }
+
+  @override
+  String sessionAddClientPaysLeft(int count, String payer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se paga con: $payer · quedan $count',
+      one: 'Se paga con: $payer · queda $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionAddClientReading => 'Se está leyendo qué ocurre ahora';
+
+  @override
+  String get sessionAddClientWait => 'Añadir a la lista de espera';
+
+  @override
+  String sessionAddClientWaiting(String name, int position) {
+    return '$name está en la lista de espera, posición: $position';
+  }
+
+  @override
+  String sessionAddClientWaits(String name) {
+    return 'La clase está completa: $name pasa a la lista de espera';
+  }
+
+  @override
   String get sessionBookingBook => 'Reservar';
 
   @override
@@ -45561,9 +45664,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'De $min a $max semanas.';
   }
-
-  @override
-  String get sessionWalkInAction => 'Añadir a alguien sin reserva';
 
   @override
   String sessionWalkInDone(String name) {

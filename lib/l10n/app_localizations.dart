@@ -2365,12 +2365,6 @@ abstract class AppLocalizations {
     String number,
   );
 
-  /// #4356 no service the caller may book for a client
-  ///
-  /// In en, this message translates to:
-  /// **'There is no service you can book for a client.'**
-  String get appointmentForClientNoServices;
-
   /// #3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference
   ///
   /// In en, this message translates to:
@@ -15032,6 +15026,24 @@ abstract class AppLocalizations {
   /// **'Allow public classes for registered users'**
   String get classWorkspacePublic;
 
+  /// booking for a client: how many coming dates a class has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}'**
+  String clientClassDates(int count);
+
+  /// booking for a client: a class without a coming date
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no coming date.'**
+  String get clientClassNoDates;
+
+  /// booking for a client: the places taken of one date of a class
+  ///
+  /// In en, this message translates to:
+  /// **'Places taken: {taken} of {capacity}'**
+  String clientClassTaken(int taken, int capacity);
+
   /// #4182 the client records tab
   ///
   /// In en, this message translates to:
@@ -15229,6 +15241,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the client records'**
   String get clientRecordsOpen;
+
+  /// booking for a client: the business offers no class and no appointment
+  ///
+  /// In en, this message translates to:
+  /// **'No service can be booked yet.'**
+  String get clientServicesNone;
 
   /// #4866 the notice on a person's start page after they asked for a page their role does not open
   ///
@@ -67965,6 +67983,114 @@ abstract class AppLocalizations {
   /// **'{action}: {target}'**
   String sessionActOn(String action, String target);
 
+  /// the roster: the one button that adds a client to a class, and the title of its sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client'**
+  String get sessionAddClientAction;
+
+  /// the submit that books the client without checking them in
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get sessionAddClientBook;
+
+  /// notice after booking a client into a class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is booked.'**
+  String sessionAddClientBooked(String name);
+
+  /// adding a client before the check-in opens: a booking only, with the day and time of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Books {name} for {when}'**
+  String sessionAddClientBooks(String name, String when);
+
+  /// adding a client once the check-in is open: booked and checked in in one step
+  ///
+  /// In en, this message translates to:
+  /// **'Books and checks in now'**
+  String get sessionAddClientChecksIn;
+
+  /// adding a client to a full class where nobody can wait
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full.'**
+  String get sessionAddClientFull;
+
+  /// the chosen client is booked in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a place in this class already.'**
+  String sessionAddClientHasPlace(String name);
+
+  /// the chosen client waits for a place in the class
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list of this class.'**
+  String sessionAddClientIsWaiting(String name);
+
+  /// the client holds nothing that pays and the place may not stay open
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays for this class: {name} cannot be booked without a pass.'**
+  String sessionAddClientNeedsPass(String name);
+
+  /// stands for the name of a new client while none is typed, inside "Books {name} for …"
+  ///
+  /// In en, this message translates to:
+  /// **'the new client'**
+  String get sessionAddClientNew;
+
+  /// nothing the client holds pays: the amount of the class stays open
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing pays yet · {amount} open'**
+  String sessionAddClientOpen(String amount);
+
+  /// for staff who check people in but do not book for clients, before the check-in opens
+  ///
+  /// In en, this message translates to:
+  /// **'You can add somebody once the check-in opens: {when}'**
+  String sessionAddClientOpens(String when);
+
+  /// what pays for the class: the name of the pass or membership
+  ///
+  /// In en, this message translates to:
+  /// **'Pays with: {payer}'**
+  String sessionAddClientPays(String payer);
+
+  /// what pays for the class, with the classes left on it before this booking
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Pays with: {payer} · {count} left} other{Pays with: {payer} · {count} left}}'**
+  String sessionAddClientPaysLeft(int count, String payer);
+
+  /// read aloud for the grey line while the sheet asks what adding the client does
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what happens now'**
+  String get sessionAddClientReading;
+
+  /// the submit that puts the client on the waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the waiting list'**
+  String get sessionAddClientWait;
+
+  /// notice after a full class put the client on its waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on the waiting list, position: {position}'**
+  String sessionAddClientWaiting(String name, int position);
+
+  /// adding a client to a full class that has a waiting list
+  ///
+  /// In en, this message translates to:
+  /// **'The class is full: {name} goes on the waiting list'**
+  String sessionAddClientWaits(String name);
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -70621,12 +70747,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {min} to {max} weeks.'**
   String sessionTimetableWeeksRange(String min, String max);
-
-  /// #3635 the roster: add someone who walks in
-  ///
-  /// In en, this message translates to:
-  /// **'Add a walk-in'**
-  String get sessionWalkInAction;
 
   /// #3635 the roster: a walk-in added and checked in
   ///

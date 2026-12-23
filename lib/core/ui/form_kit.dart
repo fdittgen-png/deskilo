@@ -172,6 +172,7 @@ class AppFormSheet extends StatefulWidget {
     required this.onSubmit,
     this.validate,
     this.submitKey,
+    this.submitWaits = false,
     this.errorKey = const ValueKey('form-sheet-error'),
     this.onDispose,
     this.summary,
@@ -193,7 +194,12 @@ class AppFormSheet extends StatefulWidget {
   /// it shows (a toggle revealing more fields).
   final List<Widget> Function(BuildContext context, VoidCallback refresh)
   builder;
-  final String submitLabel;
+
+  /// The primary button's words; null: there is nothing to submit, and no button.
+  final String? submitLabel;
+
+  /// The primary button stands but waits: what it would do is still being read.
+  final bool submitWaits;
   final Future<String?> Function() onSubmit;
 
   /// The per-field check, run before [onSubmit]; empty = valid.
@@ -249,7 +255,7 @@ class _AppFormSheetState extends State<AppFormSheet> {
   static const double _pinnedShare = 0.4;
 
   Future<void> _submit() async {
-    if (_saving) return;
+    if (_saving || widget.submitWaits || widget.submitLabel == null) return;
     // A value still being typed is taken before the rules read the fields.
     _form.currentState?.save();
     final errors = widget.validate?.call() ?? const <String, String>{};
@@ -406,15 +412,15 @@ class _AppFormSheetState extends State<AppFormSheet> {
                         MaterialLocalizations.of(context).cancelButtonLabel,
                       ),
                     ),
-                    FilledButton(
+                    if (widget.submitLabel case final label?) FilledButton(
                       key: widget.submitKey,
-                      onPressed: _saving ? null : _submit,
+                      onPressed: _saving || widget.submitWaits ? null : _submit,
                       child: _saving
                           ? const SizedBox.square(
                               dimension: 18,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : Text(widget.submitLabel),
+                          : Text(label),
                     ),
                   ],
                 ),

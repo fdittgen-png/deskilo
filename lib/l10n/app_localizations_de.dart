@@ -1424,10 +1424,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get appointmentForClientNoServices =>
-      'Es gibt keine Leistung, die Sie für einen Kunden buchen können.';
-
-  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Reserviert bis $time: Bezahlen Sie die Anzahlung von $amount (Rechnung $number), um ihn zu bestätigen.';
   }
@@ -10108,6 +10104,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Öffentliche Kurse für registrierte Nutzer erlauben';
 
   @override
+  String clientClassDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kommende Termine',
+      one: '$count kommender Termin',
+      zero: 'Kein kommender Termin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientClassNoDates => 'Dieser Kurs hat keinen kommenden Termin.';
+
+  @override
+  String clientClassTaken(int taken, int capacity) {
+    return 'Belegte Plätze: $taken von $capacity';
+  }
+
+  @override
   String clientConsentByStaff(String evidence) {
     return 'Vom Team für den Kunden erfasst: $evidence';
   }
@@ -10219,6 +10235,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Kundenakten öffnen';
+
+  @override
+  String get clientServicesNone =>
+      'Es kann noch keine Leistung gebucht werden.';
 
   @override
   String get closedPageNotOpen => 'Diese Seite ist für Sie nicht geöffnet.';
@@ -43851,6 +43871,88 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionAddClientAction => 'Kunden hinzufügen';
+
+  @override
+  String get sessionAddClientBook => 'Buchen';
+
+  @override
+  String sessionAddClientBooked(String name) {
+    return '$name ist gebucht.';
+  }
+
+  @override
+  String sessionAddClientBooks(String name, String when) {
+    return 'Bucht $name für $when';
+  }
+
+  @override
+  String get sessionAddClientChecksIn => 'Bucht und erfasst jetzt';
+
+  @override
+  String get sessionAddClientFull => 'Der Kurs ist voll.';
+
+  @override
+  String sessionAddClientHasPlace(String name) {
+    return '$name hat bereits einen Platz in diesem Kurs.';
+  }
+
+  @override
+  String sessionAddClientIsWaiting(String name) {
+    return '$name steht auf der Warteliste dieses Kurses.';
+  }
+
+  @override
+  String sessionAddClientNeedsPass(String name) {
+    return 'Nichts bezahlt diesen Kurs: Ohne Karte kann $name nicht gebucht werden.';
+  }
+
+  @override
+  String get sessionAddClientNew => 'den neuen Kunden';
+
+  @override
+  String sessionAddClientOpen(String amount) {
+    return 'Noch nicht bezahlt · $amount offen';
+  }
+
+  @override
+  String sessionAddClientOpens(String when) {
+    return 'Sie können jemanden hinzufügen, sobald die Erfassung öffnet: $when';
+  }
+
+  @override
+  String sessionAddClientPays(String payer) {
+    return 'Bezahlt mit: $payer';
+  }
+
+  @override
+  String sessionAddClientPaysLeft(int count, String payer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bezahlt mit: $payer · noch $count',
+      one: 'Bezahlt mit: $payer · noch $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionAddClientReading => 'Es wird gelesen, was jetzt geschieht';
+
+  @override
+  String get sessionAddClientWait => 'Auf die Warteliste setzen';
+
+  @override
+  String sessionAddClientWaiting(String name, int position) {
+    return '$name steht auf der Warteliste, Platz: $position';
+  }
+
+  @override
+  String sessionAddClientWaits(String name) {
+    return 'Der Kurs ist voll: $name kommt auf die Warteliste';
+  }
+
+  @override
   String get sessionBookingBook => 'Buchen';
 
   @override
@@ -45714,9 +45816,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'Von $min bis $max Wochen.';
   }
-
-  @override
-  String get sessionWalkInAction => 'Spontanen Teilnehmer hinzufügen';
 
   @override
   String sessionWalkInDone(String name) {

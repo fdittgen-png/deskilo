@@ -1883,10 +1883,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "There is no service you can book for a client.",
-  "@appointmentForClientNoServices": {
-    "description": "#4356 no service the caller may book for a client"
-  },
   "appointmentHeldForDeposit": "Held until {time}: pay the deposit of {amount} (invoice {number}) to confirm it.",
   "@appointmentHeldForDeposit": {
     "description": "#3637 after booking an appointment that asks a deposit; the amount and the time arrive formatted, the number is the invoice reference",
@@ -13073,6 +13069,31 @@
   "@classWorkspacePublic": {
     "description": "#4993 the business switch allowing its classes to be public for registered users."
   },
+  "clientClassDates": "{count, plural, =0{No coming date} one{{count} coming date} other{{count} coming dates}}",
+  "@clientClassDates": {
+    "description": "booking for a client: how many coming dates a class has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clientClassNoDates": "This class has no coming date.",
+  "@clientClassNoDates": {
+    "description": "booking for a client: a class without a coming date"
+  },
+  "clientClassTaken": "Places taken: {taken} of {capacity}",
+  "@clientClassTaken": {
+    "description": "booking for a client: the places taken of one date of a class",
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "clientConsentByStaff": "Recorded by staff for the customer: {evidence}",
   "@clientConsentByStaff": {
     "description": "#4182 the client records tab",
@@ -13220,6 +13241,10 @@
   "clientRecordsOpen": "Open the client records",
   "@clientRecordsOpen": {
     "description": "#4182 the client records tab"
+  },
+  "clientServicesNone": "No service can be booked yet.",
+  "@clientServicesNone": {
+    "description": "booking for a client: the business offers no class and no appointment"
   },
   "closedPageNotOpen": "This page isn't open to you.",
   "@closedPageNotOpen": {
@@ -56957,6 +56982,142 @@
       }
     }
   },
+  "sessionAddClientAction": "Add a client",
+  "@sessionAddClientAction": {
+    "description": "the roster: the one button that adds a client to a class, and the title of its sheet"
+  },
+  "sessionAddClientBook": "Book",
+  "@sessionAddClientBook": {
+    "description": "the submit that books the client without checking them in"
+  },
+  "sessionAddClientBooked": "{name} is booked.",
+  "@sessionAddClientBooked": {
+    "description": "notice after booking a client into a class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientBooks": "Books {name} for {when}",
+  "@sessionAddClientBooks": {
+    "description": "adding a client before the check-in opens: a booking only, with the day and time of the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientChecksIn": "Books and checks in now",
+  "@sessionAddClientChecksIn": {
+    "description": "adding a client once the check-in is open: booked and checked in in one step"
+  },
+  "sessionAddClientFull": "The class is full.",
+  "@sessionAddClientFull": {
+    "description": "adding a client to a full class where nobody can wait"
+  },
+  "sessionAddClientHasPlace": "{name} has a place in this class already.",
+  "@sessionAddClientHasPlace": {
+    "description": "the chosen client is booked in the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientIsWaiting": "{name} is on the waiting list of this class.",
+  "@sessionAddClientIsWaiting": {
+    "description": "the chosen client waits for a place in the class",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientNeedsPass": "Nothing pays for this class: {name} cannot be booked without a pass.",
+  "@sessionAddClientNeedsPass": {
+    "description": "the client holds nothing that pays and the place may not stay open",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientNew": "the new client",
+  "@sessionAddClientNew": {
+    "description": "stands for the name of a new client while none is typed, inside \"Books {name} for …\""
+  },
+  "sessionAddClientOpen": "Nothing pays yet · {amount} open",
+  "@sessionAddClientOpen": {
+    "description": "nothing the client holds pays: the amount of the class stays open",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientOpens": "You can add somebody once the check-in opens: {when}",
+  "@sessionAddClientOpens": {
+    "description": "for staff who check people in but do not book for clients, before the check-in opens",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientPays": "Pays with: {payer}",
+  "@sessionAddClientPays": {
+    "description": "what pays for the class: the name of the pass or membership",
+    "placeholders": {
+      "payer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientPaysLeft": "{count, plural, one{Pays with: {payer} · {count} left} other{Pays with: {payer} · {count} left}}",
+  "@sessionAddClientPaysLeft": {
+    "description": "what pays for the class, with the classes left on it before this booking",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "payer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionAddClientReading": "Reading what happens now",
+  "@sessionAddClientReading": {
+    "description": "read aloud for the grey line while the sheet asks what adding the client does"
+  },
+  "sessionAddClientWait": "Add to the waiting list",
+  "@sessionAddClientWait": {
+    "description": "the submit that puts the client on the waiting list"
+  },
+  "sessionAddClientWaiting": "{name} is on the waiting list, position: {position}",
+  "@sessionAddClientWaiting": {
+    "description": "notice after a full class put the client on its waiting list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionAddClientWaits": "The class is full: {name} goes on the waiting list",
+  "@sessionAddClientWaits": {
+    "description": "adding a client to a full class that has a waiting list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sessionBookingBook": "Book",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -59443,10 +59604,6 @@
         "type": "String"
       }
     }
-  },
-  "sessionWalkInAction": "Add a walk-in",
-  "@sessionWalkInAction": {
-    "description": "#3635 the roster: add someone who walks in"
   },
   "sessionWalkInDone": "{name} is added and checked in.",
   "@sessionWalkInDone": {

@@ -1413,10 +1413,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appointmentForClientNoServices =>
-      'There is no service you can book for a client.';
-
-  @override
   String appointmentHeldForDeposit(String amount, String time, String number) {
     return 'Held until $time: pay the deposit of $amount (invoice $number) to confirm it.';
   }
@@ -10004,6 +10000,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow public classes for registered users';
 
   @override
+  String clientClassDates(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count coming dates',
+      one: '$count coming date',
+      zero: 'No coming date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clientClassNoDates => 'This class has no coming date.';
+
+  @override
+  String clientClassTaken(int taken, int capacity) {
+    return 'Places taken: $taken of $capacity';
+  }
+
+  @override
   String clientConsentByStaff(String evidence) {
     return 'Recorded by staff for the customer: $evidence';
   }
@@ -10113,6 +10129,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientRecordsOpen => 'Open the client records';
+
+  @override
+  String get clientServicesNone => 'No service can be booked yet.';
 
   @override
   String get closedPageNotOpen => 'This page isn\'t open to you.';
@@ -43402,6 +43421,88 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionAddClientAction => 'Add a client';
+
+  @override
+  String get sessionAddClientBook => 'Book';
+
+  @override
+  String sessionAddClientBooked(String name) {
+    return '$name is booked.';
+  }
+
+  @override
+  String sessionAddClientBooks(String name, String when) {
+    return 'Books $name for $when';
+  }
+
+  @override
+  String get sessionAddClientChecksIn => 'Books and checks in now';
+
+  @override
+  String get sessionAddClientFull => 'The class is full.';
+
+  @override
+  String sessionAddClientHasPlace(String name) {
+    return '$name has a place in this class already.';
+  }
+
+  @override
+  String sessionAddClientIsWaiting(String name) {
+    return '$name is on the waiting list of this class.';
+  }
+
+  @override
+  String sessionAddClientNeedsPass(String name) {
+    return 'Nothing pays for this class: $name cannot be booked without a pass.';
+  }
+
+  @override
+  String get sessionAddClientNew => 'the new client';
+
+  @override
+  String sessionAddClientOpen(String amount) {
+    return 'Nothing pays yet · $amount open';
+  }
+
+  @override
+  String sessionAddClientOpens(String when) {
+    return 'You can add somebody once the check-in opens: $when';
+  }
+
+  @override
+  String sessionAddClientPays(String payer) {
+    return 'Pays with: $payer';
+  }
+
+  @override
+  String sessionAddClientPaysLeft(int count, String payer) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pays with: $payer · $count left',
+      one: 'Pays with: $payer · $count left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionAddClientReading => 'Reading what happens now';
+
+  @override
+  String get sessionAddClientWait => 'Add to the waiting list';
+
+  @override
+  String sessionAddClientWaiting(String name, int position) {
+    return '$name is on the waiting list, position: $position';
+  }
+
+  @override
+  String sessionAddClientWaits(String name) {
+    return 'The class is full: $name goes on the waiting list';
+  }
+
+  @override
   String get sessionBookingBook => 'Book';
 
   @override
@@ -45253,9 +45354,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionTimetableWeeksRange(String min, String max) {
     return 'From $min to $max weeks.';
   }
-
-  @override
-  String get sessionWalkInAction => 'Add a walk-in';
 
   @override
   String sessionWalkInDone(String name) {

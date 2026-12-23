@@ -10,9 +10,12 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart' show DemoSessionBooking;
 import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/features/sessions/data/in_memory_client_booking.dart';
+import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
+import 'package:deskilo/features/sessions/providers/client_booking_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -135,6 +138,13 @@ Future<void> _pump(WidgetTester tester, _Clients clients, {Size size = _desk, bo
         ...standardTestOverrides(sessionBooking: book),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
         sessionClientsPortProvider.overrideWithValue(clients),
+        // no classes: the page is the appointments' grid
+        clientBookingPortProvider.overrideWithValue(
+          InMemoryClientBooking(
+            InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),
+            appointments: clients.options,
+          ),
+        ),
         appointmentPortProvider.overrideWithValue(_Times()),
       ],
       child: const DeskiloApp(),

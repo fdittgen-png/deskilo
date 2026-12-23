@@ -697,7 +697,6 @@
       }
     }
   },
-  "appointmentForClientNoServices": "No hay ningún servicio que pueda reservar para un cliente.",
   "appointmentHeldForDeposit": "Reservada hasta las {time}: pague el anticipo de {amount} (factura {number}) para confirmarla.",
   "appointmentMove": "Mover",
   "appointmentMoveTitle": "Mover una cita",
@@ -5253,6 +5252,9 @@
   "classRequiresPass": "Se necesita un pase válido",
   "classTeacherConsent": "Ofrecer mis clases a todas las cuentas de Deskilo",
   "classWorkspacePublic": "Permitir clases públicas para usuarios registrados",
+  "clientClassDates": "{count, plural, =0{Ninguna fecha próxima} one{{count} fecha próxima} other{{count} fechas próximas}}",
+  "clientClassNoDates": "Esta clase no tiene ninguna fecha próxima.",
+  "clientClassTaken": "Plazas ocupadas: {taken} de {capacity}",
   "clientConsentByStaff": "Registrado por el equipo para el cliente: {evidence}",
   "clientConsentBySubject": "Registrado por el cliente en su cuenta",
   "clientConsentDocumentVersion": "Versión del documento",
@@ -5286,6 +5288,7 @@
   "clientRecordsEmpty": "Todavía no hay expediente.",
   "clientRecordsNew": "Nuevo expediente",
   "clientRecordsOpen": "Abrir los expedientes",
+  "clientServicesNone": "Todavía no se puede reservar ningún servicio.",
   "closedPageNotOpen": "Esta página no está abierta para usted.",
   "closedPageSwitchedOff": "Esta función está desactivada en este negocio.",
   "closureDayImportedFrom": "Importado de {source} ({year}, {region}), confirmado por última vez el {date}",
@@ -24543,6 +24546,24 @@
       }
     }
   },
+  "sessionAddClientAction": "Añadir un cliente",
+  "sessionAddClientBook": "Reservar",
+  "sessionAddClientBooked": "La reserva de {name} está hecha.",
+  "sessionAddClientBooks": "Reserva para {name}: {when}",
+  "sessionAddClientChecksIn": "Reserva y registra la asistencia ahora",
+  "sessionAddClientFull": "La clase está completa.",
+  "sessionAddClientHasPlace": "{name} ya tiene plaza en esta clase.",
+  "sessionAddClientIsWaiting": "{name} está en la lista de espera de esta clase.",
+  "sessionAddClientNeedsPass": "Nada paga esta clase: sin un bono no se puede reservar para {name}.",
+  "sessionAddClientNew": "el nuevo cliente",
+  "sessionAddClientOpen": "Aún no hay pago · {amount} pendiente",
+  "sessionAddClientOpens": "Puede añadir a alguien cuando se abra el registro de asistencia: {when}",
+  "sessionAddClientPays": "Se paga con: {payer}",
+  "sessionAddClientPaysLeft": "{count, plural, one{Se paga con: {payer} · queda {count}} other{Se paga con: {payer} · quedan {count}}}",
+  "sessionAddClientReading": "Se está leyendo qué ocurre ahora",
+  "sessionAddClientWait": "Añadir a la lista de espera",
+  "sessionAddClientWaiting": "{name} está en la lista de espera, posición: {position}",
+  "sessionAddClientWaits": "La clase está completa: {name} pasa a la lista de espera",
   "sessionBookingBook": "Reservar",
   "@sessionBookingBook": {
     "description": "#3632 the booking page"
@@ -25469,7 +25490,6 @@
   "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
   "sessionTimetableWeeksLabel": "Semanas de antelación",
   "sessionTimetableWeeksRange": "De {min} a {max} semanas.",
-  "sessionWalkInAction": "Añadir a alguien sin reserva",
   "sessionWalkInDone": "{name} se ha añadido y su asistencia está registrada.",
   "sessionWalkInSubmit": "Añadir y registrar la asistencia",
   "settingChoiceCounterCommissioningModeEnforce": "Exigir",

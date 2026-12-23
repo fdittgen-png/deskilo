@@ -89,7 +89,25 @@ class ClientPlace {
 
   /// A place nothing pays for is given and stays open; otherwise it is refused.
   final bool staysOpen;
+
+  /// The class costs something, nothing the client holds pays for it, and it may not stay open.
+  bool get needsPayer => price != null && paysWith == null && !staysOpen;
+
+  /// What adding the client does for a reader who [mayCheckIn] people or [mayBook] for anyone; null when nothing can be
+  /// done, so that no button is offered that could only be refused.
+  ClientPlaceAct? actFor({required bool mayBook, required bool mayCheckIn}) {
+    if (booked != null) return null;
+    // waiting takes nothing from what the client holds
+    if (full) return waitingList && mayBook ? ClientPlaceAct.wait : null;
+    if (needsPayer) return null;
+    if (checkInOpen && mayCheckIn) return ClientPlaceAct.checkIn;
+    return mayBook ? ClientPlaceAct.book : null;
+  }
 }
+
+/// What the desk does with a client it adds to a class: a place, a place with the check-in, or a place in the waiting
+/// list.
+enum ClientPlaceAct { book, checkIn, wait }
 
 /// The answer to a client booked into a class. [already] when they had a place, or waited for one, before.
 @immutable

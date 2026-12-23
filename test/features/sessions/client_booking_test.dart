@@ -41,10 +41,10 @@ void main() {
       ],
       mine: const {},
       now: () => now,
-      checkInOpens: const Duration(minutes: 30),
-      onClientMade: made.add,
       payments: InMemoryPlacePayments(currency: 'EUR', prices: const {'yin': 1800}, passes: const {'camille': 9}),
-    );
+    )
+      ..checkInOpens = const Duration(minutes: 30)
+      ..onClientMade = made.add;
     return InMemoryClientBooking(roster, waitingList: waitingList, vatPercent: 20, passName: 'Pass 10');
   }
 
