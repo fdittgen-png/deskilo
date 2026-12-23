@@ -16105,17 +16105,41 @@ abstract class AppLocalizations {
   /// **'Add consumption'**
   String get consumptionAdd;
 
+  /// Button of the sheet that adds a service to a bill, once one is chosen: {price} is the number of units times the unit price, as an amount with its currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {price}'**
+  String consumptionAddFor(String price);
+
   /// Sheet title / tooltip when an admin records for another member
   ///
   /// In en, this message translates to:
   /// **'Add service for {name}'**
   String consumptionAddForMember(String name);
 
+  /// The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service'**
+  String get consumptionChooseService;
+
+  /// Label of the line that names the month whose bill a service goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get consumptionMonth;
+
   /// Snackbar when the workspace offers no active services
   ///
   /// In en, this message translates to:
   /// **'No active services to record.'**
   String get consumptionNoServices;
+
+  /// Button beside the month a service is billed in: shows arrows to choose an earlier month.
+  ///
+  /// In en, this message translates to:
+  /// **'Another month'**
+  String get consumptionOtherMonth;
 
   /// Label of the billing-period input; prefilled with the current month
   ///

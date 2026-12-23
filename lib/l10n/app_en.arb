@@ -13986,6 +13986,15 @@
   "@consumptionAdd": {
     "description": "Button + sheet title recording my own consumed services (#129)"
   },
+  "consumptionAddFor": "Add {price}",
+  "@consumptionAddFor": {
+    "description": "Button of the sheet that adds a service to a bill, once one is chosen: {price} is the number of units times the unit price, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "consumptionAddForMember": "Add service for {name}",
   "@consumptionAddForMember": {
     "description": "Sheet title / tooltip when an admin records for another member",
@@ -13995,9 +14004,21 @@
       }
     }
   },
+  "consumptionChooseService": "Choose a service",
+  "@consumptionChooseService": {
+    "description": "The button of the sheet that adds a service, switched off, while none is chosen; also the hint in the list of services."
+  },
+  "consumptionMonth": "Month",
+  "@consumptionMonth": {
+    "description": "Label of the line that names the month whose bill a service goes on."
+  },
   "consumptionNoServices": "No active services to record.",
   "@consumptionNoServices": {
     "description": "Snackbar when the workspace offers no active services"
+  },
+  "consumptionOtherMonth": "Another month",
+  "@consumptionOtherMonth": {
+    "description": "Button beside the month a service is billed in: shows arrows to choose an earlier month."
   },
   "consumptionPeriodLabel": "Billing period (YYYY-MM)",
   "@consumptionPeriodLabel": {

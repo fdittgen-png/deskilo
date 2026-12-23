@@ -10800,12 +10800,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get consumptionAdd => 'Verbrauch erfassen';
 
   @override
+  String consumptionAddFor(String price) {
+    return '$price hinzufügen';
+  }
+
+  @override
   String consumptionAddForMember(String name) {
     return 'Leistung für $name erfassen';
   }
 
   @override
+  String get consumptionChooseService => 'Leistung wählen';
+
+  @override
+  String get consumptionMonth => 'Monat';
+
+  @override
   String get consumptionNoServices => 'Keine aktiven Leistungen vorhanden.';
+
+  @override
+  String get consumptionOtherMonth => 'Anderer Monat';
 
   @override
   String get consumptionPeriodLabel => 'Abrechnungszeitraum (JJJJ-MM)';

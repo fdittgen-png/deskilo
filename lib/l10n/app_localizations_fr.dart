@@ -10810,12 +10810,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get consumptionAdd => 'Ajouter une consommation';
 
   @override
+  String consumptionAddFor(String price) {
+    return 'Ajouter $price';
+  }
+
+  @override
   String consumptionAddForMember(String name) {
     return 'Ajouter un service pour $name';
   }
 
   @override
+  String get consumptionChooseService => 'Choisissez un service';
+
+  @override
+  String get consumptionMonth => 'Mois';
+
+  @override
   String get consumptionNoServices => 'Aucun service actif à enregistrer.';
+
+  @override
+  String get consumptionOtherMonth => 'Un autre mois';
 
   @override
   String get consumptionPeriodLabel => 'Période de facturation (AAAA-MM)';
