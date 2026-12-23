@@ -193,7 +193,7 @@ void main() {
     await open(tester, const Size(1440, 900));
     // the menu's count of what waits keeps the list alive for the whole session
     container.listen(invoicesProvider, (_, _) {});
-    Set<String> listed() => {for (final invoice in container.read(invoicesProvider).value ?? const []) invoice.id};
+    Set<String> listed() => {...?container.read(invoicesProvider).value?.map((invoice) => invoice.id)};
     await untilRealAndPumped(tester, () => container.read(invoicesProvider).hasValue, what: 'the list of invoices');
     final before = listed();
     await chooseCustomer(tester);
