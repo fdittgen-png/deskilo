@@ -370,55 +370,62 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     );
   }
 
-  /// The banner (unknown answer, or what is missing) and the checked invoice.
-  List<Widget> _status(BuildContext context, String workspaceId) {
+  /// What stands in the way: an answer that did not come, a rental another invoice bills, a server too slow, or what is
+  /// missing. Null when nothing does.
+  Widget? _trouble(BuildContext context, String workspaceId) {
     final l = context.l10n;
-    final preview = _attempt.document;
     // Once the business's facts are entered, the same draft is checked again.
     final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
       if (mounted) unawaited(_check(workspaceId));
     });
-    final billed = switch (_attempt.refusal) {
-      final refusal? => rentalInvoicedRefusalOf(refusal),
-      null => null,
-    };
     final mayOpen = ref.watch(mayOpenCustomerInvoiceProvider);
-    return [
-      const FormGap(),
-      if (_attempt.isUnknown)
-        InlineBanner(
-          key: const ValueKey('standalone-unknown'),
-          icon: Icons.help_outline,
-          text: l.standaloneInvoiceUnknown,
-          actionLabel: l.standaloneInvoiceLookAgain,
-          onAction: _attempt.busy ? null : _look,
-        )
-      else if (billed != null)
-        InlineBanner(
+    if (_attempt.isUnknown) {
+      return InlineBanner(
+        key: const ValueKey('standalone-unknown'),
+        icon: Icons.help_outline,
+        text: l.standaloneInvoiceUnknown,
+        actionLabel: l.standaloneInvoiceLookAgain,
+        onAction: _attempt.busy ? null : _look,
+      );
+    }
+    if (_attempt.refusal case final refusal?) {
+      if (rentalInvoicedRefusalOf(refusal) case final billed?) {
+        return InlineBanner(
           key: const ValueKey('standalone-rental-invoiced'),
           icon: Icons.error_outline,
           text: rentalInvoicedText(context, billed),
           actionLabel: mayOpen ? l.standaloneInvoiceOpen : null,
           // pushed, so that the way back leads to the draft
           onAction: mayOpen ? () => unawaited(context.push(Routes.invoice(billed.invoiceId))) : null,
-        )
-      else if (_attempt.stopped)
-        InlineBanner(
-          key: const ValueKey('standalone-stopped'),
-          icon: Icons.error_outline,
-          text: l.failureServerTooSlow,
-        )
-      else if (_attempt.refused || _attempt.checkUnreached)
-        InlineBanner(
-          key: const ValueKey('standalone-missing'),
-          icon: Icons.error_outline,
-          text: [
-            if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
-            ?way.note,
-          ].join('\n'),
-          actionLabel: way.label,
-          onAction: way.open,
-        ),
+        );
+      }
+    }
+    if (_attempt.stopped) {
+      return InlineBanner(
+        key: const ValueKey('standalone-stopped'),
+        icon: Icons.error_outline,
+        text: l.failureServerTooSlow,
+      );
+    }
+    if (!_attempt.refused && !_attempt.checkUnreached) return null;
+    return InlineBanner(
+      key: const ValueKey('standalone-missing'),
+      icon: Icons.error_outline,
+      text: [
+        if (_attempt.missing.isEmpty) l.standaloneInvoiceRefused else standaloneMissingSentence(l, _attempt.missing),
+        ?way.note,
+      ].join('\n'),
+      actionLabel: way.label,
+      onAction: way.open,
+    );
+  }
+
+  /// The banner about the attempt, if there is something to say, and the checked invoice.
+  List<Widget> _status(BuildContext context, String workspaceId) {
+    final preview = _attempt.document;
+    return [
+      const FormGap(),
+      ?_trouble(context, workspaceId),
       if (preview != null && preview.ready)
         PreviewedDocumentCard(
           key: const ValueKey('standalone-preview'),
