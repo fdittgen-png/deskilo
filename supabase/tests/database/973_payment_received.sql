@@ -2,9 +2,10 @@
 --
 -- A payment is recorded on its invoice in one step. Four invoices, 405.00 together, are paid in cash today: each is paid
 -- by one payment of the ledger. A part leaves the rest open, what is above the amount due stays the customer's credit,
--- the same request books nothing twice, and a business with a rule for payments gets a payment that waits. Rolled back.
+-- the same request books nothing twice, and a business with a rule for payments gets a payment that waits. So does a
+-- payment on one's own invoice where a second person can decide it. Rolled back.
 begin;
-select plan(35);
+select plan(48);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -44,23 +45,23 @@ create or replace function pg_temp.last(k text) returns text language sql as $f$
 create or replace function pg_temp.inv(p_n int, p_cents int, p_ws int default 101, p_member int default 202) returns void language sql as $f$
   insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
                                workspace_name, issuer_name, signature, kind, source, service_date, due_on, issued_at)
-  select pg_temp.u(p_n), w.id, pg_temp.u(p_member), pg_temp.u(p_ws + 100), 'P-' || p_n, 'Course', '[]'::jsonb, p_cents, 'EUR', 'Payer', w.name,
+  select pg_temp.u(p_n), w.id, pg_temp.u(p_member), pg_temp.u(case p_ws when 102 then 205 else 201 end), 'P-' || p_n, 'Course', '[]'::jsonb, p_cents, 'EUR', 'Payer', w.name,
          'Owner', 'sig', 'full', 'standalone', public.workspace_today(w.id), public.workspace_today(w.id), now()
     from public.workspaces w where w.id = pg_temp.u(p_ws)
 $f$;
--- The payments booked for the customer: how many, and their sum.
-create or replace function pg_temp.booked() returns text language sql as $f$
+-- The payments booked for customer p_member: how many, and their sum.
+create or replace function pg_temp.booked(p_member int default 202) returns text language sql as $f$
   select count(*) || ' ' || coalesce(sum(le.amount_cents), 0) from public.ledger_entries le
-   where le.member_id = pg_temp.u(202) and le.kind = 'credit' and le.category = 'payment'
+   where le.member_id = pg_temp.u(p_member) and le.kind = 'credit' and le.category = 'payment'
 $f$;
 
 do $seed$
 begin
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
   select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'received-' || n || '@deskilo.test', '', now(), now(), now()
-    from unnest(array[1, 2, 3]) n;
+    from unnest(array[1, 2, 3, 4]) n;
   insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
-  select pg_temp.u(n), 'Received ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"moneyTab": true, "invoicing": true}'::jsonb
+  select pg_temp.u(n), 'Received ' || n, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"moneyTab": true, "invoicing": true, "customRoles": true}'::jsonb
     from unnest(array[101, 102]) n;
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
   values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
@@ -70,6 +71,14 @@ begin
   values (pg_temp.u(203), pg_temp.u(102), 'Elsewhere', false, false, 'active', '2026-01-01');
   insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
   values (pg_temp.u(205), pg_temp.u(102), pg_temp.u(3), true, true, 'active', '2026-01-01');
+  -- 206 may issue invoices and is neither owner nor admin
+  insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+  values (pg_temp.u(206), pg_temp.u(101), pg_temp.u(4), false, false, 'active', '2026-01-01');
+  insert into public.workspace_roles (id, workspace_id, key, permissions)
+  values (pg_temp.u(601), pg_temp.u(101), 'biller', array['issueInvoices', 'viewFinances']);
+  insert into public.workspace_role_members (workspace_id, role_id, member_id) values (pg_temp.u(101), pg_temp.u(601), pg_temp.u(206));
+  perform pg_temp.inv(321, 10000, 101, 206), pg_temp.inv(322, 10000, 101, 206), pg_temp.inv(323, 10000, 102, 205),
+          pg_temp.inv(324, 10000, 101, 201), pg_temp.inv(325, 10000, 101, 201);
   perform pg_temp.inv(301, 10000), pg_temp.inv(302, 12500), pg_temp.inv(303, 8000), pg_temp.inv(304, 10000);
   perform pg_temp.inv(305, 10000), pg_temp.inv(306, 10000), pg_temp.inv(307, 10000), pg_temp.inv(308, 10000), pg_temp.inv(309, 10000);
   update public.invoices set voided_at = now() where id = pg_temp.u(309);
@@ -121,6 +130,21 @@ values (pg_temp.u(101), pg_temp.today() - 60, pg_temp.today() - 30, 'owner');
 select matches(pg_temp.take(420, 306, 100, 'cash', pg_temp.today() - 40), '^ERR DKB08', 'a day inside a closed period of the books');
 select is(pg_temp.booked(), '6 52000', 'and nothing of it is booked');
 
+-- ── one's own invoice: a second person decides, where there is one ──
+select is(pg_temp.take(441, 321, 10000, p_user => 4), 'waiting 10000 0 0 unbooked', 'who may issue invoices pays their own exactly: it waits');
+select set_config('t.own', pg_temp.last('waiting_event_id'), false);
+select is(pg_temp.take(442, 322, 13000, p_user => 4), 'waiting 10000 0 3000 unbooked', 'and with an excess: it waits too');
+select is(pg_temp.booked(206), '0 0', 'nothing is booked and nothing credited');
+select is(public.invoice_still_due_cents(pg_temp.u(321)) || ' ' || public.invoice_still_due_cents(pg_temp.u(322)), '10000 10000', 'both invoices are still due');
+select is(pg_temp.run_as(4, format('select public.respond_to_event(%L, true)::text', pg_temp.last('waiting_event_id'))), 'ERR DKN01',
+          'the person cannot approve it themselves');
+select is(pg_temp.run_as(1, format('select public.respond_to_event(%L, true)::text', current_setting('t.own'))), '', 'another person approves the first');
+select is((select m.status || ' ' || m.paid_cents from public.invoice_matches m where m.invoice_id = pg_temp.u(321)) || ', ' || pg_temp.booked(206),
+          'confirmed 10000, 1 10000', 'the invoice is paid with one payment of the ledger');
+select is(pg_temp.take(443, 323, 10000, p_user => 3, p_ws => 102), 'booked 10000 0 0', 'an owner alone in the business pays their own in one step');
+select is(pg_temp.booked(205), '1 10000', 'booked once');
+select is(pg_temp.take(444, 324, 10000), 'waiting 10000 0 0 unbooked', 'an owner beside another owner waits for them');
+
 -- ── a rule for the payments of invoices: the match waits ──
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select is(pg_temp.take(431, 306, 12000), 'waiting 10000 0 2000', 'the payment is booked and its match waits for a second person');
@@ -136,6 +160,13 @@ select is((select string_agg(coalesce(pg_temp.run_as(x, format('select public.re
              from unnest(array[3, 2]) x), ', ', 'a second person and the customer approve it');
 select is((select m.status || ' ' || m.paid_cents from public.invoice_matches m where m.invoice_id = pg_temp.u(307)) || ', ' || pg_temp.booked(),
           'confirmed 10000, 8 76000', 'then it is booked once, pays the invoice, and 20.00 stay as credit');
+
+-- ── the rule lets the owner validate their own ──
+select is(pg_temp.take(445, 325, 10000), 'waiting 10000 0 0 unbooked', 'the switch off: the owner''s own payment waits');
+update public.events set status = 'expired', decided_at = now() where id = pg_temp.last('waiting_event_id')::uuid;
+update public.validation_policies set owner_may_self_validate = true where workspace_id = pg_temp.u(101);
+select is(pg_temp.take(446, 325, 10000), 'booked 10000 0 0', 'the switch on: it is booked in one step');
+select is(pg_temp.take(447, 308, 10000), 'waiting 10000 0 0 unbooked', 'a payment of somebody else''s invoice still waits');
 
 select * from finish();
 rollback;

@@ -19,6 +19,7 @@ declare
   v_due bigint;
   v_part int;
   v_event public.events;
+  v_waits boolean;
   v_waiting uuid;
   v_ledger uuid;
 begin
@@ -66,24 +67,36 @@ begin
             'amount_cents', p_amount_cents, 'note', v_note, 'method', coalesce(p_method, ''), 'paid_on', v_paid_on,
             'period', to_char(v_paid_on, 'YYYY-MM'), 'allocation_mode', 'explicit', 'currency', v_currency), 'pending')
   returning * into v_event;
-  if not public.settle_recorded_event(v_event.id) then
-    if exists (select 1 from public.effective_validation_policy(p_workspace_id, 'payment')) then
-      -- The business decides its payments: this one names its invoice and pays it once it is approved. An invoice that is
-      -- already in a payment on its way is not put in a second one.
-      if exists (select 1 from public.open_claim_invoices(p_workspace_id) o where o.invoice_id = p_invoice_id) then
-        raise exception '% is already in another payment', v_invoice.number using errcode = 'DKC06';
-      end if;
-      update public.events set payload = payload || jsonb_build_object('claim', jsonb_build_array(
-             jsonb_build_object('invoice_id', v_invoice.id, 'number', v_invoice.number)))
-       where id = v_event.id;
-      v_waiting := v_event.id;
-    else
+  if v_invoice.member_id = v_actor.id then
+    -- One's own invoice: a second person decides, where there is one. An owner who is alone, or whose rule lets them
+    -- validate their own, decides at once, and the decision is kept like any other.
+    v_waits := not (public.request_decided_alone(v_event, v_actor.id) or exists (
+      select 1 from public.effective_validation_policy(p_workspace_id, 'payment') r
+       where v_actor.is_owner and r.owner_may_self_validate and r.required_count <= 1 and not coalesce(r.sequential, false)));
+    if not v_waits then
+      perform public.respond_to_event(v_event.id, true);
+    end if;
+  elsif public.settle_recorded_event(v_event.id) then
+    v_waits := false;
+  else
+    v_waits := exists (select 1 from public.effective_validation_policy(p_workspace_id, 'payment'));
+    if not v_waits then
       update public.events set status = 'confirmed', decided_at = now() where id = v_event.id;
       perform public.event_ledger_entry(v_event);
     end if;
   end if;
 
-  if v_waiting is null then
+  if v_waits then
+    -- Nothing is booked yet: the payment names its invoice and pays it once it is approved. An invoice that is already in
+    -- a payment on its way is not put in a second one.
+    if exists (select 1 from public.open_claim_invoices(p_workspace_id) o where o.invoice_id = p_invoice_id) then
+      raise exception '% is already in another payment', v_invoice.number using errcode = 'DKC06';
+    end if;
+    update public.events set payload = payload || jsonb_build_object('claim', jsonb_build_array(
+           jsonb_build_object('invoice_id', v_invoice.id, 'number', v_invoice.number)))
+     where id = v_event.id;
+    v_waiting := v_event.id;
+  else
     select le.id into v_ledger from public.ledger_entries le where le.event_id = v_event.id;
     -- only the part that is due is matched: the rest of the payment stays on the customer's account
     perform public.match_invoice_part(v_actor, p_invoice_id, v_ledger,
