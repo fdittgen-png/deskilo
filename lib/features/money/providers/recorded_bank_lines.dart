@@ -57,6 +57,10 @@ Map<String, String> recordingSupplierParties(Iterable<Supplier> suppliers, Map<S
     if (s.name.trim().isNotEmpty) _nameKey(s.name): keys[s.id] ?? s.id,
 };
 
+/// The key of somebody a document knows by [name] alone: the supplier of that name in [suppliers], which is
+/// [recordingSupplierParties], else the name itself, so that one sender keeps one invented name.
+String recordingPartyKey(Map<String, String> suppliers, String name) => _keyOfParty(suppliers, '', name);
+
 /// The people of a set of movements read together: a name that stands in several places of them, as the other party and
 /// as the payee of a payment, is one person.
 class _RecordedPeople {

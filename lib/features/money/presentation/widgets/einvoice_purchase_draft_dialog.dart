@@ -70,6 +70,7 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
 
   InboxDocument get _doc => widget.document;
 
+  /// Saves the draft and links the invoice to it; a refusal or a failure is said in the dialog.
   Future<void> _create() async {
     final l10n = context.l10n;
     setState(() {
@@ -79,11 +80,14 @@ class _InvoiceDraftDialogState extends ConsumerState<_InvoiceDraftDialog> {
     });
     final InvoiceDraftResult result;
     try {
+      // the dialog may show an invented sender: the draft is made of the invoice as it was received
+      final sent = await ref.read(eInvoiceInboxAsSentProvider(widget.workspaceId).future);
+      if (!mounted) return;
       result = await ref
           .read(eInvoicePurchaseDraftsProvider)
           .create(
             widget.workspaceId,
-            _doc,
+            sent.firstWhere((d) => d.id == _doc.id),
             supplierId: _supplierId,
             attempt: _attempt,
           );
