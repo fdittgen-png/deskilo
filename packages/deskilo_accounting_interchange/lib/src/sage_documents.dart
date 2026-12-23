@@ -6,6 +6,7 @@
 // refunds, and a write-off journalled to the bad-debt nominal. The rows and
 // the file are `sage.dart`'s.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'document_booking.dart';
@@ -161,7 +162,12 @@ class _Document {
         _row(
           money.out ? 'SP' : 'SR',
           accounts.bank,
-          '${money.out ? 'Refund' : 'Payment'} ${invoice.number}',
+          withReceivedOn(
+            '${money.out ? 'Refund' : 'Payment'} ${invoice.number}',
+            money.receipt?.receivedOn,
+            'received',
+            max: sageDetailsLength,
+          ),
           money.cents,
           on: money.on,
         ),

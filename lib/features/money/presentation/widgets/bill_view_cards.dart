@@ -4,11 +4,11 @@
 // subscription and the consumed services, and the line they share with
 // [BillView]'s other cards.
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -107,7 +107,7 @@ class BillInvoiceCard extends StatelessWidget {
             for (final d in settlement.documents)
               InkWell(
                 key: ValueKey('bill-invoice-doc-${d.invoice.id}'),
-                onTap: () => context.push(Routes.invoice(d.invoice.id)),
+                onTap: () => openRecordOver(context, Routes.invoice(d.invoice.id)),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
                   child: Row(

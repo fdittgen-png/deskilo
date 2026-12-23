@@ -5,6 +5,9 @@
 // blind, the expected cash is not shown before the count and a difference is closed with its reason once the server asks
 // for it; someone who may see the finances sees the expected cash and the difference as they type. #4373 -- an open
 // session lists the sales recorded offline that the server refused, with their reason, and the numbers it never received.
+import 'dart:async' show TimeoutException;
+
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
@@ -24,6 +27,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show cashValuesOf;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/pump_app.dart';
 
@@ -109,6 +113,20 @@ class _CountingSaves extends DemoTillDrawer {
   }
 }
 
+/// The drawer whose session is not opened: it throws [throws], first to last.
+class _LostOpen extends DemoTillDrawer {
+  _LostOpen(this.throws);
+
+  final List<Exception> throws;
+  final requests = <String>[];
+
+  @override
+  Future<DrawerOpened> openSession(String workspaceId, {required String requestId, required String tillId, required int floatMinor, Denominations? denominations}) async {
+    requests.add(requestId);
+    throw throws.removeAt(0);
+  }
+}
+
 /// The drawer that keeps the last entry it was given, to read what a paid-out named.
 class _Recording extends DemoTillDrawer {
   DrawerEntry? last;
@@ -148,6 +166,18 @@ void main() {
         await _tap(tester, 'drawer-open-submit');
         expect(find.textContaining('100.00'), findsWidgets);
         expect(find.byKey(const ValueKey('drawer-close-demo-till-front')), findsOneWidget);
+      });
+
+      testWidgets('an opening stopped after a lost answer may still be there', (tester) async {
+        final drawer = _LostOpen([TimeoutException('no answer'), const PostgrestException(message: 'stopped', code: PgCode.queryCanceled)]);
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-open-demo-till-front');
+        await _type(tester, 'drawer-float', '100');
+        await _tap(tester, 'drawer-open-submit');
+        await _tap(tester, 'drawer-open-submit');
+        expect(drawer.requests, hasLength(2));
+        expect(drawer.requests.toSet(), hasLength(1));
+        expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
       });
 
       testWidgets('an open sheet without a float says so under the field', (tester) async {

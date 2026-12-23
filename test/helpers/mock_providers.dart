@@ -125,6 +125,7 @@ import 'package:deskilo/features/money/domain/credit_move.dart';
 import 'package:deskilo/features/money/domain/credit_product.dart';
 import 'package:deskilo/features/money/domain/customer_contact.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
+import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
 import 'package:deskilo/features/money/domain/invoice_original.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/recorded_payments.dart'
@@ -334,6 +335,8 @@ List<Override> standardTestOverrides({
   RecordedPaymentsRepository? recordedPayments,
   // #3349 — a test of the credit move brings its own; else the Demo's.
   CreditMoveRepository? creditMoves,
+  // the receipted acts on invoices, for a test of what the server answers them; else the Demo's.
+  InvoiceActionCommands? invoiceActions,
   // #3510 — no settlement report waits for review unless a test brings one.
   SettlementReviews? settlementReviews,
   FakeMeRepository? me,
@@ -705,7 +708,7 @@ List<Override> standardTestOverrides({
         .overrideWithValue(events ?? FakeEventRepository()),
     calendarRepositoryProvider
         .overrideWithValue(calendar ?? FakeCalendarRepository()),
-    ..._moneyOverrides(moneyRepo, creditMoves),
+    ..._moneyOverrides(moneyRepo, creditMoves, invoiceActions),
     settlementReviewsRepositoryProvider.overrideWithValue(
       settlementReviews ?? DemoSettlementReviews.empty(),
     ),
@@ -979,13 +982,14 @@ List<Override> _profileOverrides(ProfileRepository profile) => [
 List<Override> _moneyOverrides(
   DemoMoney money,
   CreditMoveRepository? creditMoves,
+  InvoiceActionCommands? invoiceActions,
 ) => [
       invoiceQueriesProvider.overrideWithValue(money.invoiceQueries),
       invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money.invoiceQueries)),
       memberAccountQueriesProvider.overrideWithValue(money.accountQueries),
       reportTemplateRepositoryProvider.overrideWithValue(money.reportTemplates),
       invoiceCommandsProvider.overrideWithValue(money.invoiceCommands),
-      invoiceActionCommandsProvider.overrideWithValue(FakeInvoiceActionCommands(money)),
+      invoiceActionCommandsProvider.overrideWithValue(invoiceActions ?? FakeInvoiceActionCommands(money)),
       taxReportingRepositoryProvider.overrideWithValue(money.taxReporting),
       commercialTermsProvider.overrideWithValue(money.commercialTerms),
       expenseRepositoryProvider.overrideWithValue(money.expenses),

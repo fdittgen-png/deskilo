@@ -92,6 +92,12 @@ bool leftOutcomeUnknown(Object? error) {
   return false;
 }
 
+/// Whether [error] is a request that got no answer, or that the server stopped and undid.
+bool _notCarriedOut(Object error) =>
+    error is TimeoutException ||
+    isTransientNetworkFailure(error) ||
+    (error is PostgrestException && PgCode.undidEverything.contains(error.code));
+
 /// Which typed outcome [error] is, for [source]. Pure: reads the SDK's
 /// types and status codes, never a localized sentence. Unknown errors are
 /// [ConnectionFailureReason.malformed] — never "supported" or "authorized".
@@ -103,7 +109,7 @@ ConnectionFailure classifyConnectionError(
   ConnectionFailure as(ConnectionFailureReason reason) =>
       ConnectionFailure(source, reason, afterSend: afterSend);
   if (error is ConnectionFailure) return error;
-  if (error is TimeoutException || isTransientNetworkFailure(error)) {
+  if (_notCarriedOut(error)) {
     return as(ConnectionFailureReason.unavailable);
   }
   if (error is AuthRetryableFetchException) {

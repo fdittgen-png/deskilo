@@ -195,6 +195,7 @@ class _LeaseDialogState extends ConsumerState<_LeaseDialog> {
       context,
       domain: 'money',
       message: 'lease save failed',
+      requestId: _requestId,
       errorText: context.l10n.leaseRefused,
       action: () async {
         await ref.read(leaseCommandProvider).save(widget.workspaceId, sent);

@@ -335,6 +335,7 @@ class _ReceiveDraft {
     return guardSave(
       domain: 'stock',
       message: 'goods were not received',
+      requestId: requestId,
       action: () async {
         await operations.receive(workspaceId, transfer.id, [
           for (final l in lines)

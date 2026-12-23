@@ -6,6 +6,7 @@
 // it cannot say, the id stays, and the next confirmation of the same thing gets the first one's answer.
 import 'dart:async';
 
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/session_room_reservations.dart';
@@ -130,13 +131,14 @@ class SessionRoomReservationCommands {
     String intent,
     Future<RoomReservationAnswer> Function(String id) send,
   ) async {
+    final again = _pending.containsKey(intent);
     final id = _pending[intent] ??= _newId();
     try {
       final answer = await send(id);
       _pending.remove(intent);
       return RoomCommandDone(answer);
     } on Object catch (e, st) {
-      if (_isLost(e)) {
+      if (_isLost(e) || staysUnknown(e, earlier: again)) {
         TraceLogger.instance.warn('sessions', 'a room reservation command lost its answer', error: e, stackTrace: st);
         return _asked(workspaceId, intent, id);
       }

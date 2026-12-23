@@ -208,7 +208,7 @@ class _GroupDraft {
     String? confirm;
     final problem = await guardSave(
       domain: 'stock',
-      message: 'an item group was not saved',
+      message: 'an item group was not saved', requestId: requestId,
       action: () async {
         if (_preview == null || _previewOf != now) {
           final preview = await port.save(workspaceId, requestId: requestId, groupId: _id, expectedRevision: group?.revision ?? 0, body: body(), apply: false);

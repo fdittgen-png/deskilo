@@ -48,5 +48,6 @@
   "quoteDecisionByIssuer": "Enregistré par vous, comme émetteur : {source}, le {date}. C'est votre trace de la réponse, pas la signature du client.",
   "quoteReferenceLine": "Référence du client : {value}",
   "quoteOrderLine": "Numéro de commande : {value}",
-  "quoteRevisionLine": "Révision {revision} · {status}"
+  "quoteRevisionLine": "Révision {revision} · {status}",
+  "quoteNotChanged": "Le devis n'a pas été modifié."
 }

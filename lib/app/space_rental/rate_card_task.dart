@@ -8,11 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/backend/write_may_be_saved.dart';
+import '../../core/data/app_failure_from.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/format/cents.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/trace/server_answer_text.dart';
 import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/dropdown_field.dart';
@@ -123,6 +126,10 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
   ];
   late bool _fallback = widget.fallback;
 
+  /// Whether a card was saved from this form, or may have been: a later one the server stopped then no longer says
+  /// that nothing was saved.
+  bool _mayBeSaved = false;
+
   void _dispose() {
     for (final d in _cards.values.expand((drafts) => drafts)) {
       d.dispose();
@@ -178,17 +185,29 @@ class _RateCardTaskState extends ConsumerState<RateCardTask> {
       final outcome = await ref
           .read(spaceRentalsProvider)
           .setRateCard(widget.workspaceId, widget.place.place, lines!, fallback: _fallback, practitionerId: who);
-      if (outcome is CommandDone) continue;
+      if (outcome is CommandDone) {
+        _mayBeSaved = true;
+        continue;
+      }
       _shown = who;
-      return outcome is CommandRefused<void>
-          ? rentalRefusalText(l10n, outcome.refusal, place: widget.place.name, format: format)
-          : l10n.bookChartRefused;
+      return switch (outcome) {
+        CommandRefused(:final refusal) => rentalRefusalText(l10n, refusal, place: widget.place.name, format: format),
+        CommandUnreached(:final failure) => _unreachedText(l10n, failure),
+        CommandHeld() || CommandDone() => l10n.bookChartRefused,
+      };
     }
     ref
       ..invalidate(spaceRentalLinesProvider(widget.workspaceId))
       ..invalidate(spaceRentalFallbacksProvider(widget.workspaceId));
     if (mounted) AppSnack.success(context, l10n.spaceRentalFeesSaved);
     return null;
+  }
+
+  /// What a card that got no answer, for [failure], says; from then on it may be saved, unless the server undid it.
+  String _unreachedText(AppLocalizations l10n, AppFailure failure) {
+    final said = afterUnknown(failure, earlier: _mayBeSaved);
+    _mayBeSaved = _mayBeSaved || writeMayBeSaved(said);
+    return serverAnswerText(l10n, said) ?? l10n.bookChartRefused;
   }
 
   @override

@@ -30,7 +30,8 @@ const _measured = {
   'minHeight',
 };
 
-bool _isWidth(String side) => RegExp(r'(^|\.)(\w*[wW]idth)$').hasMatch(side);
+/// Whether [side] of a comparison is a width: a name that ends so, alone or behind a dot.
+bool _isWidth(String side) => side.endsWith('width') || side.endsWith('Width');
 
 /// The numeric constants of [sources] by name: their largest value, and
 /// whether every declaration of the name is marked a content fit (on its
@@ -61,14 +62,14 @@ Map<String, ({double value, bool contentFit})> numericConstants(
 /// A window-sized number: a literal or an unmarked constant of 100 or more.
 bool _windowNumber(
   String side,
-  Map<String, ({double value, bool contentFit})> constants,
+  ({double value, bool contentFit})? Function(String name) constantOf,
 ) {
   final literal = double.tryParse(side);
   if (literal != null) return literal >= 100;
   final name = side.split('.').last;
   // A measured size (another box's width or height) is not a threshold.
   if (_measured.contains(name)) return false;
-  final constant = constants[name];
+  final constant = constantOf(name);
   return constant != null && !constant.contentFit && constant.value >= 100;
 }
 
@@ -79,18 +80,16 @@ List<int> windowComparisons(
   Map<String, ({double value, bool contentFit})> constants,
 ) {
   final found = <int>[];
+  // most files name no width: they are left at once
+  if (!text.contains('idth')) return found;
   // A private name means this file's own constant, never another file's.
-  final local = numericConstants({'': text});
-  final scoped = {
-    for (final e in constants.entries)
-      if (!e.key.startsWith('_')) e.key: e.value,
-    for (final e in local.entries)
-      if (e.key.startsWith('_')) e.key: e.value,
-  };
+  late final local = numericConstants({'': text});
+  ({double value, bool contentFit})? constantOf(String name) => name.startsWith('_') ? local[name] : constants[name];
   final lines = text.split('\n');
   for (var i = 0; i < lines.length; i++) {
     final line = lines[i];
-    if (line.trimLeft().startsWith('//') ||
+    if (!line.contains('idth') ||
+        line.trimLeft().startsWith('//') ||
         line.contains('content-fit:') ||
         (i > 0 && lines[i - 1].contains('content-fit:'))) {
       continue;
@@ -98,8 +97,8 @@ List<int> windowComparisons(
     for (final m in _comparison.allMatches(line)) {
       final (a, b) = (m.group(1)!, m.group(3)!);
       if (a.startsWith('WindowClass') || b.startsWith('WindowClass')) continue;
-      if ((_isWidth(a) && _windowNumber(b, scoped)) ||
-          (_isWidth(b) && _windowNumber(a, scoped))) {
+      if ((_isWidth(a) && _windowNumber(b, constantOf)) ||
+          (_isWidth(b) && _windowNumber(a, constantOf))) {
         found.add(i + 1);
         break;
       }

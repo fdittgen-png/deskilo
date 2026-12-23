@@ -92,6 +92,7 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
       context,
       domain: 'workspace',
       message: 'save template failed',
+      requestId: _requestId,
       action: () => publishTemplate(
         ref,
         widget.workspaceId,

@@ -5,12 +5,17 @@
 // otherwise; its start, its end and its failure are in the trace, and the
 // watcher hears of it as of any guarded command. A guarded read answers its
 // value, or the fallback for what it threw, and traces the failure.
+import 'dart:async' show TimeoutException;
+
+import 'package:deskilo/core/backend/write_may_be_saved.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/trace/guarded.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 class _Watcher implements GuardedCommandWatcher {
   final endings = <(Object?, bool)>[];
@@ -51,6 +56,30 @@ void main() {
     expect(logger.entries.map((e) => e.message), isNot(contains('a place was not saved — done')));
     expect(logger.entries.any((e) => e.level == TraceLevel.warn && e.error!.contains('refused')), isTrue);
     expect(watcher.endings.single.$1, isA<StateError>(), reason: 'the watcher hears of the failure');
+  });
+
+  test('a save sent again under its request id and stopped may still be saved; under another id it is not', () async {
+    Future<bool> mayBeSaved(String requestId, Object thrown) async {
+      late bool open;
+      await guardSave(
+        domain: 'stock',
+        message: 'a place was not saved',
+        requestId: requestId,
+        action: () async => Error.throwWithStackTrace(thrown, StackTrace.current),
+        problem: (e) {
+          open = writeMayBeSaved(e);
+          return 'no';
+        },
+      );
+      return open;
+    }
+
+    const stopped = PostgrestException(message: 'stopped', code: PgCode.queryCanceled);
+    expect(await mayBeSaved('guard-1', TimeoutException('no answer')), isTrue);
+    expect(await mayBeSaved('guard-2', stopped), isFalse);
+    expect(await mayBeSaved('guard-1', stopped), isTrue, reason: 'only the second attempt was undone');
+    expect(await mayBeSaved('guard-1', const Refusal(code: DkCode.dkl04, message: 'no')), isFalse);
+    expect(await mayBeSaved('guard-1', stopped), isFalse, reason: 'the refusal settled the request');
   });
 
   test('a guarded read answers its value, or the fallback of what it threw', () async {

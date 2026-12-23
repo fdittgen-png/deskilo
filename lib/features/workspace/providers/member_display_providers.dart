@@ -160,6 +160,16 @@ final mayChangeLegalIdentityProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings),
 );
 
+/// Whether the person may change the settings of the active workspace, its lists of choices among them.
+final mayChangeSettingsProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings),
+);
+
+/// Whether the person may keep the purchases of the active workspace, its suppliers among them.
+final mayManagePurchasesProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.managePurchases),
+);
+
 /// #4643 -- whether the person may manage the billing customers in the active workspace.
 final mayManageBillingCustomersProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBillingCustomers),

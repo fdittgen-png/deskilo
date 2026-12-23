@@ -182,6 +182,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
             ref.context,
             domain: 'money',
             message: 'purchase order cancel failed',
+            requestId: requestId,
             errorText: l10n.purchaseOrderRefused,
             action: () async {
               await ref
@@ -216,6 +217,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
       context,
       domain: 'money',
       message: 'purchase order mark sent failed',
+      requestId: requestId,
       errorText: l10n.purchaseOrderRefused,
       action: () async {
         await ref

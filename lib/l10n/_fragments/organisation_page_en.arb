@@ -80,9 +80,9 @@
   "@organisationRefusedHeadLeavesLast": {
     "description": "#4006 — the organisation page: organisationRefusedHeadLeavesLast."
   },
-  "organisationRefusedOther": "The organisation could not be changed. Try again.",
+  "organisationRefusedOther": "The organisation was not changed.",
   "@organisationRefusedOther": {
-    "description": "#4006 — the organisation page: organisationRefusedOther."
+    "description": "The server refused a change of the organisation for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "organisationMakeHead": "Make it the head",
   "@organisationMakeHead": {

@@ -7579,26 +7579,33 @@ Vous facturez un membre pour un mois.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)
 
-### Classer un projet dans une catégorie de services
+### Mener un projet client
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous classez un projet client dans l'une de vos catégories de services, pour que projets et services soient regroupés de la même façon.
+Vous créez un projet pour un client, vous saisissez le travail effectué et vous voyez ce qu'il rapporte et ce qu'il coûte.
 
 **Étapes**
 
 1. Dans **Ventes et encaissements**, ouvrez [Projets](app:/money/projects) et touchez **Nouveau projet**.
-2. Choisissez la **Catégorie** parmi vos catégories de services, puis le client et les dates.
+2. Saisissez le **Nom** et choisissez le **Client**. Un client absent de la liste se crée avec **Nouveau client**, à la fin de celle-ci. Le reste est facultatif.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
+- Le **Début** est aujourd'hui tant que vous ne le changez pas. Indiquez la **Fin** ou une **Durée** en jours, semaines ou mois : la dernière saisie compte et calcule l'autre. Un nouveau début laisse la fin où elle est ; une fin avant le début est signalée sous son champ.
+- Les **Heures prévues** et le **Budget HT** servent à mesurer l'avancement du projet.
+- La catégorie se trouve sous **Plus**. **Nouvelle catégorie** en crée une à cet endroit, pour qui peut modifier les paramètres de l'entreprise. Sans catégorie, le projet n'est simplement pas classé.
+- Dans le projet ouvert, touchez **+ Temps**, **+ Vente**, **+ Achat**, **+ Personne** ou **+ Événement**. Le projet est déjà choisi.
+- Écrivez une durée comme vous la dites : « 2 j », « 7,5 h », « 1:30 » ou « 90 min ». Une journée compte huit heures, et le champ montre comment il a lu la saisie, par exemple « 2 jours = 16 h ». Un nombre seul compte des heures.
+- Quand un indépendant fait le travail, choisissez le fournisseur et saisissez le **Coût HT / h** à côté de votre prix. Le champ reprend ce que ce fournisseur a demandé en dernier sur ce projet, sinon sur un autre. L'entrée montre ensuite d'où viennent les deux montants : « 16 h × 80,00 € = 1 280,00 € · coût 840,00 € (Atelier Plume) ».
+- La facture du fournisseur créée à partir d'une entrée ajoute la TVA, au taux de la dernière facture de ce fournisseur, sinon à votre propre taux normal. Comparez-la au document avant de la soumettre. Une entrée plus ancienne marquée « TTC » garde son montant.
 - La liste est la vôtre : ouvrez **Paramètres**, puis **Données de référence**, puis **Catégories de services** pour en ajouter ou en renommer une. Un nouveau nom apparaît sur tous les projets qui y sont classés.
 - Une catégorie retirée n'est pas proposée pour un nouveau projet.
 - Un projet créé avant le choix des catégories garde les mots qu'on lui a donnés. Quand ces mots sont le nom de l'une de vos catégories, le projet y est classé ; sinon il affiche ses mots suivis de « pas une catégorie ».
 - Pour modifier un projet, ouvrez-le et touchez **Modifier le projet** : le formulaire de sa création s'ouvre, rempli avec son nom, son client, sa catégorie, ses dates et ses limites. Des mots qui ne sont pas une catégorie s'affichent sous le sélecteur suivis de « pas une catégorie » jusqu'à ce que vous en choisissiez une ; enregistré sans choix, le projet garde ses mots.
 - Si la modification est refusée, par exemple parce qu'une nouvelle période laisserait du travail enregistré en dehors, le formulaire reste ouvert avec ce que vous avez saisi et le dit.
-- Si les catégories ne peuvent pas être lues, le sélecteur le dit et le projet ne peut pas être enregistré tant qu'elles ne sont pas lues.
+- Si les catégories, les clients ou les fournisseurs ne peuvent pas être lus, le formulaire dit pourquoi et propose **Réessayer** ; votre saisie reste.
 - Les projets se trouvent dans **Ventes et encaissements**, à côté des devis et des commandes. Sur un grand écran, un projet s'ouvre à côté de la liste.
 - Pour facturer un projet, ouvrez-le et touchez **Facturer le temps et les ventes**. Son temps saisi (les heures au taux horaire) et ses ventes (une unité chacune à son prix) vont dans un brouillon de facture, chaque ligne nommée d'après le projet, le temps d'abord. Le brouillon s'ouvre pour être vérifié et émis comme toute facture. Chaque entrée nomme ensuite ce brouillon, si bien que rien n'est facturé deux fois ; un événement planifié n'est pas facturé. Le bouton s'affiche tant que le projet a du temps ou des ventes non encore facturés.
 
@@ -7937,6 +7944,8 @@ Avant que les chiffres partent chez votre comptable, vous voyez si une période 
 - **Non vérifié** veut dire qu'une partie n'a pas pu être lue. Cela ne veut jamais dire qu'elle est juste. Relancez la vérification ou choisissez une période plus courte.
 - **Connu et correct** montre ce qui paraît inhabituel et qui est juste, comme une taxe qui appartient à un autre mois.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
+- La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
+- Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
 - La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
 - Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
 

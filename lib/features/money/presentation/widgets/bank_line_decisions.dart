@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -120,7 +121,7 @@ Future<Future<void> Function()?> _askAllocated(BuildContext context, BankLineAsk
   if (next == null || !context.mounted) return null;
   switch (next) {
     case (step: BankAllocationsStep.openInvoice, invoiceId: final id?):
-      await context.push(Routes.invoice(id));
+      openRecordOver(context, Routes.invoice(id));
       return null;
     case (step: BankAllocationsStep.undoPart, invoiceId: final id?):
       return _undoPart(context, ask, id);

@@ -40,6 +40,7 @@ String? serverErrorCode(Object error) => switch (error) {
       PostgrestException(:final code) => code,
       Refusal(:final code) => code,
       TransportFailure(:final status?) => '$status',
+      TransportFailure(:final code) => code,
       _ => null,
     };
 

@@ -9,6 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../seed/demo_frozen_capacity.dart';
 import '../demo_money.dart';
+import 'demo_book_matches.dart' show demoInvoiceInstalments;
 import 'demo_buyers.dart';
 import 'demo_member_statement.dart';
 
@@ -95,10 +96,7 @@ class DemoInvoiceQueries implements InvoiceQueries {
   @override
   Future<Map<String, List<TaxPointPayment>>> fetchInvoiceInstalments(
     String workspaceId,
-  ) async => {
-    for (final entry in _m.invoiceInstalmentsStore.entries)
-      entry.key: List.of(entry.value),
-  };
+  ) async => demoInvoiceInstalments(_m);
 
   /// #1922 — the demo sends by hand only, and its share sheet always
   /// completes: every reminder is the sender's declaration.

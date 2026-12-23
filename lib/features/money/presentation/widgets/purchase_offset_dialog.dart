@@ -113,6 +113,7 @@ class _OffsetDialogState extends ConsumerState<_OffsetDialog> {
       context,
       domain: 'money',
       message: 'claim offset failed',
+      requestId: requestId,
       errorText: context.l10n.purchasesOffsetRefused,
       action: () async {
         final done = await ref

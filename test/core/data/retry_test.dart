@@ -3,8 +3,10 @@
 // #1241 step 2 — the retry, and the two things it must NOT do.
 import 'dart:io';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/data/retry.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _fast = [Duration(milliseconds: 1), Duration(milliseconds: 1)];
 
@@ -35,6 +37,38 @@ void main() {
       throwsA(isA<StateError>()),
     );
     expect(attempts, 1, reason: 'exactly one attempt, no backoff, no delay');
+  });
+
+  test('a server that was too slow, or whose database went away, is asked once: only a person sends it again', () async {
+    for (final code in const [
+      PgCode.queryCanceled,
+      PgCode.tooManyConnections,
+      PgCode.adminShutdown,
+      PgCode.cannotConnectNow,
+      '08006',
+    ]) {
+      var attempts = 0;
+      await expectLater(
+        retryTransient<void>('book', () async {
+          attempts++;
+          throw PostgrestException(message: 'stopped', code: code);
+        }, delays: _fast),
+        throwsA(isA<PostgrestException>()),
+      );
+      expect(attempts, 1, reason: code);
+    }
+  });
+
+  test('a gateway that could not reach the database is tried again, as before', () async {
+    var attempts = 0;
+    await expectLater(
+      retryTransient<void>('read', () async {
+        attempts++;
+        throw const PostgrestException(message: 'no database', code: PgCode.pgrstNoConnection, details: 'connection refused');
+      }, delays: _fast),
+      throwsA(isA<PostgrestException>()),
+    );
+    expect(attempts, 3);
   });
 
   test('it gives up rather than hanging: three attempts, then the '

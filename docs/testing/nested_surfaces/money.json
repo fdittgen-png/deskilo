@@ -36,7 +36,6 @@
     "lib/features/money/presentation/screens/money_payment_sheets.dart::showTask>RecordPaymentSheet": 1,
     "lib/features/money/presentation/screens/payment_term_profiles_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/purchase_approvals_desk.dart::showTask>_Outcomes": 1,
-    "lib/features/money/presentation/screens/service_categories_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/service_fulfilment_screen.dart::showAppDialog>_ReasonDialog": 1,
     "lib/features/money/presentation/screens/supplier_contact_roles_screen.dart::showScopedFormSheet>inline": 1,
     "lib/features/money/presentation/screens/till_board_list.dart::showAppDialog>inline": 1,

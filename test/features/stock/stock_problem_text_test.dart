@@ -7,6 +7,7 @@
 // duplicate name of a group is not a duplicate name of a variant); a tag that
 // is not in force is said so only where a tag is saved.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/failure/problem_report.dart';
 import 'package:deskilo/features/stock/data/stock_refusals.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/stock_config_text.dart';
@@ -41,8 +42,8 @@ void main() {
     for (final r in StockRefusal.values) {
       expect(stockRefusalText(_en, r), isNotEmpty, reason: r.wire);
     }
-    expect(stockRefusalText(_en, StockRefusal.other), _en.stockReasonOther);
-    expect(stockProblemText(_en, const StockConfigRefused('x', StockRefusal.other)), _en.stockReasonOther);
+    expect(stockRefusalText(_en, StockRefusal.other), causeUnknown(_en, _en.failureNothingSaved));
+    expect(stockProblemText(_en, const StockConfigRefused('x', StockRefusal.other)), causeUnknown(_en, _en.failureNothingSaved));
   });
 
   test('a duplicate name reads as a group\'s on a group and as a variant\'s elsewhere', () {
@@ -60,14 +61,14 @@ void main() {
   test('a tag not in force is said where a tag is saved; elsewhere an unknown reference is not called a tag', () {
     const refused = StockTagRefused(DkCode.dkg04);
     expect(stockProblemText(_en, refused, subject: StockSubject.tag), _en.stockTagNotInForce);
-    expect(stockProblemText(_en, refused), _en.stockEditNotSaved);
+    expect(stockProblemText(_en, refused), causeUnknown(_en, _en.failureNothingSaved));
   });
 
-  test('the typed failures keep their words; anything else is "not saved"', () {
+  test('the typed failures keep their words; anything else is "not saved", its cause not known', () {
     expect(stockProblemText(_en, const StockConfigStale()), _en.stockEditStale);
     expect(stockProblemText(_en, const StockConfigInUse()), _en.stockEditInUse);
     expect(stockProblemText(_en, const StockNotEnough()), _en.refusalStockNotEnough);
     expect(stockProblemText(_en, const StockUnitRefused(DkCode.dkg29)), _en.refusalStockUnitCodeTaken);
-    expect(stockProblemText(_en, StateError('a defect')), _en.stockEditNotSaved);
+    expect(stockProblemText(_en, StateError('a defect')), causeUnknown(_en, _en.failureNothingSaved));
   });
 }

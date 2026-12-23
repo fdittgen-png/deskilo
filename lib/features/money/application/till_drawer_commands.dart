@@ -5,6 +5,7 @@
 // asked from (a test replaces the port, nothing else).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../domain/till_drawer.dart';
 import '../providers/lease_site_names_provider.dart';
 import '../providers/till_drawer_providers.dart';
@@ -22,7 +23,7 @@ class TillDrawerCommands {
 
   /// A new till or the edit of one, saved whole in one command with the place it sells from and its drawer settings (#4631).
   Future<DrawerTill> saveTill({required String requestId, required DrawerTillEdit till}) async {
-    final saved = await _port.saveTill(workspaceId, requestId: requestId, till: till);
+    final saved = await sentRequests.send(requestId, () => _port.saveTill(workspaceId, requestId: requestId, till: till));
     _ref.invalidate(tillDrawerProvider(workspaceId));
     return saved;
   }
@@ -45,13 +46,16 @@ class TillDrawerCommands {
   Future<TillSellingPlaces> sellingPlaces() => _port.sellingPlaces(workspaceId);
 
   Future<DrawerOpened> openSession({required String requestId, required String tillId, required int floatMinor, Denominations? denominations}) async {
-    final opened = await _port.openSession(workspaceId, requestId: requestId, tillId: tillId, floatMinor: floatMinor, denominations: denominations);
+    final opened = await sentRequests.send(
+      requestId,
+      () => _port.openSession(workspaceId, requestId: requestId, tillId: tillId, floatMinor: floatMinor, denominations: denominations),
+    );
     _ref.invalidate(tillDrawerProvider(workspaceId));
     return opened;
   }
 
   Future<DrawerEntryMade> cashEntry({required String requestId, required String sessionId, required DrawerEntry entry}) async {
-    final made = await _port.cashEntry(workspaceId, requestId: requestId, sessionId: sessionId, entry: entry);
+    final made = await sentRequests.send(requestId, () => _port.cashEntry(workspaceId, requestId: requestId, sessionId: sessionId, entry: entry));
     _ref
       ..invalidate(drawerExpectedProvider)
       ..invalidate(tillDrawerProvider(workspaceId));
@@ -59,7 +63,7 @@ class TillDrawerCommands {
   }
 
   Future<DrawerClosed> closeSession({required String requestId, required String sessionId, required DrawerCount count}) async {
-    final closed = await _port.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count);
+    final closed = await sentRequests.send(requestId, () => _port.closeSession(workspaceId, requestId: requestId, sessionId: sessionId, count: count));
     _ref
       ..invalidate(drawerExpectedProvider)
       ..invalidate(tillDrawerProvider(workspaceId));

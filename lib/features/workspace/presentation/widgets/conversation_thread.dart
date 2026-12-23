@@ -468,6 +468,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       context,
       domain: 'workspace',
       message: 'send conversation message failed',
+      requestId: _sendIds.idFor(conversationId, body),
       errorText: l10n.workspaceGenericError,
       // #5153 — a send repeated after a lost answer carries the same id: one message.
       action: () => ref

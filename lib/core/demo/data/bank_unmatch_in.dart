@@ -66,13 +66,17 @@ bool demoUnmatchIsReplay(
 /// #2380 (0657) — after a bank line matched [invoiceId], keeps the payment's
 /// own row as invoice_match_payments does: [before] is the match that stood
 /// (null for the first payment), a standing match without rows being its one
-/// earlier payment. The new row is what the aggregate grew by.
+/// earlier payment. The new row is what the aggregate grew by. A further
+/// payment whose row is there already, because the match itself kept it, adds
+/// none.
 void demoRecordMatchPayment(
   DemoMoney money,
   String invoiceId,
   InvoiceMatch? before,
 ) {
   final after = money.invoiceMatchesStore[invoiceId]!;
+  final kept = money.invoiceMatchPaymentsStore[invoiceId]?.fold<int>(0, (sum, r) => sum + r.paidCents);
+  if (before != null && kept == after.paidCents) return;
   final row = after.copyWith(paidCents: after.paidCents - (before?.paidCents ?? 0));
   final rows = money.invoiceMatchPaymentsStore;
   rows[invoiceId] = [

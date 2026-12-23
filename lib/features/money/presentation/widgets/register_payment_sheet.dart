@@ -168,6 +168,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
       context,
       domain: 'money',
       message: 'register payment failed',
+      requestId: record == null ? null : _requestIdOf(entry),
       errorText: l10n.workspaceGenericError,
       // #4444 -- the command answers an outcome; anything but done is
       // handed to the guarded path as what was caught, so a refusal, a lost

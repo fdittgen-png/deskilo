@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -119,13 +120,16 @@ Future<void> showTillInvoicePayment(
       onSubmit: () async {
         final amount = format.parseMinor(form.amount.text)!;
         try {
-          final paid = await port.pay(
-            workspaceId,
-            requestId: form.requestId,
-            sessionId: sessionId,
-            invoiceId: form.invoice!.invoiceId,
-            amountMinor: amount,
-            tender: form.tender,
+          final paid = await sentRequests.send(
+            form.requestId,
+            () => port.pay(
+              workspaceId,
+              requestId: form.requestId,
+              sessionId: sessionId,
+              invoiceId: form.invoice!.invoiceId,
+              amountMinor: amount,
+              tender: form.tender,
+            ),
           );
           said = _paidText(l10n, paid, form.tender, money.formatMinor(paid.dueAfterMinor));
           return null;

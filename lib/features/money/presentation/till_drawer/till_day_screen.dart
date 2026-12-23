@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
@@ -52,7 +53,10 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
       _problem = null;
     });
     try {
-      final report = await ref.read(tillDrawerPortProvider).closeDay(workspaceId, requestId: _requestId, businessDate: day);
+      final report = await sentRequests.send(
+        _requestId,
+        () => ref.read(tillDrawerPortProvider).closeDay(workspaceId, requestId: _requestId, businessDate: day),
+      );
       ref.invalidate(dayClosesProvider(workspaceId));
       final reasons = await _reasons(workspaceId);
       if (!mounted) return;

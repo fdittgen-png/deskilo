@@ -3,16 +3,14 @@
 // #5012 (S3) -- the planner's Projects choice beside the rooms and the practitioners: the projects' dated work of the
 // day or the week, one column a day, each piece of work the row a class is on the calendar, opening its project's
 // record. The app reads it (projects_calendar.dart), so the planner imports nothing of the projects.
-import 'dart:async';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/calendar/calendar_item.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
+import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/workspace_calendar.dart';
@@ -78,7 +76,7 @@ class PlannerProjectsBoard extends ConsumerWidget {
                       memberName: '',
                       coloured: true,
                       onTap: () {
-                        if (item.link case ProjectLink(:final id)) unawaited(context.push<void>('${Routes.moneyProjects}/$id'));
+                        if (item.link case ProjectLink(:final id)) openRecordFrom(context, Routes.moneyProject(id));
                       },
                     ),
               ],

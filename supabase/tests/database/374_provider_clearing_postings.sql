@@ -57,7 +57,7 @@ values ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069
        ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e2', '00000000-0000-4000-8000-0000069800f2', 12000, 'exact', '2026-03-12 10:00+00'),
        ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e3', '00000000-0000-4000-8000-0000069800f3', 12000, 'exact', '2026-03-12 10:00+00'),
        ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e4', '00000000-0000-4000-8000-0000069800f4', 6000, 'exact', '2026-03-12 10:00+00'),
-       ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e4', '00000000-0000-4000-8000-0000069800f5', 6000, 'exact', '2026-03-12 10:00+00'),
+       ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e4', '00000000-0000-4000-8000-0000069800f5', 6000, 'exact', '2026-03-12 11:00+00'),
        ('00000000-0000-4000-8000-0000069800b1', '00000000-0000-4000-8000-0000069800e5', '00000000-0000-4000-8000-0000069800f6', 12000, 'exact', '2026-03-12 10:00+00');
 -- The payout of the first three, and one with no payment behind it.
 insert into public.provider_payouts (workspace_id, provider, payout_id, amount_cents, currency, arrival_date, status)
@@ -99,8 +99,8 @@ select is(jsonb_array_length(current_setting('t.r')::jsonb -> 'blockers'), 0, 't
 select is(pg_temp.lines(pg_temp.entries('t.r', 'INV-1', 'receipt')), 'clearing:stripe 12000/0, customers 0/12000',
           'a receipt matched to an online payment debits the provider''s clearing account, not the bank');
 select is(pg_temp.lines(pg_temp.entries('t.r', 'INV-4', 'receipt')),
-          'bank 6000/0, clearing:stripe 6000/0, customers 0/12000',
-          'half online, half otherwise: clearing for the online half, the bank for the rest');
+          'clearing:stripe 6000/0, customers 0/6000, bank 6000/0, customers 0/6000',
+          'half online, half otherwise: two receipts, clearing for the online one, the bank for the other');
 select is(pg_temp.lines(pg_temp.entries('t.r', 'INV-5', 'receipt')), 'bank 12000/0, customers 0/12000',
           'no online payment: the receipt is the bank leg it always was');
 select is(pg_temp.lines(pg_temp.entries('t.r', 'cs_1', 'expense')),
@@ -139,8 +139,8 @@ select ok(not has_function_privilege('authenticated', 'public.provider_settlemen
           and not has_function_privilege('authenticated', 'public.provider_receipt_split(uuid, uuid, bigint)', 'execute'),
           'a member cannot call the helpers');
 select is((select count(*)::int from jsonb_array_elements(current_setting('t.r')::jsonb -> 'postings') p
-            where p ->> 'kind' = 'receipt' and p ->> 'document_number' like 'INV-%'), 5,
-          'one receipt per invoice, none added or dropped');
+            where p ->> 'kind' = 'receipt' and p ->> 'document_number' like 'INV-%'), 6,
+          'one receipt per payment: INV-4 was paid in two, none added or dropped');
 
 select * from finish();
 rollback;

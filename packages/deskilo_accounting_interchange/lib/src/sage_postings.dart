@@ -65,7 +65,12 @@ SageAuditTrail sageRowsOfPostings(
       p,
       accounts,
       currency: baseCurrency,
-      details: '${p.documentNumber} ${kindText(p.kind)}',
+      details: withReceivedOn(
+        '${p.documentNumber} ${kindText(p.kind)}',
+        p.receivedOn,
+        'received',
+        max: sageDetailsLength,
+      ),
     );
     final type = _ledgerType[p.kind];
     if (type == null) {

@@ -20,7 +20,6 @@ import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../domain/accounting_view.dart';
 import '../domain/report_data.dart';
 import '../domain/seller_address.dart';
 import '../domain/vat_report.dart';
@@ -57,24 +56,21 @@ Future<VatReport> _loadVatReport(
   // the provider resolves, and a cash-basis report built on a cold
   // screen would then carry no payments at all.
   final matches = await ref.read(invoiceMatchesProvider.future);
-  final view = accountingView(
-    await ref.read(invoicesProvider.future),
-    matches,
-  );
+  final invoices = await ref.read(invoicesProvider.future);
   // #2355 — the period holds the tax points that fall inside it, on the
   // basis the declaration uses: the same engine, the same payments.
   return ref.read(vatDeclarationCommandProvider).report(
         reference: reference,
         dayOf: dayOf,
         workspaceId: workspace?.id ?? '',
-        invoices: view.invoices,
+        invoices: invoices,
         start: start,
         end: end,
         zeroCategory: vatRegimeFromWire(workspace?.vatRegime ?? 'not_subject')
             .taxCategoryCode,
-        // #1076 — the view's matches, not the raw ones: the settlement's
-        // payment has been ALLOCATED to the sources that carry the VAT.
-        matches: view.matches,
+        // #1076 — the report ALLOCATES a settlement's payments to the
+        // sources that carry the VAT.
+        matches: matches,
         basis: workspaceTaxPointBasis(
           workspace?.invoiceLegal ?? const {},
           workspace?.countryCode ?? '',

@@ -175,7 +175,7 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
   /// read again, and the choice stays.
   String _refused(AppLocalizations l10n, Object error) {
     ref.invalidate(clientPlaceProvider);
-    return rosterRefusalText(context, error) ?? l10n.sessionRosterFailed;
+    return rosterRefusalText(context, error) ?? sessionNotDoneText(l10n, error);
   }
 
   /// Everything that shows who is in a class is read again.

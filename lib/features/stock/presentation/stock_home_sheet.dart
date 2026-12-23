@@ -39,6 +39,7 @@ Future<bool> showStockHomeSheet(
         return guardSave(
           domain: 'stock',
           message: 'a home place was not saved',
+          requestId: requestId,
           action: () async {
             await registry.setHome(
               workspaceId,

@@ -190,6 +190,7 @@ class _ReceiptPutAway implements ReceiptPutAway {
     return guardSave(
       domain: 'stock',
       message: 'a delivery and its put-away were not recorded',
+      requestId: _draft.requestId,
       action: () async {
         await _commands.recordAndPutAway(
           workspaceId,

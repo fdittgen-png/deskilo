@@ -80,17 +80,17 @@
   "@businessLinkAlreadyDecided": {
     "description": "#4168 refusal: the link was decided the other way."
   },
-  "businessLinkGone": "This link is no longer available.",
+  "businessLinkGone": "This customer or this link was not found.",
   "@businessLinkGone": {
-    "description": "#4168 refusal: the link is unknown to the caller."
+    "description": "Refusal: the customer or the link is unknown to the person who asks."
   },
   "businessLinkNotAllowed": "Only an administrator of the business answers or asks for a link.",
   "@businessLinkNotAllowed": {
     "description": "#4168 refusal: no right."
   },
-  "businessLinkFailed": "The link was not saved. Retry.",
+  "businessLinkFailed": "The link was not saved.",
   "@businessLinkFailed": {
-    "description": "#4168 a failure that is not a refusal."
+    "description": "The server refused a link for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "billingCustomerLinkAction": "Link to its business",
   "@billingCustomerLinkAction": {

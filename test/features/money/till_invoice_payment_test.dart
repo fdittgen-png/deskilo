@@ -4,7 +4,10 @@
 // when one is named, oldest first; an amount that is no amount or above what is due is said under its field and nothing
 // is sent; a payment goes to the server under one request id with the invoice, the session, the amount and its tender, and
 // what it answered is said (paid, still due, or waiting for its validation); a refusal is said in words (made-up values).
+import 'dart:async' show TimeoutException;
+
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/till_invoice_payment_plan.dart';
 import 'package:deskilo/features/money/domain/till_invoice_payment.dart';
@@ -34,7 +37,7 @@ Receivable _invoice(String id, {String customer = 'c1', String currency = 'EUR',
 class _Port implements TillInvoicePaymentPort {
   _Port({this.error});
 
-  final Exception? error;
+  Exception? error;
   final calls = <Map<String, Object?>>[];
 
   @override
@@ -158,6 +161,19 @@ void main() {
     await _submit(tester);
     expect(find.text(_en.refusalCounterInvoiceNothingDue), findsOneWidget);
     expect(find.byKey(const ValueKey('till-pay-invoice-start')), findsOneWidget);
+  });
+
+  testWidgets('a payment stopped after a lost answer may still be booked', (tester) async {
+    final port = _Port(error: TimeoutException('no answer'));
+    await _open(tester, port);
+    await _choose(tester, 'a');
+    await tester.enterText(find.byKey(const ValueKey('till-pay-invoice-amount')), '10');
+    await _submit(tester);
+    port.error = const PostgrestException(message: 'stopped', code: PgCode.queryCanceled);
+    await _submit(tester);
+    expect(port.calls.map((c) => c['req']).toSet(), hasLength(1));
+    expect(port.calls, hasLength(2));
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
   });
 
   testWidgets('with no invoice still due, the till says so', (tester) async {
