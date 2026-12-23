@@ -301,6 +301,8 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
     places: places,
   );
   final under = minute.subtract(demoRosterUnderWay);
+  final today = demoDateOf(now);
+  final nextWeek = demoAt(today.year, today.month, today.day + 7, 18, 30);
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
@@ -321,7 +323,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
         place('max', 'Max Bertin', RosterPlaceState.attended, at: minute.subtract(demoRosterClosedAgo)),
       ], state: RosterSessionState.completed),
       // next week's evening class, still empty: a client is booked into it without a check-in
-      session('yoga-next-week', 'Yoga flow', 'Inès Morel', demoAt(now.year, now.month, now.day + 7, 18, 30), 12, const []),
+      session('yoga-next-week', 'Yoga flow', 'Inès Morel', nextWeek, 12, const []),
     ],
     mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
   );

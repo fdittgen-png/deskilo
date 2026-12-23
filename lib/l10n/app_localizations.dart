@@ -15038,7 +15038,7 @@ abstract class AppLocalizations {
   /// **'This class has no coming date.'**
   String get clientClassNoDates;
 
-  /// booking for a client: the places taken of one date of a class
+  /// booking for a client: the places taken of one date of a class [not a count: taken, capacity], two figures after a label
   ///
   /// In en, this message translates to:
   /// **'Places taken: {taken} of {capacity}'**
@@ -68043,7 +68043,7 @@ abstract class AppLocalizations {
   /// **'the new client'**
   String get sessionAddClientNew;
 
-  /// nothing the client holds pays: the amount of the class stays open
+  /// nothing the client holds pays: the amount of the class stays open; amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'Nothing pays yet · {amount} open'**
@@ -68079,7 +68079,7 @@ abstract class AppLocalizations {
   /// **'Add to the waiting list'**
   String get sessionAddClientWait;
 
-  /// notice after a full class put the client on its waiting list
+  /// notice after a full class put the client on its waiting list [not a count: position], a place in the line
   ///
   /// In en, this message translates to:
   /// **'{name} is on the waiting list, position: {position}'**

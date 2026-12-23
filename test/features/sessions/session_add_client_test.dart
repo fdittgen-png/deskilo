@@ -13,6 +13,7 @@ import 'package:deskilo/features/sessions/domain/appointments.dart';
 import 'package:deskilo/features/sessions/domain/client_booking.dart';
 import 'package:deskilo/features/sessions/domain/session_clients.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
+import 'package:deskilo/features/sessions/presentation/session_add_client_sheet.dart';
 import 'package:deskilo/features/sessions/providers/client_booking_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_booking_providers.dart' show sessionClientsPortProvider;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -340,5 +341,23 @@ void main() {
     await _choose(tester);
     expect(_now(tester), startsWith('You can add somebody once the check-in opens: '));
     expect(_submit, findsNothing);
+  });
+
+  testWidgets('the sheet says whether somebody was added: yes after a booking, no when it is left', (tester) async {
+    await _pump(tester);
+    final context = tester.element(_key('roster-add-client'));
+    bool? added;
+    unawaited(showAddClientSheet(context, workspaceId: 'ws-1', sessionId: _yin).then((v) => added = v));
+    await _settle(tester);
+    Navigator.of(tester.element(_key('client-new'))).pop();
+    await _settle(tester);
+    expect(added, isFalse);
+    unawaited(showAddClientSheet(context, workspaceId: 'ws-1', sessionId: _yin).then((v) => added = v));
+    await _settle(tester);
+    await _tap(tester, _key('client-new'));
+    await tester.enterText(find.widgetWithText(TextField, 'First name'), 'Anna');
+    await _settle(tester);
+    await _tap(tester, _submit);
+    expect(added, isTrue);
   });
 }

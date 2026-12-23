@@ -13084,7 +13084,7 @@
   },
   "clientClassTaken": "Places taken: {taken} of {capacity}",
   "@clientClassTaken": {
-    "description": "booking for a client: the places taken of one date of a class",
+    "description": "booking for a client: the places taken of one date of a class [not a count: taken, capacity], two figures after a label",
     "placeholders": {
       "taken": {
         "type": "int"
@@ -57052,7 +57052,7 @@
   },
   "sessionAddClientOpen": "Nothing pays yet · {amount} open",
   "@sessionAddClientOpen": {
-    "description": "nothing the client holds pays: the amount of the class stays open",
+    "description": "nothing the client holds pays: the amount of the class stays open; amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -57099,7 +57099,7 @@
   },
   "sessionAddClientWaiting": "{name} is on the waiting list, position: {position}",
   "@sessionAddClientWaiting": {
-    "description": "notice after a full class put the client on its waiting list",
+    "description": "notice after a full class put the client on its waiting list [not a count: position], a place in the line",
     "placeholders": {
       "name": {
         "type": "String"
