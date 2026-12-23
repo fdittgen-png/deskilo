@@ -44,6 +44,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> sessionsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.sessions,
     defaultOn: false,
-    since: 1325,
+    since: 1326,
   ),
 };
