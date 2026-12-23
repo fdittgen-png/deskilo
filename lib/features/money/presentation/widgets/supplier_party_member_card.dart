@@ -12,6 +12,8 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -178,7 +180,9 @@ class SupplierRoleTile extends ConsumerWidget {
     // a failed read draws no role line
     if (links == null || suppliers == null) return const SizedBox.shrink();
     final party = customer;
-    final mayLink = party != null && gates.mayLinkSuppliers;
+    final filming = ref.watch(recordingPrivacyProvider);
+    // the choice of a supplier compares real names, so it waits until filming is over
+    final mayLink = party != null && gates.mayLinkSuppliers && !filming;
     final mine = {for (final l in links) if (l.memberId == memberId) l.supplierId: l};
     final roles = [for (final s in suppliers) if (mine.containsKey(s.id)) s];
     if (roles.isEmpty) {
@@ -208,7 +212,7 @@ class SupplierRoleTile extends ConsumerWidget {
             key: ValueKey('member-role-supplier-${supplier.id}'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.local_shipping_outlined),
-            title: Text(l10n.memberRoleSupplier(supplier.name)),
+            title: Text(l10n.memberRoleSupplier(filming ? recordingName(memberId, supplier.name) : supplier.name)),
             subtitle: _wordsOverAction(
               party != null && gates.purchasesOn
                   ? _OwedToSupplier(workspaceId: workspaceId, supplierId: supplier.id)
