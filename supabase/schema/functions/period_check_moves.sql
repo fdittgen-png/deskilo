@@ -67,6 +67,13 @@ AS $function$
                greatest(coalesce(sum(b.amount - coalesce(b.kept, 0)) filter (where b.pays_at < p_b and (b.back_at is null or b.back_at >= p_b)), 0) - d.total, 0) as at_b
           from backed b where b.invoice_id = d.id) x
      where d.total > 0 and d.id in (select b.invoice_id from backed b where b.resolution = 'over_forced')
+  ), used_up as (
+    -- the part of a credit note its written-off invoice used up; a credit note cancelled or grouped later gives it back
+    select d.id, greatest(d.issued_at, m.writeoff_at) as at, case when d.voided_at is not null then 'voided' else 'grouped' end as gone,
+           coalesce(d.voided_at, d.grouped_at) as gone_at,
+           public.credit_note_used_up_cents(d.id, coalesce(d.voided_at, d.grouped_at, 'infinity')) as cents
+      from docs d join public.invoices c on c.id = d.id join matches m on m.invoice_id = c.credit_of_invoice_id
+     where d.total < 0 and m.writeoff_at is not null
   ), on_docs (id, what, at, amount) as (
     -- a grouping replaces its invoices by one of the same amount: both sides are 'grouped' and add up to nothing
     select d.id, case when d.grouping then 'grouped' when d.total < 0 then 'credited' else 'invoiced' end, d.issued_at, d.total from docs d
@@ -78,6 +85,8 @@ AS $function$
     -- a match older than its parts says itself what was paid, and named the payment as its credit
     union all select m.invoice_id, 'paid', m.at, -least(m.paid, m.total) from matches m where m.total > 0 and not m.has_parts and m.has_payment
     union all select m.invoice_id, 'written_off', m.writeoff_at, -greatest(m.total - m.paid, 0) from matches m where m.total > 0
+    union all select u.id, 'written_off', u.at, u.cents from used_up u
+    union all select u.id, u.gone, u.gone_at, -u.cents from used_up u
     -- a credit note is used up by what was paid back on it; one settled in another way is used up whole
     union all select m.invoice_id, 'refunded', m.at, -m.total from matches m where m.total < 0 and m.resolution <> 'refunded'
     union all select r.invoice_id, 'refunded', coalesce(e.decided_at, r.paid_at), least(r.amount_cents, -d.total)

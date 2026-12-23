@@ -175,4 +175,103 @@ $patch$;
 revoke execute on function public.respond_to_event(uuid, boolean) from public, anon;
 grant execute on function public.respond_to_event(uuid, boolean) to authenticated;
 
+-- ── the statement after a write-off ───────────────────────────────────────
+-- What of a credit note its invoice used up, once the rest of that invoice was written off before p_cutoff: the invoice
+-- takes its credit notes first, the oldest first, and only what they have beyond it is still a credit. 0 for any other.
+create or replace function public.credit_note_used_up_cents(p_credit_note_id uuid, p_cutoff timestamptz)
+returns bigint language sql stable security definer set search_path to 'public' as $function$
+  with credited as (
+    select o.id, o.workspace_id, o.currency, greatest(o.total_cents - m.paid_cents, 0)::bigint as unpaid
+      from public.invoices n
+      join public.invoices o on o.id = n.credit_of_invoice_id
+      -- asked first: only few invoices are written off, and reading the past of a customer's matches is work
+      join public.invoice_matches w on w.invoice_id = o.id and w.writeoff_at < p_cutoff
+      cross join lateral public.invoice_member_matches_at(o.workspace_id, o.member_id, p_cutoff) m
+     where m.invoice_id = o.id and m.status = 'confirmed' and m.writeoff_at < p_cutoff and n.id = p_credit_note_id and n.total_cents < 0
+  ), notes as (
+    -- the credit notes of that invoice that counted at p_cutoff, each with what was not paid back on it
+    select c.id, c.issued_at, d.unpaid,
+           greatest(-c.total_cents - case when r.invoice_id is null then 0 when r.resolution = 'refunded' then abs(r.paid_cents)
+                                          else -c.total_cents end, 0)::bigint as open_cents
+      from credited d
+      join public.invoices c on c.workspace_id = d.workspace_id and c.credit_of_invoice_id = d.id and c.currency = d.currency
+       and c.total_cents < 0 and c.issued_at < p_cutoff and (c.voided_at is null or c.voided_at >= p_cutoff)
+       and not exists (select 1 from public.invoices s where s.id = c.settled_by_invoice_id and s.issued_at < p_cutoff)
+      left join public.invoice_matches r on r.invoice_id = c.id and r.status = 'confirmed' and r.matched_at < p_cutoff
+  )
+  select coalesce((
+    select least(n.open_cents, greatest(n.unpaid - coalesce((select sum(o.open_cents) from notes o
+                                                              where (o.issued_at, o.id) < (n.issued_at, n.id)), 0), 0))
+      from notes n where n.id = p_credit_note_id), 0)::bigint;
+$function$;
+revoke execute on function public.credit_note_used_up_cents(uuid, timestamptz) from public, anon, authenticated;
+comment on function public.credit_note_used_up_cents(uuid, timestamptz) is
+  'What of a credit note its invoice used up before the rest of that invoice was written off. Internal: it checks no permission, its callers do.';
+
+do $patch$
+declare v_def text;
+begin
+  -- the open items: a used up credit note is none of them
+  v_def := pg_get_functiondef('public.customer_statement_items(uuid, uuid, timestamptz)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$             case
+               when d.closed then 0$o$,
+    $n$             -- a credit note is no credit for what its written-off invoice used up of it
+             case when d.total_cents < 0 and not d.closed then public.credit_note_used_up_cents(d.id, p_cutoff) else 0 end
+             + case
+               when d.closed then 0$n$);
+  if v_def is null then
+    raise exception 'an anchor of customer_statement_items is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
+  -- the history: a write-off is told by what was given up, the invoice less the credit notes it used up
+  v_def := pg_get_functiondef('public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamptz, text)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$  )
+  select coalesce(jsonb_agg(jsonb_build_object($o$,
+    $n$  ),
+  -- the credit notes used up by an invoice written off at this moment: part of its line, not a line of their own
+  used_up as (
+    select x.id, w.id as invoice_id, x.na - x.pa as cents
+      from named x
+      join public.invoices c on x.kind = 'invoice' and x.what = 'paid' and c.id = x.id and c.total_cents < 0
+      join named w on w.kind = 'invoice' and w.what = 'written_off' and w.id = c.credit_of_invoice_id
+  )
+  select coalesce(jsonb_agg(jsonb_build_object($n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$n.na - n.pa)$o$,
+    $n$n.na - n.pa + coalesce((select sum(u.cents) from used_up u where u.invoice_id = n.id), 0))$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$    from named n;$o$,
+    $n$    from named n where not exists (select 1 from used_up u where u.id = n.id);$n$);
+  if v_def is null then
+    raise exception 'an anchor of customer_statement_moves is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
+  -- the check of a period follows the same credit notes: used up with the write-off, or when issued after it
+  v_def := pg_get_functiondef('public.period_check_moves(uuid, timestamptz, timestamptz)'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$'written_off', m.writeoff_at, -greatest(m.total - m.paid, 0) from matches m where m.total > 0$o$,
+    $n$'written_off', m.writeoff_at, -greatest(m.total - m.paid, 0) from matches m where m.total > 0
+    union all select u.id, 'written_off', u.at, u.cents from used_up u
+    union all select u.id, u.gone, u.gone_at, -u.cents from used_up u$n$);
+  v_def := pg_temp.anchor_replace(v_def, $o$  ), on_docs (id, what, at, amount) as ($o$,
+    $n$  ), used_up as (
+    -- the part of a credit note its written-off invoice used up; a credit note cancelled or grouped later gives it back
+    select d.id, greatest(d.issued_at, m.writeoff_at) as at, case when d.voided_at is not null then 'voided' else 'grouped' end as gone,
+           coalesce(d.voided_at, d.grouped_at) as gone_at,
+           public.credit_note_used_up_cents(d.id, coalesce(d.voided_at, d.grouped_at, 'infinity')) as cents
+      from docs d join public.invoices c on c.id = d.id join matches m on m.invoice_id = c.credit_of_invoice_id
+     where d.total < 0 and m.writeoff_at is not null
+  ), on_docs (id, what, at, amount) as ($n$);
+  if v_def is null then
+    raise exception 'an anchor of period_check_moves is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+revoke execute on function public.customer_statement_items(uuid, uuid, timestamptz) from public, anon, authenticated;
+revoke execute on function public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamptz, text) from public, anon, authenticated;
+revoke execute on function public.period_check_moves(uuid, timestamptz, timestamptz) from public, anon, authenticated;
+
 select public.set_deskilo_schema_version(1321);
