@@ -64,7 +64,7 @@
   "sessionFeeConfirmNothing": "Rien n’est dû : aucune facture à payer n’est créée.",
   "sessionFeeConfirmOpen": "{count, plural, one{{count} séance reste à régler et figurera sur le prochain relevé.} other{{count} séances restent à régler et figureront sur le prochain relevé.}}",
   "sessionFeeConfirmFinal": "Ensuite, les lignes ne changent plus et chaque intervenant lit les siennes.",
-  "sessionFeeUnlinked": "{count, plural, one{1 facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.} other{{count} factures de ce fournisseur ne sont liées à aucun relevé. Si l’une concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.}}",
+  "sessionFeeUnlinked": "{count, plural, one{{count} facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.} other{{count} factures de ce fournisseur ne sont liées à aucun relevé. Si l’une concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.}}",
   "sessionFeeUnlinkedUnread": "Les factures de ce fournisseur n’ont pas pu être lues. Vérifiez dans les achats qu’aucune ne concerne ces honoraires, pour ne pas les devoir deux fois.",
   "sessionFeeLink": "Lier la facture du fournisseur",
   "sessionFeeLinkTitle": "Quelle facture concerne ces honoraires ?",

@@ -13,6 +13,7 @@ import 'package:deskilo/features/sessions/domain/session_engagement_choice.dart'
 import 'package:deskilo/features/sessions/domain/session_fee_changes.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_line_sheets.dart';
 import 'package:deskilo/features/sessions/presentation/session_fee_questions.dart';
+import 'package:deskilo/features/sessions/presentation/session_fee_rule_sheet.dart';
 import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -180,6 +181,12 @@ Future<void> _tapOn(WidgetTester tester, Finder finder) async {
 
 Future<void> _type(WidgetTester tester, String key, String text) async {
   await tester.enterText(find.descendant(of: _key(key), matching: find.byType(EditableText)), text);
+  await tester.pumpAndSettle();
+}
+
+/// Waits until what [opening] opens is there; it is answered once it is left.
+Future<void> _opened(WidgetTester tester, Future<Object?> opening) async {
+  unawaited(opening);
   await tester.pumpAndSettle();
 }
 
@@ -500,16 +507,34 @@ void main() {
       Future<String?> refused(FeeLineChange change) async => 'refused';
 
       // the bills could not be read: the question says so and offers none to link
-      unawaited(showFeeConfirmQuestion(context, statement: statement, makesBill: true, unlinked: null));
-      await tester.pumpAndSettle();
+      await _opened(tester, showFeeConfirmQuestion(context, statement: statement, makesBill: true, unlinked: null));
       expect(_key('fee-confirm-unlinked'), findsOneWidget);
       expect(_key('fee-confirm-link'), findsNothing);
       await _tap(tester, 'fee-confirm-cancel');
 
-      unawaited(showFeeInvoiceChoice(context, const []));
-      await tester.pumpAndSettle();
+      await _opened(tester, showFeeInvoiceChoice(context, const []));
       expect(_key('fee-invoice-none'), findsOneWidget);
       await _tap(tester, 'fee-invoice-cancel');
+
+      final difference = showFeeDifferenceQuestion(
+        context,
+        FeeDifference(statementMinor: 8000, invoice: _captured.bill, differenceMinor: -500),
+      );
+      await _opened(tester, difference);
+      await _tap(tester, 'fee-difference-back');
+      expect(await difference, isFalse);
+
+      final target = FeeRuleTarget(
+        workspaceId: 'ws-1',
+        engagementId: _emil,
+        practitionerId: 'p-emil',
+        currency: 'EUR',
+        from: _month,
+        services: const [('s-mat', 'Mat Pilates')],
+      );
+      await _opened(tester, showSessionFeeRuleSheet(context, target));
+      expect(_key('fee-rule-service'), findsOneWidget);
+      await _tap(tester, 'form-sheet-cancel');
 
       // left without a session and an amount, nothing is written
       unawaited(showFeeCorrectionSheet(context, currency: 'EUR', confirmed: [line], write: refused, moved: () => null));

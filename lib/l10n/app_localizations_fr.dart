@@ -46261,7 +46261,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count factures de ce fournisseur ne sont liées à aucun relevé. Si l’une concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.',
-      one: '1 facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.',
+      one:
+          '$count facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.',
     );
     return '$_temp0';
   }

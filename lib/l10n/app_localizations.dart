@@ -71012,7 +71012,7 @@ abstract class AppLocalizations {
   /// **'Which invoice is for these fees?'**
   String get sessionFeeLinkTitle;
 
-  /// how long a session took
+  /// how long a session took [not a count: minutes]
   ///
   /// In en, this message translates to:
   /// **'{minutes} min'**

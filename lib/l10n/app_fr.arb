@@ -25343,7 +25343,7 @@
   "sessionFeeTakeBack": "Retirer",
   "sessionFeeTeacher": "Intervenant",
   "sessionFeeUnanswered": "Aucune réponse n’est arrivée. Réessayez : rien n’est fait deux fois.",
-  "sessionFeeUnlinked": "{count, plural, one{1 facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.} other{{count} factures de ce fournisseur ne sont liées à aucun relevé. Si l’une concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.}}",
+  "sessionFeeUnlinked": "{count, plural, one{{count} facture de ce fournisseur n’est liée à aucun relevé. Si elle concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.} other{{count} factures de ce fournisseur ne sont liées à aucun relevé. Si l’une concerne ces honoraires, liez-la d’abord pour ne pas les devoir deux fois.}}",
   "sessionFeeUnlinkedUnread": "Les factures de ce fournisseur n’ont pas pu être lues. Vérifiez dans les achats qu’aucune ne concerne ces honoraires, pour ne pas les devoir deux fois.",
   "sessionFeeUpdate": "Mettre à jour",
   "sessionFeesEmpty": "Aucun intervenant n’est encore engagé par un fournisseur. Indiquez-le dans la fiche de l’intervenant, avec sa façon de travailler pour vous.",

@@ -59929,7 +59929,7 @@
   },
   "sessionFeeMinutes": "{minutes} min",
   "@sessionFeeMinutes": {
-    "description": "how long a session took",
+    "description": "how long a session took [not a count: minutes]",
     "placeholders": {
       "minutes": {
         "type": "int"
