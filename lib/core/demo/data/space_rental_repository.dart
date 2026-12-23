@@ -282,8 +282,10 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
     DateTime day(int ahead, int hour) => tz.TZDateTime(location, t.year, t.month, t.day + ahead, hour).toUtc();
     final toSaturday = (DateTime.saturday - t.weekday) % 7;
     final toMonday = (DateTime.monday - t.weekday + 6) % 7 + 1;
-    Future<void> rentOne(String request, RentalPlace place, DateTime start, {DateTime? end, PriceUnit? unit, int? n}) =>
-        rent(workspaceId, (
+    // on some first days of a session one of these places is booked already: that rental is left out
+    Future<void> rentOne(String request, RentalPlace place, DateTime start, {DateTime? end, PriceUnit? unit, int? n}) async {
+      try {
+        await rent(workspaceId, (
           requestId: request,
           customerId: customerId,
           place: place,
@@ -292,6 +294,10 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
           unit: unit,
           units: n,
         ));
+      } on PostgrestException catch (e) {
+        if (e.code != rentalPlaceTaken.code) rethrow;
+      }
+    }
     unawaited(() async {
       await setLines(workspaceId, lv, [line(lv, PriceUnit.day, 60000, to: 4), line(lv, PriceUnit.day, 50000, from: 5)]);
       await setLines(workspaceId, of, [

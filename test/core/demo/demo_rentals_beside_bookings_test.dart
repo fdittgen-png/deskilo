@@ -2,6 +2,7 @@
 //
 // The Demo's rentals beside the bookings of the person at the desk: a place is rented out though that person has a booking
 // then, as on the server, and a read of money books nothing.
+import 'package:deskilo/core/demo/demo_city_commerce_overrides.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
@@ -43,6 +44,28 @@ void main() {
     ));
     final booking = f.reservations.reservations.singleWhere((r) => r.id == rented.reservationId);
     expect((booking.memberId, booking.rented), (_customer, true));
+  });
+
+  test('on every first day of a session the rentals are laid down, each on a place nobody else has then', () async {
+    for (var ahead = 0; ahead < 366; ahead += 13) {
+      final f = DemoFixture.build(now: DateTime.utc(2026, 5, 13 + ahead, 10));
+      final day = '${f.seededAt}';
+      demoCityCommerceOverrides(f);
+      for (var i = 0; i < 40; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final bookings = f.reservations.reservations;
+      final rented = bookings.where((r) => r.rented && r.memberId == _customer);
+      expect(rented.length, greaterThanOrEqualTo(2), reason: day);
+      for (final r in rented.where((r) => r.seatId != null)) {
+        final same = bookings.where((b) => b.id != r.id && b.seatId == r.seatId && b.isActive);
+        expect(
+          same.where((b) => b.startsAt.isBefore(r.endsAt) && b.endsAt.isAfter(r.startsAt)).map((b) => b.id),
+          isEmpty,
+          reason: '$day: ${r.id}',
+        );
+      }
+    }
   });
 
   test('reading a ledger books nothing', () async {
