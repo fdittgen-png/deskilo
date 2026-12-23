@@ -25,7 +25,7 @@ class NewInvoiceOpener {
     if (!context.mounted) return;
     final chosen = kinds.length == 1
         ? kinds.single
-        : await showAppDialog<NewInvoiceKind>(context: context, builder: (_) => const _NewInvoiceChoice());
+        : await showAppDialog<NewInvoiceKind>(context: context, builder: (_) => const NewInvoiceChoice());
     if (!context.mounted) return;
     switch (chosen) {
       case NewInvoiceKind.goodsOrServices:
@@ -39,8 +39,8 @@ class NewInvoiceOpener {
 }
 
 /// The two kinds of a new invoice, the itemised one first; it closes with the one chosen.
-class _NewInvoiceChoice extends StatelessWidget {
-  const _NewInvoiceChoice() : super(key: const ValueKey('new-invoice-choice'));
+class NewInvoiceChoice extends StatelessWidget {
+  const NewInvoiceChoice() : super(key: const ValueKey('new-invoice-choice'));
 
   @override
   Widget build(BuildContext context) {

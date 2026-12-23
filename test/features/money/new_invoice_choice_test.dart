@@ -74,7 +74,7 @@ Future<void> _new(
   await tester.pumpAndSettle();
 }
 
-final _choice = find.byKey(const ValueKey('new-invoice-choice'));
+final _choice = find.byType(NewInvoiceChoice);
 final _month = find.byKey(const ValueKey('invoice-member-dropdown'));
 
 void main() {
