@@ -37284,10 +37284,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsEndBeforeStart => 'Das Ende liegt vor dem Beginn';
 
   @override
-  String get projectsEndHelper =>
-      'Optional: eine angegebene Dauer hat Vorrang.';
-
-  @override
   String projectsEntriesOutside(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -37324,7 +37320,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get projectsFieldBudget => 'Nettoumsatzbudget (optional)';
+  String get projectsFieldBudget => 'Budget ohne MwSt.';
 
   @override
   String get projectsFieldCost => 'Kosten ohne MwSt.';
@@ -37333,13 +37329,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projectsFieldCostHourly => 'Kosten ohne MwSt. / h';
 
   @override
-  String get projectsFieldDuration => 'Dauer (optional)';
+  String get projectsFieldDuration => 'Dauer';
 
   @override
-  String get projectsFieldDurationUnit => 'Einheit der Dauer';
+  String get projectsFieldDurationUnit => 'Einheit';
 
   @override
   String get projectsFieldEnd => 'Ende';
+
+  @override
+  String get projectsFieldHours => 'Geplante Stunden';
 
   @override
   String get projectsFieldName => 'Bezeichnung';
@@ -37352,6 +37351,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsFieldSellHourly => 'Preis ohne MwSt. / h';
+
+  @override
+  String get projectsFieldStart => 'Beginn';
 
   @override
   String get projectsFieldSupplier => 'Lieferant · Deskilo oder extern';
@@ -37509,9 +37511,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Projekte nicht verfügbar. Prüfen Sie die Aktualisierung des Bereichs und den Zugriff auf Rechnungen.';
-
-  @override
-  String get projectsUnitHours => 'Stunden';
 
   @override
   String get projectsUnitMonths => 'Monate';

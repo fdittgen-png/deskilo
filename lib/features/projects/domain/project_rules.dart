@@ -7,7 +7,7 @@ import 'dart:math' as math;
 
 import '../../../core/format/decimal_input.dart';
 import 'project.dart';
-import 'project_dates.dart';
+import 'project_dates.dart' show projectDay;
 
 /// What is wrong with one typed value.
 enum ProjectFieldProblem { required, wholeNumber, amount }
@@ -16,6 +16,9 @@ enum ProjectFieldProblem { required, wholeNumber, amount }
 /// [raw] trimmed when it is no number.
 String projectNumberText(String raw) =>
     decimalTextFromInput(raw, grouping: false) ?? raw.trim();
+
+/// [value] as a field holds it: a whole number without decimals.
+String projectNumberInput(num value) => value == value.roundToDouble() ? '${value.round()}' : '$value';
 
 final _amount = RegExp(r'^\d+([.]\d{1,2})?$');
 
@@ -89,14 +92,3 @@ List<String> partnerRoles(List<ProjectEntry> entries, String supplier) => [
   for (final e in entries)
     if (e.kind == ProjectKind.partner && e.supplier == supplier) e.label,
 ];
-
-/// The end of a new project: [duration] [unit]s from [starts] when a
-/// length in days, weeks or months was given, else the chosen [end].
-DateTime? projectUntil(
-  DateTime starts,
-  int? duration,
-  ProjectDurationUnit unit,
-  DateTime? end,
-) => duration != null && unit != ProjectDurationUnit.hours
-    ? projectEnd(starts, duration, unit)
-    : end;

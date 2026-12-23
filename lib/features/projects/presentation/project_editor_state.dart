@@ -9,6 +9,7 @@ import '../../../core/time/workspace_calendar.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/project.dart';
+import '../domain/project_dates.dart';
 import '../domain/project_draft.dart';
 import '../domain/project_rules.dart';
 import '../domain/project_time.dart';
@@ -18,7 +19,7 @@ import 'project_words.dart';
 abstract final class ProjectField {
   static const label = 'label', category = 'category', customer = 'customer';
   static const start = 'start', end = 'end';
-  static const budget = 'budget', duration = 'duration', project = 'project';
+  static const budget = 'budget', duration = 'duration', hours = 'hours', project = 'project';
   static const minutes = 'minutes', at = 'at', sell = 'sell';
   static const supplier = 'supplier', cost = 'cost';
 }
@@ -100,7 +101,10 @@ class ProjectEditorState {
   /// The text a changed project kept from before that names no category:
   /// said as not a category, and filed again until a category is picked.
   String? unlinked;
-  ProjectDurationUnit unit = ProjectDurationUnit.hours;
+  ProjectDurationUnit unit = ProjectDurationUnit.days;
+
+  /// The length was given last, not the end: a change of its unit then moves the end.
+  bool _lengthGiven = false;
 
   ProjectKind get kind => request.kind;
 
@@ -119,12 +123,59 @@ class ProjectEditorState {
       final e? => DateTime.parse(e),
       null => null,
     };
+    _sayDuration();
     if (p.hours case final h?) {
-      fields[ProjectField.duration].text = '${h.round()}';
+      fields[ProjectField.hours].text = projectNumberInput(h);
     }
     if (p.budget case final b?) {
-      fields[ProjectField.budget].text = '$b';
+      fields[ProjectField.budget].text = projectNumberInput(b);
     }
+  }
+
+  /// Keeps [day] as the first day. The end stays where it is and the duration follows.
+  void changeStart(DateTime day) {
+    this.day = day;
+    _sayDuration();
+  }
+
+  /// Keeps [day] as the last day, null for an open end; the duration follows.
+  void changeEnd(DateTime? day) {
+    _lengthGiven = false;
+    end = day;
+    _sayDuration();
+  }
+
+  /// Takes the typed duration: the end follows, and an empty duration leaves it open. One that is no whole number is
+  /// said under its field and moves nothing.
+  void changeDuration() {
+    final text = fields.text(ProjectField.duration);
+    final count = int.tryParse(text) ?? 0;
+    if (text.isNotEmpty && count <= 0) return;
+    _lengthGiven = true;
+    endProblem = null;
+    end = text.isEmpty ? null : projectEnd(day, count, unit);
+  }
+
+  /// Keeps [unit]. A duration given last is now counted in it; an end given last stays, and is counted in it where it
+  /// can be.
+  void changeUnit(ProjectDurationUnit unit) {
+    this.unit = unit;
+    if (_lengthGiven) return changeDuration();
+    final until = end;
+    final count = until == null ? null : projectDuration(day, until, unit);
+    fields[ProjectField.duration].text = count == null ? '' : '$count';
+  }
+
+  /// Writes how long the project lasts, in its unit where that is a whole number, else in days.
+  void _sayDuration() {
+    final until = end;
+    if (until == null) return fields[ProjectField.duration].clear();
+    var count = projectDuration(day, until, unit);
+    if (count == null) {
+      unit = ProjectDurationUnit.days;
+      count = projectDuration(day, until, unit);
+    }
+    fields[ProjectField.duration].text = count == null ? '' : '$count';
   }
 
   /// Time and events take how long they last and a start time.
@@ -149,7 +200,7 @@ class ProjectEditorState {
     final cost = fields[ProjectField.cost];
     if (kind != ProjectKind.time || cost.text != _suggestedCost) return;
     final last = id == null ? null : request.scope.book.lastHourlyCost(id, project: project);
-    cost.text = _suggestedCost = last == null ? '' : '$last';
+    cost.text = _suggestedCost = last == null ? '' : projectNumberInput(last);
   }
 
   /// Whether the last day lies before the first.
@@ -206,6 +257,7 @@ class ProjectEditorState {
       }
       check(ProjectField.budget, optional: true, money: true);
       check(ProjectField.duration, optional: true, whole: true);
+      check(ProjectField.hours, optional: true, money: true);
     }
     if (kind == ProjectKind.event && project == null) {
       errors[ProjectField.project] = l10n.projectsChooseProject;
@@ -230,7 +282,6 @@ class ProjectEditorState {
 
   /// The project the fields describe.
   ProjectDraft projectDraft() {
-    final n = int.tryParse(fields.text(ProjectField.duration));
     return ProjectDraft(
       id: request.id,
       title: fields.text(ProjectField.label),
@@ -238,8 +289,11 @@ class ProjectEditorState {
       categoryId: category?.id,
       customer: customer,
       starts: day,
-      ends: projectUntil(day, n, unit, end),
-      hours: unit == ProjectDurationUnit.hours ? n : null,
+      ends: end,
+      hours: switch (_amount(ProjectField.hours)) {
+        final h? => num.parse(h),
+        null => null,
+      },
       budget: _amount(ProjectField.budget),
     );
   }

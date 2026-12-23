@@ -35,14 +35,9 @@
   "projectsFieldWorkType": "Tipo de trabajo",
   "projectsFieldRole": "Función",
   "projectsFieldName": "Nombre",
-  "projectsFieldBudget": "Presupuesto de ventas netas (opcional)",
-  "projectsFieldDurationUnit": "Unidad de duración",
-  "projectsUnitHours": "Horas",
   "projectsUnitWeeks": "Semanas",
   "projectsUnitMonths": "Meses",
-  "projectsFieldDuration": "Duración (opcional)",
   "projectsFieldEnd": "Fin",
-  "projectsEndHelper": "Opcional: una duración indicada tiene prioridad.",
   "projectsShowOnCalendar": "Mostrar en el calendario (opcional)",
   "projectsChooseStart": "Elegir hora de inicio",
   "projectsTimeInvalid": "Elija una hora local válida",
@@ -80,5 +75,10 @@
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "coste {amount}",
   "projectsEntryCostGross": "coste {amount} con IVA",
-  "projectsEntryCostOf": "{cost} ({supplier})"
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsFieldStart": "Inicio",
+  "projectsFieldDuration": "Duración",
+  "projectsFieldDurationUnit": "Unidad",
+  "projectsFieldHours": "Horas previstas",
+  "projectsFieldBudget": "Presupuesto sin IVA"
 }

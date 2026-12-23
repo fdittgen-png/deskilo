@@ -35,14 +35,9 @@
   "projectsFieldWorkType": "Tätigkeit",
   "projectsFieldRole": "Rolle",
   "projectsFieldName": "Bezeichnung",
-  "projectsFieldBudget": "Nettoumsatzbudget (optional)",
-  "projectsFieldDurationUnit": "Einheit der Dauer",
-  "projectsUnitHours": "Stunden",
   "projectsUnitWeeks": "Wochen",
   "projectsUnitMonths": "Monate",
-  "projectsFieldDuration": "Dauer (optional)",
   "projectsFieldEnd": "Ende",
-  "projectsEndHelper": "Optional: eine angegebene Dauer hat Vorrang.",
   "projectsShowOnCalendar": "Im Kalender zeigen (optional)",
   "projectsChooseStart": "Startzeit wählen",
   "projectsTimeInvalid": "Wählen Sie eine gültige Ortszeit",
@@ -80,5 +75,10 @@
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "Kosten {amount}",
   "projectsEntryCostGross": "Kosten {amount} inkl. MwSt.",
-  "projectsEntryCostOf": "{cost} ({supplier})"
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsFieldStart": "Beginn",
+  "projectsFieldDuration": "Dauer",
+  "projectsFieldDurationUnit": "Einheit",
+  "projectsFieldHours": "Geplante Stunden",
+  "projectsFieldBudget": "Budget ohne MwSt."
 }

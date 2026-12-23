@@ -74,7 +74,7 @@ void main() {
     await _pick(tester, 'category', 'Design');
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _type(tester, 'budget', '12,5');
-    await _type(tester, 'duration', '40');
+    await _type(tester, 'hours', '37,5');
 
     door.refused.add('create');
     await _tap(tester, 'project-editor-save');
@@ -89,7 +89,7 @@ void main() {
     expect(filed['category'], 'Design');
     expect(filed['customer'], 'c-1');
     expect(filed['budget'], '12.5');
-    expect(filed['hours'], 40);
+    expect(filed['hours'], 37.5);
     expect(filed['ends'], isNull);
     expect(find.byKey(const ValueKey('project-editor-save')), findsNothing);
   });
@@ -183,6 +183,8 @@ void main() {
     await _pick(tester, 'customer', 'Atelier Lumi');
     await _pick(tester, 'unit', en.projectsUnitWeeks);
     await _type(tester, 'duration', '2');
+    await settle(tester);
+    expect(_text(tester, 'end'), '12/20/2026');
     await _tap(tester, 'project-editor-save');
 
     final filed = door.callsOf('create').single.$2;
@@ -190,6 +192,46 @@ void main() {
     expect(filed['ends'], '2026-12-20');
     expect(filed['hours'], isNull);
   });
+
+  testWidgets('of the end and the duration the one typed last wins and works out the other', (tester) async {
+    final door = FakeProjectDoor(projects: []);
+    await pumpProjects(tester, door, clock: _on(7));
+    await _tap(tester, 'projects-new');
+    await _type(tester, 'label', 'Audit');
+    await _pick(tester, 'customer', 'Atelier Lumi');
+    await _type(tester, 'duration', '10');
+    await settle(tester);
+    expect(_text(tester, 'end'), '12/16/2026');
+    await _type(tester, 'end', '12/14/2026');
+    await settle(tester);
+    expect(_text(tester, 'duration'), '8');
+    await _type(tester, 'day', '12/14/2026');
+    await settle(tester);
+    expect((_text(tester, 'end'), _text(tester, 'duration')), ('12/14/2026', '1'));
+    await _tap(tester, 'project-editor-save');
+    expect(door.callsOf('create').single.$2['ends'], '2026-12-14');
+  });
+
+  for (final (size, columns) in const [(Size(390, 844), 1), (Size(768, 1024), 2), (Size(1440, 900), 2)]) {
+    testWidgets('the project form has $columns column(s) at ${size.width.round()} px, in the order it is thought of', (
+      tester,
+    ) async {
+      await pumpProjects(tester, FakeProjectDoor(projects: []), size: size);
+      await _tap(tester, 'projects-new');
+      Offset at(String field) => tester.getTopLeft(find.byKey(ValueKey('project-field-$field')));
+      const order = ['label', 'customer', 'day', 'end', 'duration', 'hours', 'budget'];
+      for (final (before, after) in [for (var i = 1; i < order.length; i++) (order[i - 1], order[i])]) {
+        final (a, b) = (at(before), at(after));
+        expect(b.dy > a.dy || b.dy == a.dy && b.dx > a.dx, isTrue, reason: '$after follows $before');
+      }
+      expect(at('end').dy == at('duration').dy, columns == 2);
+      expect(at('hours').dy == at('budget').dy, columns == 2);
+      expect(at('unit').dy, at('duration').dy, reason: 'the number and its unit stand on one line');
+      if (columns == 1) return;
+      final form = find.ancestor(of: find.byKey(const ValueKey('project-field-label')), matching: find.byType(Scrollable));
+      expect(tester.state<ScrollableState>(form.first).position.maxScrollExtent, 0, reason: 'nothing is scrolled');
+    });
+  }
 
   testWidgets('time on the open project is filed with its price; a wrong '
       'amount is said under its field', (tester) async {

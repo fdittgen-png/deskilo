@@ -23,7 +23,6 @@ String projectKindName(AppLocalizations l10n, ProjectKind kind) =>
 /// The name of [unit].
 String projectUnitName(AppLocalizations l10n, ProjectDurationUnit unit) =>
     switch (unit) {
-      ProjectDurationUnit.hours => l10n.projectsUnitHours,
       ProjectDurationUnit.days => l10n.billingPackageDays,
       ProjectDurationUnit.weeks => l10n.projectsUnitWeeks,
       ProjectDurationUnit.months => l10n.projectsUnitMonths,

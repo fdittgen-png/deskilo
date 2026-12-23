@@ -28,7 +28,9 @@ class ProjectDraft {
   final String? customer;
   final DateTime starts;
   final DateTime? ends;
-  final int? hours;
+
+  /// The hours planned for the whole project.
+  final num? hours;
   final String? budget;
 }
 

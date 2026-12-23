@@ -57666,12 +57666,6 @@ abstract class AppLocalizations {
   /// **'The end is before the start'**
   String get projectsEndBeforeStart;
 
-  /// Line under a project's last-day field: the field is optional and a duration wins over it.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional: a duration, when given, takes priority.'**
-  String get projectsEndHelper;
-
   /// A project's change of dates refused because entries of it would fall outside the new dates; count is how many. Shown above the form's buttons.
   ///
   /// In en, this message translates to:
@@ -57708,10 +57702,10 @@ abstract class AppLocalizations {
   /// **'{kind} · {label}'**
   String projectsEntryTitle(String kind, String label);
 
-  /// Label of a project's optional net sales budget field.
+  /// What a project may come to, before VAT
   ///
   /// In en, this message translates to:
-  /// **'Net sales budget (optional)'**
+  /// **'Budget before VAT'**
   String get projectsFieldBudget;
 
   /// What a supplier asks for a sale or a purchase, before VAT
@@ -57726,16 +57720,16 @@ abstract class AppLocalizations {
   /// **'Cost before VAT / h'**
   String get projectsFieldCostHourly;
 
-  /// Label of a project's optional length field, in the chosen unit.
+  /// How long a project lasts, a number
   ///
   /// In en, this message translates to:
-  /// **'Duration (optional)'**
+  /// **'Duration'**
   String get projectsFieldDuration;
 
-  /// Label of the picker of the unit a project's length is given in.
+  /// Days, weeks or months, beside the duration
   ///
   /// In en, this message translates to:
-  /// **'Duration unit'**
+  /// **'Unit'**
   String get projectsFieldDurationUnit;
 
   /// Label of a project's last-day field.
@@ -57743,6 +57737,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End'**
   String get projectsFieldEnd;
+
+  /// The hours planned for a project
+  ///
+  /// In en, this message translates to:
+  /// **'Planned hours'**
+  String get projectsFieldHours;
 
   /// Label of the field naming a project or a project entry.
   ///
@@ -57767,6 +57767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Price before VAT / h'**
   String get projectsFieldSellHourly;
+
+  /// The first day of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get projectsFieldStart;
 
   /// Label of the supplier picker of a project entry; the supplier is a Deskilo member or an external one.
   ///
@@ -58024,12 +58030,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Projects unavailable. Check the workspace update and invoice access.'**
   String get projectsUnavailable;
-
-  /// Unit of a project's length: hours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours'**
-  String get projectsUnitHours;
 
   /// Unit of a project's length: months.
   ///

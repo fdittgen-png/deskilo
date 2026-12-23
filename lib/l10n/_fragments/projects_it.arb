@@ -35,14 +35,9 @@
   "projectsFieldWorkType": "Tipo di lavoro",
   "projectsFieldRole": "Ruolo",
   "projectsFieldName": "Nome",
-  "projectsFieldBudget": "Budget vendite nette (facoltativo)",
-  "projectsFieldDurationUnit": "Unità di durata",
-  "projectsUnitHours": "Ore",
   "projectsUnitWeeks": "Settimane",
   "projectsUnitMonths": "Mesi",
-  "projectsFieldDuration": "Durata (facoltativa)",
   "projectsFieldEnd": "Fine",
-  "projectsEndHelper": "Facoltativa: una durata indicata ha la precedenza.",
   "projectsShowOnCalendar": "Mostra nel calendario (facoltativo)",
   "projectsChooseStart": "Scegli l’ora di inizio",
   "projectsTimeInvalid": "Scegli un’ora locale valida",
@@ -80,5 +75,10 @@
   "projectsEntrySale": "{time} × {price} = {total}",
   "projectsEntryCost": "costo {amount}",
   "projectsEntryCostGross": "costo {amount} IVA inclusa",
-  "projectsEntryCostOf": "{cost} ({supplier})"
+  "projectsEntryCostOf": "{cost} ({supplier})",
+  "projectsFieldStart": "Inizio",
+  "projectsFieldDuration": "Durata",
+  "projectsFieldDurationUnit": "Unità",
+  "projectsFieldHours": "Ore previste",
+  "projectsFieldBudget": "Budget IVA esclusa"
 }

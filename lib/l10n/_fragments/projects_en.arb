@@ -175,18 +175,6 @@
   "@projectsFieldName": {
     "description": "Label of the field naming a project or a project entry."
   },
-  "projectsFieldBudget": "Net sales budget (optional)",
-  "@projectsFieldBudget": {
-    "description": "Label of a project's optional net sales budget field."
-  },
-  "projectsFieldDurationUnit": "Duration unit",
-  "@projectsFieldDurationUnit": {
-    "description": "Label of the picker of the unit a project's length is given in."
-  },
-  "projectsUnitHours": "Hours",
-  "@projectsUnitHours": {
-    "description": "Unit of a project's length: hours."
-  },
   "projectsUnitWeeks": "Weeks",
   "@projectsUnitWeeks": {
     "description": "Unit of a project's length: weeks."
@@ -195,17 +183,9 @@
   "@projectsUnitMonths": {
     "description": "Unit of a project's length: months."
   },
-  "projectsFieldDuration": "Duration (optional)",
-  "@projectsFieldDuration": {
-    "description": "Label of a project's optional length field, in the chosen unit."
-  },
   "projectsFieldEnd": "End",
   "@projectsFieldEnd": {
     "description": "Label of a project's last-day field."
-  },
-  "projectsEndHelper": "Optional: a duration, when given, takes priority.",
-  "@projectsEndHelper": {
-    "description": "Line under a project's last-day field: the field is optional and a duration wins over it."
   },
   "projectsShowOnCalendar": "Show on calendar (optional)",
   "@projectsShowOnCalendar": {
@@ -447,5 +427,25 @@
         "type": "String"
       }
     }
+  },
+  "projectsFieldStart": "Start",
+  "@projectsFieldStart": {
+    "description": "The first day of a project"
+  },
+  "projectsFieldDuration": "Duration",
+  "@projectsFieldDuration": {
+    "description": "How long a project lasts, a number"
+  },
+  "projectsFieldDurationUnit": "Unit",
+  "@projectsFieldDurationUnit": {
+    "description": "Days, weeks or months, beside the duration"
+  },
+  "projectsFieldHours": "Planned hours",
+  "@projectsFieldHours": {
+    "description": "The hours planned for a project"
+  },
+  "projectsFieldBudget": "Budget before VAT",
+  "@projectsFieldBudget": {
+    "description": "What a project may come to, before VAT"
   }
 }

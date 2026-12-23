@@ -32,7 +32,7 @@ enum ProjectKind {
 }
 
 /// The unit a project's planned length is given in.
-enum ProjectDurationUnit { hours, days, weeks, months }
+enum ProjectDurationUnit { days, weeks, months }
 
 /// A project of one customer, with its period and its optional limits.
 class Project {

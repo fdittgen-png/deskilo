@@ -36909,10 +36909,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsEndBeforeStart => 'The end is before the start';
 
   @override
-  String get projectsEndHelper =>
-      'Optional: a duration, when given, takes priority.';
-
-  @override
   String projectsEntriesOutside(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -36949,7 +36945,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get projectsFieldBudget => 'Net sales budget (optional)';
+  String get projectsFieldBudget => 'Budget before VAT';
 
   @override
   String get projectsFieldCost => 'Cost before VAT';
@@ -36958,13 +36954,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectsFieldCostHourly => 'Cost before VAT / h';
 
   @override
-  String get projectsFieldDuration => 'Duration (optional)';
+  String get projectsFieldDuration => 'Duration';
 
   @override
-  String get projectsFieldDurationUnit => 'Duration unit';
+  String get projectsFieldDurationUnit => 'Unit';
 
   @override
   String get projectsFieldEnd => 'End';
+
+  @override
+  String get projectsFieldHours => 'Planned hours';
 
   @override
   String get projectsFieldName => 'Name';
@@ -36977,6 +36976,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsFieldSellHourly => 'Price before VAT / h';
+
+  @override
+  String get projectsFieldStart => 'Start';
 
   @override
   String get projectsFieldSupplier => 'Supplier · Deskilo or external';
@@ -37134,9 +37136,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectsUnavailable =>
       'Projects unavailable. Check the workspace update and invoice access.';
-
-  @override
-  String get projectsUnitHours => 'Hours';
 
   @override
   String get projectsUnitMonths => 'Months';
