@@ -1,6 +1,6 @@
 # Session skills: after a restart, start here
 
-This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline).
+This page is the one to open after a restart. It holds the line to type in each session and says which skill does what. How the sessions work together is in the [delivery pipeline](Delivery-Pipeline). To start such a team in another repository, use the [first prompt for a team of agents](Agent-Team-Prompt).
 
 ## After a restart: one line per window
 
@@ -9,10 +9,10 @@ Start the windows in this order, each in the root checkout. Let one finish its s
 | Order | Session | Type |
 |---|---|---|
 | 1 | Coordinator | `/deskilo-coordinator` |
-| 2 | Lead | `/deskilo-lead` |
-| 3 | Lane C | `/deskilo-lane Dev2` |
-| 4 | Lane a7 | `/deskilo-lane Dev3` |
-| only when memory allows | Lane b5 | `/deskilo-lane Dev4` |
+| 2 | Lead (Dev1) | `/deskilo-lead` |
+| 3 | Developer Dev2 | `/deskilo-lane Dev2` |
+| 4 | Developer Dev3 | `/deskilo-lane Dev3` |
+| only when memory allows | Developer Dev4 | `/deskilo-lane Dev4` |
 
 Each session then reads memory, disk, queue, worktrees and its handoff note in one call and goes on where it stopped. It answers with one line: what it works on and what comes next.
 
