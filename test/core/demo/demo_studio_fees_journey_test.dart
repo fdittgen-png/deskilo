@@ -19,7 +19,6 @@ import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
-import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -163,7 +162,7 @@ void main() {
       expect(await _owed(fixture), {demoStudioFeeBillId: 12500, hers: 8500});
 
       // Emil's own invoice comes after his bill was approved: it is filed beside it, and what is owed stays one bill
-      final his = await _invoice(fixture, demoStudioEmilSupplier.id, 'EB-12', demoStudioEmilFees);
+      final his = await _invoice(fixture, demoStudioEmilSupplier.id, 'EB-12', 12500);
       final filed = await fees.linkInvoice(demoStudioSpaceId, statementId: emil.id, purchaseId: his, requestId: 'l-2');
       expect((filed.statement.document!.purchaseId, filed.statement.invoice!.reference), (demoStudioFeeBillId, 'EB-12'));
       expect(filed.statement.openDifferenceMinor, isNull);

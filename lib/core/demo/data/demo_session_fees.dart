@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The fees of freelance teachers in every Demo business, answered in memory: what the sessions given, the engagements and the
-// suppliers of the open business say, and a bill that is one of its own purchases. Studio Brighton starts with a statement;
-// every other business starts with none.
+// The fees of freelance teachers in every Demo business, answered in memory: what the sessions given, the engagements
+// and the suppliers of the open business say, and a bill that is one of its own purchases. Studio Brighton starts with a
+// statement; every other business starts with none.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show SupplierStatus;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../demo_clock.dart' show demoDateOf;
 import '../demo_space_ids.dart' show demoStudioSpaceId;
 import '../routing/demo_routing_features.dart';
+import '../seed/demo_course_features.dart';
 import '../seed/demo_session_seed.dart';
 import '../seed/demo_studio_fees.dart';
 import '../seed/purchasing/demo_purchasing_domain.dart';
@@ -18,10 +19,10 @@ import 'purchase_repository.dart';
 import 'purchases/demo_purchase_rules.dart' show demoInState;
 import 'supplier_repository.dart';
 
-/// The bills of the fees, kept in the purchases of the Demo business: what the purchases page, what is owed and the money
-/// reports read is what a statement is owed by.
-class DemoFeeBills implements FeeBills {
-  const DemoFeeBills(this.purchases, this.workspaceId);
+/// The bills of the fees, kept in the purchases of the Demo business: what the purchases page, what is owed and the
+/// money reports read is what a statement is owed by.
+class _DemoFeeBills implements FeeBills {
+  const _DemoFeeBills(this.purchases, this.workspaceId);
 
   final FakePurchaseRepository purchases;
   final String workspaceId;
@@ -104,11 +105,12 @@ Override demoSessionFeesOverride(DemoMoney Function(Ref ref) money) => sessionFe
     sessions: () => studio ? demoStudioGivenSessions(today()) : const [],
     engagements: () => engagements.held(workspaceId),
     suppliers: () => [
-      for (final s in suppliers.suppliers) FeeSupplier(id: s.id, name: s.name, active: s.status == SupplierStatus.active),
+      for (final s in suppliers.suppliers)
+        FeeSupplier(id: s.id, name: s.name, active: s.status == SupplierStatus.active),
     ],
     practitionerNames: {for (final p in practitioners) p.id: p.displayName},
     serviceNames: {for (final s in owner.services) s.id: s.name},
-    bills: DemoFeeBills(purchases, workspaceId),
+    bills: _DemoFeeBills(purchases, workspaceId),
     generates: () => generates,
     myPractitionerIds: () => {
       for (final p in practitioners)

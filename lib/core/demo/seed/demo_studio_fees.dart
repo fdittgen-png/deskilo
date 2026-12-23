@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What Studio Brighton owes its freelance teachers when the Demo starts. Emil earns 25.00 a massage: he gave five last month
-// and a sixth was called off too late for anyone else to come, so his statement is 125.00, confirmed and owed by one approved
-// bill. Dalia gave two private lessons under her contract, and nobody has said yet what a lesson earns her: her statement is
-// the visitor's to make. Every date follows the day the Demo starts on.
+// What Studio Brighton owes its freelance teachers when the Demo starts. Emil earns 25.00 a massage: he gave five last
+// month and a sixth was called off too late for anyone else to come, so his statement is 125.00, confirmed and owed by
+// one approved bill. Dalia gave two private lessons under her contract, and nobody has said yet what a lesson earns her:
+// her statement is the visitor's to make. Every date follows the day the Demo starts on.
 import '../../time/calendar_days.dart';
 import '../data/demo_money.dart' show demoBrightonDeepTissueId, demoBrightonPrivateLessonId;
 import '../data/purchase_repository.dart';
-import '../routing/demo_routing_features.dart';
+import 'demo_course_features.dart';
 import 'demo_session_seed.dart';
 import 'purchasing/demo_purchasing_domain.dart';
 
 /// What one massage earns Emil, in pence.
-const demoStudioMassageFee = 2500;
+const _massageFee = 2500;
 
 /// What the five massages of last month earn him.
-const demoStudioEmilFees = 5 * demoStudioMassageFee;
+const _emilFees = 5 * _massageFee;
 
 /// The bill his confirmed statement is owed by, among the studio's purchases.
 const demoStudioFeeBillId = 'demo-studio-fee-bill-emil';
@@ -30,7 +30,7 @@ SessionFeeRule demoStudioFeeRule(DateTime today) => SessionFeeRule(
   practitionerId: 'demo-studio-emil',
   serviceId: demoBrightonDeepTissueId,
   basis: FeeBasis.session,
-  amountMinor: demoStudioMassageFee,
+  amountMinor: _massageFee,
   currency: 'GBP',
   validFrom: demoStudioFeeMonth(today),
 );
@@ -84,7 +84,7 @@ void seedStudioFeeBill(FakePurchaseRepository purchases, DateTime today) => purc
       category: 'Freelance teachers',
       reference: '',
       currency: 'GBP',
-      grossCents: demoStudioEmilFees,
+      grossCents: _emilFees,
       supplierId: demoStudioEmilSupplier.id,
       receivedOn: DateTime(today.year, today.month),
       originalDate: DateTime(today.year, today.month),
@@ -94,7 +94,7 @@ void seedStudioFeeBill(FakePurchaseRepository purchases, DateTime today) => purc
       PurchaseLine(
         lineNo: 1,
         description: 'Fees of the month',
-        grossCents: demoStudioEmilFees,
+        grossCents: _emilFees,
         recognitionKind: 'operating',
       ),
     ],

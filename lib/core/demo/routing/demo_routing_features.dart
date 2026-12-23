@@ -28,16 +28,14 @@ export 'package:deskilo/features/money/providers/purchase_providers.dart';
 export 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
 export 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 export 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
-export 'package:deskilo/features/money/providers/supplier_providers.dart' show supplierRepositoryProvider;
+export 'package:deskilo/features/money/providers/supplier_providers.dart'
+    show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
 export 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 export 'package:deskilo/features/money/providers/till_providers.dart';
 export 'package:deskilo/features/plan/providers/accessory_providers.dart';
 export 'package:deskilo/features/plan/providers/charging_station_providers.dart';
 export 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 export 'package:deskilo/features/reservations/providers/reservation_providers.dart';
-export 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
-export 'package:deskilo/features/sessions/providers/session_providers.dart'
-    show InMemoryPractitionerEngagements, SessionPractitioner, practitionerEngagementReaderProvider;
 export 'package:deskilo/features/stock/providers/stock_providers.dart';
 export 'package:deskilo/features/stock/providers/workspace_units_providers.dart';
 export 'package:deskilo/features/workspace/domain/member.dart';
