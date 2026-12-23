@@ -98,7 +98,7 @@ Vuole vedere una configurazione intera per un’attività senza posti, dal tipo 
 **Da sapere**
 
 - L’ambulatorio dimostrativo mostra il risultato: tre anni di fatture mensili per i propri servizi, in euro con IVA tedesca, e una planimetria vuota.
-- Emettere fatture dentro DesKilo oggi funziona solo per Francia e Germania, e l’ambulatorio è in Germania.
+- Emettere fatture dentro DesKilo funziona per gli Stati membri dell’Unione europea, il Regno Unito, la Svizzera e il Canada, e l’ambulatorio è in Germania.
 - Nessun passo di questo elenco aspetta un posto: l’ambulatorio può fatturare dal primo giorno.
 
 **Vedi anche:** [Denaro e imposte](help:setup.money.overview) · [Fatturare a mano o in automatico](help:setup.money.invoicing)

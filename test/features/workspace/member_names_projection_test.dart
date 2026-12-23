@@ -18,6 +18,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 const _members = [
   {
     'id': 'member-2',
@@ -44,15 +46,17 @@ const Map<String, Object?> _tableRow = {
     httpClient: MockClient((request) async {
       paths.add(request.url.path);
       final Object answer = switch (request.url.path) {
-        // a list read pages until an empty page (#4446): the members are the first page
-        '/rest/v1/members' => (request.url.queryParameters['offset'] ?? '0') == '0' ? _members : const <Object?>[],
+        '/rest/v1/members' => _members,
         '/rest/v1/profiles' => [_tableRow],
         _ => projection,
       };
       return http.Response(
         jsonEncode(answer),
         200,
-        headers: {'content-type': 'application/json'},
+        headers: {
+          'content-type': 'application/json',
+          if (answer is List) ...contentRange(answer.length),
+        },
         request: request,
       );
     }),

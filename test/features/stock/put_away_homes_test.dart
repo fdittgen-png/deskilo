@@ -13,6 +13,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 void main() {
   test('a line goes to the home of its variant, then of its item, then to the one place that receives', () {
     const homes = PutAwayHomes(lines: {1: 'shelf'}, variants: {'red': 'rail'}, receiving: 'store');
@@ -40,12 +42,16 @@ void main() {
       'http://localhost',
       'anon',
       httpClient: MockClient((request) async {
-        final first = (int.tryParse(request.url.queryParameters['offset'] ?? '0') ?? 0) == 0;
-        if (first) asked.add(request.url.path);
+        asked.add(request.url.path);
         final rows = request.url.path.endsWith('item_variants')
             ? [{'id': 'v-1', 'home_location_id': 'rail'}, {'id': 'v-2', 'home_location_id': null}]
             : [{'id': 'i-1', 'home_location_id': 'shelf'}, {'id': 'i-2', 'home_location_id': null}];
-        return http.Response(jsonEncode(first ? rows : <Object?>[]), 200, headers: {'content-type': 'application/json'}, request: request);
+        return http.Response(
+          jsonEncode(rows),
+          200,
+          headers: {'content-type': 'application/json', ...contentRange(rows.length)},
+          request: request,
+        );
       }),
       authOptions: const AuthClientOptions(autoRefreshToken: false),
     );

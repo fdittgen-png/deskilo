@@ -13,7 +13,7 @@ OÙ PUIS-JE TRAVAILLER ?
 QUE DOIS-JE ?
 • Un compte transparent par membre : abonnement, usage supplémentaire, dépenses partagées et paiements
 • Formules, quotas, forfaits journée et règles de dépassement deviennent un relevé mensuel
-• Factures à numérotation continue, avoirs, relances et TVA, émises dans l'app pour les espaces en France et en Allemagne ; exports comptables pour votre comptable
+• Factures à numérotation continue, avoirs, relances et TVA, émises dans l'app pour les espaces au Royaume-Uni, en Suisse, au Canada et dans la plupart des pays de l'Union européenne ; exports comptables pour votre comptable
 
 QUI DÉCIDE ?
 • Des rôles et des règles de validation choisis par votre communauté

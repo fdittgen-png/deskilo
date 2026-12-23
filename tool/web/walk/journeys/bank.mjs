@@ -189,6 +189,7 @@ async function refund(owner, t) {
     await app.see(t('payBackDone', { amount: euros(REFUND) }));
     await app.tap('Back'); // the credit note was opened over its invoice, and the menu rests until it is closed
   });
+  await startOver(owner, t); // the credit note lies over the whole page, the menu too
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {
     await openMovement(app, REFUND);
@@ -202,10 +203,6 @@ async function refund(owner, t) {
 export default {
   name: 'bank',
   people: ['owner'],
-  // From the second invoice on, the page of an invoice just issued looks for it in the list read before and says "This
-  // invoice can no longer be read." Without live updates it stays so until the page is loaded again.
-  expectedToFail: 5432,
-  failsAt: 'reads "open of"',
   async run({ owner, t }) {
     await signIn(owner, t);
     await createBusiness(owner, t, 'Atelier du Quai', { country: t('countryNameFR') });

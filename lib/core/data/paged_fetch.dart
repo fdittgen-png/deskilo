@@ -8,11 +8,12 @@
 // For a screen that is a display bug; for an export it is a silent loss
 // of the operator's data, discovered only when somebody counts.
 //
-// So reads page until a page comes back EMPTY (#1848): a short page is
-// what every page looks like when the server's cap is below the page
+// So a page's length never says where the list ends (#1848): a short page
+// is what every page looks like when the server's cap is below the page
 // size, so "short means the end" silently dropped everything past the
-// first cap's worth. Empty is the one end signal that holds whatever the
-// cap is — we never have to know the number.
+// first cap's worth. The end is the server's own count of the rows, which
+// comes with the first page, or an EMPTY page, whichever is met first.
+// Both hold whatever the cap is — we never have to know the number.
 library;
 
 import 'package:meta/meta.dart';
@@ -36,8 +37,8 @@ const int _kExportMaxRows = 100000;
 /// that grows with the business (members, ledger lines, documents) is read with [fetchAllPages] and no such cap.
 const int kConfigurationListCap = 5000;
 
-/// Every row of a configuration list [build] selects, page by page as [fetchAllPages] reads (to an empty page,
-/// never stopped by the server's own row cap), refused past [kConfigurationListCap]. [build] orders by a unique key
+/// Every row of a configuration list [build] selects, page by page as [fetchAllPages] reads (to the last row
+/// counted, never stopped by the server's own row cap), refused past [kConfigurationListCap]. [build] orders by a unique key
 /// last.
 Future<PostgrestList> fetchConfigurationList({
   required String table,
@@ -82,27 +83,27 @@ class ExportTooLargeException implements Exception {
 /// );
 /// ```
 ///
-/// #5277 — [countFirstPage] asks the first page for the exact number of rows
-/// the select matches, in the same response, and the read ends as soon as
-/// it holds that many: a list that fits in one page takes one round trip
-/// instead of a page and the empty page after it. Sound under any server
-/// cap (#1848): the end is the server's own count, never a short page.
-/// Off by default: the count costs the server a scan of the whole selection,
-/// which a long export pays for nothing.
+/// The first page also brings the exact number of rows the select matches, in
+/// the same response, and the read ends as soon as it holds that many: a list
+/// that fits in one page takes one round trip instead of a page and the empty
+/// page after it. Sound under any server cap (#1848): the end is the server's
+/// own count, never a short page. A long list pays nothing for it, because the
+/// empty page it saves makes the server step over every row as well.
+///
+/// [count] is the closing count of a read that must notice a change between
+/// its pages. One page is one statement, so its own count closes it.
 Future<List<Map<String, dynamic>>> fetchAllPages({
   required String table,
   required PostgrestTransformBuilder<PostgrestList> Function() build,
   int pageSize = _kExportPageSize,
   int maxRows = _kExportMaxRows,
   Future<int> Function()? count,
-  bool countFirstPage = false,
 }) async => (await _fetchAllPagesRead(
   table: table,
   build: build,
   pageSize: pageSize,
   maxRows: maxRows,
   count: count,
-  countFirstPage: countFirstPage,
 )).rows;
 
 /// [fetchAllPages] with what it may claim (#2587): the rows of a bounded
@@ -113,22 +114,24 @@ Future<ProvenancedRows<Map<String, Object?>>> _fetchAllPagesRead({
   int pageSize = _kExportPageSize,
   int maxRows = _kExportMaxRows,
   Future<int> Function()? count,
-  bool countFirstPage = false,
 }) {
   int? total;
+  // whether the first page alone held every row counted with it
+  var whole = false;
   return fetchPagesRead(
-    count: count,
+    count: count == null ? null : () async => whole ? total! : await count(),
     table: table,
     page: (from, to) async {
       // every counted row is read: the page after them is empty without a
       // round trip, and an empty page ends the read
-      if (total case final counted? when from >= counted) return const [];
+      if (total case final counted? when from > 0 && from >= counted) return const [];
       final query = build().range(from, to);
       final PostgrestList rows;
-      if (countFirstPage && from == 0) {
+      if (from == 0) {
         final first = await query.count(CountOption.exact);
         total = first.count;
         rows = first.data;
+        whole = rows.length == first.count;
       } else {
         rows = await query;
       }

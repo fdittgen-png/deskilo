@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: master
       # The versions quality.yml pins: the replay must be the same one.
@@ -114,7 +114,7 @@ jobs:
           gh workflow run quality.yml --ref "$BRANCH" || summary "quality.yml could not be dispatched on $BRANCH; run it by hand."
           summary "Refresh pull request #$n (auto-merge on) at schema marker $marker."
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dictionary-refresh

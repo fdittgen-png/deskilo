@@ -43,6 +43,7 @@ declare
   v_capacity_unknown boolean;
   v_reverse_charge boolean;
   v_goods jsonb;
+  v_rentals jsonb;
 begin
   if p_draft.status <> 'draft' then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_closed';
@@ -89,7 +90,12 @@ begin
    where r.workspace_id = p_workspace_id and r.is_default and r.active
    order by r.valid_from desc limit 1;
 
-  for v_in in select e from jsonb_array_elements(p_draft.lines) e loop
+  v_rentals := public.rental_charge_lines(p_workspace_id, v_subject.id, p_draft.lines);
+  if jsonb_array_length(v_rentals -> 'missing') > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01',
+      detail = array_to_string(array(select jsonb_array_elements_text(v_rentals -> 'missing')), ',');
+  end if;
+  for v_in in select e from jsonb_array_elements(v_rentals -> 'lines') e loop
     v_idx := v_idx + 1;
     v_supply := coalesce(v_in ->> 'supply', '');
     v_pct := 0;
@@ -103,7 +109,10 @@ begin
       end if;
       v_in := v_goods -> 'input';
     end if;
-    if v_regime <> 'not_subject' then
+    if v_regime <> 'not_subject' and nullif(v_in ->> 'reservation_charge_id', '') is not null then
+      -- a rental keeps the rate it was charged with
+      v_pct := (v_in ->> 'vat_percent')::numeric;
+    elsif v_regime <> 'not_subject' then
       begin
         v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
       exception when invalid_text_representation then v_rate := null; end;
@@ -134,6 +143,10 @@ begin
     else
       if v_supply = 'goods' then
         v_out := jsonb_set(v_out, '{line}', public.standalone_invoice_goods_mark(v_out -> 'line', v_in));
+      end if;
+      if nullif(v_in ->> 'reservation_charge_id', '') is not null then
+        v_out := jsonb_set(jsonb_set(v_out, '{line,commercial,reservation_charge_id}', v_in -> 'reservation_charge_id'),
+                           '{line,text}', v_in -> 'text');
       end if;
       v_lines := v_lines || jsonb_build_array(v_out -> 'line');
       v_total := v_total + (v_out #>> '{line,amount_cents}')::bigint;
@@ -258,6 +271,9 @@ begin
      null, '', null, v_parties, v_vat_totals,
      'full', 7, 'standalone', p_draft.service_date, p_draft.due_on, p_draft.payment_method);
   perform set_config('deskilo.document_terms', '', true);
+  update public.reservation_charges c set invoice_id = v_id
+   where c.workspace_id = p_workspace_id
+     and c.id in (select (l #>> '{commercial,reservation_charge_id}')::uuid from jsonb_array_elements(v_lines) l);
   update public.standalone_invoice_drafts
      set status = 'issued', issued_invoice_id = v_id
    where id = p_draft.id;

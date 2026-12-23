@@ -69,7 +69,7 @@ runs:
         } > "$file"
         { echo "### Source identity · $LEG"; echo '```'; cat "$file"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: source-identity-${{ inputs.leg }}
         path: ${{ runner.temp }}/source-identity/source-identity.txt

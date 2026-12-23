@@ -15,6 +15,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/content_range.dart';
+
 /// The server's own cap: never more rows in one answer.
 const _serverCap = 1000;
 
@@ -38,10 +40,14 @@ SupabaseClient _server(List<Map<String, Object?>> rows, List<Uri> asked) => Supa
     asked.add(request.url);
     final offset = int.parse(request.url.queryParameters['offset'] ?? '0');
     final limit = int.parse(request.url.queryParameters['limit'] ?? '$_serverCap');
+    final page = rows.skip(offset).take(limit < _serverCap ? limit : _serverCap).toList();
     return http.Response(
-      jsonEncode(rows.skip(offset).take(limit < _serverCap ? limit : _serverCap).toList()),
+      jsonEncode(page),
       200,
-      headers: {'content-type': 'application/json; charset=utf-8'},
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        ...contentRange(page.length, offset: offset, total: rows.length),
+      },
       request: request,
     );
   }),
@@ -61,7 +67,7 @@ void main() {
     final asked = <Uri>[];
     final set = await readInstallationTaxReference(_server(_serverRows(), asked), InMemoryCacheStore());
     expect(set.rows, hasLength(1300));
-    expect(asked, hasLength(3), reason: 'two pages and the empty one that ends the read');
+    expect(asked, hasLength(2), reason: 'two pages, and nothing after the last row');
     expect(taxPointBasisOf(InvoiceLegal.fromJson(const {}), 'FR', reference: set).onReceipts, isTrue);
     expect(set.rows.where((r) => r.domain.wire == 'vat_id_pattern'), isNotEmpty);
   });

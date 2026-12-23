@@ -34,8 +34,8 @@ class StockRpc {
   /// (items, suppliers, transfers, allocations) is read through [pages] and has no such cap.
   static const int listCap = kConfigurationListCap;
 
-  /// Every row of a configuration list [build] selects, page by page (`fetchAllPages`: ended by an empty page,
-  /// never by the server's own row cap), refused as [StockListTooLong] past [listCap].
+  /// Every row of a configuration list [build] selects, page by page (`fetchAllPages`: ended by the last row
+  /// counted, never by the server's own row cap), refused as [StockListTooLong] past [listCap].
   Future<PostgrestList> rows(String what, PostgrestTransformBuilder<PostgrestList> Function() build) =>
       guard(what, () async {
         try {
