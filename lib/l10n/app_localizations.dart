@@ -9923,7 +9923,7 @@ abstract class AppLocalizations {
   /// **'You have no plan'**
   String get billNoPlan;
 
-  /// My finances and the printed bill: which invoice a charge is on
+  /// My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012
   ///
   /// In en, this message translates to:
   /// **'On invoice {number}'**
@@ -63587,7 +63587,7 @@ abstract class AppLocalizations {
   /// **'This reservation is on invoice {number}. Cancelling it does not change the invoice.'**
   String rentalCancelOnInvoice(String number);
 
-  /// List of rentals: a cancelled rental whose invoice is not credited yet
+  /// List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012
   ///
   /// In en, this message translates to:
   /// **'Cancelled, on invoice {number}'**

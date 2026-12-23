@@ -88,39 +88,20 @@ BillSections buildBillSections({
   required String nowPeriod,
 }) {
   final now = nowPeriod;
-
-  final invoiced = [
-    for (final entry in ledger)
-      if (entry.period == period && entry.ownInvoiceNumber != null) entry,
-  ];
-
-  final services = [
-    for (final entry in ledger)
-      if (entry.period == period &&
-          entry.kind == LedgerKind.charge &&
+  final month = [for (final entry in ledger) if (entry.period == period) entry];
+  // the month's own charges of one kind, without those on an invoice of their own
+  List<LedgerEntry> charged(LedgerCategory category) => [
+    for (final entry in month)
+      if (entry.kind == LedgerKind.charge &&
           entry.ownInvoiceNumber == null &&
-          entry.category == LedgerCategory.service)
+          entry.category == category)
         entry,
   ];
-
-  final packages = [
-    for (final entry in ledger)
-      if (entry.period == period &&
-          entry.kind == LedgerKind.charge &&
-          entry.ownInvoiceNumber == null &&
-          entry.category == LedgerCategory.package)
-        entry,
-  ];
-
-  final credits = [
-    for (final entry in ledger)
-      if (entry.period == period &&
-          entry.kind == LedgerKind.credit &&
-          (entry.category == LedgerCategory.payment ||
-              entry.category == LedgerCategory.expense ||
-              entry.category == LedgerCategory.adjustment))
-        entry,
-  ];
+  const crediting = {
+    LedgerCategory.payment,
+    LedgerCategory.expense,
+    LedgerCategory.adjustment,
+  };
 
   final open = [
     for (final event in pendingEvents)
@@ -135,10 +116,16 @@ BillSections buildBillSections({
   ];
 
   return BillSections(
-    serviceEntries: services,
-    packageEntries: packages,
+    serviceEntries: charged(LedgerCategory.service),
+    packageEntries: charged(LedgerCategory.package),
     openPositions: open,
-    creditEntries: credits,
-    invoicedEntries: invoiced,
+    creditEntries: [
+      for (final entry in month)
+        if (entry.kind == LedgerKind.credit && crediting.contains(entry.category)) entry,
+    ],
+    invoicedEntries: [
+      for (final entry in month)
+        if (entry.ownInvoiceNumber != null) entry,
+    ],
   );
 }

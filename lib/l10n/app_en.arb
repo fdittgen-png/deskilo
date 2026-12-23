@@ -8662,7 +8662,7 @@
   },
   "billOnInvoiceNumber": "On invoice {number}",
   "@billOnInvoiceNumber": {
-    "description": "My finances and the printed bill: which invoice a charge is on",
+    "description": "My finances and the printed bill: which invoice a charge is on. number is the invoice's number, a reference such as F-2026-0012",
     "placeholders": {
       "number": {
         "type": "String"
@@ -53616,7 +53616,7 @@
   },
   "rentalCancelledOnInvoice": "Cancelled, on invoice {number}",
   "@rentalCancelledOnInvoice": {
-    "description": "List of rentals: a cancelled rental whose invoice is not credited yet",
+    "description": "List of rentals: a cancelled rental whose invoice is not credited yet. number is the invoice's number, a reference such as F-2026-0012",
     "placeholders": {
       "number": {
         "type": "String"

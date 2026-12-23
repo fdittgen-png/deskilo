@@ -17,7 +17,6 @@ import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
 import '../../core/trace/guarded.dart';
 import '../../core/ui/async_read_body.dart';
-import '../../core/ui/inline_banner.dart';
 import '../../core/ui/kit/records_in_section.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/billing_customer.dart';
@@ -48,6 +47,7 @@ final rentalsToComeProvider = FutureProvider.autoDispose.family<List<Reservation
 }, retry: (_, _) => null);
 
 /// The cancelled rentals of a business that their customers are still billed for, whenever they were to take place.
+@visibleForTesting
 final cancelledRentalsOnInvoiceProvider = FutureProvider.autoDispose.family<List<RentalOnInvoice>, String>(
   (ref, workspaceId) async => [
     for (final r in await ref.watch(rentalChargeRepositoryProvider).onInvoice(workspaceId))
@@ -236,18 +236,14 @@ class RentalsToCome extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         toCome,
-        if (cancelled.hasError && !cancelled.isLoading)
-          Semantics(
-            liveRegion: true,
-            child: InlineBanner(
-              key: const ValueKey('rentals-cancelled-unread'),
-              icon: Icons.error_outline,
-              text: l10n.rentalsCancelledUnread,
-              actionLabel: l10n.commonRetry,
-              onAction: () => ref.invalidate(cancelledRentalsOnInvoiceProvider(workspaceId)),
-              actionKey: const ValueKey('rentals-cancelled-retry'),
-            ),
+        if (cancelled case AsyncError(:final error, isLoading: false)) ...[
+          Text(l10n.rentalsCancelledUnread, key: const ValueKey('rentals-cancelled-unread')),
+          ReadFailureBanner(
+            error: error,
+            onRetry: () => ref.invalidate(cancelledRentalsOnInvoiceProvider(workspaceId)),
+            retryKey: const ValueKey('rentals-cancelled-retry'),
           ),
+        ],
       ],
     );
   }
