@@ -45,6 +45,8 @@ class RentalCustomerField extends ConsumerWidget {
       commands: commands,
       business: (id: workspaceId, country: MoneyViewData.homeCountry(ref)),
       may: (
+        // a new customer is typed here, so there is nobody to hide while filming
+        change: true,
         capacity: MoneyViewData.mayIssueInvoices(ref),
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
