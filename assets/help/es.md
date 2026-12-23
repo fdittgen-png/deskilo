@@ -4641,15 +4641,15 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Conviene saber**
 
-- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
+- Hoy obtiene: sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 - Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. **Mostrar todo** lista cada función.
 - Nada cambia hasta **Guardar**; **Cancelar** lo deja todo como está. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - Una función aún no estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- El coworking propone sus plazas, y desactivar las plazas no borra nada: vuelva a activarlas y el plano y las reservas regresan.
+- El coworking no propone nada, y desactivar las plazas no borra nada: vuelva a activarlas y el plano y las reservas regresan.
 
-- **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.
-- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.
+- **Autónomo** es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública. Es un tipo propio: **Servicio** sigue como estaba.
+- **Tienda** es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el **tipo de tienda** — comestibles, panadería, carnicería, floristería o tienda de barrio: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active **Las mercancías se venden al peso** en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La venta en mostrador se propondrá cuando exista; las etiquetas RFID se ofrecen, nunca se proponen.
 - Me nombra el tipo que cada uno de sus negocios eligió, junto a su país y su moneda.
 
 **Véase también:** [Funciones](help:user.features.processes)
@@ -4872,6 +4872,22 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
+#### Un curso en el horario
+
+Un curso es una serie de sesiones que se reservan y se pagan como una sola cosa: seis lunes por la tarde por un solo precio, por ejemplo.
+
+1. Ofrezca el servicio como **Un curso** (vea [Ofrecido como sesión](help:user.money.services.session)).
+2. En **Horario**, toque **Añadir una clase a la semana** y elija ese servicio. El formulario pregunta entonces también por el curso.
+3. Rellene **Título del curso** y **Número de sesiones**.
+4. En **Precio de este curso**, escriba lo que cuesta el curso completo. Vacío, cuesta lo que cuesta su servicio.
+5. Ponga el día, la hora y el **Primer día**, y guarde.
+
+- El curso tiene una sesión por semana desde su primer día. Un día de cierre se salta: el curso conserva su número de sesiones.
+- El curso tiene al menos tantas sesiones como ya se dieron o están reservadas.
+- Un precio nuevo vale para quien reserve después. Quien ya reservó conserva el importe que aceptó.
+
+**Véase también:** [Reservar un curso](help:user.sessions.course) · [Lista de asistencia](help:user.sessions.roster)
+
 ### Bonos y membresías
 
 **Público:** Administrador/a · Propietario
@@ -4918,7 +4934,29 @@ Reserva una plaza en las clases de las próximas semanas (8, salvo que el negoci
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
 - **Cancelar la reserva** y **Salir de la lista** preguntan antes y nombran la clase; **Mantener mi plaza** no cambia nada.
 - Con un lector de pantalla, cada botón nombra su clase: su día, hora, sala y profesional.
-- Un curso se reserva entero: todas sus sesiones, o ninguna.
+- Un curso se reserva entero: todas sus sesiones, o ninguna ([Reservar un curso](help:user.sessions.course)).
+
+### Reservar un curso
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Reserva un curso como una sola cosa: un botón le da una plaza en cada fecha que queda, por un solo precio.
+
+**Pasos**
+
+1. Abra **Clases** y busque una sesión del curso. Su botón es **Reservar el curso**.
+2. Tóquelo. La ventana nombra el curso, cada fecha que queda y el precio del curso completo.
+3. Toque **Reservar el curso** en la ventana: se reservan todas las fechas. Un curso bajo solicitud ofrece **Pedir el curso**, que envía una sola solicitud para todas sus fechas.
+4. Para dejar el curso, toque **Cancelar el curso**.
+
+**Conviene saber**
+
+- Una sesión de un curso se reserva con el curso, no por separado. Cuando una fecha está completa, el mensaje la nombra y el curso no se reserva: hace falta plaza en cada fecha. Un curso no tiene lista de espera.
+- El precio se debe una vez, por el curso completo, y el estudio lo liquida con usted con una sola factura. Un bono no paga un curso. Si el curso ya empezó, reserva las fechas que quedan al precio completo.
+- Puede cancelar hasta el plazo de la primera sesión reservada con el curso: entonces no debe nada, y una factura ya emitida se abona. Después, la regla del negocio para las cancelaciones tardías decide sobre el importe completo; una vez empezada esa primera sesión, sus plazas siguientes quedan libres y el importe se mantiene.
+- Dejar una sola tarde libera su plaza esa tarde y no cambia ningún importe. Si el negocio cancela una tarde de varias, lo arregla con usted.
+
+**Véase también:** [Clases](help:user.sessions.booking) · [Pedir unirse a una clase](help:user.sessions.requests)
 
 ### Pedir unirse a una clase
 
@@ -4938,7 +4976,7 @@ A algunas clases se accede bajo solicitud: usted lo pide y el estudio acepta o r
 - Las solicitudes se cierran 24 horas antes del inicio, salvo que el negocio lo cambie (**Clases: cierre de solicitudes antes del inicio**); una solicitud aún en espera caduca entonces.
 - El mensaje tiene como máximo 280 caracteres, salvo que el negocio lo cambie (**Clases: longitud del mensaje de una solicitud**); con 0 no se ofrece mensaje.
 - Una solicitud no aceptada lo indica en la clase, con el motivo si se dio; puede volver a pedirlo.
-- Un curso se pide una vez, para todas sus sesiones.
+- Un curso se pide una vez, para todas sus sesiones, con **Pedir el curso** ([Reservar un curso](help:user.sessions.course)).
 - Si la respuesta no llega, envíe de nuevo: la solicitud nunca se envía dos veces.
 
 **Véase también:** [Clases](help:user.sessions.booking)
@@ -5079,7 +5117,8 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 - La palabra para las personas sigue el tipo de negocio (participantes, o clientes para una consulta o un salón) y se puede renombrar en **Vocabulario**.
 - Una persona sin reserva ocupa una plaza de la sesión, y la falta de un bono no detiene a nadie en la puerta: una clase de pago toma lo que la persona tiene y, si no hay nada que tomar, la plaza queda **pendiente**. Lo mismo ocurre cuando usted reserva una clase para otra persona. Quien reserva para sí o se añade a sí mismo necesita un bono, como antes, igual que toda persona que añada su asistente.
 - Quien gestiona la facturación o los servicios lee bajo cada nombre lo que ha pagado, **Bono · quedan 9** o **Suscripción**, o bien **Sin bono · 20,00 € IVA incluido pendiente**, y encima de las personas cuántas plazas están pendientes y por qué importe. Los demás no ven ningún importe ni nada sobre el pago. Una plaza pendiente se paga de tres maneras, en el menú de la fila en un teléfono: **Usar un bono** cuando la persona tiene uno, **Vender un bono**, cuya factura debe estar pagada antes de que el bono cuente, o **Cobrar esta clase**, que emite una sola factura de la clase a su precio con el IVA incluido y requiere el derecho de emitir facturas. Una plaza nunca se cobra dos veces. Anular la factura vuelve a dejar la plaza pendiente; un abono no. Una plaza cancelada a tiempo no debe nada, y una factura ya emitida por ella se abona; una cancelada tarde sin bono tampoco debe nada. Quien no vino debe la clase, salvo que sus reglas digan que una ausencia no cuesta nada. Las plazas reservadas antes de que la clase tuviera precio siguen siendo gratuitas.
-- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas.
+- Una plaza de un curso nombra el curso y su único importe, **Curso: Breathwork · 90,00 £ pendiente por el curso completo**. **Cobrar este curso** emite una sola factura del curso completo; liquidado desde una tarde, queda pagado en todas. Un bono no paga un curso. Un curso que alguien canceló y aún debe aparece debajo de las personas de su primera sesión, en **Cursos cancelados, aún pendientes**, y se cobra allí.
+- Quien gestiona la facturación y ve las listas de asistencia encuentra también las plazas pendientes en **Lo que le espera**: cuántas son y cuánto deben en total, con el IVA incluido, también las de días pasados. La línea abre la clase que lleva más tiempo esperando y desaparece cuando todas las plazas están pagadas. Un curso cuenta una vez, con su importe completo.
 - Un nuevo cliente se guarda solo con su nombre: sin inicio de sesión, sin suscripción, sin afiliación. Dos clientes con el mismo nombre siguen siendo dos personas: elija el encontrado antes de añadir uno nuevo.
 - Si se corta la conexión, toque de nuevo **Añadir y registrar la asistencia**: la persona nunca se añade dos veces.
 
@@ -5971,7 +6010,6 @@ Usted dirige más de una dirección y quiere que cada planta y cada miembro pert
 
 **Conviene saber**
 
-- **Sedes** no necesita plazas: un estudio o una tienda con una segunda dirección también la activa. Solo un negocio con plazas tiene niveles que elegir.
 - La sede predeterminada lleva la dirección del espacio. La sede de origen de un miembro es la dirección que figura en sus documentos.
 - **Eliminar esta sede** devuelve sus plantas y miembros a la sede predeterminada.
 - Una sede que es su propia entidad legal puede llevar su propio registro y número de IVA.
@@ -8931,12 +8969,11 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 **Conviene saber**
 
 - Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
-- **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
+- **Espacio de coworking** no propone nada: el espacio se queda como estaba.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
-- **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
-- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y, con **Citas**, una hora libre ([Citas](help:user.sessions.appointments)); también puede reservar para un cliente ([Reservar para un cliente](help:user.sessions.book-for-client)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](help:user.sessions.products)).
-- **Profesional independiente** y **Empresa de servicios** proponen además **Presupuestos de clientes** y **Seguimiento de servicios**. **Tienda** propone su stock, sus pedidos y su caja. La caja (**Tickets de caja**, **Sesiones de caja y cierre del día**) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja.
+- Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Un **Estudio**, una **Consulta** y un **Salón** proponen además **Clases y citas** y **Bonos de sesiones**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](help:user.money.services.session)).
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](help:user.sessions.booking)) y cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](help:user.sessions.timetable.course)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](help:user.sessions.products)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](help:user.workspace.settings.business-kind) · [Activar o desactivar procesos enteros](help:user.features.processes)
 
@@ -9756,7 +9793,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 
 | Función | Qué aporta a los miembros | Qué necesita | Quién la configura |
 |---|---|---|---|
-| **Sedes** | Varias direcciones, cada una con su propio registro, con o sin plazas. | Al menos una sede | Propietario |
+| **Sedes** | Varias direcciones, cada una con su propio registro. | Al menos una sede | Propietario |
 | **Eliminar espacios con historial** | Los propietarios pueden eliminar un puesto que tiene reservas pasadas. | | Nadie |
 | **Los administradores pueden bloquear sitios** | Asientos marcados como no reservables por mantenimiento. | | Propietario |
 | **Horario de trabajo** | La jornada laboral y la reserva por horas exactas. | | Propietario |

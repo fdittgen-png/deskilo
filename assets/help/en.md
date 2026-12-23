@@ -4641,15 +4641,15 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)) and, with **Appointments** on, a free time ([Appointments](help:user.sessions.appointments)); you can also book for a client ([Book for a client](help:user.sessions.book-for-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](help:user.sessions.products)).
+- Today you get: your services with prices, invoices, online payment, messages and your public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
-- Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
+- Coworking proposes nothing, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
-- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page. It is its own kind: **Service** stays as it was.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The counter sale is proposed when it exists; RFID tags are offered, never proposed.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](help:user.features.processes)
@@ -4872,6 +4872,22 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
+#### A course on the timetable
+
+A course is a run of sessions that people book and owe as one thing: six Monday evenings for one price, for example.
+
+1. Offer the service as **A course** (see [Offered as a session](help:user.money.services.session)).
+2. In **Timetable**, tap **Add a class to the week** and choose that service. The form then also asks for the course.
+3. Fill in the **Title of the course** and the **Number of sessions**.
+4. In **Price of this course**, write what the whole course costs. Left empty, it costs what its service costs.
+5. Set the day, the time and the **First day**, and save.
+
+- The course has one session a week from its first day. A closure day is stepped over: the course keeps its number of sessions.
+- The course has at least as many sessions as were held or are booked already.
+- A new price applies to whoever books from then on. Who has booked keeps the amount they agreed to.
+
+**See also:** [Book a course](help:user.sessions.course) · [Roster](help:user.sessions.roster)
+
 ### Passes and memberships
 
 **Audience:** Administrator · Owner
@@ -4918,7 +4934,29 @@ You book a place in the business's classes of the coming weeks (8 unless the bus
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - **Cancel booking** and **Leave the list** ask first and name the class; **Keep my place** changes nothing.
 - With a screen reader, each button names its class: its day, time, room and practitioner.
-- A course is booked whole: every one of its sessions, or none.
+- A course is booked whole: every one of its sessions, or none ([Book a course](help:user.sessions.course)).
+
+### Book a course
+
+**Audience:** Member · Administrator · Owner
+
+You book a course as one thing: one button gives you a place on every date to come, for one price.
+
+**Steps**
+
+1. Open **Classes** and find a session of the course. Its button is **Book the course**.
+2. Tap it. The sheet names the course, every date to come and the price of the whole course.
+3. Tap **Book the course** in the sheet: every date is booked. A course joined on request has **Ask for the course** instead, which sends one request for all its dates.
+4. To give the course up, tap **Cancel the course**.
+
+**Good to know**
+
+- A session of a course is booked with the course, not by itself. When one date is full, the message names it and the course is not booked: every date needs a place. A course has no waiting list.
+- The price is owed once, for the whole course, and the studio settles it with you by one invoice. A pass does not pay a course. When the course has begun already, you book the dates still to come at the full price.
+- You can cancel until the deadline of the first session booked with the course: then you owe nothing, and an invoice already issued is credited. After it, the business's rule for late cancellations decides about the whole amount; once that first session has begun, your places to come are freed and the amount stays.
+- Giving up one evening frees your place that evening and changes no amount. When the business calls off one evening of several, it settles that with you.
+
+**See also:** [Classes](help:user.sessions.booking) · [Ask to join a class](help:user.sessions.requests)
 
 ### Ask to join a class
 
@@ -4938,7 +4976,7 @@ Some classes are joined on request: you ask, and the studio accepts or declines.
 - Requests close 24 hours before the start unless the business changes it (**Classes: requests close before the start**); a request still waiting then lapses.
 - The message holds at most 280 characters unless the business changes it (**Classes: length of a request’s message**); at 0 no message is offered.
 - A request not accepted says so on the class, with the reason when one was given; you may ask again.
-- A course is asked for once, for all its sessions.
+- A course is asked for once, for all its sessions, with **Ask for the course** ([Book a course](help:user.sessions.course)).
 - If the answer does not arrive, send again: the request is never sent twice.
 
 **See also:** [Classes](help:user.sessions.booking)
@@ -5079,7 +5117,8 @@ The people booked into a class, who came and who did not: check them in as they 
 - The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 - A walk-in takes a place of the session, and a missing pass never stops anyone at the door: a priced class takes what the person holds, and with nothing to take the place stays **open**. The same holds when you book a class for somebody else. A person who books or walks in for themselves needs a pass, as before, and so does anyone your assistant adds.
 - Whoever manages the billing or the services reads what paid under each name, **Pass · 9 left** or **Membership**, or **No pass · €20.00 incl. VAT open**, and above the people how many places are open and for how much. Everybody else sees no amount and nothing about payment. An open place is settled in one of three ways, in the row's menu on a phone: **Use a pass** when the person holds one, **Sell a pass**, whose invoice must be paid before the pass counts, or **Charge this class**, which issues one invoice of the class at its price, VAT included, and needs the right to issue invoices. A place is never charged twice. Voiding the invoice opens the place again; a credit note does not. A place cancelled in time owes nothing, and an invoice already issued for it is credited; one cancelled late without a pass owes nothing either. Somebody who did not come owes the class unless your rules say that an absence costs nothing. Places booked before a class had a price stay free.
-- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled.
+- A place of a course names the course and its one amount, **Course: Breathwork · £90.00 open for the whole course**. **Charge this course** issues one invoice of the whole course; settled from one evening, it is paid on all of them. A pass does not pay a course. A course somebody cancelled and still owes stands below the people of its first session, under **Cancelled courses, still open**, and is charged there.
+- Whoever manages the billing and sees the rosters also finds the open places in **What needs you**: how many there are and what they owe together, VAT included, those of past days too. The line opens the class that has waited longest, and it is gone once every place is settled. A course counts once, with its whole amount.
 - A new client is kept with a name only: no sign-in, no subscription, no membership. Two clients of the same name stay two people, so pick the one found before you add a new one.
 - If the connection drops, tap **Add and check in** again: the person is never added twice.
 
@@ -5971,7 +6010,6 @@ You run more than one address, and want each level and member to belong to the r
 
 **Good to know**
 
-- **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
@@ -8931,12 +8969,11 @@ You want the app to match your business before you set anything up. The first st
 **Good to know**
 
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
-- **Coworking space** proposes its places and what its first day needs. What a business already has is not proposed again.
+- **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
-- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments**, **Session passes**, **Appointments** and **Session notices**; a studio **Classes on request** and **Room reservations** too. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)) and, with **Appointments** on, a free time ([Appointments](help:user.sessions.appointments)); you can also book for a client ([Book for a client](help:user.sessions.book-for-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](help:user.sessions.products)).
-- A **Freelancer** and a **Service business** also propose **Customer quotes** and **Service fulfilment**. A **Shop** proposes its stock, its orders and its till. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till.
+- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- A **Studio**, a **Practice** and a **Salon** also propose **Classes and appointments** and **Session passes**. A studio offers its services as classes first, a practice or a salon as appointments ([Offered as a session](help:user.money.services.session)).
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)) and whole courses, each with its title, its number of sessions and its price ([A course on the timetable](help:user.sessions.timetable.course)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 
@@ -9756,7 +9793,7 @@ You want one place that says, for the main features, what members get, what it n
 
 | Feature | What it adds for members | What it needs | Who configures |
 |---|---|---|---|
-| **Sites** | Several addresses, each with its own registration, with or without places. | At least one site | Owner |
+| **Sites** | Several addresses, each with its own registration. | At least one site | Owner |
 | **Delete spaces with history** | Owners can delete a place that has past bookings. | | Nobody |
 | **Admins can block seats** | Seats marked not reservable for maintenance. | | Owner |
 | **Working hours** | The working day and exact-hours booking. | | Owner |

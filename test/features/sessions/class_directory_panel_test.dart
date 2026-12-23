@@ -10,15 +10,21 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/routing/demo_withdrawals.dart';
 import 'package:deskilo/core/files/file_saver.dart';
+import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/ui/form_commit_controls.dart';
 import 'package:deskilo/features/money/providers/withdrawal_providers.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/sessions/presentation/class_directory_panel.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
@@ -49,8 +55,14 @@ class _Directory implements ClassDirectory {
     if (refuse case final error?) throw error;
   }
 
+  /// Thrown by every booking when set.
+  Exception? refuseBooking;
+
   @override
-  Future<void> reserve(String workspace, String id, String? cancel) async => calls.add('reserve $workspace $id $cancel');
+  Future<void> reserve(String workspace, String id, String? cancel) async {
+    calls.add('reserve $workspace $id $cancel');
+    if (refuseBooking case final error?) throw error;
+  }
 
   @override
   Future<ClassBuyOffer> offer(String workspace, String session) => throw UnimplementedError('buying is read in class_directory_buy_test.dart');
@@ -168,6 +180,42 @@ void main() {
     expect(_key('class-cancel-c1'), findsOneWidget);
     expect(_key('class-book-c1'), findsNothing);
   });
+
+  for (final size in const [Size(390, 844), Size(1200, 900)]) {
+  testWidgets('at ${size.width.toInt()}: a session of a course names the course and leads to it on Classes', (tester) async {
+    final directory = _Directory([ClassFeed(items: [_yoga()])])
+      ..refuseBooking = const PostgrestException(
+        message: 'booked with the course',
+        code: DkCode.dko08,
+        details: '{"reason": "course_only", "course": "Six evenings", "course_series_id": "series-1"}',
+      );
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, _) => const Scaffold(body: ClassDirectoryButton())),
+      GoRoute(path: Routes.sessionBooking, builder: (_, state) => Scaffold(body: Text('on Classes ${state.uri.query}'))),
+    ]);
+    addTearDown(router.dispose);
+    await pumpApp(tester, null, router: router, overrides: [
+      ...standardTestOverrides(),
+      withdrawalPortProvider.overrideWith((ref, workspace) => const DemoWithdrawals()),
+      classDirectoryProvider.overrideWith((ref, _) => directory),
+    ], size: size);
+    // the action is for the business the person is in now: it is read first, on the test's clock
+    final container = ProviderScope.containerOf(tester.element(find.byType(ClassDirectoryButton)));
+    final current = container.listen(currentWorkspaceProvider, (_, _) {});
+    await _frames(tester);
+    expect(current.read().value?.id, 'ws-1');
+    await tester.tap(_key('discover-classes'));
+    await _frames(tester);
+    await tester.tap(_key('class-book-c1'));
+    await _frames(tester);
+    expect(find.text('This session is booked with the course: Six evenings.'), findsOneWidget);
+    expect(find.text('See the course'), findsOneWidget);
+    await tester.tap(_key('class-ask-c1'));
+    await _frames(tester);
+    expect(_key('class-book-c1'), findsNothing, reason: 'the window is closed');
+    expect(find.text('on Classes session=c1'), findsOneWidget);
+  });
+  }
 
   // #3634 -- the confirmation is the server's answer read back: the business, the time in its zone (named) and the free
   // cancellation; "Add to my calendar" hands out the booked class's file

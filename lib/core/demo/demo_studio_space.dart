@@ -18,6 +18,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_calendar_seed.dart';
 import 'seed/demo_session_seed.dart' show seedStudioRoomHire;
 import 'seed/demo_space_seed.dart' show seedStudioClosure;
+import 'seed/demo_studio_course.dart' show seedStudioCourseInvoice;
 import 'seed/demo_studio_seed.dart';
 
 class DemoStudioData with DemoOwnStores {
@@ -62,8 +63,10 @@ class DemoStudioData with DemoOwnStores {
       ..clear()
       ..addAll(demoBrightonClasses)
       ..addAll(demoBrightonAppointments)
+      ..add(demoBrightonCourse)
       ..add(demoBrightonRoomHire);
     seedStudioRoomHire(money, now); // the rooms Emil hired last month, on one invoice
+    seedStudioCourseInvoice(money, now); // Ellie's place in the course
     seedStudioClosure(space, now);
     money.accountQueries.statementSource = demoStatementSource(
       space,

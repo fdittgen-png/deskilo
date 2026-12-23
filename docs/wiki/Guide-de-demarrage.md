@@ -85,12 +85,11 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 **Bon à savoir**
 
 - Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
-- **Espace de coworking** propose ses places et ce qu’il faut pour son premier jour. Ce qu’une activité a déjà n’est pas proposé de nouveau.
+- **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
-- Chaque genre reçoit ce qu’il faut pour son premier jour : les prestations avec leurs catégories et leurs prix, **Clients facturés**, les factures du mois et **Factures ponctuelles**, **Avoirs sur factures**, **Gestion de la TVA**, **Achats** et **Fournitures via les dépenses**. **Studio**, **Cabinet**, **Salon** et **Entreprise de services** reçoivent aussi le paiement en ligne, les messages et une page publique.
-- **Studio**, **Cabinet** et **Salon** proposent aussi **Cours et rendez-vous**, **Cartes de séances**, **Rendez-vous** et **Avis de séance** ; un studio, en plus, **Cours sur demande** et **Réservations de salles**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
-- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)) et, avec **Rendez-vous**, une heure libre ([Rendez-vous](Guide-utilisateur#prendre-rendez-vous)) ; vous pouvez aussi réserver pour un client ([Réserver pour un client](Guide-utilisateur#réserver-pour-un-client)). Avec **Cartes de séances**, vous vendez les cartes, les essais et les séances uniques avec leur facture ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)).
-- **Indépendant·e** et **Entreprise de services** proposent aussi **Devis clients** et **Suivi des prestations**. **Commerce** propose son stock, ses commandes et sa caisse. La caisse (**Tickets de caisse**, **Sessions de caisse et clôture de journée**) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse.
+- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Un **Studio**, un **Cabinet** et un **Salon** proposent aussi **Cours et rendez-vous** et **Cartes de séances**. Un studio propose ses prestations d’abord en cours collectifs, un cabinet ou un salon en rendez-vous ([Proposée en séance](Guide-utilisateur#proposée-en-séance)).
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)) et des cycles entiers, chacun avec son titre, son nombre de séances et son prix ([Un cycle dans l’emploi du temps](Guide-utilisateur#un-cycle-dans-lemploi-du-temps)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](Guide-utilisateur#quel-genre-dactivité-est-ce) · [Activer et désactiver des fonctions](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
 
@@ -942,7 +941,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 
 | Fonctionnalité | Ce qu’elle apporte aux membres | Ce qu’il faut | Qui configure |
 |---|---|---|---|
-| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement, avec ou sans places. | Au moins un site | Propriétaire |
+| **Sites** | Plusieurs adresses, chacune avec son propre enregistrement. | Au moins un site | Propriétaire |
 | **Supprimer des espaces avec historique** | Les propriétaires peuvent supprimer un lieu qui a des réservations passées. | | Personne |
 | **Les admins peuvent bloquer des places** | Des places marquées non réservables pour maintenance. | | Propriétaire |
 | **Horaires de travail** | La journée de travail et la réservation à l’heure exacte. | | Propriétaire |
