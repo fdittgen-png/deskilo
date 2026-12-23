@@ -77838,11 +77838,11 @@ abstract class AppLocalizations {
   /// **'This rental lasts longer than the time until its next date. Choose a shorter length, or repeat it less often.'**
   String get spaceRentalRepeatOverlap;
 
-  /// Problem under Last day: the repeat holds more dates than one request books
+  /// Problem under Last day: the repeat holds more dates than one request books. The count arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'At most {count} dates can be rented at once. Choose an earlier last day.'**
-  String spaceRentalRepeatTooMany(int count);
+  String spaceRentalRepeatTooMany(String count);
 
   /// Field beside Repeats: the last day a repeated rental may fall on
   ///

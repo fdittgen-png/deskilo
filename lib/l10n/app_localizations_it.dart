@@ -50302,7 +50302,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo affitto dura più del tempo fino alla data successiva. Scelga una durata più breve o lo ripeta meno spesso.';
 
   @override
-  String spaceRentalRepeatTooMany(int count) {
+  String spaceRentalRepeatTooMany(String count) {
     return 'Si possono affittare al massimo $count date in una volta. Scelga un ultimo giorno più vicino.';
   }
 

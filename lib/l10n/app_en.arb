@@ -65011,10 +65011,10 @@
   },
   "spaceRentalRepeatTooMany": "At most {count} dates can be rented at once. Choose an earlier last day.",
   "@spaceRentalRepeatTooMany": {
-    "description": "Problem under Last day: the repeat holds more dates than one request books",
+    "description": "Problem under Last day: the repeat holds more dates than one request books. The count arrives formatted.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

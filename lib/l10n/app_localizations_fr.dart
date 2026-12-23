@@ -50452,7 +50452,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette location dure plus longtemps que l’intervalle jusqu’à la date suivante. Choisissez une durée plus courte ou une répétition moins fréquente.';
 
   @override
-  String spaceRentalRepeatTooMany(int count) {
+  String spaceRentalRepeatTooMany(String count) {
     return '$count dates au plus peuvent être louées en une fois. Choisissez un dernier jour plus proche.';
   }
 

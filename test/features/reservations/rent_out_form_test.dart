@@ -284,7 +284,7 @@ void main() {
     expect(find.text(_en.spaceRentalDatesWait), findsOneWidget);
     await tester.enterText(_key('space-rent-out-repeat-until'), '07/14/2027');
     await _tap(tester, 'space-rent-out-confirm');
-    expect(find.text(_en.spaceRentalRepeatTooMany(60)), findsWidgets);
+    expect(find.text(_en.spaceRentalRepeatTooMany('60')), findsWidgets);
     expect(page.rentals.rentals, isEmpty);
   });
 

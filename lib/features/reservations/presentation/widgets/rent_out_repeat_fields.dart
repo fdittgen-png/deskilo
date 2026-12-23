@@ -28,7 +28,7 @@ const rentOutUntilDayKey = 'repeat-until';
 /// The words of [problem] of a repeat.
 String rentalSeriesProblemText(AppLocalizations l10n, RentalSeriesProblem problem) => switch (problem) {
   RentalSeriesProblem.untilBeforeStart => l10n.spaceRentalRepeatBeforeStart,
-  RentalSeriesProblem.tooMany => l10n.spaceRentalRepeatTooMany(maxRentalSeriesDates),
+  RentalSeriesProblem.tooMany => l10n.spaceRentalRepeatTooMany('$maxRentalSeriesDates'),
   RentalSeriesProblem.overlap => l10n.spaceRentalRepeatOverlap,
   RentalSeriesProblem.noTime => l10n.spaceRentalEndNotAfterStart,
 };
