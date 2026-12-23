@@ -11,6 +11,7 @@ import '../demo_money.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
 
+/// Refuses as the server does, with its [code] and [details].
 Never _refuse(String message, String code, [String? details]) =>
     throw PostgrestException(message: message, code: code, details: details);
 

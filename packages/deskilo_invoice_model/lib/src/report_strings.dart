@@ -84,12 +84,12 @@ class ReportStrings {
   String supplementOf(String name, String label) =>
       nameDashLabel.replaceAll('{name}', name).replaceAll('{label}', label);
 
-  /// The l10n bundle's locale — `en`, `fr` — for the month NAMES; null
-  /// (no bundle) renders with intl's default, as the builders always did.
   /// The line a credit note says its recorded reason with: a reason of the
   /// app's list in the words of the document's language, own words as written.
   final String Function(String reason) correctionReasonLine;
 
+  /// The l10n bundle's locale — `en`, `fr` — for the month NAMES; null
+  /// (no bundle) renders with intl's default, as the builders always did.
   final String? localeName;
 
   /// The widget tree's locale for dates and month labels; null renders

@@ -11487,10 +11487,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get creditGoodsLabel => 'Où vont les marchandises ?';
 
   @override
-  String get creditGoodsOrigin => 'De retour à leur place';
+  String get creditGoodsOrigin => 'Retour à leur emplacement';
 
   @override
-  String get creditGoodsPlace => 'Une autre place';
+  String get creditGoodsPlace => 'Un autre emplacement';
 
   @override
   String get creditMoveAction => 'Déplacer vers un autre membre';
@@ -11580,7 +11580,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get creditRefusedApproval =>
-      'Une deuxième personne doit d’abord approuver ce remboursement.';
+      'Une seconde personne doit d’abord valider ce remboursement.';
 
   @override
   String get creditRefusedBeyond =>
@@ -11612,7 +11612,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get creditRefusedWaits =>
-      'Un remboursement de cet avoir attend déjà une approbation, ou tout est remboursé.';
+      'Un remboursement de cet avoir attend déjà une validation, ou tout est remboursé.';
 
   @override
   String get creditRefusedWay => 'Choisissez comment l’argent est remboursé.';

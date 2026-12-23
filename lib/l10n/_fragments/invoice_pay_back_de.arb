@@ -1,7 +1,7 @@
 {
   "payBackAction": "Zurückzahlen",
   "payBackTitle": "Gutschrift {number} zurückzahlen",
-  "payBackIntro": "Der Betrieb schuldet dem Kunden {amount} aus dieser Gutschrift.",
+  "payBackIntro": "Das Unternehmen schuldet dem Kunden {amount} aus dieser Gutschrift.",
   "payBackAmount": "Betrag",
   "payBackAmountHelp": "Alles oder ein Teil",
   "payBackDay": "Tag",

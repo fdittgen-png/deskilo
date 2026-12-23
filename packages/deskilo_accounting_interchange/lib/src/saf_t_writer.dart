@@ -458,6 +458,7 @@ class SafTWriter {
     });
   }
 
+  /// The payments, one per day money moved.
   void payments() {
     builder.element('Payments', nest: () {
       tag('NumberOfEntries', '${moved.length}');
@@ -467,6 +468,7 @@ class SafTWriter {
     });
   }
 
+  /// One payment.
   void payment(({Invoice invoice, String by, MoneyMove money}) entry) {
     builder.element('Payment', nest: () {
       tag('PaymentRefNo', entry.invoice.number);

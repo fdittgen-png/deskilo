@@ -6064,8 +6064,8 @@
   "creditCheckTitle": "Vérifier l’avoir pour {number}",
   "creditGoodsCustomer": "Le client les garde",
   "creditGoodsLabel": "Où vont les marchandises ?",
-  "creditGoodsOrigin": "De retour à leur place",
-  "creditGoodsPlace": "Une autre place",
+  "creditGoodsOrigin": "Retour à leur emplacement",
+  "creditGoodsPlace": "Un autre emplacement",
   "creditMoveAction": "Déplacer vers un autre membre",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6122,7 +6122,7 @@
   "creditReasonPrinted": "Motif de l’avoir : {reason}",
   "creditReasonWrongItem": "Mauvais article",
   "creditRefusedAmount": "Saisissez un montant supérieur à zéro.",
-  "creditRefusedApproval": "Une deuxième personne doit d’abord approuver ce remboursement.",
+  "creditRefusedApproval": "Une seconde personne doit d’abord valider ce remboursement.",
   "creditRefusedBeyond": "C’est plus que ce qui reste à rembourser. Vérifiez à nouveau le montant.",
   "creditRefusedClosed": "Ce jour se trouve dans une période clôturée des comptes. Choisissez un jour de la période ouverte.",
   "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
@@ -6130,7 +6130,7 @@
   "creditRefusedGoods": "Choisissez où vont les marchandises.",
   "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
   "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
-  "creditRefusedWaits": "Un remboursement de cet avoir attend déjà une approbation, ou tout est remboursé.",
+  "creditRefusedWaits": "Un remboursement de cet avoir attend déjà une validation, ou tout est remboursé.",
   "creditRefusedWay": "Choisissez comment l’argent est remboursé.",
   "creditStoryCredited": "Avoir {number} : {amount}",
   "creditStoryInvoice": "Pour la facture {number}",

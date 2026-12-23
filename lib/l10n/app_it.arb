@@ -6064,8 +6064,8 @@
   "creditCheckTitle": "Controllare la nota di credito per {number}",
   "creditGoodsCustomer": "Il cliente la tiene",
   "creditGoodsLabel": "Dove va la merce?",
-  "creditGoodsOrigin": "Di nuovo al suo posto",
-  "creditGoodsPlace": "Un altro posto",
+  "creditGoodsOrigin": "Di nuovo alla sua ubicazione",
+  "creditGoodsPlace": "Un’altra ubicazione",
   "creditMoveAction": "Sposta a un altro membro",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6128,7 +6128,7 @@
   "creditRefusedDayBefore": "Il giorno del rimborso non può precedere la nota di credito.",
   "creditRefusedDayFuture": "Il giorno del rimborso non può essere nel futuro.",
   "creditRefusedGoods": "Scelga dove va la merce.",
-  "creditRefusedPlace": "Questo posto non accetta merce. Scelga un altro posto attivo del Suo magazzino.",
+  "creditRefusedPlace": "Questa ubicazione non accetta merce. Scelga un’altra ubicazione attiva del Suo magazzino.",
   "creditRefusedReasonLong": "Il motivo è troppo lungo. Usi al massimo {max} caratteri.",
   "creditRefusedWaits": "Un rimborso di questa nota di credito attende già l’approvazione, oppure tutto è rimborsato.",
   "creditRefusedWay": "Scelga come viene rimborsato il denaro.",

@@ -274,16 +274,18 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     return took;
   }
 
-  /// #4558 -- what a credit note gives back comes from the customer into the main store, linked to the credit note.
+  /// The name of the main store, which sales leave from.
   @override
   String get soldFrom => _config.placeMap[DemoStockPlace.main]!.name;
 
+  /// Whether [placeId] is an active, real place.
   @override
   bool takesGoods(String? placeId) => switch (_config.placeMap[placeId]) {
     final place? => place.active && !place.virtual,
     null => false,
   };
 
+  /// What a credit note gives back goes from the customer to [to], or to the main store, linked to the credit note.
   @override
   Future<void> returnOnCredit(
     String creditId,

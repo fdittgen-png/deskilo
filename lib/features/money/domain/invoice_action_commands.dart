@@ -20,7 +20,7 @@ abstract interface class InvoiceActionCommands {
     String reason = '',
   });
 
-  /// Settles the NEGATIVE invoice [invoiceId] — a credit note the workspace
+  /// Settles the NEGATIVE invoice [invoiceId] — a credit note the business
   /// pays — through the refund policy: [amountCents] of it (null: all that is
   /// still to be paid back) on the calendar day [day] (null: today), the way
   /// [way]. [RefundWay.credit] pays nothing out and keeps the part for the

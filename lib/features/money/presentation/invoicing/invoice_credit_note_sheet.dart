@@ -123,8 +123,10 @@ class InvoiceCreditNoteSheet {
   /// The key of the person's own reason among the fields.
   static const _note = 'note';
 
+  /// The commands of the open step.
   CreditNoteIssuance get _issuance => _step.read(creditNoteIssuanceProvider);
 
+  /// Whether a line is about goods.
   bool get _hasGoods => lines.any(
     (l) => (l.line.commercial! as CommercialLineV1).supply == CommercialSupply.goods,
   );
@@ -189,6 +191,7 @@ class InvoiceCreditNoteSheet {
     ),
   );
 
+  /// What is wrong with the entries, by field.
   Map<String, String> validate() {
     choices.note = _fields[_note].text;
     final missing = choices.problems(withGoods: _hasGoods);
@@ -226,6 +229,7 @@ class InvoiceCreditNoteSheet {
     return _readFigures();
   }
 
+  /// Where the goods go; null without goods.
   CreditNoteGoods? get _goods => _hasGoods ? choices.goods : null;
 
   /// Reads the figures of the entries into [_figures]; the sentence to show

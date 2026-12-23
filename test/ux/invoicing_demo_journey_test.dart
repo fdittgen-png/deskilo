@@ -11,7 +11,7 @@
 //   * match the transfer received: Review, the customer's Match, Assign,
 //     Confirm;
 //   * pay out the credit note: Review, the customer, the credit note, Pay
-//     the refund, Confirm — and the home reads "You are all caught up."
+//     back, Pay back in the form — and the home reads "You are all caught up."
 // After each step the figures agree: the owed card moves by exactly the
 // amount the step acted on and nothing else moves, and what the step did is
 // in the Demo's books once. A tap is a press that does the step's work;

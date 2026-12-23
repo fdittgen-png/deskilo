@@ -179,7 +179,7 @@ class _PlaceField extends ConsumerWidget {
   Widget _field(BuildContext context, Map<String, String> places) => AppDropdownField<String>(
     key: const ValueKey('invoice-credit-place'),
     fieldKey: creditPlaceField,
-    label: context.l10n.guestPassSeat,
+    label: context.l10n.stockPlaceEditTitle,
     hint: context.l10n.stockRequiredPlace,
     value: chosen,
     itemKey: (id) => ValueKey('invoice-credit-place-$id'),

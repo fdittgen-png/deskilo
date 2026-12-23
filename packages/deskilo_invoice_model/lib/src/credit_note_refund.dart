@@ -50,7 +50,7 @@ class CreditNoteRefund {
   /// The day of the part, as an instant of the business's day.
   final DateTime paidAt;
 
-  /// Null on a part recorded before anybody was asked for its way.
+  /// Null on a part whose way is not known.
   final RefundWay? way;
   final String note;
 

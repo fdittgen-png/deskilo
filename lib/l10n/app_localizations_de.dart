@@ -11471,10 +11471,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get creditGoodsLabel => 'Wohin geht die Ware?';
 
   @override
-  String get creditGoodsOrigin => 'Zurück an ihren Platz';
+  String get creditGoodsOrigin => 'Zurück an ihren Lagerort';
 
   @override
-  String get creditGoodsPlace => 'Anderer Platz';
+  String get creditGoodsPlace => 'Anderer Lagerort';
 
   @override
   String get creditMoveAction => 'Zu einem anderen Mitglied verschieben';
@@ -11565,7 +11565,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get creditRefusedApproval =>
-      'Eine zweite Person muss diese Auszahlung zuerst genehmigen.';
+      'Eine zweite Person muss diese Rückzahlung zuerst freigeben.';
 
   @override
   String get creditRefusedBeyond =>
@@ -11577,18 +11577,18 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get creditRefusedDayBefore =>
-      'Der Tag der Auszahlung darf nicht vor der Gutschrift liegen.';
+      'Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.';
 
   @override
   String get creditRefusedDayFuture =>
-      'Der Tag der Auszahlung darf nicht in der Zukunft liegen.';
+      'Der Tag der Rückzahlung darf nicht in der Zukunft liegen.';
 
   @override
   String get creditRefusedGoods => 'Wählen Sie, wohin die Ware geht.';
 
   @override
   String get creditRefusedPlace =>
-      'Dieser Platz nimmt keine Ware auf. Wählen Sie einen anderen aktiven Platz Ihres Lagers.';
+      'Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.';
 
   @override
   String creditRefusedReasonLong(int max) {
@@ -11597,7 +11597,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get creditRefusedWaits =>
-      'Eine Auszahlung dieser Gutschrift wartet bereits auf Genehmigung, oder alles ist zurückgezahlt.';
+      'Eine Rückzahlung dieser Gutschrift wartet bereits auf die Freigabe, oder alles ist zurückgezahlt.';
 
   @override
   String get creditRefusedWay => 'Wählen Sie, wie das Geld zurückgezahlt wird.';
@@ -33875,7 +33875,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String payBackIntro(String amount) {
-    return 'Der Betrieb schuldet dem Kunden $amount aus dieser Gutschrift.';
+    return 'Das Unternehmen schuldet dem Kunden $amount aus dieser Gutschrift.';
   }
 
   @override

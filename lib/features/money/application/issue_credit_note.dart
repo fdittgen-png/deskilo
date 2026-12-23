@@ -35,6 +35,7 @@ final class CreditNoteAttempt {
   final CreditNoteGoods? goods;
 }
 
+/// Previews and issues credit notes, and looks for a lost answer.
 class CreditNoteIssuance {
   const CreditNoteIssuance(this._commands, this._queries);
 
