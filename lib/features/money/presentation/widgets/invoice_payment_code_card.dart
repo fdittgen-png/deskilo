@@ -38,7 +38,7 @@ class InvoicePaymentCodeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(recordingPrivacyProvider)) return const SizedBox.shrink();
-    final all = ref.watch(invoicesProvider);
+    final all = ref.watch(shownInvoicesProvider);
     // The invoice as the archive holds it now: it may have been voided or regrouped since the page opened.
     final live = all.settled?.where((i) => i.id == invoice.id).firstOrNull ?? invoice;
     final owed = knownBalanceOf(live, all, ref.watch(invoiceMatchesProvider));
