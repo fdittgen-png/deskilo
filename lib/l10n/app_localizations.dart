@@ -97404,7 +97404,7 @@ abstract class AppLocalizations {
   /// Shown as a text in wizard steps payments (money).
   ///
   /// In en, this message translates to:
-  /// **'A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.'**
+  /// **'A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.'**
   String get wizardCloseHint;
 
   /// Shown as a text in wizard steps payments (money).

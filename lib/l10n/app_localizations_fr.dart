@@ -63088,7 +63088,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Un membre avec plusieurs factures ouvertes peut n\'en payer QU\'UNE ; le reste d\'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.';
+      'Un client avec plusieurs factures ouvertes peut n\'en payer QU\'UNE ; le reste d\'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.';
 
   @override
   String get wizardCloseNone => 'Rien à regrouper, abandonner ou rembourser.';

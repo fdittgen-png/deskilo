@@ -34751,7 +34751,7 @@
   "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
   "withdrawalsTitle": "Avis de rétractation",
   "wizardBack": "Retour",
-  "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
+  "wizardCloseHint": "Un client avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",
   "wizardFinish": "Terminer",
   "wizardIssueAll": "{count, plural, one{Émettre {count} facture} other{Émettre {count} factures}}",

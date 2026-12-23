@@ -34751,7 +34751,7 @@
   "withdrawalsIntro": "Avvisi sugli abbonamenti acquistati online. I rimborsi avvengono fuori dall’app; indichi qui che cosa ne è stato della somma.",
   "withdrawalsTitle": "Avvisi di recesso",
   "wizardBack": "Indietro",
-  "wizardCloseHint": "Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
+  "wizardCloseHint": "Un cliente con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.",
   "wizardCloseNone": "Niente da raggruppare, stralciare o rimborsare.",
   "wizardFinish": "Fine",
   "wizardIssueAll": "{count, plural, one{Emetti 1 fattura} other{Emetti {count} fatture}}",

@@ -34751,7 +34751,7 @@
   "withdrawalsIntro": "Avisos sobre bonos comprados en línea. Los reembolsos se pagan fuera de la aplicación; indique aquí qué pasó con el dinero.",
   "withdrawalsTitle": "Avisos de desistimiento",
   "wizardBack": "Atrás",
-  "wizardCloseHint": "Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
+  "wizardCloseHint": "Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.",
   "wizardCloseNone": "Nada que reagrupar, anular o reembolsar.",
   "wizardFinish": "Terminar",
   "wizardIssueAll": "{count, plural, one{Emitir 1 factura} other{Emitir {count} facturas}}",

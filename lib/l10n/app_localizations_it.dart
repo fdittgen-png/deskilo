@@ -62910,7 +62910,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Un membro con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.';
+      'Un cliente con più fatture aperte può pagarne UNA; a una fattura pagata in parte si può stralciare il resto; una nota di credito viene rimborsata. Ognuna passa dalla convalida.';
 
   @override
   String get wizardCloseNone =>

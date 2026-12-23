@@ -62795,7 +62795,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.';
+      'Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.';
 
   @override
   String get wizardCloseNone => 'Nada que reagrupar, anular o reembolsar.';

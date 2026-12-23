@@ -81430,7 +81430,7 @@
   "@wizardBack": {
     "description": "Shown as a button or chip label in wizard scaffold (core)."
   },
-  "wizardCloseHint": "A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
+  "wizardCloseHint": "A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.",
   "@wizardCloseHint": {
     "description": "Shown as a text in wizard steps payments (money)."
   },

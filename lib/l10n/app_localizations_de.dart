@@ -63010,7 +63010,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.';
+      'Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.';
 
   @override
   String get wizardCloseNone =>
