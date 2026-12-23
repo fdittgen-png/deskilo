@@ -10647,6 +10647,7 @@ Map<String, _Getter> _part18() => {
   'itemGroupSupply': (l) => l.itemGroupSupply,
   'itemGroupSupplyGeneral': (l) => l.itemGroupSupplyGeneral,
   'journeyHowWorkspaceLabel': (l) => l.journeyHowWorkspaceLabel,
+  'kioskBookedWaits': (l) => l.kioskBookedWaits,
   'kioskEnrolTrust': (l) => l.kioskEnrolTrust,
   'kioskNfcOff': (l) => l.kioskNfcOff,
   'lateDepositRefunded': (l) => l.lateDepositRefunded,

@@ -35672,6 +35672,10 @@
       }
     }
   },
+  "kioskBookedWaits": "Booked. The business still decides about it.",
+  "@kioskBookedWaits": {
+    "description": "On the tablet's receipt after a whole level was booked that waits for a decision of the business"
+  },
   "kioskCheckIn": "Check in",
   "@kioskCheckIn": {
     "description": "Kiosk seat action: walk-up check-in (or into an existing reservation)"

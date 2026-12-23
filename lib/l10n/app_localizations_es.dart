@@ -27250,6 +27250,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get kioskBookedWaits => 'Reservado. La empresa aún debe decidirlo.';
+
+  @override
   String get kioskCheckIn => 'Registrarse';
 
   @override

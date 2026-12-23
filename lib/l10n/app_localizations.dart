@@ -41655,6 +41655,12 @@ abstract class AppLocalizations {
   /// **'Held by {name} — you can message them from the app on your phone.'**
   String kioskBlockedContactHint(String name);
 
+  /// On the tablet's receipt after a whole level was booked that waits for a decision of the business
+  ///
+  /// In en, this message translates to:
+  /// **'Booked. The business still decides about it.'**
+  String get kioskBookedWaits;
+
   /// Kiosk seat action: walk-up check-in (or into an existing reservation)
   ///
   /// In en, this message translates to:

@@ -27338,6 +27338,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get kioskBookedWaits =>
+      'Gebucht. Das Unternehmen entscheidet noch darüber.';
+
+  @override
   String get kioskCheckIn => 'Einchecken';
 
   @override

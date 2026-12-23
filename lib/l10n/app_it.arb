@@ -15222,6 +15222,7 @@
     }
   },
   "kioskBlockedContactHint": "Occupato da {name} — può scrivergli dall'app sul suo telefono.",
+  "kioskBookedWaits": "Prenotato. L'azienda deve ancora decidere.",
   "kioskCheckIn": "Check-in",
   "kioskCheckInRightAway": "Check-in immediato",
   "@kioskCheckInRightAway": {
