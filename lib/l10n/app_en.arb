@@ -59917,6 +59917,10 @@
   "@sessionRoomHireInvoiceOpen": {
     "description": "button: open the invoice a hired room is on"
   },
+  "sessionRoomHireInvoiced": "This reservation is on an invoice.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
+  },
   "sessionRoomHireLateNow": "It is too late to cancel free: cancelling costs {percent} of the price.",
   "@sessionRoomHireLateNow": {
     "description": "the moment to cancel a room for nothing has passed; what cancelling it costs now",
@@ -59964,6 +59968,10 @@
   "sessionRoomHoldsMine": "My rooms this week",
   "@sessionRoomHoldsMine": {
     "description": "the day page, one’s own: the heading over the rooms the reader holds this week"
+  },
+  "sessionRoomHoldsNone": "No room is reserved on this day.",
+  "@sessionRoomHoldsNone": {
+    "description": "whoever invoices the rooms hired: no room is reserved on the day chosen"
   },
   "sessionRoomHoldsTitle": "Rooms reserved",
   "@sessionRoomHoldsTitle": {

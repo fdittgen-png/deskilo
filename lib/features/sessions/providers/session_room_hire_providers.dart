@@ -7,8 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../money/providers/money_providers.dart' show invoiceQueriesProvider;
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
-import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
+import '../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../application/session_room_hire_commands.dart';
 import '../data/supabase_session_room_hire.dart';
 import '../domain/session_resources.dart' show SessionRoom;
@@ -30,6 +31,12 @@ final sessionRoomHireCommandsProvider = Provider<SessionRoomHireCommands>(
 /// Whether practitioners pay for the rooms they reserve for their own work in the business the app works in.
 final roomsHiredOutProvider = Provider<bool>(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionRoomHire),
+);
+
+/// Whether the caller finds the hired rooms to invoice them: rooms are hired out here and they issue invoices. The server
+/// names them those rooms and no other.
+final invoicesRoomHireProvider = Provider<bool>(
+  (ref) => ref.watch(roomsHiredOutProvider) && ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
 );
 
 /// What a reservation would cost. A refusal is an answer, not a failure to try again: it is said at once.

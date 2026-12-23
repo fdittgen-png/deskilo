@@ -11,9 +11,10 @@
 -- Nobody writes the table directly; whoever may only see the room reads that it is taken, not for whom. An assistant is
 -- refused the commands and reserves for its person through reserve_room, once the person confirmed it. With the feature
 -- off nobody reserves, and what is reserved still holds and can be cancelled. For a time asked about, each room says
--- whether it is free, or why not in the words a reservation would meet. Rolled back.
+-- whether it is free, or why not in the words a reservation would meet. Whoever only issues invoices reads the rooms hired, with
+-- the state of the hire and no more. Rolled back.
 begin;
-select plan(144);
+select plan(153);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009511' || lpad(n::text, 4, '0'))::uuid;
@@ -468,6 +469,68 @@ select is((select count(*)::int from pg_proc p cross join unnest(array['anon', '
               and p.proname in ('session_room_taken', 'session_room_takers', 'session_room_reserve_core', 'session_room_reservation_release',
                                 'session_room_reservation_of', 'mcp_op_reserve_room', 'mcp_target_reserve_room')), 0,
   'no client calls what the commands are made of');
+
+-- ── what whoever only issues invoices reads ───────────────────────────────────────────────────────────────────────
+-- day 29: 9401 to 9403 are hired (to come, owed, invoiced), 9404 is for his own work and costs nothing, 9405 is for the business,
+-- 9406 is hired and still waits for an approval
+do $$ begin
+  perform pg_temp.reserve(1, 9401, 401, 'own_work', 29, '09:00', '10:00', 501, 'Private');
+  perform pg_temp.reserve(1, 9402, 401, 'own_work', 29, '11:00', '12:00', 501, 'Private');
+  perform pg_temp.reserve(1, 9403, 401, 'own_work', 29, '13:00', '14:00', 501, 'Private');
+  perform pg_temp.reserve(1, 9404, 401, 'own_work', 29, '15:00', '16:00', 501, 'Private');
+  perform pg_temp.reserve(1, 9405, 402, 'business', 29, '16:00', '17:00', 501, 'Private');
+  perform pg_temp.reserve(2, 9406, 403, 'own_work', 29, '17:00', '18:00');
+end $$;
+insert into public.session_room_hires (workspace_id, reservation_id, practitioner_id, room_id, starts_at, ends_at, owner_kind, unit, mode,
+                                       units, unit_price_minor, amount_minor, currency, cancel_until, late_share_percent)
+select x.workspace_id, x.id, x.practitioner_id, x.room_id, x.starts_at, x.ends_at, 'session_room', 'hour', 'per_unit', 1, 2400, 2400, 'EUR', x.starts_at, 50
+  from public.session_room_reservations x where x.id in (pg_temp.rid(9401), pg_temp.rid(9402), pg_temp.rid(9403), pg_temp.rid(9406));
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature)
+values (pg_temp.u(801), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'R-1', 'Room hire', '[]', 2400, 'EUR', 'Emil', 'Studio Rooms', 'Owner', 'sig');
+insert into public.session_room_hire_charges (workspace_id, reservation_id, kind, service_date, description, unit, units, unit_price_minor,
+                                              amount_minor, currency, invoice_id)
+values (pg_temp.u(101), pg_temp.rid(9402), 'hire', current_date, 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', null),
+       (pg_temp.u(101), pg_temp.rid(9403), 'hire', current_date, 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', pg_temp.u(801));
+-- another business, where the stranger issues the invoices
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions)
+select pg_temp.u(102), 'Studio Next Door', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(6), 'dev', f.flags, '{"member": ["issueInvoices"]}'
+  from (select '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "services": true, "sessions": true,
+                 "sessionRoomReservations": true, "sessionRoomHire": true}'::jsonb as flags) f;
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(301), pg_temp.u(102), pg_temp.u(5), false, false, 'active', '2026-01-01');
+update public.workspaces set role_permissions = '{"member": ["issueInvoices"]}',
+       feature_flags = feature_flags || '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "sessionRoomHire": true}'
+ where id = pg_temp.u(101);
+-- what person [p_user] reads from [p_from] to [p_to], a line each: the hour, the room, whom it is for, the note, the state of the hire
+create function pg_temp.holds(p_user int, p_ws int default 101, p_from timestamptz default pg_temp.at(29, '00:00'),
+                              p_to timestamptz default pg_temp.at(29, '23:59')) returns text language sql as $f$
+  select pg_temp.run_as(p_user, format($q$select coalesce(string_agg(concat_ws(' ', to_char((x ->> 'held_from')::timestamptz at time zone 'Europe/Paris', 'HH24'),
+      split_part(x ->> 'room', ' ', 1), x ->> 'practitioner', x ->> 'note', x ->> 'hire'), ', ' order by x ->> 'held_from'), 'nothing')
+    from jsonb_array_elements(public.session_room_reservations_v1(%L, %L, %L)) x$q$, pg_temp.u(p_ws), p_from, p_to))
+$f$;
+select is(pg_temp.holds(4), '09 Treatment Emil to_come, 11 Treatment Emil due, 13 Treatment Emil invoiced, 15 Treatment, 16 Studio, 17 Quiet',
+  'Carl, who only issues invoices, reads the hired rooms with the state of the hire; one that costs nothing, one for the business and one still waiting are taken');
+select is(pg_temp.run_as(4, format($q$select string_agg(distinct (select string_agg(k, ',' order by k) from jsonb_object_keys(x) k), ' / ')
+            from jsonb_array_elements(public.session_room_reservations_v1(%L, %L, %L)) x$q$, pg_temp.u(101), pg_temp.at(29, '00:00'), pg_temp.at(29, '23:59'))),
+  'ends_at,held_from,held_until,hire,mine,practitioner,practitioner_id,reservation_id,room,room_id,starts_at / held_from,held_until,mine,room,room_id',
+  'exactly these fields: no purpose, no note, nobody who made or moved it');
+select is(pg_temp.holds(1), '09 Treatment Emil Private, 11 Treatment Emil Private, 13 Treatment Emil Private, 15 Treatment Emil Private, 16 Studio Emil Private, 17 Quiet Emil',
+  'the owner reads what they read before');
+select is(pg_temp.holds(2), '09 Treatment Emil Private, 11 Treatment Emil Private, 13 Treatment Emil Private, 15 Treatment Emil Private, 16 Studio Emil Private, 17 Quiet Emil',
+  'and so does Emil, for whom they are');
+select is(pg_temp.holds(5) || ' / ' || pg_temp.holds(5, 102), 'ERR DKN01 / nothing', 'whoever issues the invoices of another business reads nothing of this one');
+update public.session_room_reservations set starts_at = now() - interval '3 hours', ends_at = now() - interval '2 hours',
+       occupied = tstzrange(now() - interval '3 hours', now() - interval '2 hours', '[)') where id = pg_temp.rid(9401);
+select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 4), 'due', 'a hire is owed once the room was used');
+delete from public.session_practitioner_engagements where practitioner_id = pg_temp.u(501);
+insert into public.session_practitioner_engagements (workspace_id, practitioner_id, kind, valid_from) values (pg_temp.u(101), pg_temp.u(501), 'employee', '2026-01-01');
+select is(split_part(pg_temp.holds(4, 101, now() - interval '3 hours', now() - interval '2 hours'), ' ', 3), '', 'for an employee nothing will be invoiced, so the room is only taken');
+update public.workspaces set role_permissions = '{"member": ["viewRoster"]}' where id = pg_temp.u(101);
+select is(pg_temp.holds(4), '11 Treatment, 13 Treatment, 15 Treatment, 16 Studio, 17 Quiet', 'whoever may see the roster reads that the rooms are taken');
+update public.workspaces set role_permissions = '{"member": ["issueInvoices"]}', feature_flags = feature_flags || '{"sessionRoomHire": false}' where id = pg_temp.u(101);
+select is(pg_temp.holds(4), 'ERR DKN01', 'and with no room hired out, whoever issues invoices reads nothing');
+update public.workspaces set role_permissions = '{"member": ["makeReservations", "reserveRooms"]}' where id = pg_temp.u(101);
 
 -- ── which rooms are free at a time ────────────────────────────────────────────────────────────────────────────────
 -- what person [p_user] is told of each room, in the order it is listed: free, waits, or the reason and who holds it

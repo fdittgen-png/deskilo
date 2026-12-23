@@ -258,6 +258,7 @@ List<Override> _demoRoomOverrides(
       finance: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
       kept: _roomsHired[money(ref)] ??= demoStudioHire(money(ref).clock()),
       issue: _roomHireIssuer(money(ref)),
+      bills: (_) => ref.read(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
     ),
   )),
   // what those rooms cost, asked of the same store
@@ -299,14 +300,15 @@ InMemorySessionRoomReservations demoRoomReservations({
 );
 
 /// How a Demo business hires its rooms out: its [terms], none while it does not; the rate cards ([lines]); who may see the
-/// finances ([finance]); [kept], the prices so far and whom each practitioner is invoiced as; and how an invoice is made at
-/// once ([issue]).
+/// finances ([finance]); [kept], the prices so far and whom each practitioner is invoiced as; how an invoice is made at
+/// once ([issue]); and who issues invoices ([bills]).
 typedef DemoHire = ({
   RoomHireRules? Function(String workspaceId) terms,
   RoomRates lines,
   bool Function(String workspaceId) finance,
   RoomHireStore kept,
   IssueRoomHire? issue,
+  bool Function(String workspaceId) bills,
 });
 
 /// Invoices a hired room among the other invoices of [money], under the name of the service it is invoiced as.
@@ -355,6 +357,7 @@ InMemorySessionRoomHire demoRoomHire({
     rules: hiredOut.terms,
     now: now,
     issue: hiredOut.issue,
+    bills: hiredOut.bills,
   );
 }
 

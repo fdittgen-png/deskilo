@@ -53,6 +53,7 @@ InMemorySessionRoomHire _emilsRooms() => demoRoomHire(
     finance: (_) => false,
     kept: demoStudioHire(demoSeedNow),
     issue: null,
+    bills: (_) => false,
   ),
 );
 

@@ -25,6 +25,7 @@ import '../../../workspace/providers/workspace_providers.dart' show myPermission
 import '../../domain/session_room_hire.dart';
 import '../../domain/session_room_reservations.dart';
 import '../../providers/session_room_hire_providers.dart';
+import '../../providers/session_room_reservation_providers.dart' show sessionRoomHoldsProvider;
 import '../session_room_hire_words.dart';
 import 'session_room_hire_customer_card.dart';
 
@@ -57,7 +58,7 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
     final details = widget.details;
     final practitionerId = details.practitionerId;
     final held = ref.watch(myPermissionsProvider);
-    if (details.purpose != RoomPurpose.ownWork ||
+    if (!details.forHire ||
         practitionerId == null ||
         !ref.watch(roomsHiredOutProvider) ||
         !held.contains(WorkspacePermission.issueInvoices)) {
@@ -79,7 +80,12 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
           practitionerId: practitionerId,
           name: details.practitioner,
         ),
-        ..._invoice(context.l10n, record, due: reads ? _due(record) : _over && _priced()),
+        ..._invoice(context.l10n, record, due: switch (details.hire) {
+          _ when reads => _due(record),
+          // told by the server, and nothing is asked again
+          final hire? => hire == RoomHireState.due,
+          null => _over && _priced(),
+        }),
       ],
     );
   }
@@ -124,6 +130,9 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
           label: Text(l10n.sessionRoomHireInvoiceOpen),
         ),
       ];
+    }
+    if (record == null && widget.details.hire == RoomHireState.invoiced) {
+      return [Text(l10n.sessionRoomHireInvoiced, key: const ValueKey('room-hold-invoiced'))];
     }
     if (!due) return const [];
     final problem = _problem ?? switch (charge?.heldReason) {
@@ -190,6 +199,7 @@ class _RoomHireInvoicingState extends ConsumerState<RoomHireInvoicing> {
     });
     ref
       ..invalidate(roomHireRecordProvider(_of))
+      ..invalidate(sessionRoomHoldsProvider)
       ..invalidate(invoicesProvider);
   }
 

@@ -5,7 +5,8 @@
 // The rules are the server's as far as a fake can hold them: refused without a price, a customer or the service it is
 // invoiced as; cancelled free until the deadline, or until the start when the business made or last moved it; a deadline
 // missed stays missed over the practitioner's own moves; a move by the business to no longer a time never costs more; and
-// the price is read by its practitioner and by finance alone.
+// the price is read by its practitioner and by finance alone; whoever only issues invoices reads of a hired reservation its
+// time, its practitioner and how its hire stands.
 import 'dart:math' show min;
 
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -60,6 +61,7 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
     required this._rules,
     required this._now,
     this._issue,
+    this._bills,
   });
 
   final InMemorySessionRoomReservations reservations;
@@ -78,6 +80,9 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
 
   /// Where the invoices are issued; null where nobody invoices.
   final IssueRoomHire? _issue;
+
+  /// Whether the caller issues the business's invoices; nobody does when not given.
+  final bool Function(String workspaceId)? _bills;
 
   static PostgrestException _refused(String reason) =>
       PostgrestException(message: 'refused', code: DkCode.dko17, details: '{"reason": "$reason"}');
@@ -229,8 +234,46 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
   }
 
   @override
-  Future<List<RoomHold>> holds(String workspaceId, {required DateTime from, required DateTime to}) =>
-      reservations.holds(workspaceId, from: from, to: to);
+  Future<List<RoomHold>> holds(String workspaceId, {required DateTime from, required DateTime to}) async {
+    final held = await reservations.holds(workspaceId, from: from, to: to);
+    if (!(_bills?.call(workspaceId) ?? false) || _rules(workspaceId) == null) return held;
+    return [for (final hold in held) hold.details == null ? _toInvoice(workspaceId, hold) : hold];
+  }
+
+  /// [hold] with what whoever invoices its hire reads; as it is when it is not hired, or still waits for an approval.
+  RoomHold _toInvoice(String workspaceId, RoomHold hold) {
+    final details = reservations.store.kept
+        .where((k) =>
+            k.workspaceId == workspaceId &&
+            k.roomId == hold.roomId &&
+            k.details.state == RoomReservationState.reserved &&
+            k.details.startsAt.isAtSameMomentAs(hold.heldFrom))
+        .firstOrNull
+        ?.details;
+    if (details == null || !store.prices.containsKey(details.reservationId)) return hold;
+    final charge = store.charges[details.reservationId];
+    return RoomHold(
+      roomId: hold.roomId,
+      room: hold.room,
+      heldFrom: hold.heldFrom,
+      heldUntil: hold.heldUntil,
+      mine: hold.mine,
+      details: RoomHoldDetails(
+        reservationId: details.reservationId,
+        state: RoomReservationState.reserved,
+        purpose: null,
+        startsAt: details.startsAt,
+        endsAt: details.endsAt,
+        practitionerId: details.practitionerId,
+        practitioner: details.practitioner,
+        hire: charge?.invoiceId != null
+            ? RoomHireState.invoiced
+            : charge != null || !details.endsAt.isAfter(_now())
+            ? RoomHireState.due
+            : RoomHireState.toCome,
+      ),
+    );
+  }
 
   @override
   Future<RoomReserveOptions> options(String workspaceId) => reservations.options(workspaceId);

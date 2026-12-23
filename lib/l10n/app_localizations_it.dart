@@ -45946,6 +45946,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRoomHireInvoiceOpen => 'Apri la fattura';
 
   @override
+  String get sessionRoomHireInvoiced => 'Questa prenotazione è in una fattura.';
+
+  @override
   String sessionRoomHireLateNow(String percent) {
     return 'È troppo tardi per annullare gratis: annullare costa il $percent del prezzo.';
   }
@@ -45976,6 +45979,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRoomHoldsMine => 'Le mie sale questa settimana';
+
+  @override
+  String get sessionRoomHoldsNone =>
+      'Nessuna sala è prenotata in questo giorno.';
 
   @override
   String get sessionRoomHoldsTitle => 'Sale prenotate';

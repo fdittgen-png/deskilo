@@ -45547,6 +45547,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomHireInvoiceOpen => 'Open the invoice';
 
   @override
+  String get sessionRoomHireInvoiced => 'This reservation is on an invoice.';
+
+  @override
   String sessionRoomHireLateNow(String percent) {
     return 'It is too late to cancel free: cancelling costs $percent of the price.';
   }
@@ -45577,6 +45580,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomHoldsMine => 'My rooms this week';
+
+  @override
+  String get sessionRoomHoldsNone => 'No room is reserved on this day.';
 
   @override
   String get sessionRoomHoldsTitle => 'Rooms reserved';

@@ -46010,6 +46010,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomHireInvoiceOpen => 'Rechnung öffnen';
 
   @override
+  String get sessionRoomHireInvoiced =>
+      'Diese Reservierung steht auf einer Rechnung.';
+
+  @override
   String sessionRoomHireLateNow(String percent) {
     return 'Für eine kostenlose Stornierung ist es zu spät: Stornieren kostet $percent des Preises.';
   }
@@ -46040,6 +46044,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomHoldsMine => 'Meine Räume diese Woche';
+
+  @override
+  String get sessionRoomHoldsNone => 'An diesem Tag ist kein Raum reserviert.';
 
   @override
   String get sessionRoomHoldsTitle => 'Reservierte Räume';

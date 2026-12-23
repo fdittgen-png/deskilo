@@ -116,6 +116,10 @@
    }
   }
  },
+ "sessionRoomHireInvoiced": "Diese Reservierung steht auf einer Rechnung.",
+ "@sessionRoomHireInvoiced": {
+  "description": "a hired room is on an invoice whose number its reader is not told here"
+ },
  "sessionRoomHireNotInvoiced": "Noch nicht in Rechnung gestellt",
  "@sessionRoomHireNotInvoiced": {
   "description": "a hired room is charged and on no invoice yet"

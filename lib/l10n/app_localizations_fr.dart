@@ -46070,6 +46070,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRoomHireInvoiceOpen => 'Ouvrir la facture';
 
   @override
+  String get sessionRoomHireInvoiced =>
+      'Cette réservation est sur une facture.';
+
+  @override
   String sessionRoomHireLateNow(String percent) {
     return 'Il est trop tard pour annuler gratuitement : l’annulation coûte $percent du prix.';
   }
@@ -46100,6 +46104,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomHoldsMine => 'Mes salles cette semaine';
+
+  @override
+  String get sessionRoomHoldsNone => 'Aucune salle n’est réservée ce jour-là.';
 
   @override
   String get sessionRoomHoldsTitle => 'Salles réservées';

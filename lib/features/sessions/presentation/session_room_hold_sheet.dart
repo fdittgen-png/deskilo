@@ -123,6 +123,8 @@ class _RoomHoldBody extends ConsumerWidget {
         dateOf: ref.watch(businessDateOfProvider), day: true);
     final live = details.state != RoomReservationState.cancelled && details.endsAt.isAfter(ref.watch(clockProvider).now());
     final manages = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices);
+    // whoever opens it only to invoice it changes nothing about it
+    final changes = live && (manages || hold.mine);
     // a class goes into a reservation held for the business's sessions, once it is approved
     final plans = live && manages && details.purpose == RoomPurpose.business &&
         details.state == RoomReservationState.reserved && ref.watch(planClassInRoomProvider) != null;
@@ -157,7 +159,7 @@ class _RoomHoldBody extends ConsumerWidget {
               ),
               Text(l10n.sessionRoomPlanClassHint, style: theme.textTheme.bodySmall),
             ],
-            if (live) ...[
+            if (changes) ...[
               const FormGap(),
               if (ref.watch(mayReserveRoomsProvider))
                 OutlinedButton.icon(

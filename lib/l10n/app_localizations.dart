@@ -71036,6 +71036,12 @@ abstract class AppLocalizations {
   /// **'Open the invoice'**
   String get sessionRoomHireInvoiceOpen;
 
+  /// a hired room is on an invoice whose number its reader is not told here
+  ///
+  /// In en, this message translates to:
+  /// **'This reservation is on an invoice.'**
+  String get sessionRoomHireInvoiced;
+
   /// the moment to cancel a room for nothing has passed; what cancelling it costs now
   ///
   /// In en, this message translates to:
@@ -71089,6 +71095,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My rooms this week'**
   String get sessionRoomHoldsMine;
+
+  /// whoever invoices the rooms hired: no room is reserved on the day chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No room is reserved on this day.'**
+  String get sessionRoomHoldsNone;
 
   /// the day page and the planner: the heading over the rooms held that day
   ///

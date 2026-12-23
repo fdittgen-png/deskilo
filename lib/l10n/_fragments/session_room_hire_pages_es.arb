@@ -116,6 +116,10 @@
    }
   }
  },
+ "sessionRoomHireInvoiced": "Esta reserva está en una factura.",
+ "@sessionRoomHireInvoiced": {
+  "description": "a hired room is on an invoice whose number its reader is not told here"
+ },
  "sessionRoomHireNotInvoiced": "Aún sin factura",
  "@sessionRoomHireNotInvoiced": {
   "description": "a hired room is charged and on no invoice yet"

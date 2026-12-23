@@ -25518,6 +25518,10 @@
   "@sessionRoomHireInvoiceOpen": {
     "description": "button: open the invoice a hired room is on"
   },
+  "sessionRoomHireInvoiced": "Cette réservation est sur une facture.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
+  },
   "sessionRoomHireLateNow": "Il est trop tard pour annuler gratuitement : l’annulation coûte {percent} du prix.",
   "@sessionRoomHireLateNow": {
     "description": "the moment to cancel a room for nothing has passed; what cancelling it costs now",
@@ -25557,6 +25561,7 @@
   "sessionRoomHoldTaken": "Prise",
   "sessionRoomHoldWaits": "En attente d’une validation",
   "sessionRoomHoldsMine": "Mes salles cette semaine",
+  "sessionRoomHoldsNone": "Aucune salle n’est réservée ce jour-là.",
   "sessionRoomHoldsTitle": "Salles réservées",
   "sessionRoomKind": "Type de salle",
   "sessionRoomKindHint": "Comparé au type demandé par une prestation ; vide pour tous.",

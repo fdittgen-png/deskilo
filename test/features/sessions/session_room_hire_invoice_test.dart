@@ -2,8 +2,9 @@
 //
 // The hire of a room finished by whoever issues invoices, in the details of the reservation: they choose the customer who
 // pays, with neither the services nor the finances in their hands, and make the invoice at once. Asked twice, or after a lost
-// answer, there is still one invoice; what holds it back is said. Nothing of it is shown without that right. On a phone
-// (390) and at the desk (1440).
+// answer, there is still one invoice; what holds it back is said. Nothing of it is shown without that right. With it and no
+// other they find the room on the page of the rooms reserved, read no more than the invoice names, and change nothing. On a
+// phone (390) and at the desk (1440).
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -32,6 +33,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../helpers/menu_groups.dart';
 import '../../helpers/mock_providers.dart';
 
 /// Emil rents the room and issues the invoices of the business: of its reservations he opens his own.
@@ -39,6 +41,9 @@ const RoomCaller _emil = (manages: false, reserves: true, practitionerId: 'emil'
 
 /// Ada manages the services: she opens every reservation.
 const RoomCaller _ada = (manages: true, reserves: false, practitionerId: null);
+
+/// Ines issues the invoices: she neither practises nor manages the services.
+const RoomCaller _ines = (manages: false, reserves: false, practitionerId: null);
 
 const _invoices = {WorkspacePermission.issueInvoices};
 const _manages = {WorkspacePermission.viewRoster, WorkspacePermission.manageServices};
@@ -56,8 +61,8 @@ DateTime _day(int days, int hour) {
 
 /// A business whose Treatment room Emil had for three hours at 18.00, [days] from today.
 class _Business {
-  _Business(this.caller, {int days = -1, bool finance = false, Map<String, String> customers = const {}})
-    : startsAt = _day(days, 9),
+  _Business(this.caller, {int days = -1, int hour = 9, bool finance = false, Map<String, String> customers = const {}})
+    : startsAt = _day(days, hour),
       store = RoomHireStore(customers: customers) {
     store.prices['r'] = [
       RoomHireTerms(
@@ -91,6 +96,7 @@ class _Business {
               endsAt: startsAt.add(const Duration(hours: 3)),
               practitionerId: 'emil',
               practitioner: 'Emil Brandt',
+              note: 'Private',
             ),
           ),
         ],
@@ -101,6 +107,7 @@ class _Business {
       lines: (_) async => const [],
       rules: (_) => (currency: currency, lateSharePercent: 50, cancelHours: 0, location: _berlin, hasService: hasService),
       now: () => kTestNow,
+      bills: (_) => bills,
       issue: (ws, {required memberId, required roomId, required terms, required charge, required requestId}) async {
         requests.add(requestId);
         if (lacks case final facts?) {
@@ -128,6 +135,9 @@ class _Business {
   String? lacks;
   Completer<void>? gate;
 
+  /// Whether the caller issues the invoices, as the page's own rights say.
+  bool bills = false;
+
   final RoomCaller caller;
   final DateTime startsAt;
   final RoomHireStore store;
@@ -147,11 +157,12 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
-/// The reservation of [business] open before whoever holds [permissions]: Emil on his own page, Ada on the roster.
-Future<void> _open(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions) async {
+/// The app of [business] open before whoever holds [permissions].
+Future<void> _start(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  business.bills = permissions.contains(WorkspacePermission.issueInvoices);
   await tester.pumpWidget(ProviderScope(
     overrides: [
       ...standardTestOverrides(
@@ -169,6 +180,11 @@ Future<void> _open(WidgetTester tester, _Business business, Size size, Set<Works
     child: const DeskiloApp(),
   ));
   await tester.pumpAndSettle();
+}
+
+/// The reservation of [business] open before whoever holds [permissions]: Emil on his own page, Ada on the roster.
+Future<void> _open(WidgetTester tester, _Business business, Size size, Set<WorkspacePermission> permissions) async {
+  await _start(tester, business, size, permissions);
   final own = business.caller.practitionerId != null;
   final day = business.startsAt.toIso8601String().substring(0, 10);
   unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first))
@@ -178,9 +194,71 @@ Future<void> _open(WidgetTester tester, _Business business, Size size, Set<Works
   expect(_key('room-hold-sheet'), findsOneWidget);
 }
 
+/// The page of the rooms reserved on the day of [business], reached from the menu.
+Future<void> _findRooms(WidgetTester tester, _Business business) async {
+  // the drawer on a phone, the sidebar at the desk
+  if (find.byTooltip('Open navigation menu') case final menu when menu.evaluate().isNotEmpty) await _tap(tester, menu.first);
+  final scrollable = find.descendant(of: _key('shell-drawer'), matching: find.byType(Scrollable));
+  if (scrollable.evaluate().isNotEmpty) await tester.scrollUntilVisible(menuGroup('studio'), 80, scrollable: scrollable.first);
+  await openMenuGroup(tester, 'studio');
+  await _tap(tester, _key('drawer-session-my-rooms'));
+  final at = tz.TZDateTime.from(business.startsAt, _berlin);
+  final day = _key('calendar-week-${at.year}-${at.month}-${at.day}');
+  if (day.evaluate().isEmpty) await _tap(tester, _key('my-rooms-week-before'));
+  await _tap(tester, day);
+}
+
 void main() {
   for (final size in const [Size(390, 844), Size(1440, 1000)]) {
     group('at ${size.width.toInt()}', () {
+      testWidgets('who only issues invoices finds the hired room and invoices it, from the menu to the number', (tester) async {
+        final business = _Business(_ines);
+        await _start(tester, business, size, _invoices);
+        await _findRooms(tester, business);
+        expect(find.text('Rooms reserved'), findsWidgets);
+        expect(_key('room-reserve-open'), findsNothing);
+        expect(_key('my-rooms-none'), findsNothing);
+        await _tap(tester, find.text('Treatment room · Emil Brandt'));
+        expect(find.textContaining('Private'), findsNothing);
+        await _tap(tester, _key('room-hire-customer-choose'));
+        await _tap(tester, _key('room-hire-customer-field'));
+        await _tap(tester, _key('room-hire-customer-c-yoga').last);
+        await _tap(tester, _key('room-hire-customer-save'));
+        await _tap(tester, _key('room-hold-invoice-now'));
+        final invoice = business.money.invoices.single;
+        expect((invoice.memberId, invoice.totalCents), ('c-yoga', 5400));
+        expect(find.text('On invoice ${invoice.number}'), findsOneWidget);
+        // opened again it is on an invoice, and none is offered
+        Navigator.of(tester.element(_key('room-hold-sheet'))).pop();
+        await tester.pumpAndSettle();
+        await _tap(tester, find.text('Treatment room · Emil Brandt'));
+        expect(_key('room-hold-invoiced'), findsOneWidget);
+        expect(_key('room-hold-invoice-now'), findsNothing);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('who only issues invoices changes nothing about a room still to be used', (tester) async {
+        final business = _Business(_ines, days: 0, hour: 22, customers: _linked);
+        await _start(tester, business, size, _invoices);
+        await _findRooms(tester, business);
+        await _tap(tester, find.text('Treatment room · Emil Brandt'));
+        expect(_key('room-hire-customer-emil'), findsOneWidget);
+        for (final offered in const ['room-hold-invoice-now', 'room-hold-invoiced', 'room-hold-move', 'room-hold-cancel']) {
+          expect(_key(offered), findsNothing, reason: offered);
+        }
+      });
+
+      testWidgets('a room that costs nothing is only taken for who issues invoices', (tester) async {
+        final business = _Business(_ines, customers: _linked);
+        business.store.prices.clear();
+        await _start(tester, business, size, _invoices);
+        await _findRooms(tester, business);
+        expect(find.text('Treatment room · Taken'), findsOneWidget);
+        expect(find.textContaining('Emil'), findsNothing);
+        await _tap(tester, find.text('Treatment room · Taken'));
+        expect(_key('room-hold-sheet'), findsNothing);
+      });
+
       testWidgets('who issues invoices and nothing else chooses who pays, in the reservation', (tester) async {
         final business = _Business(_emil);
         await _open(tester, business, size, _invoices);
