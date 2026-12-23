@@ -8518,6 +8518,44 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String bookingUseBeyond(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count half-days beyond the plan',
+      one: '1 half-day beyond the plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingUseCarnet(int count, int left) {
+    return 'Uses $count of $left carnet half-days';
+  }
+
+  @override
+  String bookingUseCharged(String amount) {
+    return 'Outside the plan: $amount';
+  }
+
+  @override
+  String bookingUseGranted(int count, int left) {
+    return 'Uses $count of $left extra half-days';
+  }
+
+  @override
+  String get bookingUseNone => 'Uses no further half-day';
+
+  @override
+  String bookingUsePlan(int used, int included) {
+    return 'Within the plan: $used of $included half-days used';
+  }
+
+  @override
+  String get bookingUseRefusedOfMember =>
+      'Monthly half-day quota reached. More half-days come from a carnet or a larger plan, on the member’s page.';
+
+  @override
   String get bookingWalkUpTodayError => 'A walk-up check-in must start today.';
 
   @override
@@ -10710,9 +10748,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consumptionOtherMonth => 'Another month';
-
-  @override
-  String get consumptionPeriodLabel => 'Billing period (YYYY-MM)';
 
   @override
   String get consumptionRecorded =>
@@ -44419,7 +44454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seriesPreviewAllowanceBasis =>
-      'Each date counts against the allowance of its own month.';
+      'Each date counts in its own month.';
 
   @override
   String seriesPreviewBookOthers(int count) {
@@ -44449,18 +44484,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seriesPreviewLoading => 'Checking which dates can be booked…';
-
-  @override
-  String seriesPreviewMonthAllowance(String month, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count half-days left in your allowance',
-      one: '1 half-day left in your allowance',
-      zero: 'no half-days left in your allowance',
-    );
-    return '$month: $_temp0';
-  }
 
   @override
   String get seriesPreviewNone => 'None of these dates can be booked.';
@@ -60874,18 +60897,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String uxBookingAllowanceLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count half-days left in your allowance this month',
-      one: '1 half-day left in your allowance this month',
-      zero: 'No half-days left in your allowance this month',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String uxBookingAllowanceLeftOfMember(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -60899,7 +60910,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uxBookingChargePending =>
-      'The charge and allowance used depend on the member’s plan and are settled on the statement.';
+      'What is charged depends on the member’s plan and stands on the statement.';
 
   @override
   String get uxBookingCheckInHelp =>

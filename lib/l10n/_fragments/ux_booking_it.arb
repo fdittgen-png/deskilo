@@ -2,11 +2,17 @@
   "uxWorkspaceTime": "Ora dello spazio",
   "uxDeviceTime": "La sua ora",
   "uxBookingFor": "Prenotazione per",
-  "uxBookingChargePending": "L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.",
+  "uxBookingChargePending": "Quanto viene addebitato dipende dal piano del socio e si trova nell’estratto conto.",
   "uxBookingModesHelp": "Prenotare mantiene l’intervallo scelto. Registrarsi ora passa all’intervallo attuale e indica la sua presenza.",
   "uxBookingCheckInHelp": "Indicare anche la mia presenza alla conferma di questa prenotazione.",
   "uxManageResource": "Gestisci risorsa",
-  "uxBookingAllowanceLeft": "{count, plural, =0{Nessuna mezza giornata rimasta nel suo pacchetto questo mese} one{1 mezza giornata rimasta nel suo pacchetto questo mese} other{{count} mezze giornate rimaste nel suo pacchetto questo mese}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Nessuna mezza giornata rimasta nel pacchetto questo mese} one{1 mezza giornata rimasta nel pacchetto questo mese} other{{count} mezze giornate rimaste nel pacchetto questo mese}}",
-  "uxBookingModeDropsRepeat": "Registrarsi ora prenota solo l’intervallo attuale; la ripetizione non viene mantenuta."
+  "uxBookingModeDropsRepeat": "Registrarsi ora prenota solo l’intervallo attuale; la ripetizione non viene mantenuta.",
+  "bookingUsePlan": "Nel piano: {used} di {included} mezze giornate usate",
+  "bookingUseGranted": "Usa {count} di {left} mezze giornate extra",
+  "bookingUseCarnet": "Usa {count} di {left} mezze giornate del carnet",
+  "bookingUseCharged": "Fuori dal piano: {amount}",
+  "bookingUseBeyond": "{count, plural, one{1 mezza giornata oltre il piano} other{{count} mezze giornate oltre il piano}}",
+  "bookingUseNone": "Non usa altre mezze giornate",
+  "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio."
 }

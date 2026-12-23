@@ -8611,6 +8611,44 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bookingUseBeyond(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demi-journées au-delà du plan',
+      one: '1 demi-journée au-delà du plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingUseCarnet(int count, int left) {
+    return 'Utilise $count des $left demi-journées du carnet';
+  }
+
+  @override
+  String bookingUseCharged(String amount) {
+    return 'Hors plan : $amount';
+  }
+
+  @override
+  String bookingUseGranted(int count, int left) {
+    return 'Utilise $count des $left demi-journées supplémentaires';
+  }
+
+  @override
+  String get bookingUseNone => 'N’utilise pas de demi-journée de plus';
+
+  @override
+  String bookingUsePlan(int used, int included) {
+    return 'Dans le plan : $used demi-journées utilisées sur $included';
+  }
+
+  @override
+  String get bookingUseRefusedOfMember =>
+      'Quota mensuel de demi-journées atteint. D’autres demi-journées viennent d’un carnet ou d’un plan plus grand, sur la page du membre.';
+
+  @override
   String get bookingWalkUpTodayError =>
       'Un check-in spontané doit commencer aujourd\'hui.';
 
@@ -10830,9 +10868,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get consumptionOtherMonth => 'Un autre mois';
-
-  @override
-  String get consumptionPeriodLabel => 'Période de facturation (AAAA-MM)';
 
   @override
   String get consumptionRecorded =>
@@ -44927,7 +44962,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seriesPreviewAllowanceBasis =>
-      'Chaque date est décomptée du forfait de son propre mois.';
+      'Chaque date compte dans son propre mois.';
 
   @override
   String seriesPreviewBookOthers(int count) {
@@ -44960,18 +44995,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get seriesPreviewLoading =>
       'Vérification des dates qui peuvent être réservées…';
-
-  @override
-  String seriesPreviewMonthAllowance(String month, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count demi-journées restantes dans votre forfait',
-      one: '1 demi-journée restante dans votre forfait',
-      zero: 'plus aucune demi-journée dans votre forfait',
-    );
-    return '$month : $_temp0';
-  }
 
   @override
   String get seriesPreviewNone => 'Aucune de ces dates ne peut être réservée.';
@@ -61617,18 +61640,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String uxBookingAllowanceLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count demi-journées restantes dans votre forfait ce mois-ci',
-      one: '1 demi-journée restante dans votre forfait ce mois-ci',
-      zero: 'Plus aucune demi-journée dans votre forfait ce mois-ci',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String uxBookingAllowanceLeftOfMember(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -61642,7 +61653,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uxBookingChargePending =>
-      'Le montant et l’utilisation du forfait dépendent du plan du membre et sont réglés sur le relevé.';
+      'Ce qui est facturé dépend du plan du membre et figure sur le relevé.';
 
   @override
   String get uxBookingCheckInHelp =>

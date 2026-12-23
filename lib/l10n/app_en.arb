@@ -11170,6 +11170,68 @@
       }
     }
   },
+  "bookingUseBeyond": "{count, plural, one{1 half-day beyond the plan} other{{count} half-days beyond the plan}}",
+  "@bookingUseBeyond": {
+    "description": "under a booking not made yet: half-days beyond the plan when the reader may not see whether a carnet holds them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingUseCarnet": "Uses {count} of {left} carnet half-days",
+  "@bookingUseCarnet": {
+    "description": "under a booking not made yet: what it takes of the half-days left on the carnets",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingUseCharged": "Outside the plan: {amount}",
+  "@bookingUseCharged": {
+    "description": "under a booking not made yet: what the half-days beyond the plan cost; amount arrives formatted, with the word on VAT",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingUseGranted": "Uses {count} of {left} extra half-days",
+  "@bookingUseGranted": {
+    "description": "under a booking not made yet: what it takes of the extra half-days granted for the month",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingUseNone": "Uses no further half-day",
+  "@bookingUseNone": {
+    "description": "under a booking not made yet: its half-day is already used by another booking of the person"
+  },
+  "bookingUsePlan": "Within the plan: {used} of {included} half-days used",
+  "@bookingUsePlan": {
+    "description": "under a booking not made yet: the half-days of the plan used this month with this booking",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "included": {
+        "type": "int"
+      }
+    }
+  },
+  "bookingUseRefusedOfMember": "Monthly half-day quota reached. More half-days come from a carnet or a larger plan, on the member’s page.",
+  "@bookingUseRefusedOfMember": {
+    "description": "under a booking the desk is about to make: the plan of the member refuses it, and what to do next"
+  },
   "bookingWalkUpTodayError": "A walk-up check-in must start today.",
   "@bookingWalkUpTodayError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
@@ -14019,10 +14081,6 @@
   "consumptionOtherMonth": "Another month",
   "@consumptionOtherMonth": {
     "description": "Button beside the month a service is billed in: shows arrows to choose an earlier month."
-  },
-  "consumptionPeriodLabel": "Billing period (YYYY-MM)",
-  "@consumptionPeriodLabel": {
-    "description": "Label of the billing-period input; prefilled with the current month"
   },
   "consumptionRecorded": "Consumption recorded — waiting for confirmation.",
   "@consumptionRecorded": {
@@ -58417,7 +58475,7 @@
       }
     }
   },
-  "seriesPreviewAllowanceBasis": "Each date counts against the allowance of its own month.",
+  "seriesPreviewAllowanceBasis": "Each date counts in its own month.",
   "@seriesPreviewAllowanceBasis": {
     "description": "#5232 booking sheet: how a repeat uses the monthly allowance."
   },
@@ -58446,18 +58504,6 @@
   "seriesPreviewLoading": "Checking which dates can be booked…",
   "@seriesPreviewLoading": {
     "description": "#5232 booking sheet: while the repeat's dates are being checked."
-  },
-  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{no half-days left in your allowance} one{1 half-day left in your allowance} other{{count} half-days left in your allowance}}",
-  "@seriesPreviewMonthAllowance": {
-    "description": "#5232 booking sheet: half-days left in the allowance of one month the repeat touches. Placeholders: {month} (month and year), {count} (int).",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "seriesPreviewNone": "None of these dates can be booked.",
   "@seriesPreviewNone": {
@@ -79521,15 +79567,6 @@
       }
     }
   },
-  "uxBookingAllowanceLeft": "{count, plural, =0{No half-days left in your allowance this month} one{1 half-day left in your allowance this month} other{{count} half-days left in your allowance this month}}",
-  "@uxBookingAllowanceLeft": {
-    "description": "Shown as the text in booking review summary (reservations): half-days left in the member's monthly allowance.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No half-days left in the allowance this month} one{1 half-day left in the allowance this month} other{{count} half-days left in the allowance this month}}",
   "@uxBookingAllowanceLeftOfMember": {
     "description": "#4843 on a member's billing tab, for the admin: half-days left in the member's monthly allowance, the figure the booking sheet shows.",
@@ -79539,7 +79576,7 @@
       }
     }
   },
-  "uxBookingChargePending": "The charge and allowance used depend on the member’s plan and are settled on the statement.",
+  "uxBookingChargePending": "What is charged depends on the member’s plan and stands on the statement.",
   "@uxBookingChargePending": {
     "description": "Shown as the text in booking review summary (reservations)."
   },

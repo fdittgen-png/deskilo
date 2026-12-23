@@ -8576,6 +8576,44 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String bookingUseBeyond(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medias jornadas más allá del plan',
+      one: '1 media jornada más allá del plan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingUseCarnet(int count, int left) {
+    return 'Usa $count de $left medias jornadas del bono';
+  }
+
+  @override
+  String bookingUseCharged(String amount) {
+    return 'Fuera del plan: $amount';
+  }
+
+  @override
+  String bookingUseGranted(int count, int left) {
+    return 'Usa $count de $left medias jornadas extra';
+  }
+
+  @override
+  String get bookingUseNone => 'No usa ninguna media jornada más';
+
+  @override
+  String bookingUsePlan(int used, int included) {
+    return 'Dentro del plan: $used de $included medias jornadas usadas';
+  }
+
+  @override
+  String get bookingUseRefusedOfMember =>
+      'Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro.';
+
+  @override
   String get bookingWalkUpTodayError =>
       'Un check-in espontáneo debe empezar hoy.';
 
@@ -10776,9 +10814,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get consumptionOtherMonth => 'Otro mes';
-
-  @override
-  String get consumptionPeriodLabel => 'Período de facturación (AAAA-MM)';
 
   @override
   String get consumptionRecorded =>
@@ -44725,7 +44760,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get seriesPreviewAllowanceBasis =>
-      'Cada fecha se descuenta del bono de su propio mes.';
+      'Cada fecha cuenta en su propio mes.';
 
   @override
   String seriesPreviewBookOthers(int count) {
@@ -44756,18 +44791,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get seriesPreviewLoading =>
       'Comprobando qué fechas se pueden reservar…';
-
-  @override
-  String seriesPreviewMonthAllowance(String month, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'quedan $count medias jornadas en su bono',
-      one: 'queda 1 media jornada en su bono',
-      zero: 'no quedan medias jornadas en su bono',
-    );
-    return '$month: $_temp0';
-  }
 
   @override
   String get seriesPreviewNone => 'Ninguna de estas fechas se puede reservar.';
@@ -61327,18 +61350,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String uxBookingAllowanceLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Quedan $count medias jornadas en su bono este mes',
-      one: 'Queda 1 media jornada en su bono este mes',
-      zero: 'No quedan medias jornadas en su bono este mes',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String uxBookingAllowanceLeftOfMember(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -61352,7 +61363,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get uxBookingChargePending =>
-      'El importe y el uso de la cuota dependen del plan del miembro y se liquidan en el extracto.';
+      'Lo que se cobra depende del plan del miembro y figura en el extracto.';
 
   @override
   String get uxBookingCheckInHelp =>

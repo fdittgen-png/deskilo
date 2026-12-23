@@ -8604,6 +8604,44 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String bookingUseBeyond(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage über den Tarif hinaus',
+      one: '1 halber Tag über den Tarif hinaus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingUseCarnet(int count, int left) {
+    return 'Nutzt $count von $left halben Tagen der Mehrfachkarte';
+  }
+
+  @override
+  String bookingUseCharged(String amount) {
+    return 'Außerhalb des Tarifs: $amount';
+  }
+
+  @override
+  String bookingUseGranted(int count, int left) {
+    return 'Nutzt $count von $left zusätzlichen halben Tagen';
+  }
+
+  @override
+  String get bookingUseNone => 'Nutzt keinen weiteren halben Tag';
+
+  @override
+  String bookingUsePlan(int used, int included) {
+    return 'Im Tarif: $used von $included halben Tagen genutzt';
+  }
+
+  @override
+  String get bookingUseRefusedOfMember =>
+      'Monatliches Halbtage-Kontingent erreicht. Weitere halbe Tage gibt es mit einer Mehrfachkarte oder einem größeren Tarif, auf der Seite des Mitglieds.';
+
+  @override
   String get bookingWalkUpTodayError =>
       'Ein spontaner Check-in muss heute beginnen.';
 
@@ -10820,9 +10858,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get consumptionOtherMonth => 'Anderer Monat';
-
-  @override
-  String get consumptionPeriodLabel => 'Abrechnungszeitraum (JJJJ-MM)';
 
   @override
   String get consumptionRecorded =>
@@ -44874,7 +44909,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get seriesPreviewAllowanceBasis =>
-      'Jeder Termin wird auf das Kontingent seines Monats angerechnet.';
+      'Jeder Termin zählt in seinem eigenen Monat.';
 
   @override
   String seriesPreviewBookOthers(int count) {
@@ -44906,18 +44941,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get seriesPreviewLoading =>
       'Es wird geprüft, welche Termine gebucht werden können…';
-
-  @override
-  String seriesPreviewMonthAllowance(String month, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count halbe Tage übrig in Ihrem Kontingent',
-      one: '1 halber Tag übrig in Ihrem Kontingent',
-      zero: 'kein halber Tag mehr in Ihrem Kontingent',
-    );
-    return '$month: $_temp0';
-  }
 
   @override
   String get seriesPreviewNone => 'Keiner dieser Termine kann gebucht werden.';
@@ -61538,18 +61561,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String uxBookingAllowanceLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count halbe Tage übrig in Ihrem Kontingent diesen Monat',
-      one: '1 halber Tag übrig in Ihrem Kontingent diesen Monat',
-      zero: 'Kein halber Tag mehr in Ihrem Kontingent diesen Monat',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String uxBookingAllowanceLeftOfMember(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -61563,7 +61574,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get uxBookingChargePending =>
-      'Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.';
+      'Was berechnet wird, hängt vom Tarif des Mitglieds ab und steht auf der Abrechnung.';
 
   @override
   String get uxBookingCheckInHelp =>

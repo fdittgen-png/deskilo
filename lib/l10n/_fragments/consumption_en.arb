@@ -13,10 +13,6 @@
       }
     }
   },
-  "consumptionPeriodLabel": "Billing period (YYYY-MM)",
-  "@consumptionPeriodLabel": {
-    "description": "Label of the billing-period input; prefilled with the current month"
-  },
   "consumptionNoServices": "No active services to record.",
   "@consumptionNoServices": {
     "description": "Snackbar when the workspace offers no active services"
