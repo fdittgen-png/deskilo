@@ -60,8 +60,10 @@ values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '202
        (pg_temp.u(203), pg_temp.u(101), pg_temp.u(3), false, false, 'active', '2026-01-01'),
        (pg_temp.u(204), pg_temp.u(101), null, false, false, 'active', '2026-01-01');
 insert into public.services (id, workspace_id, name, price_cents) values (pg_temp.u(401), pg_temp.u(101), 'Coffee', 150);
--- no rule of its own: one validation by any admin
+-- the rule for a payment: one validation by any admin
 delete from public.validation_policies where workspace_id = pg_temp.u(101);
+insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate)
+values (pg_temp.u(101), 'payment', 1, true);
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- ── a subject without a login: the rule decides alone ──
@@ -88,6 +90,7 @@ select is(pg_temp.decide(2, current_setting('ps.d')), 'ok', 'a validator accepts
 select is(pg_temp.state(current_setting('ps.d')), 'confirmed|1|150', 'and it is booked once');
 
 -- ── the owner whose rule allows it confirms their own entry ──
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
 insert into public.validation_policies (workspace_id, event_type, required_count, owner_may_self_validate)
 values (pg_temp.u(101), 'payment', 1, true);
 select set_config('ps.e', pg_temp.recorded(204, 504), false);

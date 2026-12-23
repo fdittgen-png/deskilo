@@ -26,15 +26,16 @@ begin
     where e.workspace_id = p_workspace_id and e.subject_member_id = p_member_id and e.status = 'pending'
       and e.type in ('payment', 'service_charge')
     order by e.id for update;
+  -- a repeated request answers the first outcome, whatever still waits for somebody else
+  v_done := public.command_request_begin(p_workspace_id, p_request_id, 'stuck_decisions',
+    md5(jsonb_build_array(auth.uid(), p_member_id, p_revision, p_book)::text));
+  if v_done is not null then return v_done; end if;
   select p into v_seen from jsonb_array_elements(public.stuck_decisions_json(p_workspace_id, v_me)) p
    where p ->> 'member_id' = p_member_id::text;
   if v_seen is null and exists (
        select 1 from public.stuck_decision_events(p_workspace_id, v_me) s where s.subject_member_id = p_member_id) then
     raise exception 'not allowed to decide these requests' using errcode = 'DKN01';
   end if;
-  v_done := public.command_request_begin(p_workspace_id, p_request_id, 'stuck_decisions',
-    md5(jsonb_build_array(auth.uid(), p_member_id, p_revision, p_book)::text));
-  if v_done is not null then return v_done; end if;
   if v_seen is null or v_seen ->> 'revision' is distinct from p_revision then
     raise exception 'what waits for this person changed since it was read' using errcode = 'DK409';
   end if;

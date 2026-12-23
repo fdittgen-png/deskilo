@@ -107,6 +107,10 @@ begin
     (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
   values (p_workspace_id, 'payment', 'submitted', v_actor_id, p_financial_subject_id, v_payload, 'pending')
   returning id into v_event_id;
+  -- as record_payment; what the holder of a billing access declares is for the business to confirm
+  if v_grant is null then
+    perform public.settle_recorded_event(v_event_id);
+  end if;
   return v_event_id;
 end;
 $function$
