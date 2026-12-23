@@ -3,7 +3,6 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../money/domain/vies_check.dart';
 import '../../profile/domain/personal_info.dart';
 import 'overage_policy.dart';
 import 'workspace_permission.dart';
@@ -77,6 +76,10 @@ enum MemberOrigin {
       MemberOrigin.values.asNameMap()[raw] ?? MemberOrigin.unknown;
 }
 
+/// What the VAT number check of a customer said, as the server stored it: the number asked, the answer's stored word, the
+/// consultation number that proves it, when it was asked, and what was said when nothing was found out.
+typedef MemberVatCheck = ({String vatId, String status, String consultation, DateTime? checkedAt, String detail});
+
 /// A user's participation in one workspace. Roles are additive flags
 /// (spec §2): every member is a worker; admin/owner add capabilities.
 @freezed
@@ -146,9 +149,9 @@ sealed class Member with _$Member implements SystemStamped {
     /// Whether an order made this customer for one sale.
     @Default(false) bool oneTime,
 
-    /// What VIES answered the last time this customer's VAT number was asked.
+    /// The last check of this customer's VAT number; null = never checked.
     /// Written by the server's check only: no save of a member sends it.
-    @Default(ViesCheck.none) ViesCheck viesCheck,
+    MemberVatCheck? vatCheck,
 
     /// Whether this member may reserve/check into a WHOLE level (0050);
     /// granted by the owner or an admin, never self-set.

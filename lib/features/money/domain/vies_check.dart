@@ -56,17 +56,4 @@ class ViesCheck {
       detail: text('detail'),
     );
   }
-
-  /// Two answers are the same when every fact is: a member that carries its check compares by it.
-  @override
-  bool operator ==(Object other) =>
-      other is ViesCheck &&
-      other.vatId == vatId &&
-      other.status == status &&
-      other.consultation == consultation &&
-      other.checkedAt == checkedAt &&
-      other.detail == detail;
-
-  @override
-  int get hashCode => Object.hash(vatId, status, consultation, checkedAt, detail);
 }

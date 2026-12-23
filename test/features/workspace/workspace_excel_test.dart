@@ -8,7 +8,6 @@
 
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
-import 'package:deskilo/features/money/domain/vies_check.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/workspace_excel.dart';
 import 'package:deskilo/features/workspace/domain/workspace_export_sources.dart';
@@ -303,9 +302,9 @@ void main() {
       customerCapacity: 'business',
       einvoiceEndpointId: '30326504500014',
       einvoiceEndpointScheme: '0225',
-      viesCheck: ViesCheck(
+      vatCheck: (
         vatId: 'FR40303265045',
-        status: ViesStatus.valid,
+        status: 'valid',
         consultation: 'WAPIAAAAY',
         checkedAt: kTestNow,
         detail: 'answered',

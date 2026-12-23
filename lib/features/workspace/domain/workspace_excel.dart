@@ -215,9 +215,8 @@ class _ExcelExport {
       'subscription_pct', 'overage_policy', 'country', 'vat_id',
       'address', 'whatsapp', 'last_seen', 'member_number', 'joined_at',
       'co_owner', 'vat_treatment', 'payment_terms', 'payment_term_profile',
-      ...memberBillingColumns, 'first_name',
-      'last_name', 'company', 'street', 'postal_code', 'city', 'email',
-      'phone', 'legal_id',
+      ...memberBillingColumns, 'first_name', 'last_name', 'company', 'street',
+      'postal_code', 'city', 'email', 'phone', 'legal_id',
     ],
     for (final m in members)
       [
@@ -238,7 +237,7 @@ class _ExcelExport {
         m.vatTreatment,
         m.paymentTerms?.paymentTerms,
         memberPaymentTermProfiles[m.id],
-        ...memberBillingCells(m),
+        ...memberBillingCells(m, checkedAt: _at(m.vatCheck?.checkedAt)),
         ..._identityCells(m),
       ],
   ]);

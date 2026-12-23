@@ -9,7 +9,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/enum_wire.dart';
-import '../../money/domain/vies_check.dart';
 import '../../profile/domain/personal_info.dart';
 import '../domain/managed_identity_repository.dart';
 import '../domain/member.dart';
@@ -145,6 +144,18 @@ mixin SupabaseManagedIdentity implements ManagedIdentityRepository {
     billingSubdivision: JsonReader.of(row).stringOr('billing_subdivision'),
     defaultPaymentMethod: JsonReader.of(row).stringOrNull('default_payment_method'),
     oneTime: row['one_time'] as bool? ?? false,
-    viesCheck: ViesCheck.fromRow(row),
+    vatCheck: _vatCheckFrom(JsonReader.of(row)),
   );
+
+  /// The last VAT number check a member's row holds; null when there was none.
+  MemberVatCheck? _vatCheckFrom(JsonReader r) => switch (r.stringOr('vies_status')) {
+    '' => null,
+    final status => (
+      vatId: r.stringOr('vies_vat_id'),
+      status: status,
+      consultation: r.stringOr('vies_consultation'),
+      checkedAt: r.dateTimeOrNull('vies_checked_at'),
+      detail: r.stringOr('vies_detail'),
+    ),
+  };
 }
