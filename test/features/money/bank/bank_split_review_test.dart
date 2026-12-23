@@ -44,6 +44,17 @@ class _Bank extends FakeBankStatementRepository {
 
   final requests = <String>[];
 
+  /// Answers that nothing was sent, without a word why.
+  bool declines = false;
+
+  /// A server that lists no parts: the movement names its one invoice alone.
+  bool older = false;
+
+  @override
+  Future<List<StoredBankLine>> fetchLines(String statementId) async => [
+    for (final l in await super.fetchLines(statementId)) if (older) l.copyWith(allocated: (parts: const [], creditLeft: null)) else l,
+  ];
+
   /// Answers lost on the way after the split was made.
   int losses = 0;
 
@@ -58,6 +69,7 @@ class _Bank extends FakeBankStatementRepository {
     required String requestId,
   }) async {
     requests.add(requestId);
+    if (declines) return null;
     final status = await super.allocateLine(lineId, parts: parts, note: note, requestId: requestId);
     if (losses-- > 0) throw StateError('the connection was lost');
     await silence?.future;
@@ -81,12 +93,13 @@ void main() {
     List<String> texts = const ['transfer'],
     Size size = const Size(1200, 2400),
     bool panes = false,
+    DateTime? now,
   }) async {
     tester.view
       ..physicalSize = size
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    money = DemoMoney()..invoices.addAll(invoices);
+    money = (now == null ? DemoMoney() : DemoMoney(clock: () => now))..invoices.addAll(invoices);
     bank = _Bank(money: money, today: DateTime.utc(2026, 10, 26));
     final result = await bank.importStatement(
       'ws-1',
@@ -243,6 +256,106 @@ void main() {
     final owed = openInvoices(money.invoices, money.invoiceMatchesStore);
     expect([for (final i in owed) (i.number, i.dueCents)], [('B', 2000)]);
     expect(money.ledger.single.amountCents, 15000, reason: 'the receipt is one credit on the account');
+  });
+
+  testWidgets('the account of the customer, read again, shows what the line and the invoices show', (tester) async {
+    // Read in the month after the receipt: within it a payment still waits for the invoice of that month.
+    await open(tester, [_invoice('A', 10000), _invoice('B', 5000)], now: DateTime.utc(2026, 11, 5));
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, key('bank-review-add'));
+    await tap(tester, key('bank-match-invoice-id-B'));
+    await tester.enterText(key('bank-review-amount-id-B'), '30');
+    await tester.pumpAndSettle();
+    await tap(tester, confirm);
+    final account = await money.accountQueries.fetchMemberAccount('m1');
+    final now = await line();
+    expect(account.creditCents, now.creditLeftCents);
+    expect(
+      [for (final i in account.openInvoices) (i.number, i.paidCents, i.remainingCents)],
+      [for (final a in now.allocations) if (a.stillDueCents > 0) (a.number, a.amountCents, a.stillDueCents)],
+    );
+    expect(account.openTotalCents, 2000);
+  });
+
+  testWidgets('a match that waits for a second approval says so, not that it settles', (tester) async {
+    await open(tester, [_invoice('A', 20000)]);
+    money.matchPolicyConfigured = true;
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, confirm);
+    expect(key('bank-review'), findsNothing);
+    expect(find.text('A, €150.00: awaiting approval'), findsOneWidget);
+    expect((await line()).status, BankLineStatus.pending);
+  });
+
+  testWidgets('when nothing was sent the review says so and offers to try again', (tester) async {
+    await open(tester, [_invoice('A', 20000)]);
+    bank.declines = true;
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, confirm);
+    expect(find.textContaining('Not saved: '), findsOneWidget);
+    expect(find.textContaining('still due', findRichText: true), findsOneWidget, reason: 'only the equation, no success');
+    expect(find.text('Try again'), findsOneWidget);
+    bank.declines = false;
+    await tap(tester, confirm);
+    expect(find.text('Paid on A, €50.00 still due'), findsOneWidget);
+  });
+
+  for (final waits in [false, true]) {
+    testWidgets('a server that lists no parts: Check again finds the one invoice${waits ? ', awaiting approval' : ''}', (tester) async {
+      await open(tester, [_invoice('A', 15000)]);
+      bank
+        ..older = true
+        ..silence = Completer<void>();
+      money.matchPolicyConfigured = waits;
+      await tapLine(tester);
+      await tap(tester, key('bank-match-invoice-id-A'));
+      await tester.tap(confirm);
+      await tester.pump(const Duration(seconds: 4));
+      await tap(tester, find.text('Check again'));
+      expect(key('bank-review'), findsNothing);
+      expect(find.text(waits ? 'A, €150.00: awaiting approval' : 'Settles A'), findsOneWidget);
+      bank.silence!.complete();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('more than the one invoice owes is given back by credit note', (tester) async {
+    await open(tester, [_invoice('A', 10000)]);
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, key('bank-match-credit-note'));
+    await tap(tester, confirm);
+    expect(find.text('Settles A'), findsOneWidget, reason: 'nothing is said to stay as credit');
+    expect((await line()).invoiceId, 'id-A');
+    expect(money.invoiceMatchesStore['id-A']!.resolution, MatchResolution.overCreditNote.wire);
+  });
+
+  testWidgets('more than the one invoice owes is forced only with a note', (tester) async {
+    await open(tester, [_invoice('A', 10000)]);
+    await tapLine(tester);
+    await tap(tester, key('bank-match-invoice-id-A'));
+    await tap(tester, key('bank-match-force'));
+    await tap(tester, confirm);
+    expect(find.text('A note is required.'), findsOneWidget);
+    expect((await line()).status, BankLineStatus.open, reason: 'nothing was sent');
+    await tester.enterText(key('bank-match-note'), 'Paid twice, agreed by phone');
+    await tap(tester, confirm);
+    expect(find.text('Settles A'), findsOneWidget);
+    final match = money.invoiceMatchesStore['id-A']!;
+    expect((match.resolution, match.note), (MatchResolution.overForced.wire, 'Paid twice, agreed by phone'));
+  });
+
+  testWidgets('at the desk the invoices that add up are one row, and it opens the review with both', (tester) async {
+    await open(tester, [_invoice('INV-1', 10000), _invoice('INV-2', 5000)], texts: ['INV-1 and INV-2'], panes: true);
+    expect(find.descendant(of: key('bank-candidate-set'), matching: find.text('2 invoices, together exactly €150.00')), findsOneWidget);
+    await tap(tester, key('bank-candidate-set'));
+    expect(key('bank-review-part-id-INV-1'), findsOneWidget);
+    expect(key('bank-review-part-id-INV-2'), findsOneWidget);
+    expect(find.text('Confirm €150.00 for 2 invoices'), findsOneWidget);
   });
 
   testWidgets('a wrong amount is told at its field and cannot be sent', (tester) async {

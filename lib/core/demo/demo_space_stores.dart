@@ -72,7 +72,11 @@ class DemoSpaceStores {
     required this.periods,
     required this.accounting,
     required this.figures,
-  });
+  }) {
+    // The bank names a customer who is no member, as the server does; the page knows the members' names itself.
+    bank.memberName = (id) =>
+        billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
+  }
 
   final DemoFixture fixture;
   final DemoSpaceKey key;

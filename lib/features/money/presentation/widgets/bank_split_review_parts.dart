@@ -93,7 +93,7 @@ extension _ReviewPages on _BankSplitReviewState {
     final l10n = context.l10n;
     Widget end(String key, String label, BankOtherEnd other) => OutlinedButton(
       key: ValueKey(key),
-      onPressed: _sending != _Sending.no
+      onPressed: sending != BankSending.no
           ? null
           : () => Navigator.of(context).pop<BankReviewNext>((other: other, declared: null)),
       child: Text(label),
@@ -113,7 +113,7 @@ extension _ReviewPages on _BankSplitReviewState {
 
   Widget _buildReview(BuildContext context) {
     final l10n = context.l10n;
-    final idle = _sending == _Sending.no;
+    final idle = sending == BankSending.no;
     final declared = _declared;
     return TaskChoice(
       key: ValueKey(_step),
@@ -152,12 +152,7 @@ extension _ReviewPages on _BankSplitReviewState {
               ],
             ),
             _otherEnds(),
-            if (_sending == _Sending.unanswered) Text(l10n.bankReviewNoAnswer, key: const ValueKey('bank-review-silent')),
-            if (_problem case final problem?)
-              Semantics(
-                liveRegion: true,
-                child: Text(problem, key: const ValueKey('bank-review-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
-              ),
+            ...sendingNotes(),
           ],
         ),
       ),
@@ -251,26 +246,18 @@ extension _ReviewPages on _BankSplitReviewState {
     );
   }
 
-  /// The one next act: confirm by its name, wait, check, try again, or review again.
+  /// The one next act: the payment the customer declared, the review again, or the plan confirmed by its name.
   Widget _mainButton() {
     final l10n = context.l10n;
-    final (String label, VoidCallback? act) = switch (_sending) {
-      _Sending.unanswered => (l10n.bankReviewCheck, _check),
-      _Sending.yes => (_confirmLabel(), null),
-      _Sending.no when _declared != null => (
+    final (String label, VoidCallback? act) = switch (_declared) {
+      final declared? => (
         l10n.bankMatchConfirm,
-        () => Navigator.of(context).pop<BankReviewNext>((other: null, declared: _declared)),
+        () => Navigator.of(context).pop<BankReviewNext>((other: null, declared: declared)),
       ),
-      _Sending.no when _stale => (l10n.bankReviewAgain, _again),
-      _Sending.no => (_problem == null ? _confirmLabel() : l10n.commonRetry, _ready ? _send : null),
+      null when dueChanged => (l10n.bankReviewAgain, _again),
+      null => (_confirmLabel(), _ready ? _confirm : null),
     };
-    return FilledButton(
-      key: const ValueKey('bank-match-confirm'),
-      onPressed: act,
-      child: _sending == _Sending.yes
-          ? Semantics(label: label, child: const SizedBox.square(dimension: AppSpacing.lg, child: CircularProgressIndicator(strokeWidth: 2)))
-          : Text(label),
-    );
+    return sendingButton(key: 'bank-match-confirm', label: label, act: act);
   }
 
   String _confirmLabel() {
@@ -280,10 +267,12 @@ extension _ReviewPages on _BankSplitReviewState {
         : context.l10n.bankReviewConfirm(_plan.parts.length, applied);
   }
 
-  /// What the page says once the plan is booked: the invoices, what they still owe, and what stays credit.
-  String _settledText() {
+  /// What the page says once the plan is booked: the invoices, what they still owe, and what stays credit. A plan that
+  /// waits for its approval settled nothing yet, so only that is said.
+  String _bookedText({required bool waits}) {
     final l10n = context.l10n;
     final numbers = _plan.parts.map((p) => p.number).join(', ');
+    if (waits) return l10n.bankLineAllocatedPending('$numbers, ${_amount(_plan.appliedCents)}');
     final due = _plan.parts.fold(0, (sum, p) => sum + p.stillDueCents);
     return [
       if (due > 0) l10n.bankReviewPays(numbers, _amount(due)) else l10n.bankReviewSettles(numbers),

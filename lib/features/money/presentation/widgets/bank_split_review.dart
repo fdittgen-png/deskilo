@@ -11,13 +11,11 @@ import 'dart:math' as math;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/failure/problem_report.dart';
 import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -28,6 +26,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_split_plan.dart';
 import '../../domain/bank/bank_split_proposal.dart';
 import 'bank_invoice_list.dart';
+import 'bank_review_sending.dart';
 
 part 'bank_split_review_parts.dart';
 
@@ -40,33 +39,6 @@ typedef BankReviewNext = ({BankOtherEnd? other, DeclaredPayment? declared});
 
 /// The choice of the declared payment [id], as the page proposes it.
 String bankDeclaredChoice(String id) => 'declared:$id';
-
-/// How long the review waits for an answer before it says that none came.
-const Duration bankAnswerWait = Duration(seconds: 15);
-
-/// What the review needs of the page it opens over.
-class BankReviewPage {
-  const BankReviewPage({
-    required this.open,
-    required this.readAgain,
-    required this.onSettled,
-    this.listBeside = false,
-    this.answerWait = bankAnswerWait,
-  });
-
-  /// The open invoices the page read.
-  final List<OpenInvoice> open;
-
-  /// Reads the movements and the invoices again.
-  final Future<BankWorkList> Function() readAgain;
-
-  /// Told once the movement is booked, with the sentence the page says; null when the review was left before.
-  final void Function(String? said) onSettled;
-
-  /// The page shows the invoices beside the movement: changing the invoice goes back there.
-  final bool listBeside;
-  final Duration answerWait;
-}
 
 /// Opens the review of [item] as a task. It starts with [proposed] (an invoice, or a declared payment), else with the
 /// only declared payment or the invoices that add up exactly, else with the list. [offerOthers] offers the ends that
@@ -109,10 +81,7 @@ enum _Step { list, customers, review, add }
 /// What becomes of more money than the one invoice owes.
 enum _Rest { credit, creditNote, forced }
 
-/// Where the sending stands: nothing sent, waiting, or waiting for longer than it should take.
-enum _Sending { no, yes, unanswered }
-
-class _BankSplitReviewState extends State<_BankSplitReview> {
+class _BankSplitReviewState extends State<_BankSplitReview> with BankReviewSending<_BankSplitReview> {
   late BankWorkItem _item = widget.item;
   late List<OpenInvoice> _open = widget.page.open;
   late BankSplitPlan _plan;
@@ -132,11 +101,8 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
   bool _keepsCredit = true;
   String? _noteError;
 
-  _Sending _sending = _Sending.no;
-  Timer? _patience;
-  String? _problem;
-  bool _stale = false;
-  bool _failedBefore = false;
+  @override
+  BankReviewPage get page => widget.page;
 
   StoredBankLine get _line => _item.line;
 
@@ -160,7 +126,6 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
 
   @override
   void dispose() {
-    _patience?.cancel();
     for (final c in [..._amounts.values, _note]) {
       c.dispose();
     }
@@ -180,7 +145,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
   void _go(_Step step) {
     setState(() {
       _step = step;
-      _problem = null;
+      problem = null;
       _noteError = null;
     });
     if (step == _Step.review) _focusReview();
@@ -241,14 +206,14 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
 
   /// Books the plan. [BankImportCommands] keeps the request id of a split until it is answered, so the same plan sent
   /// again is booked once; the other two ways have none, so the movement is read before they are sent again.
-  Future<void> _book() async {
-    if (!_resolves) {
-      await widget.commands.allocate(_line, parts: _plan.splitParts);
-      return;
+  @override
+  Future<BankLineStatus?> book() async {
+    if (!_resolves) return widget.commands.allocate(_line, parts: _plan.splitParts);
+    if (failedBefore) {
+      if (await bookedStatus() case final found?) return found;
     }
-    if (_failedBefore && await _isBooked()) return;
     final part = _plan.parts.single;
-    await widget.commands.confirm(
+    return widget.commands.confirm(
       _line,
       invoiceId: part.invoiceId,
       dueCents: part.openCents,
@@ -257,65 +222,15 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
     );
   }
 
-  Future<void> _send() async {
-    if (_sending != _Sending.no) return;
-    if (_resolves && _rest == _Rest.forced && _note.text.trim().isEmpty) {
-      return setState(() => _noteError = context.l10n.invoiceMatchNoteRequired);
-    }
-    _wait();
-    final problem = await _guard('bank split failed', _book);
-    if (!mounted) return widget.page.onSettled(null);
-    problem == null ? _settled() : _failed(problem);
-  }
+  @override
+  String bookedText({required bool waits}) => _bookedText(waits: waits);
 
-  /// Says that something is sent, and after a while that no answer came.
-  void _wait() {
-    setState(() {
-      _sending = _Sending.yes;
-      _problem = null;
-      _noteError = null;
-    });
-    _patience?.cancel();
-    _patience = Timer(widget.page.answerWait, () => setState(() => _sending = _Sending.unanswered));
+  /// Sends the plan; a forced match needs its note first.
+  void _confirm() {
+    final missing = _resolves && _rest == _Rest.forced && _note.text.trim().isEmpty;
+    setState(() => _noteError = missing ? context.l10n.invoiceMatchNoteRequired : null);
+    if (!missing) unawaited(send());
   }
-
-  /// Runs [action]; what went wrong in words, null when nothing did. A due amount that changed is marked.
-  Future<String?> _guard(String message, Future<void> Function() action) {
-    final l10n = context.l10n;
-    return guardSave(
-      domain: 'money',
-      message: message,
-      action: action,
-      problem: (e) {
-        _stale = bankDueChanged(e);
-        return _stale
-            ? l10n.bankReviewStale
-            : l10n.bankReviewNotSaved(guardedFailureText(l10n, e, otherwise: causeUnknown(l10n, l10n.bankMatchFailed)));
-      },
-    );
-  }
-
-  void _failed(String problem) {
-    _patience?.cancel();
-    setState(() {
-      _sending = _Sending.no;
-      _failedBefore = true;
-      _problem = problem;
-    });
-  }
-
-  /// Closes the task and lets the page say what was booked.
-  void _settled() {
-    final said = _settledText();
-    _patience?.cancel();
-    // A late answer may come after the movement was read again and the task closed.
-    if (_closed) return;
-    _closed = true;
-    Navigator.of(context).pop();
-    widget.page.onSettled(said);
-  }
-
-  bool _closed = false;
 
   /// The movement as it is now.
   Future<BankWorkItem?> _now() async {
@@ -324,34 +239,33 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
     return work.items.where((i) => i.line.id == _line.id).firstOrNull;
   }
 
-  /// Whether the movement, read again, pays every invoice of the plan.
-  Future<bool> _isBooked() async {
+  /// Where the movement, read again, stands when it pays every invoice of the plan; a part that waits for its approval
+  /// counts, for it was sent.
+  @override
+  Future<BankLineStatus?> bookedStatus() async {
     final now = (await _now())?.line;
-    if (now == null) return false;
+    if (now == null) return null;
+    final parts = _plan.parts;
+    // An older server lists no parts: there the movement names the one invoice it was matched with.
+    if (now.allocations.isEmpty) {
+      final matched = now.status == BankLineStatus.matched || now.status == BankLineStatus.pending;
+      return matched && parts.length == 1 && now.invoiceId == parts.single.invoiceId ? now.status : null;
+    }
     int paid(StoredBankLine line, String id) =>
         line.allocations.where((a) => a.invoiceId == id).fold(0, (sum, a) => sum + a.amountCents);
-    return _plan.parts.every((p) => paid(now, p.invoiceId) >= paid(_line, p.invoiceId) + p.appliedCents);
-  }
-
-  /// Reads the movement again after a silence and says what it found.
-  Future<void> _check() async {
-    final nothing = context.l10n.bankReviewNotThere;
-    var booked = false;
-    setState(() => _sending = _Sending.yes);
-    final problem = await _guard('bank split check failed', () async => booked = await _isBooked());
-    if (!mounted || _closed) return;
-    booked ? _settled() : _failed(problem ?? nothing);
+    if (!parts.every((p) => paid(now, p.invoiceId) >= paid(_line, p.invoiceId) + p.appliedCents)) return null;
+    final waits = now.allocations.any((a) => a.pending && parts.any((p) => p.invoiceId == a.invoiceId));
+    return waits ? BankLineStatus.pending : now.status;
   }
 
   /// Starts the review again with the amounts of now; what is no longer open leaves it.
   Future<void> _again() async {
-    _wait();
+    startWaiting();
     BankWorkItem? now;
-    final problem = await _guard('bank review reload failed', () async => now = await _now());
+    final failure = await guarded('bank review reload failed', () async => now = await _now());
     if (!mounted) return;
     final item = now;
-    if (problem != null || item == null) return _failed(problem ?? context.l10n.bankReviewNotThere);
-    _patience?.cancel();
+    if (failure != null || item == null) return failed(failure ?? context.l10n.bankReviewNotThere);
     final before = _plan.parts;
     _item = item;
     _plan = BankSplitPlan.of(item.line);
@@ -362,8 +276,7 @@ class _BankSplitReviewState extends State<_BankSplitReview> {
       _plan = _plan.add(invoice, amountCents: p.stillDueCents == 0 ? null : math.min(p.appliedCents, invoice.dueCents));
     }
     _forgetAmounts();
-    _stale = false;
-    _sending = _Sending.no;
+    stopWaiting();
     _go(_plan.parts.isEmpty ? _Step.list : _Step.review);
   }
 
