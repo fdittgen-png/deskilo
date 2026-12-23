@@ -284,6 +284,7 @@ class StockItemActions {
       itemId: row.itemId,
       itemName: nameOf(row),
       groups: itemGroupsIfOn(ref),
+      shown: ref.read(shownStockSuppliersProvider(workspaceId)),
     );
     if (!context.mounted) return;
     ref.invalidate(

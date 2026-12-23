@@ -28,6 +28,7 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_variants.dart';
+import '../providers/stock_item_providers.dart' show ShownStockSuppliers;
 import 'stock_config_text.dart';
 import 'stock_quantity_field.dart';
 
@@ -35,6 +36,7 @@ import 'stock_quantity_field.dart';
 /// from the button.
 ///
 /// [groups]: where the business has item groups, so an article without a unit of its own can show the one its item's group buys it in (#4479).
+/// [shown]: what the list and the editor call the suppliers read, when that is not what the server calls them.
 Future<void> showStockMappings(
   BuildContext context,
   StockConfigCommands commands, {
@@ -42,10 +44,11 @@ Future<void> showStockMappings(
   required String itemId,
   required String itemName,
   ItemGroups? groups,
+  ShownStockSuppliers? shown,
 }) => showTask<void>(
   context,
   size: TaskSize.standard,
-  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups),
+  builder: (_) => _MappingsSheet(commands: commands, workspaceId: workspaceId, itemId: itemId, itemName: itemName, groups: groups, shown: shown),
 );
 
 class _Loaded {
@@ -67,8 +70,11 @@ class _MappingsSheet extends StatefulWidget {
     required this.itemId,
     required this.itemName,
     required this.groups,
+    required this.shown,
   });
 
+  /// Names the suppliers as the page shows them; null: as they were sent.
+  final ShownStockSuppliers? shown;
   final ItemGroups? groups;
   final StockConfigCommands commands;
   final String workspaceId;
@@ -84,7 +90,8 @@ class _MappingsSheetState extends State<_MappingsSheet> {
 
   Future<_Loaded> _read() async {
     final read = await StockReads(widget.commands, groups: widget.groups).mappingsOf(widget.workspaceId, widget.itemId);
-    return _Loaded(read.item, read.mappings, read.suppliers, read.variants, read.inheritedUnit);
+    final suppliers = await widget.shown?.call(read.suppliers) ?? read.suppliers;
+    return _Loaded(read.item, read.mappings, suppliers, read.variants, read.inheritedUnit);
   }
 
   Future<void> _edit(_Loaded data, SupplierItemMapping? mapping) async {
