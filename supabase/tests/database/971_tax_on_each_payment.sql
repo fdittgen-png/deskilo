@@ -2,7 +2,7 @@
 --
 -- Tax due on payment (France): an invoice paid on two days is declared in two months, each with its own part.
 begin;
-select plan(14);
+select plan(15);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-0000539500%s', lpad(n::text, 2, '0'))::uuid
@@ -208,6 +208,10 @@ select is(pg_temp.declared('2026-11-01','2026-11-30','{S1,S2}'), 3000::bigint, '
 select is(pg_temp.declared('2026-12-01','2026-12-31','{S1,S2}'), 7000::bigint, 'and December 70.00');
 select is(pg_temp.declared('2026-01-01','2026-12-31','{C}'), 10000::bigint, 'the year: 100.00');
 select is(pg_temp.declared('2026-01-01','2026-12-31','{S1,S2}'), 10000::bigint, 'the year, grouped: 100.00');
+-- the export dates the tax of a grouping's invoices from the grouping's own payments
+select is((select string_agg(e ->> 'amount_cents', ', ' order by e ->> 'matched_at') from jsonb_array_elements(
+    pg_temp.run_as(1, format('select public.accounting_source_snapshot_v1(%L, ''2026-01-01'', ''2026-12-31'')::text', pg_temp.u(10)))::jsonb -> 'instalments') e
+   where (e ->> 'invoice_id')::uuid = (select i.settled_by_invoice_id from public.invoices i where i.id = pg_temp.id('S1'))), '3000, 7000', 'the snapshot sends each payment of the grouping');
 -- Both months filed after the second payment while a grouping's tax was all dated on its last day: November held nothing
 -- of it, December the whole 100.00. The return after them corrects both.
 create or replace function pg_temp.filed_late() returns void language plpgsql as $f$

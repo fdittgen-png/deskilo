@@ -373,6 +373,16 @@ begin
     $o$'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0)))$o$,
     $n$'kept_credit_cents', nullif(public.invoice_paid_from_kept_credit_cents(m.invoice_id), 0),
                                                      'receipts', (select rec.receipts from rec where rec.payer_id = m.invoice_id)))$n$);
+  -- an invoice of a grouping has no payment of its own: the grouping's are sent with it, as its match is
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$      from public.invoice_match_payments p
+     where p.workspace_id = p_workspace_id
+       and p.invoice_id in (select id from inv)$o$,
+    $n$      from public.invoice_match_payments p
+     where p.workspace_id = p_workspace_id
+       and (p.invoice_id in (select id from inv)
+            or p.invoice_id in (select settled_by_invoice_id from inv
+                                 where settled_by_invoice_id is not null))$n$);
   if v_def is null then
     raise exception 'an anchor of accounting_source_snapshot_v1 is not found exactly once' using errcode = 'P0001';
   end if;

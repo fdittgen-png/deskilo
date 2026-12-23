@@ -50,7 +50,9 @@ begin
     select p.id, p.invoice_id, p.amount_cents, p.matched_at
       from public.invoice_match_payments p
      where p.workspace_id = p_workspace_id
-       and p.invoice_id in (select id from inv)
+       and (p.invoice_id in (select id from inv)
+            or p.invoice_id in (select settled_by_invoice_id from inv
+                                 where settled_by_invoice_id is not null))
   ), ref as (
     -- the parts in which the in-scope credit notes were paid back, each with its day, its way and when it was recorded:
     -- the export numbers them in that order
