@@ -19,6 +19,7 @@ import 'package:deskilo/features/money/providers/accounting_connection_providers
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/customer_rentals_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -180,6 +181,8 @@ final class _Reads extends ProviderObserver {
   ) {
     if (newValue is! AsyncValue<Object?> || newValue.isLoading) return;
     final provider = context.provider;
+    // Has no name: it only sorts the rentals, which are counted themselves.
+    if (provider == customersWithRentalsDueProvider) return;
     final name = provider.name ?? '${provider.from ?? provider}';
     if (_composed.contains(name) || newValue is AsyncValue<List<List<Attention>>>) {
       return;
@@ -622,6 +625,41 @@ void main() {
     await changed();
     expect(setup.asked, 4, reason: 'an unfinished setup is read each time');
     container.dispose();
+  });
+
+  testWidgets('a source no change reports on is read along once its answer is '
+      'five minutes old', (tester) async {
+    var asked = 0;
+    final container = await _menu(
+      tester,
+      _scope(tester, sources: [
+        ..._TwoSources().sources,
+        AttentionSource(
+          id: 'ofNoTable',
+          lines: (ref) async {
+            asked++;
+            return _work('silent', asked);
+          },
+        ),
+      ]),
+    );
+    addTearDown(container.dispose);
+    expect(asked, 1);
+
+    Future<void> changed(Duration after) async {
+      await tester.pump(after);
+      _change(container, 'events');
+      await tester.pump(const Duration(seconds: 5));
+      await _settle(tester);
+    }
+
+    await changed(const Duration(minutes: 1));
+    expect(asked, 1, reason: 'its answer is a minute old');
+    await changed(const Duration(minutes: 5));
+    expect(asked, 2, reason: 'nothing else would tell of it');
+    expect(container.read(attentionMenuCountProvider), 4);
+    await changed(const Duration(minutes: 1));
+    expect(asked, 2);
   });
 
   testWidgets('without a change no timer runs', (tester) async {

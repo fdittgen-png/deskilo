@@ -51,6 +51,8 @@ const _attentionTables = {
   'language': {'workspaces'},
   // money received and not yet assigned to an invoice
   'invoicing': {'ledger_entries'},
+  // a rental made, cancelled, or taken by an invoice
+  'rentals': {'reservations', 'invoices'},
   'reversals': {'payment_intents'},
   // a place paid and a line matched are both booked as an entry
   'openClassPlaces': {'ledger_entries'},

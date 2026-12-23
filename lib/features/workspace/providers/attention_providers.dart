@@ -113,7 +113,8 @@ final _answersOf = FutureProvider.autoDispose
 ///   What needs you) keeps the list live anyway, at no cost;
 /// - after a change, reads only the sources the change touched, once
 ///   [menuCountQuiet] has passed without another and never twice within
-///   [menuCountRest];
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
 /// - starts over, at once, when the business, the features or the
 ///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
@@ -136,6 +137,9 @@ class AttentionMenuCount extends _$AttentionMenuCount {
 
   /// When the count last began to read.
   DateTime? _readAt;
+
+  /// When the sources no table reports on were last read.
+  DateTime? _unheardAt;
 
   /// The reading to come. None runs while nothing has changed.
   Timer? _timer;
@@ -188,6 +192,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
       ..addAll(unread);
     _timer?.cancel();
     _changedAt = null;
+    _unheardAt = ref.read(clockProvider).now();
     state = work.length;
   }
 
@@ -212,12 +217,20 @@ class AttentionMenuCount extends _$AttentionMenuCount {
     _timer = Timer(wait, _readTouched);
   }
 
-  /// Reads the touched sources again and counts their new answers with the
+  /// Reads the touched sources again, with those nothing reports on once their
+  /// answer is [menuCountUnheard] old, and counts the new answers with the
   /// kept ones of the others. While a page keeps the list, its answer serves.
   void _readTouched() {
     if (_kept == null || ref.container.exists(attentionProvider)) {
       _readList();
       return;
+    }
+    final now = ref.read(clockProvider).now();
+    final unheardAt = _unheardAt;
+    if (unheardAt == null ||
+        now.difference(unheardAt).abs() >= menuCountUnheard) {
+      _touched.addAll(ref.read(unheardSourcesProvider));
+      _unheardAt = now;
     }
     final sources = [
       for (final s in ref.read(attentionSourcesProvider))
@@ -298,6 +311,7 @@ class AttentionMenuCount extends _$AttentionMenuCount {
     _open.clear();
     _touched.clear();
     _changedAt = null;
+    _unheardAt = null;
     _kept = null;
   }
 }
