@@ -20,7 +20,7 @@ alter table public.sessions add column left_course_booked boolean not null defau
 -- the stamp trigger rebuilds a row from its compiled form; recompile it now that sessions has a new column
 alter function public.system_columns_stamp() cost 100;
 
--- restates 1296: 23 of 204 lines change
+-- restates 1296: 26 of 207 lines change
 CREATE OR REPLACE FUNCTION public.session_generate(p_entry_id uuid, p_until date, p_booked text DEFAULT 'keep'::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -138,6 +138,9 @@ begin
                  or s.course_series_id is distinct from v_series
                  or s.buffer_before_minutes is distinct from e.buffer_before_minutes
                  or s.buffer_after_minutes is distinct from e.buffer_after_minutes or s.state <> 'scheduled' then
+                -- a booking under way is waited for, then seen: whether somebody is booked decides what happens here
+                perform 1 from public.sessions t where t.id = s.id for update;
+                v_booked := exists (select 1 from public.session_bookings b where b.session_id = s.id and b.state <> 'cancelled');
                 if v_booked and p_booked = 'keep' then
                   v_affected := v_affected || s.id;
                 else

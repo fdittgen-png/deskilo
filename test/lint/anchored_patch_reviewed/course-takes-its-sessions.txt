@@ -1,6 +1,6 @@
 # restates session_generate (last whole in 1296) from its function snapshot of supabase/schema/functions, which carries the
 # earlier patches (a room held by a reservation is skipped and reported, the price of a class). Against the snapshot the
-# change is the course of a session, compared and written as its service is, and the step that takes the price of a class
+# change is the course of a session, compared and written as its service is, a lock of the session before its bookings are looked at, and the step that takes the price of a class
 # from a session in a course nobody booked. Patches session_book_core at one asserted anchor: a session that left its
 # course with people in it takes a new booking once it has a price. pgTAP 973 runs every changed branch, 674, 679, 760
 # and 958 pass unchanged.
