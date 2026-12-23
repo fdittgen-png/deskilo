@@ -17,6 +17,7 @@ import '../../time/calendar_days.dart';
 import '../data/book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../data/credit_repository.dart';
 import '../data/demo_money.dart';
+import '../data/money/demo_book_matches.dart' show demoInvoiceInstalments;
 
 void seedDemoNegotiations(DemoMoney money, DateTime now) {
   money.negotiations['member-2'] = PriceNegotiation(
@@ -74,7 +75,7 @@ void seedDemoVatDeclarations(DemoMoney money, DateTime now) {
   final ledger = vatTaxPointLedger(
     view.invoices,
     matches: view.matches,
-    instalments: accountingInstalments(money.invoices, money.invoiceMatchesStore, money.invoiceInstalmentsStore),
+    instalments: accountingInstalments(money.invoices, money.invoiceMatchesStore, demoInvoiceInstalments(money)),
     basis: money.vatReturnBasis,
     reference: demoTaxReference(),
     dayOf: demoDayOf,

@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
 import '../../../features/events/domain/workspace_event.dart';
+import '../../../features/money/domain/accounting_view.dart';
 import '../../../features/money/domain/book_chart.dart';
 import '../../../features/money/domain/book_profile_repository.dart';
 import '../../../features/money/domain/posting_rules.dart';
@@ -19,6 +20,7 @@ import '../../time/workspace_time.dart';
 import '../../vat/retention.dart';
 import '../../vat/tax_reference_active.dart';
 import 'demo_money.dart';
+import 'money/demo_book_matches.dart' show demoBookMatches;
 import 'purchase_exchange_rates.dart';
 import 'purchase_repository.dart';
 
@@ -233,16 +235,18 @@ class FakeBookProfileRepository implements BookProfileRepository {
       ))
         if (inPeriod(x.date)) x,
     ];
-    final sold = postingsOf(
-      invoices: [
-        for (final i in await m.invoiceQueries.fetchInvoices(workspaceId))
-          if (inPeriod(i.issuedAt)) i,
-      ],
-      matches: await m.invoiceQueries.fetchInvoiceMatches(workspaceId),
-      book: book,
-      groupOf: (t) =>
-          ActiveTaxReference.current.groupOfRate(country, t.percent, t.category),
-    );
+    // As the server does: every payment stands in the period of its own day, whatever day its invoice has, and the
+    // payments of a grouping with the invoices they pay.
+    final view = accountingView(await m.invoiceQueries.fetchInvoices(workspaceId), demoBookMatches(m));
+    final sold = [
+      for (final x in postingsOf(
+        invoices: view.invoices,
+        matches: view.matches,
+        book: book,
+        groupOf: (t) => ActiveTaxReference.current.groupOfRate(country, t.percent, t.category),
+      ).postings)
+        if (inPeriod(x.date)) x,
+    ];
     // #3152 — the acquisition tax of a service bought abroad, from the
     // confirmed expenses that carry `vat.acquisition`, as the server books
     // it (0622) on the expense's tax point.
@@ -263,7 +267,7 @@ class FakeBookProfileRepository implements BookProfileRepository {
           .groupOfRate(country, percent.toDouble(), 'S'),
     );
     return PostingSet(
-      [...sold.postings, ...bought, ...acquired]..sort(comparePostings),
+      [...sold, ...bought, ...acquired]..sort(comparePostings),
       book.blockers,
     );
   }

@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/demo_space_pick.dart';
 import 'package:deskilo/features/money/domain/period_check.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -140,6 +141,42 @@ void main() {
     expect((paidBack(may), paidBack(june)), (500, 700));
     expect((owed(may).state, owed(june).state), (PeriodCheckState.clean, PeriodCheckState.clean));
     expect(owed(june).currencies.single.owed.openingCents, owed(may).currencies.single.owed.closingCents);
+  });
+
+  test('the book holds each payment of an invoice in the month of its own day', () async {
+    final fixture = DemoFixture.build(now: now);
+    final space = fixture.space(DemoSpaceKey.home);
+    final money = space.money;
+    final (id, match) = [
+      for (final e in money.invoiceMatchesStore.entries)
+        if (!e.value.pending &&
+            e.value.writeoffAt == null &&
+            money.invoiceMatchPaymentsStore[e.key] == null &&
+            money.invoices.any((i) => i.id == e.key && !i.isVoided && i.totalCents == e.value.paidCents))
+          (e.key, e.value),
+    ].first;
+    final first = match.copyWith(paidCents: 1000, matchedAt: DateTime(2026, 4, 20, 12));
+    final last = match.copyWith(paidCents: match.paidCents - 1000, matchedAt: DateTime(2026, 5, 6, 12));
+    money.invoiceMatchesStore[id] = last.copyWith(paidCents: match.paidCents);
+    money.invoiceMatchPaymentsStore[id] = [first, last];
+
+    final workspace = space.workspaces.workspaces.first;
+    final sites = await space.workspaces.fetchSites(workspace.id);
+    Future<List<int>> received(int month) async {
+      final book = await fixture.stores
+          .at(DemoSpaceKey.home)
+          .books
+          .fetchPostings(workspace.id, sites.first.id, DateTime(2026, month), DateTime(2026, month + 1, 0, 23, 59, 59));
+      return [
+        for (final p in book.postings)
+          if (p.documentId == id && p.kind == PostingKind.receipt)
+            p.lines.fold(0, (sum, l) => sum + l.debit.minor),
+      ];
+    }
+
+    expect(await received(4), [1000]);
+    expect(await received(5), [match.paidCents - 1000]);
+    expect(await received(6), isEmpty);
   });
 
   test('the end of a month is the start of the next, in every space', () async {

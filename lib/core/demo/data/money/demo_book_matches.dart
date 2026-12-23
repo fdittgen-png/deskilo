@@ -19,6 +19,13 @@ Map<String, InvoiceMatch> demoBookMatches(DemoMoney m) => matchesWithRefunds({
     ),
 }, m.creditNoteRefundsStore);
 
+/// The payments of every invoice of [m] that has more than its match on record, each with its day and amount, as the tax
+/// due on payment reads them.
+Map<String, List<TaxPointPayment>> demoInvoiceInstalments(DemoMoney m) => {
+  for (final MapEntry(key: id, value: rows) in m.invoiceMatchPaymentsStore.entries)
+    id: [for (final p in rows) TaxPointPayment(p.matchedAt, p.paidCents)],
+};
+
 /// The receipts behind [match] of [invoice], one per payment that brought money: what was paid from a credit of the
 /// customer came in earlier. Null for one plain payment, a match that waits and a credit note, as on the server.
 List<InvoiceReceipt>? _receiptsOf(DemoMoney m, Invoice? invoice, InvoiceMatch match) {

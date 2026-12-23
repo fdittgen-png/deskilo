@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
+import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
 import '../demo_money.dart';
 import 'demo_credit_note_refund.dart';
 import 'demo_issuing.dart';
@@ -400,6 +401,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
         matchedAt: _m.clock(),
         byName: demoActorOf(_m),
       );
+      // The books and the tax return need each payment on its own day, not only their sum.
+      demoRecordMatchPayment(_m, invoiceId, existing);
       return;
     }
     final eventId = _governedEvent(invoice, paidCents, resolution);

@@ -29,7 +29,7 @@ class DemoTaxReporting implements TaxReportingRepository {
       vatTaxPointLedger(
         view.invoices,
         matches: view.matches,
-        instalments: accountingInstalments(_m.invoices, matches, _m.invoiceInstalmentsStore),
+        instalments: accountingInstalments(_m.invoices, matches, demoInvoiceInstalments(_m)),
         basis: _m.vatReturnBasis,
         reference: demoTaxReference(),
         dayOf: demoDayOf,
