@@ -38,7 +38,6 @@ const PANTRY_INVOICE = 79343;
 // Five bags of coffee back: 5 × 18.50 = 92.50, VAT 5.09 (5.0875 rounded), credit note 97.59. 793.43 − 97.59 = 695.84.
 const PANTRY_CREDIT = 9759;
 const PANTRY_OWED = 69584;
-const FINDS_PANTRY = 'finds the invoice it has just issued';
 
 /** Opens the form for a credit note on the invoice that is open, and types [quantity] at the line [text]. */
 async function typeCredit(app, t, { text, quantity }) {
@@ -194,9 +193,7 @@ async function invoicePantry(seller, t) {
     await app.tap(t('standaloneInvoicePreview'));
     await app.tap(t('standaloneInvoiceIssue'));
   });
-  const openOf = fixedWords(t('invoicePageOpenOf'));
-  await seller.step(FINDS_PANTRY, (app) => app.see(openOf)); // of its own: the amount of the first invoice is read alike
-  await seller.expectAmount(openOf, PANTRY_INVOICE);
+  await seller.expectAmount(fixedWords(t('invoicePageOpenOf')), PANTRY_INVOICE);
 }
 
 /** The customer types the invoice as a supplier's bill, sends it for approval and, being alone, approves it. */
@@ -242,10 +239,6 @@ async function recordBill(buyer, t) {
 export default {
   name: 'supply',
   people: ['seller', 'buyer'],
-  // The page of the invoice typed by hand looks for it in the list read before, when the first one was credited, and says
-  // "This invoice can no longer be read." Without live updates it stays so until the page is loaded again.
-  expectedToFail: 5432,
-  failsAt: FINDS_PANTRY,
   async run({ seller, buyer, t }) {
     await signIn(seller, t);
     await createBusiness(seller, t, 'Atelier Boismont', { country: t('countryNameFR') });
