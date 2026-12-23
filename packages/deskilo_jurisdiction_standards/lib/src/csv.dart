@@ -27,17 +27,26 @@ enum CsvDialect {
 final _control = RegExp(r'[\x00-\x1F\x7F]+');
 final _controlOrSemicolon = RegExp(r'[\x00-\x1F\x7F;]+');
 final _formulaStart = RegExp(r'^[=+\-@\t\r]');
+/// The place before a sign that stands behind a separator inside a text, with
+/// any spaces or double quotes between the two.
+final _signAfterSeparator = RegExp(r'[;\t\r\n][\s"]*(?=[=+\-@])');
 final _signedDigits = RegExp(r'^[+\-][0-9 ./()\-]+$');
 
 /// [text] as a spreadsheet keeps it as text: one whose first character could
 /// start a formula (`=`, `+`, `-`, `@`, a tab, a carriage return) gets a
-/// leading apostrophe. Pass text only, never a number or a date.
+/// leading apostrophe. So does each such sign behind a semicolon, a tab or a
+/// line break inside the text: a spreadsheet in a language that separates its
+/// lists by semicolons begins a new cell there. Pass text only, never a number
+/// or a date.
 ///
 /// With [keepSignedDigits] a sign followed by nothing but digits, spaces,
 /// dots, slashes, hyphens and brackets stays as it is: a phone number such as
 /// `+33 6 12 34 56 78` in a file an importer reads.
-String csvText(String text, {bool keepSignedDigits = false}) =>
-    _formulaStart.hasMatch(text) && !(keepSignedDigits && _signedDigits.hasMatch(text)) ? "'$text" : text;
+String csvText(String text, {bool keepSignedDigits = false}) {
+  final inside = text.replaceAllMapped(_signAfterSeparator, (m) => "${m[0]}'");
+  final asIs = !_formulaStart.hasMatch(text) || (keepSignedDigits && _signedDigits.hasMatch(text));
+  return asIs ? inside : "'$inside";
+}
 
 /// [value] as one quoted CSV cell in [dialect].
 ///

@@ -120,7 +120,7 @@ String recapitulativeCsv(
   int minorDigits = 2,
 }) {
   String field(String v) =>
-      v.contains(RegExp('[",\n]')) ? '"${v.replaceAll('"', '""')}"' : v;
+      v.contains(RegExp('[",\n\r]')) ? '"${v.replaceAll('"', '""')}"' : v;
   String amount(int cents) {
     final negative = cents < 0;
     final abs = cents.abs().toString().padLeft(minorDigits + 1, '0');

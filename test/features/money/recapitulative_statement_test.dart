@@ -145,4 +145,29 @@ void main() {
     expect(row('+49 30 123456'), written('+49 30 123456'));
     expect(row('Kunde'), written('Kunde'));
   });
+
+  test('a customer\'s name with a separator in it stays text in the CSV', () {
+    String cell(String customer) {
+      final csv = recapitulativeCsv([
+        RecapitulativeLine(
+          period: '2026-09',
+          country: 'DE',
+          vatNumber: '123456789',
+          customer: customer,
+          netCents: -1505,
+          invoices: 1,
+        ),
+      ]);
+      const before = '2026-09,DE,123456789,';
+      return csv.substring(csv.indexOf(before) + before.length, csv.length - ',-15.05,1\r\n'.length);
+    }
+
+    expect(cell('Anna;=1+1'), "Anna;'=1+1");
+    expect(cell('Anna; "=1+1'), '"Anna; ""\'=1+1"');
+    expect(cell('Anna\r=1+1'), '"Anna\r\'=1+1"');
+    expect(cell('Anna\n@x'), '"Anna\n\'@x"');
+    for (final same in ['Anna; Berta', '+33 6 12 34 56 78', 'Jean-Pierre', 'a - b']) {
+      expect(cell(same), same);
+    }
+  });
 }

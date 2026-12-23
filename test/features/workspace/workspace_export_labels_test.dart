@@ -84,6 +84,22 @@ void main() {
     );
   });
 
+  test('a text with a separator in it stays text in the CSV copy', () {
+    String cell(String value) => exportSheetCsv(
+      XlsxSheet(name: 'Users', rows: [
+        ['name'],
+        [value],
+      ]),
+    ).substring('name\r\n'.length);
+    expect(cell('Anna;=1+1'), "Anna;'=1+1\r\n");
+    expect(cell('Anna; "=1+1'), '"Anna; ""\'=1+1"\r\n');
+    expect(cell('Anna\r=1+1'), '"Anna\r\'=1+1"\r\n');
+    expect(cell('Anna\n@x'), '"Anna\n\'@x"\r\n');
+    for (final same in ['Anna; Berta', '+33 6 12 34 56 78', 'Jean-Pierre', 'a - b']) {
+      expect(cell(same), '$same\r\n');
+    }
+  });
+
   test('names stay unique after Excel\'s 31-character cut', () {
     final sheets = localizeExportSheets(
       [
