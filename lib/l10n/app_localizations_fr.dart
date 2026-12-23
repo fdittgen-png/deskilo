@@ -16605,6 +16605,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventPurchaseTaxQualified(String actor, String reference) {
+    return '$actor a indiqué la TVA de la facture $reference';
+  }
+
+  @override
   String eventQuotaRequested(String actor, int halfDays, String period) {
     String _temp0 = intl.Intl.pluralLogic(
       halfDays,
@@ -16962,6 +16967,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypePrivacyIncident => 'Incident de confidentialité';
+
+  @override
+  String get eventTypePurchaseTaxQualified => 'TVA de la facture indiquée';
 
   @override
   String get eventTypeQuota => 'Demi-journées supplémentaires';
@@ -52212,6 +52220,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'claimPaid': 'Propre remboursement payé',
       'paymentReversed': 'Paiement de son propre remboursement annulé',
       'billPaid': 'Facture payée',
+      'billTaxStated': 'TVA de la facture indiquée',
       'requestAccepted': 'Propre demande acceptée',
       'requestDeclined': 'Propre demande refusée',
       'other': 'Décidé',

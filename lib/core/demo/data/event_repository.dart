@@ -59,6 +59,9 @@ class FakeEventRepository implements EventRepository {
   /// Whether the space keeps purchases, whose bills people decide.
   bool Function()? purchasesOn;
 
+  /// Whether the business deducts the VAT of its purchases; null (a test that wires none) reads as yes.
+  bool Function()? inputVatOn;
+
   final events = <WorkspaceEvent>[];
   final decisions = <EventDecision>[];
 
@@ -103,6 +106,25 @@ class FakeEventRepository implements EventRepository {
       createdAt: now(),
     ),
   );
+
+  /// Files the entry that [actorId] stated the tax of a bill, applied when it is written; answers its id.
+  String recordPurchaseTaxQualified(String actorId, Map<String, Object?> payload) {
+    final id = 'tax-${events.length + 1}';
+    events.add(
+      WorkspaceEvent(
+        id: id,
+        workspaceId: workspaceId,
+        type: EventType.purchaseTaxQualified,
+        action: EventAction.created,
+        actorMemberId: actorId,
+        subjectMemberId: actorId,
+        payload: payload,
+        status: EventStatus.applied,
+        createdAt: now(),
+      ),
+    );
+    return id;
+  }
 
   var _nextDecisionId = 1;
 

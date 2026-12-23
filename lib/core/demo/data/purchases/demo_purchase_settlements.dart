@@ -4,8 +4,10 @@
 // supplier's credit note applied to its bill, a reversal; each guarded by its revision, never beyond what remains,
 // and replayed under its request id.
 import '../../../codes/dk_code.dart';
+import '../../../time/workspace_time.dart';
 import 'demo_purchase_book.dart';
 import 'demo_purchase_rules.dart';
+import 'demo_purchase_tax.dart';
 import 'demo_purchases_domain.dart';
 
 class DemoPurchaseSettlements {
@@ -127,6 +129,7 @@ class DemoPurchaseSettlements {
         d.revision != revision) {
       throw StateError('only a draft credit note is applied');
     }
+    demoRefuseTaxOffRate(d);
     final p = _b.payables.indexWhere(
       (r) =>
           r.obligation.creditorKind == CreditorKind.supplier &&
@@ -143,17 +146,19 @@ class DemoPurchaseSettlements {
         allocations: [
           ...o.allocations,
           SettlementAllocation(
-            id: 'demo-credit-$purchaseId',
+            id: demoCreditAllocationId(purchaseId),
             isReversal: false,
             isCredit: true,
             amountCents: d.grossCents,
             method: 'credit',
             reference: d.summary.reference,
+            paidOn: WorkspaceTime.dateOf(_b.clock()),
           ),
         ],
       ),
     );
     _b.held[i] = demoInState(d, PurchaseState.approved);
+    _b.approvedOn[purchaseId] = WorkspaceTime.dateOf(_b.clock());
     return PurchaseState.approved;
   }
 

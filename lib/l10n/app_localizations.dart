@@ -25183,6 +25183,12 @@ abstract class AppLocalizations {
   /// **'A privacy incident was recorded: {kind, select, data_breach{a data breach} wrong_invoice{a wrong invoice} other{another incident}}. {note}'**
   String eventPrivacyIncident(String kind, String note);
 
+  /// A line of the activity log: somebody stated the VAT of an approved supplier's bill afterwards. reference is the bill's own number.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} stated the VAT of bill {reference}'**
+  String eventPurchaseTaxQualified(String actor, String reference);
+
   /// Feed line of a quota-extension request event
   ///
   /// In en, this message translates to:
@@ -25680,6 +25686,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy incident'**
   String get eventTypePrivacyIncident;
+
+  /// The name of a kind of entry in the activity log: somebody stated the VAT of an approved supplier's bill afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT of a bill stated'**
+  String get eventTypePurchaseTaxQualified;
 
   /// Event-type label for quota-extension requests (0031): feed filter chip + validation policy card
   ///
@@ -80032,7 +80044,7 @@ abstract class AppLocalizations {
   /// What was decided alone
   ///
   /// In en, this message translates to:
-  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
+  /// **'{what, select, billApproved{Bill approved} billRejected{Bill rejected} holdReleased{Held bill released} creditApplied{Credit note applied} claimOffset{Own reimbursement offset} claimPaid{Own reimbursement paid} paymentReversed{Payment of own reimbursement reversed} billPaid{Bill paid} billTaxStated{VAT of a bill stated} requestAccepted{Own request accepted} requestDeclined{Own request declined} other{Decided}}'**
   String soleDecisionWhat(String what);
 
   /// Shown as the text in space act sheet (reservations), and 1 other place.

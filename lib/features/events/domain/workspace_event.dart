@@ -217,6 +217,9 @@ enum EventType {
   /// Written decided, for those who read the finances or decide the expenses.
   soleDecision('sole_decision'),
 
+  /// The tax of an approved supplier's bill was stated afterwards. A notice, never waiting.
+  purchaseTaxQualified('purchase_tax_qualified'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still

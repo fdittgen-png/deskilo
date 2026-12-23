@@ -124,7 +124,9 @@ List<PurchaseLine> _taxed(PurchaseDetail d) => [
 
 /// Whether [d] is in another currency than [functional].
 bool _foreign(PurchaseDetail d, String? functional) =>
-    functional != null && d.summary.currency.toUpperCase() != functional.toUpperCase();
+    functional != null &&
+    d.summary.currency.isNotEmpty &&
+    d.summary.currency.toUpperCase() != functional.toUpperCase();
 
 /// Whether [rate] converts the currency of [d] to [functional].
 bool _fits(PurchaseDetail d, String? functional, FxRate? rate) =>

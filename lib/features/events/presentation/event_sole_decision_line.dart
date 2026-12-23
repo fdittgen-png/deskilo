@@ -23,3 +23,9 @@ String soleDecisionLine(AppLocalizations l10n, WorkspaceEvent event, String acto
   };
   return about.isEmpty ? line : '$line · $about';
 }
+
+/// The line of a supplier's bill whose tax [actor] stated afterwards, else the plain line of the event's type.
+String billTaxOrFallbackLine(AppLocalizations l10n, WorkspaceEvent event, String actor) =>
+    event.type == EventType.purchaseTaxQualified
+    ? l10n.eventPurchaseTaxQualified(actor, '${event.payload['reference'] ?? ''}')
+    : eventFallbackLine(l10n, event);

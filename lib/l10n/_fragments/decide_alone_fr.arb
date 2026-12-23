@@ -7,8 +7,10 @@
   "decideAllowLimit": "Vous l'autoriser jusqu'à un montant",
   "decideHistoryTitle": "Décidé par la seule personne qui le pouvait",
   "decideHistoryLine": "{what} · {amount}",
-  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
+  "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} other{Décidé}}",
   "eventTypeSoleDecision": "Décidé seul",
+  "eventTypePurchaseTaxQualified": "TVA de la facture indiquée",
+  "eventPurchaseTaxQualified": "{actor} a indiqué la TVA de la facture {reference}",
   "eventSoleDecision": "{actor} a décidé, étant la seule personne à le pouvoir : {what} · {amount}",
   "refusalDecideOwn": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même.",
   "refusalDecideOwnWho": "Une autre personne doit le faire : le document ou le remboursement est à vous, ou vous l'avez approuvé vous-même. Qui le peut : {who}."

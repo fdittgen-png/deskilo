@@ -84,6 +84,10 @@ List<Override> demoPurchasingOverrides(
         ]);
       return purchases;
     }),
+    purchaseTaxRepositoryProvider.overrideWith((ref) {
+      ref.watch(purchaseRepositoryProvider);
+      return demoPickSpace(ref, all).purchases.taxes;
+    }),
     // the documents' own store answers what can be decided, from every page
     purchaseDecisionReadsProvider.overrideWith((ref) {
       ref.watch(purchaseRepositoryProvider);

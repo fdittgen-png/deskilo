@@ -424,7 +424,7 @@ String _noticeOrFallbackLine(
             actor,
             '${event.payload['from_workspace_name']}',
           ),
-  _ => eventFallbackLine(l10n, event),
+  _ => billTaxOrFallbackLine(l10n, event, actor),
 };
 
 /// #3914 — who set, replaced or cleared which provider's credentials, and the

@@ -3,6 +3,7 @@
 // #4718 -- the state of the Demo's purchases: the documents the space holds, the claims and payables it owes, the
 // answers kept per request id (a lost reply retried answers the same), and what the tests and the space wire. The
 // units read and write it; the repository extends it, so the tests' fields stay where they were.
+import '../fixture_clock.dart';
 import 'demo_purchases_domain.dart';
 
 /// An expense category as the Demo's purchases check it, read by `demoResolveCategory`: its id, its code (what a
@@ -17,6 +18,18 @@ abstract class DemoPurchaseBook {
     : actor = actor ?? _defaultActor;
 
   static String _defaultActor() => 'member-1';
+
+  /// The Demo's now; the space's money hands over its own.
+  DateTime Function() clock = () => kTestNow;
+
+  /// The country of the business, whose rule says when the tax of a supplier without a country is due.
+  String country = 'FR';
+
+  /// The country of a supplier by its id; null (a test that wires none) reads as the business's own.
+  String? Function(String supplierId)? supplierCountry;
+
+  /// The day each document was approved here, by purchase: a bill without a date counts then.
+  final Map<String, DateTime> approvedOn = {};
 
   /// Who acts in the Demo.
   final String Function() actor;

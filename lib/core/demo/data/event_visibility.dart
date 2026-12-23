@@ -48,7 +48,8 @@ void wireEventPeople(
           rights: effectivePermissions(m, workspace(), custom: roles.grantedTo(m.id)),
         ),
     ])
-    ..purchasesOn = (() => demoKeepsPurchases(workspace()?.featureFlags ?? const {}));
+    ..purchasesOn = (() => demoKeepsPurchases(workspace()?.featureFlags ?? const {}))
+    ..inputVatOn = (() => demoDeductsVat(workspace()?.featureFlags ?? const {}));
 }
 
 /// Who reads an event of each type beyond the person who asked and the person it is about, as the server's
@@ -84,6 +85,7 @@ const Map<String, List<String>> _viewers = {
   'payment_terms_change': ['paymentTermsEdit', 'viewNegotiations'],
   'price_negotiation': ['viewNegotiations'],
   'privacy_incident': ['managePrivacy'],
+  'purchase_tax_qualified': ['viewFinances', 'approveExpenses'],
   'quota': ['manageReservations', 'viewFinances', 'issueInvoices'],
   'refund': ['viewFinances', 'issueInvoices'],
   'reservation': ['manageReservations'],

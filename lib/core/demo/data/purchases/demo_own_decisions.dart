@@ -129,7 +129,7 @@ mixin DemoOwnDecisions on DemoPurchaseBook, DemoPurchaseMakerTracking implements
       ? (right: _approve, also: null, amountCents: approve ? d.grossCents : null, currency: null)
       : null;
 
-  /// The application of the credit note [d] when the actor captured it.
+  /// The application of the credit note [d], or the tax stated on the approved bill [d], when the actor captured it.
   DemoOwnStep? creditStep(PurchaseDetail d) => isDemoMaker(d.summary.id)
       ? (right: _approve, also: null, amountCents: d.grossCents, currency: d.summary.currency)
       : null;

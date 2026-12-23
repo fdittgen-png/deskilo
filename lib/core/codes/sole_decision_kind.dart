@@ -13,6 +13,7 @@ enum SoleDecisionKind {
   claimPaid('claim_paid'),
   paymentReversed('payment_reversed'),
   billPaid('bill_paid'),
+  billTaxStated('bill_tax_stated'),
   requestAccepted('request_accepted'),
   requestDeclined('request_declined');
 
