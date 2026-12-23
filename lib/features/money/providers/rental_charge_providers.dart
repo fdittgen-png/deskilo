@@ -13,6 +13,13 @@ final rentalChargeRepositoryProvider = Provider<RentalChargeRepository>(
   (ref) => SupabaseRentalChargeRepository(ref.watch(moneyClientProvider)),
 );
 
+/// The rentals of a business that no invoice has taken yet, the earliest first, those still to come among them. Read again
+/// after an invoice is issued or voided and after a rental is made or cancelled: whoever does that invalidates it.
+final rentalsToInvoiceProvider = FutureProvider.autoDispose.family<List<RentalToInvoice>, String>(
+  (ref, workspaceId) => ref.watch(rentalChargeRepositoryProvider).toInvoice(workspaceId),
+  retry: (_, _) => null,
+);
+
 /// Whether the person may open the invoice of a customer here: the business invoices, and they issue invoices or read the
 /// finances. Whoever reads only their own money may open their own invoices, not a customer's.
 final mayOpenCustomerInvoiceProvider = Provider<bool>((ref) {
