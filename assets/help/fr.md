@@ -2512,7 +2512,7 @@ Vous voulez retrouver une facture, voir si elle est payée et obtenir son PDF.
 
 **Bon à savoir**
 
-- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus.
+- Les états sont **En cours**, **En attente de validation**, **Payée**, **Partiellement payée**, **Partiellement payée · solde annulé** et **Remboursée**. Une facture en cours indique son échéance ou son nombre de jours de retard, et combien de rappels vous avez reçus. Le jour même de l’échéance, elle indique **Échéance aujourd’hui** ; elle est en retard à partir du lendemain.
 - Touchez l'icône de paiement sur une facture en cours pour aller à **Paiements**.
 - Si la liste est vide, l'espace ne vous a pas encore facturé ; il facture un mois une fois celui-ci clôturé.
 - Les factures ne se modifient pas. Une facture erronée est marquée **Erronée** et remplacée par une nouvelle, et l'erronée disparaît de votre liste. Quand des factures sont regroupées en une seule, la facture regroupée les remplace dans votre liste.
@@ -2940,11 +2940,13 @@ L'espace loue des salles à un bailleur, et vous voulez que les membres ne les r
 2. Ouvrez [Achats](app:/money/purchases), touchez **Salles louées**, puis **Louer cette salle** sur une salle.
 3. Choisissez le **Bailleur**, le **Premier jour** et, si la location se termine, le **Dernier jour (facultatif)**. Saisissez le **Coût mensuel pour l'espace** et le **Tarif par demi-journée pour un membre (facultatif)**.
 4. Choisissez qui peut réserver : **Ouverte à tous les membres**, ou **Aussi ouverte à ces membres**, **Aussi ouverte à ces rôles** ou **Aussi ouverte à ces formules**, chacun avec son propre tarif si vous le souhaitez.
-5. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
+5. Pour louer la salle à vos clients, activez **Louer à des clients**. Le réglage est là quand l'espace loue des lieux à des clients. Vérifiez d'abord votre bail : c'est lui qui dit si le bailleur le permet.
+6. Mettez l'**État** sur **Active : réservable** et touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Une salle louée ne se réserve que pendant sa période de location, et seulement par les personnes choisies. Personne d'autre ne la voit.
+- **Louer à des clients** ne montre la salle à personne et ne permet à personne de la réserver soi-même : seule la personne qui met les lieux en location la réserve pour un client, pendant la période de location. Si vous le désactivez, les locations déjà réservées restent ; les nouvelles sont refusées.
 - Tant que l'état est **Brouillon : non réservable**, personne ne peut la réserver. Une fois la location **Terminée**, la salle n'est plus réservable jusqu'à une nouvelle location.
 - Le coût mensuel apparaît dans **Échéances**, à rapprocher des factures du bailleur.
 - Gérer les salles louées demande **Gérer les sites et modifier le plan** ; l'espace doit avoir activé **Salles louées**.
@@ -4260,7 +4262,7 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 4. Choisissez le **Client**, ou touchez **Nouveau client** pour en ajouter un, et l’**Espace à louer** : un espace, un étage ou un site entier. La liste montre ce qui a un tarif ; **Afficher les espaces sans tarif** montre le reste.
 5. Choisissez le **Jour**, **De** et **Jusqu'à** ; ou sous **Durée** une unité et son nombre, par exemple 1 mois. Le formulaire montre l’horaire et le prix avec sa TVA, par exemple « 2 × heure · 24,00 € = 48,00 € TVA 20 % comprise (HT 40,00 €) ».
 6. Pour louer l’espace de nouveau chaque semaine ou chaque mois, choisissez **Chaque semaine** ou **Chaque mois** sous **Se répète**, et le **Dernier jour**. Le formulaire nomme les dates déjà prises, par exemple « 3 dates sur 24 sont prises : … », et montre le prix des autres ensemble.
-7. Touchez **Louer**.
+7. Touchez **Louer**. Avec **Louer et facturer**, l’espace est loué de la même façon, puis une nouvelle facture s’ouvre pour ce client avec la location.
 
 **Bon à savoir**
 
@@ -4269,9 +4271,10 @@ Vous louez un niveau, un bureau, une table ou une place de votre entreprise à u
 - Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
 - La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
 - Le client est facturé sur son compte ; annuler la réservation reprend le montant. Si la location est déjà sur une facture, cette facture reste telle quelle : la question avant l’annulation la nomme, et **Faire un avoir** ouvre un avoir pour cette seule location. Un espace sans tarif pour cette durée ne peut pas être loué : la tâche le dit, et **Fixer le tarif** ouvre ses tarifs de location.
-- Un espace situé à un étage que vous louez à quelqu’un d’autre est réservé aux membres et ne peut pas être loué à un client. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
+- Un espace situé à un étage que vous louez à quelqu’un d’autre n’est loué à un client que si son bail le dit, avec **Louer à des clients**. Sinon, la tâche le dit, et qui peut gérer les salles louées poursuit avec **Ouvrir les salles louées**. Quand aucun bail actif n’est enregistré, la tâche le dit ; qui peut gérer les locaux loués poursuit avec **Enregistrer le bail**, ou avec **Cet étage est à nous** pour indiquer que l’étage est le vôtre, ce qui rend l’espace louable.
 - Une location répétée compte 60 dates au plus. Chacune garde son heure et est une réservation facturée à part : en annuler une laisse les autres. Un mois sans ce jour prend son dernier jour.
 - Seules les dates déjà prises sont laissées de côté. Si une date est refusée pour une autre raison, par exemple un tarif manquant, aucune date n’est réservée et le formulaire la nomme. Un site entier ne se répète pas.
+- Avec **Louer et facturer**, la facture d’une location répétée prend les dates du mois de la première. Les dates suivantes attendent : une fois leur jour venu, le client figure sous **À faire** dans la [Facturation](app:/invoices).
 - **Locations à venir** montre les espaces loués à partir de maintenant ; touchez-en une pour l’annuler. Pour une autre heure ou un autre espace, annulez-la et louez de nouveau l’espace. **Nous prenons en location**, sur la même page, réunit ce que vous louez à d’autres : le bail des locaux et les étages loués.
 
 ### Configurer une place
@@ -6781,7 +6784,7 @@ Vous indiquez quand les factures sont dues.
 
 - Laissé vide, les factures impriment « Règlement à réception. »
 - Un membre peut avoir ses propres modalités de règlement ; elles s'impriment alors sur ses documents à la place.
-- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime.
+- Les relances ne lisent pas ce texte : elles comptent à partir de la date de la facture plus **Jours pour payer avant la première relance** dans les règles de relance. Les conditions de paiement sont seulement ce que le document imprime. La première est due le lendemain.
 
 **Voir aussi:** [Règles de relance](help:user.money.reminders.rules)
 
@@ -7522,8 +7525,9 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 
 **Bon à savoir**
 
+- Un client dont des locations jusqu’à aujourd’hui ne sont sur aucune facture a sa propre entrée sous **À faire** : son nom, le nombre de locations, le montant et **Facturer**. Le bouton ouvre une nouvelle facture avec ces locations ; la page du client montre la même ligne. Les dates suivantes d’une location répétée attendent que leur jour soit venu.
 - Un avoir que l'entreprise doit n'est jamais compté dans ce qu'on vous doit : il attend dans **Rembourser les avoirs**.
-- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**.
+- Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
 
@@ -7827,7 +7831,7 @@ Vous décidez quand et à quelle fréquence une facture en retard est relancée.
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez **Plus** puis **Règles de relance**.
-2. Réglez **Nombre de niveaux de relance**, **Jours avant la première relance** et **Jours entre les relances**.
+2. Réglez **Nombre de niveaux de relance**, **Jours pour payer avant la première relance** et **Jours entre les relances**.
 3. Touchez **Enregistrer**.
 
 **Bon à savoir**
@@ -10456,7 +10460,7 @@ Vous décidez à partir de quand un paiement est en retard, et qui relance.
 **Étapes**
 
 1. Activez **Relances de paiement** dans [Fonctionnalités](help:user.features.switch). Elle se trouve sous **Factures**.
-2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours avant la première relance, jours entre deux relances.
+2. Réglez le nombre de niveaux et les délais dans [Règles de relance](help:user.money.reminders.rules) : jours pour payer avant la première relance, jours entre deux relances.
 3. Décidez si les relances partent toutes seules : activez **Relances automatiques** dans la même fenêtre (voir [Relances automatiques](help:user.money.reminders.automatic)) ; la fonction **Relances de paiement automatiques** doit aussi être activée.
 
 **Bon à savoir**

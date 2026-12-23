@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/reference_when.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../workspace/domain/member_note_refs.dart';
@@ -52,7 +53,7 @@ Future<void> messageReserver(
   required Reservation blocking,
   required String name,
   required String spaceName,
-}) {
+}) async {
   // #1179 — the label is BAKED INTO the message and never re-rendered
   // (see member_note_refs.dart: that is what lets a since-deleted target
   // still read as text). So the language it is baked in must not be the
@@ -62,11 +63,16 @@ Future<void> messageReserver(
   // already follow — and it falls back to the sender's when a space has
   // not set one.
   final localeName = referenceLocale(ref, context);
+  // the message is stored: it names the true holder, or nobody, whatever the page shows
+  final holder = ref.read(recordingPrivacyProvider)
+      ? (await ref.read(memberNamesAsSentProvider))[blocking.memberId] ?? ''
+      : name;
+  if (!context.mounted) return;
   final token = reservationToken(
     blocking.id,
     _blockingLabel(
       blocking,
-      name: name,
+      name: holder,
       spaceName: spaceName,
       localeName: localeName,
     ),

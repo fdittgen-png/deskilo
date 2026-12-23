@@ -42,6 +42,12 @@ begin
     update public.session_bookings set state = 'booked', offered_until = null where id = v_b.id returning * into v_b;
     return v_b;
   end if;
+  -- it left its course with people in it, who owe nothing more: its price comes when the last of them has gone
+  if v_s.left_course_booked and v_s.course_series_id is null and v_s.offered_price_minor is null
+     and exists (select 1 from public.services sv where sv.workspace_id = p_workspace_id and sv.id = v_s.service_id
+                                                    and sv.offered_as = 'class' and sv.price_cents > 0) then
+    perform public.refuse('DKO08', '{"reason": "not_bookable"}'::jsonb, 'this session has no price yet');
+  end if;
   if not p_at_door and public.session_join_mode(v_s) = 'request'
      and coalesce(current_setting('deskilo.session_join_accepting', true), '') <> 'on'
      and not public.session_books_for_anyone(p_workspace_id) then

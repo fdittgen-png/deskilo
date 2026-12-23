@@ -9,9 +9,21 @@
   "rentalCancelOnInvoice": "Esta reserva está en la factura {number}. Cancelarla no cambia la factura.",
   "rentalCancelCreditHint": "Si elige «Abonar la factura», primero se cancela la reserva. Después se abre la factura rectificativa con este alquiler ya rellenado.",
   "rentalCancelCredit": "Abonar la factura",
+  "rentalsTakeOver": "{count, plural, one{{amount} aún sin facturar (1 alquiler): incluir} other{{amount} aún sin facturar ({count} alquileres): incluir}}",
+  "rentalsGone": "{count, plural, one{Falta un alquiler: se ha facturado o cancelado entretanto.} other{Faltan {count} alquileres: se han facturado o cancelado entretanto.}}",
+  "rentalsNoneLeft": "Ya no hay ningún alquiler pendiente de factura: se han facturado o cancelado entretanto.",
+  "rentalsToInvoiceUnread": "No se han podido leer los alquileres aún sin facturar.",
   "billInvoicedSeparately": "Facturado por separado",
   "billInvoicedSeparatelyHint": "Estos importes están en una factura propia. No forman parte del saldo de este mes.",
   "billOnInvoiceNumber": "En la factura {number}",
   "rentalCancelledOnInvoice": "Cancelado, en la factura {number}",
-  "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura."
+  "rentalsCancelledUnread": "No se han podido leer los alquileres cancelados que siguen en una factura.",
+  "rentalsDueCount": "{count, plural, one{{count} alquiler} other{{count} alquileres}}",
+  "rentalsDueWithVat": "{amount} IVA incluido",
+  "rentalsDueInvoice": "Facturar",
+  "invoicingSourceRentals": "La lista de alquileres por facturar",
+  "invoicingSummaryUnread": "lectura incompleta",
+  "rentOutAndInvoice": "Alquilar y facturar",
+  "attentionInvoiceRentals": "{count, plural, one{Facturar los alquileres de {count} cliente} other{Facturar los alquileres de {count} clientes}}",
+  "attentionRentalsUnread": "No se han podido leer los alquileres por facturar"
 }

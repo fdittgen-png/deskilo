@@ -115,6 +115,7 @@ class OwedDocument {
     required this.currency,
     this.dueOn,
     this.overdue = false,
+    this.dueToday = false,
   });
 
   final String id, workspaceId, workspaceName, number, currency;
@@ -122,7 +123,12 @@ class OwedDocument {
 
   /// The due day the invoice froze, when it has one.
   final DateTime? dueOn;
+
+  /// Past its due day, on the issuing business's calendar.
   final bool overdue;
+
+  /// On its due day: to be paid today, not late.
+  final bool dueToday;
 }
 
 /// What one item of Me's Needs attention is about. Named apart from the

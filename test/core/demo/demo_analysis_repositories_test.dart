@@ -870,8 +870,10 @@ void main() {
         ..invoices.addAll([
           // Overdue since 30 April, 4000 paid: 6000 collectible.
           _invoice('o1', total: 10000, dueOn: DateTime(2026, 4, 30)),
-          // Due today: the due day itself is overdue.
-          _invoice('o2', total: 3000, dueOn: DateTime(2026, 5, 13)),
+          // Due today: not overdue yet.
+          _invoice('o2', total: 500, dueOn: DateTime(2026, 5, 13)),
+          // Due yesterday: its first day late.
+          _invoice('o9', total: 3000, dueOn: DateTime(2026, 5, 12)),
           // Not yet due.
           _invoice('o3', total: 5000, dueOn: DateTime(2026, 5, 20)),
           // Overdue but on hold: counted apart.
@@ -926,7 +928,7 @@ void main() {
 
     test('overdue receivables by the dunning rules', () async {
       final f = await read('sales.overdue_receivables');
-      // o1 6000 + o2 3000 + o6 1000.
+      // o1 6000 + o9 3000 + o6 1000; o2 is due today and not counted.
       expect(f.value, 10000);
       expect(f.count, 3);
       expect(f.currency, 'EUR');

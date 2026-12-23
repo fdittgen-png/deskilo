@@ -1676,7 +1676,7 @@ Usted decide cuándo se considera tarde y quién se encarga de reclamar.
 **Pasos**
 
 1. Active **Recordatorios de pago** en [Funciones](Guia-de-usuario#un-interruptor-de-función). Depende de **Facturas**.
-2. Fije el número de niveles y los plazos en [Reglas de recordatorio](Guia-de-usuario#reglas-de-recordatorio): días hasta el primer recordatorio y días entre recordatorios.
+2. Fije el número de niveles y los plazos en [Reglas de recordatorio](Guia-de-usuario#reglas-de-recordatorio): días para pagar antes del primer recordatorio y días entre recordatorios.
 3. Decida si los recordatorios salen solos: active **Recordatorios automáticos** en el mismo cuadro de diálogo (véase [Recordatorios automáticos](Guia-de-usuario#recordatorios-automáticos)); la función **Recordatorios de pago automáticos** también debe estar activada.
 
 **Conviene saber**

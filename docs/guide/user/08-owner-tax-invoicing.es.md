@@ -175,7 +175,7 @@ Indica cuándo vencen las facturas.
 
 - Si lo deja vacío, las facturas imprimen «Pago a la recepción».
 - Un miembro puede tener sus propias condiciones de pago; estas se imprimen en los documentos de ese miembro en su lugar.
-- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días hasta el primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento.
+- Los recordatorios no leen este texto: cuentan desde la fecha de la factura más **Días para pagar antes del primer recordatorio** en las reglas de recordatorio. Las condiciones de pago son solo lo que imprime el documento. El primero corresponde al día siguiente.
 
 **Véase también:** [Reglas de recordatorio](help:user.money.reminders.rules)
 
@@ -957,8 +957,9 @@ Abre la facturación y ve lo que le deben, lo que queda por hacer y las facturas
 
 **Conviene saber**
 
+- Un cliente con alquileres hasta hoy que no están en ninguna factura tiene su propia entrada en **Pendiente**: su nombre, el número de alquileres, el importe y **Facturar**. El botón abre una factura nueva con esos alquileres; la página del cliente muestra la misma línea. Las fechas posteriores de un alquiler repetido esperan hasta que llega su día.
 - Una nota de crédito que la empresa debe nunca cuenta como lo que le deben: espera en **Pagar reembolsos**.
-- Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**.
+- Cada estado es una palabra además de un color: **Vence hoy**, **Pago recibido · por conciliar**, **Esperando la confirmación del cliente**, **En pausa**. Una factura está en retraso a partir del día siguiente a su vencimiento: solo entonces cuenta los días de retraso y se ofrece un recordatorio.
 - Sus propias facturas están en sus finanzas, en **Mis propias facturas**.
 - Una factura nunca se edita ni se borra: una errónea se corrige con una factura sustitutiva.
 
@@ -1316,7 +1317,7 @@ Decide cuándo y con qué frecuencia se reclama una factura vencida.
 **Pasos**
 
 1. En [Facturación](app:/invoices), pulse **Más** y **Reglas de recordatorio**.
-2. Defina **Número de niveles de recordatorio**, **Días hasta el primer recordatorio** y **Días entre recordatorios**.
+2. Defina **Número de niveles de recordatorio**, **Días para pagar antes del primer recordatorio** y **Días entre recordatorios**.
 3. Pulse **Guardar**.
 
 **Conviene saber**

@@ -95,7 +95,7 @@ class CustomerActions {
         ? ReminderMode.automatic
         : ReminderMode.byHand;
     final id = _oldestConcerned(receivables, customerId, action, mode);
-    final invoices = ref.read(invoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
+    final invoices = ref.read(shownInvoicesProvider).value ?? const []; // empty-ok: the receivables above were read from these invoices
     final invoice = invoices.where((i) => i.id == id).firstOrNull;
     if (invoice == null || !context.mounted) return;
     switch (action) {

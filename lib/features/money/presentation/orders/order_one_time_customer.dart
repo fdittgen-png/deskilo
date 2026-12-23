@@ -40,17 +40,41 @@ class OrderOneTimeCustomer {
   /// The business's own country, where a new one-time customer starts; read when the fields are first asked for.
   String homeCountry = '';
 
+  /// The invented customer shown in their place while the app is being filmed.
+  BillingPartyFields? _invented;
+
+  /// Whether the fields come from a draft read back, not from the seller alone.
+  bool _read = false;
+
+  /// Whether the page is being filmed, as its last build saw it.
+  bool filming = false;
+
+  /// Whether the fields shown are those of the invented customer.
+  bool get _showsInvented => _read && filming;
+
   /// The party's fields, those of a new customer the first time they are asked for.
-  BillingPartyFields get party => _party ??= BillingPartyFields(null, homeCountry);
+  BillingPartyFields get party =>
+      _showsInvented ? _invented! : _party ??= BillingPartyFields(null, homeCountry);
 
-  /// Whether the fields were taken already (from a draft read, or typed).
-  bool get started => _party != null;
+  /// Whether the fields of the customer read back are there; until then none are shown.
+  bool get ready => !_read || (filming ? _invented : _party) != null;
 
-  /// Takes the one-time customer [customer] of a draft read back into the fields, once, with the switch on.
+  /// Whether the fields shown are only to be read: nobody edits an invented customer.
+  bool get readOnly => _showsInvented;
+
+  /// Whether a save sends the party: never the invented one, and none before the true one is there.
+  bool get sends => on && !_showsInvented && ready;
+
+  /// Takes the one-time customer [customer] of a draft read back into the fields, once, with the switch on. While
+  /// filming it is the invented customer, who stands beside what the seller entered: that is back when filming ends.
   void takeFrom(BillingParty customer) {
-    if (_party != null) return;
-    _party = BillingPartyFields(customer.draft);
-    on = true;
+    if (filming) {
+      _invented ??= BillingPartyFields(customer.draft);
+    } else {
+      _party ??= BillingPartyFields(customer.draft);
+    }
+    if (!_read) on = true;
+    _read = true;
   }
 
   /// The party as entered when it breaks none of the customer form's rules, else null with [errors] set.
@@ -64,7 +88,10 @@ class OrderOneTimeCustomer {
       _requests.putIfAbsent(draft.toWire().entries.map((e) => '${e.key}=${e.value}').join('\u001f'), newRequestId);
 
   /// Releases the fields.
-  void dispose() => _party?.dispose();
+  void dispose() {
+    _party?.dispose();
+    _invented?.dispose();
+  }
 }
 
 /// The switch that replaces the customer picker by the one-time customer's form.
@@ -118,8 +145,8 @@ class OrderOneTimeCustomerFields extends ConsumerWidget {
         children: state.party.widgets(
           context.l10n,
           onChanged,
-          enabled: !locked,
-          lookupWorkspaceId: gates.customerLookupOn ? business?.id : null,
+          enabled: !locked && !state.readOnly,
+          lookupWorkspaceId: gates.customerLookupOn && !state.readOnly ? business?.id : null,
         ),
       ),
     );

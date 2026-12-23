@@ -426,7 +426,7 @@
   "reminderPdfClosing": "Se ha già pagato, ignori questa lettera.",
   "dunningSettingsTitle": "Regole di sollecito",
   "dunningLevels": "Numero di livelli di sollecito",
-  "dunningFirstAfterDays": "Giorni fino al primo promemoria",
+  "dunningFirstAfterDays": "Giorni per pagare prima del primo promemoria",
   "dunningBetweenDays": "Giorni tra i solleciti",
   "dunningSaved": "Regole di sollecito salvate.",
   "dunningDueChip": "Sollecito {level} da inviare",
@@ -768,6 +768,7 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "In attesa del pagamento di {name}: {amount} — scade oggi",
   "journeyIssuerMemberPaysOverdue": "{days, plural, one{{name} deve {amount} — in ritardo di {days} giorno} other{{name} deve {amount} — in ritardo di {days} giorni}}",
   "@journeyIssuerMemberPaysOverdue": {
     "placeholders": {
@@ -849,6 +850,7 @@
       }
     }
   },
+  "journeyMemberPaysToday": "Tocca a Lei: paghi {amount} — scade oggi",
   "journeyMemberPaysOverdue": "{days, plural, one{Tocca a Lei: paghi {amount} — in ritardo di {days} giorno} other{Tocca a Lei: paghi {amount} — in ritardo di {days} giorni}}",
   "@journeyMemberPaysOverdue": {
     "placeholders": {

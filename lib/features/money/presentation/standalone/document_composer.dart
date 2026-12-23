@@ -169,6 +169,7 @@ class DocumentComposer extends ConsumerWidget {
     this.pricing,
     this.priceFacts,
     this.dateField,
+    this.linesLead,
   });
 
   final String workspaceId;
@@ -211,6 +212,9 @@ class DocumentComposer extends ConsumerWidget {
   /// A third date of the document (the day a quote's customer wants the goods by), under the two it always has; null:
   /// none.
   final Widget? dateField;
+
+  /// Shown above the lines, for what a screen offers to put on them (an invoice's open rentals); null: nothing.
+  final Widget? linesLead;
 
   /// The VAT rates a line may pick: those in force, and a switched-off one a line already charges. A business that charges
   /// no VAT has none to pick, since the server would drop it.
@@ -340,6 +344,7 @@ class DocumentComposer extends ConsumerWidget {
         section(Icons.format_list_numbered, l.standaloneInvoiceLines),
         const FormGap.small(),
         if (draft.rentalsTakenOff > 0) RentalsTakenOffNote(count: draft.rentalsTakenOff),
+        ?linesLead,
         for (final (i, line) in draft.lines.indexed) ...[
           _lineHead(i, line),
           if (line.rental case final rental?)

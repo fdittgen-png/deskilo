@@ -122,6 +122,8 @@ class InvoiceSummaryCard extends StatelessWidget {
               StatusChip(
                 label: statusWordsOf(l, format, r, status, today),
                 tone: statusToneOf(status.kind),
+                // Due today with a part paid is long: it wraps, never cut.
+                whole: true,
               ),
             ],
           ),
@@ -376,7 +378,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     final r = receivable;
     final matches = ref.watch(invoiceMatchesProvider).value;
     final match = matches?[invoice.id];
-    final all = ref.watch(invoicesProvider).value;
+    final all = ref.watch(shownInvoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&

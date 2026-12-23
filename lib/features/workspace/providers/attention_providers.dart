@@ -21,8 +21,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/time/clock.dart';
 import '../domain/attention.dart';
 import '../domain/workspace_feature.dart';
+import 'attention_changes.dart';
 import 'attention_sources.dart';
 import 'workspace_providers.dart';
 
@@ -86,6 +88,18 @@ class ShownAttention extends _$ShownAttention {
   }
 }
 
+/// The answers of some sources, read together for the menu's count: each
+/// reading asks with a list of its own, so none is handed an earlier answer.
+final _answersOf = FutureProvider.autoDispose
+    .family<List<List<Attention>>, List<AttentionSource>>((ref, sources) {
+      final features = ref.watch(enabledFeaturesSyncProvider);
+      final held = ref.watch(myPermissionsProvider);
+      return Future.wait([
+        for (final source in sources)
+          readAttentionSource(ref, source, features, held),
+      ]);
+    });
+
 /// The number on the menu entry of What needs you: the lines of work the
 /// list has, the number its page's summary says.
 ///
@@ -93,18 +107,45 @@ class ShownAttention extends _$ShownAttention {
 /// list live. The list watches every source's reads, so a page that keeps it
 /// reads all the sources again on each change of the open business; the menu
 /// is on every page, and with it every save would. Instead the count:
-/// - reads the list once when it starts, for each business, and lets it go;
+/// - reads the list once when it starts, for each business, and lets it go,
+///   keeping what each source answered;
 /// - takes each new answer of the list while a page (the Overview,
 ///   What needs you) keeps the list live anyway, at no cost;
-/// - reads once more when it is invalidated: by the realtime changes that
-///   invalidate the list, or when the features or permissions that decide
-///   which sources open change.
+/// - after a change, reads only the sources the change touched, once
+///   [menuCountQuiet] has passed without another and never twice within
+///   [menuCountRest]; every [menuCountUnheard] such a reading takes along the
+///   sources that no change reports on;
+/// - starts over, at once, when the business, the features or the
+///   permissions that decide which sources open change.
 /// Between those, it keeps its last value.
 @Riverpod(keepAlive: true)
 class AttentionMenuCount extends _$AttentionMenuCount {
   /// The business the current value counts, so a switch starts from none
   /// rather than show the previous business's number.
   String? _countedFor;
+
+  /// The lines of work each source last answered, by its id; null until the
+  /// list was read once for this business, these features and permissions.
+  Map<String, List<Attention>>? _kept;
+
+  /// The sources to read again: touched by a change, or not readable the
+  /// last time.
+  final _touched = <String>{};
+
+  /// When the oldest change still unread arrived.
+  DateTime? _changedAt;
+
+  /// When the count last began to read.
+  DateTime? _readAt;
+
+  /// When the sources no table reports on were last read.
+  DateTime? _unheardAt;
+
+  /// The reading to come. None runs while nothing has changed.
+  Timer? _timer;
+
+  /// The reads that have not answered yet.
+  final _open = <ProviderSubscription<Object?>>{};
 
   @override
   int build() {
@@ -121,45 +162,157 @@ class AttentionMenuCount extends _$AttentionMenuCount {
     final business = ref.watch(
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
-    final kept = business == _countedFor ? stateOrNull ?? 0 : 0;
+    ref.onDispose(_startOver);
+    final shown = business == _countedFor ? stateOrNull ?? 0 : 0;
     _countedFor = business;
     // Nobody sees a count while the surface is off or outside a business,
     // so it costs no read.
     if (!surfaceOn || business == null) return 0;
-    _readOnce();
-    return kept;
+    for (final table in attentionTables) {
+      ref.listen(attentionChangeProvider(table), (_, _) => _changed(table));
+    }
+    _readList();
+    return shown;
   }
 
-  /// Takes the count of [lines], an answer of the list.
-  void follow(List<Attention> lines) => state = workLinesOf(lines).length;
+  /// Takes the count of [lines], an answer of the list, and with it what
+  /// each source answered. A part the list could not read keeps the lines it
+  /// had, and is read again with the next change.
+  void follow(List<Attention> lines) {
+    final unread = {for (final part in unreadPartsOf(lines)) part.subject};
+    final work = workLinesOf(lines);
+    final kept = {for (final id in unread) id: _kept?[id] ?? <Attention>[]};
+    for (final line in work) {
+      (kept[line.source] ??= []).add(line);
+    }
+    _kept = kept;
+    // The list read every source, so no earlier change is left to read.
+    _touched
+      ..clear()
+      ..addAll(unread);
+    _timer?.cancel();
+    _changedAt = null;
+    _unheardAt = ref.read(clockProvider).now();
+    state = work.length;
+  }
 
-  /// Listens to the list until it has an answer, then lets it go: when no
-  /// page keeps the list, it is disposed, and with it every source's watch.
-  /// A failed list keeps the last count rather than show none.
-  void _readOnce() {
-    bool settled(AsyncValue<List<Attention>> v) =>
-        !v.isLoading || v.hasError;
-    // On the container, not this provider's ref: the subscription is
-    // closed by hand as soon as the list answers, and a watch of the list
-    // from this kept-alive count would keep the list alive with it.
-    late final ProviderSubscription<AsyncValue<List<Attention>>> sub;
-    sub = ref.container.listen(attentionProvider, (_, next) {
-      if (!settled(next)) return;
-      sub.close();
-      if (next case AsyncData(:final value)) follow(value);
+  /// Marks the sources a change of [table] touched and, when the change is
+  /// one the count reads after, sets the reading: [menuCountQuiet] after the
+  /// last change, but never sooner than [menuCountRest] after the reading
+  /// before nor later than that after the first change.
+  void _changed(String table) {
+    _touched.addAll(sourcesTouchedBy(ref, table));
+    if (!readsAfter(table) || _touched.isEmpty) return;
+    final now = ref.read(clockProvider).now();
+    final latest = (_changedAt ??= now).add(menuCountRest);
+    var due = now.add(menuCountQuiet);
+    if (due.isAfter(latest)) due = latest;
+    final rested = _readAt?.add(menuCountRest);
+    if (rested != null && due.isBefore(rested)) due = rested;
+    var wait = due.difference(now);
+    // The device's clock may have been set back or forward meanwhile.
+    if (wait > menuCountRest) wait = menuCountRest;
+    if (wait.isNegative) wait = Duration.zero;
+    _timer?.cancel();
+    _timer = Timer(wait, _readTouched);
+  }
+
+  /// Reads the touched sources again, with those nothing reports on once their
+  /// answer is [menuCountUnheard] old, and counts the new answers with the
+  /// kept ones of the others. While a page keeps the list, its answer serves.
+  void _readTouched() {
+    if (_kept == null || ref.container.exists(attentionProvider)) {
+      _readList();
+      return;
+    }
+    final now = ref.read(clockProvider).now();
+    final unheardAt = _unheardAt;
+    if (unheardAt == null ||
+        now.difference(unheardAt).abs() >= menuCountUnheard) {
+      _touched.addAll(ref.read(unheardSourcesProvider));
+      _unheardAt = now;
+    }
+    final sources = [
+      for (final s in ref.read(attentionSourcesProvider))
+        if (_touched.contains(s.id)) s,
+    ];
+    _begin();
+    _readOnce(_answersOf(sources), (answers) {
+      // Taken now: a page's answer may have replaced it while this one read.
+      final kept = _kept ??= {};
+      for (final (i, source) in sources.indexed) {
+        if (unreadPartsOf(answers[i]).isEmpty) {
+          kept[source.id] = answers[i];
+        } else {
+          _touched.add(source.id);
+        }
+      }
+      state = withoutDoubles([for (final lines in kept.values) ...lines]).length;
     });
-    ref.onDispose(sub.close);
+  }
+
+  /// Reads the whole list, for a count that has nothing kept yet or shares
+  /// the reading of a page.
+  void _readList() {
+    _begin();
+    _readOnce(attentionProvider, follow);
+  }
+
+  /// Notes that a reading begins now: what changed before it is in it.
+  void _begin() {
+    _touched.clear();
+    _changedAt = null;
+    _readAt = ref.read(clockProvider).now();
+  }
+
+  /// Listens to [read] until it has an answer, hands it to [take] and lets it
+  /// go: when no page keeps the list, it is disposed, and with it every
+  /// source's watch. A failed read changes nothing rather than show none.
+  void _readOnce<T>(
+    ProviderListenable<AsyncValue<T>> read,
+    void Function(T answer) take,
+  ) {
+    bool settled(AsyncValue<T> v) => !v.isLoading || v.hasError;
+    // On the container, not this provider's ref: the subscription is
+    // closed by hand as soon as the read answers, and a watch of the list
+    // from this kept-alive count would keep the list alive with it.
+    late final ProviderSubscription<AsyncValue<T>> sub;
+    void close() {
+      sub.close();
+      _open.remove(sub);
+    }
+
+    sub = ref.container.listen(read, (_, next) {
+      if (!settled(next)) return;
+      close();
+      if (next case AsyncData(:final value)) take(value);
+    });
+    _open.add(sub);
     final now = sub.read();
     if (settled(now)) {
-      sub.close();
+      close();
       // The list answered already (a page keeps it): its value is the
       // count, set after this build returns.
       if (now case AsyncData(:final value)) {
         unawaited(Future.microtask(() {
-          if (ref.mounted) follow(value);
+          if (ref.mounted) take(value);
         }));
       }
     }
+  }
+
+  /// Drops the kept answers, the reading to come and the reads under way:
+  /// they are of the business, the features or the permissions of before.
+  void _startOver() {
+    _timer?.cancel();
+    for (final sub in _open) {
+      sub.close();
+    }
+    _open.clear();
+    _touched.clear();
+    _changedAt = null;
+    _unheardAt = null;
+    _kept = null;
   }
 }
 

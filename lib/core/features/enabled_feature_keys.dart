@@ -51,3 +51,9 @@ const String accountingPeriodsKey = 'accountingPeriods';
 
 /// #3307 — the purchase orders to the suppliers.
 const String purchaseOrdersKey = 'purchaseOrders';
+
+/// A place of the business rented out to a customer.
+const String spaceRentalKey = 'spaceRental';
+
+/// The customers a business bills who are no members.
+const String billingCustomersKey = 'billingCustomers';

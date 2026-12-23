@@ -3115,6 +3115,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{File 1 VAT return} other{File {count} VAT returns}}'**
   String attentionFileVatReturns(int count);
 
+  /// What needs you: the line for customers whose rentals wait for an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}'**
+  String attentionInvoiceRentals(int count);
+
   /// #2326: attentionIssue
   ///
   /// In en, this message translates to:
@@ -3246,6 +3252,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your assistant access ends soon: ask for it again'**
   String get attentionRenewAssistantAccess;
+
+  /// What needs you: the row that says the rentals to invoice could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rentals to invoice could not be read'**
+  String get attentionRentalsUnread;
 
   /// What needs you: the line for goods at or below their reorder point, to order
   ///
@@ -21873,7 +21885,7 @@ abstract class AppLocalizations {
   /// Mahnwesen / reminder letters (#472)
   ///
   /// In en, this message translates to:
-  /// **'Days until the first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get dunningFirstAfterDays;
 
   /// Mahnwesen / reminder letters (#472)
@@ -39407,6 +39419,12 @@ abstract class AppLocalizations {
   /// **'Reminder history'**
   String get invoicingSourceReminders;
 
+  /// Names what could not be read, in the sentence invoicingSourceFailed ('… could not be read.')
+  ///
+  /// In en, this message translates to:
+  /// **'The list of rentals to invoice'**
+  String get invoicingSourceRentals;
+
   /// #3587 a source name
   ///
   /// In en, this message translates to:
@@ -39550,6 +39568,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{nothing to review} one{1 to review} other{{count} to review}}'**
   String invoicingSummaryToReview(int count);
+
+  /// Cell To do of the invoicing summary, in place of the count: a part of the to-dos could not be read and none is known
+  ///
+  /// In en, this message translates to:
+  /// **'not everything was read'**
+  String get invoicingSummaryUnread;
 
   /// #3587 the To do card's heading
   ///
@@ -40389,6 +40413,12 @@ abstract class AppLocalizations {
   /// **'{name} still owes {amount} after a partial payment'**
   String journeyIssuerMemberPaysRemainder(String name, String amount);
 
+  /// Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}\'s payment of {amount} — due today'**
+  String journeyIssuerMemberPaysToday(String name, String amount);
+
   /// Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).
   ///
   /// In en, this message translates to:
@@ -40430,6 +40460,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your move: pay the remaining {amount}'**
   String journeyMemberPaysRemainder(String amount);
+
+  /// Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move: pay {amount} — due today'**
+  String journeyMemberPaysToday(String amount);
 
   /// Shown as a text in invoice journey view (money). Placeholders: {amount} (String).
   ///
@@ -49421,7 +49457,7 @@ abstract class AppLocalizations {
   /// Shown as a text in my invoices list (money). Placeholders: {days} (int).
   ///
   /// In en, this message translates to:
-  /// **'{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}'**
+  /// **'{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}'**
   String moneyOverdueBy(int days);
 
   /// Shown as a tooltip in my invoices list (money), and 2 other places.
@@ -61908,6 +61944,12 @@ abstract class AppLocalizations {
   /// **'Filming mode is on: every name, e-mail, telephone number, address and photograph on screen belongs to an invented person. The plan, the bookings and the figures are this workspace\'s own. Switch it off in Settings when you have finished filming.'**
   String get recordingPrivacyBadgeHint;
 
+  /// Shown when a document would open on the screen while filming mode is on
+  ///
+  /// In en, this message translates to:
+  /// **'Not while filming mode is on: the document shows the person\'s real details. Download or share it, or switch filming mode off first.'**
+  String get recordingPrivacyDocumentRefused;
+
   /// #1514 recording privacy: recordingPrivacyWriteRefused
   ///
   /// In en, this message translates to:
@@ -64182,6 +64224,12 @@ abstract class AppLocalizations {
   /// **'Check in soon'**
   String get reminderTitle;
 
+  /// Button of the form that rents out a place: rents it out, then opens a new invoice with the rental
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out and invoice'**
+  String get rentOutAndInvoice;
+
   /// Button: cancels the reservation, then opens the credit note of its invoice
   ///
   /// In en, this message translates to:
@@ -64229,6 +64277,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cancelled rentals that are still on an invoice could not be read.'**
   String get rentalsCancelledUnread;
+
+  /// To do of the invoicing page and the customer's page: how many rentals of a customer are to be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} rental} other{{count} rentals}}'**
+  String rentalsDueCount(int count);
+
+  /// Button beside a customer's rentals: opens a new invoice with them. A verb
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get rentalsDueInvoice;
+
+  /// What those rentals come to with their VAT; amount arrives formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} incl. VAT'**
+  String rentalsDueWithVat(String amount);
+
+  /// Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}'**
+  String rentalsGone(int count);
+
+  /// Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.'**
+  String get rentalsNoneLeft;
+
+  /// Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}'**
+  String rentalsTakeOver(int count, String amount);
+
+  /// On a new invoice, above a Try again button: the rentals of the customer could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The rentals that are not invoiced yet could not be read.'**
+  String get rentalsToInvoiceUnread;
 
   /// Shown as a text in invoices screen (money).
   ///
@@ -67542,6 +67632,12 @@ abstract class AppLocalizations {
   /// **'Costs the space {amount} a month'**
   String roomRentCostLine(String amount);
 
+  /// Rented rooms list: this room may be rented on to a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Can be rented out to customers'**
+  String get roomRentCustomersOpen;
+
   /// #2568 rented rooms
   ///
   /// In en, this message translates to:
@@ -67571,6 +67667,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cost to the space per month'**
   String get roomRentFieldCost;
+
+  /// Rented room form: the switch that lets the business rent the room on to its customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out to customers'**
+  String get roomRentFieldCustomers;
+
+  /// Rented room form: what the switch decides, and that the lease says whether the lessor allows it
+  ///
+  /// In en, this message translates to:
+  /// **'You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.'**
+  String get roomRentFieldCustomersHelp;
 
   /// Rented room form (#2575): a fee for one role, plan or member
   ///
@@ -72821,7 +72929,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting hint.
   ///
   /// In en, this message translates to:
-  /// **'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.'**
+  /// **'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.'**
   String get settingHintDunningFirstAfterDays;
 
   /// #5145 Settings hint: the largest supplier e-invoice the inbox reads.
@@ -73973,7 +74081,7 @@ abstract class AppLocalizations {
   /// #2484 settings: Setting label.
   ///
   /// In en, this message translates to:
-  /// **'Days before a first reminder'**
+  /// **'Days to pay before the first reminder'**
   String get settingLabelDunningFirstAfterDays;
 
   /// #5145 Settings: the largest supplier e-invoice the inbox reads.
@@ -75983,7 +76091,7 @@ abstract class AppLocalizations {
   /// #2875 setup grow steps: setupGrowRemindersFirst
   ///
   /// In en, this message translates to:
-  /// **'Reminder 1: {days} days after the invoice, once its payment term has passed.'**
+  /// **'Reminder 1: once the {days} days to pay have passed.'**
   String setupGrowRemindersFirst(String days);
 
   /// #2875 setup grow steps: setupGrowRemindersManual
@@ -79314,6 +79422,12 @@ abstract class AppLocalizations {
   /// **'Renting out spaces is switched off in this business.'**
   String get spaceRentalOff;
 
+  /// Button after a refusal: opens the rented rooms, where a lease is opened to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Open the rented rooms'**
+  String get spaceRentalOpenRentedRooms;
+
   /// Button after that refusal: opens the rented rooms, where the floor is marked as the business's own
   ///
   /// In en, this message translates to:
@@ -79464,11 +79578,11 @@ abstract class AppLocalizations {
   /// **'Repeats'**
   String get spaceRentalRepeats;
 
-  /// Refusal: a room of a rented floor is open to members, never to a billing customer
+  /// Refusal: the lease of a rented floor's room does not open it to the person or customer it is rented to
   ///
   /// In en, this message translates to:
-  /// **'{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.'**
-  String spaceRentalRoomMembersOnly(String place);
+  /// **'{place} is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.'**
+  String spaceRentalRoomNotOpen(String place);
 
   /// Notice after a repeated rental was booked
   ///

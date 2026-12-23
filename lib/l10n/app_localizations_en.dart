@@ -1972,6 +1972,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invoice the rentals of $count customers',
+      one: 'Invoice the rentals of $count customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2149,6 +2160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Your assistant access ends soon: ask for it again';
+
+  @override
+  String get attentionRentalsUnread =>
+      'The rentals to invoice could not be read';
 
   @override
   String attentionReorderStock(int count) {
@@ -14314,7 +14329,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dunningFirstAfterDays => 'Days until the first reminder';
+  String get dunningFirstAfterDays => 'Days to pay before the first reminder';
 
   @override
   String get dunningLevels => 'Number of reminder levels';
@@ -25397,6 +25412,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingSourceReminders => 'Reminder history';
 
   @override
+  String get invoicingSourceRentals => 'The list of rentals to invoice';
+
+  @override
   String get invoicingSourceToInvoice => 'The month to invoice';
 
   @override
@@ -25503,6 +25521,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'not everything was read';
 
   @override
   String get invoicingTodo => 'To do';
@@ -26094,6 +26115,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String journeyIssuerMemberPaysToday(String name, String amount) {
+    return 'Waiting for $name\'s payment of $amount — due today';
+  }
+
+  @override
   String journeyIssuerRefunds(String name, String amount) {
     return 'Credit note — refund $amount to $name and record it';
   }
@@ -26130,6 +26156,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String journeyMemberPaysRemainder(String amount) {
     return 'Your move: pay the remaining $amount';
+  }
+
+  @override
+  String journeyMemberPaysToday(String amount) {
+    return 'Your move: pay $amount — due today';
   }
 
   @override
@@ -31705,7 +31736,6 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Overdue by $days days',
       one: 'Overdue by 1 day',
-      zero: 'Due today',
     );
     return '$_temp0';
   }
@@ -39500,6 +39530,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Filming mode is on: every name, e-mail, telephone number, address and photograph on screen belongs to an invented person. The plan, the bookings and the figures are this workspace\'s own. Switch it off in Settings when you have finished filming.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'Not while filming mode is on: the document shows the person\'s real details. Download or share it, or switch filming mode off first.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'Not while filming mode is on: this form is showing an invented person, and saving it would write that over somebody\'s real details. Switch filming mode off first.';
 
@@ -41161,6 +41195,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTitle => 'Check in soon';
 
   @override
+  String get rentOutAndInvoice => 'Rent out and invoice';
+
+  @override
   String get rentalCancelCredit => 'Credit the invoice';
 
   @override
@@ -41201,6 +41238,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'The cancelled rentals that are still on an invoice could not be read.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rentals',
+      one: '$count rental',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Invoice';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount incl. VAT';
+  }
+
+  @override
+  String rentalsGone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count rentals are missing here: they were invoiced or cancelled in the meantime.',
+      one: 'One rental is missing here: it was invoiced or cancelled in the meantime.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsNoneLeft =>
+      'No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.';
+
+  @override
+  String rentalsTakeOver(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount not invoiced yet ($count rentals): take over',
+      one: '$amount not invoiced yet (1 rental): take over',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsToInvoiceUnread =>
+      'The rentals that are not invoiced yet could not be read.';
 
   @override
   String get repartitionAction => 'Distribute an expense';
@@ -43183,6 +43270,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get roomRentCustomersOpen => 'Can be rented out to customers';
+
+  @override
   String get roomRentEdit => 'Change the rental';
 
   @override
@@ -43199,6 +43289,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roomRentFieldCost => 'Cost to the space per month';
+
+  @override
+  String get roomRentFieldCustomers => 'Rent out to customers';
+
+  @override
+  String get roomRentFieldCustomersHelp =>
+      'You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.';
 
   @override
   String roomRentFieldEntryFee(String name) {
@@ -46803,7 +46900,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintDunningFirstAfterDays =>
-      'Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.';
+      'Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.';
 
   @override
   String get settingHintEinvoiceInboxMaxBytes =>
@@ -47536,7 +47633,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelDunningFirstAfterDays =>
-      'Days before a first reminder';
+      'Days to pay before the first reminder';
 
   @override
   String get settingLabelEinvoiceInboxMaxBytes =>
@@ -48875,7 +48972,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String setupGrowRemindersFirst(String days) {
-    return 'Reminder 1: $days days after the invoice, once its payment term has passed.';
+    return 'Reminder 1: once the $days days to pay have passed.';
   }
 
   @override
@@ -50946,6 +51043,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Renting out spaces is switched off in this business.';
 
   @override
+  String get spaceRentalOpenRentedRooms => 'Open the rented rooms';
+
+  @override
   String get spaceRentalOwnFloor => 'It is our own floor';
 
   @override
@@ -51039,8 +51139,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalRepeats => 'Repeats';
 
   @override
-  String spaceRentalRoomMembersOnly(String place) {
-    return '$place is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.';
+  String spaceRentalRoomNotOpen(String place) {
+    return '$place is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.';
   }
 
   @override

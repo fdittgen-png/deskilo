@@ -5,6 +5,7 @@
 // row carries no name of its own.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
 import '../domain/billing_customer.dart';
 import 'billing_customer_providers.dart';
 import 'money_workspace_seam.dart';
@@ -39,7 +40,10 @@ Future<Map<String, String>> Function(String workspaceId) billingCustomerNames(Re
     // names somebody otherwise (added, renamed) has the names read again.
     void hear(AsyncValue<List<BillingParty>>? _, AsyncValue<List<BillingParty>> next) {
       if (next is! AsyncData<List<BillingParty>>) return;
-      if (next.value.any((p) => p.displayName.isNotEmpty && known[p.subjectId] != p.displayName)) ref.invalidateSelf();
+      // while the app is being filmed the lists hold invented names: only somebody not known yet is news then
+      final filming = ref.read(recordingPrivacyProvider);
+      bool news(BillingParty p) => filming ? !known.containsKey(p.subjectId) : known[p.subjectId] != p.displayName;
+      if (next.value.any((p) => p.displayName.isNotEmpty && news(p))) ref.invalidateSelf();
     }
 
     if (ref.mounted) {

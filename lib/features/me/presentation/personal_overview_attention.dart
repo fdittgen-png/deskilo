@@ -92,6 +92,7 @@ List<AttentionItem>? attentionItemsOf(
           currency: d.currency,
           dueOn: d.dueOn,
           overdue: d.overdueAt(now),
+          dueToday: d.dueTodayAt(now),
         ),
     ],
     refs: refs,
@@ -142,6 +143,7 @@ class NeedsAttentionSection extends ConsumerWidget {
                   currency: d.currency,
                   dueOn: d.dueOn,
                   overdue: d.overdueAt(now),
+                  dueToday: d.dueTodayAt(now),
                 ),
             ],
       refs: refsOfCurrentAccount(refs),
@@ -243,9 +245,15 @@ class _AttentionRow extends ConsumerWidget {
                 ref.watch(personalFormatProvider).date(d.dueOn!),
               ),
         StatusChip(
-          tone: d.overdue ? StatusTone.due : StatusTone.warn,
+          tone: d.overdue
+              ? StatusTone.due
+              : d.dueToday
+              ? StatusTone.neutral
+              : StatusTone.warn,
           label: d.overdue
               ? l10n.meOverviewAttentionOverdue
+              : d.dueToday
+              ? l10n.invoicingStatusDueToday
               : l10n.meOverviewAttentionToPay,
         ),
         () => context.push(myFinancesRoute(workspaceId: d.workspaceId)),

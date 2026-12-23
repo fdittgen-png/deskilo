@@ -16,6 +16,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../l10n/context_l10n.dart';
 import '../theme/app_spacing.dart';
 import '../ui/app_snack.dart';
@@ -31,12 +32,18 @@ import 'recording_providers.dart';
 /// and refuses, rather than saving something that looks like a success.
 ///
 /// Returns true when the caller must stop.
-bool refusedWhileRecording(BuildContext context, WidgetRef ref) {
+bool refusedWhileRecording(BuildContext context, WidgetRef ref) =>
+    _refused(context, ref, (l10n) => l10n.recordingPrivacyWriteRefused);
+
+/// The same for a document opened on the screen: it carries the true people, so it is not shown while the app is being
+/// filmed; it can still be downloaded and shared. Returns true when the caller must stop.
+bool documentRefusedWhileRecording(BuildContext context, WidgetRef ref) =>
+    _refused(context, ref, (l10n) => l10n.recordingPrivacyDocumentRefused);
+
+/// Says [why] and answers true while the app is being filmed.
+bool _refused(BuildContext context, WidgetRef ref, String Function(AppLocalizations l10n) why) {
   if (!ref.read(recordingPrivacyProvider)) return false;
-  AppSnack.error(
-    context,
-    context.l10n.recordingPrivacyWriteRefused,
-  );
+  AppSnack.error(context, why(context.l10n));
   return true;
 }
 

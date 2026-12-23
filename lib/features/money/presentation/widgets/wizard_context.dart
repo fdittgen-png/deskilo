@@ -117,7 +117,7 @@ class WizardContext {
     final period = wizardPeriod(state.run, now);
     final features = ref.watch(enabledFeaturesSyncProvider);
     final kind = wizardKind(state.run);
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
     final reminders = ref.watch(invoiceRemindersProvider);
     final events = ref.watch(eventsProvider);
@@ -157,16 +157,17 @@ class WizardContext {
       reads: ReadsAnswer.of(
         [members, names, invoices, matches, reminders, events, previews, rules, transmissions, unassigned],
       ),
-      retry: () => ref
-        ..invalidate(workspaceMembersProvider)
-        ..invalidate(memberNamesProvider)
-        ..invalidate(invoicesProvider)
-        ..invalidate(invoiceMatchesProvider)
-        ..invalidate(invoiceRemindersProvider)
-        ..invalidate(invoiceTransmissionsProvider)
-        ..invalidate(unassignedMoneyProvider)
-        ..invalidate(eventsProvider)
-        ..invalidate(wizardPreviewsProvider(period)),
+      retry: () => [
+        ...memberNameReads,
+        workspaceMembersProvider,
+        invoicesProvider,
+        invoiceMatchesProvider,
+        invoiceRemindersProvider,
+        invoiceTransmissionsProvider,
+        unassignedMoneyProvider,
+        eventsProvider,
+        wizardPreviewsProvider(period),
+      ].forEach(ref.invalidate),
     );
   }
 }

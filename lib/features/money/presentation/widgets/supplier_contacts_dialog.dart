@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -166,7 +167,9 @@ class _SupplierContactsDialog extends ConsumerWidget {
       children: [
         if (contacts.isEmpty) Text(l10n.supplierContactsNone, key: const ValueKey('supplier-contacts-none')),
         for (final c in contacts) _tile(context, ref, c, roles),
-        if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty) _fromText(context, ref, roles),
+        // the text becomes a contact as it stands: while filming it is invented, and nothing invented is saved
+        if (contacts.isEmpty && supplier.contact.trim().isNotEmpty && roles.isNotEmpty && !ref.watch(recordingPrivacyProvider))
+          _fromText(context, ref, roles),
         TextButton.icon(
           key: const ValueKey('supplier-contact-add'),
           onPressed: roles.isEmpty ? null : () => _edit(context, ref, null, roles),

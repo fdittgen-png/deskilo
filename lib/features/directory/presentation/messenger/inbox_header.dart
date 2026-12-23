@@ -14,6 +14,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/private_value.dart';
 import '../../../workspace/domain/member_note_refs.dart';
+import '../../../workspace/providers/recorded_note_words.dart';
 import '../../domain/messenger.dart';
 import '../../providers/blocks_providers.dart';
 import '../directory_pages.dart';
@@ -221,6 +222,7 @@ class InboxListRow extends ConsumerWidget {
               child: Text(
                 notePreview(
                   entry.lastBody,
+                  words: ref.watch(noteWordsShownProvider),
                   max: 120,
                   referenceFallback: l10n.uxLinkedReference,
                 ),

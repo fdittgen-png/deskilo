@@ -2616,6 +2616,15 @@
       }
     }
   },
+  "attentionInvoiceRentals": "{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}",
+  "@attentionInvoiceRentals": {
+    "description": "What needs you: the line for customers whose rentals wait for an invoice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "attentionIssue": "{count, plural, one{Invoice 1 member for the month} other{Invoice {count} members for the month}}",
   "@attentionIssue": {
     "description": "#2326: attentionIssue",
@@ -2779,6 +2788,10 @@
   "attentionRenewAssistantAccess": "Your assistant access ends soon: ask for it again",
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
+  },
+  "attentionRentalsUnread": "The rentals to invoice could not be read",
+  "@attentionRentalsUnread": {
+    "description": "What needs you: the row that says the rentals to invoice could not be read"
   },
   "attentionReorderStock": "{count, plural, one{Order 1 item at its reorder point} other{Order {count} items at their reorder point}}",
   "@attentionReorderStock": {
@@ -18946,7 +18959,7 @@
       }
     }
   },
-  "dunningFirstAfterDays": "Days until the first reminder",
+  "dunningFirstAfterDays": "Days to pay before the first reminder",
   "@dunningFirstAfterDays": {
     "description": "Mahnwesen / reminder letters (#472)"
   },
@@ -33428,6 +33441,10 @@
   "@invoicingSourceReminders": {
     "description": "#3587 a source name"
   },
+  "invoicingSourceRentals": "The list of rentals to invoice",
+  "@invoicingSourceRentals": {
+    "description": "Names what could not be read, in the sentence invoicingSourceFailed ('… could not be read.')"
+  },
   "invoicingSourceToInvoice": "The month to invoice",
   "@invoicingSourceToInvoice": {
     "description": "#3587 a source name"
@@ -33571,6 +33588,10 @@
         "type": "int"
       }
     }
+  },
+  "invoicingSummaryUnread": "not everything was read",
+  "@invoicingSummaryUnread": {
+    "description": "Cell To do of the invoicing summary, in place of the count: a part of the to-dos could not be read and none is known"
   },
   "invoicingTodo": "To do",
   "@invoicingTodo": {
@@ -34357,6 +34378,18 @@
       }
     }
   },
+  "journeyIssuerMemberPaysToday": "Waiting for {name}'s payment of {amount} — due today",
+  "@journeyIssuerMemberPaysToday": {
+    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "journeyIssuerRefunds": "Credit note — refund {amount} to {name} and record it",
   "@journeyIssuerRefunds": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {name} (String), {amount} (String).",
@@ -34418,6 +34451,15 @@
   "journeyMemberPaysRemainder": "Your move: pay the remaining {amount}",
   "@journeyMemberPaysRemainder": {
     "description": "Shown as a text in invoice journey view (money). Placeholders: {amount} (String).",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyMemberPaysToday": "Your move: pay {amount} — due today",
+  "@journeyMemberPaysToday": {
+    "description": "Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -42001,7 +42043,7 @@
       }
     }
   },
-  "moneyOverdueBy": "{days, plural, =0{Due today} one{Overdue by 1 day} other{Overdue by {days} days}}",
+  "moneyOverdueBy": "{days, plural, one{Overdue by 1 day} other{Overdue by {days} days}}",
   "@moneyOverdueBy": {
     "description": "Shown as a text in my invoices list (money). Placeholders: {days} (int).",
     "placeholders": {
@@ -52342,6 +52384,10 @@
   "@recordingPrivacyBadgeHint": {
     "description": "#1514 recording privacy: recordingPrivacyBadgeHint"
   },
+  "recordingPrivacyDocumentRefused": "Not while filming mode is on: the document shows the person's real details. Download or share it, or switch filming mode off first.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
+  },
   "recordingPrivacyWriteRefused": "Not while filming mode is on: this form is showing an invented person, and saving it would write that over somebody's real details. Switch filming mode off first.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"
@@ -54202,6 +54248,10 @@
   "@reminderTitle": {
     "description": "Local notification title 15 minutes before a reservation starts"
   },
+  "rentOutAndInvoice": "Rent out and invoice",
+  "@rentOutAndInvoice": {
+    "description": "Button of the form that rents out a place: rents it out, then opens a new invoice with the rental"
+  },
   "rentalCancelCredit": "Credit the invoice",
   "@rentalCancelCredit": {
     "description": "Button: cancels the reservation, then opens the credit note of its invoice"
@@ -54259,6 +54309,57 @@
   "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
   "@rentalsCancelledUnread": {
     "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
+  },
+  "rentalsDueCount": "{count, plural, one{{count} rental} other{{count} rentals}}",
+  "@rentalsDueCount": {
+    "description": "To do of the invoicing page and the customer's page: how many rentals of a customer are to be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsDueInvoice": "Invoice",
+  "@rentalsDueInvoice": {
+    "description": "Button beside a customer's rentals: opens a new invoice with them. A verb"
+  },
+  "rentalsDueWithVat": "{amount} incl. VAT",
+  "@rentalsDueWithVat": {
+    "description": "What those rentals come to with their VAT; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsGone": "{count, plural, one{One rental is missing here: it was invoiced or cancelled in the meantime.} other{{count} rentals are missing here: they were invoiced or cancelled in the meantime.}}",
+  "@rentalsGone": {
+    "description": "Note above the lines of a new invoice that was opened for named rentals: how many of them can no longer be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsNoneLeft": "No rental is waiting for an invoice any more: they were invoiced or cancelled in the meantime.",
+  "@rentalsNoneLeft": {
+    "description": "Note above the lines of a new invoice that was opened for a customer's rentals: none is left, so the invoice is empty"
+  },
+  "rentalsTakeOver": "{count, plural, one{{amount} not invoiced yet (1 rental): take over} other{{amount} not invoiced yet ({count} rentals): take over}}",
+  "@rentalsTakeOver": {
+    "description": "Box above the lines of a new invoice, ticked: puts the customer's rentals that no invoice has taken yet on this one. The amount arrives formatted, with its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsToInvoiceUnread": "The rentals that are not invoiced yet could not be read.",
+  "@rentalsToInvoiceUnread": {
+    "description": "On a new invoice, above a Try again button: the rentals of the customer could not be read"
   },
   "repartitionAction": "Distribute an expense",
   "@repartitionAction": {
@@ -56801,6 +56902,10 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Can be rented out to customers",
+  "@roomRentCustomersOpen": {
+    "description": "Rented rooms list: this room may be rented on to a customer"
+  },
   "roomRentEdit": "Change the rental",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -56825,6 +56930,14 @@
   "roomRentFieldCost": "Cost to the space per month",
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
+  },
+  "roomRentFieldCustomers": "Rent out to customers",
+  "@roomRentFieldCustomers": {
+    "description": "Rented room form: the switch that lets the business rent the room on to its customers"
+  },
+  "roomRentFieldCustomersHelp": "You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.",
+  "@roomRentFieldCustomersHelp": {
+    "description": "Rented room form: what the switch decides, and that the lease says whether the lessor allows it"
   },
   "roomRentFieldEntryFee": "Fee per half day for {name} (empty: the general fee)",
   "@roomRentFieldEntryFee": {
@@ -61508,7 +61621,7 @@
   "@settingHintDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting hint."
   },
-  "settingHintDunningFirstAfterDays": "Days after issue before a first reminder is suggested, and before an invoice falls due when no payment term was set.",
+  "settingHintDunningFirstAfterDays": "Days after issue on which an invoice without a payment term falls due. The first reminder is suggested the day after.",
   "@settingHintDunningFirstAfterDays": {
     "description": "#2484 settings: Setting hint."
   },
@@ -62281,7 +62394,7 @@
   "@settingLabelDirectoryUpcomingWindowDays": {
     "description": "#2486 settings: Setting label."
   },
-  "settingLabelDunningFirstAfterDays": "Days before a first reminder",
+  "settingLabelDunningFirstAfterDays": "Days to pay before the first reminder",
   "@settingLabelDunningFirstAfterDays": {
     "description": "#2484 settings: Setting label."
   },
@@ -63857,7 +63970,7 @@
   "@setupGrowRemindersAuto": {
     "description": "#2875 setup grow steps: setupGrowRemindersAuto"
   },
-  "setupGrowRemindersFirst": "Reminder 1: {days} days after the invoice, once its payment term has passed.",
+  "setupGrowRemindersFirst": "Reminder 1: once the {days} days to pay have passed.",
   "@setupGrowRemindersFirst": {
     "description": "#2875 setup grow steps: setupGrowRemindersFirst",
     "placeholders": {
@@ -66557,6 +66670,10 @@
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOpenRentedRooms": "Open the rented rooms",
+  "@spaceRentalOpenRentedRooms": {
+    "description": "Button after a refusal: opens the rented rooms, where a lease is opened to customers"
+  },
   "spaceRentalOwnFloor": "It is our own floor",
   "@spaceRentalOwnFloor": {
     "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
@@ -66667,9 +66784,9 @@
   "@spaceRentalRepeats": {
     "description": "Field of the rent-out form: how often the rental is booked again"
   },
-  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
-  "@spaceRentalRoomMembersOnly": {
-    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+  "spaceRentalRoomNotOpen": "{place} is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.",
+  "@spaceRentalRoomNotOpen": {
+    "description": "Refusal: the lease of a rented floor's room does not open it to the person or customer it is rented to",
     "placeholders": {
       "place": {
         "type": "String"

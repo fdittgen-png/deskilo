@@ -92,7 +92,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
         invoice: invoice,
         match: match,
         settledByNumber: settledByNumberOf(
-            invoice, ref.read(invoicesProvider).requireValue),
+            invoice, ref.read(shownInvoicesProvider).requireValue),
         canIssue: widget.canIssue,
         isEu: widget.isEu,
         reminder: reminder,
@@ -113,7 +113,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final invoicesAsync = ref.watch(invoicesProvider);
+    final invoicesAsync = ref.watch(shownInvoicesProvider);
     return switch (invoicesAsync) {
       // #3680 — a row's status reads the matches and reminders: listed
       // only when they answered.
@@ -229,7 +229,7 @@ class _InvoiceArchiveTabState extends ConsumerState<InvoiceArchiveTab> {
                   // of what was owed, reachable only from here.
                   if (!fold || invoice.settles.isEmpty) return row;
                   final all =
-                      ref.read(invoicesProvider).requireValue;
+                      ref.read(shownInvoicesProvider).requireValue;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

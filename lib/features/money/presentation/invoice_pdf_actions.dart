@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/files/file_delivery.dart';
 import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_banner.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
@@ -34,6 +35,7 @@ import 'period_label.dart';
 import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'sent_invoice.dart';
 import 'widgets/report_preview.dart';
 
 /// #837 — the invoices [invoice] regrouped, resolved from the archive in
@@ -153,11 +155,13 @@ InvoicePdfFileOptions invoiceShareOptions(
 Future<void> downloadInvoicePdf(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) =>
     printOrRetry(context, 'downloadInvoicePdf', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     final annexes = await askRegroupedAnnexes(context, ref, invoice);
     if (annexes == null || !context.mounted) return;
@@ -187,10 +191,12 @@ Future<void> downloadInvoicePdf(
 Future<void> quickViewInvoice(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice, {
-  bool proforma = false,
-}) =>
-    printOrRetry(context, 'quickViewInvoice', () async {
+  Invoice invoice,
+) =>
+    // the view shows the document itself, with the true customer
+    documentRefusedWhileRecording(context, ref)
+        ? Future.value()
+        : printOrRetry(context, 'quickViewInvoice', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
     final l10n = context.l10n;
@@ -210,7 +216,7 @@ Future<void> quickViewInvoice(
         documentStringsOf(locale),
         invoice,
         memberTerms: memberTermsFor(ref, invoice.memberId),
-        proforma: proforma,
+        proforma: false,
         copy: rendersCopy(ref),
         workspace: ref.read(currentWorkspaceProvider).value,
         reference: reference,
@@ -218,14 +224,11 @@ Future<void> quickViewInvoice(
         dueAt: invoiceDueAt(ref, invoice),
       ),
       ...invoicePrintPeopleOf(ref, invoice).data,
-      // #4892 — what is still owed, as the PDF prints it; a proforma owes its total.
-      if (!proforma)
-        ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
+      // #4892 — what is still owed, as the PDF prints it.
+      ...invoiceBalanceData(documentStringsOf(locale), invoice.currency,
             invoiceBalanceFor(ref, invoice)),
     }, template.texts);
-    var bands = proforma
-        ? (template.proformaBands ?? template.invoiceBands)
-        : template.invoiceBands;
+    var bands = template.invoiceBands;
     if (!bands.hasBands) bands = defaultBandsForDoc('invoice', words);
     // #4119 -- the sheet is the paper the invoice froze at issue.
     final paper = Paper.fromWire(invoice.paper) ?? Paper.a4;
@@ -265,7 +268,7 @@ Future<void> quickViewInvoice(
     final images = await resolveReportImages(ref, report);
     if (!context.mounted) return;
     // #3853 — what an invoice that keeps its original shows is a preview
-    final keeps = invoice.keepsOriginal && !proforma;
+    final keeps = invoice.keepsOriginal;
     await showReportQuickPreview(context, annexes: annexReports, report: report,
       simulated: false, images: images,
       named: _quickViewNamed(context, ref, invoice, keeps: keeps));
@@ -294,11 +297,13 @@ Future<void> quickViewInvoice(
 Future<void> shareInvoicePdf(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) =>
     printOrRetry(context, 'shareInvoicePdf', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     final annexes = await askRegroupedAnnexes(context, ref, invoice);
     if (annexes == null || !context.mounted) return;

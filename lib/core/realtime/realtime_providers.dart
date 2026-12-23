@@ -152,7 +152,7 @@ class RealtimeInvalidator extends _$RealtimeInvalidator {
     final scopes = _scopes;
     TableInvalidation lookupHere(String table) => lookup(table, scopes: scopes);
     final entries = tables.contains(kResyncSignal)
-        ? mappedTables.map(lookupHere)
+        ? [...mappedTables, kResyncSignal].map(lookupHere)
         : tables.map(lookupHere);
     unawaited(_applyAll(entries.toList(growable: false), _generation));
   }

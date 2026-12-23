@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/member_note.dart';
 import '../../domain/member_note_refs.dart';
 import '../../domain/workspace_feature.dart';
+import '../../providers/recorded_note_words.dart';
 import '../../providers/workspace_providers.dart';
 import 'composer_attach_menu.dart';
 import 'member_note_composer/composer_reference_pickers.dart';
@@ -86,17 +90,85 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   final _body = TextEditingController();
   bool _sending = false;
 
+  /// What is stored for a token whose label the page invents while the app is being filmed.
+  final Map<String, String> _sentTokens = {};
+
+  /// The people who can be mentioned, as the page shows them and as a message stores them. Null until they are read, and
+  /// read only while the app is being filmed.
+  List<MentionPerson>? _people;
+
+  /// [text] as it is stored: every reference and every mention with its true name.
+  String _asSent(String text) {
+    if (_sentTokens.isEmpty) return text;
+    // the longest first and all at once: neither a shorter name nor a true one just put back is taken for another
+    final shown = _sentTokens.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
+    return text.replaceAllMapped(RegExp(shown.map(RegExp.escape).join('|')), (match) => _sentTokens[match.group(0)]!);
+  }
+
   /// How close to the limit the counter appears (#821).
   static const int _counterFrom = 100;
 
   @override
   void initState() {
     super.initState();
+    // recording switched while a message is written: the field follows, and what is sent stays the true text
+    ref.listenManual(noteWordsShownProvider, (_, words) {
+      _people = null;
+      _write(_asSent(_body.text), words: words);
+      unawaited(_readPeople());
+    });
     final seed = widget.seedBody;
     if (seed != null && seed.trim().isNotEmpty) {
-      _body.text = seed;
-      _body.selection = TextSelection.collapsed(offset: seed.length);
+      _write(seed, words: ref.read(noteWordsShownProvider));
     }
+    unawaited(_readPeople());
+  }
+
+  @override
+  void didUpdateWidget(MemberNoteComposer old) {
+    super.didUpdateWidget(old);
+    if (!listEquals(old.mentionCandidates, widget.mentionCandidates)) unawaited(_readPeople());
+  }
+
+  /// Reads who can be mentioned while the app is being filmed, and writes the field again when it mentions somebody.
+  Future<void> _readPeople() async {
+    if (ref.read(noteWordsShownProvider) == null) return;
+    final candidates = widget.mentionCandidates;
+    final people = await mentionPeople();
+    final words = mounted ? ref.read(noteWordsShownProvider) : null;
+    // switched off, or other people since: that read writes the field
+    if (words == null || !listEquals(candidates, widget.mentionCandidates)) return;
+    _people = people;
+    final stored = _asSent(_body.text);
+    if (stored.contains('@')) _write(stored, words: words);
+  }
+
+  /// The words shown of the message [id] answered with this one. They are sent as they are; while the app is being
+  /// filmed the page leaves them out.
+  String _shownQuote(String id, String preview) =>
+      (ref.watch(noteWordsShownProvider) ?? storedNoteWords)(NoteQuoteRef(id: id, preview: preview));
+
+  /// Writes [stored] into the field in [words], the stored ones when null, and keeps what each token stands for.
+  void _write(String stored, {required NoteWords? words}) {
+    var text = stored;
+    _sentTokens.clear();
+    if (words != null) {
+      final tokens = noteTokensIn(stored, words);
+      final people = _people;
+      // one true name missing: that person could not be found in the text, so it stays masked as before the read
+      final known = people != null && people.every((person) => person.stored != null);
+      final mentions = recordedMentionsIn(
+        tokens.text,
+        known ? {for (final person in people.reversed) ?person.stored: person.name} : null,
+      );
+      _sentTokens
+        ..addAll(tokens.stored)
+        ..addAll(mentions.stored);
+      text = mentions.text;
+    }
+    if (text == _body.text) return; // the caret stays where it is
+    _body.text = text;
+    _body.selection = TextSelection.collapsed(offset: text.length);
   }
 
   @override
@@ -121,7 +193,8 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
   /// Inserts [token] at the caret (or the end), padded with spaces so
   /// the link never glues to a word.
   @override
-  void insertToken(String token) {
+  void insertToken(String token, {String? sent}) {
+    if (sent != null && sent != token) _sentTokens[token] = sent;
     final selection = _body.selection;
     final next = textWithToken(_body.text,
         start: selection.isValid ? selection.start : null, end: selection.isValid ? selection.end : null, token: token);
@@ -153,7 +226,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
       };
 
   Future<void> _send() async {
-    final typed = _body.text.trim();
+    final typed = _asSent(_body.text.trim());
     if (typed.isEmpty || _sending) return;
     final quoted = widget.quoted;
     // The quote leads the body: the bubble splits it back off and
@@ -194,7 +267,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
           autofocus: widget.autofocus,
           maxLength: MemberNoteRules.maxLength,
           onChanged: (text) {
-            widget.onChanged?.call(text);
+            widget.onChanged?.call(_asSent(text)); // a draft is stored too
             if (widget.compact) setState(() {});
           },
           label: l10n.memberNoteHint,
@@ -228,7 +301,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with Co
             child: Row(children: [
               Expanded(
                 child: Text(
-                  quoted.preview,
+                  _shownQuote(quoted.id, quoted.preview),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
