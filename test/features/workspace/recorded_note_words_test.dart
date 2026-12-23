@@ -248,6 +248,30 @@ void main() {
     expect(sent(), '$draft!');
   });
 
+  testWidgets('a known name is found only where no longer name can go on', (tester) async {
+    final recorder = recordingSwitch(start: true);
+    final shown = recordingName('m-1', 'Ana');
+    // the sixth has a no-break space
+    const longer = ['@Ana-Maria', "@Ana d'Alba", '@Ana d’Alba', '@Ana de Lima', '@Ana de la Vega', '@Ana\xA0Ruiz', '@Ana.Maria'];
+    final draft = ['@Ana, please', '@Ana can you come', ...longer, 'thanks'].join('\n');
+    final sent = await pumpGroup(
+      tester,
+      recorder,
+      draft: draft,
+      people: [(id: 'm-1', name: shown)],
+      names: {'m-1': 'Ana'},
+    );
+    final field = tester.widget<EditableText>(find.byType(EditableText).first).controller;
+    final lines = field.text.split('\n');
+    expect(lines, hasLength(longer.length + 3));
+    expect(lines.take(2), ['@$shown, please', '@$shown can you come']);
+    expect(lines.last, 'thanks');
+    expect(lines.sublist(2, lines.length - 1), everyElement(matches(r'^@…+$')));
+    await tester.tap(find.byKey(const ValueKey('member-note-send')));
+    await tester.pumpAndSettle();
+    expect(sent(), draft);
+  });
+
   testWidgets('two people with one invented name are each mentioned as themselves', (tester) async {
     final recorder = recordingSwitch(start: true);
     final invented = recordingName('m-1', 'Ana Lima');
