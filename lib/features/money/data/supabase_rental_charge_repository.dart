@@ -4,6 +4,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/pg_code.dart';
+import '../../../core/data/server_error.dart';
 import '../domain/price_units.dart';
 import '../domain/rental_charges.dart';
 
@@ -50,12 +52,8 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
 
   @override
   Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async {
-    final answer = await _client.rpc<Object?>(
-      rentalChargesInvoicedRpc,
-      params: {'p_workspace_id': workspaceId, 'p_reservation_ids': ?reservationIds},
-    );
     return [
-      for (final r in _charges(answer, 'rentals on an invoice'))
+      for (final r in _charges(await _invoiced(workspaceId, reservationIds), 'rentals on an invoice'))
         RentalOnInvoice(
           chargeId: r.string('charge_id'),
           reservationId: r.stringOrNull('reservation_id'),
@@ -71,5 +69,19 @@ class SupabaseRentalChargeRepository implements RentalChargeRepository {
           credited: r.isTrue('credited'),
         ),
     ];
+  }
+
+  /// What the server answers for the bookings [reservationIds], for all of the space when none are named. A server from
+  /// before the list is asked for one booking the way it knows; of several it names no invoice, so an export or a list is
+  /// made without the numbers and does not fail.
+  Future<Object?> _invoiced(String workspaceId, List<String>? reservationIds) async {
+    final space = {'p_workspace_id': workspaceId};
+    try {
+      return await _client.rpc<Object?>(rentalChargesInvoicedRpc, params: {...space, 'p_reservation_ids': ?reservationIds});
+    } on Object catch (e) {
+      if (reservationIds == null || serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
+      if (reservationIds.length != 1) return const {'charges': <Object?>[]};
+      return _client.rpc<Object?>(rentalChargesInvoicedRpc, params: {...space, 'p_reservation_id': reservationIds.single});
+    }
   }
 }
