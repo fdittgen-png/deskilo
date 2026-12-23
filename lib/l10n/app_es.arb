@@ -9462,6 +9462,8 @@
   "exportColumnNameDetailed": "Detallada",
   "exportColumnNameDetails": "Detalles",
   "exportColumnNameDueOn": "Vence el",
+  "exportColumnNameEinvoiceEndpointId": "Dirección de factura electrónica",
+  "exportColumnNameEinvoiceEndpointScheme": "Esquema de la dirección de factura electrónica",
   "exportColumnNameEmail": "Correo electrónico",
   "exportColumnNameEnabledFeatures": "Funciones activas",
   "exportColumnNameEndsAt": "Fin",
@@ -9530,6 +9532,11 @@
   "exportColumnNameVatPercent": "IVA %",
   "exportColumnNameVatRegime": "Régimen de IVA",
   "exportColumnNameVatTreatment": "Tratamiento del IVA",
+  "exportColumnNameViesCheckedAt": "Comprobado en VIES el",
+  "exportColumnNameViesConsultation": "Número de consulta de VIES",
+  "exportColumnNameViesDetail": "Respuesta de VIES",
+  "exportColumnNameViesStatus": "Resultado de VIES",
+  "exportColumnNameViesVatId": "NIF-IVA comprobado en VIES",
   "exportColumnNameVoidedAt": "Anulada el",
   "exportColumnNameWidth": "Ancho",
   "exportColumnNameWorkspaceCode": "Código del espacio",
@@ -11292,6 +11299,27 @@
   "firstPlanHelper": "La persona empieza con este plan. Puede cambiarlo más tarde.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "No se emitió ninguna factura desde una sede así.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "Estas facturas se emitieron desde una sede situada en un país con otra moneda. Nada ha cambiado en ellas: su asesor contable decide si hay que hacer algo.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Mostrar la factura ({count})} other{Mostrar las facturas ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Facturas de una sede en el extranjero",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Ir al primer problema",
   "formErrorSummaryTitle": "{count, plural, one{1 campo requiere su atención} other{{count} campos requieren su atención}}",
@@ -13365,6 +13393,14 @@
   "invoiceMonthTitle": "Facturar {month}",
   "invoiceMonthUncheckedCount": "{count, plural, one{1 aún sin comprobar: queda fuera de esta emisión} other{{count} aún sin comprobar: quedan fuera de esta emisión}}",
   "invoiceMonthUnknown": "No se pudo confirmar: puede existir. Compruebe de nuevo.",
+  "invoiceNewGoodsOrServices": "Factura de bienes o servicios",
+  "@invoiceNewGoodsOrServices": {
+    "description": "First choice of New invoice: an invoice with its own lines"
+  },
+  "invoiceNewMemberMonth": "Factura del mes de un miembro",
+  "@invoiceNewMemberMonth": {
+    "description": "Second choice of New invoice: the bill of one month of a member"
+  },
   "invoiceNoOpen": "No hay facturas abiertas.",
   "invoiceNothingToInvoice": "Nada registrado este mes — nada que facturar.",
   "invoiceOpenAge": "{days, plural, one{{days} día} other{{days} días}}",
@@ -19469,6 +19505,15 @@
   "planAvailabilityLoading": "Comprobando los días de apertura…",
   "planBaseFeeLabel": "Cuota mensual base",
   "planBookForLabel": "Reservar para",
+  "planBookedForDone": "Reservado para {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Enviado a {name} para confirmación.",
   "planCancelReservationButton": "Cancelar reserva",
   "planCappedByNext": "El asiento está reservado a partir de las {time}.",
@@ -22058,7 +22103,11 @@
   "registerPaymentAmount": "Importe",
   "registerPaymentDate": "Pagado el",
   "registerPaymentDone": "Pago registrado: el socio lo confirma por su parte.",
-  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio, o los validadores si la persona no tiene cuenta; luego puede conciliarse con una factura.",
+  "registerPaymentDoneNoAccount": "Pago registrado.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "Un pago que llegó al espacio: lo confirma el socio; para una persona sin cuenta se contabiliza enseguida, salvo que una de sus reglas pida la aprobación de otra persona. Luego puede conciliarse con una factura.",
   "registerPaymentMember": "Socio",
   "registerPaymentMethod": "Medio",
   "registerPaymentSubmit": "Registrar",
@@ -28110,7 +28159,57 @@
   "@standaloneInvoiceUnknown": {
     "description": "#4165 standalone invoice composer: standaloneInvoiceUnknown"
   },
+  "standaloneNoVatCharged": "No se cobra IVA: {reason}",
+  "@standaloneNoVatCharged": {
+    "description": "Said on a line in place of the VAT rate where the business charges none; the reason is its legal wording or a documentNoVat... reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromItem": "{rate} · del artículo",
+  "@standaloneRateFromItem": {
+    "description": "A VAT rate of a line (20 %) that its item brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateFromService": "{rate} · del servicio",
+  "@standaloneRateFromService": {
+    "description": "A VAT rate of a line (20 %) that its service brought",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "standaloneRateUsual": "{rate} · el tipo habitual de la empresa",
+  "@standaloneRateUsual": {
+    "description": "The VAT rate a line has when none is chosen: the usual one of the business, with its figure",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "standaloneUnitDaysCount": "{count, plural, one{{count} día} other{{count} días}}",
+  "standaloneUnitFlatRate": "tarifa fija",
+  "@standaloneUnitFlatRate": {
+    "description": "Unit of a line sold at one price for the whole"
+  },
+  "standaloneUnitFlatRatesCount": "{count, plural, one{{count} tarifa fija} other{{count} tarifas fijas}}",
+  "@standaloneUnitFlatRatesCount": {
+    "description": "A line's quantity in flat rates, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitHour": "hora",
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
@@ -28121,11 +28220,41 @@
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
   "standaloneUnitJobsCount": "{count, plural, one{{count} trabajo} other{{count} trabajos}}",
+  "standaloneUnitMonthsCount": "{count, plural, one{{count} mes} other{{count} meses}}",
+  "@standaloneUnitMonthsCount": {
+    "description": "A line's quantity in months, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "unidad",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
+  "standaloneUnitWeeksCount": "{count, plural, one{{count} semana} other{{count} semanas}}",
+  "@standaloneUnitWeeksCount": {
+    "description": "A line's quantity in weeks, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitYearsCount": "{count, plural, one{{count} año} other{{count} años}}",
+  "@standaloneUnitYearsCount": {
+    "description": "A line's quantity in years, as a person reads it and as the document prints it",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "statementDeskAccountCovered": "Su saldo a favor cubre las facturas abiertas",
   "statementDeskAccountInFavour": "Este importe es a su favor",
   "statementDeskAccountOwes": "{count, plural, one{Aún debe este importe: {count} factura abierta} other{Aún debe este importe: {count} facturas abiertas}}",
@@ -29790,6 +29919,97 @@
   "stockWhereIsTransit": "En camino",
   "stockWhereIsTransitLine": "De {from} a {to}",
   "stockWhereIsWentOut": "{quantity} de salida",
+  "stuckChargesLine": "{count, plural, one{1 cargo para {name}, {amount}, nunca se contabilizó} other{{count} cargos para {name}, {amount}, nunca se contabilizaron}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Contabilizarlo} other{Contabilizarlos}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Contabilizado para {name}.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Descartarlo} other{Descartarlos}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Descartado. No se contabilizó nada para {name}.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "No se cambió nada. Inténtelo de nuevo.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 solicitud sigue esperando} other{{count} solicitudes siguen esperando}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 solicitud sigue esperando} other{{count} solicitudes siguen esperando}} a {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 pago de {name}, {amount}, nunca se contabilizó} other{{count} pagos de {name}, {amount}, nunca se contabilizaron}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "subprocessAttendance": "Asistencia y uso",
   "subprocessAttendanceDesc": "Registrar asistencia y cerrar entradas al final del día.",
   "subprocessAvailability": "Días y horarios de apertura",

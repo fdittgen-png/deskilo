@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/presentation/standalone/goods_unit_field.dart';
 import 'package:deskilo/features/money/presentation/standalone/line_pricing.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_line_form.dart';
+import 'package:deskilo/features/money/providers/invoice_line_price_provider.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
@@ -98,8 +99,22 @@ Future<StandaloneLineForm> _pick(WidgetTester tester, {_LateStock? stock, LinePr
   );
   addTearDown(container.dispose);
   form.sell(_mugs);
-  form.price.text = typed;
-  final words = (workspaceId: 'ws-1', locale: 'en', labelOf: (LineUnit u) => u.code, pricing: pricing);
+  if (typed.isNotEmpty) {
+    form.price.text = typed;
+    form.priceTyped();
+  }
+  // unless a test brings its own prices, those of an invoice in a business without quotations and orders
+  final prices =
+      pricing ??
+      LinePricing(
+        read: (question) => container.read(invoiceLinePriceReaderProvider).linePrice('ws-1', question),
+        document: () => (memberId: 'm-1', onDate: null, currency: null, discount: null),
+        format: () => const AppFormat(locale: 'en', currencyCode: 'EUR'),
+        currency: 'EUR',
+        changed: () {},
+      );
+  addTearDown(prices.close);
+  final words = (workspaceId: 'ws-1', locale: 'en', labelOf: (LineUnit u) => u.code, pricing: prices);
   await tester.runAsync(() async {
     // the business is open, as it is behind an editor's page
     container.listen(currentWorkspaceProvider, (_, _) {});
@@ -115,6 +130,8 @@ void main() {
     expect(form.goodsUnit?.code, 'piece');
     expect(form.price.text, amountInputText(2000, currency: 'EUR', locale: 'en'));
     expect(form.priceProblem, isNull);
+    expect(form.priced?.source, LinePriceSource.list, reason: 'the list price, said as such');
+    expect(form.gross, isTrue, reason: 'the catalogue states its prices with the tax in them');
   });
 
   testWidgets('a line of a quotation or an order takes the price the server configures', (tester) async {

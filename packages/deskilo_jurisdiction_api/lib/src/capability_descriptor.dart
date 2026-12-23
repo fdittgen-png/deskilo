@@ -45,6 +45,11 @@ const String paymentSlipContractVersion = '1';
 /// versioned apart (ADR 0050 §4).
 const String postalLayoutContractVersion = '1';
 
+/// The version of the bank statement contract (`BankStatementContribution`):
+/// how a country's banks name accounts and movements in their files. Its own
+/// capability, so it is versioned apart (ADR 0050 §4).
+const String bankStatementContractVersion = '1';
+
 /// Who provides a capability and at which versions. Data, not behaviour: it
 /// travels with every artifact as provenance.
 class CapabilityDescriptor {

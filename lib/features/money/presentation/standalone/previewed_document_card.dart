@@ -6,6 +6,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -42,7 +43,7 @@ class PreviewedDocumentCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${line.label} · ${line.quantityText ?? ''} '
+                        '${line.label} · ${withoutEmptyDecimals(line.quantityText ?? '')} '
                         '${line.exactFacts?.unit.label ?? ''}',
                       ),
                     ),

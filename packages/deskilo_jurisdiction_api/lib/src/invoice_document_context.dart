@@ -107,6 +107,18 @@ class DocumentVatTotal {
   final int vatMinor;
 }
 
+/// How a document is paid, by the method its order agreed on. A profile states it
+/// in the codes of its own country.
+enum DocumentPaymentMeans {
+  /// To the account of the document.
+  creditTransfer,
+  card,
+  cash,
+
+  /// Through an online wallet, named in [InvoiceDocumentContext.paymentService].
+  onlineService,
+}
+
 /// Everything an invoice profile renders from. The host computes the figures
 /// ONCE (the totals rule the other syntaxes read too) and hands them over, so
 /// a profile never reaches for the invoice model or the tax reference of the
@@ -130,6 +142,8 @@ class InvoiceDocumentContext {
     this.exemptionText = '',
     this.dueDate,
     this.iban = '',
+    this.paymentMeans,
+    this.paymentService = '',
     this.stampDutyMinor,
     this.transmitterId = '',
     this.progressive = '',
@@ -172,6 +186,14 @@ class InvoiceDocumentContext {
   final String exemptionText;
   final DateTime? dueDate;
   final String iban;
+
+  /// How the document is paid; null when no method is known, or one without a
+  /// means of its own.
+  final DocumentPaymentMeans? paymentMeans;
+
+  /// The name of the online wallet, as its brand writes it; '' for every other
+  /// means.
+  final String paymentService;
 
   /// The stamp duty the host found owed, in minor units; null when none.
   final int? stampDutyMinor;

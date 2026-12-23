@@ -738,6 +738,7 @@
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>For a person without an account the button says <strong>Reserve</strong>: they cannot confirm, so the booking stands at once and a message says who it is reserved for.</li>
 <li>The member has to accept before the booking exists. They find the request on their Calendar and in their notifications.</li>
 <li>A booking made for someone else is never checked in and cannot repeat.</li>
 <li>The <strong>Book for</strong> field only appears if the owner lets administrators book for members. For a whole level, the owner decides who may assign it.</li>
@@ -2477,14 +2478,18 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=en-invoice">Interactive example</a> · Sam invoices Willow Yoga for one lesson. Compare the sales invoice in Sam’s freelance workspace with the supplier bill in the studio’s records.</p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>Open <strong>Invoices</strong> and choose <strong>A customer invoice without a month</strong>.</li>
+<li>Open <strong>Invoices</strong>, tap <strong>New</strong> and choose <strong>Invoice for goods or services</strong>. The other choice, <strong>Bill of a member’s month</strong>, is for a month of bookings and services; where your business can use only one of them, it opens at once.</li>
 <li>Choose the <strong>Customer</strong>. The list shows your billing customers first, then the members; from eight names on you can search it by name or town. <strong>New customer</strong>, the last row, adds one and comes back with it chosen. Name, address and VAT number then stand under the field and again on the checked invoice; <strong>Change</strong> opens the record they come from. Then set the service date and the due date.</li>
-<li>Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words.</li>
+<li>Add the lines: a description, a quantity, a unit and a price. Choosing an item from the catalogue is optional, so an ad hoc service can be written in words. An item brings its price, <strong>The price includes tax</strong> and its rate. Under the price stands where it comes from: <strong>Negotiated price</strong> for this customer, or <strong>List price</strong>.</li>
 <li>Choose <strong>Check the invoice</strong>. The preview shows the amounts and the tax exactly as they will be issued, or what is still missing.</li>
 <li>Choose <strong>Issue the invoice</strong> to confirm. The invoice is numbered, kept as issued and opened.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
+<li>Another customer or another service date brings the price that holds for them. A price you typed stays, and so does the price of a saved draft. A price that could not be read is said under the price.</li>
+<li>The VAT rate always shows its figure and where it comes from: the item, the service or the business's usual rate. A business that charges no VAT sees no rate, only the reason in force.</li>
+<li>The <strong>Unit</strong> list holds the units of your business and, with them, hour, day, week, month, year and flat rate. A new line starts as a piece.</li>
+<li>The price agreed with a customer is read where the business uses quotes or orders; otherwise the line takes the list price.</li>
 <li>The same customer field stands on a quote and on an order. Somebody listed as <strong>Customer without a name</strong> has no name yet: choose them, and their record opens so that you can enter it.</li>
 <li>The invoice has no billing month: a second, separate invoice of the same customer in the same month is its own invoice, and the monthly invoice, if there is one, is untouched.</li>
 <li>Amounts and tax are always computed by the server, never taken from the screen; the price is in the business's currency.</li>
@@ -4331,6 +4336,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>When people have a full plan that nobody chose, a line above the list says how many they are and what these plans cost a month. <strong>See them</strong> names them; <strong>Take these plans away</strong> ends the plans. Months already invoiced stay as they are.</li>
+<li>When charges or payments of a person without an account were never booked, a card above the list says how many, for whom and the amount. <strong>Book them</strong> books exactly that amount; <strong>Drop them</strong> books nothing. What one of your validation rules leaves to somebody else stays, and a message says whom it waits for. If something changed since you opened the page, nothing is booked and the card shows the new amount.</li>
 <li>A row also shows <strong>max</strong> and <strong>at once</strong> chips when you set a <a href="#user.members.reservation-limit">reservation limit</a> or more than one <a href="#user.members.simultaneous">simultaneous reservation</a>.</li>
 <li>A wall tablet signed in as a kiosk is marked <strong>Device</strong>, and a company you run as a managed profile <strong>Company</strong>. The <strong>People</strong>, <strong>Devices</strong> and <strong>Companies</strong> filters above the list show one kind at a time.</li>
 <li>Depending on the features switched on, the top bar (icon buttons with tooltips) offers <strong>Notify all admins</strong>, <strong>Add a managed profile</strong> and, for owners, <strong>Invite a member</strong> and <strong>Billing</strong>.</li>

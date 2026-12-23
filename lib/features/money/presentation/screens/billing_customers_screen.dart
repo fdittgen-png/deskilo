@@ -15,6 +15,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -25,6 +26,7 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/recorded_billing_customers.dart';
 import '../widgets/billing_customer_opener.dart';
 import '../widgets/billing_customer_record.dart';
 import '../widgets/billing_customers_table.dart';
@@ -45,6 +47,11 @@ class _BillingCustomersScreenState
 
   void _close() => setState(() => _open = null);
 
+  /// The customers as this page shows them: invented people while filming, in the list, the record and all it opens.
+  AsyncValue<List<BillingParty>> _shown(AsyncValue<List<BillingParty>> read) => ref.watch(recordingPrivacyProvider)
+      ? read.whenData((all) => [for (final p in all) recordingBillingParty(p)])
+      : read;
+
   /// Opens the editor of [existing], or of a new customer.
   Future<void> _edit(String workspaceId, BillingParty? existing) =>
       BillingCustomerFlow(ref, workspaceId: workspaceId).edit(context, existing: existing);
@@ -56,7 +63,7 @@ class _BillingCustomersScreenState
     final canManage = MoneyViewData.mayManageBillingCustomers(ref);
     final customers = workspace == null
         ? null
-        : ref.watch(billingCustomersProvider(workspace.id));
+        : _shown(ref.watch(billingCustomersProvider(workspace.id)));
     final open = customers?.value
         ?.where((p) => p.subjectId == _open)
         .firstOrNull; // empty-ok: a customer no longer in the list closes its record

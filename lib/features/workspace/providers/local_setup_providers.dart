@@ -78,3 +78,21 @@ Future<List<ReadinessSection>> workspaceReadiness(Ref ref, String workspaceId) =
 @riverpod
 Future<SetupJourney?> setupJourney(Ref ref, String workspaceId) =>
     ref.watch(localSetupRepositoryProvider).setupJourney(workspaceId);
+
+/// The invoices issued from a site that needs a business of its own, as far as they were read; null when this server
+/// has no such list or the reader may not see it.
+@riverpod
+class ForeignSiteInvoices extends _$ForeignSiteInvoices {
+  @override
+  Future<ForeignSiteInvoicePage?> build(String workspaceId) =>
+      ref.watch(localSetupRepositoryProvider).foreignSiteInvoices(workspaceId);
+
+  /// Reads the next page and adds it; a failed read throws and leaves what was read.
+  Future<void> more() async {
+    final read = state.value;
+    if (read == null || read.next == null) return;
+    final later = await ref.read(localSetupRepositoryProvider).foreignSiteInvoices(workspaceId, before: read.next);
+    if (!ref.mounted || later == null) return;
+    state = AsyncData(read.followedBy(later));
+  }
+}

@@ -13,10 +13,8 @@ declare
   v_subject_decides boolean;
   v_in_pool boolean;
   v_pool_size int;
-  v_required int;
   v_accepts int;
   v_subject_ok boolean;
-  v_owner_ok boolean;
   v_sole boolean;
 begin
   select e.* into v_event from public.events e where e.id = p_event_id for update;
@@ -56,12 +54,8 @@ begin
       into v_policy;
   end if;
 
-  -- #4881 -- the subject's say decides only what someone else did to them: never their own request
-  v_subject_decides := v_event.type in ('reservation','payment','service_charge','usage_record_delete')
-    and v_event.actor_member_id <> v_event.subject_member_id
-    -- nobody can say yes to a payment for a subject without a login: the business's rule then decides alone
-    and not (v_event.type = 'payment' and exists (
-      select 1 from public.members m where m.id = v_event.subject_member_id and m.user_id is null));
+  -- something somebody else did to a person with a login needs that person's yes; never one's own request
+  v_subject_decides := public.request_subject_decides(v_event);
 
   select count(*) into v_pool_size from public.members m
     where m.workspace_id = v_event.workspace_id and m.status = 'active'
@@ -152,46 +146,17 @@ begin
       || jsonb_build_object('validation_stage', v_accepts + 1)
      where id = p_event_id;
   end if;
-  -- #840 — the configured number holds.
-  v_required := greatest(1, v_policy.required_count);
   v_subject_ok := not v_subject_decides or v_sole or exists (
     select 1 from public.event_decisions d
     where d.event_id = p_event_id and d.decision = 'accept'
       and d.member_id = v_event.subject_member_id);
-  v_owner_ok := not v_policy.owner_required or exists (
-    select 1 from public.event_decisions d
-    join public.members m on m.id = d.member_id
-    where d.event_id = p_event_id and d.decision = 'accept' and m.is_owner);
 
-  if v_accepts >= v_required and v_subject_ok and v_owner_ok then
+  if v_subject_ok and public.request_has_its_yeses(v_event) then
     update public.events set status = 'confirmed', decided_at = now()
       where id = p_event_id;
 
-    if v_event.type in ('payment','expense') then
-      insert into public.ledger_entries
-        (workspace_id, member_id, kind, category, amount_cents, description,
-         period, event_id, occurred_on)
-      values (
-        v_event.workspace_id, v_event.subject_member_id, 'credit',
-        case when v_event.type = 'payment' then 'payment' else 'expense' end,
-        (v_event.payload->>'amount_cents')::int,
-        coalesce(v_event.payload->>'note', ''),
-        coalesce(v_event.payload->>'period', to_char(now(), 'YYYY-MM')),
-        v_event.id,
-        (v_event.payload->>'paid_on')::date
-      );
-    elsif v_event.type = 'service_charge' then
-      insert into public.ledger_entries
-        (workspace_id, member_id, kind, category, amount_cents, description,
-         period, event_id, vat_percent)
-      values (
-        v_event.workspace_id, v_event.subject_member_id, 'charge', 'service',
-        (v_event.payload->>'amount_cents')::int,
-        (v_event.payload->>'name') || ' x' || (v_event.payload->>'quantity'),
-        coalesce(v_event.payload->>'period', to_char(now(), 'YYYY-MM')),
-        v_event.id,
-        (v_event.payload->>'vat_percent')::numeric
-      );
+    if v_event.type in ('payment','expense','service_charge') then
+      perform public.event_ledger_entry(v_event);
     elsif v_event.type = 'quota' then
       insert into public.quota_extensions
         (workspace_id, member_id, period, half_days, event_id)

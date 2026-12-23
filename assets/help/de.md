@@ -831,6 +831,7 @@ Sie möchten einen Platz im Namen eines Mitglieds buchen. Administratoren könne
 
 **Gut zu wissen**
 
+- Für eine Person ohne Konto heißt die Schaltfläche **Reservieren**: Sie kann nicht bestätigen, die Buchung gilt also sofort und eine Meldung nennt, für wen reserviert ist.
 - Das Mitglied muss zustimmen, bevor die Buchung besteht. Es findet die Anfrage in seinem Kalender und in seinen Benachrichtigungen.
 - Eine für jemand anderen gemachte Buchung wird nie eingecheckt und kann sich nicht wiederholen.
 - Das Feld **Buchen für** erscheint nur, wenn der Inhaber Administratoren erlaubt, für Mitglieder zu buchen. Für eine ganze Etage entscheidet der Inhaber, wer sie zuweisen darf.
@@ -3270,14 +3271,18 @@ Sie haben heute eine Leistung für einen benannten Kunden erbracht (eine Beratun
 
 **Schritte**
 
-1. Öffnen Sie **Rechnungen** und wählen Sie **Kundenrechnung ohne Monat**.
+1. Öffnen Sie **Rechnungen**, tippen Sie auf **Neu** und wählen Sie **Rechnung für Waren oder Leistungen**. Die andere Möglichkeit, **Monatsrechnung eines Mitglieds**, gilt für einen Monat mit Buchungen und Leistungen; kann Ihr Betrieb nur eine von beiden nutzen, öffnet sie sich sofort.
 2. Wählen Sie den **Kunden**. Die Liste zeigt zuerst Ihre Rechnungskunden, dann die Mitglieder; ab acht Namen können Sie nach Name oder Ort suchen. **Neuer Kunde**, die letzte Zeile, legt einen an und kehrt mit ihm als Auswahl zurück. Name, Adresse und USt-IdNr. stehen danach unter dem Feld und noch einmal auf der geprüften Rechnung; **Ändern** öffnet den Datensatz, aus dem sie stammen. Setzen Sie dann Leistungsdatum und Fälligkeit.
-3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten.
+3. Fügen Sie die Zeilen hinzu: eine Beschreibung, eine Menge, eine Einheit und einen Preis. Ein Artikel aus dem Katalog ist optional, eine Einzelleistung schreiben Sie in Worten. Ein Artikel bringt seinen Preis, **Der Preis enthält die Steuer** und seinen Satz mit. Unter dem Preis steht, woher er kommt: **Verhandelter Preis** mit diesem Kunden oder **Listenpreis**.
 4. Wählen Sie **Rechnung prüfen**. Die Vorschau zeigt Beträge und Steuer genau so, wie sie ausgestellt werden, oder was noch fehlt.
 5. Wählen Sie **Rechnung ausstellen**, um zu bestätigen. Die Rechnung wird nummeriert, wie ausgestellt aufbewahrt und geöffnet.
 
 **Gut zu wissen**
 
+- Ein anderer Kunde oder ein anderes Leistungsdatum bringt den Preis, der dafür gilt. Ein eingetippter Preis bleibt, ebenso der Preis eines gespeicherten Entwurfs. Konnte ein Preis nicht gelesen werden, steht das unter dem Preis.
+- Der MwSt.-Satz zeigt immer seine Zahl und woher er kommt: vom Artikel, von der Leistung oder als üblicher Satz des Betriebs. Ein Betrieb ohne MwSt. sieht keinen Satz, nur den geltenden Grund.
+- Die Liste **Einheit** enthält die Einheiten Ihres Betriebs und dazu Stunde, Tag, Woche, Monat, Jahr und Pauschale. Eine neue Zeile beginnt mit Stück.
+- Der mit einem Kunden vereinbarte Preis wird gelesen, wenn der Betrieb Angebote oder Aufträge nutzt; sonst nimmt die Zeile den Listenpreis.
 - Dasselbe Kundenfeld steht auf einem Angebot und auf einem Auftrag. Wer als **Kunde ohne Namen** aufgeführt ist, hat noch keinen Namen: Wählen Sie ihn, und sein Datensatz öffnet sich, damit Sie ihn eintragen können.
 - Die Rechnung hat keinen Abrechnungsmonat: Eine zweite, eigene Rechnung desselben Kunden im selben Monat ist eine eigene Rechnung, und die Monatsrechnung, falls vorhanden, bleibt unberührt.
 - Beträge und Steuer berechnet immer der Server, nie der Bildschirm; der Preis steht in der Währung des Betriebs.
@@ -5938,6 +5943,7 @@ Sie möchten sehen, wer in Ihrem Space ist und in welchem Tarif, und jede Person
 **Gut zu wissen**
 
 - Haben Personen einen vollen Tarif, den niemand gewählt hat, nennt eine Zeile über der Liste ihre Zahl und die Kosten dieser Tarife im Monat. **Ansehen** nennt die Personen, **Diese Tarife entfernen** beendet die Tarife. Bereits fakturierte Monate bleiben unverändert.
+- Wurden Leistungen oder Zahlungen einer Person ohne Konto nie gebucht, nennt eine Karte über der Liste ihre Zahl, die Person und den Betrag. **Alle buchen** bucht genau diesen Betrag, **Alle verwerfen** bucht nichts. Was eine Ihrer Prüfregeln einer anderen Person überlässt, bleibt offen, und eine Meldung nennt, auf wen es wartet. Hat sich seit dem Öffnen der Seite etwas geändert, wird nichts gebucht und die Karte zeigt den neuen Betrag.
 - Eine Zeile zeigt außerdem die Chips **max** und **gleichzeitig**, wenn Sie ein [Reservierungslimit](help:user.members.reservation-limit) oder mehr als eine [gleichzeitige Reservierung](help:user.members.simultaneous) festgelegt haben.
 - Ein als Kiosk angemeldetes Wandtablet ist mit **Gerät** gekennzeichnet, ein Unternehmen, das Sie als verwaltetes Profil führen, mit **Unternehmen**. Die Filter **Personen**, **Geräte** und **Unternehmen** über der Liste zeigen jeweils nur eine Art.
 - Je nach eingeschalteten Funktionen bietet die obere Leiste (Symbolschaltflächen mit Kurzinfo) **Alle Admins benachrichtigen**, **Verwaltetes Profil anlegen** und, für Inhaber, **Mitglied einladen** und **Abrechnung**.
@@ -10125,7 +10131,7 @@ Sie möchten, dass Ihre ersten Mitglieder zurechtkommen, ohne Sie zu fragen. Was
 
 **Gut zu wissen**
 
-- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Zahlung, die Sie für jemanden ohne Konto erfassen, wartet stattdessen auf Ihre Prüfer.
+- Tut ein Administrator etwas für ein Mitglied, bleibt es ausstehend, bis das Mitglied bestätigt. Warnen Sie es, sonst wirkt die erste Buchung, die Sie für jemanden machen, wie ein Fehler. Eine Person ohne Konto kann nicht bestätigen: Eine Buchung, die Sie für sie machen, gilt sofort, und eine Leistung oder Zahlung wird sofort gebucht, außer eine Ihrer Prüfregeln fragt eine andere Person.
 - Mitglieder, die keine Push-Benachrichtigungen nutzen, finden trotzdem alles unter **Ereignisse**.
 - Beim ersten Besuch von Reservieren zeigt die Karte **Erste Schritte** den Inhabern, was noch fehlt. Mitglieder haben ihre eigenen kurzen Tipps. Siehe [Die Karte „Erste Schritte“ und die Tipps](help:user.start.get-started).
 

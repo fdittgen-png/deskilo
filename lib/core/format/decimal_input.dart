@@ -150,3 +150,7 @@ String? _grouped(String text, String localeGroup, bool threeDecimals) {
       _groupsOfThree.hasMatch(text);
   return groups ? text.replaceAll(separator, '') : text.replaceAll(',', '.');
 }
+
+/// [decimal], a canonical dot-decimal text, without decimals that say nothing: "16.000000" is "16", "2.50" is "2.5".
+String withoutEmptyDecimals(String decimal) =>
+    RegExp(r'^-?\d+\.\d+$').hasMatch(decimal) ? decimal.replaceFirst(RegExp(r'\.?0+$'), '') : decimal;

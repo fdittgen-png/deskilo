@@ -1,0 +1,4 @@
+# restates respond_to_event from its snapshot (supabase/schema/functions), which carries the patches of 1284 and 1301; the
+# change is who has a say (request_subject_decides, asked instead of a second copy of its condition) and that the ledger
+# entry is written by event_ledger_entry, the same insert. pgTAP 749, 955, 964 and 967 run it.
+respond_to_event@1310

@@ -320,6 +320,7 @@ Sie möchten einen Platz im Namen eines Mitglieds buchen. Administratoren könne
 
 **Gut zu wissen**
 
+- Für eine Person ohne Konto heißt die Schaltfläche **Reservieren**: Sie kann nicht bestätigen, die Buchung gilt also sofort und eine Meldung nennt, für wen reserviert ist.
 - Das Mitglied muss zustimmen, bevor die Buchung besteht. Es findet die Anfrage in seinem Kalender und in seinen Benachrichtigungen.
 - Eine für jemand anderen gemachte Buchung wird nie eingecheckt und kann sich nicht wiederholen.
 - Das Feld **Buchen für** erscheint nur, wenn der Inhaber Administratoren erlaubt, für Mitglieder zu buchen. Für eine ganze Etage entscheidet der Inhaber, wer sie zuweisen darf.

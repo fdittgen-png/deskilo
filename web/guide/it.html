@@ -738,6 +738,7 @@
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li>Per una persona senza account il pulsante dice <strong>Prenota</strong>: non può confermare, quindi la prenotazione vale subito e un messaggio dice per chi è.</li>
 <li>Il membro deve accettare prima che la prenotazione esista. Trova la richiesta nel suo Calendario e nelle sue notifiche.</li>
 <li>Una prenotazione fatta per un'altra persona non ha mai il check-in e non può ripetersi.</li>
 <li>Il campo <strong>Prenota per</strong> compare solo se il proprietario consente agli amministratori di prenotare per i membri. Per un piano intero, è il proprietario a decidere chi può assegnarlo.</li>
@@ -2477,14 +2478,18 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><a href="https://deskilo-studio-network.lively-yak-9409.chatgpt.site/?guide=it-invoice">Simulazione in inglese</a> · Sam fattura una lezione a Willow Yoga. Confronta la fattura di vendita di Sam con la fattura di acquisto registrata dal centro.</p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Apra <strong>Fatture</strong> e scelga <strong>Fattura cliente senza mese</strong>.</li>
+<li>Apra <strong>Fatture</strong>, tocchi <strong>Nuova</strong> e scelga <strong>Fattura per beni o servizi</strong>. L’altra scelta, <strong>Fattura del mese di un membro</strong>, vale per un mese di prenotazioni e servizi; se la sua azienda può usarne una sola, si apre subito.</li>
 <li>Scelga il <strong>cliente</strong>. L'elenco mostra prima i clienti da fatturare, poi i membri; da otto nomi in su può cercare per nome o città. <strong>Nuovo cliente</strong>, l'ultima riga, ne aggiunge uno e torna con quello già scelto. Nome, indirizzo e partita IVA compaiono poi sotto il campo e di nuovo sulla fattura verificata; <strong>Modifica</strong> apre la scheda da cui provengono. Indichi poi la data della prestazione e la scadenza.</li>
-<li>Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole.</li>
+<li>Aggiunga le righe: una descrizione, una quantità, un'unità e un prezzo. Scegliere un articolo dal catalogo è facoltativo; una prestazione occasionale si scrive a parole. Un articolo porta il suo prezzo, <strong>Il prezzo include l’imposta</strong> e la sua aliquota. Sotto il prezzo è indicata l’origine: <strong>Prezzo negoziato</strong> con questo cliente o <strong>Prezzo di listino</strong>.</li>
 <li>Scelga <strong>Verificare la fattura</strong>. L'anteprima mostra importi e imposta esattamente come saranno emessi, oppure ciò che manca ancora.</li>
 <li>Scelga <strong>Emettere la fattura</strong> per confermare. La fattura viene numerata, conservata così come emessa e aperta.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
+<li>Un altro cliente o un’altra data della prestazione porta il prezzo che vale per loro. Un prezzo digitato resta, come il prezzo di una bozza salvata. Se un prezzo non è stato letto, è detto sotto il prezzo.</li>
+<li>L’aliquota IVA mostra sempre la sua cifra e l’origine: l’articolo, il servizio o l’aliquota abituale dell’azienda. Un’azienda che non applica l’IVA non vede alcuna aliquota, solo il motivo in vigore.</li>
+<li>L’elenco <strong>Unità</strong> contiene le unità della sua azienda e, insieme, ora, giorno, settimana, mese, anno e forfait. Una nuova riga parte dal pezzo.</li>
+<li>Il prezzo concordato con un cliente è letto se l’azienda usa preventivi o ordini; altrimenti la riga prende il prezzo di listino.</li>
 <li>Lo stesso campo cliente si trova su un preventivo e su un ordine. Un <strong>Cliente senza nome</strong> non ha ancora un nome: lo scelga e si apre la sua scheda, dove può inserirlo.</li>
 <li>La fattura non ha un mese di fatturazione: una seconda fattura distinta dello stesso cliente nello stesso mese è una fattura a sé, e la fattura mensile, se c'è, resta intatta.</li>
 <li>Importi e imposta li calcola sempre il server, mai presi dalla schermata; il prezzo è nella valuta dell'attività.</li>
@@ -4331,6 +4336,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Quando ci sono persone con un piano completo che nessuno ha scelto, una riga sopra l'elenco dice quante sono e quanto costano questi piani al mese. <strong>Vederli</strong> le nomina; <strong>Togliere questi piani</strong> mette fine ai piani. I mesi già fatturati restano invariati.</li>
+<li>Quando addebiti o pagamenti di una persona senza account non sono mai stati registrati, una scheda sopra l'elenco dice quanti sono, di chi e l'importo. <strong>Registrali</strong> registra esattamente quell'importo; <strong>Scartali</strong> non registra nulla. Ciò che una delle sue regole di convalida lascia a qualcun altro resta in sospeso, e un messaggio dice chi si attende. Se qualcosa è cambiato da quando ha aperto la pagina, non viene registrato nulla e la scheda mostra il nuovo importo.</li>
 <li>Una riga mostra anche gli indicatori <strong>max</strong> e <strong>alla volta</strong> quando ha impostato un <a href="#user.members.reservation-limit">limite di prenotazioni</a> o più di una <a href="#user.members.simultaneous">prenotazione simultanea</a>.</li>
 <li>Un tablet a parete collegato come chiosco è contrassegnato con <strong>Dispositivo</strong>, e un'azienda che Lei gestisce come profilo gestito con <strong>Azienda</strong>. I filtri <strong>Persone</strong>, <strong>Dispositivi</strong> e <strong>Aziende</strong> sopra l'elenco mostrano un solo tipo alla volta.</li>
 <li>In base alle funzioni attive, la barra in alto (pulsanti con icona e suggerimento) offre <strong>Notifica tutti gli admin</strong>, <strong>Aggiungi un profilo gestito</strong> e, per i proprietari, <strong>Invita un membro</strong> e <strong>Fatturazione</strong>.</li>

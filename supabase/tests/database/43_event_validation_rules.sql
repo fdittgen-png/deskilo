@@ -400,7 +400,7 @@ select set_config('deskilo.ev.orig',
 select ok(
   position('raise exception ''you are not an eligible validator for this event'' using errcode = ''DKN01'';'
            in current_setting('deskilo.ev.orig')) > 0
-  and position('v_required := greatest(1, v_policy.required_count);'
+  and position('public.request_has_its_yeses(v_event)'
                in current_setting('deskilo.ev.orig')) > 0,
   'both guards are where the controls below remove them');
 
@@ -417,7 +417,7 @@ select is(pg_temp.state('e5', 'resident'), 'confirmed/paused',
   'and it takes effect: the self-approval refusals above come from that check');
 
 select pg_temp.restore();
-select pg_temp.patch('v_required := greatest(1, v_policy.required_count);', 'v_required := 1;');
+select pg_temp.patch('public.request_has_its_yeses(v_event)', 'true');
 
 select pg_temp.act_as('00000000-0000-4000-8000-000000014541');
 select set_config('deskilo.ev.f3',

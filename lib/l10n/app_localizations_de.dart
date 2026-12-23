@@ -16768,6 +16768,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportColumnNameDueOn => 'Fällig am';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-Rechnungs-Adresse';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema der E-Rechnungs-Adresse';
+
+  @override
   String get exportColumnNameEmail => 'E-Mail';
 
   @override
@@ -16970,6 +16977,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'USt.-Behandlung';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'In VIES geprüft am';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES-Konsultationsnummer';
+
+  @override
+  String get exportColumnNameViesDetail => 'Antwort von VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES-Ergebnis';
+
+  @override
+  String get exportColumnNameViesVatId => 'In VIES geprüfte USt-IdNr.';
 
   @override
   String get exportColumnNameVoidedAt => 'Storniert am';
@@ -19907,6 +19929,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'Von einem solchen Standort wurde keine Rechnung ausgestellt.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Diese Rechnungen wurden von einem Standort in einem Land mit einer anderen Währung ausgestellt. An ihnen wurde nichts geändert: Ihr Steuerberater entscheidet, ob etwas zu tun ist.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rechnungen anzeigen ($count)',
+      one: 'Rechnung anzeigen ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle =>
+      'Rechnungen eines Standorts im Ausland';
 
   @override
   String get formErrorSummaryGoTo => 'Zum ersten Problem';
@@ -24301,6 +24346,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceMonthUnknown =>
       'Nicht bestätigt: Sie könnte existieren. Erneut prüfen.';
+
+  @override
+  String get invoiceNewGoodsOrServices => 'Rechnung für Waren oder Leistungen';
+
+  @override
+  String get invoiceNewMemberMonth => 'Monatsrechnung eines Mitglieds';
 
   @override
   String get invoiceNoOpen => 'Keine offenen Rechnungen.';
@@ -35416,6 +35467,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get planBookForLabel => 'Buchen für';
 
   @override
+  String planBookedForDone(String name) {
+    return 'Reserviert für $name.';
+  }
+
+  @override
   String planBookedForPending(String name) {
     return 'Zur Bestätigung an $name gesendet.';
   }
@@ -40704,8 +40760,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zahlung erfasst — das Mitglied bestätigt sie von seiner Seite.';
 
   @override
+  String get registerPaymentDoneNoAccount => 'Zahlung erfasst.';
+
+  @override
   String get registerPaymentHint =>
-      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.';
+      'Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.';
 
   @override
   String get registerPaymentMember => 'Mitglied';
@@ -51366,6 +51425,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wir konnten nicht bestätigen, ob die Rechnung ausgestellt wurde. Prüfen Sie erneut, bevor Sie etwas anderes ausstellen.';
 
   @override
+  String standaloneNoVatCharged(String reason) {
+    return 'Es wird keine MwSt. berechnet: $reason';
+  }
+
+  @override
+  String standaloneRateFromItem(String rate) {
+    return '$rate · vom Artikel';
+  }
+
+  @override
+  String standaloneRateFromService(String rate) {
+    return '$rate · von der Leistung';
+  }
+
+  @override
+  String standaloneRateUsual(String rate) {
+    return '$rate · der übliche Satz des Betriebs';
+  }
+
+  @override
   String standaloneUnitDaysCount(num count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -51376,6 +51455,24 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$countString Tage',
       one: '$countString Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get standaloneUnitFlatRate => 'Pauschale';
+
+  @override
+  String standaloneUnitFlatRatesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Pauschalen',
+      one: '$countString Pauschale',
     );
     return '$_temp0';
   }
@@ -51417,6 +51514,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String standaloneUnitMonthsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Monate',
+      one: '$countString Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'Stück';
 
   @override
@@ -51430,6 +51542,36 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$countString Stück',
       one: '$countString Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitWeeksCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Wochen',
+      one: '$countString Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String standaloneUnitYearsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Jahre',
+      one: '$countString Jahr',
     );
     return '$_temp0';
   }
@@ -54323,6 +54465,86 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockWhereIsWentOut(String quantity) {
     return '$quantity hinausgegangen';
+  }
+
+  @override
+  String stuckChargesLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Leistungen für $name, $amount, wurden nie gebucht',
+      one: '1 Leistung für $name, $amount, wurde nie gebucht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBook(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle buchen',
+      one: 'Buchen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsBooked(String name) {
+    return 'Für $name gebucht.';
+  }
+
+  @override
+  String stuckDecisionsDrop(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle verwerfen',
+      one: 'Verwerfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stuckDecisionsDropped(String name) {
+    return 'Verworfen. Für $name wurde nichts gebucht.';
+  }
+
+  @override
+  String get stuckDecisionsNotDone =>
+      'Es wurde nichts geändert. Versuchen Sie es erneut.';
+
+  @override
+  String stuckDecisionsStayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen warten noch',
+      one: '1 Anfrage wartet noch',
+    );
+    return '$_temp0.';
+  }
+
+  @override
+  String stuckDecisionsStayedFor(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Anfragen warten noch',
+      one: '1 Anfrage wartet noch',
+    );
+    return '$_temp0 auf $names.';
+  }
+
+  @override
+  String stuckPaymentsLine(int count, String name, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zahlungen von $name, $amount, wurden nie gebucht',
+      one: '1 Zahlung von $name, $amount, wurde nie gebucht',
+    );
+    return '$_temp0';
   }
 
   @override

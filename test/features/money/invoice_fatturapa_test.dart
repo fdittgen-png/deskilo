@@ -17,6 +17,7 @@ Invoice _invoice({
   double percent = 22,
   String category = 'S',
   String replacesNumber = '',
+  String paymentMethod = '',
 }) {
   final net = percent > 0
       ? vatSplit(gross.abs(), percent).netCents
@@ -57,6 +58,7 @@ Invoice _invoice({
     issuerName: 'Flo',
     signature: 'f' * 64,
     replacesNumber: replacesNumber,
+    paymentMethod: paymentMethod,
   );
 }
 
@@ -85,10 +87,14 @@ XmlDocument _doc({
   Invoice? invoice,
   InvoiceParty seller = _seller,
   InvoiceParty buyer = _buyer,
+  String iban = '',
+  DateTime? dueDate,
 }) => XmlDocument.parse(
   buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: invoice ?? _invoice(),
     seller: seller,
     buyer: buyer,
+    iban: iban,
+    dueDate: dueDate,
     lineText: (line) => invoiceLineText(const ReportStrings(), line), reference: ActiveTaxReference.current)),
 );
 
@@ -97,6 +103,24 @@ extension on XmlDocument {
   Iterable<String> all(String name) =>
       findAllElements(name).map((e) => e.innerText);
 }
+
+/// The code each method takes in ModalitaPagamento. The list has none for an online wallet, so a wallet stays the transfer
+/// it was, like "other", a word of a newer server and no method at all.
+const _paymentCodes = {
+  'bank_transfer': 'MP05',
+  'cash': 'MP01',
+  'card': 'MP08',
+  'paypal': 'MP05',
+  'twint': 'MP05',
+  'wero': 'MP05',
+  'lydia': 'MP05',
+  'wise': 'MP05',
+  'other': 'MP05',
+  'a_word_of_a_newer_server': 'MP05',
+  '': 'MP05',
+};
+
+const _iban = 'IT60 X054 2811 1010 0000 0123 456';
 
 void main() {
   test('a private buyer gets FPR12, routed by its recipient code', () {
@@ -222,6 +246,40 @@ void main() {
       isEmpty,
       reason: 'nothing is owed on a credit note',
     );
+  });
+
+  group('how the invoice is paid', () {
+    for (final MapEntry(key: method, value: code) in _paymentCodes.entries) {
+      test('"$method" is $code, the account for a transfer only, the due date always', () {
+        final doc = _doc(
+          invoice: _invoice(paymentMethod: method),
+          iban: _iban,
+          dueDate: DateTime(2026, 10, 30),
+        );
+        expect(doc.all('ModalitaPagamento'), [code]);
+        expect(doc.all('IBAN'), [if (code == 'MP05') 'IT60X0542811101000000123456']);
+        expect(doc.all('DataScadenzaPagamento'), ['2026-10-30']);
+        expect(doc.all('ImportoPagamento'), ['244.00']);
+      });
+    }
+
+    test('a method without a code of its own changes nothing in the document', () {
+      final unsaid = _doc(iban: _iban).toXmlString();
+      for (final MapEntry(key: method, value: code) in _paymentCodes.entries) {
+        final said = _doc(invoice: _invoice(paymentMethod: method), iban: _iban).toXmlString();
+        expect(said == unsaid, code == 'MP05', reason: method);
+      }
+    });
+
+    test('a credit note states no payment, whatever the method', () {
+      for (final method in _paymentCodes.keys) {
+        final doc = _doc(
+          invoice: _invoice(gross: -24400, replacesNumber: 'IT-2026/0041', paymentMethod: method),
+          iban: _iban,
+        );
+        expect(doc.all('DatiPagamento'), isEmpty, reason: method);
+      }
+    });
   });
 
   test('ProgressivoInvio stays within ten basic-latin characters', () {

@@ -124,9 +124,9 @@ void main() {
     });
   });
 
-  testWidgets('a new line starts from one default: hour, general supply, base quantity one', (tester) async {
+  testWidgets('a new line starts from one default: piece, general supply, base quantity one', (tester) async {
     final saved = await _save(tester, StandaloneLineForm());
-    expect(saved.unitCode, 'hour');
+    expect(saved.unitCode, 'piece');
     expect(saved.supply, 'general');
     expect(saved.baseQuantity, '1');
   });
