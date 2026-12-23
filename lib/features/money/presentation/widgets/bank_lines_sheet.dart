@@ -32,6 +32,7 @@ import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
+import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
@@ -91,7 +92,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   String get _statementId => widget.statement.id;
 
   void _changed() => ref
-    ..invalidate(bankStatementLinesProvider(_statementId))
+    ..invalidate(bankWorkListProvider(_statementId))
     ..invalidate(bankStatementsProvider(widget.workspaceId))
     ..invalidate(invoiceMatchesProvider)
     ..invalidate(invoicesProvider);
@@ -406,11 +407,7 @@ class _LineTile extends StatelessWidget {
     final what = [
       // #5205 -- what the bank's label named the movement, as the preview said it.
       if (line.kind case final k?) bankLineKindLabel(l10n, k),
-      if (line.counterpartyName.isNotEmpty) line.counterpartyName,
-      if (line.reference.isNotEmpty)
-        line.reference
-      else if (line.remittance.isNotEmpty)
-        line.remittance,
+      ...BankMovementWords.of(line),
     ].join(' · ');
     final best = item.suggestions.firstOrNull;
     final status = best == null || !line.status.isOpen

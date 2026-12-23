@@ -75,7 +75,7 @@ const PostalAddress _home = (
 
 /// Everything the form of a customer can offer, so all of its fields are measured.
 const _mayAll = (
-  capacity: true,
+  change: true, capacity: true,
   vatLookup: true,
   paymentMethod: true,
   partialDelivery: true,

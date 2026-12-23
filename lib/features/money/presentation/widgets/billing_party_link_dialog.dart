@@ -16,6 +16,8 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -201,7 +203,11 @@ class _BillingPartyLinkDialogState
                         // #4640 -- a confirmed link names the business (1101)
                         BillingPartyLink(state: BillingPartyLinkState.confirmed, :final business)
                             when business.isNotEmpty =>
-                          l10n.billingCustomerLinkedTo(business),
+                          l10n.billingCustomerLinkedTo(
+                            ref.watch(recordingPrivacyProvider)
+                                ? recordingName(widget.customer.subjectId, business)
+                                : business,
+                          ),
                         BillingPartyLink(state: BillingPartyLinkState.confirmed) => l10n.billingCustomerLinkVerified,
                         _ => billingPartyLinkStateText(l10n, live.state),
                       },
