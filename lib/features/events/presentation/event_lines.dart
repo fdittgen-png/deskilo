@@ -14,6 +14,7 @@ import '../domain/payment_terms_change_from_json.dart';
 import '../domain/session_notice_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
+import 'event_booking_changed_line.dart';
 import 'event_labels.dart';
 import 'event_pass_ending_line.dart';
 import 'event_person_name.dart';
@@ -55,7 +56,7 @@ String eventLine(
     (EventType.reservation, EventAction.created) =>
       l10n.eventReservationCreated(actor, target),
     (EventType.reservation, EventAction.modified) =>
-      l10n.eventReservationModified(actor, target),
+      bookingChangedLine(l10n, event, actor, targets, format) ?? l10n.eventReservationModified(actor, target),
     (EventType.reservation, EventAction.cancelled) =>
       l10n.eventReservationCancelled(actor, target),
     (EventType.payment, _) =>

@@ -179,7 +179,7 @@ void main() {
           levels: levels,
           plansByLevel: plans,
           people: (members: members, profilesByUserId: const {}, paymentTermProfiles: const {}),
-          reservations: reservations,
+          bookings: (rows: reservations, rentInvoices: const {}),
           ledger: ledger,
           pendingEvents: const [],
           paymentIntents: const [],

@@ -8,6 +8,9 @@ CREATE OR REPLACE FUNCTION public.move_reservation(p_reservation_id uuid, p_requ
 AS $function$
 declare
   v_member public.members;
+  v_desk uuid;
+  v_actor public.members;
+  v_known uuid[];
   v_res public.reservations;
   v_starts timestamptz;
   v_ends timestamptz;
@@ -15,12 +18,13 @@ declare
   v_overlaps int;
   v_done jsonb;
 begin
-  -- the caller's own booking: read by their login, so no one else's is ever reached
+  -- the caller's own booking, or one of the business they run the desk of; v_desk is who acts for somebody else
+  select g.acting_member_id into v_desk from public.booking_change_grant(p_reservation_id) g;
   select m.* into v_member
     from public.reservations r
     join public.members m on m.id = r.member_id
-   where r.id = p_reservation_id and m.user_id = auth.uid();
-  if v_member.id is null then raise exception 'not your reservation' using errcode = 'DKK29'; end if;
+   where r.id = p_reservation_id;
+  select m.* into v_actor from public.members m where m.id = v_desk;
   -- the same request sent again (a retry after a lost answer) is answered by the first move, never made twice
   v_done := public.command_request_begin(v_member.workspace_id, p_request_id, 'move_reservation',
     md5(jsonb_build_array(auth.uid(), p_reservation_id, p_seat_id, p_desk_id, p_office_id, p_level_id,
@@ -33,7 +37,8 @@ begin
   if not public.feature_effective(v_res.workspace_id, 'placeBooking') then
     raise exception 'place booking is off in this workspace' using errcode = '55000';
   end if;
-  if not public.member_has_permission(v_member.id, 'makeReservations') then
+  -- the desk books for people who may not book themselves, so it moves their bookings too
+  if v_desk is null and not public.member_has_permission(v_member.id, 'makeReservations') then
     raise exception 'not allowed to make reservations' using errcode = 'DKN01';
   end if;
 
@@ -60,6 +65,15 @@ begin
       + (case when p_level_id is null then 0 else 1 end)) <> 1 then
     raise exception 'exactly one of seat, desk, office or level required' using errcode = 'DKK41';
   end if;
+  -- a place the desk itself may not see reads as one that does not exist, before any rule of time or occupancy
+  if v_desk is not null and (public.booking_place_hidden(v_desk, p_seat_id, p_desk_id, p_office_id, p_level_id)
+       or not exists (select 1 from public.seats s where s.id = p_seat_id and s.workspace_id = v_res.workspace_id
+                      union all select 1 from public.desks d where d.id = p_desk_id and d.workspace_id = v_res.workspace_id
+                      union all select 1 from public.offices o where o.id = p_office_id and o.workspace_id = v_res.workspace_id
+                      union all select 1 from public.levels l where l.id = p_level_id and l.workspace_id = v_res.workspace_id)) then
+    if p_seat_id is not null then raise exception 'unknown seat' using errcode = 'DKK41'; end if;
+    raise exception 'place not bookable as a whole' using errcode = 'DKK22';
+  end if;
 
   -- no new time asked: the booking keeps its own
   v_starts := coalesce(p_starts_at, v_res.starts_at);
@@ -81,7 +95,11 @@ begin
     if not public.level_booking_enabled(v_res.workspace_id) then
       raise exception 'level booking is not enabled' using errcode = 'DKK23';
     end if;
-    if not (v_member.can_reserve_level or v_member.is_owner or v_member.is_admin
+    if p_level_id is not null and v_desk is not null and not (v_actor.is_owner or v_actor.co_owner = 'active')
+       and not public.feature_effective(v_res.workspace_id, 'adminLevelAssign') then
+      raise exception 'admins may not assign level reservations here' using errcode = 'DKK35';
+    end if;
+    if v_desk is null and not (v_member.can_reserve_level or v_member.is_owner or v_member.is_admin
             or public.member_has_permission(v_member.id, 'manageReservations')) then
       raise exception 'not allowed to reserve a level' using errcode = 'DKK21';
     end if;
@@ -153,6 +171,7 @@ begin
     end if;
   end if;
 
+  select array_agg(e.id) into v_known from public.events e where e.reservation_id = v_res.id;
   update public.reservations
      set seat_id = p_seat_id, desk_id = p_desk_id, office_id = p_office_id, level_id = p_level_id,
          starts_at = v_starts, ends_at = v_ends
@@ -172,6 +191,7 @@ begin
                                                            'office_id', v_res.office_id, 'level_id', v_res.level_id)),
        'applied');
   end if;
+  if v_desk is not null then perform public.booking_change_told(v_res, v_desk, v_known); end if;
   perform public.command_request_end(v_res.workspace_id, p_request_id, jsonb_build_object('id', v_res.id));
 end;
 $function$

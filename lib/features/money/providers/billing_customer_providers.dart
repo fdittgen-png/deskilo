@@ -63,8 +63,9 @@ class _InventedParties extends UnmodifiableListView<BillingParty> {
 final billingCustomersWithOneTimeProvider = FutureProvider.autoDispose
     .family<List<BillingParty>, String>(
       (ref, workspaceId) {
-        // read again whenever the customer list is: whoever changes a customer refreshes that list
-        ref.watch(billingCustomersProvider(workspaceId));
+        // read again whenever the customer list is: whoever changes a customer refreshes that list. Its future changes once
+        // for each reading, where its state changes twice (asked, answered) and would have these read twice as well.
+        ref.watch(billingCustomersProvider(workspaceId).future).ignore();
         return _shownCustomers(ref, ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true));
       },
       retry: (_, _) => null,

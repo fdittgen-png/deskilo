@@ -85,11 +85,12 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 **Gut zu wissen**
 
 - Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
-- **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
+- **Coworking-Space** schlägt seine Plätze vor und was der erste Tag braucht. Was ein Unternehmen schon hat, wird nicht noch einmal vorgeschlagen.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
-- Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
-- Ein **Studio**, eine **Praxis** und ein **Salon** schlagen außerdem **Kurse und Termine** und **Sitzungskarten** vor. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
-- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)) und ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](Benutzerhandbuch#eine-kursreihe-im-stundenplan)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
+- Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
+- **Studio**, **Praxis** und **Salon** schlagen außerdem **Kurse und Termine**, **Sitzungskarten**, **Termine** und **Hinweise zu Einheiten** vor; ein Studio dazu **Kurse auf Anfrage** und **Raumreservierungen**. Ein Studio bietet seine Leistungen zuerst als Kurse an, eine Praxis oder ein Salon als Termine ([Als Sitzung angeboten](Benutzerhandbuch#als-sitzung-angeboten)).
+- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)), ganze Kursreihen, jede mit ihrem Titel, der Anzahl ihrer Termine und ihrem Preis ([Eine Kursreihe im Stundenplan](Benutzerhandbuch#eine-kursreihe-im-stundenplan)), und mit **Termine** eine freie Zeit ([Termine](Benutzerhandbuch#termin-buchen)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](Benutzerhandbuch#für-einen-kunden-buchen)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)).
+- **Freiberufler:in** und **Dienstleistungsunternehmen** schlagen außerdem **Kundenangebote** und **Leistungsverfolgung** vor. **Laden** schlägt das Lager, die Bestellungen und die Kasse vor. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](Benutzerhandbuch#was-für-ein-unternehmen-ist-es) · [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten)
 
@@ -941,7 +942,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 
 | Funktion | Was sie Mitgliedern bringt | Was sie braucht | Wer richtet sie ein |
 |---|---|---|---|
-| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung. | Mindestens ein Standort | Inhaber |
+| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung, mit oder ohne Plätze. | Mindestens ein Standort | Inhaber |
 | **Räume mit Historie löschen** | Inhaber können einen Platz löschen, der vergangene Buchungen hat. | | Niemand |
 | **Admins können Plätze sperren** | Plätze, die für Wartung als nicht buchbar markiert sind. | | Inhaber |
 | **Arbeitszeiten** | Der Arbeitstag und die Buchung auf genaue Uhrzeiten. | | Inhaber |
@@ -1837,7 +1838,8 @@ Push wird nur für die fünf unten mit „Push“ gekennzeichneten Zeilen gesend
 | Quelle | Ereignis | Wer wird informiert | Kanal | Was das Mitglied ändern kann |
 |---|---|---|---|---|
 | Validierungsregeln | Eine Anfrage braucht eine Bestätigung | Die Personen, die die Regel nennt (Feed, **Zu entscheiden**); der Push geht nur an das Mitglied, um das es in der Anfrage geht, nie an die Person, die sie gestellt hat; Validierer erhalten also nur dann einen Push, wenn sie dieses Mitglied sind. Text: „Jemand braucht Ihre Bestätigung.“ | Feed, Glocke; Push | Push auf dem Gerät ausschalten |
-| Reservierungen | Ein Administrator entfernt eine Buchung oder setzt sich darüber hinweg | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Ein Administrator storniert die Buchung eines anderen | Das verdrängte Mitglied sowie jeder aktive Administrator und Inhaber außer der handelnden Person. Text: „Eine Reservierung wurde von einem Administrator entfernt.“ | Feed; Push | Push auf dem Gerät ausschalten |
+| Reservierungen | Wer Reservierungen verwaltet, ändert den Platz oder die Zeiten der Buchung eines anderen | Das Mitglied, dem die Buchung gehört. Text: „Eine Ihrer Buchungen wurde geändert.“ | Feed; Push | Push auf dem Gerät ausschalten |
 | Zahlungserinnerungen | Eine Rechnung ist über das Zahlungsziel hinaus, und eine Mahnstufe wird fällig | Das Mitglied, für das die Rechnung ausgestellt ist. Die eigene Rechnung eines Inhabers erreicht den Inhaber. Text: „Eine Zahlungserinnerung wartet auf Sie.“ | Hinweis im Feed; Push | Push auf dem Gerät ausschalten |
 | Mitglieder-Benachrichtigungen | Eine neue Nachricht | Direktnachricht: der Empfänger. Gruppe: die Teilnehmenden außer dem Absender. Eine von einem Mitglied stummgeschaltete Unterhaltung bleibt für dieses Mitglied still. Text: „Sie haben eine neue Nachricht.“ | Nachrichten, Glocke; Push | Unterhaltung stummschalten, anheften oder archivieren; Push ausschalten |
 | Erwähnungen in Nachrichten | Eine Gruppennachricht nennt jemanden | Die genannten Personen, auch in einer stummgeschalteten Unterhaltung. Text: „Sie wurden in einer Unterhaltung erwähnt.“ | Nachrichten; Push | Push ausschalten |

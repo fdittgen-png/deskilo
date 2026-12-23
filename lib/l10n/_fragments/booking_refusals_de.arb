@@ -42,8 +42,8 @@
     "description": "DKK37: a booking refused because a class, or a reservation of its room, holds the place (or the room placed above or below it) then"
   },
   "bookingStartedKeepsPlace": "Eine begonnene Buchung behält ihren Platz.",
-  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lässt sich ihr Platz noch nicht ändern.",
-  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie ihn, statt eine Buchung dorthin zu verlegen.",
+  "bookingAwaitingDecisionKeepsPlace": "Über diese Buchung steht eine Entscheidung aus, daher lassen sich ihr Platz und ihre Zeiten noch nicht ändern.",
+  "bookingSpaceNeedsApprovalNotMoved": "Dieser Raum braucht eine Freigabe: Buchen Sie neu für einen anderen Platz oder für mehr Zeit.",
   "bookingRentedKeepsPlace": "Diese Buchung ist ein vermieteter Raum: Die Miete gilt für diesen Platz, deshalb ändert sie das vermietende Unternehmen.",
   "bookingRentedFloorClosed": "Dieser Platz liegt auf einer Etage, die das Unternehmen mietet, und ist für diese Buchung nicht freigegeben. Wählen Sie einen anderen Platz oder eine andere Zeit."
 }

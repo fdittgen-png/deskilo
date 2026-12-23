@@ -3,6 +3,7 @@
 // The two reads of the rentals' charges: what is asked of the server, and what its answers become.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/features/money/data/supabase_rental_charge_repository.dart';
 import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,52 @@ void main() {
     return SupabaseRentalChargeRepository(client);
   }
 
+  /// The repository on a server from before a list of bookings could be asked for: it knows no such argument, answers any
+  /// other call with a rental on invoice F-2026-0012, and notes each call it was asked.
+  SupabaseRentalChargeRepository beforeTheList(List<Object?> calls) {
+    final client = SupabaseClient('http://localhost', 'key', httpClient: MockClient((request) async {
+      final args = jsonDecode(request.body) as Map<String, Object?>;
+      calls.add(args);
+      final unknown = args.containsKey('p_reservation_ids');
+      return http.Response(
+        jsonEncode(unknown
+            ? {'code': PgCode.pgrstFunctionNotFound, 'message': 'not found'}
+            : {
+                'charges': [
+                  {
+                    'charge_id': 'c1',
+                    'reservation_id': 'r1',
+                    'member_id': 'm1',
+                    'amount_cents': 9000,
+                    'cancelled': false,
+                    'invoice_id': 'i1',
+                    'invoice_number': 'F-2026-0012',
+                    'line_id': 'l1',
+                    'credited': false,
+                  },
+                ],
+              }),
+        unknown ? 404 : 200,
+        headers: {'content-type': 'application/json'},
+        request: request,
+      );
+    }));
+    addTearDown(client.dispose);
+    return SupabaseRentalChargeRepository(client);
+  }
+
   setUp(asked.clear);
+
+  test('a server from before the list names the invoice of one booking, and of several none', () async {
+    final calls = <Object?>[];
+    final repository = beforeTheList(calls);
+    expect((await repository.onInvoice('w1', reservationIds: ['r1'])).single.invoiceNumber, 'F-2026-0012');
+    expect(calls, [
+      {'p_workspace_id': 'w1', 'p_reservation_ids': ['r1']},
+      {'p_workspace_id': 'w1', 'p_reservation_id': 'r1'},
+    ]);
+    expect(await repository.onInvoice('w1', reservationIds: ['r1', 'r2']), isEmpty);
+  });
 
   test('a rental to invoice, of one customer', () async {
     final open = (await answering({

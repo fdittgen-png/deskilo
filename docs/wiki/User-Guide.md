@@ -1026,7 +1026,10 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Good to know**
 
 - **Request deletion** does not delete anything: an owner or administrator decides whether the check-in was only forgotten, in which case the booking stays, or whether the booking was never used, in which case it is removed.
-- An administrator can remove someone else's booking with **Remove reservation (overrule)**; the member and the administrators are told.
+- An administrator, or whoever holds the right to manage reservations, does the same with someone else's booking: from the plan, the Calendar or the member's page the booking opens the same sheet, which names whose booking it is and offers **Edit times**, **Change place** and **Cancel reservation**. The member is told. A rented booking can only be cancelled by them.
+- When the rent of a booking already stands on an invoice, the app names that invoice before the booking is cancelled.
+- A booking that waits for a decision keeps its place and times until then. It can be cancelled.
+- Where bookings of a whole desk, room or level need an approval, such a booking does not get more time: make a new booking for it.
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](#check-in-and-check-out) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar) · [Repeat a booking](#repeat-a-booking)
@@ -1040,7 +1043,7 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
 2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
@@ -4872,15 +4875,15 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Today you get: your services with prices, invoices, online payment, messages and your public page.
-- With **Classes and appointments** on, members book the classes of the timetable ([Classes](#classes)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](#passes-and-memberships)); selling them on an invoice or paying them online is not part of this version.
+- Every kind gets what its first day needs: services with categories and prices, **Billing customers**, monthly invoices and **Standalone invoices**, **Credit notes for invoices**, **VAT management**, **Purchases** and **Supplies from expenses**. A **Studio**, a **Practice**, a **Salon** and a **Service business** also get online payment, messages and a public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](#classes)) and, with **Appointments** on, a free time ([Appointments](#book-an-appointment)); you can also book for a client ([Book for a client](#book-for-a-client)). With **Session passes** on, you sell passes, trials and single sessions with their invoice ([Passes and memberships](#passes-and-memberships)).
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
-- Coworking proposes nothing, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
+- Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
-- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page. It is its own kind: **Service** stays as it was.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The counter sale is proposed when it exists; RFID tags are offered, never proposed.
+- **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist or corner shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
 - Me names the kind each of your businesses set, beside its country and currency.
 
 **See also:** [Features](#switch-whole-processes-on-or-off)
@@ -6309,6 +6312,7 @@ You run more than one address, and want each level and member to belong to the r
 
 **Good to know**
 
+- **Sites** needs no places: a studio or a shop with a second address switches it on as well. Only a business with places has levels to choose.
 - The default site carries the workspace's address. A member's home site is the address on their documents.
 - **Delete this site** sends its levels and members back to the default site.
 - A site that is its own legal entity can carry its own registration and VAT number.
@@ -9046,6 +9050,7 @@ You want to capture what you do, so it can become a document or a guide.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
+- The page of one quote, order, item or bill is recorded as well. The recording says that a quote was open, never which one.
 
 **See also:** [Privacy of recordings](#what-a-recording-keeps)
 
@@ -9089,6 +9094,8 @@ You want others to follow a task you recorded.
 **Good to know**
 
 - The guide is kept on your device under **Guides**. A guide can be edited or deleted: **Delete this guide** does not touch its recording.
+- A guide takes at most 100 steps. If the recording has more, the app says how many and you choose the ones to take under **Choose the steps**. The recording keeps them all.
+- If something was refused and you did it again, the guide asks for it once.
 - A step that books waits for the real answer. Nothing is done for the reader.
 - **Save the guide** writes it to a file you can hand over.
 
@@ -9113,6 +9120,8 @@ You want to be walked through a task on the real screens.
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
 - An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
+- A step on one record asks you to open it, for instance “Open the quote you mean.”, and its button opens the list. Once it is open, the guide stays on it.
+- If you typed something that is not saved, the guide asks before it opens another page.
 - **Stop the guide** ends it. Nothing is undone.
 - The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 

@@ -24,6 +24,7 @@ import 'package:deskilo_task_recording/task_guide.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/action_registry.dart';
+import 'guide_compiler.dart' show isNamedControl;
 import 'guide_destination.dart';
 
 enum GuideIssueCode {
@@ -61,7 +62,7 @@ class GuideDecodeResult {
 
 Map<String, Object?> encodeGuide(TaskGuide g) => {
   'format': taskGuideFormat,
-  'schema_version': taskGuideSchemaVersion,
+  'schema_version': g.schemaVersion,
   'action_contract_version': g.actionContractVersion,
   if (g.title != null) 'title': g.title,
   if (g.sourceDigest != null) 'source_digest': g.sourceDigest,
@@ -80,6 +81,7 @@ Map<String, Object?> _encodeGuideStep(GuideStep s) => {
   if (s.target != null) 'target': s.target,
   if (s.label != null) 'label': s.label,
   if (s.destination != null) 'destination': s.destination,
+  if (s.anchor != null) 'anchor': s.anchor,
   if (s.recovery.isNotEmpty)
     'recovery': [for (final r in s.recovery) _encodeGuideStep(r)],
 };
@@ -120,6 +122,10 @@ class _GuideDecoder {
   final issues = <GuideIssue>[];
   final ids = <String>{};
 
+  /// What the file's header said: older schemas have no record page and no
+  /// anchor, and a file that has one is refused as before.
+  int _schema = 1;
+
   GuideDecodeResult _refuse(GuideIssueCode code, String path) {
     issues.add(GuideIssue(code, path));
     return GuideDecodeResult(null, issues);
@@ -143,6 +149,7 @@ class _GuideDecoder {
     if (v is! int || v < 1 || v > taskGuideSchemaVersion) {
       return _refuse(GuideIssueCode.unsupportedSchema, 'schema_version');
     }
+    _schema = v;
     const keys = {
       'format',
       'schema_version',
@@ -195,9 +202,38 @@ class _GuideDecoder {
     }
   }
 
+  /// The list that the step [raw] holds under [key]; empty without one.
+  List<Object?> _list(Map<Object?, Object?> raw, String key, String path) {
+    final value = raw[key] ?? const <Object?>[];
+    return value is List
+        ? value
+        : throw _Refusal(GuideIssueCode.badValue, path);
+  }
+
+  /// The page a step names, as far as the file's schema knows such pages.
+  String? _destination(Object? raw, String path) {
+    if (raw == null) return null;
+    if (raw is String &&
+        isGuideDestination(raw) &&
+        (_schema >= 4 || !isPagePattern(raw))) {
+      return raw;
+    }
+    throw _Refusal(GuideIssueCode.badValue, '$path.destination');
+  }
+
+  /// The control that starts the command [spec]. One this build does not
+  /// know is left out: the step then points at nothing.
+  String? _anchor(Object? raw, ActionSpec spec, String path) {
+    if (raw == null) return null;
+    if (raw is! String || !spec.isCommand) {
+      throw _Refusal(GuideIssueCode.inconsistent, '$path.anchor');
+    }
+    return isNamedControl(raw) ? raw : null;
+  }
+
   GuideStep _step(Object? raw, String path, {required bool inRecovery}) {
     if (raw is! Map) throw _Refusal(GuideIssueCode.badValue, path);
-    const keys = {
+    final keys = {
       'id',
       'kind',
       'action',
@@ -209,6 +245,7 @@ class _GuideDecoder {
       'target',
       'label',
       'destination',
+      if (_schema >= 4) 'anchor',
     };
     if (!raw.keys.every(keys.contains)) {
       throw _Refusal(GuideIssueCode.unknownKey, path);
@@ -220,11 +257,7 @@ class _GuideDecoder {
     if (!ids.add(id)) throw _Refusal(GuideIssueCode.duplicateId, '$path.id');
     final kind = GuideStepKind.fromWire(raw['kind']);
     if (kind == null) throw _Refusal(GuideIssueCode.badValue, '$path.kind');
-    final destination = raw['destination'];
-    if (destination != null &&
-        (destination is! String || !isGuideDestination(destination))) {
-      throw _Refusal(GuideIssueCode.badValue, '$path.destination');
-    }
+    final destination = _destination(raw['destination'], path);
     final text = _text(raw['text'], limits.maxTextLength, '$path.text');
     final optional = raw['optional'] ?? false;
     if (optional is! bool) {
@@ -239,11 +272,8 @@ class _GuideDecoder {
     }
 
     final actionRaw = raw['action'];
-    final expectedRaw = raw['expected_outcomes'] ?? const <Object?>[];
-    final recoveryRaw = raw['recovery'] ?? const <Object?>[];
-    if (expectedRaw is! List || recoveryRaw is! List) {
-      throw _Refusal(GuideIssueCode.badValue, path);
-    }
+    final expectedRaw = _list(raw, 'expected_outcomes', path);
+    final recoveryRaw = _list(raw, 'recovery', path);
     final targetRaw = raw['target'];
     final labelRaw = raw['label'];
     if ((targetRaw != null && targetRaw is! String) ||
@@ -264,7 +294,7 @@ class _GuideDecoder {
         text: text,
         optional: optional,
         manualCategory: category,
-        destination: destination as String?,
+        destination: destination,
       );
     }
     if (actionRaw is! String) {
@@ -279,7 +309,7 @@ class _GuideDecoder {
       return GuideStep(
         id: id,
         kind: GuideStepKind.manual,
-        destination: destination as String?,
+        destination: destination,
         text: text,
       );
     }
@@ -311,7 +341,7 @@ class _GuideDecoder {
       return GuideStep(
         id: id,
         kind: GuideStepKind.manual,
-        destination: destination as String?,
+        destination: destination,
         text: text,
         optional: optional,
       );
@@ -328,7 +358,8 @@ class _GuideDecoder {
       optional: optional,
       target: target,
       label: label,
-      destination: destination as String?,
+      destination: destination,
+      anchor: _anchor(raw['anchor'], spec, path),
       recovery: [
         for (var i = 0; i < recoveryRaw.length; i++)
           _step(recoveryRaw[i], '$path.recovery[$i]', inRecovery: true),

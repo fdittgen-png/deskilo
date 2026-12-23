@@ -11,7 +11,10 @@ declare
   v_in_force uuid[];
 begin
   if tg_op = 'UPDATE' then
-    if old.state = 'completed' then
+    if old.state = 'completed'
+       and (new.engagement_id is not distinct from old.engagement_id
+            or exists (select 1 from public.session_practitioner_engagements e
+                        where e.id = old.engagement_id and e.kind <> 'unstated')) then
       if new.engagement_id is distinct from old.engagement_id then
         raise exception 'a completed session keeps the engagement it was given under'
           using errcode = 'DKO01', detail = 'engagement_frozen';

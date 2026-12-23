@@ -469,7 +469,8 @@ enum WorkspaceFeature {
   oneTimeCustomers,
   sessionRequests,
   sessionRoomReservations,
-  sessionRoomHire;
+  sessionRoomHire,
+  sessionFreelanceFees;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

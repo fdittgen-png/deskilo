@@ -63,28 +63,6 @@
       }
     }
   },
-  "planOverruleRemove": "Remove reservation (overrule)",
-  "@planOverruleRemove": {
-    "description": "Admin overrule tile: remove another member's reservation (#412)"
-  },
-  "planOverruleHint": "{name} and all admins will be notified.",
-  "@planOverruleHint": {
-    "description": "Subtitle under the overrule tile (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "planOverruleDone": "Reservation removed — {name} was notified.",
-  "@planOverruleDone": {
-    "description": "Snack after an overrule removal (#412)",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "planCheckOutButton": "Check out",
   "@planCheckOutButton": {
     "description": "Action ending the current presence on a seat"
@@ -102,6 +80,15 @@
     "description": "Snackbar fragment for a seat reserved by someone else",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reservationCancelQuestion": "Cancel {what}?",
+  "@reservationCancelQuestion": {
+    "description": "The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'",
+    "placeholders": {
+      "what": {
         "type": "String"
       }
     }
@@ -129,6 +116,18 @@
     "description": "Hint in the check-in sheet when a later reservation caps the stay",
     "placeholders": {
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingNextFrom": "From {time}: {name}",
+  "@bookingNextFrom": {
+    "description": "Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
         "type": "String"
       }
     }

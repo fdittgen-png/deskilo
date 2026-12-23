@@ -56,6 +56,11 @@ List<NotificationLine> notificationLines(
       audience: NotifiedAudience.members,
       channels: inApp,
     ),
+    NotificationLine(
+      'reservation_changed',
+      audience: NotifiedAudience.members,
+      channels: inApp,
+    ),
     if (!placesOff)
       const NotificationLine(
         'check_in',

@@ -27,7 +27,9 @@ const String taskGuideFormat = 'deskilo.task-guide';
 /// target]) and the app message it shows ([GuideStep.label]). Schema 1
 /// guides read unchanged — they simply carry no target.
 /// 3 adds an explicit, registered destination to every kind of step.
-const int taskGuideSchemaVersion = 3;
+/// 4 lets a destination be the pattern of one record's page, and a command
+/// name the control that starts it ([GuideStep.anchor]).
+const int taskGuideSchemaVersion = 4;
 
 /// What a guide step asks of the person.
 enum GuideStepKind {
@@ -73,6 +75,7 @@ class GuideStep {
     this.target,
     this.label,
     this.destination,
+    this.anchor,
   });
 
   /// Unique within the guide: 'g1', 'g2', 'g1r1'.
@@ -112,6 +115,11 @@ class GuideStep {
   /// A registered page, optionally a known Me tab. Never a record ID.
   final String? destination;
 
+  /// On a perform step for a command: the control that starts it, by the
+  /// name the recorder gives it. It is only pointed at; the step still
+  /// waits for the command's outcome.
+  final String? anchor;
+
   bool get isCommand => expectedOutcomes.isNotEmpty;
 
   GuideStep copyWith({
@@ -131,6 +139,7 @@ class GuideStep {
     target: target,
     label: label,
     destination: destination ?? this.destination,
+    anchor: anchor,
   );
 }
 
@@ -149,6 +158,15 @@ class TaskGuide {
   /// The digest of the recording it was derived from (provenance only).
   final String? sourceDigest;
   final List<GuideStep> steps;
+
+  /// The oldest schema that can say what this guide holds, so that a guide
+  /// without anything new stays readable for an older build.
+  int get schemaVersion =>
+      steps.expand((s) => [s, ...s.recovery]).any(
+        (s) => s.anchor != null || isPagePattern(s.destination ?? ''),
+      )
+      ? 4
+      : 3;
 
   /// Every registered action the guide needs, recovery included.
   Set<String> get requiredActions => {

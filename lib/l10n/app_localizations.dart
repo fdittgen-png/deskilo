@@ -12451,7 +12451,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK44: a decision (an approval or a removal request) is pending on the booking, which keeps its place until then
   ///
   /// In en, this message translates to:
-  /// **'This booking is waiting for a decision, so its place can\'t be changed yet.'**
+  /// **'This booking is waiting for a decision, so its place and times can\'t be changed yet.'**
   String get bookingAwaitingDecisionKeepsPlace;
 
   /// #663 - check-in confirmation naming the space
@@ -12513,6 +12513,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More options'**
   String get bookingMoreOptions;
+
+  /// Under the times of a new booking: who has the seat next that day, e.g. From 12:00: Ines. A tap opens that booking.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}: {name}'**
+  String bookingNextFrom(String time, String name);
 
   /// #1908 — a checkout lost a race: the reservation was already checked out or closed by the day-end sweep
   ///
@@ -12811,7 +12817,7 @@ abstract class AppLocalizations {
   /// Booking refusal DKK45: a whole space whose bookings need an approval is booked, never moved onto
   ///
   /// In en, this message translates to:
-  /// **'This space needs an approval: book it instead of moving a booking onto it.'**
+  /// **'This space needs an approval: make a new booking for another place or for more time.'**
   String get bookingSpaceNeedsApprovalNotMoved;
 
   /// Booking refusal DKK43: a booking that has started (checked in, or its start has passed) cannot move to another place
@@ -24931,6 +24937,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed the booking of {target}'**
   String eventReservationModified(String actor, String target);
 
+  /// Feed line when the desk changed somebody's booking: before and after are each a place with its day and times
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changed a booking: {before} is now {after}'**
+  String eventReservationMovedBy(String actor, String before, String after);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -29551,6 +29563,18 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get featureSessionAppointmentsTitle;
 
+  /// what the feature switch sessionFreelanceFees does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher’s business, and it is owed exactly once, whether the invoice comes before or after. Needs the supplier bills.'**
+  String get featureSessionFreelanceFeesDesc;
+
+  /// the name of the feature switch sessionFreelanceFees
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance teachers’ fees'**
+  String get featureSessionFreelanceFeesTitle;
+
   /// #3639 what the feature does
   ///
   /// In en, this message translates to:
@@ -32760,6 +32784,12 @@ abstract class AppLocalizations {
   /// **'Open “{label}”.'**
   String guideHostOpenLabel(String label);
 
+  /// A guide step on the page of one record, while none is open; the kind comes from the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the {kind, select, bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  String guideHostOpenRecord(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32910,6 +32940,12 @@ abstract class AppLocalizations {
   /// **'Waiting for the result…'**
   String get guideHostWaiting;
 
+  /// The page of one record, named after the kind of record it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  String guideRecordKind(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32927,6 +32963,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This guide cannot start here: sign in and turn the task recorder on in this workspace.'**
   String get guideStartRefused;
+
+  /// Title of the choice of steps for a guide from a long recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the steps'**
+  String get guideStepsChooseTitle;
+
+  /// How many steps are chosen for the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}'**
+  String guideStepsChosen(int chosen);
+
+  /// Button that clears the choice of steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none'**
+  String get guideStepsNone;
+
+  /// Button that makes the guide from the chosen steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the guide'**
+  String get guideStepsTake;
+
+  /// Why the steps of a long recording have to be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.'**
+  String guideStepsTooMany(int count, int max);
 
   /// tick before the file may be saved although the check found differences
   ///
@@ -56178,24 +56244,6 @@ abstract class AppLocalizations {
   /// **'Price per extra half-day'**
   String get planOverageLabel;
 
-  /// Snack after an overrule removal (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Reservation removed — {name} was notified.'**
-  String planOverruleDone(String name);
-
-  /// Subtitle under the overrule tile (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'{name} and all admins will be notified.'**
-  String planOverruleHint(String name);
-
-  /// Admin overrule tile: remove another member's reservation (#412)
-  ///
-  /// In en, this message translates to:
-  /// **'Remove reservation (overrule)'**
-  String get planOverruleRemove;
-
   /// Label of the recurrence dropdown in the booking sheet
   ///
   /// In en, this message translates to:
@@ -61020,6 +61068,12 @@ abstract class AppLocalizations {
   /// **'Reservation removed'**
   String get pushCancelledTitle;
 
+  /// Push text when the desk changed the place or the times of somebody's booking
+  ///
+  /// In en, this message translates to:
+  /// **'One of your bookings was changed.'**
+  String get pushChangedBody;
+
   /// #3672 a new invoice told to its customer
   ///
   /// In en, this message translates to:
@@ -63347,6 +63401,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This timetable entry was changed meanwhile: open it again to see what it holds now.'**
   String get refusalSessionEntryChanged;
+
+  /// refusal DKO18 approved_without_tax, approved_other_amount, two_payables
+  ///
+  /// In en, this message translates to:
+  /// **'The bill of this statement is already approved. Record a credit note of the supplier for it first, then link the invoice'**
+  String get refusalSessionFeeBillApproved;
+
+  /// refusal DKO18 statement_confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'This statement is confirmed. Correct it on the next one'**
+  String get refusalSessionFeeConfirmed;
+
+  /// refusal DKO18 corrected_elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'Another open statement already corrects this session'**
+  String get refusalSessionFeeCorrectedElsewhere;
+
+  /// refusal DKO18 basis, amount, dates, label, line_kind, period_missing
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amount, the dates and the text'**
+  String get refusalSessionFeeEntry;
+
+  /// refusal DKO18 invoice_other_supplier, invoice_not_live, invoice_linked, invoice_currency, invoice_paid
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an open, unpaid invoice of this supplier, in the same currency, that no other statement uses'**
+  String get refusalSessionFeeInvoice;
+
+  /// refusal DKO18 document_approved
+  ///
+  /// In en, this message translates to:
+  /// **'The approved invoice of this statement cannot be exchanged'**
+  String get refusalSessionFeeInvoiceApproved;
+
+  /// refusal DKO18 negative_total
+  ///
+  /// In en, this message translates to:
+  /// **'A statement cannot be below zero. Keep the deduction for a later one, or ask the supplier for a credit note'**
+  String get refusalSessionFeeNegative;
+
+  /// refusal DKO18 supplier_without_teacher
+  ///
+  /// In en, this message translates to:
+  /// **'No freelance teacher works through this supplier'**
+  String get refusalSessionFeeNoTeacher;
+
+  /// refusal DKO18 engagement_not_freelance
+  ///
+  /// In en, this message translates to:
+  /// **'Only a freelance or supplied teacher earns a fee, not an employee or the owner'**
+  String get refusalSessionFeeNotFreelance;
+
+  /// refusal DKO18 nothing_to_correct
+  ///
+  /// In en, this message translates to:
+  /// **'This session was already stated at that fee'**
+  String get refusalSessionFeeNothingToCorrect;
+
+  /// refusal DKO18 a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The fee was refused'**
+  String get refusalSessionFeeOther;
+
+  /// refusal DKO18 period_future, period_running
+  ///
+  /// In en, this message translates to:
+  /// **'This period is not over yet'**
+  String get refusalSessionFeePeriod;
+
+  /// refusal DKO18 rule_overlap
+  ///
+  /// In en, this message translates to:
+  /// **'Another rule for the same work already runs on one of these days. End it first'**
+  String get refusalSessionFeeRuleOverlap;
+
+  /// refusal DKO18 rule_used
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed statement was made with this rule. End it and add a new one'**
+  String get refusalSessionFeeRuleUsed;
+
+  /// refusal DKO18 supplier_archived
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier is archived. Restore it first'**
+  String get refusalSessionFeeSupplierArchived;
+
+  /// refusal DKO18 to_settle
+  ///
+  /// In en, this message translates to:
+  /// **'Some sessions of this period are not closed yet or have no contract or fee. Settle them, or leave them for a later statement'**
+  String get refusalSessionFeeToSettle;
+
+  /// refusal DKO18 a rule, engagement, service, supplier, teacher, statement, line or invoice that is not of this business
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer here. Open the fees again and choose once more'**
+  String get refusalSessionFeeUnknown;
 
   /// #3633 the words of a session entitlement's refusal (1074)
   ///
@@ -67013,6 +67169,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When'**
   String get reservationCalendarFileWhen;
+
+  /// The one question before a booking is cancelled; what is e.g. 'Ines, Wed 30 Dec, 08:00–12:00, S11'
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {what}?'**
+  String reservationCancelQuestion(String what);
 
   /// Snackbar after an own reservation was cancelled from the detail sheet
   ///
@@ -72890,6 +73052,24 @@ abstract class AppLocalizations {
   /// **'Fiscal register required'**
   String get settingChoiceCounterFiscalObligationRegister;
 
+  /// the choice await of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the teacher’s invoice'**
+  String get settingChoiceSessionsFeeOnConfirmAwait;
+
+  /// the choice generate of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve'**
+  String get settingChoiceSessionsFeeOnConfirmGenerate;
+
+  /// the choice month of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'A month'**
+  String get settingChoiceSessionsFeePeriodMonth;
+
   /// choice of sessions.join_mode: a place is booked
   ///
   /// In en, this message translates to:
@@ -73921,6 +74101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long a person waits before holding any class again after one of their unpaid holds ended or was released. 0 lets them hold one again at once.'**
   String get settingHintSessionsClassReholdCooldownMinutes;
+
+  /// what the setting sessions.fee_on_confirm does
+  ///
+  /// In en, this message translates to:
+  /// **'Make the bill to approve at once from the confirmed amount, or make none and wait for the teacher’s own invoice. Either way the fee is owed once.'**
+  String get settingHintSessionsFeeOnConfirm;
+
+  /// what the setting sessions.fee_period does
+  ///
+  /// In en, this message translates to:
+  /// **'The period one fee statement covers. A session counts in the period of the day it starts on, in the business’s own time.'**
+  String get settingHintSessionsFeePeriod;
 
   /// The hint of that setting.
   ///
@@ -75073,6 +75265,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: wait before holding a class again'**
   String get settingLabelSessionsClassReholdCooldownMinutes;
+
+  /// the name of the setting sessions.fee_on_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: when a statement is confirmed'**
+  String get settingLabelSessionsFeeOnConfirm;
+
+  /// the name of the setting sessions.fee_period
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers’ fees: one statement for'**
+  String get settingLabelSessionsFeePeriod;
 
   /// The setting: whether people who are no members may buy a pass for a class.
   ///
@@ -77742,6 +77946,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A booking was removed by someone else'**
   String get setupNotificationsEventReservationCancelled;
+
+  /// #3485 setupNotificationsEvent: the label for case 'reservation_changed'.
+  ///
+  /// In en, this message translates to:
+  /// **'A booking was changed by someone else'**
+  String get setupNotificationsEventReservationChanged;
 
   /// #2871 setup run steps: setupNotificationsLeadFixed
   ///

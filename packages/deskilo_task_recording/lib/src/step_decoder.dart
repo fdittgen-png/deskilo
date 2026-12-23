@@ -99,6 +99,15 @@ class StepDecoder {
     return out;
   }
 
+  /// Whether [page] is what the file's schema lets a step name: required
+  /// since schema 3, the page of one record since schema 4.
+  bool _pageFits(Object? page) {
+    if (page == null) return schema < 3;
+    return page is String &&
+        schema >= (isPagePattern(page) ? 4 : 3) &&
+        registry.acceptsPage(page);
+  }
+
   RecordedStep? _step(
     Object? raw,
     String path,
@@ -123,9 +132,7 @@ class StepDecoder {
       max: limits.maxDuration.inMilliseconds,
     );
     final page = raw['page'];
-    if ((schema >= 3 && page == null) ||
-        (page != null &&
-            (schema < 3 || page is! String || !registry.acceptsPage(page)))) {
+    if (!_pageFits(page)) {
       checks.fatal(RecordingIssueCode.badValue, '$path.page');
     }
     final kind = StepKind.fromWire(raw['kind']);
