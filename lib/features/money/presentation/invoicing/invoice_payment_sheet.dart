@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/app_failure_from.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -21,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/receive_invoice_payment.dart';
 import '../../domain/invoice_balance.dart';
 import '../../domain/invoice_payment.dart';
 import '../../domain/invoice_payment_entry.dart';
@@ -32,6 +32,7 @@ import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
 import '../payment_method_labels.dart';
 import 'credit_note_held.dart';
+import 'invoicing_reads.dart' show usedPaymentWaysProvider;
 
 /// Records a payment of [invoice]: the one form every entrance leads to. True when it was booked, false when it was
 /// left or waits for a second person.
@@ -64,7 +65,7 @@ int? _dueOf(WidgetRef ref, Invoice invoice) {
 }
 
 /// The sentence for a payment the server refused.
-String invoicePaymentRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refusal.code) {
+String _refusalText(AppLocalizations l10n, Refusal refusal) => switch (refusal.code) {
   DkCode.dkc17 => l10n.claimRefusedInput,
   DkCode.dkc07 => l10n.creditRefusedAmount,
   DkCode.dkc06 => l10n.claimRefusedAlreadyInPayment,
@@ -201,8 +202,7 @@ class _InvoicePaymentSheet {
     _asking = true;
     _outstanding[invoice.id] = request;
     try {
-      final commands = _form.read(invoiceCommandsProvider);
-      return _arrive(await runCommand(() => commands.takeInvoicePayment(request), what: 'invoice payment'));
+      return _arrive(await sendInvoicePayment(_form.read(invoiceCommandsProvider), request));
     } finally {
       _asking = false;
     }
@@ -226,7 +226,7 @@ class _InvoicePaymentSheet {
         if (context.mounted) AppSnack.info(context, l10n.invoicePaymentWaits);
         return null;
       case CommandRefused(:final refusal):
-        return invoicePaymentRefusalText(l10n, refusal);
+        return _refusalText(l10n, refusal);
       case CommandUnreached():
         return l10n.invoicePaymentUnknown;
     }

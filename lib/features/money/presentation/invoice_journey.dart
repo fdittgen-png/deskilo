@@ -418,3 +418,9 @@ int invoiceRemainingCents(
   Iterable<Invoice> all = const [],
   Map<String, InvoiceMatch> matches = const {},
 }) => invoiceBalanceOf(invoice, match, all: all, matches: matches).remainingCents;
+
+/// The ways the payments among [events] were made, in their order; the feed has the newest first.
+List<Object?> paymentWaysOf(Iterable<WorkspaceEvent> events) => [
+  for (final event in events)
+    if (event.type == EventType.payment) event.payload['method'],
+];

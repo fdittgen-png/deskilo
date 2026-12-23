@@ -15,20 +15,19 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/confirmed_payment.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
-import '../../providers/invoice_payment_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/money_workspace_seam.dart' show WorkspacePermission, myPermissionsProvider;
 import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
 import 'invoice_page_parts.dart';
 import 'invoice_payment_sheet.dart';
+import 'invoicing_reads.dart' show usedPaymentWaysProvider;
 import 'pay_back_sheet.dart';
 
 class InvoicePageBar extends ConsumerStatefulWidget {
@@ -228,7 +227,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       );
     }
     // One main button; what comes after it is outlined.
-    Widget button(bool main, String key, String label, Future<void> Function() action) => main
+    Widget button(String key, String label, Future<void> Function() action, {required bool main}) => main
         ? filled(key, label, action)
         : OutlinedButton(
             key: ValueKey(key),
@@ -245,16 +244,16 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
     if (actions.contains(InvoiceAction.receivePayment)) ref.watch(usedPaymentWaysProvider);
     Widget? shown(InvoiceAction action, {required bool main}) => switch (action) {
       InvoiceAction.receivePayment => button(
-        main,
         'invoice-page-receive',
         l.invoicePaymentReceived,
         () => receiveInvoicePayment(context, ref, invoice),
+        main: main,
       ),
       InvoiceAction.shareReminder => button(
-        main,
         'invoice-page-remind',
         l.invoicePageShareReminder(r.reminderDueLevel ?? 1),
         () => remindInvoice(context, ref, invoice),
+        main: main,
       ),
       InvoiceAction.match => filled(
         'invoice-page-match',

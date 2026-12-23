@@ -8,7 +8,6 @@ import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
-import 'package:deskilo/features/money/providers/billing_customer_names.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';

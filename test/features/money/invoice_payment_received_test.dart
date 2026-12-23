@@ -3,12 +3,10 @@
 // Payment received, from the invoice's page, against the Demo's own rules: whole, a part, too much, what waits for a
 // second person, a refusal, and one request for one payment whatever happens to the answer.
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +22,7 @@ import '../../helpers/test_session.dart';
 /// The Demo's command, watched: what was sent, an answer that gets lost after the payment was booked, a refusal, and
 /// an answer that waits for a second person.
 class _Commands extends DemoInvoiceCommands {
-  _Commands(super.money);
+  _Commands(super._m);
 
   final sent = <InvoicePaymentRequest>[];
   bool loseAnswer = false, waits = false;
@@ -55,7 +53,8 @@ class _Money extends DemoMoney {
   _Money({super.events});
 
   @override
-  late final _Commands invoiceCommands = _Commands(this);
+  _Commands get invoiceCommands => _watched;
+  late final _watched = _Commands(this);
 }
 
 Finder _k(String key) => find.byKey(ValueKey(key));

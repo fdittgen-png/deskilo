@@ -393,7 +393,9 @@ bool reminderToShare(Receivable r, ReminderMode mode) =>
     !r.awaitingCustomerConfirmation &&
     !r.remindersExhausted;
 
-/// The one action of [r] on [today] (everything else is under "More").
+/// The one action of [r] on [today] (everything else is under "More"); the
+/// page adds the payment and the reminder to it, [pageActionsOf].
+@visibleForTesting
 InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
   final status = invoiceStatusOf(r, today);
   return switch (status.kind) {
