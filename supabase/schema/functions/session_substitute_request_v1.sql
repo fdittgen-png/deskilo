@@ -49,7 +49,7 @@ begin
                              'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'note', v_note,
                              'request_id', p_request_id),
           'pending')
-  on conflict ((payload ->> 'session_id')) where type = 'session_substitute' and status = 'pending' do nothing
+  on conflict ((payload ->> 'session_id'), subject_member_id) where type = 'session_substitute' and status = 'pending' do nothing
   returning id into v_event;
   if v_event is null then
     perform public.refuse('DKO14', '{"reason": "asked"}'::jsonb, 'a substitute is already asked for this session');

@@ -5933,7 +5933,7 @@ routine public.member_quota_shortfall(p_member_id uuid, p_at timestamp with time
 routine public.member_reimbursements_page_v1(p_workspace_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d93e1d4e432f
 routine public.member_reimbursements_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97c943a9df62
 routine public.member_return_as_new(p_member uuid) -> void | function | definer | volatile | exec:service_role | body:dd5ccbdb32f5
-routine public.member_roles_released() -> trigger | function | definer | volatile | exec:service_role | body:12e60cc5889c
+routine public.member_roles_released() -> trigger | function | definer | volatile | exec:service_role | body:5e4222ccfffd
 routine public.member_rows_rebalance_credits() -> trigger | function | definer | volatile | exec:service_role | body:ce0cc1f9212d
 routine public.member_share_as_of(p_member_id uuid, p_day date, p_current integer) -> integer | function | definer | stable | exec:service_role | body:6f723e876a8f
 routine public.member_share_at_once(p_member_id uuid, p_pct integer, p_actor uuid, p_event uuid) -> jsonb | function | definer | volatile | exec:service_role | body:baa772f7536b
@@ -6115,7 +6115,7 @@ routine public.owns_workspace_template(p_template_id uuid) -> boolean | function
 routine public.pair_bank_lines_v1(p_line_id uuid, p_other_line_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0a20d383f542
 routine public.party_link_answer(l party_links, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:1f53b0d0ac15
 routine public.party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:04ff79fa09fe
-routine public.party_link_hours_v1(p_workspace_id uuid, p_host_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a957838a5b0
+routine public.party_link_hours_v1(p_workspace_id uuid, p_host_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:eb4d6385f5ef
 routine public.party_link_right(p_kind text) -> text | function | invoker | immutable | exec:service_role | body:62890e132bd2
 routine public.party_link_subject_name(l party_links) -> text | function | definer | stable | exec:service_role | body:3e4a18a56bf8
 routine public.party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:dfeeaa8c84b2
@@ -6925,7 +6925,7 @@ routine public.session_subscription_bill(p_sub session_subscriptions, p_period t
 routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0573f781ee69
 routine public.session_subscription_open_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_start date, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bd3b7f36cc56
 routine public.session_subscriptions_bill_due(p_workspace_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:06221f711da2
-routine public.session_substitute_request_v1(p_workspace_id uuid, p_session_id uuid, p_request_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5c2ad4561df3
+routine public.session_substitute_request_v1(p_workspace_id uuid, p_session_id uuid, p_request_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d7538b013590
 routine public.session_teachers_v1(p_workspace_id uuid) -> TABLE(practitioner_id uuid, name text, agreed boolean) | function | definer | stable | exec:authenticated,service_role | body:c1f548ea4fa7
 routine public.session_timetable_guard(p_workspace_id uuid) -> void | function | invoker | stable | exec:service_role | body:2b08b98bb991
 routine public.session_timetable_lock(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:19bacd535fc1

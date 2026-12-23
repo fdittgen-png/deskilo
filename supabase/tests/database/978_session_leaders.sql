@@ -5,7 +5,7 @@
 -- reads the roster and never a protected record. Rolled back.
 -- The race of two connections is scripts/session_leaders_race.sh.
 begin;
-select plan(82);
+select plan(88);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00009780' || lpad(n::text, 4, '0'))::uuid;
@@ -334,6 +334,25 @@ select is(pg_temp.f(pg_temp.server(format('delete from public.session_leaders wh
           'DKO01 leaders_frozen', 'a class held keeps who led it');
 select is(pg_temp.run_as(1, format('select public.session_engagement_set_v1(%L, %L, %L, null, %L)::text', pg_temp.u(101), pg_temp.u(703), pg_temp.u(502), pg_temp.u(401))),
           'ERR DKO01 engagement_frozen', 'and under what');
+
+-- ── the hours shared with a teacher's own business ──────────────────────────────────────────────────────────────────
+insert into public.party_links (id, workspace_id, subject_kind, practitioner_id, target_workspace_id, state, request_id, requested_at, decided_at, hours_shared_at)
+select pg_temp.u(210 + p), pg_temp.u(101), 'teacher', pg_temp.u(p), pg_temp.u(102), 'confirmed', gen_random_uuid(), now(), now(), now() from (values (402), (403)) v(p);
+select is((select string_agg((x ->> 'teacher') || ' ' || jsonb_array_length(x -> 'classes'), ', ' order by x ->> 'teacher')
+             from jsonb_array_elements(pg_temp.run_as(4, format('select public.party_link_hours_v1(%L, %L, %L, %L)::text', pg_temp.u(102), pg_temp.u(101),
+               pg_temp.last_month(), pg_temp.last_month() + 27))::jsonb) x), 'Ben 1, Olga 0', 'a co-teacher''s hours count the class they taught, an organiser''s do not');
+
+-- ── who cannot come, and who leaves ─────────────────────────────────────────────────────────────────────────────────
+create function pg_temp.away(n int) returns text language sql as $f$
+  select pg_temp.run_as(n, format('select public.session_substitute_request_v1(%L, %L, gen_random_uuid(), ''ill'')::text', pg_temp.u(101), pg_temp.at_date(pg_temp.k('main'))))
+$f$;
+select is(pg_temp.f(pg_temp.away(5), 'pending'), 'true', 'the lead asks for a substitute');
+select is(pg_temp.f(pg_temp.away(2), 'pending'), 'true', 'a co-teacher who cannot come either is heard as well');
+select is(pg_temp.f(pg_temp.away(2), 'x'), 'DKO14 asked', 'each of them once');
+select is(pg_temp.f(pg_temp.away(6), 'x'), 'DKO14 unknown', 'whoever does not lead it asks nothing');
+update public.members set status = 'exited' where id = pg_temp.u(203);
+select ok((select (payload #>> '{teachers,0,future}')::int > 0 from public.events
+            where workspace_id = pg_temp.u(101) and type = 'member_roles_left' and subject_member_id = pg_temp.u(203)), 'whoever leaves is said with the classes they still help to lead');
 
 select * from finish();
 rollback;

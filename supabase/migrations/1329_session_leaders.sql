@@ -1024,17 +1024,53 @@ begin
 end
 $patch$;
 
--- Whoever leads a session may ask to be replaced in it.
+-- Whoever leads a session may ask to be replaced in it: one open request for each of them, so the second who cannot come is
+-- heard as well.
+drop index public.events_session_substitute_pending;
+create unique index events_session_substitute_pending on public.events ((payload ->> 'session_id'), subject_member_id)
+  where type = 'session_substitute' and status = 'pending';
 do $patch$
 declare
   v_def text := pg_get_functiondef('public.session_substitute_request_v1(uuid, uuid, uuid, text)'::regprocedure);
 begin
+  v_def := pg_temp.anchor_replace(v_def, $o$on conflict ((payload ->> 'session_id')) where$o$, $n$on conflict ((payload ->> 'session_id'), subject_member_id) where$n$);
   v_def := pg_temp.anchor_replace(v_def, $o$    join public.session_practitioners p on p.id = s.practitioner_id
 $o$, $n$    join public.session_leaders l on l.session_id = s.id
     join public.session_practitioners p on p.id = l.practitioner_id
 $n$);
   if v_def is null then
     raise exception 'an anchor of session_substitute_request_v1 is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- Who leaves the business is said with every class they still lead, not only those they are the lead of.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.member_roles_released()'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$from public.sessions s where s.practitioner_id = p.id
+$o$, $n$from public.sessions s join public.session_leaders l on l.session_id = s.id where l.practitioner_id = p.id
+$n$);
+  if v_def is null then
+    raise exception 'an anchor of member_roles_released is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+end
+$patch$;
+
+-- The hours a teacher shares with another business are those of every class they teach.
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.party_link_hours_v1(uuid, uuid, date, date)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $o$and s.practitioner_id = l.practitioner_id
+$o$, $n$and exists (select 1 from public.session_leaders t
+                    where t.session_id = s.id and t.practitioner_id = l.practitioner_id and t.role = 'teacher')
+$n$);
+  if v_def is null then
+    raise exception 'an anchor of party_link_hours_v1 is not found exactly once' using errcode = 'P0001';
   end if;
   execute v_def;
 end
