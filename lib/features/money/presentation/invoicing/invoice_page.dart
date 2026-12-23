@@ -195,7 +195,8 @@ class InvoicePage extends ConsumerWidget {
               today: today,
               mode: mode,
             ),
-      body: ListView(
+      // Tab walks the whole page before the bar below it, also the part that is still to be scrolled to.
+      body: FocusTraversalGroup(child: ListView(
         padding: AppSpacing.mdAll,
         children: [
           if (r != null) ...[
@@ -257,7 +258,7 @@ class InvoicePage extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),
         ],
-      ),
+      )),
     ),
     );
   }
