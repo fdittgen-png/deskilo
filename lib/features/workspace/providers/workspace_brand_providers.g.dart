@@ -442,7 +442,7 @@ final class WorkspaceEmblemProvider
   }
 }
 
-String _$workspaceEmblemHash() => r'216e6c69ac9db8f25ac6dfae0ca62c30d2d9f8cc';
+String _$workspaceEmblemHash() => r'27235e241110090f556d3a8b7dabbd5134d88bdb';
 
 /// #1289 — the decision behind choosing an emblem. The re-encode needs
 /// the engine, so it is handed in here and `application/` stays pure.

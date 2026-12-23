@@ -123,7 +123,9 @@ Future<Uint8List?> workspaceEmblem(Ref ref) async {
   final workspace = workspaces.where((w) => w.id == chosen).firstOrNull ??
       (workspaces.isEmpty ? null : workspaces.first);
   if (workspace == null) return null;
-  return ref.read(workspaceEmblemOfProvider(workspace.id).future);
+  // Listened to, not read once: a source that changes while the picture is on its way is read again only for a
+  // listener, and without one the answer would never come.
+  return ref.watch(workspaceEmblemOfProvider(workspace.id).future);
 }
 
 /// #1289 — the decision behind choosing an emblem. The re-encode needs
