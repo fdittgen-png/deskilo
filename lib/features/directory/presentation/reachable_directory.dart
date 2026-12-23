@@ -9,6 +9,8 @@ import '../../../core/text/initials.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../workspace/presentation/widgets/people_without_account.dart';
+import '../../workspace/providers/workspace_providers.dart';
 import '../domain/messenger.dart';
 import '../domain/personal_message_directory.dart';
 import '../domain/public_workspace.dart';
@@ -16,6 +18,7 @@ import '../domain/recipient_search.dart';
 import '../providers/directory_providers.dart';
 import '../providers/messenger_providers.dart';
 import '../providers/personal_directory_providers.dart';
+import 'messenger/environment_pill.dart';
 import 'messenger/open_inbox_entry.dart';
 
 /// A new discussion starts from who I can write to: the people of each
@@ -115,8 +118,14 @@ class _PersonalDirectorySections extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final open = ref.watch(currentWorkspaceProvider).value;
+    final withoutAccount = ref.watch(peopleToInviteProvider).isNotEmpty;
+    bool isOpen(DirectoryWorkspace w) =>
+        open != null && w.networkId == (open.networkId.isEmpty ? open.id : open.networkId);
     final listed = directory.workspaces.where(
       (w) =>
+          // nobody to write to is no reason to keep back that somebody gets no messages
+          (withoutAccount && isOpen(w)) ||
           (directory.people[w.networkId]?.items.isNotEmpty ?? false) ||
           directory.people[w.networkId]?.status ==
               RelationshipStatus.unavailable,
@@ -140,7 +149,7 @@ class _PersonalDirectorySections extends ConsumerWidget {
               key: const ValueKey('reachable-empty-personal'),
             ),
           ),
-        for (final w in listed) _workspace(context, ref, w),
+        for (final w in listed) _workspace(context, ref, w, isOpen: isOpen(w)),
         if (directory.groups.isNotEmpty)
           ExpansionTile(
             key: const ValueKey('reachable-groups-heading'),
@@ -172,22 +181,25 @@ class _PersonalDirectorySections extends ConsumerWidget {
     );
   }
 
+  /// One business with its people; of the open one ([isOpen]) also how many have no account.
   Widget _workspace(
     BuildContext context,
     WidgetRef ref,
-    DirectoryWorkspace workspace,
-  ) {
+    DirectoryWorkspace workspace, {
+    required bool isOpen,
+  }) {
     final l = context.l10n;
     final page = directory.people[workspace.networkId];
     final people = page?.items ?? const <DirectoryPerson>[];
+    final title = l.portalDirectoryCount(workspace.name ?? l.meRefUnnamed, people.length);
+    final style = Theme.of(context).textTheme.titleSmall;
     return ExpansionTile(
       key: ValueKey('reachable-workspace-p-${workspace.networkId}'),
       initiallyExpanded: true,
       tilePadding: EdgeInsets.zero,
-      title: Text(
-        l.portalDirectoryCount(workspace.name ?? l.meRefUnnamed, people.length),
-        style: Theme.of(context).textTheme.titleSmall,
-      ),
+      title: workspace.testSide
+          ? DefaultTextStyle.merge(style: style, child: EnvironmentLabel(title, isProd: false))
+          : Text(title, style: style),
       children: [
         if (page?.status == RelationshipStatus.unavailable)
           Padding(
@@ -218,6 +230,7 @@ class _PersonalDirectorySections extends ConsumerWidget {
                 .more(workspace.networkId),
             child: Text(l.portalDirectoryShowMore),
           ),
+        if (isOpen) const PeopleWithoutAccountLine(),
       ],
     );
   }

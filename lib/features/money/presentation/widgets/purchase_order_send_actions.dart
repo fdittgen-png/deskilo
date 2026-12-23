@@ -19,6 +19,7 @@ import '../../domain/purchase_order.dart';
 import '../../providers/purchase_order_providers.dart';
 import '../mail_refusal_text.dart';
 import '../purchase_order_print.dart';
+import 'test_side_mail_note.dart';
 
 class PurchaseOrderSendActions extends ConsumerWidget {
   const PurchaseOrderSendActions({
@@ -144,7 +145,8 @@ class PurchaseOrderSendActions extends ConsumerWidget {
             ],
           ),
         ],
-        if (waiting.isEmpty && order.emailable && (mail?.hasApiKey ?? false))
+        if (waiting.isEmpty && order.emailable && (mail?.hasApiKey ?? false)) ...[
+          TestSideMailNote(name: order.supplierName),
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: FilledButton.icon(
@@ -154,6 +156,7 @@ class PurchaseOrderSendActions extends ConsumerWidget {
               label: Text(l10n.purchaseOrderSendEmail),
             ),
           ),
+        ],
       ],
     );
   }

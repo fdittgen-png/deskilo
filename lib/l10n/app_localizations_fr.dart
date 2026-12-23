@@ -58685,6 +58685,70 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String testSideAction(String action) {
+    return '$action comme deuxième personne (côté test)';
+  }
+
+  @override
+  String get testSideDecide => 'Décider comme deuxième personne (côté test)';
+
+  @override
+  String get testSideDecidedAlone => 'décidé seul côté test';
+
+  @override
+  String testSideEventSoleDecision(String actor, String what, String amount) {
+    return '$actor a décidé seul côté test : $what · $amount';
+  }
+
+  @override
+  String testSideEventSoleDecisionPlain(String actor, String what) {
+    return '$actor a décidé seul côté test : $what';
+  }
+
+  @override
+  String get testSideHistoryTitle => 'Décidé seul';
+
+  @override
+  String get testSideHoldsNobodyElse =>
+      'Aucun client, aucun fournisseur et personne sans compte';
+
+  @override
+  String get testSideHoldsPeople =>
+      'Les mêmes personnes ayant un compte, sous leur vrai nom';
+
+  @override
+  String get testSideHoldsSetup =>
+      'Les réglages du jour où ce côté a été créé, avec les coordonnées de paiement imprimées sur les factures';
+
+  @override
+  String get testSideHoldsTitle => 'Ce que contient le côté test';
+
+  @override
+  String get testSideInventedNames => 'Afficher ici des noms inventés';
+
+  @override
+  String get testSideInventedNamesFailed =>
+      'Les noms n’ont pas pu être changés. Réessayez.';
+
+  @override
+  String get testSideInventedNamesHint =>
+      'Mode tournage du côté test : les noms, adresses et photos à l’écran sont inventés. Rien de ce qui est enregistré ne change.';
+
+  @override
+  String testSideLiveDecides(String who) {
+    return 'Côté réel, une autre personne décide : $who';
+  }
+
+  @override
+  String testSideMailToYou(String name) {
+    return 'Côté test : cet envoi vous est adressé, pas à $name.';
+  }
+
+  @override
+  String get testSideMailsToYou =>
+      'Côté test : ces e-mails vous sont adressés, pas aux clients.';
+
+  @override
   String get themeDark => 'Sombre';
 
   @override
@@ -63744,6 +63808,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get withdrawalsTitle => 'Avis de rétractation';
+
+  @override
+  String get withoutAccountInvite => 'Les inviter';
+
+  @override
+  String withoutAccountLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count personnes n’ont pas de compte et ne reçoivent aucun message ici.',
+      one: '$count personne n’a pas de compte et ne reçoit aucun message ici.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutAccountMail => 'Écrire un e-mail';
+
+  @override
+  String get withoutAccountNoAddress =>
+      'Aucune de ces personnes n’a d’adresse e-mail enregistrée.';
 
   @override
   String get wizardBack => 'Retour';
