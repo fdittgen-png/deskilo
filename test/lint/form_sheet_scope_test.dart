@@ -25,8 +25,15 @@
 // that names its own `context` (the builder's), `context.mounted` alone, a
 // named argument's label, and a value read into a local before the sheet
 // opened. In a scoped sheet `ref.context` is the sheet's own, live context.
+//
+// The third count is for a class that keeps the page: no widget and no state, it
+// holds a `WidgetRef`, a `BuildContext` or a page's state in a field and goes
+// through it while a form, task or dialog it opened is open, or hands the task a
+// method that does (`onSubmit: submit`). What a class filled by the open sheet
+// (`late WidgetRef`) or made by the open task keeps is the task's own.
 import 'package:flutter_test/flutter_test.dart';
 
+import 'form_sheet_scan.dart';
 import 'lint_sources.dart';
 
 /// Measured 2026-12-11 on fix/4910-sheet-scope: 42 before #4910 moved 33 sheets
@@ -38,6 +45,10 @@ const int _pageRefCeiling = 0;
 /// rental (#4994) was repaired: 0 since 2026-12-12.
 const int _pageContextCeiling = 0;
 
+/// The classes that go through the page they keep while their task is open, each
+/// with the reason it stays: none.
+const _keepsThePage = <String, String>{};
+
 final _scoped = RegExp(r'\bshowScopedFormSheet\s*\(');
 final _anyCall = RegExp(
   r'\b(showAppFormSheet|AppFormSheet|showScopedFormSheet)\s*(<[^(]*>)?\s*\(',
@@ -45,8 +56,9 @@ final _anyCall = RegExp(
 final _build = RegExp(r'\bWidget\s+build\s*\([^)]*\)\s*\{');
 final _ref = RegExp(r'(?<![\w.$])ref\b');
 
-/// A closure that declares its own `ref`: `(context, ref, _) =>` or `{`.
-final _ownRef = RegExp(r'\(([^().]*\bref\b[^().]*)\)\s*(=>|\{)');
+/// A closure that declares its own `ref` or `context`.
+final _ownRef = ownClosure('ref');
+final _ownContext = ownClosure('context');
 
 /// A page `context` used for more than asking whether it is still mounted; a
 /// named argument's label (`context: ctx`) is no use of it.
@@ -55,90 +67,15 @@ final _context = RegExp(
   r'(?<=[(,]\s*)context\b(?!\s*(\.\s*mounted\b|:))',
 );
 
-/// A closure that declares its own `context`: `(context, refresh) =>` or `{`.
-final _ownContext = RegExp(r'\(([^().]*\bcontext\b[^().]*)\)\s*(=>|\{)');
-
-/// Strings and comments blanked out, so the offsets stay those of the code.
-final _noise = RegExp(
-  r"'''[\s\S]*?'''|" r'"""[\s\S]*?"""|' r"'(?:\\.|[^'\\\n])*'|"
-  r'"(?:\\.|[^"\\\n])*"|//[^\n]*',
-);
-
-String _code(String source) =>
-    source.replaceAllMapped(_noise, (m) => ' ' * m.group(0)!.length);
-
-/// The end of the bracketed region opened at [open] (its closing bracket + 1).
-int _close(String code, int open) {
-  final opening = code[open];
-  final closing = opening == '(' ? ')' : '}';
-  var depth = 0;
-  for (var i = open; i < code.length; i++) {
-    if (code[i] == opening) depth++;
-    if (code[i] == closing && --depth == 0) return i + 1;
-  }
-  return code.length;
-}
-
-/// The end of the expression body that starts at [from]: the first `,`, `)`,
-/// `]`, `}` or `;` outside the brackets it opens.
-int _expressionEnd(String code, int from) {
-  var depth = 0;
-  for (var i = from; i < code.length; i++) {
-    final c = code[i];
-    if ('([{'.contains(c)) depth++;
-    if (')]}'.contains(c) && --depth < 0) return i;
-    if ((c == ',' || c == ';') && depth == 0) return i;
-  }
-  return code.length;
-}
-
-/// [region] with the closures that declare their own name ([own]) blanked out.
-String _withoutOwn(String region, RegExp own) {
-  var out = region;
-  for (final m in own.allMatches(region)) {
-    final end = m.group(2) == '{'
-        ? _close(region, m.end - 1)
-        : _expressionEnd(region, m.end);
-    out = out.replaceRange(m.start, end, ' ' * (end - m.start));
-  }
-  return out;
-}
-
-/// A closure's start: its parameters, then `=>` or a block (`async` or not).
-/// What a keyword opens (`if (…) {`, `switch (…) {`) is not one.
-final _closure = RegExp(
-  r'(?<!\b(?:if|for|while|switch|catch)\s*)\([^()]*\)\s*(?:async\*?\s*|sync\*\s*)?(=>|\{)',
-);
-
-/// The uses of [name] in the closures of [region]: what runs after the sheet
-/// opened. An argument read while the sheet is made (its labels) is not one.
-int _inClosures(String region, RegExp name) {
-  final body = List.filled(region.length, false);
-  for (final m in _closure.allMatches(region)) {
-    final end = m.group(1) == '{'
-        ? _close(region, m.end - 1)
-        : _expressionEnd(region, m.end);
-    body.fillRange(m.end, end, true);
-  }
-  return name.allMatches(region).where((u) => body[u.start]).length;
-}
-
-/// [region] (a call's brackets) with its first argument blanked out: the
-/// `context` a sheet is opened from is the page's by design.
-String _withoutOpener(String region) {
-  final end = _expressionEnd(region, 1);
-  return region.replaceRange(1, end, ' ' * (end - 1));
-}
-
 /// The form sheets of [source]: a page's `ref` and a page's `context` used in
 /// them (#4910, #4943).
 ({int refs, int contexts}) pageScopeInSheets(String source) {
-  final code = _code(source);
+  final code = codeOnly(source);
   final scoped = [
-    for (final m in _scoped.allMatches(code)) (m.end - 1, _close(code, m.end - 1)),
+    for (final m in _scoped.allMatches(code)) (m.end - 1, closeOf(code, m.end - 1)),
   ];
   final builds = [
-    for (final m in _build.allMatches(code)) (m.end - 1, _close(code, m.end - 1)),
+    for (final m in _build.allMatches(code)) (m.end - 1, closeOf(code, m.end - 1)),
   ];
   final seen = <(int, int)>[];
   bool inside(List<(int, int)> regions, int at) =>
@@ -149,14 +86,14 @@ String _withoutOpener(String region) {
     if (inside(seen, m.start)) continue;
     if (m.group(1) == 'AppFormSheet' && inside(builds, m.start)) continue;
     final open = m.end - 1;
-    final end = _close(code, open);
+    final end = closeOf(code, open);
     final region = code.substring(open, end);
     seen.add((open, end));
     if (m.group(1) != 'showScopedFormSheet' && !inside(scoped, m.start)) {
-      refs += _ref.allMatches(_withoutOwn(region, _ownRef)).length;
+      refs += _ref.allMatches(withoutOwn(region, _ownRef)).length;
     }
-    final body = m.group(1) == 'AppFormSheet' ? region : _withoutOpener(region);
-    contexts += _inClosures(_withoutOwn(body, _ownContext), _context);
+    final body = m.group(1) == 'AppFormSheet' ? region : withoutOpener(region);
+    contexts += inClosures(withoutOwn(body, _ownContext), _context);
   }
   return (refs: refs, contexts: contexts);
 }
@@ -198,6 +135,120 @@ void main() {
     holds('A page context in a form sheet', _pageContextCeiling, (n) => n.contexts,
         'Read formats and strings into a local before the sheet opens; show, '
         'navigate and guard through the sheet\'s own context.');
+  });
+
+  test('a class that keeps the page does not go through it while its task is open', () {
+    final found = openTasksThroughThePage({
+      for (final f in handWrittenDartFiles('lib'))
+        if (!f.path.startsWith('lib/core/ui/')) f.path: f.readAsStringSync(),
+    });
+    expect({for (final e in found.entries) if (!_keepsThePage.containsKey(e.key)) e.key: e.value}, isEmpty,
+        reason: 'Open a form with showScopedFormSheet and keep the ref it hands out; give a task or a dialog a '
+            'widget of its own that holds the ref, or read the value into a local before it opens.');
+    expect(_keepsThePage.keys.where((k) => !found.containsKey(k)), isEmpty,
+        reason: 'Repaired: take its line out in this commit.');
+  });
+
+  test('the count sees the credit note sheet that kept its page, and not the repaired one', () {
+    // The sheet as it was: both steps read and saved through the page's ref.
+    const kept = '''
+      class CreditNoteSheet {
+        CreditNoteSheet(this.context, this.ref, this.invoice) : l10n = context.l10n;
+        final BuildContext context;
+        final WidgetRef ref;
+        CreditNoteIssuance get _issuance => ref.read(creditNoteIssuanceProvider);
+        Future<bool> _open(AppFormSheet step) => showAppFormSheet(context, step);
+        Future<bool> show() => _open(
+          AppFormSheet(title: l10n.title, onSubmit: () => _whileAsking(submit), builder: _buildCheck),
+        );
+        Future<String?> submit() async => _arrive(await _issuance.issue(invoice));
+        String? _arrive(Object outcome) => null;
+        List<Widget> _buildCheck(BuildContext context, VoidCallback refresh) => [Text(context.l10n.title)];
+      }
+    ''';
+    const repaired = '''
+      class CreditNoteSheet {
+        CreditNoteSheet(BuildContext context, WidgetRef ref, this.invoice)
+          : l10n = context.l10n,
+            _navigator = Navigator.of(context, rootNavigator: true);
+        final NavigatorState _navigator;
+        late WidgetRef _step;
+        CreditNoteIssuance get _issuance => _step.read(creditNoteIssuanceProvider);
+        Future<bool> _open(AppFormSheet step) => showScopedFormSheet(_navigator.context, (ref) {
+          _step = ref;
+          return step;
+        });
+        Future<bool> show() => _open(AppFormSheet(title: l10n.title, onSubmit: submit, builder: _buildCheck));
+        Future<String?> submit() async => _arrive(await _issuance.issue(invoice));
+      }
+    ''';
+    expect(openTasksThroughThePage({'a.dart': kept}), {
+      'a.dart CreditNoteSheet': ['AppFormSheet: submit'],
+    });
+    expect(openTasksThroughThePage({'a.dart': repaired}), isEmpty);
+  });
+
+  test('the count sees a page kept as _ref, in a record, in a state and in another such object', () {
+    String flow(String fields, String use) => '''
+      class Flow {
+        $fields
+        Future<void> ask(BuildContext page) => showAppDialog<void>(
+          context: page,
+          builder: (_) => AskDialog(onSave: () => $use),
+        );
+      }
+    ''';
+    int uses(Map<String, String> sources) =>
+        openTasksThroughThePage(sources).values.fold(0, (n, u) => n + u.length);
+    expect(uses({'a.dart': flow('Flow(this._ref); final WidgetRef _ref;', '_ref.read(p).save()')}), 1);
+    expect(uses({'a.dart': flow('Flow(this.at);\n final ({WidgetRef ref, String id}) at;', 'at.ref.read(p).save()')}), 1);
+    expect(uses({'a.dart': flow('Flow(this._page);\n final State _page;', '_page.context.push(there)')}), 1);
+    const scope = 'class Scope {\n Scope(this.ref);\n final WidgetRef ref;\n}';
+    expect(uses({'s.dart': scope, 'a.dart': flow('Flow(this.at);\n final Scope at;', 'at.save()')}), 1);
+    const function = '''
+      Future<void> open(BuildContext context, Scope scope) => showAppSheet<void>(
+        context: context,
+        builder: (context) => AskSheet(names: scope.names),
+      );
+    ''';
+    expect(uses({'s.dart': scope, 'a.dart': function}), 1);
+  });
+
+  test('the count leaves out what is read before, what runs after, and an object the open task made', () {
+    const before = '''
+      class Flow {
+        Flow(this.context, this.ref);
+        final BuildContext context;
+        final WidgetRef ref;
+        Future<void> ask() async {
+          final name = ref.read(p).name;
+          final go = await showAppDialog<bool>(
+            context: context,
+            builder: (context) => Consumer(builder: (context, ref, _) => Text(ref.watch(q) + name)),
+          );
+          if (go == true && context.mounted) await ref.read(p).save();
+        }
+      }
+    ''';
+    const made = '''
+      Future<void> open(BuildContext context) =>
+          showAppSheet<void>(context: context, builder: (_) => const PlaceSheet());
+      class PlaceSheet extends ConsumerStatefulWidget {}
+      class PlaceSheetState extends ConsumerState<PlaceSheet> {
+        Booking get _booking => Booking(context, ref);
+      }
+    ''';
+    const booking = '''
+      class Booking {
+        Booking(this.context, this.ref);
+        final BuildContext context;
+        final WidgetRef ref;
+        Future<void> ask() => showAppDialog<void>(context: context, builder: (_) => Ask(onSave: () => ref.read(p)));
+      }
+    ''';
+    expect(openTasksThroughThePage({'a.dart': before}), isEmpty);
+    expect(openTasksThroughThePage({'a.dart': booking, 'b.dart': made}), isEmpty);
+    expect(openTasksThroughThePage({'a.dart': booking, 'b.dart': 'void f() => Booking(c, r).ask();'}), hasLength(1));
   });
 
   test('#4910 the count sees a page ref and not the sheet\'s own', () {
