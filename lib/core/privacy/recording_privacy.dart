@@ -153,6 +153,52 @@ String recordingName(String key, String real) =>
 String recordingTown(String key, String real) =>
     real.trim().isEmpty ? '' : recordingPersonFor(key).city;
 
+/// The invented account number of the person [recordingName] invents for [key], or '' when there was none. `XX` is no
+/// country, so no bank holds it.
+String recordingAccount(String key, String real) => real.trim().isEmpty
+    ? ''
+    : 'XX00${'${_fnv1a(key, 8) % 100000000}'.padLeft(8, '0')}${'${_fnv1a(key, 9) % 100000000}'.padLeft(8, '0')}';
+
+/// What stands for the free text [real] of a payment: an invented reference in no language, the same one every time.
+/// The text is replaced whole, because a name may stand anywhere in it; an empty text stays empty.
+String recordingReference(String real) {
+  if (real.trim().isEmpty) return '';
+  String part(int salt) => '${_fnv1a(real.trim(), salt) % 10000}'.padLeft(4, '0');
+  return 'REF ${part(10)}-${part(11)}';
+}
+
+/// Where the record [key] is reached, invented as [recordingIdentity] invents it, for a record that is no profile; an
+/// absent field stays empty.
+PersonalInfo recordingContact(
+  String key, {
+  String street = '',
+  String postalCode = '',
+  String phone = '',
+  String email = '',
+}) => recordingIdentity(
+  key,
+  PersonalInfo(
+    street: street,
+    postalCode: postalCode,
+    phone: phone,
+    email: email,
+  ),
+);
+
+/// The first and the last name of the person [key], invented as [recordingIdentity] invents them; a record without
+/// either, such as a company, gets none.
+({String firstName, String lastName}) recordingFullName(String key, {required String firstName, required String lastName}) {
+  final shown = recordingIdentity(key, PersonalInfo(firstName: firstName, lastName: lastName));
+  return (firstName: shown.firstName, lastName: shown.lastName);
+}
+
+/// The numbers a public register knows the record [key] by, invented as [recordingIdentity] invents them; an absent one
+/// stays empty.
+({String vatId, String legalId}) recordingRegistration(String key, {required String vatId, required String legalId}) {
+  final shown = recordingIdentity(key, PersonalInfo(vatId: vatId, legalId: legalId));
+  return (vatId: shown.vatId, legalId: shown.legalId);
+}
+
 /// [real], with every field that identifies a human replaced.
 ///
 /// The fields kept are the ones that describe the DOCUMENT rather than

@@ -139,9 +139,12 @@ void main() {
     final container = ProviderContainer(overrides: [
       recordingPrivacyProvider.overrideWithValue(true),
       bankStatementRepositoryProvider.overrideWithValue(_Bank()),
+      invoicesProvider.overrideWith((ref) async => const []),
+      invoiceMatchesProvider.overrideWith((ref) async => const {}),
     ]);
     addTearDown(container.dispose);
-    final lines = await container.read(bankStatementLinesProvider('s1').future);
+    final work = await container.read(bankWorkListProvider('s1').future);
+    final lines = [for (final i in work.items) i.line];
     expect(lines[2].paymentMemberName, isEmpty);
     expect(lines[2].declaredCandidates.single.payer, recordingName('member-of-p2', _offered));
     expect(lines[1].declaredPayment!.invoiceNumbers, ['2026-001']);

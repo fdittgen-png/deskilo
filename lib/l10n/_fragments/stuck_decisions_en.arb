@@ -1,0 +1,106 @@
+{
+  "stuckChargesLine": "{count, plural, one{1 charge for {name}, {amount}, was never booked} other{{count} charges for {name}, {amount}, were never booked}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{1 payment from {name}, {amount}, was never booked} other{{count} payments from {name}, {amount}, were never booked}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, one{Book it} other{Book them}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, one{Drop it} other{Drop them}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Booked for {name}.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Dropped. Nothing was booked for {name}.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Nothing was changed. Try again.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "planBookedForDone": "Reserved for {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "registerPaymentDoneNoAccount": "Payment registered.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{1 request still waits} other{{count} requests still wait}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{1 request still waits} other{{count} requests still wait}} for {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  }
+}

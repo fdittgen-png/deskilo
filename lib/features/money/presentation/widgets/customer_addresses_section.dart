@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -17,6 +18,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/customer_address.dart';
 import '../../providers/customer_address_providers.dart';
 import '../../providers/customer_contact_providers.dart' show CustomerKey;
+import '../../providers/recorded_billing_customers.dart';
 import 'customer_address_sheet.dart';
 
 /// The addresses of [customer]; with [canManage] the doors to add, change and archive them.
@@ -52,8 +54,9 @@ class CustomerAddressesSection extends ConsumerWidget {
   }
 
   /// One address; with [canManage] its editor and its archive.
-  Widget _tile(BuildContext context, WidgetRef ref, CustomerAddress address) {
+  Widget _tile(BuildContext context, WidgetRef ref, CustomerAddress read) {
     final l10n = context.l10n;
+    final address = ref.watch(recordingPrivacyProvider) ? recordingCustomerAddress(read) : read;
     return ListTile(
       key: ValueKey('customer-address-${address.id}'),
       contentPadding: EdgeInsets.zero,

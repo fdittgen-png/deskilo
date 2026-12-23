@@ -320,6 +320,7 @@ You want to book a place on a member's behalf. Administrators can pick the membe
 
 **Good to know**
 
+- For a person without an account the button says **Reserve**: they cannot confirm, so the booking stands at once and a message says who it is reserved for.
 - The member has to accept before the booking exists. They find the request on their Calendar and in their notifications.
 - A booking made for someone else is never checked in and cannot repeat.
 - The **Book for** field only appears if the owner lets administrators book for members. For a whole level, the owner decides who may assign it.

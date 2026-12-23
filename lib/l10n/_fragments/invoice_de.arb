@@ -1166,7 +1166,7 @@
   "wizardTodoNone": "Nichts mehr offen.",
   "wizardWhoValidators": "Prüfer",
   "registerPaymentTitle": "Zahlung erfassen",
-  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie, oder die Prüfer, wenn die Person kein Konto hat; dann kann sie einer Rechnung zugeordnet werden.",
+  "registerPaymentHint": "Eine Zahlung, die beim Workspace eingegangen ist — das Mitglied bestätigt sie; für eine Person ohne Konto wird sie sofort gebucht, außer eine Ihrer Regeln verlangt die Zustimmung einer anderen Person. Dann kann sie einer Rechnung zugeordnet werden.",
   "registerPaymentMember": "Mitglied",
   "registerPaymentAmount": "Betrag",
   "registerPaymentMethod": "Zahlungsart",

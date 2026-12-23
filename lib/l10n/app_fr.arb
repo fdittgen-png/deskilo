@@ -19469,6 +19469,15 @@
   "planAvailabilityLoading": "Vérification des jours d’ouverture…",
   "planBaseFeeLabel": "Forfait mensuel",
   "planBookForLabel": "Réserver pour",
+  "planBookedForDone": "Réservé pour {name}.",
+  "@planBookedForDone": {
+    "description": "snackbar after booking for a person without an account: the booking stands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planBookedForPending": "Envoyé à {name} pour confirmation.",
   "planCancelReservationButton": "Annuler la réservation",
   "planCappedByNext": "La place est réservée à partir de {time}.",
@@ -22058,7 +22067,11 @@
   "registerPaymentAmount": "Montant",
   "registerPaymentDate": "Payé le",
   "registerPaymentDone": "Paiement enregistré — le membre le confirme de son côté.",
-  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme, ou les valideurs si la personne n'a pas de compte ; il peut ensuite être rapproché d'une facture.",
+  "registerPaymentDoneNoAccount": "Paiement enregistré.",
+  "@registerPaymentDoneNoAccount": {
+    "description": "after registering a payment for a person without an account"
+  },
+  "registerPaymentHint": "Un paiement arrivé à l'espace — le membre le confirme ; pour une personne sans compte, il est comptabilisé aussitôt, sauf si une de vos règles demande l'accord de quelqu'un d'autre. Il peut ensuite être rapproché d'une facture.",
   "registerPaymentMember": "Membre",
   "registerPaymentMethod": "Moyen",
   "registerPaymentSubmit": "Enregistrer",
@@ -29776,6 +29789,97 @@
   "stockWhereIsTransit": "En route",
   "stockWhereIsTransitLine": "De {from} à {to}",
   "stockWhereIsWentOut": "{quantity} en sortie",
+  "stuckChargesLine": "{count, plural, one{{count} prestation pour {name}, {amount}, n’a jamais été comptabilisée} other{{count} prestations pour {name}, {amount}, n’ont jamais été comptabilisées}}",
+  "@stuckChargesLine": {
+    "description": "members: how many charges for a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsBook": "{count, plural, =0{Tout comptabiliser} one{Comptabiliser} other{Tout comptabiliser}}",
+  "@stuckDecisionsBook": {
+    "description": "members: button, books what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsBooked": "Comptabilisé pour {name}.",
+  "@stuckDecisionsBooked": {
+    "description": "members: after booking what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsDrop": "{count, plural, =0{Tout abandonner} one{Abandonner} other{Tout abandonner}}",
+  "@stuckDecisionsDrop": {
+    "description": "members: button, drops what was never booked for one person",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsDropped": "Abandonné. Rien n’a été comptabilisé pour {name}.",
+  "@stuckDecisionsDropped": {
+    "description": "members: after dropping what was never booked for a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckDecisionsNotDone": "Rien n’a changé. Réessayez.",
+  "@stuckDecisionsNotDone": {
+    "description": "members: what was never booked could not be booked or dropped"
+  },
+  "stuckDecisionsStayed": "{count, plural, one{{count} demande attend encore} other{{count} demandes attendent encore}}.",
+  "@stuckDecisionsStayed": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait for an answer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stuckDecisionsStayedFor": "{count, plural, one{{count} demande attend encore} other{{count} demandes attendent encore}} {names}.",
+  "@stuckDecisionsStayedFor": {
+    "description": "members: after booking or dropping, how many charges and payments of the person still wait, and for whom; the names arrive joined by commas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "stuckPaymentsLine": "{count, plural, one{{count} paiement de {name}, {amount}, n’a jamais été comptabilisé} other{{count} paiements de {name}, {amount}, n’ont jamais été comptabilisés}}",
+  "@stuckPaymentsLine": {
+    "description": "members: how many payments of a person without an account were never booked, and their amount, which arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "subprocessAttendance": "Présence et utilisation",
   "subprocessAttendanceDesc": "Enregistrer la présence et clôturer les pointages en fin de journée.",
   "subprocessAvailability": "Jours et heures d’ouverture",

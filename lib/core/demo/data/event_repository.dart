@@ -178,16 +178,7 @@ class FakeEventRepository implements EventRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
-    decisions.add(
-      EventDecision(
-        id: 'dec-${_nextDecisionId++}',
-        eventId: eventId,
-        memberId: respondingMemberId,
-        accept: accept,
-        decidedBySystem: false,
-        decidedAt: _clock(),
-      ),
-    );
+    _addDecision(eventId, respondingMemberId, accept: accept);
     if (alone) _recordAlone(event, accept: accept);
     if (!accept) {
       events[i] = event.copyWith(
@@ -208,6 +199,18 @@ class FakeEventRepository implements EventRepository {
       await onDecided?.call(events[i], accepted: true);
     }
   }
+
+  /// Puts the answer of [memberId] to [eventId] on record.
+  void _addDecision(String eventId, String memberId, {required bool accept}) => decisions.add(
+    EventDecision(
+      id: 'dec-${_nextDecisionId++}',
+      eventId: eventId,
+      memberId: memberId,
+      accept: accept,
+      decidedBySystem: false,
+      decidedAt: _clock(),
+    ),
+  );
 
   /// Files the entry of [event], which the owner who asked decided alone. The
   /// amount is said only where everybody who reads such entries may read that
@@ -233,6 +236,101 @@ class FakeEventRepository implements EventRepository {
       ?.call()
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
+
+  /// Files [event], a charge or payment just recorded; for a person without an account it stands at once where it may.
+  Future<void> record(WorkspaceEvent event) async {
+    events.add(event);
+    await settleRecorded(event.id);
+  }
+
+  /// As settle_recorded_event: confirms the charge or payment [eventId] just recorded for a person without an account,
+  /// unless the business has a rule for it that does not let whoever recorded it decide alone. Their yes is on record.
+  Future<void> settleRecorded(String eventId) async {
+    final event = events[_at(eventId)];
+    if (!event.isPending || !_rules.settlesWhenRecorded(event)) return;
+    _addDecision(eventId, event.actorMemberId, accept: true);
+    await _confirm(event);
+    if (_rules.hasRule(event)) _recordAlone(event, accept: true);
+  }
+
+  /// Confirms [event] and lets the other stores follow.
+  Future<void> _confirm(WorkspaceEvent event) async {
+    final i = _at(event.id);
+    events[i] = event.copyWith(status: EventStatus.confirmed, decidedAt: _clock());
+    await onDecided?.call(events[i], accepted: true);
+  }
+
+  /// The waiting requests of [memberId] nobody else is going to answer, which the signed-in member may decide.
+  List<WorkspaceEvent> _stuckOf(String memberId) {
+    final me = _reader;
+    if (me == null) return const [];
+    return [
+      for (final e in events)
+        if (e.isPending && e.subjectMemberId == memberId && _rules.isStuck(e) && _rules.mayDecide(e, me.member.id)) e,
+    ];
+  }
+
+  /// What stuck_decisions_v1 answers for [waiting], the requests of [memberId].
+  static StuckDecision _stuck(String memberId, List<WorkspaceEvent> waiting) {
+    final charges = waiting.where((e) => e.type == EventType.serviceCharge);
+    final payments = waiting.where((e) => e.type == EventType.payment);
+    int sum(Iterable<WorkspaceEvent> of) => of.fold(0, (total, e) => total + (e.payloadAmountMinor ?? 0));
+    return StuckDecision(
+      memberId: memberId,
+      charges: charges.length,
+      chargesMinor: sum(charges),
+      payments: payments.length,
+      paymentsMinor: sum(payments),
+      revision: [for (final e in waiting) '${e.id}:${e.payloadAmountMinor}'].join(','),
+    );
+  }
+
+  @override
+  Future<List<StuckDecision>> fetchStuckDecisions(String workspaceId) async => [
+    for (final id in {for (final e in events) e.subjectMemberId})
+      if (_stuckOf(id) case final waiting when waiting.isNotEmpty) _stuck(id, waiting),
+  ];
+
+  /// The settlements done, by their request id.
+  final _settled = <String, StuckSettlement>{};
+
+  @override
+  Future<StuckSettlement> settleStuckDecision(
+    String workspaceId,
+    StuckDecision seen, {
+    required bool book,
+    required String requestId,
+  }) async {
+    if (_settled[requestId] case final done?) return done;
+    final waiting = _stuckOf(seen.memberId);
+    if (waiting.isEmpty || _stuck(seen.memberId, waiting).revision != seen.revision) {
+      throw _refused(DkCode.dk409, 'what waits for this person changed since it was read');
+    }
+    for (final event in waiting) {
+      final decided = decisions.any((d) => d.eventId == event.id && d.memberId == respondingMemberId);
+      if (!decided) {
+        await respond(event.id, accept: book);
+      } else if (book && _rules.hasItsYeses(event)) {
+        await _confirm(event);
+      }
+    }
+    final stayed = [
+      for (final e in events)
+        if (e.isPending &&
+            e.subjectMemberId == seen.memberId &&
+            (e.type == EventType.payment || e.type == EventType.serviceCharge) &&
+            _mayRead(e))
+          e,
+    ];
+    return _settled[requestId] = StuckSettlement(
+      settled: waiting.where((e) => !events[_at(e.id)].isPending).length,
+      stayed: stayed.length,
+      waitsFor: <String>{
+        if (_reader case final me?)
+          for (final e in stayed) ..._rules.waits(e, me).waits.who,
+      }.toList(),
+    );
+  }
 
   /// The request each withdrawal was asked for, by its request id.
   final _withdrawals = <String, String>{};
@@ -538,9 +636,43 @@ class _RequestRules {
 
   Member? _member(String id) => people.where((p) => p.member.id == id).firstOrNull?.member;
 
-  /// Whether the person [e] is about has the say on it. A payment for somebody without a login is the rule's to decide.
+  /// Whether the person [e] is about has the say on it: only with a login. Without one the rule decides alone.
   bool _subjectDecides(WorkspaceEvent e) =>
-      e.subjectDecides && !(e.type == EventType.payment && (_member(e.subjectMemberId)?.isManaged ?? false));
+      e.subjectDecides && !(_member(e.subjectMemberId)?.isManaged ?? false);
+
+  /// Whether the business has a rule for requests like [e].
+  bool hasRule(WorkspaceEvent e) => policies.any((p) => p.eventType == e.type.dbName || p.eventType == null);
+
+  /// Whether nobody but whoever recorded the charge or payment [e] has to decide it, as recorded_event_settles.
+  bool settlesWhenRecorded(WorkspaceEvent e) =>
+      (e.type == EventType.payment || e.type == EventType.serviceCharge) &&
+      (_member(e.subjectMemberId)?.isManaged ?? false) &&
+      (!hasRule(e) || alone(e, e.actorMemberId));
+
+  /// Whether the waiting charge or payment [e] of a person without a login waits for nobody: whoever recorded it decides
+  /// it, or it has every yes the rule asks for.
+  bool isStuck(WorkspaceEvent e) {
+    if (settlesWhenRecorded(e)) return true;
+    if (e.type != EventType.payment && e.type != EventType.serviceCharge) return false;
+    if (!(_member(e.subjectMemberId)?.isManaged ?? false)) return false;
+    return hasItsYeses(e);
+  }
+
+  /// Whether the answers given to [e] are all its rule asks for, as request_has_its_yeses.
+  bool hasItsYeses(WorkspaceEvent e) {
+    final rule = _rule(e);
+    final yes = {for (final d in decisions) if (d.eventId == e.id && d.accept) d.memberId};
+    return yes.length >= (rule.requiredCount < 1 ? 1 : rule.requiredCount) &&
+        (!rule.ownerRequired || yes.any((id) => id != null && (_member(id)?.isOwner ?? false)));
+  }
+
+  /// Whether [memberId] may decide [e]: among its deciders, or the owner who asked and decides alone or by the rule.
+  bool mayDecide(WorkspaceEvent e, String memberId) =>
+      deciders(e).contains(memberId) ||
+      alone(e, memberId) ||
+      (e.actorMemberId == memberId &&
+          _rule(e).ownerMaySelfValidate &&
+          (_member(memberId)?.isOwner ?? false));
 
   /// Whether [e] waits for the person it is about although they are not active: they have the say and a login, and have
   /// not answered.

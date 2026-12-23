@@ -157,6 +157,9 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     });
     final entry = (amountMinor: cents, method: _method, paidOn: paidOn, note: _note.text.trim());
     final record = widget.target?.record;
+    // somebody without an account is not said to confirm it
+    final noAccount = widget.target == null &&
+        ref.read(membersWithoutAccountProvider).contains(memberId);
     String? refused;
     // The month a payment belongs to is the decision, and it lives in
     // application/record_payment.dart — not in this widget (#1449).
@@ -194,7 +197,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
     Navigator.of(context).pop(true);
     AppSnack.success(
       context,
-      l10n.registerPaymentDone,
+      noAccount ? l10n.registerPaymentDoneNoAccount : l10n.registerPaymentDone,
     );
   }
 
