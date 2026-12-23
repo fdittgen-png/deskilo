@@ -1,78 +1,33 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3550 — the Demo's kinds of business: the rows 0703 seeds (and 0834's
-// freelancer), with the profiles 0709 and 0834 give them. The kind is kept in the Demo's settings, as the
-// server keeps it in the registry.
+// #3550 — the Demo's kinds of business, with the profiles the server's newest migration gives them
+// (business_kind_profiles.g.dart). The kind is kept in the Demo's settings, as the server keeps it in the registry.
 import '../../../features/workspace/domain/business_kind.dart';
 import '../../../features/workspace/domain/business_profile.dart';
 import '../../settings/settings.dart';
+import 'business_kind_profiles.g.dart';
 
-/// The profile of a kind without places (#3863: the Demo practice is
-/// seeded with it).
-const demoNoPlacesProfile = {
-  'placeBooking': false,
-  'moneyTab': true,
-  'services': true,
-  'invoicing': true,
-  'onlinePayments': true,
-  'messagesHub': true,
-  'publicListings': true,
-};
-
-/// #4365 — the shop's profile: the stock, the catalogue and the purchases, no places, no provider, no public page.
-const demoShopProfile = {
-  'placeBooking': false,
-  'moneyTab': true,
-  'services': true,
-  'invoicing': true,
-  'purchases': true,
-  'purchaseOrders': true,
-  'stockManagement': true,
-  'stockReceiving': true,
-  'stockTakeOut': true,
-  'stockLots': true,
-  'stockReorder': true,
-  'stockItemGroups': true,
-  'stockScanning': true,
-  // #4954 -- the shop sells at its till: the receipts and the till sessions, over the standalone invoicing they need
-  'standaloneInvoicing': true,
-  'counterReceipts': true,
-  'counterTillSessions': true,
-};
-
-/// #3641 — the profile of a studio, a practice and a salon, as 1065 and 1073 give it on the server: no places, the
-/// sessions given of their services and the passes that pay for them. The Demo studio is configured through it.
-const _sessionKindProfile = {...demoNoPlacesProfile, 'sessions': true, 'sessionPasses': true};
-
-/// #4168 — the freelancer's profile: the money side of a one-person service
-/// business, no places, no provider, no messages, no public page.
-const demoFreelancerProfile = {
-  'placeBooking': false,
-  'moneyTab': true,
-  'services': true,
-  'invoicing': true,
-  'billingCustomers': true,
-  'customerQuotes': true,
-  'standaloneInvoicing': true,
-  'serviceFulfilment': true,
-  'purchases': true,
+/// Where each kind stands in the list an owner chooses from.
+const _sortOrders = {
+  'coworking': 10,
+  'studio': 20,
+  'practice': 30,
+  'salon': 40,
+  'freelancer': 45,
+  'shop': 47,
+  'service': 50,
 };
 
 /// The Demo's kinds, as [DemoBusinessKindRepository.kinds] answers them.
-const _kinds = [
-  // #4619 switching back to coworking restores the places
-  BusinessKind(code: 'coworking', sortOrder: 10, profile: {'placeBooking': true}),
-  BusinessKind(code: 'studio', sortOrder: 20, profile: _sessionKindProfile),
-  BusinessKind(code: 'practice', sortOrder: 30, profile: _sessionKindProfile),
-  BusinessKind(code: 'salon', sortOrder: 40, profile: _sessionKindProfile),
-  BusinessKind(code: 'freelancer', sortOrder: 45, profile: demoFreelancerProfile),
-  BusinessKind(code: 'shop', sortOrder: 47, profile: demoShopProfile),
-  BusinessKind(code: 'service', sortOrder: 50, profile: demoNoPlacesProfile),
+final List<BusinessKind> _kinds = [
+  for (final MapEntry(key: code, value: sortOrder) in _sortOrders.entries)
+    BusinessKind(code: code, sortOrder: sortOrder, profile: demoKindProfile(code)),
 ];
 
-/// The profile the Demo's kind [code] proposes: a Demo business set up as that kind is made with it (#3641).
-Map<String, bool> demoKindProfile(String code) => _kinds.firstWhere((k) => k.code == code).profile;
+/// The profile the Demo's kind [code] proposes, the server's own: a Demo business set up as that kind is made with it.
+Map<String, bool> demoKindProfile(String code) => businessKindProfiles[code]!;
 
+/// The kinds of business in the Demo: read from the generated profiles, chosen into the Demo's settings.
 class DemoBusinessKindRepository implements BusinessKindRepository {
   const DemoBusinessKindRepository(this._settings);
 

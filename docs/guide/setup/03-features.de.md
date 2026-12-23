@@ -433,7 +433,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 
 | Funktion | Was sie Mitgliedern bringt | Was sie braucht | Wer richtet sie ein |
 |---|---|---|---|
-| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung. | Mindestens ein Standort | Inhaber |
+| **Standorte** | Mehrere Adressen, jede mit eigener Registrierung, mit oder ohne Plätze. | Mindestens ein Standort | Inhaber |
 | **Räume mit Historie löschen** | Inhaber können einen Platz löschen, der vergangene Buchungen hat. | | Niemand |
 | **Admins können Plätze sperren** | Plätze, die für Wartung als nicht buchbar markiert sind. | | Inhaber |
 | **Arbeitszeiten** | Der Arbeitstag und die Buchung auf genaue Uhrzeiten. | | Inhaber |
