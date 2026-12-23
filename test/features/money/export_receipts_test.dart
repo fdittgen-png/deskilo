@@ -100,9 +100,6 @@ PostingBook _book() {
     BookRole.bank: '512',
     BookRole.revenue: '706',
     BookRole.vatOutput: '44571',
-    BookRole.writeOff: '654',
-    BookRole.expenses: '625',
-    BookRole.vatPending: '44574',
   };
   return PostingBook(
     issuerSiteId: 'site',
@@ -116,8 +113,7 @@ PostingBook _book() {
           name: code,
           type: switch (code) {
             '706' => AccountType.income,
-            '44571' || '44574' => AccountType.liability,
-            '625' || '654' => AccountType.expense,
+            '44571' => AccountType.liability,
             _ => AccountType.asset,
           },
           isPosting: true,
@@ -140,26 +136,9 @@ PostingBook _book() {
   );
 }
 
-/// The entries the book's rules post, in the order of the server: by day, then by journal and by document.
-List<Posting> _entries(
-  Map<String, InvoiceMatch> matches,
-  List<Invoice> invoices,
-) =>
-    [
-      ...postingsOf(
-        invoices: invoices,
-        matches: matches,
-        book: _book(),
-        groupOf: (_) => 'standard',
-      ).postings,
-    ]..sort((a, b) {
-      final byDay = a.date.compareTo(b.date);
-      if (byDay != 0) return byDay;
-      final byJournal = a.journal.index.compareTo(b.journal.index);
-      return byJournal != 0
-          ? byJournal
-          : a.documentNumber.compareTo(b.documentNumber);
-    });
+/// The entries the book's rules post for [invoices].
+List<Posting> _entries(Map<String, InvoiceMatch> matches, List<Invoice> invoices) =>
+    postingsOf(invoices: invoices, matches: matches, book: _book(), groupOf: (_) => 'standard').postings;
 
 final _b = _invoice('INV-B', 10000);
 
@@ -484,6 +463,26 @@ void main() {
       'INV-B-P',
       'INV-B-P2',
       'INV-B-P3',
+    ]);
+  });
+
+  test('two months closed with a first payment each give every entry its own number', () {
+    // Both closed months tell their payment as the first; [last] is the number of the one after them.
+    List<List<String>> numbers(int last) {
+      final closed = {
+        _b.id: _paid(18000, [_receipt(6000, 11, 15), _receipt(10000, 12, 6), _receipt(2000, 12, 20, part: last)]),
+      };
+      return [_fecNumbers(_fec(closed, [_b])), _saftNumbers(_saft(closed, [_b]))];
+    }
+
+    expect(numbers(3), [
+      ['BQ-INV-B-P', 'BQ-INV-B-P2', 'BQ-INV-B-P3'],
+      ['INV-B-P', 'INV-B-P2', 'INV-B-P3'],
+    ]);
+    // The second number is taken, so the doubled one gets the next that is free.
+    expect(numbers(2), [
+      ['BQ-INV-B-P', 'BQ-INV-B-P3', 'BQ-INV-B-P2'],
+      ['INV-B-P', 'INV-B-P3', 'INV-B-P2'],
     ]);
   });
 }

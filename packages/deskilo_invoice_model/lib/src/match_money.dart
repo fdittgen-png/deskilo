@@ -37,11 +37,37 @@ List<MoneyMove> moneyMovesOf(Invoice invoice, InvoiceMatch? match) {
     ];
   }
   if (match.receipts case final receipts?) {
-    return [for (final r in receipts) (cents: r.cents, on: r.day, out: false, part: r.part, receipt: r)];
+    final parts = _partsOf(receipts);
+    return [
+      for (final (n, r) in receipts.indexed) (cents: r.cents, on: r.day, out: false, part: parts[n], receipt: r),
+    ];
   }
   final received = match.paidCents - match.keptCreditCents;
   if (match.keptCreditCents != 0 && received <= 0) return const [];
   return [(cents: received, on: match.matchedAt, out: false, part: 1, receipt: null)];
+}
+
+/// The part of each of [receipts]. Two months closed one after the other can each hold a first payment of the same
+/// invoice: the later one takes the lowest number that no payment of the invoice has, and all others keep theirs.
+List<int> _partsOf(List<InvoiceReceipt> receipts) {
+  final used = <String, Set<int>>{};
+  for (final r in receipts) {
+    used.putIfAbsent(r.invoiceId, () => {}).add(r.part);
+  }
+  final begun = <String>{};
+  return [
+    for (final r in receipts)
+      if (r.part != 1 || begun.add(r.invoiceId)) r.part else _takeFree(used[r.invoiceId]!),
+  ];
+}
+
+/// The lowest number from 2 that is not in [used], which then holds it.
+int _takeFree(Set<int> used) {
+  var n = 2;
+  while (!used.add(n)) {
+    n++;
+  }
+  return n;
 }
 
 /// What was given up of [invoice]: the amount kept with the write-off, else all that [match] left unpaid.
