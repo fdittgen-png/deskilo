@@ -11,6 +11,7 @@ import '../core/backend/app_floor.dart';
 import '../core/backend/schema_version.dart';
 import '../core/demo/demo_reload_marker.dart';
 import '../core/demo/demo_reload_marker_provider.dart';
+import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
 import '../features/profile/providers/profile_providers.dart';
@@ -25,6 +26,7 @@ import 'not_found/not_found_page.dart';
 import 'page_routes.dart';
 import 'resume_places.dart';
 import 'route_env.dart';
+import 'route_ownership.dart' show currentPatternOf;
 import 'route_redirect.dart';
 import 'routes/accounting_export_profile_routes.dart';
 import 'routes/auth_routes.dart';
@@ -177,6 +179,7 @@ GoRouter router(Ref ref) {
     ],
   );
   ref.onDispose(router.dispose);
+  TracePlace.pattern = () => currentPatternOf(router);
   // #1650 — the continuation is spent where the person arrives, and the
   // account's places are kept from there.
   final keeper = ref.read(resumeKeeperProvider);
