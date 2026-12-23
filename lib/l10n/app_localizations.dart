@@ -37394,7 +37394,7 @@ abstract class AppLocalizations {
   /// #3349 - matching a payment that was moved to another member
   ///
   /// In en, this message translates to:
-  /// **'This payment was moved to another member, so it cannot pay this invoice. Reload and choose another.'**
+  /// **'This payment was moved to another customer, so it cannot pay this invoice. Reload and choose another.'**
   String get invoiceMatchCreditMoved;
 
   /// Overpayment resolution: credit note
@@ -37430,7 +37430,7 @@ abstract class AppLocalizations {
   /// Match dialog: overpayment hint
   ///
   /// In en, this message translates to:
-  /// **'The member paid {excess} more.'**
+  /// **'The customer paid {excess} more.'**
   String invoiceMatchOver(String excess);
 
   /// Open card chip while the quorum decides
@@ -37454,7 +37454,7 @@ abstract class AppLocalizations {
   /// Match dialog: underpayment hint
   ///
   /// In en, this message translates to:
-  /// **'The member paid {missing} less — accepting requires a note.'**
+  /// **'The customer paid {missing} less — accepting requires a note.'**
   String invoiceMatchUnder(String missing);
 
   /// Snackbar after a successful match
@@ -38320,6 +38320,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What happened'**
   String get invoicePageWhatHappened;
+
+  /// The label of the amount the customer paid
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get invoicePaymentAmount;
+
+  /// What the entered amount leads to: the customer paid more than was due; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays as a credit of the customer'**
+  String invoicePaymentCredit(String amount);
+
+  /// The label of the day the money was received
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get invoicePaymentDay;
+
+  /// Under the day: it is empty or has not come yet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day up to today.'**
+  String get invoicePaymentDayRange;
+
+  /// What the entered amount leads to: a part of the invoice stays due; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} stays due'**
+  String invoicePaymentLeaves(String amount);
+
+  /// The label of the optional note of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get invoicePaymentNote;
+
+  /// What the entered amount leads to: nothing stays due
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is paid'**
+  String get invoicePaymentPaysAll;
+
+  /// The invoice page's main button, and the button of the match dialog when no payment is there to match: record that this invoice was paid
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received'**
+  String get invoicePaymentReceived;
+
+  /// The message after a payment was booked, followed by what it led to
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get invoicePaymentRecorded;
+
+  /// A payment was refused and no known reason applies; followed by how to report it
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded.'**
+  String get invoicePaymentRefused;
+
+  /// The title of the form that records a payment on an invoice; number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received on {number}'**
+  String invoicePaymentTitle(String number);
+
+  /// The answer to a recorded payment got lost; the form keeps what was sent
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so this payment may already be recorded. Save it again as it is: it is recorded only once.'**
+  String get invoicePaymentUnknown;
+
+  /// The message after a payment was recorded that a second person decides
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is recorded and waits: a second person must still confirm it.'**
+  String get invoicePaymentWaits;
+
+  /// The title over the ways a customer can have paid (cash, card, cheque)
+  ///
+  /// In en, this message translates to:
+  /// **'How it was paid'**
+  String get invoicePaymentWay;
 
   /// PDF annex: ledger movements table title
   ///
@@ -53621,6 +53705,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cash'**
   String get paymentMethodCash;
+
+  /// Payment-method chip/label: a cheque handed over or sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get paymentMethodCheque;
 
   /// Payment-method chip/label: Lydia — brand name, identical in every locale (#192).
   ///
@@ -97638,7 +97728,7 @@ abstract class AppLocalizations {
   /// Shown as a text in wizard steps payments (money).
   ///
   /// In en, this message translates to:
-  /// **'A member with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.'**
+  /// **'A customer with several open invoices can pay ONE; a partly paid invoice can have its remainder written off; a credit note is refunded. Each goes through validation.'**
   String get wizardCloseHint;
 
   /// Shown as a text in wizard steps payments (money).
@@ -97692,7 +97782,7 @@ abstract class AppLocalizations {
   /// Shown as a text in wizard steps payments (money).
   ///
   /// In en, this message translates to:
-  /// **'An invoice is paid once a real payment is matched to it. Rows with credit on the member\'s account are ready.'**
+  /// **'An invoice is paid once a real payment is matched to it. Rows with credit on the customer\'s account are ready.'**
   String get wizardMatchHint;
 
   /// Shown as a text in wizard steps payments (money).

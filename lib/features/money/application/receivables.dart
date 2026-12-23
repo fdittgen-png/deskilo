@@ -144,8 +144,8 @@ class Receivable {
   /// leave the invoice to the owner ("Set a due date").
   final bool dueDateSet;
 
-  /// The customer said they paid (a pending payment event they recorded);
-  /// another administrator confirms it or says it was not received.
+  /// The customer said they paid (a pending payment event they recorded), and
+  /// the person reading confirms it or says it was not received.
   final bool paymentDeclared;
 
   /// That declaration's event, which Confirm and Not received decide.
@@ -161,7 +161,8 @@ class Receivable {
   /// this invoice: the issuer matches it.
   final bool paymentToMatch;
 
-  /// A match or a write-off waits for its second approval (its quorum).
+  /// A payment, a match or a write-off waits for a second person, and the
+  /// person reading is not the one asked for it here.
   final bool awaitingSecondApproval;
 
   /// #4959 -- its payment was matched under a resolution this app does not know: what it still owes is not known, so
@@ -373,6 +374,9 @@ enum InvoiceAction {
   match,
   payOutRefund,
   fix,
+
+  /// A payment of the invoice is recorded on its page.
+  receivePayment,
 }
 
 /// Whether reminders go out by themselves or are shared by hand
@@ -390,7 +394,9 @@ bool reminderToShare(Receivable r, ReminderMode mode) =>
     !r.awaitingCustomerConfirmation &&
     !r.remindersExhausted;
 
-/// The one action of [r] on [today] (everything else is under "More").
+/// The one action of [r] on [today] (everything else is under "More"); the
+/// page adds the payment and the reminder to it, [pageActionsOf].
+@visibleForTesting
 InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
   final status = invoiceStatusOf(r, today);
   return switch (status.kind) {
@@ -402,6 +408,30 @@ InvoiceAction actionOf(Receivable r, DateTime today, ReminderMode mode) {
     _ when reminderToShare(r, mode) => InvoiceAction.shareReminder,
     _ => InvoiceAction.open,
   };
+}
+
+/// The buttons of [r]'s page on [today], the main one first. What came in or
+/// was refused is dealt with first; then a payment is received while something
+/// is due and none waits; the reminder comes last and only once it is late.
+/// [mayIssue] is the right to issue invoices, which records payments too.
+List<InvoiceAction> pageActionsOf(
+  Receivable r,
+  DateTime today,
+  ReminderMode mode, {
+  required bool mayIssue,
+}) {
+  final first = switch (actionOf(r, today, mode)) {
+    // The last two are placed below; an open document has no button of its own.
+    InvoiceAction.issue || InvoiceAction.open || InvoiceAction.shareReminder => null,
+    final action => action,
+  };
+  // A payment to match does not wait for anybody: another one may come in.
+  final waits = r.paymentDeclared || r.awaitingSecondApproval || r.awaitingCustomerConfirmation;
+  return [
+    ?first,
+    if (mayIssue && r.isOutstanding && r.openMinor > 0 && !waits) InvoiceAction.receivePayment,
+    if (first == null && reminderToShare(r, mode) && r.isLateOn(today)) InvoiceAction.shareReminder,
+  ];
 }
 
 /// Amounts per currency and how many invoices they come from.

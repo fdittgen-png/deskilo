@@ -24326,7 +24326,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'Ce paiement a été déplacé vers un autre membre : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.';
+      'Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.';
 
   @override
   String get invoiceMatchCreditNote => 'Créer un avoir pour l\'excédent';
@@ -24346,7 +24346,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'Le membre a payé $excess de plus.';
+    return 'Le client a payé $excess de plus.';
   }
 
   @override
@@ -24362,7 +24362,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'Le membre a payé $missing de moins — accepter exige une note.';
+    return 'Le client a payé $missing de moins — accepter exige une note.';
   }
 
   @override
@@ -24998,6 +24998,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicePageWhatHappened => 'Ce qui s’est passé';
+
+  @override
+  String get invoicePaymentAmount => 'Montant';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount reste en crédit pour le client';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Jour';
+
+  @override
+  String get invoicePaymentDayRange =>
+      'Choisissez un jour jusqu’à aujourd’hui.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return '$amount reste à payer';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Note (facultative)';
+
+  @override
+  String get invoicePaymentPaysAll => 'La facture est payée';
+
+  @override
+  String get invoicePaymentReceived => 'Paiement reçu';
+
+  @override
+  String get invoicePaymentRecorded => 'Paiement enregistré';
+
+  @override
+  String get invoicePaymentRefused => 'Le paiement n’a pas été enregistré.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Paiement reçu pour $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'La réponse n’est pas arrivée : le paiement est peut-être déjà enregistré. Enregistrez-le de nouveau tel quel : il n’est enregistré qu’une fois.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'Le paiement est enregistré et attend : une seconde personne doit encore le confirmer.';
+
+  @override
+  String get invoicePaymentWay => 'Mode de paiement';
 
   @override
   String get invoicePdfActivity => 'Mouvements & paiements';
@@ -34708,6 +34759,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paymentMethodCash => 'Espèces';
+
+  @override
+  String get paymentMethodCheque => 'Chèque';
 
   @override
   String get paymentMethodLydia => 'Lydia';
@@ -63286,7 +63340,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Un membre avec plusieurs factures ouvertes peut n\'en payer QU\'UNE ; le reste d\'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.';
+      'Un client avec plusieurs factures ouvertes peut n\'en payer QU\'UNE ; le reste d\'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.';
 
   @override
   String get wizardCloseNone => 'Rien à regrouper, abandonner ou rembourser.';
@@ -63329,7 +63383,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'Une facture est payée lorsqu\'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.';
+      'Une facture est payée lorsqu\'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.';
 
   @override
   String get wizardMatchNoCredit =>

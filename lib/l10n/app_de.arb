@@ -13306,13 +13306,13 @@
     }
   },
   "invoiceMatchAction": "Als bezahlt markieren",
-  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Mitglied zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
+  "invoiceMatchCreditMoved": "Diese Zahlung wurde einem anderen Kunden zugeordnet und kann diese Rechnung nicht begleichen. Neu laden und eine andere wählen.",
   "invoiceMatchCreditNote": "Gutschrift über den Überschuss erstellen",
   "invoiceMatchForce": "Trotzdem akzeptieren (mit Begründung)",
   "invoiceMatchNoPayments": "Keine registrierte Zahlung zum Abgleich — zuerst erfassen oder bestätigen.",
   "invoiceMatchNoteLabel": "Notiz",
   "invoiceMatchNoteRequired": "Eine Notiz ist erforderlich.",
-  "invoiceMatchOver": "Das Mitglied hat {excess} mehr gezahlt.",
+  "invoiceMatchOver": "Der Kunde hat {excess} mehr gezahlt.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13333,7 +13333,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Das Mitglied hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
+  "invoiceMatchUnder": "Der Kunde hat {missing} weniger gezahlt — Akzeptieren erfordert eine Notiz.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13816,6 +13816,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Betrag",
+  "invoicePaymentCredit": "{amount} bleibt als Guthaben des Kunden",
+  "invoicePaymentDay": "Tag",
+  "invoicePaymentDayRange": "Wählen Sie einen Tag bis heute.",
+  "invoicePaymentLeaves": "{amount} bleibt offen",
+  "invoicePaymentNote": "Notiz (optional)",
+  "invoicePaymentPaysAll": "Die Rechnung ist bezahlt",
+  "invoicePaymentReceived": "Zahlung erhalten",
+  "invoicePaymentRecorded": "Zahlung erfasst",
+  "invoicePaymentRefused": "Die Zahlung wurde nicht erfasst.",
+  "invoicePaymentTitle": "Zahlung zu {number} erhalten",
+  "invoicePaymentUnknown": "Die Antwort ist nicht angekommen, die Zahlung kann also schon erfasst sein. Speichern Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "invoicePaymentWaits": "Die Zahlung ist erfasst und wartet: Eine zweite Person muss sie noch bestätigen.",
+  "invoicePaymentWay": "Zahlungsart",
   "invoicePdfActivity": "Buchungen & Zahlungen",
   "invoicePdfAnnex": "Anhang — Details",
   "invoicePdfAttendance": "Check-ins",
@@ -18939,6 +18953,7 @@
   "paymentMethodBankTransfer": "Überweisung",
   "paymentMethodCard": "Karte",
   "paymentMethodCash": "Bar",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Sonstiges",
   "paymentMethodPaypal": "PayPal",
@@ -34826,7 +34841,7 @@
   "withdrawalsIntro": "Mitteilungen zu online gekauften Karten. Erstattungen laufen außerhalb der App; vermerken Sie hier, was mit dem Geld geschah.",
   "withdrawalsTitle": "Widerrufsmitteilungen",
   "wizardBack": "Zurück",
-  "wizardCloseHint": "Ein Mitglied mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
+  "wizardCloseHint": "Ein Kunde mit mehreren offenen Rechnungen kann EINE bezahlen; bei einer teilweise bezahlten kann der Rest abgeschrieben werden; eine Gutschrift wird erstattet. Jedes läuft über die Bestätigung.",
   "wizardCloseNone": "Nichts zusammenzufassen, abzuschreiben oder zu erstatten.",
   "wizardFinish": "Fertig",
   "wizardIssueAll": "{count, plural, one{1 Rechnung ausstellen} other{{count} Rechnungen ausstellen}}",
@@ -34863,7 +34878,7 @@
       }
     }
   },
-  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Mitgliedskonto sind bereit.",
+  "wizardMatchHint": "Eine Rechnung ist bezahlt, sobald eine echte Zahlung zugeordnet ist. Zeilen mit Guthaben auf dem Kundenkonto sind bereit.",
   "wizardMatchNoCredit": "Noch keine Zahlung auf dem Konto",
   "wizardMatchNone": "Jede Rechnung ist bezahlt oder abgeschlossen.",
   "wizardMatchPending": "Wartet auf Bestätigung",

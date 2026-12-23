@@ -24210,7 +24210,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoiceMatchCreditMoved =>
-      'Este pago se movió a otro miembro, así que no puede pagar esta factura. Recargue y elija otro.';
+      'Este pago se movió a otro cliente, así que no puede pagar esta factura. Recargue y elija otro.';
 
   @override
   String get invoiceMatchCreditNote =>
@@ -24231,7 +24231,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String invoiceMatchOver(String excess) {
-    return 'El miembro pagó $excess de más.';
+    return 'El cliente pagó $excess de más.';
   }
 
   @override
@@ -24247,7 +24247,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String invoiceMatchUnder(String missing) {
-    return 'El miembro pagó $missing de menos — aceptar requiere una nota.';
+    return 'El cliente pagó $missing de menos — aceptar requiere una nota.';
   }
 
   @override
@@ -24875,6 +24875,56 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get invoicePageWhatHappened => 'Lo que pasó';
+
+  @override
+  String get invoicePaymentAmount => 'Importe';
+
+  @override
+  String invoicePaymentCredit(String amount) {
+    return '$amount queda como saldo a favor del cliente';
+  }
+
+  @override
+  String get invoicePaymentDay => 'Día';
+
+  @override
+  String get invoicePaymentDayRange => 'Elija un día hasta hoy.';
+
+  @override
+  String invoicePaymentLeaves(String amount) {
+    return 'Quedan por pagar $amount';
+  }
+
+  @override
+  String get invoicePaymentNote => 'Nota (opcional)';
+
+  @override
+  String get invoicePaymentPaysAll => 'La factura queda pagada';
+
+  @override
+  String get invoicePaymentReceived => 'Pago recibido';
+
+  @override
+  String get invoicePaymentRecorded => 'Pago registrado';
+
+  @override
+  String get invoicePaymentRefused => 'El pago no se ha registrado.';
+
+  @override
+  String invoicePaymentTitle(String number) {
+    return 'Pago recibido de $number';
+  }
+
+  @override
+  String get invoicePaymentUnknown =>
+      'La respuesta no ha llegado: puede que el pago ya esté registrado. Guárdelo de nuevo tal como está: se registra una sola vez.';
+
+  @override
+  String get invoicePaymentWaits =>
+      'El pago está registrado y espera: una segunda persona aún debe confirmarlo.';
+
+  @override
+  String get invoicePaymentWay => 'Cómo se pagó';
 
   @override
   String get invoicePdfActivity => 'Movimientos y pagos';
@@ -34542,6 +34592,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paymentMethodCash => 'Efectivo';
+
+  @override
+  String get paymentMethodCheque => 'Cheque';
 
   @override
   String get paymentMethodLydia => 'Lydia';
@@ -62994,7 +63047,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardCloseHint =>
-      'Un socio con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.';
+      'Un cliente con varias facturas abiertas puede pagar UNA; a una factura pagada en parte se le puede anular el resto; una nota de crédito se reembolsa. Cada una pasa por la validación.';
 
   @override
   String get wizardCloseNone => 'Nada que reagrupar, anular o reembolsar.';
@@ -63037,7 +63090,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get wizardMatchHint =>
-      'Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del socio están listas.';
+      'Una factura está pagada cuando se le concilia un pago real. Las filas con crédito en la cuenta del cliente están listas.';
 
   @override
   String get wizardMatchNoCredit => 'Aún no hay pago en la cuenta';

@@ -1082,15 +1082,21 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](app:/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
+4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
+
+**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
+
+**A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
+
+**When the payment waits.** Without a validation rule for payments, a payment you record for a customer counts at once. With one, it can wait: the page then says **Waiting for the customer to confirm**, or **Waits for a second approval** when the customer has no login. The second person finds it under **Waiting for your confirmation**, see [Accept or decline a request](help:user.collaborate.accept). A payment on your own invoice waits for somebody else, who taps **Confirm payment** or **Not received** on the invoice; if you are an owner and the rule says **The owner may validate their own** and asks one person only, or nobody else can decide, it counts at once. While a payment waits, no other one can be recorded on that invoice.
 
 **Good to know**
 
 - **By e-mail** sends the invoice to the customer's contact e-mail, and **Send again** sends it once more. An e-mail the provider accepted is not proof it was read.
 - On hold, no reminder goes out until you release it.
 - A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
-- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**.
+- A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
 **See also:** [Share the reminders](help:user.invoicing.reminders) · [Match a payment received](help:user.invoicing.payments)
@@ -1134,7 +1140,7 @@ Reminders are shared by hand in your space, and some are due.
 
 **Audience:** Owner · Billing administrator
 
-A payment arrived on the account and you say which invoices it pays.
+A payment is already on the customer's account, for example from the bank statement, and you say which invoices it pays. To record money that comes in for one invoice, use **Payment received** on the invoice: see [Follow one invoice](help:user.invoicing.open).
 
 <p><img src="images/user-invoicing-payments--payment.en.jpg" width="280"></p>
 

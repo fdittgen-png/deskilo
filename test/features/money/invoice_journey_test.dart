@@ -356,6 +356,7 @@ void main() {
       Map<String, dynamic> flags = const {},
       bool hub = true,
       double width = 800,
+      bool asAnotherOwner = false,
     }) async {
       tester.view.physicalSize = Size(width, 1600);
       tester.view.devicePixelRatio = 1.0;
@@ -363,6 +364,13 @@ void main() {
       events ??= FakeEventRepository();
       final workspace =
           FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
+      // By default the customer of these invoices is who reads them.
+      if (asAnotherOwner) {
+        final customer = workspace.myMember;
+        workspace
+          ..myMember = customer.copyWith(id: 'owner-2', isOwner: true)
+          ..otherMembers.add(customer.copyWith(userId: 'user-9', isAdmin: false, isOwner: false));
+      }
       await tester.pumpWidget(
         ProviderScope(
           overrides: standardTestOverrides(
@@ -416,8 +424,7 @@ void main() {
 
     testWidgets(
         'the home: an open invoice is owed, not yet due; its page tells '
-        'the story and what is awaited, and has no main action while the '
-        'issuer has nothing to do', (tester) async {
+        'the story and what is awaited, and its one action is the payment', (tester) async {
       final money = DemoMoney();
       final id = await openInvoice(money);
       await pump(tester, money: money);
@@ -437,8 +444,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      // Nothing is expected from the issuer yet: no main action under the
-      // thumb, neither a reminder nor a match.
+      // Only a payment can come in yet: neither a reminder nor a match.
       expect(find.byKey(const ValueKey('invoice-page-remind')), findsNothing);
       expect(find.byKey(const ValueKey('invoice-page-match')), findsNothing);
       expect(
@@ -446,8 +452,9 @@ void main() {
           of: find.byKey(ValueKey('invoice-page-$id')),
           matching: find.byType(FilledButton),
         ),
-        findsNothing,
+        findsOneWidget,
       );
+      expect(find.byKey(const ValueKey('invoice-page-receive')), findsOneWidget);
     });
 
     testWidgets(
@@ -483,7 +490,8 @@ void main() {
       final id = await openInvoice(money);
       final events = FakeEventRepository()
         ..events.add(_payment(id: 'e1', status: EventStatus.pending));
-      await pump(tester, money: money, events: events);
+      // Nobody confirms the payment they declared: another owner reads it.
+      await pump(tester, money: money, events: events, asAnotherOwner: true);
       // #3587 — the owed card's To confirm in place of the strip's.
       expect(owedBucketShown(tester, 'toConfirm'), isTrue);
 
@@ -544,11 +552,15 @@ void main() {
           findsOneWidget);
       expect(find.byKey(const ValueKey('invoice-page-story')), findsOneWidget);
       expect(find.text('Reminder 1 is due'), findsOneWidget);
-      // The reminder is due, so it is the page's one main action; the PDF
-      // stays in More.
+      // The payment is the page's one main action; the reminder, which is
+      // due, comes second and the PDF stays in More.
+      expect(
+        tester.widget(find.byKey(const ValueKey('invoice-page-receive'))),
+        isA<KitActionButton>(),
+      );
       expect(
         tester.widget(find.byKey(const ValueKey('invoice-page-remind'))),
-        isA<KitActionButton>(),
+        isA<OutlinedButton>(),
       );
       expect(find.byKey(const ValueKey('invoice-page-more')), findsOneWidget);
     });

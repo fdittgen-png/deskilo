@@ -47,6 +47,7 @@
   "paymentMethodOther": "Sonstiges",
   "paymentMethodWero": "Wero",
   "paymentMethodLydia": "Lydia",
+  "paymentMethodCheque": "Scheck",
   "paymentMethodWise": "Wise",
   "moneyPaymentDateLabel": "Zahlungsdatum",
   "moneyPaymentPeriodLabel": "Gilt für",

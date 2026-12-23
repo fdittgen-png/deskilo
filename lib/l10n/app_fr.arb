@@ -13306,13 +13306,13 @@
     }
   },
   "invoiceMatchAction": "Marquer comme payée",
-  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre membre : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
+  "invoiceMatchCreditMoved": "Ce paiement a été déplacé vers un autre client : il ne peut pas régler cette facture. Rechargez et choisissez-en un autre.",
   "invoiceMatchCreditNote": "Créer un avoir pour l'excédent",
   "invoiceMatchForce": "Accepter quand même (justifier)",
   "invoiceMatchNoPayments": "Aucun paiement enregistré à rapprocher — enregistrez-le ou confirmez-le d'abord.",
   "invoiceMatchNoteLabel": "Note",
   "invoiceMatchNoteRequired": "Une note est obligatoire.",
-  "invoiceMatchOver": "Le membre a payé {excess} de plus.",
+  "invoiceMatchOver": "Le client a payé {excess} de plus.",
   "@invoiceMatchOver": {
     "placeholders": {
       "excess": {
@@ -13333,7 +13333,7 @@
       }
     }
   },
-  "invoiceMatchUnder": "Le membre a payé {missing} de moins — accepter exige une note.",
+  "invoiceMatchUnder": "Le client a payé {missing} de moins — accepter exige une note.",
   "@invoiceMatchUnder": {
     "placeholders": {
       "missing": {
@@ -13816,6 +13816,20 @@
   "@invoicePageWhatHappened": {
     "description": "#3587 R1-d the story card's label"
   },
+  "invoicePaymentAmount": "Montant",
+  "invoicePaymentCredit": "{amount} reste en crédit pour le client",
+  "invoicePaymentDay": "Jour",
+  "invoicePaymentDayRange": "Choisissez un jour jusqu’à aujourd’hui.",
+  "invoicePaymentLeaves": "{amount} reste à payer",
+  "invoicePaymentNote": "Note (facultative)",
+  "invoicePaymentPaysAll": "La facture est payée",
+  "invoicePaymentReceived": "Paiement reçu",
+  "invoicePaymentRecorded": "Paiement enregistré",
+  "invoicePaymentRefused": "Le paiement n’a pas été enregistré.",
+  "invoicePaymentTitle": "Paiement reçu pour {number}",
+  "invoicePaymentUnknown": "La réponse n’est pas arrivée : le paiement est peut-être déjà enregistré. Enregistrez-le de nouveau tel quel : il n’est enregistré qu’une fois.",
+  "invoicePaymentWaits": "Le paiement est enregistré et attend : une seconde personne doit encore le confirmer.",
+  "invoicePaymentWay": "Mode de paiement",
   "invoicePdfActivity": "Mouvements & paiements",
   "invoicePdfAnnex": "Annexe — détails",
   "invoicePdfAttendance": "Présences",
@@ -18939,6 +18953,7 @@
   "paymentMethodBankTransfer": "Virement",
   "paymentMethodCard": "Carte",
   "paymentMethodCash": "Espèces",
+  "paymentMethodCheque": "Chèque",
   "paymentMethodLydia": "Lydia",
   "paymentMethodOther": "Autre",
   "paymentMethodPaypal": "PayPal",
@@ -34826,7 +34841,7 @@
   "withdrawalsIntro": "Avis concernant des abonnements achetés en ligne. Les remboursements se font hors de l’application ; indiquez ici ce qu’est devenue la somme.",
   "withdrawalsTitle": "Avis de rétractation",
   "wizardBack": "Retour",
-  "wizardCloseHint": "Un membre avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
+  "wizardCloseHint": "Un client avec plusieurs factures ouvertes peut n'en payer QU'UNE ; le reste d'une facture partiellement payée peut être abandonné ; un avoir est remboursé. Chacun passe par la validation.",
   "wizardCloseNone": "Rien à regrouper, abandonner ou rembourser.",
   "wizardFinish": "Terminer",
   "wizardIssueAll": "{count, plural, one{Émettre {count} facture} other{Émettre {count} factures}}",
@@ -34863,7 +34878,7 @@
       }
     }
   },
-  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du membre sont prêtes.",
+  "wizardMatchHint": "Une facture est payée lorsqu'un paiement réel lui est rapproché. Les lignes avec un crédit sur le compte du client sont prêtes.",
   "wizardMatchNoCredit": "Aucun paiement sur le compte pour l'instant",
   "wizardMatchNone": "Toutes les factures sont payées ou clôturées.",
   "wizardMatchPending": "En attente de validation",
