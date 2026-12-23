@@ -60,7 +60,7 @@ class MemberPage extends ConsumerWidget {
     final member = membersAsync.settled
         ?.where((m) => m.id == memberId)
         .firstOrNull;
-    final name = shownMemberName(context, ref, memberId);
+    final name = shownMemberName(context, ref.watch(memberNamesProvider), memberId);
     if (member == null && !membersAsync.isLoading) {
       final body = EmptyState(
         icon: Icons.person_off_outlined,

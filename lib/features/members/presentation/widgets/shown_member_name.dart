@@ -7,13 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 
-/// The name the page of [memberId] shows, or null while it is still read:
-/// right after a new profile was saved, the names read before do not have it.
-/// Somebody whose name is missing or could not be read is called a member.
-String? shownMemberName(BuildContext context, WidgetRef ref, String memberId) {
-  final names = ref.watch(memberNamesProvider);
+/// The name the page of [memberId] shows, out of the [names] of the business,
+/// or null while they are still read: right after a new profile was saved, the
+/// names read before do not have it. Somebody whose name is missing or could
+/// not be read is called a member.
+String? shownMemberName(BuildContext context, AsyncValue<Map<String, String>> names, String memberId) {
   final name = (names.settled?[memberId] ?? '').trim();
   if (name.isNotEmpty) return name;
   return names.isLoading ? null : context.l10n.memberRoleMember;
