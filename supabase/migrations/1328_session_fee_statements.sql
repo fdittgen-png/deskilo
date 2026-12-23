@@ -1027,4 +1027,4 @@ grant execute on function public.session_fee_my_statements_v1(uuid) to authentic
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1327);
+select public.set_deskilo_schema_version(1328);
