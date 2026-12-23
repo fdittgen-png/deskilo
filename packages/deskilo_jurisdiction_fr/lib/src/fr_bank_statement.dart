@@ -6,12 +6,21 @@
 // bank's own label starts with a prefix naming the kind of movement (VIR INST, PRLV SEPA, IMPAYE...).
 import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart';
 
+/// Bumped in the same commit as any change of what these rules read or match.
+const frBankStatementImplementationVersion = '1';
+
 /// The bank statement conventions of France.
 class FrBankStatement extends BankStatementContribution {
   const FrBankStatement();
 
   @override
-  String get country => 'FR';
+  CapabilityDescriptor get descriptor => const CapabilityDescriptor(
+    moduleId: 'fr.bank_statement',
+    implementationVersion: frBankStatementImplementationVersion,
+    contractVersion: bankStatementContractVersion,
+    formatVersion: '1',
+    capabilityId: 'bank_statement.FR',
+  );
 
   @override
   String? ibanOfParts({
