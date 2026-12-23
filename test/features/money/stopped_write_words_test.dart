@@ -35,6 +35,7 @@ import '../../helpers/screens/invoices.dart' show seededMoney;
 
 const _tooSlow = 'The server was too slow and stopped. Nothing was saved. Try again.';
 const _stopped = PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
+const _gone = PostgrestException(message: 'terminating connection due to administrator command', code: PgCode.adminShutdown);
 
 /// Receipted acts of a server that is too slow while [slow]: it undoes everything it began.
 class _Slow extends FakeInvoiceActionCommands {
@@ -43,12 +44,15 @@ class _Slow extends FakeInvoiceActionCommands {
 
   bool slow = true;
 
+  /// What it answers while [slow].
+  PostgrestException answer = _stopped;
+
   /// The request ids received, in order.
   final sent = <String>[];
 
   void _take(String requestId) {
     sent.add(requestId);
-    if (slow) throw _stopped;
+    if (slow) throw answer;
   }
 
   @override
@@ -253,6 +257,70 @@ void main() {
     expect(actions.sent, hasLength(2));
     expect(actions.sent.last, actions.sent.first);
     expect(_key('wizard-issued-member-1'), findsOneWidget);
+  });
+
+  testWidgets('the wizard after a lost answer: a stopped next tap is still unknown, never that nothing was saved', (tester) async {
+    actions.answer = _gone;
+    await pumpApp(
+      tester,
+      const InvoicingWizardScreen(initialRun: WizardRun.startOfMonth),
+      size: const Size(800, 1600),
+      overrides: [
+        ...standardTestOverrides(money: money, invoiceActions: actions),
+      ],
+    );
+    await _frames(tester);
+    await tester.ensureVisible(_key('wizard-step-issue'));
+    await tester.tap(_key('wizard-step-issue'));
+    await _frames(tester);
+    for (final answer in [_gone, _stopped]) {
+      actions.answer = answer;
+      await tester.tap(_key('wizard-issue-all'));
+      await _frames(tester);
+      expect(_key('invoice-action-check-again'), findsOneWidget, reason: '${answer.code}: it is looked for');
+      await tester.tap(_key('invoice-action-unknown-close'));
+      await _frames(tester);
+      expect(find.textContaining('Nothing was saved'), findsNothing, reason: answer.code);
+      await tester.pump(const Duration(seconds: 10));
+      await _frames(tester);
+    }
+    expect(actions.sent, hasLength(2));
+    expect(actions.sent.last, actions.sent.first);
+  });
+
+  testWidgets('regrouping after a lost answer: a stopped next tap is still unknown, never that nothing was saved', (tester) async {
+    final first = money.invoices.single;
+    money.invoices
+      ..clear()
+      ..addAll([
+        first.copyWith(id: 'inv-a', number: 'A-1', totalCents: 3000),
+        first.copyWith(id: 'inv-b', number: 'B-1', totalCents: 2000),
+      ]);
+    await pumpAct(tester, showSettlementSheet);
+    await tester.tap(find.text('go'));
+    await _frames(tester);
+    await tester.tap(_key('settlement-member'));
+    await _frames(tester);
+    await tester.tap(find.byType(DropdownMenuItem<String>).last);
+    await _frames(tester);
+    await tester.tap(_key('settlement-pick-inv-a'));
+    await tester.tap(_key('settlement-pick-inv-b'));
+    await _frames(tester);
+    await tester.tap(_key('wizard-next'));
+    await _frames(tester);
+    for (final answer in [_gone, _stopped]) {
+      actions.answer = answer;
+      await tester.tap(_key('settlement-submit'));
+      await _frames(tester);
+      expect(_key('invoice-action-check-again'), findsOneWidget, reason: '${answer.code}: it is looked for');
+      await tester.tap(_key('invoice-action-unknown-close'));
+      await _frames(tester);
+      expect(find.textContaining('Nothing was saved'), findsNothing, reason: answer.code);
+      await tester.pump(const Duration(seconds: 10));
+      await _frames(tester);
+    }
+    expect(actions.sent, hasLength(2));
+    expect(actions.sent.last, actions.sent.first);
   });
 
   testWidgets('regrouping invoices: the sentence, the choice kept, the next tap sends the same request', (tester) async {

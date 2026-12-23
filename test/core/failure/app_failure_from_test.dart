@@ -142,6 +142,29 @@ void main() {
     expect(const CommandUnreached<int>(Defect('bug')).nothingDone, isFalse);
   });
 
+  test('a stopped attempt after an answer that did not come leaves the request unknown', () {
+    const stopped = PostgrestException(message: 'stopped', code: PgCode.queryCanceled);
+    expect(staysUnknown(stopped, earlier: true), isTrue);
+    expect(staysUnknown(stopped, earlier: false), isFalse, reason: 'the only attempt was undone');
+    expect(
+      afterUnknown(stopped, earlier: true),
+      isA<TransportFailure>()
+          .having((t) => t.nothingDone, 'nothing done', isFalse)
+          .having((t) => t.code, 'code', PgCode.queryCanceled)
+          .having((t) => t.cause, 'cause', stopped),
+    );
+    expect(afterUnknown(stopped, earlier: false), same(stopped));
+    // converted already, as an outcome carries it
+    expect(staysUnknown(appFailureFrom(stopped), earlier: true), isTrue);
+    for (final e in const [
+      PostgrestException(message: 'no', code: DkCode.dkc07),
+      PostgrestException(message: 'gone', code: PgCode.adminShutdown),
+      SocketException('down'),
+    ]) {
+      expect(afterUnknown(e, earlier: true), same(e), reason: 'a definite answer settles it, no answer changes nothing');
+    }
+  });
+
   test('a command answers done, refused or unreached', () async {
     expect(await runCommand(() async => 7), isA<CommandDone<int>>().having((d) => d.value, 'value', 7));
     expect(

@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -119,6 +120,9 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
   /// constituent that committed instead of failing on "already invoiced".
   final Map<String, String> _requestIds = {};
 
+  /// Which of those requests had an answer that did not come.
+  final _sent = SentRequests();
+
   Future<void> _issueAll(List<WizardIssueItem> todo) async {
     final l10n = context.l10n;
     // #2585 C2 — the run's target is captured before the first await: a
@@ -138,15 +142,16 @@ class _WizardIssueStepState extends ConsumerState<WizardIssueStep> {
     var done = 0;
     for (final item in todo) {
       if (_skipped.contains(item.memberId)) continue;
+      final requestId = _requestIds.putIfAbsent(item.memberId, newRequestId);
       final attempt = InvoiceIssueAttempt(
         workspaceId: workspaceId,
         memberId: item.memberId,
         period: period,
         kind: kind,
-        requestId: _requestIds.putIfAbsent(item.memberId, newRequestId),
+        requestId: requestId,
         direct: true,
       );
-      var outcome = await issuance.issue(attempt);
+      var outcome = _sent.read(requestId, await issuance.issue(attempt));
       if (outcome is CommandUnreached<String> && !outcome.nothingDone && mounted) {
         var current = outcome;
         final resolved = await showCommandUnknownDialog<CommandOutcome<String>>(

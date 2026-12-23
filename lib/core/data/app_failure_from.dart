@@ -67,10 +67,26 @@ AppFailure appFailureFrom(Object error) {
 /// What a failed LOOK for an earlier write answers: not reached, and never
 /// [CommandUnreached.nothingDone]. The server that stopped the look undid the
 /// look; the write it was looking for may stand.
-CommandUnreached<T> lookUnreached<T>(Object error) => CommandUnreached(switch (appFailureFrom(error)) {
-  TransportFailure(nothingDone: true, :final cause, :final code) => TransportFailure(cause, code: code),
-  final failure => failure,
-});
+CommandUnreached<T> lookUnreached<T>(Object error) =>
+    CommandUnreached(appFailureFrom(afterUnknown(error, earlier: true)));
+
+/// Whether [error], the answer to a request sent again, leaves open what the request did. It does when an earlier answer
+/// to the same request did not come ([earlier]) and the server now stopped and undid everything: only this attempt is
+/// undone, the first may stand.
+bool staysUnknown(Object error, {required bool earlier}) =>
+    earlier &&
+    switch (appFailureFrom(error)) {
+      TransportFailure(:final nothingDone) => nothingDone,
+      _ => false,
+    };
+
+/// What [error] says of a request sent under one id: [error] itself, or, when it [staysUnknown], the unknown answer it
+/// amounts to, never [TransportFailure.nothingDone].
+Object afterUnknown(Object error, {required bool earlier}) => switch (appFailureFrom(error)) {
+  TransportFailure(:final cause, :final code) when staysUnknown(error, earlier: earlier) =>
+    TransportFailure(cause, code: code, repeated: true),
+  _ => error,
+};
 
 /// Runs [action] and answers with its outcome: done, refused (definite), or
 /// not reached. An error of the app is answered as [CommandUnreached] with a

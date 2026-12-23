@@ -207,6 +207,18 @@ void main() {
     );
   });
 
+  testWidgets('a rental stopped after an answer that did not come is still not known, never not saved', (tester) async {
+    var code = PgCode.adminShutdown;
+    await _open(tester, _Rentals(refuse: (_, _, _) => throw PostgrestException(message: 'gone', code: code)));
+    await _rentOut(tester);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+    code = PgCode.queryCanceled;
+    await tester.tap(_key('space-rent-out-confirm'));
+    await _frames(tester);
+    expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
+    expect(find.text(_en.failureServerTooSlow), findsNothing);
+  });
+
   testWidgets('someone who may not change the rented rooms reads the reason and is offered no way there', (tester) async {
     await _open(tester, _Rentals(refuse: _notLeased));
     await _rentOut(tester);

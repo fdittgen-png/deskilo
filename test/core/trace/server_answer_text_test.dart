@@ -101,6 +101,7 @@ void main() {
     for (final code in _undone) {
       expect(serverAnswered(_answer(code)), isTrue, reason: code);
       expect(serverAnswered(appFailureFrom(_answer(code))), isTrue, reason: '$code, converted');
+      expect(serverAnswered(afterUnknown(_answer(code), earlier: true)), isFalse, reason: '$code, after a lost answer');
     }
     for (final code in _broken) {
       expect(serverAnswered(_answer(code)), isFalse, reason: code);
@@ -157,5 +158,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(_noAnswer), findsOneWidget);
     expect(find.text('generic'), findsNothing);
+  });
+
+  test('a request sent again and stopped is worded as not known, by every text that words a server that stopped', () {
+    for (final code in _undone) {
+      final again = afterUnknown(_answer(code), earlier: true);
+      expect(knownRefusalText(en, again), _noAnswer, reason: code);
+      expect(serverAnswerText(en, again), _noAnswer, reason: code);
+    }
   });
 }

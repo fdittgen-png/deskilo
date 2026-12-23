@@ -6,6 +6,7 @@
 // twice. A refusal stays in the sheet in the server's words.
 import 'package:flutter/material.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
@@ -39,9 +40,13 @@ Future<bool> showSubstituteSheet(
       onSubmit: () async {
         final text = note.text.trim();
         try {
-          await ref
-              .read(sessionSubstitutePortProvider)
-              .ask(workspaceId, requestId: intent.idFor(text), sessionId: session.id, note: text);
+          final requestId = intent.idFor(text);
+          await sentRequests.send(
+            requestId,
+            () => ref
+                .read(sessionSubstitutePortProvider)
+                .ask(workspaceId, requestId: requestId, sessionId: session.id, note: text),
+          );
         } on Object catch (e, st) {
           // a lost answer keeps the request id: sending again asks for the first answer
           if (isTransientNetworkFailure(e)) return l10n.sessionSubstituteLost;

@@ -41,7 +41,7 @@ final class Refusal extends AppFailure {
 /// dropped the connection. Unless [nothingDone], whether the server acted is
 /// unknown, so a write is never sent again under a new request id.
 final class TransportFailure extends AppFailure {
-  const TransportFailure(super.cause, {this.status, this.code, this.nothingDone = false});
+  const TransportFailure(super.cause, {this.status, this.code, this.nothingDone = false, this.repeated = false});
 
   /// The gateway's HTTP status, when one answered (502, 504).
   final int? status;
@@ -52,6 +52,10 @@ final class TransportFailure extends AppFailure {
   /// Whether it is certain that nothing of the request stays: the database
   /// undid all of it.
   final bool nothingDone;
+
+  /// Whether the server stopped this attempt while an earlier one of the same
+  /// write may stand: a write, never a read, whose outcome is not known.
+  final bool repeated;
 
   @override
   String toString() => 'TransportFailure(${status ?? code ?? cause})';

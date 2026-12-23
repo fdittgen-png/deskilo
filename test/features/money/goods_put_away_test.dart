@@ -137,6 +137,9 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
+/// The answer of a server that was too slow and undid what it was asked.
+const _stopped = PostgrestException(message: 'canceling statement due to statement timeout', code: PgCode.queryCanceled);
+
 /// #5227 -- what the form sends to the stock, kept to be read.
 class _Spy extends DemoStockReceivingCommands {
   _Spy(_World w) : super('ws-1', w.repo, w.config, w.ledger);
@@ -156,21 +159,25 @@ class _Unreadable extends DemoStockReceivingCommands {
 
   final requests = <String>[];
 
+  /// Whether the server stops what it is asked next.
+  bool stops = false;
+
   /// What [write] answered, lost the first time it is asked.
-  Future<PutAwayResult> _lostOnce(String requestId, Future<PutAwayResult> write) async {
+  Future<PutAwayResult> _lostOnce(String requestId, Future<PutAwayResult> Function() write) async {
     requests.add(requestId);
-    final answer = await write;
+    if (stops) throw _stopped;
+    final answer = await write();
     if (requests.length == 1) throw const JsonShapeException('answer', 'entered_quantity', 'String', 'int');
     return answer;
   }
 
   @override
   Future<PutAwayResult> recordAndPutAway(String workspaceId, DeliveryDraft delivery, List<PutAwayAllocation> allocations, String requestId) =>
-      _lostOnce(requestId, super.recordAndPutAway(workspaceId, delivery, allocations, requestId));
+      _lostOnce(requestId, () => super.recordAndPutAway(workspaceId, delivery, allocations, requestId));
 
   @override
   Future<PutAwayResult> putAway(String workspaceId, String receiptId, List<PutAwayAllocation> allocations, String requestId) =>
-      _lostOnce(requestId, super.putAway(workspaceId, receiptId, allocations, requestId));
+      _lostOnce(requestId, () => super.putAway(workspaceId, receiptId, allocations, requestId));
 }
 
 /// Orders whose server records a delivery and whose first answer is lost, or, when it [refuses], records none.
@@ -180,6 +187,9 @@ class _LostAnswer extends FakePurchaseOrderRepository {
 
   final bool refuses;
 
+  /// Whether the server stops what it is asked next.
+  bool stops = false;
+
   /// The request ids a delivery was sent under.
   final requests = <String>[];
 
@@ -187,6 +197,7 @@ class _LostAnswer extends FakePurchaseOrderRepository {
   Future<PurchaseOrder> recordReceipt(String workspaceId, String requestId, PurchaseOrderReceiptDraft draft) async {
     if (refuses) throw const PostgrestException(message: 'stale revision', code: PgCode.serializationFailure);
     requests.add(requestId);
+    if (stops) throw _stopped;
     final order = await super.recordReceipt(workspaceId, requestId, draft);
     if (requests.length == 1) throw const JsonShapeException('answer', 'received_quantity', 'String', 'int');
     return order;
@@ -502,6 +513,32 @@ void main() {
         expect(orders.receipts, hasLength(1));
         expect(orders.requests.toSet(), hasLength(1), reason: 'the request id stays');
       });
+
+      for (final alone in [true, false]) {
+        testWidgets('a delivery ${alone ? 'without' : 'with'} put-away stopped after a lost answer may still be saved', (tester) async {
+          final w = await _world(null, alone ? _LostAnswer.new : null);
+          final receiving = _Unreadable(w);
+          if (alone) {
+            await _open(tester, w, size, {WorkspacePermission.managePurchases});
+          } else {
+            await _openWith(tester, w, size, receiving);
+          }
+          await _tap(tester, 'purchase-order-receive-2026-0001');
+          await _tap(tester, 'purchase-order-receive-confirm');
+          expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget);
+          receiving.stops = true;
+          if (w.repo case final _LostAnswer orders) orders.stops = true;
+          await _tap(tester, 'purchase-order-receive-confirm');
+          expect(find.text(_en.stockPutAwayMayBeSaved), findsOneWidget, reason: 'only the second attempt was undone');
+          expect(find.textContaining('Nothing was saved'), findsNothing);
+          final requests = switch (w.repo) {
+            final _LostAnswer orders => orders.requests,
+            _ => receiving.requests,
+          };
+          expect(requests, hasLength(2));
+          expect(requests.toSet(), hasLength(1));
+        });
+      }
 
       testWidgets('a delivery the server refuses keeps the words of a refusal and offers no check', (tester) async {
         final w = await _world(null, (suppliers) => _LostAnswer(suppliers, refuses: true));

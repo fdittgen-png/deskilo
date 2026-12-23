@@ -102,6 +102,15 @@ void main() {
     expect(attempt.stopped, isFalse);
   });
 
+  test('an issue stopped after an answer that did not come stays unknown: the first may stand', () async {
+    await attempt.check(() async => _checked());
+    await attempt.issue(send: (id) async => const CommandUnreached<String>(Defect('lost')), look: (id, u) async => u);
+    final again = await attempt.issue(send: (id) async => tooSlow, look: (id, u) async => u);
+    expect(again, isA<CommandUnreached<String>>().having((u) => u.nothingDone, 'nothing done', isFalse));
+    expect(attempt.isUnknown, isTrue, reason: 'it is still looked for');
+    expect(attempt.stopped, isFalse);
+  });
+
   test('an edit or a new check clears that the server was too slow', () async {
     Future<void> stop() async {
       await attempt.check(() async => _checked());

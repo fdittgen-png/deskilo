@@ -7,6 +7,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -33,10 +34,10 @@ String unitKindText(AppLocalizations l10n, HandlingUnitKind kind) => switch (kin
 /// sent as typed, for the server to refuse.
 String _typed(String locale, String raw) => stockQuantityOrNull(raw, locale: locale)?.text ?? raw.trim();
 
-/// What a command of a unit answered, or the words of why it did not: null when it worked.
-Future<String?> _guard(AppLocalizations l10n, Future<void> Function() act) async {
+/// What a command of a unit, sent under [requestId], answered, or the words of why it did not: null when it worked.
+Future<String?> _guard(AppLocalizations l10n, String requestId, Future<void> Function() act) async {
   try {
-    await act();
+    await sentRequests.send(requestId, act);
     return null;
   } on StockConfigFailure catch (e, stack) {
     TraceLogger.instance.warn('stock', 'a handling unit command was refused', error: e, stackTrace: stack);
@@ -68,7 +69,7 @@ Future<void> showMakeUnitSheet(
       submitLabel: l10n.stockUnitMake,
       submitKey: const ValueKey('stock-unit-make-save'),
       onDispose: fields.dispose,
-      onSubmit: () => _guard(l10n, () async {
+      onSubmit: () => _guard(l10n, requestId, () async {
         final made = await units.make(
           workspaceId,
           requestId,
@@ -149,7 +150,7 @@ Future<void> showMoveUnitSheet(
       title: l10n.stockUnitMove,
       submitLabel: l10n.stockUnitMove,
       submitKey: const ValueKey('stock-unit-move-save'),
-      onSubmit: () => _guard(l10n, () async {
+      onSubmit: () => _guard(l10n, requestId, () async {
         final moved = await units.move(workspaceId, requestId, unitId: unit.id, toLocationId: to ?? '', revision: unit.revision);
         await onDone(moved, others.firstWhere((p) => p.id == to).code);
       }),
@@ -190,7 +191,7 @@ Future<void> showRepackSheet(
       submitLabel: l10n.stockUnitRepack,
       submitKey: const ValueKey('stock-unit-repack-save'),
       onDispose: fields.dispose,
-      onSubmit: () => _guard(l10n, () async {
+      onSubmit: () => _guard(l10n, requestId, () async {
         final l = line;
         final n = int.tryParse(fields['boxes'].text.trim()) ?? 0;
         final each = stockQuantityOrNull(fields['each'].text, locale: locale);

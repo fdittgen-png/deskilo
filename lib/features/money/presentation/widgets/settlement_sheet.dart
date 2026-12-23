@@ -7,6 +7,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/backend/sent_requests.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -54,6 +55,9 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
   String? _attemptKey;
   String? _requestId;
 
+  /// Whether an answer to that request did not come.
+  final _sent = SentRequests();
+
   /// #1449 — the eligibility rule itself lives in
   /// `application/settle_invoices.dart`, where it is a unit test rather
   /// than five conditions inside a builder.
@@ -88,7 +92,7 @@ class _SettlementWizardState extends ConsumerState<_SettlementWizard> {
       invoiceIds: ids,
       requestId: _requestId!,
     );
-    var outcome = await settlements.settle(attempt);
+    var outcome = _sent.read(attempt.requestId, await settlements.settle(attempt));
     if (outcome is CommandUnreached<String> && !outcome.nothingDone && mounted) {
       var current = outcome;
       final resolved = await showCommandUnknownDialog<CommandOutcome<String>>(
