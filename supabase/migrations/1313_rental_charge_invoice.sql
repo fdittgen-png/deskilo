@@ -35,8 +35,7 @@ alter table public.reservation_charges add constraint reservation_charges_invoic
   check (invoice_id is null or reversed_at is null);
 create index if not exists reservation_charges_invoice on public.reservation_charges (invoice_id) where invoice_id is not null;
 -- the month's invoice asks this of every charge in the ledger
-create index if not exists reservation_charges_invoiced_ledger on public.reservation_charges (ledger_charge_id)
-  where invoice_id is not null;
+create index if not exists reservation_charges_ledger_charge on public.reservation_charges (ledger_charge_id);
 create index if not exists reservation_charges_reversal on public.reservation_charges (ledger_reversal_id)
   where ledger_reversal_id is not null;
 
@@ -48,22 +47,22 @@ returns uuid language sql stable security definer set search_path = public as $f
 $fn$;
 revoke execute on function public.ledger_charge_own_invoice(uuid) from public, anon, authenticated;
 
--- Whether the charge [p_charge] was on an invoice of its own at the moment [p_at]. The voided invoices are asked too: their
--- lines still name the charge.
-create or replace function public.reservation_charge_own_invoice_at(p_charge public.reservation_charges, p_at timestamptz)
+-- Whether the charge [p_charge] is or ever was on an invoice of its own. The voided invoices are asked too: their lines
+-- still name the charge.
+create or replace function public.reservation_charge_had_own_invoice(p_charge public.reservation_charges)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select exists (select 1 from public.invoices x
                   where x.workspace_id = p_charge.workspace_id and x.member_id = p_charge.member_id
                     and x.credit_of_invoice_id is null
-                    and x.issued_at <= p_at and (x.voided_at is null or x.voided_at > p_at)
                     and x.lines @> jsonb_build_array(jsonb_build_object('commercial',
                           jsonb_build_object('reservation_charge_id', p_charge.id))));
 $fn$;
-revoke execute on function public.reservation_charge_own_invoice_at(public.reservation_charges, timestamptz) from public, anon, authenticated;
+revoke execute on function public.reservation_charge_had_own_invoice(public.reservation_charges) from public, anon, authenticated;
 
 -- The month's invoice that took the charge [p_charge] from the ledger, as it stood at [p_at]; null when none did. An
--- invoice of the subscription alone takes no service, a credit note takes nothing, and a month invoiced while the charge
--- was on an invoice of its own left it out.
+-- invoice of the subscription alone takes no service, and a credit note takes nothing. A month's line names the rental it
+-- bills; a month written before lines did so took the charge, unless the charge had an invoice of its own. No time is
+-- compared: a void and a month's invoice at the same moment are told apart by what the lines say.
 create or replace function public.reservation_charge_month_invoice(p_charge public.reservation_charges,
                                                                    p_at timestamptz default 'infinity')
 returns uuid language sql stable security definer set search_path = public as $fn$
@@ -74,7 +73,8 @@ returns uuid language sql stable security definer set search_path = public as $f
      and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null
      and i.issued_at >= le.created_at and i.issued_at < p_at
      and (i.voided_at is null or i.voided_at >= p_at)
-     and not public.reservation_charge_own_invoice_at(p_charge, i.issued_at)
+     and (i.lines @> jsonb_build_array(jsonb_build_object('reservation_charge_id', p_charge.id))
+          or not public.reservation_charge_had_own_invoice(p_charge))
    order by i.issued_at desc, i.id limit 1;
 $fn$;
 revoke execute on function public.reservation_charge_month_invoice(public.reservation_charges, timestamptz) from public, anon, authenticated;
@@ -87,7 +87,8 @@ returns boolean language sql stable security definer set search_path = public as
       or exists (select 1 from public.invoices i
                   where i.workspace_id = p_charge.workspace_id and i.member_id = p_charge.member_id and i.period = p_charge.period
                     and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null and i.voided_at is null
-                    and public.reservation_charge_own_invoice_at(p_charge, i.issued_at));
+                    and not i.lines @> jsonb_build_array(jsonb_build_object('reservation_charge_id', p_charge.id))
+                    and public.reservation_charge_had_own_invoice(p_charge));
 $fn$;
 revoke execute on function public.reservation_charge_by_itself(public.reservation_charges) from public, anon, authenticated;
 
@@ -438,8 +439,8 @@ end
 $do$;
 
 -- ── 7. the month of somebody who was a customer ─────────────────────────────────────────────────────────────────────
--- a charge that is on an invoice of its own is on no month's invoice
--- restates 1235: 1 line is new
+-- a charge that is on an invoice of its own is on no month's invoice, and a line of a rental names the charge it bills
+-- restates 1235: 4 lines are new
 do $do$
 declare v_def text;
 begin
@@ -448,7 +449,16 @@ begin
 $a$, $b$       and (le.kind <> 'credit' or le.allocation_mode = 'legacy')
        and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
 $b$);
-  if v_def is null then raise exception '1313: the invoice_lines_for anchor is not found exactly once' using errcode = 'P0001'; end if;
+  v_def := pg_temp.anchor_replace(v_def, $a$    select kind, category, description, text_facts,
+$a$, $b$    select kind, category, description, text_facts,
+           (select rc.id from public.reservation_charges rc where rc.ledger_charge_id = le.id limit 1) as rental_charge,
+$b$);
+  v_def := pg_temp.anchor_replace(v_def, $a$              else jsonb_build_object('text', v_row.text_facts) end);
+$a$, $b$              else jsonb_build_object('text', v_row.text_facts) end
+      || case when v_row.rental_charge is null then '{}'::jsonb
+              else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end);
+$b$);
+  if v_def is null then raise exception '1313: an invoice_lines_for anchor is not found exactly once' using errcode = 'P0001'; end if;
   execute v_def;
 end
 $do$;

@@ -10,5 +10,6 @@ AS $function$
       or exists (select 1 from public.invoices i
                   where i.workspace_id = p_charge.workspace_id and i.member_id = p_charge.member_id and i.period = p_charge.period
                     and i.kind in ('full', 'usage') and i.credit_of_invoice_id is null and i.voided_at is null
-                    and public.reservation_charge_own_invoice_at(p_charge, i.issued_at));
+                    and not i.lines @> jsonb_build_array(jsonb_build_object('reservation_charge_id', p_charge.id))
+                    and public.reservation_charge_had_own_invoice(p_charge));
 $function$

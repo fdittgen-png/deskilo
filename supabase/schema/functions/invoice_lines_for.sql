@@ -81,6 +81,7 @@ begin
 
   for v_row in
     select kind, category, description, text_facts,
+           (select rc.id from public.reservation_charges rc where rc.ledger_charge_id = le.id limit 1) as rental_charge,
            (amount_cents - case when le.kind = 'credit' and le.category = 'expense'
                                 then public.purchase_credit_paid(le.id) else 0 end
                      - case when le.kind = 'credit'
@@ -117,7 +118,9 @@ begin
                            else v_row.amount_cents end)
       -- #3809: the description as facts, frozen into the signed line.
       || case when v_row.text_facts is null then '{}'::jsonb
-              else jsonb_build_object('text', v_row.text_facts) end);
+              else jsonb_build_object('text', v_row.text_facts) end
+      || case when v_row.rental_charge is null then '{}'::jsonb
+              else jsonb_build_object('reservation_charge_id', v_row.rental_charge) end);
   end loop;
 
   return v_lines;
