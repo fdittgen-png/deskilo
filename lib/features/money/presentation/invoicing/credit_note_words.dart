@@ -4,8 +4,8 @@
 // reader's language, and each refusal of issuing it or paying it back.
 import '../../../../core/failure/app_failure.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../application/issue_credit_note.dart';
 import '../../domain/credit_note_check.dart';
+import '../../domain/credit_note_refusal.dart';
 
 /// [reason] as chosen from the list.
 String creditNoteReasonName(AppLocalizations l10n, CreditNoteReason reason) =>

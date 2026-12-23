@@ -229,7 +229,7 @@ class ReportStrings {
       '$rule, ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
       '${ofCorrected ? ', the tax point of the corrected invoice' : ''}';
 
-  static String _correctionReason(String reason) => 'Reason: $reason';
+  static String _correctionReason(String reason) => 'Reason for the credit note: $reason';
   static String _termsDiscount(String pct, int days) =>
       'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';
   static String _termsLatePenalty(String rate) => 'Late-payment penalty: $rate per year.';

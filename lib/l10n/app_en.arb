@@ -14989,7 +14989,7 @@
   },
   "creditCheckTitle": "Check the credit note for {number}",
   "@creditCheckTitle": {
-    "description": "Credit note: title of the check before a credit note is issued",
+    "description": "Credit note: title of the check before a credit note is issued; number is the invoice reference",
     "placeholders": {
       "number": {
         "type": "String"
@@ -15113,7 +15113,7 @@
   "@creditReasonPriceAgreed": {
     "description": "Credit note: reason of a credit note, also printed on it: a lower price was agreed after the invoice"
   },
-  "creditReasonPrinted": "Reason: {reason}",
+  "creditReasonPrinted": "Reason for the credit note: {reason}",
   "@creditReasonPrinted": {
     "description": "Credit note: line printed on a credit note",
     "placeholders": {
@@ -80346,7 +80346,7 @@
   },
   "writeoffAmountDue": "Still to pay, to be written off: {amount}",
   "@writeoffAmountDue": {
-    "description": "Credit note: the write-off question names the amount still due after payments and credit notes",
+    "description": "Credit note: the write-off question names the amount still due after payments and credit notes; amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

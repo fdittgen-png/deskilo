@@ -8,7 +8,7 @@
   "creditReasonOther": "Autre motif",
   "creditReasonNote": "Votre motif",
   "creditReasonNoteMissing": "Écrivez le motif avec vos propres mots.",
-  "creditReasonPrinted": "Motif : {reason}",
+  "creditReasonPrinted": "Motif de l’avoir : {reason}",
   "creditGoodsLabel": "Où vont les marchandises ?",
   "creditGoodsOrigin": "De retour à leur place",
   "creditGoodsPlace": "Une autre place",

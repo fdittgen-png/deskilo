@@ -8,7 +8,7 @@
   "creditReasonOther": "Anderer Grund",
   "creditReasonNote": "Ihr Grund",
   "creditReasonNoteMissing": "Schreiben Sie den Grund in eigenen Worten.",
-  "creditReasonPrinted": "Grund: {reason}",
+  "creditReasonPrinted": "Grund der Gutschrift: {reason}",
   "creditGoodsLabel": "Wohin geht die Ware?",
   "creditGoodsOrigin": "Zurück an ihren Platz",
   "creditGoodsPlace": "Anderer Platz",

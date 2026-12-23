@@ -8,6 +8,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/domain/credit_note_check.dart';
+import 'package:deskilo/features/money/domain/credit_note_refusal.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/workspace/domain/workspace_excel_invoices.dart';

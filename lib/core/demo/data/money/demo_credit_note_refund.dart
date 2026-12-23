@@ -19,7 +19,7 @@ Never _refuse(String message, String code, [String? details]) =>
 DateTime _dayOf(DateTime at) => DateTime(at.year, at.month, at.day);
 
 /// What a payout of credit note [note] is refused for, and the amount it pays: [amountCents], or all that is due.
-int demoRefundCheck(DemoMoney m, Invoice note, {int? amountCents, DateTime? day}) {
+int _refundCheck(DemoMoney m, Invoice note, {int? amountCents, DateTime? day}) {
   if (note.isVoided) _refuse('invoice is voided', DkCode.dki03);
   if (note.totalCents >= 0) _refuse('not a credit note', DkCode.dkb02);
   final due = demoRefundDue(m, note);
@@ -56,7 +56,7 @@ int demoRefundCheck(DemoMoney m, Invoice note, {int? amountCents, DateTime? day}
 
 /// Asks for the approval a payout of [note] needs, where the business wants one: the event that decides, else null.
 String? demoRefundRequest(DemoMoney m, Invoice note, {String text = '', int? amountCents, DateTime? day, RefundWay? way}) {
-  final amount = demoRefundCheck(m, note, amountCents: amountCents, day: day);
+  final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final events = m.eventRepository;
   if (!m.refundPolicyConfigured || events == null) return null;
   final id = 'refund-${events.events.length + 1}';
@@ -87,7 +87,7 @@ String? demoRefundRequest(DemoMoney m, Invoice note, {String text = '', int? amo
 /// Pays [note] back, whole or the part [amountCents], on [day] (today when null), the way [way]. The way credit pays
 /// nothing out: the part becomes credit for the customer's next invoice.
 void demoRefundPay(DemoMoney m, Invoice note, {String text = '', int? amountCents, DateTime? day, RefundWay? way}) {
-  final amount = demoRefundCheck(m, note, amountCents: amountCents, day: day);
+  final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final now = m.clock();
   final kept = way == RefundWay.credit;
   final trimmed = text.trim();

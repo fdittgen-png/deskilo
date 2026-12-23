@@ -6121,7 +6121,7 @@
   "creditReasonNoteMissing": "Écrivez le motif avec vos propres mots.",
   "creditReasonOther": "Autre motif",
   "creditReasonPriceAgreed": "Prix convenu après coup",
-  "creditReasonPrinted": "Motif : {reason}",
+  "creditReasonPrinted": "Motif de l’avoir : {reason}",
   "creditReasonWrongItem": "Mauvais article",
   "creditRefusedAmount": "Saisissez un montant supérieur à zéro.",
   "creditRefusedApproval": "Une deuxième personne doit d’abord approuver ce remboursement.",

@@ -108,6 +108,7 @@ class CreditGoodsFields extends StatelessWidget {
         const FormGap.small(),
         AppChoiceChips<CreditGoodsTo>(
           selected: choices.goodsTo,
+          // recorder-key-exempt: each choice below carries its key
           onSelected: (to) {
             choices.chosenGoods = to;
             onChanged();

@@ -6121,7 +6121,7 @@
   "creditReasonNoteMissing": "Scriva il motivo con parole Sue.",
   "creditReasonOther": "Altro motivo",
   "creditReasonPriceAgreed": "Prezzo concordato in seguito",
-  "creditReasonPrinted": "Motivo: {reason}",
+  "creditReasonPrinted": "Motivo della nota di credito: {reason}",
   "creditReasonWrongItem": "Articolo sbagliato",
   "creditRefusedAmount": "Inserisca un importo maggiore di zero.",
   "creditRefusedApproval": "Una seconda persona deve prima approvare questo rimborso.",

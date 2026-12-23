@@ -17215,7 +17215,7 @@ abstract class AppLocalizations {
   /// **'Still to pay after it'**
   String get creditCheckStillDue;
 
-  /// Credit note: title of the check before a credit note is issued
+  /// Credit note: title of the check before a credit note is issued; number is the invoice reference
   ///
   /// In en, this message translates to:
   /// **'Check the credit note for {number}'**
@@ -17392,7 +17392,7 @@ abstract class AppLocalizations {
   /// Credit note: line printed on a credit note
   ///
   /// In en, this message translates to:
-  /// **'Reason: {reason}'**
+  /// **'Reason for the credit note: {reason}'**
   String creditReasonPrinted(String reason);
 
   /// Credit note: reason of a credit note, also printed on it: another item was delivered than ordered
@@ -96733,7 +96733,7 @@ abstract class AppLocalizations {
   /// **'Workspace imported.'**
   String get workspaceXmlImportSuccess;
 
-  /// Credit note: the write-off question names the amount still due after payments and credit notes
+  /// Credit note: the write-off question names the amount still due after payments and credit notes; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Still to pay, to be written off: {amount}'**

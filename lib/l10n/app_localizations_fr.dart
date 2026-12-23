@@ -11576,7 +11576,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String creditReasonPrinted(String reason) {
-    return 'Motif : $reason';
+    return 'Motif de l’avoir : $reason';
   }
 
   @override

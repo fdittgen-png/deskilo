@@ -6121,7 +6121,7 @@
   "creditReasonNoteMissing": "Escriba el motivo con sus propias palabras.",
   "creditReasonOther": "Otro motivo",
   "creditReasonPriceAgreed": "Precio acordado después",
-  "creditReasonPrinted": "Motivo: {reason}",
+  "creditReasonPrinted": "Motivo de la rectificativa: {reason}",
   "creditReasonWrongItem": "Artículo equivocado",
   "creditRefusedAmount": "Introduzca un importe mayor que cero.",
   "creditRefusedApproval": "Otra persona debe aprobar antes esta devolución.",

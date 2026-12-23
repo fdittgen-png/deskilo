@@ -142,11 +142,13 @@ class InvoiceCreditNoteSheet {
     return false;
   }
 
+  /// Opens the [step] of this task.
+  Future<bool> _open(AppFormSheet step) => showAppFormSheet(context, step);
+
   /// The first step; true when it is complete and its figures are read.
   Future<bool> _showEntries() {
     final fields = _fields = FormControllers({..._typed, _note: choices.note});
-    return showAppFormSheet(
-      context,
+    return _open(
       AppFormSheet(
         title: l10n.invoiceCreditNoteTitle(invoice.number),
         submitLabel: l10n.creditCheckAction,
@@ -168,8 +170,7 @@ class InvoiceCreditNoteSheet {
   }
 
   /// The second step; true when the credit note is issued.
-  Future<bool> _showCheck() => showAppFormSheet(
-    context,
+  Future<bool> _showCheck() => _open(
     AppFormSheet(
       title: l10n.creditCheckTitle(invoice.number),
       submitLabel: l10n.invoiceCreditNoteSubmit,
@@ -371,6 +372,7 @@ class InvoiceCreditNoteSheet {
       CreditReasonFields(
         choices: choices,
         note: _fields[_note],
+        // recorder-key-exempt: repaints the form; the choices inside carry their keys
         onChanged: refresh,
       ),
       if (_hasGoods) ...[
@@ -378,6 +380,7 @@ class InvoiceCreditNoteSheet {
         CreditGoodsFields(
           workspaceId: invoice.workspaceId,
           choices: choices,
+          // recorder-key-exempt: repaints the form; the choices inside carry their keys
           onChanged: refresh,
         ),
       ],

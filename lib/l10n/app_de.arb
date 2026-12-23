@@ -6121,7 +6121,7 @@
   "creditReasonNoteMissing": "Schreiben Sie den Grund in eigenen Worten.",
   "creditReasonOther": "Anderer Grund",
   "creditReasonPriceAgreed": "Preis nachträglich vereinbart",
-  "creditReasonPrinted": "Grund: {reason}",
+  "creditReasonPrinted": "Grund der Gutschrift: {reason}",
   "creditReasonWrongItem": "Falscher Artikel",
   "creditRefusedAmount": "Geben Sie einen Betrag über null ein.",
   "creditRefusedApproval": "Eine zweite Person muss diese Auszahlung zuerst genehmigen.",

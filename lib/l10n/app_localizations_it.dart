@@ -11536,7 +11536,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String creditReasonPrinted(String reason) {
-    return 'Motivo: $reason';
+    return 'Motivo della nota di credito: $reason';
   }
 
   @override

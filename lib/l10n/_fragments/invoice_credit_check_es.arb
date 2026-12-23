@@ -8,7 +8,7 @@
   "creditReasonOther": "Otro motivo",
   "creditReasonNote": "Su motivo",
   "creditReasonNoteMissing": "Escriba el motivo con sus propias palabras.",
-  "creditReasonPrinted": "Motivo: {reason}",
+  "creditReasonPrinted": "Motivo de la rectificativa: {reason}",
   "creditGoodsLabel": "¿Adónde van los productos?",
   "creditGoodsOrigin": "De vuelta a su lugar",
   "creditGoodsPlace": "Otro lugar",

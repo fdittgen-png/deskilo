@@ -11518,7 +11518,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String creditReasonPrinted(String reason) {
-    return 'Motivo: $reason';
+    return 'Motivo de la rectificativa: $reason';
   }
 
   @override

@@ -253,9 +253,8 @@ Future<_Commands> _pump(
       ),
     ],
   );
-  await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('invoice-page-more')));
-  await tester.pumpAndSettle();
+  await _frames(tester);
+  await _tap(tester, 'invoice-page-more');
   return commands;
 }
 
@@ -511,10 +510,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('invoice-credit-submit')));
     await _frames(tester);
     await tester.tap(find.byKey(const ValueKey('invoice-action-unknown-close')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await _tap(tester, 'form-sheet-cancel');
-    await tester.tap(find.byKey(const ValueKey('invoice-page-more')));
-    await tester.pumpAndSettle();
+    await _tap(tester, 'invoice-page-more');
     await _openSheet(tester);
     expect(find.text('Check the credit note for F-1'), findsOneWidget);
     commands.failWith = null;
@@ -622,7 +620,7 @@ void main() {
 }
 
 /// Pumps the menu over a business whose stored features decide, credit notes
-/// off, for someone with [permissions].
+/// off, for someone with [permissions]; the entry leads to [switchCreditNotesOn].
 Future<FakeWorkspaceRepository> _pumpOff(WidgetTester tester, Set<WorkspacePermission> permissions) async {
   final business = FakeWorkspaceRepository.withWorkspace();
   final commands = _Commands();
@@ -647,9 +645,8 @@ Future<FakeWorkspaceRepository> _pumpOff(WidgetTester tester, Set<WorkspacePermi
       ),
     ],
   );
-  await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('invoice-page-more')));
-  await tester.pumpAndSettle();
+  await _frames(tester);
+  await _tap(tester, 'invoice-page-more');
   expect(find.text('Issue a credit note (switched off)'), findsOneWidget);
   await _openSheet(tester);
   return business;
