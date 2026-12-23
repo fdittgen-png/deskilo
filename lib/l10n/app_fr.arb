@@ -6616,6 +6616,8 @@
   "demoExampleCoworkingWho": "En tant que membre d'un espace de coworking",
   "demoExamplePersonal": "Vos réservations et factures, dans chaque espace",
   "demoExamplePersonalWho": "En tant que membre de plusieurs entreprises",
+  "demoExamplePilates": "Voir ce que rapporte et coûte une salle louée",
+  "demoExamplePilatesWho": "En tant que comptable d'un professeur de Pilates",
   "demoExamplePractice": "Voir les rendez-vous du jour",
   "demoExamplePracticeWho": "En tant que propriétaire d'un cabinet",
   "demoExampleShop": "Trouver et compter le stock",
@@ -25438,6 +25440,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "Le prix a été convenu dans une autre devise que celle dans laquelle l’entreprise facture maintenant. Rétablissez la devise de l’entreprise, puis facturez.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "Aucun client n’est choisi pour cette personne. Choisissez le client ci-dessus, puis facturez.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "Aucune prestation n’est choisie pour facturer la location de salle. Choisissez-la dans les réglages, sous « {setting} », puis facturez.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "Un prix s’applique. L’intervenant et les personnes qui voient les finances le lisent.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -25474,9 +25494,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "La facture n’a pas pu être établie. Réessayez.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "La facture attend : il manque un élément que l’entreprise doit compléter.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "On ne sait pas encore si la facture a été établie. Appuyez de nouveau sur « Facturer maintenant » : elle n’est jamais établie deux fois.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Facturer maintenant",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Établit tout de suite la facture de cette réservation.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Ouvrir la facture",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "Cette réservation est sur une facture.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "Il est trop tard pour annuler gratuitement : l’annulation coûte {percent} du prix.",
   "@sessionRoomHireLateNow": {
@@ -25517,6 +25561,7 @@
   "sessionRoomHoldTaken": "Prise",
   "sessionRoomHoldWaits": "En attente d’une validation",
   "sessionRoomHoldsMine": "Mes salles cette semaine",
+  "sessionRoomHoldsNone": "Aucune salle n’est réservée ce jour-là.",
   "sessionRoomHoldsTitle": "Salles réservées",
   "sessionRoomKind": "Type de salle",
   "sessionRoomKindHint": "Comparé au type demandé par une prestation ; vide pour tous.",

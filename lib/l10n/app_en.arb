@@ -16443,6 +16443,14 @@
   "@demoExamplePersonalWho": {
     "description": "#4952 the Demo entry's examples: demoExamplePersonalWho"
   },
+  "demoExamplePilates": "See what a hired room earns and costs",
+  "@demoExamplePilates": {
+    "description": "the Demo entry's examples: the business of a practitioner who hires a room"
+  },
+  "demoExamplePilatesWho": "As the bookkeeper of a Pilates teacher",
+  "@demoExamplePilatesWho": {
+    "description": "the Demo entry's examples: who looks at the business of a practitioner who hires a room"
+  },
   "demoExamplePractice": "See the day's appointments",
   "@demoExamplePractice": {
     "description": "#4952 the Demo entry's examples: demoExamplePractice"
@@ -59831,6 +59839,24 @@
   "@sessionRoomHireFreeUntilStart": {
     "description": "a room is cancelled for nothing until its reservation starts"
   },
+  "sessionRoomHireHeldCurrency": "The price was agreed in another currency than the business invoices in now. Set the currency of the business back, then invoice.",
+  "@sessionRoomHireHeldCurrency": {
+    "description": "the invoice of a hired room is held back: its price is in another currency"
+  },
+  "sessionRoomHireHeldCustomer": "No customer is chosen for this practitioner. Choose the customer above, then invoice.",
+  "@sessionRoomHireHeldCustomer": {
+    "description": "the invoice of a hired room is held back: nobody to invoice it to"
+  },
+  "sessionRoomHireHeldService": "No service is chosen that room hire is invoiced as. Choose it in the settings under “{setting}”, then invoice.",
+  "@sessionRoomHireHeldService": {
+    "description": "the invoice of a hired room is held back: no service; setting is the name of the setting",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "description": "the name of the setting, as the settings show it"
+      }
+    }
+  },
   "sessionRoomHireHidden": "A price applies. The practitioner and whoever may see the finances read it.",
   "@sessionRoomHireHidden": {
     "description": "a price applies to a room, and its reader may not read which"
@@ -59867,9 +59893,33 @@
       }
     }
   },
+  "sessionRoomHireInvoiceFailed": "The invoice could not be made. Try again.",
+  "@sessionRoomHireInvoiceFailed": {
+    "description": "the invoice of a hired room was not made"
+  },
   "sessionRoomHireInvoiceHeld": "The invoice waits: something is missing that the business has to complete.",
   "@sessionRoomHireInvoiceHeld": {
     "description": "the invoice of a hired room cannot be made until the business completes something"
+  },
+  "sessionRoomHireInvoiceLost": "It is not known yet whether the invoice was made. Press “Invoice now” again: it is never made twice.",
+  "@sessionRoomHireInvoiceLost": {
+    "description": "the answer about the invoice of a hired room never came"
+  },
+  "sessionRoomHireInvoiceNow": "Invoice now",
+  "@sessionRoomHireInvoiceNow": {
+    "description": "button: make the invoice of a hired room at once"
+  },
+  "sessionRoomHireInvoiceNowHint": "Makes the invoice of this reservation at once.",
+  "@sessionRoomHireInvoiceNowHint": {
+    "description": "what the button Invoice now does"
+  },
+  "sessionRoomHireInvoiceOpen": "Open the invoice",
+  "@sessionRoomHireInvoiceOpen": {
+    "description": "button: open the invoice a hired room is on"
+  },
+  "sessionRoomHireInvoiced": "This reservation is on an invoice.",
+  "@sessionRoomHireInvoiced": {
+    "description": "a hired room is on an invoice whose number its reader is not told here"
   },
   "sessionRoomHireLateNow": "It is too late to cancel free: cancelling costs {percent} of the price.",
   "@sessionRoomHireLateNow": {
@@ -59918,6 +59968,10 @@
   "sessionRoomHoldsMine": "My rooms this week",
   "@sessionRoomHoldsMine": {
     "description": "the day page, one’s own: the heading over the rooms the reader holds this week"
+  },
+  "sessionRoomHoldsNone": "No room is reserved on this day.",
+  "@sessionRoomHoldsNone": {
+    "description": "whoever invoices the rooms hired: no room is reserved on the day chosen"
   },
   "sessionRoomHoldsTitle": "Rooms reserved",
   "@sessionRoomHoldsTitle": {

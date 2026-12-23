@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The hire of rooms where a test speaks of no price: nothing costs anything, and nobody is invoiced.
+import 'package:deskilo/features/money/domain/standalone_invoice.dart' show StandaloneIssued;
 import 'package:deskilo/features/sessions/domain/session_room_hire.dart';
 import 'package:deskilo/features/sessions/domain/session_room_reservations.dart';
 
@@ -25,4 +26,8 @@ class NoRoomHire implements SessionRoomHirePort {
 
   @override
   Future<void> linkCustomer(String workspaceId, String practitionerId, String? memberId) async {}
+
+  @override
+  Future<StandaloneIssued> invoice(String workspaceId, {required String reservationId, required String requestId}) =>
+      throw StateError('nothing is invoiced where rooms cost nothing');
 }
