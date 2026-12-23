@@ -10,6 +10,10 @@ begin
   return exists (select 1 from public.sessions o
                   where o.workspace_id = p_workspace_id and o.practitioner_id = p_practitioner_id
                     and o.id is distinct from p_except
+                    and public.session_state_occupies(o.state) and o.occupied && p_span)
+      or exists (select 1 from public.session_leaders l join public.sessions o on o.id = l.session_id
+                  where o.workspace_id = p_workspace_id and l.practitioner_id = p_practitioner_id and l.position > 0
+                    and o.id is distinct from p_except
                     and public.session_state_occupies(o.state) and o.occupied && p_span);
 end;
 $function$

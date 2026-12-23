@@ -63936,6 +63936,60 @@ abstract class AppLocalizations {
   /// **'This business sells its passes to its clients only.'**
   String get refusalSessionGuestPurchaseOff;
 
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadTeacher
+  ///
+  /// In en, this message translates to:
+  /// **'A class is led by a teacher. Put a teacher first.'**
+  String get refusalSessionLeadTeacher;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderAppointment
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment is given by one person.'**
+  String get refusalSessionLeaderAppointment;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderNotActive
+  ///
+  /// In en, this message translates to:
+  /// **'One of the people named is not an active practitioner here. Choose someone else.'**
+  String get refusalSessionLeaderNotActive;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderService
+  ///
+  /// In en, this message translates to:
+  /// **'One of the teachers does not give this service. Add the service to them, or make them an organiser.'**
+  String get refusalSessionLeaderService;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTaken
+  ///
+  /// In en, this message translates to:
+  /// **'One of the people who lead this class is already taken at that time.'**
+  String get refusalSessionLeaderTaken;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderTwice
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is named twice. Name everyone who leads the class once.'**
+  String get refusalSessionLeaderTwice;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeaderUnknown
+  ///
+  /// In en, this message translates to:
+  /// **'This person does not teach this session.'**
+  String get refusalSessionLeaderUnknown;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadersFrozen
+  ///
+  /// In en, this message translates to:
+  /// **'This session is over. Who led it stays as it is.'**
+  String get refusalSessionLeadersFrozen;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionLeadersTooMany
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One person leads a class here at most.} other{At most {count} people lead a class here.}}'**
+  String refusalSessionLeadersTooMany(int count);
+
   /// #3630 the refusal of the session model (1065): refusalSessionMemberLink
   ///
   /// In en, this message translates to:
@@ -63989,6 +64043,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can book only your own appointments.'**
   String get refusalSessionOwnOnly;
+
+  /// a change of who leads a class, or of one date's places, refused: refusalSessionPlacesBooked
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One place is already booked on that date. Set at least one place.} other{{count} places are already booked on that date. Set at least that many.}}'**
+  String refusalSessionPlacesBooked(int count);
 
   /// a session refusal: the practitioner chosen is not free at that time
   ///
@@ -75150,6 +75210,12 @@ abstract class AppLocalizations {
   /// **'credit: the session the booking used stays spent; nothing: it comes back.'**
   String get settingHintSessionsLateCancelCost;
 
+  /// what the setting sessions.max_leaders does
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and organisers together. With 1, the teacher leads alone.'**
+  String get settingHintSessionsMaxLeaders;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -76313,6 +76379,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: what a late cancellation costs'**
   String get settingLabelSessionsLateCancelCost;
+
+  /// the name of the setting sessions.max_leaders
+  ///
+  /// In en, this message translates to:
+  /// **'Leaders of one class at most'**
+  String get settingLabelSessionsMaxLeaders;
 
   /// #3632 a booking rule in the settings
   ///

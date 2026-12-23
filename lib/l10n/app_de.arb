@@ -22551,6 +22551,15 @@
   "refusalSessionGiveBackRevoked": "Diese Karte wurde entzogen: Es kann kein Termin darauf zurückgegeben werden.",
   "refusalSessionGiveBackUpcoming": "Diese Buchung steht noch bevor: Bitte stornieren Sie sie stattdessen, dann wird ihr Termin zurückgegeben.",
   "refusalSessionGuestPurchaseOff": "Dieses Unternehmen verkauft seine Karten nur an seine Kunden.",
+  "refusalSessionLeadTeacher": "Einen Kurs leitet eine Lehrperson. Setzen Sie eine Lehrperson an die erste Stelle.",
+  "refusalSessionLeaderAppointment": "Einen Einzeltermin gibt eine einzige Person.",
+  "refusalSessionLeaderNotActive": "Eine der genannten Personen ist hier nicht aktiv. Wählen Sie jemand anderen.",
+  "refusalSessionLeaderService": "Eine der Lehrpersonen gibt diese Leistung nicht. Ordnen Sie ihr die Leistung zu, oder nennen Sie sie als Organisierende.",
+  "refusalSessionLeaderTaken": "Eine der Personen, die diesen Kurs leiten, ist zu dieser Zeit schon vergeben.",
+  "refusalSessionLeaderTwice": "Jemand ist doppelt genannt. Nennen Sie alle, die den Kurs leiten, nur einmal.",
+  "refusalSessionLeaderUnknown": "Diese Person unterrichtet diesen Termin nicht.",
+  "refusalSessionLeadersFrozen": "Dieser Termin ist vorbei. Wer ihn geleitet hat, bleibt so.",
+  "refusalSessionLeadersTooMany": "{count, plural, one{Hier leitet höchstens eine Person einen Kurs.} other{Hier leiten höchstens {count} Personen einen Kurs.}}",
   "refusalSessionMemberLink": "Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.",
   "refusalSessionNoRoom": "Zu dieser Zeit ist kein Raum frei.",
   "@refusalSessionNoRoom": {
@@ -22569,6 +22578,7 @@
     "description": "#3632 a session booking refused"
   },
   "refusalSessionOwnOnly": "Sie können nur Ihre eigenen Termine buchen.",
+  "refusalSessionPlacesBooked": "{count, plural, one{An diesem Tag ist schon ein Platz gebucht. Geben Sie mindestens einen Platz an.} other{An diesem Tag sind schon {count} Plätze gebucht. Geben Sie mindestens so viele an.}}",
   "refusalSessionPractitionerBusy": "Dieser Behandler ist zu dieser Zeit nicht frei.",
   "@refusalSessionPractitionerBusy": {
     "description": "a session refusal: the practitioner chosen is not free at that time"
@@ -26974,6 +26984,7 @@
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsMaxLeaders": "Lehrende und Organisierende zusammen. Bei 1 leitet die Lehrperson allein.",
   "settingHintSessionsMaxPlacesPerPerson": "Wie viele kommende Kurse eine Person gleichzeitig halten darf. 0 setzt keine Grenze.",
   "@settingHintSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"
@@ -27354,6 +27365,7 @@
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsMaxLeaders": "Leitende je Kurs höchstens",
   "settingLabelSessionsMaxPlacesPerPerson": "Kurse: Plätze pro Person",
   "@settingLabelSessionsMaxPlacesPerPerson": {
     "description": "#3632 a booking rule in the settings"

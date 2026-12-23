@@ -14,6 +14,8 @@ begin
      or (p_item ->> 'kind' = 'exception' and ((p_item ->> 'entry_id') is null or (p_item ->> 'expected_revision') is null
          or (p_item ->> 'recurrence_date') is null
          or coalesce(jsonb_typeof(p_item -> 'change'), 'null') not in ('object', 'null')))
+     or coalesce(jsonb_typeof(p_item -> 'entry' -> 'leaders'), 'null') not in ('array', 'null')
+     or coalesce(jsonb_typeof(p_item -> 'change' -> 'leaders'), 'null') not in ('array', 'null')
      or coalesce(p_item ->> 'booked', 'keep') not in ('keep', 'move', 'cancel') then
     raise exception 'change % of the draft cannot be read', p_position using errcode = 'DKO01',
           detail = 'item_malformed', hint = 'item:' || p_position;

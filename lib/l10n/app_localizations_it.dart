@@ -41397,6 +41397,49 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa attività vende i suoi abbonamenti solo ai suoi clienti.';
 
   @override
+  String get refusalSessionLeadTeacher =>
+      'Un corso è guidato da un insegnante. Metta un insegnante al primo posto.';
+
+  @override
+  String get refusalSessionLeaderAppointment =>
+      'Un appuntamento è dato da una sola persona.';
+
+  @override
+  String get refusalSessionLeaderNotActive =>
+      'Una delle persone nominate non è attiva qui. Scelga qualcun altro.';
+
+  @override
+  String get refusalSessionLeaderService =>
+      'Uno degli insegnanti non offre questo servizio. Glielo aggiunga, oppure lo nomini organizzatore.';
+
+  @override
+  String get refusalSessionLeaderTaken =>
+      'Una delle persone che guidano questo corso è già occupata a quell’ora.';
+
+  @override
+  String get refusalSessionLeaderTwice =>
+      'Una persona è nominata due volte. Nomini una sola volta chi guida il corso.';
+
+  @override
+  String get refusalSessionLeaderUnknown =>
+      'Questa persona non insegna in questa lezione.';
+
+  @override
+  String get refusalSessionLeadersFrozen =>
+      'Questa lezione è terminata. Chi l’ha guidata non cambia più.';
+
+  @override
+  String refusalSessionLeadersTooMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qui possono guidare un corso al massimo $count persone.',
+      one: 'Qui una sola persona può guidare un corso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get refusalSessionMemberLink =>
       'Un professionista si collega a un membro dalla scheda del membro.';
 
@@ -41430,6 +41473,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionOwnOnly =>
       'Lei può prenotare solo i propri appuntamenti.';
+
+  @override
+  String refusalSessionPlacesBooked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'In quella data sono già prenotati $count posti. Ne indichi almeno altrettanti.',
+      one: 'In quella data è già prenotato un posto. Indichi almeno un posto.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refusalSessionPractitionerBusy =>
@@ -48934,6 +48989,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'credit: la sessione usata resta consumata; nothing: viene restituita.';
 
   @override
+  String get settingHintSessionsMaxLeaders =>
+      'Insegnanti e organizzatori insieme. Con 1, l’insegnante è solo.';
+
+  @override
   String get settingHintSessionsMaxPlacesPerPerson =>
       'Quante lezioni future una persona può tenere insieme. 0 non fissa limiti.';
 
@@ -49678,6 +49737,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsLateCancelCost =>
       'Lezioni: costo di un annullamento tardivo';
+
+  @override
+  String get settingLabelSessionsMaxLeaders =>
+      'Responsabili per corso al massimo';
 
   @override
   String get settingLabelSessionsMaxPlacesPerPerson =>

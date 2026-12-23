@@ -20,6 +20,7 @@ begin
     'session_id', v_s.id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'state', v_s.state,
     'service', (select sv.name from public.services sv where sv.id = v_s.service_id),
     'practitioner', (select p.display_name from public.session_practitioners p where p.id = v_s.practitioner_id),
+    'leaders', public.session_leaders_json(v_s.id),
     'room', (select r.name from public.session_rooms r where r.id = v_s.room_id),
     'capacity', v_s.capacity,
     'closes_at', v_s.ends_at + public.session_setting_minutes(p_workspace_id, 'sessions.attendance_close_minutes'),
