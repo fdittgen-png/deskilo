@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/app_failure_from.dart';
 import '../../../core/data/retry.dart';
 import '../../../core/validation/pending_validation.dart';
 import '../domain/billing_rules.dart';
 import '../domain/command_receipt.dart';
 import '../domain/invoice_commands.dart';
+import '../domain/invoice_payment.dart';
 import 'supabase_invoice_action_commands.dart';
 
 /// #2591 C3 — the invoice commands, with their own client. The bodies are
@@ -156,6 +159,24 @@ class SupabaseInvoiceCommands implements InvoiceCommands {
         'p_amount_cents': ?amountCents,
       },
     );
+  }
+
+  @override
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) async {
+    try {
+      return InvoicePaymentTaken.fromJson(await _client.rpc<Object?>('take_invoice_payment_v1', params: {
+        'p_workspace_id': payment.workspaceId,
+        'p_invoice_id': payment.invoiceId,
+        'p_amount_cents': payment.amountCents,
+        'p_method': payment.method.wireName,
+        'p_paid_on': switch (payment.paidOn) { null => null, final day => isoDay(day) },
+        'p_note': payment.note,
+        'p_request_id': payment.requestId,
+      }));
+    } catch (e, st) {
+      // trace-exempt: rethrown as the failure the page reads
+      Error.throwWithStackTrace(appFailureFrom(e), st);
+    }
   }
 
   @override

@@ -242,6 +242,22 @@ class FakeEventRepository implements EventRepository {
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
 
+  /// Whether [payment], just recorded on an invoice, waits for a second person, as take_invoice_payment_v1 decides: by a
+  /// rule for payments, or on one's own invoice unless the owner is alone or their rule lets them validate their own.
+  bool invoicePaymentWaits(WorkspaceEvent payment) {
+    final rules = _rules;
+    if (payment.actorMemberId != payment.subjectMemberId) {
+      return rules.hasRule(payment) && !rules.settlesWhenRecorded(payment);
+    }
+    final rule = policyFor(payment.type.dbName, policies);
+    final validatesOwn = (decider?.call()?.isOwner ?? false) &&
+        rules.hasRule(payment) &&
+        rule.ownerMaySelfValidate &&
+        rule.requiredCount <= 1 &&
+        !rule.sequential;
+    return !rules.alone(payment, payment.actorMemberId) && !validatesOwn;
+  }
+
   /// Files [event], a charge or payment just recorded; for a person without an account it stands at once where it may.
   Future<void> record(WorkspaceEvent event) async {
     events.add(event);

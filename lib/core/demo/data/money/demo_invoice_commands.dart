@@ -3,6 +3,7 @@ import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_balance.dart';
 import 'package:deskilo/features/money/domain/invoice_commands.dart';
+import 'package:deskilo/features/money/domain/invoice_payment.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -11,6 +12,7 @@ import '../../../codes/dk_code.dart';
 import '../bank_unmatch_in.dart' show demoRecordMatchPayment;
 import '../demo_money.dart';
 import 'demo_credit_note_refund.dart';
+import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
 import 'demo_waiting_match.dart';
@@ -420,6 +422,12 @@ class DemoInvoiceCommands implements InvoiceCommands {
     }
     _m.invoiceMatchesStore[invoiceId] = part;
   }
+
+  late final _payments = DemoInvoicePayments(_m);
+
+  /// A payment recorded on its invoice in one step (`demo_invoice_payment.dart`).
+  @override
+  Future<InvoicePaymentTaken> takeInvoicePayment(InvoicePaymentRequest payment) => _payments.take(payment);
 
   /// #3671 — one payment over several invoices (`demo_payment_apply.dart`).
   @override
