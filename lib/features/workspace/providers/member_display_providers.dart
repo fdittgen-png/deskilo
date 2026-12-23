@@ -24,12 +24,12 @@ import 'workspace_providers.dart';
 
 part 'member_display_providers.g.dart';
 
-/// Where names come from for members whose own row carries none. Called with the ref before anything is waited for, so
-/// what the names depend on is heard from the start; the reader it gives back answers member id → name for a business.
-typedef MemberNameSource = Future<Map<String, String>> Function(String workspaceId) Function(Ref ref);
-
-/// The sources the features add, wired by the app; none until it does.
-final memberNameSourcesProvider = Provider<List<MemberNameSource>>((ref) => const []);
+/// Where names come from for members whose own row carries none: the sources the features add, wired by the app; none
+/// until it does. Each is called with the ref before anything is waited for, so what the names depend on is heard from
+/// the start; the reader it gives back answers member id → name for a business.
+final memberNameSourcesProvider = Provider<List<Future<Map<String, String>> Function(String workspaceId) Function(Ref ref)>>(
+  (ref) => const [],
+);
 
 /// What [read] answers for [workspaceId]; nothing, and a trace, when it cannot be read: the members keep their names.
 Future<Map<String, String>> _namesFrom(
