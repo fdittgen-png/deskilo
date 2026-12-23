@@ -42,7 +42,7 @@ class PurchaseOrderPrint {
   Future<SupplierContact?> _contact(String workspaceId, String? supplierId) async {
     if (supplierId == null || !MoneyViewData.gates(ref).supplierContactsOn) return null;
     try {
-      final all = await ref.read(supplierContactsProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
+      final all = await ref.read(supplierContactsAsSentProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
       return all.where((c) => c.preferred && !c.retired).firstOrNull;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the preferred contact was not read', error: e, stackTrace: st);

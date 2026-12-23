@@ -136,7 +136,7 @@ class PurchaseOrderForm {
       expectedOn: expectedOn,
     );
     final started = await scope.start(context, ref, order: order, stillCurrent: () => supplierId == supplier);
-    if (started?.contactName case final name?) recipientFrom = name;
+    if (started?.contactName != null || fields['email'].text.isEmpty) recipientFrom = started?.contactName;
     if (started?.expectedOn case final day?) expectedOn = day;
     refresh();
   }
@@ -162,7 +162,7 @@ class PurchaseOrderForm {
     supplierId: supplierId,
     expectedOn: expectedOn,
     note: fields.values['note'] ?? '',
-    recipientEmail: fields.values['email'] ?? '',
+    recipientEmail: starts.recipientOf(fields.values['email'] ?? ''),
     lines: [
       for (var i = 0; i < lines; i++)
         PurchaseOrderLineDraft(
@@ -325,6 +325,7 @@ class PurchaseOrderForm {
         controller: fields['email'],
         fieldKey: 'email',
         label: l10n.purchaseOrderEmail,
+        readOnly: starts.standIn != null, // half an invented address would be saved as it stands
         helper: recipientFrom == null ? null : l10n.purchaseOrderRecipientFromContact(recipientFrom!),
         keyboardType: TextInputType.emailAddress,
         autofillHints: const [AutofillHints.email],

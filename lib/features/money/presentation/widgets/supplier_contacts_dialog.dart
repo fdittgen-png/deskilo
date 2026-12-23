@@ -195,7 +195,8 @@ class _SupplierContactsDialog extends ConsumerWidget {
         if (c.preferred) l10n.supplierContactPreferredMark,
         if (c.retired) l10n.supplierContactRetiredMark,
       ].where((p) => p.isNotEmpty).join(' · ')),
-      onTap: () => _edit(context, ref, c, roles),
+      // the form would save what the tile shows, which is invented while filming
+      onTap: ref.watch(recordingPrivacyProvider) ? null : () => _edit(context, ref, c, roles),
       trailing: TextButton(
         key: ValueKey('supplier-contact-retire-${c.id}'),
         onPressed: () async {

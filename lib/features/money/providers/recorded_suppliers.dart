@@ -6,6 +6,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 import '../../../core/privacy/recording_privacy.dart';
+import '../domain/supplier_contact.dart';
 
 /// Supplier id → the key its invented name is made from, for the suppliers of [links] that are a person of the business.
 Map<String, String> recordingSupplierKeys(Iterable<SupplierPartyMember> links) {
@@ -15,6 +16,25 @@ Map<String, String> recordingSupplierKeys(Iterable<SupplierPartyMember> links) {
     if (link.memberId case final member? when member.isNotEmpty) keys.putIfAbsent(link.supplierId, () => member);
   }
   return keys;
+}
+
+/// The person [contact] known at a supplier, invented under the key the supplier has in [keys] and the contact's own id;
+/// the role stays, the note becomes a reference.
+SupplierContact recordingSupplierContact(SupplierContact contact, Map<String, String> keys) {
+  // two contacts of one supplier are two people, and neither is the supplier
+  final key = '${keys[contact.supplierId] ?? contact.supplierId}/${contact.id}';
+  final shown = recordingContact(key, email: contact.email, phone: contact.phone);
+  return SupplierContact(
+    id: contact.id,
+    supplierId: contact.supplierId,
+    name: recordingName(key, contact.name),
+    roleId: contact.roleId,
+    email: shown.email,
+    phone: shown.phone,
+    note: recordingReference(contact.note),
+    preferred: contact.preferred,
+    retired: contact.retired,
+  );
 }
 
 /// [supplier] with everything it could be found by replaced, under the invented name of [keys]. Its number, country,

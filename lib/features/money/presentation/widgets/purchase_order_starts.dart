@@ -14,6 +14,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase_order_proposals.dart';
+import '../../domain/supplier_contact.dart';
 import '../../domain/supplier_item_terms.dart';
 import '../../providers/item_rates_provider.dart';
 import '../../providers/line_unit_offer.dart';
@@ -58,6 +59,16 @@ class PurchaseOrderStarts {
   final List<LineStart> _lines;
   DateTime? expectedProposed;
 
+  /// The invented address the recipient entry shows while the app is being filmed, and the true one it stands for; null
+  /// while the entry holds its own words.
+  ({String shown, String sent})? standIn;
+
+  /// The address an order is saved with when its entry reads [entry]: the true one where an invented one stands for it.
+  String recipientOf(String entry) => switch (standIn) {
+    final s? when s.shown == entry => s.sent,
+    _ => entry,
+  };
+
   LineStart operator [](int i) => _lines[i];
   void operator []=(int i, LineStart start) => _lines[i] = start;
   void add() => _lines.add(LineStart.none);
@@ -90,12 +101,19 @@ class OrderStartScope {
   Future<OrderStartResult?> start(BuildContext context, WidgetRef ref, {required bool order, required bool Function() stillCurrent}) async {
     final locale = appFormatOf(context).locale;
     final snapshot = [...itemIds];
+    // the invented address of the supplier chosen before cannot be edited: it leaves with its supplier, also when nothing is read
+    if (order && starts.standIn != null) {
+      fields[_recipientField].clear();
+      starts.standIn = null;
+    }
     final SupplierDefaults defaults;
+    SupplierContact? contact;
     final terms = <SupplierItemTerms?>[];
     try {
       defaults = MoneyViewData.gates(ref).supplierContactsOn
           ? await SupplierOrderDefaults.read(ref, workspaceId, supplierId)
           : (email: null, contactName: null, leadDays: null, orderCurrency: null);
+      if (order && defaults.email != null) contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, supplierId);
       for (final item in snapshot) {
         terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplierId, itemId: item)).future));
       }
@@ -107,19 +125,20 @@ class OrderStartScope {
     for (var i = 0; i < snapshot.length; i++) {
       if (itemIds[i] == snapshot[i]) _startLine(this, i, terms[i], defaults, locale);
     }
-    return order ? _startOrder(ref, this, defaults) : null;
+    return order ? _startOrder(ref, this, defaults, contact) : null;
   }
 }
 
-/// What the order itself starts from: the contact whose address went into the recipient entry (null where the entry was kept), and the
-/// expected day (null where it is kept).
+/// What the order itself starts from: the contact, as the page names it, whose address went into the recipient entry
+/// (null where the entry was kept), and the expected day (null where it is kept).
 typedef OrderStartResult = ({String? contactName, DateTime? expectedOn});
 
 const _recipientField = 'email';
 
 String _quantityText(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
-OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults) {
+/// Puts the proposals for the order itself into its entries; [contact] is the preferred contact as the page shows it.
+OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults, SupplierContact? contact) {
   final recipient = scope.fields[_recipientField];
   final expectedOn = scope.expectedOn;
   final proposal = proposeOrder(
@@ -130,8 +149,12 @@ OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefau
   );
   if (proposal.expectedOn case final day?) scope.starts.expectedProposed = day;
   final email = proposal.email;
-  if (email != null) recipient.text = email;
-  return (contactName: email == null ? null : proposal.contactName, expectedOn: proposal.expectedOn);
+  if (email != null) {
+    final shown = contact?.email ?? email;
+    if (shown != email) scope.starts.standIn = (shown: shown, sent: email);
+    recipient.text = shown;
+  }
+  return (contactName: email == null ? null : contact?.name ?? proposal.contactName, expectedOn: proposal.expectedOn);
 }
 
 void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, SupplierDefaults defaults, String locale) {

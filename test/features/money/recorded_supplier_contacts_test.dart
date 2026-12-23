@@ -1,0 +1,247 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The contacts of a supplier while the app is being filmed: the pages show invented people, a new order is saved with
+// the true address and its document greets the true contact.
+import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/core/privacy/recording_privacy.dart';
+import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/money/domain/supplier_contact.dart';
+import 'package:deskilo/features/money/presentation/widgets/supplier_contacts_dialog.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/recording_switch.dart';
+import '../../helpers/screens/purchase_orders_app.dart';
+
+const _contact = SupplierContact(
+  id: 'c1',
+  supplierId: 'set by the test',
+  name: 'Jeanne Vraie',
+  roleId: 'ws-1-role-orders',
+  email: 'jeanne@vraie.test',
+  phone: '+33 6 12 34 56 78',
+  note: 'Ask Vraie before noon',
+  preferred: true,
+);
+
+/// The orders of the demonstration, keeping what an e-mail was sent with.
+class _Orders extends FakePurchaseOrderRepository {
+  _Orders(FakeSupplierRepository suppliers)
+    : super(suppliers: () => suppliers.suppliers, services: () => const <ServiceItem>[], now: () => DateTime(2026, 11, 4));
+
+  /// The mail handed over last.
+  PurchaseOrderMail? mailed;
+
+  @override
+  Future<PurchaseOrderSend> sendByEmail(String workspaceId, PurchaseOrder order, String attemptId, PurchaseOrderMail mail) {
+    mailed = mail;
+    return super.sendByEmail(workspaceId, order, attemptId, mail);
+  }
+}
+
+/// A business with one supplier, whose preferred contact is [_contact].
+typedef _Business = ({_Orders orders, FakeSupplierRepository suppliers, InMemorySupplierContacts contacts, String supplier});
+
+/// Builds the business of a test.
+Future<_Business> _business() async {
+  final suppliers = FakeSupplierRepository();
+  final id = await suppliers.save('ws', const SupplierDraft(name: 'Papeterie Vraie'));
+  final contacts = InMemorySupplierContacts();
+  for (final ws in ['ws', 'ws-1']) {
+    contacts.seed(
+      ws,
+      SupplierContact(
+        id: _contact.id,
+        supplierId: id,
+        name: _contact.name,
+        roleId: _contact.roleId,
+        email: _contact.email,
+        phone: _contact.phone,
+        note: _contact.note,
+        preferred: true,
+      ),
+    );
+  }
+  final orders = _Orders(suppliers)
+    ..mail = const PurchaseOrderMailSettings(senderEmail: 'a@b.co', hasApiKey: true, revision: 1);
+  return (orders: orders, suppliers: suppliers, contacts: contacts, supplier: id);
+}
+
+/// The invented person the pages show for the contact.
+RecordingPerson _shown(_Business b) => recordingPersonFor('${b.supplier}/c1');
+
+/// The app of [b], filmed or not.
+List<Override> _overrides(_Business b, {required bool filming}) => [
+  ...standardTestOverrides(supplierContacts: b.contacts),
+  recordingSwitch(start: filming).override,
+  myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases, WorkspacePermission.manageBilling}),
+  enabledFeaturesSyncProvider.overrideWithValue({
+    WorkspaceFeature.purchases,
+    WorkspaceFeature.purchaseOrders,
+    WorkspaceFeature.supplierContacts,
+  }),
+  supplierRepositoryProvider.overrideWithValue(b.suppliers),
+  purchaseOrderRepositoryProvider.overrideWithValue(b.orders),
+  servicesProvider.overrideWith((ref) async => const <ServiceItem>[]),
+];
+
+/// Lets the reads of a page answer.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+}
+
+/// A window tall enough for the whole form.
+void _tall(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1200, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// Opens a new order for the supplier of [b] with one line in it.
+Future<void> _startOrder(WidgetTester tester, _Business b, {required bool filming}) async {
+  _tall(tester);
+  await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: filming)));
+  await _settle(tester);
+  await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+  await _settle(tester);
+  await tester.tap(find.byKey(const ValueKey('purchase-order-supplier')));
+  await _settle(tester);
+  await tester.tap(find.textContaining(b.suppliers.suppliers.single.number).last);
+  await _settle(tester);
+  await tester.enterText(find.byKey(const ValueKey('purchase-order-desc-0')), 'Paper towels');
+  await tester.enterText(find.byKey(const ValueKey('purchase-order-qty-0')), '5');
+  await tester.enterText(find.byKey(const ValueKey('purchase-order-price-0')), '12,50');
+  await tester.tap(find.byKey(const ValueKey('purchase-order-vat-0')));
+  await _settle(tester);
+  await tester.tap(find.textContaining('No VAT').last);
+  await _settle(tester);
+}
+
+/// The recipient entry of the order's form.
+TextField _recipient(WidgetTester tester) => tester.widget<TextField>(
+  find.descendant(of: find.byKey(const ValueKey('purchase-order-email')), matching: find.byType(TextField)),
+);
+
+/// Saves the form that is open.
+Future<void> _save(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('purchase-order-save')));
+  await tester.tap(find.byKey(const ValueKey('purchase-order-save')));
+  await _settle(tester);
+}
+
+void main() {
+  testWidgets('a new order shows the invented contact and is saved with the true address', (tester) async {
+    final b = await _business();
+    await _startOrder(tester, b, filming: true);
+    expect(_recipient(tester).controller!.text, _shown(b).email);
+    expect(_recipient(tester).readOnly, isTrue, reason: 'half an invented address would be saved as it stands');
+    expect(find.textContaining(_shown(b).fullName), findsOneWidget);
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+    await _save(tester);
+    expect(b.orders.orders.single.recipientEmail, _contact.email);
+    expect(find.textContaining(RegExp('vraie', caseSensitive: false)), findsNothing);
+  });
+
+  testWidgets('another supplier without a contact takes the address of the first away', (tester) async {
+    final b = await _business();
+    await b.suppliers.save('ws', const SupplierDraft(name: 'Autre Vraie'));
+    _tall(tester);
+    await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: true)));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('purchase-order-new')));
+    await _settle(tester);
+    for (final s in b.suppliers.suppliers) {
+      await tester.tap(find.byKey(const ValueKey('purchase-order-supplier')));
+      await _settle(tester);
+      await tester.tap(find.textContaining(s.number).last);
+      await _settle(tester);
+    }
+    expect(_recipient(tester).controller!.text, isEmpty);
+    expect(_recipient(tester).readOnly, isFalse);
+    expect(find.textContaining(_shown(b).fullName), findsNothing);
+  });
+
+  testWidgets('without filming a new order shows and keeps the true address, which can be changed', (tester) async {
+    final b = await _business();
+    await _startOrder(tester, b, filming: false);
+    expect(_recipient(tester).controller!.text, _contact.email);
+    expect(_recipient(tester).readOnly, isFalse);
+    await tester.enterText(find.byKey(const ValueKey('purchase-order-email')), 'depot@vraie.test');
+    await _save(tester);
+    expect(b.orders.orders.single.recipientEmail, 'depot@vraie.test');
+  });
+
+  testWidgets('the mail of an order greets the true contact while filming', (tester) async {
+    final b = await _business();
+    await b.orders.save(
+      'ws',
+      'seed',
+      PurchaseOrderDraft(
+        supplierId: b.supplier,
+        recipientEmail: _contact.email,
+        lines: const [PurchaseOrderLineDraft(description: 'Paper towels', quantity: 12, unitPriceCents: 150)],
+      ),
+    );
+    _tall(tester);
+    await tester.pumpWidget(purchaseOrdersApp(_overrides(b, filming: true)));
+    await _settle(tester);
+    final reference = b.orders.orders.single.reference;
+    await openOrder(tester, reference);
+    await tester.tap(find.byKey(ValueKey('purchase-order-email-$reference')));
+    for (var i = 0; i < 100 && b.orders.mailed == null; i++) {
+      // the document reads its fonts from the disk, which the clock of the test does not wait for
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await _settle(tester);
+    expect(b.orders.mailed!.text, contains(_contact.name));
+    expect(b.orders.mailed!.text, isNot(contains(_shown(b).fullName)));
+    expect(b.orders.sends.single.recipient, _contact.email);
+  });
+
+  testWidgets('the contacts of a supplier are invented and none is opened to change it', (tester) async {
+    final b = await _business();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: _overrides(b, filming: true),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showSupplierContactsDialog(context, 'ws', b.suppliers.suppliers.single),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await _settle(tester);
+    final tile = find.byKey(const ValueKey('supplier-contact-c1'));
+    final person = _shown(b);
+    expect(find.descendant(of: tile, matching: find.text(person.fullName)), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.textContaining(person.email)), findsOneWidget);
+    for (final real in [_contact.name, _contact.email, _contact.phone]) {
+      expect(find.textContaining(real), findsNothing);
+    }
+    await tester.tap(tile);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('supplier-contact-save')), findsNothing);
+  });
+}
