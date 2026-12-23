@@ -75,9 +75,9 @@ DemoBusinessRow demoPilatesSpace() => demoBusinessRow((
 void seedPilatesPeople(FakeWorkspaceRepository space) {
   final keeper = DemoPersona.member.person;
   seedDemoBusinessPeople(space, demoPilatesSpaceId, _emil, [(keeper.memberId, keeper.name), ..._clients]);
-  final at = space.otherMembers.indexWhere((m) => m.id == keeper.memberId);
+  // he is the first of the people listed above
   space
-    ..otherMembers[at] = space.otherMembers[at].copyWith(userId: keeper.userId, isAdmin: true)
+    ..otherMembers[0] = space.otherMembers.first.copyWith(userId: keeper.userId, isAdmin: true)
     ..memberEmails[keeper.memberId] = keeper.email;
 }
 
