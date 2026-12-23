@@ -69,7 +69,7 @@ Future<(InMemorySessionTimetable, String, String)> _pump(WidgetTester tester) as
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources, sessionTimetable: timetable),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
       ],
       child: const DeskiloApp(),
     ),

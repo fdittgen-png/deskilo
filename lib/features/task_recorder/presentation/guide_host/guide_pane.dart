@@ -8,6 +8,7 @@ class _Pane extends ConsumerWidget {
     required this.run,
     required this.blocked,
     required this.targetMissing,
+    required this.recordClosed,
     required this.showSteps,
     required this.onToggleSteps,
     required this.onShowMe,
@@ -20,6 +21,9 @@ class _Pane extends ConsumerWidget {
   final GuideRun run;
   final bool blocked;
   final bool targetMissing;
+
+  /// The step speaks about a record that is not open.
+  final bool recordClosed;
   final bool showSteps;
   final VoidCallback onToggleSteps;
   final VoidCallback? onShowMe;
@@ -81,10 +85,22 @@ class _Pane extends ConsumerWidget {
         if (run.uncertain)
           _Notice('guide-host-uncertain', l10n.guideHostUncertain),
         if (waiting) _Notice('guide-host-waiting', l10n.guideHostWaiting),
-        if (targetMissing && !waiting)
+        if (recordClosed && !waiting && step?.destination != null)
+          _Notice(
+            'guide-host-open-record',
+            guideOpenRecordText(l10n, step!.destination!),
+          )
+        else if (targetMissing && !waiting)
           _Notice('guide-host-not-on-screen', l10n.guideHostNotOnScreen),
       ],
     ];
+  }
+
+  /// The page that the button of [step] opens: its own, or the list to
+  /// choose the record from while that is not open.
+  String? _entry(List<GuideStep> steps, GuideStep step) {
+    final route = guideStepRoute(steps, step);
+    return route != null && recordClosed ? guideEntryOf(route) : route;
   }
 
   Widget _header(
@@ -254,7 +270,7 @@ class _Pane extends ConsumerWidget {
             if (step != null &&
                 !ended &&
                 canOpenPage &&
-                guideStepRoute(steps, step) != null)
+                _entry(steps, step) != null)
               TextButton.icon(
                 key: const ValueKey('guide-host-go-to-page'),
                 onPressed: blocked || run.state != GuideRunState.running
@@ -262,7 +278,7 @@ class _Pane extends ConsumerWidget {
                     : () => onOpenStep(step),
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: Text(
-                  guideDestinationLabel(l10n, guideStepRoute(steps, step)!),
+                  guideDestinationLabel(l10n, _entry(steps, step)!),
                 ),
               ),
             for (final n in notices) ...[

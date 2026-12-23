@@ -107,6 +107,23 @@ class DemoRentalCharges implements RentalChargeRepository {
           ),
   ];
 
+  /// Whether an invoice of the month already asks the person of [charge] for it: what they used in that month was billed
+  /// after the rental was booked, so it is not offered a second time.
+  bool _onMonthInvoice(DemoRentalCharge charge) {
+    final day = books.local(charge.startsAt);
+    final period = '${day.year}-${'${day.month}'.padLeft(2, '0')}';
+    final booked = books.booking(charge.reservationId)?.system.createdAt;
+    return books.invoices().any(
+      (i) =>
+          !i.isVoided &&
+          i.creditOfInvoiceId == null &&
+          i.memberId == charge.memberId &&
+          i.period == period &&
+          (i.kind == InvoiceKind.full || i.kind == InvoiceKind.usage) &&
+          (booked == null || !i.issuedAt.isBefore(booked)),
+    );
+  }
+
   /// The charges of [workspaceId], the earliest first.
   List<DemoRentalCharge> _of(String workspaceId) => [
     for (final c in charges)
@@ -116,7 +133,10 @@ class DemoRentalCharges implements RentalChargeRepository {
   @override
   Future<List<RentalToInvoice>> toInvoice(String workspaceId, {String? memberId}) async => [
     for (final c in _of(workspaceId))
-      if ((memberId == null || c.memberId == memberId) && counts(c) && billedOn(c.chargeId) == null)
+      if ((memberId == null || c.memberId == memberId) &&
+          counts(c) &&
+          billedOn(c.chargeId) == null &&
+          !_onMonthInvoice(c))
         RentalToInvoice(
           chargeId: c.chargeId,
           reservationId: c.reservationId,
@@ -135,9 +155,9 @@ class DemoRentalCharges implements RentalChargeRepository {
   ];
 
   @override
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId}) async => [
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async => [
     for (final c in _of(workspaceId))
-      if (reservationId == null || c.reservationId == reservationId)
+      if (reservationIds == null || reservationIds.contains(c.reservationId))
         if (billedOn(c.chargeId) case (:final invoice, :final line))
           RentalOnInvoice(
             chargeId: c.chargeId,

@@ -57,6 +57,15 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
         _query = name;
       });
 
+  /// Keeps what is typed into the table's search for the list a narrower window shows, and for the table after it. The
+  /// page is not built again for it: the table shows its own text. Whoever searches the switches has chosen them, so a
+  /// narrow window does not go back to the overview.
+  void _keepSearch(String text) {
+    _switches = true;
+    _query = text.trim();
+    if (_search.text != text) _search.text = text;
+  }
+
   @override
   void dispose() {
     _search.dispose();
@@ -145,7 +154,8 @@ class _FeaturesScreenState extends ConsumerState<FeaturesScreen> {
                       key: const ValueKey('features-table'),
                       raw: raw,
                       assessments: widget.assessments,
-                      query: _query,
+                      query: _search.text,
+                      onQuery: _keepSearch,
                       country: workspace.countryCode,
                       schema: ref.watch(currentWorkspaceSchemaProvider),
                       onChanged: (feature, {required value}) =>

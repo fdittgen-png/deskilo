@@ -107,6 +107,10 @@ class _Actions implements MyReservationActions {
   Exception? viewFailure;
   final Map<String, MyReservationItem> fresh = {};
 
+  /// The invoice the rent of a booking stands on, by booking; a booking of [unreadable] is not answered.
+  final Map<String, String> invoices = {};
+  final Set<String> unreadable = {};
+
   Never _refuse() {
     final error = refusals.removeAt(0);
     throw error;
@@ -135,6 +139,10 @@ class _Actions implements MyReservationActions {
     if (failure != null) throw failure;
     return fresh[item.id] ?? item;
   }
+
+  @override
+  Future<String?> invoiceOf(MyReservationsSource source, MyReservationItem item) async =>
+      unreadable.contains(item.id) ? throw StateError('not read') : invoices[item.id];
 
   @override
   Future<void> cancel(MyReservationsSource source, MyReservationItem item) async {
@@ -313,6 +321,35 @@ void main() {
       );
       expect(find.text(_l10n.myReservationsCheckInDone), findsOneWidget);
       expect(actions.sent.where((s) => s.$2 == 'inst-a'), isEmpty);
+    });
+
+    testWidgets('Cancel names the invoice the rent stands on, and asks as ever when there is none or it is not read',
+        (tester) async {
+      final hosts = _Hosts()
+        ..first['inst-a'] = _page('inst-a', [_item('a1', today9)])
+        ..first['inst-b'] = _page('inst-b', [
+          _item('b1', tomorrow9, workspace: 'ws-b'),
+          _item('b2', tomorrow9.add(const Duration(hours: 5)), workspace: 'ws-b'),
+        ]);
+      final actions = _Actions(hosts)
+        ..invoices['b1'] = 'INV-7'
+        ..unreadable.add('b2');
+      await _show(tester, _overrides(hosts, actions: actions));
+
+      for (final (id, invoice) in const [('b2', null), ('a1', null), ('b1', 'INV-7')]) {
+        await tester.ensureVisible(find.byKey(ValueKey('my-reservation-cancel-$id')));
+        await tester.tap(find.byKey(ValueKey('my-reservation-cancel-$id')));
+        await _frames(tester);
+        final named = find.byKey(const ValueKey('my-reservation-cancel-invoice'));
+        if (invoice == null) {
+          expect(named, findsNothing);
+        } else {
+          expect(tester.widget<Text>(named).data, contains(invoice));
+        }
+        expect(actions.sent.where((s) => s.$1 == 'cancel'), isEmpty, reason: 'nothing is cancelled before the answer');
+        await tester.tap(find.byKey(const ValueKey('my-reservation-cancel-keep')));
+        await _frames(tester);
+      }
     });
 
     testWidgets('a refused Cancel says the host\'s reason on its row; Try again cancels it',

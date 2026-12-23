@@ -188,6 +188,9 @@ const _mirrors = <Mirror>[
       r'usual_capacity int check \(usual_capacity between 1 and (\d+)\)', migration: '1065'),
   Mirror('ServiceSessionFacts.labelMaxLength (1065)', _serviceSession, 'labelMaxLength',
       r'level text check \(char_length\(btrim\(level\)\) between 1 and (\d+)\)', migration: '1065'),
+  // #4355 -- what an adjustment or a correction of a fee statement says, the check of 1327
+  Mirror('feeLabelMaxLength (1327)', 'lib/features/sessions/domain/session_fee_port.dart', 'feeLabelMaxLength',
+      r'label text check \(char_length\(btrim\(label\)\) between 1 and (\d+)\)', migration: '1327'),
   // #3630 -- a room's and a practitioner's bounds, the checks of 1065
   Mirror('SessionResourceLimits.nameMaxLength (1065)', _sessions, 'nameMaxLength',
       r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '1065'),

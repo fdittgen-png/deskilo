@@ -98,16 +98,16 @@ export async function createBusiness(person, t, business, { country } = {}) {
  */
 export async function open(app, [group, fold], page) {
   await app.idle();
-  for (let i = 0; i < 3 && !await app.has(page); i++) {
+  for (let i = 0; i < 3 && !await app.has(page, { opens: true }); i++) {
     if (fold && (i > 0 || await app.has(fold, { below: group }))) {
       await app.tap(fold, { below: group, timeout: 5000 }).catch(() => {}); // the group is folded
       await app.idle();
-      if (await app.has(page)) break;
+      if (await app.has(page, { opens: true })) break;
     }
     await app.tap(group);
     await app.idle();
   }
-  await app.tap(page);
+  await app.tap(page, { opens: true });
   await app.idle();
 }
 
@@ -333,6 +333,9 @@ export function clock(at = new Date()) {
     minute: Number(parts.hour) * 60 + Number(parts.minute),
   };
 }
+
+/** [date], such as "2026-12-22", as it is typed in a French business: the day first. */
+export const typedDate = (date) => date.split('-').reverse().join('/');
 
 /** Sets the open time picker to [minute] of the day; its words are Flutter's own. */
 export async function pickTime(app, minute) {

@@ -1165,6 +1165,32 @@ Las personas que vienen a sus sesiones, en una tabla: lo que cada una tiene y ha
 - La columna **Pendiente** y el filtro **Con importe pendiente** solo aparecen para quien tiene **Ver las finanzas del espacio** o **Emitir facturas y conciliar pagos**. Cada moneda va en su propia línea; los importes en dos monedas nunca se suman.
 - Si falta un producto, créelo desde la venta con **Nuevo bono o membresía**, si puede gestionar los servicios. Una venta emite una factura: mientras las facturas a clientes estén desactivadas, se rechaza y lo dice. Si se corta la conexión, toque **Vender un bono** otra vez: se vende una sola vez.
 
+<!-- anchor: user.sessions.fees -->
+### Liquidaciones de honorarios
+
+**Público:** Propietario · Administrador/a con el permiso
+
+Los honorarios son lo que un profesional independiente gana por una sesión o por una hora. Una liquidación por proveedor y mes reúne las sesiones impartidas, dice lo que usted debe por ellas y asegura que lo deba una sola vez.
+
+**Pasos**
+
+1. Abra a la persona desde **Profesionales**. Bajo una relación que nombra a un proveedor, toque **Fijar honorarios** y elija **Por sesión** o **Por hora**, el importe y el primer día, para todos los servicios o para uno. Cuentan los honorarios vigentes el día de la sesión.
+2. Abra **Liquidaciones de honorarios** en el menú, elija el mes y el proveedor, y toque **Preparar la liquidación**. Cada sesión es una línea con su día, servicio, minutos, asistencia, tarifa y honorarios; una sesión anulada figura a 0. **Actualizar** vuelve a leer las sesiones y los honorarios.
+3. Mire **Sesiones por resolver**: allí figura una sesión sin relación, sin honorarios o con la asistencia abierta, con el botón que lleva a lo que falta. Resuélvala o déjela para la siguiente liquidación.
+4. Toque **Añadir un ajuste** para un importe aparte de las sesiones, como un desplazamiento. Con un signo menos se descuenta.
+5. Cuando el mes haya terminado, toque **Confirmar la liquidación**. La pregunta dice lo que se deberá. Después las líneas ya no cambian, y cada profesional lee las suyas.
+6. Cuando llegue la factura del proveedor, introdúzcala en **Compras** y toque **Vincular la factura del proveedor** en la liquidación. Puede vincularla antes o después de confirmar.
+
+**Conviene saber**
+
+- Lo que hace la confirmación se elige en **Honorarios: al confirmar una liquidación**: se crea un cargo enseguida, o no se crea ninguno y se espera la factura del proveedor. El cargo creado aquí es su propio registro, no la factura del profesional; no indica ningún impuesto y solo se debe cuando una segunda persona lo ha aprobado.
+- Una factura vinculada antes de la aprobación ocupa el lugar del cargo. Una vinculada después queda adjunta a él, y debe tener el mismo importe y no indicar ningún impuesto. En ambos casos los honorarios se deben una sola vez.
+- **Los importes difieren**: si la factura tiene otro importe, usted ve los dos y la diferencia. Si la acepta, se debe la factura; si vuelve atrás, nada cambia. Si una factura vinculada se modifica más tarde, la liquidación muestra la diferencia: corrija el cargo mientras no esté aprobado o lleve la diferencia a la siguiente liquidación como ajuste.
+- Si el cargo se rechazó, no se debe nada por él: toque **Crear el cargo de nuevo** o vincule otra factura.
+- Un mes confirmado queda como está. En la siguiente liquidación, toque **Corregir una sesión anterior**, elija la sesión e indique los honorarios correctos: allí solo se añade el importe que falta o que se pagó de más.
+- Una persona empleada no tiene honorarios ni liquidación. Unos honorarios con los que se pagó una sesión confirmada pueden terminar, pero no modificarse.
+- DesKilo no paga al profesional, no emite su factura y no retiene ningún impuesto.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
 
@@ -1681,6 +1707,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
+- Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
 - Con **Clases y citas** activadas, la tableta también registra la llegada a las sesiones. Una empresa con plazas conserva su plano y ofrece **Registro de sesiones** en la esquina; un estudio sin plazas muestra solo el registro en la entrada. La persona presenta su credencial y su llegada queda registrada en su plaza de la sesión abierta en ese momento. Una credencial desconocida o retirada, una persona sin sesión abierta y una tableta que ya no es un dispositivo quiosco se rechazan, cada una con su motivo. Si la respuesta no llega, presentar de nuevo la credencial es seguro: nadie queda registrado dos veces.

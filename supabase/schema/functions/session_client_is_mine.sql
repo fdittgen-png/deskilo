@@ -11,7 +11,8 @@ AS $function$
                     and m.managed_by = auth.uid())
       or exists (select 1 from public.session_bookings b
                    join public.sessions s on s.id = b.session_id
-                   join public.session_practitioners p on p.id = s.practitioner_id
+                   join public.session_leaders l on l.session_id = s.id and l.role = 'teacher'
+                   join public.session_practitioners p on p.id = l.practitioner_id
                   where b.workspace_id = p_workspace_id and b.member_id = p_member_id
                     and p.member_id = public.session_caller_member(p_workspace_id)
                     and b.state in ('booked', 'held', 'attended', 'no_show'))

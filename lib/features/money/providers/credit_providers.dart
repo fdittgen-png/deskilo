@@ -6,11 +6,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/time/business_day_providers.dart';
 import '../../../core/time/clock.dart';
-import '../../workspace/providers/workspace_providers.dart';
+import '../../../core/trace/guarded.dart';
 import '../data/supabase_credit_repository.dart';
 import '../domain/credit_product.dart';
 import '../domain/member_price_list.dart' show openDaysIn;
 import '../domain/purchase.dart' show purchaseDecidePermission;
+import 'money_workspace_seam.dart';
 
 part 'credit_providers.g.dart';
 
@@ -39,6 +40,19 @@ Future<List<CreditProduct>> creditProducts(Ref ref) async {
 @riverpod
 Future<int> memberCreditBalance(Ref ref, String memberId) =>
     ref.watch(creditRepositoryProvider).memberCreditBalance(memberId);
+
+/// What the carnets of a member hold at an instant, as far as they alone decide whether a half-day beyond the plan is
+/// covered. Null when they may not or cannot be read, and under the one catalogue: there a pass that is no carnet covers
+/// a half-day too, and no read says how many are left.
+final carnetsLeftProvider = FutureProvider.autoDispose.family<int?, ({String memberId, DateTime at})>((ref, ask) async {
+  if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.useCatalogue)) return null;
+  return guardRead<int?>(
+    domain: 'money',
+    message: 'the carnets of the person booked could not be read',
+    read: () => ref.watch(creditRepositoryProvider).memberCreditBalance(ask.memberId, at: ask.at),
+    fallback: (_) => null,
+  );
+}, retry: (_, _) => null);
 
 /// The space's currency, which its books are kept in; null until the space
 /// is read.
@@ -97,6 +111,9 @@ final businessNoVatProvider = Provider.autoDispose<({bool exempt, String wording
   if (regime == VatRegime.vatRegistered) return null;
   return (exempt: regime == VatRegime.exempt, wording: workspace.taxExemptionReason.trim());
 });
+
+/// The business that is open, as far as it is known now; a provider that asks does not run again when it changes.
+String? openBusinessId(Ref ref) => ref.read(currentWorkspaceProvider).value?.id;
 
 /// #3587 — the [InvoicingBusiness] in scope.
 final invoicingBusinessProvider = Provider.autoDispose<InvoicingBusiness>((

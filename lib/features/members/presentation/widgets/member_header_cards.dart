@@ -9,6 +9,7 @@ import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../profile/presentation/widgets/member_avatar.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../workspace/domain/member.dart';
@@ -197,6 +198,7 @@ class MemberNowCard extends StatelessWidget {
     required this.info,
     required this.upcoming,
     required this.targets,
+    required this.waiting,
     required this.onOpen,
     required this.onAll,
   });
@@ -204,6 +206,8 @@ class MemberNowCard extends StatelessWidget {
   final ReservationInfo? info;
   final List<Reservation> upcoming;
   final Map<String, String> targets;
+  /// The bookings a decision is pending on (waitingBookingIdsProvider).
+  final Set<String> waiting;
   final void Function(Reservation reservation) onOpen;
 
   /// #4069 — opens every booking of the member: the calendar, filtered.
@@ -267,7 +271,7 @@ class MemberNowCard extends StatelessWidget {
                   Icon(icon, size: 20, color: color),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
-                    child: Text(line,
+                    child: Text(_marked(l10n, line, info?.reservation.id),
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: color)),
                   ),
@@ -288,8 +292,8 @@ class MemberNowCard extends StatelessWidget {
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
-                        _memberBookingLabel(appFormatOf(context),
-                            r, r.spaceNameFrom(targets)),
+                        _marked(l10n, _memberBookingLabel(appFormatOf(context),
+                            r, r.spaceNameFrom(targets)), r.id),
                         style: theme.textTheme.bodyMedium,
                       ),
                     ),
@@ -312,6 +316,10 @@ class MemberNowCard extends StatelessWidget {
       ),
     );
   }
+
+  /// [line], and that the booking [id] waits for a decision when it does.
+  String _marked(AppLocalizations l10n, String line, String? id) =>
+      waiting.contains(id) ? '$line · ${l10n.eventOutcomePending}' : line;
 }
 
 class MemberChip extends StatelessWidget {

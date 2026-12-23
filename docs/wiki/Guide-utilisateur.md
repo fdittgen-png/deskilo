@@ -414,6 +414,23 @@ Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entrep
 
 **Voir aussi :** [Mettre de l'ordre dans vos espaces](#mettre-de-lordre-dans-vos-espaces)
 
+<!-- anchor: user.sessions.my-fees -->
+### Mes honoraires
+
+**Public:** Membre
+
+Un intervenant indépendant lit ici ce que ses séances d'un mois lui ont rapporté, dès que l'entreprise a confirmé le relevé.
+
+**Étapes**
+
+1. Dans **Moi**, ouvrez l'**Agenda** et touchez **Mes honoraires** en haut. Le bouton apparaît dès qu'un relevé avec vos séances est confirmé.
+2. Lisez chaque mois, le plus récent en premier : chaque séance avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires, puis le total. Une séance annulée figure à 0. Les ajustements et les corrections indiquent leur raison.
+
+**Bon à savoir**
+
+- Vous ne lisez que vos propres lignes : rien d'un autre intervenant, ni aucun chiffre de l'entreprise.
+- Si quelque chose est inexact, dites-le à l'entreprise. Un mois confirmé ne change pas : la correction figure sur le relevé suivant.
+
 <!-- anchor: user.profile.profiles -->
 ### Profils : un compte, plusieurs espaces
 
@@ -789,7 +806,7 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 **Étapes**
 
 1. Lisez le résumé : l'espace, le niveau, le bureau et la place, la personne pour qui la réservation est faite, le jour, les heures et la répétition.
-2. Ajustez la période. En demi-journées, touchez **Matin**, **Après-midi** ou **Journée entière**. Sur une grille horaire, définissez **De** et **Jusqu'à** ; sur une grille à la minute, un curseur nommé **Durée** règle la longueur.
+2. Ajustez la période. En demi-journées, touchez **Matin**, **Après-midi** ou **Journée entière**. Sur une grille horaire, définissez **De** et **Jusqu'à** ; sur une grille à la minute, un curseur nommé **Durée** règle la longueur. Quand vous déplacez **De**, la durée reste et **Jusqu'à** suit, jusqu'à la réservation suivante ou la fin de la journée.
 3. Ouvrez **Plus d'options** pour répéter la réservation.
 4. Si vous le souhaitez, ajoutez la place à vos favoris avec le cœur, ou notez-la avec les étoiles.
 5. Touchez **Réserver**.
@@ -797,6 +814,8 @@ Vous avez touché une place libre et la feuille s'ouvre. Elle montre ce que vous
 **Bon à savoir**
 
 - Si la période choisie n'est pas autorisée, une ligne rouge sous la période en donne la raison et **Réserver** reste grisé.
+- Sous votre choix figure ce que cette réservation utilise : des demi-journées du plan, par exemple « Dans le plan : 13 sur 46 demi-journées », des demi-journées d'un carnet, ou le montant de ce qui est hors plan. Quand le plan n'en accepte plus, c'est dit au même endroit, avec ce qu'il faut faire. Si vous réservez pour quelqu'un d'autre, son nom est placé devant. Une répétition le dit pour chaque mois.
+- Lorsqu'un chiffre manque, par exemple parce que vous ne pouvez pas voir les carnets du membre, la feuille indique que le montant figure sur le relevé.
 - Si une autre réservation suit sur la même place, la feuille indique que la place est réservée à partir de cette heure et arrête votre réservation là.
 - Les administrateurs voient **Réserver pour** et, pour bloquer une place, **Gérer la ressource**.
 - Quand la période choisie inclut l'instant présent, un interrupteur **Pointer tout de suite** apparaît, désactivé par défaut.
@@ -917,7 +936,7 @@ Vous avez essayé de réserver et l'application a refusé, ou vous vous demandez
 | Limites | Une réservation a un horizon maximal (**Trop loin**, 90 jours par défaut), une durée minimale et une durée maximale (**Trop court**, **Trop long**) et se termine le jour où elle commence. |
 | Une place à la fois | Par défaut, vous pouvez détenir une seule réservation sur une période donnée : **Vous avez déjà une réservation sur cette période**. Un administrateur peut vous en autoriser davantage. |
 | Limite de réservations | **Limite de réservations atteinte** quand vous détenez le maximum de réservations ouvertes autorisé. |
-| Jours de votre formule | Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés. |
+| Jours de votre formule | Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés. La feuille de réservation le dit avant que vous ne touchiez **Réserver**. |
 
 **Étapes**
 
@@ -1027,7 +1046,10 @@ Vos plans ont changé. Vous pouvez déplacer une réservation, la raccourcir, la
 **Bon à savoir**
 
 - **Demander la suppression** ne supprime rien : un propriétaire ou un administrateur décide si le check-in a seulement été oublié, auquel cas la réservation reste, ou si la réservation n'a jamais été utilisée, auquel cas elle est supprimée.
-- Un administrateur peut retirer la réservation de quelqu'un d'autre avec **Retirer la réservation (outrepasser)** ; le membre et les administrateurs en sont informés.
+- Un administrateur, ou toute personne qui a le droit de gérer les réservations, fait de même avec la réservation de quelqu'un d'autre : depuis le plan, le Calendrier ou la page du membre, la même fiche s'ouvre. Elle indique à qui est la réservation et propose **Modifier l'horaire**, **Changer de place** et **Annuler la réservation**. Le membre en est informé. Une réservation louée peut seulement être annulée ainsi.
+- Quand le loyer d'une réservation figure déjà sur une facture, l'application nomme cette facture avant l'annulation.
+- Une réservation qui attend une décision garde d'ici là sa place et ses horaires. Elle peut être annulée.
+- Là où la réservation d'un bureau entier, d'une salle ou d'un étage demande une approbation, une telle réservation ne reçoit pas plus de temps : faites une nouvelle réservation.
 - **Voir sur le plan** conduit à la place sur le plan.
 
 **Voir aussi:** [Check-in et check-out](#check-in-et-check-out) · [Enregistrer une réservation dans votre propre calendrier](#enregistrer-une-réservation-dans-votre-propre-calendrier) · [Répéter une réservation](#répéter-une-réservation)
@@ -1041,7 +1063,7 @@ Une réservation ou une demande indique **en attente de confirmation**. Cela ne 
 
 **Étapes**
 
-1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut.
+1. Regardez ce qui attend : le Calendrier le liste avec les mots **en attente de confirmation**, et une décision qui vous est adressée se trouve tout en haut. La réservation elle-même affiche **En attente d'une décision** dans le Calendrier, dans vos réservations et sur la page du membre.
 2. Si c'est à vous de décider, touchez **Accepter** ou la croix dans le Calendrier.
 3. Si vous attendez quelqu'un d'autre, rien n'est demandé de votre part ; la réponse arrive par notification et dans le Calendrier.
 
@@ -3165,22 +3187,25 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 **Étapes**
 
 1. Ouvrez [Relevés bancaires](https://fdittgen-png.github.io/deskilo/#/money/bank) et touchez un relevé : ses mouvements sont listés sous **2 · Affecter les mouvements**.
-2. Argent reçu : touchez le mouvement. Choisissez la facture qu'il règle (les suggestions d'abord, avec leur raison) et touchez **Confirmer**. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
+2. Argent reçu : touchez le mouvement et choisissez la facture qu'il règle. Les plus probables viennent d'abord, chacune avec sa raison : *Montant égal, numéro dans le texte, 2 jours d'écart*. **Vérifier le paiement** s'ouvre et montre, pour chaque facture, ce qui est dû, ce que ce paiement couvre et ce qui reste dû. Vérifiez et touchez le bouton qui nomme le montant, par exemple **Confirmer 150,00 € pour 2 factures**. Si des factures font ensemble exactement le montant reçu, elles sont déjà choisies. **Confirmer 1 rapprochement par référence** confirme d'un coup les mouvements dont la référence nomme une facture pour exactement ce qu'elle doit.
 3. Argent reçu d'un client sans facture pour l'instant : touchez **Pas encore de facture : paiement d'un client**, choisissez le **Client** et touchez **Enregistrer le paiement**. Le mouvement se lit alors comme le paiement de ce client, à affecter dans Factures.
 4. Un paiement de client en attente d'affectation : touchez-le, puis **Ouvrir Factures** pour l'affecter sous **À faire** à une ou plusieurs factures, **Rapprocher d'une facture** pour régler ici une facture, ou **Reprendre** si ce n'est pas l'argent de ce client.
-5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur, et touchez **Confirmer**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
+5. Argent sorti : touchez le mouvement. Choisissez le paiement déjà enregistré comme effectué ou, sous **Factures ouvertes qu'il règle**, la facture du fournisseur. DesKilo montre ce que la facture doit, ce que ce mouvement paie et ce qui reste dû. Touchez le bouton qui nomme le montant, par exemple **Confirmer 300,00 € pour la facture F-2041**. Une facture est suggérée quand l'argent est allé à l'IBAN du fournisseur, ou que le mouvement nomme le fournisseur, et qu'il paie exactement ce qui reste dû.
 6. Un mouvement qui ressemble à celui d'un autre relevé : touchez-le et dites **C'est un doublon** ou **Le conserver**.
 7. Argent reçu d'un prestataire de paiement : touchez le mouvement, puis **Un versement d'un prestataire est arrivé**. Choisissez le versement et touchez **Le marquer arrivé**. Un versement du même montant est suggéré quand lui seul est attendu dans les jours de la fenêtre de rapprochement.
 8. Des frais bancaires, un impôt, un virement entre comptes propres ou un mouvement privé : touchez le mouvement, puis **Mettre de côté**. Choisissez **Ce que c'est**, ajoutez une **Remarque** (nécessaire pour **Autre**) et touchez **Mettre de côté**.
 9. Un encaissement déjà déclaré par un client, et que vous avez accepté : touchez le mouvement. Sous **Paiements déclarés par le client**, le paiement du même montant apparaît en premier, avec le jour où il dit avoir payé et le nombre de factures qu'il a réglées ; il est déjà choisi s'il est le seul. Touchez **Confirmer**.
-10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez **Confirmer**.
+10. Un décaissement qui a remboursé un avoir : touchez le mouvement, choisissez l'avoir sous **Remboursements d'avoirs** et touchez le bouton qui nomme le montant. Un avoir remboursé en plusieurs parts figure une fois pour chaque part : chaque mouvement rembourse une part, et DesKilo montre ce qui reste à rembourser.
 11. Un virement entre vos propres comptes : touchez le mouvement qui a quitté un compte. **Un virement entre vos propres comptes ?** propose les mouvements de vos autres comptes du même montant dans les jours de la fenêtre de rapprochement, les virements de la banque d'abord, le premier choisi. Touchez **Les apparier**, ou **Décider autrement** pour passer aux autres choix.
 12. De l'argent revenu : touchez le mouvement entrant. **Un paiement revenu ?** propose les paiements sortis du même compte du même montant, le jour le plus proche d'abord, et vient en premier quand le libellé de la banque indique un prélèvement retourné. Remplissez **Pourquoi il est revenu** et touchez **Confirmer le retour**, ou **Décider autrement** pour passer aux autres choix.
 
 **Bon à savoir**
 
+- Pendant la vérification d'un paiement, vous pouvez modifier un montant, retirer une facture ou toucher **Ajouter une autre facture**. **Changer de facture** revient à la liste, **Changer de client** recommence avec un autre client.
+- Un paiement qui couvre moins que la facture laisse le reste dû, sans demander de remarque. Ce qui est payé au-delà des factures reste en avoir du client. Pour une seule facture, vous pouvez aussi créer un avoir pour l'excédent, ou accepter quand même le paiement en le justifiant.
+- Si l'enregistrement échoue, la vérification reste ouverte avec tout ce que vous avez saisi : touchez **Réessayer**, le paiement n'est tout de même enregistré qu'une fois. Après **Pas encore de réponse**, touchez **Vérifier à nouveau** : DesKilo relit le mouvement et dit si le paiement est enregistré.
 - Un encaissement qui a payé plusieurs factures, ou laissé un avoir, l'indique : *2 factures · 150,00 € affectés · 0,00 € en avoir*. Touchez un mouvement affecté pour voir chaque facture qu'il a payée, y compris par un avoir, avec son montant et ce qui reste dû ; touchez une facture pour l'ouvrir. **Annuler le rapprochement** y est un bouton à part et demande une raison.
-- Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Rapprocher d'une facture** le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
+- Une facture parmi plusieurs s'annule seule : touchez le mouvement, puis le symbole d'annulation à côté de la facture, et dites pourquoi. Cette facture doit de nouveau le montant, les autres restent payées, et l'argent est libre pour une autre facture du même client : **Affecter les … restants**, avec le montant, le lui affecte. Un rapprochement qui a créé un avoir ne s'annule pas ainsi.
 - Chaque décision s'annule depuis le mouvement, avec une raison qui reste consignée : **Annuler le rapprochement** rouvre la facture ou le paiement sortant. Annuler une facture payée depuis un mouvement la laisse payée, sauf si vous activez aussi **Annuler aussi le paiement de la facture : la facture est de nouveau ouverte**.
 - **Reprendre** annule le paiement d'un client par une correction sur son compte et rouvre le mouvement. Un paiement déjà affecté à une facture s'annule d'abord là-bas.
 - Une facture est payée depuis un mouvement à la date de valeur de la banque, par virement, et seulement pour un montant qu'elle doit encore.
@@ -3191,7 +3216,8 @@ Chaque mouvement d'un relevé importé attend qu'une personne dise ce qu'il est.
 - Deux mouvements appariés comme virement entre vos propres comptes n'enregistrent rien en comptabilité : les deux sont mis de côté comme tel et se nomment l'un l'autre. Les apparier demande à la fois **Émettre les factures et rapprocher les paiements** et **Enregistrer les paiements aux membres**. Rouvrir l'un rouvre les deux.
 - Un retour annule chaque paiement fait par le mouvement sortant, avec votre motif, et une facture qu'il a payée est de nouveau due ; les deux mouvements sont mis de côté comme paiement revenu et se nomment l'un l'autre. Rouvrir l'un rouvre les deux ; les paiements restent annulés.
 - Un mouvement rattaché à un paiement déclaré n'enregistre rien de nouveau : le paiement a déjà réglé ses factures. Deux paiements déclarés du même montant sont tous deux affichés et aucun n'est choisi pour vous. **Détacher** rouvre le mouvement, avec une raison qui reste enregistrée ; le paiement garde ses factures.
-- Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, qui doit être remboursé de ce montant et confirmé. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
+- Une facture ou un remboursement dont le numéro figure dans le libellé de la banque est déjà choisi à l'ouverture du mouvement : vérifiez le montant avant de confirmer. Si seul le montant correspond, la mention **Proposé** l'indique et le choix vous revient.
+- Le mouvement d'un remboursement n'enregistre rien de nouveau non plus : le remboursement est déjà enregistré sur l'avoir, et lui-même, ou l'une de ses parts, doit être confirmé pour ce montant. L'annulation rouvre le mouvement avec une raison ; le remboursement reste.
 - Payer une facture ou annuler ce paiement demande **Enregistrer les paiements aux membres** ; rapprocher l'argent reçu ou enregistrer le paiement d'un client demande **Émettre les factures et rapprocher les paiements**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -5512,6 +5538,32 @@ Les personnes qui viennent à vos séances, en tableau : ce que chacune détient
 - La colonne **Restant** et le filtre **Avec un montant ouvert** n'apparaissent que pour qui a **Consulter les finances de l'espace** ou **Émettre les factures et rapprocher les paiements**. Chaque devise a sa propre ligne ; des montants en deux devises ne sont jamais additionnés.
 - Un produit manquant se crée depuis la vente avec **Nouvelle carte ou abonnement**, si vous pouvez gérer les prestations. Une vente émet une facture : tant que les factures aux clients sont désactivées, elle est refusée et le dit. Si la connexion tombe, touchez **Vendre une carte** à nouveau : elle n'est vendue qu'une fois.
 
+<!-- anchor: user.sessions.fees -->
+### Relevés d'honoraires
+
+**Public:** Propriétaire · Administrateur·rice avec l'autorisation
+
+Les honoraires sont ce qu'un intervenant indépendant gagne pour une séance ou une heure. Un relevé par fournisseur et par mois réunit les séances données, dit ce que vous devez et fait en sorte que vous ne le deviez qu'une fois.
+
+**Étapes**
+
+1. Ouvrez la personne depuis **Intervenants**. Sous un engagement qui nomme un fournisseur, touchez **Fixer des honoraires**, puis choisissez **Par séance** ou **Par heure**, le montant et le premier jour, pour toutes les prestations ou pour une seule. Ce sont les honoraires en vigueur le jour de la séance qui comptent.
+2. Ouvrez **Relevés d’honoraires** dans le menu, choisissez le mois et le fournisseur, puis touchez **Établir le relevé**. Chaque séance est une ligne avec son jour, sa prestation, ses minutes, les présences, le tarif et les honoraires ; une séance annulée y figure à 0. **Mettre à jour** relit les séances et les honoraires.
+3. Regardez **Séances à régler** : une séance sans engagement, sans honoraires ou dont les présences restent ouvertes y figure, avec le bouton qui mène à ce qui manque. Réglez-la, ou laissez-la pour le prochain relevé.
+4. Touchez **Ajouter un ajustement** pour un montant à côté des séances, comme un déplacement. Avec un signe moins, il est déduit.
+5. Une fois le mois terminé, touchez **Confirmer le relevé**. La question dit ce qui sera dû. Ensuite les lignes ne changent plus, et chaque intervenant lit les siennes.
+6. Quand la facture du fournisseur arrive, saisissez-la sous **Achats**, puis touchez **Lier la facture du fournisseur** sur le relevé. Vous pouvez la lier avant ou après la confirmation.
+
+**Bon à savoir**
+
+- L'effet de la confirmation se règle dans **Honoraires : à la confirmation d’un relevé** : une facture est créée aussitôt, ou aucune ne l'est et celle du fournisseur est attendue. La pièce créée ici est votre propre document, pas la facture de l'intervenant ; elle ne mentionne aucune taxe et n'est due qu'une fois approuvée par une seconde personne.
+- Une facture liée avant l'approbation prend la place de cette pièce. Une facture liée après y est jointe ; elle doit être du même montant et ne mentionner aucune taxe. Dans les deux cas, les honoraires sont dus une seule fois.
+- **Les montants diffèrent** : si la facture porte un autre montant, vous voyez les deux et la différence. Si vous l'acceptez, c'est la facture qui est due ; si vous revenez en arrière, rien ne change. Si une facture liée est modifiée plus tard, le relevé montre la différence : corrigez la facture tant qu'elle n'est pas approuvée, ou reportez la différence sur le prochain relevé, comme ajustement.
+- Si la facture a été refusée, rien n'est dû par elle : touchez **Créer la facture à nouveau**, ou liez une autre facture.
+- Un mois confirmé reste tel quel. Sur le relevé suivant, touchez **Corriger une séance antérieure**, choisissez la séance et indiquez les honoraires justes : seul le montant manquant, ou versé en trop, s'y ajoute.
+- Une personne salariée n'a ni honoraires ni relevé. Des honoraires qui ont servi à une séance confirmée peuvent prendre fin, mais pas être modifiés.
+- DesKilo ne paie pas l'intervenant, n'émet pas sa facture et ne retient aucun impôt.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité
 
@@ -6028,6 +6080,7 @@ Vous voulez une tablette près de la porte où l'on pointe avec un badge.
 - En mode borne, la tablette n'affiche que le plan. Pour en sortir, vous redémarrez la tablette. Pour redonner au compte son statut de membre ordinaire, utilisez **Appareil borne** sous **Réglages** sur l'appareil ou **Rétablir comme membre** dans **Membres et forfaits**.
 - La feuille qui s'ouvre nomme la règle qu'elle suit. Un jour de fermeture, la borne indique d'emblée que l'espace est fermé aujourd'hui.
 - Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.
+- Là où l'entreprise décide des espaces entiers, un niveau réservé sur la tablette attend cette décision, comme dans l'application. La tablette affiche alors **Réservé. L'entreprise doit encore en décider.**
 - Les badges ont leurs propres fonctionnalités, **Badges RFID / NFC** et badges QR, toutes deux sous **Mode borne**.
 - Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.
 - Avec **Cours et rendez-vous** activés, la tablette enregistre aussi l’arrivée aux séances. Une entreprise avec des places garde son plan et propose **Pointage des séances** dans le coin ; un studio sans places affiche le pointage seul. La personne présente son badge et son arrivée est enregistrée sur sa place dans la séance ouverte en ce moment. Un badge inconnu ou retiré, une personne sans séance ouverte et une tablette qui n’est plus une borne sont refusés, chacun avec sa raison. Si la réponse n’arrive pas, présenter à nouveau le badge est sans risque : personne n’est enregistré deux fois.
@@ -6603,13 +6656,13 @@ Vous avez convenu avec un membre d'un prix différent de votre tarif, et vous vo
 **Étapes**
 
 1. Ouvrez la page du membre, allez à **Facturation** et touchez **Négociation tarifaire**.
-2. Ne remplissez que ce qui diffère : **Occupation**, **Abonnement mensuel**, **Dépassement par demi-journée**, **Remise sur les suppléments**, ou un prix unitaire sous **Services et forfaits**.
+2. Lisez le tableau : la première ligne est l'**Abonnement mensuel**, avec ce que le membre paie actuellement et le nouveau prix à côté. **Ajouter un service** apporte une ligne pour un service ou un forfait, et **Ajouter** une ligne pour **Dépassement par demi-journée** ou **Remise sur les suppléments**. Ne changez que les prix qui diffèrent ; l'**Occupation** se trouve au-dessus du tableau.
 3. Ajoutez une **Note** si c'est utile.
 4. Touchez **Proposer pour validation**.
 
 **Bon à savoir**
 
-- Un champ laissé vide conserve le tarif.
+- Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.
 - L'accord attend sa validation avant de s'appliquer, comme décrit dans [Règles de validation](#règles-de-validation-domaine-par-domaine).
 - Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et **En attente de :** avec les noms. **Retirer** reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, **Décider vous-même** la règle, et c'est enregistré.
 - Une fois actif, le membre le voit sur sa page financière, avec **Qui peut voir ceci**. Les personnes qui peuvent seulement consulter les négociations le voient en **Lecture seule**.
@@ -6754,6 +6807,7 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 
 - Le forfait est en vente dès qu'il apparaît, activé.
 - Lorsque la fonctionnalité des carnets est activée, un tableau **Carnets** se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.
+- Pour vendre un carnet, ouvrez la page du membre et touchez **Vendre un carnet**. Choisissez-le dans la liste, qui montre son prix TTC et sa durée de validité ; le bouton nomme le montant avant que vous ne le touchiez.
 
 **Voir aussi:** [Forfaits de jours](#forfaits-de-jours)
 
@@ -6815,7 +6869,7 @@ Vous vendez autre chose qu'une place : un casier, de l'impression, du café. Vou
 
 - Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.
 - Un service issu d'un stock indique combien il en reste, ou **Épuisé**.
-- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page.
+- Pour en enregistrer un pour un membre, utilisez **Ajouter un service** sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; **Un autre mois** permet de revenir en arrière.
 - **Afficher sur notre page publique** : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.
 - **Conditions de comparaison** : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à **Non indiqué** présente le service seul, jamais classé.
 
@@ -7968,6 +8022,8 @@ Vous ouvrez la facturation et voyez ce qu'on vous doit, ce qu'il reste à faire 
 - Chaque statut est un mot autant qu'une couleur : **Échéance aujourd’hui**, **Paiement reçu · à rapprocher**, **En attente de la confirmation du client**, **Suspendue**. Une facture est en retard à partir du lendemain de son échéance : c’est seulement alors qu’elle compte les jours de retard et qu’une relance est proposée.
 - Vos propres factures sont dans vos finances, sous **Mes propres factures**.
 - Une facture ne se modifie ni ne se supprime : une facture fausse est corrigée par une facture de remplacement.
+- Tant que la liste est en cours de lecture, elle indique **Tout n’est pas encore lu.** au lieu d'un nombre ; elle compte quand tout est là.
+- Dans le menu, le nombre à côté de **Factures** compte ce qui vous attend dans les factures de l'entreprise. Celui à côté de **Mes finances** ne concerne que votre propre argent.
 
 **Voir aussi:** [Facturer le mois](#facturer-le-mois) · [Suivre une facture](#suivre-une-facture)
 
@@ -8087,7 +8143,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
-3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
+3. Lisez **Ce qui s’est passé** : l'émission, si et quand elle a été envoyée par e-mail, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
 4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
@@ -8138,6 +8194,7 @@ Dans votre espace, les relances se partagent à la main, et certaines sont dues.
 - Une relance n'est enregistrée sur sa facture que si elle a vraiment été partagée ou envoyée. Un partage que vous avez fermé n'enregistre rien.
 - Si de l'argent reçu n'est pas encore affecté, la file vous demande de le vérifier d'abord (**À vérifier d'abord : argent reçu et non affecté**) : le client a peut-être payé.
 - Quand les relances partent d'elles-mêmes, cette entrée n'est pas dans **À faire** ; **Règles** dit comment elles fonctionnent.
+- **Rapprocher** ouvre les paiements de ce client dans une page au-dessus des relances ; Retour y ramène, telles que vous les avez laissées.
 
 **Voir aussi:** [Règles de relance](#règles-de-relance) · [Relances automatiques](#relances-automatiques)
 
@@ -8177,6 +8234,7 @@ Un paiement est déjà sur le compte du client, par exemple depuis le relevé ba
 - Un rapprochement peut attendre une seconde approbation quand une règle le demande. D'ici là, un avoir gardé d'un trop-perçu figure dans le solde du client mais ne paie rien. Rejeter le paiement reprend cet avoir et rouvre la facture.
 - Une fois l'approbation donnée, une personne affecte cet avoir à une facture ; aucune facture mensuelle ne le déduit d'elle-même. Un paiement dont l'avoir paie déjà une facture ne peut pas être rejeté tant que cela n'est pas annulé.
 - Rien n'est enregistré si quelque chose a changé entre-temps : la page relit le paiement et dit pourquoi.
+- **Paiements à rapprocher** est une page avec sa propre adresse : Retour ramène d'où vous venez. Après le dernier paiement, elle reste ouverte et dit qu'il n'y a plus rien à rapprocher.
 
 **Voir aussi:** [Suivre une facture](#suivre-une-facture) · [La page d'un client et son relevé](#la-page-dun-client-et-son-relevé)
 
@@ -8432,6 +8490,7 @@ Vous remettez à votre comptable les factures et les paiements de l'année.
 - DesKilo ne tient pas de grand livre en partie double : les fichiers sont reconstruits à partir des factures et des paiements, et votre comptable les complète.
 - Un fichier est bloqué tant que les problèmes de la source ne sont pas corrigés.
 - Certains formats précisent que DesKilo n'est pas un logiciel certifié dans votre pays.
+- Les documents de l'archive de l'exercice sont imprimés avec votre propre modèle de facture. Si le modèle ne peut pas être lu, aucune archive n'est enregistrée, et **Réessayer** recommence.
 
 **Voir aussi:** [Compte de TVA](#compte-de-tva) · [Le registre des factures](#le-registre-des-factures)
 
@@ -9049,6 +9108,7 @@ Vous voulez garder la trace de ce que vous faites, pour en tirer un document ou 
 - Chaque étape nomme l'écran, l'action et ce que l'app a répondu, comme **Réservé** ou **Refusé**.
 - La connexion, le paiement, les messages et les autres écrans protégés ne laissent qu'un repère.
 - Si vous passez à un autre compte ou à un autre espace, l'enregistrement s'arrête.
+- La page d'un devis, d'une commande, d'un article ou d'une facture s'enregistre aussi. L'enregistrement dit qu'un devis était ouvert, jamais lequel.
 
 **Voir aussi:** [Confidentialité des enregistrements](#ce-quun-enregistrement-conserve)
 
@@ -9092,6 +9152,8 @@ Vous voulez que d'autres suivent une tâche que vous avez enregistrée.
 **Bon à savoir**
 
 - Le guide est conservé sur votre appareil sous **Guides**. Un guide peut être modifié ou supprimé : **Supprimer ce guide** ne touche pas à son enregistrement.
+- Un guide contient au plus 100 étapes. Si l'enregistrement en compte davantage, l'application indique combien et vous choisissez celles à reprendre sous **Choisir les étapes**. L'enregistrement les garde toutes.
+- Si une action a été refusée puis refaite, le guide ne la demande qu'une fois.
 - Une étape qui réserve attend la vraie réponse. Rien n'est fait à la place du lecteur.
 - **Enregistrer le guide** l'écrit dans un fichier que vous pouvez transmettre.
 
@@ -9116,6 +9178,8 @@ Vous voulez être guidé dans une tâche sur les vrais écrans.
 - Utilisez **Retour** et **Passer**, et ouvrez **Toutes les étapes** pour voir chacune comme **À faire**, **En attente**, **Fait**, **Pris en compte** ou **Passé**.
 - Une étape facultative propose **Passer** ; toute autre, **Continuer sans cette étape**. Vous pouvez travailler dans un autre ordre : une étape que le guide n'a pas vue est **Non vue**, et la fin dit combien ont été laissées de côté.
 - Une étape qui réserve attend la réponse : **En attente du résultat…**. Si elle est refusée, le guide dit quoi essayer ; si aucune réponse n'est venue, il vous demande de vérifier avant de réessayer.
+- Une étape sur un élément précis vous demande de l'ouvrir, par exemple « Ouvrez le devis voulu. », et son bouton ouvre la liste. Une fois l'élément ouvert, le guide y reste.
+- Si vous avez saisi quelque chose sans l'enregistrer, le guide demande avant d'ouvrir une autre page.
 - **Arrêter le guide** y met fin. Rien n'est annulé.
 - Le guide appartient à l'espace où vous avez fait sa première étape. Dans un autre, il se met en pause et nomme les deux ; revenez et touchez **Reprendre**. Il se met aussi en pause quand le compte change ou quand l'enregistreur de tâches est désactivé.
 

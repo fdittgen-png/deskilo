@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -9,14 +8,15 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
+import '../../domain/reservation.dart';
 import '../../domain/reservation_repository.dart';
+import '../../providers/booking_use_provider.dart';
 import '../booked_for_text.dart';
 import 'booking_review_summary.dart';
 import 'booking_sheet/booking_choice.dart';
@@ -27,6 +27,7 @@ import 'booking_sheet/booking_repeat_options.dart';
 import 'booking_sheet/booking_series_consequences.dart';
 import 'booking_sheet/booking_sheet_rules.dart';
 import 'booking_sheet_parts.dart';
+import 'next_booking_line.dart';
 
 export 'booking_sheet/booking_choice.dart';
 export 'booking_sheet/booking_series_consequences.dart' show SeriesDraft, SeriesPreviewOf;
@@ -53,6 +54,8 @@ class BookingSheet extends StatefulWidget {
     required this.initialEnd,
     required this.cap,
     required this.capped,
+    this.nextBooking,
+    this.onOpenNext,
     this.granularity = BookingGranularity.flexible,
     this.walkUp = true,
     this.liveWindow = false,
@@ -90,6 +93,11 @@ class BookingSheet extends StatefulWidget {
   final DateTime initialEnd;
   final DateTime? cap;
   final bool capped;
+
+  /// The next booking of the seat, named (when it begins that day) under the times; [onOpenNext] is told when it is asked for, and the
+  /// sheet closes.
+  final Reservation? nextBooking;
+  final VoidCallback? onOpenNext;
 
   /// The workspace booking granularity (#200/0032): drives which period
   /// picker the sheet shows so the choice always fits the configuration.
@@ -207,6 +215,12 @@ class _BookingSheetState extends State<BookingSheet> {
   /// The workspace-local day the booking sits on (canonical windows).
   DateTime get _day => WorkspaceTime.dateOf(widget.start);
 
+  /// The seat's next booking when it begins on the day of the sheet.
+  Reservation? get _nextToday => switch (widget.nextBooking) {
+    final next? when WorkspaceTime.dateOf(next.startsAt) == _day => next,
+    _ => null,
+  };
+
   void _selectWindow(({DateTime start, DateTime end}) w) {
     setState(() {
       _start = w.start;
@@ -247,7 +261,6 @@ class _BookingSheetState extends State<BookingSheet> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final words = l10n;
-    final timeFormat = appFormatOf(context); // #1150
     final gridStep = _gridStep;
     final maxDuration =
         gridStep == null ? 0 : _maxDurationMinutes(gridStep);
@@ -294,13 +307,7 @@ class _BookingSheetState extends State<BookingSheet> {
             if (_hoursWalkUp) _untilTile(l10n),
             if (_offersMemberChoice) _memberPicker(l10n),
 
-            if (_capped && _cap != null)
-              Text(
-                l10n.planCappedByNext(
-                      timeFormat.time(_cap!),
-                    ),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+            NextBookingLine(next: _nextToday, cap: _capped ? _cap : null, onOpen: widget.onOpenNext),
             if (overlap) const BookingOverlapNotice(),
             if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
             if (_showRepeat)
@@ -323,6 +330,9 @@ class _BookingSheetState extends State<BookingSheet> {
           style: Theme.of(context).textTheme.bodySmall)
       : const SizedBox.shrink();
 
+  /// Whether a repeat is chosen whose dates are shown before the button.
+  bool get _repeats => _showRepeat && _pattern != null && widget.previewSeries != null;
+
   /// #5232 — what the chosen repeat commits to, before the Reserve button.
   Widget _seriesPreview() {
     final pattern = _pattern;
@@ -330,7 +340,7 @@ class _BookingSheetState extends State<BookingSheet> {
     if (!_showRepeat || pattern == null || preview == null) return const SizedBox.shrink();
     return BookingSeriesConsequences(preview: preview, dateOf: WorkspaceTime.dateOf,
         draft: (start: _start, end: _end, pattern: pattern, until: _until),
-        allowanceMemberId: _hasProviderScope(context) ? _forMemberId : null);
+        memberId: hasProviderScope(context) ? _forMemberId : null, seatId: widget.seatId);
   }
 
   void _slideEnd(DateTime end) {
@@ -366,7 +376,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 ),
               ),
               child: _forOther
-                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: _hasProviderScope(context))
+                  ? BookForOtherLabel(memberId: _forMemberId!, hasScope: hasProviderScope(context))
                   : Text(
                       _walkUp
                           ? (lexiconText(context, key: 'planCheckInButton', fallback: l10n.planCheckInButton))
@@ -387,16 +397,20 @@ class _BookingSheetState extends State<BookingSheet> {
               // The kiosk never opens this sheet (its wall flow is
               // SpaceActForm), and pure-widget tests pump it without a
               // ProviderScope: no scope, no dot.
-              BookingSheetActions(helpDot: _hasProviderScope(context)),
+              BookingSheetActions(helpDot: hasProviderScope(context)),
             ]);
+
+  /// The name of the person the booking is for; null when the list does not hold them.
+  String? get _subjectName => widget.members.where((m) => m.id == _forMemberId).firstOrNull?.name;
 
   Widget _summary(AppLocalizations l10n) => BookingReviewSummary(
               resource: [...widget.resourceContext, widget.seatName],
               resourcePriceLabel: widget.resourcePriceLabel,
-              allowance: _forMemberId == null || !_hasProviderScope(context) ? null
-                  : (memberId: _forMemberId!, period: _day.toIso8601String().substring(0, 7)),
-              person: widget.members.where((m) => m.id == _forMemberId)
-                  .firstOrNull?.name ?? l10n.levelAssignMyself,
+              saidBelow: _repeats,
+              use: _repeats || _forMemberId == null || !hasProviderScope(context) ? null
+                  : (ask: BookingUseAsk(memberId: _forMemberId!, seatId: widget.seatId, windows: [(start: _start, end: _end)]),
+                      name: _forOther ? _subjectName : null),
+              person: _subjectName ?? l10n.levelAssignMyself,
               window: (start: _start, end: _end), timezone: widget.timezone, walkUp: _walkUp,
               today: WorkspaceTime.dateOf(widget.now ?? widget.start),
               recurrence: _pattern == null || _forOther
@@ -448,7 +462,8 @@ class _BookingSheetState extends State<BookingSheet> {
                 label: lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
                 value: _start,
                 onPicked: (t) {
-                  final next = windowAfterFromPick(_snap(pickedInstantAt(_day, t.hour, t.minute)), end: _end, slot: _slot);
+                  final next = windowAfterFromPick(_snap(pickedInstantAt(_day, t.hour, t.minute)),
+                      window: (start: _start, end: _end), cap: _cap, lastSlot: _lastSlot, slot: _slot);
                   setState(() {
                     _start = next.start;
                     _end = next.end;
@@ -457,22 +472,12 @@ class _BookingSheetState extends State<BookingSheet> {
                 },
               );
 
-  /// Whether a Riverpod scope is above this sheet (#763): the scope's
-  /// inherited widget is private, so probing means asking for the
-  /// container and treating the StateError as "none".
-  bool _hasProviderScope(BuildContext context) {
-    try {
-      ProviderScope.containerOf(context, listen: false);
-      return true;
-    } on StateError catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'reservations', 'booking_sheet: StateError handled', error: e, stackTrace: st);
-      return false;
-    }
-  }
-
   /// The longest grid-aligned duration from [_start] (#574), up to the day's last slot on the workspace clock.
   int _maxDurationMinutes(int step) => longestGridMinutes(_start,
-      cap: _cap, lastSlot: WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45), step: step);
+      cap: _cap, lastSlot: _lastSlot, step: step);
+
+  /// The last slot of the day on the workspace clock.
+  DateTime get _lastSlot => WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45);
 
   Duration get _slot => Duration(
         minutes: widget.granularity.stepMinutes ?? 15,

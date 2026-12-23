@@ -57,10 +57,6 @@
   "@invoicePageToday": {
     "description": "#3587 R1-d the story's last line's day"
   },
-  "invoicePageStoryIssued": "Émise · le client la voit dans son compte",
-  "@invoicePageStoryIssued": {
-    "description": "#3587 R1-d story line; no e-mail is sent in release 1"
-  },
   "invoicePageStoryDue": "Échéance",
   "@invoicePageStoryDue": {
     "description": "#3587 R1-d story line"
@@ -301,5 +297,34 @@
         "type": "String"
       }
     }
+  },
+  "invoicePageStoryNotMailed": "Émise, pas encore envoyée par e-mail",
+  "@invoicePageStoryNotMailed": {
+    "description": "Invoice page, first line of the story: issued, and no e-mail left for a customer without an account"
+  },
+  "invoicePageStoryAccount": "Dans le compte de {name}",
+  "@invoicePageStoryAccount": {
+    "description": "Invoice page, story line: the customer has an account and finds the invoice there",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invoicePageStoryMailed": "Envoyée par e-mail",
+  "@invoicePageStoryMailed": {
+    "description": "Invoice page, story line: the first e-mail with the invoice left"
+  },
+  "invoicePageStoryMailedAgain": "Envoyée de nouveau par e-mail",
+  "@invoicePageStoryMailedAgain": {
+    "description": "Invoice page, story line: the last e-mail with the invoice left, after an earlier one"
+  },
+  "invoicePageAmountsWithVat": "Montants TVA comprise",
+  "@invoicePageAmountsWithVat": {
+    "description": "Invoice page, above the lines: the amounts shown include the VAT"
+  },
+  "invoicePageAmountsWithSalesTax": "Montants taxe de vente comprise",
+  "@invoicePageAmountsWithSalesTax": {
+    "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
   }
 }

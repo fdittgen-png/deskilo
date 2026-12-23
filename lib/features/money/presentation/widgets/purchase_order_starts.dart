@@ -11,9 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_proposals.dart';
+import '../../domain/supplier_contact.dart';
 import '../../domain/supplier_item_terms.dart';
 import '../../providers/item_rates_provider.dart';
 import '../../providers/line_unit_offer.dart';
@@ -52,11 +55,52 @@ class LineStart {
 
 /// What each line of a form was started from, parallel to its items; and the expected day, while it is still the one proposed.
 class PurchaseOrderStarts {
-  /// [stored]: the lines of an order already saved, whose VAT is decided.
-  PurchaseOrderStarts(int lines, {bool stored = false}) : _lines = List.generate(lines, (_) => stored ? const LineStart(vatDecided: true) : LineStart.none);
+  /// The starts of [lines] lines of [order], null for a new one. The VAT of an order already saved is decided, and the
+  /// address it goes to is given.
+  PurchaseOrderStarts.of(PurchaseOrder? order, int lines)
+    : stored = order != null,
+      given = order == null || order.recipientEmail.isEmpty ? null : (supplierId: order.supplierId, sent: order.recipientEmail),
+      _lines = List.generate(lines, (_) => order == null ? LineStart.none : const LineStart(vatDecided: true));
+
+  /// Whether the order was saved before: then it keeps its address when another supplier is chosen.
+  final bool stored;
 
   final List<LineStart> _lines;
   DateTime? expectedProposed;
+
+  /// The invented address the recipient entry shows while the app is being filmed, and the true one it stands for; null
+  /// while the entry holds its own words.
+  ({String shown, String sent})? standIn;
+
+  /// The address the recipient entry was given, as it is, and the supplier it belongs to: by the preferred contact, or by
+  /// the order as it was stored; null while the person is the only one who wrote there.
+  ({String supplierId, String sent})? given;
+
+  /// Lets the recipient entry of [fields] follow recording when it is switched while the form is open: the address a
+  /// contact or the stored order gave leaves the entry while the app is [filming], still saved, and is back when filming
+  /// ends. What the person typed stays.
+  void follow(FormControllers fields, {required bool filming}) {
+    final address = given;
+    final entry = fields[_recipientField];
+    if (address == null || recipientOf(entry.text) != address.sent) return;
+    // empty until the invented contact is read (standInFor): the true address is gone from the page at once
+    standIn = filming ? (shown: '', sent: address.sent) : null;
+    entry.text = filming ? '' : address.sent;
+  }
+
+  /// Shows the address of the invented [contact] in the recipient entry of [fields] where [follow] emptied it.
+  void standInFor(SupplierContact contact, FormControllers fields) {
+    final hidden = standIn;
+    if (hidden == null) return;
+    standIn = (shown: contact.email, sent: hidden.sent);
+    fields[_recipientField].text = contact.email;
+  }
+
+  /// The address an order is saved with when its entry reads [entry]: the true one where an invented one stands for it.
+  String recipientOf(String entry) => switch (standIn) {
+    final s? when s.shown == entry => s.sent,
+    _ => entry,
+  };
 
   LineStart operator [](int i) => _lines[i];
   void operator []=(int i, LineStart start) => _lines[i] = start;
@@ -90,14 +134,30 @@ class OrderStartScope {
   Future<OrderStartResult?> start(BuildContext context, WidgetRef ref, {required bool order, required bool Function() stillCurrent}) async {
     final locale = appFormatOf(context).locale;
     final snapshot = [...itemIds];
+    // the invented address of the supplier chosen before cannot be edited: it leaves with its supplier, also when nothing is read;
+    // the address of a stored order is the order's own
+    if (order && starts.standIn != null && !starts.stored && starts.given?.supplierId != supplierId) {
+      fields[_recipientField].clear();
+      starts
+        ..standIn = null
+        ..given = null;
+    }
     final SupplierDefaults defaults;
+    SupplierContact? contact;
     final terms = <SupplierItemTerms?>[];
+    var filming = ref.read(recordingPrivacyProvider);
     try {
       defaults = MoneyViewData.gates(ref).supplierContactsOn
           ? await SupplierOrderDefaults.read(ref, workspaceId, supplierId)
           : (email: null, contactName: null, leadDays: null, orderCurrency: null);
+      if (order && defaults.email != null) contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, supplierId);
       for (final item in snapshot) {
         terms.add(item == null ? null : await ref.read(supplierItemTermsProvider((workspaceId: workspaceId, supplierId: supplierId, itemId: item)).future));
+      }
+      // filming was switched while this was read: the contact is the one the pages show now
+      while (contact != null && ref.read(recordingPrivacyProvider) != filming) {
+        filming = !filming;
+        contact = await SupplierOrderDefaults.shownContact(ref, workspaceId, supplierId);
       }
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the supplier defaults were not read', error: e, stackTrace: st);
@@ -107,31 +167,38 @@ class OrderStartScope {
     for (var i = 0; i < snapshot.length; i++) {
       if (itemIds[i] == snapshot[i]) _startLine(this, i, terms[i], defaults, locale);
     }
-    return order ? _startOrder(ref, this, defaults) : null;
+    return order ? _startOrder(ref, this, defaults, contact) : null;
   }
 }
 
-/// What the order itself starts from: the contact whose address went into the recipient entry (null where the entry was kept), and the
-/// expected day (null where it is kept).
+/// What the order itself starts from: the contact, as the page names it, whose address went into the recipient entry
+/// (null where the entry was kept), and the expected day (null where it is kept).
 typedef OrderStartResult = ({String? contactName, DateTime? expectedOn});
 
 const _recipientField = 'email';
 
 String _quantityText(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
-OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults) {
+/// Puts the proposals for the order itself into its entries; [contact] is the preferred contact as the page shows it.
+OrderStartResult _startOrder(WidgetRef ref, OrderStartScope scope, SupplierDefaults defaults, SupplierContact? contact) {
   final recipient = scope.fields[_recipientField];
   final expectedOn = scope.expectedOn;
   final proposal = proposeOrder(
-    entry: (recipient: recipient.text, expectedOn: expectedOn, expectedIsProposed: expectedOn != null && expectedOn == scope.starts.expectedProposed),
+    // an address that is only hidden is there all the same: no other one is proposed
+    entry: (recipient: scope.starts.recipientOf(recipient.text), expectedOn: expectedOn, expectedIsProposed: expectedOn != null && expectedOn == scope.starts.expectedProposed),
     defaults: defaults,
     lineLeads: scope.starts.leads,
     today: SupplierOrderDefaults.today(ref),
   );
   if (proposal.expectedOn case final day?) scope.starts.expectedProposed = day;
   final email = proposal.email;
-  if (email != null) recipient.text = email;
-  return (contactName: email == null ? null : proposal.contactName, expectedOn: proposal.expectedOn);
+  if (email != null) {
+    final shown = contact?.email ?? email;
+    if (shown != email) scope.starts.standIn = (shown: shown, sent: email);
+    scope.starts.given = (supplierId: scope.supplierId, sent: email);
+    recipient.text = shown;
+  }
+  return (contactName: email == null ? null : contact?.name ?? proposal.contactName, expectedOn: proposal.expectedOn);
 }
 
 void _startLine(OrderStartScope scope, int i, SupplierItemTerms? terms, SupplierDefaults defaults, String locale) {

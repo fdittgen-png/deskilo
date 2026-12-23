@@ -1165,6 +1165,32 @@ Le persone che vengono alle Sue sessioni, in una tabella: ciò che ciascuna poss
 - La colonna **Da pagare** e il filtro **Con importo aperto** compaiono solo per chi ha **Consultare le finanze dello spazio** o **Emettere fatture e riconciliare pagamenti**. Ogni valuta ha la sua riga; importi in due valute non vengono mai sommati.
 - Un prodotto che manca si crea dalla vendita con **Nuovo carnet o abbonamento**, se può gestire i servizi. Una vendita emette una fattura: finché le fatture ai clienti sono disattivate, viene rifiutata e lo dice. Se cade la connessione, tocchi di nuovo **Vendere una tessera**: si vende una volta sola.
 
+<!-- anchor: user.sessions.fees -->
+### Rendiconti dei compensi
+
+**Destinatari:** Proprietario · Amministratore con il permesso
+
+Un compenso è ciò che un professionista esterno guadagna per una sessione o per un'ora. Un rendiconto per fornitore e mese raccoglie le sessioni tenute, dice quanto Lei deve e fa sì che lo debba una volta sola.
+
+**Passaggi**
+
+1. Apra la persona da **Professionisti**. Sotto un incarico che indica un fornitore, tocchi **Fissa un compenso** e scelga **Per sessione** o **All’ora**, l'importo e il primo giorno, per ogni servizio o per uno solo. Conta il compenso in vigore il giorno della sessione.
+2. Apra **Rendiconti dei compensi** dal menu, scelga il mese e il fornitore, e tocchi **Prepara il rendiconto**. Ogni sessione è una riga con giorno, servizio, minuti, presenze, tariffa e compenso; una sessione annullata compare a 0. **Aggiorna** rilegge le sessioni e i compensi.
+3. Guardi **Sessioni da definire**: vi compare una sessione senza incarico, senza compenso o con le presenze ancora aperte, con il pulsante che porta a ciò che manca. La definisca, oppure la lasci al prossimo rendiconto.
+4. Tocchi **Aggiungi una rettifica** per un importo a parte rispetto alle sessioni, come una trasferta. Con un segno meno viene detratto.
+5. Quando il mese è finito, tocchi **Conferma il rendiconto**. La domanda dice che cosa sarà dovuto. Dopo, le righe non cambiano più, e ogni professionista legge le proprie.
+6. Quando arriva la fattura del fornitore, la registri in **Acquisti**, poi tocchi **Collega la fattura del fornitore** sul rendiconto. Può collegarla prima o dopo la conferma.
+
+**Da sapere**
+
+- L'effetto della conferma si sceglie in **Compensi: alla conferma di un rendiconto**: viene creato subito un documento, oppure non se ne crea nessuno e si attende la fattura del fornitore. Il documento creato qui è una Sua registrazione, non la fattura del professionista; non indica imposte ed è dovuto solo quando una seconda persona lo ha approvato.
+- Una fattura collegata prima dell'approvazione prende il posto del documento. Una collegata dopo vi viene allegata, e deve essere dello stesso importo e non indicare imposte. In entrambi i casi i compensi sono dovuti una volta sola.
+- **Gli importi differiscono**: se la fattura ha un altro importo, Lei vede entrambi e la differenza. Se la accetta, è dovuta la fattura; se torna indietro, non cambia nulla. Se una fattura collegata viene modificata in seguito, il rendiconto mostra la differenza: corregga il documento finché non è approvato, oppure riporti la differenza nel prossimo rendiconto come rettifica.
+- Se il documento è stato respinto, non è dovuto nulla: tocchi **Crea di nuovo il documento**, oppure colleghi un'altra fattura.
+- Un mese confermato resta com'è. Sul rendiconto successivo, tocchi **Correggi una sessione precedente**, scelga la sessione e indichi il compenso giusto: vi si aggiunge solo l'importo che manca, o pagato in più.
+- Un dipendente non ha né compenso né rendiconto. Un compenso con cui è stata pagata una sessione confermata può terminare, ma non cambiare.
+- DesKilo non paga il professionista, non emette la sua fattura e non trattiene imposte.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
 
@@ -1681,6 +1707,7 @@ Vuole un tablet vicino alla porta dove le persone fanno il check-in con un badge
 - In modalità chiosco il tablet mostra solo la piantina. Per uscirne si riavvia il tablet. Per far tornare l'account un normale membro, usi **Dispositivo chiosco** sotto **Impostazioni** sul dispositivo oppure **Riporta il chiosco a membro** in **Membri e piani**.
 - La scheda che si apre indica la regola che segue. In un giorno di chiusura il chiosco mostra subito *Lo spazio è chiuso oggi*.
 - Il badge è la conferma: identifica il membro, esegue l'azione e la schermata si svuota per la persona successiva. Un posto occupato da un'altra persona mostra chi lo occupa e rimanda all'app.
+- Dove l'azienda decide sugli spazi interi, un piano prenotato sul tablet attende questa decisione, come nell'app. Il tablet mostra allora **Prenotato. L'azienda deve ancora decidere.**
 - I badge hanno le proprie funzionalità, **Badge RFID / NFC** e i badge QR, entrambe sotto **Modalità chiosco**.
 - Un tablet a muro non può essere mostrato qui: il chiosco si avvia solo su un dispositivo contrassegnato come tale.
 - Con **Lezioni e appuntamenti** attivi, il tablet registra anche l’arrivo alle sessioni. Un’attività con posti mantiene la piantina e offre **Check-in delle sessioni** nell’angolo; uno studio senza posti mostra solo il check-in all’ingresso. La persona presenta il badge e l’arrivo viene registrato sul suo posto nella sessione aperta in quel momento. Un badge sconosciuto o ritirato, una persona senza sessione aperta e un tablet che non è più un dispositivo chiosco vengono rifiutati, ciascuno con il suo motivo. Se la risposta non arriva, presentare di nuovo il badge è sicuro: nessuno viene registrato due volte.

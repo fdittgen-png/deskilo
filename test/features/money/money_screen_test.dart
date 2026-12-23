@@ -5,9 +5,11 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/format/date_input.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/payment_method.dart';
 import 'package:deskilo/features/money/domain/payment_provider.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -20,7 +22,7 @@ import 'package:intl/intl.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/fake_event_repository.dart';
 import '../../helpers/mock_providers.dart';
-import '../../helpers/screens/money_screen.dart' show pumpMoney, workspaceWithInstructions;
+import '../../helpers/screens/money_screen.dart' show chooseService, pumpMoney, workspaceWithInstructions;
 
 
 
@@ -749,11 +751,8 @@ void main() {
     expect(money.recordedPayments.single.method, isNull);
   });
 
-  testWidgets(
-      'adding consumption records service, quantity and period (#129)',
-      (tester) async {
-    final money = await pumpMoney(tester);
-
+  /// Opens the sheet that adds a service to the month.
+  Future<void> openConsumption(WidgetTester tester) async {
     await tester.scrollUntilVisible(find.text('Add consumption'), 100);
     // The quota-request button (0031) pushed this below the fold edge;
     // scrollUntilVisible stops once BUILT, ensureVisible finishes.
@@ -761,12 +760,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add consumption'));
     await tester.pumpAndSettle();
+  }
 
-    // Coffee is the first active service (name-ordered); bump quantity.
-    expect(find.text('Coffee — €1.50'), findsOneWidget);
+  testWidgets(
+      'adding consumption records service, quantity and period (#129)',
+      (tester) async {
+    final money = await pumpMoney(tester);
+
+    await openConsumption(tester);
+
+    await chooseService(tester, 'Coffee — €1.50');
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
-    await tester.tap(find.text('Submit for confirmation'));
+    await tester.tap(find.byKey(const ValueKey('consumption-submit')));
     await tester.pumpAndSettle();
 
     final recorded = money.recordedServiceCharges.single;
@@ -785,23 +791,18 @@ void main() {
       (tester) async {
     final money = await pumpMoney(tester);
 
-    await tester.scrollUntilVisible(find.text('Add consumption'), 100);
-    // The quota-request button (0031) pushed this below the fold edge;
-    // scrollUntilVisible stops once BUILT, ensureVisible finishes.
-    await tester.ensureVisible(find.text('Add consumption'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Add consumption'));
-    await tester.pumpAndSettle();
+    await openConsumption(tester);
 
-    await tester.tap(find.text('Coffee — €1.50'));
+    await tester.tap(find.byType(AppDropdownField<ServiceItem>));
     await tester.pumpAndSettle();
+    expect(find.text('Coffee — €1.50'), findsWidgets);
     // Locker is inactive and must not be offered.
     expect(find.textContaining('Locker'), findsNothing);
     // #4874 -- a product (the Demo shop's oat milk, stock managed) is still offered, after the services.
     expect(find.textContaining('Oat milk'), findsWidgets);
     await tester.tap(find.text('Printing — €0.20').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Submit for confirmation'));
+    await tester.tap(find.byKey(const ValueKey('consumption-submit')));
     await tester.pumpAndSettle();
 
     expect(

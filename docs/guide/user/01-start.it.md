@@ -353,6 +353,23 @@ Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i 
 
 **Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
 
+<!-- anchor: user.sessions.my-fees -->
+### I miei compensi
+
+**Destinatari:** Membro
+
+Un professionista esterno legge qui quanto gli hanno reso le sessioni di un mese, appena l'azienda ha confermato il rendiconto.
+
+**Passaggi**
+
+1. In **Io**, apra il **Calendario** e tocchi **I miei compensi** in alto. Il pulsante compare quando viene confermato un rendiconto con le Sue sessioni.
+2. Legga ogni mese, a partire dal più recente: ogni sessione con giorno, servizio, minuti, presenze, tariffa e compenso, e il totale. Una sessione annullata compare a 0. Le rettifiche e le correzioni indicano a che cosa si riferiscono.
+
+**Da sapere**
+
+- Lei legge solo le proprie righe: nulla di un altro professionista, né alcuna cifra dell'azienda.
+- Se qualcosa non è corretto, lo dica all'azienda. Un mese confermato non cambia: la correzione compare sul rendiconto successivo.
+
 <!-- anchor: user.profile.profiles -->
 ### Profili: un account, più spazi
 

@@ -17,6 +17,7 @@ import '../../core/navigation/routes.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/business_calendar.dart';
 import '../../core/time/clock.dart';
+import '../../features/events/providers/waiting_bookings.dart';
 import '../../features/plan/domain/level.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/reservation.dart';
@@ -93,7 +94,8 @@ class TodayBookingsCard extends ConsumerWidget {
                     [
                       places.label(b.seatId ?? b.deskId ?? b.officeId ?? b.levelId ?? ''),
                       '${format.time(b.startsAt)} – ${format.time(b.endsAt)}',
-                      myReservationStatusWords(l10n, b.status),
+                      myReservationStatusWords(l10n, b.status,
+                          waiting: ref.watch(waitingBookingIdsProvider).contains(b.id)),
                     ].where((p) => p.trim().isNotEmpty).join(' · '),
                   ),
                   onTap: () => context.push(Routes.reservation(b.id)),

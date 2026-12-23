@@ -151,6 +151,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets("the bank's own text stands on its movement, once", (tester) async {
+    await pump(tester, known: const [_known], size: const Size(390, 3000));
+    const label = '<NAME>VIR INST ATELIER LUMI F-2026-004';
+    picked = String.fromCharCodes(_ofx).replaceFirst(label, '$label\n<MEMO>Loyer avril, merci').codeUnits;
+    await chooseFile(tester);
+    final movement = find.ancestor(of: find.text('Loyer avril, merci'), matching: find.byType(ListTile));
+    expect(movement, findsOneWidget);
+    expect(find.descendant(of: movement, matching: find.textContaining('ATELIER LUMI')), findsOneWidget);
+    expect(find.textContaining('CHANTAL ROUX'), findsOneWidget, reason: 'a label that only adds the kind is not repeated');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a QIF is of the account the business picks: previewed and imported there', (tester) async {
     await pump(tester, known: const [_known]);
     picked = File('test/features/money/fixtures/bank/qif_statement.qif').readAsBytesSync();

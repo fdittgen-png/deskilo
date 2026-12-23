@@ -198,7 +198,7 @@ Keep PRs **under 400 lines excluding generated files**. Do not proactively merge
 
 At a handoff, preserve issue revision, scope, base/head/tree, dirty state, owned resources, decisions, completed acceptance, evidence, remaining blocker and next trigger. Stop blind retries when the same failure or conflict returns; diagnose its cause and change approach within scope. If a write's result is unknown, read back authoritative state before repeating it. Stop at the checkpoint's Done condition; track unrelated discoveries separately while fixing regressions caused by this change.
 
-How these principles run day to day, with a Lead, three lanes, integration branches and an automatic batch pipeline, is the [delivery pipeline](Delivery-Pipeline). It is written so any session can be restarted and continue.
+How these principles run day to day, with a Coordinator, a Lead, two lanes, integration branches and an automatic batch pipeline, is the [delivery pipeline](Delivery-Pipeline). It is written so any session can be restarted and continue. The [first prompt for a team of agents](Agent-Team-Prompt) starts such a team in another repository.
 
 ## 7. Review, CI and the current target
 

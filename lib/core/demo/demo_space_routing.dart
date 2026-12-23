@@ -143,7 +143,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.
     myReservationActionsProvider.overrideWithValue(
-      DemoMyReservationActions(myReservations),
+      DemoMyReservationActions(myReservations, invoiceNumberOf: (space, id) => demoRentInvoiceOf(fixture, space, id)),
     ),
     // #2553 C2 / #3696 — read for every space the persona's personal home names.
     myReservationsSourcesFromMe, ...mySessionsFromMe, pendingAdmissionsFromMe,

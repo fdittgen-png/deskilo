@@ -21,6 +21,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
@@ -262,7 +263,7 @@ class _Content extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final names = quoteCustomerNames(
       // the order may be of a customer met once, whom the customer list leaves out
-      ref.watch(billingCustomersWithOneTimeProvider(workspaceId)).value ?? const [], // empty-ok: the name only labels the order
+      partiesForForm(ref.watch(billingCustomersWithOneTimeProvider(workspaceId)), filming: ref.watch(recordingPrivacyProvider)).value ?? const [], // empty-ok: the name only labels the order
     );
     final shown = order.shown;
     return ListView(

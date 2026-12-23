@@ -11,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
@@ -46,7 +48,7 @@ class AppointmentBookingScreen extends ConsumerWidget {
       body: workspaceId == null || services == null || memberId == null
           ? const SizedBox.shrink()
           : AsyncReadBody(
-              value: ref.watch(services),
+              value: ref.watch(services).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
               onRetry: () => ref.invalidate(services),
               data: (all) => switch ([for (final s in all) if (moving == null || s.id == serviceId) s]) {
                 final services when services.isEmpty => Center(

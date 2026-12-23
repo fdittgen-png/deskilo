@@ -29,6 +29,7 @@ class FeaturesTable extends StatelessWidget {
     this.schema,
     this.query = '',
     this.assessments = featureAssessments,
+    this.onQuery,
   });
 
   /// What the mark beside each name reads: a switch no longer asks about beta, the mark says it.
@@ -36,6 +37,9 @@ class FeaturesTable extends StatelessWidget {
 
   /// #4876 -- the search the table opens on: a feature's card names it.
   final String query;
+
+  /// Told what is typed into the table's search.
+  final ValueChanged<String>? onQuery;
 
   /// The stored set (a child's saved choice survives its parent's off).
   final Set<WorkspaceFeature> raw;
@@ -64,6 +68,7 @@ class FeaturesTable extends StatelessWidget {
       onOpen: (_) {},
       empty: Center(child: Text(l.featuresTitle)),
       initialQuery: RecordsQuery(sortColumn: 'feature', text: query),
+      onFiltered: onQuery,
       chips: [
         RecordChip(
           id: 'on',

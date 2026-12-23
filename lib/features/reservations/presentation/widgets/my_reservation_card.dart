@@ -30,6 +30,7 @@ import '../../domain/my_reservations_composition.dart';
 import '../../domain/reservation.dart';
 import '../../providers/reservation_providers.dart';
 import '../booking_error_text.dart';
+import '../seat_tap/seat_tap_features.dart' show waitingBookingIdsProvider;
 import 'my_reservations_body.dart';
 import 'my_reservations_layout.dart';
 
@@ -79,13 +80,16 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
         _error = error;
       });
 
-  Future<bool> _confirmCancel() async {
+  /// Asks before the booking is cancelled, and names the [invoice] its rent stands on.
+  Future<bool> _confirmCancel(String? invoice) async {
     final l10n = context.l10n;
     final agreed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.myReservationsCancelTitle),
-        content: Text(l10n.myReservationsCancelBody),
+        content: invoice == null
+            ? Text(l10n.myReservationsCancelBody)
+            : Text(l10n.rentalCancelOnInvoice(invoice), key: const ValueKey('my-reservation-cancel-invoice')),
         actions: [
           TextButton(
             key: const ValueKey('my-reservation-cancel-keep'),
@@ -135,7 +139,10 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
   }
 
   Future<void> _cancel() async {
-    if (await _confirmCancel() && mounted) await _run(_Act.cancel);
+    final e = widget.entry;
+    final invoice = await ref.read(myReservationsComposerProvider(widget.query).notifier).invoiceOf(e.source, e.item.id);
+    if (!mounted) return;
+    if (await _confirmCancel(invoice) && mounted) await _run(_Act.cancel);
   }
 
   @override
@@ -257,7 +264,8 @@ class _Details extends ConsumerWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
             Text(
-              myReservationStatusWords(l10n, item.status),
+              myReservationStatusWords(l10n, item.status,
+                  waiting: ref.watch(waitingBookingIdsProvider).contains(item.id)),
               key: ValueKey('my-reservation-status-${item.id}'),
               style: theme.textTheme.labelLarge,
             ),

@@ -68,6 +68,7 @@ import 'package:deskilo/features/projects/domain/project.dart';
 import 'package:deskilo/features/projects/providers/project_providers.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/screens/period_reservation_rows.dart' show PeriodRow;
+import 'package:deskilo/features/sessions/providers/session_fee_providers.dart';
 import 'package:deskilo/features/workspace/domain/bi_query.dart';
 import 'package:deskilo/features/workspace/domain/bi_report_definition.dart';
 import 'package:deskilo/features/workspace/domain/bi_saved_view.dart';
@@ -97,6 +98,7 @@ import '../helpers/fake_accessory_repository.dart';
 import '../helpers/fake_profile_repository.dart';
 import '../helpers/mock_providers.dart';
 import 'experience_guards.dart';
+import 'walked_fees.dart';
 import 'walked_routes.dart';
 
 /// #4007 — the organisation the overview page is guarded with: a head in
@@ -489,6 +491,7 @@ Future<void> openWalkPage(
       tseConnectionPortProvider.overrideWithValue(DemoTseConnection()),
       tillBoardPortProvider.overrideWithValue(DemoTillBoards()..seed()),
       billingCustomerRepositoryProvider.overrideWithValue(billed),
+      sessionFeePortProvider.overrideWithValue(walkedFees()),
       serviceFulfilmentRepositoryProvider.overrideWithValue(engagements),
       if (records)
         kpiRepositoryProvider.overrideWithValue(
@@ -593,7 +596,9 @@ const List<Type> walkRowTypes = [
               RecordRow<GuestPassRecord>,
               RecordsHeader<GuestPassRecord>,
               RecordRow<Supplier>,
+              RecordRow<FeeSupplier>,
               RecordsHeader<Supplier>,
+              RecordsHeader<FeeSupplier>,
               RecordRow<_PurchaseRow>,
               RecordsHeader<_PurchaseRow>,
               RecordRow<ServiceFulfilment>,
@@ -651,6 +656,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<ServiceItem>,
               RecordsHeader<GuestPassRecord>,
               RecordsHeader<Supplier>,
+              RecordsHeader<FeeSupplier>,
               RecordsHeader<_PurchaseRow>,
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,

@@ -318,6 +318,24 @@ Deno.test("a removed reservation reaches the subject and the admins with the sam
   assertNoSentinel(sent);
 });
 
+Deno.test("a booking the desk changed reaches its holder, with neither the place nor the times", async () => {
+  const rows = tables();
+  rows.events.push({
+    id: "ev-moved",
+    workspace_id: WORKSPACE,
+    type: "reservation",
+    action: "modified",
+    status: "applied",
+    actor_member_id: "m-actor",
+    subject_member_id: "m-it",
+    payload: { moved_from: { place: "Alice Sentinel's desk" } },
+  });
+  const { sent } = await run({ event_id: "ev-moved" }, true, 202, rows);
+  const message = only(sent);
+  assertEquals((message.notification as { body: string }).body, notificationText("reservation_changed", "it").body);
+  assertNoSentinel(sent);
+});
+
 Deno.test("an unknown kind still rings, with the generic update line", () => {
   assertEquals(notificationText("some_future_kind", "es"), {
     title: "DesKilo",

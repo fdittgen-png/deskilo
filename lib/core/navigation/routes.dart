@@ -85,6 +85,9 @@ abstract final class Routes {
   static const moneyRepartitionWizard = '/money/repartition-wizard';
   static const moneyStatus = '/money/status';
   static const moneySuppliers = '/money/suppliers';
+
+  /// What the business owes its freelance teachers, by month.
+  static const moneyFeeStatements = '/money/fee-statements';
   /// #4496 -- the bank accounts statements are imported into.
   static const moneyBankAccounts = '/money/bank-accounts';
 
@@ -127,6 +130,9 @@ abstract final class Routes {
     path: sessionMyRooms,
     queryParameters: {'reservation': reservationId, 'at': ?at?.toUtc().toIso8601String()},
   ).toString();
+
+  /// The confirmed fee statements of the teacher who reads them.
+  static const sessionMyFees = '/sessions/my-fees';
 
   /// The studio's customers at the desk: what each holds, their visits, their late cancellations and no-shows.
   static const sessionCustomers = '/sessions/customers';
@@ -204,6 +210,9 @@ abstract final class Routes {
   static String conversation(String id) => '/conversation/$id';
   static String editorLevel(String levelId) => '/editor/level/$levelId';
   static String invoice(String id) => '/invoices/$id';
+
+  /// The payments of [customerId] that wait for an invoice.
+  static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';
 
   /// A new invoice of [customerId] with their rentals that no invoice has taken: those of [reservationIds], or without any
   /// named every one up to today.

@@ -240,7 +240,7 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 **Passaggi**
 
 1. Legga il riepilogo: lo spazio di lavoro, il piano, la scrivania e il posto, per chi è la prenotazione, il giorno, le ore e la ripetizione.
-2. Regoli il periodo. Con le mezze giornate, tocchi **Mattina**, **Pomeriggio** o **Giornata intera**. Su una griglia oraria, imposti **Dalle** e **Fino alle**; su una griglia al minuto un cursore chiamato **Durata** imposta la lunghezza.
+2. Regoli il periodo. Con le mezze giornate, tocchi **Mattina**, **Pomeriggio** o **Giornata intera**. Su una griglia oraria, imposti **Dalle** e **Fino alle**; su una griglia al minuto un cursore chiamato **Durata** imposta la lunghezza. Se sposta **Dalle**, la durata resta e **Fino alle** si sposta con essa, fino alla prenotazione seguente o alla fine della giornata.
 3. Apra **Altre opzioni** per ripetere la prenotazione.
 4. Se vuole, aggiunga il posto ai preferiti con il cuore, oppure lo valuti con le stelle.
 5. Tocchi **Prenota**.
@@ -248,6 +248,8 @@ Ha toccato un posto libero e la scheda si apre. Mostra ciò che sta per prenotar
 **Da sapere**
 
 - Se il periodo scelto non è consentito, una riga rossa sotto il periodo ne spiega il motivo e **Prenota** resta in grigio.
+- Sotto la Sua scelta si legge che cosa usa questa prenotazione: mezze giornate del piano, per esempio «Nel piano: 13 di 46 mezze giornate usate», mezze giornate di un carnet, oppure l'importo di ciò che è fuori dal piano. Quando il piano non ne ammette altre, lo dice nello stesso punto, con il passo seguente. Se prenota per un'altra persona, il suo nome sta davanti. Una ripetizione lo dice per ogni mese.
+- Quando manca un dato, per esempio perché Lei non può vedere i carnet del membro, la scheda dice che l'importo si trova nell'estratto conto.
 - Se un'altra prenotazione segue sullo stesso posto, la scheda indica che il posto è prenotato da quell'ora e ferma la sua prenotazione lì.
 - Gli amministratori vedono **Prenota per** e, per bloccare un posto, **Gestisci risorsa**.
 - Quando il periodo scelto comprende questo momento, compare un interruttore **Check-in immediato**, disattivato per impostazione predefinita.
@@ -368,7 +370,7 @@ Ha provato a prenotare e l'app ha detto di no, oppure si chiede che cosa sia con
 | Limiti | Una prenotazione ha un orizzonte massimo (**Troppo lontano**, 90 giorni per impostazione predefinita), una durata minima e una massima (**Troppo breve**, **Troppo lunga**) e termina nel giorno in cui inizia. |
 | Un posto alla volta | Per impostazione predefinita può avere una sola prenotazione in un dato periodo: **Ha già una prenotazione in quel periodo**. Un amministratore può consentirne di più. |
 | Limite di prenotazioni | **Limite di prenotazioni raggiunto** quando ha il numero massimo di prenotazioni aperte che le è consentito. |
-| Giorni del suo piano | Quando i giorni del suo piano finiscono, si applica l'impostazione del proprietario per Lei: le prenotazioni possono fermarsi, può esserLe chiesto di acquistare un pacchetto, oppure i giorni in più vengono addebitati. |
+| Giorni del suo piano | Quando i giorni del suo piano finiscono, si applica l'impostazione del proprietario per Lei: le prenotazioni possono fermarsi, può esserLe chiesto di acquistare un pacchetto, oppure i giorni in più vengono addebitati. La scheda di prenotazione lo dice prima che Lei tocchi **Prenota**. |
 
 **Passaggi**
 
@@ -478,7 +480,10 @@ I suoi piani sono cambiati. Può spostare una prenotazione, accorciarla, prolung
 **Da sapere**
 
 - **Richiedi eliminazione** non elimina nulla: un proprietario o un amministratore decide se il check-in è stato solo dimenticato, nel qual caso la prenotazione resta, oppure se la prenotazione non è mai stata usata, nel qual caso viene rimossa.
-- Un amministratore può rimuovere la prenotazione di un'altra persona con **Rimuovi la prenotazione (scavalca)**; il membro e gli amministratori vengono avvisati.
+- Un amministratore, o chi ha il diritto di gestire le prenotazioni, fa lo stesso con la prenotazione di un'altra persona: dalla pianta, dal Calendario o dalla pagina del membro si apre la stessa scheda. Indica di chi è la prenotazione e offre **Modifica orario**, **Cambia posto** e **Annulla prenotazione**. Il membro viene avvisato. Una prenotazione in affitto si può così solo annullare.
+- Se l'affitto di una prenotazione è già su una fattura, l'app nomina quella fattura prima dell'annullamento.
+- Una prenotazione che attende una decisione conserva fino ad allora il suo posto e i suoi orari. Si può annullare.
+- Dove le prenotazioni di una scrivania intera, di una sala o di un piano richiedono un'approvazione, una prenotazione di questo tipo non riceve più tempo: fare una nuova prenotazione.
 - **Mostra sulla pianta** porta al posto sulla piantina.
 
 **Vedi anche:** [Check-in e check-out](help:user.reserve.check-in) · [Salvare una prenotazione nel proprio calendario](help:user.reserve.calendar-file) · [Ripetere una prenotazione](help:user.reserve.series)
@@ -492,7 +497,7 @@ Una prenotazione o una richiesta indica **in attesa di conferma**. Non significa
 
 **Passaggi**
 
-1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima.
+1. Guardi che cosa è in attesa: il Calendario lo elenca con le parole **in attesa di conferma**, e una decisione che Le è destinata sta in cima. La prenotazione stessa mostra **In attesa di una decisione** nel Calendario, nelle Sue prenotazioni e nella pagina del membro.
 2. Se spetta a Lei decidere, tocchi **Accetta** o la croce nel Calendario.
 3. Se sta aspettando qualcun altro, non Le serve fare nulla; la risposta arriva come notifica e nel Calendario.
 

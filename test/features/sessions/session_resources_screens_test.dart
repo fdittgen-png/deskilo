@@ -45,7 +45,7 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
       retry: retry ? null : (_, _) => null,
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         ...extra,
       ],
       child: const DeskiloApp(),

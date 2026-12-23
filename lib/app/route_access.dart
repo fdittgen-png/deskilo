@@ -101,6 +101,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/engagements/:id': {_P.issueInvoices, _P.viewFinances},
   // #3615 — a supplier's payables: who reads the finances or the purchases.
   '/money/suppliers/:id': {_P.viewFinances, _P.managePurchases},
+  '/money/fee-statements': {_P.managePurchases}, // the page's guard asks for the finances beside it
+  '/money/fee-statements/:supplierId': {_P.managePurchases},
   '/money/purchase-orders': {_P.viewFinances, _P.managePurchases},
   '/money/purchase-orders/order/:id': {_P.viewFinances, _P.managePurchases},
   '/suppliers': {_P.viewFinances, _P.manageBilling, _P.managePurchases},
@@ -125,6 +127,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/invoices/:id': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   // #3614 — a customer's page is for who reads the finances or issues.
   '/invoices/customer/:id': {_P.viewFinances, _P.issueInvoices},
+  '/invoices/to-match/:id': {_P.viewFinances, _P.issueInvoices},
   '/invoice-register': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   '/documents': {_P.viewDocuments, _P.manageDocuments},
   '/library': {_P.viewDocuments, _P.manageDocuments},

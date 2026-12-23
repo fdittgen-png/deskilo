@@ -40,6 +40,7 @@ import '../guide/guide_session.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
 import 'ui_capture/guide_listener.dart';
+import 'ui_capture/typed_text.dart';
 import 'ui_capture/ui_key_names.dart';
 import 'ui_capture/ui_tree.dart';
 import 'ui_label_words.dart';
@@ -48,6 +49,9 @@ export 'ui_capture_observer.dart' show RecorderWindowObserver;
 /// The live capture, while the recorder's indicator is mounted.
 class UiCapture implements GuardedCommandWatcher {
   UiCapture({required this.controller, required this.protectedNow});
+
+  /// The text typed on the pages of the app and not saved yet.
+  final TypedText typedText = TypedText();
 
   /// Tells a running guide of controls and fields, in its own way.
   late final GuideListener guideListener = GuideListener(
@@ -89,6 +93,10 @@ class UiCapture implements GuardedCommandWatcher {
     current = this;
     guardedCommandWatcher = this;
     FocusManager.instance.addListener(_onFocus);
+    // The app is only just being built around this: look after the frame.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => typedText.focused(FocusManager.instance.primaryFocus),
+    );
     guideListener.attach();
   }
 
@@ -248,6 +256,7 @@ class UiCapture implements GuardedCommandWatcher {
       final page = _focusedPage;
       _focusedPage = _recording ? controller().currentPage : null;
       _focused = FocusManager.instance.primaryFocus;
+      typedText.focused(_focused);
       final context = left?.context;
       if (identical(left, _focused) || context == null || !context.mounted) {
         return;
@@ -385,6 +394,7 @@ class UiCapture implements GuardedCommandWatcher {
   @override
   void ended(Object token, {Object? error, bool pending = false}) {
     try {
+      if (error == null) typedText.saved();
       final OperationToken? recorded;
       GuideEventSink? guide;
       Object? guideToken;

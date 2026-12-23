@@ -238,6 +238,9 @@ await test('a control is found by its whole name first, by the name of a field w
   assert.deepEqual(controlOf(order.slice(0, 1), 'Deliver', { exact: true }), []);
   const talked = [node('Overview of Stock', 0, { role: 'cell' }), node('More', 0), node('Stock and its places', 50, { role: 'cell' }), node('More', 50)];
   assert.deepEqual(controlOf(talked, 'More', { beside: 'Stock' }).map((n) => n.y), [50]);
+  const listed = [node('Customers', 0, { role: 'switch' }), node('Customers', 0, { role: 'checkbox' }), node('Customers', 900)];
+  assert.deepEqual(controlOf(listed, 'Customers', { opens: true }).map((n) => n.y), [900]);
+  assert.deepEqual(controlOf(listed.slice(0, 2), 'Customers', { opens: true }), []);
   const tall = [node('Sales', 260, { role: 'cell', height: 105 }), node('More', 261, { height: 35 }), node('More', 370)];
   assert.deepEqual(controlOf(tall, 'More', { beside: 'Sales' }).map((n) => n.y), [261]);
 });
@@ -431,6 +434,22 @@ await test('after a choice the driver waits until the list has gone and the form
   };
   await appDriver(() => page).choose('Customer', 'Librairie Sillage');
   assert.equal(now, 'form');
+});
+
+await test('a form that is still opening is waited for before the choice', async () => {
+  const menu = node('Billing customers', 700);
+  const nodesOf = { opening: [menu], form: [node('Customer', 100), menu], list: [node('Librairie Sillage', 300)] };
+  let now = 'opening';
+  let looks = 0;
+  const clicked = [];
+  const page = {
+    evaluate: async () => { if (now === 'opening' && ++looks > 3) now = 'form'; return nodesOf[now]; },
+    waitForTimeout: async () => {},
+    mouse: { click: async (x, y) => { clicked.push(y); now = now === 'form' ? 'list' : 'form'; } },
+  };
+  await appDriver(() => page).choose('Customer', 'Librairie Sillage');
+  const middle = (at) => at.y + at.height / 2;
+  assert.deepEqual(clicked, [middle(nodesOf.form[0]), middle(nodesOf.list[0])]);
 });
 
 await test('a button at work is known by what turns beside "Cancel", and a page that stands still is not at work', async () => {

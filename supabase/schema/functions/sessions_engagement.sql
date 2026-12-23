@@ -11,7 +11,10 @@ declare
   v_in_force uuid[];
 begin
   if tg_op = 'UPDATE' then
-    if old.state = 'completed' then
+    if old.state = 'completed'
+       and (new.engagement_id is not distinct from old.engagement_id
+            or exists (select 1 from public.session_practitioner_engagements e
+                        where e.id = old.engagement_id and e.kind <> 'unstated')) then
       if new.engagement_id is distinct from old.engagement_id then
         raise exception 'a completed session keeps the engagement it was given under'
           using errcode = 'DKO01', detail = 'engagement_frozen';
@@ -39,7 +42,9 @@ begin
   end if;
   if new.engagement_id is null or not new.engagement_id = any(v_in_force) then
     -- exactly one in force is taken without a question; with two or more nothing is guessed
-    new.engagement_id := case when cardinality(v_in_force) = 1 then v_in_force[1] end;
+    new.engagement_id := case when cardinality(v_in_force) = 1 then v_in_force[1]
+      else (select l.engagement_id from public.session_leaders l
+             where l.session_id = new.id and l.practitioner_id = new.practitioner_id and l.engagement_id = any (v_in_force)) end;
   end if;
   return new;
 end;

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
@@ -55,11 +56,12 @@ class SetupPurchaseSideStep extends ConsumerWidget {
   _Register get _register => _Register.of(stepId);
 
   /// What is stored, one line each; null while it loads, an error when the
-  /// read failed.
+  /// read failed. The names of a read before go with it.
   AsyncValue<List<String>> _stored(WidgetRef ref) => switch (_register) {
     _Register.lease =>
       ref
           .watch(premisesLeasesProvider(workspaceId))
+          .settledRead
           .whenData(
             (rows) => [
               for (final l in rows) '${l.premises} · ${l.supplierName}',
@@ -68,10 +70,12 @@ class SetupPurchaseSideStep extends ConsumerWidget {
     _Register.assets =>
       ref
           .watch(workspaceAssetsProvider(workspaceId))
+          .settledRead
           .whenData((rows) => [for (final a in rows) a.description]),
     _Register.suppliers =>
       ref
           .watch(suppliersProvider(workspaceId))
+          .settledRead
           .whenData(
             (rows) => [for (final s in rows) '${s.number} · ${s.name}'],
           ),

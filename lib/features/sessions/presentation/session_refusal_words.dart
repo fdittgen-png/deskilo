@@ -22,20 +22,28 @@ import '../domain/session_join_requests.dart' show declineReasonMax;
 import '../domain/session_refusal.dart';
 import '../domain/session_roster_refusal.dart';
 import 'session_course_refusal_words.dart';
+import 'session_fee_refusal_words.dart';
+import 'session_leader_refusal_words.dart';
 import 'session_room_refusal_words.dart';
 
 void registerSessionRefusals() {
   FeatureRefusals.register(_sessionWords);
   FeatureRefusals.register(_saleWords);
+  FeatureRefusals.register(_feeWords);
 }
 
 /// A sale refused because the business writes no invoices to customers; any other invoice refusal is not the studio's.
 String? _saleWords(AppLocalizations l10n, String code, String? details) =>
     code == DkCode.dki01 && details == saleInvoicesOffReason ? l10n.sessionSaleInvoicesOff : null;
 
+/// A fee rule, a fee statement or the invoice linked to one refused.
+String? _feeWords(AppLocalizations l10n, String code, String? details) =>
+    code == DkCode.dko18 ? sessionFeeRefusalWords(l10n, details) : null;
+
 String? _sessionWords(AppLocalizations l10n, String code, String? details) => switch (code) {
-  DkCode.dko01 => _ruleWords(l10n, details),
-  DkCode.dko02 => details == _roomTaken ? l10n.refusalSessionRoomTaken : l10n.refusalSessionPractitionerTaken,
+  // who leads a class, or its places on one date; any other rule of the model after them
+  DkCode.dko01 => sessionLeaderRefusalWords(l10n, details) ?? _ruleWords(l10n, details),
+  DkCode.dko02 => _takenWords(l10n, details),
   DkCode.dko03 => l10n.refusalSessionNothingToTake,
   DkCode.dko07 => switch (_reasonOf(details)) {
     _saleCurrency => l10n.refusalSessionSaleCurrency,
@@ -65,6 +73,11 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko17 => sessionRoomRefusalWords(l10n, details),
   _ => null,
 };
+
+/// The room, the practitioner, or someone else who leads the class is occupied at that time.
+String _takenWords(AppLocalizations l10n, String? details) => details == _roomTaken
+    ? l10n.refusalSessionRoomTaken
+    : sessionLeaderRefusalWords(l10n, details) ?? l10n.refusalSessionPractitionerTaken;
 
 /// A change of what a person holds refused (1073, 1250): a freeze, or the desk's give-back of a session.
 String _holdingWords(AppLocalizations l10n, String? details) => switch (_reasonOf(details)) {

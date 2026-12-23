@@ -12,10 +12,8 @@ import 'package:deskilo/features/calendar/presentation/screens/calendar_screen.d
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
-import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
-import 'package:deskilo/features/plan/presentation/widgets/admin_seat_actions.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/reservations/presentation/seat_tap/my_seat_tap.dart';
 import 'package:deskilo/features/reservations/presentation/seat_tap/seat_action_scope.dart';
@@ -53,7 +51,7 @@ Future<void> _settle(WidgetTester tester) async {
 /// A server that does not say which rentals are on an invoice.
 class _Unreadable implements RentalChargeRepository {
   @override
-  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {String? reservationId}) async =>
+  Future<List<RentalOnInvoice>> onInvoice(String workspaceId, {List<String>? reservationIds}) async =>
       throw StateError('not for this person');
 
   @override
@@ -280,13 +278,13 @@ void main() {
     expect(status(), ReservationStatus.cancelled);
   });
 
-  testWidgets('cancelling is not offered without the right, nor on a booking that is no rental', (tester) async {
-    for (final (rented, acts) in const [(true, false), (false, true)]) {
+  testWidgets('cancelling is offered to whoever runs the desk, for a rental and any other booking', (tester) async {
+    for (final (rented, acts) in const [(true, false), (false, false), (true, true), (false, true)]) {
       await _open(tester, _sheet(rented: rented), overrides: [actsForReservationsProvider.overrideWithValue(acts)]);
       await tester.tap(_key('go'));
       await _settle(tester);
       expect(_key('reservation-detail-sheet-calendar-show-on-plan'), findsOneWidget);
-      expect(_key('reservation-cancel'), findsNothing);
+      expect(_key('reservation-cancel'), acts ? findsOneWidget : findsNothing);
       await tester.pumpWidget(const SizedBox());
     }
   });
@@ -360,18 +358,6 @@ void main() {
       await tester.tap(_key('calendar-reservation-actions'));
       await _settle(tester);
       await tester.tap(_key('calendar-plan-cancel-reservation-button'));
-      await _settle(tester);
-      await credits(tester, status);
-    });
-
-    testWidgets('when an admin takes the booking off a seat', (tester) async {
-      final status = await _open(tester, (booking) => _button((context, ref) => runAdminSeatActions(
-        context, ref,
-        seat: seat, other: booking, name: 'Lumi', offerCheckIn: false, stepMinutes: null, afterWrite: () {},
-      )));
-      await tester.tap(_key('go'));
-      await _settle(tester);
-      await tester.tap(_key('check-in-sheets-overrule-remove'));
       await _settle(tester);
       await credits(tester, status);
     });

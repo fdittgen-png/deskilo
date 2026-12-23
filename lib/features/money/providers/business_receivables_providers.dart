@@ -9,12 +9,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/operation_context.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../application/business_detail_loader.dart';
 import '../data/supabase_business_payables_repository.dart';
 import '../data/supabase_business_receivables_repository.dart';
 import '../domain/business_payables.dart';
 import '../domain/business_receivables.dart';
+import '../domain/supplier_payables_page.dart';
+import 'recorded_purchases.dart';
+import 'supplier_providers.dart' show recordedSupplierKeysProvider;
 
 /// The production businesses of the person's own installation. None by default;
 /// the composition (`businessWorkspacesFromApp`, lib/app) names them from the
@@ -158,10 +162,45 @@ Future<PayablesSection<T>> _section<T>(
   }
 }
 
-/// The paged reads behind the rows of My businesses.
-final businessDetailLoaderProvider = Provider<BusinessDetailLoader>(
-  (ref) => BusinessDetailLoader(
-    () => ref.read(businessReceivablesRepositoryProvider),
-    () => ref.read(businessPayablesRepositoryProvider),
-  ),
-);
+/// The paged reads behind the rows of My businesses, as the page shows them: the customers and suppliers are invented
+/// while the app is filmed.
+final businessDetailLoaderProvider = Provider<BusinessDetailLoader>((ref) {
+  BusinessReceivablesRepository receivables() => ref.read(businessReceivablesRepositoryProvider);
+  BusinessPayablesRepository payables() => ref.read(businessPayablesRepositoryProvider);
+  if (!ref.watch(recordingPrivacyProvider)) return BusinessDetailLoader(receivables, payables);
+  return _FilmedDetailLoader(
+    receivables,
+    payables,
+    (workspaceId) => ref.read(recordedSupplierKeysProvider(workspaceId).future),
+  );
+});
+
+/// The same pages of rows with their customers and suppliers invented.
+class _FilmedDetailLoader extends BusinessDetailLoader {
+  /// [_keys] answers what the invented supplier names of a business are made from.
+  const _FilmedDetailLoader(super.receivables, super.payables, this._keys);
+
+  final Future<Map<String, String>> Function(String workspaceId) _keys;
+
+  @override
+  Future<ReceivablesPage> receivables(
+    String workspaceId,
+    String currency, {
+    ReceivableState? state,
+    ReceivablesCursor? after,
+  }) async {
+    final page = await super.receivables(workspaceId, currency, state: state, after: after);
+    return ReceivablesPage(rows: [for (final r in page.rows) recordingReceivable(r)], next: page.next);
+  }
+
+  @override
+  Future<SupplierPayablesPage> payables(
+    String workspaceId,
+    String currency, {
+    String? creditorKind,
+    SupplierPayablesCursor? after,
+  }) async {
+    final page = await super.payables(workspaceId, currency, creditorKind: creditorKind, after: after);
+    return recordingPayablesPage(page, await _keys(workspaceId));
+  }
+}

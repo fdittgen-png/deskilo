@@ -6,6 +6,7 @@
 import '../../../core/privacy/recording_privacy.dart';
 import '../domain/billing_customer.dart';
 import '../domain/customer_contact.dart';
+import '../domain/document_handover.dart';
 
 /// [party] with everything it could be found by replaced; what it is called is what the documents call it. An empty
 /// field stays empty; the country, the group and how it is billed stay.
@@ -86,6 +87,37 @@ CustomerContact recordingCustomerContact(CustomerContact contact) {
     preferred: contact.preferred,
     retired: contact.retired,
     revision: contact.revision,
+  );
+}
+
+/// The person [contact] an order names, invented: a contact of the customer as [recordingCustomerContact] shows them, a
+/// person without a contact under their own name's invention.
+OrderContact recordingOrderContact(OrderContact contact) {
+  final key = contact.contactId ?? contact.name;
+  final shown = recordingContact(key, email: contact.email, phone: contact.phone);
+  return OrderContact(
+    contactId: contact.contactId,
+    name: recordingName(key, contact.name),
+    email: shown.email,
+    phone: shown.phone,
+  );
+}
+
+/// What a document's address [address] says with its place invented as the customer's saved address is. The one who takes
+/// the goods is shown as the customer [subjectId], and left out where the page does not know whose document it is.
+CustomerAddressDraft recordingHandoverAddress(HandoverAddress address, {String? subjectId}) {
+  final d = address.draft;
+  final key = address.addressId ?? subjectId ?? d.street;
+  final shown = recordingContact(key, street: d.street, postalCode: d.postalCode, phone: d.phone);
+  return CustomerAddressDraft(
+    label: recordingTown(key, d.label),
+    recipient: subjectId == null ? '' : recordingName(subjectId, d.recipient),
+    street: shown.street,
+    postalCode: shown.postalCode,
+    city: recordingTown(key, d.city),
+    subdivision: d.subdivision,
+    countryCode: d.countryCode,
+    phone: shown.phone,
   );
 }
 

@@ -81,11 +81,10 @@ class EInvoiceInboxSection extends ConsumerWidget {
       return;
     }
     final invoice = got.invoice!;
+    // read before the inbox is asked again, while the names of the suppliers are at hand
+    final said = ref.read(eInvoiceReceivedProvider(workspaceId))(invoice);
     ref.invalidate(eInvoiceInboxProvider(workspaceId));
-    AppSnack.success(
-      context,
-      l10n.eInvoiceInboxAdded(invoice.number, invoice.supplierName),
-    );
+    AppSnack.success(context, l10n.eInvoiceInboxAdded(said.number, said.supplier));
   }
 
   Future<void> _match(
@@ -101,7 +100,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
       domain: 'money',
       message: 'supplier e-invoice candidates failed',
       errorText: l10n.eInvoiceInboxRefused,
-      action: () async => found = await command.candidates(doc.id),
+      action: () async => found = await ref.read(eInvoiceCandidatesProvider)(doc.id),
     )) {
       return;
     }

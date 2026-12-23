@@ -119,7 +119,7 @@ Future<void> _pump(WidgetTester tester, _Reassign port, {Set<WorkspacePermission
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionBooking: book),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         myPermissionsProvider.overrideWithValue(held ?? {WorkspacePermission.manageReservations}),
         sessionClientsPortProvider.overrideWithValue(_Clients()),
         // no classes: the page is the appointments' grid

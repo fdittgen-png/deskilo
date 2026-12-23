@@ -164,7 +164,7 @@ Future<void> _pump(
           ],
         }),
       ),
-      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
       myPermissionsProvider.overrideWithValue(permissions),
       planClassInRoomProvider.overrideWithValue(plan),
     ],

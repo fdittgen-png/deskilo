@@ -70,7 +70,8 @@ void main() {
     await tester.tapAt(seatCenter(tester));
     await tester.pumpAndSettle();
     await chooseCheckInNow(tester);
-    expect(find.textContaining('The seat is reserved from'), findsOneWidget);
+    // who runs the desk is told whose booking comes next, and can open it
+    expect(find.byKey(const ValueKey('booking-sheet-next-booking')), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilledButton, 'Check in'));
     await tester.pumpAndSettle();

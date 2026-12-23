@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.sessions_rules()
 AS $function$
 declare
   v_service public.services;
+  v_placed boolean;
 begin
   new.occupied := tstzrange(new.starts_at - make_interval(mins => new.buffer_before_minutes),
                             new.ends_at + make_interval(mins => new.buffer_after_minutes), '[)');
@@ -25,6 +26,15 @@ begin
     raise exception 'the practitioner gives this service' using errcode = 'DKO01', detail = 'practitioner_service';
   end if;
   if public.session_state_occupies(new.state) then
+    v_placed := tg_op = 'INSERT';
+    if not v_placed then
+      v_placed := (new.practitioner_id, new.occupied) is distinct from (old.practitioner_id, old.occupied)
+                  or not public.session_state_occupies(old.state);
+    end if;
+    if v_placed then
+      perform public.session_leaders_lock(array(select l.practitioner_id from public.session_leaders l where l.session_id = new.id)
+                                          || new.practitioner_id);
+    end if;
     if public.session_practitioner_taken(new.workspace_id, new.practitioner_id, new.occupied, new.id) then
       raise exception 'the practitioner is already taken then' using errcode = 'DKO02', detail = 'practitioner_taken';
     end if;

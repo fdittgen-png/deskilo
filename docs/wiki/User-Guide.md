@@ -414,6 +414,23 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **See also:** [Keep your spaces in order](#keep-your-spaces-in-order)
 
+<!-- anchor: user.sessions.my-fees -->
+### My fees
+
+**Audience:** Member
+
+A freelance teacher reads here what their sessions of a month earned them, as soon as the business has confirmed the statement.
+
+**Steps**
+
+1. In **Me**, open the **Calendar** and tap **My fees** at the top. The button is there once a statement with your sessions is confirmed.
+2. Read each month, the latest first: every session with its day, service, minutes, attendance, rate and fee, and the total. A session called off stands at 0. Adjustments and corrections stand with what they are for.
+
+**Good to know**
+
+- You read your own lines only: nothing of another teacher, and nothing of the business's figures.
+- If something is wrong, tell the business. A confirmed month does not change: the correction stands on the next statement.
+
 <!-- anchor: user.profile.profiles -->
 ### Profiles: one account, several spaces
 
@@ -789,7 +806,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Steps**
 
 1. Read the summary: the workspace, level, desk and place, who the booking is for, the day, the hours and the repetition.
-2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length.
+2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length. When you move **From**, the length stays and **Until** moves with it, up to the next booking or the end of the day.
 3. Open **More options** to repeat the booking.
 4. Optionally add the place to your favourites with the heart, or rate it with the stars.
 5. Tap **Reserve**.
@@ -797,6 +814,8 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Good to know**
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
+- Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
 - When the chosen period includes this moment, a switch **Check in right away** appears, off by default.
@@ -917,7 +936,7 @@ You tried to book and the app said no, or you wonder what is allowed. Your owner
 | Limits | A booking has a longest horizon (**Too far ahead**, 90 days by default), a shortest and a longest length (**Too short**, **Too long**) and ends on the day it starts. |
 | One place at a time | By default you may hold one booking in a given period: **You already have a booking in that period**. An administrator may allow you more. |
 | Reservation limit | **Reservation limit reached** when you hold the most open bookings you are allowed. |
-| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. |
+| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. The booking sheet says which before you tap **Reserve**. |
 
 **Steps**
 
@@ -1027,7 +1046,10 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Good to know**
 
 - **Request deletion** does not delete anything: an owner or administrator decides whether the check-in was only forgotten, in which case the booking stays, or whether the booking was never used, in which case it is removed.
-- An administrator can remove someone else's booking with **Remove reservation (overrule)**; the member and the administrators are told.
+- An administrator, or whoever holds the right to manage reservations, does the same with someone else's booking: from the plan, the Calendar or the member's page the booking opens the same sheet, which names whose booking it is and offers **Edit times**, **Change place** and **Cancel reservation**. The member is told. A rented booking can only be cancelled by them.
+- When the rent of a booking already stands on an invoice, the app names that invoice before the booking is cancelled.
+- A booking that waits for a decision keeps its place and times until then. It can be cancelled.
+- Where bookings of a whole desk, room or level need an approval, such a booking does not get more time: make a new booking for it.
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](#check-in-and-check-out) · [Save a booking to your own calendar](#save-a-booking-to-your-own-calendar) · [Repeat a booking](#repeat-a-booking)
@@ -1041,7 +1063,7 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
 2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
@@ -3165,22 +3187,25 @@ Each movement of an imported statement waits until a person says what it is. A s
 **Steps**
 
 1. Open [Bank statements](https://fdittgen-png.github.io/deskilo/#/money/bank) and tap a statement: its movements are listed under **2 · Map the movements**.
-2. Money in: tap the movement. Pick the invoice it pays (the suggestions come first, with their reason) and tap **Confirm**. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
+2. Money in: tap the movement and pick the invoice it pays. The likely ones come first, each with its reason: *Amount equal, number in the text, 2 days apart*. **Review the payment** opens and shows, for each invoice, what is open, what this payment covers and what is still due. Check it and tap the button that names the amount, such as **Confirm €150.00 for 2 invoices**. When some invoices add up to exactly the amount received, they are already chosen. **Confirm 1 match by reference** confirms in one go the movements whose reference names one invoice for exactly what it owes.
 3. Money in from a customer with no invoice yet: tap **No invoice yet: a customer's payment**, choose the **Customer** and tap **Record the payment**. The movement then reads as that customer's payment, to assign in Invoices.
 4. A customer's payment waiting to be assigned: tap it, then **Open Invoices** to assign it under **To do** to one invoice or several, **Match to an invoice** to settle one invoice here, or **Take back** when it is not this customer's money.
-5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid, and tap **Confirm**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
+5. Money out: tap the movement. Pick the payment already recorded as made, or under **Open bills it pays** the supplier's bill it paid. DesKilo shows what the bill owes, what this movement pays and what is still due. Tap the button that names the amount, such as **Confirm €300.00 for bill F-2041**. A bill is suggested when the movement went to the supplier's IBAN, or names the supplier, and pays exactly what remains of it.
 6. A movement that looks like one of another statement: tap it and say **It is a duplicate** or **Keep it**.
 7. Money in from a payment provider: tap the movement, then **A provider's payout arrived**. Pick the payout and tap **Mark it arrived**. A payout of the same amount is suggested when it alone is expected within the days of the matching window.
 8. A bank fee, a tax, a transfer between own accounts or a private movement: tap the movement, then **Set aside**. Choose **What it is**, add a **Note** (needed for **Other**) and tap **Set aside**.
 9. Money in a customer already declared, and you accepted: tap the movement. Under **Payments the customer declared** the payment of the same amount is shown first, with the day they said they paid and how many invoices it settled; it is chosen for you when it is the only one. Tap **Confirm**.
-10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap **Confirm**.
+10. Money out that paid back a refunded credit note: tap the movement, pick the credit note under **Refunds paid on credit notes** and tap the button that names the amount. A credit note paid back in several parts is listed once for each part: every movement pays back one part, and DesKilo shows what is still to pay back.
 11. A transfer between your own accounts: tap the movement that left one account. **A transfer between your own accounts?** proposes the movements of your other accounts of the same amount within the days of the matching window, the bank's transfers first, the first one chosen. Tap **Pair them**, or **Decide otherwise** to go on to the other choices.
 12. Money that came back: tap the movement in. **A payment that came back?** proposes the payments out of the same account of the same amount, the nearest day first, and comes first when the bank's label says a direct debit was returned. Fill in **Why it came back** and tap **Confirm the return**, or **Decide otherwise** to go on to the other choices.
 
 **Good to know**
 
+- While you review a payment you can change an amount, remove an invoice or tap **Add another invoice**. **Change invoice** goes back to the list, and **Change customer** starts again with another customer.
+- A payment that covers less than the invoice leaves the rest open; no note is asked. What is paid beyond the invoices stays as credit of the customer. For a single invoice you can instead create a credit note for the excess, or accept the payment anyway with a note.
+- When saving fails, the review stays open with everything as you entered it: tap **Try again**, and the payment is still booked only once. After **No answer yet**, tap **Check again**: DesKilo reads the movement and tells you whether the payment is booked.
 - A movement in that paid several invoices, or left a credit, says so: *2 invoices · €150.00 allocated · €0.00 credit*. Tap a mapped movement to see each invoice it paid, also through a credit note, with its amount and what is still due; tap an invoice to open it. **Undo** is a separate button there and asks for a reason.
-- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Match to an invoice** gives it to one. A match that made a credit note is not undone this way.
+- One invoice of several is undone alone: tap the movement, then the undo symbol beside the invoice, and say why. That invoice owes the amount again, the other invoices stay paid, and the money is free for another invoice of the same customer: **Allocate remaining**, with the amount, gives it to one. A match that made a credit note is not undone this way.
 - Every decision is undone from the movement, with a reason that stays on record: **Undo** reopens the invoice or the payment out. Undoing a bill paid from a movement leaves the bill paid unless you also switch on **Also reverse the payment of the bill: the bill is open again**.
 - **Take back** reverses a customer's payment by a correction on their account and opens the movement again. A payment already assigned to an invoice is first undone there.
 - A bill is paid from a movement on the bank's value day, by bank transfer, and only for an amount the bill still owes.
@@ -3191,7 +3216,8 @@ Each movement of an imported statement waits until a person says what it is. A s
 - Two movements paired as a transfer between your own accounts record nothing in the books: both are set aside as such and name each other. Pairing needs both **Issue invoices & match payments** and **Record payments to members**. Reopening either one reopens both.
 - A return undoes each payment the movement out made, with your reason, and a bill it paid is due again; both movements are set aside as a payment that came back and name each other. Reopening either one reopens both; the payments stay undone.
 - A movement attached to a declared payment records nothing new: the payment already settled its invoices. Two declared payments of the same amount are both shown and none is chosen for you. **Detach** opens the movement again, with a reason that stays on record, and the payment keeps its invoices.
-- A refund's movement records nothing new either: the refund is already recorded on the credit note, which must be refunded for that amount and confirmed. Undoing it opens the movement again with a reason; the refund stays.
+- A bill or a refund whose number stands in the bank's text is already chosen when you open the movement: check the amount before you confirm. One that only fits by its amount is marked **Proposed** and is left for you to pick.
+- A refund's movement records nothing new either: the refund is already recorded on the credit note, and it, or one of its parts, must be confirmed for that amount. Undoing it opens the movement again with a reason; the refund stays.
 - Paying a bill or undoing that payment needs **Record payments to members**; matching money in or taking a customer's payment needs **Issue invoices & match payments**.
 
 <!-- anchor: user.money.use.catalogue -->
@@ -5512,6 +5538,32 @@ The people who come to your sessions, as a table: what each holds and until when
 - The **Open** column and the **With an open amount** chip are there only for whoever holds **View workspace finances** or **Issue invoices & match payments**. Each currency stands on its own line; amounts in two currencies are never added.
 - A missing product is made from the sale with **New pass or membership**, if you may manage the services. A sale writes an invoice: while invoices to customers are switched off, it is refused and says so. If the connection drops, tap **Sell a pass** again: it is sold once.
 
+<!-- anchor: user.sessions.fees -->
+### Fee statements
+
+**Audience:** Owner · Administrator with the permission
+
+A fee is what a freelance teacher earns for a session or an hour. One statement per supplier and month gathers the sessions they gave, says what you owe for them, and makes sure you owe it once.
+
+**Steps**
+
+1. Open the teacher from **Practitioners**. Under an engagement that names a supplier, tap **Set a fee** and choose **Per session** or **Per hour**, the amount and the first day, for every service or for one. The fee in force on the day of a session counts.
+2. Open **Fee statements** from the menu, choose the month and the supplier, and tap **Make the statement**. Each session is one line with its day, service, minutes, attendance, rate and fee; a session called off stands at 0. **Bring up to date** reads the sessions and the fees again.
+3. Look at **Sessions to settle**: a session without an engagement, without a fee or with its attendance still open is listed there, with the button that leads to what is missing. Settle it, or leave it for the next statement.
+4. Tap **Add an adjustment** for an amount beside the sessions, such as travel. A minus sign takes it off.
+5. Once the month is over, tap **Confirm the statement**. The question says what will be owed. After that the lines no longer change, and each teacher reads their own.
+6. When the supplier's invoice comes, enter it under **Purchases**, then tap **Link the supplier’s invoice** on the statement. You can link it before or after confirming.
+
+**Good to know**
+
+- What confirming does is set in **Teachers’ fees: when a statement is confirmed**: a bill is made at once, or none is made and the supplier's invoice is awaited. A bill made here is your own record, not the teacher's invoice; it states no tax, and is owed only once a second person approved it.
+- An invoice linked before the bill is approved takes its place. One linked after the approval is filed with it, and must be of the same amount and state no tax. Either way the fees are owed once.
+- **The amounts differ**: if the invoice is of another amount, you see both and the difference. Accept it, and the invoice is what is owed; go back, and nothing changes. If a linked invoice is changed later, the statement shows the difference: correct the bill while it is not approved, or bring the difference onto the next statement as an adjustment.
+- If the bill was rejected, nothing is owed by it: tap **Make the bill again**, or link another invoice.
+- A confirmed month stays as it is. On the next statement, tap **Correct an earlier session**, choose the session and enter the right fee: only the amount missing, or paid too much, is added there.
+- An employee gets no fee and no statement. A fee that paid a confirmed session can be ended, not changed.
+- DesKilo does not pay the teacher, does not issue the teacher's invoice and withholds no tax.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
 
@@ -6028,6 +6080,7 @@ You want a tablet by the door where people check in with a badge.
 - In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use **Kiosk device** under **Settings** on the device or **Revert kiosk to member** in **Members & plans**.
 - The sheet that opens names the rule it follows. On a closed day the kiosk says **The workspace is closed today** up front.
 - The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.
+- Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says **Booked. The business still decides about it.**
 - Badges come with their own features, **RFID / NFC badges** and QR badges, both under **Kiosk mode**.
 - A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.
 - With **Classes and appointments** on, the tablet also checks people in to their session. A business with places keeps its plan and gets **Session check-in** in the corner; a studio without places shows the door check-in alone. The person presents their badge and is checked in to their place in the session open for check-in now. An unknown or withdrawn badge, a person with nothing open now, and a tablet that is no longer a kiosk device are each refused by name. If the answer does not arrive, presenting the badge again is safe: nobody is checked in twice.
@@ -6603,13 +6656,13 @@ You agreed a price with a member that differs from your tariff, and you want it 
 **Steps**
 
 1. Open the member page, go to **Billing** and tap **Price negotiation**.
-2. Fill only what differs: **Occupation**, **Monthly fee**, **Overage per half-day**, **Discount on supplements**, or a unit price under **Services and packages**.
+2. Read the table: the first row is the **Monthly fee**, with what the member pays now and the new price beside it. **Add a service** brings a row for a service or a package, and **Add** one for **Overage per half-day** or **Discount on supplements**. Change only the prices that differ; **Occupation** stands above the table.
 3. Add a **Note** if useful.
 4. Tap **Propose for validation**.
 
 **Good to know**
 
-- A field left empty keeps the tariff.
+- A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](#validation-rules-domain-by-domain).
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
@@ -6754,6 +6807,7 @@ You want to add a block of days to your price list.
 
 - The package is for sale as soon as it appears, switched on.
 - Where the carnets feature is on, a **Carnets** table sits below. Tap a carnet to correct it, or add one in the same way.
+- To sell a carnet, open the member's page and tap **Sell a carnet**. Choose it from the list, which shows its price with VAT and how long it is valid; the button names the amount before you tap it.
 
 **See also:** [Day packages](#day-packages)
 
@@ -6815,7 +6869,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 
 - A service is never deleted, only deactivated, because invoices refer to it.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
-- To record one for a member, use **Add a service** on their page.
+- To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
@@ -7968,6 +8022,8 @@ You open Invoicing and see what you are owed, what to do next and every customer
 - Every status is a word as well as a colour: **Due today**, **Payment received · to match**, **Waiting for the customer to confirm**, **On hold**. An invoice is late from the day after its due day: only then does it count the days late, and only then is a reminder offered.
 - Your own invoices are in your finances, under **My own invoices**.
 - Invoices are never edited or deleted: a wrong one is corrected with a replacement.
+- While the list is still being read it says **Not everything is read yet.** instead of a number, and it counts when all of it is there.
+- In the menu, the number beside **Invoices** counts what waits for you in the invoices of the business. The number beside **My finances** is about your own money only.
 
 **See also:** [Invoice the month](#invoice-the-month) · [Follow one invoice](#follow-one-invoice)
 
@@ -8087,7 +8143,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
-3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
+3. Read **What happened**: issued, whether it was sent by e-mail and when, the due date, each reminder, a payment the customer declared, the payment.
 4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
@@ -8138,6 +8194,7 @@ Reminders are shared by hand in your space, and some are due.
 - A reminder is recorded on its invoice only when it was really shared or sent. A share you closed records nothing.
 - If money received is not assigned yet, the queue asks you to check it first (**Check first: money received and not assigned**): the customer may have paid.
 - When reminders go out by themselves, this entry is not in **To do**; **Rules** sets how they work.
+- **Match** opens the payments of that customer as a page over the reminders; Back returns to them as you left them.
 
 **See also:** [Reminder rules](#reminder-rules) · [Automatic reminders](#automatic-reminders)
 
@@ -8177,6 +8234,7 @@ A payment is already on the customer's account, for example from the bank statem
 - A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
 - Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
+- **Payments to match** is a page with its own address: Back returns to where you came from. After the last payment it stays open and says that nothing is left to match.
 
 **See also:** [Follow one invoice](#follow-one-invoice) · [A customer's page and statement](#a-customers-page-and-statement)
 
@@ -8432,6 +8490,7 @@ You hand the year's invoices and payments to your accountant.
 - DesKilo keeps no double-entry ledger: the files are rebuilt from invoices and payments, and your accountant completes them.
 - A file is blocked until problems in the source are fixed.
 - Some formats note that DesKilo is not certified software in your country.
+- The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
 
 **See also:** [VAT account](#vat-account) · [The invoice register](#the-invoice-register)
 
@@ -9049,6 +9108,7 @@ You want to capture what you do, so it can become a document or a guide.
 - Each step names the screen, the action and what the app answered, such as **Booked** or **Refused**.
 - Sign-in, payment, messages and other protected screens leave only a marker.
 - If you move to another account or workspace, the recording ends.
+- The page of one quote, order, item or bill is recorded as well. The recording says that a quote was open, never which one.
 
 **See also:** [Privacy of recordings](#what-a-recording-keeps)
 
@@ -9092,6 +9152,8 @@ You want others to follow a task you recorded.
 **Good to know**
 
 - The guide is kept on your device under **Guides**. A guide can be edited or deleted: **Delete this guide** does not touch its recording.
+- A guide takes at most 100 steps. If the recording has more, the app says how many and you choose the ones to take under **Choose the steps**. The recording keeps them all.
+- If something was refused and you did it again, the guide asks for it once.
 - A step that books waits for the real answer. Nothing is done for the reader.
 - **Save the guide** writes it to a file you can hand over.
 
@@ -9116,6 +9178,8 @@ You want to be walked through a task on the real screens.
 - Use **Back** and **Skip**, and open **All steps** to see each one as **To do**, **Waiting**, **Done**, **Acknowledged** or **Skipped**.
 - An optional step offers **Skip**; any other says **Go on without this**. You may work in another order: a step the guide did not see happen is **Not seen**, and the end says how many were left out.
 - A step that books waits for the answer: **Waiting for the result…**. If it is refused, the guide says what to try; if no answer came, it asks you to check before trying again.
+- A step on one record asks you to open it, for instance “Open the quote you mean.”, and its button opens the list. Once it is open, the guide stays on it.
+- If you typed something that is not saved, the guide asks before it opens another page.
 - **Stop the guide** ends it. Nothing is undone.
 - The guide belongs to the workspace in which you did its first step there. In another one it pauses and names both; go back and tap **Resume**. It also pauses when the account changes or the task recorder is turned off.
 

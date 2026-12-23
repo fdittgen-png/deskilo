@@ -301,7 +301,7 @@
   "negotiationMineColumn": "Le mie",
   "negotiationWhoCanSee": "Chi può vederlo",
   "negotiationProposeTitle": "Negoziazione di prezzo",
-  "negotiationProposeHint": "Lasci un campo vuoto per mantenere la tariffa. Le condizioni passano dalla convalida prima di applicarsi.",
+  "negotiationProposeHint": "Si propone solo ciò che differisce dalla tariffa. Le condizioni passano dalla convalida prima di applicarsi.",
   "negotiationSubmit": "Proponi per la convalida",
   "negotiationProposed": "Condizioni proposte — in attesa di convalida.",
   "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
@@ -309,8 +309,6 @@
   "negotiationOccupation": "Occupazione",
   "negotiationOccupationHint": "La quota di giorni di apertura inclusa ogni mese; applicata al membro una volta convalidata.",
   "negotiationKeepCurrent": "Mantieni attuale",
-  "negotiationItems": "Servizi e pacchetti",
-  "negotiationItemsHint": "Un prezzo unitario per questo membro; vuoto mantiene il catalogo.",
   "negotiationReadOnly": "Sola lettura",
   "scheduledExpensesTitle": "Spese programmate",
   "scheduledExpensesIntro": "Gli abbonamenti che lo spazio paga — internet, telefono, elettricità. La programmazione è validata una volta; ogni scadenza le viene presentata prima di contare.",
@@ -390,5 +388,39 @@
         "type": "int"
       }
     }
+  },
+  "negotiationNow": "Ora {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "negotiationTariff": "Tariffa {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "negotiationNewPrice": "Nuovo prezzo",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
+  "negotiationNewDiscount": "Nuovo sconto",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationAddService": "Aggiungi un servizio",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
+  "negotiationNothingDiffers": "Ancora nulla differisce dalla tariffa.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
   }
 }

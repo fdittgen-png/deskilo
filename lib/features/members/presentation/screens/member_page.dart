@@ -283,6 +283,7 @@ class _MemberPageBody extends ConsumerWidget {
               MemberNowCard(
                 info: info,
                 upcoming: upcoming,
+                waiting: ref.watch(waitingBookingIdsProvider),
                 targets: targets,
                 onOpen: (r) => showReservationDetail(context, ref, r),
                 // The calendar, filtered to this member.

@@ -55,6 +55,7 @@ class RecordsTable<T> extends StatefulWidget {
     this.error,
     this.onRetry,
     this.complete = true,
+    this.counted = true,
     this.chips = const [],
     this.amountOf,
     this.amountColumn,
@@ -66,6 +67,7 @@ class RecordsTable<T> extends StatefulWidget {
     this.onShown,
     this.filterKey,
     this.filterHint,
+    this.onFiltered,
     super.key,
   });
 
@@ -73,6 +75,10 @@ class RecordsTable<T> extends StatefulWidget {
   /// the table's otherwise.
   final Key? filterKey;
   final String? filterHint;
+
+  /// Told what stands in the filter field whenever it changes: a page that shows something else than the table in a narrow
+  /// window keeps it for that, and for the table after it.
+  final ValueChanged<String>? onFiltered;
 
   /// #3614 — told the keys of the rows shown, in their order, each time
   /// they are drawn: a record beside the table moves along them.
@@ -115,6 +121,10 @@ class RecordsTable<T> extends StatefulWidget {
 
   /// Whether every row the table could show is loaded.
   final bool complete;
+
+  /// Whether the rows may be counted: false while a source they are read from has not answered. The footer then says
+  /// that not everything is read, and neither it nor the chips give a number.
+  final bool counted;
   final List<RecordChip<T>> chips;
 
   /// What a row adds to the totals, in its own currency.
@@ -164,6 +174,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
   @override
   void initState() {
     super.initState();
+    _filter.addListener(() => widget.onFiltered?.call(_filter.text));
     unawaited(
       _store.read().then(
         (v) {
@@ -262,6 +273,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                   columns: widget.columns,
                   onToggleColumn: _toggleColumn,
                   compact: room == WindowClass.compact,
+                  counted: widget.counted,
                   fieldKey: widget.filterKey,
                   hint: widget.filterHint,
                 ),
@@ -461,6 +473,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       shown: shown.length,
       loaded: widget.rows.length,
       complete: widget.complete,
+      counted: widget.counted,
       // A filter that hides nothing leaves nothing to show again.
       filter: shown.length < widget.rows.length ? _c.filterWords : '',
       onShowAll: _clearFilter,

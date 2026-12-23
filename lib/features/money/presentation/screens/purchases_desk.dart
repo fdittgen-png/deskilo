@@ -18,6 +18,8 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/state/keeps_shown_people.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -130,7 +132,7 @@ class _PurchasesDeskState extends ConsumerState<PurchasesDesk> {
     final payables = ref
         .watch(payablesProvider(workspaceId))
         .value; // empty-ok: an unread payable leaves the open column empty
-    final supplierRead = ref.watch(suppliersProvider(workspaceId));
+    final supplierRead = ref.watch(suppliersProvider(workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     final suppliers = {
       for (final s
           in supplierRead.value ?? // empty-ok: an unread supplier is said as "not read" on its row

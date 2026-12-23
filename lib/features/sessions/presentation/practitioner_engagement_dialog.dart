@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/customer_name_text.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_choice_controls.dart';
@@ -226,7 +228,7 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
 
   Widget _supplierField(BuildContext context) {
     final suppliers =
-        ref.watch(suppliersProvider(widget.workspaceId)).value ?? const []; // empty-ok: no supplier read offers none to link, and the add is refused as unlinked
+        ref.watch(suppliersProvider(widget.workspaceId)).shownRead(keep: ref.watch(keepsShownPeopleProvider)).value ?? const []; // empty-ok: no supplier read offers none to link, and the add is refused as unlinked
     final active = [
       for (final s in suppliers)
         if (s.isActive) s,
@@ -234,7 +236,8 @@ class _EngagementDialogState extends ConsumerState<_EngagementDialog> {
     return AppDropdownField<String>(
       key: const ValueKey('practitioner-engagement-supplier'),
       label: context.l10n.purchasesSupplier,
-      value: _supplier,
+      // the choice stays with the form while the suppliers are read again
+      value: active.any((s) => s.id == _supplier) ? _supplier : null,
       error: _linkError,
       items: [for (final s in active) (s.id, s.name)],
       itemKey: (id) => ValueKey('practitioner-engagement-supplier-$id'),

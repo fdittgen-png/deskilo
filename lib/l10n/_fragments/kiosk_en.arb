@@ -85,6 +85,10 @@
   "@kioskDone": {
     "description": "Success snackbar after a kiosk operation; the member is signed out already"
   },
+  "kioskBookedWaits": "Booked. The business still decides about it.",
+  "@kioskBookedWaits": {
+    "description": "On the tablet's receipt after a whole level was booked that waits for a decision of the business"
+  },
   "kioskTapHint": "Tap a seat to check in",
   "@kioskTapHint": {
     "description": "Header hint on the kiosk plan view"

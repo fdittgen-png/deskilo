@@ -353,6 +353,23 @@ Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unte
 
 **Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise)
 
+<!-- anchor: user.sessions.my-fees -->
+### Meine Honorare
+
+**Zielgruppe:** Mitglied
+
+Eine freie Lehrkraft liest hier, was ihre Stunden eines Monats eingebracht haben, sobald der Betrieb die Abrechnung bestätigt hat.
+
+**Schritte**
+
+1. Öffnen Sie unter **Ich** den **Kalender** und tippen Sie oben auf **Meine Honorare**. Die Schaltfläche erscheint, sobald eine Abrechnung mit Ihren Stunden bestätigt ist.
+2. Lesen Sie jeden Monat, den neuesten zuerst: jede Stunde mit Tag, Leistung, Minuten, Anwesenheit, Satz und Honorar, und die Summe. Eine ausgefallene Stunde steht mit 0 da. Bei Anpassungen und Korrekturen steht, wofür sie sind.
+
+**Gut zu wissen**
+
+- Sie lesen nur Ihre eigenen Zeilen: nichts von einer anderen Lehrkraft und keine Zahlen des Betriebs.
+- Stimmt etwas nicht, sagen Sie es dem Betrieb. Ein bestätigter Monat ändert sich nicht: Die Korrektur steht auf der nächsten Abrechnung.
+
 <!-- anchor: user.profile.profiles -->
 ### Profile: ein Konto, mehrere Spaces
 

@@ -51,7 +51,6 @@
     "lib/features/workspace/presentation/widgets/kiosk_this_device_card.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/member_note_actions.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/member_note_composer/composer_reference_pickers.dart::showAppSheet>inline": 1,
-    "lib/features/workspace/presentation/widgets/member_note_sheet.dart::showAppSheet>MemberNoteBody": 1,
     "lib/features/workspace/presentation/widgets/member_roles_card.dart::showAppSheet>inline": 1,
     "lib/features/workspace/presentation/widgets/message_reach_sheet.dart::showAppSheet>_ReachSheet": 1,
     "lib/features/workspace/presentation/widgets/note_record_open.dart::showAppSheet>EventValidationTrail": 1,

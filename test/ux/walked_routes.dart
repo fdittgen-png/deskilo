@@ -44,6 +44,7 @@ const List<DeskWalkPage> deskWalkPages = [
     'money',
     'customer-open',
   ),
+  ('/invoices/to-match/member-1', PageKind.document, 'money', 'payments-to-match'),
   ('/members/plans/band-2', PageKind.recordBesideTable, 'members', 'plan-open'),
   ('/editor/level/level-1', PageKind.task, 'places', 'level-canvas'),
   (
@@ -132,6 +133,8 @@ const List<DeskWalkPage> deskWalkPages = [
     'purchase-approvals',
   ),
   ('/money/suppliers', PageKind.records, 'money', 'suppliers'),
+  // the freelance teachers' fees of a month
+  ('/money/fee-statements', PageKind.records, 'money', 'fee-statements'),
   ('/money/customers', PageKind.records, 'money', 'customers'),
   ('/money/customer-groups', PageKind.records, 'money', 'customer-groups'),
   // #4161 — the stock records, and one movement at its address.

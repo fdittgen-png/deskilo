@@ -65,7 +65,7 @@ String bankLineStatusLabel(
       BankLineStatus.pending => l10n.bankLinePending(_oneInvoice(line)),
       BankLineStatus.matched => l10n.bankLineMatched(_oneInvoice(line)),
       // BK1 (#5204) -- the refund paid on a credit note.
-      BankLineStatus.reconciled when line.isRefund => l10n.bankLineRefund(line.invoiceNumber ?? ''),
+      BankLineStatus.reconciled when line.isRefund => _refundLabel(l10n, line, money: money, date: date),
       BankLineStatus.reconciled => l10n.bankLineReconciled,
       // #5136 L6, L8 -- the payout it is the arrival of; the kind it was set aside as.
       BankLineStatus.payout => l10n.bankLinePayout(
@@ -194,6 +194,21 @@ String bankCsvDateExample(BankCsvDatePattern p) => switch (p) {
   BankCsvDatePattern.dayMonthYearSlash => '31/01/2026',
   BankCsvDatePattern.monthDayYearSlash => '01/31/2026',
 };
+
+/// The credit note a movement out paid back; when more is still to pay back, also which part of it the movement was.
+String _refundLabel(
+  AppLocalizations l10n,
+  StoredBankLine line, {
+  required String Function(int cents)? money,
+  required String Function(DateTime day)? date,
+}) {
+  final note = l10n.bankLineRefund(line.invoiceNumber ?? '');
+  return switch (line.refund) {
+    BankRefundPart(:final amountCents, :final refundedOn?, :final leftCents) when leftCents > 0 && money != null && date != null =>
+      '$note · ${l10n.bankOutRefundPart(money(amountCents), date(refundedOn), money(leftCents))}',
+    _ => note,
+  };
+}
 
 /// Who paid [line]: the name the lists show, else the one the server wrote with the line; whoever has neither is said to
 /// have no name. A recording has replaced both before they come here.

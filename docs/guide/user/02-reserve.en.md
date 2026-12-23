@@ -240,7 +240,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Steps**
 
 1. Read the summary: the workspace, level, desk and place, who the booking is for, the day, the hours and the repetition.
-2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length.
+2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length. When you move **From**, the length stays and **Until** moves with it, up to the next booking or the end of the day.
 3. Open **More options** to repeat the booking.
 4. Optionally add the place to your favourites with the heart, or rate it with the stars.
 5. Tap **Reserve**.
@@ -248,6 +248,8 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Good to know**
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
+- Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
 - When the chosen period includes this moment, a switch **Check in right away** appears, off by default.
@@ -368,7 +370,7 @@ You tried to book and the app said no, or you wonder what is allowed. Your owner
 | Limits | A booking has a longest horizon (**Too far ahead**, 90 days by default), a shortest and a longest length (**Too short**, **Too long**) and ends on the day it starts. |
 | One place at a time | By default you may hold one booking in a given period: **You already have a booking in that period**. An administrator may allow you more. |
 | Reservation limit | **Reservation limit reached** when you hold the most open bookings you are allowed. |
-| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. |
+| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. The booking sheet says which before you tap **Reserve**. |
 
 **Steps**
 
@@ -478,7 +480,10 @@ Your plans changed. You can move a booking, shorten it, extend it or cancel it, 
 **Good to know**
 
 - **Request deletion** does not delete anything: an owner or administrator decides whether the check-in was only forgotten, in which case the booking stays, or whether the booking was never used, in which case it is removed.
-- An administrator can remove someone else's booking with **Remove reservation (overrule)**; the member and the administrators are told.
+- An administrator, or whoever holds the right to manage reservations, does the same with someone else's booking: from the plan, the Calendar or the member's page the booking opens the same sheet, which names whose booking it is and offers **Edit times**, **Change place** and **Cancel reservation**. The member is told. A rented booking can only be cancelled by them.
+- When the rent of a booking already stands on an invoice, the app names that invoice before the booking is cancelled.
+- A booking that waits for a decision keeps its place and times until then. It can be cancelled.
+- Where bookings of a whole desk, room or level need an approval, such a booking does not get more time: make a new booking for it.
 - **Show on plan** jumps to the place on the plan.
 
 **See also:** [Check in and check out](help:user.reserve.check-in) · [Save a booking to your own calendar](help:user.reserve.calendar-file) · [Repeat a booking](help:user.reserve.series)
@@ -492,7 +497,7 @@ A booking or request reads **awaiting confirmation**. It does not mean something
 
 **Steps**
 
-1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top.
+1. Look at what is waiting: the Calendar lists it with the words **awaiting confirmation**, and a decision addressed to you sits at the top. The booking itself reads **Waiting for a decision** in the Calendar, in your bookings and on the member's page.
 2. If it is for you to decide, tap **Accept** or the cross on the Calendar.
 3. If you are waiting for someone else, nothing is needed from you; the answer arrives as a notification and on the Calendar.
 
