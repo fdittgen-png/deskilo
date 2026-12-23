@@ -10,16 +10,17 @@ import 'package:go_router/go_router.dart';
 import 'router.dart';
 
 /// What the app gives Flutter's Router: the parts of its [GoRouter], the
-/// parser replaced by [OpenPagesParser]. Kept, one for each router: Router
+/// parser replaced by [_OpenPagesParser]. Kept, one for each router: Router
 /// takes a new parser for a new start and drops what it was doing.
 final appRouterConfigProvider = Provider<RouterConfig<RouteMatchList>>(
   (ref) => openPagesConfig(ref.watch(routerProvider)),
 );
 
-/// The parts of [router] with an [OpenPagesParser] for its parser.
+/// The parts of [router] with an [_OpenPagesParser] for its parser.
+@visibleForTesting
 RouterConfig<RouteMatchList> openPagesConfig(GoRouter router) => RouterConfig(
   routeInformationProvider: router.routeInformationProvider,
-  routeInformationParser: OpenPagesParser(router),
+  routeInformationParser: _OpenPagesParser(router),
   routerDelegate: router.routerDelegate,
   backButtonDispatcher: router.backButtonDispatcher,
 );
@@ -35,9 +36,9 @@ RouterConfig<RouteMatchList> openPagesConfig(GoRouter router) => RouterConfig(
 ///
 /// An address from outside (a link, the browser's Back) is read by the router
 /// as ever, and what the app wants asked again goes through `reaskRedirect`.
-class OpenPagesParser extends RouteInformationParser<RouteMatchList> {
+class _OpenPagesParser extends RouteInformationParser<RouteMatchList> {
   /// The parser for the pages of one router.
-  OpenPagesParser(this._router);
+  _OpenPagesParser(this._router);
 
   final GoRouter _router;
 
