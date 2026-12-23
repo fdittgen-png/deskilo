@@ -12,7 +12,6 @@ import 'dart:async';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
-import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -217,6 +216,7 @@ Future<_Commands> _pump(
   List<Invoice>? invoices,
   bool featureOn = true,
   Locale? locale,
+  bool Function()? placesFail,
 }) async {
   final commands = _Commands();
   await pumpApp(
@@ -248,7 +248,7 @@ Future<_Commands> _pump(
         if (featureOn) WorkspaceFeature.invoiceCreditNotes,
       }),
       stockPlaceConfigsProvider('ws-1').overrideWith(
-        (ref) async => [
+        (ref) async => placesFail?.call() ?? false ? throw StateError('places') : [
           _place('p-1', 'Main store'),
           _place('p-2', 'Repairs'),
           _place('p-3', 'Old store', active: false),
@@ -547,6 +547,18 @@ void main() {
     expect(commands.sent, hasLength(2));
     expect(commands.sent.toSet(), hasLength(1), reason: 'the same request id and lines');
     expect(find.text('Credit note AV-0001 issued.'), findsOneWidget);
+  });
+
+  testWidgets('places that could not be read are said, and read again', (tester) async {
+    var fail = true;
+    await _pump(tester, _sizes['phone']!, placesFail: () => fail);
+    await _openSheet(tester);
+    await _tap(tester, 'invoice-credit-goods-place');
+    expect(find.byKey(const ValueKey('invoice-credit-places-failed')), findsOneWidget);
+    expect(find.byKey(const ValueKey('invoice-credit-place')), findsNothing);
+    fail = false;
+    await _tap(tester, 'invoice-credit-places-retry');
+    expect(find.byKey(const ValueKey('invoice-credit-place')), findsOneWidget);
   });
 
   testWidgets('closed while the answer is unknown, the same credit note is offered again under its request', (tester) async {

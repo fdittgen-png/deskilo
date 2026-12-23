@@ -13,7 +13,6 @@
   "creditGoodsOrigin": "Di nuovo al suo posto",
   "creditGoodsPlace": "Un altro posto",
   "creditGoodsCustomer": "Il cliente la tiene",
-  "creditGoodsPlacesFailed": "Non è stato possibile leggere i posti del magazzino.",
   "creditCheckAction": "Controllare gli importi",
   "creditCheckTitle": "Controllare la nota di credito per {number}",
   "creditCheckLines": "Che cosa si accredita",

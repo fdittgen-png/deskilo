@@ -5,9 +5,9 @@
 // sent once and looked for by its request id, and the workbook column naming
 // the invoice a credit note credits.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
-import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/credit_note_refusal.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -314,7 +314,7 @@ void main() {
       }
       expect(
         creditNoteRefusalOf(
-          const Refusal(code: 'P0001', message: 'this payment is dated inside a closed period of the books'),
+          const Refusal(code: PgCode.raiseException, message: 'this payment is dated inside a closed period of the books'),
         ),
         CreditNoteRefusal.closedPeriod,
       );

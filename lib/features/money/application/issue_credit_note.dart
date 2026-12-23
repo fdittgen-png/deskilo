@@ -9,7 +9,6 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/command_receipt.dart';
-import '../domain/credit_note_check.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/standalone_invoice.dart';
 

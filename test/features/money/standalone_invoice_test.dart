@@ -5,7 +5,6 @@
 // is looked up by the attempt's own request id in the attempt's own workspace.
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_standalone_invoice.dart';
-import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';

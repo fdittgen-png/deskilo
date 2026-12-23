@@ -2,16 +2,17 @@
 //
 // Credit notes that are switched off, met where one is wanted: whoever may
 // switch features on does it here and goes on; anyone else is told who can.
+// Wired into the invoice's page by feature_sheets_wiring.dart.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/ui/open_modal.dart';
-import '../../../workspace/domain/feature_lifecycle.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/presentation/widgets/feature_switch_flow.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../core/l10n/context_l10n.dart';
+import '../core/ui/open_modal.dart';
+import '../features/workspace/domain/feature_lifecycle.dart';
+import '../features/workspace/domain/workspace_feature.dart';
+import '../features/workspace/domain/workspace_permission.dart';
+import '../features/workspace/presentation/widgets/feature_switch_flow.dart';
+import '../features/workspace/providers/workspace_providers.dart';
 
 /// Asks whether to switch credit notes on and does it, with what they need:
 /// true once they are on. Someone who may not is told who can.

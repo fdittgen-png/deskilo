@@ -4,6 +4,7 @@
 // list, own words as written, a sentence of its own for each refusal, and the
 // line its document prints.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/credit_note_check.dart';
@@ -34,7 +35,7 @@ const _refusals = [
   Refusal(code: DkCode.dki01, details: 'reason_too_long'),
   Refusal(code: DkCode.dki01, details: 'invoice_feature_disabled'),
   Refusal(code: DkCode.dki01, details: 'line_1_quantity_over'),
-  Refusal(code: 'P0001', message: 'this payment is dated inside a closed period of the books'),
+  Refusal(code: PgCode.raiseException, message: 'this payment is dated inside a closed period of the books'),
 ];
 
 /// A credit note, or with no [creditOf] a document that credits nothing.

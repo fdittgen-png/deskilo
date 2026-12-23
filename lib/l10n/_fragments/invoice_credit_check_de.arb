@@ -13,7 +13,6 @@
   "creditGoodsOrigin": "Zurück an ihren Platz",
   "creditGoodsPlace": "Anderer Platz",
   "creditGoodsCustomer": "Der Kunde behält sie",
-  "creditGoodsPlacesFailed": "Die Lagerplätze konnten nicht gelesen werden.",
   "creditCheckAction": "Beträge prüfen",
   "creditCheckTitle": "Gutschrift zu {number} prüfen",
   "creditCheckLines": "Was gutgeschrieben wird",

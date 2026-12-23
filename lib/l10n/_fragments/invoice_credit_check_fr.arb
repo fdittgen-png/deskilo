@@ -13,7 +13,6 @@
   "creditGoodsOrigin": "De retour à leur place",
   "creditGoodsPlace": "Une autre place",
   "creditGoodsCustomer": "Le client les garde",
-  "creditGoodsPlacesFailed": "Les emplacements du stock n’ont pas pu être lus.",
   "creditCheckAction": "Vérifier les montants",
   "creditCheckTitle": "Vérifier l’avoir pour {number}",
   "creditCheckLines": "Ce qui est crédité",

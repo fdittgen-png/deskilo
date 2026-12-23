@@ -13,7 +13,6 @@
   "creditGoodsOrigin": "De vuelta a su lugar",
   "creditGoodsPlace": "Otro lugar",
   "creditGoodsCustomer": "El cliente se los queda",
-  "creditGoodsPlacesFailed": "No se pudieron leer los lugares del almacén.",
   "creditCheckAction": "Comprobar los importes",
   "creditCheckTitle": "Comprobar la rectificativa de {number}",
   "creditCheckLines": "Lo que se abona",

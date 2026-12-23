@@ -18,7 +18,6 @@
     "lib/features/money/presentation/invoice_followup_actions.dart::showTask>inline": 1,
     "lib/features/money/presentation/invoice_original_document.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_pdf_actions.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/invoicing/invoicing_home_screen.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoicing/reminder_queue_mail.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/orders/order_page_parts.dart::showAppDialog>_CancelDialog": 1,
@@ -174,5 +173,7 @@
     "lib/features/money/presentation/widgets/usage_face.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/widgets/vat_change_by_law_task.dart::showAppFormSheet>inline": 1
   },
-  "excluded": {}
+  "excluded": {
+    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart"
+  }
 }

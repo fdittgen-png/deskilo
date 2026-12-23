@@ -351,7 +351,7 @@ class FakeEventRepository implements EventRepository {
     required String workspaceId,
     required String subjectMemberId,
     required DateTime at,
-    required Map<String, dynamic> payload,
+    required Map<String, Object?> payload,
   }) {
     final id = 'refund-${events.length + 1}';
     events.add(

@@ -20,11 +20,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/scoped_form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/credit_note_choices.dart';
 import '../../application/issue_credit_note.dart';
-import '../../domain/credit_note_check.dart';
 import '../../domain/invoice_line_text.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/money_providers.dart';
@@ -440,7 +438,10 @@ class InvoiceCreditNoteSheet {
     return [
       for (final a in _asked)
         if (byId[a.lineId] case final l?)
-          '${invoiceLineText(words, l.line, period: invoice.period)}: ${_withUnit(l10n, l, a.quantity)}',
+          l10n.labelWithValue(
+            invoiceLineText(words, l.line, period: invoice.period),
+            _withUnit(l10n, l, a.quantity),
+          ),
     ];
   }
 

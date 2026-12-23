@@ -8673,7 +8673,6 @@ Map<String, _Getter> _part15() => {
   'counterSaleWaitingTitle': (l) => l.counterSaleWaitingTitle,
   'countryNameIT': (l) => l.countryNameIT,
   'countryNameMX': (l) => l.countryNameMX,
-  'creditGoodsPlacesFailed': (l) => l.creditGoodsPlacesFailed,
   'customerAddressArchivedRefused': (l) => l.customerAddressArchivedRefused,
   'customerAddressLabel': (l) => l.customerAddressLabel,
   'customerAddressUnknown': (l) => l.customerAddressUnknown,

@@ -13,6 +13,7 @@ import 'line_price.dart';
 import 'previewed_document.dart';
 import 'sales_policy.dart';
 
+export 'credit_note_check.dart';
 export 'line_price.dart';
 
 /// One itemised line as entered. Quantities and prices stay decimal TEXT:

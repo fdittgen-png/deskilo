@@ -11457,10 +11457,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get creditGoodsPlace => 'Un altro posto';
 
   @override
-  String get creditGoodsPlacesFailed =>
-      'Non è stato possibile leggere i posti del magazzino.';
-
-  @override
   String get creditMoveAction => 'Sposta a un altro membro';
 
   @override

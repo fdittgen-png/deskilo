@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/kit/retry_notice.dart';
 import '../../application/credit_note_choices.dart';
 import '../../domain/credit_note_check.dart';
 import 'credit_goods_places_seam.dart';
@@ -159,13 +159,13 @@ class _PlaceField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l10n;
     final places = ref.watch(creditGoodsPlacesProvider);
     return switch (places?.watch(ref, workspaceId)) {
-      null || AsyncError() => RetryNotice(
+      null => const SizedBox.shrink(),
+      AsyncError(:final error) => ReadFailureBanner(
         key: const ValueKey('invoice-credit-places-failed'),
-        text: l.creditGoodsPlacesFailed,
-        retryLabel: l.commonRetry,
+        error: error,
+        retryKey: const ValueKey('invoice-credit-places-retry'),
         onRetry: () => places?.readAgain(ref, workspaceId),
       ),
       AsyncData(:final value) => _field(context, {

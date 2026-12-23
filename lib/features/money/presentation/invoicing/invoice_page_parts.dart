@@ -28,7 +28,7 @@ import '../invoice_proforma.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
-import 'credit_note_switch_on.dart';
+import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
 import 'invoicing_words.dart';
@@ -434,7 +434,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     Iterable<Invoice> all, {
     required bool on,
   }) async {
-    if (!on && !await switchCreditNotesOn(context, ref)) return;
+    if (!on && !(await ref.read(creditNotesSwitchOnProvider)?.call(context, ref) ?? false)) return;
     if (!context.mounted) return;
     await InvoiceCreditNoteSheet(context, ref, invoice, all).show();
   }

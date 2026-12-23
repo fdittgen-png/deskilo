@@ -49,7 +49,14 @@ int _refundCheck(DemoMoney m, Invoice note, {int? amountCents, DateTime? day}) {
 }
 
 /// Asks for the approval a payout of [note] needs, where the business wants one: the event that decides, else null.
-String? demoRefundRequest(DemoMoney m, Invoice note, {String text = '', int? amountCents, DateTime? day, RefundWay? way}) {
+String? demoRefundRequest(
+  DemoMoney m,
+  Invoice note, {
+  String text = '',
+  int? amountCents,
+  DateTime? day,
+  RefundWay? way,
+}) {
   final amount = _refundCheck(m, note, amountCents: amountCents, day: day);
   final events = m.eventRepository;
   if (!m.refundPolicyConfigured || events == null) return null;

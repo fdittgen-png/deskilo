@@ -17245,12 +17245,6 @@ abstract class AppLocalizations {
   /// **'Another place'**
   String get creditGoodsPlace;
 
-  /// Credit note: shown with a retry button when the places could not be read
-  ///
-  /// In en, this message translates to:
-  /// **'The stock places could not be read.'**
-  String get creditGoodsPlacesFailed;
-
   /// member profile money card: moving a payment booked on the wrong member (#2380)
   ///
   /// In en, this message translates to:
@@ -17449,7 +17443,7 @@ abstract class AppLocalizations {
   /// **'This place takes no goods. Choose another active place of your stock.'**
   String get creditRefusedPlace;
 
-  /// Credit note: refusal: the reason is too long
+  /// Credit note: refusal: the reason is too long [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'The reason is too long. Use at most {max} characters.'**

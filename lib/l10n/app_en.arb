@@ -15012,10 +15012,6 @@
   "@creditGoodsPlace": {
     "description": "Credit note: choice: the goods go to another stock place"
   },
-  "creditGoodsPlacesFailed": "The stock places could not be read.",
-  "@creditGoodsPlacesFailed": {
-    "description": "Credit note: shown with a retry button when the places could not be read"
-  },
   "creditMoveAction": "Move to another member",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -15160,7 +15156,7 @@
   },
   "creditRefusedReasonLong": "The reason is too long. Use at most {max} characters.",
   "@creditRefusedReasonLong": {
-    "description": "Credit note: refusal: the reason is too long",
+    "description": "Credit note: refusal: the reason is too long [not a count: max]",
     "placeholders": {
       "max": {
         "type": "int"

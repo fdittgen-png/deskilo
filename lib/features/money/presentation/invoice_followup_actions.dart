@@ -47,11 +47,8 @@ import 'widgets/invoicing_dashboard.dart';
 /// What is still due on [invoice] after its payments and credit notes, as the
 /// write-off question names it and the server requests it; null, and said,
 /// when it could not be read.
-Future<String?> _writeoffAmount(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice,
-) async {
+Future<String?> _writeoffAmount(WidgetRef ref, Invoice invoice) async {
+  final context = ref.context;
   final money = appFormatOf(context).moneyIn(invoice.currency);
   int? due;
   await runGuarded(
@@ -80,7 +77,7 @@ Future<void> requestInvoiceWriteoffDialog(
   Invoice invoice,
 ) async {
   final l10n = context.l10n;
-  final due = await _writeoffAmount(context, ref, invoice);
+  final due = await _writeoffAmount(ref, invoice);
   if (due == null || !context.mounted) return;
   final reasonController = TextEditingController();
   // #3614 — a short task: a sheet on a phone, a dialog at the desk.

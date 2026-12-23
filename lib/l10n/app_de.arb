@@ -6067,7 +6067,6 @@
   "creditGoodsLabel": "Wohin geht die Ware?",
   "creditGoodsOrigin": "Zurück an ihren Platz",
   "creditGoodsPlace": "Anderer Platz",
-  "creditGoodsPlacesFailed": "Die Lagerplätze konnten nicht gelesen werden.",
   "creditMoveAction": "Zu einem anderen Mitglied verschieben",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"

@@ -285,7 +285,11 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   };
 
   @override
-  Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines, {String? to}) async {
+  Future<void> returnOnCredit(
+    String creditId,
+    List<({String itemId, ExactQuantity quantity})> lines, {
+    String? to,
+  }) async {
     for (final l in lines) {
       core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer, to: to ?? DemoStockPlace.main, reason: 'return_in', causes: {'invoice': creditId}));
     }

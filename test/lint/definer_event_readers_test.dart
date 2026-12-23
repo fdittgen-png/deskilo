@@ -107,7 +107,7 @@ void main() {
 
   test('every reasoned exception of the database test is a definer routine of the contract', () {
     final listed = listedReaders(File(_listFile).readAsStringSync());
-    expect(listed, hasLength(50)); // the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
+    expect(listed, hasLength(51)); // whether paying a credit note back needs a second person; the record of a decision taken alone names its request, and whoever asked takes a request back; #4970 the till payment of an invoice: its confirmation (service only); #5031 its reversal; a booking moved by its member refuses on a pending decision; the undoing of one part of a receipt: its core (service only) reads the match's decision, no longer the undoing of a whole line, and the command reads which parts a customer declared
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

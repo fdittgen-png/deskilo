@@ -9,11 +9,9 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/credit_note_check.dart';
-
-/// The window from which the amounts stand beside the lines.
-const _besideFrom = 600.0;
 
 /// The check of one credit note; [figures] are the server's, or null after
 /// they could not be read again.
@@ -38,7 +36,7 @@ class CreditNoteCheckView extends StatelessWidget {
   Widget build(BuildContext context) {
     final facts = _facts(context);
     final amounts = figures == null ? null : _Amounts(figures: figures!);
-    if (MediaQuery.sizeOf(context).width < _besideFrom) {
+    if (WindowClass.of(context) == WindowClass.compact) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [facts, const FormGap.large(), ?amounts],

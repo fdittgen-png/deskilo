@@ -7,7 +7,6 @@
 // issued invoice (`issue_invoice_credit_note_v1`, 1043), the same way.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/credit_note_check.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
 
