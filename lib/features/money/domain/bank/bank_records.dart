@@ -16,6 +16,7 @@ import 'bank_expected.dart';
 import 'bank_line_pair.dart';
 import 'bank_line_parts.dart';
 import 'bank_line_targets.dart';
+import 'bank_refund_part.dart';
 import 'bank_statement.dart';
 
 export 'bank_account_records.dart';
@@ -24,6 +25,7 @@ export 'bank_expected.dart';
 export 'bank_line_pair.dart';
 export 'bank_line_parts.dart';
 export 'bank_line_targets.dart';
+export 'bank_refund_part.dart';
 export 'bank_statement_records.dart';
 export 'bank_statement_store.dart';
 
@@ -163,6 +165,7 @@ class StoredBankLine implements StoredBankLineFacts {
     this.expectedCandidates = const [],
     this.allocations = const [],
     this.creditLeftCents,
+    this.refund,
   });
 
   /// A row of `bank_statement_lines_v1`; null when its status is one this
@@ -234,6 +237,7 @@ class StoredBankLine implements StoredBankLineFacts {
       expectedCandidates: [for (final c in r.list('expected_candidates')) ?ExpectedOccurrence.fromJson(c)],
       allocations: [for (final a in r.list('allocations')) BankAllocation.fromJson(a)],
       creditLeftCents: r.intOrNull('credit_left_cents'),
+      refund: BankRefundPart.fromJson(r.raw('refund')),
     );
   }
 
@@ -298,6 +302,10 @@ class StoredBankLine implements StoredBankLineFacts {
   /// BK1 (#5204) -- the refunded credit notes money out still open could have
   /// paid back (for a person who may reconcile it).
   final List<RefundCandidate> refundCandidates;
+
+  /// The part of the credit note [invoiceNumber] that this movement out paid
+  /// back; null on every other line and from a server that tells none.
+  final BankRefundPart? refund;
 
   /// #5202 -- what is left of a movement out to map; null from a server
   /// before 1208, which maps a movement whole.
@@ -380,6 +388,7 @@ class StoredBankLine implements StoredBankLineFacts {
     List<BankPairLine>? returnCandidates,
     List<ExpectedOccurrence>? expectedCandidates,
     ({List<BankAllocation> parts, int? creditLeft})? allocated,
+    ({BankRefundPart? part})? refunded,
   }) => StoredBankLine(
     id: id,
     position: position,
@@ -417,6 +426,7 @@ class StoredBankLine implements StoredBankLineFacts {
     expectedCandidates: expectedCandidates ?? this.expectedCandidates,
     allocations: allocated == null ? allocations : allocated.parts,
     creditLeftCents: allocated == null ? creditLeftCents : allocated.creditLeft,
+    refund: refunded == null ? refund : refunded.part,
   );
 
   /// #5136 L3 -- a customer's payment with no invoice yet: it waits in

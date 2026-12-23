@@ -235,9 +235,10 @@ class DeclaredPayment {
   final List<String> invoiceNumbers;
 }
 
-/// BK1 (#5204) -- a credit note refunded for the amount of a movement out,
-/// in its currency, that no movement paid back yet, as the server lists it
-/// for the person who may reconcile the movement.
+/// A refund of the amount of a movement out, in its currency, that no movement
+/// paid back yet, as the server lists it for the person who may reconcile the
+/// movement: one recorded part of a credit note, or the whole of one that was
+/// paid back before parts were recorded.
 @immutable
 class RefundCandidate {
   const RefundCandidate({
@@ -246,6 +247,8 @@ class RefundCandidate {
     required this.customer,
     required this.amountCents,
     this.refundedOn,
+    this.refundId,
+    this.leftCents,
   });
 
   factory RefundCandidate.fromJson(Object? json) {
@@ -257,6 +260,8 @@ class RefundCandidate {
       customer: r.stringOr('customer'),
       amountCents: r.integer('amount_cents'),
       refundedOn: day == null ? null : DateTime.utc(day.year, day.month, day.day),
+      refundId: r.stringOrNull('refund_id'),
+      leftCents: r.intOrNull('left_cents'),
     );
   }
 
@@ -267,7 +272,17 @@ class RefundCandidate {
     customer: customer,
     amountCents: amountCents,
     refundedOn: refundedOn,
+    refundId: refundId,
+    leftCents: leftCents,
   );
+
+  /// The recorded part (credit_note_refunds.id); null for a refund that was
+  /// recorded without one. Two parts of one credit note can have one amount,
+  /// so a list tells its rows apart by this and [invoiceId] together.
+  final String? refundId;
+
+  /// What stays to pay back on the credit note; null where no part is known.
+  final int? leftCents;
 
   /// The credit note (invoices.id).
   final String invoiceId;

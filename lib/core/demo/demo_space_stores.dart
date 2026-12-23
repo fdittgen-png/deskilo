@@ -75,6 +75,10 @@ class DemoSpaceStores {
     required this.figures,
   });
 
+  /// The bank names a customer who is no member, as the server does; the page knows the members' names itself.
+  void _nameBankCustomers() => bank.memberName = (id) =>
+      billingCustomers.of(key.id).where((p) => p.subjectId == id).map((p) => p.displayName).firstOrNull ?? '';
+
   final DemoFixture fixture;
   final DemoSpaceKey key;
   final DemoPurchasing buying;
@@ -121,6 +125,10 @@ class DemoSpaceStores {
 /// The stores of the space [key], built for [fixture]'s session (when first
 /// read, see `DemoFixture.stores`).
 DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
+    _storesOf(fixture, key).._nameBankCustomers();
+
+/// The stores of [key] as its seed makes them.
+DemoSpaceStores _storesOf(DemoFixture fixture, DemoSpaceKey key) =>
     switch (key) {
       DemoSpaceKey.home => _home(fixture, _orders(fixture)),
       DemoSpaceKey.leipzig => _leipzig(fixture),
