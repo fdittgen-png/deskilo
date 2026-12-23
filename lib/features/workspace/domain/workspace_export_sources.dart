@@ -184,6 +184,10 @@ const List<ExportSource> workspaceExportSources = [
       'co_owner',
       'vat_treatment',
       'payment_terms', 'payment_term_profile_id', // #4522: written by the profile's code
+      // the billing facts of a customer, its last VAT number check included
+      'default_payment_method', 'one_time', 'customer_capacity',
+      'einvoice_endpoint_id', 'einvoice_endpoint_scheme',
+      'vies_vat_id', 'vies_status', 'vies_consultation', 'vies_checked_at', 'vies_detail',
       'managed_identity',
     },
   ),

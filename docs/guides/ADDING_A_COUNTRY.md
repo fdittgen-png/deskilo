@@ -95,7 +95,7 @@ Where the country needs its own file or document, write it as a contribution:
 | accounting format | `AccountingFormatContribution` | `lib/core/jurisdiction/installed_accounting_formats.dart` | `accountingFormatContractVersion` |
 | payment slip | `PaymentSlipContribution` | `lib/core/jurisdiction/installed_payment_slips.dart` | `paymentSlipContractVersion` |
 | postal layout | `PostalLayoutContribution` | `lib/core/jurisdiction/installed_postal_layouts.dart` | `postalLayoutContractVersion` |
-| bank statement | `BankStatementContribution` | `lib/core/jurisdiction/installed_bank_statements.dart` | none: it carries no descriptor yet (#5324) |
+| bank statement | `BankStatementContribution` | `lib/core/jurisdiction/installed_bank_statements.dart` | `bankStatementContractVersion` |
 
 The host asks the resolver (`lib/core/jurisdiction/jurisdiction_resolver.dart`) for a capability. No provider, two
 providers, or a provider written against another contract version is an explicit refusal, never a fallback country.

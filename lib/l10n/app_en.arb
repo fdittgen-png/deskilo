@@ -22148,6 +22148,14 @@
   "@exportColumnNameDueOn": {
     "description": "#3485 exportColumnName: the label for case 'due_on'."
   },
+  "exportColumnNameEinvoiceEndpointId": "E-invoice address",
+  "@exportColumnNameEinvoiceEndpointId": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_id'."
+  },
+  "exportColumnNameEinvoiceEndpointScheme": "E-invoice address scheme",
+  "@exportColumnNameEinvoiceEndpointScheme": {
+    "description": "exportColumnName: the label for case 'einvoice_endpoint_scheme'."
+  },
   "exportColumnNameEmail": "E-mail",
   "@exportColumnNameEmail": {
     "description": "#3485 exportColumnName: the label for case 'email'."
@@ -22419,6 +22427,26 @@
   "exportColumnNameVatTreatment": "VAT treatment",
   "@exportColumnNameVatTreatment": {
     "description": "#3485 exportColumnName: the label for case 'vat_treatment'."
+  },
+  "exportColumnNameViesCheckedAt": "Checked in VIES on",
+  "@exportColumnNameViesCheckedAt": {
+    "description": "exportColumnName: the label for case 'vies_checked_at'."
+  },
+  "exportColumnNameViesConsultation": "VIES consultation number",
+  "@exportColumnNameViesConsultation": {
+    "description": "exportColumnName: the label for case 'vies_consultation'."
+  },
+  "exportColumnNameViesDetail": "VIES answer",
+  "@exportColumnNameViesDetail": {
+    "description": "exportColumnName: the label for case 'vies_detail'."
+  },
+  "exportColumnNameViesStatus": "VIES result",
+  "@exportColumnNameViesStatus": {
+    "description": "exportColumnName: the label for case 'vies_status'."
+  },
+  "exportColumnNameViesVatId": "VAT number checked in VIES",
+  "@exportColumnNameViesVatId": {
+    "description": "exportColumnName: the label for case 'vies_vat_id'."
   },
   "exportColumnNameVoidedAt": "Cancelled on",
   "@exportColumnNameVoidedAt": {
@@ -26080,6 +26108,27 @@
   "firstPlanHelper": "The person starts with this plan. You can change it later.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "No invoice was issued from such a site.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "These invoices were issued from a site in a country with another currency. Nothing about them has changed: your accountant decides whether anything is to be done.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Show the invoice ({count})} other{Show the invoices ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Invoices from a site abroad",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Go to the first problem",
   "@formErrorSummaryGoTo": {

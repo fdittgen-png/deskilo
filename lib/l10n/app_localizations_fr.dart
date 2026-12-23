@@ -16791,6 +16791,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportColumnNameDueOn => 'Échéance';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId =>
+      'Adresse de facturation électronique';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schéma de l’adresse de facturation électronique';
+
+  @override
   String get exportColumnNameEmail => 'E-mail';
 
   @override
@@ -16993,6 +17001,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'Traitement de la TVA';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'Vérifié dans VIES le';
+
+  @override
+  String get exportColumnNameViesConsultation => 'Numéro de consultation VIES';
+
+  @override
+  String get exportColumnNameViesDetail => 'Réponse de VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'Résultat VIES';
+
+  @override
+  String get exportColumnNameViesVatId => 'Numéro de TVA vérifié dans VIES';
 
   @override
   String get exportColumnNameVoidedAt => 'Annulée le';
@@ -19945,6 +19968,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'La personne commence avec cette formule. Vous pourrez la changer plus tard.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'Aucune facture n’a été émise depuis un tel site.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Ces factures ont été émises depuis un site situé dans un pays dont la monnaie est différente. Rien n’y a été modifié : votre comptable décide s’il y a quelque chose à faire.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher les factures ($count)',
+      one: 'Afficher la facture ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle => 'Factures d’un site à l’étranger';
 
   @override
   String get formErrorSummaryGoTo => 'Aller au premier problème';

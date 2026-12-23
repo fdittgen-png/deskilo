@@ -15,6 +15,7 @@ import 'dart:io';
 
 import 'package:deskilo/core/jurisdiction/installed_accounting_formats.dart';
 import 'package:deskilo/core/jurisdiction/installed_archives.dart';
+import 'package:deskilo/core/jurisdiction/installed_bank_statements.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_mentions.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/jurisdiction/installed_postal_layouts.dart';
@@ -49,8 +50,7 @@ typedef _Composition = ({
   List<CapabilityDescriptor> descriptors,
 });
 
-/// Every composition list whose contributions carry a descriptor. The bank
-/// statement list carries none and is checked by the source scan only.
+/// Every composition list, by the descriptors its contributions carry.
 List<_Composition> _compositions() => [
   (
     kind: 'vat filing',
@@ -107,6 +107,13 @@ List<_Composition> _compositions() => [
     contract: postalLayoutContractVersion,
     byCountry: true,
     descriptors: [for (final c in installedPostalLayouts) c.descriptor],
+  ),
+  (
+    kind: 'bank statement',
+    prefix: 'bank_statement.',
+    contract: bankStatementContractVersion,
+    byCountry: true,
+    descriptors: [for (final c in installedBankStatements) c.descriptor],
   ),
 ];
 

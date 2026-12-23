@@ -9462,6 +9462,8 @@
   "exportColumnNameDetailed": "Detailliert",
   "exportColumnNameDetails": "Details",
   "exportColumnNameDueOn": "Fällig am",
+  "exportColumnNameEinvoiceEndpointId": "E-Rechnungs-Adresse",
+  "exportColumnNameEinvoiceEndpointScheme": "Schema der E-Rechnungs-Adresse",
   "exportColumnNameEmail": "E-Mail",
   "exportColumnNameEnabledFeatures": "Aktive Funktionen",
   "exportColumnNameEndsAt": "Ende",
@@ -9530,6 +9532,11 @@
   "exportColumnNameVatPercent": "USt. %",
   "exportColumnNameVatRegime": "Umsatzsteuerregelung",
   "exportColumnNameVatTreatment": "USt.-Behandlung",
+  "exportColumnNameViesCheckedAt": "In VIES geprüft am",
+  "exportColumnNameViesConsultation": "VIES-Konsultationsnummer",
+  "exportColumnNameViesDetail": "Antwort von VIES",
+  "exportColumnNameViesStatus": "VIES-Ergebnis",
+  "exportColumnNameViesVatId": "In VIES geprüfte USt-IdNr.",
   "exportColumnNameVoidedAt": "Storniert am",
   "exportColumnNameWidth": "Breite",
   "exportColumnNameWorkspaceCode": "Bereichscode",
@@ -11292,6 +11299,27 @@
   "firstPlanHelper": "Die Person startet mit diesem Tarif. Sie können ihn später ändern.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "foreignSiteInvoicesEmpty": "Von einem solchen Standort wurde keine Rechnung ausgestellt.",
+  "@foreignSiteInvoicesEmpty": {
+    "description": "That list when it is empty"
+  },
+  "foreignSiteInvoicesIntro": "Diese Rechnungen wurden von einem Standort in einem Land mit einer anderen Währung ausgestellt. An ihnen wurde nichts geändert: Ihr Steuerberater entscheidet, ob etwas zu tun ist.",
+  "@foreignSiteInvoicesIntro": {
+    "description": "Above that list: what it is and who decides"
+  },
+  "foreignSiteInvoicesOpen": "{count, plural, one{Rechnung anzeigen ({count})} other{Rechnungen anzeigen ({count})}}",
+  "@foreignSiteInvoicesOpen": {
+    "description": "The button of the notice on a site that needs a business of its own: opens the list; count is how many invoices",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foreignSiteInvoicesTitle": "Rechnungen eines Standorts im Ausland",
+  "@foreignSiteInvoicesTitle": {
+    "description": "Title of the list of invoices issued from a site in a country with another currency"
   },
   "formErrorSummaryGoTo": "Zum ersten Problem",
   "formErrorSummaryTitle": "{count, plural, one{1 Feld braucht Ihre Aufmerksamkeit} other{{count} Felder brauchen Ihre Aufmerksamkeit}}",

@@ -16768,6 +16768,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportColumnNameDueOn => 'Fällig am';
 
   @override
+  String get exportColumnNameEinvoiceEndpointId => 'E-Rechnungs-Adresse';
+
+  @override
+  String get exportColumnNameEinvoiceEndpointScheme =>
+      'Schema der E-Rechnungs-Adresse';
+
+  @override
   String get exportColumnNameEmail => 'E-Mail';
 
   @override
@@ -16970,6 +16977,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exportColumnNameVatTreatment => 'USt.-Behandlung';
+
+  @override
+  String get exportColumnNameViesCheckedAt => 'In VIES geprüft am';
+
+  @override
+  String get exportColumnNameViesConsultation => 'VIES-Konsultationsnummer';
+
+  @override
+  String get exportColumnNameViesDetail => 'Antwort von VIES';
+
+  @override
+  String get exportColumnNameViesStatus => 'VIES-Ergebnis';
+
+  @override
+  String get exportColumnNameViesVatId => 'In VIES geprüfte USt-IdNr.';
 
   @override
   String get exportColumnNameVoidedAt => 'Storniert am';
@@ -19907,6 +19929,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
+
+  @override
+  String get foreignSiteInvoicesEmpty =>
+      'Von einem solchen Standort wurde keine Rechnung ausgestellt.';
+
+  @override
+  String get foreignSiteInvoicesIntro =>
+      'Diese Rechnungen wurden von einem Standort in einem Land mit einer anderen Währung ausgestellt. An ihnen wurde nichts geändert: Ihr Steuerberater entscheidet, ob etwas zu tun ist.';
+
+  @override
+  String foreignSiteInvoicesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rechnungen anzeigen ($count)',
+      one: 'Rechnung anzeigen ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get foreignSiteInvoicesTitle =>
+      'Rechnungen eines Standorts im Ausland';
 
   @override
   String get formErrorSummaryGoTo => 'Zum ersten Problem';

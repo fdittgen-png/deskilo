@@ -48,9 +48,6 @@
     "billing_subdivision",
     "can_reserve_level",
     "claimed_at",
-    "customer_capacity",
-    "einvoice_endpoint_id",
-    "einvoice_endpoint_scheme",
     "home_site_id",
     "managed_access",
     "managed_by",
@@ -61,12 +58,7 @@
     "person_id",
     "plan_id",
     "preferred_locale_override",
-    "vat_exemption_reason",
-    "vies_checked_at",
-    "vies_consultation",
-    "vies_detail",
-    "vies_status",
-    "vies_vat_id"
+    "vat_exemption_reason"
   ],
   "columns.profiles": [
     "avatar_path",

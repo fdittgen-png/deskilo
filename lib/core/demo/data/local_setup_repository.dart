@@ -282,6 +282,11 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
   Future<List<ReadinessSection>> sections(String workspaceId) async =>
       readinessSections;
 
+  /// The Demo's businesses issue from their own country only: the list is there, and empty.
+  @override
+  Future<ForeignSiteInvoicePage?> foreignSiteInvoices(String workspaceId, {String? before}) async =>
+      const ForeignSiteInvoicePage();
+
   /// 0307 — every call, as `ack:<section>` or `clear:<section>`.
   final List<String> acknowledgementCalls = [];
 
