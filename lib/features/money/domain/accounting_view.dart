@@ -51,6 +51,8 @@ Map<String, InvoiceMatch> _allocateSettlementPayment(
 ) {
   final out = <String, InvoiceMatch>{};
   var left = match.paidCents;
+  // the money goes to the oldest sources first, a kept credit to what it leaves
+  var money = left - match.keptCreditCents;
   for (final source in settlement.settles) {
     if (left <= 0) break;
     final take = left < source.totalCents ? left : source.totalCents;
@@ -59,6 +61,9 @@ Map<String, InvoiceMatch> _allocateSettlementPayment(
     out[source.invoiceId] = match.copyWith(
       invoiceId: source.invoiceId,
       paidCents: take,
+      keptCreditCents: take - money.clamp(0, take),
+      // the amount given up is the settlement's, never one source's
+      writeoffCents: null,
       resolution: covered
           ? (match.settles == MatchResolution.underAccepted
                 ? MatchResolution.exact.wire
@@ -70,6 +75,7 @@ Map<String, InvoiceMatch> _allocateSettlementPayment(
       ].join(' — '),
     );
     left -= take;
+    money -= take;
   }
   return out;
 }

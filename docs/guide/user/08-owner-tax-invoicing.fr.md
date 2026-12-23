@@ -1074,7 +1074,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 1. Dans [Facturation](app:/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
 3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Enregistrer le remboursement**.
+4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
 **Bon à savoir**
@@ -1181,12 +1181,12 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 1. Dans [Facturation](app:/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
-3. Remboursez le client, puis touchez **Enregistrer le remboursement** et confirmez.
+3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](help:user.money.invoices.pay-back) explique le formulaire.
 
 **Bon à savoir**
 
 - Un avoir n'est jamais compté dans **À recevoir**.
-- Une fois enregistré, l'avoir indique **Remboursée** et quitte **À faire**.
+- Une fois tout remboursé, l'avoir indique **Remboursée** et quitte **À faire**.
 
 **Voir aussi:** [Facturer le mois](help:user.invoicing.month)
 

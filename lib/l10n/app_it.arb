@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Giustificativo di un membro",
   "acctKindOther": "Altra scrittura",
   "acctKindReceipt": "Incasso",
-  "acctKindRefund": "Rimborso",
   "acctKindReimbursement": "Rimborso a un membro",
   "acctKindSupplierBill": "Fattura fornitore",
   "acctKindSupplierCreditNote": "Nota di credito fornitore",
@@ -6060,6 +6059,22 @@
   "createHostUnreadable": "Questa versione non riesce a leggere lo stato di questo host. Aggiorna l'app, poi sceglilo di nuovo.",
   "createHostUnverified": "La Sua identità non può essere verificata lì",
   "createOnHostBanner": "Questo spazio verrà creato su {host}.",
+  "creditCheckAction": "Controllare gli importi",
+  "creditCheckAgain": "Non è stato ancora emesso nulla. Controlli gli importi ancora una volta.",
+  "creditCheckChange": "Modificare i dati",
+  "creditCheckChanged": "Gli importi sono cambiati nel frattempo e non è stato emesso nulla. Li controlli di nuovo.",
+  "creditCheckFailed": "Non è stato possibile leggere gli importi, quindi non si può ancora emettere nulla. Riprovi.",
+  "creditCheckGoodsBack": "La merce torna a {places}",
+  "creditCheckGoodsKept": "Il cliente tiene la merce",
+  "creditCheckGoodsTo": "La merce va a {place}",
+  "creditCheckLines": "Che cosa si accredita",
+  "creditCheckPayBack": "Da rimborsare",
+  "creditCheckStillDue": "Ancora da pagare dopo",
+  "creditCheckTitle": "Controllare la nota di credito per {number}",
+  "creditGoodsCustomer": "Il cliente la tiene",
+  "creditGoodsLabel": "Dove va la merce?",
+  "creditGoodsOrigin": "Di nuovo alla sua ubicazione",
+  "creditGoodsPlace": "Un’altra ubicazione",
   "creditMoveAction": "Sposta a un altro membro",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6100,8 +6115,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Una nota di credito corregge una fattura emessa e riduce quanto resta da pagare. Attivare le note di credito per la Sua azienda e continuare?",
+  "creditOffEntry": "Emettere una nota di credito (disattivato)",
+  "creditOffSwitch": "Attivare e continuare",
+  "creditOffTitle": "Le note di credito sono disattivate",
+  "creditOffWho": "Il titolare dell’azienda può attivare le note di credito, oppure una persona con il diritto «{right}».",
+  "creditReasonDamaged": "Danneggiato",
+  "creditReasonHelper": "Il cliente lo legge sulla nota di credito.",
+  "creditReasonHint": "Scegliere un motivo",
+  "creditReasonLabel": "Motivo",
+  "creditReasonNote": "Il Suo motivo",
+  "creditReasonNoteMissing": "Scriva il motivo con parole Sue.",
+  "creditReasonOther": "Altro motivo",
+  "creditReasonPriceAgreed": "Prezzo concordato in seguito",
+  "creditReasonPrinted": "Motivo della nota di credito: {reason}",
+  "creditReasonWrongItem": "Articolo sbagliato",
+  "creditRefusedAmount": "Inserisca un importo maggiore di zero.",
+  "creditRefusedApproval": "Una seconda persona deve prima approvare questo rimborso.",
+  "creditRefusedBeyond": "È più di quanto resta da rimborsare. Controlli di nuovo l’importo.",
+  "creditRefusedClosed": "Questo giorno è in un periodo chiuso della contabilità. Scelga un giorno del periodo aperto.",
+  "creditRefusedDayBefore": "Il giorno del rimborso non può precedere la nota di credito.",
+  "creditRefusedDayFuture": "Il giorno del rimborso non può essere nel futuro.",
+  "creditRefusedGoods": "Scelga dove va la merce.",
+  "creditRefusedPlace": "Questa ubicazione non accetta merce. Scelga un’altra ubicazione attiva del Suo magazzino.",
+  "creditRefusedReasonLong": "Il motivo è troppo lungo. Usi al massimo {max} caratteri.",
+  "creditRefusedWaits": "Un rimborso di questa nota di credito attende già l’approvazione, oppure tutto è rimborsato.",
+  "creditRefusedWay": "Scelga come viene rimborsato il denaro.",
   "creditStoryCredited": "Nota di credito {number}: {amount}",
   "creditStoryInvoice": "Per la fattura {number}",
+  "creditStoryKeepWaits": "{amount} da tenere come credito, in attesa della seconda approvazione",
+  "creditStoryKept": "{amount} tenuti come credito",
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
   "creditStoryToPayBack": "{amount} da rimborsare",
@@ -10038,7 +10081,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita rientrano nel luogo da cui sono usciti, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.",
+  "featureInvoiceCreditNotesDesc": "Corregga una fattura senza mese già emessa con una nota di credito: un documento numerato che cita la fattura e le righe e quantità che accredita, ai prezzi e all’IVA fatturati. I beni che accredita tornano in magazzino o restano al cliente, mai più di quanto è ancora presso il cliente. Disattivato: una fattura emessa può solo essere segnata come errata.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -12664,7 +12707,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA, e i beni accreditati tornano in magazzino.",
+  "invoiceCreditNoteIntro": "Indichi quanto accreditare di ogni riga. La fattura resta come è stata emessa: la nota di credito la corregge, ai suoi prezzi e alla sua IVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13642,10 +13685,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Registra il rimborso",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Chiusa · resto di {amount} stralciato",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13806,27 +13845,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Anteprima: l’originale è il PDF scaricato.",
-  "invoiceRefundButton": "Registra il rimborso",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Questa nota di credito significa che lo SPAZIO deve {amount} al membro. Registri il rimborso versato — l'importo viene imputato al saldo del membro e il documento si chiude come Rimborsata.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "Da rimborsare",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Rimborso registrato.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Tutti gli anni",
   "invoiceRegisterAmount": "Importo",
   "invoiceRegisterCurrency": "Valuta",
@@ -18061,7 +18079,6 @@
   "noteRefPickInvoice": "Quale fattura?",
   "noteRefPickPayment": "Quale pagamento?",
   "noteRefPickValidation": "Quale convalida?",
-  "noteRefRefund": "Rimborso",
   "noteRefReservation": "Collega una prenotazione",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18731,6 +18748,29 @@
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinkTitle": "La sua attività",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
+  "payBackAccountUnconfirmed": "Non è stato inviato nulla: non è stato possibile confermare l’account che ha aperto questo modulo. Chiuda il modulo e lo apra di nuovo.",
+  "payBackAction": "Rimborsare",
+  "payBackAmount": "Importo",
+  "payBackAmountHelp": "Tutto o una parte",
+  "payBackAtMost": "Si possono rimborsare al massimo {amount}.",
+  "payBackDay": "Giorno",
+  "payBackDayRange": "Scelga un giorno dal {day} a oggi.",
+  "payBackDone": "Rimborsato: {amount}",
+  "payBackIntro": "L’azienda deve {amount} al cliente per questa nota di credito.",
+  "payBackKeepAction": "Tenere come credito",
+  "payBackKeepExplain": "Non esce denaro. L’importo può pagare la prossima fattura del cliente.",
+  "payBackKept": "Tenuto come credito: {amount}",
+  "payBackLeft": "Dopo restano {amount} da rimborsare.",
+  "payBackNote": "Nota (facoltativa)",
+  "payBackNothingLeft": "Dopo non resta nulla da rimborsare.",
+  "payBackReading": "Lettura dei rimborsi…",
+  "payBackRecorded": "{amount} sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona.",
+  "payBackTitle": "Rimborsare la nota di credito {number}",
+  "payBackUnknown": "La risposta non è arrivata: il rimborso potrebbe essere già registrato. Lo invii di nuovo così com’è: viene registrato una sola volta.",
+  "payBackUnread": "Non è stato possibile leggere che cosa è stato rimborsato né se un rimborso attende una seconda persona.",
+  "payBackWaits": "Questo rimborso attende una seconda persona. Conta quando è approvato.",
+  "payBackWay": "Modalità di rimborso",
+  "payBackWayCredit": "Tenere come credito per la prossima fattura",
   "payConfigConfigured": "Configurato",
   "payConfigIntro": "Inserisca ogni fornitore di pagamento da offrire. Le chiavi sono salvate in sicurezza sul server e non vengono più mostrate.",
   "payConfigNotConfigured": "Non configurato",
@@ -34641,7 +34681,6 @@
       }
     }
   },
-  "wizardRefund": "Rimborsa",
   "wizardRemindAll": "{count, plural, one{Invia 1 sollecito} other{Invia {count} solleciti}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -34983,6 +35022,8 @@
   "workspaceXmlImportReservationsError": "Questo spazio ha già delle prenotazioni, quindi la planimetria non può essere sostituita. L'importazione è possibile solo prima della prima prenotazione.",
   "workspaceXmlImportSubtitle": "Ripristina impostazioni e planimetria da un file esportato. Sostituisce la planimetria attuale.",
   "workspaceXmlImportSuccess": "Spazio importato.",
+  "writeoffAmountDue": "Ancora da pagare, da stornare: {amount}",
+  "writeoffAmountUnread": "Non è stato possibile leggere quanto resta da pagare, quindi non si può ancora chiedere lo storno. Riprovi.",
   "xeroInvoiceAccountCode": "Codice del conto ricavi",
   "xeroInvoiceAccountsIntro": "Xero importa queste fatture come bozze: le approvi in Xero. Il conto ricavi e le aliquote sono quelli della Sua organizzazione: ne copi i nomi da Xero.",
   "xeroInvoiceAccountsTitle": "Esportazione Xero",

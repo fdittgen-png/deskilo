@@ -55,7 +55,7 @@ String _procedure(AppLocalizations l10n) => buildGobdProcedureDocument(l10n, (
   sequences: _sequences,
 ));
 
-Map<String, List<int>> _package() {
+Map<String, List<int>> _package({Map<String, InvoiceMatch>? matches}) {
   final invoices = SeededExportYear.acceptanceInvoices;
   final words = reportStringsOf(_de, formatLocale: null);
   return buildGobdPackage(
@@ -67,7 +67,7 @@ Map<String, List<int>> _package() {
       from: _from,
       to: _to,
       invoices: invoices,
-      matches: SeededExportYear.acceptanceMatches,
+      matches: matches ?? SeededExportYear.acceptanceMatches,
       instalments: {
         SeededExportYear.inv2.id: [
           TaxPointPayment(DateTime(2026, 4, 20), 12000),
@@ -95,7 +95,7 @@ Map<String, List<int>> _package() {
       sequences: _sequences,
       auditEvents: buildAuditEvents(
         invoices: invoices,
-        matches: SeededExportYear.acceptanceMatches,
+        matches: matches ?? SeededExportYear.acceptanceMatches,
         ledger: SeededExportYear.ledger,
       ),
       taxRates: [
@@ -379,5 +379,60 @@ void main() {
       expect(index('BHD'), contains('<Accuracy>3</Accuracy>'));
       expect(index('EUR'), isNot(contains('<Accuracy>0</Accuracy>')));
     });
+  });
+
+  test('a credit note paid back in parts lists each part, one payout stays as it is', () {
+    final note = SeededExportYear.creditNote;
+    Map<String, InvoiceMatch> back(List<(int, int)> parts) => matchesWithRefunds(SeededExportYear.acceptanceMatches, {
+      note.id: [
+        for (final (day, cents) in parts)
+          CreditNoteRefund(invoiceId: note.id, amountCents: cents, paidAt: DateTime(2026, 6, day)),
+      ],
+    });
+    String rows(Map<String, List<int>> package) => utf8.decode(package.entries.singleWhere((e) => e.key.contains('teilzahlungen')).value);
+    final before = _package();
+    final one = _package(matches: back([(10, 5000)]));
+    expect(one.keys, before.keys);
+    for (final MapEntry(:key, :value) in before.entries) {
+      expect(one[key], value, reason: key);
+    }
+    final two = rows(_package(matches: back([(8, 2000), (10, 3000)])));
+    expect(two.split('\n').where((l) => l.contains(note.id)), hasLength(2));
+  });
+
+  test('the parts of a credit note are numbered as they were recorded, and one kept as credit says so', () {
+    final note = SeededExportYear.creditNote;
+    CreditNoteRefund part(int cents, int day, int recorded, RefundWay way) => CreditNoteRefund(
+      invoiceId: note.id,
+      amountCents: cents,
+      paidAt: DateTime(2026, 6, day),
+      recordedAt: DateTime(2026, 6, recorded),
+      way: way,
+    );
+    (List<String>, String) of(List<CreditNoteRefund> parts) {
+      final package = _package(
+        matches: matchesWithRefunds(SeededExportYear.acceptanceMatches, creditNoteRefundsByNote(parts)),
+      );
+      String text(String name) => utf8.decode(package.entries.singleWhere((e) => e.key.contains(name)).value);
+      return (
+        [
+          for (final l in text('teilzahlungen').split('\r\n'))
+            if (l.contains(note.id)) l.replaceAll('"', '').split(';').skip(1).join(' '),
+        ],
+        text('index.xml'),
+      );
+    }
+
+    final first = part(2000, 10, 10, RefundWay.transfer), second = part(1500, 12, 12, RefundWay.cash);
+    final (two, index) = of([first, second]);
+    expect(two, ['1 10.06.2026 20,00', '2 12.06.2026 15,00']);
+    expect(index, isNot(contains('<Name>weg</Name>')));
+    final (three, _) = of([first, second, part(1500, 8, 14, RefundWay.cash)]);
+    expect(three, [...two, '3 08.06.2026 15,00']);
+    final (kept, told) = of([first, part(3000, 12, 12, RefundWay.credit)]);
+    expect(kept, ['1 10.06.2026 20,00 transfer', '2 12.06.2026 30,00 credit']);
+    expect(told, contains('<Name>weg</Name>'));
+    expect(told, contains('als Guthaben behalten'));
+    expect(of([part(5000, 12, 12, RefundWay.credit)]).$1, ['1 12.06.2026 50,00 credit'], reason: 'the only part');
   });
 }

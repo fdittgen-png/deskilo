@@ -9,6 +9,8 @@
 // is read from the attempt's own workspace (0463). A missing receipt is "not
 // observed", which proves nothing, so the attempt stays unknown and retained.
 // Nothing here ever sends the command a second time.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -26,6 +28,9 @@ final class InvoiceActionAttempt {
     required this.kind,
     required this.requestId,
     this.note = '',
+    this.amountCents,
+    this.day,
+    this.way,
   });
 
   final String workspaceId;
@@ -33,6 +38,11 @@ final class InvoiceActionAttempt {
   final InvoiceActionKind kind;
   final String requestId;
   final String note;
+
+  /// Of a payout: how much, on which calendar day of the business, which way.
+  final int? amountCents;
+  final DateTime? day;
+  final RefundWay? way;
 }
 
 /// The validators declined (or let expire) the held act: nothing changed.
@@ -67,6 +77,9 @@ class InvoiceReceiptActions {
             attempt.invoiceId,
             requestId: attempt.requestId,
             note: attempt.note,
+            amountCents: attempt.amountCents,
+            day: attempt.day,
+            way: attempt.way,
           );
       }
     },

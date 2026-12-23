@@ -293,7 +293,8 @@ List<VatTaxPointAmount> _slices(
 }
 
 /// The payments behind each invoice: the instalments recorded one by one
-/// (`invoice_match_payments`, 0101) when there are any, the aggregate
+/// (`invoice_match_payments`, 0101) and the parts in which a credit note was
+/// paid back, each on its day, when there are any, the aggregate
 /// match otherwise (a settlement's allocation, a refund, an older row).
 /// A match still awaiting validation pays nothing yet — the exports make
 /// the same exclusion — and the instalments never count for more than
@@ -301,9 +302,10 @@ List<VatTaxPointAmount> _slices(
 @visibleForTesting
 List<TaxPointPayment> paymentsOf(
   InvoiceMatch? match,
-  List<TaxPointPayment> instalments,
+  List<TaxPointPayment> recorded,
 ) {
   if (match == null || match.pending) return const [];
+  final instalments = [...recorded, for (final r in match.refunds) TaxPointPayment(r.paidAt, r.amountCents)];
   if (instalments.isEmpty) {
     return [TaxPointPayment(match.matchedAt, match.paidCents)];
   }

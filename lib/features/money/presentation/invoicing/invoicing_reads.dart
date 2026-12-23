@@ -21,27 +21,36 @@ import '../../providers/bank_statement_providers.dart'
 import '../../providers/credit_move_providers.dart';
 import '../../providers/customer_statement_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/pay_back_providers.dart';
 import '../widgets/invoice_journey_view.dart';
 import 'invoicing_home.dart' show InvoicingSource;
 import 'receivables_adapter.dart';
 
 /// The reader of the invoices as receivables, now.
-final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>(
-  (ref) => ReceivablesReader(
-    matches: ref.watch(invoiceMatchesProvider).value ?? const {}, // empty-ok: no receivable is built before it answered (below)
-    reminders: ref.watch(invoiceRemindersProvider).value ?? const {}, // empty-ok: no receivable is built before it answered (below)
+final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>((ref) {
+  final payBacks = ref.watch(payBackReadProvider);
+  return ReceivablesReader(
+    matches:
+        ref.watch(invoiceMatchesProvider).value ??
+        const {}, // empty-ok: no receivable is built before it answered (below)
+    reminders:
+        ref.watch(invoiceRemindersProvider).value ??
+        const {}, // empty-ok: no receivable is built before it answered (below)
     rules: ref.watch(dunningRulesProvider).value ?? DunningRules.defaults, // empty-ok: no receivable is built before it answered (below)
     now: ref.watch(clockProvider).now(),
     // The business's calendar day, from the workspace's own context.
     dayOf: ref.watch(invoicingBusinessProvider).dayOf,
     eventFactsOf: ref.watch(invoiceEventFactsProvider),
-    transmissions: ref.watch(invoiceTransmissionsProvider).value ?? const {}, // empty-ok: no receivable is built before it answered (below)
+    transmissions:
+        ref.watch(invoiceTransmissionsProvider).value ??
+        const {}, // empty-ok: no receivable is built before it answered (below)
     held: {...?ref.watch(dunningHoldsProvider).value?.keys},
+    payBackWaits: (id) => payBacks.waitOf(id) == PayBackWait.waiting,
     fold: ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.settlementFold),
-  ),
-);
+  );
+});
 
 /// The invoices as receivables now, through [invoicingReaderProvider]; null
 /// while the invoices are not read. The pages opened from the home read this,
@@ -49,23 +58,23 @@ final invoicingReaderProvider = Provider.autoDispose<ReceivablesReader>(
 /// #3680 — nor while the matches, reminders or transmissions it reads are
 /// not answered: an unread match is not "unpaid", an unread reminder not
 /// "never reminded". A failed one is named on the home with Try again.
-final invoicingReceivablesProvider = Provider.autoDispose<List<Receivable>?>(
-  (ref) {
-    final statuses = [
-      ref.watch(invoiceMatchesProvider),
-      ref.watch(invoiceRemindersProvider),
-      ref.watch(invoiceTransmissionsProvider),
-      ref.watch(eventsProvider),
-      // #3742 — the business's reminder rules, never their defaults.
-      ref.watch(dunningRulesProvider),
-    ];
-    if (statuses.any((r) => !r.hasValue)) return null;
-    return switch (ref.watch(invoicesProvider).value) {
-      final invoices? => ref.watch(invoicingReaderProvider).read(invoices),
-      null => null,
-    };
-  },
-);
+final invoicingReceivablesProvider = Provider.autoDispose<List<Receivable>?>((
+  ref,
+) {
+  final statuses = [
+    ref.watch(invoiceMatchesProvider),
+    ref.watch(invoiceRemindersProvider),
+    ref.watch(invoiceTransmissionsProvider),
+    ref.watch(eventsProvider),
+    // #3742 — the business's reminder rules, never their defaults.
+    ref.watch(dunningRulesProvider),
+  ];
+  if (statuses.any((r) => !r.hasValue)) return null;
+  return switch (ref.watch(invoicesProvider).value) {
+    final invoices? => ref.watch(invoicingReaderProvider).read(invoices),
+    null => null,
+  };
+});
 
 /// The sources of the invoices' statuses that could not be read. While one
 /// is here, nothing read from it is shown as read: the home names it with
@@ -128,29 +137,29 @@ void retryInvoicingSource(WidgetRef ref, InvoicingSource source) =>
 /// offers a part the server refuses. Read again after every match; one
 /// attempt, so a failure is said at once with Try again.
 final paymentCapacityProvider = FutureProvider.autoDispose
-    .family<Map<String, InvoiceCapacity>, String>(
-      (ref, paymentId) async {
-        final id = ref.watch(invoicingBusinessProvider.select((b) => b.id));
-        await ref.watch(invoiceMatchesProvider.future);
-        final rows = await ref
-            .watch(invoiceCommandsProvider)
-            .paymentInvoiceCapacity(workspaceId: id, paymentLedgerId: paymentId);
-        return {for (final c in rows) c.invoiceId: c};
-      },
-      retry: (_, _) => null,
-    );
+    .family<Map<String, InvoiceCapacity>, String>((ref, paymentId) async {
+      final id = ref.watch(invoicingBusinessProvider.select((b) => b.id));
+      await ref.watch(invoiceMatchesProvider.future);
+      final rows = await ref
+          .watch(invoiceCommandsProvider)
+          .paymentInvoiceCapacity(workspaceId: id, paymentLedgerId: paymentId);
+      return {for (final c in rows) c.invoiceId: c};
+    }, retry: (_, _) => null);
 
 /// The day the payment behind an account credit was received; null when no
 /// match made the credit. One attempt, so a failure is said at once.
-final creditReceiptDayProvider = FutureProvider.autoDispose.family<ReceiptDay?, String>(
-  (ref, creditId) => ref
-      .watch(invoiceQueriesProvider)
-      .creditReceiptDay(
-        workspaceId: ref.watch(invoicingBusinessProvider.select((b) => b.id)),
-        creditLedgerId: creditId,
-      ),
-  retry: (_, _) => null,
-);
+final creditReceiptDayProvider = FutureProvider.autoDispose
+    .family<ReceiptDay?, String>(
+      (ref, creditId) => ref
+          .watch(invoiceQueriesProvider)
+          .creditReceiptDay(
+            workspaceId: ref.watch(
+              invoicingBusinessProvider.select((b) => b.id),
+            ),
+            creditLedgerId: creditId,
+          ),
+      retry: (_, _) => null,
+    );
 
 /// Money received and not assigned, in ONE read: the workspace's ledger
 /// (one `fetchWorkspaceLedger`), the payments matches consumed (one read of

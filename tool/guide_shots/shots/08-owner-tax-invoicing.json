@@ -1047,7 +1047,7 @@
    "view": "phone",
    "fresh": true,
    "full": false,
-   "shows": "The synthetic credit note, the refund owed and Record the refund, before recording it.",
+   "shows": "The synthetic credit note, the refund owed and Pay back, before paying it back.",
    "steps": [
     {
      "hash": "#/invoices"

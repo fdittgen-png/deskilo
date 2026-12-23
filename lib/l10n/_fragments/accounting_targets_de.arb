@@ -56,7 +56,6 @@
   "acctMapRemoteName": "Name im System (optional)",
   "acctKindCreditNote": "Gutschrift",
   "acctKindReceipt": "Zahlungseingang",
-  "acctKindRefund": "Erstattung",
   "acctKindWriteOff": "Abschreibung",
   "acctKindExpense": "Ausgabe",
   "acctKindSupplierBill": "Lieferantenrechnung",

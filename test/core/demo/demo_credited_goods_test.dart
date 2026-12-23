@@ -10,12 +10,14 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_customer_quote_seed.dart';
+import 'package:deskilo/features/money/domain/credit_note_check.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/real_async.dart';
 
@@ -75,5 +77,46 @@ void main() {
     );
     expect((await invoices()).length, all.length);
     expect(ledger.balance('demo-item-cable', 'demo-place-main').text, '1969');
+
+    // the check of a further credit note keeps nothing, and the issue makes what it named
+    final line = creditableLines(sold, all).single;
+    final lines = [(lineId: line.lineId, quantity: '1')];
+    Future<CreditNotePreview> check(CreditNoteGoods? goods) => commands.previewCreditNote(
+      workspaceId: demoFirstSpaceId,
+      invoiceId: sold.id,
+      lines: lines,
+      goods: goods,
+    );
+    final checked = await check(null);
+    expect((await invoices()).length, all.length, reason: 'a check issues nothing');
+    expect(checked.totalCents * 10, sold.totalCents);
+    expect(checked.netCents + checked.vatCents, checked.totalCents);
+    expect(checked.hasGoods, isTrue);
+    expect(checked.goodsPlaces.single.id, 'demo-place-main');
+    await expectLater(
+      check(const CreditNoteGoods(CreditGoodsTo.place, placeId: 'demo-place-customer')),
+      throwsA(isA<PostgrestException>().having((e) => e.details, 'details', 'goods_place')),
+    );
+
+    Future<Invoice> issue(String id, CreditNoteGoods goods, String reason) async {
+      final issued = await commands.issueCreditNote(
+        workspaceId: demoFirstSpaceId,
+        invoiceId: sold.id,
+        requestId: id,
+        lines: lines,
+        reason: reason,
+        goods: goods,
+      );
+      return (await invoices()).firstWhere((i) => i.id == issued.invoiceId);
+    }
+
+    final shelfBefore = ledger.balance('demo-item-cable', 'demo-place-shelf');
+    final stays = await issue('stays', const CreditNoteGoods(CreditGoodsTo.customer), 'damaged');
+    expect(-stays.totalCents, checked.totalCents);
+    expect(stays.correctionReason, 'damaged');
+    expect(ledger.balance('demo-item-cable', 'demo-place-main').text, '1969', reason: 'the customer keeps it');
+    await issue('shelf', const CreditNoteGoods(CreditGoodsTo.place, placeId: 'demo-place-shelf'), ' Agreed by phone ');
+    expect(ledger.balance('demo-item-cable', 'demo-place-main').text, '1969');
+    expect((ledger.balance('demo-item-cable', 'demo-place-shelf') - shelfBefore).text, '1');
   });
 }

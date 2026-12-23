@@ -65,3 +65,28 @@ List<String> nationalMentionsOf(
     ),
   };
 }
+
+/// Why credit note [invoice] was issued, as its document says it; empty for a
+/// document that credits no invoice or has no recorded reason.
+String creditReasonLine(ReportStrings strings, Invoice invoice) {
+  final reason = invoice.correctionReason.trim();
+  return invoice.creditOfInvoiceId == null || reason.isEmpty
+      ? ''
+      : strings.correctionReasonLine(reason);
+}
+
+/// The mentions of a document when it says more than the business's [own]:
+/// first the [creditReason], after them what the seller's law adds
+/// ([national]). Nothing to add leaves the business's own as they are.
+Map<String, Object?> invoiceMentionsBesideLegal(
+  String own,
+  String creditReason,
+  List<String> national,
+) => {
+  if (creditReason.isNotEmpty || national.isNotEmpty)
+    'special_mentions': [
+      creditReason,
+      own.trim(),
+      ...national,
+    ].where((m) => m.isNotEmpty).join('\n'),
+};

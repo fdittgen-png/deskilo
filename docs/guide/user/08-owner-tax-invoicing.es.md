@@ -1074,7 +1074,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 1. En [Facturación](app:/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
 3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
-4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Registrar el reembolso**.
+4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
 
 **Conviene saber**
@@ -1181,12 +1181,12 @@ La empresa debe dinero a un cliente por una nota de crédito, y usted registra q
 
 1. En [Facturación](app:/invoices), busque **Pagar reembolsos** en **Pendiente** y pulse **Ver**.
 2. Pulse el cliente y después la nota de crédito: indica **Reembolso pendiente** y **La empresa debe este reembolso**.
-3. Devuelva el dinero al cliente, pulse **Registrar el reembolso** y confirme.
+3. Pulse **Devolver**, compruebe el importe, el día y la forma, y pulse **Devolver**. [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back) explica el formulario.
 
 **Conviene saber**
 
 - Una nota de crédito nunca cuenta en **Por cobrar**.
-- Una vez registrada, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
+- Una vez devuelto todo, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
 
 **Véase también:** [Facturar el mes](help:user.invoicing.month)
 
