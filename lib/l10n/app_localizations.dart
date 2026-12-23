@@ -47426,13 +47426,7 @@ abstract class AppLocalizations {
   /// **'Nothing outstanding.'**
   String get memberMoneySettled;
 
-  /// Member page, the running month: the half-days used of those the plan and the grants give
-  ///
-  /// In en, this message translates to:
-  /// **'{used} of {included, plural, one{1 half-day} other{{included} half-days}} used'**
-  String memberMonthHalfDays(int used, int included);
-
-  /// Member page, the running month: more was paid than is owed, the rest is the person's
+  /// Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} in credit'**
@@ -47450,7 +47444,7 @@ abstract class AppLocalizations {
   /// **'Nothing to pay'**
   String get memberMonthNothingToPay;
 
-  /// Member page, the running month: what the person owes so far
+  /// Member page, the running month: what the person owes so far; the amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{amount} to pay'**

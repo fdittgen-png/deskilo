@@ -110,6 +110,10 @@ sealed class Statement with _$Statement {
   /// a plan (a package, an accepted request).
   bool get hasAllowance => hasPlan || capHalfDays > 0;
 
+  /// The half-days used of those there are; null without any.
+  ({int used, int included})? get halfDays =>
+      hasAllowance ? (used: usedHalfDays, included: capHalfDays) : null;
+
   /// The member's monthly cap in half-days (included + confirmed grants).
   int get capHalfDays => includedHalfDays + grantedHalfDays;
 

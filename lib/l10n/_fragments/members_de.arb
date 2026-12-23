@@ -163,21 +163,9 @@
   "@memberMonthInProgress": {
     "description": "#704 - the money section of a member profile"
   },
-  "memberMonthHalfDays": "{used} von {included, plural, one{1 halben Tag} other{{included} halben Tagen}} genutzt",
-  "@memberMonthHalfDays": {
-    "description": "Member page, the running month: the half-days used of those the plan and the grants give",
-    "placeholders": {
-      "used": {
-        "type": "int"
-      },
-      "included": {
-        "type": "int"
-      }
-    }
-  },
   "memberMonthToPay": "{amount} zu zahlen",
   "@memberMonthToPay": {
-    "description": "Member page, the running month: what the person owes so far",
+    "description": "Member page, the running month: what the person owes so far; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -190,7 +178,7 @@
   },
   "memberMonthInCredit": "{amount} Guthaben",
   "@memberMonthInCredit": {
-    "description": "Member page, the running month: more was paid than is owed, the rest is the person's",
+    "description": "Member page, the running month: more was paid than is owed, the rest is the person's; the amount arrives formatted",
     "placeholders": {
       "amount": {
         "type": "String"

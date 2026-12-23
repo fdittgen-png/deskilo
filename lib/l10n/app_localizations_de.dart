@@ -30663,17 +30663,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get memberMoneySettled => 'Nichts offen.';
 
   @override
-  String memberMonthHalfDays(int used, int included) {
-    String _temp0 = intl.Intl.pluralLogic(
-      included,
-      locale: localeName,
-      other: '$included halben Tagen',
-      one: '1 halben Tag',
-    );
-    return '$used von $_temp0 genutzt';
-  }
-
-  @override
   String memberMonthInCredit(String amount) {
     return '$amount Guthaben';
   }

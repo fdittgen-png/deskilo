@@ -30561,17 +30561,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memberMoneySettled => 'Nada pendiente.';
 
   @override
-  String memberMonthHalfDays(int used, int included) {
-    String _temp0 = intl.Intl.pluralLogic(
-      included,
-      locale: localeName,
-      other: '$included medias jornadas usadas',
-      one: '1 media jornada usada',
-    );
-    return '$used de $_temp0';
-  }
-
-  @override
   String memberMonthInCredit(String amount) {
     return '$amount a favor';
   }

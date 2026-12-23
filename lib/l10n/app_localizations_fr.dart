@@ -30712,17 +30712,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberMoneySettled => 'Rien en attente.';
 
   @override
-  String memberMonthHalfDays(int used, int included) {
-    String _temp0 = intl.Intl.pluralLogic(
-      included,
-      locale: localeName,
-      other: '$included demi-journées utilisées',
-      one: '$included demi-journée utilisée',
-    );
-    return '$used sur $_temp0';
-  }
-
-  @override
   String memberMonthInCredit(String amount) {
     return '$amount en crédit';
   }

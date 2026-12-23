@@ -30624,17 +30624,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberMoneySettled => 'Nulla in sospeso.';
 
   @override
-  String memberMonthHalfDays(int used, int included) {
-    String _temp0 = intl.Intl.pluralLogic(
-      included,
-      locale: localeName,
-      other: '$included mezze giornate usate',
-      one: '1 mezza giornata usata',
-    );
-    return '$used su $_temp0';
-  }
-
-  @override
   String memberMonthInCredit(String amount) {
     return '$amount a credito';
   }

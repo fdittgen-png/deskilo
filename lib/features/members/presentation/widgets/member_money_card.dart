@@ -13,7 +13,6 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/domain/member_account.dart';
-import '../../../money/domain/statement.dart';
 import '../../../money/presentation/widgets/account_card.dart';
 import '../../../money/presentation/widgets/move_credit_dialog.dart';
 import '../../../money/providers/money_providers.dart';
@@ -199,7 +198,7 @@ class MemberMoneyCard extends ConsumerWidget {
         // will be made of, before it exists.
         if (statement != null) ...[
           label(l10n.memberMonthInProgress),
-          _MonthInProgress(statement: statement, money: currency.formatMinor),
+          _MonthInProgress(halfDays: statement.halfDays, balanceMinor: statement.balanceCents, money: currency.formatMinor),
         ],
       ],
     );
@@ -210,19 +209,27 @@ class MemberMoneyCard extends ConsumerWidget {
 /// what is to pay. A person without half-days has the second alone. One under
 /// the other on a phone, side by side where the window and the card have room.
 class _MonthInProgress extends StatelessWidget {
-  const _MonthInProgress({required this.statement, required this.money});
+  const _MonthInProgress({
+    required this.halfDays,
+    required this.balanceMinor,
+    required this.money,
+  });
 
   /// The least a card needs for two columns of one line each.
   static const double _twoColumnsMinWidth = 480;
 
-  final Statement statement;
+  /// The half-days used of those there are; null without any to speak of.
+  final ({int used, int included})? halfDays;
+
+  /// The month's balance: below zero the person owes it.
+  final int balanceMinor;
   final String Function(int minor) money;
 
-  /// What the month's balance means for the person: below zero they owe it.
-  String _balance(AppLocalizations l10n) => switch (statement.balanceCents) {
-    < 0 => l10n.memberMonthToPay(money(-statement.balanceCents)),
+  /// What the month's balance means for the person, in words.
+  String _balance(AppLocalizations l10n) => switch (balanceMinor) {
+    < 0 => l10n.memberMonthToPay(money(-balanceMinor)),
     0 => l10n.memberMonthNothingToPay,
-    _ => l10n.memberMonthInCredit(money(statement.balanceCents)),
+    _ => l10n.memberMonthInCredit(money(balanceMinor)),
   };
 
   @override
@@ -230,9 +237,9 @@ class _MonthInProgress extends StatelessWidget {
     final l10n = context.l10n;
     final style = Theme.of(context).textTheme.bodyMedium;
     final lines = [
-      if (statement.hasAllowance)
+      if (halfDays case (:final used, :final included))
         Text(
-          l10n.memberMonthHalfDays(statement.usedHalfDays, statement.capHalfDays),
+          l10n.moneyUsage(used, included),
           key: const ValueKey('member-month-half-days'),
           style: style,
         ),
@@ -245,6 +252,7 @@ class _MonthInProgress extends StatelessWidget {
     final wideWindow = WindowClass.of(context).atLeast(WindowClass.medium);
     return LayoutBuilder(
       builder: (context, box) =>
+          // content-fit: a card beside the members' table is narrow in a wide window
           wideWindow && box.maxWidth >= _twoColumnsMinWidth
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -216,6 +216,12 @@ void main() {
   });
 
   group('while the person is read, a skeleton stands for them', () {
+    /// The answered reads and the frames that show them.
+    Future<void> frames(WidgetTester tester) async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
     /// Pumps Cara's page over names answered by [read], under reduced motion.
     Future<void> pumpOver(
       WidgetTester tester,
@@ -239,8 +245,7 @@ void main() {
           memberNamesProvider.overrideWith((ref) => read()),
         ],
       );
-      // Nothing in the skeleton moves, so this ends.
-      await tester.pumpAndSettle();
+      await frames(tester);
     }
 
     /// The skeleton is there, with no picture, no title and no empty text.
@@ -254,6 +259,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text(''), findsNothing);
+      expect(tester.hasRunningAnimations, isFalse, reason: 'it stands still');
     }
 
     testWidgets('until the name is read', (tester) async {
@@ -262,7 +268,7 @@ void main() {
       expectSkeleton(tester);
 
       names.complete({'member-4': 'Cara'});
-      await tester.pumpAndSettle();
+      await frames(tester);
       expect(find.byType(MemberPageSkeleton), findsNothing);
       expect(find.text('Cara'), findsNWidgets(2), reason: 'the title and the card');
     });
@@ -277,11 +283,11 @@ void main() {
       await pumpOver(tester, () => reads.removeAt(0));
       final page = tester.element(find.byType(MemberPage));
       ProviderScope.containerOf(page).invalidate(memberNamesProvider);
-      await tester.pumpAndSettle();
+      await frames(tester);
       expectSkeleton(tester);
 
       again.complete({'member-3': 'Ben', 'member-4': 'Cara'});
-      await tester.pumpAndSettle();
+      await frames(tester);
       expect(find.text('Cara'), findsNWidgets(2));
     });
 
