@@ -113,6 +113,10 @@
       }
     }
   },
+  "recordsNotAllRead": "Not everything is read yet.",
+  "@recordsNotAllRead": {
+    "description": "a list in the place of its count, while something its rows are read from has not answered"
+  },
   "recordsShowAll": "Show all",
   "@recordsShowAll": {
     "description": "a records table or a search field"

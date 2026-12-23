@@ -116,6 +116,7 @@ class InvoicingList extends StatelessWidget {
     this.onClearTodo,
     this.holdsUnassigned = const {},
     this.remindersKnown = true,
+    this.counted = true,
   });
 
   final List<Receivable> receivables;
@@ -141,6 +142,9 @@ class InvoicingList extends StatelessWidget {
 
   /// False while who holds money is not known: no Remind is offered.
   final bool remindersKnown;
+
+  /// False while the list is not read completely: it says so in the place of its count.
+  final bool counted;
 
   bool _selects(Receivable r) => switch (todo) {
     (:final kind, title: _) =>
@@ -293,12 +297,15 @@ class InvoicingList extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  l.invoicingCountLine(
-                    l.invoicingCustomerCount(customers),
-                    filter == InvoicingFilter.creditNotes && todo == null
-                        ? l.invoicingCreditNoteCount(shown.length)
-                        : l.invoicingInvoiceCount(shown.length),
-                  ),
+                  !counted
+                      ? l.recordsNotAllRead
+                      : l.invoicingCountLine(
+                          l.invoicingCustomerCount(customers),
+                          filter == InvoicingFilter.creditNotes && todo == null
+                              ? l.invoicingCreditNoteCount(shown.length)
+                              : l.invoicingInvoiceCount(shown.length),
+                        ),
+                  key: const ValueKey('invoicing-count'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

@@ -39709,6 +39709,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordsNotAllRead => 'Not everything is read yet.';
+
+  @override
   String recordsPartlyRead(int loaded) {
     String _temp0 = intl.Intl.pluralLogic(
       loaded,

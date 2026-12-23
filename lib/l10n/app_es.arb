@@ -21783,6 +21783,7 @@
   "recordsLocationUndeclared": "No declarado por el operador de esta instalación: la aplicación no indica ningún lugar",
   "recordsMoreActions": "Más acciones",
   "recordsMoreActionsFor": "Más acciones para {name}",
+  "recordsNotAllRead": "Aún no se ha leído todo.",
   "recordsPartlyRead": "{loaded, plural, one{1 cargado — aún no se ha leído todo} other{{loaded} cargados — aún no se ha leído todo}}",
   "recordsSelectRow": "Seleccionar esta fila",
   "recordsSelectShown": "{count, plural, one{Seleccionar el único mostrado} other{Seleccionar los {count} mostrados}}",

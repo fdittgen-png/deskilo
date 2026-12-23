@@ -62214,6 +62214,12 @@ abstract class AppLocalizations {
   /// **'More actions for {name}'**
   String recordsMoreActionsFor(String name);
 
+  /// a list in the place of its count, while something its rows are read from has not answered
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything is read yet.'**
+  String get recordsNotAllRead;
+
   /// #3606 records table
   ///
   /// In en, this message translates to:

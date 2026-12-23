@@ -21783,6 +21783,7 @@
   "recordsLocationUndeclared": "Vom Betreiber dieser Installation nicht erklärt: Die App nennt keinen Ort",
   "recordsMoreActions": "Weitere Aktionen",
   "recordsMoreActionsFor": "Weitere Aktionen für {name}",
+  "recordsNotAllRead": "Noch nicht alles gelesen.",
   "recordsPartlyRead": "{loaded, plural, one{1 geladen — noch nicht alles gelesen} other{{loaded} geladen — noch nicht alles gelesen}}",
   "recordsSelectRow": "Diese Zeile auswählen",
   "recordsSelectShown": "{count, plural, one{Den 1 angezeigten auswählen} other{Die {count} angezeigten auswählen}}",

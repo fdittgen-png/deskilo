@@ -309,6 +309,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
       },
       holdsUnassigned: holdsUnassigned,
       creditsKnown: creditsKnown,
+      listRead: ref.watch(invoicingListReadProvider),
     );
     final byId = {for (final i in invoices) i.id: i};
     return InvoicingHome(

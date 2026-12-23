@@ -52625,6 +52625,10 @@
       }
     }
   },
+  "recordsNotAllRead": "Not everything is read yet.",
+  "@recordsNotAllRead": {
+    "description": "a list in the place of its count, while something its rows are read from has not answered"
+  },
   "recordsPartlyRead": "{loaded, plural, one{1 loaded — not everything is read yet} other{{loaded} loaded — not everything is read yet}}",
   "@recordsPartlyRead": {
     "description": "#3606 records table",

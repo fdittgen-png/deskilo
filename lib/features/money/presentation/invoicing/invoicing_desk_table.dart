@@ -59,6 +59,7 @@ class _DeskTable extends StatelessWidget {
     required this.actions,
     this.remindersKnown = true,
     this.holdsUnassigned = const {},
+    this.counted = true,
     this.onShown,
   });
 
@@ -75,6 +76,9 @@ class _DeskTable extends StatelessWidget {
 
   /// The customers who hold money not assigned: matched, never reminded.
   final Set<String> holdsUnassigned;
+
+  /// False while the list is not read completely: it is not counted.
+  final bool counted;
 
   /// The invoices shown, in their order.
   final ValueChanged<List<String>>? onShown;
@@ -95,6 +99,7 @@ class _DeskTable extends StatelessWidget {
       key: ValueKey('invoicing-table-${filter.name}'),
       tableId: 'invoicing-home',
       rows: receivables,
+      counted: counted,
       keyOf: (r) => r.invoiceId,
       onShown: onShown,
       initialQuery: RecordsQuery(chip: filter.name, sortColumn: 'due'),
@@ -374,6 +379,7 @@ class InvoicingDeskHome extends StatelessWidget {
                   filter: filter,
                   remindersKnown: data.creditsKnown,
                   holdsUnassigned: data.holdsUnassigned,
+                  counted: data.listRead,
                   onShown: onShown,
                   actions: (
                     openInvoice: actions.onOpenInvoice,
@@ -407,6 +413,7 @@ class InvoicingDeskHome extends StatelessWidget {
     today: data.today,
     chip: kind == null ? filter : null,
     remindersKnown: data.creditsKnown,
+    counted: data.listRead,
     onOpenCustomer: actions.onOpenCustomer,
     onCustomerAction: actions.onCustomerAction,
   );

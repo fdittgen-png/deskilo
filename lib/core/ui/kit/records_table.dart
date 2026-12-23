@@ -55,6 +55,7 @@ class RecordsTable<T> extends StatefulWidget {
     this.error,
     this.onRetry,
     this.complete = true,
+    this.counted = true,
     this.chips = const [],
     this.amountOf,
     this.amountColumn,
@@ -115,6 +116,10 @@ class RecordsTable<T> extends StatefulWidget {
 
   /// Whether every row the table could show is loaded.
   final bool complete;
+
+  /// Whether the rows may be counted: false while a source they are read from has not answered. The footer then says
+  /// that not everything is read, and neither it nor the chips give a number.
+  final bool counted;
   final List<RecordChip<T>> chips;
 
   /// What a row adds to the totals, in its own currency.
@@ -262,6 +267,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
                   columns: widget.columns,
                   onToggleColumn: _toggleColumn,
                   compact: room == WindowClass.compact,
+                  counted: widget.counted,
                   fieldKey: widget.filterKey,
                   hint: widget.filterHint,
                 ),
@@ -461,6 +467,7 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
       shown: shown.length,
       loaded: widget.rows.length,
       complete: widget.complete,
+      counted: widget.counted,
       // A filter that hides nothing leaves nothing to show again.
       filter: shown.length < widget.rows.length ? _c.filterWords : '',
       onShowAll: _clearFilter,

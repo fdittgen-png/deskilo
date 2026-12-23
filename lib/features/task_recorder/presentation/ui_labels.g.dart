@@ -10161,6 +10161,7 @@ Map<String, _Getter> _part17() => {
   'readinessReasonEligibilityNoIdentity': (l) => l.readinessReasonEligibilityNoIdentity,
   'readinessSetAsideUndo': (l) => l.readinessSetAsideUndo,
   'recapEmpty': (l) => l.recapEmpty,
+  'recordsNotAllRead': (l) => l.recordsNotAllRead,
   'refusalAppReceiptInvalid': (l) => l.refusalAppReceiptInvalid,
   'refusalBankFileRefused': (l) => l.refusalBankFileRefused,
   'refusalBankMatchSeveralPayments': (l) => l.refusalBankMatchSeveralPayments,
