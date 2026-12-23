@@ -38,17 +38,17 @@ import '../../providers/money_providers.dart'
     show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
-import '../../providers/rental_charge_providers.dart' show mayOpenCustomerInvoiceProvider, rentalsToInvoiceProvider;
+import '../../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
-import '../rental/rental_invoiced_words.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
 import 'line_pricing.dart';
 import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
+import 'rental_invoiced_banner.dart';
 import 'rental_offer.dart';
 import 'rental_take_over.dart';
 import 'standalone_line_form.dart';
@@ -412,7 +412,6 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
       if (mounted) unawaited(_check(workspaceId));
     });
-    final mayOpen = ref.watch(mayOpenCustomerInvoiceProvider);
     if (_attempt.isUnknown) {
       return InlineBanner(
         key: const ValueKey('standalone-unknown'),
@@ -424,14 +423,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     }
     if (_attempt.refusal case final refusal?) {
       if (rentalInvoicedRefusalOf(refusal) case final billed?) {
-        return InlineBanner(
-          key: const ValueKey('standalone-rental-invoiced'),
-          icon: Icons.error_outline,
-          text: rentalInvoicedText(context, billed),
-          actionLabel: mayOpen ? l.standaloneInvoiceOpen : null,
-          // pushed, so that the way back leads to the draft
-          onAction: mayOpen ? () => unawaited(context.push(Routes.invoice(billed.invoiceId))) : null,
-        );
+        return RentalInvoicedBanner(billed);
       }
     }
     if (_attempt.stopped) {
