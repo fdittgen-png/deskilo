@@ -1,16 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// Once an order is sent, what was agreed on it goes to the supplier's articles. The order stays sent whatever comes of that.
+// What a person is told once an order is sent and an agreed price could not be written to the supplier's articles.
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../providers/agreed_articles_provider.dart';
 
-/// Writes what was agreed on the sent order [orderId], and names the items that could not be written.
-Future<void> rememberAgreedArticles(BuildContext context, WidgetRef ref, {required String workspaceId, required String orderId}) async {
-  final failed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, orderId);
+/// Tells the person which items of a sent order could not be remembered for its supplier; says nothing when all were.
+void tellNotRemembered(BuildContext context, List<String> failed) {
   if (failed.isEmpty || !context.mounted) return;
   AppSnack.error(context, context.l10n.purchaseOrderRememberFailed(failed.join(', ')));
 }

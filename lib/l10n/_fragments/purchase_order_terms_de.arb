@@ -17,10 +17,11 @@
   },
   "purchaseOrderLastPaid": "Zuletzt bezahlt: {amount} am {date}",
   "@purchaseOrderLastPaid": {
-    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill (purchaseOrderLastPaid)",
+    "description": "Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)",
     "placeholders": {
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the price, arrives formatted with its currency"
       },
       "date": {
         "type": "String"

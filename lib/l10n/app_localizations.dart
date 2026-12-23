@@ -59878,7 +59878,7 @@ abstract class AppLocalizations {
   /// **'Catalogue item'**
   String get purchaseOrderItem;
 
-  /// Under the price of an order line: the net price per unit on the supplier's latest bill (purchaseOrderLastPaid)
+  /// Under the price of an order line: the net price per unit on the supplier's latest bill; amount and date arrive formatted (purchaseOrderLastPaid)
   ///
   /// In en, this message translates to:
   /// **'Last paid {amount} on {date}'**

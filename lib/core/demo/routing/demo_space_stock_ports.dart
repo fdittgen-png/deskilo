@@ -4,8 +4,6 @@
 // and the trace of a lot or a till's sold line back through it (#4432, #4436).
 import 'package:flutter_riverpod/misc.dart' show Override;
 
-import '../../../features/money/providers/supplier_providers.dart' show supplierRepositoryProvider;
-import '../../../features/stock/domain/stock_variants.dart' show StockSupplierRef;
 import '../data/demo_stock_cycle_counts.dart';
 import '../data/demo_stock_queries.dart';
 import '../data/demo_stock_receiving_commands.dart';
@@ -31,15 +29,7 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
         DemoStockQueries(stocks.of(ref).ledger, ready: stocks.of(ref).seeded),
   ),
   // #4169 — and edits its units, codes and places in memory.
-  // the suppliers of its articles are those of the business's purchases
-  stockConfigCommandsProvider.overrideWith((ref) {
-    final suppliers = ref.watch(supplierRepositoryProvider);
-    final config = stocks.of(ref).config;
-    return config
-      ..businessSuppliers = () async => [
-        for (final s in await suppliers.fetchSuppliers(config.workspaceId)) StockSupplierRef(id: s.id, name: s.name),
-      ];
-  }),
+  stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
   supplierTermsReaderProvider.overrideWith(
     (ref) => stocks.of(ref).config,
   ), // #4521

@@ -24,7 +24,7 @@ import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/supplier_billed_provider.dart';
 import '../../providers/supplier_item_terms_provider.dart';
-import '../../providers/supplier_providers.dart' show suppliersAsSentProvider;
+import '../../providers/supplier_providers.dart' show supplierCountryProvider;
 import '../screens/money_view_data.dart';
 import 'supplier_order_defaults.dart';
 
@@ -339,13 +339,10 @@ Future<VatRate?> lineVatOf(
 }) async {
   try {
     final group = (await container.read(itemRatesInForceProvider(workspaceId).future))[item.id]?.purchase;
-    // the true country: a supplier shown under an invented name has an invented one
-    final supplier = supplierId == null
-        ? null
-        : (await container.read(suppliersAsSentProvider(workspaceId).future)).where((s) => s.id == supplierId).firstOrNull;
+    final country = supplierId == null ? '' : await container.read(supplierCountryProvider((workspaceId: workspaceId, supplierId: supplierId)).future);
     VatRate? propose([double? billed]) => proposeVatRate(
       rates: container.read(vatRatesProvider).value ?? const [], // empty-ok: without the rates none is proposed
-      place: SupplierPlace.of(supplier: supplier?.countryCode ?? '', business: homeCountry),
+      place: SupplierPlace.of(supplier: country, business: homeCountry),
       groupRateId: group,
       itemRateId: item.vatRateId,
       lastBillPercent: billed,

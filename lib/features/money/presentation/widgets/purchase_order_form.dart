@@ -120,6 +120,12 @@ class PurchaseOrderForm {
     }
   }
 
+  /// What is typed as the address the order is mailed to.
+  TextEditingController get emailField => fields['email'];
+
+  /// What is typed as the note of the order.
+  TextEditingController get noteField => fields['note'];
+
   /// The address the order is to be mailed to, as it stands in the form.
   String get typedAddress => fields.values['email'] ?? '';
 

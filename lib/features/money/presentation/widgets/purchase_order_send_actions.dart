@@ -19,6 +19,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../application/purchase_order_commands.dart';
 import '../../domain/purchase_order.dart';
+import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvider;
 import '../../providers/purchase_order_providers.dart';
 import '../mail_refusal_text.dart';
 import '../purchase_order_print.dart';
@@ -93,7 +94,8 @@ class PurchaseOrderSendActions extends ConsumerWidget {
           context,
           l10n.purchaseOrderSentTo(ref.read(recordingPrivacyProvider) ? order.recipientEmail : sent!.recipient),
         );
-        await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
+        final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+        if (context.mounted) tellNotRemembered(context, missed);
       case PurchaseOrderSend(state: PurchaseOrderSendState.refused):
         AppSnack.error(
           context,
@@ -121,7 +123,9 @@ class PurchaseOrderSendActions extends ConsumerWidget {
           .read(purchaseOrderCommandsProvider)
           .resolveSend(workspaceId, send.id, delivered: delivered),
     );
-    if (decided && delivered && context.mounted) await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
+    if (!decided || !delivered || !context.mounted) return;
+    final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+    if (context.mounted) tellNotRemembered(context, missed);
   }
 
   @override

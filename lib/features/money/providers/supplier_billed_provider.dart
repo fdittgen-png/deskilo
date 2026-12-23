@@ -13,7 +13,6 @@ const int _billsRead = 5;
 
 /// The latest approved bills of one supplier of one business.
 final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled, ({String workspaceId, String supplierId})>((ref, key) async {
-  final repository = ref.watch(purchaseRepositoryProvider);
   final documents = await ref.watch(purchasesProvider(key.workspaceId).future);
   final bills = [
     for (final d in documents)
@@ -21,7 +20,7 @@ final supplierBilledProvider = FutureProvider.autoDispose.family<SupplierBilled,
         if (d.originalDate ?? d.receivedOn case final day?) (summary: d, day: day),
   ]..sort((a, b) => b.day.compareTo(a.day));
   final details = await Future.wait([
-    for (final b in bills.take(_billsRead)) repository.fetchDetail(key.workspaceId, b.summary.id),
+    for (final b in bills.take(_billsRead)) ref.watch(purchaseDetailProvider((workspaceId: key.workspaceId, purchaseId: b.summary.id)).future),
   ]);
   return SupplierBilled([
     for (final (i, d) in details.indexed) (day: bills[i].day, currency: d.summary.currency, lines: d.lines),

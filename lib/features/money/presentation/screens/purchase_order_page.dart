@@ -266,7 +266,8 @@ class _PurchaseOrderPageState extends ConsumerState<PurchaseOrderPage> {
     if (!mounted) return null;
     if (sent) {
       ref.read(orderAlreadyHereProvider.notifier).announce(order.id);
-      await rememberAgreedArticles(context, ref, workspaceId: workspaceId, orderId: order.id);
+      final missed = await ref.read(agreedArticlesProvider.notifier).remember(workspaceId, order.id);
+      if (mounted) tellNotRemembered(context, missed);
     } else {
       ref.invalidate(purchaseOrdersProvider(workspaceId)); // the answer may be lost and the order sent: its page shows how it stands
     }

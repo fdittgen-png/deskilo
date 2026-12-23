@@ -102,7 +102,7 @@ class PurchaseOrderFields extends ConsumerWidget {
 
   Widget _email(BuildContext context) => AppTextField(
     key: const ValueKey('purchase-order-email'),
-    controller: form.fields['email'],
+    controller: form.emailField,
     fieldKey: 'email',
     label: context.l10n.purchaseOrderEmail,
     readOnly: form.starts.standIn != null, // half an invented address would be saved as it stands
@@ -117,7 +117,7 @@ class PurchaseOrderFields extends ConsumerWidget {
 
   Widget _note(BuildContext context) => AppTextField(
     key: const ValueKey('purchase-order-note'),
-    controller: form.fields['note'],
+    controller: form.noteField,
     label: context.l10n.purchaseOrderNote,
     maxLength: TextLimits.orderNote,
   );

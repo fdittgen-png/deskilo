@@ -11,14 +11,11 @@ import '../../../core/trace/trace_logger.dart';
 /// The price and the unit agreed for an item; a null [unit] leaves the unit of the article as it is.
 typedef AgreedArticle = ({String supplierId, String itemId, String itemName, String? unit, int netPriceCents, String currency});
 
-/// Writes an agreed article of a business, under a request id.
-typedef SaveAgreedArticle = Future<void> Function(String workspaceId, AgreedArticle article, String requestId);
-
 /// What the person said of an order's lines: the articles to remember, and the items they do not want remembered.
 typedef OrderAgreement = ({List<AgreedArticle> articles, Set<String> declined});
 
-/// Writes an agreed article; null where nothing is wired or the person may not.
-final agreedArticleSaverProvider = Provider<SaveAgreedArticle?>((ref) => null);
+/// Writes an agreed article of a business, under a request id; null where nothing is wired or the person may not.
+final agreedArticleSaverProvider = Provider<Future<void> Function(String workspaceId, AgreedArticle article, String requestId)?>((ref) => null);
 
 /// The agreements of the saved orders that are not sent yet, by order id.
 class AgreedArticles extends Notifier<Map<String, OrderAgreement>> {

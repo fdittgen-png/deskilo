@@ -12,6 +12,7 @@ import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierRepository;
 
 import '../demo_names.dart';
 import 'demo_stock_candidates.dart';
@@ -22,7 +23,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   DemoStockConfigCommands(this.workspaceId, {this.candidates});
 
   /// The suppliers the business buys from, as its purchases keep them: an article may be of any of them.
-  Future<List<StockSupplierRef>> Function()? businessSuppliers;
+  SupplierRepository? purchasing;
 
   /// #4350 -- the services that may start being kept in stock, and the ones that have.
   final DemoStockCandidates? candidates;
@@ -365,7 +366,8 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       ? [
           const StockSupplierRef(id: 'demo-supplier-1', name: 'Textiles Nord'),
           const StockSupplierRef(id: 'demo-supplier-2', name: 'Café Import'),
-          ...?await businessSuppliers?.call(),
+          for (final s in await purchasing?.fetchSuppliers(workspaceId) ?? const <Supplier>[])
+            StockSupplierRef(id: s.id, name: s.name),
         ]
       : const [];
 
