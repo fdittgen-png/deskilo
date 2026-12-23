@@ -48,9 +48,9 @@ class DeskPlannerWeek extends ConsumerWidget {
     final span = deskSpanOf(month ? DeskView.month : DeskView.week, address.day, weekStartOf(ref.watch(appFormatProvider)));
     DateTime at(DateTime day) => calendar.at(day.year, day.month, day.day);
     final key = (workspaceId: workspaceId, from: at(span.from), to: at(span.to));
-    final week = ref.watch(sessionPlanWeekProvider(key));
-    final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
+    final week = keptUnlessRefused(ref.watch(sessionPlanWeekProvider(key)));
+    final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
+    final practitioners = keptUnlessRefused(ref.watch(sessionPractitionersProvider(workspaceId)));
     final read = (span: span, key: key, week: week, rooms: rooms, practitioners: practitioners);
     final reads = <PlannerRead>[
       (value: week, again: () => ref.invalidate(sessionPlanWeekProvider(key))),
@@ -108,12 +108,12 @@ class DeskPlannerWeek extends ConsumerWidget {
   /// The week or the one day as a grid, with the draft beside or below it.
   Widget _grid(BuildContext context, WidgetRef ref, _Read read, List<PlanColumn>? columns, List<PlannerRead> reads) {
     final (:span, :key, :week, :rooms, :practitioners) = read;
-    final entries = ref.watch(sessionTimetableProvider(workspaceId));
-    final draft = ref.watch(sessionPlanDraftProvider(workspaceId));
-    final services = ref.watch(allServicesProvider);
-    final booked = ref.watch(roomBookedSpansProvider(key));
+    final entries = keptUnlessRefused(ref.watch(sessionTimetableProvider(workspaceId)));
+    final draft = keptUnlessRefused(ref.watch(sessionPlanDraftProvider(workspaceId)));
+    final services = keptUnlessRefused(ref.watch(allServicesProvider));
+    final booked = keptUnlessRefused(ref.watch(roomBookedSpansProvider(key)));
     final heldWeek = roomHoldWeek(workspaceId, span.from);
-    final holds = ref.watch(sessionRoomHoldsProvider(heldWeek));
+    final holds = keptUnlessRefused(ref.watch(sessionRoomHoldsProvider(heldWeek)));
     final sessions = week.value ?? const <PlannedSession>[]; // empty-ok: placeholders stand until read
     final heldRooms = holds.value ?? const <RoomHold>[]; // empty-ok: running or failed is said above
     final byId = {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}; // empty-ok: read only until read

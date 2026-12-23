@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/cache/read_failure.dart';
 import '../../core/calendar/calendar_item.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -154,9 +155,9 @@ class _Day extends ConsumerWidget {
       from: calendar.at(span.from.year, span.from.month, span.from.day),
       to: calendar.at(span.to.year, span.to.month, span.to.day),
     );
-    final sessions = ref.watch(sessionPlanWeekProvider(key));
-    final rooms = ref.watch(sessionRoomsProvider(workspaceId));
-    final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
+    final sessions = keptUnlessRefused(ref.watch(sessionPlanWeekProvider(key)));
+    final rooms = keptUnlessRefused(ref.watch(sessionRoomsProvider(workspaceId)));
+    final practitioners = keptUnlessRefused(ref.watch(sessionPractitionersProvider(workspaceId)));
     final read = (sessions: sessions, rooms: rooms, practitioners: practitioners);
     final reads = <PlannerRead>[
       (value: sessions, again: () => ref.invalidate(sessionPlanWeekProvider(key))),
@@ -187,13 +188,17 @@ class _Day extends ConsumerWidget {
   Widget _list(BuildContext context, WidgetRef ref, _DayRead read, List<PlannerRead> reads) {
     final l10n = context.l10n;
     final format = businessClockFormatOf(context);
-    final entries = ref.watch(sessionTimetableProvider(workspaceId));
-    final drafted = ref.watch(sessionPlanDraftProvider(workspaceId));
+    final entries = keptUnlessRefused(ref.watch(sessionTimetableProvider(workspaceId)));
+    final drafted = keptUnlessRefused(ref.watch(sessionPlanDraftProvider(workspaceId)));
     final draft = drafted.value;
-    final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: a name shows once read
+    final services = keptUnlessRefused(ref.watch(allServicesProvider)).value ?? const <ServiceItem>[]; // empty-ok: a name shows once read
     final byId = {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}; // empty-ok: read only until read
     final week = deskSpanOf(DeskView.week, address.day, weekStartOf(format));
     final heldWeek = roomHoldWeek(workspaceId, week.from);
+    final holds = keptUnlessRefused(ref.watch(sessionRoomHoldsProvider(heldWeek)));
+    // The holds say their own failure where they stand. Here they count as something still being read, and as a refusal:
+    // their part would keep the rooms of before on the page.
+    final holdsAside = !holds.hasValue && (firstRead(holds) || classifyReadFailure(holds.error!) == ReadFailure.denied);
     // a tap opens the class on its room, its practitioner and its line in the timetable: all of them are read first
     final ready = read.rooms.hasValue && read.practitioners.hasValue && entries.hasValue;
     final editor = !ready
@@ -224,7 +229,7 @@ class _Day extends ConsumerWidget {
                     // the rooms held that day above its classes: a class is not planned over one
                     RoomReserveButton(workspaceId: workspaceId, day: address.day),
                     // while they are read for the first time the line above says so; a spinner here would push the classes
-                    if (!firstRead(ref.watch(sessionRoomHoldsProvider(heldWeek))))
+                    if (!holdsAside)
                       SessionRoomHolds(workspaceId: workspaceId, day: address.day, weekStart: week.from),
                     ..._insteadOfClasses(context, read.sessions),
                     for (final s in ordered)
@@ -262,9 +267,7 @@ class _Day extends ConsumerWidget {
         ...reads,
         (value: entries, again: () => ref.invalidate(sessionTimetableProvider(workspaceId))),
         (value: drafted, again: () => ref.invalidate(sessionPlanDraftProvider(workspaceId))),
-        // the holds say their own failure where they stand; here they only count as something still being read
-        if (firstRead(ref.watch(sessionRoomHoldsProvider(heldWeek))))
-          (value: ref.watch(sessionRoomHoldsProvider(heldWeek)), again: () {}),
+        if (holdsAside) (value: holds, again: () => ref.invalidate(sessionRoomHoldsProvider(heldWeek))),
       ],
       child: frame,
     );

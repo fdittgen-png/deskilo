@@ -19,6 +19,13 @@ typedef PlannerRead = ({AsyncValue<Object?> value, VoidCallback again});
 /// Whether [value] is still waited for the first time: running, with nothing read before.
 bool firstRead(AsyncValue<Object?> value) => value.isLoading && !value.hasValue;
 
+/// [read] without its earlier answer when the server has refused it since: what a person may no longer see leaves the
+/// page ([ReadFailure.denied]). A read that failed for another reason, or that is running, keeps the answer it had.
+AsyncValue<T> keptUnlessRefused<T>(AsyncValue<T> read) => switch (read.error) {
+  final error? when classifyReadFailure(error) == ReadFailure.denied => read.unwrapPrevious(),
+  _ => read,
+};
+
 /// The calendar of the business [workspaceId], null until it is known.
 ///
 /// The one last read stays while the business is read again after a change of its row: the planner would otherwise

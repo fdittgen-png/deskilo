@@ -3,7 +3,10 @@
 // The planner before its reads have answered: the days, the hours and the columns stand in the first frame and nothing
 // moves when the answers come; what is not read yet is never called empty and cannot be edited; what was read stays
 // while it is read again; a read that fails says so and leaves the rest of the page.
+import 'dart:async';
+
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
@@ -16,6 +19,7 @@ import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/desk_calendar.dart' show routerOf;
@@ -38,16 +42,20 @@ final _class = PlannedSession(
   endsAt: DateTime.utc(2026, 12, 9, 11),
 );
 
-/// The planner's reads: each answers after [wait], fails while its name is in [failing], and is counted.
+/// The server's refusal of a read.
+const _refused = PostgrestException(message: 'permission denied', code: PgCode.insufficientPrivilege);
+
+/// The planner's reads: each answers after [wait], fails with [error] while its name is in [failing], and is counted.
 class _Reads {
   Duration wait = _slow;
   final Set<String> failing = {};
+  Object error = StateError('no answer');
   final Map<String, int> calls = {};
 
   Future<T> call<T>(String name, T value) async {
     calls.update(name, (n) => n + 1, ifAbsent: () => 1);
     await Future<void>.delayed(wait);
-    if (failing.contains(name)) throw StateError(name);
+    if (failing.contains(name)) Error.throwWithStackTrace(error, StackTrace.current);
     return value;
   }
 }
@@ -184,6 +192,35 @@ void main() {
       await tester.pump();
       expect(find.textContaining('Yoga'), findsWidgets, reason: 'the business read again');
       await _answer(tester);
+    });
+
+    testWidgets('at ${size.width.round()} the $view lets go of what was read when it is refused the second time', (tester) async {
+      final reads = _Reads();
+      final container = await _open(tester, reads, size, view);
+      await _answer(tester);
+      expect(find.textContaining('Yoga'), findsWidgets);
+      reads
+        ..error = _refused
+        ..failing.add('sessions');
+      container.read(_touched.notifier).touch();
+      await _answer(tester);
+      expect(find.textContaining('Yoga'), findsNothing, reason: 'the access is gone, and the classes with it');
+      expect(find.text(_en.readStateDenied), findsOneWidget);
+      expect(_firstDay(size, view), findsOneWidget);
+      _claimsNothing();
+    });
+
+    testWidgets('at ${size.width.round()} the $view keeps what was read when the second read runs out of time', (tester) async {
+      final reads = _Reads();
+      final container = await _open(tester, reads, size, view);
+      await _answer(tester);
+      reads
+        ..error = TimeoutException('no answer')
+        ..failing.add('sessions');
+      container.read(_touched.notifier).touch();
+      await _answer(tester);
+      expect(find.textContaining('Yoga'), findsWidgets);
+      expect(find.text(_en.readStateTooLong), findsOneWidget);
     });
 
     testWidgets('at ${size.width.round()} the $view keeps its frame when one read fails, and asks that one again', (tester) async {
