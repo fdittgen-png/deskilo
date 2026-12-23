@@ -8,8 +8,14 @@ CREATE OR REPLACE FUNCTION public.session_fee_actor(p_workspace_id uuid)
 AS $function$
 declare
   v_refusal constant text := 'only whoever manages the purchases and reads the finances sets the fees of teachers';
+  v_me uuid := public.command_actor(p_workspace_id, 'viewFinances', 'sessionFreelanceFees', v_refusal);
 begin
-  perform public.command_actor(p_workspace_id, 'viewFinances', 'sessionFreelanceFees', v_refusal);
-  return public.command_actor(p_workspace_id, 'managePurchases', 'purchases', v_refusal);
+  if not public.has_permission(p_workspace_id, 'managePurchases') then
+    raise exception '%', v_refusal using errcode = 'DKN01';
+  end if;
+  if not public.feature_effective(p_workspace_id, 'purchases') then
+    raise exception 'the feature is off' using errcode = 'DKN01';
+  end if;
+  return v_me;
 end;
 $function$
