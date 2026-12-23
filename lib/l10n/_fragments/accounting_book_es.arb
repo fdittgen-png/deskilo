@@ -114,5 +114,10 @@
   "booksFixAccounts": "Completar las cuentas",
   "journalBlockedDocuments": "Estos documentos no se pudieron contabilizar: {documents}",
   "journalWithoutIssuer": "{count, plural, one{1 documento no pertenece a ninguna dirección de su empresa: {first}. No se escribió nada.} other{{count} documentos no pertenecen a ninguna dirección de su empresa, el primero es {first}. No se escribió nada.}}",
-  "journalNothingPosted": "{count, plural, one{1 documento del año no está en las cuentas; no se creó ningún archivo.} other{{count} documentos del año no están en las cuentas; no se creó ningún archivo.}}"
+  "journalNothingPosted": "{count, plural, one{1 documento del año no está en las cuentas; no se creó ningún archivo.} other{{count} documentos del año no están en las cuentas; no se creó ningún archivo.}}",
+  "exportFixSuppliers": "Abrir los proveedores",
+  "exportFixPurchases": "Abrir las compras",
+  "exportFixCustomers": "Abrir los clientes facturados",
+  "exportFixPaymentMethods": "Abrir las instrucciones de pago",
+  "exportFixAgain": "Introducir de nuevo los datos"
 }

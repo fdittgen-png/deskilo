@@ -17059,6 +17059,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get exportFixAgain => 'Saisir à nouveau les informations';
+
+  @override
+  String get exportFixCustomers => 'Ouvrir les clients facturés';
+
+  @override
+  String get exportFixPaymentMethods => 'Ouvrir les instructions de paiement';
+
+  @override
+  String get exportFixPurchases => 'Ouvrir les achats';
+
+  @override
+  String get exportFixSuppliers => 'Ouvrir les fournisseurs';
+
+  @override
   String exportImportedVia(String products, int count, String format) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

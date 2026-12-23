@@ -577,5 +577,25 @@
         "type": "int"
       }
     }
+  },
+  "exportFixSuppliers": "Open the suppliers",
+  "@exportFixSuppliers": {
+    "description": "Button of a refused accounting export: opens the list of suppliers."
+  },
+  "exportFixPurchases": "Open the purchases",
+  "@exportFixPurchases": {
+    "description": "Button of a refused accounting export: opens the purchases, where an exchange rate is recorded."
+  },
+  "exportFixCustomers": "Open the billing customers",
+  "@exportFixCustomers": {
+    "description": "Button of a refused accounting export: opens the billing customers."
+  },
+  "exportFixPaymentMethods": "Open the payment instructions",
+  "@exportFixPaymentMethods": {
+    "description": "Button of a refused accounting export: opens the payment instructions, where the bank account is entered."
+  },
+  "exportFixAgain": "Enter the details again",
+  "@exportFixAgain": {
+    "description": "Button of a refused accounting export: asks the questions of the export again."
   }
 }

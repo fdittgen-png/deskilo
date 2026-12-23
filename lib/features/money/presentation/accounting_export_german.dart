@@ -26,6 +26,7 @@ import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
+import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'datev_profile.dart';
 import 'e_invoice_identity.dart';
@@ -93,6 +94,7 @@ extension GermanAccountingExports on AccountingExportRun {
           return AppSnack.error(
             context,
             l10n.datevBlocked(datevProblemsText(l10n, package.problems)),
+            wayOut: exportWayOut(context, datevFixOf(package.problems, posted), again: askAgain),
           );
         }
         // The vouchers the rows link, named by their Beleglink id.

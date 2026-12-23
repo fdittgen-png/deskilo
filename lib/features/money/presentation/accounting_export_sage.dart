@@ -74,6 +74,7 @@ extension SageAccountingExports on AccountingExportRun {
                 ),
               )
             : journal,
+        parties: journal is JournalPosted ? journal.parties : const {},
         save: (content) => save(content, name),
       );
     }
@@ -99,6 +100,7 @@ extension SageAccountingExports on AccountingExportRun {
           ),
         );
       },
+      again: askAgain,
       save: (content) => save(content, name),
     );
   }

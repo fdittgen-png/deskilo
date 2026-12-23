@@ -114,5 +114,10 @@
   "booksFixAccounts": "Konten vervollständigen",
   "journalBlockedDocuments": "Diese Belege konnten nicht gebucht werden: {documents}",
   "journalWithoutIssuer": "{count, plural, one{1 Beleg gehört zu keiner Adresse Ihres Betriebs: {first}. Es wurde nichts geschrieben.} other{{count} Belege gehören zu keiner Adresse Ihres Betriebs, der erste ist {first}. Es wurde nichts geschrieben.}}",
-  "journalNothingPosted": "{count, plural, one{1 Beleg des Jahres ist nicht in den Büchern, darum gibt es keine Datei.} other{{count} Belege des Jahres sind nicht in den Büchern, darum gibt es keine Datei.}}"
+  "journalNothingPosted": "{count, plural, one{1 Beleg des Jahres ist nicht in den Büchern, darum gibt es keine Datei.} other{{count} Belege des Jahres sind nicht in den Büchern, darum gibt es keine Datei.}}",
+  "exportFixSuppliers": "Lieferanten öffnen",
+  "exportFixPurchases": "Einkäufe öffnen",
+  "exportFixCustomers": "Rechnungskunden öffnen",
+  "exportFixPaymentMethods": "Zahlungshinweise öffnen",
+  "exportFixAgain": "Angaben erneut eingeben"
 }

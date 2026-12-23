@@ -22523,6 +22523,26 @@
       }
     }
   },
+  "exportFixAgain": "Enter the details again",
+  "@exportFixAgain": {
+    "description": "Button of a refused accounting export: asks the questions of the export again."
+  },
+  "exportFixCustomers": "Open the billing customers",
+  "@exportFixCustomers": {
+    "description": "Button of a refused accounting export: opens the billing customers."
+  },
+  "exportFixPaymentMethods": "Open the payment instructions",
+  "@exportFixPaymentMethods": {
+    "description": "Button of a refused accounting export: opens the payment instructions, where the bank account is entered."
+  },
+  "exportFixPurchases": "Open the purchases",
+  "@exportFixPurchases": {
+    "description": "Button of a refused accounting export: opens the purchases, where an exchange rate is recorded."
+  },
+  "exportFixSuppliers": "Open the suppliers",
+  "@exportFixSuppliers": {
+    "description": "Button of a refused accounting export: opens the list of suppliers."
+  },
   "exportImportedVia": "{products} {count, plural, one{imports} other{import}} this file: choose “{format}” below.",
   "@exportImportedVia": {
     "description": "#2373 Accounting export sheet: products of the country (Sage 100 France, Sage 50 Germany) that import one of the offered files, and which one to choose.",

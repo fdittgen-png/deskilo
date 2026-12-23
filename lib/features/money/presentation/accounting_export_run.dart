@@ -37,6 +37,7 @@ import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/vat_declaration_providers.dart';
+import 'accounting_export.dart';
 import 'accounting_export_accountant.dart';
 import 'accounting_export_archive.dart';
 import 'accounting_export_bc.dart';
@@ -135,6 +136,15 @@ class AccountingExportRun {
   /// True while the space this run exports is still the selected one.
   bool get stillTheSelectedSpace => ref.read(currentWorkspaceProvider).value?.id == workspace.id;
 
+  /// Asks this export's own questions again after an answer was refused, on
+  /// the books as they are then; only in the space the run began in, since its
+  /// documents are that space's.
+  void askAgain() {
+    if (!context.mounted) return;
+    if (!stillTheSelectedSpace) return AppSnack.error(context, l10n.refusalChangedMeanwhile);
+    unawaited(exportAccountingFile(context, ref, invoices, label: label, format: format));
+  }
+
   /// Gathers the books, asks which format and for its details, and
   /// exports.
   Future<void> start() async {
@@ -157,7 +167,7 @@ class AccountingExportRun {
     context,
     formats: formats,
     refusals: refusals,
-    onFix: (step) => unawaited(context.push(booksStepPath(step))),
+    onFix: (fix) => unawaited(context.push(fix.route!)),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),
         ...importNotices(l10n, country, reference: taxReference)],
   );
@@ -172,6 +182,7 @@ class AccountingExportRun {
     AppSnack.error(
       context,
       l10n.fecMissingSiren,
+      wayOut: exportWayOut(context, ExportFix.legalIdentity),
     );
     return;
   }
@@ -220,7 +231,8 @@ class AccountingExportRun {
           .check(workspaceId: workspace.id, year: year, invoices: invoices, profiles: profiles);
       if (!context.mounted) return const {};
       return formatRefusals(formats, journalRefusalOf(context, journal),
-          country: country, hasLocalBook: localBookOf(profiles, year) != null);
+          country: country, hasLocalBook: localBookOf(profiles, year) != null,
+          opens: (fix) => openExportFix(context, fix));
     } on Exception catch (e, st) {
       TraceLogger.instance.warn('money', 'export check failed', error: e, stackTrace: st);
       return const {};

@@ -17004,6 +17004,21 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get exportFixAgain => 'Inserire di nuovo i dati';
+
+  @override
+  String get exportFixCustomers => 'Aprire i clienti fatturati';
+
+  @override
+  String get exportFixPaymentMethods => 'Aprire le istruzioni di pagamento';
+
+  @override
+  String get exportFixPurchases => 'Aprire gli acquisti';
+
+  @override
+  String get exportFixSuppliers => 'Aprire i fornitori';
+
+  @override
   String exportImportedVia(String products, int count, String format) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

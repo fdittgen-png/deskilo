@@ -26155,6 +26155,36 @@ abstract class AppLocalizations {
   /// **'Denmark: the law requires a registered digital bookkeeping system, and DesKilo is not one. Deliver your invoices to a registered system ({systems}) or hand your accountant the SAF-T DK standard export it makes. No file here meets that duty by itself.'**
   String exportDenmarkRegisteredSystem(String systems);
 
+  /// Button of a refused accounting export: asks the questions of the export again.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details again'**
+  String get exportFixAgain;
+
+  /// Button of a refused accounting export: opens the billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the billing customers'**
+  String get exportFixCustomers;
+
+  /// Button of a refused accounting export: opens the payment instructions, where the bank account is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment instructions'**
+  String get exportFixPaymentMethods;
+
+  /// Button of a refused accounting export: opens the purchases, where an exchange rate is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the purchases'**
+  String get exportFixPurchases;
+
+  /// Button of a refused accounting export: opens the list of suppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the suppliers'**
+  String get exportFixSuppliers;
+
   /// #2373 Accounting export sheet: products of the country (Sage 100 France, Sage 50 Germany) that import one of the offered files, and which one to choose.
   ///
   /// In en, this message translates to:

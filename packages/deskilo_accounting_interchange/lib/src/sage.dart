@@ -130,7 +130,8 @@ class SageAccounts {
 
 /// The column widths Sage 50's import takes (its audit-trail template).
 const int _sageNominalLength = 8;
-@visibleForTesting
+
+/// The longest reference Sage 50 takes.
 const int sageReferenceLength = 30;
 const int _sageDetailsLength = 60;
 

@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
@@ -55,6 +56,7 @@ class BookExportStep extends ConsumerWidget {
       journalRefusalOf(context, ref.watch(bookYearCheckProvider(workspaceId)).settled),
       country: country,
       hasLocalBook: localBookOf(ref.watch(bookProfilesProvider).settled!, year) != null,
+      opens: (fix) => openExportFix(context, fix),
     );
     return ListView(
       children: [
@@ -63,7 +65,11 @@ class BookExportStep extends ConsumerWidget {
           AccountingFormatTile(
             format: f,
             refusal: refusals[f.id],
-            onFix: onFix,
+            // a step of this page is chosen here; any other place is a page of its own
+            onFix: (fix) => switch (fix.step) {
+              final step? => onFix(step),
+              null => unawaited(context.push(fix.route!)),
+            },
             onChosen: () => unawaited(exportAccountingFile(context, ref, invoices, label: '$year', format: f)),
           ),
       ],
