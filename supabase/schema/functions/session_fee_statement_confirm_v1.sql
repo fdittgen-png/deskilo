@@ -65,8 +65,8 @@ begin
     d.id := public.session_fee_document_make(t);
     t.document_origin := 'generated';
   end if;
-  update public.session_fee_lines l set member_id = p.member_id
-    from public.session_practitioners p where l.statement_id = t.id and p.id = l.practitioner_id and p.member_id is not null;
+  update public.session_fee_lines l set member_id = p.member_id, owner_known = p.had_account
+    from public.session_practitioners p where l.statement_id = t.id and p.id = l.practitioner_id;
   update public.session_fee_statements x
      set state = 'confirmed', confirmed_at = now(), confirmed_by = v_me, document_id = d.id, document_origin = t.document_origin,
          accepted_difference_minor = nullif(v_difference, 0), revision = x.revision + 1
