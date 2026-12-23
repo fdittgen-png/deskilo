@@ -28,12 +28,12 @@ String _inSentence(AppLocalizations l10n, List<String> names) => names.length < 
     ? names.join()
     : l10n.businessKindListAnd(names.take(names.length - 1).join(', '), names.last);
 
-/// The lists of the kind sheet for [choice]; [onChanged] runs after a press on a box.
+/// The lists of the kind sheet for [choice]; [refresh] runs after a press on a box.
 class BusinessKindLists extends StatelessWidget {
-  const BusinessKindLists({required this.choice, required this.onChanged, super.key});
+  const BusinessKindLists({required this.choice, required this.refresh, super.key});
 
   final BusinessKindChoice choice;
-  final VoidCallback onChanged;
+  final VoidCallback refresh;
 
   /// The least width of a column, before the person's text size.
   static const double _columnWidth = 240;
@@ -41,7 +41,7 @@ class BusinessKindLists extends StatelessWidget {
   /// Presses the box of [f] with [toggle], and draws the sheet again.
   void _pressed(void Function(WorkspaceFeature) toggle, WorkspaceFeature f) {
     toggle(f);
-    onChanged();
+    refresh();
   }
 
   /// What the last press moved besides its own box.
@@ -70,14 +70,14 @@ class BusinessKindLists extends StatelessWidget {
       title: l10n.businessKindComesOn,
       features: choice.comesOn,
       ticked: choice.comes,
-      onPressed: (f) => _pressed(choice.toggleComing, f),
+      toggle: (f) => _pressed(choice.toggleComing, f),
     );
     final off = _FeatureList(
       id: 'off',
       title: l10n.businessKindGoesOff,
       features: choice.goesOff,
       ticked: choice.goes,
-      onPressed: (f) => _pressed(choice.toggleGoing, f),
+      toggle: (f) => _pressed(choice.toggleGoing, f),
     );
     final lists = [
       if (on.features.isNotEmpty) on,
@@ -88,7 +88,7 @@ class BusinessKindLists extends StatelessWidget {
       title: l10n.businessKindConsentTitle,
       features: asks,
       ticked: choice.comes,
-      onPressed: (f) => _pressed(choice.toggleComing, f),
+      toggle: (f) => _pressed(choice.toggleComing, f),
       nameOf: (f) => l10n.featureOptInStage(
         featureName(l10n, f),
         featureMaturityLabel(l10n, featureAssessmentOf(f).maturity),
@@ -155,7 +155,7 @@ class _FeatureList extends StatelessWidget {
     required this.title,
     required this.features,
     required this.ticked,
-    required this.onPressed,
+    required this.toggle,
     this.nameOf,
   });
 
@@ -164,7 +164,7 @@ class _FeatureList extends StatelessWidget {
   final String title;
   final List<WorkspaceFeature> features;
   final bool Function(WorkspaceFeature) ticked;
-  final void Function(WorkspaceFeature) onPressed;
+  final void Function(WorkspaceFeature) toggle;
 
   /// The words of a box, when they are more than the function's name.
   final String Function(WorkspaceFeature)? nameOf;
@@ -182,7 +182,7 @@ class _FeatureList extends StatelessWidget {
           controlAffinity: ListTileControlAffinity.leading,
           contentPadding: EdgeInsets.zero,
           title: Text(nameOf?.call(f) ?? featureName(context.l10n, f)),
-          onChanged: (_) => onPressed(f),
+          onChanged: (_) => toggle(f),
         ),
     ],
   );

@@ -4850,7 +4850,8 @@ Sie möchten eine einzelne Funktion ein- oder ausschalten.
 - Schalten Sie eine Funktion ein, erscheint jeder Teil von ihr: der Tab, die Schaltfläche, der Link. Schalten Sie sie aus, bleibt nichts davon übrig, nicht einmal ein gespeicherter Link.
 - Eine Funktion, die eine andere braucht, steht darunter mit **Benötigt** und sagt „Wartet auf die Funktion darüber“, solange die übergeordnete aus ist. Ihre eigene Wahl bleibt erhalten.
 - Eine Funktion einzuschalten kann auch einschalten, was sie braucht. Die App sagt es Ihnen.
-- Eine Funktion, die noch nicht als stabil geprüft ist, fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen.
+- Eine Funktion in **Alpha** fragt zuerst nach Ihrer Bestätigung: Sie kann sich ändern und hat bekannte Grenzen. Eine Funktion in **Beta** trägt ein kleines Zeichen und geht sofort an.
+- Um mehrere auf einmal einzuschalten, tippen Sie auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Alle gehen in einem Schritt an, mit dem, was sie brauchen, oder keine.
 - Was bereits geschehen ist, bleibt geschehen. Eine Rechnung, die bei eingeschalteter Funktion ausgestellt wurde, behält ihren Inhalt.
 
 **Siehe auch:** [Ganze Prozesse ein- oder ausschalten](#ganze-prozesse-ein--oder-ausschalten)
@@ -4868,19 +4869,19 @@ Sie führen ein Studio, eine Praxis oder einen Salon statt eines Coworking-Space
 
 1. Öffnen Sie [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings).
 2. Tippen Sie auf **Was für ein Unternehmen ist es?**, wählen Sie eine Art und kreuzen Sie darunter weitere Arten an, wenn das Unternehmen mehreres ist (optional).
-3. Lesen Sie, was sie **Schaltet ein** und **Schaltet aus**, und tippen Sie auf **Speichern**.
+3. Lesen Sie die Listen **Kommt dazu** und **Fällt weg**, nehmen Sie das Kreuz weg, wo Sie etwas nicht möchten, und tippen Sie auf **Das nehmen**.
 
 **Gut zu wissen**
 
 - Jede Art erhält, was ihr erster Tag braucht: Leistungen mit Kategorien und Preisen, **Rechnungskunden**, Monatsrechnungen und **Einzelrechnungen**, **Gutschriften zu Rechnungen**, **USt-Verwaltung**, **Einkäufe** und **Vorräte aus Ausgaben**. **Studio**, **Praxis**, **Salon** und **Dienstleistungsunternehmen** erhalten außerdem Online-Zahlung, Nachrichten und eine öffentliche Seite.
 - Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](#kurse)) und mit **Termine** eine freie Zeit ([Termine](#termin-buchen)); Sie können auch für einen Kunden buchen ([Für einen Kunden buchen](#für-einen-kunden-buchen)). Mit **Sitzungskarten** verkaufen Sie Mehrfachkarten, Probestunden und Einzeltermine mit ihrer Rechnung ([Karten und Mitgliedschaften](#karten-und-mitgliedschaften)).
-- Eine Art ohne Plätze schaltet alles rund um Plätze aus — Sitzplätze, Raumplan, Kiosk, Räume. **Alle anzeigen** listet jede Funktion.
+- Eine Art ohne Plätze schaltet alles rund um Plätze aus — Sitzplätze, Raumplan, Kiosk, Räume. Was bleibt, steht unter **Bleibt an**.
 - Nichts ändert sich vor **Speichern**; **Abbrechen** lässt alles, wie es ist. Eine spätere Wahl schlägt erneut vor und schaltet nie stillschweigend um.
 - Eine noch nicht stabile Funktion wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst später unter **Funktionen**.
 - Coworking schlägt seine Plätze vor, und Plätze auszuschalten löscht nichts: Schalten Sie sie wieder ein, und Raumplan und Buchungen sind zurück.
 
 - **Freiberufler** ist für eine Person, die Kunden Dienstleistungen verkauft: Orte bleiben ausgeschaltet, eingeschaltet werden Rechnungen, Rechnungskunden, Angebote und Einkäufe, nie ein Anbieter, Nachrichten oder eine öffentliche Seite.
-- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen oder Späti: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
+- **Laden** ist für einen Betrieb, der Ware einkauft, lagert und verkauft. Er lässt die Platzbuchung aus und schlägt das Lager vor (Wareneingang, Ausbuchen, Chargen nach Datum, Meldebestände), Leistungen als Katalog, Einkäufe und Bestellungen. Außerdem wählen Sie die **Art des Ladens** – Lebensmittelgeschäft, Bäckerei, Metzgerei, Blumenladen, Späti, Großhandel oder anderer Laden: Sie ändert Wörter und Beispiele, nie das Verhalten der App. Wenn Sie nach Gewicht verkaufen, schalten Sie in den Lagereinstellungen **Ware wird nach Gewicht verkauft** ein; ein neuer Artikel wird dann in Kilogramm vorgeschlagen. Die Kasse (**Kassenbelege**, **Kassensitzungen und Tagesabschluss**) wird jedem Laden vorgeschlagen und in Frankreich, Deutschland und Spanien eingeschaltet, den Ländern, für die die App eine Kasse hat; RFID-Tags werden angeboten, nie vorgeschlagen.
 - Me nennt die Art, die jedes Ihrer Geschäfte gewählt hat, neben Land und Währung.
 
 **Siehe auch:** [Funktionen](#ganze-prozesse-ein--oder-ausschalten)

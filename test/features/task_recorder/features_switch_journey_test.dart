@@ -74,7 +74,7 @@ void main() {
     final p = await _pump(tester, record: true);
     await tester.tap(find.text('Accessory supplements'));
     await tester.pumpAndSettle();
-    // #2519 — every shipped feature is beta: switching one ON asks first.
+    // a beta feature comes on at once; an alpha one would ask first
     await acceptOptInIfAsked(tester);
     final r = (await p.c.read(recorderControllerProvider).stop())!;
     final attempt = r.steps.firstWhere(
@@ -108,7 +108,7 @@ void main() {
     final p = await _pump(tester, record: false);
     await tester.tap(find.text('Accessory supplements'));
     await tester.pumpAndSettle();
-    // #2519 — every shipped feature is beta: switching one ON asks first.
+    // a beta feature comes on at once; an alpha one would ask first
     await acceptOptInIfAsked(tester);
     expect(p.ws.workspaces.single.featureFlags['accessorySupplements'], isTrue);
     expect(p.c.read(recorderControllerProvider).state, RecorderState.idle);

@@ -165,15 +165,15 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 *Qué pregunta la aplicación*
 
-1. Accione el interruptor de una función **Alfa** o **Beta**.
+1. Accione el interruptor de una función **Alfa**.
 2. La aplicación pregunta **¿Activar una función experimental?** y dice: «Aún no evaluada como estable: … Puede cambiar y tiene límites conocidos. Actívela solo si este espacio lo acepta.»
 3. Nombra la fase de cada función y las funciones que se activarían con ella por ser necesarias.
 4. Toque **Activar** para aceptar, o **Cancelar**: no se escribe nada.
 
 **Conviene saber**
 
-- Las funciones **Sin evaluar** no preguntan. Solo preguntan **Alfa** y **Beta**.
-- La pregunta se hace con un solo interruptor. Un **Activar** de un proceso entero muestra lo que va a activar, pero no hace esta pregunta: active las funciones **Beta** una a una.
+- Solo preguntan las funciones **Alfa**. Las funciones **Beta** llevan una pequeña marca junto a su nombre y se activan enseguida.
+- Para activar varias funciones de una vez, pulse **Activar juntas** en la página Funciones, márquelas y pulse **Activar**. Lo que necesitan se activa con ellas. Si alguien cambió las funciones entretanto, no se activa nada y la aplicación lo dice.
 - Entre las funciones Beta en el momento de escribir esto figuran **Facturas**, **Pagos en línea**, **Gestión del IVA**, **Bonos**, **Gastos compartidos**, **Registros de uso**, **Políticas de reserva**, **Reserva en serie**, **Guarda de reserva**, **Solicitudes de eliminación de reservas**, **Finanzas en cuatro vistas**, **Suministros desde gastos**, **Validadores por rol o persona**, **Validaciones encadenadas**, **Entrada/salida automática al final del día**, **Exportación de datos (Excel)**, **Entrega de facturas al cliente** y el espacio de demostración. Lea los límites de cada función con **Más** antes de apoyarse en ella para el dinero.
 - Varias de ellas son Esenciales y ya están activadas en un espacio nuevo. Arrancan activadas sin la pregunta; solo aparece cuando usted vuelve a activar una.
 - **Madurez** limita la lista a una fase, lo que permite ver rápidamente todo lo experimental que su espacio ya utiliza.

@@ -907,6 +907,7 @@ const Set<String> uiKeys = {
   'business-kind-beta',
   'business-kind-columns',
   'business-kind-effect',
+  'business-kind-group',
   'business-kind-hides-never-deletes',
   'business-kind-keep-places',
   'business-kind-no-change',

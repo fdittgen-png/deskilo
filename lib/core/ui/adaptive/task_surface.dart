@@ -107,8 +107,10 @@ int _tasksOnScreen = 0;
 final ValueNotifier<bool> taskShown = ValueNotifier(false);
 
 /// Tells [taskShown] after the frame that opened or closed a task.
-void _tellTaskShown() =>
-    WidgetsBinding.instance.addPostFrameCallback((_) => taskShown.value = taskOnScreen);
+void _tellTaskShown() => WidgetsBinding.instance
+  ..addPostFrameCallback((_) => taskShown.value = taskOnScreen)
+  // a closed task is disposed of after its last frame: without a new one nobody would hear of it
+  ..ensureVisualUpdate();
 
 /// Moves on each time a task has been drawn or has ended: two requests made on
 /// the same turn are one request repeated.

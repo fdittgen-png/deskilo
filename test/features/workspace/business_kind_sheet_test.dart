@@ -297,6 +297,18 @@ void main() {
     });
   }
 
+  for (final width in [390.0, 1440.0]) {
+    testWidgets('at ${width.toInt()} px every control of the sheet is large enough for a finger', (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _open(tester);
+      await tester.tap(find.byKey(const ValueKey('business-kind-shop')));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    });
+  }
+
   testWidgets('Freelancer is offered between Salon and Service; it switches '
       'the places off and saves as its own kind', (tester) async {
     final (kinds, workspace) = await _open(tester);

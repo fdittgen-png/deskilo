@@ -165,15 +165,15 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 *Was die App fragt*
 
-1. Legen Sie den Schalter einer Funktion mit **Alpha** oder **Beta** um.
+1. Legen Sie den Schalter einer Funktion mit **Alpha** um.
 2. Die App fragt **Experimentelle Funktion einschalten?** und sagt: „Noch nicht als stabil bewertet: … Sie kann sich ändern und hat bekannte Grenzen. Nur einschalten, wenn dieser Space das akzeptiert.“
 3. Sie nennt die Stufe jeder Funktion und die Funktionen, die mit eingeschaltet würden, weil sie gebraucht werden.
 4. Tippen Sie zum Akzeptieren auf **Einschalten** oder auf **Abbrechen**: Dann wird nichts gespeichert.
 
 **Gut zu wissen**
 
-- Funktionen mit **Nicht bewertet** fragen nicht. Nur **Alpha** und **Beta** fragen.
-- Die Frage kommt bei einem einzelnen Schalter. Ein **Einschalten** für einen ganzen Prozess zeigt, was es einschalten wird, stellt diese Frage aber nicht: Schalten Sie **Beta**-Funktionen einzeln ein.
+- Nur Funktionen mit **Alpha** fragen. Funktionen mit **Beta** tragen ein kleines Zeichen neben dem Namen und gehen sofort an.
+- Um mehrere Funktionen auf einmal einzuschalten, tippen Sie auf der Seite Funktionen auf **Zusammen einschalten**, kreuzen sie an und tippen auf **Einschalten**. Was sie brauchen, kommt mit. Hat inzwischen jemand die Funktionen geändert, wird nichts umgeschaltet, und die App sagt es.
 - Zu den Beta-Funktionen gehören zum Zeitpunkt dieses Textes **Rechnungen**, **Online-Zahlungen**, **USt-Verwaltung**, **Mehrfachkarten**, **Gemeinsame Ausgaben**, **Nutzungssätze**, **Buchungsregeln**, **Serienbuchung**, **Buchungsprüfung**, **Lösch-Anträge für Buchungen**, **Finanzen in vier Ansichten**, **Vorräte aus Ausgaben**, **Prüfer nach Rolle oder Person**, **Verkettete Freigaben**, **Auto-Check-in/-out am Tagesende**, **Datenexport (Excel)**, **E-Rechnungszustellung an Kunden** und **Der Demobereich**. Lesen Sie die Grenzen jeder Funktion mit **Mehr**, bevor Sie sich bei Geld darauf verlassen.
 - Einige davon gehören zum Kern und sind in einem neuen Space schon an. Sie starten ohne die Frage eingeschaltet; sie erscheint erst, wenn Sie eine davon wieder einschalten.
 - **Reife** grenzt die Liste auf eine Stufe ein; so sehen Sie schnell alles Experimentelle, das Ihr Space schon nutzt.

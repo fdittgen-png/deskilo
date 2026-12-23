@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/business_kind_repository.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
@@ -30,7 +31,7 @@ SupabaseBusinessKindRepository _server(List<Map<String, Object?>> sent, {require
         return http.Response(
           jsonEncode(known
               ? {'kind_stage': 'applied', 'flags_stage': 'none'}
-              : {'code': 'PGRST202', 'message': 'Could not find the function', 'details': null, 'hint': null}),
+              : {'code': PgCode.pgrstFunctionNotFound, 'message': 'Could not find the function', 'details': null, 'hint': null}),
           known ? 200 : 404,
           headers: {'content-type': 'application/json; charset=utf-8'},
           request: request,
@@ -38,9 +39,18 @@ SupabaseBusinessKindRepository _server(List<Map<String, Object?>> sent, {require
       })),
     );
 
+/// The settings of a business that does not edit them itself: the server refuses each.
+class _ClosedSettings extends FakeSettingsRepository {
+  _ClosedSettings() : super(const []);
+
+  @override
+  Future<void> setValue({String? workspaceId, required String key, required Object value, String note = ''}) =>
+      throw const FormatException('configurable settings are switched off for this workspace');
+}
+
 /// Says yes to a shop of the type [shopType] through [kinds].
 Future<BusinessKindOutcome> _save(BusinessKindRepository kinds, {String? shopType}) =>
-    BusinessKindCommands(kinds, FakeWorkspaceRepository.withWorkspace(), FakeSettingsRepository(const [])).save(
+    BusinessKindCommands(kinds, FakeWorkspaceRepository.withWorkspace(), _ClosedSettings()).save(
       'ws-1',
       moreKinds: const [],
       flags: const {},
@@ -81,7 +91,7 @@ void main() {
         for (final row in jsonDecode(File('assets/instance/settings_registry.json').readAsStringSync()) as List)
           SettingDefinition.fromJson(row as Map<String, Object?>),
       ]);
-      demo = DemoBusinessKindRepository(settings, workspaces);
+      demo = DemoBusinessKindRepository(settings, workspaces.setFeatureFlags);
     });
 
     Future<BusinessKindApplied> apply(String request, {Map<String, bool> expected = const {}, String type = 'bakery'}) =>

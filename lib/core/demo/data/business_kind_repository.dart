@@ -4,11 +4,9 @@
 // (business_kind_profiles.g.dart). The kind is kept in the Demo's settings, as the server keeps it in the registry.
 import '../../../features/workspace/domain/business_kind.dart';
 import '../../../features/workspace/domain/business_profile.dart';
-import '../../../features/workspace/domain/feature_flags_write.dart';
-import '../../../features/workspace/domain/workspace_repository.dart';
 import '../../settings/settings.dart';
-import '../../trace/trace_logger.dart';
 import 'business_kind_profiles.g.dart';
+import 'fake_workspace_lifecycle.dart';
 
 /// Where each kind stands in the list an owner chooses from.
 const _sortOrders = {
@@ -32,12 +30,12 @@ Map<String, bool> demoKindProfile(String code) => businessKindProfiles[code]!;
 
 /// The kinds of business in the Demo: read from the generated profiles, chosen into the Demo's settings.
 class DemoBusinessKindRepository implements BusinessKindRepository {
-  DemoBusinessKindRepository(this._settings, this._workspaces);
+  DemoBusinessKindRepository(this._settings, this._setSwitches);
 
   final SettingsStore _settings;
 
-  /// Where the Demo keeps the switches of a business.
-  final WorkspaceRepository _workspaces;
+  /// Writes the switches of a business where the Demo keeps them.
+  final DemoSwitchWrite _setSwitches;
 
   /// What each request was answered: the same request again gets it and writes nothing.
   final Map<String, BusinessKindApplied> _answered = {};
@@ -85,10 +83,7 @@ class DemoBusinessKindRepository implements BusinessKindRepository {
     Map<String, bool> expected,
     String? shopType,
   ) async {
-    try {
-      if (flags.isNotEmpty) await _workspaces.setFeatureFlags(workspaceId, flags, expected: expected);
-    } on FeatureFlagsConflict catch (e, st) {
-      TraceLogger.instance.log(TraceLevel.debug, 'demo', 'the switches moved: the kind is refused with them', error: e, stackTrace: st);
+    if (flags.isNotEmpty && !await demoSwitchesWritten(() => _setSwitches(workspaceId, flags, expected: expected))) {
       return BusinessKindApplied(
         kindStage: ApplyStage.refused.wire,
         flagsStage: ApplyStage.refused.wire,

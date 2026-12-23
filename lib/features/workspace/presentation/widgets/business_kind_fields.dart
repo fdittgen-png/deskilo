@@ -37,6 +37,7 @@ List<Widget> businessKindFields(AppLocalizations l10n, BusinessKindChoice choice
     explicitChildNodes: true,
     label: l10n.businessKindTitle,
     child: RadioGroup<String>(
+      key: const ValueKey('business-kind-group'),
       groupValue: choice.kind,
       onChanged: (code) {
         if (code == null || code == choice.kind) return;
@@ -99,5 +100,5 @@ List<Widget> businessKindFields(AppLocalizations l10n, BusinessKindChoice choice
     ),
     Text(l10n.businessKindHidesNeverDeletes, key: const ValueKey('business-kind-hides-never-deletes')),
   ],
-  BusinessKindLists(choice: choice, onChanged: refresh),
+  BusinessKindLists(choice: choice, refresh: refresh),
 ];

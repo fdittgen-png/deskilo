@@ -55,7 +55,10 @@ Future<void> switchWorkspaceFeature(
     needsOptIn: (f) => featureNeedsOptIn(f, assessments: assessments),
   );
   final the = (feature: feature, value: value, enabled: enabled, assessments: assessments);
-  if (!await _asked(context, plan, the, onDeclined: () => recordTaskStep(ref, RecorderActions.declineOptIn))) {
+  // Without a question nothing is awaited: the attempt has to be noted before the recorder looks whether the tap
+  // was already told by its own screen, or the same press stands twice in the recording.
+  if (_asks(plan, enabled) &&
+      !await _asked(context, plan, the, onDeclined: () => recordTaskStep(ref, RecorderActions.declineOptIn))) {
     return;
   }
   if (!context.mounted) return;
@@ -129,18 +132,25 @@ Future<void> switchWorkspaceFeature(
     return;
   }
   recorded?.resolve(RecorderOutcomes.settingSaved);
-  // Naming what else came on: a cascade nobody sees is a surprise the
-  // next time they read the list.
-  if (value && plan.alsoOn.isNotEmpty && context.mounted) {
-    AppSnack.info(
-      context,
-      l10n.featureAlsoEnabled(
-            plan.alsoOn.map((f) => featureName(l10n, f)).join(', '),
-          ),
-      replace: true,
-    );
-  }
+  if (context.mounted) _tellAlsoOn(context, plan);
 }
+
+/// Names what else came on with [plan]: a cascade nobody sees is a surprise the next time they read the list.
+void _tellAlsoOn(BuildContext context, FeatureSwitchPlan plan) {
+  if (!plan.value || plan.alsoOn.isEmpty) return;
+  final l10n = context.l10n;
+  AppSnack.info(
+    context,
+    l10n.featureAlsoEnabled(plan.alsoOn.map((f) => featureName(l10n, f)).join(', ')),
+    replace: true,
+  );
+}
+
+/// The switched-on features of [enabled] that need [feature] and wait once it is off.
+List<WorkspaceFeature> _waitingOn(WorkspaceFeature feature, Set<WorkspaceFeature> enabled) => [
+      for (final f in dependentFeatures(feature))
+        if (enabled.contains(f)) f,
+    ];
 
 /// #4876 -- before [feature] goes off, the switched-on features that need it
 /// are named, and the owner decides; true when nothing waits or they confirm.
@@ -149,10 +159,7 @@ Future<bool> _confirmWaiting(
   WorkspaceFeature feature,
   Set<WorkspaceFeature> enabled,
 ) async {
-  final waiting = [
-    for (final f in dependentFeatures(feature))
-      if (enabled.contains(f)) f,
-  ];
+  final waiting = _waitingOn(feature, enabled);
   if (waiting.isEmpty) return true;
   final l10n = context.l10n;
   final names = waiting.map((f) => featureName(l10n, f)).join(', ');
@@ -178,6 +185,10 @@ Future<bool> _confirmWaiting(
   );
   return yes ?? false;
 }
+
+/// Whether the switch of [plan] over [enabled] has a question to ask at all.
+bool _asks(FeatureSwitchPlan plan, Set<WorkspaceFeature> enabled) =>
+    plan.needsConsent.isNotEmpty || (!plan.value && _waitingOn(plan.feature, enabled).isNotEmpty);
 
 /// The questions a switch asks before it writes: #4876 the switched-on features that wait when it goes off, and
 /// #1851 B the experimental features that need a yes when it goes on. True when the person said yes to each;

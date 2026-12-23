@@ -80,13 +80,14 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 
 1. Abra [Espacio](https://fdittgen-png.github.io/deskilo/#/workspace-settings), o dé el primer paso de la guía de configuración.
 2. Pulse **¿Qué tipo de negocio es?** y elija un tipo. Si el negocio es varias cosas, marque otros tipos en **También es… (opcional)**.
-3. Lea lo que **Activa** y **Desactiva** y pulse **Guardar**. **Mostrar todo** lista todas las funciones.
+3. Lea las dos listas, **Se activa** y **Se desactiva**. Todas las líneas están marcadas: desmarque lo que no quiera. Lo que una línea necesita, o lo que cae con ella, se indica debajo. Una **Tienda** elige aquí también su tipo. Después pulse **Usar esto**.
 
 **Conviene saber**
 
-- Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
+- Nada cambia hasta **Usar esto**; entonces el tipo de negocio, el tipo de tienda y las funciones se guardan juntos. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - **Espacio de coworking** propone sus plazas y lo que necesita su primer día. Lo que un negocio ya tiene no se propone de nuevo.
-- Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
+- La mayoría de las funciones están en **Beta**. La aplicación lo dice una vez encima de la lista y no pregunta más; solo una función **Alfa** tiene su propia casilla, que marca usted.
+- Lo que su país todavía no tiene se indica antes de que acepte: una caja que falta o facturas que esperan el canal nacional. Lo que conserva figura en **Sigue activado**.
 - Cada tipo obtiene lo que necesita su primer día: servicios con categorías y precios, **Clientes facturados**, facturas del mes y **Facturas independientes**, **Facturas rectificativas**, **Gestión del IVA**, **Compras** y **Suministros desde gastos**. **Estudio**, **Consulta**, **Salón** y **Empresa de servicios** obtienen además pago en línea, mensajes y una página pública.
 - **Estudio**, **Consulta** y **Salón** proponen además **Clases y citas**, **Bonos de sesiones**, **Citas** y **Avisos de sesión**; un estudio, también **Clases bajo solicitud** y **Reservas de salas**. Un estudio ofrece sus servicios primero como clases, una consulta o un salón como citas ([Ofrecido como sesión](Guia-de-usuario#ofrecido-como-sesión)).
 - Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)), cursos completos, cada uno con su título, su número de sesiones y su precio ([Un curso en el horario](Guia-de-usuario#un-curso-en-el-horario)), y, con **Citas**, una hora libre ([Citas](Guia-de-usuario#reservar-una-cita)); también puede reservar para un cliente ([Reservar para un cliente](Guia-de-usuario#reservar-para-un-cliente)). Con **Bonos de sesiones**, vende bonos, pruebas y sesiones sueltas con su factura ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)).
@@ -135,7 +136,7 @@ Quiere ver una configuración entera para un negocio sin plazas, desde el tipo h
 
 **Pasos**
 
-1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Guardar**.
+1. **¿Qué tipo de negocio es?** Elija **Consulta**. La propuesta desactiva las plazas y deja activadas la facturación, el pago en línea, los mensajes y la página pública. Pulse **Usar esto**.
 2. **Nombre, país y zona horaria.** Llámela *Lindner Beratung*, país Alemania, moneda EUR, zona horaria Europe/Berlin (véase [País, moneda, zona horaria e idioma](#país-moneda-zona-horaria-e-idioma)).
 3. **Horario de apertura** y **Qué pueden hacer los miembros.** Los clientes de la consulta son sus miembros: fije los días de apertura y lo que un cliente ve de su propia cuenta. No hay un paso **Puestos en el plano**.
 4. **Servicios.** Liste lo que vende la consulta, cada uno con nombre, precio y tipo de IVA (véase [Un servicio](Guia-de-usuario#un-servicio)). No hay un paso **Precios y planes**: un servicio tiene su propio precio.
@@ -192,7 +193,7 @@ Usted quiere ver el conjunto antes de elegir nada. DesKilo agrupa sus funciones 
 
 - Un espacio nuevo arranca con un conjunto sensato de funciones activadas; no tiene que decidir una por una. Desactivar una función solo detiene lo nuevo y no borra nada.
 - Una función que depende de otra la activa consigo, y la pantalla indica qué se ha activado. Véase [Un interruptor de función](Guia-de-usuario#un-interruptor-de-función).
-- Las funciones marcadas como alfa o beta piden su consentimiento al activarlas.
+- Las funciones marcadas como alfa piden su consentimiento al activarlas. Las funciones en beta llevan una pequeña marca y no preguntan nada.
 
 **Véase también:** [Activar y desactivar funciones](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 
@@ -674,15 +675,15 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 *Qué pregunta la aplicación*
 
-1. Accione el interruptor de una función **Alfa** o **Beta**.
+1. Accione el interruptor de una función **Alfa**.
 2. La aplicación pregunta **¿Activar una función experimental?** y dice: «Aún no evaluada como estable: … Puede cambiar y tiene límites conocidos. Actívela solo si este espacio lo acepta.»
 3. Nombra la fase de cada función y las funciones que se activarían con ella por ser necesarias.
 4. Toque **Activar** para aceptar, o **Cancelar**: no se escribe nada.
 
 **Conviene saber**
 
-- Las funciones **Sin evaluar** no preguntan. Solo preguntan **Alfa** y **Beta**.
-- La pregunta se hace con un solo interruptor. Un **Activar** de un proceso entero muestra lo que va a activar, pero no hace esta pregunta: active las funciones **Beta** una a una.
+- Solo preguntan las funciones **Alfa**. Las funciones **Beta** llevan una pequeña marca junto a su nombre y se activan enseguida.
+- Para activar varias funciones de una vez, pulse **Activar juntas** en la página Funciones, márquelas y pulse **Activar**. Lo que necesitan se activa con ellas. Si alguien cambió las funciones entretanto, no se activa nada y la aplicación lo dice.
 - Entre las funciones Beta en el momento de escribir esto figuran **Facturas**, **Pagos en línea**, **Gestión del IVA**, **Bonos**, **Gastos compartidos**, **Registros de uso**, **Políticas de reserva**, **Reserva en serie**, **Guarda de reserva**, **Solicitudes de eliminación de reservas**, **Finanzas en cuatro vistas**, **Suministros desde gastos**, **Validadores por rol o persona**, **Validaciones encadenadas**, **Entrada/salida automática al final del día**, **Exportación de datos (Excel)**, **Entrega de facturas al cliente** y el espacio de demostración. Lea los límites de cada función con **Más** antes de apoyarse en ella para el dinero.
 - Varias de ellas son Esenciales y ya están activadas en un espacio nuevo. Arrancan activadas sin la pregunta; solo aparece cuando usted vuelve a activar una.
 - **Madurez** limita la lista a una fase, lo que permite ver rápidamente todo lo experimental que su espacio ya utiliza.
