@@ -24,14 +24,89 @@ export function stackOf(status) {
 }
 
 /**
+ * Refusals the app counts on in every journey: it asks, the server says no, and the app has its answer for that. Each
+ * names the call and what the server says, so that another refusal of the same call stays a fault. An entry needs the
+ * place in the app that handles it; a refusal that leaves a page empty or shows a message is not one of these.
+ */
+const NOT_A_MEMBER = 'not a member of the workspace';
+const NOT_THE_CONFIGURER = 'only someone who configures this workspace sees how ready it is';
+export const HANDLED = [
+  // Who joined and waits to be let in has the business open and is no member yet. The app then takes the settings that
+  // come with it (BundledFallbackSettingsSource in lib/core/settings/settings.dart); the page says that one waits.
+  { status: 400, path: /\/rpc\/my_settings$/, says: NOT_A_MEMBER },
+  // The page "Reserve" asks for every administrator how far the business is set up. One whose role does not configure it
+  // is refused, and the page leaves the card out (getting_started_card.dart: "a refusal reads as no answer").
+  { status: 400, path: /\/rpc\/workspace_setup_status$/, says: NOT_THE_CONFIGURER },
+  { status: 400, path: /\/rpc\/workspace_readiness$/, says: NOT_THE_CONFIGURER },
+];
+
+/**
  * The faults among what a page met during one step: errors of the page, and server answers from 500 on or from 400 on
- * that the step did not announce. [announced] is a list of {status, path}, the path a regular expression.
+ * that neither the step announced nor the app counts on (HANDLED). [announced] is a list of {status, path, says}: the
+ * path a regular expression, and says, where given, the whole message of the server.
  */
 export function faultsOf({ errors, calls }, announced = []) {
-  const expected = (c) => announced.some((a) => a.status === c.status && a.path.test(c.path));
+  const expected = (c) => [...HANDLED, ...announced]
+    .some((a) => a.status === c.status && a.path.test(c.path) && (a.says == null || a.says === c.says));
   return [
     ...errors,
     ...calls.filter((c) => c.status >= 400 && !(c.status < 500 && expected(c)))
-      .map((c) => c.method + ' ' + c.path + ' answered ' + c.status),
+      .map((c) => c.method + ' ' + c.path + ' answered ' + c.status + (c.says ? ' "' + c.says + '"' : '')),
   ];
+}
+
+/** The message in [body], the answer of the server to a refused call; empty when it holds none. */
+export function messageIn(body) {
+  try { return String(JSON.parse(body).message ?? ''); } catch { return ''; }
+}
+
+/**
+ * What the end of a journey means: whether it turns the run [red], and the [word] and [note] of its line. [failure] is
+ * null or {step, text}; a failure without a step is one of the walk itself. A journey marked with expectedToFail, the
+ * number of an open issue, is red when it passes, so that the mark goes with the fault; with failsAt, the words of a
+ * step, it is also red when another step fails, so that the mark hides nothing else.
+ */
+export function verdictOf({ expectedToFail, failsAt }, failure) {
+  if (!expectedToFail) return failure ? { red: true, word: 'FAIL', note: failure.text } : { red: false, word: 'ok  ', note: '' };
+  const mark = 'issue ' + expectedToFail;
+  if (!failure) return { red: true, word: 'FAIL', note: 'passes, but is marked to fail for ' + mark + ': take the mark off' };
+  if (!failure.step || (failsAt && failsAt !== failure.step)) {
+    return { red: true, word: 'FAIL', note: failure.text + ' (not what ' + mark + ' is about)' };
+  }
+  return { red: false, word: 'open', note: mark + ': ' + failure.text };
+}
+
+/**
+ * The report of a failed journey: the reason, then for each person the words their page showed at that moment and the
+ * [unseen] buttons and fields it held besides, covered or further down.
+ */
+export function failureReport(journey, reason, pages) {
+  const list = (lines) => lines.map((line) => '  ' + line + '\n').join('');
+  const said = pages.map(({ who, words, unseen = [] }) =>
+    '\nThe page of ' + who + ' says:\n' + (list(words) || '  (nothing)\n') + (unseen.length ? 'and holds, not in view:\n' + list(unseen) : ''));
+  return journey + ': ' + reason + '\n' + said.join('');
+}
+
+/**
+ * The words of the app: [arb] is its English file, and the answer is t(key, {name: value}), with the placeholders and
+ * the plural filled in. Without values the words stay as they are written.
+ */
+export function wordsFrom(arb) {
+  return (key, values = {}) => {
+    if (typeof arb[key] !== 'string') throw new Error('the app has no words "' + key + '"');
+    const names = Object.entries(values);
+    if (!names.length) return arb[key];
+    const plural = arb[key].replace(/\{(\w+), plural,((?:\s*(?:=\d+|zero|one|two|few|many|other)\{(?:[^{}]|\{\w+\})*\})+)\s*\}/g, (all, name, forms) => {
+      if (!(name in values)) return all;
+      const said = Object.fromEntries([...forms.matchAll(/(=\d+|\w+)\{((?:[^{}]|\{\w+\})*)\}/g)].map((m) => [m[1], m[2]]));
+      const n = Number(values[name]);
+      return said['=' + n] ?? (n === 1 ? said.one : undefined) ?? said.other;
+    });
+    return names.reduce((s, [k, v]) => s.replaceAll('{' + k + '}', v), plural);
+  };
+}
+
+/** The first words of [words] that no value changes: "open of" in "open of {total} · due {date}". */
+export function fixedWords(words) {
+  return words.split(/\{\w+\}/).map((s) => s.trim()).find((s) => /\p{L}/u.test(s));
 }
