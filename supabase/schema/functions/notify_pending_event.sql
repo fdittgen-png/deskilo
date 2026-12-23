@@ -34,7 +34,7 @@ begin
           body := jsonb_build_object('event_id', new.id),
           timeout_milliseconds := 5000
         );
-      exception when others then
+      exception when undefined_function or invalid_schema_name or raise_exception or invalid_parameter_value then
         null;  -- best-effort: push must never fail the event
       end;
     end if;

@@ -19,10 +19,16 @@ begin
   if v_desk is not null and v_res.rented then
     raise exception 'a rented booking keeps its place' using errcode = 'DKK46';
   end if;
-  -- a validator decides about the booking as it stands: the desk leaves it alone until then, as it does its place
-  if v_desk is not null
-     and exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
-    raise exception 'a booking awaiting a decision keeps its place' using errcode = 'DKK44';
+  -- a validator decides about the booking as it stands: other times would change what they decide on
+  if exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
+    raise exception 'a booking awaiting a decision keeps its place and times' using errcode = 'DKK44';
+  end if;
+  -- a new whole-space booking waits for its validators; growing one would skip them, so more time is a new request
+  if v_res.seat_id is null and num_nonnulls(v_res.desk_id, v_res.office_id, v_res.level_id) > 0
+     and (p_starts_at < v_res.starts_at or p_ends_at > v_res.ends_at)
+     and exists (select 1 from public.validation_policies vp
+                  where vp.workspace_id = v_res.workspace_id and vp.event_type = 'space_reservation') then
+    raise exception 'a whole space that needs an approval does not grow' using errcode = 'DKK45';
   end if;
   -- a whole level is assigned by an owner, or by the desk where the business lets it: the gate of move_reservation
   if v_desk is not null and v_res.level_id is not null

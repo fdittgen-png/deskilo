@@ -18,7 +18,7 @@ end
 $g$;
 create trigger zz_test_google_identity after insert on auth.users
   for each row execute function public.test_google_identity();
-select plan(37);
+select plan(44);
 
 create function pg_temp.u(p text) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-0000005465' || p)::uuid $$;
@@ -236,14 +236,33 @@ select is(pg_temp.moves('a4', '41', '14') || ', ' || pg_temp.times('a4', '41', 9
   'DKK27 not an active member, DKK27 not an active member', 'a person who is not active gets no other place and no more time');
 update public.members set status = 'active' where id = pg_temp.u('b2');
 
-select is(pg_temp.times('a4', '44', 15, 17), 'DKK44 a booking awaiting a decision keeps its place',
+select is(pg_temp.times('a4', '44', 15, 17), 'DKK44 a booking awaiting a decision keeps its place and times',
   'the desk gives one that waits for a decision no new times');
-select is(pg_temp.times('a2', '44', 15, 17), 'changed', 'its holder changes them as before');
+select is(pg_temp.times('a2', '44', 15, 17), 'DKK44 a booking awaiting a decision keeps its place and times',
+  'nor does its holder');
 insert into public.reservations (id, workspace_id, member_id, level_id, starts_at, ends_at, status) values
-  (pg_temp.u('48'), pg_temp.ws(), pg_temp.u('b2'), pg_temp.u('11'), pg_temp.at(20), pg_temp.at(21), 'reserved');
+  (pg_temp.u('48'), pg_temp.ws(), pg_temp.u('b2'), pg_temp.u('11'), pg_temp.at(18), pg_temp.at(21), 'reserved');
 update public.workspaces set feature_flags = feature_flags || '{"levelBooking": true, "adminLevelAssign": false}' where id = pg_temp.ws();
-select is(pg_temp.times('a4', '48', 20, 22), 'DKK35 admins may not assign level reservations here',
+select is(pg_temp.times('a4', '48', 18, 22), 'DKK35 admins may not assign level reservations here',
   'the times of a whole level pass the gate its place passes');
+
+
+-- ── a whole space whose bookings need an approval ───────────────────────────────────────────────────────────────────
+update public.workspaces set feature_flags = feature_flags || '{"adminLevelAssign": true}' where id = pg_temp.ws();
+insert into public.validation_policies (workspace_id, event_type) values (pg_temp.ws(), 'space_reservation')
+on conflict do nothing;
+insert into public.reservations (id, workspace_id, member_id, office_id, starts_at, ends_at, status, checked_in_at) values
+  (pg_temp.u('49'), pg_temp.ws(), pg_temp.u('b3'), pg_temp.u('18'), now() - interval '1 hour', now() + interval '1 hour',
+   'checked_in', now());
+select is(pg_temp.times('a2', '48', 18, 22) || ', ' || pg_temp.times('a4', '48', 17, 21),
+  'DKK45 a whole space that needs an approval does not grow, DKK45 a whole space that needs an approval does not grow',
+  'neither its holder nor the desk makes it longer');
+select is(pg_temp.times('a3', '49', 20, 21), 'DKK45 a whole space that needs an approval does not grow', 'nor one that runs');
+select is(pg_temp.times('a2', '48', 18, 20), 'changed', 'its holder makes it shorter');
+select is(pg_temp.times('a4', '48', 19, 20), 'changed', 'and so does the desk');
+select is(pg_temp.state('48'), '- 19-20 reserved', 'inside the time it had');
+select is(pg_temp.times('a4', '41', 9, 11), 'changed', 'a single seat gets more time as before');
+select is(pg_temp.times('a4', '41', 9, 10), 'changed', 'and less');
 
 -- ── a place the desk may not see ────────────────────────────────────────────────────────────────────────────────────
 -- the desk holds no right over the sites; Ines is the audience of the room in the other building, the desk is not

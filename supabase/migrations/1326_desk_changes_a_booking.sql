@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 -- (no signature an app of the last release calls changes: rental_charges_invoiced_v1 gets one more argument with a
---  default. Such an app goes on offering these acts for a person's own bookings only, and shows a change made by the
+--  default. Such an app shows the refusals DKK44 and DKK45 of update_reservation in its own words for them. It goes on offering these acts for a person's own bookings only, and shows a change made by the
 --  desk as a changed reservation with the name of who changed it.)
 --
 -- Who runs the desk moves any booking of the business and gives it new times.
@@ -12,7 +12,9 @@
 --   * The place, the times and the quota are judged by the holder's rules, as when the desk books for somebody
 --     (admin_create_reservation_for): the holder need not have the right to book, a place hidden from them is unknown,
 --     and so is one hidden from the desk, whatever the times asked for.
---   * A rental stays as rented (DKK46), a started booking keeps its place (DKK43), one that waits for a decision too (DKK44).
+--   * A rental stays as rented (DKK46), a started booking keeps its place (DKK43).
+--   * For everybody: a booking that waits for a decision keeps its place and times (DKK44), and a whole space whose bookings
+--     need an approval gets shorter but does not grow (DKK45): more time is a new request.
 --   * The holder is told once per act: the event names who acted and, in moved_from, the place and the times before.
 --   * rental_charges_invoiced_v1 answers for a list of bookings. Asked that way it also answers the person themselves and
 --     the desk, who read the number of the invoice before they cancel; the desk reads no amount.
@@ -280,10 +282,16 @@ begin
   if v_desk is not null and v_res.rented then
     raise exception 'a rented booking keeps its place' using errcode = 'DKK46';
   end if;
-  -- a validator decides about the booking as it stands: the desk leaves it alone until then, as it does its place
-  if v_desk is not null
-     and exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
-    raise exception 'a booking awaiting a decision keeps its place' using errcode = 'DKK44';
+  -- a validator decides about the booking as it stands: other times would change what they decide on
+  if exists (select 1 from public.events e where e.reservation_id = v_res.id and e.status = 'pending') then
+    raise exception 'a booking awaiting a decision keeps its place and times' using errcode = 'DKK44';
+  end if;
+  -- a new whole-space booking waits for its validators; growing one would skip them, so more time is a new request
+  if v_res.seat_id is null and num_nonnulls(v_res.desk_id, v_res.office_id, v_res.level_id) > 0
+     and (p_starts_at < v_res.starts_at or p_ends_at > v_res.ends_at)
+     and exists (select 1 from public.validation_policies vp
+                  where vp.workspace_id = v_res.workspace_id and vp.event_type = 'space_reservation') then
+    raise exception 'a whole space that needs an approval does not grow' using errcode = 'DKK45';
   end if;
   -- a whole level is assigned by an owner, or by the desk where the business lets it: the gate of move_reservation
   if v_desk is not null and v_res.level_id is not null
@@ -368,7 +376,7 @@ begin
           body := jsonb_build_object('event_id', new.id),
           timeout_milliseconds := 5000
         );
-      exception when others then
+      exception when undefined_function or invalid_schema_name or raise_exception or invalid_parameter_value then
         null;  -- best-effort: push must never fail the event
       end;
     end if;
@@ -466,5 +474,11 @@ begin
   return public.mcp_reservation_outcome('completed', v);
 end;
 $function$;
+
+-- ── what is restated keeps who may run it ───────────────────────────────────────────────────────────────────────────
+revoke execute on function public.move_reservation(uuid, uuid, uuid, uuid, uuid, uuid, timestamp with time zone, timestamp with time zone) from public, anon;
+revoke execute on function public.update_reservation(uuid, timestamp with time zone, timestamp with time zone) from public, anon;
+revoke execute on function public.notify_pending_event() from public, anon, authenticated;
+revoke execute on function public.mcp_op_cancel_reservation(public.mcp_call_context, jsonb) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1326);
