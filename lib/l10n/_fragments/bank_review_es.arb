@@ -28,7 +28,7 @@
       }
     }
   },
-  "bankReviewAmountMissing": "Introduce un importe mayor que cero.",
+  "bankReviewAmountMissing": "Introduzca un importe mayor que cero.",
   "@bankReviewAmountMissing": {
     "description": "Error under an amount that is empty or zero."
   },
@@ -182,7 +182,7 @@
   "@bankReviewNotThere": {
     "description": "Said after a check that found nothing booked."
   },
-  "bankReviewStale": "El importe pendiente de una factura ha cambiado. No se guardó nada. Revisa de nuevo con los importes actuales.",
+  "bankReviewStale": "El importe pendiente de una factura ha cambiado. No se guardó nada. Revise de nuevo con los importes actuales.",
   "@bankReviewStale": {
     "description": "An invoice owes another amount than the person saw."
   },

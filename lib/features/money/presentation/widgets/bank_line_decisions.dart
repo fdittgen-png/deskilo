@@ -32,6 +32,7 @@ import 'bank_line_close_dialogs.dart';
 import 'bank_line_dialogs.dart';
 import 'bank_line_return_dialog.dart';
 import 'bank_out_expected.dart' show recordExpectedBill;
+import 'bank_out_review.dart';
 import 'bank_payer_dialog.dart';
 import 'bank_review_sending.dart';
 import 'bank_split_review.dart';
@@ -84,7 +85,7 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
     case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
       return _match(context, ask, offerPayment: line.status == BankLineStatus.open);
     case BankLineStatus.open:
-      return _askOut(context, ask.commands, ask.item, bills: ask.bills);
+      return _askOut(context, ask);
     case BankLineStatus.reconciled:
       return _askUndoOut(context, ask.commands, line);
     case BankLineStatus.payout || BankLineStatus.setAside:
@@ -244,52 +245,36 @@ Future<void> Function()? _goToInvoices(BuildContext context) {
   return null;
 }
 
-/// Money out: reconciled with a payment reported as made, or (L5) paying an open bill; #5201 the supplier's bill
-/// recorded from it or opened; #5202 one of its payments undone; #5203 the bill of what a contract expects.
-Future<Future<void> Function()?> _askOut(
-  BuildContext context,
-  BankImportCommands commands,
-  BankWorkItem item, {
-  ({String workspaceId, bool canRecordBill})? bills,
-}) async {
-  final line = item.line;
-  final workspaceId = bills?.workspaceId ?? '';
-  final choice = await showBankOutDialog(
+/// Money out reviewed: the review books what pays a bill, a refund or a recorded payment itself. The page asks for the
+/// rest: the supplier's bill recorded or opened, one payment undone, set aside, or the bill of what a contract expects.
+Future<Future<void> Function()?> _askOut(BuildContext context, BankLineAsk ask) async {
+  final line = ask.line;
+  final workspaceId = ask.bills?.workspaceId ?? '';
+  final answer = await showBankOutReview(
     context,
-    line,
-    canRecordBill: (bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
-    suggested: item.suggestedBill,
+    item: ask.item,
+    commands: ask.commands,
+    page: ask.page,
+    canRecordBill: (ask.bills?.canRecordBill ?? false) && workspaceId.isNotEmpty,
   );
-  if (choice == null || !context.mounted) return null;
-  switch (choice.next) {
+  if (answer == null || !context.mounted) return null;
+  // The supplier's bill recorded from the line, then matched to it.
+  if (answer.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
+  switch (answer.next) {
     case BankOutNext.recordBill:
-      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: item.billProposal);
+      final saved = await showPurchaseBillDialog(context, workspaceId, proposal: ask.item.billProposal);
       // The bill is saved by its own dialog: the list is read again.
       return saved == true ? () async {} : null;
     case BankOutNext.openBill:
       if (line.lineBill case final bill?) await showPurchaseDetail(context, workspaceId, bill.purchaseId);
       return null;
     case BankOutNext.undo:
-      return _askUndoOut(context, commands, line);
+      return _askUndoOut(context, ask.commands, line);
+    case BankOutNext.setAside:
+      return _askSetAside(context, ask.commands, line);
     case null:
-      break;
+      return null;
   }
-  if (!context.mounted) return null;
-  // #5203 -- what a contract expects: the supplier's bill recorded from the line, then matched to it.
-  if (choice.expected case final expected?) return recordExpectedBill(context, workspaceId, line, expected);
-  if (choice.setAside) return _askSetAside(context, commands, line);
-  // BK1 (#5204) -- the refund paid on a credit note.
-  final refund = choice.refund;
-  if (refund != null) {
-    final requestId = newRequestId();
-    return () => commands.reconcileRefund(line, refund: refund, requestId: requestId);
-  }
-  final bill = choice.bill;
-  if (bill != null) {
-    final requestId = newRequestId();
-    return () => commands.payBill(line, bill: bill, requestId: requestId);
-  }
-  return () => commands.reconcileOut(line, outgoingPaymentId: choice.paymentId!);
 }
 
 /// #5136 -- money in that settles no invoice: a customer's payment (L3), a payout's arrival (L6) or set aside (L8).

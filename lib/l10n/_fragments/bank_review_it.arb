@@ -28,7 +28,7 @@
       }
     }
   },
-  "bankReviewAmountMissing": "Inserisci un importo maggiore di zero.",
+  "bankReviewAmountMissing": "Inserisca un importo maggiore di zero.",
   "@bankReviewAmountMissing": {
     "description": "Error under an amount that is empty or zero."
   },
@@ -52,7 +52,7 @@
       }
     }
   },
-  "bankReviewConfirm": "{count, plural, one{Conferma {amount} per {count} fattura} other{Conferma {amount} per {count} fatture}}",
+  "bankReviewConfirm": "{count, plural, one{Confermi {amount} per {count} fattura} other{Confermi {amount} per {count} fatture}}",
   "@bankReviewConfirm": {
     "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
     "placeholders": {
@@ -64,7 +64,7 @@
       }
     }
   },
-  "bankReviewConfirmPartial": "Conferma il pagamento parziale di {amount}",
+  "bankReviewConfirmPartial": "Confermi il pagamento parziale di {amount}",
   "@bankReviewConfirmPartial": {
     "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
     "placeholders": {
@@ -182,7 +182,7 @@
   "@bankReviewNotThere": {
     "description": "Said after a check that found nothing booked."
   },
-  "bankReviewStale": "L'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlla di nuovo con gli importi attuali.",
+  "bankReviewStale": "L'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlli di nuovo con gli importi attuali.",
   "@bankReviewStale": {
     "description": "An invoice owes another amount than the person saw."
   },

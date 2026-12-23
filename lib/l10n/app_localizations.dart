@@ -5550,6 +5550,30 @@ abstract class AppLocalizations {
   /// **'Open bills it pays'**
   String get bankOutBillsHeading;
 
+  /// Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {amount} for bill {number}'**
+  String bankOutConfirmBill(String amount, String number);
+
+  /// Button that joins the bank movement to a payment recorded as made.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {amount} paid to {payee}'**
+  String bankOutConfirmPayment(String amount, String payee);
+
+  /// Button that books the bank movement as the refund of a credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm {amount} refund for {number}'**
+  String bankOutConfirmRefund(String amount, String number);
+
+  /// What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{due} due, {paid} paid, {left} still due'**
+  String bankOutEquation(String due, String paid, String left);
+
   /// #5203 The day an expected occurrence is due, formatted.
   ///
   /// In en, this message translates to:
@@ -5622,6 +5646,12 @@ abstract class AppLocalizations {
   /// **'Payments reported as made'**
   String get bankOutPaymentsHeading;
 
+  /// Marks the bill or refund that most likely fits the bank movement; the person still chooses it.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed'**
+  String get bankOutProposed;
+
   /// #5201 Money-out dialog action: open the bill dialog with the debit's amount, day and supplier proposed.
   ///
   /// In en, this message translates to:
@@ -5634,17 +5664,17 @@ abstract class AppLocalizations {
   /// **'Credit note {number} · refunded {day}'**
   String bankOutRefundLine(String number, String day);
 
+  /// A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of {amount} paid back on {day}, {left} still to pay back'**
+  String bankOutRefundPart(String amount, String day, String left);
+
   /// BK1 #5204 Heading above the refunded credit notes a movement out may have paid back.
   ///
   /// In en, this message translates to:
   /// **'Refunds paid on credit notes'**
   String get bankOutRefundsHeading;
-
-  /// #2380 Reconcile dialog title for money out.
-  ///
-  /// In en, this message translates to:
-  /// **'The payment recorded as made'**
-  String get bankOutTitle;
 
   /// #5202 Money-out dialog action on a debit partly mapped: undo one of its payments.
   ///

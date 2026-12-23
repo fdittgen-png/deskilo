@@ -1571,6 +1571,57 @@
   "bankOutBillDue": "scade il {day}",
   "bankOutBillLeft": "{what} · restano {amount}",
   "bankOutBillsHeading": "Fatture aperte che paga",
+  "bankOutConfirmBill": "Confermi {amount} per la fattura {number}",
+  "@bankOutConfirmBill": {
+    "description": "Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmPayment": "Confermi {amount} pagato a {payee}",
+  "@bankOutConfirmPayment": {
+    "description": "Button that joins the bank movement to a payment recorded as made.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmRefund": "Confermi il rimborso di {amount} per {number}",
+  "@bankOutConfirmRefund": {
+    "description": "Button that books the bank movement as the refund of a credit note.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutEquation": "{due} da pagare, {paid} pagato, {left} ancora da pagare",
+  "@bankOutEquation": {
+    "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutExpectedDue": "scadenza il {day}",
   "bankOutExpectedFitExact": "l'importo dell'addebito",
   "bankOutExpectedFitLess": "{difference} in meno del previsto",
@@ -1583,10 +1634,28 @@
   "bankOutNone": "Nessun pagamento di questo importo risulta registrato come effettuato.",
   "bankOutOpenBill": "Aprire la fattura",
   "bankOutPaymentsHeading": "Pagamenti dichiarati come eseguiti",
+  "bankOutProposed": "Proposto",
+  "@bankOutProposed": {
+    "description": "Marks the bill or refund that most likely fits the bank movement; the person still chooses it."
+  },
   "bankOutRecordBill": "Registrare la fattura del fornitore",
   "bankOutRefundLine": "Nota di credito {number} · rimborsata il {day}",
+  "bankOutRefundPart": "Parte di {amount} rimborsata il {day}, {left} ancora da rimborsare",
+  "@bankOutRefundPart": {
+    "description": "A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutRefundsHeading": "Rimborsi su note di credito",
-  "bankOutTitle": "Il pagamento registrato come effettuato",
   "bankOutUndoPayment": "Annullare un pagamento",
   "bankPageBack": "Torna agli estratti",
   "bankPageChoose": "Importi un file o scelga un estratto: i suoi movimenti compaiono qui per essere assegnati.",
@@ -1775,7 +1844,7 @@
   "@bankReviewAmountAboveFree": {
     "description": "Error under an amount when all together take more than was received."
   },
-  "bankReviewAmountMissing": "Inserisci un importo maggiore di zero.",
+  "bankReviewAmountMissing": "Inserisca un importo maggiore di zero.",
   "@bankReviewAmountMissing": {
     "description": "Error under an amount that is empty or zero."
   },
@@ -1796,7 +1865,7 @@
   "@bankReviewCheck": {
     "description": "Reads the payment again to see whether it was booked."
   },
-  "bankReviewConfirm": "{count, plural, one{Conferma {amount} per {count} fattura} other{Conferma {amount} per {count} fatture}}",
+  "bankReviewConfirm": "{count, plural, one{Confermi {amount} per {count} fattura} other{Confermi {amount} per {count} fatture}}",
   "@bankReviewConfirm": {
     "description": "Main button: books the payment on its invoices. Every amount arrives formatted.",
     "placeholders": {
@@ -1808,7 +1877,7 @@
       }
     }
   },
-  "bankReviewConfirmPartial": "Conferma il pagamento parziale di {amount}",
+  "bankReviewConfirmPartial": "Confermi il pagamento parziale di {amount}",
   "@bankReviewConfirmPartial": {
     "description": "Main button: books a part of what one invoice owes. Every amount arrives formatted.",
     "placeholders": {
@@ -1933,7 +2002,7 @@
       }
     }
   },
-  "bankReviewStale": "L'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlla di nuovo con gli importi attuali.",
+  "bankReviewStale": "L'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlli di nuovo con gli importi attuali.",
   "@bankReviewStale": {
     "description": "An invoice owes another amount than the person saw."
   },

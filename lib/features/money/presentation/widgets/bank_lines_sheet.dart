@@ -172,11 +172,21 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     return ref.read(bankWorkListProvider(_statementId).future);
   }
 
-  /// The review booked the movement: the list is read again and the page says [said].
-  void _settled(String? said) {
+  /// The review booked the movement [lineId]: the list is read again and the page says [said].
+  void _settled(String lineId, String? said) {
     if (!mounted) return;
     _changed();
-    if (said != null) AppSnack.success(context, said);
+    if (said == null) return;
+    AppSnack.success(context, said);
+    unawaited(_carryOn(lineId));
+  }
+
+  /// A movement out partly used stays in hand until nothing is left of it: its review opens again.
+  Future<void> _carryOn(String lineId) async {
+    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
+    if (!mounted || !widget.canReconcile) return;
+    final again = fresh.items.where((i) => i.line.id == lineId && i.line.isPartlyMapped).firstOrNull;
+    if (again != null) await _decide(fresh, again);
   }
 
   Future<void> _decide(
@@ -192,7 +202,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         page: BankReviewPage(
           open: list.open,
           readAgain: _readAgain,
-          onSettled: _settled,
+          onSettled: (said) => _settled(item.line.id, said),
           listBeside: widget.panes,
           answerWait: widget.answerWait,
         ),
@@ -206,13 +216,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     final ok = await _guarded('bank line decision failed', action);
     if (!ok || !mounted) return;
     AppSnack.success(context, context.l10n.billingSaved);
-    // #5202 -- a debit partly mapped stays in hand until nothing is left of it.
-    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
-    if (!mounted) return;
-    final again = fresh.items.where((i) => i.line.id == item.line.id && i.line.isPartlyMapped).firstOrNull;
-    if (again != null && widget.canReconcile) await _decide(fresh, again);
+    await _carryOn(item.line.id);
   }
-
 
   @override
   Widget build(BuildContext context) {

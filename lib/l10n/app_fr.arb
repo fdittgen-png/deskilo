@@ -1571,6 +1571,57 @@
   "bankOutBillDue": "échéance {day}",
   "bankOutBillLeft": "{what} · reste {amount}",
   "bankOutBillsHeading": "Factures ouvertes qu'il règle",
+  "bankOutConfirmBill": "Confirmer {amount} pour la facture {number}",
+  "@bankOutConfirmBill": {
+    "description": "Button that books the bank movement as the payment of a supplier's bill. The number is the bill's reference.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmPayment": "Confirmer {amount} payé à {payee}",
+  "@bankOutConfirmPayment": {
+    "description": "Button that joins the bank movement to a payment recorded as made.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "payee": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutConfirmRefund": "Confirmer le remboursement de {amount} pour {number}",
+  "@bankOutConfirmRefund": {
+    "description": "Button that books the bank movement as the refund of a credit note.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "bankOutEquation": "{due} dû, {paid} payé, {left} encore dû",
+  "@bankOutEquation": {
+    "description": "What a supplier's bill owed, what the bank movement pays of it, what it still owes. Every amount arrives formatted.",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutExpectedDue": "échéance le {day}",
   "bankOutExpectedFitExact": "le montant du débit",
   "bankOutExpectedFitLess": "{difference} de moins que prévu",
@@ -1583,10 +1634,28 @@
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
   "bankOutOpenBill": "Ouvrir la facture",
   "bankOutPaymentsHeading": "Paiements déclarés effectués",
+  "bankOutProposed": "Proposé",
+  "@bankOutProposed": {
+    "description": "Marks the bill or refund that most likely fits the bank movement; the person still chooses it."
+  },
   "bankOutRecordBill": "Saisir la facture du fournisseur",
   "bankOutRefundLine": "Avoir {number} · remboursé le {day}",
+  "bankOutRefundPart": "Part de {amount} remboursée le {day}, {left} encore à rembourser",
+  "@bankOutRefundPart": {
+    "description": "A part of a credit note paid back on a day, and what is still to pay back. Amounts and the day arrive formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
   "bankOutRefundsHeading": "Remboursements d'avoirs",
-  "bankOutTitle": "Le paiement enregistré comme effectué",
   "bankOutUndoPayment": "Annuler un paiement",
   "bankPageBack": "Retour aux relevés",
   "bankPageChoose": "Importez un fichier ou choisissez un relevé : ses mouvements s'affichent ici pour être affectés.",

@@ -28,7 +28,7 @@
       }
     }
   },
-  "bankReviewAmountMissing": "Gib einen Betrag über null ein.",
+  "bankReviewAmountMissing": "Geben Sie einen Betrag über null ein.",
   "@bankReviewAmountMissing": {
     "description": "Error under an amount that is empty or zero."
   },
@@ -182,7 +182,7 @@
   "@bankReviewNotThere": {
     "description": "Said after a check that found nothing booked."
   },
-  "bankReviewStale": "Der offene Betrag einer Rechnung hat sich geändert. Nichts wurde gespeichert. Prüfe erneut mit den jetzigen Beträgen.",
+  "bankReviewStale": "Der offene Betrag einer Rechnung hat sich geändert. Nichts wurde gespeichert. Prüfen Sie erneut mit den jetzigen Beträgen.",
   "@bankReviewStale": {
     "description": "An invoice owes another amount than the person saw."
   },

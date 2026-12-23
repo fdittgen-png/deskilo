@@ -277,7 +277,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));
       await tester.pumpAndSettle();
       expect((await lineAt(4)).isRefund, isTrue);
-      expect(find.textContaining('Refund of credit note CN-1'), findsOneWidget);
+      // The page says it too, so the movement itself is asked.
+      expect(find.descendant(of: find.byType(BankLinesView), matching: find.textContaining('Refund of credit note CN-1')), findsOneWidget);
 
       await tapLine(tester, 4);
       expect(find.textContaining('The refund of the credit note stays recorded'), findsOneWidget);

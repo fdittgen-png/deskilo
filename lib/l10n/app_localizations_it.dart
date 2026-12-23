@@ -3775,6 +3775,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutBillsHeading => 'Fatture aperte che paga';
 
   @override
+  String bankOutConfirmBill(String amount, String number) {
+    return 'Confermi $amount per la fattura $number';
+  }
+
+  @override
+  String bankOutConfirmPayment(String amount, String payee) {
+    return 'Confermi $amount pagato a $payee';
+  }
+
+  @override
+  String bankOutConfirmRefund(String amount, String number) {
+    return 'Confermi il rimborso di $amount per $number';
+  }
+
+  @override
+  String bankOutEquation(String due, String paid, String left) {
+    return '$due da pagare, $paid pagato, $left ancora da pagare';
+  }
+
+  @override
   String bankOutExpectedDue(String day) {
     return 'scadenza il $day';
   }
@@ -3826,6 +3846,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Pagamenti dichiarati come eseguiti';
 
   @override
+  String get bankOutProposed => 'Proposto';
+
+  @override
   String get bankOutRecordBill => 'Registrare la fattura del fornitore';
 
   @override
@@ -3834,10 +3857,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get bankOutRefundsHeading => 'Rimborsi su note di credito';
+  String bankOutRefundPart(String amount, String day, String left) {
+    return 'Parte di $amount rimborsata il $day, $left ancora da rimborsare';
+  }
 
   @override
-  String get bankOutTitle => 'Il pagamento registrato come effettuato';
+  String get bankOutRefundsHeading => 'Rimborsi su note di credito';
 
   @override
   String get bankOutUndoPayment => 'Annullare un pagamento';
@@ -4209,7 +4234,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReviewAmountMissing =>
-      'Inserisci un importo maggiore di zero.';
+      'Inserisca un importo maggiore di zero.';
 
   @override
   String get bankReviewBack => 'Torna al controllo';
@@ -4232,15 +4257,15 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Conferma $amount per $count fatture',
-      one: 'Conferma $amount per $count fattura',
+      other: 'Confermi $amount per $count fatture',
+      one: 'Confermi $amount per $count fattura',
     );
     return '$_temp0';
   }
 
   @override
   String bankReviewConfirmPartial(String amount) {
-    return 'Conferma il pagamento parziale di $amount';
+    return 'Confermi il pagamento parziale di $amount';
   }
 
   @override
@@ -4317,7 +4342,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bankReviewStale =>
-      'L\'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlla di nuovo con gli importi attuali.';
+      'L\'importo da pagare di una fattura è cambiato. Non è stato salvato nulla. Controlli di nuovo con gli importi attuali.';
 
   @override
   String get bankReviewTitle => 'Già importato?';

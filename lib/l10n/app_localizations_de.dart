@@ -3780,6 +3780,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankOutBillsHeading => 'Offene Rechnungen, die sie bezahlt';
 
   @override
+  String bankOutConfirmBill(String amount, String number) {
+    return '$amount für Rechnung $number bestätigen';
+  }
+
+  @override
+  String bankOutConfirmPayment(String amount, String payee) {
+    return '$amount an $payee bestätigen';
+  }
+
+  @override
+  String bankOutConfirmRefund(String amount, String number) {
+    return 'Erstattung von $amount für $number bestätigen';
+  }
+
+  @override
+  String bankOutEquation(String due, String paid, String left) {
+    return '$due fällig, $paid bezahlt, $left noch fällig';
+  }
+
+  @override
   String bankOutExpectedDue(String day) {
     return 'fällig am $day';
   }
@@ -3831,6 +3851,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Als geleistet gemeldete Zahlungen';
 
   @override
+  String get bankOutProposed => 'Vorgeschlagen';
+
+  @override
   String get bankOutRecordBill => 'Lieferantenrechnung erfassen';
 
   @override
@@ -3839,10 +3862,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get bankOutRefundsHeading => 'Erstattungen auf Gutschriften';
+  String bankOutRefundPart(String amount, String day, String left) {
+    return 'Teil von $amount am $day erstattet, $left noch zu erstatten';
+  }
 
   @override
-  String get bankOutTitle => 'Die als geleistet erfasste Zahlung';
+  String get bankOutRefundsHeading => 'Erstattungen auf Gutschriften';
 
   @override
   String get bankOutUndoPayment => 'Eine Zahlung rückgängig machen';
@@ -4214,7 +4239,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mehr, als von dieser Zahlung übrig ist.';
 
   @override
-  String get bankReviewAmountMissing => 'Gib einen Betrag über null ein.';
+  String get bankReviewAmountMissing => 'Geben Sie einen Betrag über null ein.';
 
   @override
   String get bankReviewBack => 'Zurück zur Prüfung';
@@ -4322,7 +4347,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bankReviewStale =>
-      'Der offene Betrag einer Rechnung hat sich geändert. Nichts wurde gespeichert. Prüfe erneut mit den jetzigen Beträgen.';
+      'Der offene Betrag einer Rechnung hat sich geändert. Nichts wurde gespeichert. Prüfen Sie erneut mit den jetzigen Beträgen.';
 
   @override
   String get bankReviewTitle => 'Bereits importiert?';

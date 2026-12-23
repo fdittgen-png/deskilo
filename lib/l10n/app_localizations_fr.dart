@@ -3783,6 +3783,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankOutBillsHeading => 'Factures ouvertes qu\'il règle';
 
   @override
+  String bankOutConfirmBill(String amount, String number) {
+    return 'Confirmer $amount pour la facture $number';
+  }
+
+  @override
+  String bankOutConfirmPayment(String amount, String payee) {
+    return 'Confirmer $amount payé à $payee';
+  }
+
+  @override
+  String bankOutConfirmRefund(String amount, String number) {
+    return 'Confirmer le remboursement de $amount pour $number';
+  }
+
+  @override
+  String bankOutEquation(String due, String paid, String left) {
+    return '$due dû, $paid payé, $left encore dû';
+  }
+
+  @override
   String bankOutExpectedDue(String day) {
     return 'échéance le $day';
   }
@@ -3834,6 +3854,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Paiements déclarés effectués';
 
   @override
+  String get bankOutProposed => 'Proposé';
+
+  @override
   String get bankOutRecordBill => 'Saisir la facture du fournisseur';
 
   @override
@@ -3842,10 +3865,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bankOutRefundsHeading => 'Remboursements d\'avoirs';
+  String bankOutRefundPart(String amount, String day, String left) {
+    return 'Part de $amount remboursée le $day, $left encore à rembourser';
+  }
 
   @override
-  String get bankOutTitle => 'Le paiement enregistré comme effectué';
+  String get bankOutRefundsHeading => 'Remboursements d\'avoirs';
 
   @override
   String get bankOutUndoPayment => 'Annuler un paiement';

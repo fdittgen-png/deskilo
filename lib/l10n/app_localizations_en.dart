@@ -3732,6 +3732,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutBillsHeading => 'Open bills it pays';
 
   @override
+  String bankOutConfirmBill(String amount, String number) {
+    return 'Confirm $amount for bill $number';
+  }
+
+  @override
+  String bankOutConfirmPayment(String amount, String payee) {
+    return 'Confirm $amount paid to $payee';
+  }
+
+  @override
+  String bankOutConfirmRefund(String amount, String number) {
+    return 'Confirm $amount refund for $number';
+  }
+
+  @override
+  String bankOutEquation(String due, String paid, String left) {
+    return '$due due, $paid paid, $left still due';
+  }
+
+  @override
   String bankOutExpectedDue(String day) {
     return 'due $day';
   }
@@ -3782,6 +3802,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Payments reported as made';
 
   @override
+  String get bankOutProposed => 'Proposed';
+
+  @override
   String get bankOutRecordBill => 'Record the supplier\'s bill';
 
   @override
@@ -3790,10 +3813,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bankOutRefundsHeading => 'Refunds paid on credit notes';
+  String bankOutRefundPart(String amount, String day, String left) {
+    return 'Part of $amount paid back on $day, $left still to pay back';
+  }
 
   @override
-  String get bankOutTitle => 'The payment recorded as made';
+  String get bankOutRefundsHeading => 'Refunds paid on credit notes';
 
   @override
   String get bankOutUndoPayment => 'Undo a payment';

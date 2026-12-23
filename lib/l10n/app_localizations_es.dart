@@ -3769,6 +3769,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankOutBillsHeading => 'Facturas abiertas que paga';
 
   @override
+  String bankOutConfirmBill(String amount, String number) {
+    return 'Confirmar $amount para la factura $number';
+  }
+
+  @override
+  String bankOutConfirmPayment(String amount, String payee) {
+    return 'Confirmar $amount pagado a $payee';
+  }
+
+  @override
+  String bankOutConfirmRefund(String amount, String number) {
+    return 'Confirmar el reembolso de $amount para $number';
+  }
+
+  @override
+  String bankOutEquation(String due, String paid, String left) {
+    return '$due por pagar, $paid pagado, $left aún por pagar';
+  }
+
+  @override
   String bankOutExpectedDue(String day) {
     return 'vence el $day';
   }
@@ -3820,6 +3840,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankOutPaymentsHeading => 'Pagos declarados como hechos';
 
   @override
+  String get bankOutProposed => 'Propuesto';
+
+  @override
   String get bankOutRecordBill => 'Registrar la factura del proveedor';
 
   @override
@@ -3828,10 +3851,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get bankOutRefundsHeading => 'Reembolsos de facturas rectificativas';
+  String bankOutRefundPart(String amount, String day, String left) {
+    return 'Parte de $amount reembolsada el $day, $left aún por reembolsar';
+  }
 
   @override
-  String get bankOutTitle => 'El pago registrado como realizado';
+  String get bankOutRefundsHeading => 'Reembolsos de facturas rectificativas';
 
   @override
   String get bankOutUndoPayment => 'Deshacer un pago';
@@ -4200,7 +4225,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankReviewAmountAboveFree => 'Más de lo que queda de este pago.';
 
   @override
-  String get bankReviewAmountMissing => 'Introduce un importe mayor que cero.';
+  String get bankReviewAmountMissing => 'Introduzca un importe mayor que cero.';
 
   @override
   String get bankReviewBack => 'Volver a la revisión';
@@ -4308,7 +4333,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankReviewStale =>
-      'El importe pendiente de una factura ha cambiado. No se guardó nada. Revisa de nuevo con los importes actuales.';
+      'El importe pendiente de una factura ha cambiado. No se guardó nada. Revise de nuevo con los importes actuales.';
 
   @override
   String get bankReviewTitle => '¿Ya importado?';

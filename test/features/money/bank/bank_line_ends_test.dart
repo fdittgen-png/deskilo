@@ -314,6 +314,9 @@ void main() {
       await pump(tester);
       await tapLine(tester, 2);
       expect(find.textContaining("suggested: the supplier's name"), findsOneWidget);
+      // The amount and the name propose it; only its number in the text ticks it.
+      await tester.tap(find.textContaining("suggested: the supplier's name"));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('bank-out-confirm')));
       await tester.pumpAndSettle();
       expect((await lineAt(2)).status, BankLineStatus.reconciled);
