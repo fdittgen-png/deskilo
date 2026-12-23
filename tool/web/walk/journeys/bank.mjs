@@ -187,6 +187,7 @@ async function refund(owner, t) {
     await app.see(t('payBackIntro', { amount: euros(REFUND) }));
     await app.tap(t('payBackAction')); // the form's own button says the same
     await app.see(t('payBackDone', { amount: euros(REFUND) }));
+    await app.tap('Back'); // the credit note was opened over its invoice, and the menu rests until it is closed
   });
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {

@@ -103,22 +103,25 @@ class _Amounts extends StatelessWidget {
     );
   }
 
-  /// One amount under its [label]; [strong] for the ones a person decides on.
+  /// One amount beside its [label]; [strong] for the ones a person decides on. Both are read as one, or a screen
+  /// reader says the labels of two lines first and their amounts after them.
   Widget _row(BuildContext context, String key, String label, String amount, {bool strong = false}) {
     final style = strong ? Theme.of(context).textTheme.bodyMedium?.emphasised : null;
-    return Row(
+    return MergeSemantics(
       key: ValueKey('invoice-credit-check-$key'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.sm,
-      children: [
-        Expanded(child: Text(label, style: style)),
-        Text(
-          amount,
-          style: (style ?? const TextStyle()).copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.sm,
+        children: [
+          Expanded(child: Text(label, style: style)),
+          Text(
+            amount,
+            style: (style ?? const TextStyle()).copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
