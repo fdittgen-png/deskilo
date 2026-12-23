@@ -70,11 +70,12 @@ class _SiteRentals extends FakeRentalSeriesRepository implements SiteRentalRepos
   }
 
   @override
-  Future<void> rentSite(SiteRental ask) async {
+  Future<List<String>> rentSite(SiteRental ask) async {
     final refusal = refuseSite;
     refuseSite = null;
     if (refusal != null) throw refusal;
     sites.add(ask);
+    return [for (final floor in ask.prices.keys) 'r-$floor'];
   }
 }
 

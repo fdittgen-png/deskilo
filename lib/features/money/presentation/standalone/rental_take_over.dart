@@ -15,10 +15,10 @@ import '../../domain/rental_invoice_request.dart';
 import '../../providers/billing_customer_names.dart' show billingCustomersReadableProvider;
 import '../../providers/billing_customer_providers.dart' show billingCustomersProvider;
 import '../../providers/business_day_provider.dart';
+import '../../providers/customer_rentals_providers.dart' show mayInvoiceRentalsProvider;
 import '../../providers/money_providers.dart' show dunningRulesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
-import '../../providers/rental_take_over_provider.dart';
 import '../../providers/standalone_invoice_providers.dart' show invoiceDueDaysProvider;
 import 'document_composer.dart';
 import 'standalone_line_form.dart';
@@ -71,7 +71,7 @@ class RentalTakeOver {
   void start(RentalInvoiceRequest? request) {
     _customer = _draft.subject;
     if (request == null) return;
-    _ref.listenManual(mayTakeRentalsOverProvider, (_, may) {
+    _ref.listenManual(mayInvoiceRentalsProvider, (_, may) {
       if (!may || _request != null || _draft.subject != null) return;
       _request = request;
       unawaited(open());
@@ -147,7 +147,7 @@ class RentalTakeOver {
     if (_draft.subject == _customer) return;
     _customer = _draft.subject;
     gone = 0;
-    _pending = offered = _customer != null && _ref.read(mayTakeRentalsOverProvider);
+    _pending = offered = _customer != null && _ref.read(mayInvoiceRentalsProvider);
     if (!offered) return;
     _listen();
     _takePending();

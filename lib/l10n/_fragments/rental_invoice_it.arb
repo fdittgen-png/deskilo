@@ -17,5 +17,13 @@
   "billInvoicedSeparatelyHint": "Questi importi sono su una fattura a parte. Non fanno parte del saldo di questo mese.",
   "billOnInvoiceNumber": "Sulla fattura {number}",
   "rentalCancelledOnInvoice": "Annullato, sulla fattura {number}",
-  "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura."
+  "rentalsCancelledUnread": "Non è stato possibile leggere i noleggi annullati che sono ancora su una fattura.",
+  "rentalsDueCount": "{count, plural, one{{count} affitto} other{{count} affitti}}",
+  "rentalsDueWithVat": "{amount} IVA inclusa",
+  "rentalsDueInvoice": "Fattura",
+  "invoicingSourceRentals": "L’elenco degli affitti da fatturare",
+  "invoicingSummaryUnread": "lettura incompleta",
+  "rentOutAndInvoice": "Affitta e fattura",
+  "attentionInvoiceRentals": "{count, plural, one{Fatturare gli affitti di {count} cliente} other{Fatturare gli affitti di {count} clienti}}",
+  "attentionRentalsUnread": "Non è stato possibile leggere gli affitti da fatturare"
 }

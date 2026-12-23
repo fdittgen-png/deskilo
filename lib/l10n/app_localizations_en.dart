@@ -1972,6 +1972,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Invoice the rentals of $count customers',
+      one: 'Invoice the rentals of $count customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2149,6 +2160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Your assistant access ends soon: ask for it again';
+
+  @override
+  String get attentionRentalsUnread =>
+      'The rentals to invoice could not be read';
 
   @override
   String attentionReorderStock(int count) {
@@ -25352,6 +25367,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicingSourceReminders => 'Reminder history';
 
   @override
+  String get invoicingSourceRentals => 'The list of rentals to invoice';
+
+  @override
   String get invoicingSourceToInvoice => 'The month to invoice';
 
   @override
@@ -25458,6 +25476,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'not everything was read';
 
   @override
   String get invoicingTodo => 'To do';
@@ -41060,6 +41081,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTitle => 'Check in soon';
 
   @override
+  String get rentOutAndInvoice => 'Rent out and invoice';
+
+  @override
   String get rentalCancelCredit => 'Credit the invoice';
 
   @override
@@ -41100,6 +41124,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'The cancelled rentals that are still on an invoice could not be read.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rentals',
+      one: '$count rental',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Invoice';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount incl. VAT';
+  }
 
   @override
   String rentalsGone(int count) {

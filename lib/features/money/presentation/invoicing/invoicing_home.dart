@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/todo_row.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart';
 import '../../application/receivables_answers.dart';
+import 'customer_rentals_entry.dart';
 import 'invoicing_desk_table.dart';
 import 'invoicing_home_data.dart';
 import 'invoicing_home_parts.dart';
@@ -46,7 +47,10 @@ enum InvoicingSource {
   declarations,
 
   /// #3742 — the business's reminder rules.
-  rules;
+  rules,
+
+  /// The customers' rentals that no invoice has taken yet.
+  rentals;
 
   /// The sources every invoice's status, amount owed and action is read
   /// from: while one of them failed, no figure, list or action of the
@@ -75,6 +79,7 @@ class InvoicingHomeActions {
     required this.onNewInvoice,
     this.onRemind,
     this.onShareReminders,
+    this.onInvoiceRentals,
   });
 
   final ValueChanged<String> onOpenInvoice;
@@ -87,6 +92,9 @@ class InvoicingHomeActions {
   /// #3614 — a desk row's reminder; a selection's, one after the other.
   final ValueChanged<String>? onRemind;
   final ValueChanged<Set<String>>? onShareReminders;
+
+  /// Opens the invoice of a customer's rentals.
+  final ValueChanged<String>? onInvoiceRentals;
 }
 
 /// At most this many "To do" entries show; the badge counts them all.
@@ -187,6 +195,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     // says where to start; no figure, filter or list has anything to say.
     if (data.receivables.isEmpty &&
         data.toInvoice.isEmpty &&
+        data.rentals.isEmpty &&
         data.failed.isEmpty) {
       return InvoicingEmptyHome(onNewInvoice: widget.actions.onNewInvoice);
     }
@@ -237,7 +246,8 @@ class _InvoicingHomeState extends State<InvoicingHome> {
                     // #4059 — one compact block; the to-do list opens under it.
                     InvoicingSummaryStrip(
                       owed: owedOf(data.receivables, data.today),
-                      toDo: _todos().length,
+                      toDo: data.todoCount,
+                      toDoUnread: data.rentalsUnread,
                       filter: filter,
                       onFilter: _choose,
                       toDoCard: todo,
@@ -378,14 +388,11 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     ];
   }
 
-  /// The to-dos waiting, as the To do card and the summary count them.
-  List<Todo> _todos() => widget.data.todos;
-
   Widget _todoCard(BuildContext context) {
     final l = context.l10n;
     final data = widget.data;
     final format = appFormatOf(context);
-    final todo = _todos();
+    final todo = data.todos;
     // #4860 — the month's invoices and credit notes apart, never netted.
     String caption(Todo t) => [
       if (t.kind == TodoKind.invoiceTheMonth) ...[
@@ -401,7 +408,7 @@ class _InvoicingHomeState extends State<InvoicingHome> {
     return TodoCard(
       key: const ValueKey('invoicing-todo'),
       title: l.invoicingTodo,
-      count: todo.length,
+      count: data.todoCount,
       rows: [
         for (final (i, t) in todo.take(_todoShown).indexed)
           _todoRow(
@@ -414,8 +421,12 @@ class _InvoicingHomeState extends State<InvoicingHome> {
                 : caption(t),
             primary: i == 0,
           ),
+        ...customerRentalsEntries(data.rentals, first: todo.isEmpty, onInvoice: widget.actions.onInvoiceRentals),
       ],
-      quiet: QuietLine(l.invoicingCaughtUp),
+      // the sentence with its Try again stands above: here only that the list is not known to be empty
+      quiet: data.rentalsUnread
+          ? QuietLine(l.invoicingSourceFailed(l.invoicingSourceRentals), icon: Icons.info_outline)
+          : QuietLine(l.invoicingCaughtUp),
       // How reminders go out, with Rules: the line the reminders share.
       footer: const ReminderModeLine(),
     );

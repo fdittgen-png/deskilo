@@ -124,5 +124,52 @@
   "rentalsCancelledUnread": "The cancelled rentals that are still on an invoice could not be read.",
   "@rentalsCancelledUnread": {
     "description": "List of rentals: shown with a Try again button when the cancelled rentals on an invoice could not be read"
+  },
+  "rentalsDueCount": "{count, plural, one{{count} rental} other{{count} rentals}}",
+  "@rentalsDueCount": {
+    "description": "To do of the invoicing page and the customer's page: how many rentals of a customer are to be invoiced",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rentalsDueWithVat": "{amount} incl. VAT",
+  "@rentalsDueWithVat": {
+    "description": "What those rentals come to with their VAT; amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rentalsDueInvoice": "Invoice",
+  "@rentalsDueInvoice": {
+    "description": "Button beside a customer's rentals: opens a new invoice with them. A verb"
+  },
+  "invoicingSourceRentals": "The list of rentals to invoice",
+  "@invoicingSourceRentals": {
+    "description": "Names what could not be read, in the sentence invoicingSourceFailed ('… could not be read.')"
+  },
+  "invoicingSummaryUnread": "not everything was read",
+  "@invoicingSummaryUnread": {
+    "description": "Cell To do of the invoicing summary, in place of the count: a part of the to-dos could not be read and none is known"
+  },
+  "rentOutAndInvoice": "Rent out and invoice",
+  "@rentOutAndInvoice": {
+    "description": "Button of the form that rents out a place: rents it out, then opens a new invoice with the rental"
+  },
+  "attentionInvoiceRentals": "{count, plural, one{Invoice the rentals of {count} customer} other{Invoice the rentals of {count} customers}}",
+  "@attentionInvoiceRentals": {
+    "description": "What needs you: the line for customers whose rentals wait for an invoice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionRentalsUnread": "The rentals to invoice could not be read",
+  "@attentionRentalsUnread": {
+    "description": "What needs you: the row that says the rentals to invoice could not be read"
   }
 }

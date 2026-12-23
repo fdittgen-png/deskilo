@@ -1986,6 +1986,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String attentionInvoiceRentals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Facturar los alquileres de $count clientes',
+      one: 'Facturar los alquileres de $count cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String attentionIssue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2164,6 +2175,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get attentionRenewAssistantAccess =>
       'Su acceso a los asistentes termina pronto: vuelva a solicitarlo';
+
+  @override
+  String get attentionRentalsUnread =>
+      'No se han podido leer los alquileres por facturar';
 
   @override
   String attentionReorderStock(int count) {
@@ -25531,6 +25546,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingSourceReminders => 'El historial de recordatorios';
 
   @override
+  String get invoicingSourceRentals => 'La lista de alquileres por facturar';
+
+  @override
   String get invoicingSourceToInvoice => 'El mes por facturar';
 
   @override
@@ -25638,6 +25656,9 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get invoicingSummaryUnread => 'lectura incompleta';
 
   @override
   String get invoicingTodo => 'Pendiente';
@@ -41340,6 +41361,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTitle => 'Regístrese pronto';
 
   @override
+  String get rentOutAndInvoice => 'Alquilar y facturar';
+
+  @override
   String get rentalCancelCredit => 'Abonar la factura';
 
   @override
@@ -41380,6 +41404,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rentalsCancelledUnread =>
       'No se han podido leer los alquileres cancelados que siguen en una factura.';
+
+  @override
+  String rentalsDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alquileres',
+      one: '$count alquiler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rentalsDueInvoice => 'Facturar';
+
+  @override
+  String rentalsDueWithVat(String amount) {
+    return '$amount IVA incluido';
+  }
 
   @override
   String rentalsGone(int count) {
