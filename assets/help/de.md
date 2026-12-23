@@ -2940,11 +2940,13 @@ Der Raum mietet Räume bei einem Vermieter, und Mitglieder sollen sie nur währe
 2. Öffnen Sie [Einkauf](app:/money/purchases), tippen Sie auf **Gemietete Räume** und bei einem Raum auf **Diesen Raum mieten**.
 3. Wählen Sie den **Vermieter**, den **Erster Tag** und, wenn die Miete endet, den **Letzter Tag (optional)**. Geben Sie die **Monatliche Kosten für den Space** und die **Gebühr pro Halbtag für ein Mitglied (optional)** ein.
 4. Wählen Sie, wer buchen darf: **Für alle Mitglieder offen**, oder **Zusätzlich offen für diese Mitglieder**, **Zusätzlich offen für diese Rollen** oder **Zusätzlich offen für diese Tarife**, jeweils mit eigener Gebühr, wenn Sie möchten.
-5. Setzen Sie den **Status** auf **Aktiv: buchbar** und tippen Sie auf **Speichern**.
+5. Um den Raum an Ihre Kunden zu vermieten, schalten Sie **An Kunden vermieten** ein. Der Schalter ist da, wenn der Space Plätze an Kunden vermietet. Prüfen Sie zuerst Ihren Mietvertrag: Ob der Vermieter das erlaubt, regelt der Vertrag.
+6. Setzen Sie den **Status** auf **Aktiv: buchbar** und tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
 - Ein gemieteter Raum ist nur während seiner Mietzeit buchbar, und nur für die gewählten Personen. Sonst sieht ihn niemand.
+- **An Kunden vermieten** zeigt den Raum niemandem und lässt niemanden selbst buchen: Nur wer Plätze vermietet, bucht ihn für einen Kunden, innerhalb der Mietzeit. Schalten Sie es wieder aus, bleiben die schon gebuchten Vermietungen; neue werden abgelehnt.
 - Solange der Status **Entwurf: nicht buchbar** ist, kann niemand buchen. Ist die Miete **Beendet**, ist der Raum bis zu einer neuen Miete nicht buchbar.
 - Die monatlichen Kosten erscheinen unter **Fälligkeiten**, um sie den Rechnungen des Vermieters zuzuordnen.
 - Gemietete Räume zu verwalten braucht **Standorte verwalten und den Grundriss bearbeiten**; der Raum muss **Gemietete Räume** eingeschaltet haben.
@@ -4269,7 +4271,7 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
 - Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
 - Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Steht die Vermietung schon auf einer Rechnung, bleibt diese Rechnung, wie sie ist: Die Frage vor dem Stornieren nennt sie, und **Rechnung gutschreiben** öffnet eine Gutschrift nur für diese Vermietung. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden: Die Aufgabe sagt es, und **Preis festlegen** öffnet seine Mietpreise.
-- Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
+- Ein Platz auf einer Etage, die Sie von jemand anderem mieten, wird nur an einen Kunden vermietet, wenn sein Mietvertrag es mit **An Kunden vermieten** sagt. Sonst sagt es die Aufgabe, und wer die gemieteten Räume verwalten darf, fährt mit **Gemietete Räume öffnen** fort. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 - Eine wiederholte Vermietung hat höchstens 60 Termine. Jeder behält seine Uhrzeit und ist eine Buchung mit eigener Belastung: Wird einer storniert, bleiben die anderen. Ein Monat ohne diesen Tag nimmt seinen letzten Tag.
 - Nur belegte Termine werden ausgelassen. Wird ein Termin aus einem anderen Grund abgelehnt, zum Beispiel weil ein Preis fehlt, wird kein Termin gebucht und das Formular nennt ihn. Ein ganzer Standort wiederholt sich nicht.
 - Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](app:/invoices) unter **Zu tun**.

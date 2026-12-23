@@ -586,11 +586,13 @@ The space rents rooms from a lessor, and you want members to book them only whil
 2. Open [Purchases](app:/money/purchases), tap **Rented rooms**, and tap **Rent this room** on a room.
 3. Choose the **Lessor**, the **First day** and, if it ends, the **Last day (optional)**. Enter the **Cost to the space per month** and the **Fee per half day for a member (optional)**.
 4. Choose who may book: **Open to every member**, or **Also open to these members**, **Also open to these roles** or **Also open to these plans**, each with its own fee if you wish.
-5. Set the **Status** to **Active: bookable** and tap **Save**.
+5. To rent the room on to your customers, switch on **Rent out to customers**. The switch is there when the space rents places out to customers. Check your lease first: whether the lessor allows it is a matter of the lease.
+6. Set the **Status** to **Active: bookable** and tap **Save**.
 
 **Good to know**
 
 - A rented room can be booked only inside its rental period, and only by the people you chose. Nobody else sees it.
+- **Rent out to customers** shows the room to nobody and lets nobody book it themselves: only whoever rents places out books it for a customer, inside the rental period. Switched off again, the rentals already booked stay; new ones are refused.
 - While the status is **Draft: not bookable**, nobody can book it. Once the rental **Ended**, the room is not bookable again until a new rental starts.
 - The monthly cost appears in **Commitments**, to be matched to the lessor's bills.
 - Managing rented rooms needs **Manage sites and edit the floor plan**; the space must have **Rented rooms** switched on.

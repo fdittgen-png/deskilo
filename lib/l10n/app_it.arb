@@ -24237,6 +24237,7 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Può essere affittata ai clienti",
   "roomRentEdit": "Modificare la locazione",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -24262,6 +24263,8 @@
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
   },
+  "roomRentFieldCustomers": "Affittare ai clienti",
+  "roomRentFieldCustomersHelp": "Può allora affittare questa sala ai Suoi clienti. Controlli prima il Suo contratto: è il contratto a dire se il locatore lo permette. Questa opzione non mostra la sala a nessuno e non permette a nessuno di prenotarla da sé.",
   "roomRentFieldEntryFee": "Tariffa per mezza giornata per {name} (vuoto: la tariffa generale)",
   "roomRentFieldFee": "Tariffa per mezza giornata per un membro (facoltativa)",
   "@roomRentFieldFee": {
@@ -27894,6 +27897,7 @@
   "spaceRentalNoMatch": "Nessuno spazio con questo nome.",
   "spaceRentalNoPlaces": "Non ha ancora uno spazio da affittare. Aggiunga prima un piano alla sua pianta.",
   "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalOpenRentedRooms": "Aprire le sale in affitto",
   "spaceRentalOwnFloor": "Il piano è nostro",
   "spaceRentalPageHint": "Affitti uno spazio, un piano o un’intera sede a un cliente e veda il prezzo prima di confermare.",
   "spaceRentalPageTitle": "Spazi e affitti",
@@ -27919,7 +27923,7 @@
   "spaceRentalRepeatTooMany": "{count, plural, one{Si può affittare al massimo {count} data in una volta.} other{Si possono affittare al massimo {count} date in una volta.}} Scelga un ultimo giorno più vicino.",
   "spaceRentalRepeatUntil": "Ultimo giorno",
   "spaceRentalRepeats": "Si ripete",
-  "spaceRentalRoomMembersOnly": "{place} si trova su un piano che Lei prende in affitto da altri, e solo i membri possono prenotare questo spazio. Non può essere affittato a un cliente.",
+  "spaceRentalRoomNotOpen": "{place} si trova su un piano che Lei prende in affitto da altri, e non è aperto a questo cliente. Chi gestisce le sale in affitto può cambiarlo.",
   "spaceRentalSeriesDone": "{count, plural, one{{count} data affittata} other{{count} date affittate}} a {customer}; il prezzo di ciascuna è addebitato sul suo conto.",
   "spaceRentalSeriesLeftOut": "Non prenotate, lo spazio è occupato: {dates}",
   "spaceRentalSeriesRefused": "{date}: {reason} Nessuna data è stata prenotata.",

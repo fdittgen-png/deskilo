@@ -56806,6 +56806,10 @@
       }
     }
   },
+  "roomRentCustomersOpen": "Can be rented out to customers",
+  "@roomRentCustomersOpen": {
+    "description": "Rented rooms list: this room may be rented on to a customer"
+  },
   "roomRentEdit": "Change the rental",
   "@roomRentEdit": {
     "description": "#2568 rented rooms"
@@ -56830,6 +56834,14 @@
   "roomRentFieldCost": "Cost to the space per month",
   "@roomRentFieldCost": {
     "description": "#2568 rented rooms"
+  },
+  "roomRentFieldCustomers": "Rent out to customers",
+  "@roomRentFieldCustomers": {
+    "description": "Rented room form: the switch that lets the business rent the room on to its customers"
+  },
+  "roomRentFieldCustomersHelp": "You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.",
+  "@roomRentFieldCustomersHelp": {
+    "description": "Rented room form: what the switch decides, and that the lease says whether the lessor allows it"
   },
   "roomRentFieldEntryFee": "Fee per half day for {name} (empty: the general fee)",
   "@roomRentFieldEntryFee": {
@@ -66558,6 +66570,10 @@
   "@spaceRentalOff": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOpenRentedRooms": "Open the rented rooms",
+  "@spaceRentalOpenRentedRooms": {
+    "description": "Button after a refusal: opens the rented rooms, where a lease is opened to customers"
+  },
   "spaceRentalOwnFloor": "It is our own floor",
   "@spaceRentalOwnFloor": {
     "description": "Button after that refusal: opens the rented rooms, where the floor is marked as the business's own"
@@ -66668,9 +66684,9 @@
   "@spaceRentalRepeats": {
     "description": "Field of the rent-out form: how often the rental is booked again"
   },
-  "spaceRentalRoomMembersOnly": "{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.",
-  "@spaceRentalRoomMembersOnly": {
-    "description": "Refusal: a room of a rented floor is open to members, never to a billing customer",
+  "spaceRentalRoomNotOpen": "{place} is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.",
+  "@spaceRentalRoomNotOpen": {
+    "description": "Refusal: the lease of a rented floor's room does not open it to the person or customer it is rented to",
     "placeholders": {
       "place": {
         "type": "String"

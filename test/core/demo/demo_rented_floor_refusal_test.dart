@@ -12,6 +12,7 @@ import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/features/money/domain/room_level_kind.dart';
+import 'package:deskilo/features/money/domain/room_rental.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -53,6 +54,47 @@ void main() {
     expect(await rent(_annexStudio, DateTime.utc(year - 1, 12, 30)), '${DkCode.dkk48} not_yet_available');
     expect(await rent(_annexStudio, DateTime.utc(year + 1, 1, 2)), '${DkCode.dkk48} no_longer_available');
     expect(await rent(_annexStudio, day), '${DkCode.dkk48} not_open_to_customer');
+  });
+
+  test('a room opened to customers is rented to one, inside the lease only; closed again, it is refused as before', () async {
+    final rentals = demoSpaceRentals(f, DemoSpaceKey.home);
+    final rooms = f.stores.at(DemoSpaceKey.home).figures.contracts.rooms;
+    final year = f.seededAt.year;
+    final day = DateTime.utc(year, 12, 30);
+    await rentals.setLines(DemoSpaceKey.home.id, _annexStudio, [
+      const PriceRuleLine(place: _annexStudio, unit: PriceUnit.hour, priceMinor: 1000),
+    ]);
+
+    /// Saves the studio's lease with only the switch and the status said anew; null leaves the switch out.
+    Future<void> lease({bool? open, RoomRentalStatus status = RoomRentalStatus.active}) async {
+      final now = rooms.rentals.singleWhere((r) => r.officeId == _annexStudio.id);
+      await rooms.saveRental(
+        DemoSpaceKey.home.id,
+        RoomRentalCommand(
+          officeId: now.officeId,
+          supplierId: now.supplierId,
+          availableFrom: now.availableFrom,
+          availableUntil: now.availableUntil,
+          status: status,
+          revision: now.revision,
+          audienceAll: now.audienceAll,
+          openToCustomers: open,
+        ),
+      );
+    }
+
+    await lease(open: true);
+    expect(await rent(_annexStudio, day), 'rented');
+    expect(rentals.rentals.last.amountCents, 2000);
+    expect(await rent(_annexStudio, DateTime.utc(year - 1, 12, 30)), '${DkCode.dkk48} not_yet_available');
+    expect(await rent(_annexStudio, DateTime.utc(year + 1, 1, 2)), '${DkCode.dkk48} no_longer_available');
+    expect(await rent(_annex, day), '${DkCode.dkk48} whole_level');
+    await lease(open: true, status: RoomRentalStatus.draft);
+    expect(await rent(_annexStudio, DateTime.utc(year, 12, 29)), '${DkCode.dkk48} not_leased');
+    await lease();
+    expect(await rent(_annexStudio, DateTime.utc(year, 12, 29)), 'rented', reason: 'not said, not changed');
+    await lease(open: false);
+    expect(await rent(_annexStudio, DateTime.utc(year, 12, 28)), '${DkCode.dkk48} not_open_to_customer');
   });
 
   test('a room of the business\'s own floor is refused for its missing price, then rented once it has one', () async {

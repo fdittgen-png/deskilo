@@ -67542,6 +67542,12 @@ abstract class AppLocalizations {
   /// **'Costs the space {amount} a month'**
   String roomRentCostLine(String amount);
 
+  /// Rented rooms list: this room may be rented on to a customer
+  ///
+  /// In en, this message translates to:
+  /// **'Can be rented out to customers'**
+  String get roomRentCustomersOpen;
+
   /// #2568 rented rooms
   ///
   /// In en, this message translates to:
@@ -67571,6 +67577,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cost to the space per month'**
   String get roomRentFieldCost;
+
+  /// Rented room form: the switch that lets the business rent the room on to its customers
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out to customers'**
+  String get roomRentFieldCustomers;
+
+  /// Rented room form: what the switch decides, and that the lease says whether the lessor allows it
+  ///
+  /// In en, this message translates to:
+  /// **'You can then rent this room out to your customers. Check your lease first: whether the lessor allows it is a matter of the lease. The switch shows the room to nobody and lets nobody book it themselves.'**
+  String get roomRentFieldCustomersHelp;
 
   /// Rented room form (#2575): a fee for one role, plan or member
   ///
@@ -79308,6 +79326,12 @@ abstract class AppLocalizations {
   /// **'Renting out spaces is switched off in this business.'**
   String get spaceRentalOff;
 
+  /// Button after a refusal: opens the rented rooms, where a lease is opened to customers
+  ///
+  /// In en, this message translates to:
+  /// **'Open the rented rooms'**
+  String get spaceRentalOpenRentedRooms;
+
   /// Button after that refusal: opens the rented rooms, where the floor is marked as the business's own
   ///
   /// In en, this message translates to:
@@ -79458,11 +79482,11 @@ abstract class AppLocalizations {
   /// **'Repeats'**
   String get spaceRentalRepeats;
 
-  /// Refusal: a room of a rented floor is open to members, never to a billing customer
+  /// Refusal: the lease of a rented floor's room does not open it to the person or customer it is rented to
   ///
   /// In en, this message translates to:
-  /// **'{place} is on a floor you rent from someone else, and only members can book it. It cannot be rented out to a customer.'**
-  String spaceRentalRoomMembersOnly(String place);
+  /// **'{place} is on a floor you rent from someone else, and it is not open to this customer. Whoever manages the rented rooms can change that.'**
+  String spaceRentalRoomNotOpen(String place);
 
   /// Notice after a repeated rental was booked
   ///

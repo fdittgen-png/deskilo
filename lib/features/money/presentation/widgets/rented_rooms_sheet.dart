@@ -238,6 +238,8 @@ class _RoomCard extends StatelessWidget {
                           : l10n.roomRentAudienceNamed(r.audience.length))
                     : l10n.roomRentAudienceNobody,
               ),
+              if (r.openToCustomers)
+                Text(l10n.roomRentCustomersOpen, key: ValueKey('room-customers-${room.officeId}')),
             ],
             Wrap(
               spacing: AppSpacing.sm,

@@ -43476,6 +43476,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get roomRentCustomersOpen => 'Se puede alquilar a clientes';
+
+  @override
   String get roomRentEdit => 'Cambiar el alquiler';
 
   @override
@@ -43492,6 +43495,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roomRentFieldCost => 'Coste mensual para el espacio';
+
+  @override
+  String get roomRentFieldCustomers => 'Alquilar a clientes';
+
+  @override
+  String get roomRentFieldCustomersHelp =>
+      'Entonces puede alquilar esta sala a sus clientes. Revise antes su contrato: es el contrato el que dice si el arrendador lo permite. Esta opción no muestra la sala a nadie ni permite que nadie la reserve por su cuenta.';
 
   @override
   String roomRentFieldEntryFee(String name) {
@@ -51314,6 +51324,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El alquiler de espacios está desactivado en esta empresa.';
 
   @override
+  String get spaceRentalOpenRentedRooms => 'Abrir las salas alquiladas';
+
+  @override
   String get spaceRentalOwnFloor => 'La planta es nuestra';
 
   @override
@@ -51407,8 +51420,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalRepeats => 'Se repite';
 
   @override
-  String spaceRentalRoomMembersOnly(String place) {
-    return '$place está en una planta que usted alquila a otra persona, y solo los miembros pueden reservar este espacio. No se puede alquilar a un cliente.';
+  String spaceRentalRoomNotOpen(String place) {
+    return '$place está en una planta que usted alquila a otra persona, y no está abierto a este cliente. Quien gestiona las salas alquiladas puede cambiarlo.';
   }
 
   @override
