@@ -220,6 +220,8 @@ List<ReportBlock> _parseLines(List<String> lines) {
       pendingSpace = blocks.isNotEmpty;
       continue;
     }
+    // A small-print line whose field was empty arrives as a bare marker: no line, and the space around it stays one.
+    if (trimmed == '>') continue;
     if (pendingSpace) {
       blocks.add(const ReportSpacer());
       pendingSpace = false;
