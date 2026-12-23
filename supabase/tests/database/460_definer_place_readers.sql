@@ -211,7 +211,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 72, 'the list holds 76 reasoned exceptions');
+select ok((select count(*) from listed) = 76, 'the list holds 76 reasoned exceptions');
 
 select * from finish();
 rollback;
