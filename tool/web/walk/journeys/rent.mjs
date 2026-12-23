@@ -33,24 +33,39 @@ const OPEN_RENT = '2 rentals';
 
 /** Adds the parking place to the plan, which opens from the page where places are booked. */
 async function addParking(owner, t) {
-  await owner.step('adds the parking place to the plan', async (app) => {
+  const nameLevel = async (app) => {
     await app.tap(t('shellReserveButton'));
     await app.idle();
     await app.tap(t('editorOpenTooltip'));
     await app.tap(t('editorAddLevel'));
     await app.fill(t('editorLevelNameLabel'), PARKING);
+  };
+  await owner.measure('New level', { fill: nameLevel, button: t('commonSave') });
+  await owner.step('adds the parking place to the plan', async (app) => {
+    await nameLevel(app);
     await app.tap(t('commonSave'));
     await app.see(PARKING);
   });
 }
 
-/** Gives [place] its one price: [price] for each [unit], VAT included. */
+/** Opens the rental prices. */
+async function openPrices(app, t) {
+  await open(app, [t('uxNavSales'), t('navLevelSetup')], t('spaceRentalFeesTitle'));
+  await app.see(PARKING);
+}
+
+/** Types the one price of [place] on that page: [price] for each [unit], VAT included. */
+async function typePrice(app, t, { place, unit, price }) {
+  await app.tap(place);
+  await app.tap(t('spaceRentalAddLine'));
+  await app.choose(t('standaloneInvoiceLineUnit'), unit); // a new line is by the day
+  await app.fill(t('servicesPrice'), price);
+}
+
+/** Gives [place] its price. */
 async function setPrice(owner, t, { place, unit, price }) {
   await owner.step('asks ' + price + ' per ' + unit + ' for "' + place + '"', async (app) => {
-    await app.tap(place);
-    await app.tap(t('spaceRentalAddLine'));
-    await app.choose(t('standaloneInvoiceLineUnit'), unit); // a new line is by the day
-    await app.fill(t('servicesPrice'), price);
+    await typePrice(app, t, { place, unit, price });
     await app.tap(t('commonSave'));
     await app.see(t('spaceRentalFeesSaved'));
     await app.see(unit + ' ' + t('spaceRentalBandFrom', { from: 1 }) + ': €' + price); // "month from 1: €90.00 each"
@@ -58,24 +73,31 @@ async function setPrice(owner, t, { place, unit, price }) {
 }
 
 /**
- * Rents [place] to the customer for [count] times [unit] at [price] and compares the rent and what it is before VAT with
- * [rent] and [net] before agreeing to it. [entry] is its line in the form's list, which stands under the name of its
- * floor. The start stays as offered, the next full hour, and the end is a length: so it works at any hour, past midnight
- * too.
+ * Fills in, from the page of the prices, that the customer rents [place] for [count] times [unit]. [entry] is its line in
+ * the form's list, which stands under the name of its floor. The start stays as offered, the next full hour, and the end
+ * is a length: so it works at any hour, past midnight too.
+ */
+async function typeRental(app, t, { place, entry, unit, count }) {
+  await app.tap(t('spaceRentalRentOut'));
+  await app.see(t('spaceRentalPriceWaits'));
+  await app.idle(); // the customers are read meanwhile
+  await app.choose(t('invoicingColCustomer'), TENANT);
+  await app.tap(t('spaceRentalPlaceToRent'));
+  await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
+  await app.tap(entry);
+  await app.see(t('spaceRentalTaskTitle', { place }));
+  await app.choose(t('spaceRentalLength'), unit);
+  await app.fill(t('spaceRentalLengthCount'), String(count));
+}
+
+/**
+ * Rents [place] out as typeRental types it, at [price], and compares the rent and what it is before VAT with [rent] and
+ * [net] before agreeing to it.
  */
 async function rentOut(owner, t, { place, entry, unit, count, price, rent, net }) {
   const counted = count + ' × ' + unit + ' · €' + price;
   await owner.step('chooses ' + count + ' × ' + unit + ' on "' + place + '" for the customer', async (app) => {
-    await app.tap(t('spaceRentalRentOut'));
-    await app.see(t('spaceRentalPriceWaits'));
-    await app.idle(); // the customers are read meanwhile
-    await app.choose(t('invoicingColCustomer'), TENANT);
-    await app.tap(t('spaceRentalPlaceToRent'));
-    await app.see(t('spaceRentalPlaceSearch')); // the list has opened under the field
-    await app.tap(entry);
-    await app.see(t('spaceRentalTaskTitle', { place }));
-    await app.choose(t('spaceRentalLength'), unit);
-    await app.fill(t('spaceRentalLengthCount'), String(count));
+    await typeRental(app, t, { place, entry, unit, count });
     await app.see(counted);
   });
   // "2 × hour · €24.00 = €48.00 incl. VAT 20% (net €40.00)"
@@ -132,20 +154,24 @@ export default {
       name: TENANT, street: '5 rue de Rivoli', postalCode: '75004', city: 'Paris', vatId: 'FR96552100554',
     });
     await addParking(owner, t);
-    await owner.step('opens the rental prices', async (app) => {
-      await open(app, [t('uxNavSales'), t('navLevelSetup')], t('spaceRentalFeesTitle'));
-      await app.see(PARKING);
+    const parking = { place: PARKING, unit: month, price: PARKING_PRICE };
+    await owner.measure('Rental price', {
+      fill: async (app) => { await openPrices(app, t); await typePrice(app, t, parking); }, button: t('commonSave'),
     });
-    await setPrice(owner, t, { place: PARKING, unit: month, price: PARKING_PRICE });
+    await owner.step('opens the rental prices', (app) => openPrices(app, t));
+    await setPrice(owner, t, parking);
     await setPrice(owner, t, { place: ROOM, unit: hour, price: ROOM_PRICE });
-    await owner.step('goes on to renting out', async (app) => {
+    const openRentals = async (app) => {
       await app.tap(t('spaceRentalRentOut'));
       await app.see(t('spaceRentalPageHint'));
+    };
+    const rental = { place: PARKING, entry: t('spaceRentalWholeFloor'), unit: month, count: 1 };
+    await owner.measure('Rental', {
+      fill: async (app) => { await openPrices(app, t); await openRentals(app); await typeRental(app, t, rental); },
+      button: t('spaceRentalRentOut'), nth: -1,
     });
-    await rentOut(owner, t, {
-      place: PARKING, entry: t('spaceRentalWholeFloor'), unit: month, count: 1, price: PARKING_PRICE,
-      rent: PARKING_RENT, net: PARKING_NET,
-    });
+    await owner.step('goes on to renting out', openRentals);
+    await rentOut(owner, t, { ...rental, price: PARKING_PRICE, rent: PARKING_RENT, net: PARKING_NET });
     await rentOut(owner, t, {
       place: ROOM, entry: ROOM.split(' › ')[1], unit: hour, count: 2, price: ROOM_PRICE, rent: ROOM_RENT, net: ROOM_NET,
     });
