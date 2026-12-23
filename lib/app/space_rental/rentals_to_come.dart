@@ -7,11 +7,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
 import '../../core/state/settled_value.dart';
 import '../../core/time/clock.dart';
@@ -106,7 +106,7 @@ class RentalsToCome extends ConsumerWidget {
   /// here at once.
   Future<void> _open(BuildContext context, WidgetRef ref, _Row row) async {
     if (row.invoiced case final invoiced? when ref.read(mayOpenCustomerInvoiceProvider)) {
-      await GoRouter.of(context).push<void>(Routes.invoice(invoiced.invoiceId));
+      await visitRecordOver(context, Routes.invoice(invoiced.invoiceId));
     } else {
       final booking = row.booking ?? await _bookingOf(context, ref, row);
       if (booking == null || !context.mounted) return;
