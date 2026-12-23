@@ -57,54 +57,6 @@ comment on function public.match_credit_taken_by(uuid) is
   'The number of an invoice that already used the credit kept by the match of this request, or null. Internal: it checks no permission, its callers do.';
 
 -- ── the rejection ─────────────────────────────────────────────────────────
--- Keeps the ledger append-only. An entry goes only with a reset, or as the credit of a match that is not approved.
--- restates 0212: 7 of 42 lines change
-create or replace function public.ledger_entries_append_only()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  o jsonb;
-  n jsonb;
-begin
-  if tg_op = 'UPDATE' then
-    -- The six technical columns (#992) are bookkeeping ABOUT the row,
-    -- not the money in it, so a touch trigger may move them.
-    o := to_jsonb(old) - public.system_column_names();
-    n := to_jsonb(new) - public.system_column_names();
-    if o = n then return new; end if;
-    raise exception 'a ledger entry is never edited: post a new one';
-  end if;
-
-  -- DELETE.
-  if coalesce(current_setting('deskilo.ledger_reset', true), '') = tg_relid::text then
-    return old;
-  end if;
-  if old.kind = 'credit' and old.category = 'payment' and (
-       exists (select 1 from public.invoice_matches m
-                where m.credit_ledger_id = old.id)
-    or exists (select 1 from public.invoice_match_payments p
-                where p.credit_ledger_id = old.id)) then
-    return old;
-  end if;
-  -- What a match kept as a credit goes when that match is rejected. The request is then waiting (it expires) or just
-  -- rejected; that of an approved match is confirmed for good, so its credit is never deleted.
-  if old.kind = 'credit' and old.category = 'adjustment' and exists (
-       select 1 from public.invoice_match_payments p join public.events e on e.id = p.event_id
-        where p.credit_ledger_id = old.id and e.type = 'invoice_payment' and e.status in ('pending', 'rejected')) then
-    return old;
-  end if;
-  raise exception
-    'a ledger entry is never deleted: only a payment credit still awaiting '
-    'validation may be released';
-end;
-$function$;
-revoke execute on function public.ledger_entries_append_only() from public, anon, authenticated;
-comment on function public.ledger_entries_append_only() is
-  'Keeps the ledger append-only: an entry is never edited, and deleted only by a reset or as the credit of a match that is rejected or expires.';
-
 -- Undoes what the match of a rejected or expired request held: its credit, its part, and the grouping it was made for.
 -- restates 0144: 6 of 38 lines change
 create or replace function public.release_invoice_payment(p_event_id uuid)
@@ -334,12 +286,29 @@ begin
   end if;
   execute v_def;
 
+  -- the ledger: what a match kept as a credit may go when that match is rejected
+  v_def := pg_get_functiondef('public.ledger_entries_append_only()'::regprocedure);
+  v_def := pg_temp.anchor_replace(v_def,
+    $o$  if old.kind = 'credit' and old.category = 'payment' and ($o$,
+    $n$  -- What a match kept as a credit goes when that match is rejected. The request is then waiting (it expires) or just
+  -- rejected; that of an approved match is confirmed for good, so its credit is never deleted.
+  if old.kind = 'credit' and old.category = 'adjustment' and exists (
+       select 1 from public.invoice_match_payments p join public.events e on e.id = p.event_id
+        where p.credit_ledger_id = old.id and e.type = 'invoice_payment' and e.status in ('pending', 'rejected')) then
+    return old;
+  end if;
+  if old.kind = 'credit' and old.category = 'payment' and ($n$);
+  if v_def is null then
+    raise exception 'an anchor of ledger_entries_append_only is not found exactly once' using errcode = 'P0001';
+  end if;
+  execute v_def;
+
   -- one payment over several invoices
   v_def := pg_get_functiondef('public.apply_payment_to_invoices(uuid, uuid, jsonb, text)'::regprocedure);
   v_def := pg_temp.anchor_replace(v_def,
-    $o$  if v_payment.id is null then raise exception 'unknown payment'; end if;$o$,
-    $n$  if v_payment.id is null then raise exception 'unknown payment'; end if;
-  perform public.refuse_waiting_match_credit(p_payment_ledger_id);$n$);
+    $o$  select currency_code into v_currency from public.workspaces where id = p_workspace_id;$o$,
+    $n$  perform public.refuse_waiting_match_credit(p_payment_ledger_id);
+  select currency_code into v_currency from public.workspaces where id = p_workspace_id;$n$);
   if v_def is null then
     raise exception 'an anchor of apply_payment_to_invoices is not found exactly once' using errcode = 'P0001';
   end if;
@@ -374,5 +343,9 @@ begin
   execute v_def;
 end
 $patch$;
+
+revoke execute on function public.ledger_entries_append_only() from public, anon, authenticated;
+comment on function public.ledger_entries_append_only() is
+  'Keeps the ledger append-only: an entry is never edited, and deleted only by a reset or as the credit of a match that is rejected or expires.';
 
 select public.set_deskilo_schema_version(1318);
