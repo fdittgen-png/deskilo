@@ -26347,7 +26347,7 @@
   "settingHintTraceTimingMinMs": "Una parte de un formulario que tardó menos no se guarda. El tiempo que tarda el propio formulario en mostrarse siempre se conserva.",
   "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños.",
   "settingHintTraceTimingsPerHour": "Cuántos tiempos de formularios puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los tiempos de formularios para todos.",
-  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.",
+  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan una vez al día.",
   "settingHintVatViesEvidenceDays": "Días que una comprobación válida del NIF-IVA sigue siendo lo bastante reciente para servir de prueba en una nueva factura. Un valor más corto pide una nueva comprobación antes; no prueba que una operación sea válida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

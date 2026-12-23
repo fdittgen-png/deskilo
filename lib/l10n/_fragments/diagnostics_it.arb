@@ -6,7 +6,7 @@
   "settingLabelTraceTimingMinMs": "Tempo di modulo più breve conservato",
   "settingHintTraceTimingMinMs": "Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.",
   "settingLabelTraceTimingsRetentionDays": "Conservare i tempi dei moduli",
-  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
+  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati una volta al giorno.",
   "settingLabelTraceTimingsBatchMax": "Tempi dei moduli per invio",
   "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
   "settingUnitSpans": "intervalli",

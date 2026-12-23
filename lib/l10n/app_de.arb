@@ -26347,7 +26347,7 @@
   "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
   "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
   "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
-  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden einmal am Tag gelöscht.",
   "settingHintVatViesEvidenceDays": "Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

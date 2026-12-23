@@ -26347,7 +26347,7 @@
   "settingHintTraceTimingMinMs": "Une partie d'un formulaire plus rapide que cela n'est pas enregistrée. Le temps d'affichage du formulaire lui-même est toujours conservé.",
   "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
   "settingHintTraceTimingsPerHour": "Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.",
-  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
+  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés une fois par jour.",
   "settingHintVatViesEvidenceDays": "Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

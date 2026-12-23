@@ -26347,7 +26347,7 @@
   "settingHintTraceTimingMinMs": "Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.",
   "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
   "settingHintTraceTimingsPerHour": "Quanti tempi dei moduli una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Quelli successivi di quell'ora vengono scartati, mai messi in coda. 0 disattiva i tempi dei moduli per tutti.",
-  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
+  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati una volta al giorno.",
   "settingHintVatViesEvidenceDays": "Giorni in cui un controllo valido della partita IVA resta abbastanza recente da fungere da prova su una nuova fattura. Un valore più breve richiede prima un nuovo controllo; non prova che un’operazione sia valida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"

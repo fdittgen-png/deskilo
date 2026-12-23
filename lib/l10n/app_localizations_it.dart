@@ -47733,7 +47733,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all\'arrivo di nuovi.';
+      'Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati una volta al giorno.';
 
   @override
   String get settingHintVatViesEvidenceDays =>
