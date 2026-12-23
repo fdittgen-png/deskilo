@@ -22,6 +22,7 @@ DIR = os.environ.get('RAM_DIR', '/tmp/deskilo-ram')
 BUDGET = int(os.environ.get('RAM_BUDGET_MB', 7000))    # all heavy jobs together; the rest is macOS, the apps, the sessions
 FLOOR = 800                                            # stays free after a job has taken all it asked for
 LOW_LEVEL = 18                                         # kern.memorystatus_level (percent) at which the youngest job goes
+SMALL = 2300                                           # a job up to this size may pass a bigger one that waits
 REPO = os.path.expanduser('~/orgcowrk')
 
 
@@ -103,8 +104,11 @@ def take(name, mb, pid, seconds):
                 fcntl.flock(gate, fcntl.LOCK_EX)
                 why = room(mb, pid)
                 older = [w for w in entries('wait') if w['since'] < me['since'] and w['pid'] != pid]
-                # A small job may pass a big one that waits, but not for ever.
-                if why is None and older and (mb > 2300 or time.time() - older[0]['since'] > 300): why = 'behind ' + older[0]['name']
+                # A small job may pass a big one that waits: for 5 min always, after that only while the big one would still
+                # fit beside all the small jobs, so that none of them can hold it up.
+                if why is None and older:
+                    small = mb + sum(j['mb'] for j in entries('job') if j['mb'] <= SMALL)
+                    if mb > SMALL or (time.time() - older[0]['since'] > 300 and small + older[0]['mb'] > BUDGET): why = 'behind ' + older[0]['name']
                 if why is None: save('job', {**me, 'since': time.time()}); return True
             waited = time.time() - me['since']
             if waited > seconds or not alive(pid):
