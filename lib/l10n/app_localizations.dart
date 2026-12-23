@@ -17473,6 +17473,18 @@ abstract class AppLocalizations {
   /// **'For invoice {number}'**
   String creditStoryInvoice(String number);
 
+  /// The story of a credit note: this part is to be kept as credit once a second person approves; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to keep as credit, waiting for a second approval'**
+  String creditStoryKeepWaits(String amount);
+
+  /// The story of a credit note: this part was kept as credit; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} kept as credit'**
+  String creditStoryKept(String amount);
+
   /// What was paid back on a credit note; amount arrives formatted
   ///
   /// In en, this message translates to:
@@ -37907,12 +37919,6 @@ abstract class AppLocalizations {
   /// **'as the customer received it'**
   String get invoicePagePdfHint;
 
-  /// #3587 R1-d bottom bar on a credit note
-  ///
-  /// In en, this message translates to:
-  /// **'Record the refund'**
-  String get invoicePageRefund;
-
   /// #3587 R1-d summary of an invoice whose remainder was written off
   ///
   /// In en, this message translates to:
@@ -38236,30 +38242,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview — the original is the downloaded PDF.'**
   String get invoiceQuickViewIsPreview;
-
-  /// Negative invoices are credit notes the workspace refunds (#508)
-  ///
-  /// In en, this message translates to:
-  /// **'Record the refund'**
-  String get invoiceRefundButton;
-
-  /// Negative invoices are credit notes the workspace refunds (#508)
-  ///
-  /// In en, this message translates to:
-  /// **'This credit note means the WORKSPACE owes the member {amount}. Record that the refund was paid out — the amount is booked against the member\'s balance and the document closes as Refunded.'**
-  String invoiceRefundExplain(String amount);
-
-  /// Negative invoices are credit notes the workspace refunds (#508)
-  ///
-  /// In en, this message translates to:
-  /// **'To refund'**
-  String get invoiceRefundLabel;
-
-  /// Negative invoices are credit notes the workspace refunds (#508)
-  ///
-  /// In en, this message translates to:
-  /// **'Refund recorded.'**
-  String get invoiceRefunded;
 
   /// Register filter: no year restriction
   ///
@@ -52476,6 +52458,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers and suppliers'**
   String get partyLinksAskedTitle;
+
+  /// The button that opens the form for paying a credit note back, and the one that records it
+  ///
+  /// In en, this message translates to:
+  /// **'Pay back'**
+  String get payBackAction;
+
+  /// The label of the amount to pay back
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get payBackAmount;
+
+  /// Under the amount to pay back: a part is allowed
+  ///
+  /// In en, this message translates to:
+  /// **'All of it or a part'**
+  String get payBackAmountHelp;
+
+  /// Under the amount: more was entered than is due; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'At most {amount} can be paid back.'**
+  String payBackAtMost(String amount);
+
+  /// The label of the calendar day on which the money was given back
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get payBackDay;
+
+  /// Under the day: it lies in the future or before the credit note; day is the credit note's day, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day from {day} to today.'**
+  String payBackDayRange(String day);
+
+  /// Said after a payout was recorded; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back: {amount}'**
+  String payBackDone(String amount);
+
+  /// Above the form: what is to be paid back; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The business owes the customer {amount} on this credit note.'**
+  String payBackIntro(String amount);
+
+  /// The button of the form when the amount is kept as credit instead of being paid out
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as credit'**
+  String get payBackKeepAction;
+
+  /// Under the form when the amount is kept as credit
+  ///
+  /// In en, this message translates to:
+  /// **'No money goes out. The amount can pay the customer\'s next invoice.'**
+  String get payBackKeepExplain;
+
+  /// Said after an amount was kept as credit; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as credit: {amount}'**
+  String payBackKept(String amount);
+
+  /// Under the form: what remains to be paid back after this part; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'After this, {amount} is still to be paid back.'**
+  String payBackLeft(String amount);
+
+  /// The label of the optional note on a payout
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get payBackNote;
+
+  /// Under the form: the amount entered is all that is due
+  ///
+  /// In en, this message translates to:
+  /// **'After this, nothing is left to pay back.'**
+  String get payBackNothingLeft;
+
+  /// In the story of a credit note while its parts are read
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what was paid back…'**
+  String get payBackReading;
+
+  /// Said after a payout was recorded when it could not be read whether it waits; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is recorded. Whether it waits for a second person could not be read.'**
+  String payBackRecorded(String amount);
+
+  /// The title of the form for paying a credit note back; number is the reference of the document
+  ///
+  /// In en, this message translates to:
+  /// **'Pay back credit note {number}'**
+  String payBackTitle(String number);
+
+  /// In the form and its dialog when the answer to a payout was lost; the entries stay as they were sent
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive, so this may already be recorded. Send it again as it is: it is recorded only once.'**
+  String get payBackUnknown;
+
+  /// In the story of a credit note and wherever paying back is offered, when the read failed
+  ///
+  /// In en, this message translates to:
+  /// **'What was paid back, and whether a payout waits for a second person, could not be read.'**
+  String get payBackUnread;
+
+  /// Said when a payout needs a second person, after it was sent and wherever another one would be offered
+  ///
+  /// In en, this message translates to:
+  /// **'This payout waits for a second person. It counts once it is approved.'**
+  String get payBackWaits;
+
+  /// The label of the way of paying back: cash, transfer, card, other, or kept as credit
+  ///
+  /// In en, this message translates to:
+  /// **'How it is paid back'**
+  String get payBackWay;
+
+  /// A way of paying back: no money goes out, the amount can pay the customer's next invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as credit for the next invoice'**
+  String get payBackWayCredit;
 
   /// Chip: provider is configured
   ///
@@ -95577,12 +95691,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Period: {period}'**
   String wizardPeriodLabel(String period);
-
-  /// Shown as a text in wizard steps payments (money).
-  ///
-  /// In en, this message translates to:
-  /// **'Refund'**
-  String get wizardRefund;
 
   /// Shown as a button or chip label in wizard steps issue (money). Placeholders: {count} (int).
   ///

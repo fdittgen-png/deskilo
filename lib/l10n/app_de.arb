@@ -6135,6 +6135,8 @@
   "creditRefusedWay": "Wählen Sie, wie das Geld zurückgezahlt wird.",
   "creditStoryCredited": "Gutschrift {number}: {amount}",
   "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryKeepWaits": "{amount} als Guthaben zu behalten, wartet auf die zweite Freigabe",
+  "creditStoryKept": "{amount} als Guthaben behalten",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
@@ -13622,10 +13624,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Erstattung erfassen",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Abgeschlossen · Rest von {amount} abgeschrieben",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13786,27 +13784,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Vorschau — das Original ist das heruntergeladene PDF.",
-  "invoiceRefundButton": "Erstattung erfassen",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Diese Gutschrift bedeutet: der ARBEITSBEREICH schuldet dem Mitglied {amount}. Erfassen Sie die ausgezahlte Erstattung — der Betrag wird gegen das Mitgliedskonto gebucht und das Dokument schließt als Erstattet.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "Zu erstatten",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Erstattung erfasst.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Alle Jahre",
   "invoiceRegisterAmount": "Betrag",
   "invoiceRegisterCurrency": "Währung",
@@ -18661,6 +18638,28 @@
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinkTitle": "Eigenes Unternehmen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "payBackAction": "Zurückzahlen",
+  "payBackAmount": "Betrag",
+  "payBackAmountHelp": "Alles oder ein Teil",
+  "payBackAtMost": "Höchstens {amount} können zurückgezahlt werden.",
+  "payBackDay": "Tag",
+  "payBackDayRange": "Wählen Sie einen Tag vom {day} bis heute.",
+  "payBackDone": "Zurückgezahlt: {amount}",
+  "payBackIntro": "Der Betrieb schuldet dem Kunden {amount} aus dieser Gutschrift.",
+  "payBackKeepAction": "Als Guthaben behalten",
+  "payBackKeepExplain": "Es fließt kein Geld. Der Betrag kann die nächste Rechnung des Kunden bezahlen.",
+  "payBackKept": "Als Guthaben behalten: {amount}",
+  "payBackLeft": "Danach sind noch {amount} zurückzuzahlen.",
+  "payBackNote": "Notiz (optional)",
+  "payBackNothingLeft": "Danach ist nichts mehr zurückzuzahlen.",
+  "payBackReading": "Die Rückzahlungen werden gelesen…",
+  "payBackRecorded": "{amount} sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden.",
+  "payBackTitle": "Gutschrift {number} zurückzahlen",
+  "payBackUnknown": "Die Antwort ist nicht angekommen, die Rückzahlung kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "payBackUnread": "Was zurückgezahlt wurde und ob eine Rückzahlung auf eine zweite Person wartet, konnte nicht gelesen werden.",
+  "payBackWaits": "Diese Rückzahlung wartet auf eine zweite Person. Sie zählt, sobald sie freigegeben ist.",
+  "payBackWay": "Art der Rückzahlung",
+  "payBackWayCredit": "Als Guthaben für die nächste Rechnung behalten",
   "payConfigConfigured": "Eingerichtet",
   "payConfigIntro": "Geben Sie jeden Zahlungsanbieter ein, den Sie anbieten wollen. Schlüssel werden sicher auf dem Server gespeichert und nie wieder angezeigt.",
   "payConfigNotConfigured": "Nicht eingerichtet",
@@ -34162,7 +34161,6 @@
       }
     }
   },
-  "wizardRefund": "Erstatten",
   "wizardRemindAll": "{count, plural, one{1 Mahnung senden} other{{count} Mahnungen senden}}",
   "@wizardRemindAll": {
     "placeholders": {

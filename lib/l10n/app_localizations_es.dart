@@ -11573,6 +11573,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String creditStoryKeepWaits(String amount) {
+    return '$amount por guardar como crédito, a la espera de la segunda aprobación';
+  }
+
+  @override
+  String creditStoryKept(String amount) {
+    return '$amount guardados como crédito';
+  }
+
+  @override
   String creditStoryPaidBack(String amount) {
     return '$amount devueltos';
   }
@@ -24546,9 +24556,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicePagePdfHint => 'tal como lo recibió el cliente';
 
   @override
-  String get invoicePageRefund => 'Registrar el reembolso';
-
-  @override
   String invoicePageRemainderWrittenOff(String amount) {
     return 'Cerrada · resto de $amount dado por perdido';
   }
@@ -24749,20 +24756,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get invoiceQuickViewIsPreview =>
       'Vista previa: el original es el PDF descargado.';
-
-  @override
-  String get invoiceRefundButton => 'Registrar el reembolso';
-
-  @override
-  String invoiceRefundExplain(String amount) {
-    return 'Esta nota de crédito significa que el ESPACIO debe $amount al miembro. Registre el reembolso pagado — el importe se imputa al saldo del miembro y el documento se cierra como Reembolsada.';
-  }
-
-  @override
-  String get invoiceRefundLabel => 'A reembolsar';
-
-  @override
-  String get invoiceRefunded => 'Reembolso registrado.';
 
   @override
   String get invoiceRegisterAllYears => 'Todos los años';
@@ -33744,6 +33737,92 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Profesores y proveedores';
+
+  @override
+  String get payBackAction => 'Devolver';
+
+  @override
+  String get payBackAmount => 'Importe';
+
+  @override
+  String get payBackAmountHelp => 'Todo o una parte';
+
+  @override
+  String payBackAtMost(String amount) {
+    return 'Se pueden devolver como máximo $amount.';
+  }
+
+  @override
+  String get payBackDay => 'Día';
+
+  @override
+  String payBackDayRange(String day) {
+    return 'Elija un día entre el $day y hoy.';
+  }
+
+  @override
+  String payBackDone(String amount) {
+    return 'Devuelto: $amount';
+  }
+
+  @override
+  String payBackIntro(String amount) {
+    return 'La empresa debe $amount al cliente por esta rectificativa.';
+  }
+
+  @override
+  String get payBackKeepAction => 'Guardar como crédito';
+
+  @override
+  String get payBackKeepExplain =>
+      'No sale dinero. El importe puede pagar la próxima factura del cliente.';
+
+  @override
+  String payBackKept(String amount) {
+    return 'Guardado como crédito: $amount';
+  }
+
+  @override
+  String payBackLeft(String amount) {
+    return 'Después quedarán $amount por devolver.';
+  }
+
+  @override
+  String get payBackNote => 'Nota (opcional)';
+
+  @override
+  String get payBackNothingLeft => 'Después no quedará nada por devolver.';
+
+  @override
+  String get payBackReading => 'Leyendo las devoluciones…';
+
+  @override
+  String payBackRecorded(String amount) {
+    return '$amount quedan registrados. No se ha podido leer si falta la aprobación de una segunda persona.';
+  }
+
+  @override
+  String payBackTitle(String number) {
+    return 'Devolver la rectificativa $number';
+  }
+
+  @override
+  String get payBackUnknown =>
+      'La respuesta no ha llegado: puede que la devolución ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.';
+
+  @override
+  String get payBackUnread =>
+      'No se ha podido leer lo devuelto ni si una devolución espera a una segunda persona.';
+
+  @override
+  String get payBackWaits =>
+      'Esta devolución espera a una segunda persona. Cuenta cuando se aprueba.';
+
+  @override
+  String get payBackWay => 'Forma de devolución';
+
+  @override
+  String get payBackWayCredit => 'Guardar como crédito para la próxima factura';
 
   @override
   String get payConfigConfigured => 'Configurado';
@@ -61330,9 +61409,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String wizardPeriodLabel(String period) {
     return 'Periodo: $period';
   }
-
-  @override
-  String get wizardRefund => 'Reembolsar';
 
   @override
   String wizardRemindAll(int count) {

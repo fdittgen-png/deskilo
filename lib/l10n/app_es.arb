@@ -6135,6 +6135,8 @@
   "creditRefusedWay": "Elija cómo se devuelve el dinero.",
   "creditStoryCredited": "Rectificativa {number}: {amount}",
   "creditStoryInvoice": "Para la factura {number}",
+  "creditStoryKeepWaits": "{amount} por guardar como crédito, a la espera de la segunda aprobación",
+  "creditStoryKept": "{amount} guardados como crédito",
   "creditStoryPaidBack": "{amount} devueltos",
   "creditStoryPayBackWaits": "{amount} por devolver, a la espera de la segunda aprobación",
   "creditStoryToPayBack": "{amount} por devolver",
@@ -13622,10 +13624,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Registrar el reembolso",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Cerrada · resto de {amount} dado por perdido",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13786,27 +13784,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Vista previa: el original es el PDF descargado.",
-  "invoiceRefundButton": "Registrar el reembolso",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Esta nota de crédito significa que el ESPACIO debe {amount} al miembro. Registre el reembolso pagado — el importe se imputa al saldo del miembro y el documento se cierra como Reembolsada.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "A reembolsar",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Reembolso registrado.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Todos los años",
   "invoiceRegisterAmount": "Importe",
   "invoiceRegisterCurrency": "Moneda",
@@ -18661,6 +18638,28 @@
   "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
+  "payBackAction": "Devolver",
+  "payBackAmount": "Importe",
+  "payBackAmountHelp": "Todo o una parte",
+  "payBackAtMost": "Se pueden devolver como máximo {amount}.",
+  "payBackDay": "Día",
+  "payBackDayRange": "Elija un día entre el {day} y hoy.",
+  "payBackDone": "Devuelto: {amount}",
+  "payBackIntro": "La empresa debe {amount} al cliente por esta rectificativa.",
+  "payBackKeepAction": "Guardar como crédito",
+  "payBackKeepExplain": "No sale dinero. El importe puede pagar la próxima factura del cliente.",
+  "payBackKept": "Guardado como crédito: {amount}",
+  "payBackLeft": "Después quedarán {amount} por devolver.",
+  "payBackNote": "Nota (opcional)",
+  "payBackNothingLeft": "Después no quedará nada por devolver.",
+  "payBackReading": "Leyendo las devoluciones…",
+  "payBackRecorded": "{amount} quedan registrados. No se ha podido leer si falta la aprobación de una segunda persona.",
+  "payBackTitle": "Devolver la rectificativa {number}",
+  "payBackUnknown": "La respuesta no ha llegado: puede que la devolución ya esté registrada. Envíela de nuevo tal como está: se registra una sola vez.",
+  "payBackUnread": "No se ha podido leer lo devuelto ni si una devolución espera a una segunda persona.",
+  "payBackWaits": "Esta devolución espera a una segunda persona. Cuenta cuando se aprueba.",
+  "payBackWay": "Forma de devolución",
+  "payBackWayCredit": "Guardar como crédito para la próxima factura",
   "payConfigConfigured": "Configurado",
   "payConfigIntro": "Introduzca cada proveedor de pago que quiera ofrecer. Las claves se guardan de forma segura en el servidor y no se vuelven a mostrar.",
   "payConfigNotConfigured": "Sin configurar",
@@ -34162,7 +34161,6 @@
       }
     }
   },
-  "wizardRefund": "Reembolsar",
   "wizardRemindAll": "{count, plural, one{Enviar 1 recordatorio} other{Enviar {count} recordatorios}}",
   "@wizardRemindAll": {
     "placeholders": {

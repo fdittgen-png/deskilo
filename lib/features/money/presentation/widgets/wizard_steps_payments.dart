@@ -11,8 +11,10 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../invoice_journey.dart';
+import '../invoicing/pay_back_sheet.dart';
 import 'invoice_journey_view.dart';
 import 'register_payment_sheet.dart';
 import 'settlement_sheet.dart';
@@ -194,6 +196,7 @@ class WizardCloseStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final payBacks = ref.watch(payBackReadProvider);
     final l10n = context.l10n;
     final plan = wiz.close;
     final controller = ref.read(invoicingWizardControllerProvider.notifier);
@@ -249,14 +252,24 @@ class WizardCloseStep extends ConsumerWidget {
             child: ListTile(
               leading: const Icon(Icons.undo_outlined),
               title: Text(invoice.memberName),
-              subtitle: Text(invoiceLine(wiz, invoice)),
-              trailing: FilledButton.tonal(
+              subtitle: Text(
+                [
+                  invoiceLine(wiz, invoice),
+                  ...switch (payBacks.waitOf(invoice.id)) {
+                    PayBackWait.waiting => [l10n.payBackWaits],
+                    PayBackWait.unread => [l10n.payBackUnread],
+                    _ => const <String>[],
+                  },
+                ].join('\n'),
+              ),
+              trailing: payBacks.waitOf(invoice.id) != PayBackWait.none ? null : FilledButton.tonal(
                 key: ValueKey('wizard-refund-${invoice.id}'),
                 onPressed: () async {
-                  await settleCreditInvoiceDialog(context, ref, invoice);
-                  controller.bump((t) => t.copyWith(refunds: t.refunds + 1));
+                  if (await payBackCreditNote(context, ref, invoice)) {
+                    controller.bump((t) => t.copyWith(refunds: t.refunds + 1));
+                  }
                 },
-                child: Text(l10n.wizardRefund),
+                child: Text(l10n.payBackAction),
               ),
             ),
           ),

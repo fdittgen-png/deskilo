@@ -11503,6 +11503,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String creditStoryKeepWaits(String amount) {
+    return '$amount to keep as credit, waiting for a second approval';
+  }
+
+  @override
+  String creditStoryKept(String amount) {
+    return '$amount kept as credit';
+  }
+
+  @override
   String creditStoryPaidBack(String amount) {
     return '$amount paid back';
   }
@@ -24373,9 +24383,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePagePdfHint => 'as the customer received it';
 
   @override
-  String get invoicePageRefund => 'Record the refund';
-
-  @override
   String invoicePageRemainderWrittenOff(String amount) {
     return 'Closed · remainder of $amount written off';
   }
@@ -24576,20 +24583,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invoiceQuickViewIsPreview =>
       'Preview — the original is the downloaded PDF.';
-
-  @override
-  String get invoiceRefundButton => 'Record the refund';
-
-  @override
-  String invoiceRefundExplain(String amount) {
-    return 'This credit note means the WORKSPACE owes the member $amount. Record that the refund was paid out — the amount is booked against the member\'s balance and the document closes as Refunded.';
-  }
-
-  @override
-  String get invoiceRefundLabel => 'To refund';
-
-  @override
-  String get invoiceRefunded => 'Refund recorded.';
 
   @override
   String get invoiceRegisterAllYears => 'All years';
@@ -33521,6 +33514,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Teachers and suppliers';
+
+  @override
+  String get payBackAction => 'Pay back';
+
+  @override
+  String get payBackAmount => 'Amount';
+
+  @override
+  String get payBackAmountHelp => 'All of it or a part';
+
+  @override
+  String payBackAtMost(String amount) {
+    return 'At most $amount can be paid back.';
+  }
+
+  @override
+  String get payBackDay => 'Day';
+
+  @override
+  String payBackDayRange(String day) {
+    return 'Choose a day from $day to today.';
+  }
+
+  @override
+  String payBackDone(String amount) {
+    return 'Paid back: $amount';
+  }
+
+  @override
+  String payBackIntro(String amount) {
+    return 'The business owes the customer $amount on this credit note.';
+  }
+
+  @override
+  String get payBackKeepAction => 'Keep as credit';
+
+  @override
+  String get payBackKeepExplain =>
+      'No money goes out. The amount can pay the customer\'s next invoice.';
+
+  @override
+  String payBackKept(String amount) {
+    return 'Kept as credit: $amount';
+  }
+
+  @override
+  String payBackLeft(String amount) {
+    return 'After this, $amount is still to be paid back.';
+  }
+
+  @override
+  String get payBackNote => 'Note (optional)';
+
+  @override
+  String get payBackNothingLeft => 'After this, nothing is left to pay back.';
+
+  @override
+  String get payBackReading => 'Reading what was paid back…';
+
+  @override
+  String payBackRecorded(String amount) {
+    return '$amount is recorded. Whether it waits for a second person could not be read.';
+  }
+
+  @override
+  String payBackTitle(String number) {
+    return 'Pay back credit note $number';
+  }
+
+  @override
+  String get payBackUnknown =>
+      'The answer did not arrive, so this may already be recorded. Send it again as it is: it is recorded only once.';
+
+  @override
+  String get payBackUnread =>
+      'What was paid back, and whether a payout waits for a second person, could not be read.';
+
+  @override
+  String get payBackWaits =>
+      'This payout waits for a second person. It counts once it is approved.';
+
+  @override
+  String get payBackWay => 'How it is paid back';
+
+  @override
+  String get payBackWayCredit => 'Keep as credit for the next invoice';
 
   @override
   String get payConfigConfigured => 'Configured';
@@ -60861,9 +60940,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String wizardPeriodLabel(String period) {
     return 'Period: $period';
   }
-
-  @override
-  String get wizardRefund => 'Refund';
 
   @override
   String wizardRemindAll(int count) {

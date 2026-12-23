@@ -6135,6 +6135,8 @@
   "creditRefusedWay": "Choisissez comment l’argent est remboursé.",
   "creditStoryCredited": "Avoir {number} : {amount}",
   "creditStoryInvoice": "Pour la facture {number}",
+  "creditStoryKeepWaits": "{amount} à garder en crédit, en attente de la seconde validation",
+  "creditStoryKept": "{amount} gardés en crédit",
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
@@ -13622,10 +13624,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Enregistrer le remboursement",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Close · reste de {amount} passé en perte",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13786,27 +13784,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Aperçu — l’original est le PDF téléchargé.",
-  "invoiceRefundButton": "Enregistrer le remboursement",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Cet avoir signifie que L'ESPACE doit {amount} au membre. Enregistrez le remboursement versé — le montant est imputé au solde du membre et le document se clôt comme Remboursée.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "À rembourser",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Remboursement enregistré.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Toutes les années",
   "invoiceRegisterAmount": "Montant",
   "invoiceRegisterCurrency": "Devise",
@@ -18661,6 +18638,28 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "partyLinkTitle": "Son entreprise",
   "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "payBackAction": "Rembourser",
+  "payBackAmount": "Montant",
+  "payBackAmountHelp": "La totalité ou une partie",
+  "payBackAtMost": "{amount} au plus peuvent être remboursés.",
+  "payBackDay": "Jour",
+  "payBackDayRange": "Choisissez un jour entre le {day} et aujourd’hui.",
+  "payBackDone": "Remboursé : {amount}",
+  "payBackIntro": "L’entreprise doit {amount} au client pour cet avoir.",
+  "payBackKeepAction": "Garder en crédit",
+  "payBackKeepExplain": "Aucun argent ne sort. Le montant peut payer la prochaine facture du client.",
+  "payBackKept": "Gardé en crédit : {amount}",
+  "payBackLeft": "Il restera ensuite {amount} à rembourser.",
+  "payBackNote": "Note (facultative)",
+  "payBackNothingLeft": "Il ne restera ensuite rien à rembourser.",
+  "payBackReading": "Lecture des remboursements…",
+  "payBackRecorded": "{amount} sont enregistrés. Impossible de lire si une seconde personne doit encore valider.",
+  "payBackTitle": "Rembourser l’avoir {number}",
+  "payBackUnknown": "La réponse n’est pas arrivée : le remboursement est peut-être déjà enregistré. Renvoyez-le tel quel : il n’est enregistré qu’une fois.",
+  "payBackUnread": "Impossible de lire ce qui a été remboursé et si un remboursement attend une seconde personne.",
+  "payBackWaits": "Ce remboursement attend une seconde personne. Il compte dès qu’il est validé.",
+  "payBackWay": "Mode de remboursement",
+  "payBackWayCredit": "Garder en crédit pour la prochaine facture",
   "payConfigConfigured": "Configuré",
   "payConfigIntro": "Saisissez chaque prestataire de paiement à proposer. Les clés sont stockées en sécurité sur le serveur et ne sont plus affichées.",
   "payConfigNotConfigured": "Non configuré",
@@ -34162,7 +34161,6 @@
       }
     }
   },
-  "wizardRefund": "Rembourser",
   "wizardRemindAll": "{count, plural, one{Envoyer {count} relance} other{Envoyer {count} relances}}",
   "@wizardRemindAll": {
     "placeholders": {

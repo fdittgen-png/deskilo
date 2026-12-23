@@ -2,6 +2,8 @@
 //
 // The words of a credit note that more than one surface says: its reason in the
 // reader's language, and each refusal of issuing it or paying it back.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
 import '../../../../core/failure/app_failure.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/credit_note_check.dart';
@@ -22,6 +24,16 @@ String creditNoteReasonText(AppLocalizations l10n, String text) =>
       final reason? => creditNoteReasonName(l10n, reason),
       null => text.trim(),
     };
+
+/// [way] as a person reads it; null for one this app does not know.
+String? refundWayName(AppLocalizations l10n, RefundWay way) => switch (way) {
+  RefundWay.cash => l10n.paymentMethodCash,
+  RefundWay.transfer => l10n.paymentMethodBankTransfer,
+  RefundWay.card => l10n.paymentMethodCard,
+  RefundWay.other => l10n.paymentMethodOther,
+  RefundWay.credit => l10n.payBackWayCredit,
+  RefundWay.unknown => null,
+};
 
 /// The sentence for the [refusal] of a credit note, of its figures or of
 /// paying it back.

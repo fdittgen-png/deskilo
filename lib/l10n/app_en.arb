@@ -15195,6 +15195,26 @@
       }
     }
   },
+  "creditStoryKeepWaits": "{amount} to keep as credit, waiting for a second approval",
+  "@creditStoryKeepWaits": {
+    "description": "The story of a credit note: this part is to be kept as credit once a second person approves; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "creditStoryKept": "{amount} kept as credit",
+  "@creditStoryKept": {
+    "description": "The story of a credit note: this part was kept as credit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
   "creditStoryPaidBack": "{amount} paid back",
   "@creditStoryPaidBack": {
     "description": "What was paid back on a credit note; amount arrives formatted",
@@ -32068,10 +32088,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Record the refund",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Closed · remainder of {amount} written off",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -32357,27 +32373,6 @@
   "invoiceQuickViewIsPreview": "Preview — the original is the downloaded PDF.",
   "@invoiceQuickViewIsPreview": {
     "description": "#3853 the quick view of an invoice that keeps an original: what is shown is a preview"
-  },
-  "invoiceRefundButton": "Record the refund",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "This credit note means the WORKSPACE owes the member {amount}. Record that the refund was paid out — the amount is booked against the member's balance and the document closes as Refunded.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "To refund",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Refund recorded.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
   "invoiceRegisterAllYears": "All years",
   "@invoiceRegisterAllYears": {
@@ -44456,6 +44451,142 @@
   "partyLinksAskedTitle": "Teachers and suppliers",
   "@partyLinksAskedTitle": {
     "description": "Heading of the list of teacher and supplier links other businesses asked of this one."
+  },
+  "payBackAction": "Pay back",
+  "@payBackAction": {
+    "description": "The button that opens the form for paying a credit note back, and the one that records it"
+  },
+  "payBackAmount": "Amount",
+  "@payBackAmount": {
+    "description": "The label of the amount to pay back"
+  },
+  "payBackAmountHelp": "All of it or a part",
+  "@payBackAmountHelp": {
+    "description": "Under the amount to pay back: a part is allowed"
+  },
+  "payBackAtMost": "At most {amount} can be paid back.",
+  "@payBackAtMost": {
+    "description": "Under the amount: more was entered than is due; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackDay": "Day",
+  "@payBackDay": {
+    "description": "The label of the calendar day on which the money was given back"
+  },
+  "payBackDayRange": "Choose a day from {day} to today.",
+  "@payBackDayRange": {
+    "description": "Under the day: it lies in the future or before the credit note; day is the credit note's day, formatted",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the credit note's day, arrives formatted"
+      }
+    }
+  },
+  "payBackDone": "Paid back: {amount}",
+  "@payBackDone": {
+    "description": "Said after a payout was recorded; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackIntro": "The business owes the customer {amount} on this credit note.",
+  "@payBackIntro": {
+    "description": "Above the form: what is to be paid back; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackKeepAction": "Keep as credit",
+  "@payBackKeepAction": {
+    "description": "The button of the form when the amount is kept as credit instead of being paid out"
+  },
+  "payBackKeepExplain": "No money goes out. The amount can pay the customer's next invoice.",
+  "@payBackKeepExplain": {
+    "description": "Under the form when the amount is kept as credit"
+  },
+  "payBackKept": "Kept as credit: {amount}",
+  "@payBackKept": {
+    "description": "Said after an amount was kept as credit; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackLeft": "After this, {amount} is still to be paid back.",
+  "@payBackLeft": {
+    "description": "Under the form: what remains to be paid back after this part; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackNote": "Note (optional)",
+  "@payBackNote": {
+    "description": "The label of the optional note on a payout"
+  },
+  "payBackNothingLeft": "After this, nothing is left to pay back.",
+  "@payBackNothingLeft": {
+    "description": "Under the form: the amount entered is all that is due"
+  },
+  "payBackReading": "Reading what was paid back…",
+  "@payBackReading": {
+    "description": "In the story of a credit note while its parts are read"
+  },
+  "payBackRecorded": "{amount} is recorded. Whether it waits for a second person could not be read.",
+  "@payBackRecorded": {
+    "description": "Said after a payout was recorded when it could not be read whether it waits; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the amount, arrives formatted"
+      }
+    }
+  },
+  "payBackTitle": "Pay back credit note {number}",
+  "@payBackTitle": {
+    "description": "The title of the form for paying a credit note back; number is the reference of the document",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the reference of the document, a text"
+      }
+    }
+  },
+  "payBackUnknown": "The answer did not arrive, so this may already be recorded. Send it again as it is: it is recorded only once.",
+  "@payBackUnknown": {
+    "description": "In the form and its dialog when the answer to a payout was lost; the entries stay as they were sent"
+  },
+  "payBackUnread": "What was paid back, and whether a payout waits for a second person, could not be read.",
+  "@payBackUnread": {
+    "description": "In the story of a credit note and wherever paying back is offered, when the read failed"
+  },
+  "payBackWaits": "This payout waits for a second person. It counts once it is approved.",
+  "@payBackWaits": {
+    "description": "Said when a payout needs a second person, after it was sent and wherever another one would be offered"
+  },
+  "payBackWay": "How it is paid back",
+  "@payBackWay": {
+    "description": "The label of the way of paying back: cash, transfer, card, other, or kept as credit"
+  },
+  "payBackWayCredit": "Keep as credit for the next invoice",
+  "@payBackWayCredit": {
+    "description": "A way of paying back: no money goes out, the amount can pay the customer's next invoice"
   },
   "payConfigConfigured": "Configured",
   "@payConfigConfigured": {
@@ -79468,10 +79599,6 @@
         "type": "String"
       }
     }
-  },
-  "wizardRefund": "Refund",
-  "@wizardRefund": {
-    "description": "Shown as a text in wizard steps payments (money)."
   },
   "wizardRemindAll": "{count, plural, one{Send 1 reminder} other{Send {count} reminders}}",
   "@wizardRemindAll": {

@@ -11591,6 +11591,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String creditStoryKeepWaits(String amount) {
+    return '$amount da tenere come credito, in attesa della seconda approvazione';
+  }
+
+  @override
+  String creditStoryKept(String amount) {
+    return '$amount tenuti come credito';
+  }
+
+  @override
   String creditStoryPaidBack(String amount) {
     return '$amount rimborsati';
   }
@@ -24587,9 +24597,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicePagePdfHint => 'come l’ha ricevuto il cliente';
 
   @override
-  String get invoicePageRefund => 'Registra il rimborso';
-
-  @override
   String invoicePageRemainderWrittenOff(String amount) {
     return 'Chiusa · resto di $amount stralciato';
   }
@@ -24791,20 +24798,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get invoiceQuickViewIsPreview =>
       'Anteprima: l’originale è il PDF scaricato.';
-
-  @override
-  String get invoiceRefundButton => 'Registra il rimborso';
-
-  @override
-  String invoiceRefundExplain(String amount) {
-    return 'Questa nota di credito significa che lo SPAZIO deve $amount al membro. Registri il rimborso versato — l\'importo viene imputato al saldo del membro e il documento si chiude come Rimborsata.';
-  }
-
-  @override
-  String get invoiceRefundLabel => 'Da rimborsare';
-
-  @override
-  String get invoiceRefunded => 'Rimborso registrato.';
 
   @override
   String get invoiceRegisterAllYears => 'Tutti gli anni';
@@ -33817,6 +33810,92 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Insegnanti e fornitori';
+
+  @override
+  String get payBackAction => 'Rimborsa';
+
+  @override
+  String get payBackAmount => 'Importo';
+
+  @override
+  String get payBackAmountHelp => 'Tutto o una parte';
+
+  @override
+  String payBackAtMost(String amount) {
+    return 'Si possono rimborsare al massimo $amount.';
+  }
+
+  @override
+  String get payBackDay => 'Giorno';
+
+  @override
+  String payBackDayRange(String day) {
+    return 'Scelga un giorno dal $day a oggi.';
+  }
+
+  @override
+  String payBackDone(String amount) {
+    return 'Rimborsato: $amount';
+  }
+
+  @override
+  String payBackIntro(String amount) {
+    return 'L’azienda deve $amount al cliente per questa nota di credito.';
+  }
+
+  @override
+  String get payBackKeepAction => 'Tieni come credito';
+
+  @override
+  String get payBackKeepExplain =>
+      'Non esce denaro. L’importo può pagare la prossima fattura del cliente.';
+
+  @override
+  String payBackKept(String amount) {
+    return 'Tenuto come credito: $amount';
+  }
+
+  @override
+  String payBackLeft(String amount) {
+    return 'Dopo restano $amount da rimborsare.';
+  }
+
+  @override
+  String get payBackNote => 'Nota (facoltativa)';
+
+  @override
+  String get payBackNothingLeft => 'Dopo non resta nulla da rimborsare.';
+
+  @override
+  String get payBackReading => 'Lettura dei rimborsi…';
+
+  @override
+  String payBackRecorded(String amount) {
+    return '$amount sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona.';
+  }
+
+  @override
+  String payBackTitle(String number) {
+    return 'Rimborsa la nota di credito $number';
+  }
+
+  @override
+  String get payBackUnknown =>
+      'La risposta non è arrivata: il rimborso potrebbe essere già registrato. Lo invii di nuovo così com’è: viene registrato una sola volta.';
+
+  @override
+  String get payBackUnread =>
+      'Non è stato possibile leggere che cosa è stato rimborsato né se un rimborso attende una seconda persona.';
+
+  @override
+  String get payBackWaits =>
+      'Questo rimborso attende una seconda persona. Conta quando è approvato.';
+
+  @override
+  String get payBackWay => 'Modalità di rimborso';
+
+  @override
+  String get payBackWayCredit => 'Tieni come credito per la prossima fattura';
 
   @override
   String get payConfigConfigured => 'Configurato';
@@ -61441,9 +61520,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String wizardPeriodLabel(String period) {
     return 'Periodo: $period';
   }
-
-  @override
-  String get wizardRefund => 'Rimborsa';
 
   @override
   String wizardRemindAll(int count) {

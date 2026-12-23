@@ -11616,6 +11616,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String creditStoryKeepWaits(String amount) {
+    return '$amount als Guthaben zu behalten, wartet auf die zweite Freigabe';
+  }
+
+  @override
+  String creditStoryKept(String amount) {
+    return '$amount als Guthaben behalten';
+  }
+
+  @override
   String creditStoryPaidBack(String amount) {
     return '$amount zurückgezahlt';
   }
@@ -24633,9 +24643,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePagePdfHint => 'so, wie der Kunde es erhielt';
 
   @override
-  String get invoicePageRefund => 'Erstattung erfassen';
-
-  @override
   String invoicePageRemainderWrittenOff(String amount) {
     return 'Abgeschlossen · Rest von $amount abgeschrieben';
   }
@@ -24837,20 +24844,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get invoiceQuickViewIsPreview =>
       'Vorschau — das Original ist das heruntergeladene PDF.';
-
-  @override
-  String get invoiceRefundButton => 'Erstattung erfassen';
-
-  @override
-  String invoiceRefundExplain(String amount) {
-    return 'Diese Gutschrift bedeutet: der ARBEITSBEREICH schuldet dem Mitglied $amount. Erfassen Sie die ausgezahlte Erstattung — der Betrag wird gegen das Mitgliedskonto gebucht und das Dokument schließt als Erstattet.';
-  }
-
-  @override
-  String get invoiceRefundLabel => 'Zu erstatten';
-
-  @override
-  String get invoiceRefunded => 'Erstattung erfasst.';
 
   @override
   String get invoiceRegisterAllYears => 'Alle Jahre';
@@ -33854,6 +33847,93 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
+
+  @override
+  String get payBackAction => 'Zurückzahlen';
+
+  @override
+  String get payBackAmount => 'Betrag';
+
+  @override
+  String get payBackAmountHelp => 'Alles oder ein Teil';
+
+  @override
+  String payBackAtMost(String amount) {
+    return 'Höchstens $amount können zurückgezahlt werden.';
+  }
+
+  @override
+  String get payBackDay => 'Tag';
+
+  @override
+  String payBackDayRange(String day) {
+    return 'Wählen Sie einen Tag vom $day bis heute.';
+  }
+
+  @override
+  String payBackDone(String amount) {
+    return 'Zurückgezahlt: $amount';
+  }
+
+  @override
+  String payBackIntro(String amount) {
+    return 'Der Betrieb schuldet dem Kunden $amount aus dieser Gutschrift.';
+  }
+
+  @override
+  String get payBackKeepAction => 'Als Guthaben behalten';
+
+  @override
+  String get payBackKeepExplain =>
+      'Es fließt kein Geld. Der Betrag kann die nächste Rechnung des Kunden bezahlen.';
+
+  @override
+  String payBackKept(String amount) {
+    return 'Als Guthaben behalten: $amount';
+  }
+
+  @override
+  String payBackLeft(String amount) {
+    return 'Danach sind noch $amount zurückzuzahlen.';
+  }
+
+  @override
+  String get payBackNote => 'Notiz (optional)';
+
+  @override
+  String get payBackNothingLeft => 'Danach ist nichts mehr zurückzuzahlen.';
+
+  @override
+  String get payBackReading => 'Die Rückzahlungen werden gelesen…';
+
+  @override
+  String payBackRecorded(String amount) {
+    return '$amount sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden.';
+  }
+
+  @override
+  String payBackTitle(String number) {
+    return 'Gutschrift $number zurückzahlen';
+  }
+
+  @override
+  String get payBackUnknown =>
+      'Die Antwort ist nicht angekommen, die Rückzahlung kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.';
+
+  @override
+  String get payBackUnread =>
+      'Was zurückgezahlt wurde und ob eine Rückzahlung auf eine zweite Person wartet, konnte nicht gelesen werden.';
+
+  @override
+  String get payBackWaits =>
+      'Diese Rückzahlung wartet auf eine zweite Person. Sie zählt, sobald sie freigegeben ist.';
+
+  @override
+  String get payBackWay => 'Art der Rückzahlung';
+
+  @override
+  String get payBackWayCredit =>
+      'Als Guthaben für die nächste Rechnung behalten';
 
   @override
   String get payConfigConfigured => 'Eingerichtet';
@@ -61535,9 +61615,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String wizardPeriodLabel(String period) {
     return 'Zeitraum: $period';
   }
-
-  @override
-  String get wizardRefund => 'Erstatten';
 
   @override
   String wizardRemindAll(int count) {

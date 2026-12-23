@@ -6135,6 +6135,8 @@
   "creditRefusedWay": "Scelga come viene rimborsato il denaro.",
   "creditStoryCredited": "Nota di credito {number}: {amount}",
   "creditStoryInvoice": "Per la fattura {number}",
+  "creditStoryKeepWaits": "{amount} da tenere come credito, in attesa della seconda approvazione",
+  "creditStoryKept": "{amount} tenuti come credito",
   "creditStoryPaidBack": "{amount} rimborsati",
   "creditStoryPayBackWaits": "{amount} da rimborsare, in attesa della seconda approvazione",
   "creditStoryToPayBack": "{amount} da rimborsare",
@@ -13622,10 +13624,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Registra il rimborso",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Chiusa · resto di {amount} stralciato",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13786,27 +13784,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Anteprima: l’originale è il PDF scaricato.",
-  "invoiceRefundButton": "Registra il rimborso",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Questa nota di credito significa che lo SPAZIO deve {amount} al membro. Registri il rimborso versato — l'importo viene imputato al saldo del membro e il documento si chiude come Rimborsata.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "Da rimborsare",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Rimborso registrato.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Tutti gli anni",
   "invoiceRegisterAmount": "Importo",
   "invoiceRegisterCurrency": "Valuta",
@@ -18661,6 +18638,28 @@
   "partyLinkShareHours": "Condividere le lezioni tenute e le loro ore con {business}",
   "partyLinkTitle": "La sua attività",
   "partyLinksAskedTitle": "Insegnanti e fornitori",
+  "payBackAction": "Rimborsa",
+  "payBackAmount": "Importo",
+  "payBackAmountHelp": "Tutto o una parte",
+  "payBackAtMost": "Si possono rimborsare al massimo {amount}.",
+  "payBackDay": "Giorno",
+  "payBackDayRange": "Scelga un giorno dal {day} a oggi.",
+  "payBackDone": "Rimborsato: {amount}",
+  "payBackIntro": "L’azienda deve {amount} al cliente per questa nota di credito.",
+  "payBackKeepAction": "Tieni come credito",
+  "payBackKeepExplain": "Non esce denaro. L’importo può pagare la prossima fattura del cliente.",
+  "payBackKept": "Tenuto come credito: {amount}",
+  "payBackLeft": "Dopo restano {amount} da rimborsare.",
+  "payBackNote": "Nota (facoltativa)",
+  "payBackNothingLeft": "Dopo non resta nulla da rimborsare.",
+  "payBackReading": "Lettura dei rimborsi…",
+  "payBackRecorded": "{amount} sono registrati. Non è stato possibile leggere se manca l’approvazione di una seconda persona.",
+  "payBackTitle": "Rimborsa la nota di credito {number}",
+  "payBackUnknown": "La risposta non è arrivata: il rimborso potrebbe essere già registrato. Lo invii di nuovo così com’è: viene registrato una sola volta.",
+  "payBackUnread": "Non è stato possibile leggere che cosa è stato rimborsato né se un rimborso attende una seconda persona.",
+  "payBackWaits": "Questo rimborso attende una seconda persona. Conta quando è approvato.",
+  "payBackWay": "Modalità di rimborso",
+  "payBackWayCredit": "Tieni come credito per la prossima fattura",
   "payConfigConfigured": "Configurato",
   "payConfigIntro": "Inserisca ogni fornitore di pagamento da offrire. Le chiavi sono salvate in sicurezza sul server e non vengono più mostrate.",
   "payConfigNotConfigured": "Non configurato",
@@ -34162,7 +34161,6 @@
       }
     }
   },
-  "wizardRefund": "Rimborsa",
   "wizardRemindAll": "{count, plural, one{Invia 1 sollecito} other{Invia {count} solleciti}}",
   "@wizardRemindAll": {
     "placeholders": {

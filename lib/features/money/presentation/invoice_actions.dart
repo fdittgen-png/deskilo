@@ -6,29 +6,18 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/i18n/format_controller.dart';
-import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/text/text_limits.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
-import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/open_modal.dart';
-import '../../events/providers/event_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../application/invoice_action.dart';
-import '../domain/invoice_balance.dart';
 import '../domain/money_face.dart';
 import '../providers/money_face_controller.dart';
-import '../providers/money_providers.dart';
 import 'dunning_hold_actions.dart';
 import 'invoice_einvoice_actions.dart';
 import 'invoice_followup_actions.dart';
 import 'invoice_pdf_actions.dart';
 import 'widgets/invoice_detail_sheet.dart';
 import 'widgets/invoice_form_sheet.dart';
-import 'widgets/invoice_receipt_action_runner.dart';
 
 export '../../workspace/providers/workspace_tax_reference.dart';
 export 'invoice_einvoice_actions.dart';
@@ -39,86 +28,6 @@ export 'invoice_pdf_actions.dart';
 /// screen (0069): the archive rows, the open cards and the detail sheet all
 /// drive the same code, so an action cannot behave differently depending on
 /// where it was tapped.
-
-/// #508 — records the REFUND the workspace paid on a NEGATIVE invoice
-/// (a credit note / avoir): books the payout charge and closes the
-/// document — through the invoice_payment validation policy when one
-/// is configured. The amount named is what is still to be paid back: what the
-/// credit note took off an invoice still owed is not paid out.
-Future<void> settleCreditInvoiceDialog(
-  BuildContext context,
-  WidgetRef ref,
-  Invoice invoice,
-) async {
-  final l10n = context.l10n;
-  final currency = appFormatOf(context).moneyIn(invoice.currency);
-  final due = creditNoteRefundDueCents(
-    invoice,
-    all: ref.read(invoicesProvider).value ?? const [], // empty-ok: unread, the whole credit note is named; the server decides what is paid
-    matches: ref.read(invoiceMatchesProvider).value ?? const {}, // empty-ok: as the documents
-  );
-  final noteController = TextEditingController();
-  final confirmed = await showAppDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(scrollable: true,
-      title: Text(l10n.invoiceRefundButton),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.invoiceRefundExplain(
-                  currency.formatMinor(due),
-                ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            key: const ValueKey('invoice-refund-note'),
-            controller: noteController,
-            label: l10n.reservationDeleteReasonLabel,
-            maxLength: TextLimits.refundNote,
-            maxLines: 2,
-            counter: false,
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('invoice-actions-cancel'),
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('invoice-refund-submit'),
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(l10n.invoiceRefundButton),
-        ),
-      ],
-    ),
-  );
-  final note = noteController.text;
-  if (confirmed != true || !context.mounted) return;
-  if (!await runInvoiceReceiptAction(
-    context,
-    ref.read(invoiceReceiptActionsProvider),
-    InvoiceActionAttempt(
-      workspaceId: invoice.workspaceId,
-      invoiceId: invoice.id,
-      kind: InvoiceActionKind.refundCreditNote,
-      requestId: newRequestId(),
-      note: note,
-    ),
-    successText: l10n.invoiceRefunded,
-    failureText: l10n.workspaceGenericError,
-  )) {
-    return;
-  }
-  ref
-    ..invalidate(invoiceMatchesProvider)
-    ..invalidate(myAccountProvider)
-    ..invalidate(invoicesProvider);
-  invalidateBookingData(ref);
-}
 
 /// The current workspace when it issues in sales-tax mode (#2362): the
 /// feature is on and its seller country's gate row says so; else null.

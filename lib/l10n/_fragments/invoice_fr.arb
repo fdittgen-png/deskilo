@@ -724,27 +724,6 @@
   "@invoicePdfCreditNote": {
     "description": "Negative invoices are credit notes the workspace refunds (#508)"
   },
-  "invoiceRefundLabel": "À rembourser",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundButton": "Enregistrer le remboursement",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Cet avoir signifie que L'ESPACE doit {amount} au membre. Enregistrez le remboursement versé — le montant est imputé au solde du membre et le document se clôt comme Remboursée.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefunded": "Remboursement enregistré.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceSummaryToRefund": "{count} à rembourser · {amount}",
   "@invoiceSummaryToRefund": {
     "description": "Summary strip: open credit notes the workspace still owes (#508/#510)",
@@ -1150,7 +1129,6 @@
     }
   },
   "wizardWriteoff": "Abandonner",
-  "wizardRefund": "Rembourser",
   "wizardSummaryHint": "Ce que cette passe a fait",
   "wizardTallyIssued": "Factures émises",
   "wizardTallyShared": "PDF partagés ou téléchargés",

@@ -36,6 +36,7 @@ class ReceivablesReader {
     this.eventFactsOf,
     this.transmissions = const {},
     this.held = const {},
+    this.payBackWaits,
     this.fold = true,
   });
 
@@ -50,6 +51,10 @@ class ReceivablesReader {
 
   /// The invoices whose reminders are on hold (`dunningHoldsProvider`).
   final Set<String> held;
+
+  /// Whether a payout of a credit note, by its id, waits for a second person;
+  /// null: only its match tells.
+  final bool Function(String noteId)? payBackWaits;
 
   /// Whether a source regrouped into a settlement reads as regrouped; with
   /// the flag off it stays a receivable of its own.
@@ -113,7 +118,8 @@ class ReceivablesReader {
       awaitingSecondApproval:
           move == InvoiceMove.validatorsConfirmPayment ||
           move == InvoiceMove.validatorsDecideMatch ||
-          move == InvoiceMove.validatorsDecideWriteoff,
+          move == InvoiceMove.validatorsDecideWriteoff ||
+          move == InvoiceMove.issuerRefunds && (payBackWaits?.call(invoice.id) ?? false),
       onHold: held.contains(invoice.id),
       eInvoiceRejected:
           transmissions[invoice.id]?.status ==
