@@ -10,6 +10,10 @@ import 'standalone_line.dart';
 class RentalInvoiceRequest {
   const RentalInvoiceRequest({required this.customerId, this.reservationIds = const {}});
 
+  /// The query parameters that name the customer and, once for each, the rentals.
+  static const customerQuery = 'customer';
+  static const rentalQuery = 'rental';
+
   final String customerId;
 
   /// The rentals to invoice, also those still to come; none named: every open one up to today.
@@ -17,8 +21,8 @@ class RentalInvoiceRequest {
 
   /// The request in the address's [query]; null when it names no customer or no rental.
   static RentalInvoiceRequest? of(Map<String, List<String>> query) {
-    final customer = query['customer']?.firstOrNull ?? '';
-    final rentals = {...?query['rental']}..remove('');
+    final customer = query[customerQuery]?.firstOrNull ?? '';
+    final rentals = {...?query[rentalQuery]}..remove('');
     if (customer.isEmpty || rentals.isEmpty) return null;
     return RentalInvoiceRequest(customerId: customer, reservationIds: rentals..remove('due'));
   }

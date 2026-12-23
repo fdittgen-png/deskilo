@@ -38,6 +38,7 @@ class RentalOffer extends ConsumerWidget {
       );
     }
     if (!rentals.offered) return const SizedBox.shrink();
+    // #4414 kept: RentalsUnread shows it in the shared banner
     if (ref.watch(rentalsToInvoiceProvider(workspaceId)) case AsyncError(:final error, isLoading: false)) {
       return RentalsUnread(error: error, onRetry: () => ref.invalidate(rentalsToInvoiceProvider(workspaceId)));
     }

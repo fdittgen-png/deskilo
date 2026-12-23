@@ -97,6 +97,7 @@ class RentalTakeOver {
         gone = request.reservationIds.isEmpty ? (found.isEmpty ? null : 0) : request.reservationIds.length - found.length;
         repaint();
         if (found.isNotEmpty) filled();
+      // #4414 kept: the composer shows it in the shared banner
       case AsyncError(:final error):
         failure = error;
         repaint();

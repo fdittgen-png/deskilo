@@ -41502,7 +41502,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count locations manquent ici : elles ont été facturées ou annulées entre-temps.',
-      one: 'Une location manque ici : elle a été facturée ou annulée entre-temps.',
+      one:
+          '$count location manque ici : elle a été facturée ou annulée entre-temps.',
     );
     return '$_temp0';
   }
@@ -41517,7 +41518,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$amount pas encore facturés ($count locations) : reprendre',
-      one: '$amount pas encore facturés (1 location) : reprendre',
+      one: '$amount pas encore facturés ($count location) : reprendre',
     );
     return '$_temp0';
   }
