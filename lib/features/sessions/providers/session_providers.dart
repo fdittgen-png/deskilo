@@ -174,9 +174,12 @@ final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, Str
 /// Who leads an entry, and with `on` one date of it with its places; null from a server that knows the lead only. Read again
 /// with the timetable.
 final sessionEntryLeadersProvider = FutureProvider.autoDispose
-    .family<EntryLeaders?, ({String workspaceId, String entryId, DateTime? on})>((ref, key) async {
-  await ref.watch(sessionTimetableProvider(key.workspaceId).future);
-  return ref.watch(sessionTimetableRepositoryProvider).leadersOf(key.workspaceId, key.entryId, on: key.on);
+    .family<EntryLeaders?, ({String workspaceId, String entryId, DateTime? on})>((ref, key) {
+  final repository = ref.watch(sessionTimetableRepositoryProvider);
+  final read = ref
+      .watch(sessionTimetableProvider(key.workspaceId).future)
+      .then((_) => repository.leadersOf(key.workspaceId, key.entryId, on: key.on));
+  return shownWithPractitioners(ref, key.workspaceId, read, recordingEntryLeaders);
 });
 
 /// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.

@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/state/keeps_shown_people.dart';
+import '../../core/state/settled_value.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
@@ -251,7 +253,7 @@ class PlannerDateFields extends ConsumerWidget {
     final own = sessionEntryLeadersProvider(
       (workspaceId: workspaceId, entryId: form.entry.id, on: session.recurrenceDate),
     );
-    final read = ref.watch(own);
+    final read = ref.watch(own).shownRead(keep: ref.watch(keepsShownPeopleProvider));
     if (read case AsyncData(:final value)) form.read(value);
     final l10n = context.l10n;
     final title = Theme.of(context).textTheme.titleSmall;

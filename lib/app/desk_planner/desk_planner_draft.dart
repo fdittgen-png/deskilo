@@ -22,7 +22,8 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/domain/session_timetable.dart';
 import '../../features/sessions/domain/session_week_copy.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
-import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
+import '../../features/sessions/providers/session_providers.dart'
+    show sessionPlanReaderProvider, sessionTimetableRepositoryProvider;
 import 'desk_planner_booked.dart';
 import 'desk_planner_edits.dart';
 import 'planner_room_holds.dart';
@@ -76,7 +77,13 @@ class PlannerDraftPanel extends ConsumerWidget {
     final List<EntryPlanned> copies;
     try {
       final sessions = await ref.read(sessionPlanReaderProvider).sessions(workspaceId, from: copy.from, to: copy.to);
-      copies = copyWeek(sessions: sessions, entries: copy.entries, wall: copy.wall);
+      final timetable = ref.read(sessionTimetableRepositoryProvider);
+      copies = await copyWeekAsLed(
+        sessions: sessions,
+        entries: copy.entries,
+        wall: copy.wall,
+        leadersOf: (entryId, on) => timetable.leadersOf(workspaceId, entryId, on: on),
+      );
     } on Object catch (e, st) {
       TraceLogger.instance.warn('sessions', 'the week before could not be read to copy', error: e, stackTrace: st);
       if (context.mounted) AppSnack.error(context, PlannerEdits.refusalWords(l10n, null));

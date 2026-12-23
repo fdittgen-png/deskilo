@@ -96,7 +96,7 @@ class _WhoAndWhere extends ConsumerWidget {
     }
     final leaders = sessionEntryLeadersProvider((workspaceId: f.workspaceId, entryId: heldId, on: null));
     return AsyncReadBody<EntryLeaders?>.part(
-      value: ref.watch(leaders),
+      value: ref.watch(leaders).shownRead(keep: ref.watch(keepsShownPeopleProvider)),
       onRetry: () => ref.invalidate(leaders),
       data: (read) {
         f.draft.readLeaders(read);

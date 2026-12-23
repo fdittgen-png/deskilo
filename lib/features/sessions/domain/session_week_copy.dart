@@ -6,18 +6,41 @@
 // timetabled as its series), is left out; a cancelled one too. What is made is a list of changes for the draft: nothing
 // reaches the timetable until Publish.
 import 'session_change_set.dart';
+import 'session_leaders.dart';
 import 'session_plan.dart';
 import 'session_timetable.dart';
 
 /// The wall date and the minute of the day of an instant, on the business's clock.
 typedef WallOf = ({DateTime Function(DateTime at) dateOf, int Function(DateTime at) minuteOf});
 
+/// As [copyWeek], each class led by everybody who led the date it is copied from: [leadersOf] reads them, and answers
+/// null where the server knows the practitioner alone. Only the dates that are copied are asked for.
+Future<List<EntryPlanned>> copyWeekAsLed({
+  required List<PlannedSession> sessions,
+  required List<TimetableEntry> entries,
+  required WallOf wall,
+  required Future<EntryLeaders?> Function(String entryId, DateTime on) leadersOf,
+}) async {
+  final sources = [
+    for (final c in copyWeek(sessions: sessions, entries: entries, wall: wall)) ?c.entry.copiedFrom,
+  ];
+  final read = await Future.wait([for (final s in sources) leadersOf(s.entryId, s.date)]);
+  return copyWeek(
+    sessions: sessions,
+    entries: entries,
+    wall: wall,
+    leaders: {for (final (i, s) in sources.indexed) s: ?(read[i]?.date?.leaders ?? read[i]?.leaders)},
+  );
+}
+
 /// The changes that copy [sessions] (the week before) into the week [days] later. [entries] are the timetable as read:
-/// a session its entry brings back anyway, or one already copied into its date, makes no change.
+/// a session its entry brings back anyway, or one already copied into its date, makes no change. [leaders] are those of the
+/// dates copied, where they are known.
 List<EntryPlanned> copyWeek({
   required List<PlannedSession> sessions,
   required List<TimetableEntry> entries,
   required WallOf wall,
+  Map<CopiedFrom, List<SessionLeader>> leaders = const {},
   int days = DateTime.daysPerWeek,
 }) {
   final byId = {for (final e in entries) e.id: e};
@@ -32,6 +55,8 @@ List<EntryPlanned> copyWeek({
     if (_recursOn(entry, into)) continue;
     final source = (entryId: entry.id, date: recurred);
     if (entries.any((e) => !e.retired && e.copiedFrom == source && e.validFrom == into)) continue;
+    // the session says who gave it in the end; the others are those of its date
+    final led = leaders[source]?.ledBy(s.practitionerId);
     copies.add(
       EntryPlanned(
         TimetableEntryDraft(
@@ -48,6 +73,7 @@ List<EntryPlanned> copyWeek({
           validUntil: into,
           dstPolicy: entry.dstPolicy,
           copiedFrom: source,
+          leaders: led != null && led.length > 1 ? led : null,
         ),
       ),
     );
