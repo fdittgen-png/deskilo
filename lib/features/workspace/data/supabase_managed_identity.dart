@@ -10,7 +10,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/enum_wire.dart';
 import '../../profile/domain/personal_info.dart';
-import '../domain/managed_access.dart';
 import '../domain/managed_identity_repository.dart';
 import '../domain/member.dart';
 import '../domain/overage_policy.dart';

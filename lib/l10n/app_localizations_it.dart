@@ -27975,6 +27975,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa persona non ha ancora un account. Lei prenota, fattura e gestisce per conto suo; le consegni il profilo quando entra.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Profilo gestito creato. Il piano del $share attende un\'approvazione.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Revoca la consegna';
 
   @override

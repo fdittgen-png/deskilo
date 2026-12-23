@@ -74,6 +74,7 @@ Jemand hat noch kein Konto, Sie möchten aber für diese Person buchen, Rechnung
 
 **Gut zu wissen**
 
+- Verlangt Ihr Bereich eine Freigabe für Tarifänderungen, wartet auch ein hier gewählter Tarif darauf: Bis dahin hat die Person keinen Tarif.
 - Wer den Code verwendet, übernimmt das Profil mit seinen Reservierungen, Rechnungen und seinem Abo, sobald Sie die Mitgliedschaft bestätigen.
 - An ein verwaltetes Mitglied kann niemand eine Nachricht senden, denn niemand würde sie lesen.
 - Die Funktion muss unter [Funktionen](help:user.features.switch) eingeschaltet sein.

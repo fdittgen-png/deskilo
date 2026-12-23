@@ -74,6 +74,7 @@ Alguien todavía no tiene cuenta, pero usted quiere reservar, facturar y gestion
 
 **Conviene saber**
 
+- Si su espacio pide aprobación para los cambios de plan, un plan elegido aquí también la espera: hasta entonces la persona no tiene plan.
 - Quien use el código se hace cargo del perfil, con sus reservas, facturas y suscripción, una vez que usted apruebe la membresía.
 - Nadie puede enviar un mensaje a un miembro gestionado, porque nadie lo leería.
 - La función debe estar activada en [Funciones](help:user.features.switch).

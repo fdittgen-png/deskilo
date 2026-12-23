@@ -16240,6 +16240,15 @@
   "@managedProfileIntro": {
     "description": "#887 managed profiles: managedProfileIntro"
   },
+  "managedProfilePlanWaits": "Profilo gestito creato. Il piano del {share} attende un'approvazione.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
   "managedProfileRevoke": "Revoca la consegna",
   "@managedProfileRevoke": {
     "description": "#887 managed profiles: managedProfileRevoke"
@@ -19409,7 +19418,7 @@
   "planLevelLabel": "Piano",
   "planLevelMonth": "{share} · {amount} al mese",
   "@planLevelMonth": {
-    "description": "a plan level with its share and its price a month",
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
     "placeholders": {
       "share": {
         "type": "String"
@@ -19421,7 +19430,7 @@
   },
   "planLevelMonthVat": "{share} · {amount} al mese, IVA inclusa",
   "@planLevelMonthVat": {
-    "description": "a plan level with its share and its price a month, tax included",
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
     "placeholders": {
       "share": {
         "type": "String"
@@ -32488,7 +32497,7 @@
   "@unchosenPlansClear": {
     "description": "members: button, takes away the plans nobody chose"
   },
-  "unchosenPlansCleared": "{count, plural, =1{1 persona non ha più un piano.} other{{count} persone non hanno più un piano.}}",
+  "unchosenPlansCleared": "{count, plural, one{1 persona non ha più un piano.} other{{count} persone non hanno più un piano.}}",
   "@unchosenPlansCleared": {
     "description": "members: after the plans were taken away",
     "placeholders": {
@@ -32501,9 +32510,9 @@
   "@unchosenPlansExplain": {
     "description": "above the list of people with a plan nobody chose"
   },
-  "unchosenPlansLine": "{count, plural, =1{1 persona ha un piano che nessuno ha scelto: {amount} al mese} other{{count} persone hanno un piano che nessuno ha scelto: {amount} al mese}}",
+  "unchosenPlansLine": "{count, plural, one{1 persona ha un piano che nessuno ha scelto: {amount} al mese} other{{count} persone hanno un piano che nessuno ha scelto: {amount} al mese}}",
   "@unchosenPlansLine": {
-    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
     "placeholders": {
       "count": {
         "type": "int"
@@ -32525,7 +32534,7 @@
   "@unchosenPlansTitle": {
     "description": "title of the list of people with a plan nobody chose"
   },
-  "unchosenPlansWaiting": "{count, plural, =1{1 modifica attende una decisione.} other{{count} modifiche attendono una decisione.}}",
+  "unchosenPlansWaiting": "{count, plural, one{1 modifica attende una decisione.} other{{count} modifiche attendono una decisione.}}",
   "@unchosenPlansWaiting": {
     "description": "members: changes of plan that wait for a decision",
     "placeholders": {

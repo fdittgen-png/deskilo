@@ -74,6 +74,7 @@ Quelqu'un n'a pas encore de compte, mais vous voulez réserver, facturer et gér
 
 **Bon à savoir**
 
+- Si votre espace demande une approbation pour les changements de formule, une formule choisie ici l'attend aussi : jusque-là, la personne n'a pas de formule.
 - Celui qui utilise le code reprend le profil, avec ses réservations, ses factures et son abonnement, dès que vous approuvez l'adhésion.
 - Personne ne peut envoyer de message à un membre géré, puisque personne ne le lirait.
 - La fonctionnalité doit être activée dans [Fonctionnalités](help:user.features.switch).

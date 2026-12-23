@@ -3,6 +3,7 @@
 // The plans nobody chose, above the members: the words with the number and
 // the amount, who they are, the tap that takes the plans away, the list that
 // changed meanwhile, and the person who may not see it.
+import 'package:deskilo/app/desk_members/unchosen_plans_notice.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -78,6 +79,7 @@ void main() {
     await _open(tester, _space());
     await tester.tap(find.byKey(const ValueKey('unchosen-plans-see')));
     await tester.pumpAndSettle();
+    expect(find.byType(UnchosenPlanPeople), findsOneWidget);
     final cleo = find.byKey(const ValueKey('unchosen-plan-member-4'));
     expect(find.descendant(of: cleo, matching: find.text('Cleo')),
         findsOneWidget);
@@ -94,6 +96,17 @@ void main() {
     expect(space.otherMembers.map((m) => m.subscriptionPct), everyElement(0));
     expect(find.text('5 people have no plan now.'), findsOneWidget);
     expect(_notice, findsNothing);
+  });
+
+  testWidgets('where plan changes need approval it says how many wait',
+      (tester) async {
+    final space = _space()
+      ..askShareChange = (_, {required before, required after}) => true;
+    await _open(tester, space);
+    await tester.tap(_clear);
+    await tester.pumpAndSettle();
+    expect(space.otherMembers.map((m) => m.subscriptionPct), everyElement(100));
+    expect(find.text('5 changes wait for a decision.'), findsOneWidget);
   });
 
   testWidgets('a list that changed meanwhile is refused and read again',

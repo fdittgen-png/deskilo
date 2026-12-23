@@ -6,10 +6,11 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/workspace/domain/unchosen_plans_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import 'fake_member_terms.dart';
 import 'fake_workspace_state.dart';
 
 /// Holds who has a plan nobody chose; empty unless a test or a seed says so.
-mixin FakeUnchosenPlans on FakeWorkspaceState
+mixin FakeUnchosenPlans on FakeWorkspaceState, FakeMemberTerms
     implements UnchosenPlansRepository {
   /// The monthly amount in minor units of each plan nobody chose, by member.
   final unchosenPlanFees = <String, int>{};
@@ -38,17 +39,9 @@ mixin FakeUnchosenPlans on FakeWorkspaceState
         code: DkCode.dk409,
       );
     }
-    final cleared = unchosenPlanFees.keys.toSet();
+    final people = unchosenPlanFees.keys.toList();
     unchosenPlanFees.clear();
-    if (cleared.contains(myMember.id)) {
-      myMember = myMember.copyWith(subscriptionPct: 0);
-    }
-    for (final (i, m) in otherMembers.indexed) {
-      if (cleared.contains(m.id)) {
-        otherMembers[i] = m.copyWith(subscriptionPct: 0);
-      }
-    }
-    return (changed: cleared.length, waiting: 0);
+    return requestMemberShares(people, 0);
   }
 }
 

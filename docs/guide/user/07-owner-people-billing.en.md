@@ -74,6 +74,7 @@ Someone has no account yet, but you want to book, invoice and manage for them. Y
 
 **Good to know**
 
+- If your space asks for approval of plan changes, a plan you choose here waits for it too: the person has no plan until it is accepted.
 - Whoever uses the code takes the profile over, with its reservations, invoices and subscription, once you approve the membership.
 - Nobody can send a message to a managed member, because no one would read it.
 - The feature must be switched on in [Features](help:user.features.switch).

@@ -74,6 +74,7 @@ Qualcuno non ha ancora un account, ma Lei vuole prenotare, fatturare e gestire p
 
 **Da sapere**
 
+- Se il Suo spazio richiede l'approvazione dei cambi di piano, anche un piano scelto qui la attende: fino ad allora la persona non ha alcun piano.
 - Chi usa il codice rileva il profilo, con le sue prenotazioni, fatture e il suo abbonamento, una volta che Lei approva l'adesione.
 - Nessuno può inviare un messaggio a un membro gestito, perché nessuno lo leggerebbe.
 - La funzione deve essere attivata in [Funzionalità](help:user.features.switch).

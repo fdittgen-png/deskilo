@@ -9,7 +9,7 @@
   },
   "planLevelMonth": "{share} · {amount} im Monat",
   "@planLevelMonth": {
-    "description": "a plan level with its share and its price a month",
+    "description": "a plan level with its share and its price a month; amount arrives formatted",
     "placeholders": {
       "share": {
         "type": "String"
@@ -21,7 +21,7 @@
   },
   "planLevelMonthVat": "{share} · {amount} im Monat inkl. MwSt.",
   "@planLevelMonthVat": {
-    "description": "a plan level with its share and its price a month, tax included",
+    "description": "a plan level with its share and its price a month, tax included; amount arrives formatted",
     "placeholders": {
       "share": {
         "type": "String"
@@ -43,9 +43,9 @@
   "@newMembersStartWithoutPlan": {
     "description": "setup, new members: what somebody who joins starts with"
   },
-  "unchosenPlansLine": "{count, plural, =1{1 Person hat einen Tarif, den niemand gewählt hat: {amount} im Monat} other{{count} Personen haben einen Tarif, den niemand gewählt hat: {amount} im Monat}}",
+  "unchosenPlansLine": "{count, plural, one{1 Person hat einen Tarif, den niemand gewählt hat: {amount} im Monat} other{{count} Personen haben einen Tarif, den niemand gewählt hat: {amount} im Monat}}",
   "@unchosenPlansLine": {
-    "description": "members: how many people have a plan nobody chose, and what these plans cost a month",
+    "description": "members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted",
     "placeholders": {
       "count": {
         "type": "int"
@@ -71,7 +71,7 @@
   "@unchosenPlansExplain": {
     "description": "above the list of people with a plan nobody chose"
   },
-  "unchosenPlansCleared": "{count, plural, =1{1 Person hat jetzt keinen Tarif mehr.} other{{count} Personen haben jetzt keinen Tarif mehr.}}",
+  "unchosenPlansCleared": "{count, plural, one{1 Person hat jetzt keinen Tarif mehr.} other{{count} Personen haben jetzt keinen Tarif mehr.}}",
   "@unchosenPlansCleared": {
     "description": "members: after the plans were taken away",
     "placeholders": {
@@ -80,7 +80,7 @@
       }
     }
   },
-  "unchosenPlansWaiting": "{count, plural, =1{1 Änderung wartet auf eine Entscheidung.} other{{count} Änderungen warten auf eine Entscheidung.}}",
+  "unchosenPlansWaiting": "{count, plural, one{1 Änderung wartet auf eine Entscheidung.} other{{count} Änderungen warten auf eine Entscheidung.}}",
   "@unchosenPlansWaiting": {
     "description": "members: changes of plan that wait for a decision",
     "placeholders": {
@@ -92,5 +92,14 @@
   "unchosenPlansNotCleared": "Die Tarife bestehen noch. Versuchen Sie es erneut.",
   "@unchosenPlansNotCleared": {
     "description": "members: the plans could not be taken away"
+  },
+  "managedProfilePlanWaits": "Verwaltetes Profil angelegt. Der Tarif mit {share} wartet auf die Freigabe.",
+  "@managedProfilePlanWaits": {
+    "description": "after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted",
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
   }
 }

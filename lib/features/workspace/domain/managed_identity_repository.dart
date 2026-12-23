@@ -2,6 +2,8 @@
 import '../../profile/domain/personal_info.dart';
 import 'managed_access.dart';
 
+export 'managed_access.dart';
+
 /// Managed members: an identity an admin holds on someone's behalf, and the handover.
 ///
 /// A part of [WorkspaceRepository] (#2597): that interface is the sum of
@@ -11,7 +13,8 @@ abstract class ManagedIdentityRepository {
   /// `create_managed_member`, 0153): active at once, named from
   /// [identity]. Returns the member id. #914 — [access] states who may
   /// administer it; the default is every owner and admin. [share] is the
-  /// plan chosen for them, in percent; 0 is no plan.
+  /// plan chosen for them, in percent; 0 is no plan. It is asked for as any
+  /// later change of plan, so it may wait for a decision.
   Future<String> createManagedMember(
     String workspaceId,
     PersonalInfo identity, {

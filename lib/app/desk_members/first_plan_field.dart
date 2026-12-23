@@ -6,16 +6,19 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/dropdown_field.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../money/domain/fee_band.dart';
-import '../../../money/presentation/vat_price_label.dart';
-import '../../../money/providers/money_providers.dart';
-import '../../../workspace/providers/workspace_providers.dart';
+import '../../core/i18n/app_format.dart';
+import '../../core/i18n/format_controller.dart';
+import '../../core/l10n/context_l10n.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/trace/trace_logger.dart';
+import '../../core/ui/dropdown_field.dart';
+import '../../features/events/domain/workspace_event.dart';
+import '../../features/events/providers/event_providers.dart';
+import '../../features/money/domain/fee_band.dart';
+import '../../features/money/presentation/vat_price_label.dart';
+import '../../features/money/providers/money_providers.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The choice "Plan": no plan first, then the levels the business offers, each
 /// with what it costs a month.
@@ -100,4 +103,34 @@ class FirstPlanField extends ConsumerWidget {
         ? l10n.planLevelMonthVat(share, amount)
         : l10n.planLevelMonth(share, amount);
   }
+}
+
+/// The share asked for [memberId] while a decision on it waits, in percent;
+/// null when none waits. It is read from the business's requests, as they are
+/// now. When these cannot be read it is null too: the person is created, and
+/// their page says which plan they have.
+Future<int?> waitingFirstPlan(
+  WidgetRef ref,
+  String workspaceId,
+  String memberId,
+) async {
+  final requests = ref.read(eventRepositoryProvider);
+  ref.invalidate(eventsProvider);
+  try {
+    for (final e in await requests.fetchEvents(workspaceId)) {
+      if (e.type == EventType.subscriptionChange &&
+          e.subjectMemberId == memberId &&
+          e.isPending) {
+        return (e.payload['after'] as num?)?.toInt();
+      }
+    }
+  } on Object catch (error, stackTrace) {
+    TraceLogger.instance.warn(
+      'workspace',
+      'whether the first plan waits could not be read',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+  return null;
 }

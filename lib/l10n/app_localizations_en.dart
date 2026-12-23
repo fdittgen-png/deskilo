@@ -27736,6 +27736,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Managed profile created. The plan of $share waits for approval.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Revoke handover';
 
   @override

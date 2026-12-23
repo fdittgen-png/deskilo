@@ -22,7 +22,7 @@ import '../../features/workspace/providers/workspace_providers.dart';
 
 /// The plans nobody chose in the open business; none for a person who may not
 /// manage its members, without asking the server.
-final unchosenPlansProvider = FutureProvider.autoDispose<UnchosenPlans>((
+final _unchosenPlansProvider = FutureProvider.autoDispose<UnchosenPlans>((
   ref,
 ) async {
   final mayManage = ref
@@ -40,13 +40,13 @@ class UnchosenPlansNotice extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
-      switch (ref.watch(unchosenPlansProvider)) {
+      switch (ref.watch(_unchosenPlansProvider)) {
         AsyncData(:final value) when value.people.isNotEmpty => _Notice(
           plans: value,
         ),
         AsyncError(:final error, isLoading: false) => ReadFailureBanner(
           error: error,
-          onRetry: () => ref.invalidate(unchosenPlansProvider),
+          onRetry: () => ref.invalidate(_unchosenPlansProvider),
         ),
         _ => const SizedBox.shrink(),
       };
@@ -86,7 +86,7 @@ class _NoticeState extends ConsumerState<_Notice> {
       AppSnack.success(
         context,
         [
-          l10n.unchosenPlansCleared(changed),
+          if (changed > 0) l10n.unchosenPlansCleared(changed),
           if (waiting > 0) l10n.unchosenPlansWaiting(waiting),
         ].join(' '),
       );
@@ -97,7 +97,7 @@ class _NoticeState extends ConsumerState<_Notice> {
       ..invalidate(myMemberProvider)
       ..invalidate(memberTermChangesProvider)
       ..invalidate(memberStatementProvider)
-      ..invalidate(unchosenPlansProvider);
+      ..invalidate(_unchosenPlansProvider);
   }
 
   @override
@@ -161,12 +161,17 @@ Future<void> _showPeople(
 ) => showTask<void>(
   context,
   size: TaskSize.short,
-  builder: (_) => _People(plans: plans, money: money),
+  builder: (_) => UnchosenPlanPeople(plans: plans, money: money),
 );
 
 /// The people of a list of plans nobody chose.
-class _People extends ConsumerWidget {
-  const _People({required this.plans, required this.money});
+@visibleForTesting
+class UnchosenPlanPeople extends ConsumerWidget {
+  const UnchosenPlanPeople({
+    super.key,
+    required this.plans,
+    required this.money,
+  });
 
   final UnchosenPlans plans;
   final MoneyFormat money;

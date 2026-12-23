@@ -80,6 +80,8 @@ void wireDecisionEffects(
     return id;
   }
 
+  _wireShareRequests(events, workspaces, now);
+
   // a proposal taken back ends as a refused one does
   events.onWithdrawn = (e) => endDemoDeal(e, money, accepted: false);
 
@@ -98,6 +100,8 @@ void wireDecisionEffects(
     switch (e.type) {
       case EventType.memberJoin:
         await memberStatus(e.subjectMemberId, MemberStatus.active);
+      case EventType.subscriptionChange:
+        await _applyShare(e, workspaces);
       case EventType.reservationDelete:
         cancel(e.payload['reservation_id'] as String? ?? e.reservationId,
             const {ReservationStatus.reserved, ReservationStatus.checkedIn, ReservationStatus.completed});
@@ -124,6 +128,31 @@ void wireDecisionEffects(
         break;
     }
   };
+}
+
+/// A change of plan waits in [events] where the business has a rule for it, as
+/// request_subscription_change has it.
+void _wireShareRequests(FakeEventRepository events, FakeWorkspaceRepository workspaces, DateTime Function() now) {
+  workspaces.askShareChange = (memberId, {required before, required after}) {
+    if (!events.policies.any((p) => p.eventType == EventType.subscriptionChange.dbName)) return false;
+    events.events.add(WorkspaceEvent(
+      id: 'share-${events.events.length + 1}',
+      workspaceId: events.workspaceId,
+      type: EventType.subscriptionChange,
+      action: EventAction.submitted,
+      actorMemberId: events.respondingMemberId,
+      subjectMemberId: memberId,
+      payload: {'member_id': memberId, 'before': before, 'after': after},
+      status: EventStatus.pending,
+      createdAt: now(),
+    ));
+    return true;
+  };
+}
+
+/// Gives the person of the accepted request [e] the share it asked for.
+Future<void> _applyShare(WorkspaceEvent e, FakeWorkspaceRepository workspaces) async {
+  if (e.payload['after'] case final num share) await workspaces.applyMemberShare(e.subjectMemberId, share.toInt());
 }
 
 /// An expense's ledger note: its own, else the supply it names.

@@ -28017,6 +28017,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Person hat noch kein Konto. Sie buchen, fakturieren und verwalten für sie; übergeben Sie das Profil, wenn sie beitritt.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Verwaltetes Profil angelegt. Der Tarif mit $share wartet auf die Freigabe.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Übergabe zurückziehen';
 
   @override

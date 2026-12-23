@@ -8,7 +8,12 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/decision_effects.dart';
+import 'package:deskilo/core/demo/data/event_repository.dart';
+import 'package:deskilo/core/demo/data/reservation_repository.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
+import 'package:deskilo/features/events/domain/validation_policy.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
@@ -42,14 +47,17 @@ class _GatedIdentity extends FakeWorkspaceRepository {
 }
 
 Future<FakeWorkspaceRepository> _pumpMembers(WidgetTester tester,
-    {FakeWorkspaceRepository? repository, DemoMoney? money}) async {
+    {FakeWorkspaceRepository? repository,
+    DemoMoney? money,
+    FakeEventRepository? events}) async {
   final workspace = repository ?? FakeWorkspaceRepository.withWorkspace();
   tester.view.physicalSize = const Size(800, 1400);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace, money: money),
+      overrides: standardTestOverrides(
+          workspace: workspace, money: money, events: events),
       child: const DeskiloApp(),
     ),
   );
@@ -130,6 +138,48 @@ void main() {
       await _saveAs(tester, 'Lena', 'Vogt');
       expect(workspace.otherMembers.last.subscriptionPct, 50);
     });
+
+    for (final (:rule, :share, :said) in const [
+      (rule: false, share: 50, said: 'Managed profile created'),
+      (
+        rule: true,
+        share: 0,
+        said: 'Managed profile created. The plan of 50% waits for approval.',
+      ),
+    ]) {
+      testWidgets(
+          'a plan picked at creation follows the rule for plan changes: '
+          '${rule ? 'it waits' : 'it holds at once'}', (tester) async {
+        final workspace = FakeWorkspaceRepository.withWorkspace();
+        final events = FakeEventRepository();
+        final money = DemoMoney();
+        wireDecisionEffects(
+          events,
+          reservations: FakeReservationRepository(),
+          workspaces: workspace,
+          money: money,
+          now: () => kTestNow,
+        );
+        if (rule) {
+          events.policies.add(ValidationPolicy.defaults(
+            'ws-1',
+            EventType.subscriptionChange.dbName,
+          ));
+        }
+        await _pumpMembers(tester,
+            repository: workspace, money: money, events: events);
+        await _openAdd(tester);
+        await tester.ensureVisible(plan);
+        await tester.tap(plan);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('50% · €150.00 a month').last);
+        await tester.pumpAndSettle();
+        await _saveAs(tester, 'Lena', 'Vogt');
+        expect(find.text(said), findsOneWidget);
+        expect(workspace.otherMembers.last.subscriptionPct, share);
+        expect(events.events.where((e) => e.isPending), hasLength(rule ? 1 : 0));
+      });
+    }
 
     testWidgets('names no VAT where none is charged', (tester) async {
       await _pumpMembers(tester);

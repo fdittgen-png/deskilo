@@ -28057,6 +28057,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette personne n\'a pas encore de compte. Vous réservez, facturez et gérez pour elle ; remettez-lui le profil quand elle rejoint l\'espace.';
 
   @override
+  String managedProfilePlanWaits(String share) {
+    return 'Profil géré créé. La formule de $share attend une approbation.';
+  }
+
+  @override
   String get managedProfileRevoke => 'Annuler la remise';
 
   @override

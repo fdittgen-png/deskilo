@@ -43100,6 +43100,12 @@ abstract class AppLocalizations {
   /// **'This person has no account yet. You book, invoice and manage for them; hand the profile over when they join.'**
   String get managedProfileIntro;
 
+  /// after the desk created a person: the plan picked for them needs a decision first; share is the plan in percent, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Managed profile created. The plan of {share} waits for approval.'**
+  String managedProfilePlanWaits(String share);
+
   /// #887 managed profiles: managedProfileRevoke
   ///
   /// In en, this message translates to:
@@ -54426,13 +54432,13 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get planLevelLabel;
 
-  /// a plan level with its share and its price a month
+  /// a plan level with its share and its price a month; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{share} · {amount} a month'**
   String planLevelMonth(String share, String amount);
 
-  /// a plan level with its share and its price a month, tax included
+  /// a plan level with its share and its price a month, tax included; amount arrives formatted
   ///
   /// In en, this message translates to:
   /// **'{share} · {amount} a month incl. VAT'**
@@ -91616,7 +91622,7 @@ abstract class AppLocalizations {
   /// members: after the plans were taken away
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 person has no plan now.} other{{count} people have no plan now.}}'**
+  /// **'{count, plural, one{1 person has no plan now.} other{{count} people have no plan now.}}'**
   String unchosenPlansCleared(int count);
 
   /// above the list of people with a plan nobody chose
@@ -91625,10 +91631,10 @@ abstract class AppLocalizations {
   /// **'These people were given a plan when they were added. If you take the plans away, months already invoiced stay as they are.'**
   String get unchosenPlansExplain;
 
-  /// members: how many people have a plan nobody chose, and what these plans cost a month
+  /// members: how many people have a plan nobody chose, and what these plans cost a month; amount arrives formatted
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}'**
+  /// **'{count, plural, one{1 person has a plan nobody chose: {amount} a month} other{{count} people have a plan nobody chose: {amount} a month}}'**
   String unchosenPlansLine(int count, String amount);
 
   /// members: the plans could not be taken away
@@ -91652,7 +91658,7 @@ abstract class AppLocalizations {
   /// members: changes of plan that wait for a decision
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 change waits for a decision.} other{{count} changes wait for a decision.}}'**
+  /// **'{count, plural, one{1 change waits for a decision.} other{{count} changes wait for a decision.}}'**
   String unchosenPlansWaiting(int count);
 
   /// #4479 a conversion written by a person
