@@ -373,9 +373,12 @@ const _yourParts = {
   'messageRequests',
 };
 
+/// The rentals to invoice, which say what could not be read in a sentence of their own.
+const _rentalParts = {'rentals'};
+
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
-    part == 'rentals'
+    _rentalParts.contains(part)
         ? l10n.attentionRentalsUnread
         : _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)

@@ -297,6 +297,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
         if (received.hasError) InvoicingSource.payments,
         // #4414 kept: same; #4946 a member whose preview failed leaves the month's list incomplete: named, retried
         if (overview.hasError || _partial(overview)) InvoicingSource.toInvoice,
+        // #4414 kept: the failed source the banner names
         if (rentals.hasError) InvoicingSource.rentals,
       },
       holdsUnassigned: holdsUnassigned,

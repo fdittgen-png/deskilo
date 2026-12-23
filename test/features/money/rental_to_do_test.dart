@@ -107,7 +107,7 @@ Future<void> _pump(
       rentalChargeRepositoryProvider.overrideWithValue(charges),
       // no month to invoice: what To do holds is the rentals alone
       invoicingOverviewProvider.overrideWith(
-        (ref) async => (period: '2026-03', toInvoice: const [], open: const [], unchecked: const {}),
+        (ref) async => (period: '2026-03', toInvoice: const <ToInvoiceEntry>[], open: const <OpenInvoiceEntry>[], unchecked: const <String>{}),
       ),
     ],
   );

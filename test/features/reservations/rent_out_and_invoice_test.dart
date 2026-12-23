@@ -6,7 +6,6 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
-import 'package:deskilo/features/money/domain/rental_series.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/space_rental_providers.dart';

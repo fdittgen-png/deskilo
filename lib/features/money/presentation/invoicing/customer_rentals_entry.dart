@@ -106,6 +106,7 @@ class RentalsOfCustomer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final line = switch (ref.watch(customersWithRentalsDueProvider)) {
+      // #4414 kept: the named source with its Try again, as the invoicing home says it
       AsyncError() => InvoicingFailedSource(
         source: InvoicingSource.rentals,
         onRetry: () => ref.invalidate(rentalsToInvoiceProvider),
