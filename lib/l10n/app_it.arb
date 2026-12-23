@@ -22373,6 +22373,7 @@
   "reminderTitle": "Check-in a breve",
   "rentalLineHint": "Questa riga viene dal noleggio e non si può modificare qui.",
   "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
+  "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}.",
   "repartitionAction": "Ripartisci una spesa",
   "repartitionAmount": "Importo totale",
   "repartitionAmountLabel": "Importo",

@@ -23,7 +23,7 @@ const _unEce = {
 };
 
 /// The refusal of what cannot be done with [charge] because it is on the invoice [id] numbered [number].
-PostgrestException _rentalInvoiced(
+PostgrestException demoRentalInvoiced(
   DemoRentalCharges rentals,
   DemoRentalCharge charge, {
   required String id,
@@ -95,7 +95,7 @@ StandaloneLine _lineOf(DemoRentalCharges rentals, DemoRentalCharge charge, Strin
       missing.add('line_${i + 1}_rental_twice');
     } else if (charge != null && rentals != null) {
       if (rentals.billedOn(charge.chargeId) case (:final invoice, line: _)) {
-        throw _rentalInvoiced(rentals, charge, id: invoice.id, number: invoice.number);
+        throw demoRentalInvoiced(rentals, charge, id: invoice.id, number: invoice.number);
       }
       rates[charge.chargeId] = charge.vatPercent;
       if (rentals.counts(charge)) {

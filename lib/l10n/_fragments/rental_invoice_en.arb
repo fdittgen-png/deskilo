@@ -33,5 +33,20 @@
   "standaloneFieldRentalTwice": "this rental is on another line too. Remove one of the two",
   "@standaloneFieldRentalTwice": {
     "description": "What is wrong with a line, after 'Line 2:': its rental is on the document twice"
+  },
+  "rentalOnInvoiceRefused": "{place} of {day} is on invoice {number}.",
+  "@rentalOnInvoiceRefused": {
+    "description": "Why a rental cannot be invoiced again or moved: the place, the day of the rental and the invoice it is on",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }

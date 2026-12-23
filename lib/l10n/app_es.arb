@@ -22373,6 +22373,7 @@
   "reminderTitle": "Regístrese pronto",
   "rentalLineHint": "Esta línea viene del alquiler y no se puede cambiar aquí.",
   "rentalLinesTakenOff": "{count, plural, one{El alquiler se ha quitado del documento: pertenece al cliente anterior.} other{Se han quitado {count} alquileres del documento: pertenecen al cliente anterior.}}",
+  "rentalOnInvoiceRefused": "{place} del {day} está en la factura {number}.",
   "repartitionAction": "Repartir un gasto",
   "repartitionAmount": "Importe total",
   "repartitionAmountLabel": "Importe",

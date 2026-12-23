@@ -22373,6 +22373,7 @@
   "reminderTitle": "Bald einchecken",
   "rentalLineHint": "Diese Zeile kommt aus der Vermietung und lässt sich hier nicht ändern.",
   "rentalLinesTakenOff": "{count, plural, one{Die Vermietung wurde vom Dokument genommen: Sie gehört zum vorherigen Kunden.} other{{count} Vermietungen wurden vom Dokument genommen: Sie gehören zum vorherigen Kunden.}}",
+  "rentalOnInvoiceRefused": "{place} vom {day} steht auf Rechnung {number}.",
   "repartitionAction": "Ausgabe verteilen",
   "repartitionAmount": "Gesamtbetrag",
   "repartitionAmountLabel": "Betrag",

@@ -6,9 +6,11 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../trace/trace_logger.dart';
+import 'data/demo_booking_refusal.dart';
 import 'data/demo_rental_charges.dart';
 import 'data/demo_rentals_domain.dart';
 import 'data/floor_plan_repository.dart';
+import 'data/money/standalone/demo_rental_lines.dart' show demoRentalInvoiced;
 import 'data/reservations/demo_reservation_create.dart';
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
@@ -117,6 +119,22 @@ String _nameOf(FakeFloorPlanRepository plan, RentalPlace place) =>
     } ??
     '';
 
+/// Refuses to move a booking whose rental is on an invoice, as the server does: the invoice names its time and place.
+void Function(String) _refuseMoveOf(DemoRentalCharges rentals) => (reservationId) {
+  for (final charge in rentals.charges) {
+    if (charge.reservationId != reservationId || !rentals.counts(charge)) continue;
+    if (rentals.billedOn(charge.chargeId) case (:final invoice, line: _)) {
+      final refused = demoRentalInvoiced(rentals, charge, id: invoice.id, number: invoice.number);
+      throw demoBookingRefusal(
+        message: refused.message,
+        code: refused.code,
+        details: refused.details,
+        cause: refused,
+      );
+    }
+  }
+};
+
 /// The charges of the rentals of [key]'s space in [fixture]'s session.
 DemoRentalCharges demoRentalCharges(DemoFixture fixture, DemoSpaceKey key) =>
     demoSpaceRentals(fixture, key).charges ?? DemoRentalCharges(_booksOf(fixture, key));
@@ -147,6 +165,7 @@ FakeRentalSeriesRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey ke
               space: (taken: _bookedIn(fixture, key), vatPercent: () => _vatOf(fixture, key)),
             ))
         ..charges = DemoRentalCharges(_booksOf(fixture, key));
+      if (rentals.charges case final charges?) bookings.refuseMove = _refuseMoveOf(charges);
       if (key == DemoSpaceKey.home) {
         rentals.seedOneOfEachKind(
           key.id,

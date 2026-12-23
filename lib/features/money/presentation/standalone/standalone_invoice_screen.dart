@@ -28,6 +28,7 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/payment_term_profile.dart';
+import '../../domain/rental_invoiced_refusal_from_json.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
@@ -36,9 +37,11 @@ import '../../providers/money_providers.dart'
     show invoicesProvider, invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart'
     show InvoiceTermsKey, invoiceTermsInForceProvider, paymentTermProfilesOnProvider;
+import '../../providers/rental_charge_providers.dart' show mayOpenCustomerInvoiceProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
+import '../rental/rental_invoiced_words.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
@@ -375,6 +378,11 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     final way = sellerFactsWayOf(context, ref, _attempt.missing, onFilled: () {
       if (mounted) unawaited(_check(workspaceId));
     });
+    final billed = switch (_attempt.refusal) {
+      final refusal? => rentalInvoicedRefusalOf(refusal),
+      null => null,
+    };
+    final mayOpen = ref.watch(mayOpenCustomerInvoiceProvider);
     return [
       const FormGap(),
       if (_attempt.isUnknown)
@@ -384,6 +392,15 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           text: l.standaloneInvoiceUnknown,
           actionLabel: l.standaloneInvoiceLookAgain,
           onAction: _attempt.busy ? null : _look,
+        )
+      else if (billed != null)
+        InlineBanner(
+          key: const ValueKey('standalone-rental-invoiced'),
+          icon: Icons.error_outline,
+          text: rentalInvoicedText(context, billed),
+          actionLabel: mayOpen ? l.standaloneInvoiceOpen : null,
+          // pushed, so that the way back leads to the draft
+          onAction: mayOpen ? () => unawaited(context.push(Routes.invoice(billed.invoiceId))) : null,
         )
       else if (_attempt.refused || _attempt.checkUnreached)
         InlineBanner(

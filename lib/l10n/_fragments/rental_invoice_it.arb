@@ -4,5 +4,6 @@
   "rentalLinesTakenOff": "{count, plural, one{Il noleggio è stato tolto dal documento: appartiene al cliente precedente.} other{{count} noleggi sono stati tolti dal documento: appartengono al cliente precedente.}}",
   "standaloneFieldRental": "questo noleggio non è di questo cliente. Rimuova la riga",
   "standaloneFieldRentalCancelled": "questo noleggio è stato annullato. Rimuova la riga",
-  "standaloneFieldRentalTwice": "questo noleggio è anche su un’altra riga. Rimuova una delle due"
+  "standaloneFieldRentalTwice": "questo noleggio è anche su un’altra riga. Rimuova una delle due",
+  "rentalOnInvoiceRefused": "{place} del {day} è sulla fattura {number}."
 }

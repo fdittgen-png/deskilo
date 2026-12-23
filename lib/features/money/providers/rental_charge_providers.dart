@@ -6,8 +6,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/supabase_rental_charge_repository.dart';
 import '../domain/rental_charges.dart';
 import 'credit_providers.dart';
+import 'money_workspace_seam.dart';
 
 /// Where the rentals' charges are read.
 final rentalChargeRepositoryProvider = Provider<RentalChargeRepository>(
   (ref) => SupabaseRentalChargeRepository(ref.watch(moneyClientProvider)),
 );
+
+/// Whether the person may open the invoice of a customer here: the business invoices, and they issue invoices or read the
+/// finances. Whoever reads only their own money may open their own invoices, not a customer's.
+final mayOpenCustomerInvoiceProvider = Provider<bool>((ref) {
+  final held = ref.watch(myPermissionsProvider);
+  return ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing) &&
+      (held.contains(WorkspacePermission.issueInvoices) || held.contains(WorkspacePermission.viewFinances));
+});

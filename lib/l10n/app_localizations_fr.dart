@@ -41181,6 +41181,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String rentalOnInvoiceRefused(String place, String day, String number) {
+    return '$place du $day est sur la facture $number.';
+  }
+
+  @override
   String get repartitionAction => 'Répartir une dépense';
 
   @override

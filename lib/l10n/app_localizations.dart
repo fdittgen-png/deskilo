@@ -63563,6 +63563,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{The rental was taken off the document: it belongs to the previous customer.} other{{count} rentals were taken off the document: they belong to the previous customer.}}'**
   String rentalLinesTakenOff(int count);
 
+  /// Why a rental cannot be invoiced again or moved: the place, the day of the rental and the invoice it is on
+  ///
+  /// In en, this message translates to:
+  /// **'{place} of {day} is on invoice {number}.'**
+  String rentalOnInvoiceRefused(String place, String day, String number);
+
   /// Shown as a text in invoices screen (money).
   ///
   /// In en, this message translates to:

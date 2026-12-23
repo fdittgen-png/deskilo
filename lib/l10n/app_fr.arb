@@ -22373,6 +22373,7 @@
   "reminderTitle": "Arrivée bientôt",
   "rentalLineHint": "Cette ligne vient de la location et ne se modifie pas ici.",
   "rentalLinesTakenOff": "{count, plural, one{{count} location a été retirée du document : elle appartient au client précédent.} other{{count} locations ont été retirées du document : elles appartiennent au client précédent.}}",
+  "rentalOnInvoiceRefused": "{place} du {day} est sur la facture {number}.",
   "repartitionAction": "Répartir une dépense",
   "repartitionAmount": "Montant total",
   "repartitionAmountLabel": "Montant",
