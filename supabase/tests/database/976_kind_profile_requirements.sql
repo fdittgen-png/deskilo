@@ -6,7 +6,7 @@
 -- The migration ran before this file, so its three statements are written here once more, word for word, and run on rows
 -- made here while the two requirements are what they were before. Rolled back.
 begin;
-select plan(14);
+select plan(15);
 
 -- ── every profile is whole ──
 -- each feature a kind switches on that has a requirement, up to the top, which the same profile does not switch on
@@ -21,6 +21,10 @@ select n.code, n.key, n.parent from needs n join public.business_kinds k on k.co
 select is((select string_agg(format('%s: %s needs %s', code, key, parent), ', ') from lacking), null, 'no profile holds a feature whose requirement it lacks');
 select is((select parent from public.feature_registry_entries where feature_key = 'customerQuotes'), 'standaloneInvoicing', 'the quotes require the invoices without a month');
 select is((select parent from public.feature_registry_entries where feature_key = 'multiSite'), null, 'the sites require nothing');
+
+-- ── the countries with a till: test/tool/business_kinds_test.dart holds the app to this line ──
+select is((select string_agg(c.code, ' ' order by c.code) from (select distinct country_code code from public.counter_country_operations) c
+            where public.country_has_till(c.code)), 'DE ES FR', 'a shop has a till in these countries and in no other');
 
 -- ── the businesses and templates as they were ──
 update public.feature_registry_entries set parent = 'invoicing' where feature_key = 'customerQuotes';

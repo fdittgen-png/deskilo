@@ -57,7 +57,7 @@ class _Kinds implements BusinessKindRepository {
 BusinessKind _freelancer({int version = 1, String digest = 'aa'}) => BusinessKind(
   code: 'freelancer',
   sortOrder: 45,
-  profile: demoFreelancerProfile,
+  profile: demoKindProfile('freelancer'),
   profileVersion: version,
   profileDigest: digest,
 );
@@ -66,7 +66,7 @@ void main() {
   test('the freelancer proposes the money side and switches the places off; '
       'it proposes no provider, messages, public page or stock', () {
     final proposal = proposalFor(
-      profile: demoFreelancerProfile,
+      profile: demoKindProfile('freelancer'),
       raw: {for (final f in WorkspaceFeature.values) f},
       country: 'FR',
     );
@@ -83,12 +83,12 @@ void main() {
       isEmpty,
     );
     expect(
-      demoFreelancerProfile.keys,
+      demoKindProfile('freelancer').keys,
       containsAll(['invoicing', 'billingCustomers', 'customerQuotes', 'serviceFulfilment', 'purchases']),
     );
   });
 
-  test('the kinds read in order, the generic service unchanged', () {
+  test('the kinds read in order, the generic service with its provider', () {
     const demo = [
       'coworking',
       'studio',
@@ -101,8 +101,8 @@ void main() {
     expect(discoverableBusinessKinds, demo);
     expect(discoverableBusinessKinds.indexOf('freelancer'),
         discoverableBusinessKinds.indexOf('salon') + 1);
-    expect(demoNoPlacesProfile.containsKey('onlinePayments'), isTrue);
-    expect(demoFreelancerProfile.containsKey('onlinePayments'), isFalse);
+    expect(demoKindProfile('service').containsKey('onlinePayments'), isTrue);
+    expect(demoKindProfile('freelancer').containsKey('onlinePayments'), isFalse);
   });
 
   test('a row without a version (a server from before 0834) reads as the '

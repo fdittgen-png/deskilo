@@ -66,13 +66,11 @@ Map<String, bool> _practiceFlags() {
   return {
     ...fresh,
     ...proposalFor(
-      profile: demoNoPlacesProfile,
+      profile: demoKindProfile('practice'),
       raw: resolveEnabledFeatures(fresh),
       country: demoPracticeCountry,
     ).flags,
     WorkspaceFeature.workspaceOverview.dbKey: true,
-    // #4833 -- its rates are its own, kept on the VAT page
-    WorkspaceFeature.vatManagement.dbKey: true,
   };
 }
 

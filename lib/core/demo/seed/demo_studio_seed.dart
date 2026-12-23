@@ -31,10 +31,6 @@ DemoBusinessRow demoStudioSpace() => demoBusinessRow((
   registered: null,
 ), {
   ...demoKindProfile('studio'),
-  'sessionAppointments': true, // #5348: the desk's appointments, handed over
-  'sessionRequests': true, // Advanced inversions is joined on request
-  'sessionRoomReservations': true, // Emil and Dalia reserve its rooms
-  'standaloneInvoicing': true, // what room hire is invoiced with
   'sessionRoomHire': true, // Emil pays for the rooms he uses for his own clients
 });
 
