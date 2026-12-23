@@ -119,7 +119,7 @@ class _BankAllocationsDialog extends StatelessWidget {
           TextButton(
             key: const ValueKey('bank-allocations-match'),
             onPressed: () => next(BankAllocationsStep.matchRest),
-            child: Text(l10n.bankRecordedMatch),
+            child: Text(l10n.bankReviewRemaining(money.formatMinor(credit))),
           ),
         if (canUndo && !_undoesParts)
           TextButton(

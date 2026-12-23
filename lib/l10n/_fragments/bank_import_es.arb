@@ -56,7 +56,6 @@
   "bankReviewBody": "Otro extracto contiene un movimiento con el mismo día, importe y datos, y el banco no dio identificador a ninguno de los dos. Consérvelo si se trata de un segundo pago.",
   "bankReviewKeep": "Conservarlo",
   "bankReviewDuplicate": "Es un duplicado",
-  "bankOutTitle": "El pago registrado como realizado",
   "bankOutNone": "No hay ningún pago de este importe registrado como realizado.",
   "bankCsvTitle": "Leer la hoja de cálculo",
   "bankCsvAccount": "Cuenta (IBAN)",

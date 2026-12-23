@@ -29,6 +29,8 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
+import '../../domain/bank/bank_split_plan.dart';
+import '../../domain/bank/bank_split_proposal.dart';
 import '../../providers/bank_statement_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart' show memberNamesProvider;
@@ -36,9 +38,11 @@ import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
 import '../bank_reconciliation_words.dart';
 import 'bank_batch_dialog.dart';
+import 'bank_invoice_list.dart';
 import 'bank_line_decisions.dart';
-import 'bank_match_task.dart' show bankDeclaredChoice;
 import 'bank_reconciliation_button.dart';
+import 'bank_review_sending.dart';
+import 'bank_split_review.dart';
 
 /// The share of the screen's height the work list sheet takes: room for a
 /// long list that scrolls within it.
@@ -54,6 +58,7 @@ class BankLinesView extends ConsumerStatefulWidget {
     this.canRecordBill = false,
     this.panes = false,
     this.onClose,
+    this.answerWait = bankAnswerWait,
     super.key,
   });
 
@@ -61,6 +66,9 @@ class BankLinesView extends ConsumerStatefulWidget {
   /// close button returns to the statements through this. Null in a sheet or
   /// a dialog, which the close button leaves.
   final VoidCallback? onClose;
+
+  /// How long a review waits for the server before it offers to check.
+  final Duration answerWait;
 
   /// #3616 — at the desk: the movements on the left, the open invoices of
   /// the chosen one on the right; choosing one is a proposal confirmed in
@@ -150,15 +158,6 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     _ => false,
   };
 
-  /// The open invoices in [item]'s currency it is not suggested for.
-  static List<OpenInvoice> _others(BankWorkList list, BankWorkItem item) {
-    final suggested = {for (final s in item.suggestions) s.invoice.id};
-    return [
-      for (final i in list.open)
-        if (i.currency == item.line.currency && !suggested.contains(i.id)) i,
-    ];
-  }
-
   /// Whether [line] is money in a person may match now: at the desk it is
   /// chosen on the left, its invoices shown on the right.
   bool _matchable(StoredBankLine line) =>
@@ -166,6 +165,29 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
       line.isMoneyIn &&
       (line.status == BankLineStatus.open ||
           line.status == BankLineStatus.recorded);
+
+  /// Reads the movements and the invoices again; the open review compares with them.
+  Future<BankWorkList> _readAgain() {
+    _changed();
+    return ref.read(bankWorkListProvider(_statementId).future);
+  }
+
+  /// The review booked the movement [lineId]: the list is read again and the page says [said].
+  void _settled(String lineId, String? said) {
+    if (!mounted) return;
+    _changed();
+    if (said == null) return;
+    AppSnack.success(context, said);
+    unawaited(_carryOn(lineId));
+  }
+
+  /// A movement out partly used stays in hand until nothing is left of it: its review opens again.
+  Future<void> _carryOn(String lineId) async {
+    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
+    if (!mounted || !widget.canReconcile) return;
+    final again = fresh.items.where((i) => i.line.id == lineId && i.line.isPartlyMapped).firstOrNull;
+    if (again != null) await _decide(fresh, again);
+  }
 
   Future<void> _decide(
     BankWorkList list,
@@ -177,7 +199,13 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
       BankLineAsk(
         commands: ref.read(bankImportCommandsProvider),
         item: item,
-        others: _others(list, item),
+        page: BankReviewPage(
+          open: list.open,
+          readAgain: _readAgain,
+          onSettled: (said) => _settled(item.line.id, said),
+          listBeside: widget.panes,
+          answerWait: widget.answerWait,
+        ),
         proposed: proposed,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
         bills: (workspaceId: widget.workspaceId, canRecordBill: widget.canRecordBill),
@@ -188,13 +216,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     final ok = await _guarded('bank line decision failed', action);
     if (!ok || !mounted) return;
     AppSnack.success(context, context.l10n.billingSaved);
-    // #5202 -- a debit partly mapped stays in hand until nothing is left of it.
-    final fresh = await ref.read(bankWorkListProvider(_statementId).future);
-    if (!mounted) return;
-    final again = fresh.items.where((i) => i.line.id == item.line.id && i.line.isPartlyMapped).firstOrNull;
-    if (again != null && widget.canReconcile) await _decide(fresh, again);
+    await _carryOn(item.line.id);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -322,6 +345,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     final item = list.items
         .where((i) => i.line.id == chosen && _matchable(i.line))
         .firstOrNull;
+    final proposal = item == null ? null : BankSplitProposal.of(item.line, list.open).plan;
+    final set = proposal?.parts ?? const <BankPlanPart>[];
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -333,6 +358,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : ListView(
                   key: const ValueKey('bank-candidates'),
                   children: [
+                    BankMovementFacts(line: item.line),
                     // #5136 -- money in that pays no invoice: a customer's payment, a payout, set aside.
                     if (item.line.status == BankLineStatus.open)
                       ListTile(
@@ -351,31 +377,25 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
                         trailing: Text(appFormatOf(context).moneyIn(item.line.currency).formatMinor(p.amountCents)),
                         onTap: _busy ? null : () => _decide(list, item, proposed: bankDeclaredChoice(p.id)),
                       ),
-                    for (final s in item.suggestions)
-                      _candidate(list, item, s.invoice, suggested: true),
-                    for (final i in _others(list, item))
-                      _candidate(list, item, i, suggested: false),
+                    if (set.length > 1)
+                      ListTile(
+                        key: const ValueKey('bank-candidate-set'),
+                        leading: const Icon(Icons.auto_awesome_outlined),
+                        title: Text(l10n.bankReviewSet(set.length, appFormatOf(context).moneyIn(item.line.currency).formatMinor(proposal!.appliedCents))),
+                        subtitle: Text(set.map((p) => p.number).join(', ')),
+                        onTap: _busy ? null : () => _decide(list, item),
+                      ),
+                    for (final i in bankInvoicesFor(item, list.open))
+                      BankInvoiceTile(
+                        rowKey: ValueKey('bank-candidate-${i.id}'),
+                        line: item.line,
+                        invoice: i,
+                        onTap: _busy ? null : () => _decide(list, item, proposed: i.id),
+                      ),
                   ],
                 ),
         ),
       ],
-    );
-  }
-
-  Widget _candidate(
-    BankWorkList list,
-    BankWorkItem item,
-    OpenInvoice invoice, {
-    required bool suggested,
-  }) {
-    final money = appFormatOf(context).moneyIn(invoice.currency);
-    return ListTile(
-      key: ValueKey('bank-candidate-${invoice.id}'),
-      leading: suggested ? const Icon(Icons.auto_awesome_outlined) : null,
-      title: Text(invoice.number),
-      subtitle: Text(invoice.memberName),
-      trailing: Text(money.formatMinor(invoice.dueCents)),
-      onTap: _busy ? null : () => _decide(list, item, proposed: invoice.id),
     );
   }
 }

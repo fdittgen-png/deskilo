@@ -56,7 +56,6 @@
   "bankReviewBody": "Un autre relevé contient un mouvement de même jour, montant et détails, et la banque n'a donné d'identifiant à aucun des deux. Conservez-le s'il s'agit d'un second paiement.",
   "bankReviewKeep": "Le conserver",
   "bankReviewDuplicate": "C'est un doublon",
-  "bankOutTitle": "Le paiement enregistré comme effectué",
   "bankOutNone": "Aucun paiement de ce montant n'est enregistré comme effectué.",
   "bankCsvTitle": "Lire le tableur",
   "bankCsvAccount": "Compte (IBAN)",
