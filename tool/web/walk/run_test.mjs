@@ -6,8 +6,9 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { amountText, centsAfter, centsBefore, centsIn, controlOf, esc, fieldsOf, fileOf, serve, unseenOf, wordsOf } from '../app_driver.mjs';
-import { assertLocal, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { assertLocal, endOf, failureReport, faultsOf, fixedWords, messageIn, stackOf, verdictOf, wordsFrom } from './guard.mjs';
 import { Person } from './person.mjs';
+import { measureForms, sizeFaults, sizeLines, sizesVerdict } from './sizes.mjs';
 import { enterBusiness } from './ways.mjs';
 
 const run = path.join(path.dirname(fileURLToPath(import.meta.url)), 'run.mjs');
@@ -221,6 +222,111 @@ await test('the words of the app are filled in, with their plural', () => {
   assert.equal(t('left', { name: 'Trial', left: 1 }), 'Trial: 1 session left');
   assert.equal(fixedWords(t('open')), 'open of');
   assert.throws(() => t('gone'), /no words "gone"/);
+});
+
+await test('a fault of size turns a journey red, also one whose steps end as they should', () => {
+  const none = { faults: [], open: [], over: [] };
+  const end = (journey, failures, sizes) => { const e = endOf(journey, failures, sizes, 3); return [e.word.trim(), e.red, e.stepsRed]; };
+  const failure = { step: 'pays', text: 'owner pays: no', seen: 'no' };
+  assert.deepEqual(end({}, [], none), ['ok', false, false]);
+  assert.deepEqual(end({}, [], { ...none, faults: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(end({}, [], { ...none, over: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(end({ expectedToFail: 7 }, [failure], none), ['open', false, false]);
+  assert.deepEqual(end({ expectedToFail: 7 }, [failure], { ...none, faults: [{}] }), ['FAIL', true, false]);
+  assert.deepEqual(endOf({}, [failure, failure], none, 3).later, ['owner pays: no']);
+});
+
+/** A page 390 wide with [nodes], as the driver reads it for measuring. */
+const sheet = (nodes, more = {}) => ({ width: 390, height: 844, document: 390, strips: [], panes: [], ...more,
+  nodes: nodes.map((n) => ({ value: '', whole: true, x: 24, width: 342, height: 48, ...n })) });
+const kinds = (page, asked) => sizeFaults(page, asked).map((f) => f.kind + ' ' + f.what);
+
+await test('a form that fits has no fault of size', () => {
+  const page = sheet([node('Name', 100, { role: 'field', x: 24, width: 342, height: 56 }), node('Save', 700, { x: 240, width: 126, height: 48 })]);
+  assert.deepEqual(kinds(page, { touch: 44, button: { words: 'Save', reached: true } }), []);
+});
+
+await test('a control outside the window is a fault, also one that the list it scrolls in cuts off', () => {
+  const save = (x, width, more) => node('Save', 700, { x, width, height: 48, ...more });
+  assert.deepEqual(kinds(sheet([save(300, 126)])), ['outside Save']);
+  assert.deepEqual(kinds(sheet([save(-40, 126)])), ['outside Save']);
+  const pane = { x: 0, y: 0, width: 390, height: 844 };
+  const name = node('Name', 100, { role: 'field', x: 24, width: 342, height: 56, pane });
+  assert.deepEqual(kinds(sheet([name, save(300, 90, { pane })])), ['outside Save']);
+  assert.deepEqual(kinds(sheet([name, save(240, 126, { pane }), node('A row', 300, { width: 390, height: 48, pane })])), []);
+});
+
+await test('a part of the form that scrolls sideways is a fault', () => {
+  const strip = (holds) => ({ strips: [{ text: 'Week Month Year', width: 342, holds }] });
+  assert.deepEqual(kinds(sheet([], strip(500))), ['sideways Week Month Year']);
+  assert.deepEqual(kinds(sheet([], strip(342))), []);
+  assert.deepEqual(kinds(sheet([], { document: 460 })), ['sideways the page']);
+});
+
+await test('a touch target of 40 pixels is a fault on a phone, not on a computer or while it is cut by the end of the list', () => {
+  const small = node('Close', 100, { x: 300, width: 40, height: 48 });
+  assert.deepEqual(kinds(sheet([small]), { touch: 44 }), ['small Close']);
+  assert.deepEqual(kinds(sheet([small])), []);
+  assert.deepEqual(kinds(sheet([{ ...small, y: 830 }]), { touch: 44 }), []);
+});
+
+await test('a main button that cannot be brought into view is a fault', () => {
+  assert.deepEqual(kinds(sheet([]), { button: { words: 'Save', reached: false } }), ['button Save']);
+});
+
+/** A form the runner can measure without a browser: [sizes] keeps the sizes it was given, [lost] empties it on the way. */
+function form({ lost = false, reached = () => true } = {}) {
+  const at = { width: 1440, height: 900 };
+  const value = { Name: '' };
+  const asked = { sizes: [], tapped: [] };
+  return {
+    asked,
+    layout: async () => ({ ...at, document: at.width, strips: [], panes: [], nodes: [
+      node('New customer', 10, { role: '' }), node('Name', 100, { role: 'field', height: 56, value: value.Name }), node('Save', 200, { height: 48 }),
+    ] }),
+    resize: async ({ width, height }) => { asked.sizes.push(width); Object.assign(at, { width, height }); if (lost && width === 390) value.Name = ''; },
+    reaches: async () => reached(at.width),
+    typedIn: async () => value.Name,
+    fill: async (label, text) => { value[label] = text; },
+    tap: async (words) => { asked.tapped.push([words, at.width]); },
+  };
+}
+
+await test('a form is measured once at the three sizes, before the button is pressed and at the size of the journey again', async () => {
+  const page = form();
+  const met = [];
+  const app = measureForms(page, (one) => met.push(one));
+  await app.tap('Add');
+  assert.deepEqual(page.asked.sizes, []); // nothing was typed: no form
+  for (const name of ['Atelier Nord', 'Atelier Sud']) {
+    await app.fill('Name', name);
+    await app.tap('Save');
+  }
+  assert.deepEqual(page.asked.sizes, [1440, 390, 768, 1440, 1440]);
+  assert.deepEqual(page.asked.tapped, [['Add', 1440], ['Save', 1440], ['Save', 1440]]);
+  assert.deepEqual(met.map((m) => [m.form, m.fields, m.faults]), [['New customer', ['Name'], []]]);
+});
+
+await test('what the change of size loses is a fault, and so is a button that is there only on a computer', async () => {
+  const met = [];
+  const app = measureForms(form({ lost: true, reached: (width) => width > 700 }), (one) => met.push(one));
+  await app.fill('Name', 'Atelier Nord');
+  await app.tap('Save');
+  assert.deepEqual(met[0].faults.map((f) => f.size + ' ' + f.kind), ['390x844 button', '1440x900 lost']);
+  assert.ok(!JSON.stringify(met).includes('Atelier Nord')); // a report never tells what was typed
+});
+
+await test('a fault of size is known by its form, its kind and its control; a mark goes with the fault', () => {
+  const measured = [{ form: 'New customer', names: ['Close', 'Save'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] },
+    { form: 'New room', names: ['Close'], faults: [{ size: '390x844', kind: 'small', what: 'Close', says: '"Close" is 40 by 40' }] }];
+  const mark = { form: 'New customer', kind: 'small', what: 'Close', issue: 7 };
+  const seen = (known) => { const v = sizesVerdict(measured, known); return [v.faults.length, v.open.length, v.over.length]; };
+  assert.deepEqual(seen([]), [2, 0, 0]);
+  assert.deepEqual(seen([mark]), [1, 1, 0]);
+  assert.deepEqual(seen([{ ...mark, form: '*' }]), [0, 2, 0]);
+  assert.deepEqual(seen([mark, { ...mark, what: 'Save' }]), [1, 1, 1]);
+  assert.deepEqual(seen([{ ...mark, form: 'Another form' }]), [2, 0, 0]);
+  assert.deepEqual(sizeLines(sizesVerdict(measured, []).faults), ['390x844 smaller than 44 pixels: "Close" is 40 by 40 -- in "New customer", "New room"']);
 });
 
 console.log('browser walk: ' + passed + ' cases passed');

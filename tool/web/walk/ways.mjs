@@ -57,6 +57,7 @@ export async function createBusiness(person, t, business, { country } = {}) {
  * the group of the page one is on does, and a tap folds it. So it is tapped until the page is there.
  */
 export async function open(app, [group, fold], page) {
+  await app.leave?.(); // a form that is left without a button of its own is measured now (sizes.mjs)
   await app.idle();
   for (let i = 0; i < 3 && !await app.has(page); i++) {
     if (fold && (i > 0 || await app.has(fold, { below: group }))) {

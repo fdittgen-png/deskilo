@@ -17,6 +17,11 @@ node tool/web/walk/run.mjs                           # every journey; --only sta
 - The local stack has no live updates (`supabase/config.toml`), so the app's refused connection for them is no fault there.
   A journey is told (`live`): what another person does then shows after a reload. To see it arrive by itself, start the
   stack with `enabled = true` under `[realtime]`, and leave that change out of the commit.
+- Every form a journey fills in is measured at 390x844, 768x1024 and 1440x900 before its button is pressed
+  (`sizes.mjs`): no control outside the window, nothing that scrolls sideways, the button within reach, at 390 every
+  control at least 44 pixels wide and high, and what was typed still there at the end. The journey does nothing for it.
+  A fault of size does not stop the journey, but it turns it red; one with an open issue is listed in `KNOWN`. For the
+  44 pixels the browser says it is a tablet: the app makes its buttons smaller on a computer, however narrow the window.
 - A failed journey leaves in `build/walk/<journey>/`: `failure.txt` (person, step, reason, the words each page showed
   at that moment, without what stood in its fields, and the buttons and fields it held out of view) and per person a picture, the
   server calls with their times, and a trace: `npx --prefix tool/web playwright show-trace <file>`.

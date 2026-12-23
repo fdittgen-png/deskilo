@@ -7,6 +7,7 @@
 //
 // --go-on is for journeys that no longer fit the app: a failed step is reported and the journey takes the next one, so
 // that one run shows more than the first difference. The verdict stays that of the first failure.
+// Beside its lines the run leaves "<journey>.json" for each journey in --out; summary.mjs makes one table of them.
 //
 // The server comes from "supabase status"; --api, --anon and --service name another one. It is refused unless it is
 // this machine. Exit 1: a journey failed. Exit 2: nothing was started.
@@ -16,8 +17,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appDriver, serve } from '../app_driver.mjs';
-import { assertLocal, failureReport, stackOf, verdictOf, wordsFrom } from './guard.mjs';
+import { assertLocal, endOf, failureReport, stackOf, wordsFrom } from './guard.mjs';
 import { Person, StepFailure } from './person.mjs';
+import { measureForms, SIZES, sizeLines, sizesVerdict } from './sizes.mjs';
 import { enterBusiness } from './ways.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -49,17 +51,34 @@ async function account({ api, service }, who, journey) {
   return login;
 }
 
-/** Opens the app for one person: their own context, pointed at the local server before the first page. */
-async function open(browser, stack, base, { who, journey }) {
+/**
+ * What the browser says it is. The app gives its buttons the room a finger needs only on a phone or a tablet, and asks
+ * once, when it starts, whether it is on one: a window made narrow on a computer keeps the small buttons for a mouse.
+ * So every journey is walked on a touch device, wide enough for the layout of a computer.
+ */
+const DEVICE = {
+  agent: (version) => 'Mozilla/5.0 (Linux; Android 14; Pixel Tablet) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/' + version + ' Safari/537.36',
+  platform: 'Linux armv8l',
+};
+
+/**
+ * Opens the app for one person: their own context, pointed at the local server before the first page. The forms they
+ * fill in are measured on the way; what was found goes to [measured].
+ */
+async function open(browser, stack, base, { who, journey, measured }) {
   const login = await account(stack, who, journey);
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US', serviceWorkers: 'block' });
-  await context.addInitScript(([api, anon]) => {
+  const { width, height } = SIZES.at(-1);
+  const context = await browser.newContext({
+    viewport: { width, height }, locale: 'en-US', serviceWorkers: 'block', userAgent: DEVICE.agent(browser.version()),
+  });
+  await context.addInitScript(([api, anon, platform]) => {
+    Object.defineProperty(Navigator.prototype, 'platform', { get: () => platform });
     localStorage.setItem('flutter.backend_supabase_url', JSON.stringify(api));
     localStorage.setItem('flutter.backend_supabase_key', JSON.stringify(anon));
-  }, [stack.api, stack.anon]);
+  }, [stack.api, stack.anon, DEVICE.platform]);
   await context.tracing.start({ screenshots: true, snapshots: true });
   const page = await context.newPage();
-  const person = new Person({ who, ...login, app: appDriver(() => page) });
+  const person = new Person({ who, ...login, app: measureForms(appDriver(() => page), (form) => measured.push(form)) });
   person.listen(page, stack.api, { live: stack.live });
   await page.goto(base);
   await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 60000 });
@@ -102,11 +121,12 @@ function goingOn(person, t, report) {
 async function walk(browser, stack, base, journey, words, { out, goOn }) {
   const opened = [];
   const failures = [];
+  const measured = [];
   const dir = path.join(out, journey.name);
   /** Keeps what every page shows at this failure; the first is "failure.txt", the next "failure-2.txt". */
   const report = async (e) => {
     failures.push(e instanceof StepFailure
-      ? { step: e.step, text: e.message }
+      ? { step: e.step, text: e.message, expected: e.expected, seen: e.seen }
       : { text: 'the walk itself failed: ' + (e.stack ?? e) });
     const nth = failures.length > 1 ? '-' + failures.length : '';
     fs.mkdirSync(dir, { recursive: true });
@@ -121,7 +141,7 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     if (failures.length === ENOUGH) throw new Error('enough steps failed');
   };
   try {
-    for (const who of journey.people) opened.push(await open(browser, stack, base, { who, journey: journey.name }));
+    for (const who of journey.people) opened.push(await open(browser, stack, base, { who, journey: journey.name, measured }));
     if (goOn) for (const { person } of opened) person.goOn = goingOn(person, words, report);
     await journey.run({ t: words, live: stack.live, ...Object.fromEntries(opened.map((o) => [o.person.who, o.person])) });
   } catch (e) {
@@ -136,7 +156,12 @@ async function walk(browser, stack, base, journey, words, { out, goOn }) {
     await context.tracing.stop(failed ? { path: path.join(dir, person.who + '.trace.zip') } : {});
     await context.close();
   }
-  return { ...verdictOf(journey, failures[0] ?? null), later: failures.slice(1).map((f) => f.text) };
+  const sizes = sizesVerdict(measured);
+  if (sizes.faults.length || sizes.over.length) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'sizes.json'), JSON.stringify(measured, null, 1) + '\n');
+  }
+  return endOf(journey, failures, sizes, measured.length);
 }
 
 async function main() {
@@ -169,10 +194,14 @@ async function main() {
   for (const journey of journeys) {
     const from = Date.now();
     const end = await walk(browser, stack, 'http://localhost:' + host.port + '/', journey, words, { out, goOn: argv.includes('--go-on') });
-    const took = Math.round((Date.now() - from) / 1000) + ' s';
+    const seconds = Math.round((Date.now() - from) / 1000);
     if (end.red) failed++;
-    console.log((end.word + ' ' + journey.name + ' (' + took + ') ' + end.note).trimEnd());
+    console.log((end.word + ' ' + journey.name + ' (' + seconds + ' s, ' + end.forms + ' forms measured) ' + end.note).trimEnd());
     for (const text of end.later) console.log('     then: ' + text.split('\n')[0]);
+    for (const line of [...sizeLines(end.sizes.faults), ...sizeLines(end.sizes.open)]) console.log('     size: ' + line);
+    for (const mark of end.sizes.over) console.log('     size: the fault of issue ' + mark.issue + ' in "' + mark.form + '" is gone: take the mark off');
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, journey.name + '.json'), JSON.stringify({ journey: journey.name, seconds, ...end }, null, 1) + '\n');
   }
   await browser.close();
   host.close();

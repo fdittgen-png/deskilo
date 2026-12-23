@@ -78,7 +78,7 @@ const saying = (all, words) => {
   return all.filter((n) => n.text.toLowerCase().includes(lc)).sort((a, b) => a.text.length - b.text.length || a.y - b.y);
 };
 
-const CONTROLS = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'link', 'checkbox', 'switch',
+export const CONTROLS = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'link', 'checkbox', 'switch',
   'radio', 'option']);
 
 /**
@@ -151,9 +151,21 @@ function linesOf(nodes) {
 export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   const sleep = (ms) => current().waitForTimeout(ms);
 
-  /** Switches the semantics tree on, so that the page says what it draws. */
+  /**
+   * Switches the semantics tree on, so that the page says what it draws. On a computer the switch is a dot outside the
+   * window that takes any click; on a phone it lies over the whole page and takes only a real one, in its very middle.
+   */
   async function showWords() {
-    await current().evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+    const middle = await current().evaluate(() => {
+      const placeholder = document.querySelector('flt-semantics-placeholder');
+      const r = placeholder?.getBoundingClientRect();
+      if (r?.width > 1) return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      placeholder?.click();
+      return null;
+    });
+    if (!middle) return;
+    await current().mouse.click(middle.x, middle.y);
+    await current().waitForSelector('flt-semantics-placeholder', { state: 'detached', timeout: 10000 });
   }
 
   /** The smallest node whose words contain [label], as a box. An array is "any of these". */
@@ -189,19 +201,30 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   /**
-   * Types [value] into the field named [label]. The field is focused first: Flutter fills only a focused one. Where
-   * several fields carry the name, [nth] picks one from the top, or from the end when it is negative.
+   * Puts the cursor into the field named [label]: Flutter fills only a focused one. Where several fields carry the
+   * name, [nth] picks one from the top, or from the end when it is negative.
    */
-  async function fill(label, value, { nth = 0 } = {}) {
+  async function focus(label, { nth = 0, timeout = 20000 } = {}) {
     const focused = current().locator('input:focus, textarea:focus');
     for (let i = 0; i < 3 && (i === 0 || !await focused.count()); i++) {
-      const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', 20000);
+      const found = await reach(async () => fieldsOf(await nodes(), label).at(nth), 'no field "' + label + '"', timeout);
       await current().mouse.click(found.x + found.width / 2, found.y + found.height / 2);
       await sleep(700); // the page may scroll to the field meanwhile
     }
     if (!await focused.count()) throw new Error('the field "' + label + '" does not take the cursor');
-    await focused.fill(value, { timeout: 5000 });
+  }
+
+  /** Types [value] into the field named [label]; the option: focus. */
+  async function fill(label, value, { nth } = {}) {
+    await focus(label, { nth });
+    await current().locator('input:focus, textarea:focus').fill(value, { timeout: 5000 });
     await sleep(500);
+  }
+
+  /** What stands in the field named [label]. The cursor goes there: the page says it of no other field for certain. */
+  async function typedIn(label, { nth, timeout } = {}) {
+    await focus(label, { nth, timeout });
+    return held();
   }
 
   /** Waits until no spinner is left and two pictures, 700 ms apart, are byte-identical. */
@@ -267,6 +290,84 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
         };
       }).filter((n) => n.text && n.width > 0 && n.height > 0);
     }, [NODES, NODE]);
+  }
+
+  /**
+   * The page as it lies in the window, for measuring: its size and how wide the document is, [strips] that scroll
+   * sideways and [panes] that scroll up and down, and in [nodes] every control and field, also one without a name, with
+   * the edges of the pane it lies in. A list that scrolls holds an empty element of the size of all it holds; its style
+   * does not tell the two kinds apart while the mouse is at work.
+   */
+  function layout() {
+    return current().evaluate(([every, node]) => {
+      const area = (e) => {
+        const all = [...e.children].find((c) => c.tagName === 'FLT-SEMANTICS-SCROLL-OVERFLOW');
+        if (!all) return null;
+        const [width, height] = [parseFloat(all.style.width) || 0, parseFloat(all.style.height) || 0];
+        return width === 1 ? { down: true, holds: height } : height === 1 ? { down: false, holds: width } : null;
+      };
+      const around = (e, down) => {
+        for (let p = e.parentElement; p && p.tagName !== 'FLT-SEMANTICS-HOST'; p = p.parentElement) {
+          if (area(p)?.down === down) return p;
+        }
+        return null;
+      };
+      const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; };
+      const lists = [...document.querySelectorAll(node)].map((e) => ({ e, area: area(e), ...box(e) }))
+        .filter((l) => l.area && l.width > 0 && l.height > 0);
+      return {
+        width: innerWidth, height: innerHeight, document: document.documentElement.scrollWidth,
+        strips: lists.filter((l) => !l.area.down)
+          .map(({ e, area: { holds }, ...at }) => ({ text: (e.getAttribute('aria-label') || e.textContent).trim().slice(0, 60), holds, ...at })),
+        panes: lists.filter((l) => l.area.down).map(({ e, area: { holds }, ...at }) => ({ id: e.id, holds, top: e.scrollTop, ...at })),
+        nodes: [...document.querySelectorAll(every)].map((e) => {
+          const pane = around(e, true);
+          const r = box(e);
+          const over = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(node);
+          return {
+            text: (e.getAttribute('aria-label') || (e.matches('input, textarea') ? '' : e.textContent) || '').trim(),
+            role: e.getAttribute('role') ?? (e.matches('input, textarea') ? 'field' : e.matches('a') ? 'link' : /^H[1-6]$/.test(e.tagName) ? 'heading' : ''),
+            whole: e.hasAttribute('aria-label') || !e.querySelector(node),
+            value: e.value ?? '',
+            taps: e.hasAttribute('flt-tappable'),
+            covered: Boolean(over && !over.contains(e) && !e.contains(over) && (over.ariaLabel || over.textContent).trim()),
+            strip: Boolean(around(e, false)),
+            pane: pane && box(pane),
+            ...r,
+          };
+        }).filter((n) => n.width > 0 && n.height > 0),
+      };
+    }, [NODES, NODE]);
+  }
+
+  /** Turns the wheel over the pane with this [id] by [step]; false when it does not move. */
+  async function scroll(id, step) {
+    const where = () => current().evaluate((asked) => {
+      const e = document.getElementById(asked);
+      const r = e?.getBoundingClientRect();
+      return e && { top: e.scrollTop, x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }, id);
+    const from = await where();
+    if (!from) return false;
+    await current().mouse.move(from.x, from.y);
+    await current().mouse.wheel(0, step);
+    await sleep(350);
+    return ((await where())?.top ?? from.top) !== from.top;
+  }
+
+  /**
+   * Gives the window another size and waits until the page has it. The cursor leaves its field first: on a phone a
+   * window that shrinks while somebody types is taken for the keyboard coming up, and the page keeps its old size.
+   */
+  async function resize({ width, height }) {
+    await current().evaluate(() => document.activeElement?.blur());
+    await sleep(300);
+    await current().setViewportSize({ width, height });
+    await until(() => current().evaluate(() => {
+      const r = document.getElementById('flt-semantic-node-0')?.getBoundingClientRect();
+      return r && Math.abs(r.width - innerWidth) < 2 && Math.abs(r.height - innerHeight) < 2 ? true : null;
+    }), 'the page does not take the size ' + width + 'x' + height, 10000);
+    await idle();
   }
 
   /** Asks [look] until it answers something, for [timeout] ms; then fails with [otherwise]. */
@@ -335,6 +436,11 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     const box = await reach(look, 'no control ' + what + ' can be used', timeout)
       .catch((e) => { throw seen ? new Error('the control ' + what + ' stays switched off or out of view') : e; });
     await current().mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  }
+
+  /** Whether the control named [words] can be brought into view, switched off or not; the options: controlOf. */
+  async function reaches(words, { timeout = 8000, ...which } = {}) {
+    return reach(async () => controlOf(await nodes(), words, which)[0], 'out of view', timeout).then(() => true, () => false);
   }
 
   /** Opens the list named [label] and picks the entry named [option] in it. */
@@ -415,6 +521,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     }
   }
 
+  /** Whether the page shows that it is at work: a spinner that turns. */
+  const busy = async () => await current().locator('[role=progressbar]:not([aria-valuenow])').count() > 0;
+
   /** What the page offers and does not show: under something else, or further down a list. For the same report. */
   const unseen = async () => unseenOf(await nodes());
 
@@ -433,5 +542,6 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
     await idle();
   }
 
-  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload };
+  return { sleep, showWords, locate, click, fill, settle, see, tap, choose, set, has, upload, amount, idle, words, unseen, held, press, reload,
+    busy, typedIn, reaches, layout, scroll, resize };
 }
