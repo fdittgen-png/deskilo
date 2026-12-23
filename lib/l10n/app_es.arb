@@ -19186,6 +19186,8 @@
   "periodCheckChangedAfterSent": "{number} cambió el {date}, después de enviarse.",
   "periodCheckClean": "El periodo cuadra.",
   "periodCheckCleanNotLogged": "Todo lo que se puede comprobar cuadra. Lo que se envió al contable no se registra aquí.",
+  "periodCheckClosedReceipt": "{number}: el periodo cerrado del {from} al {to} contiene {booked} cobrados; los pagos de esos días suman {paid}.",
+  "periodCheckClosedReceiptHelp": "Vuelva a abrir ese periodo y expórtelo de nuevo, o pida a su contable que registre la diferencia de {amount}.",
   "periodCheckClosing": "Pendiente al final",
   "periodCheckCreditDoesNotAddUp": "Dinero recibido de un cliente: los movimientos no explican lo que queda. {amount} sin explicar.",
   "periodCheckDifferences": "{count, plural, one{1 diferencia que revisar} other{{count} diferencias que revisar}}",

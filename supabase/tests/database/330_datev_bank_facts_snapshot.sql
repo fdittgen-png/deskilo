@@ -157,9 +157,9 @@ select ok(not pg_temp.snap_row('t.s1', '00000000-0000-4000-8000-0000064100e2') ?
 select is(pg_temp.snap_row('t.s1', '00000000-0000-4000-8000-0000064100e3')::text,
           pg_temp.table_row('00000000-0000-4000-8000-0000064100e3')::text,
           'C: a payment no line explains, whatever a stale line says, leaves the row byte for byte');
-select is(pg_temp.snap_row('t.s1', '00000000-0000-4000-8000-0000064100e4')::text,
+select is((pg_temp.snap_row('t.s1', '00000000-0000-4000-8000-0000064100e4') - 'receipts')::text,
           pg_temp.table_row('00000000-0000-4000-8000-0000064100e4')::text,
-          'D: two instalment lines are ambiguous and leave the row byte for byte');
+          'D: paid in two, the row itself takes the facts of neither line; only its receipts are added');
 -- The table row of space 2 is read as space 2's owner: RLS hides it from a1.
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000064100a2","role":"authenticated"}',true);
 select is(md5(pg_temp.snap_row('t.s2', '00000000-0000-4000-8000-0000064100e9')::text),
@@ -174,8 +174,9 @@ select is(current_setting('t.s1')::jsonb -> 'revisions' ->> 'calendar',
           current_setting('t.s2')::jsonb -> 'revisions' ->> 'calendar',
           'the revisions name the reference data, not the bank lines');
 select is(pg_temp.receipt('INV-A') ->> 'value_date', '2026-03-17', 'the postings still carry A''s value date');
-select ok(not (pg_temp.receipt('INV-D') ?| array['value_date', 'bank_reference']),
-          'and D''s receipt still carries neither key');
+select is((select string_agg(concat_ws(' ', r ->> 'value_date', r ->> 'bank_reference'), ', ' order by r ->> 'bank_reference')
+             from jsonb_array_elements(pg_temp.snap_row('t.s1', '00000000-0000-4000-8000-0000064100e4') -> 'receipts') r),
+          '2026-03-10 D1, 2026-03-11 D2', 'and each receipt of D carries the date and reference of its own line');
 select ok(has_function_privilege('authenticated', 'public.bank_line_facts(uuid, uuid)', 'execute')
           and not has_function_privilege('anon', 'public.bank_line_facts(uuid, uuid)', 'execute'),
           'the rule is the reader''s (invoker), never anon''s');

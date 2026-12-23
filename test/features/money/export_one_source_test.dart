@@ -375,7 +375,9 @@ void main() {
       ],
       ['read', 'check'],
     );
-    expect('accountingExportSourceProvider'.allMatches(run), hasLength(2));
+    // The third use is the hand-over's second look at the same source.
+    expect('accountingExportSourceProvider)'.allMatches(run), hasLength(3));
+    expect('source.readAgain('.allMatches(run), hasLength(1));
     for (final text in [run, journal, fec]) {
       for (final forbidden in [
         'invoiceMatchesProvider',
@@ -398,7 +400,7 @@ void main() {
     expect('.yearTransfers('.allMatches(run), hasLength(1));
     expect(
       [for (final m in RegExp(r'\.(fetch\w+)\(').allMatches(run)) m.group(1)],
-      ['fetchInvoices', 'fetchInvoiceMatches'],
+      ['fetchInvoices'],
     );
   });
 }

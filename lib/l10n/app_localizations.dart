@@ -54072,6 +54072,24 @@ abstract class AppLocalizations {
   /// **'Everything that can be checked adds up. What was sent to the accountant is not recorded here.'**
   String get periodCheckCleanNotLogged;
 
+  /// a closed period keeps another amount received for an invoice than the payments of its days come to; the number is the invoice, from and to are the days of the closed period, both amounts arrive formatted with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: the closed period {from} to {to} holds {booked} received; the payments of those days come to {paid}.'**
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  );
+
+  /// second sentence under periodCheckClosedReceipt: the two things a person can do; the amount is the difference without its sign, formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen that period and export it again, or have your accountant book the difference of {amount}.'**
+  String periodCheckClosedReceiptHelp(String amount);
+
   /// last row of the table: what customers owe on the last evening of the period
   ///
   /// In en, this message translates to:

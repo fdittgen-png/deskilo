@@ -5,6 +5,7 @@
 // rest is written off (#504).
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/money/demo_book_matches.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,6 +56,32 @@ void main() {
     final match = money.invoiceMatchesStore[invoice.id]!;
     expect(match.paidCents, 1500);
     expect(match.resolution, 'under_accepted');
+  });
+
+  test('the books and the tax return hold each payment on its own day', () async {
+    final money = await seededMoney(matched: false);
+    final invoice = money.invoices.single;
+    final first = DateTime(2026, 3, 5, 10);
+    money.invoiceMatchesStore[invoice.id] = partialMatch(
+      invoice.id,
+    ).copyWith(paidCents: 1000, matchedAt: first);
+    await money.invoiceCommands.matchInvoice(
+      invoiceId: invoice.id,
+      paymentLedgerId: money.seedPayment(invoice.memberId, 500),
+      resolution: MatchResolution.underAccepted,
+      note: 'second instalment',
+    );
+
+    final second = money.invoiceMatchesStore[invoice.id]!.matchedAt;
+    expect(second.isAfter(first), isTrue);
+    final receipts = demoBookMatches(money)[invoice.id]!.receipts!;
+    expect(receipts.map((r) => (r.cents, r.part)), [(1000, 1), (500, 2)]);
+    expect(receipts.first.day, isNot(receipts.last.day));
+    final told = await money.invoiceQueries.fetchInvoiceInstalments('ws-1');
+    expect(told[invoice.id]!.map((p) => (p.on, p.cents)), [
+      (first, 1000),
+      (second, 500),
+    ]);
   });
 
   test('the amount rules compare against the REMAINDER, not the total '

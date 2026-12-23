@@ -98,12 +98,7 @@ PeriodCheckLine periodCheckLine(
         number,
         amount,
       ),
-      PeriodCheckReason.lateVatCorrection when f.number == null =>
-        l.periodCheckLateVatPurchase(amount),
-      PeriodCheckReason.lateVatCorrection => l.periodCheckLateVat(
-        number,
-        amount,
-      ),
+      PeriodCheckReason.lateVatCorrection => _lateVatWords(l, f, amount),
       PeriodCheckReason.capturedNotCredited => l.periodCheckCaptured(
         f.provider ?? l.periodCheckPartProvider,
         amount,
@@ -121,10 +116,42 @@ PeriodCheckLine periodCheckLine(
         number,
         day(),
       ),
+      PeriodCheckReason.closedReceipt => _closedReceiptWords(
+        l,
+        format,
+        f,
+        number,
+      ),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
-    why: _whyOf(l, f, number),
+    why: _whyOf(l, format, f, number),
     path: _pathOf(f),
+  );
+}
+
+/// The VAT correction [f] of [amount]: with its number, or as a purchase where it has none.
+String _lateVatWords(AppLocalizations l, PeriodCheckFinding f, String amount) =>
+    switch (f.number) {
+      null => l.periodCheckLateVatPurchase(amount),
+      final number => l.periodCheckLateVat(number, amount),
+    };
+
+/// What the closed period of [f] holds for the invoice [number], beside what the payments of its days come to.
+String _closedReceiptWords(
+  AppLocalizations l,
+  AppFormat format,
+  PeriodCheckFinding f,
+  String number,
+) {
+  final closed = f.closed;
+  if (closed == null) return l.periodCheckUnknown;
+  final money = format.moneyIn(f.currency);
+  return l.periodCheckClosedReceipt(
+    number,
+    format.date(closed.from),
+    format.date(closed.to),
+    money.formatMinor(closed.bookedCents),
+    money.formatMinor(closed.paidCents),
   );
 }
 
@@ -147,8 +174,21 @@ String? _standingWords(
   _ => null,
 };
 
-/// The second sentence of a line: what holds the entry up, or the provider's own reference, which finds the payment there.
-String? _whyOf(AppLocalizations l, PeriodCheckFinding f, String number) {
+/// The second sentence of a line: what holds the entry up, what a person can do about a receipt in a closed period, or
+/// the provider's own reference, which finds the payment there.
+String? _whyOf(
+  AppLocalizations l,
+  AppFormat format,
+  PeriodCheckFinding f,
+  String number,
+) {
+  if (f.reason == PeriodCheckReason.closedReceipt) {
+    // without its sign: the line above says which of the two amounts is higher
+    final difference = (f.amountCents ?? 0).abs();
+    return l.periodCheckClosedReceiptHelp(
+      format.moneyIn(f.currency).formatMinor(difference),
+    );
+  }
   if (f.reason == PeriodCheckReason.noPosting) {
     return _blockWords(l, f.block, number);
   }

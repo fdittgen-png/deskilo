@@ -260,7 +260,7 @@ class SafTAustriaXml extends SafTFinancialXml {
                     tag('TransactionID', transactionIdOf(p));
                     tag(
                       'Description',
-                      text('${p.kind.wire} ${p.documentNumber}'),
+                      descriptionOf(p),
                     );
                     if (party != null && party.number.isNotEmpty) {
                       tag(

@@ -34933,6 +34933,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Alles, was geprüft werden kann, geht auf. Was an die Buchhaltung ging, wird hier nicht festgehalten.';
 
   @override
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  ) {
+    return '$number: Im abgeschlossenen Zeitraum $from bis $to stehen $booked als Zahlungseingang, die Zahlungen dieser Tage ergeben $paid.';
+  }
+
+  @override
+  String periodCheckClosedReceiptHelp(String amount) {
+    return 'Öffnen Sie diesen Zeitraum wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von $amount von Ihrer Buchhaltung buchen.';
+  }
+
+  @override
   String get periodCheckClosing => 'Offen am Ende';
 
   @override

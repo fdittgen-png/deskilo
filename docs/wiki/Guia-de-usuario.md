@@ -8389,6 +8389,8 @@ Antes de que las cifras lleguen a su gestor, ve si un periodo cuadra: lo que los
 - **No comprobado** significa que una parte no se pudo leer. Nunca significa que esté bien. Repita la comprobación o elija un periodo más corto.
 - **Conocido y correcto** muestra lo que parece raro y está bien, como un impuesto que pertenece a otro mes.
 - **No registrado** junto a **Enviado al contable** significa que los periodos contables y los sistemas contables están desactivados. Es un ajuste, no un error.
+- La comprobación también nombra una factura cuando un periodo cerrado contiene otro importe cobrado que los pagos de esos días. Usted decide: vuelva a abrir el periodo con un motivo y expórtelo de nuevo, o pida a su contable que registre la diferencia en un periodo abierto. De más en el periodo cerrado: clientes al debe, banco al haber. De menos: al revés.
+- Un pago que aprueba después del cierre de su mes se registra el día de la aprobación. Su texto en los libros nombra el día en que llegó el dinero.
 - La comprobación solo muestra. No corrige nada ni crea asientos.
 - Con varias sedes, los asientos y las exportaciones se refieren solo a la sede elegida. Las demás partes se refieren a todo el negocio.
 

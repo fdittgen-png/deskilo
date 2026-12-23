@@ -403,7 +403,7 @@ class DatevWriter {
     if (refundedCents(invoice, match) > 0) _bookMoney(invoice, match!);
   }
 
-  /// The money that moved for [invoice], one booking per day it moved.
+  /// The money that moved for [invoice], one booking per receipt or refund.
   void _bookMoney(Invoice invoice, InvoiceMatch match) {
     final customer = _customer(invoice.memberId);
     for (final money in moneyMovesOf(invoice, match)) {
@@ -413,9 +413,18 @@ class DatevWriter {
         credit: money.out ? accounts.bank : customer,
         date: money.on,
         documentRef: invoice.number,
-        text: '${money.out ? 'Erstattung' : 'Zahlung'} ${invoice.number}',
+        text: withReceivedOn(
+          '${money.out ? 'Erstattung' : 'Zahlung'} ${invoice.number}',
+          money.receipt?.receivedOn,
+          'eingegangen',
+          max: DatevFormatRules.textLength,
+        ),
         invoice: invoice,
-        bankInfo: datevBankInfo(match),
+        // A receipt told on its own names its own bank line, never the match's.
+        bankInfo: switch (money.receipt) {
+          null => datevBankInfo(match),
+          final r => datevBankInfoOf(r.valueDate, r.bankReference ?? ''),
+        },
       ));
     }
   }

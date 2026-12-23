@@ -34584,6 +34584,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Everything that can be checked adds up. What was sent to the accountant is not recorded here.';
 
   @override
+  String periodCheckClosedReceipt(
+    String number,
+    String from,
+    String to,
+    String booked,
+    String paid,
+  ) {
+    return '$number: the closed period $from to $to holds $booked received; the payments of those days come to $paid.';
+  }
+
+  @override
+  String periodCheckClosedReceiptHelp(String amount) {
+    return 'Reopen that period and export it again, or have your accountant book the difference of $amount.';
+  }
+
+  @override
   String get periodCheckClosing => 'Owed at the end';
 
   @override
