@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3587 R1-d -- the invoice page's bottom bar: the one main action under
-// the thumb (Share reminder n, Confirm / Not received, Match the payment,
-// Pay back, the e-invoice to fix). While one action runs, every
+// the thumb (Payment received, Confirm / Not received, Match the payment,
+// Pay back, the e-invoice to fix) and what may follow it (Share reminder n
+// once it is late). While one action runs, every
 // action of the bar waits: a second tap never sends a second call.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -14,16 +15,20 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_action_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/confirmed_payment.dart';
 import '../../application/receivables.dart';
 import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
+import '../../providers/invoice_payment_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
 import 'invoice_page_parts.dart';
+import 'invoice_payment_sheet.dart';
 import 'pay_back_sheet.dart';
 
 class InvoicePageBar extends ConsumerStatefulWidget {
@@ -222,8 +227,31 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
         ],
       );
     }
-    final button = switch (actionOf(r, widget.today, widget.mode)) {
-      InvoiceAction.shareReminder => filled(
+    // One main button; what comes after it is outlined.
+    Widget button(bool main, String key, String label, Future<void> Function() action) => main
+        ? filled(key, label, action)
+        : OutlinedButton(
+            key: ValueKey(key),
+            onPressed: guard(action),
+            child: Text(label, textAlign: TextAlign.center),
+          );
+    final actions = pageActionsOf(
+      r,
+      widget.today,
+      widget.mode,
+      mayIssue: ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices),
+    );
+    // Read here, so that the form can propose the way used last when it opens.
+    if (actions.contains(InvoiceAction.receivePayment)) ref.watch(usedPaymentWaysProvider);
+    Widget? shown(InvoiceAction action, {required bool main}) => switch (action) {
+      InvoiceAction.receivePayment => button(
+        main,
+        'invoice-page-receive',
+        l.invoicePaymentReceived,
+        () => receiveInvoicePayment(context, ref, invoice),
+      ),
+      InvoiceAction.shareReminder => button(
+        main,
         'invoice-page-remind',
         l.invoicePageShareReminder(r.reminderDueLevel ?? 1),
         () => remindInvoice(context, ref, invoice),
@@ -246,8 +274,12 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
       ),
       _ => null,
     };
-    return button == null
+    final buttons = [
+      for (final (i, action) in actions.indexed) ?shown(action, main: i == 0),
+    ];
+    // The bar has its main button last, under the thumb.
+    return buttons.isEmpty
         ? const SizedBox.shrink()
-        : BottomActionBar(actions: [button]);
+        : BottomActionBar(actions: buttons.reversed.toList());
   }
 }
