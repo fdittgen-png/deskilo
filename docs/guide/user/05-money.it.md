@@ -585,11 +585,13 @@ Lo spazio prende in affitto sale da un locatore, e vuole che i membri le prenoti
 2. Apra [Acquisti](app:/money/purchases), tocchi **Sale in affitto** e poi **Affittare questa sala** su una sala.
 3. Scelga il **Locatore**, il **Primo giorno** e, se l'affitto termina, l'**Ultimo giorno (facoltativo)**. Inserisca il **Costo mensile per lo spazio** e la **Tariffa per mezza giornata per un membro (facoltativa)**.
 4. Scelga chi può prenotare: **Aperta a tutti i membri**, oppure **Aperta anche a questi membri**, **Aperta anche a questi ruoli** o **Aperta anche a questi piani**, ciascuno con la propria tariffa se vuole.
-5. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
+5. Per affittare la sala ai Suoi clienti, attivi **Affittare ai clienti**. L'opzione c'è quando lo spazio affitta posti ai clienti. Controlli prima il Suo contratto: è il contratto a dire se il locatore lo permette.
+6. Metta lo **Stato** su **Attivo: prenotabile** e tocchi **Salva**.
 
 **Da sapere**
 
 - Una sala in affitto si prenota solo nel periodo dell'affitto, e solo dalle persone scelte. Nessun altro la vede.
+- **Affittare ai clienti** non mostra la sala a nessuno e non permette a nessuno di prenotarla da sé: solo chi affitta i posti la prenota per un cliente, nel periodo dell'affitto. Se la disattiva, gli affitti già prenotati restano; i nuovi sono rifiutati.
 - Finché lo stato è **Bozza: non prenotabile**, nessuno può prenotarla. Una volta **Terminato** l'affitto, la sala non è prenotabile fino a un nuovo affitto.
 - Il costo mensile compare in **Scadenze**, da abbinare alle fatture del locatore.
 - Gestire le sale in affitto richiede **Gestire sedi e modificare la planimetria**; lo spazio deve avere attivato **Sale in affitto**.
