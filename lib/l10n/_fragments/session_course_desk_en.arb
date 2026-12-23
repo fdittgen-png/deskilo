@@ -1,0 +1,48 @@
+{
+  "@@locale": "en",
+  "rosterCourseOpen": "Course: {course} · {price} open for the whole course",
+  "@rosterCourseOpen": {
+    "description": "a roster row: the place belongs to a course that is owed as one amount; course is its title, price arrives formatted, with or without the words for VAT",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterCoursePaid": "Course: {course} · {paid}",
+  "@rosterCoursePaid": {
+    "description": "a roster row: the place belongs to a course that is paid; course is its title, paid says what paid it (rosterPaidInvoice)",
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterCourseCharge": "Charge this course",
+  "@rosterCourseCharge": {
+    "description": "a button on a roster row: issue one invoice of the whole course"
+  },
+  "rosterCourseOwedTitle": "Cancelled courses, still open",
+  "@rosterCourseOwedTitle": {
+    "description": "heading below the people of a roster: courses somebody cancelled whose amount is still owed"
+  },
+  "rosterCourseSettleLost": "The answer did not arrive: it is not known whether this course is paid. Trying again is safe, nothing is charged twice.",
+  "@rosterCourseSettleLost": {
+    "description": "charging a course got no answer; the snack bar offers to try again"
+  },
+  "rosterCourseCannotInvoice": "This course cannot be invoiced yet. Missing: {what}.",
+  "@rosterCourseCannotInvoice": {
+    "description": "the invoice of a course could not be written; what is a comma-separated list of what is missing",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  }
+}

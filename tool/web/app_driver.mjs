@@ -81,19 +81,24 @@ const saying = (all, words) => {
 export const CONTROLS = new Set(['button', 'tab', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'link', 'checkbox', 'switch',
   'radio', 'option']);
 
+/** The controls that are only put on or off; none of them opens a page. */
+const SET = new Set(['checkbox', 'switch', 'radio']);
+
 /**
  * The controls among [all] that are named [words], best first: the exact name before one that only holds it, and a
  * control that says what it is before one that can merely be tapped. With [beside] only those on the row that says so:
  * a table repeats "More actions" in every row. With [below] only the first of just that name under the control named so:
  * the menu has a "Setup" in several groups. With [nth] only the one at that place among those named alike. With [exact]
  * only those of just that name: the page has a filter "To deliver" long before the button "Deliver" further down is built.
+ * With [opens] nothing that is only switched or ticked: the list of functions has a switch named like the page it adds.
  */
-export function controlOf(all, words, { beside, below, nth, exact } = {}) {
+export function controlOf(all, words, { beside, below, nth, exact, opens } = {}) {
   const lc = words.toLowerCase();
   // a field says its name on one line and what is chosen in it on the next
   const match = (n) => { const text = n.text.toLowerCase(); return text === lc ? 0 : text.split('\n').includes(lc) ? 1 : 2; };
   const rank = (n) => match(n) * 2 + (CONTROLS.has(n.role) ? 0 : 1);
-  const found = saying(all, words).filter((n) => (CONTROLS.has(n.role) || n.taps) && !n.wide && (!exact || match(n) < 2))
+  const found = saying(all, words).filter((n) => (CONTROLS.has(n.role) || n.taps) && !n.wide && (!exact || match(n) < 2)
+    && !(opens && SET.has(n.role)))
     .sort((a, b) => rank(a) - rank(b) || Number(b.shown ?? 0) - Number(a.shown ?? 0));
   if (below) {
     const head = controlOf(all, below)[0];
@@ -441,10 +446,10 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   /** Waits for the control named [words] to be usable, brings it into view and clicks it; the options: controlOf. */
-  async function tap(words, { timeout = 20000, beside, below, nth, exact } = {}) {
+  async function tap(words, { timeout = 20000, beside, below, nth, exact, opens } = {}) {
     let seen = false;
     const look = async () => {
-      const named = controlOf(await nodes(), words, { beside, below, nth, exact });
+      const named = controlOf(await nodes(), words, { beside, below, nth, exact, opens });
       seen ||= named.length > 0;
       return named.find((n) => !n.off);
     };
@@ -480,9 +485,9 @@ export function appDriver(current, { lang = 'en', txt = (s) => s } = {}) {
   }
 
   /** Whether a control named exactly [words] is there now; a counter behind the name ("Invoices 3") does not matter. */
-  async function has(words, { below } = {}) {
+  async function has(words, { below, opens } = {}) {
     const name = new RegExp('^' + esc(words) + '(\\s*\\d+\\+?)?$', 'i');
-    return controlOf(await nodes(), words, { below }).some((n) => name.test(n.text));
+    return controlOf(await nodes(), words, { below, opens }).some((n) => name.test(n.text));
   }
 
   /** Taps [words], which asks for a file, and hands over one named [name] that holds [text]. */
