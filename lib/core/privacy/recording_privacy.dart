@@ -153,6 +153,20 @@ String recordingName(String key, String real) =>
 String recordingTown(String key, String real) =>
     real.trim().isEmpty ? '' : recordingPersonFor(key).city;
 
+/// The invented account number of the person [recordingName] invents for [key], or '' when there was none. `XX` is no
+/// country, so no bank holds it.
+String recordingAccount(String key, String real) => real.trim().isEmpty
+    ? ''
+    : 'XX00${'${_fnv1a(key, 8) % 100000000}'.padLeft(8, '0')}${'${_fnv1a(key, 9) % 100000000}'.padLeft(8, '0')}';
+
+/// What stands for the free text [real] of a payment: an invented reference in no language, the same one every time.
+/// The text is replaced whole, because a name may stand anywhere in it; an empty text stays empty.
+String recordingReference(String real) {
+  if (real.trim().isEmpty) return '';
+  String part(int salt) => '${_fnv1a(real.trim(), salt) % 10000}'.padLeft(4, '0');
+  return 'REF ${part(10)}-${part(11)}';
+}
+
 /// [real], with every field that identifies a human replaced.
 ///
 /// The fields kept are the ones that describe the DOCUMENT rather than

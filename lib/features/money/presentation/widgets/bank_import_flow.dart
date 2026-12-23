@@ -15,6 +15,7 @@ import '../../../../core/files/picked_file_read.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -103,7 +104,12 @@ class BankImportFlow {
     if (account == null || !context.mounted) return;
     BankCsvMapping? csv;
     if (format == BankFileFormat.csv) {
-      csv = await showBankCsvMapping(context, bytes, account: account);
+      csv = await showBankCsvMapping(
+        context,
+        bytes,
+        account: account,
+        filming: _ref.read(recordingPrivacyProvider),
+      );
       if (csv == null || !context.mounted) return;
     }
     BankImportOutcome? outcome;

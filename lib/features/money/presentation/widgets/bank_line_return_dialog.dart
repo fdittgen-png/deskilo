@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
+import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 
 /// #5286 -- the person's answer to a proposed return: [original] the payment
 /// out chosen as the one that came back, with [reason], or null to decide
@@ -81,7 +82,7 @@ class _BankReturnDialogState extends State<_BankReturnDialog> {
                       contentPadding: EdgeInsets.zero,
                       title: Text(l10n.bankReturnLine(day.format(p.valueDate))),
                       subtitle: Text(
-                        [money.formatMinor(p.amountCents), if (p.counterpartyName.isNotEmpty) p.counterpartyName]
+                        [money.formatMinor(p.amountCents), ...BankMovementWords.ofPair(p)]
                             .join(' · '),
                       ),
                     ),

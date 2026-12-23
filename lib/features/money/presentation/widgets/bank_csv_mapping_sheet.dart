@@ -16,6 +16,7 @@ import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
 import '../../domain/bank/csv_statement.dart';
+import '../../providers/recorded_bank_lines.dart' show holdsBankMovement;
 import '../bank_labels.dart';
 
 /// The mapping the person chose for the CSV [bytes]; null when they left.
@@ -23,6 +24,7 @@ Future<BankCsvMapping?> showBankCsvMapping(
   BuildContext context,
   List<int> bytes, {
   required BankAccount account,
+  bool filming = false,
 }) async {
   final firstLine = String.fromCharCodes(bytes.takeWhile((b) => b != 10));
   final delimiter = guessCsvDelimiter(firstLine);
@@ -33,6 +35,8 @@ Future<BankCsvMapping?> showBankCsvMapping(
     _mappingSheet(
       context,
       columns: columns,
+      // the first row of a file without headings is a movement: while filming its columns are told by their number
+      numbered: filming && holdsBankMovement(columns),
       delimiter: delimiter,
       account: account,
       onMapped: (m) => chosen = m,
@@ -57,12 +61,16 @@ const List<String> _otherColumns = [
 class _CsvDraft {
   _CsvDraft({
     required this.columns,
+    required this.numbered,
     required this.delimiter,
     required this.account,
   }) : fields = FormControllers({'account': account.name, 'currency': account.currency}),
        decimalComma = delimiter == BankCsvDelimiters.semicolon;
 
   final List<String> columns;
+
+  /// Whether a column is told by its number only, without what its first row holds.
+  final bool numbered;
   final String delimiter;
   final BankAccount account;
   final FormControllers fields;
@@ -107,6 +115,7 @@ class _CsvDraft {
 AppFormSheet _mappingSheet(
   BuildContext context, {
   required List<String> columns,
+  required bool numbered,
   required String delimiter,
   required BankAccount account,
   required ValueChanged<BankCsvMapping> onMapped,
@@ -114,6 +123,7 @@ AppFormSheet _mappingSheet(
   final l10n = context.l10n;
   final draft = _CsvDraft(
     columns: columns,
+    numbered: numbered,
     delimiter: delimiter,
     account: account,
   );
@@ -204,7 +214,14 @@ List<Widget> _columnFields(
       items: [
         if (optional) (null, l10n.bankCsvNone),
         for (var i = 0; i < draft.columns.length; i++)
-          (i, draft.header ? draft.columns[i] : l10n.bankCsvColumn(i + 1, draft.columns[i])),
+          (
+            i,
+            draft.numbered
+                ? l10n.bankCsvColumn(i + 1, '…')
+                : draft.header
+                ? draft.columns[i]
+                : l10n.bankCsvColumn(i + 1, draft.columns[i]),
+          ),
       ],
       onChanged: (v) {
         draft.chosen[key] = v;

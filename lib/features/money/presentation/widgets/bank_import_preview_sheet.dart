@@ -16,6 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_import_preview.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
+import '../../providers/recorded_bank_lines.dart' show BankMovementWords;
 import '../bank_labels.dart';
 
 /// The preview of [preview] as a form sheet: [onImport] imports into the chosen target and answers null when done or
@@ -141,9 +142,7 @@ class _PreviewLine extends StatelessWidget {
       ),
       null => l10n.bankPreviewNoProposal,
     };
-    final who = l.counterpartyName.isNotEmpty
-        ? l.counterpartyName
-        : l.remittance;
+    final who = BankMovementWords.ofFile(l);
     return ListTile(
       key: ValueKey('bank-preview-line-${l.position}'),
       contentPadding: EdgeInsets.zero,
