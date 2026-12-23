@@ -10534,6 +10534,8 @@
   "featureServicesDesc": "Leistungskatalog und Verbrauchserfassung.",
   "featureSessionAppointmentsDesc": "Eine Person bucht einen Termin: eine Leistung, eine behandelnde Person oder egal wer, einen Tag und eine der freien Zeiten, berechnet aus den Arbeitszeiten abzüglich dessen, was schon gebucht ist, mit der davor und danach freigehaltenen Zeit. Fragen zwei Personen nach derselben Zeit, bekommt eine sie, der anderen werden die nächsten freien Zeiten angeboten.",
   "featureSessionAppointmentsTitle": "Termine",
+  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.",
+  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
   "featureSessionNoticesDesc": "Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.",
   "featureSessionNoticesTitle": "Hinweise zu Einheiten",
   "featureSessionPassesDesc": "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden.",

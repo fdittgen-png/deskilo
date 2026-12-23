@@ -1,0 +1,5 @@
+{
+  "@@locale": "it",
+  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
+  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills."
+}

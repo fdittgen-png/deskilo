@@ -29311,6 +29311,18 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get featureSessionAppointmentsTitle;
 
+  /// what the feature switch sessionFreelanceFees does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.'**
+  String get featureSessionFreelanceFeesDesc;
+
+  /// the name of the feature switch sessionFreelanceFees
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance teachers’ fees'**
+  String get featureSessionFreelanceFeesTitle;
+
   /// #3639 what the feature does
   ///
   /// In en, this message translates to:

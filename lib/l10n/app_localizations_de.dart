@@ -18906,6 +18906,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureSessionAppointmentsTitle => 'Termine';
 
   @override
+  String get featureSessionFreelanceFeesDesc =>
+      'Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.';
+
+  @override
+  String get featureSessionFreelanceFeesTitle => 'Freelance teachers’ fees';
+
+  @override
   String get featureSessionNoticesDesc =>
       'Wer eine Einheit gebucht hat, wird im eigenen Konto und per Push informiert: gebucht, eine Erinnerung vor dem Beginn, ein von der Warteliste freigehaltener Platz, eine abgesagte Einheit. Jede Person wählt, ob sie die Buchungsbestätigung und die Erinnerung erhält. Wer eine Einheit leitet, wird informiert, wenn jemand nach der Stornofrist bucht oder storniert und wenn sie mangels Buchungen abgesagt wird.';
 

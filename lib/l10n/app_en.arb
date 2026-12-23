@@ -24767,6 +24767,14 @@
   "@featureSessionAppointmentsTitle": {
     "description": "#3637 the feature: appointments in a practitioner's free time"
   },
+  "featureSessionFreelanceFeesDesc": "Set what a freelance teacher earns per session or per hour. Each month you confirm one statement per teacher, and the business owes exactly that once, whether the teacher’s own invoice comes before or after. Needs the supplier bills.",
+  "@featureSessionFreelanceFeesDesc": {
+    "description": "what the feature switch sessionFreelanceFees does, on the features page"
+  },
+  "featureSessionFreelanceFeesTitle": "Freelance teachers’ fees",
+  "@featureSessionFreelanceFeesTitle": {
+    "description": "the name of the feature switch sessionFreelanceFees"
+  },
   "featureSessionNoticesDesc": "A person who booked a session is told in their account and by push: booked, a reminder before the start, a place held for them from the waiting list, a session called off. Each person chooses whether they get the booking and the reminder. Whoever teaches a session is told when someone books or cancels after its cancellation deadline, and when it is called off for too few people.",
   "@featureSessionNoticesDesc": {
     "description": "#3639 what the feature does"

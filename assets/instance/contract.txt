@@ -3293,6 +3293,64 @@ constraint session_entitlements.session_entitlements_workspace_id_member_id_fkey
 constraint session_entitlements.session_entitlements_workspace_id_product_id_fkey FOREIGN KEY (workspace_id, product_id) REFERENCES session_entitlement_products(workspace_id, id)
 constraint session_entitlements.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_entitlements.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_fee_lines.session_fee_lines_adjustment CHECK (((kind <> 'adjustment'::text) OR (session_id IS NULL)))
+constraint session_fee_lines.session_fee_lines_attended_check CHECK ((attended >= 0))
+constraint session_fee_lines.session_fee_lines_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))
+constraint session_fee_lines.session_fee_lines_booked_check CHECK ((booked >= 0))
+constraint session_fee_lines.session_fee_lines_correction CHECK (((kind = 'correction'::text) = (corrects_line_id IS NOT NULL)))
+constraint session_fee_lines.session_fee_lines_fee_minor_check CHECK (((fee_minor >= '-2147483647'::integer) AND (fee_minor <= 2147483647)))
+constraint session_fee_lines.session_fee_lines_kind_check CHECK ((kind = ANY (ARRAY['session'::text, 'adjustment'::text, 'correction'::text])))
+constraint session_fee_lines.session_fee_lines_label_check CHECK (((char_length(btrim(label)) >= 1) AND (char_length(btrim(label)) <= 120)))
+constraint session_fee_lines.session_fee_lines_late_cancelled_check CHECK ((late_cancelled >= 0))
+constraint session_fee_lines.session_fee_lines_minutes_check CHECK ((minutes >= 0))
+constraint session_fee_lines.session_fee_lines_named CHECK (((kind = 'session'::text) = (label IS NULL)))
+constraint session_fee_lines.session_fee_lines_no_shows_check CHECK ((no_shows >= 0))
+constraint session_fee_lines.session_fee_lines_outcome_check CHECK ((outcome = ANY (ARRAY['held'::text, 'called_off'::text])))
+constraint session_fee_lines.session_fee_lines_pkey PRIMARY KEY (id)
+constraint session_fee_lines.session_fee_lines_rate_minor_check CHECK ((rate_minor >= 0))
+constraint session_fee_lines.session_fee_lines_session CHECK (((kind <> 'session'::text) OR ((fee_minor >= 0) AND (corrects_line_id IS NULL) AND (num_nonnulls(session_id, practitioner_id, engagement_id, service_id, day, starts_at, minutes, outcome, booked, attended, no_shows, late_cancelled) = 12) AND ((outcome = 'held'::text) = (rate_minor IS NOT NULL)) AND ((basis IS NULL) = (rate_minor IS NULL)))))
+constraint session_fee_lines.session_fee_lines_workspace_id_corrects_line_id_fkey FOREIGN KEY (workspace_id, corrects_line_id) REFERENCES session_fee_lines(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_fee_lines.session_fee_lines_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE SET NULL (member_id)
+constraint session_fee_lines.session_fee_lines_workspace_id_practitioner_id_fkey FOREIGN KEY (workspace_id, practitioner_id) REFERENCES session_practitioners(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_rule_id_fkey FOREIGN KEY (workspace_id, rule_id) REFERENCES session_fee_rules(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
+constraint session_fee_lines.session_fee_lines_workspace_id_statement_id_fkey FOREIGN KEY (workspace_id, statement_id) REFERENCES session_fee_statements(workspace_id, id) ON DELETE CASCADE
+constraint session_fee_lines.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_fee_lines.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_fee_rules.session_fee_rules_amount_minor_check CHECK (((amount_minor >= 0) AND (amount_minor <= 2147483647)))
+constraint session_fee_rules.session_fee_rules_basis_check CHECK ((basis = ANY (ARRAY['session'::text, 'hour'::text])))
+constraint session_fee_rules.session_fee_rules_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint session_fee_rules.session_fee_rules_dates CHECK (((valid_until IS NULL) OR (valid_from < valid_until)))
+constraint session_fee_rules.session_fee_rules_no_overlap EXCLUDE USING gist (engagement_id WITH =, COALESCE(service_id, '00000000-0000-0000-0000-000000000000'::uuid) WITH =, daterange(valid_from, valid_until, '[)'::text) WITH &&)
+constraint session_fee_rules.session_fee_rules_pkey PRIMARY KEY (id)
+constraint session_fee_rules.session_fee_rules_workspace_id_engagement_id_fkey FOREIGN KEY (workspace_id, engagement_id) REFERENCES session_practitioner_engagements(workspace_id, id) ON DELETE CASCADE
+constraint session_fee_rules.session_fee_rules_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_fee_rules.session_fee_rules_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_fee_rules.session_fee_rules_workspace_id_service_id_fkey FOREIGN KEY (workspace_id, service_id) REFERENCES services(workspace_id, id)
+constraint session_fee_rules.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_fee_rules.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_fee_statements.session_fee_statements_confirmed CHECK (((state = 'confirmed'::text) = (confirmed_at IS NOT NULL)))
+constraint session_fee_statements.session_fee_statements_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint session_fee_statements.session_fee_statements_document CHECK (((document_id IS NULL) = (document_origin IS NULL)))
+constraint session_fee_statements.session_fee_statements_document_origin_check CHECK ((document_origin = ANY (ARRAY['generated'::text, 'invoice'::text])))
+constraint session_fee_statements.session_fee_statements_invoice CHECK (((document_origin <> 'invoice'::text) OR (invoice_id = document_id)))
+constraint session_fee_statements.session_fee_statements_period CHECK ((period_start < period_end))
+constraint session_fee_statements.session_fee_statements_pkey PRIMARY KEY (id)
+constraint session_fee_statements.session_fee_statements_revision_check CHECK ((revision >= 1))
+constraint session_fee_statements.session_fee_statements_state_check CHECK ((state = ANY (ARRAY['proposed'::text, 'confirmed'::text])))
+constraint session_fee_statements.session_fee_statements_workspace_id_confirmed_by_fkey FOREIGN KEY (workspace_id, confirmed_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (confirmed_by)
+constraint session_fee_statements.session_fee_statements_workspace_id_document_id_fkey FOREIGN KEY (workspace_id, document_id) REFERENCES purchase_documents(workspace_id, id)
+constraint session_fee_statements.session_fee_statements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_fee_statements.session_fee_statements_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_fee_statements.session_fee_statements_workspace_id_invoice_id_fkey FOREIGN KEY (workspace_id, invoice_id) REFERENCES purchase_documents(workspace_id, id)
+constraint session_fee_statements.session_fee_statements_workspace_id_supplier_id_fkey FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id)
+constraint session_fee_statements.session_fee_statements_workspace_id_supplier_id_period_star_key UNIQUE (workspace_id, supplier_id, period_start)
+constraint session_fee_statements.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_fee_statements.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_join_requests.session_join_requests_check CHECK (((session_id IS NULL) <> (course_series_id IS NULL)))
 constraint session_join_requests.session_join_requests_check1 CHECK (((state = 'requested'::text) = (decided_at IS NULL)))
 constraint session_join_requests.session_join_requests_check2 CHECK (((state = 'accepted'::text) = (outcome IS NOT NULL)))
@@ -6645,6 +6703,28 @@ routine public.session_entitlements_on_settlement() -> trigger | function | defi
 routine public.session_entry_room_capacity() -> trigger | function | invoker | volatile | exec:service_role | body:afb4134d4288
 routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f6d1f67245c1
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d6082b3300d2
+routine public.session_fee_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:ab8fe31928f0
+routine public.session_fee_answer(p_statement_id uuid, p_answer text) -> jsonb | function | definer | stable | exec:service_role | body:f3974a141ef4
+routine public.session_fee_bill(p_purchase_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:81b689b369c3
+routine public.session_fee_document_make(t session_fee_statements) -> uuid | function | definer | volatile | exec:service_role | body:858b02a47dd3
+routine public.session_fee_line_json(l session_fee_lines) -> jsonb | function | definer | stable | exec:service_role | body:02e23ce3e92b
+routine public.session_fee_lines_guard() -> trigger | function | definer | volatile | exec:service_role | body:3c8d862ae852
+routine public.session_fee_lock(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:e3870c95d1f1
+routine public.session_fee_my_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4d84a3ad42c7
+routine public.session_fee_refresh(p_id uuid) -> boolean | function | definer | volatile | exec:service_role | body:0b22311afa54
+routine public.session_fee_rule_json(r session_fee_rules) -> jsonb | function | definer | stable | exec:service_role | body:b8192ebf5ea2
+routine public.session_fee_rule_save_v1(p_workspace_id uuid, p_request_id uuid, p_rule jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2195e7a2e264
+routine public.session_fee_rules_v1(p_workspace_id uuid, p_practitioner_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:665b6c19d616
+routine public.session_fee_sessions(p_statement session_fee_statements) -> TABLE(session_id uuid, practitioner_id uuid, engagement_id uuid, service_id uuid, day date, starts_at timestamp with time zone, minutes integer, outcome text, booked integer, attended integer, no_shows integer, late_cancelled integer, rule_id uuid, basis text, rate_minor bigint, fee_minor bigint, settle text, revision integer) | function | definer | stable | exec:service_role | body:bb9695232d34
+routine public.session_fee_statement_confirm_v1(p_workspace_id uuid, p_statement_id uuid, p_revision integer, p_request_id uuid, p_leave_open boolean, p_accept_difference_minor bigint, p_replace_rejected boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5961d2890e33
+routine public.session_fee_statement_hold(p_workspace_id uuid, p_statement_id uuid) -> session_fee_statements | function | definer | volatile | exec:service_role | body:32ab4923fa9e
+routine public.session_fee_statement_json(t session_fee_statements) -> jsonb | function | definer | stable | exec:service_role | body:d30ea7808d64
+routine public.session_fee_statement_line_v1(p_workspace_id uuid, p_statement_id uuid, p_revision integer, p_request_id uuid, p_line jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cf8668602266
+routine public.session_fee_statement_link_invoice_v1(p_workspace_id uuid, p_statement_id uuid, p_purchase_id uuid, p_request_id uuid, p_accept_difference_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bbeccd37fbf8
+routine public.session_fee_statement_propose_v1(p_workspace_id uuid, p_supplier_id uuid, p_day date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:defcf2109752
+routine public.session_fee_statements_guard() -> trigger | function | definer | volatile | exec:service_role | body:8e7dad008691
+routine public.session_fee_statements_v1(p_workspace_id uuid, p_day date, p_supplier_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:cf6ff7bc2040
+routine public.session_fee_total(p_statement_id uuid) -> bigint | function | definer | stable | exec:service_role | body:daed3183b068
 routine public.session_free_times_core(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, rank integer) | function | definer | stable | exec:service_role | body:dbedbc4a3c3d
 routine public.session_free_times_v1(p_workspace_id uuid, p_service_id uuid, p_practitioner_id uuid, p_day date) -> TABLE(practitioner_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:df2f6064f5d6
 routine public.session_generate(p_entry_id uuid, p_until date, p_booked text) -> jsonb | function | definer | volatile | exec:service_role | body:81b13ac9d9a7
@@ -6807,7 +6887,7 @@ routine public.session_withdrawal_follow(p_notice uuid, p_by members) -> void | 
 routine public.session_withdrawal_settle_v1(p_workspace_id uuid, p_notice_id uuid, p_action text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a60b24dcf8f0
 routine public.session_withdrawal_state(p_notice uuid) -> text | function | definer | stable | exec:service_role | body:9dbd0825675e
 routine public.session_withdrawals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:56ae92e7e18a
-routine public.sessions_engagement() -> trigger | function | definer | volatile | exec:service_role | body:5c0fae18309b
+routine public.sessions_engagement() -> trigger | function | definer | volatile | exec:service_role | body:0899c6c3abc9
 routine public.sessions_follow_service_price() -> trigger | function | definer | volatile | exec:service_role | body:298b3a23c6e2
 routine public.sessions_notices() -> trigger | function | definer | volatile | exec:service_role | body:15b9dd88259b
 routine public.sessions_rules() -> trigger | function | invoker | volatile | exec:service_role | body:9684b6e2e59d
@@ -6927,7 +7007,7 @@ routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | fu
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_journey_write(p_workspace_id uuid, p_answers jsonb, p_levels jsonb, p_expected_version integer, p_request_id uuid, p_answer_sources jsonb, p_level_sources jsonb, p_undecided text[], p_catalogue_version integer) -> jsonb | function | definer | volatile | exec:service_role | body:50376451aa13
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:ee404aa15ad6
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:b4c9dc348888
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:272c51a31046
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:7ee9f450cc63
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -8113,6 +8193,12 @@ trigger session_entitlement_uses.session_entitlement_uses_rules CREATE TRIGGER s
 trigger session_entitlement_uses.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlement_uses FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_entitlements.session_entitlements_rules CREATE TRIGGER session_entitlements_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlements FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()
 trigger session_entitlements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_entitlements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_fee_lines.session_fee_lines_guard CREATE TRIGGER session_fee_lines_guard BEFORE INSERT OR DELETE OR UPDATE ON public.session_fee_lines FOR EACH ROW EXECUTE FUNCTION session_fee_lines_guard()
+trigger session_fee_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_fee_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_fee_rules.session_fee_rules_rules CREATE TRIGGER session_fee_rules_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_fee_rules FOR EACH ROW EXECUTE FUNCTION session_model_rules()
+trigger session_fee_rules.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_fee_rules FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_fee_statements.session_fee_statements_guard CREATE TRIGGER session_fee_statements_guard BEFORE UPDATE ON public.session_fee_statements FOR EACH ROW EXECUTE FUNCTION session_fee_statements_guard()
+trigger session_fee_statements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_fee_statements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_join_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_join_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_notice_attempts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_notice_attempts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

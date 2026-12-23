@@ -2402,6 +2402,12 @@
       "capabilities": []
     },
     {
+      "key": "sessionFreelanceFees",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "sessionNotices",
       "maturity": "beta",
       "lifecycle": "active",
