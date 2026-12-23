@@ -340,6 +340,7 @@ begin
   from public.ledger_entries le
   where le.member_id = p_member_id and le.period = p_period
     and (le.kind <> 'credit' or le.amount_cents > public.payment_used_cents(le.id))
+    and (le.kind <> 'charge' or public.ledger_charge_own_invoice(le.id) is null)
     and le.allocation_mode = 'legacy';
 
   if v_discount > 0 then

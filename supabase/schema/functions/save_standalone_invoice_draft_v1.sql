@@ -11,6 +11,7 @@ declare
   v_draft public.standalone_invoice_drafts;
   v_lines jsonb;
   v_chk text[];
+  v_rentals jsonb;
 begin
   v_actor := public.issuing_member(p_workspace_id);
 
@@ -32,6 +33,13 @@ begin
            order by o), '[]'::jsonb)
     into v_lines from jsonb_array_elements(p_lines) with ordinality t(e, o);
   perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+  -- a line of a rental says what its charge says, whatever the caller sent
+  v_rentals := public.rental_charge_lines(p_workspace_id, p_subject, v_lines);
+  if jsonb_array_length(v_rentals -> 'missing') > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01',
+      detail = array_to_string(array(select jsonb_array_elements_text(v_rentals -> 'missing')), ',');
+  end if;
+  v_lines := v_rentals -> 'lines';
   if p_draft_id is null then
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, '[]'::jsonb);
     if cardinality(v_chk) > 0 then
