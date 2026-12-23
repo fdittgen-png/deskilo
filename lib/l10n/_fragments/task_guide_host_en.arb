@@ -295,5 +295,56 @@
         "type": "String"
       }
     }
+  },
+  "guideHostOpenRecord": "{kind, select, bill{Open the bill you mean.} booking{Open the booking you mean.} conversation{Open the conversation you mean.} count{Open the count you mean.} customer{Open the customer you mean.} engagement{Open the engagement you mean.} invoice{Open the invoice you mean.} item{Open the item you mean.} level{Open the level you mean.} member{Open the member you mean.} movement{Open the movement you mean.} order{Open the order you mean.} organisation{Open the organisation you mean.} place{Open the place you mean.} plan{Open the plan you mean.} project{Open the project you mean.} purchaseOrder{Open the purchase order you mean.} quote{Open the quote you mean.} report{Open the report you mean.} request{Open the request you mean.} session{Open the session you mean.} step{Open the step you mean.} supplier{Open the supplier you mean.} till{Open the till you mean.} vatReturn{Open the VAT return you mean.} other{Open the one you mean.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "guideRecordKind": "{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "guideStepsChooseTitle": "Choose the steps",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsTooMany": "This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Choose none",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Make the guide",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
   }
 }

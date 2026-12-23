@@ -20801,6 +20801,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guideHostOpenRecord(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Open the bill you mean.',
+      'booking': 'Open the booking you mean.',
+      'conversation': 'Open the conversation you mean.',
+      'count': 'Open the count you mean.',
+      'customer': 'Open the customer you mean.',
+      'engagement': 'Open the engagement you mean.',
+      'invoice': 'Open the invoice you mean.',
+      'item': 'Open the item you mean.',
+      'level': 'Open the level you mean.',
+      'member': 'Open the member you mean.',
+      'movement': 'Open the movement you mean.',
+      'order': 'Open the order you mean.',
+      'organisation': 'Open the organisation you mean.',
+      'place': 'Open the place you mean.',
+      'plan': 'Open the plan you mean.',
+      'project': 'Open the project you mean.',
+      'purchaseOrder': 'Open the purchase order you mean.',
+      'quote': 'Open the quote you mean.',
+      'report': 'Open the report you mean.',
+      'request': 'Open the request you mean.',
+      'session': 'Open the session you mean.',
+      'step': 'Open the step you mean.',
+      'supplier': 'Open the supplier you mean.',
+      'till': 'Open the till you mean.',
+      'vatReturn': 'Open the VAT return you mean.',
+      'other': 'Open the one you mean.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideHostOpenScreen => 'Open the next screen.';
 
   @override
@@ -20890,6 +20923,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideHostWaiting => 'Waiting for the result…';
 
   @override
+  String guideRecordKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'bill': 'Bill',
+      'booking': 'Booking',
+      'conversation': 'Conversation',
+      'count': 'Count',
+      'customer': 'Customer',
+      'engagement': 'Engagement',
+      'invoice': 'Invoice',
+      'item': 'Item',
+      'level': 'Level',
+      'member': 'Member',
+      'movement': 'Movement',
+      'order': 'Order',
+      'organisation': 'Organisation',
+      'place': 'Place',
+      'plan': 'Plan',
+      'project': 'Project',
+      'purchaseOrder': 'Purchase order',
+      'quote': 'Quote',
+      'report': 'Report',
+      'request': 'Request',
+      'session': 'Session',
+      'step': 'Step',
+      'supplier': 'Supplier',
+      'till': 'Till',
+      'vatReturn': 'VAT return',
+      'other': 'Record',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get guideStart => 'Start the guide';
 
   @override
@@ -20899,6 +20965,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideStartRefused =>
       'This guide cannot start here: sign in and turn the task recorder on in this workspace.';
+
+  @override
+  String get guideStepsChooseTitle => 'Choose the steps';
+
+  @override
+  String guideStepsChosen(int chosen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      chosen,
+      locale: localeName,
+      other: '$chosen steps chosen',
+      one: '$chosen step chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guideStepsNone => 'Choose none';
+
+  @override
+  String get guideStepsTake => 'Make the guide';
+
+  @override
+  String guideStepsTooMany(int count, int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count steps',
+      one: '$count step',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max steps',
+      one: '$max step',
+    );
+    return 'This recording has $_temp0, and a guide takes $_temp1 at most. Choose the ones it takes. The recording keeps them all.';
+  }
 
   @override
   String get handoffAcceptDifferences =>

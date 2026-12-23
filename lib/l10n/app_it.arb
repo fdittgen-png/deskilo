@@ -11725,6 +11725,15 @@
   },
   "guideHostNotOnScreen": "Apra la pagina del passaggio e segua i passaggi precedenti per mostrare questo controllo.",
   "guideHostOpenLabel": "Apra «{label}».",
+  "guideHostOpenRecord": "{kind, select, bill{Apra la fattura desiderata.} booking{Apra la prenotazione desiderata.} conversation{Apra la conversazione desiderata.} count{Apra l’inventario desiderato.} customer{Apra il cliente desiderato.} engagement{Apra il servizio desiderato.} invoice{Apra la fattura desiderata.} item{Apra l’articolo desiderato.} level{Apra il piano desiderato.} member{Apra il membro desiderato.} movement{Apra il movimento desiderato.} order{Apra l’ordine desiderato.} organisation{Apra l’organizzazione desiderata.} place{Apra il posto desiderato.} plan{Apra il piano desiderato.} project{Apra il progetto desiderato.} purchaseOrder{Apra l’ordine di acquisto desiderato.} quote{Apra il preventivo desiderato.} report{Apra il rapporto desiderato.} request{Apra la richiesta desiderata.} session{Apra la sessione desiderata.} step{Apra il passaggio desiderato.} supplier{Apra il fornitore desiderato.} till{Apra la cassa desiderata.} vatReturn{Apra la dichiarazione IVA desiderata.} other{Apra l’elemento desiderato.}}",
+  "@guideHostOpenRecord": {
+    "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideHostOpenScreen": "Apra la schermata successiva.",
   "guideHostPausedBack": "In pausa: Lei è di nuovo in «{business}». La guida può continuare.",
   "@guideHostPausedBack": {
@@ -11780,9 +11789,51 @@
   "guideHostTitle": "Attività guidata",
   "guideHostUncertain": "La risposta non è arrivata. Verifichi se è avvenuto prima di riprovare.",
   "guideHostWaiting": "In attesa del risultato…",
+  "guideRecordKind": "{kind, select, bill{Fattura} booking{Prenotazione} conversation{Conversazione} count{Inventario} customer{Cliente} engagement{Servizio} invoice{Fattura} item{Articolo} level{Piano} member{Membro} movement{Movimento} order{Ordine} organisation{Organizzazione} place{Posto} plan{Piano} project{Progetto} purchaseOrder{Ordine di acquisto} quote{Preventivo} report{Rapporto} request{Richiesta} session{Sessione} step{Passaggio} supplier{Fornitore} till{Cassa} vatReturn{Dichiarazione IVA} other{Elemento}}",
+  "@guideRecordKind": {
+    "description": "The page of one record, named after the kind of record it shows.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "guideStart": "Avvia la guida",
   "guideStartNotRunnable": "Questa guida contiene passi che questa versione dell'app non conosce; può essere letta, non seguita.",
   "guideStartRefused": "Questa guida non può partire qui: acceda e attivi il registratore di attività in questo spazio.",
+  "guideStepsChooseTitle": "Scegliere i passi",
+  "@guideStepsChooseTitle": {
+    "description": "Title of the choice of steps for a guide from a long recording."
+  },
+  "guideStepsChosen": "{chosen, plural, one{{chosen} passo scelto} other{{chosen} passi scelti}}",
+  "@guideStepsChosen": {
+    "description": "How many steps are chosen for the guide.",
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStepsNone": "Non sceglierne nessuno",
+  "@guideStepsNone": {
+    "description": "Button that clears the choice of steps."
+  },
+  "guideStepsTake": "Creare la guida",
+  "@guideStepsTake": {
+    "description": "Button that makes the guide from the chosen steps."
+  },
+  "guideStepsTooMany": "Questa registrazione ha {count, plural, one{{count} passo} other{{count} passi}} e una guida contiene al massimo {max, plural, one{{max} passo} other{{max} passi}}. Scelga quelli da includere. La registrazione li conserva tutti.",
+  "@guideStepsTooMany": {
+    "description": "Why the steps of a long recording have to be chosen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "handoffAcceptDifferences": "Ho visto le differenze e invio il file con esse.",
   "handoffAcceptUnchecked": "Invia il file senza un controllo completo. Il file lo indica.",
   "handoffAmountOutOfRange": "{number}: un totale troppo grande per essere trasmesso esattamente",

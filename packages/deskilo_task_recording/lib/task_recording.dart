@@ -24,16 +24,28 @@ import 'step_values.dart';
 /// The format marker every encoded recording starts with.
 const String taskRecordingFormat = 'deskilo.task-recording';
 
-/// Schema 3 requires a safe page reference on every recorded step. Schema 2
+/// Schema 4 lets a page be the pattern of one record's page. Schema 3
+/// requires a safe page reference on every recorded step. Schema 2
 /// introduced opt-in typed values. Legacy recordings remain readable.
-const int taskRecordingSchemaVersion = 3;
+const int taskRecordingSchemaVersion = 4;
 
-/// New recordings carry page references; legacy copies keep their old format.
-int schemaVersionOf(TaskRecording r) => r.steps.any((s) => s.page != null)
-    ? 3
-    : r.capturesValues
-    ? 2
-    : 1;
+/// The oldest schema that can say what the steps with [pages] hold. A
+/// recording without a page of one record keeps schema 3, and with it its
+/// digest and its readers.
+int schemaVersionFor({
+  required Iterable<String?> pages,
+  required bool capturesValues,
+}) {
+  if (pages.nonNulls.any(isPagePattern)) return 4;
+  if (pages.nonNulls.isNotEmpty) return 3;
+  return capturesValues ? 2 : 1;
+}
+
+/// The schema [r] is written in.
+int schemaVersionOf(TaskRecording r) => schemaVersionFor(
+  pages: r.steps.map((s) => s.page),
+  capturesValues: r.capturesValues,
+);
 
 /// Why a recording ended.
 enum RecordingEndReason {

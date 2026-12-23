@@ -32520,6 +32520,12 @@ abstract class AppLocalizations {
   /// **'Open “{label}”.'**
   String guideHostOpenLabel(String label);
 
+  /// A guide step on the page of one record, while none is open; the kind comes from the page.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bill{Open the bill you mean.} booking{Open the booking you mean.} conversation{Open the conversation you mean.} count{Open the count you mean.} customer{Open the customer you mean.} engagement{Open the engagement you mean.} invoice{Open the invoice you mean.} item{Open the item you mean.} level{Open the level you mean.} member{Open the member you mean.} movement{Open the movement you mean.} order{Open the order you mean.} organisation{Open the organisation you mean.} place{Open the place you mean.} plan{Open the plan you mean.} project{Open the project you mean.} purchaseOrder{Open the purchase order you mean.} quote{Open the quote you mean.} report{Open the report you mean.} request{Open the request you mean.} session{Open the session you mean.} step{Open the step you mean.} supplier{Open the supplier you mean.} till{Open the till you mean.} vatReturn{Open the VAT return you mean.} other{Open the one you mean.}}'**
+  String guideHostOpenRecord(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32670,6 +32676,12 @@ abstract class AppLocalizations {
   /// **'Waiting for the result…'**
   String get guideHostWaiting;
 
+  /// The page of one record, named after the kind of record it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  String guideRecordKind(String kind);
+
   /// #1867 live guide host
   ///
   /// In en, this message translates to:
@@ -32687,6 +32699,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This guide cannot start here: sign in and turn the task recorder on in this workspace.'**
   String get guideStartRefused;
+
+  /// Title of the choice of steps for a guide from a long recording.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the steps'**
+  String get guideStepsChooseTitle;
+
+  /// How many steps are chosen for the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{chosen, plural, one{{chosen} step chosen} other{{chosen} steps chosen}}'**
+  String guideStepsChosen(int chosen);
+
+  /// Button that clears the choice of steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none'**
+  String get guideStepsNone;
+
+  /// Button that makes the guide from the chosen steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the guide'**
+  String get guideStepsTake;
+
+  /// Why the steps of a long recording have to be chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'This recording has {count, plural, one{{count} step} other{{count} steps}}, and a guide takes {max, plural, one{{max} step} other{{max} steps}} at most. Choose the ones it takes. The recording keeps them all.'**
+  String guideStepsTooMany(int count, int max);
 
   /// tick before the file may be saved although the check found differences
   ///
