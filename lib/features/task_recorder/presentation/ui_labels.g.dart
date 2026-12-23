@@ -3643,6 +3643,7 @@ Map<String, _Getter> _part6() => {
   'decorTable': (l) => l.decorTable,
   'decorWindow': (l) => l.decorWindow,
   'deliveryNoteForLabel': (l) => l.deliveryNoteForLabel,
+  'demoEntryNoStorage': (l) => l.demoEntryNoStorage,
   'demoEntryPreparing': (l) => l.demoEntryPreparing,
   'demoNameShelfA': (l) => l.demoNameShelfA,
   'deploymentFlowToProd': (l) => l.deploymentFlowToProd,

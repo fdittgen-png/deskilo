@@ -48,6 +48,49 @@ Text contentTextOf(WidgetTester tester, String text) => tester.widget<Text>(
     );
 
 void main() {
+  testWidgets('a notice after a wait is shown when the row that asked is gone', (tester) async {
+    late BuildContext row;
+    late BuildContext page;
+    final there = ValueNotifier(true);
+    addTearDown(there.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ValueListenableBuilder(
+            valueListenable: there,
+            builder: (context, shown, _) => !shown
+                ? const SizedBox()
+                : Builder(
+                    builder: (context) {
+                      row = context;
+                      return const Text('row');
+                    },
+                  ),
+          ),
+        ),
+      ),
+    );
+    page = AppSnack.pageOf(row);
+    there.value = false;
+    await tester.pump();
+    expect(row.mounted, isFalse);
+    expect(page.mounted, isTrue);
+    AppSnack.success(page, 'done');
+    await tester.pump();
+    expect(find.text('done'), findsOneWidget);
+  });
+
+  for (final (size, width) in [(const Size(1440, 900), 400.0), (const Size(390, 800), null)]) {
+    testWidgets('a narrow notice at ${size.width.round()} px is ${width ?? 'as wide as the window'}', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpHost(tester, (context) => AppSnack.success(context, 'back', narrow: true));
+      await showAndSettle(tester);
+      expect(snackOf(tester).width, width);
+    });
+  }
+
   testWidgets('error: floating, error background, onError text',
       (tester) async {
     await pumpHost(tester, (context) => AppSnack.error(context, 'nope'));

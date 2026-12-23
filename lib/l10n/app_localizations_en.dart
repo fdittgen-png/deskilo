@@ -12835,6 +12835,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The demo could not be opened. Your workspace is unchanged.';
 
   @override
+  String get demoEntryNoStorage =>
+      'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.';
+
+  @override
   String get demoEntryPreparing => 'Opening the demo…';
 
   @override

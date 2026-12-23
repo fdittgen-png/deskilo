@@ -6969,6 +6969,10 @@
   "@demoEntryFailed": {
     "description": "#3235 demo visit: demoEntryFailed"
   },
+  "demoEntryNoStorage": "Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.",
+  "@demoEntryNoStorage": {
+    "description": "The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change."
+  },
   "demoEntryPreparing": "Die Demo wird geöffnet …",
   "demoEntrySignIn": "Anmelden",
   "@demoEntrySignIn": {

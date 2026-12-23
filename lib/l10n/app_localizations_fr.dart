@@ -12971,6 +12971,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La démo n\'a pas pu s\'ouvrir. Votre espace n\'a pas changé.';
 
   @override
+  String get demoEntryNoStorage =>
+      'La démo n\'a pas pu s\'ouvrir : ce navigateur n\'autorise pas la page à retenir que la démo est ouverte. Autorisez les données de site pour cette page, puis réessayez. Votre espace n\'a pas changé.';
+
+  @override
   String get demoEntryPreparing => 'Ouverture de la démo…';
 
   @override

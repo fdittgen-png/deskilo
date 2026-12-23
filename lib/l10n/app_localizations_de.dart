@@ -12961,6 +12961,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Demo konnte nicht geöffnet werden. Ihr Bereich ist unverändert.';
 
   @override
+  String get demoEntryNoStorage =>
+      'Die Demo konnte nicht geöffnet werden: Dieser Browser erlaubt der Seite nicht, sich zu merken, dass die Demo offen ist. Erlauben Sie Websitedaten für diese Seite und versuchen Sie es erneut. Ihr Bereich ist unverändert.';
+
+  @override
   String get demoEntryPreparing => 'Die Demo wird geöffnet …';
 
   @override

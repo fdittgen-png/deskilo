@@ -19429,6 +19429,12 @@ abstract class AppLocalizations {
   /// **'The demo could not be opened. Your workspace is unchanged.'**
   String get demoEntryFailed;
 
+  /// The demo did not start because the browser refuses the page its tab storage, without which a reload would show the live app behind the demo. Says what the person can change.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo could not be opened: this browser does not let the page keep a note that the demo is open. Allow site data for this page, then try again. Your workspace is unchanged.'**
+  String get demoEntryNoStorage;
+
   /// #5218 said while the demo is being opened, after the visitor chose to start it
   ///
   /// In en, this message translates to:

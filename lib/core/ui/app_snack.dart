@@ -12,13 +12,15 @@ import 'adaptive/window_class.dart';
 import 'app_durations.dart';
 import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 
-/// The colours of a notice and the marks before and after its message; without
-/// one, a notice has the theme's default look.
+/// The colours of a notice, the marks before and after its message, and its
+/// width where it does not take the window's; without one, a notice has the
+/// theme's default look.
 typedef _Look = ({
   Color background,
   Color foreground,
   Widget? leading,
   Widget? trailing,
+  double? width,
 });
 
 /// Semantic snackbars (#209): every `showSnackBar` call site goes through
@@ -43,6 +45,18 @@ abstract final class AppSnack {
   /// one replaces it instead of queuing behind it for ever.
   static final _waiting = Expando<Object>();
 
+  /// The width of a notice that is one line of a short sentence, on a wide
+  /// window; null where it takes the window's. Above a page's action bar a
+  /// notice has a margin, and it takes a margin or a width, never both.
+  static double? _narrowOn(BuildContext context) =>
+      BottomActionBarInset.height.value <= 0 && WindowClass.of(context).atLeast(WindowClass.medium) ? 400 : null;
+
+  /// The page behind [context], for a notice raised after a wait: the row, the
+  /// menu or the sheet that asked may be gone when the answer comes, the page
+  /// is not. Take it before the wait and ask it for `mounted` after.
+  static BuildContext pageOf(BuildContext context) =>
+      Navigator.maybeOf(context, rootNavigator: true)?.context ?? context;
+
   /// A failure or refusal; [wayOut] is what the person can do about it.
   static void error(
     BuildContext context,
@@ -60,6 +74,7 @@ abstract final class AppSnack {
         foreground: scheme.onError,
         leading: null,
         trailing: null,
+        width: null,
       ),
       replace: replace,
       action: action,
@@ -79,6 +94,9 @@ abstract final class AppSnack {
     /// #3613 — a second follow-up beside the message ("Show in folder"
     /// next to "Open"): a snackbar has one action slot.
     SnackBarAction? secondaryAction,
+    /// On a wide window no wider than a sentence needs, for a page that is
+    /// itself under a bar across the window (the Demo).
+    bool narrow = false,
   }) {
     final brightness = Theme.of(context).brightness;
     final foreground = AppStatusColors.onSuccessOf(brightness);
@@ -90,6 +108,7 @@ abstract final class AppSnack {
         foreground: foreground,
         leading: _ScaleInCheck(color: foreground),
         trailing: secondaryAction,
+        width: narrow ? _narrowOn(context) : null,
       ),
       replace: replace,
       action: action,
@@ -151,6 +170,7 @@ abstract final class AppSnack {
           final bar when bar > 0 => EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar),
           _ => null,
         },
+        width: look?.width,
         backgroundColor: look?.background,
         action: under ? null : button,
         content: under ? _stacked(_content(text, look), button!) : _content(text, look),
@@ -164,7 +184,7 @@ abstract final class AppSnack {
   static Widget _content(String text, _Look? look) {
     if (look == null) return Text(text);
     final message = Text(text, style: TextStyle(color: look.foreground));
-    final (:leading, :trailing, background: _, foreground: _) = look;
+    final (:leading, :trailing, background: _, foreground: _, width: _) = look;
     if (leading == null && trailing == null) return message;
     return Row(children: [
       if (leading != null) ...[leading, const SizedBox(width: 12)],

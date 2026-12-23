@@ -12930,6 +12930,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è stato possibile aprire la demo. Il suo spazio è invariato.';
 
   @override
+  String get demoEntryNoStorage =>
+      'Non è stato possibile aprire la demo: questo browser non permette alla pagina di ricordare che la demo è aperta. Consenta i dati del sito per questa pagina, poi riprovi. Il suo spazio è invariato.';
+
+  @override
   String get demoEntryPreparing => 'Apertura della demo…';
 
   @override
