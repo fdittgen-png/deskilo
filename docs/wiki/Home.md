@@ -57,7 +57,7 @@ Versions, every dependency and why, the server, all quality gates, the release p
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-wallet.svg" width="44" alt=""><br>
-<b><a href="{R}docs/SPECIFICATION.md">Product specification</a></b><br>
+<b><a href="https://github.com/fdittgen-png/deskilo/blob/master/docs/SPECIFICATION.md">Product specification</a></b><br>
 What the product is for and what it covers, module by module; delivery status lives in the capabilities manifest.
 </td>
 </tr>
@@ -81,12 +81,12 @@ Repository map, the hard rules, building on every platform, migrations, tests, C
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-heart.svg" width="44" alt=""><br>
-<b><a href="{R}CONTRIBUTING.md">Contributing</a></b><br>
+<b><a href="https://github.com/fdittgen-png/deskilo/blob/master/CONTRIBUTING.md">Contributing</a></b><br>
 Ways to help — code, tests, translations, documentation, pilots — and how a change travels from issue to merge.
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-server.svg" width="44" alt=""><br>
-<b><a href="{R}docs/guides/OPERATIONS.md">Operate it</a></b><br>
+<b><a href="https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md">Operate it</a></b><br>
 Instance health, backup, restore, upgrades and recovery for whoever runs a server.
 </td>
 </tr>
