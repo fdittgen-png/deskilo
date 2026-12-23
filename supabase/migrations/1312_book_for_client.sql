@@ -467,4 +467,4 @@ $fn$;
 revoke execute on function public.session_teachers_v1(uuid) from public, anon;
 grant execute on function public.session_teachers_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1311);
+select public.set_deskilo_schema_version(1312);
