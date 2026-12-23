@@ -19,28 +19,34 @@ final billingCustomersReadableProvider = Provider<bool>((ref) {
           rights.contains(WorkspacePermission.viewFinances));
 });
 
-/// Subject id → what each billing customer of [workspaceId] is billed as, archived and one-time ones too; nothing for
-/// whoever may not read them.
-Future<Map<String, String>> billingCustomerNames(Ref ref, String workspaceId) async {
-  final known = <String, String>{};
-  // The customer lists stay free to go: they are read afresh each time a page opens them. Heard weakly, a list that
-  // names somebody otherwise (added, renamed) has the names read again.
-  void hear(AsyncValue<List<BillingParty>>? _, AsyncValue<List<BillingParty>> next) {
-    if (next is! AsyncData<List<BillingParty>>) return;
-    if (next.value.any((p) => p.displayName.isNotEmpty && known[p.subjectId] != p.displayName)) ref.invalidateSelf();
-  }
+/// Subject id → what each billing customer of a business is billed as, archived and one-time ones too; nothing for
+/// whoever may not read them. A source of the shared names: what they depend on is heard at once, the reader reads.
+Future<Map<String, String>> Function(String workspaceId) billingCustomerNames(Ref ref) {
+  // the rights are those of the member's own row: before it is read nobody holds any. They are not watched here: they
+  // change while the row arrives, and a read nobody listens to never ends when what it watches changes under way.
+  final member = ref.watch(myMemberProvider.future);
+  final repository = ref.watch(billingCustomerRepositoryProvider);
+  return (workspaceId) async {
+    await member;
+    if (!ref.mounted) return const {};
+    // granted or taken later, the names are read again
+    ref.listen(billingCustomersReadableProvider, (_, _) => ref.invalidateSelf());
+    if (!ref.read(billingCustomersReadableProvider)) return const {};
+    final known = {
+      for (final party in await repository.fetch(workspaceId, includeOneTime: true)) party.subjectId: party.displayName,
+    };
+    // The customer lists stay free to go: they are read afresh each time a page opens them. Heard weakly, a list that
+    // names somebody otherwise (added, renamed) has the names read again.
+    void hear(AsyncValue<List<BillingParty>>? _, AsyncValue<List<BillingParty>> next) {
+      if (next is! AsyncData<List<BillingParty>>) return;
+      if (next.value.any((p) => p.displayName.isNotEmpty && known[p.subjectId] != p.displayName)) ref.invalidateSelf();
+    }
 
-  // the rights are those of the member's own row: before it is read nobody holds any
-  await ref.read(myMemberProvider.future);
-  if (!ref.mounted || !ref.watch(billingCustomersReadableProvider)) return const {};
-  final read = ref.watch(billingCustomerRepositoryProvider).fetch(workspaceId, includeOneTime: true);
-  for (final party in await read) {
-    known[party.subjectId] = party.displayName;
-  }
-  if (ref.mounted) {
-    ref
-      ..listen(billingCustomersProvider(workspaceId), hear, weak: true)
-      ..listen(billingCustomersWithOneTimeProvider(workspaceId), hear, weak: true);
-  }
-  return known;
+    if (ref.mounted) {
+      ref
+        ..listen(billingCustomersProvider(workspaceId), hear, weak: true)
+        ..listen(billingCustomersWithOneTimeProvider(workspaceId), hear, weak: true);
+    }
+    return known;
+  };
 }

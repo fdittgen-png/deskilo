@@ -17,6 +17,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/l10n/customer_name_text.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
@@ -243,7 +244,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
           fieldKey: 'customer',
           label: l10n.billingCustomersTitle,
           value: _customer,
-          items: [for (final c in customers) (c.subjectId, c.displayName)],
+          items: [for (final c in customers) (c.subjectId, customerNameText(l10n, c.displayName))],
           onChanged: (id) {
             _customer = id;
             refresh();

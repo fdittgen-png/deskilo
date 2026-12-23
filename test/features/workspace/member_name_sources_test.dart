@@ -15,6 +15,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart' show StateProvider;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -50,9 +51,9 @@ void main() {
       currentWorkspaceProvider.overrideWith((ref) async => workspace),
       recordingPrivacyProvider.overrideWithValue(false),
       memberNameSourcesProvider.overrideWithValue([
-        (ref, _) async => {for (final id in own.keys) id: 'Somebody else', 'nobody': ' '},
-        (ref, _) async => throw StateError('no answer'),
-        (ref, _) async => {'nameless': 'Atelier Plume'},
+        (ref) => (_) async => {for (final id in own.keys) id: 'Somebody else', 'nobody': ' '},
+        (ref) => (_) async => throw StateError('no answer'),
+        (ref) => (_) async => {'nameless': 'Atelier Plume'},
       ]),
     ]);
     addTearDown(container.dispose);
@@ -75,6 +76,32 @@ void main() {
     final (container, workspaceId) = await open([billingCustomersReadableProvider.overrideWithValue(false)]);
     final id = await plume(container, workspaceId);
     expect((await container.read(memberNamesProvider.future)).containsKey(id), isFalse);
+  });
+
+  test('the names come to rest: once read, nothing reads them again by itself', () async {
+    final (container, _) = await open();
+    var answers = 0;
+    container.listen(memberNamesProvider, (_, next) {
+      if (next is AsyncData && !next.isLoading) answers++;
+    });
+    await container.read(memberNamesProvider.future);
+    for (var i = 0; i < 20; i++) {
+      await container.pump();
+    }
+    expect(answers, 1);
+  });
+
+  test('a right granted later brings the names of the customers', () async {
+    final rights = StateProvider<bool>((ref) => false);
+    final (container, workspaceId) = await open([
+      billingCustomersReadableProvider.overrideWith((ref) => ref.watch(rights)),
+    ]);
+    final id = await plume(container, workspaceId);
+    container.listen(memberNamesProvider, (_, _) {});
+    expect((await container.read(memberNamesProvider.future)).containsKey(id), isFalse);
+    container.read(rights.notifier).state = true;
+    await container.pump();
+    expect((await container.read(memberNamesProvider.future))[id], 'Atelier Plume');
   });
 
   test('without the right or without the feature the customers are not readable', () {
