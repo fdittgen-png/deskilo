@@ -81,21 +81,22 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
   void _retry() =>
       unawaited(ref.refresh(personalWorkspaceRefsProvider.future));
 
-  /// Moves [row] one place among the cards of its rank in [rows] (its group, unfiltered); only while the person
-  /// orders by hand.
+  /// Moves [row] one place among the cards of its rank in its group; [groups] is the whole page, unfiltered. Only where
+  /// the person's own order is kept or starts.
   PersonalSpaceMove? _move(
-    List<PersonalSpaceRow> rows,
+    Map<String, List<PersonalSpaceRow>> groups,
     PersonalSpaceRow row,
     SpacePrefs prefs,
   ) {
-    if (prefs.sort != SpaceSort.byHand) return null;
-    final scope = personalSpaceMoveScope(rows, row, prefs);
+    if (!prefs.movable) return null;
+    final scope = personalSpaceMoveScope(groups[personalSpaceGroupOf(row, prefs)] ?? const [], row, prefs);
+    final page = [for (final rows in groups.values) for (final r in rows) r.key];
     final at = scope.indexOf(row.key);
     final prefsNotifier = ref.read(spacePrefsProvider.notifier);
     VoidCallback? step(int delta) {
       final to = at + delta;
       if (to < 0 || to >= scope.length) return null;
-      return () => unawaited(prefsNotifier.move(scope, row.key, delta));
+      return () => unawaited(prefsNotifier.move(scope, row.key, delta, page: page));
     }
 
     return (up: step(-1), down: step(1));
@@ -111,7 +112,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     required bool empty,
     required bool noMatch,
   }) {
-    final sort = ref.watch(spacePrefsProvider).value?.sort ?? SpaceSort.byHand;
+    final sort = ref.watch(spacePrefsProvider).value?.shownSort ?? SpaceSort.recent;
     final l10n = context.l10n;
     return [
       if (localFailure != null) ...[
@@ -199,7 +200,7 @@ class _PersonalSpacesState extends ConsumerState<PersonalSpacesView> {
     Widget card(PersonalSpaceRow row) => PersonalSpaceCard(
           row: row,
           prefs: prefs,
-          move: _move(unfiltered[personalSpaceGroupOf(row, prefs)] ?? const [], row, prefs),
+          move: _move(unfiltered, row, prefs),
           onMoveToGroup: () => unawaited(MeSpaceGroupActions(ref).pick(context, row.key)),
         );
     final narrowed = _query.trim().isNotEmpty || _filter != PersonalSpaceFilter.all;
