@@ -4606,6 +4606,7 @@ const Set<String> uiKeys = {
   'reachable-retry-personal',
   'read-failure',
   'read-refreshing',
+  'read-task-waiting',
   'readable-handover',
   'recapitulative-notice',
   'receipt-add-line',
