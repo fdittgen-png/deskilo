@@ -1023,7 +1023,7 @@
   "@attentionSetUp": {
     "description": "#2332: attentionSetUp"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours à régler, {amount}} other{{count} places de cours à régler, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} place de cours ou de cycle à régler, {amount}} other{{count} places de cours ou de cycle à régler, {amount}}}",
   "attentionShareReminders": "{count, plural, one{Envoyer {count} relance à la main} other{Envoyer {count} relances à la main}}",
   "@attentionShareReminders": {
     "description": "What needs you: the line for reminders to share by hand"
@@ -24423,6 +24423,12 @@
   "rosterCannotInvoice": "Cette séance ne peut pas encore être facturée. Il manque : {what}.",
   "rosterCharge": "Facturer cette séance",
   "rosterCharged": "{person} : facture {number} émise, {amount}.",
+  "rosterCourseCannotInvoice": "Ce cycle ne peut pas encore être facturé. Il manque : {what}.",
+  "rosterCourseCharge": "Facturer ce cycle",
+  "rosterCourseOpen": "Cycle : {course} · {price} à régler pour le cycle entier",
+  "rosterCourseOwedTitle": "Cycles annulés, encore à régler",
+  "rosterCoursePaid": "Cycle : {course} · {paid}",
+  "rosterCourseSettleLost": "La réponse n'est pas arrivée : on ne sait pas si ce cycle est réglé. Vous pouvez réessayer, rien n'est facturé deux fois.",
   "rosterOpenNoPass": "Sans carte · {price} à régler",
   "rosterOpenTotal": "{count, plural, one{{count} à régler} other{{count} à régler}} · {amount}",
   "rosterOpenUnpaid": "Non réglé · {price} à régler",

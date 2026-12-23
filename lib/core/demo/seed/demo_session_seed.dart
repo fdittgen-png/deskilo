@@ -269,8 +269,10 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
 /// (one person who checked themselves in from the app, one marked as not come, one still booked), a later class of the
 /// same practitioner, one of the other practitioner that only "All" lists, and an earlier class of theirs whose
 /// attendance is closed, with a no-show whose late check-in can be reported. [mine] holds the ids of the sessions of
-/// the practitioner the signed-in person is.
-({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
+/// the practitioner the signed-in person is. What a place owes is in [currency], that of the business shown.
+({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now, {
+  String currency = demoRosterCurrency,
+}) {
   // the same instant as [now], whatever the device's zone: the check-in opens and closes by it
   final minute = now.subtract(
     Duration(seconds: now.second, milliseconds: now.millisecond, microseconds: now.microsecond),
@@ -283,7 +285,7 @@ Map<String, List<SessionProduct>> get demoSessionProducts => <String, List<Sessi
         state: state,
         checkedInAt: at,
         checkedInVia: at == null ? null : via,
-        payment: _rosterPayment(id),
+        payment: _rosterPayment(id, currency),
       );
   SessionRoster session(
     String id,
@@ -659,7 +661,8 @@ DeskCustomersPort demoDeskCustomersPort(DateTime now, {
 // What the classes on the Demo's rosters of today cost and what paid their places, so the desk has something to settle:
 // in the class under way Camille's pass paid and Jade owes the class; the no-show is covered by a membership. In Barre
 // Emma owes the class and holds a pass that would pay it. In the closed class one place is owed and one is paid.
-const _rosterCurrency = 'EUR';
+/// The currency of the rosters where no business is named: that of the Demo's first one.
+const demoRosterCurrency = 'EUR';
 
 const _yogaPrice = 1800, _pilatesPrice = 2200, _barrePrice = 2000, _inversionsPrice = 2500;
 
@@ -695,9 +698,9 @@ const _rosterPaid = {
 /// The places nobody paid yet, each with the class it is in.
 const _rosterOpen = {'jade': 'yoga', 'emma': 'barre', 'lea': 'stretch'};
 
-/// The payment of the place of [person] on the Demo's rosters: paid, owed, or nothing for a place still held.
-PlacePayment _rosterPayment(String person) => PlacePayment(
-  currency: _rosterCurrency,
+/// The payment of the place of [person] on the Demo's rosters, in [currency]: paid, owed, or nothing for a place still held.
+PlacePayment _rosterPayment(String person, String currency) => PlacePayment(
+  currency: currency,
   paidBy: _rosterPaid[person],
   openMinor: switch (_rosterOpen[person]) {
     final session? => _rosterPrices['demo-roster-session-$session'],
@@ -705,9 +708,9 @@ PlacePayment _rosterPayment(String person) => PlacePayment(
   },
 );
 
-/// The prices and the passes behind those places, for whoever walks in or is settled in the Demo.
-InMemoryPlacePayments demoRosterPayments() => InMemoryPlacePayments(
-  currency: _rosterCurrency,
+/// The prices, in [currency], and the passes behind those places, for whoever walks in or is settled in the Demo.
+InMemoryPlacePayments demoRosterPayments({String currency = demoRosterCurrency}) => InMemoryPlacePayments(
+  currency: currency,
   prices: _rosterPrices,
   passes: {'demo-roster-member-camille': 9, 'demo-roster-member-emma': 5, 'demo-roster-member-max': 4},
 );

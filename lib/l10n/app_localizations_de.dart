@@ -2239,8 +2239,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count offene Kursplätze, $amount',
-      one: '$count offener Kursplatz, $amount',
+      other: '$count offene Plätze in Kursen oder Kursreihen, $amount',
+      one: '$count offener Platz in Kurs oder Kursreihe, $amount',
     );
     return '$_temp0';
   }
@@ -43955,6 +43955,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String rosterCharged(String person, String number, String amount) {
     return '$person: Rechnung $number ausgestellt, $amount.';
   }
+
+  @override
+  String rosterCourseCannotInvoice(String what) {
+    return 'Diese Kursreihe kann noch nicht berechnet werden. Es fehlt: $what.';
+  }
+
+  @override
+  String get rosterCourseCharge => 'Diese Kursreihe berechnen';
+
+  @override
+  String rosterCourseOpen(String course, String price) {
+    return 'Kursreihe: $course · $price offen für die ganze Kursreihe';
+  }
+
+  @override
+  String get rosterCourseOwedTitle => 'Stornierte Kursreihen, noch offen';
+
+  @override
+  String rosterCoursePaid(String course, String paid) {
+    return 'Kursreihe: $course · $paid';
+  }
+
+  @override
+  String get rosterCourseSettleLost =>
+      'Die Antwort ist nicht angekommen: Es ist nicht bekannt, ob diese Kursreihe bezahlt ist. Sie können es gefahrlos erneut versuchen, nichts wird doppelt berechnet.';
 
   @override
   String rosterOpenNoPass(String price) {

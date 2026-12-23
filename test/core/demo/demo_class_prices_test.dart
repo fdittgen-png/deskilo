@@ -69,9 +69,8 @@ void main() {
       expect((open.length, open.fold(0, (a, b) => a + b)), (3, 5300));
       router.go('/attention');
       await _settle(tester);
-      expect(find.text('3 class places open, €53.00'), findsOneWidget);
-      // and the one place in the studio's course that is still owed, in the studio's own money
-      expect(find.textContaining('£90.00'), findsOneWidget);
+      // the three places of its classes and the one of its course, whole and once, in the studio's own money
+      expect(find.text('4 class or course places open, £143.00'), findsOneWidget);
       expect(
         {
           for (final o in await container.read(
@@ -79,7 +78,7 @@ void main() {
           ))
             (o.currency, o.places, o.openMinor),
         },
-        {('EUR', 3, 5300), ('GBP', 1, 9000)},
+        {('GBP', 4, 14300)},
       );
     },
   );

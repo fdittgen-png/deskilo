@@ -120,9 +120,11 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money, String? F
   // #3635 -- today's rosters: a class under way with each state once; the door's badges resolve over them
   sessionRosterPortProvider.overrideWith((ref) {
     final clock = money(ref).clock;
-    final seed = demoSessionRosters(clock());
+    // a place is owed in the currency the business invoices in, as its courses are
+    final currency = money(ref).standaloneInvoiceCommands.currency;
+    final seed = demoSessionRosters(clock(), currency: currency);
     return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock, badgeHolder: demoDoorHolder,
-      payments: demoRosterPayments(), tellsMoney: () => ref.read(myPermissionsProvider).any(
+      payments: demoRosterPayments(currency: currency), tellsMoney: () => ref.read(myPermissionsProvider).any(
         (p) => p == WorkspacePermission.manageBilling || p == WorkspacePermission.manageServices))
       ..checkInOpens = const Duration(minutes: SettingDefaults.sessionsCheckInOpensMinutes)
       ..onClientMade = _demoClientsOf(ref).add

@@ -3292,7 +3292,7 @@ abstract class AppLocalizations {
   /// What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{{count} class place open, {amount}} other{{count} class places open, {amount}}}'**
+  /// **'{count, plural, one{{count} class or course place open, {amount}} other{{count} class or course places open, {amount}}}'**
   String attentionSettleClassPlaces(int count, String amount);
 
   /// What needs you: the line for reminders to share by hand
@@ -67979,6 +67979,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{person}: invoice {number} issued, {amount}.'**
   String rosterCharged(String person, String number, String amount);
+
+  /// the invoice of a course could not be written; what is a comma-separated list of what is missing
+  ///
+  /// In en, this message translates to:
+  /// **'This course cannot be invoiced yet. Missing: {what}.'**
+  String rosterCourseCannotInvoice(String what);
+
+  /// a button on a roster row: issue one invoice of the whole course
+  ///
+  /// In en, this message translates to:
+  /// **'Charge this course'**
+  String get rosterCourseCharge;
+
+  /// a roster row: the place belongs to a course that is owed as one amount; course is its title, price arrives formatted, with or without the words for VAT
+  ///
+  /// In en, this message translates to:
+  /// **'Course: {course} · {price} open for the whole course'**
+  String rosterCourseOpen(String course, String price);
+
+  /// heading below the people of a roster: courses somebody cancelled whose amount is still owed
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled courses, still open'**
+  String get rosterCourseOwedTitle;
+
+  /// a roster row: the place belongs to a course that is paid; course is its title, paid says what paid it (rosterPaidInvoice)
+  ///
+  /// In en, this message translates to:
+  /// **'Course: {course} · {paid}'**
+  String rosterCoursePaid(String course, String paid);
+
+  /// charging a course got no answer; the snack bar offers to try again
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive: it is not known whether this course is paid. Trying again is safe, nothing is charged twice.'**
+  String get rosterCourseSettleLost;
 
   /// a roster row: the person holds no pass and owes the class; price arrives formatted, with or without the words for VAT
   ///
