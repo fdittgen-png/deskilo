@@ -47996,7 +47996,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l\'arrivée de nouveaux.';
+      'Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés une fois par jour.';
 
   @override
   String get settingHintVatViesEvidenceDays =>

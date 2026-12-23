@@ -13,6 +13,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/money/data/supabase_invoice_queries.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -108,6 +109,13 @@ void main() {
     );
     expect(r.lines, isEmpty);
     expect(r.totalCents, 0);
+  });
+
+  test('the month of several people is refused by its code to a member who may not see the bills of others', () async {
+    await expectLater(
+      asMember.previewMonth(workspaceId: workspaceId, period: '2026-09', memberIds: [memberId]),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkn01)),
+    );
   });
 
   test('a stranger of another workspace is refused, not shown a zero', () async {

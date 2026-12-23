@@ -73763,7 +73763,7 @@ abstract class AppLocalizations {
   /// #4731 Platform setting trace.timings_retention_days: what it decides, under its name
   ///
   /// In en, this message translates to:
-  /// **'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.'**
+  /// **'How many days this installation keeps form timings. Older timings are deleted once a day.'**
   String get settingHintTraceTimingsRetentionDays;
 
   /// #2487 retention settings

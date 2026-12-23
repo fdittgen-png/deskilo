@@ -47460,7 +47460,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingHintTraceTimingsRetentionDays =>
-      'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.';
+      'How many days this installation keeps form timings. Older timings are deleted once a day.';
 
   @override
   String get settingHintVatViesEvidenceDays =>
