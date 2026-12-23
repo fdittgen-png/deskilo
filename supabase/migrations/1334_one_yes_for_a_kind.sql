@@ -170,4 +170,4 @@ $function$;
 revoke execute on function public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text) from public, anon;
 grant execute on function public.apply_business_kind_v1(uuid, uuid, text, text, integer, text, jsonb, jsonb, text) to authenticated;
 
-select public.set_deskilo_schema_version(1333);
+select public.set_deskilo_schema_version(1334);
