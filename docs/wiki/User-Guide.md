@@ -5071,7 +5071,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 1. Open **Master data** and tap **Passes and memberships**.
 2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
-3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month). The numbers start filled in: a pass as your last one, or 10 sessions and 180 days; a trial or a single session 1 session and 30 days. A number you typed stays when you change the kind.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month). The numbers start filled in: a pass like the first one on sale, by name, or 10 sessions and 180 days; a trial or a single session 1 session and 30 days. A number you typed stays when you change the kind.
 4. Fill in its **Price**, VAT included; the amount without VAT stands under it. Choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
 
 **Good to know**

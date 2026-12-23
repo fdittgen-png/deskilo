@@ -5071,7 +5071,7 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 
 1. Öffnen Sie **Stammdaten** und tippen Sie auf **Karten und Mitgliedschaften**.
 2. Tippen Sie auf **Produkt hinzufügen** und wählen Sie die Art: **Mehrfachkarte**, **Probestunde**, **Einzeltermin** oder **Mitgliedschaft**.
-3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat). Die Zahlen sind schon ausgefüllt: eine Karte wie Ihre letzte, sonst 10 Termine und 180 Tage; eine Probestunde oder ein Einzeltermin 1 Termin und 30 Tage. Eine Zahl, die Sie eingegeben haben, bleibt, wenn Sie die Art ändern.
+3. Geben Sie ihm einen Namen und was es enthält: für eine Karte oder eine Probestunde die **Termine** und wie viele Tage es ab der Aktivierung **gültig** ist; für eine Mitgliedschaft die **Erlaubten Termine** (unbegrenzt, pro Woche oder pro Monat). Die Zahlen sind schon ausgefüllt: eine Karte wie die nach Namen erste im Verkauf, sonst 10 Termine und 180 Tage; eine Probestunde oder ein Einzeltermin 1 Termin und 30 Tage. Eine Zahl, die Sie eingegeben haben, bleibt, wenn Sie die Art ändern.
 4. Tragen Sie den **Preis** mit MwSt. ein; der Betrag ohne MwSt. steht darunter. Wählen Sie die **Abgedeckten Leistungskategorien** (keine: jede Terminleistung) und, wenn die Kasse es verkauft, den Artikel, als den es **An der Kasse verkauft** wird. Speichern Sie.
 
 **Gut zu wissen**
