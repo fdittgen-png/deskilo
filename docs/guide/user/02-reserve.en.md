@@ -240,7 +240,7 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Steps**
 
 1. Read the summary: the workspace, level, desk and place, who the booking is for, the day, the hours and the repetition.
-2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length.
+2. Adjust the period. Under half-days, tap **Morning**, **Afternoon** or **Full day**. On a time grid, set **From** and **Until**; on a minute grid a slider named **Duration** sets the length. When you move **From**, the length stays and **Until** moves with it, up to the next booking or the end of the day.
 3. Open **More options** to repeat the booking.
 4. Optionally add the place to your favourites with the heart, or rate it with the stars.
 5. Tap **Reserve**.
@@ -248,6 +248,8 @@ You tapped a free place and the sheet opens. It shows what you are about to book
 **Good to know**
 
 - If the chosen period is not allowed, a line in red under the period says why and **Reserve** stays greyed out.
+- Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.
+- Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.
 - If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.
 - Administrators see **Book for** and, for blocking a place, **Manage resource**.
 - When the chosen period includes this moment, a switch **Check in right away** appears, off by default.
@@ -368,7 +370,7 @@ You tried to book and the app said no, or you wonder what is allowed. Your owner
 | Limits | A booking has a longest horizon (**Too far ahead**, 90 days by default), a shortest and a longest length (**Too short**, **Too long**) and ends on the day it starts. |
 | One place at a time | By default you may hold one booking in a given period: **You already have a booking in that period**. An administrator may allow you more. |
 | Reservation limit | **Reservation limit reached** when you hold the most open bookings you are allowed. |
-| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. |
+| Days in your plan | When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. The booking sheet says which before you tap **Reserve**. |
 
 **Steps**
 

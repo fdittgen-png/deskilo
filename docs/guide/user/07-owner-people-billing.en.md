@@ -285,13 +285,13 @@ You agreed a price with a member that differs from your tariff, and you want it 
 **Steps**
 
 1. Open the member page, go to **Billing** and tap **Price negotiation**.
-2. Fill only what differs: **Occupation**, **Monthly fee**, **Overage per half-day**, **Discount on supplements**, or a unit price under **Services and packages**.
+2. Read the table: the first row is the **Monthly fee**, with what the member pays now and the new price beside it. **Add a service** brings a row for a service or a package, and **Add** one for **Overage per half-day** or **Discount on supplements**. Change only the prices that differ; **Occupation** stands above the table.
 3. Add a **Note** if useful.
 4. Tap **Propose for validation**.
 
 **Good to know**
 
-- A field left empty keeps the tariff.
+- A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.
 - The deal waits for validation before it applies, as described in [Validation rules](help:user.validation.overview).
 - While a proposed price waits, the member's prices say what was proposed, since when and **Waiting for:** with the names. **Withdraw** takes your own proposal back. If you are the owner and nobody else can decide, **Decide it yourself** settles it, and it is recorded.
 - Once active, the member sees it on their money page, with **Who can see this**. People who may only view negotiations see it as **Read only**.
@@ -436,6 +436,7 @@ You want to add a block of days to your price list.
 
 - The package is for sale as soon as it appears, switched on.
 - Where the carnets feature is on, a **Carnets** table sits below. Tap a carnet to correct it, or add one in the same way.
+- To sell a carnet, open the member's page and tap **Sell a carnet**. Choose it from the list, which shows its price with VAT and how long it is valid; the button names the amount before you tap it.
 
 **See also:** [Day packages](help:user.money.billing.packages)
 
@@ -497,7 +498,7 @@ You sell something that is not a seat: a locker, printing, coffee. You list it o
 
 - A service is never deleted, only deactivated, because invoices refer to it.
 - A service that comes from a stock shows how many are left, or **Out of stock**.
-- To record one for a member, use **Add a service** on their page.
+- To record one for a member, use **Add a service** on their page. Choose the service and the quantity; the button names the amount. The month is the current one; **Another month** lets you go back.
 - **Show on our public page**: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.
 - **Terms for comparison**: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at **Not stated** shows the service on its own, never ranked.
 
