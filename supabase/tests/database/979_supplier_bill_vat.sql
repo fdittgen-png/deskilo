@@ -347,7 +347,7 @@ do $s$ begin perform pg_temp.pay(pg_temp.k('m'), 6000, '2022-12-01', '2022-12-01
 select is(pg_temp.both('2022-10-01', '2022-12-31') || ' ' || pg_temp.books('2022-10-01', '2022-12-31', 'vat_pending'), '1000 1000 0', 'M: the rest paid, the tax of what was paid is deducted');
 
 -- N. The internal readings answer nobody directly.
-select is((select count(*)::int from unnest(array['purchase_day', 'purchase_tax_lines', 'purchase_tax_points', 'invoice_payment_numbers', 'purchase_tax_follows_rate', 'vat_input_amounts']) n
+select is((select count(*)::int from unnest(array['purchase_day', 'purchase_tax_lines', 'purchase_tax_points', 'invoice_payment_numbers', 'purchase_tax_off_rate', 'purchase_check_rates', 'vat_input_amounts']) n
             join pg_proc p on p.proname = n and p.pronamespace = 'public'::regnamespace where has_function_privilege('authenticated', p.oid, 'execute') or has_function_privilege('anon', p.oid, 'execute')), 0,
   'N: no signed-in person calls an internal reading');
 select ok(not has_function_privilege('anon', 'public.qualify_purchase_tax_v1(uuid, uuid, uuid, jsonb, date)', 'execute') and not has_function_privilege('anon', 'public.vat_input_left_out_v1(uuid, date, date)', 'execute'), 'N: nor does anybody signed out call the two commands');
