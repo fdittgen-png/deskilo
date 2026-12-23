@@ -74,6 +74,7 @@ const Map<String, String> _trueInvoices = {
   'invoice_followup_actions.dart': 'reminders and payments: works on the true invoice',
   'invoice_email_actions.dart': 'an e-mail',
   'screens/money_member_documents.dart': 'a printed document of a member',
+  'invoicing/invoice_payment_sheet.dart': 'what is still due on the invoice being paid; it shows no name',
   'invoicing/reminder_queue_screen.dart': 'the letters of the queue; its list is drawn from the receivables',
   'invoicing/reminder_queue_mail.dart': 'the e-mails of the queue',
   'widgets/template_live_data.dart': 'the printed example of a template',

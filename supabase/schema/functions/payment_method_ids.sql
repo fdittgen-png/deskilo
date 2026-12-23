@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.payment_method_ids()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select array['bank_transfer', 'cash', 'paypal', 'twint', 'card', 'other', 'wero', 'lydia', 'wise'];
+  select array['bank_transfer', 'cash', 'paypal', 'twint', 'card', 'other', 'wero', 'lydia', 'wise', 'cheque'];
 $function$

@@ -159,6 +159,28 @@ int demoKeptCredit(DemoMoney m, String invoiceId, {bool Function(DateTime at)? b
     .where((e) => m.creditsMade[e.id]?.invoiceId == invoiceId && (before == null || before(e.createdAt)))
     .fold(0, (sum, e) => sum + e.amountCents);
 
+/// What of credit note [note] its invoice used up before the rest of that invoice was written off under [match], as
+/// `credit_note_used_up_cents`: the invoice takes its credit notes among [documents] first, the oldest first, each with
+/// what [openOf] says was not paid back on it. Only what is beyond the invoice is still a credit.
+int demoCreditUsedUp(
+  Invoice note, {
+  required Iterable<Invoice> documents,
+  required InvoiceMatch? match,
+  required int Function(Invoice note) openOf,
+}) {
+  if (match == null || match.pending || match.writeoffAt == null) return 0;
+  final credited = documents.where((i) => i.id == note.creditOfInvoiceId).firstOrNull;
+  if (credited == null || note.totalCents >= 0) return 0;
+  bool isOlder(Invoice c) => switch (c.issuedAt.compareTo(note.issuedAt)) {
+    0 => c.id.compareTo(note.id) < 0,
+    final order => order < 0,
+  };
+  final older = documents
+      .where((c) => c.creditOfInvoiceId == credited.id && c.currency == note.currency && c.totalCents < 0 && isOlder(c))
+      .fold(0, (sum, c) => sum + openOf(c));
+  return min(openOf(note), max(0, credited.totalCents - match.paidCents - older));
+}
+
 /// What the customer's statement and account keep of [document] under [match], as `customer_statement_items` and
 /// `member_account` do: an invoice what its payments did not cover, also once it is settled (its credit note, below
 /// zero, covers that), with [kept] of them a credit on the account; a credit note what was not paid back, below zero;

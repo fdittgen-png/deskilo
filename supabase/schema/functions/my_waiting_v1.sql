@@ -48,9 +48,12 @@ begin
                and public.booking_event_visible(e.workspace_id, e.reservation_id)
                and (exists (select 1 from public.request_deciders(e) d where d.member_id = me.id)
                     or public.request_decided_alone(e, me.id)
-                    -- the owner decides what they did to somebody else where the rule of the business lets them
-                    or (me.is_owner and e.actor_member_id = me.id and e.subject_member_id <> me.id
+                    -- the owner decides their own where the rule of the business lets them; what is about themselves not
+                    -- where the rule asks one person after another, and never through an assistant
+                    or (me.is_owner and e.actor_member_id = me.id
                         and coalesce((select vp.owner_may_self_validate
+                                         and (e.subject_member_id <> me.id
+                                              or (not coalesce(vp.sequential, false) and not public.mcp_is_delegated()))
                                         from public.effective_validation_policy(e.workspace_id, e.type) vp), false)))
              group by 1, 2) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
