@@ -149,9 +149,11 @@ conflict "select public.request_refund_v1('$jul', '$ra', 'another note');"
 pia=$(uid); pcn=$(uid); pa=$(uid); pb=$(uid)
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
-                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at)
+                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at,
+                             service_date, due_on, site_id)
 select x.id::uuid, '$ws', '$member', i.id, x.number, 'Parts', '[]', x.cents, 'EUR', 'Client', 'Invoice twice', 'Owner', 'sig', 'full',
-       'standalone', x.credits::uuid, now() - x.age
+       'standalone', x.credits::uuid, now() - x.age, current_date - 2, current_date + 10,
+       (select s.id from public.sites s where s.workspace_id = '$ws' and s.is_default)
   from public.members i, (values ('$pia', 'P-1', 1000, null, interval '2 days'), ('$pcn', 'P-2', -1000, '$pia', interval '1 day')) x(id, number, cents, credits, age)
  where i.workspace_id = '$ws' and i.user_id = '$owner';
 insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution) values ('$ws', '$pia', 1000, 'exact');
@@ -171,9 +173,11 @@ direct_race() { # NAME CREDIT_NOTE_CENTS LIMIT REFUSAL
 delete from public.validation_policies where workspace_id = '$ws';
 insert into public.validation_policies (workspace_id, event_type, required_count, min_amount_cents) values ('$ws', 'refund', 1, $3);
 insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
-                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at)
+                             workspace_name, issuer_name, signature, kind, source, credit_of_invoice_id, issued_at,
+                             service_date, due_on, site_id)
 select x.id::uuid, '$ws', '$member', i.id, x.number, 'Direct', '[]', x.cents, 'EUR', 'Client', 'Invoice twice', 'Owner', 'sig', 'full',
-       'standalone', x.credits::uuid, now() - x.age
+       'standalone', x.credits::uuid, now() - x.age, current_date - 2, current_date + 10,
+       (select s.id from public.sites s where s.workspace_id = '$ws' and s.is_default)
   from public.members i, (values ('$di', '$1-1', 5000, null, interval '2 days'), ('$dc', '$1-2', -$2, '$di', interval '1 day')) x(id, number, cents, credits, age)
  where i.workspace_id = '$ws' and i.user_id = '$owner';
 insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution) values ('$ws', '$di', 5000, 'exact');
