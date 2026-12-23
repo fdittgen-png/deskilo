@@ -62,7 +62,7 @@ Future<void> showPriceNegotiationSheet(
     context,
     domain: 'money',
     message: 'propose price negotiation failed',
-    errorText: l10n.workspaceGenericError,
+    errorText: l10n.negotiationNotProposed,
     action: () => ref.read(commercialTermsProvider).proposePriceNegotiation(
           memberId: member.id,
           feeCents: deal.feeCents,

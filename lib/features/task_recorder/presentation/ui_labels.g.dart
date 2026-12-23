@@ -3215,6 +3215,7 @@ Map<String, _Getter> _part5() => {
   'myReservationsStatusReleased': (l) => l.myReservationsStatusReleased,
   'myReservationsTabUpcoming': (l) => l.myReservationsTabUpcoming,
   'negotiationDiscount': (l) => l.negotiationDiscount,
+  'negotiationNotProposed': (l) => l.negotiationNotProposed,
   'negotiationOccupation': (l) => l.negotiationOccupation,
   'negotiationPending': (l) => l.negotiationPending,
   'newMemberDefaultsTitle': (l) => l.newMemberDefaultsTitle,

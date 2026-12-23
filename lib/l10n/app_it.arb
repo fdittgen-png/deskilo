@@ -17959,6 +17959,7 @@
   "negotiationItemsHint": "Un prezzo unitario per questo membro; vuoto mantiene il catalogo.",
   "negotiationKeepCurrent": "Mantieni attuale",
   "negotiationMineColumn": "Le mie",
+  "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
   "negotiationOccupation": "Occupazione",
   "negotiationOccupationHint": "La quota di giorni di apertura inclusa ogni mese; applicata al membro una volta convalidata.",
   "negotiationOnTariff": "È alla tariffa dello spazio.",

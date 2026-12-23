@@ -50396,6 +50396,12 @@ abstract class AppLocalizations {
   /// **'Mine'**
   String get negotiationMineColumn;
 
+  /// Shown as a message when a proposed price could not be sent (money).
+  ///
+  /// In en, this message translates to:
+  /// **'The proposal was not sent. What was agreed before still applies.'**
+  String get negotiationNotProposed;
+
   /// Shown as a text in negotiation card (money), and 1 other place.
   ///
   /// In en, this message translates to:

@@ -32623,6 +32623,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get negotiationMineColumn => 'Meine';
 
   @override
+  String get negotiationNotProposed =>
+      'Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.';
+
+  @override
   String get negotiationOccupation => 'Auslastung';
 
   @override

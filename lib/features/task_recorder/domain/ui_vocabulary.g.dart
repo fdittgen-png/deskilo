@@ -16628,6 +16628,7 @@ const Set<String> uiLabelKeys = {
   'negotiationItemsHint',
   'negotiationKeepCurrent',
   'negotiationMineColumn',
+  'negotiationNotProposed',
   'negotiationOccupation',
   'negotiationOccupationHint',
   'negotiationOnTariff',

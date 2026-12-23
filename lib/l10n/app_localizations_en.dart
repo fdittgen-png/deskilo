@@ -32292,6 +32292,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get negotiationMineColumn => 'Mine';
 
   @override
+  String get negotiationNotProposed =>
+      'The proposal was not sent. What was agreed before still applies.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override

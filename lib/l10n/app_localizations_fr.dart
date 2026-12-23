@@ -32673,6 +32673,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get negotiationMineColumn => 'Les miennes';
 
   @override
+  String get negotiationNotProposed =>
+      'La proposition n\'a pas été envoyée. Ce qui était convenu reste valable.';
+
+  @override
   String get negotiationOccupation => 'Occupation';
 
   @override

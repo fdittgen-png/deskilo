@@ -42787,6 +42787,10 @@
   "@negotiationMineColumn": {
     "description": "Shown as a text in negotiation card (money)."
   },
+  "negotiationNotProposed": "The proposal was not sent. What was agreed before still applies.",
+  "@negotiationNotProposed": {
+    "description": "Shown as a message when a proposed price could not be sent (money)."
+  },
   "negotiationOccupation": "Occupation",
   "@negotiationOccupation": {
     "description": "Shown as a text in negotiation card (money), and 1 other place."

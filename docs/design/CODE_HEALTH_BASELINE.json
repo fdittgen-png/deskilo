@@ -315,8 +315,6 @@
 
       "lib/features/money/presentation/widgets/invoice_template_editor_actions.dart": 2,
 
-      "lib/features/money/presentation/widgets/negotiation_card.dart": 1,
-
       "lib/features/money/presentation/widgets/payment_terms_card.dart": 1,
 
       "lib/features/money/presentation/widgets/register_payment_sheet.dart": 1,
