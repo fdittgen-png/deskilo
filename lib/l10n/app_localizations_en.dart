@@ -62443,12 +62443,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepOpen => 'open now';
 
   @override
-  String wizardStepOpensAfter(int number) {
+  String wizardStepOpensAfter(String number) {
     return 'opens after step $number';
   }
 
   @override
-  String wizardStepPlace(String step, int number, int total) {
+  String wizardStepPlace(String step, String number, String total) {
     return '$step, step $number of $total';
   }
 

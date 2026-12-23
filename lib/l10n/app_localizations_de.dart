@@ -63130,12 +63130,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardStepOpen => 'jetzt geöffnet';
 
   @override
-  String wizardStepOpensAfter(int number) {
+  String wizardStepOpensAfter(String number) {
     return 'öffnet sich nach Schritt $number';
   }
 
   @override
-  String wizardStepPlace(String step, int number, int total) {
+  String wizardStepPlace(String step, String number, String total) {
     return '$step, Schritt $number von $total';
   }
 

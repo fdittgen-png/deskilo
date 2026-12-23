@@ -615,7 +615,7 @@ void main() {
     final yesterday = kTestNow.subtract(const Duration(days: 1));
 
     /// What the button in the bar says when it is read out or pointed at.
-    String bellWords(WidgetTester tester) => tester.widget<IconButton>(find.byKey(bell)).tooltip!;
+    String bellWords(WidgetTester tester) => tester.getSemantics(find.byKey(bell)).tooltip;
 
     testWidgets('to decide, waiting for others, the feed, then the links and the filters', (tester) async {
       await pumpEvents(tester, seed: [booked, forAna, forMe], otherMembers: [adminMember('member-2')]);
@@ -672,9 +672,9 @@ void main() {
       expect(find.text('Filter'), findsOneWidget);
       await openAlertFilters(tester);
       await tester.tap(find.byKey(const ValueKey('notif-cat-money')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('notes-filter-unread')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Filter (2)'), findsOneWidget);
     });
 
@@ -682,10 +682,10 @@ void main() {
       await pumpEvents(tester, seed: [booked, forMe]);
       await openAlertFilters(tester);
       await tester.tap(find.byKey(const ValueKey('notif-cat-money')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Accept'), findsNothing);
       await tester.tap(find.text('1 more to decide, hidden by the filter. Show all'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Accept'), findsOneWidget);
     });
 
@@ -693,7 +693,7 @@ void main() {
       await pumpEvents(tester, seed: [booked, forMe]);
       await openAlertFilters(tester);
       await tester.tap(find.byKey(const ValueKey('notes-filter-unread')));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Accept'), findsOneWidget);
     });
   });

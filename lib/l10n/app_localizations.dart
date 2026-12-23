@@ -97569,17 +97569,17 @@ abstract class AppLocalizations {
   /// **'open now'**
   String get wizardStepOpen;
 
-  /// Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it.
+  /// Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it. The number arrives formatted: a place in the row, not a count.
   ///
   /// In en, this message translates to:
   /// **'opens after step {number}'**
-  String wizardStepOpensAfter(int number);
+  String wizardStepOpensAfter(String number);
 
-  /// Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma.
+  /// Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma. Both numbers arrive formatted: places in the row, not counts.
   ///
   /// In en, this message translates to:
   /// **'{step}, step {number} of {total}'**
-  String wizardStepPlace(String step, int number, int total);
+  String wizardStepPlace(String step, String number, String total);
 
   /// Shown as a text in wizard context (money).
   ///

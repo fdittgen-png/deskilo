@@ -63035,12 +63035,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardStepOpen => 'aperto ora';
 
   @override
-  String wizardStepOpensAfter(int number) {
+  String wizardStepOpensAfter(String number) {
     return 'si apre dopo il passaggio $number';
   }
 
   @override
-  String wizardStepPlace(String step, int number, int total) {
+  String wizardStepPlace(String step, String number, String total) {
     return '$step, passaggio $number di $total';
   }
 

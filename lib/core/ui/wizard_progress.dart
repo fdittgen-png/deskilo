@@ -24,14 +24,14 @@ class WizardProgress extends StatelessWidget {
     // What a screen reader says of a step, in one sentence: its name, its place, and its state in words. A closed step
     // names the step before it: with that one done it is open for certain, whatever the caller asks of the others.
     String spoken(int i) => [
-      l10n.wizardStepPlace(steps[i].label, i + 1, steps.length),
+      l10n.wizardStepPlace(steps[i].label, '${i + 1}', '${steps.length}'),
       if (i == index)
         l10n.wizardStepOpen
       else
         ...switch (states[i]) {
           WizardStepState.completed => [l10n.wizardStepCompleted],
           WizardStepState.skipped => [l10n.wizardStepSkipped],
-          WizardStepState.unavailable => [l10n.wizardStepOpensAfter(i)],
+          WizardStepState.unavailable => [l10n.wizardStepOpensAfter('$i')],
           WizardStepState.available => const <String>[],
         },
     ].join(', ');

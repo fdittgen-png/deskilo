@@ -9,9 +9,8 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../directory/presentation/messenger/space_inquiries_screen.dart';
 import '../../../directory/providers/messenger_providers.dart';
-import '../../../events/presentation/attention_words.dart';
 import '../../../events/presentation/screens/events_screen.dart';
-import '../../../events/providers/attention_providers.dart';
+import '../../../events/presentation/widgets/alerts_header.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/application_requests_entry.dart';
@@ -95,7 +94,7 @@ class InboxFace extends ConsumerWidget {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _AlertsHeader(),
+        _AlertsTitle(),
         Expanded(child: EventsScreen(links: _doors)),
       ],
     );
@@ -105,37 +104,15 @@ class InboxFace extends ConsumerWidget {
 /// The ways out of this page: the messenger and the requests addressed to this workspace. They stand after the alerts.
 const _doors = <Widget>[_MessengerDoor(), ApplicationRequestsEntry(compact: false), SpaceInquiriesEntry()];
 
-/// The face's title, with the number the button in the bar shows and what it is made of.
-class _AlertsHeader extends ConsumerWidget {
-  const _AlertsHeader();
+/// The face's title: "Alerts" beside the messages, "Events" where there are none.
+class _AlertsTitle extends ConsumerWidget {
+  const _AlertsTitle();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    final attention = ref.watch(shownAttentionProvider);
-    final total = attention.total;
-    final label = features.contains(WorkspaceFeature.messagesHub)
-        ? (l10n.inboxAlertsTab)
-        : (l10n.tabEvents);
-    return Padding(
-      key: const ValueKey('inbox-tab-alerts'),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-      child: Wrap(
-        spacing: AppSpacing.sm,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(label, style: Theme.of(context).textTheme.titleSmall),
-          if (total > 0) ...[
-            Badge.count(count: total, maxCount: 99),
-            Text(
-              attentionWords(l10n, attention),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ],
-      ),
-    );
+    final hub = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.messagesHub);
+    return AlertsHeader(key: const ValueKey('inbox-tab-alerts'), title: hub ? l10n.inboxAlertsTab : l10n.tabEvents);
   }
 }
 

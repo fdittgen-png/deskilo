@@ -81566,25 +81566,25 @@
   },
   "wizardStepOpensAfter": "opens after step {number}",
   "@wizardStepOpensAfter": {
-    "description": "Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it.",
+    "description": "Said by a screen reader after the name and the place of a step of a wizard that is still closed: which step opens it. The number arrives formatted: a place in the row, not a count.",
     "placeholders": {
       "number": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
   "wizardStepPlace": "{step}, step {number} of {total}",
   "@wizardStepPlace": {
-    "description": "Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma.",
+    "description": "Said by a screen reader for a step of a wizard: its name and its place in the row. Words on its state may follow after a comma. Both numbers arrive formatted: places in the row, not counts.",
     "placeholders": {
       "step": {
         "type": "String"
       },
       "number": {
-        "type": "int"
+        "type": "String"
       },
       "total": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Where no notifications come through, the line speaks of the device in hand and offers "Allow" only while asking can
+// still change something.
 import 'package:deskilo/core/browser/browser_notices.dart';
 import 'package:deskilo/core/notifications/browser_notification_service.dart';
 import 'package:deskilo/core/notifications/notice_device.dart';

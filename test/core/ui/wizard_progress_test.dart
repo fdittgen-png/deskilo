@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A step of a wizard is one stop for a screen reader and one sentence: its name, its place and its state.
 import 'package:deskilo/core/ui/wizard_progress.dart';
 import 'package:deskilo/core/ui/wizard_scaffold.dart';
 import 'package:flutter/material.dart';

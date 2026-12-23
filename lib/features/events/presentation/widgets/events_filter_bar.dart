@@ -76,11 +76,11 @@ Widget? eventOutcomeMark(BuildContext context, EventStatus status) {
 
 /// The one button in front of the chips. It says how many of them are on, so a filter set days ago is not forgotten.
 class _FilterToggle extends StatelessWidget {
-  const _FilterToggle({required this.chosen, required this.open, required this.onPressed});
+  const _FilterToggle({required this.chosen, required this.open, required this.toggle});
 
   final int chosen;
   final bool open;
-  final VoidCallback onPressed;
+  final VoidCallback toggle;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
@@ -88,7 +88,7 @@ class _FilterToggle extends StatelessWidget {
       expanded: open,
       child: TextButton.icon(
         key: const ValueKey('events-filter-toggle'),
-        onPressed: onPressed,
+        onPressed: toggle,
         icon: Icon(open ? Icons.expand_more : Icons.filter_list),
         label: Text(context.l10n.eventsFilterButton(chosen)),
       ),
@@ -121,7 +121,7 @@ class _EventsFilterColumnState extends State<EventsFilterColumn> {
           child: _FilterToggle(
             chosen: widget.facts.chosenFilters,
             open: _open,
-            onPressed: () => setState(() => _open = !_open),
+            toggle: () => setState(() => _open = !_open),
           ),
         ),
         if (_open) _EventsFilterLines.of(widget.facts),
@@ -170,7 +170,7 @@ class _EventsFilterLineState extends State<EventsFilterLine> {
                 _FilterToggle(
                   chosen: facts.chosenFilters,
                   open: _open,
-                  onPressed: () => setState(() => _open = !_open),
+                  toggle: () => setState(() => _open = !_open),
                 ),
               Expanded(child: EdgeFadeScroll(child: Row(children: widget.links))),
             ],
