@@ -49,7 +49,7 @@ select ok(public.feature_effective(pg_temp.u(11), 'customerQuotes') and not publ
   'before: quotes work without the invoices without a month');
 select ok(not public.feature_effective(pg_temp.u(13), 'multiSite'), 'before: the sites are hidden with the places');
 
--- the three statements of 1325_kind_first_day.sql, word for word
+-- the three statements of 1326_kind_first_day.sql, word for word
 update public.workspaces w
    set feature_flags = coalesce(w.feature_flags, '{}'::jsonb) || '{"standaloneInvoicing": true}'::jsonb
  where public.feature_effective(w.id, 'customerQuotes') and not public.feature_effective(w.id, 'standaloneInvoicing');
