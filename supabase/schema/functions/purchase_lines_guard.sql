@@ -20,7 +20,7 @@ begin
        and to_jsonb(old) - v_open = to_jsonb(new) - v_open then
       return new;
     end if;
-    raise exception 'the lines of a submitted purchase are frozen';
+    perform public.refuse('DKD01', jsonb_build_object('state', v_state), 'the lines of a submitted purchase are frozen');
   end if;
   return coalesce(new, old);
 end;

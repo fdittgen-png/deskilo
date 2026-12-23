@@ -22,6 +22,8 @@ declare
   v_after jsonb;
   v_seen int[] := '{}';
   v_event uuid;
+  v_gross bigint;
+  v_rule text;
 begin
   v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
     'you may not state the tax of a purchase', 'purchases are switched off in this space');
@@ -44,6 +46,19 @@ begin
   end if;
   if d.state <> 'approved' then
     perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'the tax is stated here once the bill is approved');
+  end if;
+  -- the gate of the approval: whoever typed or sent the document leaves its tax to a second person while there is one
+  if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
+    select coalesce(sum(x.gross_cents), 0)::bigint into v_gross from public.purchase_lines x where x.purchase_id = d.id;
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person must state the tax of a purchase you submitted');
+    end if;
+  end if;
+  if p_original_date > public.workspace_today(p_workspace_id) then
+    perform public.refuse('DKG11', '{"field": "original_date", "reason": "in_future"}'::jsonb,
+      'the date of a document is not after today');
   end if;
   if p_original_date is not null and d.original_date is not null and p_original_date <> d.original_date then
     perform public.refuse('DKG11', '{"field": "original_date", "reason": "already_stated"}'::jsonb,
@@ -75,6 +90,10 @@ begin
       perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.tax_rate_percent', 'reason', 'missing'),
         'a taxed line needs its rate');
     end if;
+    if public.purchase_tax_off_rate(l.gross_cents, v_rate, v_tax) then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.tax_cents', 'line_no', l.line_no, 'reason', 'not_the_rate'),
+        'the tax of a line does not follow from its rate');
+    end if;
     if v_rec is null or v_rec < 0 or v_rec > v_tax then
       perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.recoverable_tax_cents', 'reason', 'out_of_range'),
         'the deductible tax lies between 0 and the tax');
@@ -87,10 +106,6 @@ begin
         recoverable_tax_cents = v_rec, nonrecoverable_tax_cents = v_tax - v_rec, is_service = v_service
      where id = l.id;
   end loop;
-  if not public.purchase_tax_follows_rate(d.id) then
-    perform public.refuse('DKG11', '{"field": "tax_cents", "reason": "not_the_rate"}'::jsonb,
-      'the tax amounts do not follow from the rate');
-  end if;
   if d.original_date is null and p_original_date is not null then
     update public.purchase_documents set original_date = p_original_date where id = d.id;
   end if;
@@ -103,6 +118,9 @@ begin
     jsonb_build_object('purchase_id', d.id, 'reference', d.original_reference, 'currency', d.currency,
       'before', jsonb_build_object('original_date', d.original_date, 'lines', v_before),
       'after', jsonb_build_object('original_date', coalesce(d.original_date, p_original_date), 'lines', v_after)));
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'bill_tax_stated', v_gross, d.currency, d.id);
+  end if;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'qualify_tax', v_digest,
     jsonb_build_object('purchase_id', d.id, 'event_id', v_event,
                        'original_date', coalesce(d.original_date, p_original_date), 'lines', v_after));

@@ -35,9 +35,13 @@ AS $function$
       from (select distinct docs.country from docs) c
       cross join lateral public.vat_tax_point_policy(c.country) p
   ), taxed as (
-    select l.*, bool_or(l.recoverable_tax_cents is null) over (partition by l.purchase_id) as unshared
+    -- one line that cannot be counted keeps the whole document out, as an entry of the books is whole or not at all
+    select l.*, bool_or(coalesce(l.tax_rate_percent, 0) <= 0) over w as unrated,
+           bool_or(l.recoverable_tax_cents is null) over w as unshared,
+           bool_or(coalesce(public.purchase_tax_off_rate(l.gross_cents, l.tax_rate_percent, l.tax_cents), false)) over w as off_rate
       from public.purchase_lines l
      where l.workspace_id = p_workspace_id and l.tax_cents > 0
+    window w as (partition by l.purchase_id)
   )
   select docs.id, t.id, docs.day, docs.dated, trim_scale(t.tax_rate_percent),
          case when t.recognition_kind = 'asset' then 'asset' else 'S' end,
@@ -45,8 +49,9 @@ AS $function$
          docs.sign * round(t.net_cents * docs.factor)::bigint,
          docs.sign * round(t.recoverable_tax_cents * docs.factor)::bigint,
          t.is_service and policies.standard is not distinct from 'receipt',
-         case when coalesce(t.tax_rate_percent, 0) <= 0 then 'no_rate'
+         case when t.unrated then 'no_rate'
               when t.unshared then 'no_share'
+              when t.off_rate then 'tax_not_rate'
               when docs.factor is null then 'no_exchange_rate' end
     from docs
     join taxed t on t.purchase_id = docs.id

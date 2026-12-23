@@ -17,7 +17,8 @@
 --
 -- A document that a confirmed expense carries stays with the expense: its tax is counted there, once.
 --
--- Refusals: DKG11 (a field, named), DKG30 (a request id used for another request), DKN01 (no right), DKD01 (not approved).
+-- Refusals: DKG11 (a field, named), DKG30 (a request id used for another request), DKN01 (no right), DKD01 (not approved),
+-- DKX11 (one's own bill, while a second person can state its tax).
 
 -- ── the bought service ──────────────────────────────────────────────────────
 -- audience: all row readers (whether the line is a service, read by whoever reads the line)
@@ -69,10 +70,34 @@ returns date language sql stable set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.purchase_day(public.purchase_documents, text) from public, anon, authenticated;
 
+-- Whether a tax is more than one cent away from what the rate gives: a supplier rounds in a way of its own.
+create or replace function public.purchase_tax_off_rate(p_gross bigint, p_rate numeric, p_tax bigint)
+returns boolean language sql immutable set search_path to 'public' as $function$
+  select abs(p_tax - (p_gross - public.vat_split_net(p_gross, p_rate))) > 1;
+$function$;
+revoke execute on function public.purchase_tax_off_rate(bigint, numeric, bigint) from public, anon, authenticated;
+
+-- Refuses a supplier's document with a line whose tax does not follow from its rate, naming the first such line. A line
+-- without a rate says nothing here: it is stated later.
+create or replace function public.purchase_check_rates(p_purchase_id uuid)
+returns void language plpgsql stable security definer set search_path to 'public' as $function$
+declare
+  v_line int;
+begin
+  select min(l.line_no) into v_line from public.purchase_lines l
+   where l.purchase_id = p_purchase_id and public.purchase_tax_off_rate(l.gross_cents, l.tax_rate_percent, l.tax_cents);
+  if v_line is not null then
+    perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].tax_cents', v_line - 1), 'line_no', v_line,
+      'reason', 'not_the_rate'), 'the tax of a line does not follow from its rate');
+  end if;
+end;
+$function$;
+revoke execute on function public.purchase_check_rates(uuid) from public, anon, authenticated;
+
 -- The taxed lines of the approved bills and credit notes of [p_workspace_id] that no expense carries. tax_cents is what
 -- the document says, in its currency; net_cents and deductible_cents are in the currency of the business at the rate
--- recorded with the document. All three are negative on a credit note. reason is empty for a line the return counts; a
--- bill with one line of no stated share is out as a whole, as in the books. waits: the tax comes due with the money.
+-- recorded with the document. All three are negative on a credit note. reason is empty for a bill the return counts.
+-- waits: the tax comes due with the money.
 create or replace function public.purchase_tax_lines(p_workspace_id uuid)
 returns table(purchase_id uuid, line_id uuid, day date, dated boolean, percent numeric, category text,
               tax_cents bigint, net_cents bigint, deductible_cents bigint, waits boolean, reason text)
@@ -106,9 +131,13 @@ language sql stable security definer set search_path to 'public' as $function$
       from (select distinct docs.country from docs) c
       cross join lateral public.vat_tax_point_policy(c.country) p
   ), taxed as (
-    select l.*, bool_or(l.recoverable_tax_cents is null) over (partition by l.purchase_id) as unshared
+    -- one line that cannot be counted keeps the whole document out, as an entry of the books is whole or not at all
+    select l.*, bool_or(coalesce(l.tax_rate_percent, 0) <= 0) over w as unrated,
+           bool_or(l.recoverable_tax_cents is null) over w as unshared,
+           bool_or(coalesce(public.purchase_tax_off_rate(l.gross_cents, l.tax_rate_percent, l.tax_cents), false)) over w as off_rate
       from public.purchase_lines l
      where l.workspace_id = p_workspace_id and l.tax_cents > 0
+    window w as (partition by l.purchase_id)
   )
   select docs.id, t.id, docs.day, docs.dated, trim_scale(t.tax_rate_percent),
          case when t.recognition_kind = 'asset' then 'asset' else 'S' end,
@@ -116,8 +145,9 @@ language sql stable security definer set search_path to 'public' as $function$
          docs.sign * round(t.net_cents * docs.factor)::bigint,
          docs.sign * round(t.recoverable_tax_cents * docs.factor)::bigint,
          t.is_service and policies.standard is not distinct from 'receipt',
-         case when coalesce(t.tax_rate_percent, 0) <= 0 then 'no_rate'
+         case when t.unrated then 'no_rate'
               when t.unshared then 'no_share'
+              when t.off_rate then 'tax_not_rate'
               when docs.factor is null then 'no_exchange_rate' end
     from docs
     join taxed t on t.purchase_id = docs.id
@@ -289,7 +319,7 @@ language sql stable security definer set search_path to 'public' as $function$
 $function$;
 revoke execute on function public.invoice_payment_numbers(uuid, jsonb) from public, anon, authenticated;
 
--- restates 1329: SHARE
+-- restates 1329: 101 of 530 lines change
 CREATE OR REPLACE FUNCTION public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -328,6 +358,7 @@ declare
   v_points jsonb;
   v_deferred jsonb; -- {invoice id: true}, the invoices whose tax waits
   v_waiting jsonb; -- {line id: true}, the bought services whose tax waits
+  v_out jsonb; -- {purchase id: true}, the bills whose tax is not stated or does not follow from its rate
   v_new jsonb;
   v_vat_role text;
   rel record;
@@ -614,8 +645,9 @@ begin
   -- The deductible tax of a bought service that comes due with the money
   -- (`purchase_tax_lines`) waits on `vat_pending` until the bill is settled.
   if v_default then
-    select coalesce(jsonb_object_agg(tl.line_id, true), '{}'::jsonb) into v_waiting
-      from public.purchase_tax_lines(p_workspace_id) tl where tl.waits and tl.reason is null;
+    select coalesce(jsonb_object_agg(tl.line_id, true) filter (where tl.waits and tl.reason is null), '{}'::jsonb),
+           coalesce(jsonb_object_agg(tl.purchase_id, true) filter (where tl.reason in ('no_rate', 'no_share', 'tax_not_rate')), '{}'::jsonb)
+      into v_waiting, v_out from public.purchase_tax_lines(p_workspace_id) tl;
     for d in
       select pd.*, public.purchase_day(pd, v_tz) as day from public.purchase_documents pd
        where pd.workspace_id = p_workspace_id and pd.state = 'approved'
@@ -635,8 +667,9 @@ begin
       v_lines := '[]'::jsonb;
       v_gross := 0;
       -- A taxed line whose deductible share is not qualified yet is never
-      -- guessed: the bill waits, named.
-      v_unqualified := exists (select 1 from public.purchase_lines q
+      -- guessed: the bill waits, named. So does a supplier's bill whose tax
+      -- has no rate or does not follow from it, which the return leaves out.
+      v_unqualified := v_out ? d.id::text or exists (select 1 from public.purchase_lines q
                                 where q.purchase_id = d.id and coalesce(q.tax_cents, 0) <> 0
                                   and q.recoverable_tax_cents is null);
       if v_unqualified then
@@ -820,9 +853,89 @@ $function$;
 revoke execute on function public.compute_postings(uuid, uuid, date, date) from public, anon;
 grant execute on function public.compute_postings(uuid, uuid, date, date) to authenticated;
 
+-- The check of a period reads the books of the period in one go.
+-- restates 1307
+CREATE OR REPLACE FUNCTION public.period_check_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text, p_utc_days datemultirange)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_books jsonb := public.compute_postings(p_workspace_id, p_issuer_site_id, p_from, p_to);
+  v_closed jsonb;
+  v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
+begin
+  -- Whole closed periods are compared, also where the days asked for cover a part of one.
+  select jsonb_agg(jsonb_build_object('document_id', y.id, 'number', y.number, 'currency', y.currency, 'day', y.day,
+                                      'period_from', y.period_from, 'period_to', y.period_to,
+                                      'booked_cents', y.booked, 'paid_cents', y.own, 'difference_cents', y.booked - y.own)
+                   order by y.period_from, y.day, y.number, y.id)
+    into v_closed
+    from (select i.id, i.number, i.currency, bp.period_from, bp.period_to, sum(r.cents)::bigint as booked, sum(r.own_cents)::bigint as own,
+                 -- the day of the entry; without one, the day of the last payment it lacks
+                 coalesce(max(r.day) filter (where r.cents <> 0), max(r.day)) as day
+            from public.book_periods bp
+            cross join lateral public.invoice_receipts(p_workspace_id, bp.period_from, bp.period_to) r
+            join public.invoices i on i.id = r.invoice_id
+           where bp.workspace_id = p_workspace_id and bp.receipts_summed and bp.reopened_at is null
+             and bp.period_from <= p_to and bp.period_to >= p_from and r.period_id = bp.id
+             and (r.grouped or (i.total_cents >= 0 and (i.site_id = p_issuer_site_id or (i.site_id is null and v_unassigned))))
+           group by 1, 2, 3, 4, 5) y
+   where y.booked <> y.own;
+
+  return (with entries as materialized (
+    select x.* from jsonb_to_recordset(v_books -> 'postings') x(kind text, document_id uuid, lines jsonb)
+  ), blockers as materialized (
+    select distinct x.block, x.subject from jsonb_to_recordset(v_books -> 'blockers') x(block text, subject text)
+  ), docs as materialized (
+    select i.id, i.number, i.issued_at, i.currency, i.total_cents, i.site_id is not distinct from p_issuer_site_id or (i.site_id is null and v_unassigned) as own
+      from public.invoices i
+     where i.workspace_id = p_workspace_id and i.voided_at is null and coalesce(i.kind, '') <> 'settlement' and i.total_cents <> 0
+       and public.posting_day(i.issued_at, p_tz, p_utc_days) between p_from and p_to
+  ), missing as materialized (
+    -- a missing rate is named with the currency behind the number
+    select d.*, (select b.block from blockers b where b.subject = d.number or b.subject = d.number || ' (' || d.currency || ')' limit 1) as block
+      from docs d
+     where d.own and not exists (select 1 from entries e where e.document_id = d.id and e.kind in ('invoice', 'credit_note'))
+  ), differences (rank, at, entry) as (
+    select 1, d.issued_at, jsonb_build_object('reason', 'no_posting', 'document_id', d.id, 'number', d.number, 'currency', d.currency,
+                                              'total_cents', d.total_cents, 'block', coalesce(d.block, ''))
+      from missing d
+    union all
+    select 2, null, jsonb_build_object('reason', 'blocked', 'block', b.block, 'subject', b.subject) from blockers b
+     where not exists (select 1 from missing d where b.subject = d.number or b.subject = d.number || ' (' || d.currency || ')')
+  ), waiting as (
+    -- tax that a document of the period leaves waiting for a later month, or that an earlier document releases in this one
+    select e.document_id, sum((l ->> 'credit_cents')::bigint - (l ->> 'debit_cents')::bigint) as cents
+      from entries e cross join lateral jsonb_array_elements(e.lines) l
+     where l ->> 'role' = 'vat_pending' group by 1
+  ), late as (
+    select v.invoice_id, sum(v.gross_cents - v.net_cents) as cents from public.vat_return_lines(p_workspace_id, p_from, p_to) v
+     where v.correction group by 1
+  ), known (rank, at, entry) as (
+    select 1, d.issued_at, jsonb_build_object('reason', 'other_site', 'document_id', d.id, 'number', d.number, 'currency', d.currency, 'total_cents', d.total_cents)
+      from docs d where not d.own
+    union all
+    select 2, i.issued_at, jsonb_build_object('reason', 'tax_point_other_month', 'document_id', i.id, 'number', i.number, 'currency', i.currency, 'tax_cents', w.cents)
+      from waiting w join public.invoices i on i.id = w.document_id where w.cents <> 0
+    union all
+    -- a purchase has no number of ours
+    select 3, i.issued_at, jsonb_build_object('reason', 'late_vat_correction', 'document_id', l.invoice_id, 'number', coalesce(i.number, ''), 'tax_cents', l.cents)
+      from late l left join public.invoices i on i.id = l.invoice_id
+  )
+  select jsonb_build_object('state', case when exists (select 1 from differences) then 'differences' else 'clean' end,
+    'differences', coalesce((select jsonb_agg(d.entry order by d.rank, d.at, d.entry ->> 'number', d.entry ->> 'subject') from differences d), '[]'::jsonb),
+    'known', coalesce((select jsonb_agg(k.entry order by k.rank, k.at, k.entry ->> 'number', k.entry ->> 'document_id') from known k), '[]'::jsonb))
+    || case when v_closed is null then '{}'::jsonb else jsonb_build_object('closed_receipts', v_closed) end);
+end
+$function$;
+revoke execute on function public.period_check_postings(uuid, uuid, date, date, text, datemultirange) from public, anon, authenticated;
+
 -- ── what a bill may still change ────────────────────────────────────────────
 -- The lines of a submitted purchase are frozen. Only qualify_purchase_tax_v1 names the document it states the tax of,
 -- and then nothing but the tax of an approved line and whether it is a service may differ.
+-- restates 0461
 create or replace function public.purchase_lines_guard()
 returns trigger language plpgsql security definer set search_path to 'public' as $function$
 declare
@@ -839,14 +952,17 @@ begin
        and to_jsonb(old) - v_open = to_jsonb(new) - v_open then
       return new;
     end if;
-    raise exception 'the lines of a submitted purchase are frozen';
+    perform public.refuse('DKD01', jsonb_build_object('state', v_state), 'the lines of a submitted purchase are frozen');
   end if;
   return coalesce(new, old);
 end;
 $function$;
 
+revoke execute on function public.purchase_lines_guard() from public, anon;
+
 -- A decided purchase is frozen. The one thing an approved one may still receive is the date it never had, from
 -- qualify_purchase_tax_v1.
+-- restates 0468
 create or replace function public.purchase_documents_guard()
 returns trigger language plpgsql as $function$
 declare
@@ -861,33 +977,26 @@ begin
        and not (old.state = 'approved' and old.original_date is null
                 and coalesce(current_setting('deskilo.purchase_tax', true), '') = old.id::text
                 and o - 'original_date' = n - 'original_date') then
-      raise exception 'a decided purchase is frozen; correct it with a linked reversal';
+      raise exception 'a decided purchase is frozen, correct it with a linked reversal'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
     end if;
     return new;
   end if;
   if old.state = 'pending' then
     if (o - v_open) is distinct from (n - v_open) then
-      raise exception 'a purchase awaiting approval cannot be edited';
+      raise exception 'a purchase awaiting approval cannot be edited'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
     end if;
-    if new.state = 'draft' then raise exception 'a submitted purchase does not go back to draft'; end if;
+    if new.state = 'draft' then
+      raise exception 'a submitted purchase does not go back to draft'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
+    end if;
   end if;
   return new;
 end;
 $function$;
 
--- Whether the tax of a purchase follows from its rates: for each rate line by line, or as a whole.
-create or replace function public.purchase_tax_follows_rate(p_purchase_id uuid)
-returns boolean language sql stable security definer set search_path to 'public' as $function$
-  select not exists (
-    select 1 from (
-      select l.tax_rate_percent as r, sum(l.gross_cents)::bigint as g, sum(l.net_cents)::bigint as n,
-             bool_and(l.net_cents = public.vat_split_net(l.gross_cents, l.tax_rate_percent)) as each_ok
-        from public.purchase_lines l
-       where l.purchase_id = p_purchase_id and l.tax_rate_percent > 0
-       group by l.tax_rate_percent) x
-     where not x.each_ok and x.n <> public.vat_split_net(x.g, x.r));
-$function$;
-revoke execute on function public.purchase_tax_follows_rate(uuid) from public, anon, authenticated;
+revoke execute on function public.purchase_documents_guard() from public, anon;
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text
 language sql as $$
@@ -899,28 +1008,16 @@ do $patch$
 declare
   v_new text;
 begin
-  -- a supplier's bill is sent with its date; the rule of the rates is the one the later statement of the tax uses
+  -- a supplier's bill is sent with its date, and its tax follows from its rates to the cent
   v_new := pg_temp.anchor_replace(pg_get_functiondef('public.submit_purchase_v1(uuid, uuid, integer, uuid)'::regprocedure),
     $a$    select count(*), coalesce(sum(gross_cents), 0) into v_lines, v_gross
-      from public.purchase_lines where purchase_id = v_doc.id;
-    if v_lines = 0 or v_gross <= 0 then raise exception 'a bill needs an amount'; end if;$a$,
+      from public.purchase_lines where purchase_id = v_doc.id;$a$,
     $b$    if v_doc.original_date is null then
       perform public.refuse('DKG11', '{"field": "original_date", "reason": "missing"}'::jsonb, 'a bill needs its date');
     end if;
+    perform public.purchase_check_rates(v_doc.id);
     select count(*), coalesce(sum(gross_cents), 0) into v_lines, v_gross
-      from public.purchase_lines where purchase_id = v_doc.id;
-    if v_lines = 0 or v_gross <= 0 then raise exception 'a bill needs an amount'; end if;$b$);
-  v_new := pg_temp.anchor_replace(v_new,
-    $a$    if exists (
-         select 1 from (
-           select l.tax_rate_percent as r, sum(l.gross_cents)::bigint as g,
-                  sum(l.net_cents)::bigint as n,
-                  bool_and(l.net_cents = public.vat_split_net(l.gross_cents, l.tax_rate_percent)) as each_ok
-             from public.purchase_lines l
-            where l.purchase_id = v_doc.id and l.tax_rate_percent > 0
-            group by l.tax_rate_percent) x
-          where not x.each_ok and x.n <> public.vat_split_net(x.g, x.r)) then$a$,
-    $b$    if not public.purchase_tax_follows_rate(v_doc.id) then$b$);
+      from public.purchase_lines where purchase_id = v_doc.id;$b$);
   if v_new is null then
     raise exception 'submit_purchase_v1 is not the function this patch was written for' using errcode = 'P0001';
   end if;
@@ -943,22 +1040,195 @@ begin
   end if;
   execute v_new;
 
-  -- and whoever reads the purchase reads it back
-  v_new := pg_temp.anchor_replace(pg_get_functiondef('public.purchase_detail_v1(uuid, uuid)'::regprocedure),
-    $a$'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l))$a$,
-    $b$'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l), 'is_service', l.is_service)$b$);
+  -- the document the business writes for a trainer's fees is dated the day it is written
+  v_new := pg_temp.anchor_replace((select pg_get_functiondef(p.oid) from pg_proc p
+                                    where p.pronamespace = 'public'::regnamespace and p.proname = 'session_fee_document_make'),
+    $a$'received_on', public.workspace_today(t.workspace_id), $a$,
+    $b$'original_date', public.workspace_today(t.workspace_id), 'received_on', public.workspace_today(t.workspace_id), $b$);
   if v_new is null then
-    raise exception 'purchase_detail_v1 is not the function this patch was written for' using errcode = 'P0001';
+    raise exception 'session_fee_document_make is not the function this patch was written for' using errcode = 'P0001';
   end if;
   execute v_new;
+
 end
 $patch$;
+
+-- A credit note is held to the same rule of the rates when it is set against its bill.
+-- restates 0470: 19 of 101 lines change
+CREATE OR REPLACE FUNCTION public.apply_supplier_credit_note_v1(p_workspace_id uuid, p_credit_id uuid, p_revision integer, p_request_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me uuid;
+  v_digest text;
+  v_done jsonb;
+  d public.purchase_documents;
+  b public.purchase_documents;
+  o public.purchase_obligations;
+  v_amount bigint;
+  v_paid bigint;
+  v_alloc uuid;
+  v_result jsonb;
+  v_rule text;
+begin
+  if auth.uid() is null then perform public.refuse('DKN01', null, 'not signed in'); end if;
+  select m.id into v_me from public.members m
+   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+  if v_me is null then perform public.refuse('DKN01', null, 'not an active member'); end if;
+  if not public.feature_effective(p_workspace_id, 'purchases') then
+    perform public.refuse('DKN01', null, 'purchases are switched off in this space');
+  end if;
+  if not public.has_permission(p_workspace_id, 'approveExpenses') then
+    perform public.refuse('DKN01', null, 'you may not decide purchases');
+  end if;
+  v_digest := md5(v_me::text || p_credit_id::text || coalesce(p_revision, 0)::text);
+  v_done := public.purchase_request_begin(p_workspace_id, p_request_id, 'apply_credit', v_digest);
+  if v_done is not null then return v_done; end if;
+
+  perform pg_advisory_xact_lock(hashtext(p_workspace_id::text));
+  select * into d from public.purchase_documents
+   where id = p_credit_id and workspace_id = p_workspace_id for update;
+  if d.id is null then perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase'); end if;
+  if d.kind <> 'credit_note' then perform public.refuse('DKG11', '{"field": "kind", "reason": "not_a_credit_note"}'::jsonb, 'only a credit note is applied to a bill'); end if;
+  if d.state <> 'draft' then raise exception 'this credit note is already decided' using errcode = 'DKD01'; end if;
+  if d.revision <> coalesce(p_revision, 0) then
+    raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', d.revision)::text;
+  end if;
+  if d.submitter_member_id = v_me then
+    select coalesce(sum(l.gross_cents), 0)::bigint into v_amount from public.purchase_lines l where l.purchase_id = d.id;
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_amount, d.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person must apply a credit note you captured');
+    end if;
+  end if;
+  if d.original_document_id is null then perform public.refuse('DKG11', '{"field": "original_document_id", "reason": "missing"}'::jsonb, 'name the bill this credit note reverses'); end if;
+  if d.supplier_id is null then perform public.refuse('DKG11', '{"field": "supplier_id", "reason": "missing"}'::jsonb, 'a credit note needs its supplier'); end if;
+
+  select * into b from public.purchase_documents
+   where id = d.original_document_id and workspace_id = p_workspace_id;
+  if b.id is null or b.kind <> 'bill' or b.state <> 'approved' then
+    perform public.refuse('DKD01', null, 'the bill must be approved first');
+  end if;
+  if b.supplier_id is distinct from d.supplier_id then
+    perform public.refuse('DKG11', '{"field": "supplier_id", "reason": "not_the_bills"}'::jsonb, 'the credit note and its bill have the same supplier');
+  end if;
+  if b.currency <> d.currency then perform public.refuse('DKG11', '{"field": "currency", "reason": "not_the_bills"}'::jsonb, 'the credit note is in the currency of its bill'); end if;
+  select * into o from public.purchase_obligations
+   where purchase_id = b.id and workspace_id = p_workspace_id and creditor_kind = 'supplier'
+   for update;
+  if o.id is null then perform public.refuse('DKG11', '{"field": "original_document_id", "reason": "no_payable"}'::jsonb, 'the bill has no payable'); end if;
+  if o.state <> 'open' then perform public.refuse('DKD01', null, 'this payable is not open'); end if;
+
+  select coalesce(sum(gross_cents), 0) into v_amount
+    from public.purchase_lines where purchase_id = d.id;
+  if v_amount <= 0 then perform public.refuse('DKG11', '{"field": "lines", "reason": "missing"}'::jsonb, 'a credit note needs an amount'); end if;
+  perform public.purchase_check_rates(d.id);
+  select coalesce(sum(a.amount_cents), 0) into v_paid
+    from public.purchase_settlement_allocations a
+   where a.workspace_id = o.workspace_id and a.obligation_id = o.id;
+  if v_amount > o.amount_cents - v_paid then
+    perform public.refuse('DKG11', '{"field": "lines", "reason": "too_much"}'::jsonb, 'the credit note exceeds what remains of the payable');
+  end if;
+
+  update public.purchase_documents
+     set state = 'approved', decided_by_member_id = v_me, decided_at = now(),
+         submitted_by_member_id = d.submitter_member_id,
+         supplier_snapshot = b.supplier_snapshot, recipient_snapshot = b.recipient_snapshot
+   where id = d.id;
+  insert into public.purchase_settlement_allocations
+    (workspace_id, obligation_id, kind, amount_cents, credit_document_id,
+     request_id, actor_member_id)
+  values (o.workspace_id, o.id, 'credit', v_amount, d.id, p_request_id, v_me)
+  returning id into v_alloc;
+  update public.purchase_obligations set revision = revision + 1 where id = o.id;
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'credit_applied', v_amount, d.currency, d.id);
+  end if;
+
+  select public.purchase_obligation_json(po) into v_result
+    from public.purchase_obligations po where po.id = o.id;
+  v_result := jsonb_build_object('allocation_id', v_alloc, 'purchase_id', d.id,
+                                 'state', 'approved', 'obligation', v_result);
+  return public.purchase_request_end(p_workspace_id, p_request_id, 'apply_credit', v_digest, v_result);
+end;
+$function$;
+revoke execute on function public.apply_supplier_credit_note_v1(uuid, uuid, integer, uuid) from public, anon;
+
+-- Whoever reads a purchase reads which lines are bought services.
+-- restates 0587
+CREATE OR REPLACE FUNCTION public.purchase_detail_v1(p_workspace_id uuid, p_purchase_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  d public.purchase_documents;
+  v_wide boolean;
+  v_readable boolean;
+  v_me uuid;
+begin
+  select * into d from public.purchase_documents
+   where id = p_purchase_id and workspace_id = p_workspace_id;
+  if d.id is not null then
+    v_wide := public.has_permission(p_workspace_id, 'viewFinances')
+      or public.has_permission(p_workspace_id, 'managePurchases');
+    select m.id into v_me from public.members m
+     where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';
+    v_readable := v_wide or v_me = d.submitter_member_id;
+  end if;
+  if d.id is null or not coalesce(v_readable, false) then
+    perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
+  end if;
+  return jsonb_build_object(
+    'id', d.id, 'kind', d.kind, 'state', d.state, 'revision', d.revision,
+    'category', d.category, 'category_id', d.category_id, 'currency', d.currency,
+    'original_reference', d.original_reference, 'original_date', d.original_date,
+    'received_on', d.received_on, 'service_from', d.service_from, 'service_to', d.service_to,
+    'due_on', d.due_on, 'payer_kind', d.payer_kind, 'payer_member_id', d.payer_member_id,
+    'submitter_member_id', d.submitter_member_id, 'approved_event_id', d.approved_event_id,
+    'classification_status', d.classification_status,
+    'legacy_qualification', d.legacy_qualification,
+    'supplier', (select jsonb_build_object('id', s.id, 'supplier_number', s.supplier_number,
+                                           'name', s.name)
+                   from public.suppliers s where s.id = d.supplier_id),
+    'supplier_snapshot', d.supplier_snapshot, 'recipient_snapshot', d.recipient_snapshot,
+    'lines', coalesce((select jsonb_agg(jsonb_build_object(
+        'line_no', l.line_no, 'description', l.description, 'quantity', l.quantity,
+        'unit', l.unit, 'service_id', l.service_id, 'gross_cents', l.gross_cents, 'net_cents', l.net_cents,
+        'tax_cents', l.tax_cents, 'tax_rate_percent', l.tax_rate_percent,
+        'recoverable_tax_cents', l.recoverable_tax_cents,
+        'nonrecoverable_tax_cents', l.nonrecoverable_tax_cents,
+        'recognition_kind', l.recognition_kind,
+        'cost_site_id', l.cost_site_id, 'resource_kind', l.resource_kind,
+        'resource_id', l.resource_id, 'place_name', public.purchase_place_name(l), 'is_service', l.is_service)
+        order by l.line_no)
+        from public.purchase_lines l where l.purchase_id = d.id), '[]'::jsonb),
+    'sources', coalesce((select jsonb_agg(jsonb_build_object(
+        'source_kind', s.source_kind, 'source_id', s.source_id, 'role', s.role,
+        'original_hash', s.original_hash, 'original_reference', s.original_reference)
+        order by s.created_datetime)
+        from public.purchase_sources s where s.purchase_id = d.id), '[]'::jsonb),
+    -- A member reads only their own claim; a manager all of them.
+    'obligations', coalesce((select jsonb_agg(public.purchase_obligation_json(o)
+                                              order by o.created_datetime, o.id)
+        from public.purchase_obligations o
+       where o.purchase_id = d.id
+         and (v_wide or o.creditor_member_id = v_me)), '[]'::jsonb));
+end;
+$function$;
+revoke execute on function public.purchase_detail_v1(uuid, uuid) from public, anon;
 
 -- ── the tax stated later ────────────────────────────────────────────────────
 -- States the tax of an approved bill or credit note. p_lines names lines by line_no, each with tax_rate_percent,
 -- tax_cents and recoverable_tax_cents, and is_service where that changes; a line not named stays as it is.
 -- p_original_date gives the document the date it never had. The amounts paid and owed never change. One event keeps the
--- lines and the date before and after.
+-- lines and the date before and after. As at the approval, a month closed in the books does not stop it: the bill is
+-- booked on its own day, and a return already filed is corrected by the next one.
 create or replace function public.qualify_purchase_tax_v1(p_workspace_id uuid, p_request_id uuid, p_purchase_id uuid,
   p_lines jsonb, p_original_date date default null)
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
@@ -978,6 +1248,8 @@ declare
   v_after jsonb;
   v_seen int[] := '{}';
   v_event uuid;
+  v_gross bigint;
+  v_rule text;
 begin
   v_me := public.command_actor(p_workspace_id, 'approveExpenses', 'purchases',
     'you may not state the tax of a purchase', 'purchases are switched off in this space');
@@ -1000,6 +1272,19 @@ begin
   end if;
   if d.state <> 'approved' then
     perform public.refuse('DKD01', jsonb_build_object('state', d.state), 'the tax is stated here once the bill is approved');
+  end if;
+  -- the gate of the approval: whoever typed or sent the document leaves its tax to a second person while there is one
+  if d.submitter_member_id = v_me or d.submitted_by_member_id = v_me then
+    select coalesce(sum(x.gross_cents), 0)::bigint into v_gross from public.purchase_lines x where x.purchase_id = d.id;
+    v_rule := public.may_decide_own(p_workspace_id, 'approveExpenses', v_me, v_gross, d.currency);
+    if v_rule is null then
+      perform public.refuse_own_decision(p_workspace_id, 'approveExpenses', v_me,
+        'another person must state the tax of a purchase you submitted');
+    end if;
+  end if;
+  if p_original_date > public.workspace_today(p_workspace_id) then
+    perform public.refuse('DKG11', '{"field": "original_date", "reason": "in_future"}'::jsonb,
+      'the date of a document is not after today');
   end if;
   if p_original_date is not null and d.original_date is not null and p_original_date <> d.original_date then
     perform public.refuse('DKG11', '{"field": "original_date", "reason": "already_stated"}'::jsonb,
@@ -1031,6 +1316,10 @@ begin
       perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.tax_rate_percent', 'reason', 'missing'),
         'a taxed line needs its rate');
     end if;
+    if public.purchase_tax_off_rate(l.gross_cents, v_rate, v_tax) then
+      perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.tax_cents', 'line_no', l.line_no, 'reason', 'not_the_rate'),
+        'the tax of a line does not follow from its rate');
+    end if;
     if v_rec is null or v_rec < 0 or v_rec > v_tax then
       perform public.refuse('DKG11', jsonb_build_object('field', v_field || '.recoverable_tax_cents', 'reason', 'out_of_range'),
         'the deductible tax lies between 0 and the tax');
@@ -1043,10 +1332,6 @@ begin
         recoverable_tax_cents = v_rec, nonrecoverable_tax_cents = v_tax - v_rec, is_service = v_service
      where id = l.id;
   end loop;
-  if not public.purchase_tax_follows_rate(d.id) then
-    perform public.refuse('DKG11', '{"field": "tax_cents", "reason": "not_the_rate"}'::jsonb,
-      'the tax amounts do not follow from the rate');
-  end if;
   if d.original_date is null and p_original_date is not null then
     update public.purchase_documents set original_date = p_original_date where id = d.id;
   end if;
@@ -1059,6 +1344,9 @@ begin
     jsonb_build_object('purchase_id', d.id, 'reference', d.original_reference, 'currency', d.currency,
       'before', jsonb_build_object('original_date', d.original_date, 'lines', v_before),
       'after', jsonb_build_object('original_date', coalesce(d.original_date, p_original_date), 'lines', v_after)));
+  if v_rule = 'sole' then
+    perform public.record_sole_decision(p_workspace_id, v_me, 'bill_tax_stated', v_gross, d.currency, d.id);
+  end if;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'qualify_tax', v_digest,
     jsonb_build_object('purchase_id', d.id, 'event_id', v_event,
                        'original_date', coalesce(d.original_date, p_original_date), 'lines', v_after));
@@ -1069,10 +1357,10 @@ grant execute on function public.qualify_purchase_tax_v1(uuid, uuid, uuid, jsonb
 
 -- ── what the return leaves out ──────────────────────────────────────────────
 -- The approved bills and credit notes with tax that the return of the period does not hold, one row each with the first
--- reason that applies: input_vat_off, no_rate, no_share, no_exchange_rate. A bill without a date is in the return, on the
--- day of its approval, and is named no_date. A bill of an earlier period that was filed belongs to this return, which
--- corrects it, so it is named here too while its tax is out. tax_cents is the tax concerned in the document's currency,
--- negative on a credit note.
+-- reason that applies: input_vat_off, no_rate, no_share, tax_not_rate (more than a cent off), no_exchange_rate. A bill
+-- without a date is in the return, on the day of its approval, and is named no_date. A bill of an earlier period that was
+-- filed belongs to this return, which corrects it, so it is named here too while its tax is out. tax_cents is the tax of the document in its currency, negative
+-- on a credit note.
 create or replace function public.vat_input_left_out_v1(p_workspace_id uuid, p_start date, p_end date)
 returns table(purchase_id uuid, reason text, kind text, number text, supplier text, day date, tax_cents bigint, currency text)
 language plpgsql stable security definer set search_path to 'public' as $function$
@@ -1080,9 +1368,7 @@ language plpgsql stable security definer set search_path to 'public' as $functio
 declare
   v_on boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'viewFinances') then
-    raise exception 'you may not read the books' using errcode = 'DKN01';
-  end if;
+  perform public.command_actor(p_workspace_id, 'viewFinances', null, 'you may not read the books');
   if p_start is null or p_end is null or p_end < p_start then
     raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
   end if;
@@ -1092,13 +1378,9 @@ begin
       select t.purchase_id, t.day, t.tax_cents,
              case when not v_on then 'input_vat_off' else coalesce(t.reason, case when not t.dated then 'no_date' end) end as reason
         from public.purchase_tax_lines(p_workspace_id) t
-    ), ranked as (
-      select n.*, dense_rank() over (partition by n.purchase_id order by
-               array_position(array['input_vat_off', 'no_rate', 'no_share', 'no_exchange_rate', 'no_date'], n.reason)) as rank
-        from named n where n.reason is not null
     ), bills as (
-      select r.purchase_id, r.reason, r.day, sum(r.tax_cents)::bigint as tax_cents
-        from ranked r where r.rank = 1 group by r.purchase_id, r.reason, r.day
+      select n.purchase_id, n.reason, n.day, sum(n.tax_cents)::bigint as tax_cents
+        from named n where n.reason is not null group by n.purchase_id, n.reason, n.day
     )
     select b.purchase_id, b.reason, d.kind, d.original_reference,
            coalesce(nullif(d.supplier_snapshot ->> 'name', ''), s.name, ''), b.day, b.tax_cents, d.currency
@@ -1106,7 +1388,7 @@ begin
       join public.purchase_documents d on d.id = b.purchase_id
       left join public.suppliers s on s.workspace_id = d.workspace_id and s.id = d.supplier_id
      where b.day between p_start and p_end
-        or (b.reason in ('no_rate', 'no_share', 'no_exchange_rate') and b.day < p_start
+        or (b.reason in ('no_rate', 'no_share', 'tax_not_rate', 'no_exchange_rate') and b.day < p_start
             and exists (select 1 from public.vat_declarations v
                          where v.workspace_id = p_workspace_id and v.status = 'filed' and v.period_end < p_start
                            and b.day between v.period_start and v.period_end))

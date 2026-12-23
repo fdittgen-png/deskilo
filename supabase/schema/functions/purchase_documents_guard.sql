@@ -16,15 +16,20 @@ begin
        and not (old.state = 'approved' and old.original_date is null
                 and coalesce(current_setting('deskilo.purchase_tax', true), '') = old.id::text
                 and o - 'original_date' = n - 'original_date') then
-      raise exception 'a decided purchase is frozen; correct it with a linked reversal';
+      raise exception 'a decided purchase is frozen, correct it with a linked reversal'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
     end if;
     return new;
   end if;
   if old.state = 'pending' then
     if (o - v_open) is distinct from (n - v_open) then
-      raise exception 'a purchase awaiting approval cannot be edited';
+      raise exception 'a purchase awaiting approval cannot be edited'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
     end if;
-    if new.state = 'draft' then raise exception 'a submitted purchase does not go back to draft'; end if;
+    if new.state = 'draft' then
+      raise exception 'a submitted purchase does not go back to draft'
+        using errcode = 'DKD01', detail = jsonb_build_object('state', old.state)::text;
+    end if;
   end if;
   return new;
 end;

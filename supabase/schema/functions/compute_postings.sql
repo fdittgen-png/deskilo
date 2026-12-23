@@ -38,6 +38,7 @@ declare
   v_points jsonb;
   v_deferred jsonb; -- {invoice id: true}, the invoices whose tax waits
   v_waiting jsonb; -- {line id: true}, the bought services whose tax waits
+  v_out jsonb; -- {purchase id: true}, the bills whose tax is not stated or does not follow from its rate
   v_new jsonb;
   v_vat_role text;
   rel record;
@@ -324,8 +325,9 @@ begin
   -- The deductible tax of a bought service that comes due with the money
   -- (`purchase_tax_lines`) waits on `vat_pending` until the bill is settled.
   if v_default then
-    select coalesce(jsonb_object_agg(tl.line_id, true), '{}'::jsonb) into v_waiting
-      from public.purchase_tax_lines(p_workspace_id) tl where tl.waits and tl.reason is null;
+    select coalesce(jsonb_object_agg(tl.line_id, true) filter (where tl.waits and tl.reason is null), '{}'::jsonb),
+           coalesce(jsonb_object_agg(tl.purchase_id, true) filter (where tl.reason in ('no_rate', 'no_share', 'tax_not_rate')), '{}'::jsonb)
+      into v_waiting, v_out from public.purchase_tax_lines(p_workspace_id) tl;
     for d in
       select pd.*, public.purchase_day(pd, v_tz) as day from public.purchase_documents pd
        where pd.workspace_id = p_workspace_id and pd.state = 'approved'
@@ -345,8 +347,9 @@ begin
       v_lines := '[]'::jsonb;
       v_gross := 0;
       -- A taxed line whose deductible share is not qualified yet is never
-      -- guessed: the bill waits, named.
-      v_unqualified := exists (select 1 from public.purchase_lines q
+      -- guessed: the bill waits, named. So does a supplier's bill whose tax
+      -- has no rate or does not follow from it, which the return leaves out.
+      v_unqualified := v_out ? d.id::text or exists (select 1 from public.purchase_lines q
                                 where q.purchase_id = d.id and coalesce(q.tax_cents, 0) <> 0
                                   and q.recoverable_tax_cents is null);
       if v_unqualified then

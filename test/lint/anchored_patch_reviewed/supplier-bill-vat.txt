@@ -1,0 +1,11 @@
+# restates compute_postings and period_check_postings whole from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry the earlier patches. compute_postings was compared with the
+# version before it on the fixtures of 28 pgTAP files, month by month: only the number of a payment on a tax release,
+# the entry of a credit note set against its bill and a credit note without a stated share differ. pgTAP 242, 979 and
+# 966 run them.
+# apply_supplier_credit_note_v1 and purchase_detail_v1 come from their snapshots as well: the first gains the rule of the
+# rates and the codes of its refusals, the second is_service on a line. pgTAP 215 and 979 run the first, 206 the second.
+compute_postings@1330
+period_check_postings@1330
+apply_supplier_credit_note_v1@1330
+purchase_detail_v1@1330

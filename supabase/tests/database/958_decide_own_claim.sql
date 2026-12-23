@@ -129,7 +129,7 @@ $$;
 create function pg_temp.approved(p_ref text, p_gross int) returns text language plpgsql as $$
 declare v_id text;
 begin
-  v_id := pg_temp.draft(jsonb_build_object('kind', 'bill', 'original_reference', p_ref,
+  v_id := pg_temp.draft(jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(pg_temp.ws()::uuid), 'original_reference', p_ref,
     'lines', jsonb_build_array(jsonb_build_object('description', 'Goods', 'gross_cents', p_gross))));
   perform pg_temp.as_user('a1', format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.ws(), v_id, gen_random_uuid()));
   return pg_temp.as_user('a1', format('select public.decide_purchase_v1(%L, %L, 1, true, '''', %L)', pg_temp.ws(), v_id, gen_random_uuid())) ->> 'obligation_id';

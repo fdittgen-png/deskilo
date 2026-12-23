@@ -157,7 +157,7 @@ create or replace function pg_temp.bill(p_who text, p_line text, p_request text)
 language sql as $t$
   select pg_temp.as_json(p_who, format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)',
     current_setting('bk.ws'), p_request,
-    jsonb_build_object('kind', 'bill', 'supplier_id', current_setting('bk.su'), 'source_bank_line_id', p_line,
+    jsonb_build_object('kind', 'bill', 'original_date', public.workspace_today(current_setting('bk.ws')::uuid), 'supplier_id', current_setting('bk.su'), 'source_bank_line_id', p_line,
                        'lines', jsonb_build_array(jsonb_build_object('gross_cents', 4990, 'description', 'Internet')))))
 $t$;
 grant execute on all functions in schema pg_temp to authenticated, anon;

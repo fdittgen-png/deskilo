@@ -22,7 +22,7 @@ begin
     v_readable := v_wide or v_me = d.submitter_member_id;
   end if;
   if d.id is null or not coalesce(v_readable, false) then
-    raise exception 'unknown purchase';
+    perform public.refuse('DKG11', '{"field": "purchase", "reason": "unknown"}'::jsonb, 'unknown purchase');
   end if;
   return jsonb_build_object(
     'id', d.id, 'kind', d.kind, 'state', d.state, 'revision', d.revision,

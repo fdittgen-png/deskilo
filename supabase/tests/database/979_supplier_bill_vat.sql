@@ -5,7 +5,7 @@
 -- I the tax stated later; J what is left out; K another currency; L the numbers of the parts; M credit notes on services.
 -- After each case the books and the return hold the same deductible tax.
 begin;
-select plan(61);
+select plan(74);
 
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 select ('00000000-0000-4000-8000-000000544'||s)::uuid,'00000000-0000-0000-0000-000000000000','authenticated','authenticated',s||'@billvat.test','',now(),now(),now()
@@ -219,9 +219,13 @@ select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_p
 select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":44400,"recoverable_tax_cents":44400}]', p_ws => '00000000-0000-4000-8000-0000005440b2')),
   'DKG11 purchase unknown', 'I: who finds no such bill in their own');
 select pg_temp.me(3);
-select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":40000,"recoverable_tax_cents":40000}]')), 'DKG11 tax_cents not_the_rate', 'I: a tax that does not follow from the rate is refused');
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":40000,"recoverable_tax_cents":40000}]')), 'DKG11 lines[0].tax_cents not_the_rate', 'I: a tax that does not follow from the rate is refused');
 select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":2,"tax_rate_percent":20,"tax_cents":1,"recoverable_tax_cents":1}]')), 'DKG11 lines[0].line_no unknown', 'I: so is a line it does not have');
 select is(pg_temp.err(pg_temp.qualify(pg_temp.k('h'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":200,"recoverable_tax_cents":200}]')), 'DKD01  ', 'I: a draft is edited, not stated here');
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[]', (public.workspace_today(pg_temp.w()) + 1))), 'DKG11 original_date in_future', 'I: a date after today is refused');
+select pg_temp.me(1);
+select is(left(pg_temp.err(pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":44400,"recoverable_tax_cents":44400}]')), 5), 'DKX11', 'I: who typed the bill leaves its tax to the second person');
+select pg_temp.me(3);
 create temp table asked as select pg_temp.qualify(pg_temp.k('i'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":44400,"recoverable_tax_cents":22200}]', '2021-04-30', '00000000-0000-4000-8000-0000005440aa') as q;
 create temp table answers (n int, v jsonb);
 create function pg_temp.ask(n int) returns void language plpgsql as $$ declare v jsonb; begin execute (select q from asked) into v; insert into answers values (n, v); end $$;
@@ -268,6 +272,41 @@ update public.workspaces set feature_flags = feature_flags || '{"inputVat": true
 -- a bill without a rate in a quarter already filed is named in the next one, which would correct it
 insert into kept values ('j4', pg_temp.bill('J4', '2023-02-01', jsonb_build_array(pg_temp.l(1200, 200, null, null))));
 select is(pg_temp.out('2023-04-01', '2023-06-30'), 'J4 no_rate 2023-02-01 200 EUR', 'J: a bill of a filed quarter is named in the return that would correct it');
+
+-- in a month closed in the books, as the approval itself; the return already filed is corrected by the next
+insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.w(), '2023-02-01', '2023-02-28', 'owner');
+select pg_temp.me(3);
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('j4'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":200,"recoverable_tax_cents":200}]')), 'none', 'J: a closed month does not stop the statement of a tax');
+select is((select string_agg(concat_ws(' ', direction, correction, tax_point, vat_cents), ', ' order by tax_point) from public.compute_vat_return(pg_temp.w(), '2023-04-01', '2023-06-30')),
+  'input t 2023-02-01 200, input t 2023-03-15 2000', 'J: which corrects the filed quarter in the next return');
+-- the only person with the right states it alone, and that is recorded
+update public.members set is_admin = false where id = '00000000-0000-4000-8000-0000005440c3';
+select pg_temp.me(1);
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('j1'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":200,"recoverable_tax_cents":200}]')), 'none', 'J: the only person who can states the tax of a bill they typed');
+select is((select string_agg(concat_ws(' ', payload ->> 'what', payload ->> 'reference', payload ->> 'amount_cents'), ',') from public.events where workspace_id = pg_temp.w() and type = 'sole_decision'),
+  'bill_tax_stated J1 1200', 'J: and it is recorded as decided alone');
+update public.members set is_admin = true where id = '00000000-0000-4000-8000-0000005440c3';
+
+-- O. A supplier rounds in a way of its own: one cent a line passes, two do not.
+create function pg_temp.draft(ref text, t int, kind text default 'bill', original uuid default null) returns uuid language sql as $$
+  select (public.save_purchase_draft_v1(pg_temp.w(), gen_random_uuid(), 0, jsonb_build_object('kind', kind, 'supplier_id', '00000000-0000-4000-8000-0000005440f1', 'original_document_id', original,
+    'original_reference', ref, 'original_date', '2019-02-01', 'lines', jsonb_build_array(pg_temp.l(1200, 200, 20, 200), pg_temp.l(1000, t, 20, t)))) ->> 'purchase_id')::uuid;
+$$;
+insert into kept values ('o1', pg_temp.draft('O1', 168)), ('o2', pg_temp.draft('O2', 169));
+select is(pg_temp.err(format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.w(), pg_temp.k('o1'), gen_random_uuid())), 'none', 'O: a bill with a line one cent off is sent');
+select is(pg_temp.err(format('select public.submit_purchase_v1(%L, %L, 1, %L)', pg_temp.w(), pg_temp.k('o2'), gen_random_uuid())), 'DKG11 lines[1].tax_cents not_the_rate', 'O: two cents off is refused, the line named');
+select pg_temp.me(3);
+do $s$ begin perform public.decide_purchase_v1(pg_temp.w(), pg_temp.k('o1'), 1, true, '', gen_random_uuid()); end $s$;
+select pg_temp.me(1);
+insert into kept values ('oc', pg_temp.draft('OC', 169, 'credit_note', pg_temp.k('o1')));
+select pg_temp.me(3);
+select is(pg_temp.err(format('select public.apply_supplier_credit_note_v1(%L, %L, 1, %L)', pg_temp.w(), pg_temp.k('oc'), gen_random_uuid())), 'DKG11 lines[1].tax_cents not_the_rate', 'O: so is a credit note set against its bill');
+insert into kept values ('o3', pg_temp.bill('O3', '2020-12-01', jsonb_build_array(pg_temp.l(12000, 2002, 20, 2002))));
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('o3'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":1998,"recoverable_tax_cents":1998}]')), 'DKG11 lines[0].tax_cents not_the_rate', 'O: nor is it stated later');
+select is(pg_temp.both('2020-10-01', '2020-12-31') || ' ' || pg_temp.out('2020-10-01', '2020-12-31'), '0 0 O3 tax_not_rate 2020-12-01 2002 EUR', 'O: an older bill further off is in neither and is named');
+select is(pg_temp.err(pg_temp.qualify(pg_temp.k('o3'), '[{"line_no":1,"tax_rate_percent":20,"tax_cents":2001,"recoverable_tax_cents":2001}]')), 'none', 'O: stated within a cent it is taken');
+select is(pg_temp.both('2020-10-01', '2020-12-31'), '2001 2001', 'O: and counts');
+select pg_temp.me(1);
 
 -- L. Two parts, then a third recorded later with an earlier day: the first two keep their numbers and their amounts.
 insert into kept values ('l', pg_temp.bill('L', '2021-07-01', jsonb_build_array(pg_temp.l(12000, 2000, 20, 2000, true))));
