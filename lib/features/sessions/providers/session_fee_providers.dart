@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import '../../../core/settings/setting_defaults.g.dart';
 import '../../money/domain/purchase.dart' show PurchaseKind, PurchaseState, PurchaseSummary;
 import '../../money/providers/purchase_providers.dart' show payablesProvider, purchasesProvider;
+import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/domain/workspace_feature.dart' show WorkspaceFeature;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../../workspace/providers/settings_providers.dart' show settingsSetProvider;
@@ -19,6 +20,8 @@ import '../domain/session_fee_port.dart';
 import '../domain/session_fee_rules.dart';
 import '../domain/session_fee_statements.dart';
 import '../domain/studio_pages.dart' show feePageFeatures, mayManageFees, mayTeach;
+import 'recorded_session_fees.dart';
+import 'recorded_session_providers.dart' show shownWithPractitioners;
 
 export '../data/in_memory_fee_books.dart' show FeeBills, FeeBooks, GivenSession, GivenSessionState, InMemoryFeeBills;
 export '../data/in_memory_fee_lines.dart' show SessionFeeStore;
@@ -49,16 +52,33 @@ final sessionFeeRulesProvider = FutureProvider.autoDispose
       (ref, key) => ref.watch(sessionFeePortProvider).rules(key.workspaceId, practitionerId: key.practitionerId),
     );
 
+/// The [read] of the statements as a page of [workspaceId] shows it: while the app is being filmed the suppliers and the
+/// teachers have the invented names of their own pages.
+Future<FeeStatementsRead> _shownFees(Ref ref, String workspaceId, Future<FeeStatementsRead> read) => shownWithPractitioners(
+  ref,
+  workspaceId,
+  shownWithSuppliers(ref, workspaceId, read, recordingFeeSuppliers),
+  recordingFeeTeachers,
+);
+
 /// The statements of the month that starts on `month`, and the suppliers one can be made for.
 final sessionFeeMonthProvider = FutureProvider.autoDispose
     .family<FeeStatementsRead, ({String workspaceId, DateTime month})>(
-      (ref, key) => ref.watch(sessionFeePortProvider).statements(key.workspaceId, day: key.month),
+      (ref, key) => _shownFees(
+        ref,
+        key.workspaceId,
+        ref.watch(sessionFeePortProvider).statements(key.workspaceId, day: key.month),
+      ),
     );
 
 /// Every statement of one supplier, the latest month first.
 final supplierFeesProvider = FutureProvider.autoDispose
     .family<FeeStatementsRead, ({String workspaceId, String supplierId})>(
-      (ref, key) => ref.watch(sessionFeePortProvider).statements(key.workspaceId, supplierId: key.supplierId),
+      (ref, key) => _shownFees(
+        ref,
+        key.workspaceId,
+        ref.watch(sessionFeePortProvider).statements(key.workspaceId, supplierId: key.supplierId),
+      ),
     );
 
 /// The bills of one supplier that belong to no fee statement and may still be owed, the latest first: those dated from
@@ -89,7 +109,12 @@ final feeMakesBillProvider = FutureProvider.autoDispose.family<bool, String>((re
 
 /// The confirmed statements the signed-in teacher has lines on.
 final myFeeStatementsProvider = FutureProvider.autoDispose.family<List<MyFeeStatement>, String>(
-  (ref, workspaceId) => ref.watch(sessionFeePortProvider).mine(workspaceId),
+  (ref, workspaceId) => shownWithPractitioners(
+    ref,
+    workspaceId,
+    ref.watch(sessionFeePortProvider).mine(workspaceId),
+    (sent, keys) => [for (final s in sent) recordingMyFees(s, keys)],
+  ),
 );
 
 /// Whether the signed-in person is offered their own fee statements. A confirmed statement with their lines says that they

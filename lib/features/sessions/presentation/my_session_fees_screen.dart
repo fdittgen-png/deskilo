@@ -11,6 +11,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/state/keeps_shown_people.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -37,7 +38,9 @@ class MySessionFeesScreen extends ConsumerWidget {
       body: workspaceId == null
           ? const SizedBox.shrink()
           : AsyncReadBody(
-              value: ref.watch(myFeeStatementsProvider(workspaceId)),
+              value: ref
+                  .watch(myFeeStatementsProvider(workspaceId))
+                  .shownRead(keep: ref.watch(keepsShownPeopleProvider)),
               onRetry: () => ref.invalidate(myFeeStatementsProvider(workspaceId)),
               retryKey: const ValueKey('my-fees-retry'),
               data: (statements) => SingleChildScrollView(

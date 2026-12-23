@@ -139,7 +139,7 @@ Future<void> _pump(
       sessionFeePortProvider.overrideWithValue(fees),
       enabledFeaturesSyncProvider.overrideWithValue({
         for (final f in WorkspaceFeature.values)
-          if (feature || f != WorkspaceFeature.sessionFreelanceFees) f,
+          if (f != WorkspaceFeature.recordingPrivacy && (feature || f != WorkspaceFeature.sessionFreelanceFees)) f,
       }),
       myPermissionsProvider.overrideWithValue(held),
     ],

@@ -255,7 +255,7 @@ Future<void> _pump(
         if (held != null) myPermissionsProvider.overrideWithValue(held),
         enabledFeaturesSyncProvider.overrideWithValue({
           for (final f in WorkspaceFeature.values)
-            if (feature || f != WorkspaceFeature.sessionFreelanceFees) f,
+            if (f != WorkspaceFeature.recordingPrivacy && (feature || f != WorkspaceFeature.sessionFreelanceFees)) f,
         }),
       ],
       child: const DeskiloApp(),

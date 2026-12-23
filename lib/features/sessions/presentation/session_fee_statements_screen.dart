@@ -15,6 +15,8 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/state/keeps_shown_people.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/ui/calendar/period_button.dart';
 import '../../../core/ui/kit/master_list_page.dart';
 import '../../../core/ui/kit/records_table.dart';
@@ -104,7 +106,9 @@ class _SessionFeeStatementsScreenState extends ConsumerState<SessionFeeStatement
             child: workspaceId == null
                 ? const SizedBox.shrink()
                 : _SuppliersTable(
-                    read: ref.watch(sessionFeeMonthProvider((workspaceId: workspaceId, month: _month))),
+                    read: ref
+                        .watch(sessionFeeMonthProvider((workspaceId: workspaceId, month: _month)))
+                        .shownRead(keep: ref.watch(keepsShownPeopleProvider)),
                     onRetry: () => ref.invalidate(sessionFeeMonthProvider),
                     onOpen: (s) => unawaited(_open(workspaceId, s)),
                   ),
