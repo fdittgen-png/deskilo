@@ -302,9 +302,9 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
   }
 
   Future<void> _refresh(WidgetRef ref) async {
+    memberNameReads.forEach(ref.invalidate);
     ref
       ..invalidate(workspaceMembersProvider)
-      ..invalidate(memberNamesProvider)
       ..invalidate(memberEmailsProvider)
       ..invalidate(memberProfilesProvider)
       ..invalidate(reservationsForMonthProvider)

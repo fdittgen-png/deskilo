@@ -55,7 +55,7 @@ class InvoiceDetailsSection extends ConsumerWidget {
       transmission: ref.watch(invoiceTransmissionsProvider).value?[invoice.id],
       journey: null,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(shownInvoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
           matches: ref.watch(invoiceMatchesProvider).settled ?? const {}), // empty-ok: nor anything paid back
     );
     final association = invoice.sellerIsAssociationOr(

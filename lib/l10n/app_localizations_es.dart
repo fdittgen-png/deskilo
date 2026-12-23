@@ -39736,6 +39736,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El modo grabación está activo: cada nombre, correo electrónico, número de teléfono, dirección y fotografía en pantalla pertenece a una persona inventada. El plano, las reservas y los importes sí son los de este espacio. Desactívelo en los Ajustes cuando termine de grabar.';
 
   @override
+  String get recordingPrivacyDocumentRefused =>
+      'No mientras el modo grabación esté activo: el documento muestra los datos reales de la persona. Descárguelo o compártalo, o desactive antes el modo grabación.';
+
+  @override
   String get recordingPrivacyWriteRefused =>
       'No mientras el modo grabación esté activo: este formulario muestra una persona inventada, y guardarlo sobrescribiría los datos reales de alguien. Desactive antes el modo grabación.';
 

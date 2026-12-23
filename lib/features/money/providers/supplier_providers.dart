@@ -4,9 +4,12 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_providers.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../application/supplier_commands.dart';
 import '../data/supabase_supplier_repository.dart';
 import 'credit_providers.dart';
+import 'recorded_suppliers.dart';
 
 // #4518 -- the contacts, the roles and the terms of the suppliers are read where the suppliers are
 export 'supplier_contact_providers.dart';
@@ -23,9 +26,35 @@ final supplierCommandProvider = Provider<SupplierCommands>(
 /// The suppliers of one workspace, archived ones included.
 final suppliersProvider = FutureProvider.autoDispose
     .family<List<Supplier>, String>(
-      (ref, workspaceId) =>
-          ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId),
+      (ref, workspaceId) {
+        final read = ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
+        if (!ref.watch(recordingPrivacyProvider)) return read;
+        final keys = ref.watch(_supplierKeysProvider(workspaceId).future);
+        return (read, keys).wait.then((r) => [for (final s in r.$1) recordingSupplier(s, r.$2)]);
+      },
     );
+
+/// What the invented name of each supplier is made from while the app is being filmed. Links that cannot be read leave
+/// every supplier under its own key: the names are invented all the same, only not shared with the customers.
+final _supplierKeysProvider = FutureProvider.autoDispose.family<Map<String, String>, String>((ref, workspaceId) async {
+  final links = ref.watch(supplierRepositoryProvider).fetchPartyMembers(workspaceId);
+  try {
+    return recordingSupplierKeys(await links);
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('money', 'supplier links not read while filming', error: e, stackTrace: st);
+    return const {};
+  }
+});
+
+/// The suppliers as the server sent them, for what is no page: a printed purchase order, an accounting export and the
+/// check for a supplier already there read the true ones while the app is being filmed too.
+final suppliersAsSentProvider = FutureProvider.autoDispose.family<List<Supplier>, String>((ref, workspaceId) {
+  // not filming, the pages hold the server's own words: nothing is read twice
+  final read = ref.watch(suppliersProvider(workspaceId).future);
+  if (!ref.watch(recordingPrivacyProvider)) return read;
+  read.ignore();
+  return ref.watch(supplierRepositoryProvider).fetchSuppliers(workspaceId);
+});
 
 /// Which present members and billing customers each linked supplier of a business is: one row for each of them, a row
 /// without a member when the person has left.

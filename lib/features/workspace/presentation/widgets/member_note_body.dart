@@ -8,6 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../reservations/domain/space_code.dart';
 import '../../../reservations/presentation/widgets/reference_open.dart';
 import '../../domain/member_note_refs.dart';
+import '../../providers/recorded_note_words.dart';
 import 'note_record_open.dart';
 
 /// Renders a member note's FULL body (#523): plain text — emojis are
@@ -51,6 +52,7 @@ class MemberNoteBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final base = style ?? theme.textTheme.bodyMedium;
+    final words = ref.watch(noteWordsShownProvider) ?? storedNoteWords;
     final linkInk = linkColor ?? theme.colorScheme.primary;
     final linkStyle = base?.copyWith(
       color: linkInk,
@@ -93,11 +95,11 @@ class MemberNoteBody extends ConsumerWidget {
       TextSpan(children: [
         for (final segment in parseNoteBody(body))
           switch (segment) {
-            NoteText(:final text) => _mentioned(text, base),
-            NoteReservationRef(:final id, :final label) => link(
+            NoteText() => _mentioned(words(segment), base),
+            NoteReservationRef(:final id) => link(
                 key: ValueKey('member-note-reservation-$id'),
                 icon: Icons.event_available_outlined,
-                label: label,
+                label: words(segment),
                 onTap: () => openReservationById(context, ref, id),
               ),
             NoteSpaceRef(:final kind, :final id, :final label) => link(
@@ -109,22 +111,22 @@ class MemberNoteBody extends ConsumerWidget {
               ),
             // #842 — an alert, a validation trail, or the financial
             // document the message is about.
-            NoteRecordRef(:final kind, :final id, :final label) => link(
+            NoteRecordRef(:final kind, :final id) => link(
                 key: ValueKey('member-note-record-${kind.name}-$id'),
                 icon: noteRecordIcon(kind),
-                label: label,
+                label: words(segment),
                 onTap: () =>
                     openRecordById(context, ref, kind: kind, id: id),
               ),
             // #798 — a LEADING quote is rendered as a block by the
             // bubble and never reaches here. One left mid-sentence
             // still has to read as something: the words it quotes.
-            NoteQuoteRef(:final preview) =>
-              TextSpan(text: '«$preview»', style: base),
+            NoteQuoteRef() =>
+              TextSpan(text: '«${words(segment)}»', style: base),
             // #2216 — a mention reads as the name; a mention of me is
             // tinted like a highlighter, so I find it in a long thread.
-            NoteMention(:final id, :final name) => TextSpan(
-                text: '@$name',
+            NoteMention(:final id) => TextSpan(
+                text: '@${words(segment)}',
                 style: selfIds.contains(id)
                     ? base?.strong.copyWith(
                         backgroundColor: theme.colorScheme.tertiaryContainer,

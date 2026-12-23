@@ -61878,6 +61878,12 @@ abstract class AppLocalizations {
   /// **'Filming mode is on: every name, e-mail, telephone number, address and photograph on screen belongs to an invented person. The plan, the bookings and the figures are this workspace\'s own. Switch it off in Settings when you have finished filming.'**
   String get recordingPrivacyBadgeHint;
 
+  /// Shown when a document would open on the screen while filming mode is on
+  ///
+  /// In en, this message translates to:
+  /// **'Not while filming mode is on: the document shows the person\'s real details. Download or share it, or switch filming mode off first.'**
+  String get recordingPrivacyDocumentRefused;
+
   /// #1514 recording privacy: recordingPrivacyWriteRefused
   ///
   /// In en, this message translates to:

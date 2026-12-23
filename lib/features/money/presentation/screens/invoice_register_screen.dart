@@ -88,7 +88,7 @@ class _InvoiceRegisterScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final invoicesAsync = ref.watch(invoicesProvider);
+    final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
     final remindersAsync = ref.watch(invoiceRemindersProvider);
     // #3680 — a row's status reads the matches and reminders: the table is

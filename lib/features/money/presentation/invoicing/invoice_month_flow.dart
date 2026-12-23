@@ -43,7 +43,7 @@ import '../../application/issue_month_readiness.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../domain/seller_facts.dart';
 import '../../providers/money_providers.dart';
-import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNamesProvider;
+import '../../providers/money_workspace_seam.dart' show memberEmailsProvider, memberNameReads, memberNamesProvider;
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
 import '../issue_judgement.dart';
@@ -122,7 +122,7 @@ class _InvoiceMonthFlowState extends ConsumerState<InvoiceMonthFlow> {
 
   /// #4945 -- the names read again (after a repair): a customer still without one stays unticked and unissued.
   Future<void> _readNames() async {
-    ref.invalidate(memberNamesProvider);
+    memberNameReads.forEach(ref.invalidate);
     final names = await ref.read(memberNamesProvider.future);
     if (!mounted) return;
     _names = names;

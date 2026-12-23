@@ -60,7 +60,7 @@ mixin CalendarItemOpening<T extends ConsumerStatefulWidget> on ConsumerState<T> 
         ref.read(moneyFocusControllerProvider.notifier).setPeriod(period);
         context.go(Routes.money);
       case InvoiceLink(:final id):
-        final invoices = await ref.read(invoicesProvider.future);
+        final invoices = await ref.read(shownInvoicesReadProvider);
         final invoice = invoices.where((i) => i.id == id).firstOrNull;
         if (invoice == null || !mounted) return;
         final matches = ref.read(invoiceMatchesProvider).value ?? const {};

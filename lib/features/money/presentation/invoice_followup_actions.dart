@@ -43,6 +43,7 @@ import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'invoice_journey.dart' show invoiceRemainingCents;
 import 'reminder_email_actions.dart';
+import 'sent_invoice.dart';
 import 'widgets/invoice_receipt_action_runner.dart';
 import 'widgets/invoicing_dashboard.dart';
 
@@ -76,8 +77,10 @@ Future<String?> _writeoffAmount(WidgetRef ref, Invoice invoice) async {
 Future<void> requestInvoiceWriteoffDialog(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) async {
+  final invoice = await SentInvoice(context, ref).of(shown);
+  if (invoice == null || !context.mounted) return;
   final l10n = context.l10n;
   final due = await _writeoffAmount(ref, invoice);
   if (due == null || !context.mounted) return;
@@ -154,8 +157,10 @@ Future<void> requestInvoiceWriteoffDialog(
 Future<void> voidInvoiceWithConfirm(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) async {
+  final invoice = await SentInvoice(context, ref).of(shown);
+  if (invoice == null || !context.mounted) return;
   final l10n = context.l10n;
   final confirmed = await showAppDialog<bool>(
     context: context,
@@ -205,8 +210,10 @@ Future<void> voidInvoiceWithConfirm(
 Future<void> remindInvoice(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) async {
+  final invoice = await SentInvoice(context, ref).of(shown);
+  if (invoice == null || !context.mounted) return;
   final l10n = context.l10n;
   final currency = appFormatOf(context).moneyIn(invoice.currency);
   // #472: the level of THIS send — one past what was already sent,
@@ -325,9 +332,11 @@ Future<void> remindInvoice(
 Future<void> matchInvoiceToPayment(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice, {
+  Invoice shown, {
   String? paymentId,
 }) async {
+  final invoice = await SentInvoice(context, ref).of(shown);
+  if (invoice == null || !context.mounted) return;
   final l10n = context.l10n;
   final currency = appFormatOf(context).moneyIn(invoice.currency);
   // 0068 — the candidates: the member's registered payments (incl. settled

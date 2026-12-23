@@ -19,5 +19,9 @@
   "recordingPrivacyWriteRefused": "Impossible tant que le mode tournage est actif : ce formulaire affiche une personne inventée, et l'enregistrer écraserait les vraies coordonnées de quelqu'un. Désactivez d'abord le mode tournage.",
   "@recordingPrivacyWriteRefused": {
     "description": "#1514 recording privacy: recordingPrivacyWriteRefused"
+  },
+  "recordingPrivacyDocumentRefused": "Impossible tant que le mode tournage est actif : le document montre les vraies coordonnées de la personne. Téléchargez-le ou partagez-le, ou désactivez d'abord le mode tournage.",
+  "@recordingPrivacyDocumentRefused": {
+    "description": "Shown when a document would open on the screen while filming mode is on"
   }
 }

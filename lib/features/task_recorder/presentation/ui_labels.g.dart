@@ -2120,6 +2120,7 @@ Map<String, _Getter> _part3() => {
   'quoteFieldOrder': (l) => l.quoteFieldOrder,
   'readinessReasonSiteNeedsHouse': (l) => l.readinessReasonSiteNeedsHouse,
   'recordedPaymentsEmpty': (l) => l.recordedPaymentsEmpty,
+  'recordingPrivacyDocumentRefused': (l) => l.recordingPrivacyDocumentRefused,
   'refFilterReset': (l) => l.refFilterReset,
   'refusalAlreadyDecided': (l) => l.refusalAlreadyDecided,
   'refusalNothingToRefund': (l) => l.refusalNothingToRefund,
