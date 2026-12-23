@@ -56,8 +56,10 @@ extra CI round (#2088). Two things keep the file true instead:
   pull request, `ci/dictionary-refresh`, with auto-merge. The workflow
   token cannot start the required checks of a pull request, so it
   dispatches `quality.yml` on the branch; and creating pull requests from
-  Actions is a repository setting, which, while off, leaves the pushed
-  branch and a run summary naming the command that opens the PR.
+  Actions is a repository setting: while it is off, the branch is pushed
+  and the next batch carries it (`tool/factory/lead/dictionary_pickup.sh`,
+  run by `after_merge.sh`). The run summary names the schema marker of the
+  branch and of master.
 - `test/tool/db_dictionary_test.dart` is the hard gate that needs no
   replay: it fails when a rendering is not what `dictionary.json` renders,
   when the extraction is incomplete or inconsistent, or when the marker
