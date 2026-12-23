@@ -26,6 +26,7 @@ import '../../domain/guest_pass.dart';
 import '../../domain/guest_pass_invoice.dart';
 import '../../providers/guest_pass_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import 'guest_pass_invoice_line.dart';
 import 'guest_pass_revoke.dart';
 
@@ -81,7 +82,7 @@ class GuestPassRecords extends ConsumerWidget {
     final rows = read.value ?? const <GuestPassRecord>[]; // empty-ok: the table shows loading or failed while it is not read
     String holder(GuestPassRecord p) => names[p.memberId] ?? '';
     // #3837 — the business's invoices, read beside the passes.
-    final invoices = ref.watch(invoicesProvider).value ?? const []; // empty-ok: an invoice not read leaves the pass's money unsaid
+    final invoices = ref.watch(shownInvoicesProvider).value ?? const []; // empty-ok: an invoice not read leaves the pass's money unsaid
     PassInvoice invoiceOf(GuestPassRecord p) => passInvoiceOf(p, invoices);
     void openInvoice(String id) => openRecordFrom(context, '/invoices/$id');
     bool uncorrected(GuestPassRecord p) => p.revoked && invoiceOf(p).state == PassInvoiceState.notCorrected;

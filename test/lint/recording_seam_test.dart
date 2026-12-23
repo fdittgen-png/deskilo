@@ -56,6 +56,33 @@ const Map<String, String> _exempt = {
       'writes a spreadsheet, not a frame — an export must be true',
 };
 
+/// The files of the pages' folders that read the invoices as the server sent them, each with what it makes of them.
+const Map<String, String> _trueInvoices = {
+  'sent_invoice.dart': 'the start of every action: finds the true invoice behind the shown one',
+  'recapitulative_actions.dart': 'the statement to the tax office',
+  'document_policies.dart': 'waits for the archive a document is made from',
+  'invoice_original_document.dart': 'keeps the originals',
+  'vat_report_actions.dart': 'the VAT report',
+  'invoice_factur_x_xml.dart': 'an e-invoice',
+  'invoice_einvoice_actions.dart': 'an e-invoice',
+  'report_facts_of.dart': 'the facts of a printed document',
+  'customer_statement_period_print.dart': 'a printed statement',
+  'customer_statement_print.dart': 'a printed statement',
+  'invoice_documents.dart': 'a printed invoice',
+  'invoice_pdf_actions.dart': 'a printed invoice',
+  'invoice_followup_actions.dart': 'reminders and payments: works on the true invoice',
+  'invoice_email_actions.dart': 'an e-mail',
+  'screens/money_member_documents.dart': 'a printed document of a member',
+  'invoicing/reminder_queue_screen.dart': 'the letters of the queue; its list is drawn from the receivables',
+  'invoicing/reminder_queue_mail.dart': 'the e-mails of the queue',
+  'widgets/template_live_data.dart': 'the printed example of a template',
+  'widgets/invoice_template_editor_actions.dart': 'the printed example of a template',
+  'widgets/bank_import_preview_flow.dart': 'matches the words of the bank with the true names',
+};
+
+/// A read of the archive itself; asking for it again ([invalidate]) shows nobody.
+final RegExp _archiveRead = RegExp(r'(read|watch|listen|listenManual|readPolicy)\(\s*(_?ref,\s*)?invoicesProvider\b');
+
 Iterable<File> _sources() => handWrittenDartFiles('lib')
     // The in-memory repositories ARE the reads; they implement them.
     .where((f) => !f.path.startsWith('lib/core/demo/data/'))
@@ -104,6 +131,20 @@ void main() {
             'cannot fire is a gate nothing can trip',
       );
     }
+  });
+
+  test('a page reads the shown invoices; only the named files read the archive', () {
+    const money = 'lib/features/money/presentation/';
+    final reading = {
+      for (final file in handWrittenDartFiles('lib'))
+        if (file.path.contains('/presentation/') && _archiveRead.hasMatch(file.readAsStringSync()))
+          if (file.path.startsWith(money)) file.path.substring(money.length) else file.path,
+    };
+    expect(reading.difference(_trueInvoices.keys.toSet()), isEmpty,
+        reason: 'a page reads shownInvoicesProvider; what prints, sends or exports is named in _trueInvoices');
+    expect(_trueInvoices.keys.toSet().difference(reading), isEmpty, reason: 'named, but reads the archive no more');
+    expect(_archiveRead.hasMatch('ref.watch(\n  invoicesProvider)'), isTrue);
+    expect(_archiveRead.hasMatch('ref.invalidate(invoicesProvider)'), isFalse);
   });
 
   test('the rule is capable of failing', () {

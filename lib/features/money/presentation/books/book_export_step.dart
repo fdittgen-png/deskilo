@@ -14,6 +14,7 @@ import '../../application/generic_journal_export.dart';
 import '../../providers/book_profile_providers.dart';
 import '../../providers/books_page_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../accounting_export.dart';
 import '../accounting_export_fec.dart' show exportFormatsOf;
 import '../accounting_export_refusals.dart';
@@ -43,7 +44,7 @@ class BookExportStep extends ConsumerWidget {
     );
     if (standIn != null) return standIn;
     final reference = watchWorkspaceTaxReference(ref);
-    final invoices = ref.watch(invoicesProvider).settled!;
+    final invoices = ref.watch(shownInvoicesProvider).settled!;
     if (invoices.isEmpty) {
       return Text(l10n.invoiceAccountingExportEmpty, key: const ValueKey('books-export-empty'));
     }

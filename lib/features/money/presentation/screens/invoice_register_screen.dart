@@ -23,6 +23,7 @@ import '../../domain/accounting_view.dart';
 import '../../domain/register_csv.dart';
 import '../../domain/register_period.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../accounting_export.dart';
 import '../invoice_actions.dart' show workspaceIsEu;
 import '../invoice_status.dart';
@@ -88,7 +89,7 @@ class _InvoiceRegisterScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final invoicesAsync = ref.watch(invoicesProvider);
+    final invoicesAsync = ref.watch(shownInvoicesProvider);
     final matchesAsync = ref.watch(invoiceMatchesProvider);
     final remindersAsync = ref.watch(invoiceRemindersProvider);
     // #3680 — a row's status reads the matches and reminders: the table is

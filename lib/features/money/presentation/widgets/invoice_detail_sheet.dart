@@ -20,6 +20,7 @@ import '../../domain/einvoice_gateway.dart';
 import '../../domain/goods_delivery.dart';
 import '../../domain/invoice_issuer_country.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../dunning_hold_actions.dart';
 import '../goods_delivery_section.dart';
 import '../invoice_actions.dart';
@@ -244,7 +245,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
     final status = invoiceLifecycleOf(
       invoice,
       match,
-      all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: as the balance below
+      all: ref.watch(shownInvoicesProvider).settled ?? const [], // empty-ok: as the balance below
       matches: ref.watch(invoiceMatchesProvider).settled ?? const {}, // empty-ok: as the balance below
     );
     final isEu = _liveIsEu(ref);
@@ -258,7 +259,7 @@ class _InvoiceDetailBody extends ConsumerWidget {
       transmission: transmission,
       journey: journey,
       balance: invoiceBalanceOf(invoice, match,
-          all: ref.watch(invoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
+          all: ref.watch(shownInvoicesProvider).settled ?? const [], // empty-ok: no credit note read yet credits nothing
           matches: ref.watch(invoiceMatchesProvider).settled ?? const {}), // empty-ok: nor anything paid back
     );
     return SafeArea(

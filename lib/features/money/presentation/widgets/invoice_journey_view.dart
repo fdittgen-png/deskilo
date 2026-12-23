@@ -16,6 +16,7 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../invoicing/receivables_adapter.dart';
@@ -80,8 +81,8 @@ InvoiceJourney? _journey(
       : ref.read(eventsProvider).value;
   // #4892 — the archive the invoice's credit notes are read from.
   final invoices = watch
-      ? ref.watch(invoicesProvider).settled
-      : ref.read(invoicesProvider).settled;
+      ? ref.watch(shownInvoicesProvider).settled
+      : ref.read(shownInvoicesProvider).settled;
   final matches = watch
       ? ref.watch(invoiceMatchesProvider).settled
       : ref.read(invoiceMatchesProvider).settled;

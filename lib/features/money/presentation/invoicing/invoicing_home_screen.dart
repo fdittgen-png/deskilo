@@ -43,6 +43,7 @@ import '../../application/receivables_answers.dart';
 import '../../domain/dunning.dart';
 import '../../providers/invoice_original_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../../providers/recorded_payments_providers.dart';
 import '../e_invoice_identity.dart';
 import '../invoice_actions.dart';
@@ -112,7 +113,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     // #3610 — N: a new invoice; /: the search over the list.
     return ShortcutScope(
       handlers: {

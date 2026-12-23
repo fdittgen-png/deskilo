@@ -35,6 +35,7 @@ import 'invoice_journey.dart' show invoiceRemainingCents;
 import 'invoice_original_document.dart';
 import 'invoice_pdf_actions.dart';
 import 'mail_refusal_text.dart';
+import 'sent_invoice.dart';
 
 /// Builds [invoice]'s document in [language] for the e-mail: by default
 /// the builder share and download use, with their options.
@@ -75,7 +76,9 @@ class InvoiceEmailFlow {
   }
 
   /// Sends [invoice] as [kind]: the first e-mail, or "send again".
-  Future<void> send(Invoice invoice, InvoiceMailKind kind) async {
+  Future<void> send(Invoice shown, InvoiceMailKind kind) async {
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     // The business's own rules first (the due date the e-mail states).
     if (!await runGuarded(
           context,

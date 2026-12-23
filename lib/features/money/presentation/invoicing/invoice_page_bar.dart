@@ -20,6 +20,7 @@ import '../../application/unassigned_money.dart';
 import '../../providers/credit_move_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart';
 import '../widgets/invoice_detail_sheet.dart' as sheet show InvoiceAction;
 import '../widgets/invoice_journey_view.dart';
@@ -180,7 +181,7 @@ class _InvoicePageBarState extends ConsumerState<InvoicePageBar> {
   Widget? _payBack(AppLocalizations l, Invoice invoice) {
     final read = ref.watch(payBackReadProvider);
     if (read.waitOf(invoice.id) != PayBackWait.none) return null;
-    final rests = _busy || read.isRefreshing || ref.watch(invoicesProvider).isLoading;
+    final rests = _busy || read.isRefreshing || ref.watch(shownInvoicesProvider).isLoading;
     return KitActionButton(
       key: const ValueKey('invoice-page-refund'),
       label: l.payBackAction,

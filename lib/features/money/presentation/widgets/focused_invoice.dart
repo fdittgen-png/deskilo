@@ -11,6 +11,7 @@ import '../../domain/money_face.dart';
 import '../../providers/finance_overview_provider.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart' show workspaceIsEu;
 import 'invoice_detail_sheet.dart';
 
@@ -31,7 +32,7 @@ Future<void> openFocusedInvoice(
       ref.read(financeCurrentTargetProvider) == target;
   ref.read(invoiceFocusProvider.notifier).clear();
   ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.invoices);
-  final invoiceAnswer = ref.read(invoicesProvider.future);
+  final invoiceAnswer = ref.read(shownInvoicesReadProvider);
   final matchAnswer = ref.read(invoiceMatchesProvider.future)..ignore();
   final invoices = await invoiceAnswer;
   final invoice = invoices.where((i) => i.id == focus.invoiceId).firstOrNull;

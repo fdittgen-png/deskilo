@@ -22,6 +22,7 @@ import '../../domain/invoice_line_text.dart';
 import '../../providers/bank_statement_providers.dart'
     show WorkspaceFeature, enabledFeaturesSyncProvider;
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_actions.dart';
 import '../invoice_original_document.dart';
 import '../invoice_proforma.dart';
@@ -376,7 +377,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
     final r = receivable;
     final matches = ref.watch(invoiceMatchesProvider).value;
     final match = matches?[invoice.id];
-    final all = ref.watch(invoicesProvider).value;
+    final all = ref.watch(shownInvoicesProvider).value;
     final open =
         r != null &&
         r.stage == ReceivableStage.open &&

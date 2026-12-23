@@ -12,6 +12,7 @@ import '../../domain/invoice_due.dart';
 import '../../domain/money_face.dart';
 import '../../providers/money_face_controller.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_status.dart';
 import 'invoice_journey_view.dart';
 import 'invoice_process_sheet.dart';
@@ -108,7 +109,7 @@ class InvoiceExposure {
 
 /// The member's exposure from the providers, or null while loading.
 InvoiceExposure? watchExposure(WidgetRef ref, String memberId, String currency) {
-  final invoices = ref.watch(invoicesProvider).value;
+  final invoices = ref.watch(shownInvoicesProvider).value;
   // #3680 — nor while the matches are not read: an unread match is not
   // "overdue".
   final matches = ref.watch(invoiceMatchesProvider).value;

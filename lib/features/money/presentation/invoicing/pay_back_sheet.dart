@@ -29,6 +29,7 @@ import '../../domain/invoice_balance.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/outstanding_attempts.dart';
 import '../../providers/pay_back_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../widgets/command_unknown_dialog.dart';
 import 'credit_note_held.dart';
 import 'credit_note_words.dart';
@@ -70,7 +71,7 @@ Future<bool> payBackCreditNote(
 /// What is to be paid back on [note]; null while the documents or what stands
 /// against them are not read.
 int? _dueOf(WidgetRef ref, Invoice note) {
-  final invoices = ref.read(invoicesProvider);
+  final invoices = ref.read(shownInvoicesProvider);
   final matches = ref.read(invoiceMatchesProvider);
   return invoices.hasValue && matches.hasValue
       ? creditNoteRefundDueCents(
@@ -487,7 +488,7 @@ class _PayBackSheet {
   Widget _live(String Function(int due) text, String key) => Consumer(
     builder: (context, ref, _) {
       ref
-        ..watch(invoicesProvider)
+        ..watch(shownInvoicesProvider)
         ..watch(invoiceMatchesProvider);
       final words = text(_due);
       return words.isEmpty

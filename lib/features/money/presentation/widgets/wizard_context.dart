@@ -22,6 +22,7 @@ import '../../domain/billing_rules.dart';
 import '../../domain/invoicing_wizard.dart';
 import '../../providers/invoicing_wizard_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoicing/invoicing_reads.dart';
 import '../screens/invoicing_wizard_screen.dart';
 
@@ -117,7 +118,7 @@ class WizardContext {
     final period = wizardPeriod(state.run, now);
     final features = ref.watch(enabledFeaturesSyncProvider);
     final kind = wizardKind(state.run);
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
     final reminders = ref.watch(invoiceRemindersProvider);
     final events = ref.watch(eventsProvider);

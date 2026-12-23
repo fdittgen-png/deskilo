@@ -20,6 +20,7 @@ import '../../application/issue_month.dart';
 import '../../application/issue_month_readiness.dart';
 import '../../domain/invoice_missing.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../screens/money_view_data.dart';
 import '../widgets/invoice_issue_runner.dart';
 import 'invoice_month_parts.dart';
@@ -167,7 +168,7 @@ class MonthResultView extends ConsumerWidget {
     String amount(String id) => money.formatMinor(byId[id]?.totalCents ?? 0);
     // #4737 -- each issued invoice by its number, read from the archive the issue refreshed
     final numbers = {
-      for (final i in ref.watch(invoicesProvider).value ?? const <Invoice>[]) i.id: i.number, // empty-ok: no number until read
+      for (final i in ref.watch(shownInvoicesProvider).value ?? const <Invoice>[]) i.id: i.number, // empty-ok: no number until read
     };
     String issuedDetail(String id) => switch (report.lines[id]?.outcome) {
       CommandDone(:final value) when (numbers[value] ?? '').isNotEmpty => '${numbers[value]} · ${amount(id)}',

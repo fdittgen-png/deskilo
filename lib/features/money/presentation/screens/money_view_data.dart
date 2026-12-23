@@ -30,6 +30,7 @@ import '../../domain/seller_address.dart' show StoredSeller, storedSellerOf;
 import '../../domain/statement.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../providers/money_providers.dart';
+import '../../providers/recorded_invoices.dart';
 import '../invoice_status.dart';
 import '../widgets/online_payment_status_card.dart';
 
@@ -56,7 +57,7 @@ class MoneyViewData {
   factory MoneyViewData.watch(WidgetRef ref, String period) {
     final member = ref.watch(myMemberProvider).value;
     final statementAsync = ref.watch(myStatementProvider(period));
-    final invoices = ref.watch(invoicesProvider);
+    final invoices = ref.watch(shownInvoicesProvider);
     final matches = ref.watch(invoiceMatchesProvider);
     final ledger = ref.watch(myLedgerProvider);
     final events = ref.watch(eventsProvider);

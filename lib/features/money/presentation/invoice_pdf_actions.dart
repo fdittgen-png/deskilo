@@ -34,6 +34,7 @@ import 'period_label.dart';
 import 'report_defaults.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'sent_invoice.dart';
 import 'widgets/report_preview.dart';
 
 /// #837 — the invoices [invoice] regrouped, resolved from the archive in
@@ -153,11 +154,13 @@ InvoicePdfFileOptions invoiceShareOptions(
 Future<void> downloadInvoicePdf(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) =>
     printOrRetry(context, 'downloadInvoicePdf', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     final annexes = await askRegroupedAnnexes(context, ref, invoice);
     if (annexes == null || !context.mounted) return;
@@ -187,12 +190,15 @@ Future<void> downloadInvoicePdf(
 Future<void> quickViewInvoice(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice, {
+  Invoice shown, {
   bool proforma = false,
 }) =>
     printOrRetry(context, 'quickViewInvoice', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    // a proforma is no invoice of the archive: what is shown is all there is
+    final invoice = proforma ? shown : await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     final reference = workspaceTaxReference(ref);
     if (reference == null) {
@@ -294,11 +300,13 @@ Future<void> quickViewInvoice(
 Future<void> shareInvoicePdf(
   BuildContext context,
   WidgetRef ref,
-  Invoice invoice,
+  Invoice shown,
 ) =>
     printOrRetry(context, 'shareInvoicePdf', () async {
       await readDocumentPolicies(ref);
       if (!context.mounted) return;
+    final invoice = await SentInvoice(context, ref).of(shown);
+    if (invoice == null || !context.mounted) return;
     final l10n = context.l10n;
     final annexes = await askRegroupedAnnexes(context, ref, invoice);
     if (annexes == null || !context.mounted) return;

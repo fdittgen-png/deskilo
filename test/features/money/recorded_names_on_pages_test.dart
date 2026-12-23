@@ -4,7 +4,7 @@
 // is asked once with recording mode on, where no true name may come back, and once with it off, where it must. What is
 // no page asks the reads "as sent", which answer the server's own words in both cases.
 //
-// Covered here: the billing customers, with and without the one-time ones, and the suppliers.
+// Covered here: the billing customers, with and without the one-time ones, the suppliers and the invoices.
 // Covered elsewhere: the page of the billing customers (billing_customers_recording_test), the bank movements
 // (bank/bank_lines_recording_test).
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
@@ -12,12 +12,16 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/privacy/recording_privacy.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/presentation/sent_invoice.dart';
 import 'package:deskilo/features/money/presentation/widgets/suppliers_sheet.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/invoice_book_providers.dart';
+import 'package:deskilo/features/money/providers/recorded_invoices.dart';
 import 'package:deskilo/features/money/providers/recorded_suppliers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
@@ -61,6 +65,34 @@ class _Suppliers extends FakeSupplierRepository {
   @override
   Future<List<SupplierPartyMember>> fetchPartyMembers(String workspaceId) async => links;
 }
+
+/// An invoice to the customer [_lumi], with the buyer it froze.
+final _invoice = Invoice(
+  id: 'i-1',
+  workspaceId: _ws,
+  memberId: 'c-1',
+  number: 'F-0001',
+  issuedAt: DateTime.utc(2026, 12),
+  title: '2026-12',
+  lines: const [],
+  totalCents: 1200,
+  currency: 'EUR',
+  memberName: 'Atelier Lumi',
+  memberAddress: '1 rue du Port\n34120 Pezenas',
+  workspaceName: 'Le Hameau',
+  workspaceAddress: '2 place Haute',
+  issuerName: 'Colette Marchand',
+  signature: '',
+  buyerParty: const InvoiceParty(
+    name: 'Atelier Lumi',
+    street: '1 rue du Port',
+    city: 'Pezenas',
+    postalCode: '34120',
+    country: 'FR',
+    vatId: 'FR40303265045',
+    email: 'lumi@atelier.example',
+  ),
+);
 
 /// Every text of [s] that can name somebody.
 String _words(Supplier s) =>
@@ -107,6 +139,69 @@ void main() {
         final party = (await read(open(recording: recording), sent, sent.future)).single;
         expect(party.displayName, 'Atelier Lumi', reason: 'recording: $recording');
       }
+    });
+  });
+
+  group('invoices', () {
+    /// The archive of one invoice, filmed or not.
+    ProviderContainer archive({required bool recording}) {
+      final container = ProviderContainer(
+        overrides: [
+          recordingPrivacyProvider.overrideWithValue(recording),
+          invoicesProvider.overrideWith((ref) async => [_invoice]),
+          billingCustomerRepositoryProvider.overrideWithValue(FakeBillingCustomerRepository()..seed(_ws, _lumi)),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    test('a page is shown an invented customer while filming, and the very same list otherwise', () async {
+      final filmed = archive(recording: true);
+      final shown = (await filmed.read(shownInvoicesReadProvider)).single;
+      for (final word in ['Lumi', 'Port', 'Pezenas', '34120', '303265045', 'atelier', 'Colette']) {
+        expect('$shown', isNot(contains(word)));
+      }
+      expect((shown.id, shown.number, shown.totalCents, shown.workspaceName), ('i-1', 'F-0001', 1200, 'Le Hameau'));
+      expect(filmed.read(shownInvoicesProvider).requireValue.single, shown);
+      final plain = archive(recording: false);
+      final sent = await plain.read(invoicesProvider.future);
+      expect(await plain.read(shownInvoicesReadProvider), same(sent));
+      expect(plain.read(shownInvoicesProvider).requireValue, same(sent));
+    });
+
+    test('the customer has the name their own page gives them, and the archive keeps the true one', () async {
+      final c = archive(recording: true);
+      final customers = billingCustomersProvider(_ws);
+      final name = (await read(c, customers, customers.future)).single.displayName;
+      final shown = (await c.read(shownInvoicesReadProvider)).single;
+      expect((shown.memberName, shown.clientName), (name, name));
+      expect((await c.read(invoicesProvider.future)).single, same(_invoice));
+    });
+
+    testWidgets('an action takes the true invoice, and one that is not in the archive is told', (tester) async {
+      late SentInvoice start;
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: Consumer(
+            builder: (context, ref, _) {
+              start = SentInvoice(context, ref);
+              return const SizedBox();
+            },
+          ),
+        ),
+        overrides: [
+          ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+          recordingPrivacyProvider.overrideWithValue(true),
+          invoicesProvider.overrideWith((ref) async => [_invoice]),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(await start.of(recordingInvoice(_invoice)), same(_invoice));
+      expect(await start.of(recordingInvoice(_invoice).copyWith(id: 'i-2')), isNull);
+      await tester.pump();
+      expect(find.text(AppLocalizationsEn().readStateFailed), findsOneWidget);
     });
   });
 
