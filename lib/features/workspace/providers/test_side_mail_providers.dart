@@ -11,7 +11,7 @@ import 'workspace_schema_providers.dart';
 
 /// The schema from which a server sends a mail of the test side to whoever sends it.
 @visibleForTesting
-const int testSideMailsSince = 1329;
+const int testSideMailsSince = 1332;
 
 /// Whether a mail sent from the open business now goes to the signed-in person. An older server, or one not heard from
 /// yet, is not claimed to replace the address.

@@ -1,7 +1,5 @@
-# restates my_personal_message_directory_v1, personal_directory_relationships and purchase_approval_eligible from their
-# snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every patch; against them
-# the change is the side of each business and the pair listed once (274), and the owner's own bills on the test side
-# (979). pgTAP 274, 957 and 979 run them.
-my_personal_message_directory_v1@1329
-personal_directory_relationships@1329
-purchase_approval_eligible@1329
+# restates personal_directory_relationships and purchase_approval_eligible from their snapshots (supabase/schema/functions,
+# pg_get_functiondef of the replayed schema), which carry every patch; against them the change is the side of each business
+# and the pair listed once (274), and the owner's own bills on the test side (979). pgTAP 274, 957 and 979 run them.
+personal_directory_relationships@1332
+purchase_approval_eligible@1332
