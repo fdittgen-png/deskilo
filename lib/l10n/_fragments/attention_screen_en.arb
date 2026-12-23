@@ -78,7 +78,7 @@
   "@attentionKindYours": {
     "description": "What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)"
   },
-  "attentionSettleClassPlaces": "{count, plural, one{{count} class place open, {amount}} other{{count} class places open, {amount}}}",
+  "attentionSettleClassPlaces": "{count, plural, one{{count} class or course place open, {amount}} other{{count} class or course places open, {amount}}}",
   "@attentionSettleClassPlaces": {
     "description": "What needs you, for whoever bills: how many class places nobody paid yet, and their sum; a tap opens the class that waits longest. {amount} arrives formatted with its currency.",
     "placeholders": {

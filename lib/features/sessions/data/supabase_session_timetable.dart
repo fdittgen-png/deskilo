@@ -11,6 +11,9 @@ import 'supabase_session_booking.dart' show sessionBookingsTable, sessionsTable;
 const _entries = 'session_timetable_entries';
 const _settings = 'session_settings';
 
+/// An entry with the course it gives, read in one answer.
+const _entryColumns = '*, session_course_series(title, occurrences, price_minor)';
+
 class SupabaseSessionTimetable implements SessionTimetableRepository {
   SupabaseSessionTimetable(this._client);
 
@@ -22,7 +25,7 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
       table: _entries,
       build: () => _client
           .from(_entries)
-          .select()
+          .select(_entryColumns)
           .eq('workspace_id', workspaceId)
           .order('weekday', ascending: true)
           .order('starts_local', ascending: true)
