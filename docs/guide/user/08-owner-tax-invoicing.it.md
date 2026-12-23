@@ -1154,7 +1154,8 @@ Un pagamento è arrivato sul conto e lei indica quali fatture paga.
 
 - Ciò che resta del pagamento rimane come credito del cliente, e il foglio dice quanto.
 - Una fattura pagata in parte richiede una nota.
-- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede.
+- Un abbinamento può attendere una seconda approvazione quando una regola lo chiede. Fino ad allora, un credito tenuto da un pagamento in eccesso è nel saldo del cliente ma non paga nulla. Rifiutare il pagamento toglie quel credito e riapre la fattura.
+- Dopo l'approvazione, una persona assegna quel credito a una fattura; nessuna fattura mensile lo detrae da sola. Un pagamento il cui credito paga già una fattura non si può rifiutare finché questo non è annullato.
 - Se nel frattempo qualcosa è cambiato, non si registra niente: la pagina rilegge il pagamento e dice perché.
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)

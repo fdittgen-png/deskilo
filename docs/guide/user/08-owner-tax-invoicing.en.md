@@ -1154,7 +1154,8 @@ A payment arrived on the account and you say which invoices it pays.
 
 - What is left of the payment stays as credit for the customer, and the sheet says how much.
 - An invoice paid in part needs a note.
-- A match may wait for a second approval when a rule asks for it.
+- A match may wait for a second approval when a rule asks for it. Until then, a credit it kept from an overpayment is in the customer's balance but pays nothing. Rejecting the payment takes that credit back and opens the invoice again.
+- Once approved, a person assigns that credit to an invoice; no monthly invoice deducts it by itself. A payment whose credit already pays an invoice cannot be rejected until that is undone.
 - Nothing is recorded when something changed meanwhile: the page reads the payment again and says why.
 
 **See also:** [Follow one invoice](help:user.invoicing.open) · [A customer's page and statement](help:user.invoicing.customer)
