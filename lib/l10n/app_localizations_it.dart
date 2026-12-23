@@ -45500,6 +45500,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerKeptTitle => 'Date prenotate lasciate com’erano';
 
   @override
+  String get sessionPlannerLoading => 'Caricamento delle lezioni…';
+
+  @override
   String get sessionPlannerNew => 'Nuovo corso';
 
   @override

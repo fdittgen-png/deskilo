@@ -9085,6 +9085,7 @@ Map<String, _Getter> _part15() => {
   'sessionBookingFailed': (l) => l.sessionBookingFailed,
   'sessionNoteTitle': (l) => l.sessionNoteTitle,
   'sessionPlannerConflictTitle': (l) => l.sessionPlannerConflictTitle,
+  'sessionPlannerLoading': (l) => l.sessionPlannerLoading,
   'sessionPractitionerNew': (l) => l.sessionPractitionerNew,
   'sessionProductsTitle': (l) => l.sessionProductsTitle,
   'sessionRoomHireInvoiceLost': (l) => l.sessionRoomHireInvoiceLost,

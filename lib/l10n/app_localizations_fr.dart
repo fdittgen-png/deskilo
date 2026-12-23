@@ -45623,6 +45623,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Dates réservées gardées telles quelles';
 
   @override
+  String get sessionPlannerLoading => 'Chargement des cours…';
+
+  @override
   String get sessionPlannerNew => 'Nouveau cours';
 
   @override

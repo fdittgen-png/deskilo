@@ -45569,6 +45569,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionPlannerKeptTitle => 'Gebuchte Termine unverändert';
 
   @override
+  String get sessionPlannerLoading => 'Die Kurse werden geladen…';
+
+  @override
   String get sessionPlannerNew => 'Neuer Kurs';
 
   @override

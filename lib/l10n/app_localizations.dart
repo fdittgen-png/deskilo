@@ -70425,6 +70425,12 @@ abstract class AppLocalizations {
   /// **'Booked dates kept as they were'**
   String get sessionPlannerKeptTitle;
 
+  /// Said by a screen reader while the planner reads its classes
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the classes…'**
+  String get sessionPlannerLoading;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

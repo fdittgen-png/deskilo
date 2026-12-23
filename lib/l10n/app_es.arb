@@ -25273,6 +25273,10 @@
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
   "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
   "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
+  "sessionPlannerLoading": "Cargando las clases…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "Nueva clase",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerOnline": "En línea",

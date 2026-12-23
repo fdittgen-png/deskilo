@@ -59367,6 +59367,10 @@
   "@sessionPlannerKeptTitle": {
     "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
   },
+  "sessionPlannerLoading": "Loading the classes…",
+  "@sessionPlannerLoading": {
+    "description": "Said by a screen reader while the planner reads its classes"
+  },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
     "description": "#3636 the week planner at the desk: its draft and its publication"

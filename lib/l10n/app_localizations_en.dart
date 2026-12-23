@@ -45103,6 +45103,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerKeptTitle => 'Booked dates kept as they were';
 
   @override
+  String get sessionPlannerLoading => 'Loading the classes…';
+
+  @override
   String get sessionPlannerNew => 'New class';
 
   @override
