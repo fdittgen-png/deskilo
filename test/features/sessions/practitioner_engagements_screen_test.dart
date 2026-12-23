@@ -73,7 +73,7 @@ Future<InMemoryPractitionerEngagements> _pump(
         ...standardTestOverrides(money: money, sessionResources: resources),
         enabledFeaturesSyncProvider.overrideWithValue({
           for (final f in WorkspaceFeature.values)
-            if (purchases || f != WorkspaceFeature.purchases) f,
+            if (f != WorkspaceFeature.recordingPrivacy && (purchases || f != WorkspaceFeature.purchases)) f,
         }),
       ],
       child: const DeskiloApp(),

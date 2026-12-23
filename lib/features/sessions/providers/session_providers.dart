@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/time/clock.dart';
+import '../../money/providers/supplier_providers.dart' show shownWithSuppliers;
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_engagement_commands.dart';
 import '../application/session_resource_commands.dart';
@@ -22,6 +23,8 @@ import '../domain/session_engagement_choice.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
+import 'recorded_session_providers.dart';
+import 'recorded_sessions.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
@@ -101,14 +104,21 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
 
 /// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
 final sessionRoomClashesProvider =
-    FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) async {
-  await ref.watch(sessionRoomsProvider(key.workspaceId).future);
-  return ref.watch(sessionResourceRepositoryProvider).roomPlaceClashes(key.workspaceId, key.roomId);
+    FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) {
+  final repository = ref.watch(sessionResourceRepositoryProvider);
+  final read = ref
+      .watch(sessionRoomsProvider(key.workspaceId).future)
+      .then((_) => repository.roomPlaceClashes(key.workspaceId, key.roomId));
+  return shownWithClients(ref, read, (clashes) => [for (final c in clashes) recordingRoomClash(c)]);
 });
 
-/// The practitioners of [workspaceId], retired ones included, by name.
+/// The practitioners of [workspaceId], retired ones included, by name; invented people while the app is being filmed.
 final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
-  (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
+  (ref, workspaceId) => shownWithClients(
+    ref,
+    ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
+    (all) => [for (final p in all) recordingPractitioner(p)],
+  ),
 );
 
 /// #4352 -- where a practitioner's engagements are read. The Demo overrides it.
@@ -118,9 +128,17 @@ final practitionerEngagementReaderProvider = Provider<PractitionerEngagementRead
 
 /// The engagements of a practitioner, read again whenever the practitioners are (a save reads both).
 final practitionerEngagementsProvider = FutureProvider.autoDispose
-    .family<List<PractitionerEngagement>, ({String workspaceId, String practitionerId})>((ref, key) async {
-  await ref.watch(sessionPractitionersProvider(key.workspaceId).future);
-  return ref.watch(practitionerEngagementReaderProvider).engagements(key.workspaceId, key.practitionerId);
+    .family<List<PractitionerEngagement>, ({String workspaceId, String practitionerId})>((ref, key) {
+  final reader = ref.watch(practitionerEngagementReaderProvider);
+  final read = ref
+      .watch(sessionPractitionersProvider(key.workspaceId).future)
+      .then((_) => reader.engagements(key.workspaceId, key.practitionerId));
+  return shownWithSuppliers(
+    ref,
+    key.workspaceId,
+    read,
+    (engagements, suppliers) => [for (final e in engagements) recordingEngagement(e, suppliers)],
+  );
 });
 
 /// Where the sessions waiting for their engagement are read, and one is chosen. The Demo overrides it.
@@ -131,9 +149,15 @@ final sessionEngagementPortProvider = Provider<SessionEngagementPort>(
 /// The sessions of a business waiting for their engagement, read again whenever the practitioners are (ending an
 /// engagement in a practitioner's sheet lists its sessions).
 final sessionEngagementsWaitingProvider =
-    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) async {
-  await ref.watch(sessionPractitionersProvider(workspaceId).future);
-  return ref.watch(sessionEngagementPortProvider).waiting(workspaceId);
+    FutureProvider.autoDispose.family<List<SessionEngagementWaiting>, String>((ref, workspaceId) {
+  final port = ref.watch(sessionEngagementPortProvider);
+  final read = ref.watch(sessionPractitionersProvider(workspaceId).future).then((_) => port.waiting(workspaceId));
+  return shownWithPractitioners(
+    ref,
+    workspaceId,
+    read,
+    (waiting, keys) => [for (final s in waiting) recordingEngagementWaiting(s, keys)],
+  );
 });
 
 /// What the list of waiting sessions does: chooses an engagement.

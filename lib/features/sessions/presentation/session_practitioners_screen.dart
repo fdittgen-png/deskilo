@@ -15,6 +15,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/l10n/lexicon.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/time/work_hours.dart';
 import '../../../core/ui/app_snack.dart';
@@ -208,6 +209,7 @@ class _Practitioners extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final filming = ref.watch(recordingPrivacyProvider);
     final active = [for (final p in all) if (!p.retired) p];
     final retired = [for (final p in all) if (p.retired) p];
     if (all.isEmpty) return Text(l10n.sessionPractitionersEmpty, key: const ValueKey('session-practitioners-none'));
@@ -226,7 +228,8 @@ class _Practitioners extends ConsumerWidget {
               key: ValueKey('session-practitioner-open-${p.id}'),
               title: Text(p.displayName),
               subtitle: Text(l10n.sessionPractitionerServiceCount(p.serviceIds.length)),
-              onTap: () => _Editor.open(context, ref, workspaceId, p),
+              // the sheet saves the name it shows: while the app is being filmed that one is invented
+              onTap: filming ? null : () => _Editor.open(context, ref, workspaceId, p),
               trailing: IconButton(
                 key: ValueKey('session-practitioner-retire-${p.id}'),
                 tooltip: l10n.sessionRetire,

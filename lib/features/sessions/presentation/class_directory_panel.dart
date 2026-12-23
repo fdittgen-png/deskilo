@@ -15,6 +15,7 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -96,7 +97,7 @@ class _DirectoryState extends ConsumerState<_Directory> {
   }
 
   Future<void> load() async {
-    final next = await AsyncValue.guard(() => directory.read(offset, booking: widget.booking));
+    final next = await AsyncValue.guard(() => ref.read(classFeedReaderProvider(widget.workspace))(offset, booking: widget.booking));
     // the failure is shown by the read body; here it is only traced
     if (next.error case final error?) {
       TraceLogger.instance.warn('sessions', 'the class directory read failed', error: error, stackTrace: next.stackTrace);
@@ -236,6 +237,8 @@ class _DirectoryState extends ConsumerState<_Directory> {
 
   @override
   Widget build(BuildContext context) {
+    // the page holds what it read: it reads again under the names of the new mode
+    ref.listen(recordingPrivacyProvider, (_, _) => unawaited(reload()));
     return Material(
       child: SafeArea(
         child: Column(children: [

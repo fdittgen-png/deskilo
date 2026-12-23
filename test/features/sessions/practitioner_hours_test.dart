@@ -45,7 +45,7 @@ Future<InMemorySessionResources> _pump(WidgetTester tester) async {
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources),
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet(),
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
       ],
       child: const DeskiloApp(),

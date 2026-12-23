@@ -141,7 +141,7 @@ Future<_Stage> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionRoster: s.roster),
-        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy)),
         sessionClientsPortProvider.overrideWithValue(_Clients()),
         clientBookingPortProvider.overrideWithValue(s.desk),
         if (held != null) myPermissionsProvider.overrideWithValue(held),

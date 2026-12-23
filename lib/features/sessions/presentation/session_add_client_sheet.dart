@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
@@ -188,7 +190,9 @@ class _AddClientSheetState extends ConsumerState<_AddClientSheet> {
 
   /// The notice of [answer]; when the check-in opened while the sheet stood open, it offers to check [name] in.
   void _sayBooked(AppLocalizations l10n, ClientBookingAnswer answer, String name) {
-    final person = answer.person.isEmpty ? name : answer.person;
+    // the answer carries the true name; a filmed page says the one of the lists of members
+    final said = ref.read(recordingPrivacyProvider) ? recordingName(answer.memberId, answer.person) : answer.person;
+    final person = said.isEmpty ? name : said;
     if (answer.state == SessionBookingState.waiting) {
       final text = switch (answer.waitingPosition) {
         final position? => l10n.sessionAddClientWaiting(person, position),

@@ -78,7 +78,7 @@ Future<InMemorySessionRoster> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionRoster: roster),
-        enabledFeaturesSyncProvider.overrideWithValue(features ?? WorkspaceFeature.values.toSet()),
+        enabledFeaturesSyncProvider.overrideWithValue(features ?? (WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy))),
         myPermissionsProvider.overrideWithValue(held),
         sessionClientsPortProvider.overrideWithValue(_Clients()),
         clientBookingPortProvider.overrideWithValue(
@@ -163,7 +163,7 @@ void main() {
     await _pump(
       tester,
       route: Routes.sessionRoster,
-      features: {...WorkspaceFeature.values}..remove(WorkspaceFeature.sessionAppointments),
+      features: {...WorkspaceFeature.values}..remove(WorkspaceFeature.sessionAppointments)..remove(WorkspaceFeature.recordingPrivacy),
     );
     await _tap(tester, _key('appointment-for-client'));
     expect(_key('client-service-Yin yoga'), findsOneWidget);
@@ -174,7 +174,7 @@ void main() {
       tester,
       route: Routes.sessionRoster,
       held: const {WorkspacePermission.viewRoster, WorkspacePermission.bookOwnAppointments},
-      features: {...WorkspaceFeature.values}..remove(WorkspaceFeature.sessionAppointments),
+      features: {...WorkspaceFeature.values}..remove(WorkspaceFeature.sessionAppointments)..remove(WorkspaceFeature.recordingPrivacy),
     );
     expect(_key('appointment-for-client'), findsNothing);
   });

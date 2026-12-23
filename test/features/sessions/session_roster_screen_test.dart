@@ -88,7 +88,7 @@ Future<InMemorySessionRoster> _pump(
       overrides: [
         ...standardTestOverrides(sessionRoster: roster),
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet(),
+          WorkspaceFeature.values.toSet()..remove(WorkspaceFeature.recordingPrivacy),
         ),
         if (kind != null)
           myBusinessKindsProvider.overrideWith((ref) async {
