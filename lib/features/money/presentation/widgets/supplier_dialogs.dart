@@ -56,7 +56,7 @@ Future<SupplierDialogResult?> showSupplierDialog(
   required Future<String?> Function(SupplierDraft draft) onSave,
   required TaxReferenceSet reference,
   required ({String country, String? lookupWorkspaceId}) business,
-  required SuppliersCompared compared,
+  SuppliersCompared compared = (existing: const [], labelOf: supplierOwnLabel),
 }) => showTask<SupplierDialogResult>(
   context,
   size: TaskSize.standard,
