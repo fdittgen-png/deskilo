@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
@@ -8,6 +9,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/open_modal.dart';
@@ -169,4 +171,16 @@ class BookingSheetActions extends StatelessWidget {
       const SheetCloseButton(key: ValueKey('booking-sheet-close')),
     ],
   );
+}
+
+/// Whether a Riverpod scope is above [context]: the scope's inherited widget is private, so probing means asking for the
+/// container and treating the StateError as "none".
+bool hasProviderScope(BuildContext context) {
+  try {
+    ProviderScope.containerOf(context, listen: false);
+    return true;
+  } on StateError catch (e, st) {
+    TraceLogger.instance.log(TraceLevel.info, 'reservations', 'booking_sheet: StateError handled', error: e, stackTrace: st);
+    return false;
+  }
 }

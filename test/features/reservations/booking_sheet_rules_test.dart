@@ -73,8 +73,19 @@ void main() {
   });
 
   test('a picked from keeps the end, unless the window would be empty', () {
-    expect(windowAfterFromPick(_t(10), end: _t(12), slot: const Duration(minutes: 15)), (start: _t(10), end: _t(12)));
-    expect(windowAfterFromPick(_t(12), end: _t(12), slot: const Duration(minutes: 15)),
+    ({DateTime start, DateTime end}) from(DateTime start, {DateTime? cap}) => windowAfterFromPick(
+      start,
+      window: (start: _t(10), end: _t(12)),
+      cap: cap,
+      lastSlot: _t(23, 45),
+      slot: const Duration(minutes: 15),
+    );
+    expect(from(_t(18)), (start: _t(18), end: _t(20)), reason: 'the length stays');
+    expect(from(_t(8)), (start: _t(8), end: _t(10)));
+    expect(from(_t(13), cap: _t(14)), (start: _t(13), end: _t(14)), reason: 'up to the next booking');
+    expect(from(_t(15), cap: _t(14)), (start: _t(15), end: _t(17)), reason: 'a booking before it limits nothing');
+    expect(from(_t(23)), (start: _t(23), end: _t(23, 45)), reason: 'up to the end of the day');
+    expect(from(_t(12), cap: _t(12, 5)),
         (start: _t(12), end: _t(12, 15)));
   });
 }

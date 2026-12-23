@@ -106,6 +106,9 @@ sealed class Statement with _$Statement {
   /// included half-days to speak of.
   bool get hasPlan => subscriptionPct > 0;
 
+  /// Whether each half-day beyond the cap is charged as it comes (pay-as-you-go).
+  bool get chargesOverage => overagePolicy == OveragePolicy.payg;
+
   /// Whether there are half-days to count: a plan's, or ones granted without
   /// a plan (a package, an accepted request).
   bool get hasAllowance => hasPlan || capHalfDays > 0;

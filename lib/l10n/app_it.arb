@@ -4491,6 +4491,13 @@
       }
     }
   },
+  "bookingUseBeyond": "{count, plural, one{1 mezza giornata oltre il piano} other{{count} mezze giornate oltre il piano}}",
+  "bookingUseCarnet": "Usa {taken} di {left, plural, one{{left} mezza giornata del carnet} other{{left} mezze giornate del carnet}}",
+  "bookingUseCharged": "Fuori dal piano: {amount}",
+  "bookingUseGranted": "Usa {taken} di {left, plural, one{{left} mezza giornata extra} other{{left} mezze giornate extra}}",
+  "bookingUseNone": "Non usa altre mezze giornate",
+  "bookingUsePlan": "Nel piano: {used} di {included, plural, one{{included} mezza giornata usata} other{{included} mezze giornate usate}}",
+  "bookingUseRefusedOfMember": "Quota mensile di mezze giornate raggiunta. Altre mezze giornate arrivano da un carnet o da un piano più grande, sulla pagina del socio.",
   "bookingWalkUpTodayError": "Un check-in spontaneo deve iniziare oggi.",
   "booksApplyFrom": "Applicare i conti dal {day}",
   "booksExportYear": "File per il {year}",
@@ -5141,11 +5148,28 @@
     "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Nome",
+  "carnetNeverEnds": "non scade mai",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "Il carnet non è stato salvato. Riprovi.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Vendi un carnet",
+  "carnetSellChoose": "Scelga un carnet",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Vendi per {price}",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "carnetSold": "Carnet venduto — addebitato una volta sulla fattura del mese.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} mezza giornata · {price}} other{{halfDays} mezze giornate · {price}}}",
   "carnetValidMonths": "{months, plural, one{valido {months} mese} other{valido {months} mesi}}",
@@ -5156,6 +5180,15 @@
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Nessun carnet per ora.",
+  "carnetsNoneToSell": "Non c’è alcun carnet da vendere. I carnet si configurano nella pagina «{page}».",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "carnetsTitle": "Carnet",
   "cashHubInOut": "Entrate e uscite per mese",
   "cashHubToPay": "Da pagare",
@@ -5559,9 +5592,11 @@
   "consentWhoBodyPublic": "Un profilo pubblico resta spento finché non lo pubblica: allora chiunque abbia il link legge il suo nome, la professione e la bio — mai i contatti, la presenza o gli spazi — finché non lo ritira. Impostazioni → Privacy e dati nomina le persone ed elenca chi ha davvero guardato.",
   "consentWhoTitle": "Chi può vedere cosa",
   "consumptionAdd": "Aggiungi consumo",
+  "consumptionAddFor": "Aggiungi {price}",
   "consumptionAddForMember": "Aggiungi servizio per {name}",
+  "consumptionChooseService": "Scelga un servizio",
   "consumptionNoServices": "Nessun servizio attivo da registrare.",
-  "consumptionPeriodLabel": "Periodo di fatturazione (AAAA-MM)",
+  "consumptionOtherMonth": "Un altro mese",
   "consumptionRecorded": "Consumo registrato — in attesa di conferma.",
   "consumptionRefusedInactive": "Questo servizio non è più offerto. Non è stato registrato nulla.",
   "consumptionRefusedPeriod": "Il periodo di fatturazione deve essere un mese (AAAA-MM). Non è stato registrato nulla.",
@@ -15212,6 +15247,7 @@
     }
   },
   "kioskBlockedContactHint": "Occupato da {name} — può scrivergli dall'app sul suo telefono.",
+  "kioskBookedWaits": "Prenotato. L'azienda deve ancora decidere.",
   "kioskCheckIn": "Check-in",
   "kioskCheckInRightAway": "Check-in immediato",
   "@kioskCheckInRightAway": {
@@ -18121,26 +18157,58 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Le sue condizioni si applicano da {month}.",
+  "negotiationAddService": "Aggiungi un servizio",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "I miei prezzi negoziati",
   "negotiationDefaultColumn": "Tariffa",
   "negotiationDiscount": "Sconto sui supplementi",
   "negotiationFee": "Quota mensile",
-  "negotiationItems": "Servizi e pacchetti",
-  "negotiationItemsHint": "Un prezzo unitario per questo membro; vuoto mantiene il catalogo.",
   "negotiationKeepCurrent": "Mantieni attuale",
   "negotiationMineColumn": "Le mie",
+  "negotiationNewDiscount": "Nuovo sconto",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "Nuovo prezzo",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "La proposta non è stata inviata. Resta valido quanto concordato.",
+  "negotiationNothingDiffers": "Ancora nulla differisce dalla tariffa.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Ora {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationOccupation": "Occupazione",
   "negotiationOccupationHint": "La quota di giorni di apertura inclusa ogni mese; applicata al membro una volta convalidata.",
   "negotiationOnTariff": "È alla tariffa dello spazio.",
   "negotiationOverage": "Eccedenza per mezza giornata",
   "negotiationPending": "Delle condizioni attendono convalida.",
   "negotiationPendingBadge": "in attesa di convalida",
-  "negotiationProposeHint": "Lasci un campo vuoto per mantenere la tariffa. Le condizioni passano dalla convalida prima di applicarsi.",
+  "negotiationProposeHint": "Si propone solo ciò che differisce dalla tariffa. Le condizioni passano dalla convalida prima di applicarsi.",
   "negotiationProposeTitle": "Negoziazione di prezzo",
   "negotiationProposed": "Condizioni proposte — in attesa di convalida.",
   "negotiationReadOnly": "Sola lettura",
   "negotiationSubmit": "Proponi per la convalida",
+  "negotiationTariff": "Tariffa {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationWhoCanSee": "Chi può vederlo",
   "newConversationNoMembers": "Ancora nessun altro qui.",
   "@newConversationNoMembers": {
@@ -24881,12 +24949,11 @@
   "sellerFactsTitle": "Che cosa devono indicare le Sue fatture",
   "sellerFactsVatIdFormat": "Non sembra una partita IVA: controlli le lettere e le cifre.",
   "seriesBookedCount": "{count, plural, one{1 prenotazione creata} other{{count} prenotazioni create}}",
-  "seriesPreviewAllowanceBasis": "Ogni data viene scalata dal pacchetto del proprio mese.",
+  "seriesPreviewAllowanceBasis": "Ogni data conta nel proprio mese.",
   "seriesPreviewBookOthers": "{count, plural, one{Prenota l'altra data} other{Prenota le altre {count} date}}",
   "seriesPreviewCount": "{count, plural, =0{Nessuna data sarà prenotata} one{Sarà prenotata 1 data} other{Saranno prenotate {count} date}}",
   "seriesPreviewFailing": "Queste date non possono essere prenotate:",
   "seriesPreviewLoading": "Verifica delle date che possono essere prenotate…",
-  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{nessuna mezza giornata rimasta nel suo pacchetto} one{1 mezza giornata rimasta nel suo pacchetto} other{{count} mezze giornate rimaste nel suo pacchetto}}",
   "seriesPreviewNone": "Nessuna di queste date può essere prenotata.",
   "seriesPreviewUnavailable": "Non è stato possibile verificare le date in questo momento. Saranno verificate di nuovo al momento della prenotazione.",
   "seriesSkippedTitle": "Saltate (già occupate):",
@@ -33575,9 +33642,8 @@
       }
     }
   },
-  "uxBookingAllowanceLeft": "{count, plural, =0{Nessuna mezza giornata rimasta nel suo pacchetto questo mese} one{1 mezza giornata rimasta nel suo pacchetto questo mese} other{{count} mezze giornate rimaste nel suo pacchetto questo mese}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Nessuna mezza giornata rimasta nel pacchetto questo mese} one{1 mezza giornata rimasta nel pacchetto questo mese} other{{count} mezze giornate rimaste nel pacchetto questo mese}}",
-  "uxBookingChargePending": "L’importo e l’uso della quota dipendono dal piano del socio e vengono saldati nell’estratto conto.",
+  "uxBookingChargePending": "Quanto viene addebitato dipende dal piano del socio e si trova nell’estratto conto.",
   "uxBookingCheckInHelp": "Indicare anche la mia presenza alla conferma di questa prenotazione.",
   "uxBookingFor": "Prenotazione per",
   "uxBookingModeDropsRepeat": "Registrarsi ora prenota solo l’intervallo attuale; la ripetizione non viene mantenuta.",

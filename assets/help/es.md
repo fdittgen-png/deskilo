@@ -756,7 +756,7 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 **Pasos**
 
 1. Lea el resumen: el espacio, la planta, la mesa y la plaza, para quién es la reserva, el día, las horas y la repetición.
-2. Ajuste el periodo. Con medias jornadas, toque **Mañana**, **Tarde** o **Día completo**. En una cuadrícula horaria, fije **Desde** y **Hasta**; en una cuadrícula por minutos, un control deslizante llamado **Duración** fija la duración.
+2. Ajuste el periodo. Con medias jornadas, toque **Mañana**, **Tarde** o **Día completo**. En una cuadrícula horaria, fije **Desde** y **Hasta**; en una cuadrícula por minutos, un control deslizante llamado **Duración** fija la duración. Al mover **Desde**, la duración se mantiene y **Hasta** se mueve también, hasta la reserva siguiente o el final del día.
 3. Abra **Más opciones** para repetir la reserva.
 4. Si lo desea, añada la plaza a sus favoritos con el corazón, o valórela con las estrellas.
 5. Toque **Reservar**.
@@ -764,6 +764,8 @@ Usted ha tocado una plaza libre y se abre la hoja. Muestra lo que va a reservar 
 **Conviene saber**
 
 - Si el periodo elegido no está permitido, una línea roja bajo el periodo explica por qué y **Reservar** permanece en gris.
+- Bajo su elección figura lo que usa esta reserva: medias jornadas del plan, por ejemplo «Dentro del plan: 13 de 46 medias jornadas usadas», medias jornadas de un bono, o el importe de lo que queda fuera del plan. Cuando el plan no admite más, se dice en el mismo lugar, con el paso siguiente. Si reserva para otra persona, su nombre va delante. Una repetición lo dice para cada mes.
+- Cuando falta un dato, por ejemplo porque usted no puede ver los bonos del miembro, la hoja dice que el importe figura en el extracto.
 - Si otra reserva sigue en la misma plaza, la hoja indica que el asiento está reservado a partir de esa hora y detiene su reserva allí.
 - Los administradores ven **Reservar para** y, para bloquear una plaza, **Gestionar recurso**.
 - Cuando el periodo elegido incluye este momento, aparece un interruptor **Registrarse ahora mismo**, desactivado por defecto.
@@ -879,7 +881,7 @@ Usted ha intentado reservar y la app ha dicho que no, o se pregunta qué está p
 | Límites | Una reserva tiene un horizonte máximo (**Demasiado lejos**, 90 días por defecto), una duración mínima y una máxima (**Demasiado corta**, **Demasiado larga**) y termina el día en que empieza. |
 | Un solo sitio a la vez | Por defecto puede tener una reserva en un periodo dado: **Ya tiene una reserva en ese periodo**. Un administrador puede permitirle más. |
 | Límite de reservas | **Límite de reservas alcanzado** cuando tiene el máximo de reservas abiertas que se le permite. |
-| Días de su plan | Cuando se agotan los días de su plan, se aplica el ajuste del propietario para usted: las reservas pueden detenerse, se le puede pedir que compre un paquete o se cobran los días adicionales. |
+| Días de su plan | Cuando se agotan los días de su plan, se aplica el ajuste del propietario para usted: las reservas pueden detenerse, se le puede pedir que compre un paquete o se cobran los días adicionales. La hoja de reserva lo dice antes de que toque **Reservar**. |
 
 **Pasos**
 
@@ -5746,6 +5748,7 @@ Usted quiere una tableta junto a la puerta donde la gente registre su llegada co
 - En modo quiosco la tableta solo muestra el plano. Para salir hay que reiniciar la tableta. Para que la cuenta vuelva a ser un miembro normal, use **Dispositivo quiosco** en **Ajustes** del dispositivo o **Revertir quiosco a miembro** en **Miembros y planes**.
 - La hoja que se abre nombra la regla que sigue. En un día de cierre, el quiosco dice de entrada **El espacio está cerrado hoy**.
 - La credencial es la confirmación: identifica al miembro, ejecuta la acción y la pantalla se despeja para la siguiente persona. Un asiento ocupado por otra persona muestra quién lo ocupa y le remite a la app.
+- Donde la empresa decide sobre los espacios enteros, una planta reservada en la tableta espera esa decisión, como en la app. La tableta muestra entonces **Reservado. La empresa aún debe decidirlo.**
 - Las credenciales tienen sus propias funciones, **Credenciales RFID / NFC** y las credenciales QR, ambas bajo **Modo quiosco**.
 - Aquí no se puede mostrar una tableta de pared: el quiosco solo se inicia en un dispositivo marcado como tal.
 - Con **Clases y citas** activadas, la tableta también registra la llegada a las sesiones. Una empresa con plazas conserva su plano y ofrece **Registro de sesiones** en la esquina; un estudio sin plazas muestra solo el registro en la entrada. La persona presenta su credencial y su llegada queda registrada en su plaza de la sesión abierta en ese momento. Una credencial desconocida o retirada, una persona sin sesión abierta y una tableta que ya no es un dispositivo quiosco se rechazan, cada una con su motivo. Si la respuesta no llega, presentar de nuevo la credencial es seguro: nadie queda registrado dos veces.
@@ -6293,13 +6296,13 @@ Ha acordado con un miembro un precio distinto de su tarifa y quiere registrarlo 
 **Pasos**
 
 1. Abra la ficha del miembro, vaya a **Facturación** y pulse **Negociación de precios**.
-2. Rellene solo lo que difiere: **Ocupación**, **Cuota mensual**, **Exceso por medio día**, **Descuento en suplementos**, o un precio unitario en **Servicios y paquetes**.
+2. Lea la tabla: la primera fila es la **Cuota mensual**, con lo que el miembro paga ahora y el precio nuevo al lado. **Añadir un servicio** trae una fila para un servicio o un paquete, y **Añadir** una para **Exceso por medio día** o **Descuento en suplementos**. Cambie solo los precios que difieren; la **Ocupación** está encima de la tabla.
 3. Añada una **Nota** si es útil.
 4. Pulse **Proponer para validación**.
 
 **Conviene saber**
 
-- Un campo vacío mantiene la tarifa.
+- Una fila igual a la tarifa no propone nada. Lo acordado hoy vuelve en forma de filas, con la tarifa al lado. La nueva cuota mensual figura encima del botón.
 - El acuerdo espera su validación antes de aplicarse, como se explica en las [Reglas de validación](help:user.validation.overview).
 - Mientras un precio propuesto espera, los precios del miembro dicen qué se propuso, desde cuándo y **A la espera de:** con los nombres. **Retirar** recupera su propia propuesta. Si usted es el propietario y nadie más puede decidir, **Decidirlo usted mismo** la resuelve, y queda registrado.
 - Una vez activo, el miembro lo ve en su página de finanzas, con **Quién puede ver esto**. Quienes solo pueden consultar las negociaciones lo ven como **Solo lectura**.
@@ -6434,6 +6437,7 @@ Quiere añadir un bloque de días a su lista de precios.
 
 - El paquete está a la venta en cuanto aparece, activado.
 - Cuando la función de bonos está activada, debajo hay una tabla de **Bonos**. Pulse un bono para corregirlo, o añada uno del mismo modo.
+- Para vender un bono, abra la ficha del miembro y pulse **Vender un bono**. Elíjalo en la lista, que muestra su precio con IVA y su validez; el botón nombra el importe antes de pulsarlo.
 
 **Véase también:** [Paquetes de días](help:user.money.billing.packages)
 
@@ -6489,7 +6493,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 
 - Un servicio nunca se elimina, solo se desactiva, porque hay facturas que lo mencionan.
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
-- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha.
+- Para registrar uno a un miembro, use **Añadir un servicio** en su ficha. Elija el servicio y la cantidad; el botón nombra el importe. El mes es el actual; **Otro mes** permite volver atrás.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
 - **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 

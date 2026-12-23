@@ -684,7 +684,7 @@
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Read the summary: the workspace, level, desk and place, who the booking is for, the day, the hours and the repetition.</li>
-<li>Adjust the period. Under half-days, tap <strong>Morning</strong>, <strong>Afternoon</strong> or <strong>Full day</strong>. On a time grid, set <strong>From</strong> and <strong>Until</strong>; on a minute grid a slider named <strong>Duration</strong> sets the length.</li>
+<li>Adjust the period. Under half-days, tap <strong>Morning</strong>, <strong>Afternoon</strong> or <strong>Full day</strong>. On a time grid, set <strong>From</strong> and <strong>Until</strong>; on a minute grid a slider named <strong>Duration</strong> sets the length. When you move <strong>From</strong>, the length stays and <strong>Until</strong> moves with it, up to the next booking or the end of the day.</li>
 <li>Open <strong>More options</strong> to repeat the booking.</li>
 <li>Optionally add the place to your favourites with the heart, or rate it with the stars.</li>
 <li>Tap <strong>Reserve</strong>.</li>
@@ -692,6 +692,8 @@
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
 <li>If the chosen period is not allowed, a line in red under the period says why and <strong>Reserve</strong> stays greyed out.</li>
+<li>Under your choice stands what this booking uses: half-days of the plan, for example “Within the plan: 13 of 46 half-days used”, half-days of a carnet, or the amount for what lies outside the plan. When the plan refuses more, the same place says so and what to do next. When you book for somebody else, their name stands in front. A repeat says it for each month.</li>
+<li>Where a figure is missing, for example because you may not see the member's carnets, the sheet says that the charge stands on the statement.</li>
 <li>If another booking follows on the same place, the sheet says that the seat is reserved from that time and stops your booking there.</li>
 <li>Administrators see <strong>Book for</strong> and, for blocking a place, <strong>Manage resource</strong>.</li>
 <li>When the chosen period includes this moment, a switch <strong>Check in right away</strong> appears, off by default.</li>
@@ -799,7 +801,7 @@
 </tr>
 <tr>
 <td>Days in your plan</td>
-<td>When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged.</td>
+<td>When your plan's days run out, the owner's setting for you applies: bookings may stop, you may be asked to buy a package, or the extra days are charged. The booking sheet says which before you tap <strong>Reserve</strong>.</td>
 </tr>
 </tbody>
 </table>
@@ -4216,6 +4218,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>In kiosk mode the tablet only shows the plan. To leave it you restart the tablet. To make the account a normal member again, use <strong>Kiosk device</strong> under <strong>Settings</strong> on the device or <strong>Revert kiosk to member</strong> in <strong>Members &amp; plans</strong>.</li>
 <li>The sheet that opens names the rule it follows. On a closed day the kiosk says <strong>The workspace is closed today</strong> up front.</li>
 <li>The badge is the confirmation: it identifies the member, carries out the action and the screen clears for the next person. A seat held by someone else shows who holds it and points you to the app.</li>
+<li>Where the business decides about whole spaces, a level booked at the tablet waits for that decision, as in the app. The tablet then says <strong>Booked. The business still decides about it.</strong></li>
 <li>Badges come with their own features, <strong>RFID / NFC badges</strong> and QR badges, both under <strong>Kiosk mode</strong>.</li>
 <li>A wall tablet cannot be shown here: the kiosk only starts on a device marked as one.</li>
 <li>With <strong>Classes and appointments</strong> on, the tablet also checks people in to their session. A business with places keeps its plan and gets <strong>Session check-in</strong> in the corner; a studio without places shows the door check-in alone. The person presents their badge and is checked in to their place in the session open for check-in now. An unknown or withdrawn badge, a person with nothing open now, and a tablet that is no longer a kiosk device are each refused by name. If the answer does not arrive, presenting the badge again is safe: nobody is checked in twice.</li>
@@ -4591,13 +4594,13 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
 <li>Open the member page, go to <strong>Billing</strong> and tap <strong>Price negotiation</strong>.</li>
-<li>Fill only what differs: <strong>Occupation</strong>, <strong>Monthly fee</strong>, <strong>Overage per half-day</strong>, <strong>Discount on supplements</strong>, or a unit price under <strong>Services and packages</strong>.</li>
+<li>Read the table: the first row is the <strong>Monthly fee</strong>, with what the member pays now and the new price beside it. <strong>Add a service</strong> brings a row for a service or a package, and <strong>Add</strong> one for <strong>Overage per half-day</strong> or <strong>Discount on supplements</strong>. Change only the prices that differ; <strong>Occupation</strong> stands above the table.</li>
 <li>Add a <strong>Note</strong> if useful.</li>
 <li>Tap <strong>Propose for validation</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>
-<li>A field left empty keeps the tariff.</li>
+<li>A row equal to the tariff proposes nothing. What a deal holds today comes back as rows, with the tariff beside it. The new monthly fee stands above the button.</li>
 <li>The deal waits for validation before it applies, as described in <a href="#user.validation.overview">Validation rules</a>.</li>
 <li>While a proposed price waits, the member's prices say what was proposed, since when and <strong>Waiting for:</strong> with the names. <strong>Withdraw</strong> takes your own proposal back. If you are the owner and nobody else can decide, <strong>Decide it yourself</strong> settles it, and it is recorded.</li>
 <li>Once active, the member sees it on their money page, with <strong>Who can see this</strong>. People who may only view negotiations see it as <strong>Read only</strong>.</li>
@@ -4687,6 +4690,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>The package is for sale as soon as it appears, switched on.</li>
 <li>Where the carnets feature is on, a <strong>Carnets</strong> table sits below. Tap a carnet to correct it, or add one in the same way.</li>
+<li>To sell a carnet, open the member's page and tap <strong>Sell a carnet</strong>. Choose it from the list, which shows its price with VAT and how long it is valid; the button names the amount before you tap it.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.money.billing.packages">Day packages</a></p>
 <h4>Package name</h4>
@@ -4723,7 +4727,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <ul>
 <li>A service is never deleted, only deactivated, because invoices refer to it.</li>
 <li>A service that comes from a stock shows how many are left, or <strong>Out of stock</strong>.</li>
-<li>To record one for a member, use <strong>Add a service</strong> on their page.</li>
+<li>To record one for a member, use <strong>Add a service</strong> on their page. Choose the service and the quantity; the button names the amount. The month is the current one; <strong>Another month</strong> lets you go back.</li>
 <li><strong>Show on our public page</strong>: the public page, its card in Discover and the search by service carry the first 12 public services, in the order of the services list (category, then name). The list says how many services are public and marks the ones the page does not show.</li>
 <li><strong>Terms for comparison</strong>: once a service is public, say what its price is per, what it offers, for how many, who may take it and the fees on top. Visitors compare its price with another place's only when every one of these is stated, in the same currency; a term left at <strong>Not stated</strong> shows the service on its own, never ranked.</li>
 </ul>

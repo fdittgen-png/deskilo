@@ -185,7 +185,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
   /// badge whose member lacks the right (check-out and the rest are not
   /// bookings).
   @override
-  Future<String> kioskAct({
+  Future<KioskAnswer> kioskAct({
     required String workspaceId,
     required String badgeToken,
     required String action,

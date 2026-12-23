@@ -684,7 +684,7 @@
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Lisez le résumé : l'espace, le niveau, le bureau et la place, la personne pour qui la réservation est faite, le jour, les heures et la répétition.</li>
-<li>Ajustez la période. En demi-journées, touchez <strong>Matin</strong>, <strong>Après-midi</strong> ou <strong>Journée entière</strong>. Sur une grille horaire, définissez <strong>De</strong> et <strong>Jusqu'à</strong> ; sur une grille à la minute, un curseur nommé <strong>Durée</strong> règle la longueur.</li>
+<li>Ajustez la période. En demi-journées, touchez <strong>Matin</strong>, <strong>Après-midi</strong> ou <strong>Journée entière</strong>. Sur une grille horaire, définissez <strong>De</strong> et <strong>Jusqu'à</strong> ; sur une grille à la minute, un curseur nommé <strong>Durée</strong> règle la longueur. Quand vous déplacez <strong>De</strong>, la durée reste et <strong>Jusqu'à</strong> suit, jusqu'à la réservation suivante ou la fin de la journée.</li>
 <li>Ouvrez <strong>Plus d'options</strong> pour répéter la réservation.</li>
 <li>Si vous le souhaitez, ajoutez la place à vos favoris avec le cœur, ou notez-la avec les étoiles.</li>
 <li>Touchez <strong>Réserver</strong>.</li>
@@ -692,6 +692,8 @@
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
 <li>Si la période choisie n'est pas autorisée, une ligne rouge sous la période en donne la raison et <strong>Réserver</strong> reste grisé.</li>
+<li>Sous votre choix figure ce que cette réservation utilise : des demi-journées du plan, par exemple « Dans le plan : 13 sur 46 demi-journées », des demi-journées d'un carnet, ou le montant de ce qui est hors plan. Quand le plan n'en accepte plus, c'est dit au même endroit, avec ce qu'il faut faire. Si vous réservez pour quelqu'un d'autre, son nom est placé devant. Une répétition le dit pour chaque mois.</li>
+<li>Lorsqu'un chiffre manque, par exemple parce que vous ne pouvez pas voir les carnets du membre, la feuille indique que le montant figure sur le relevé.</li>
 <li>Si une autre réservation suit sur la même place, la feuille indique que la place est réservée à partir de cette heure et arrête votre réservation là.</li>
 <li>Les administrateurs voient <strong>Réserver pour</strong> et, pour bloquer une place, <strong>Gérer la ressource</strong>.</li>
 <li>Quand la période choisie inclut l'instant présent, un interrupteur <strong>Pointer tout de suite</strong> apparaît, désactivé par défaut.</li>
@@ -799,7 +801,7 @@
 </tr>
 <tr>
 <td>Jours de votre formule</td>
-<td>Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés.</td>
+<td>Quand les jours de votre formule sont épuisés, le réglage du propriétaire pour vous s'applique : les réservations peuvent s'arrêter, on peut vous proposer d'acheter un forfait, ou les jours supplémentaires sont facturés. La feuille de réservation le dit avant que vous ne touchiez <strong>Réserver</strong>.</td>
 </tr>
 </tbody>
 </table>
@@ -4216,6 +4218,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>En mode borne, la tablette n'affiche que le plan. Pour en sortir, vous redémarrez la tablette. Pour redonner au compte son statut de membre ordinaire, utilisez <strong>Appareil borne</strong> sous <strong>Réglages</strong> sur l'appareil ou <strong>Rétablir comme membre</strong> dans <strong>Membres et forfaits</strong>.</li>
 <li>La feuille qui s'ouvre nomme la règle qu'elle suit. Un jour de fermeture, la borne indique d'emblée que l'espace est fermé aujourd'hui.</li>
 <li>Le badge fait office de confirmation : il identifie le membre, exécute l'action et l'écran se vide pour la personne suivante. Une place tenue par quelqu'un d'autre montre qui la tient et renvoie vers l'application.</li>
+<li>Là où l'entreprise décide des espaces entiers, un niveau réservé sur la tablette attend cette décision, comme dans l'application. La tablette affiche alors <strong>Réservé. L'entreprise doit encore en décider.</strong></li>
 <li>Les badges ont leurs propres fonctionnalités, <strong>Badges RFID / NFC</strong> et badges QR, toutes deux sous <strong>Mode borne</strong>.</li>
 <li>Une tablette murale ne peut pas être montrée ici : la borne ne démarre que sur un appareil marqué comme tel.</li>
 <li>Avec <strong>Cours et rendez-vous</strong> activés, la tablette enregistre aussi l’arrivée aux séances. Une entreprise avec des places garde son plan et propose <strong>Pointage des séances</strong> dans le coin ; un studio sans places affiche le pointage seul. La personne présente son badge et son arrivée est enregistrée sur sa place dans la séance ouverte en ce moment. Un badge inconnu ou retiré, une personne sans séance ouverte et une tablette qui n’est plus une borne sont refusés, chacun avec sa raison. Si la réponse n’arrive pas, présenter à nouveau le badge est sans risque : personne n’est enregistré deux fois.</li>
@@ -4591,13 +4594,13 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <h4 class="lbl lbl-steps">Étapes</h4>
 <ol>
 <li>Ouvrez la page du membre, allez à <strong>Facturation</strong> et touchez <strong>Négociation tarifaire</strong>.</li>
-<li>Ne remplissez que ce qui diffère : <strong>Occupation</strong>, <strong>Abonnement mensuel</strong>, <strong>Dépassement par demi-journée</strong>, <strong>Remise sur les suppléments</strong>, ou un prix unitaire sous <strong>Services et forfaits</strong>.</li>
+<li>Lisez le tableau : la première ligne est l'<strong>Abonnement mensuel</strong>, avec ce que le membre paie actuellement et le nouveau prix à côté. <strong>Ajouter un service</strong> apporte une ligne pour un service ou un forfait, et <strong>Ajouter</strong> une ligne pour <strong>Dépassement par demi-journée</strong> ou <strong>Remise sur les suppléments</strong>. Ne changez que les prix qui diffèrent ; l'<strong>Occupation</strong> se trouve au-dessus du tableau.</li>
 <li>Ajoutez une <strong>Note</strong> si c'est utile.</li>
 <li>Touchez <strong>Proposer pour validation</strong>.</li>
 </ol>
 <h4 class="lbl lbl-know">Bon à savoir</h4>
 <ul>
-<li>Un champ laissé vide conserve le tarif.</li>
+<li>Une ligne égale au tarif ne propose rien. Ce qui est convenu aujourd'hui revient sous forme de lignes, avec le tarif à côté. Le nouvel abonnement mensuel figure au-dessus du bouton.</li>
 <li>L'accord attend sa validation avant de s'appliquer, comme décrit dans <a href="#r%C3%A8gles-de-validation-domaine-par-domaine">Règles de validation</a>.</li>
 <li>Tant qu'un prix proposé attend, les prix du membre indiquent ce qui a été proposé, depuis quand et <strong>En attente de :</strong> avec les noms. <strong>Retirer</strong> reprend votre propre proposition. Si vous êtes le propriétaire et que personne d'autre ne peut décider, <strong>Décider vous-même</strong> la règle, et c'est enregistré.</li>
 <li>Une fois actif, le membre le voit sur sa page financière, avec <strong>Qui peut voir ceci</strong>. Les personnes qui peuvent seulement consulter les négociations le voient en <strong>Lecture seule</strong>.</li>
@@ -4687,6 +4690,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Le forfait est en vente dès qu'il apparaît, activé.</li>
 <li>Lorsque la fonctionnalité des carnets est activée, un tableau <strong>Carnets</strong> se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.</li>
+<li>Pour vendre un carnet, ouvrez la page du membre et touchez <strong>Vendre un carnet</strong>. Choisissez-le dans la liste, qui montre son prix TTC et sa durée de validité ; le bouton nomme le montant avant que vous ne le touchiez.</li>
 </ul>
 <p class="see-also"><strong>Voir aussi:</strong> <a href="#user.money.billing.packages">Forfaits de jours</a></p>
 <h4>Nom du forfait</h4>
@@ -4723,7 +4727,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <ul>
 <li>Un service n'est jamais supprimé, seulement désactivé, car des factures s'y réfèrent.</li>
 <li>Un service issu d'un stock indique combien il en reste, ou <strong>Épuisé</strong>.</li>
-<li>Pour en enregistrer un pour un membre, utilisez <strong>Ajouter un service</strong> sur sa page.</li>
+<li>Pour en enregistrer un pour un membre, utilisez <strong>Ajouter un service</strong> sur sa page. Choisissez le service et la quantité ; le bouton nomme le montant. Le mois est celui en cours ; <strong>Un autre mois</strong> permet de revenir en arrière.</li>
 <li><strong>Afficher sur notre page publique</strong> : la page publique, sa fiche dans Découvrir et la recherche par service reprennent les 12 premiers services publics, dans l'ordre de la liste des services (catégorie, puis nom). La liste indique combien de services sont publics et signale ceux que la page n'affiche pas.</li>
 <li><strong>Conditions de comparaison</strong> : une fois un service public, indiquez par quoi son prix s'entend, ce qu'il propose, pour combien de personnes, qui peut en bénéficier et les frais en plus. Les visiteurs ne comparent son prix avec celui d'un autre lieu que si chacune de ces conditions est indiquée, dans la même devise ; une condition laissée à <strong>Non indiqué</strong> présente le service seul, jamais classé.</li>
 </ul>

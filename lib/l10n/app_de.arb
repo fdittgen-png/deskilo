@@ -4491,6 +4491,13 @@
       }
     }
   },
+  "bookingUseBeyond": "{count, plural, one{1 halber Tag über den Tarif hinaus} other{{count} halbe Tage über den Tarif hinaus}}",
+  "bookingUseCarnet": "Nutzt {taken} von {left, plural, one{{left} halben Tag der Mehrfachkarte} other{{left} halben Tagen der Mehrfachkarte}}",
+  "bookingUseCharged": "Außerhalb des Tarifs: {amount}",
+  "bookingUseGranted": "Nutzt {taken} von {left, plural, one{{left} zusätzlichen halben Tag} other{{left} zusätzlichen halben Tagen}}",
+  "bookingUseNone": "Nutzt keinen weiteren halben Tag",
+  "bookingUsePlan": "Im Tarif: {used} von {included, plural, one{{included} halben Tag genutzt} other{{included} halben Tagen genutzt}}",
+  "bookingUseRefusedOfMember": "Monatliches Halbtage-Kontingent erreicht. Weitere halbe Tage gibt es mit einer Mehrfachkarte oder einem größeren Tarif, auf der Seite des Mitglieds.",
   "bookingWalkUpTodayError": "Ein spontaner Check-in muss heute beginnen.",
   "booksApplyFrom": "Konten ab {day} anwenden",
   "booksExportYear": "Dateien für {year}",
@@ -5141,11 +5148,28 @@
     "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Name",
+  "carnetNeverEnds": "läuft nie ab",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
   "carnetNotSaved": "Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Mehrfachkarte verkaufen",
+  "carnetSellChoose": "Mehrfachkarte wählen",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetSellFor": "Für {price} verkaufen",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "carnetSold": "Mehrfachkarte verkauft — einmal auf der Monatsabrechnung berechnet.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} Halbtag · {price}} other{{halfDays} Halbtage · {price}}}",
   "carnetValidMonths": "{months, plural, one{{months} Monat gültig} other{{months} Monate gültig}}",
@@ -5156,6 +5180,15 @@
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Noch keine Mehrfachkarte.",
+  "carnetsNoneToSell": "Es gibt keine Mehrfachkarte zu verkaufen. Mehrfachkarten werden auf der Seite „{page}“ eingerichtet.",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
   "carnetsTitle": "Mehrfachkarten",
   "cashHubInOut": "Ein- und Ausgänge nach Monat",
   "cashHubToPay": "Zu zahlen",
@@ -5559,9 +5592,11 @@
   "consentWhoBodyPublic": "Ein öffentliches Profil bleibt aus, bis Sie es veröffentlichen: Dann liest jeder mit dem Link Ihren Namen, Beruf und Ihre Kurzbiografie — nie Ihre Kontaktdaten, Ihre Anwesenheit oder Ihre Spaces —, bis Sie es zurückziehen. Einstellungen → Datenschutz & Daten nennt die Personen und listet, wer tatsächlich nachgesehen hat.",
   "consentWhoTitle": "Wer was sehen kann",
   "consumptionAdd": "Verbrauch erfassen",
+  "consumptionAddFor": "{price} hinzufügen",
   "consumptionAddForMember": "Leistung für {name} erfassen",
+  "consumptionChooseService": "Leistung wählen",
   "consumptionNoServices": "Keine aktiven Leistungen vorhanden.",
-  "consumptionPeriodLabel": "Abrechnungszeitraum (JJJJ-MM)",
+  "consumptionOtherMonth": "Anderer Monat",
   "consumptionRecorded": "Verbrauch erfasst — wartet auf Bestätigung.",
   "consumptionRefusedInactive": "Dieser Dienst wird nicht mehr angeboten. Es wurde nichts erfasst.",
   "consumptionRefusedPeriod": "Der Abrechnungszeitraum muss ein Monat sein (JJJJ-MM). Es wurde nichts erfasst.",
@@ -15212,6 +15247,7 @@
     }
   },
   "kioskBlockedContactHint": "Belegt von {name} — Sie können der Person über die App auf Ihrem Handy schreiben.",
+  "kioskBookedWaits": "Gebucht. Das Unternehmen entscheidet noch darüber.",
   "kioskCheckIn": "Einchecken",
   "kioskCheckInRightAway": "Sofort einchecken",
   "@kioskCheckInRightAway": {
@@ -18121,26 +18157,58 @@
     "description": "#969 navigation style: navigationTitle"
   },
   "negotiationActiveSince": "Ihre Konditionen gelten seit {month}.",
+  "negotiationAddService": "Leistung hinzufügen",
+  "@negotiationAddService": {
+    "description": "price table of a proposal: brings a row for a service or a package"
+  },
   "negotiationCardTitle": "Meine verhandelten Preise",
   "negotiationDefaultColumn": "Tarif",
   "negotiationDiscount": "Rabatt auf Zuschläge",
   "negotiationFee": "Monatsbeitrag",
-  "negotiationItems": "Leistungen und Pakete",
-  "negotiationItemsHint": "Ein Stückpreis für dieses Mitglied; leer behält den Katalog.",
   "negotiationKeepCurrent": "Aktuelle behalten",
   "negotiationMineColumn": "Meine",
+  "negotiationNewDiscount": "Neuer Rabatt",
+  "@negotiationNewDiscount": {
+    "description": "price table of a proposal: the field with the proposed discount in percent"
+  },
+  "negotiationNewPrice": "Neuer Preis",
+  "@negotiationNewPrice": {
+    "description": "price table of a proposal: the field with the proposed price; the word on VAT follows it"
+  },
   "negotiationNotProposed": "Der Vorschlag wurde nicht gesendet. Es gilt weiter, was vereinbart war.",
+  "negotiationNothingDiffers": "Noch weicht nichts vom Tarif ab.",
+  "@negotiationNothingDiffers": {
+    "description": "price table of a proposal: why the button waits"
+  },
+  "negotiationNow": "Jetzt {amount}",
+  "@negotiationNow": {
+    "description": "price table of a proposal: what the member pays today; amount arrives formatted, with the word on VAT, or a percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationOccupation": "Auslastung",
   "negotiationOccupationHint": "Der Anteil der Öffnungstage, der monatlich enthalten ist; nach Prüfung auf das Mitglied angewendet.",
   "negotiationOnTariff": "Sie sind auf dem Tarif des Workspace.",
   "negotiationOverage": "Überschreitung je halben Tag",
   "negotiationPending": "Konditionen warten auf Prüfung.",
   "negotiationPendingBadge": "wartet auf Prüfung",
-  "negotiationProposeHint": "Ein leeres Feld behält den Tarif. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.",
+  "negotiationProposeHint": "Vorgeschlagen wird nur, was vom Tarif abweicht. Die Konditionen durchlaufen die Prüfung, bevor sie gelten.",
   "negotiationProposeTitle": "Preisverhandlung",
   "negotiationProposed": "Konditionen vorgeschlagen — warten auf Prüfung.",
   "negotiationReadOnly": "Nur lesen",
   "negotiationSubmit": "Zur Prüfung vorschlagen",
+  "negotiationTariff": "Tarif {amount}",
+  "@negotiationTariff": {
+    "description": "price table of a proposal: the price of the tariff, where the deal of today has another",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "negotiationWhoCanSee": "Wer das sehen kann",
   "newConversationNoMembers": "Noch niemand sonst hier.",
   "@newConversationNoMembers": {
@@ -24881,12 +24949,11 @@
   "sellerFactsTitle": "Was Ihre Rechnungen angeben müssen",
   "sellerFactsVatIdFormat": "Das sieht nicht nach einer USt-IdNr. aus: Prüfen Sie Buchstaben und Ziffern.",
   "seriesBookedCount": "{count, plural, one{1 Reservierung erstellt} other{{count} Reservierungen erstellt}}",
-  "seriesPreviewAllowanceBasis": "Jeder Termin wird auf das Kontingent seines Monats angerechnet.",
+  "seriesPreviewAllowanceBasis": "Jeder Termin zählt in seinem eigenen Monat.",
   "seriesPreviewBookOthers": "{count, plural, one{Den anderen Termin buchen} other{Die anderen {count} Termine buchen}}",
   "seriesPreviewCount": "{count, plural, =0{Kein Termin wird gebucht} one{1 Termin wird gebucht} other{{count} Termine werden gebucht}}",
   "seriesPreviewFailing": "Diese Termine können nicht gebucht werden:",
   "seriesPreviewLoading": "Es wird geprüft, welche Termine gebucht werden können…",
-  "seriesPreviewMonthAllowance": "{month}: {count, plural, =0{kein halber Tag mehr in Ihrem Kontingent} one{1 halber Tag übrig in Ihrem Kontingent} other{{count} halbe Tage übrig in Ihrem Kontingent}}",
   "seriesPreviewNone": "Keiner dieser Termine kann gebucht werden.",
   "seriesPreviewUnavailable": "Die Termine konnten gerade nicht geprüft werden. Sie werden beim Reservieren erneut geprüft.",
   "seriesSkippedTitle": "Übersprungen (bereits belegt):",
@@ -33575,9 +33642,8 @@
       }
     }
   },
-  "uxBookingAllowanceLeft": "{count, plural, =0{Kein halber Tag mehr in Ihrem Kontingent diesen Monat} one{1 halber Tag übrig in Ihrem Kontingent diesen Monat} other{{count} halbe Tage übrig in Ihrem Kontingent diesen Monat}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{Kein halber Tag mehr im Kontingent diesen Monat} one{1 halber Tag übrig im Kontingent diesen Monat} other{{count} halbe Tage übrig im Kontingent diesen Monat}}",
-  "uxBookingChargePending": "Gebühr und Kontingentverbrauch hängen vom Tarif des Mitglieds ab und werden auf der Abrechnung ausgewiesen.",
+  "uxBookingChargePending": "Was berechnet wird, hängt vom Tarif des Mitglieds ab und steht auf der Abrechnung.",
   "uxBookingCheckInHelp": "Bei Bestätigung dieser Reservierung auch meine Anwesenheit melden.",
   "uxBookingFor": "Buchung für",
   "uxBookingModeDropsRepeat": "Jetzt einchecken bucht nur den aktuellen Zeitraum; die Wiederholung wird nicht übernommen.",

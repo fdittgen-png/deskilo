@@ -4,7 +4,9 @@
 // importing that test file (#2601). Moved verbatim.
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/features/money/domain/expense_category.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,4 +75,12 @@ FakeWorkspaceRepository workspaceWithInstructions() {
     },
   );
   return workspace;
+}
+
+/// Opens the list of services in the sheet that adds one to the month, and chooses the one that reads [label].
+Future<void> chooseService(WidgetTester tester, String label) async {
+  await tester.tap(find.byType(AppDropdownField<ServiceItem>));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
 }

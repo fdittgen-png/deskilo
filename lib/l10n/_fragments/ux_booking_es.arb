@@ -2,11 +2,17 @@
   "uxWorkspaceTime": "Hora del espacio",
   "uxDeviceTime": "Su hora",
   "uxBookingFor": "Reserva para",
-  "uxBookingChargePending": "El importe y el uso de la cuota dependen del plan del miembro y se liquidan en el extracto.",
+  "uxBookingChargePending": "Lo que se cobra depende del plan del miembro y figura en el extracto.",
   "uxBookingModesHelp": "Reservar mantiene el intervalo elegido. Registrarse ahora cambia al intervalo actual y marca su presencia.",
   "uxBookingCheckInHelp": "Marcar también mi presencia al confirmar esta reserva.",
   "uxManageResource": "Gestionar recurso",
-  "uxBookingAllowanceLeft": "{count, plural, =0{No quedan medias jornadas en su bono este mes} one{Queda 1 media jornada en su bono este mes} other{Quedan {count} medias jornadas en su bono este mes}}",
   "uxBookingAllowanceLeftOfMember": "{count, plural, =0{No quedan medias jornadas en el bono este mes} one{Queda 1 media jornada en el bono este mes} other{Quedan {count} medias jornadas en el bono este mes}}",
-  "uxBookingModeDropsRepeat": "Registrarse ahora reserva solo el intervalo actual; la repetición no se conserva."
+  "uxBookingModeDropsRepeat": "Registrarse ahora reserva solo el intervalo actual; la repetición no se conserva.",
+  "bookingUsePlan": "Dentro del plan: {used} de {included, plural, one{{included} media jornada usada} other{{included} medias jornadas usadas}}",
+  "bookingUseGranted": "Usa {taken} de {left, plural, one{{left} media jornada extra} other{{left} medias jornadas extra}}",
+  "bookingUseCarnet": "Usa {taken} de {left, plural, one{{left} media jornada del bono} other{{left} medias jornadas del bono}}",
+  "bookingUseCharged": "Fuera del plan: {amount}",
+  "bookingUseBeyond": "{count, plural, one{1 media jornada más allá del plan} other{{count} medias jornadas más allá del plan}}",
+  "bookingUseNone": "No usa ninguna media jornada más",
+  "bookingUseRefusedOfMember": "Cuota mensual de medias jornadas alcanzada. Hay más medias jornadas con un bono o un plan mayor, en la página del miembro."
 }

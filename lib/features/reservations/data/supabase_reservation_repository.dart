@@ -296,7 +296,7 @@ class SupabaseReservationRepository implements ReservationRepository {
   }
 
   @override
-  Future<String> kioskAct({
+  Future<KioskAnswer> kioskAct({
     required String workspaceId,
     required String badgeToken,
     required String action,
@@ -315,7 +315,7 @@ class SupabaseReservationRepository implements ReservationRepository {
       'p_ends_at': ?endsAt?.toUtc().toIso8601String(),
     })) as Map<String, dynamic>;
     await _bust();
-    return result['reservation_id'] as String;
+    return (reservationId: result['reservation_id'] as String, pending: result['pending'] == true);
   }
 
   @override

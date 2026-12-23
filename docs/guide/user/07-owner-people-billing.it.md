@@ -285,13 +285,13 @@ Ha concordato con un membro un prezzo diverso dalla Sua tariffa e vuole registra
 **Passaggi**
 
 1. Apra la pagina del membro, vada a **Fatturazione** e tocchi **Negoziazione di prezzo**.
-2. Compili solo ciò che differisce: **Occupazione**, **Canone mensile**, **Eccedenza per mezza giornata**, **Sconto sui supplementi**, oppure un prezzo unitario sotto **Servizi e pacchetti**.
+2. Legga la tabella: la prima riga è il **Canone mensile**, con quanto il membro paga ora e il nuovo prezzo accanto. **Aggiungi un servizio** porta una riga per un servizio o un pacchetto, e **Aggiungi** una per **Eccedenza per mezza giornata** o **Sconto sui supplementi**. Cambi solo i prezzi che differiscono; l'**Occupazione** sta sopra la tabella.
 3. Aggiunga una **Nota** se utile.
 4. Tocchi **Proponi per la convalida**.
 
 **Da sapere**
 
-- Un campo lasciato vuoto mantiene la tariffa.
+- Una riga uguale alla tariffa non propone nulla. Quanto è concordato oggi torna come righe, con la tariffa accanto. Il nuovo canone mensile sta sopra il pulsante.
 - L'accordo attende la convalida prima di applicarsi, come descritto in [Regole di convalida](help:user.validation.overview).
 - Finché un prezzo proposto attende, i prezzi del membro dicono che cosa è stato proposto, da quando e **In attesa di:** con i nomi. **Ritira** riprende la Sua proposta. Se Lei è il proprietario e nessun altro può decidere, **Decidere da sé** la risolve, e viene registrato.
 - Una volta attivo, il membro lo vede nella sua pagina Finanze, con **Chi può vedere questo**. Chi può solo consultare le negoziazioni lo vede come **Sola lettura**.
@@ -436,6 +436,7 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 
 - Il pacchetto è in vendita non appena compare, attivato.
 - Dove la funzione carnet è attiva, sotto compare una tabella **Carnet**. Tocchi un carnet per correggerlo, o ne aggiunga uno allo stesso modo.
+- Per vendere un carnet, apra la pagina del membro e tocchi **Vendi un carnet**. Lo scelga dall'elenco, che mostra il prezzo con IVA e la validità; il pulsante indica l'importo prima che Lei lo tocchi.
 
 **Vedi anche:** [Pacchetti di giorni](help:user.money.billing.packages)
 
@@ -497,7 +498,7 @@ Vende qualcosa che non è un posto: un armadietto, la stampa, il caffè. Lo elen
 
 - Un servizio non viene mai eliminato, solo disattivato, perché le fatture vi fanno riferimento.
 - Un servizio che proviene da una scorta mostra quanti ne restano, oppure **Esaurito**.
-- Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina.
+- Per registrarne uno per un membro, usi **Aggiungi un servizio** sulla sua pagina. Scelga il servizio e la quantità; il pulsante indica l'importo. Il mese è quello in corso; **Un altro mese** permette di tornare indietro.
 - **Mostra sulla nostra pagina pubblica**: la pagina pubblica, la sua scheda in Scopri e la ricerca per servizio riportano i primi 12 servizi pubblici, nell'ordine dell'elenco dei servizi (categoria, poi nome). L'elenco indica quanti servizi sono pubblici e segnala quelli che la pagina non mostra.
 - **Condizioni di confronto**: una volta pubblico un servizio, indichi per cosa si intende il prezzo, cosa offre, per quante persone, chi può usufruirne e i costi aggiuntivi. I visitatori confrontano il suo prezzo con quello di un altro luogo solo se ognuna di queste condizioni è indicata, nella stessa valuta; una condizione lasciata su **Non indicato** mostra il servizio a sé, mai in classifica.
 

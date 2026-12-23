@@ -29,6 +29,10 @@ class SeriesResult {
 /// receipt needs to show their profile photo (0038 avatars bucket).
 typedef KioskIdentity = ({String name, String userId, bool hasAvatar});
 
+/// What the server answers to an act at the tablet: the booking it acted on, and whether that booking waits for a decision
+/// of the business ([pending]; a server that sends no such field has booked at once).
+typedef KioskAnswer = ({String reservationId, bool pending});
+
 /// #3884 -- the reservation exists, but a value of it (its status) is one
 /// this version of the app does not know, so it cannot be shown.
 class ReservationUnreadable implements Exception {
@@ -143,7 +147,7 @@ abstract class ReservationRepository {
   /// KIOSK account performs [action] AS the member the badge [badgeToken]
   /// resolves to — 'reserve' | 'check_in' | 'check_out'. Stateless: the
   /// member's "session" begins and ends inside the call, so nothing is
-  /// cached on the device. Returns the acted-on reservation id.
+  /// cached on the device.
   /// Kiosk identification (RPC `kiosk_identify`, 0054 → 0117): who
   /// does [badgeToken] belong to? Resolves the badge to the member's
   /// display name WITHOUT acting — the confirm step between reading the
@@ -154,7 +158,8 @@ abstract class ReservationRepository {
     required String badgeToken,
   });
 
-  Future<String> kioskAct({
+  /// Performs [action] as the member of the badge and answers with the booking it acted on.
+  Future<KioskAnswer> kioskAct({
     required String workspaceId,
     required String badgeToken,
     required String action,

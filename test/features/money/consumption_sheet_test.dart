@@ -12,6 +12,8 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
+import 'package:deskilo/core/ui/form_kit.dart';
 import 'package:deskilo/features/money/application/record_consumption.dart';
 import 'package:deskilo/features/money/domain/member_account_commands.dart';
 import 'package:deskilo/features/money/domain/price_negotiation.dart';
@@ -20,9 +22,11 @@ import 'package:deskilo/features/money/presentation/widgets/consumption_sheet.da
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/screens/money_screen.dart' show pumpMoney;
+import '../../helpers/test_clock.dart' show kTestPeriod;
 
 const _coffee = ServiceItem(
   id: 'svc-coffee',
@@ -83,18 +87,85 @@ Future<void> _openSheet(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Chooses [label] in the open sheet: nothing is chosen for the person.
+Future<void> _choose(WidgetTester tester, String label) async {
+  await tester.tap(find.byType(AppDropdownField<ServiceItem>));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _submit(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('consumption-submit')));
   await tester.pumpAndSettle();
 }
 
 void main() {
+  for (final width in const [390.0, 768.0, 1440.0]) {
+    testWidgets('a service is added with its amount on the button at ${width.toInt()} px', (tester) async {
+      final money = _money()
+        ..services.add(
+          const ServiceItem(id: 'svc-lunch', workspaceId: 'ws-1', name: 'Lunch', priceCents: 1690, active: true),
+        );
+      await pumpMoney(tester, money: money, events: money.eventRepository);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 900);
+      addTearDown(tester.view.reset);
+      await tester.pumpAndSettle();
+      final page = tester.element(
+        find.byWidgetPredicate((w) => w is ConsumerWidget || w is ConsumerStatefulWidget).last,
+      );
+      unawaited(showConsumptionSheet(page, page as WidgetRef, subjectMemberId: 'member-2', subjectName: 'Bruno'));
+      await tester.pumpAndSettle();
+      final submit = find.byKey(const ValueKey('consumption-submit'));
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull, reason: 'nothing is chosen at first');
+      await _submit(tester);
+      expect(money.recordedServiceCharges, isEmpty);
+
+      await _choose(tester, 'Lunch — €16.90');
+      expect(find.descendant(of: submit, matching: find.text('Add €16.90')), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.add).last);
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: submit, matching: find.text('Add €33.80')), findsOneWidget);
+      expect(tester.getSize(submit).height, greaterThanOrEqualTo(48));
+      await _submit(tester);
+      expect(money.recordedServiceCharges.single.serviceId, 'svc-lunch');
+      expect(money.recordedServiceCharges.single.quantity, 2);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the month is this month as a line, and another one is picked, never typed', (tester) async {
+    final money = _money();
+    await pumpMoney(tester, money: money, events: money.eventRepository);
+    await _openSheet(tester);
+    final now = DateTime(int.parse(kTestPeriod.substring(0, 4)), int.parse(kTestPeriod.substring(5)));
+    String named(DateTime month) => DateFormat.yMMMM('en').format(month);
+    final sheet = find.byType(AppFormSheet);
+    Finder inSheet(Finder what) => find.descendant(of: sheet, matching: what);
+    expect(inSheet(find.text('Month: ${named(now)}')), findsOneWidget);
+    expect(inSheet(find.byType(TextField)), findsNothing, reason: 'no month is typed');
+    expect(inSheet(find.byIcon(Icons.chevron_left)), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('consumption-other-month')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<IconButton>(find.byKey(const ValueKey('consumption-month-next'))).onPressed, isNull,
+        reason: 'a month that has not begun is not charged');
+    await tester.tap(find.byKey(const ValueKey('consumption-month-previous')));
+    await tester.pumpAndSettle();
+    final before = DateTime(now.year, now.month - 1);
+    expect(inSheet(find.text(named(before))), findsOneWidget);
+    await _choose(tester, 'Coffee — €1.50');
+    await _submit(tester);
+    expect(money.recordedServiceCharges.single.period, DateFormat('yyyy-MM').format(before));
+  });
+
   testWidgets('the deal in force is the price shown and the price filed', (tester) async {
     final money = _money()..negotiations['member-1'] = _deal(120);
     await pumpMoney(tester, money: money, events: money.eventRepository);
     await _openSheet(tester);
 
-    expect(find.text('Coffee — €1.20'), findsOneWidget);
+    await _choose(tester, 'Coffee — €1.20');
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
     final charge = money.eventRepository!.events.last;
@@ -109,8 +180,8 @@ void main() {
     await pumpMoney(tester, money: money, events: money.eventRepository, workspace: workspace);
     await _openSheet(tester);
 
-    expect(find.text('Coffee — €1.50'), findsOneWidget);
     expect(money.negotiationReads, 0, reason: 'no deal is read while the feature is off');
+    await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
     expect(money.eventRepository!.events.last.payload['price_cents'], 150);
@@ -127,7 +198,7 @@ void main() {
     final money = _money();
     await pumpMoney(tester, money: money, events: money.eventRepository);
     await _openSheet(tester);
-    expect(find.text('Coffee — €1.50'), findsOneWidget);
+    await _choose(tester, 'Coffee — €1.50');
 
     // A deal starts while the sheet is open.
     money.negotiations['member-1'] = _deal(120);
@@ -138,6 +209,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Coffee — €1.20'), findsOneWidget, reason: 'the sheet now shows the price that applies');
+    expect(find.text('Add €1.20'), findsOneWidget, reason: 'and so does the button');
 
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
@@ -150,19 +222,15 @@ void main() {
     await pumpMoney(tester, money: money, events: money.eventRepository);
     await _openSheet(tester);
 
-    expect(find.byKey(const ValueKey('consumption-price-unread')), findsOneWidget);
-    expect(find.text('Coffee'), findsOneWidget, reason: 'no price is shown that was not read');
-    await _submit(tester);
+    expect(find.byKey(const ValueKey('inline-banner-action')), findsOneWidget);
+    expect(find.byKey(const ValueKey('consumption-submit')), findsNothing, reason: 'nothing is offered at a price not read');
     expect(money.recordedServiceCharges, isEmpty);
 
     terms.fails = false;
-    await tester.tap(find.descendant(
-      of: find.byKey(const ValueKey('consumption-price-unread')),
-      matching: find.byKey(const ValueKey('inline-banner-action')),
-    ));
+    await tester.tap(find.byKey(const ValueKey('inline-banner-action')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('consumption-price-unread')), findsNothing);
-    expect(find.text('Coffee — €1.50'), findsOneWidget);
+    expect(find.byKey(const ValueKey('inline-banner-action')), findsNothing);
+    await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
     expect(money.recordedServiceCharges, hasLength(1));
   });
@@ -176,6 +244,7 @@ void main() {
     unawaited(showConsumptionSheet(page, page as WidgetRef, subjectMemberId: 'member-2', subjectName: 'Bruno'));
     await tester.pumpAndSettle();
     expect(find.text('Add service for Bruno'), findsOneWidget);
+    await _choose(tester, 'Coffee — €1.50');
     await _submit(tester);
     expect(money.recordedServiceCharges.single.subjectMemberId, 'member-2');
   });

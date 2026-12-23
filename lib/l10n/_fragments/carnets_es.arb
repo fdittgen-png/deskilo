@@ -30,5 +30,31 @@
   "carnetEditNote": "Un carnet ya vendido conserva las medias jornadas y el precio con que se vendió.",
   "@carnetEditNote": {
     "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
+  "carnetSellFor": "Vender por {price}",
+  "@carnetSellFor": {
+    "description": "Button of the task that sells a carnet, once one is chosen: {price} is what the member is charged, as an amount with its currency.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "carnetSellChoose": "Elija un bono",
+  "@carnetSellChoose": {
+    "description": "The button of the task that sells a carnet, switched off, while none is chosen."
+  },
+  "carnetNeverEnds": "no caduca",
+  "@carnetNeverEnds": {
+    "description": "After the name of a carnet offered for sale that has no end: its half-days stay until they are used."
+  },
+  "carnetsNoneToSell": "No hay ningún bono que vender. Los bonos se configuran en la página «{page}».",
+  "@carnetsNoneToSell": {
+    "description": "Shown instead of the list when a carnet is to be sold and none is offered; {page} is the name of the settings page that keeps them.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
   }
 }
