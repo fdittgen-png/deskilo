@@ -1354,12 +1354,12 @@ admin on  /account-activity/history -> (open)
 admin on  /account-messages -> (open)
 admin on  /account-messages/thread -> /account-messages
 admin on  /accounting/connected -> /money/accounting
-admin on  /app-update -> /reserve
+admin on  /app-update -> /calendar
 admin on  /applications -> (open)
 admin on  /assistants -> (open)
 admin on  /assistants/connect -> /assistants
 admin on  /attention -> /calendar
-admin on  /auth -> /reserve
+admin on  /auth -> /calendar
 admin on  /availability -> /calendar
 admin on  /badge-kiosks -> (open)
 admin on  /bi -> /calendar
@@ -1370,7 +1370,7 @@ admin on  /business-task-wizard -> /settings
 admin on  /businesses -> (open)
 admin on  /calendar -> (open)
 admin on  /connections -> (open)
-admin on  /consent -> /reserve
+admin on  /consent -> /calendar
 admin on  /conversation/:conversationId -> (open)
 admin on  /database/assistant-approvals -> (open)
 admin on  /demo -> (open)
@@ -1397,8 +1397,8 @@ admin on  /invoices/:id -> (open)
 admin on  /invoices/customer/:id -> (open)
 admin on  /invoicing/standalone/new -> /calendar
 admin on  /invoicing/wizard -> /calendar
-admin on  /kiosk -> /reserve
-admin on  /kiosk-gate -> /reserve
+admin on  /kiosk -> /calendar
+admin on  /kiosk-gate -> /calendar
 admin on  /legal-identity -> /calendar
 admin on  /library -> /calendar
 admin on  /linked-accounts -> (open)
@@ -1479,7 +1479,7 @@ admin on  /organisation/:id/overview -> (open)
 admin on  /p/:id -> (open)
 admin on  /payment-config -> /calendar
 admin on  /payment-methods -> /calendar
-admin on  /pending -> /reserve
+admin on  /pending -> /calendar
 admin on  /plan -> /reserve
 admin on  /privacy -> (open)
 admin on  /profiles -> (open)
@@ -1492,7 +1492,7 @@ admin on  /reserve -> (open)
 admin on  /roles -> /calendar
 admin on  /scan-join -> (open)
 admin on  /server -> (open)
-admin on  /server-update -> /reserve
+admin on  /server-update -> /calendar
 admin on  /server/new-instance -> (open)
 admin on  /server/new-instance/first-start -> /server
 admin on  /services -> (open)
@@ -1805,12 +1805,12 @@ owner on  /account-activity/history -> (open)
 owner on  /account-messages -> (open)
 owner on  /account-messages/thread -> /account-messages
 owner on  /accounting/connected -> /money/accounting
-owner on  /app-update -> /reserve
+owner on  /app-update -> /calendar
 owner on  /applications -> (open)
 owner on  /assistants -> (open)
 owner on  /assistants/connect -> /assistants
 owner on  /attention -> /calendar
-owner on  /auth -> /reserve
+owner on  /auth -> /calendar
 owner on  /availability -> (open)
 owner on  /badge-kiosks -> (open)
 owner on  /bi -> /calendar
@@ -1821,7 +1821,7 @@ owner on  /business-task-wizard -> /settings
 owner on  /businesses -> (open)
 owner on  /calendar -> (open)
 owner on  /connections -> (open)
-owner on  /consent -> /reserve
+owner on  /consent -> /calendar
 owner on  /conversation/:conversationId -> (open)
 owner on  /database/assistant-approvals -> (open)
 owner on  /demo -> (open)
@@ -1848,8 +1848,8 @@ owner on  /invoices/:id -> (open)
 owner on  /invoices/customer/:id -> (open)
 owner on  /invoicing/standalone/new -> /money
 owner on  /invoicing/wizard -> (open)
-owner on  /kiosk -> /reserve
-owner on  /kiosk-gate -> /reserve
+owner on  /kiosk -> /calendar
+owner on  /kiosk-gate -> /calendar
 owner on  /legal-identity -> (open)
 owner on  /library -> /workspace-settings
 owner on  /linked-accounts -> (open)
@@ -1930,7 +1930,7 @@ owner on  /organisation/:id/overview -> (open)
 owner on  /p/:id -> (open)
 owner on  /payment-config -> /calendar
 owner on  /payment-methods -> (open)
-owner on  /pending -> /reserve
+owner on  /pending -> /calendar
 owner on  /plan -> /reserve
 owner on  /privacy -> (open)
 owner on  /profiles -> (open)
@@ -1943,7 +1943,7 @@ owner on  /reserve -> (open)
 owner on  /roles -> (open)
 owner on  /scan-join -> (open)
 owner on  /server -> (open)
-owner on  /server-update -> /reserve
+owner on  /server-update -> /calendar
 owner on  /server/new-instance -> (open)
 owner on  /server/new-instance/first-start -> /server
 owner on  /services -> (open)
