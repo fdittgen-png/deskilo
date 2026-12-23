@@ -12,13 +12,11 @@
     "lib/features/money/presentation/customer_statement_print.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/dunning_hold_actions.dart::showTask>_DunningHoldDialog": 1,
     "lib/features/money/presentation/engagements/engagement_invoice_link.dart::showTask>_EngagementLinkDialog": 1,
-    "lib/features/money/presentation/invoice_actions.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_email_actions.dart::showAppDialog>inline": 2,
     "lib/features/money/presentation/invoice_followup_actions.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_followup_actions.dart::showTask>inline": 1,
     "lib/features/money/presentation/invoice_original_document.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoice_pdf_actions.dart::showAppDialog>inline": 1,
-    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showAppFormSheet>inline": 1,
     "lib/features/money/presentation/invoicing/invoicing_home_screen.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/invoicing/reminder_queue_mail.dart::showAppDialog>inline": 1,
     "lib/features/money/presentation/orders/order_page_parts.dart::showAppDialog>_CancelDialog": 1,
@@ -175,6 +173,7 @@
     "lib/features/money/presentation/widgets/vat_change_by_law_task.dart::showAppFormSheet>inline": 1
   },
   "excluded": {
+    "lib/features/money/presentation/invoicing/invoice_credit_note_sheet.dart::showScopedFormSheet>inline": "both steps are opened from the invoice's More menu and walked in test/features/money/invoice_credit_note_sheet_test.dart",
     "lib/features/money/presentation/widgets/period_check_panel.dart::showAppDateRangePicker>inline": "private to the panel and opened by its button: test/features/money/period_check_test.dart opens it, reads the period and the days it offers, closes it and runs the check"
   }
 }

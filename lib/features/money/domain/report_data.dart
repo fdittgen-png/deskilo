@@ -360,11 +360,7 @@ Map<String, Object?> invoiceReportData(
             },
     ],
     ...withDueTerms(strings, legalData, invoice, dueAt), // #5220
-    if (national.isNotEmpty)
-      'special_mentions': [
-        '${legalData['special_mentions'] ?? ''}'.trim(),
-        ...national,
-      ].where((m) => m.isNotEmpty).join('\n'),
+    ...invoiceMentionsBesideLegal('${legalData['special_mentions'] ?? ''}', creditReasonLine(strings, invoice), national),
   };
 }
 

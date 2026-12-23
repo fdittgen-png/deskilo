@@ -5,8 +5,10 @@
 // sent once and looked for by its request id, and the workbook column naming
 // the invoice a credit note credits.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/application/issue_credit_note.dart';
+import 'package:deskilo/features/money/domain/credit_note_refusal.dart';
 import 'package:deskilo/features/money/domain/previewed_document.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/workspace/domain/workspace_excel_invoices.dart';
@@ -102,11 +104,21 @@ class _Commands implements StandaloneInvoiceCommands {
   Object? failWith;
 
   @override
+  Future<CreditNotePreview> previewCreditNote({
+    required String workspaceId,
+    required String invoiceId,
+    required List<({String lineId, String quantity})> lines,
+    CreditNoteGoods? goods,
+  }) => throw UnimplementedError();
+
+  @override
   Future<StandaloneIssued> issueCreditNote({
     required String workspaceId,
     required String invoiceId,
     required String requestId,
     required List<({String lineId, String quantity})> lines,
+    String? reason,
+    CreditNoteGoods? goods,
   }) async {
     sent.add(
       '$workspaceId|$invoiceId|$requestId|${lines.map((l) => '${l.lineId}:${l.quantity}').join(',')}',
@@ -283,6 +295,28 @@ void main() {
           const Refusal(code: DkCode.dki03, details: '{"reason": "voided"}'),
         ),
         CreditNoteRefusal.voided,
+      );
+      for (final (code, details, refusal) in [
+        (DkCode.dki01, 'approval_required', CreditNoteRefusal.approval),
+        (DkCode.dki01, 'goods', CreditNoteRefusal.goods),
+        (DkCode.dki01, 'goods_place', CreditNoteRefusal.goodsPlace),
+        (DkCode.dki01, 'reason_too_long', CreditNoteRefusal.reasonTooLong),
+        (DkCode.dkb02, 'refund_amount', CreditNoteRefusal.refundAmount),
+        (DkCode.dkb02, 'refund_way', CreditNoteRefusal.refundWay),
+        (DkCode.dkb02, 'refund_day_future', CreditNoteRefusal.refundDayFuture),
+        (DkCode.dkb02, 'refund_day_before', CreditNoteRefusal.refundDayBefore),
+        (DkCode.dki06, null, CreditNoteRefusal.refundWaits),
+        (DkCode.dki11, null, CreditNoteRefusal.nothingToRefund),
+        (DkCode.dk409, null, CreditNoteRefusal.refundBeyond),
+        (DkCode.dkn01, null, CreditNoteRefusal.noRight),
+      ]) {
+        expect(creditNoteRefusalOf(Refusal(code: code, details: details)), refusal, reason: '$code $details');
+      }
+      expect(
+        creditNoteRefusalOf(
+          const Refusal(code: PgCode.raiseException, message: 'this payment is dated inside a closed period of the books'),
+        ),
+        CreditNoteRefusal.closedPeriod,
       );
       expect(
         creditNoteRefusalOf(

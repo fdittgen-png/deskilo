@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Justificatif de membre",
   "acctKindOther": "Autre écriture",
   "acctKindReceipt": "Encaissement",
-  "acctKindRefund": "Remboursement",
   "acctKindReimbursement": "Remboursement à un membre",
   "acctKindSupplierBill": "Facture fournisseur",
   "acctKindSupplierCreditNote": "Avoir fournisseur",
@@ -6060,6 +6059,22 @@
   "createHostUnreadable": "Cette version ne sait pas lire l'état de cet hébergeur. Mettez l'application à jour, puis choisissez-le à nouveau.",
   "createHostUnverified": "Votre identité ne peut pas y être vérifiée",
   "createOnHostBanner": "Cet espace sera créé sur {host}.",
+  "creditCheckAction": "Vérifier les montants",
+  "creditCheckAgain": "Rien n’a encore été émis. Veuillez vérifier les montants une nouvelle fois.",
+  "creditCheckChange": "Modifier la saisie",
+  "creditCheckChanged": "Les montants ont changé entre-temps et rien n’a été émis. Veuillez les vérifier à nouveau.",
+  "creditCheckFailed": "Les montants n’ont pas pu être lus : rien ne peut encore être émis. Veuillez réessayer.",
+  "creditCheckGoodsBack": "Les marchandises retournent à {places}",
+  "creditCheckGoodsKept": "Le client garde les marchandises",
+  "creditCheckGoodsTo": "Les marchandises vont à {place}",
+  "creditCheckLines": "Ce qui est crédité",
+  "creditCheckPayBack": "À rembourser",
+  "creditCheckStillDue": "Reste à payer ensuite",
+  "creditCheckTitle": "Vérifier l’avoir pour {number}",
+  "creditGoodsCustomer": "Le client les garde",
+  "creditGoodsLabel": "Où vont les marchandises ?",
+  "creditGoodsOrigin": "Retour à leur emplacement",
+  "creditGoodsPlace": "Un autre emplacement",
   "creditMoveAction": "Déplacer vers un autre membre",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6100,8 +6115,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Un avoir corrige une facture émise et réduit le reste à payer. Activer les avoirs pour votre entreprise et continuer ?",
+  "creditOffEntry": "Émettre un avoir (désactivé)",
+  "creditOffSwitch": "Activer et continuer",
+  "creditOffTitle": "Les avoirs sont désactivés",
+  "creditOffWho": "Le propriétaire de l’entreprise peut activer les avoirs, ou une personne ayant le droit « {right} ».",
+  "creditReasonDamaged": "Endommagé",
+  "creditReasonHelper": "Le client le lit sur l’avoir.",
+  "creditReasonHint": "Choisir un motif",
+  "creditReasonLabel": "Motif",
+  "creditReasonNote": "Votre motif",
+  "creditReasonNoteMissing": "Écrivez le motif avec vos propres mots.",
+  "creditReasonOther": "Autre motif",
+  "creditReasonPriceAgreed": "Prix convenu après coup",
+  "creditReasonPrinted": "Motif de l’avoir : {reason}",
+  "creditReasonWrongItem": "Mauvais article",
+  "creditRefusedAmount": "Saisissez un montant supérieur à zéro.",
+  "creditRefusedApproval": "Une seconde personne doit d’abord valider ce remboursement.",
+  "creditRefusedBeyond": "C’est plus que ce qui reste à rembourser. Vérifiez à nouveau le montant.",
+  "creditRefusedClosed": "Ce jour se trouve dans une période clôturée des comptes. Choisissez un jour de la période ouverte.",
+  "creditRefusedDayBefore": "Le jour du remboursement ne peut pas précéder l’avoir.",
+  "creditRefusedDayFuture": "Le jour du remboursement ne peut pas être dans le futur.",
+  "creditRefusedGoods": "Choisissez où vont les marchandises.",
+  "creditRefusedPlace": "Cet emplacement ne reçoit pas de marchandises. Choisissez un autre emplacement actif de votre stock.",
+  "creditRefusedReasonLong": "Le motif est trop long. Utilisez au plus {max} caractères.",
+  "creditRefusedWaits": "Un remboursement de cet avoir attend déjà une validation, ou tout est remboursé.",
+  "creditRefusedWay": "Choisissez comment l’argent est remboursé.",
   "creditStoryCredited": "Avoir {number} : {amount}",
   "creditStoryInvoice": "Pour la facture {number}",
+  "creditStoryKeepWaits": "{amount} à garder en crédit, en attente de la seconde validation",
+  "creditStoryKept": "{amount} gardés en crédit",
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
@@ -10040,7 +10083,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent au lieu d’où ils sont partis, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
+  "featureInvoiceCreditNotesDesc": "Corrigez une facture sans mois déjà émise par un avoir : un document numéroté qui cite la facture et les lignes et quantités qu’il crédite, aux prix et à la TVA facturés. Les biens qu’il crédite reviennent en stock ou restent chez le client, jamais plus que ce qui est encore chez le client. Désactivé : une facture émise ne peut qu’être marquée comme erronée.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -12666,7 +12709,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA, et les biens crédités reviennent en stock.",
+  "invoiceCreditNoteIntro": "Indiquez la quantité à créditer sur chaque ligne. La facture reste telle qu’émise : l’avoir la corrige, à ses prix et à sa TVA.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13644,10 +13687,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Enregistrer le remboursement",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Close · reste de {amount} passé en perte",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13808,27 +13847,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Aperçu — l’original est le PDF téléchargé.",
-  "invoiceRefundButton": "Enregistrer le remboursement",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Cet avoir signifie que L'ESPACE doit {amount} au membre. Enregistrez le remboursement versé — le montant est imputé au solde du membre et le document se clôt comme Remboursée.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "À rembourser",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Remboursement enregistré.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Toutes les années",
   "invoiceRegisterAmount": "Montant",
   "invoiceRegisterCurrency": "Devise",
@@ -16981,6 +16999,13 @@
   "meMoneyToReceive": "À recevoir",
   "meMoneyUnavailable": "Indisponible : {names}",
   "meMySpaces": "Mes lieux",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} à décider} other{{count} à décider}}",
+  "meNeedsBusinessesPartial": "{count, plural, =0{Tout ce qui attend a pu être lu.} one{Tout ce qui attend chez {business} n'a pas pu être lu.} other{Tout ce qui attend n'a pas pu être lu dans {count} de vos entreprises.}}",
+  "meNeedsBusinessesSince": "depuis le {date}",
+  "meNeedsBusinessesToday": "depuis aujourd'hui",
+  "meNeedsBusinessesUnavailable": "Ce qui attend dans vos entreprises n'a pas pu être lu.",
+  "meNeedsBusinessesYesterday": "depuis hier",
+  "meNeedsVerbOpen": "Ouvrir",
   "meNeedsVerbPay": "Payer",
   "meNeedsVerbReply": "Répondre",
   "meNeedsVerbView": "Voir",
@@ -18056,7 +18081,6 @@
   "noteRefPickInvoice": "Quelle facture ?",
   "noteRefPickPayment": "Quel paiement ?",
   "noteRefPickValidation": "Quelle validation ?",
-  "noteRefRefund": "Remboursement",
   "noteRefReservation": "Lier une réservation",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18726,6 +18750,29 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "partyLinkTitle": "Son entreprise",
   "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "payBackAccountUnconfirmed": "Rien n’a été envoyé : le compte qui a ouvert ce formulaire n’a pas pu être confirmé. Fermez le formulaire et ouvrez-le de nouveau.",
+  "payBackAction": "Rembourser",
+  "payBackAmount": "Montant",
+  "payBackAmountHelp": "La totalité ou une partie",
+  "payBackAtMost": "{amount} au plus peuvent être remboursés.",
+  "payBackDay": "Jour",
+  "payBackDayRange": "Choisissez un jour entre le {day} et aujourd’hui.",
+  "payBackDone": "Remboursé : {amount}",
+  "payBackIntro": "L’entreprise doit {amount} au client pour cet avoir.",
+  "payBackKeepAction": "Garder en crédit",
+  "payBackKeepExplain": "Aucun argent ne sort. Le montant peut payer la prochaine facture du client.",
+  "payBackKept": "Gardé en crédit : {amount}",
+  "payBackLeft": "Il restera ensuite {amount} à rembourser.",
+  "payBackNote": "Note (facultative)",
+  "payBackNothingLeft": "Il ne restera ensuite rien à rembourser.",
+  "payBackReading": "Lecture des remboursements…",
+  "payBackRecorded": "{amount} sont enregistrés. Impossible de lire si une seconde personne doit encore valider.",
+  "payBackTitle": "Rembourser l’avoir {number}",
+  "payBackUnknown": "La réponse n’est pas arrivée : le remboursement est peut-être déjà enregistré. Renvoyez-le tel quel : il n’est enregistré qu’une fois.",
+  "payBackUnread": "Impossible de lire ce qui a été remboursé et si un remboursement attend une seconde personne.",
+  "payBackWaits": "Ce remboursement attend une seconde personne. Il compte dès qu’il est validé.",
+  "payBackWay": "Mode de remboursement",
+  "payBackWayCredit": "Garder en crédit pour la prochaine facture",
   "payConfigConfigured": "Configuré",
   "payConfigIntro": "Saisissez chaque prestataire de paiement à proposer. Les clés sont stockées en sécurité sur le serveur et ne sont plus affichées.",
   "payConfigNotConfigured": "Non configuré",
@@ -34674,7 +34721,6 @@
       }
     }
   },
-  "wizardRefund": "Rembourser",
   "wizardRemindAll": "{count, plural, one{Envoyer {count} relance} other{Envoyer {count} relances}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -35016,6 +35062,8 @@
   "workspaceXmlImportReservationsError": "Cet espace a déjà des réservations, son plan des locaux ne peut donc pas être remplacé. L'import n'est possible qu'avant la première réservation.",
   "workspaceXmlImportSubtitle": "Restaurer les paramètres et le plan des locaux depuis un fichier exporté. Remplace le plan actuel.",
   "workspaceXmlImportSuccess": "Espace importé.",
+  "writeoffAmountDue": "Reste à payer, à annuler : {amount}",
+  "writeoffAmountUnread": "Le reste à payer n’a pas pu être lu : aucune annulation ne peut encore être demandée. Veuillez réessayer.",
   "xeroInvoiceAccountCode": "Code du compte de ventes",
   "xeroInvoiceAccountsIntro": "Xero importe ces factures en brouillon : validez-les dans Xero. Le compte de ventes et les taux de taxe sont ceux de votre organisation : reprenez leurs noms dans Xero.",
   "xeroInvoiceAccountsTitle": "Export Xero",

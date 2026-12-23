@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../../validation/pending_validation.dart';
 import '../demo_money.dart';
+import 'demo_credit_note_refund.dart';
 
 /// #2585 C2 — void / refund under a request id for the demo and the tests:
 /// the act runs on the fake repository once, and its receipt is read back by
@@ -96,9 +99,20 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String note = '',
-  }) => _once(
-    invoiceId,
-    requestId,
-    () => _repo.invoiceCommands.settleCreditInvoice(invoiceId, note: note),
-  );
+    int? amountCents,
+    DateTime? day,
+    RefundWay? way,
+  }) => _once(invoiceId, requestId, () async {
+    final credit = _repo.invoices.firstWhere((i) => i.id == invoiceId);
+    final key = '${credit.workspaceId}|$requestId';
+    // Asked again, a request that waits is the same request.
+    final waits =
+        _repo.pendingReceipts[key] ??
+        demoRefundRequest(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
+    if (waits != null) {
+      _repo.pendingReceipts[key] = waits;
+      throw PendingValidationException(waits);
+    }
+    demoRefundPay(_repo, credit, text: note, amountCents: amountCents, day: day, way: way);
+  });
 }

@@ -118,6 +118,14 @@ Future<Map<String, InvoiceMatch>> invoiceMatches(Ref ref) async {
   return ref.read(invoiceQueriesProvider).fetchInvoiceMatches(workspaceId);
 }
 
+/// The parts in which each credit note was given back, by credit note.
+@Riverpod(keepAlive: true)
+Future<Map<String, List<CreditNoteRefund>>> creditNoteRefunds(Ref ref) async {
+  final workspaceId = await currentWorkspaceId(ref);
+  if (workspaceId == null) return const {};
+  return ref.read(invoiceQueriesProvider).fetchCreditNoteRefunds(workspaceId);
+}
+
 /// invoiceId → reminder count + last instant (0066), for the archive
 /// badges.
 @Riverpod(keepAlive: true)

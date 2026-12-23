@@ -7,6 +7,7 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../book_profile_repository.dart' show demoDayOf, demoTaxReference;
 import '../demo_money.dart';
+import 'demo_book_matches.dart';
 
 /// #2591 — the demo's VAT rates and returns, answered from one space's
 /// in-memory money store ([DemoMoney]); every other port of that
@@ -22,7 +23,7 @@ class DemoTaxReporting implements TaxReportingRepository {
 
   /// The return of [start]..[end], filed periods locked (`vat_return_lines`).
   List<VatReturnAmount> _vatReturn(DateTime start, DateTime end) {
-    final view = accountingView(_m.invoices, _m.invoiceMatchesStore);
+    final view = accountingView(_m.invoices, demoBookMatches(_m));
     return vatReturnAmountsOf(
       vatTaxPointLedger(
         view.invoices,

@@ -28,7 +28,8 @@ declare
 begin
   select * into v_credit from public.invoices where id = p_credit_id and workspace_id = p_workspace_id;
   select * into v_invoice from public.invoices where id = p_invoice_id and workspace_id = p_workspace_id;
-  if not exists (select 1 from jsonb_array_elements(v_credit.lines) x where x ->> 'supply' = 'goods') then
+  if v_credit.credit_goods ->> 'to' = 'customer'
+     or not exists (select 1 from jsonb_array_elements(v_credit.lines) x where x ->> 'supply' = 'goods') then
     return 0;
   end if;
   -- the items, then the sales, each in id order: the order a return by the stock door and a void take them in
@@ -48,6 +49,7 @@ begin
     select coalesce(sum((cl #>> '{commercial,quantity}')::numeric), 0) into v_credited
       from public.invoices ci, jsonb_array_elements(ci.lines) cl
      where ci.workspace_id = p_workspace_id and ci.credit_of_invoice_id = p_invoice_id and ci.voided_at is null
+       and ci.credit_goods ->> 'to' is distinct from 'customer'
        and cl #>> '{commercial,credits_line_id}' = v_line;
     select coalesce(sum(x.quantity), 0),
            coalesce(sum((select sum(r.quantity) from public.stock_reversals r
@@ -85,7 +87,7 @@ begin
       v_no := v_no + 1;
       v_lines := v_lines || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
         'item_id', m.item_id, 'variant_id', m.variant_id, 'lot_id', m.lot_id,
-        'from', m.to_location_id, 'to', m.from_location_id,
+        'from', m.to_location_id, 'to', coalesce((v_credit.credit_goods ->> 'location_id')::uuid, m.from_location_id),
         'quantity', trim_scale(v_take)::text, 'line_no', v_no, 'expired_ack', true,
         'invoice_line_id', c #>> '{commercial,line_id}', 'units', v_units)));
       v_sources := v_sources || jsonb_build_array(jsonb_build_object(

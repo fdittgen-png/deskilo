@@ -65,6 +65,8 @@ void main() {
     final r = Process.runSync('node', ['tool/web/walk/run_test.mjs']);
     final out = '${r.stdout}${r.stderr}'.trim();
     expect(r.exitCode, 0, reason: out);
-    expect(out, contains('browser walk: 42 cases passed'));
+    // At least as many as today: a new case needs no change here, one that no longer runs is seen.
+    final passed = RegExp(r'browser walk: (\d+) cases passed').firstMatch(out)?.group(1);
+    expect(int.parse(passed ?? '0'), greaterThanOrEqualTo(43), reason: out);
   });
 }

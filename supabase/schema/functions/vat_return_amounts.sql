@@ -159,7 +159,11 @@ begin
       i := 0;
       for ins in
         select p.matched_at, p.amount_cents::bigint as cents
-          from public.invoice_match_payments p
+          from (select x.invoice_id, x.matched_at, x.amount_cents, x.id from public.invoice_match_payments x
+                 where x.invoice_id = inv.id
+                union all
+                select r.invoice_id, r.paid_at, r.amount_cents, r.id from public.credit_note_refunds r
+                 where r.invoice_id = inv.id and r.status = 'confirmed') p
          where p.invoice_id = inv.id
          order by p.matched_at, p.id
       loop

@@ -30,6 +30,9 @@ begin
   if v_match.writeoff_at is not null then
     raise exception 'remainder already cancelled';
   end if;
+  if public.invoice_still_due_cents(p_invoice_id) <= 0 then
+    raise exception 'nothing is due on this invoice' using errcode = 'DKI06';
+  end if;
   if exists (select 1 from public.events
               where type = 'invoice_writeoff' and status = 'pending'
                 and (payload->>'invoice_id')::uuid = p_invoice_id) then
@@ -44,7 +47,7 @@ begin
     jsonb_build_object(
       'invoice_id', v_invoice.id,
       'number', v_invoice.number,
-      'amount_cents', v_invoice.total_cents - v_match.paid_cents,
+      'amount_cents', public.invoice_still_due_cents(p_invoice_id),
       'reason', left(coalesce(p_reason, ''), 300)
     ),
     'pending'

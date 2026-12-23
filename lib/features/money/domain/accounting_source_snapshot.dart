@@ -3,6 +3,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/data/read_provenance.dart';
+import '../../../core/time/business_day.dart';
 import 'invoice_match_row.dart';
 
 /// Why a fiscal source was not accepted. None of them is a smaller file:
@@ -272,7 +273,7 @@ class AccountingSourceSnapshot {
       repartitions: repartitions,
       bookProfiles: profiles,
       matchedCents: sum(matched),
-      matches: {for (final m in matchRows) m.invoiceId: m},
+      matches: matchesWithRefunds({for (final m in matchRows) m.invoiceId: m}, _refunds(r, timezone)),
       instalments: instalmentsByInvoice(instalmentRows),
       purchases: purchases,
       revisions: revisions,
@@ -334,6 +335,20 @@ List<({String invoiceId, TaxPointPayment payment})> _instalments(
     bad('instalment totals disagree with the rows');
   }
   return rows;
+}
+
+/// The parts in which the credit notes of the period were paid back. A part whose way was asked, or one of several, was
+/// given a day: it is read on the calendar of the business ([timezone]), as an instalment is. A single part without a
+/// way keeps the instant of its match. An answer without them knows each payout as one amount, on its match.
+Map<String, List<CreditNoteRefund>> _refunds(JsonReader r, String? timezone) {
+  if (r.raw('credit_note_refunds') is! List) return const {};
+  final byNote = creditNoteRefundsByNote(r.objects('credit_note_refunds', creditNoteRefundOf));
+  return {
+    for (final MapEntry(key: id, value: parts) in byNote.entries)
+      id: parts.length == 1 && parts.single.way == null
+          ? parts
+          : [for (final p in parts) p.copyOn(businessDateOf(p.paidAt, timezone))],
+  };
 }
 
 SourcePurchase _purchase(JsonReader row) {

@@ -146,6 +146,8 @@
   "user.money.invoices.standalone": "Una fattura cliente senza mese",
   "user.money.invoices.goods": "Beni su una fattura",
   "user.money.invoices.credit-note": "Note di credito",
+  "user.money.invoices.pay-back": "Rimborsare una nota di credito",
+  "user.money.invoices.keep-credit": "Tenere l'importo come credito",
   "user.money.quotes": "Preventivi",
   "user.money.orders": "Ordini clienti",
   "user.money.lines.service": "Scegliere una riga tra i propri servizi",

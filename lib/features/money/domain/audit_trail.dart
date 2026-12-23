@@ -96,6 +96,30 @@ const _columns = [
   'status',
 ];
 
+/// The payment events of [invoice]: one for its [match], or one per part of a credit note that was paid back in parts
+/// or kept as credit.
+///
+/// Pending settlements are IN the trail — see the header. A mapped journal
+/// must exclude them; a trail that hid them would show an invoice as unpaid
+/// while someone is mid-validation.
+List<AuditEvent> _paymentEvents(Invoice invoice, InvoiceMatch match) {
+  final text = match.note.isEmpty ? 'Payment' : match.note;
+  AuditEvent event(DateTime at, int cents, String description) => AuditEvent(
+    at: at,
+    kind: 'payment',
+    reference: invoice.number,
+    relatesTo: invoice.number,
+    description: description,
+    amountCents: cents,
+    actor: match.byName,
+    counterparty: invoice.memberName,
+    status: match.status,
+  );
+  final parts = match.refunds;
+  if (parts.length < 2 && !parts.any((r) => r.keptAsCredit)) return [event(match.matchedAt, match.paidCents, text)];
+  return [for (final r in parts) event(r.paidAt, r.amountCents, r.keptAsCredit ? 'Kept as credit' : text)];
+}
+
 /// Flattens invoices, settlements and ledger movements into one ordered
 /// trail.
 List<AuditEvent> buildAuditEvents({
@@ -158,24 +182,11 @@ List<AuditEvent> buildAuditEvents({
     }
 
     if (matches[invoice.id] case final match?) {
-      events.add(AuditEvent(
-        at: match.matchedAt,
-        kind: 'payment',
-        reference: invoice.number,
-        relatesTo: invoice.number,
-        description: match.note.isEmpty ? 'Payment' : match.note,
-        amountCents: match.paidCents,
-        actor: match.byName,
-        counterparty: invoice.memberName,
-        // Pending settlements are IN the trail — see the header. A
-        // mapped journal must exclude them; a trail that hid them would
-        // show an invoice as unpaid while someone is mid-validation.
-        status: match.status,
-      ));
+      events.addAll(_paymentEvents(invoice, match));
       // #2365 — the write-off is its own event, on its own date: what was
       // still owed when the owner gave it up. Negative, like a credit.
       if (match.writeoffAt case final writtenOffAt?) {
-        final owed = invoice.totalCents - match.paidCents;
+        final owed = writtenOffCents(invoice, match);
         events.add(AuditEvent(
           at: writtenOffAt,
           kind: 'writeoff',

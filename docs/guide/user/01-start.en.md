@@ -284,6 +284,7 @@ You want one place that shows who you are and every space you belong to. **Me** 
 - A space that is still **Waiting for approval** shows that instead of your role.
 - A space that lives on another server shows **Open on** that server; opening it switches server and asks you to sign in there.
 - **Next up** shows a class you booked as well as a place. While the business opens its check-in, **Check in** checks you in to the class there; if the business refuses (too early, or staff marked you as not come), the message says why.
+- If you belong to several businesses, **Needs you** also names each one in which something waits for you: how many things there are to decide and since when. **Open** takes you to that business's own list. A test business says so and comes last.
 
 **See also:** [Keep your spaces in order](help:user.me.organise) · [Profiles: one account, several spaces](help:user.profile.profiles)
 
@@ -308,6 +309,7 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Good to know**
 
+- Until you move a card yourself, the list shows the spaces you used last first. Your first move keeps the order you see and turns it into **My order**.
 - In **My order**, hold a card for a second to drag it, or use **Move up** and **Move down**.
 - Tap a group's name to fold it. Groups you made can be renamed or deleted from their menu; **Favorites** and **Other** are always there.
 - **Leave this space** is in the same menu. You stop being a member; bookings, invoices and messages stay with the space. Owners hand the space over first.

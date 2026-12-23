@@ -4,6 +4,7 @@
 // checked before anything is written (saf_t_financial.dart).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'posted_entry_numbers.dart';
 import 'saf_t_financial.dart';
 
 /// The schema's identifier lengths (SAFmiddle1textType / SAFmiddle2textType,
@@ -447,17 +448,10 @@ class SafTFinancialFacts {
 
   // ── Transaction ids: the journal and the document, `-2` for a second ──
 
-  late final Map<Posting, String> _transactionIds = () {
-    final seen = <String, int>{};
-    return {
-      for (final p in r.postings)
-        p: () {
-          final base = '${p.journal.code}-${p.documentNumber}';
-          final n = seen[base] = (seen[base] ?? 0) + 1;
-          return n == 1 ? base : '$base-$n';
-        }(),
-    };
-  }();
+  late final Map<Posting, String> _transactionIds = postedEntryNumbers(
+    r.postings,
+    (p) => '${p.journal.code}-${p.documentNumber}',
+  );
 
   String transactionIdOf(Posting p) => _transactionIds[p]!;
 

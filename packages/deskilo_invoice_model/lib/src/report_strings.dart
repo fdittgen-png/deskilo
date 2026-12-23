@@ -26,6 +26,7 @@ class ReportStrings {
     this.localeName,
     this.dateLocale,
     this.formatLocale,
+    this.correctionReasonLine = _correctionReason,
     this.paymentTermsDefault = 'Payment on receipt.',
     this.latePenaltyDefault =
         'Late-payment penalty: three times the statutory interest rate.',
@@ -82,6 +83,10 @@ class ReportStrings {
   /// [name] with the supplement [label], in the language's own order.
   String supplementOf(String name, String label) =>
       nameDashLabel.replaceAll('{name}', name).replaceAll('{label}', label);
+
+  /// The line a credit note says its recorded reason with: a reason of the
+  /// app's list in the words of the document's language, own words as written.
+  final String Function(String reason) correctionReasonLine;
 
   /// The l10n bundle's locale — `en`, `fr` — for the month NAMES; null
   /// (no bundle) renders with intl's default, as the builders always did.
@@ -224,6 +229,7 @@ class ReportStrings {
       '$rule, ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
       '${ofCorrected ? ', the tax point of the corrected invoice' : ''}';
 
+  static String _correctionReason(String reason) => 'Reason for the credit note: $reason';
   static String _termsDiscount(String pct, int days) =>
       'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';
   static String _termsLatePenalty(String rate) => 'Late-payment penalty: $rate per year.';

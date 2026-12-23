@@ -63,7 +63,7 @@ jobs:
       contents: read
       packages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The versions quality.yml pins: the replay must be the same one.
       - uses: ./.github/actions/supabase-cli
       - uses: ./.github/actions/deno
@@ -144,7 +144,7 @@ jobs:
         if: steps.migrations.outcome == 'failure' || steps.pgtap.outcome == 'failure'
         run: supabase logs db || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: database-preview

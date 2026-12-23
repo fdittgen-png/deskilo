@@ -85,13 +85,14 @@ Future<
   WizardRun run = WizardRun.startOfMonth,
   DemoMoney? money,
   List<WorkspaceEvent> events = const [],
+  FakeEventRepository? repository,
   Map<String, bool> featureFlags = const {},
 }) async {
   tester.view.physicalSize = const Size(800, 1600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final m = money ?? await seededMoney(matched: false);
-  final e = FakeEventRepository()..events.addAll(events);
+  final e = (repository ?? FakeEventRepository())..events.addAll(events);
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: featureFlags)
     ..memberNames = {'member-1': 'Flo', 'member-2': 'Ana'}
     ..otherMembers.add(const Member(
@@ -116,11 +117,15 @@ Future<
   return (money: m, events: e);
 }
 
-Future<void> _goTo(WidgetTester tester, WizardStep step) async {
-  await tester.ensureVisible(find.byKey(ValueKey('wizard-step-${step.name}')));
-  await tester.tap(find.byKey(ValueKey('wizard-step-${step.name}')));
+/// Taps [target] once it is in view, and lets the app settle.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target);
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
+
+Future<void> _goTo(WidgetTester tester, WizardStep step) =>
+    _tap(tester, find.byKey(ValueKey('wizard-step-${step.name}')));
 
 /// #3587 — the month-close wizard's door is in the home's More menu.
 Future<void> _openTheMore(WidgetTester tester) async {
@@ -269,6 +274,30 @@ void main() {
       expect(ben.canSettle, isFalse);
       expect(ben.partial.map((i) => i.id), ['b2']);
       expect(plan.refunds.map((i) => i.id), ['cn']);
+    });
+
+    test('a credit note paid back in part stays to be paid back, one paid '
+        'back whole or waiting for a second person does not', () {
+      InvoiceMatch paid(String id, int cents, {String status = 'confirmed'}) =>
+          InvoiceMatch(
+            invoiceId: id,
+            paidCents: cents,
+            resolution: 'refunded',
+            status: status,
+            matchedAt: DateTime.utc(2026, 8, 2),
+          );
+      final plan = closePlan(
+        invoices: [
+          for (final id in ['part', 'whole', 'waits'])
+            _invoice(id, member: 'cara', total: -900),
+        ],
+        matches: {
+          'part': paid('part', 400),
+          'whole': paid('whole', 900),
+          'waits': paid('waits', 400, status: 'pending'),
+        },
+      );
+      expect(plan.refunds.map((i) => i.id), ['part']);
     });
 
     test('the tally adds up', () {
@@ -457,6 +486,41 @@ void main() {
         featureFlags: const {'invoiceSettlement': false});
     await _goTo(tester, WizardStep.close);
     expect(find.byKey(const ValueKey('wizard-settle-member-2')), findsNothing);
+  });
+
+  testWidgets('CLOSE pays a credit note back in the same form: a part leaves '
+      'it in the step, a payout that waits is said and offers no second one',
+      (tester) async {
+    final events = FakeEventRepository();
+    final money = DemoMoney(events: events);
+    money.invoices.add(_invoice('cn',
+        member: 'member-2',
+        total: -900,
+        issuedAt: kTestNow.subtract(const Duration(days: 20))));
+    await _pumpWizard(tester,
+        run: WizardRun.endOfMonth, money: money, repository: events);
+    await _goTo(tester, WizardStep.close);
+    final payBack = find.byKey(const ValueKey('wizard-refund-cn'));
+    Future<void> pay(String amount) async {
+      await _tap(tester, payBack);
+      await tester.enterText(find.byKey(const ValueKey('pay-back-amount')), amount);
+      await _tap(tester, find.byKey(const ValueKey('pay-back-submit')));
+    }
+
+    await pay('4');
+    expect(find.byKey(const ValueKey('pay-back-amount')), findsNothing);
+    expect(payBack, findsOneWidget, reason: '5.00 is still to be paid back');
+    money.refundPolicyConfigured = true;
+    await pay('5');
+    expect(find.byKey(const ValueKey('pay-back-amount')), findsNothing);
+    expect(payBack, findsNothing, reason: 'no second payout while one waits');
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('wizard-refund-row-cn')),
+        matching: find.textContaining('This payout waits for a second person.'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Back and Next walk the rail; Finish leaves', (tester) async {

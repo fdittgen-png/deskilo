@@ -359,7 +359,6 @@
   "acctKindMemberReceipt": "Beleg eines Mitglieds",
   "acctKindOther": "Andere Buchung",
   "acctKindReceipt": "Zahlungseingang",
-  "acctKindRefund": "Erstattung",
   "acctKindReimbursement": "Erstattung an ein Mitglied",
   "acctKindSupplierBill": "Lieferantenrechnung",
   "acctKindSupplierCreditNote": "Lieferantengutschrift",
@@ -6060,6 +6059,22 @@
   "createHostUnreadable": "Diese Version kann den Zustand dieses Hosts nicht lesen. Aktualisieren Sie die App und wählen Sie ihn dann erneut.",
   "createHostUnverified": "Ihre Identität kann dort nicht bestätigt werden",
   "createOnHostBanner": "Dieser Space wird auf {host} angelegt.",
+  "creditCheckAction": "Beträge prüfen",
+  "creditCheckAgain": "Es wurde noch nichts ausgestellt. Bitte prüfen Sie die Beträge noch einmal.",
+  "creditCheckChange": "Angaben ändern",
+  "creditCheckChanged": "Die Beträge haben sich inzwischen geändert, es wurde nichts ausgestellt. Bitte prüfen Sie sie erneut.",
+  "creditCheckFailed": "Die Beträge konnten nicht gelesen werden, daher kann noch nichts ausgestellt werden. Bitte versuchen Sie es erneut.",
+  "creditCheckGoodsBack": "Die Ware geht zurück an {places}",
+  "creditCheckGoodsKept": "Der Kunde behält die Ware",
+  "creditCheckGoodsTo": "Die Ware geht an {place}",
+  "creditCheckLines": "Was gutgeschrieben wird",
+  "creditCheckPayBack": "Zurückzuzahlen",
+  "creditCheckStillDue": "Danach noch zu zahlen",
+  "creditCheckTitle": "Gutschrift zu {number} prüfen",
+  "creditGoodsCustomer": "Der Kunde behält sie",
+  "creditGoodsLabel": "Wohin geht die Ware?",
+  "creditGoodsOrigin": "Zurück an ihren Lagerort",
+  "creditGoodsPlace": "Anderer Lagerort",
   "creditMoveAction": "Zu einem anderen Mitglied verschieben",
   "@creditMoveAction": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
@@ -6100,8 +6115,36 @@
   "@creditMoveTitle": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
+  "creditOffAsk": "Eine Gutschrift berichtigt eine ausgestellte Rechnung und senkt den offenen Betrag. Gutschriften für Ihr Unternehmen einschalten und fortfahren?",
+  "creditOffEntry": "Gutschrift ausstellen (ausgeschaltet)",
+  "creditOffSwitch": "Einschalten und fortfahren",
+  "creditOffTitle": "Gutschriften sind ausgeschaltet",
+  "creditOffWho": "Einschalten kann Gutschriften der Inhaber des Unternehmens oder eine Person mit dem Recht „{right}“.",
+  "creditReasonDamaged": "Beschädigt",
+  "creditReasonHelper": "Der Kunde liest ihn auf der Gutschrift.",
+  "creditReasonHint": "Grund wählen",
+  "creditReasonLabel": "Grund",
+  "creditReasonNote": "Ihr Grund",
+  "creditReasonNoteMissing": "Schreiben Sie den Grund in eigenen Worten.",
+  "creditReasonOther": "Anderer Grund",
+  "creditReasonPriceAgreed": "Preis nachträglich vereinbart",
+  "creditReasonPrinted": "Grund der Gutschrift: {reason}",
+  "creditReasonWrongItem": "Falscher Artikel",
+  "creditRefusedAmount": "Geben Sie einen Betrag über null ein.",
+  "creditRefusedApproval": "Eine zweite Person muss diese Rückzahlung zuerst freigeben.",
+  "creditRefusedBeyond": "Das ist mehr, als noch zurückzuzahlen ist. Prüfen Sie den Betrag erneut.",
+  "creditRefusedClosed": "Dieser Tag liegt in einem abgeschlossenen Zeitraum der Bücher. Wählen Sie einen Tag im offenen Zeitraum.",
+  "creditRefusedDayBefore": "Der Tag der Rückzahlung darf nicht vor der Gutschrift liegen.",
+  "creditRefusedDayFuture": "Der Tag der Rückzahlung darf nicht in der Zukunft liegen.",
+  "creditRefusedGoods": "Wählen Sie, wohin die Ware geht.",
+  "creditRefusedPlace": "Dieser Lagerort nimmt keine Ware auf. Wählen Sie einen anderen aktiven Lagerort.",
+  "creditRefusedReasonLong": "Der Grund ist zu lang. Verwenden Sie höchstens {max} Zeichen.",
+  "creditRefusedWaits": "Eine Rückzahlung dieser Gutschrift wartet bereits auf die Freigabe, oder alles ist zurückgezahlt.",
+  "creditRefusedWay": "Wählen Sie, wie das Geld zurückgezahlt wird.",
   "creditStoryCredited": "Gutschrift {number}: {amount}",
   "creditStoryInvoice": "Zur Rechnung {number}",
+  "creditStoryKeepWaits": "{amount} als Guthaben zu behalten, wartet auf die zweite Freigabe",
+  "creditStoryKept": "{amount} als Guthaben behalten",
   "creditStoryPaidBack": "{amount} zurückgezahlt",
   "creditStoryPayBackWaits": "{amount} zurückzuzahlen, wartet auf die zweite Freigabe",
   "creditStoryToPayBack": "{amount} zurückzuzahlen",
@@ -10040,7 +10083,7 @@
   "@featureInvoiceAddressWindowDesc": {
     "description": "Features screen description for the #869 window-envelope address placement flag"
   },
-  "featureInvoiceCreditNotesDesc": "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen an den Ort zurück, von dem sie abgingen, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.",
+  "featureInvoiceCreditNotesDesc": "Korrigieren Sie eine ausgestellte Rechnung ohne Monat mit einer Gutschrift: einem nummerierten Beleg, der die Rechnung und die gutgeschriebenen Zeilen und Mengen nennt, zu den berechneten Preisen und der berechneten Umsatzsteuer. Gutgeschriebene Waren kommen ins Lager zurück oder bleiben beim Kunden, nie mehr als noch beim Kunden ist. Aus: Eine ausgestellte Rechnung kann nur als fehlerhaft markiert werden.",
   "@featureInvoiceCreditNotesDesc": {
     "description": "#4558 feature switch: featureInvoiceCreditNotesDesc"
   },
@@ -12666,7 +12709,7 @@
       }
     }
   },
-  "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer, und gutgeschriebene Waren kommen ins Lager zurück.",
+  "invoiceCreditNoteIntro": "Geben Sie an, wie viel jeder Position gutgeschrieben wird. Die Rechnung bleibt, wie sie ausgestellt wurde: Die Gutschrift korrigiert sie zu ihren Preisen und ihrer Umsatzsteuer.",
   "@invoiceCreditNoteIntro": {
     "description": "#4558 the credit note of an issued invoice"
   },
@@ -13644,10 +13687,6 @@
   "@invoicePagePdfHint": {
     "description": "#3587 R1-d the document card's line"
   },
-  "invoicePageRefund": "Erstattung erfassen",
-  "@invoicePageRefund": {
-    "description": "#3587 R1-d bottom bar on a credit note"
-  },
   "invoicePageRemainderWrittenOff": "Abgeschlossen · Rest von {amount} abgeschrieben",
   "@invoicePageRemainderWrittenOff": {
     "description": "#3587 R1-d summary of an invoice whose remainder was written off",
@@ -13808,27 +13847,6 @@
     "description": "#922 chorus pro: invoicePurchaseOrderHint"
   },
   "invoiceQuickViewIsPreview": "Vorschau — das Original ist das heruntergeladene PDF.",
-  "invoiceRefundButton": "Erstattung erfassen",
-  "@invoiceRefundButton": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefundExplain": "Diese Gutschrift bedeutet: der ARBEITSBEREICH schuldet dem Mitglied {amount}. Erfassen Sie die ausgezahlte Erstattung — der Betrag wird gegen das Mitgliedskonto gebucht und das Dokument schließt als Erstattet.",
-  "@invoiceRefundExplain": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "invoiceRefundLabel": "Zu erstatten",
-  "@invoiceRefundLabel": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
-  "invoiceRefunded": "Erstattung erfasst.",
-  "@invoiceRefunded": {
-    "description": "Negative invoices are credit notes the workspace refunds (#508)"
-  },
   "invoiceRegisterAllYears": "Alle Jahre",
   "invoiceRegisterAmount": "Betrag",
   "invoiceRegisterCurrency": "Währung",
@@ -16981,6 +16999,13 @@
   "meMoneyToReceive": "Zu erhalten",
   "meMoneyUnavailable": "Nicht verfügbar: {names}",
   "meMySpaces": "Meine Orte",
+  "meNeedsBusinessesCount": "{count, plural, one{{count} zu entscheiden} other{{count} zu entscheiden}}",
+  "meNeedsBusinessesPartial": "{count, plural, one{Nicht alles, was in {business} wartet, konnte gelesen werden.} other{In {count} Ihrer Unternehmen konnte nicht alles gelesen werden, was wartet.}}",
+  "meNeedsBusinessesSince": "seit {date}",
+  "meNeedsBusinessesToday": "seit heute",
+  "meNeedsBusinessesUnavailable": "Was in Ihren Unternehmen wartet, konnte nicht gelesen werden.",
+  "meNeedsBusinessesYesterday": "seit gestern",
+  "meNeedsVerbOpen": "Öffnen",
   "meNeedsVerbPay": "Bezahlen",
   "meNeedsVerbReply": "Antworten",
   "meNeedsVerbView": "Ansehen",
@@ -18056,7 +18081,6 @@
   "noteRefPickInvoice": "Welche Rechnung?",
   "noteRefPickPayment": "Welche Zahlung?",
   "noteRefPickValidation": "Welche Freigabe?",
-  "noteRefRefund": "Erstattung",
   "noteRefReservation": "Reservierung verknüpfen",
   "@noteRefReservation": {
     "description": "Composer chip inserting a reservation reference (#523)"
@@ -18726,6 +18750,29 @@
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinkTitle": "Eigenes Unternehmen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "payBackAccountUnconfirmed": "Es wurde nichts gesendet: Das Konto, das dieses Formular geöffnet hat, konnte nicht bestätigt werden. Schließen Sie das Formular und öffnen Sie es erneut.",
+  "payBackAction": "Zurückzahlen",
+  "payBackAmount": "Betrag",
+  "payBackAmountHelp": "Alles oder ein Teil",
+  "payBackAtMost": "Höchstens {amount} können zurückgezahlt werden.",
+  "payBackDay": "Tag",
+  "payBackDayRange": "Wählen Sie einen Tag vom {day} bis heute.",
+  "payBackDone": "Zurückgezahlt: {amount}",
+  "payBackIntro": "Das Unternehmen schuldet dem Kunden {amount} aus dieser Gutschrift.",
+  "payBackKeepAction": "Als Guthaben behalten",
+  "payBackKeepExplain": "Es fließt kein Geld. Der Betrag kann die nächste Rechnung des Kunden bezahlen.",
+  "payBackKept": "Als Guthaben behalten: {amount}",
+  "payBackLeft": "Danach sind noch {amount} zurückzuzahlen.",
+  "payBackNote": "Notiz (optional)",
+  "payBackNothingLeft": "Danach ist nichts mehr zurückzuzahlen.",
+  "payBackReading": "Die Rückzahlungen werden gelesen…",
+  "payBackRecorded": "{amount} sind erfasst. Ob noch eine zweite Person zustimmen muss, konnte nicht gelesen werden.",
+  "payBackTitle": "Gutschrift {number} zurückzahlen",
+  "payBackUnknown": "Die Antwort ist nicht angekommen, die Rückzahlung kann also schon erfasst sein. Senden Sie sie unverändert erneut: Sie wird nur einmal erfasst.",
+  "payBackUnread": "Was zurückgezahlt wurde und ob eine Rückzahlung auf eine zweite Person wartet, konnte nicht gelesen werden.",
+  "payBackWaits": "Diese Rückzahlung wartet auf eine zweite Person. Sie zählt, sobald sie freigegeben ist.",
+  "payBackWay": "Art der Rückzahlung",
+  "payBackWayCredit": "Als Guthaben für die nächste Rechnung behalten",
   "payConfigConfigured": "Eingerichtet",
   "payConfigIntro": "Geben Sie jeden Zahlungsanbieter ein, den Sie anbieten wollen. Schlüssel werden sicher auf dem Server gespeichert und nie wieder angezeigt.",
   "payConfigNotConfigured": "Nicht eingerichtet",
@@ -34674,7 +34721,6 @@
       }
     }
   },
-  "wizardRefund": "Erstatten",
   "wizardRemindAll": "{count, plural, one{1 Mahnung senden} other{{count} Mahnungen senden}}",
   "@wizardRemindAll": {
     "placeholders": {
@@ -35016,6 +35062,8 @@
   "workspaceXmlImportReservationsError": "Dieser Workspace hat bereits Reservierungen, daher kann sein Raumplan nicht ersetzt werden. Ein Import ist nur vor der ersten Buchung möglich.",
   "workspaceXmlImportSubtitle": "Einstellungen und Raumplan aus einer exportierten Datei wiederherstellen. Ersetzt den aktuellen Raumplan.",
   "workspaceXmlImportSuccess": "Workspace importiert.",
+  "writeoffAmountDue": "Noch offen, wird abgeschrieben: {amount}",
+  "writeoffAmountUnread": "Der offene Betrag konnte nicht gelesen werden, daher kann noch keine Abschreibung beantragt werden. Bitte versuchen Sie es erneut.",
   "xeroInvoiceAccountCode": "Code des Erlöskontos",
   "xeroInvoiceAccountsIntro": "Xero importiert diese Rechnungen als Entwürfe: Geben Sie sie in Xero frei. Erlöskonto und Steuersätze sind die Ihrer Organisation; übernehmen Sie deren Namen aus Xero.",
   "xeroInvoiceAccountsTitle": "Xero-Export",

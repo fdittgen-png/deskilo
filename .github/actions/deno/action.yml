@@ -14,7 +14,7 @@ runs:
   using: composite
   steps:
     - name: Restore the pinned Deno
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ runner.tool_cache }}/deno
         key: toolchain-deno-2.9.8-${{ runner.os }}-${{ runner.arch }}

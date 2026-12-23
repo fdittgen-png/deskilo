@@ -345,6 +345,7 @@ Usted quiere un único lugar que muestre quién es y todos los espacios a los qu
 - Un espacio que sigue **Pendiente de aprobación** muestra eso en lugar de su rol.
 - Un espacio que vive en otro servidor muestra **Abrir en** ese servidor; al abrirlo se cambia de servidor y se le pide iniciar sesión allí.
 - **A continuación** muestra también una clase reservada, no solo una plaza. Mientras el negocio abre el registro, **Registrarse** registra su llegada a la clase; si lo rechaza (demasiado pronto, o el equipo le marcó como no presentado), el mensaje dice por qué.
+- Si pertenece a varios negocios, **Le espera** nombra también cada uno en el que algo le espera: cuántas cosas hay por decidir y desde cuándo. **Abrir** lleva a la lista de ese negocio. Un negocio de prueba lo indica y va al final.
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden) · [Perfiles: una cuenta, varios espacios](#perfiles-una-cuenta-varios-espacios)
 
@@ -369,6 +370,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Conviene saber**
 
+- Mientras no haya movido ninguna tarjeta, los espacios usados en último lugar van primero. Su primer movimiento conserva el orden que ve y lo convierte en **Mi orden**.
 - En **Mi orden**, mantenga pulsada una tarjeta durante un segundo para arrastrarla, o use **Subir** y **Bajar**.
 - Toque el nombre de un grupo para plegarlo. Los grupos que haya creado pueden renombrarse o eliminarse desde su menú; **Favoritos** y **Otros** siempre están ahí.
 - **Salir de este espacio** está en el mismo menú. Usted deja de ser miembro; las reservas, las facturas y los mensajes se quedan en el espacio. Los propietarios transmiten antes el espacio.
@@ -3469,7 +3471,10 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 
 1. Abra la factura y elija **Más** → **Correcciones** → **Emitir una factura rectificativa**.
 2. Indique, línea por línea, cuánto abonar. Cada línea dice cuánto queda por abonar; **Abonar todo lo que queda** las rellena todas.
-3. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
+3. Elija el **Motivo**: **Dañado**, **Artículo equivocado**, **Precio acordado después** u **Otro motivo** para escribirlo con sus propias palabras.
+4. Si la factura tiene productos, elija en **¿Adónde van los productos?**: **De vuelta a su ubicación**, **Otra ubicación** o **El cliente se los queda**.
+5. Pulse **Comprobar los importes** y lea **Neto**, **IVA** y **Total**. Debajo figura **Queda por pagar después** o **Por devolver**. **Cambiar los datos** lleva atrás, y lo que indicó se conserva.
+6. Elija **Emitir la rectificativa**. Toma su número de la serie de rectificativas y aparece en la lista de facturas.
 
 **Conviene saber**
 
@@ -3478,11 +3483,60 @@ Una factura rectificativa corrige una factura sin mes emitida con razón: el cli
 - Reduce la factura una sola vez. Lo que descuenta la rectificativa ya no se pide: ni en la factura, ni en un recordatorio, ni al conciliar un pago. Una factura saldada por ambos dice, por ejemplo, **Saldada: 3559,20 € pagados, 177,60 € acreditados**, y su rectificativa **Descontada de la factura**.
 - Solo se devuelve lo que el cliente pagó de más. **Pagar reembolsos** en **Pendiente** cita una rectificativa solo mientras quede algo por devolver, y el cliente muestra entonces **Usted debe** con el importe.
 - Dónde encontrarla. El filtro **Facturas rectificativas** sobre la lista de facturas las muestra todas, cada una con su nombre y un importe negativo; reducen la cifra **Facturado** de su mes. En **Lo que pasó**, la factura nombra sus rectificativas y la rectificativa su factura: toque una para abrirla. Debajo están el motivo, si se registró, y lo que se devolvió y cuándo.
-- Los bienes vuelven. Los bienes que abona una rectificativa vuelven al lugar del que salieron, registrados como devolución del cliente de la rectificativa, y nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- Los productos van adonde usted elija. Para productos dañados se propone **El cliente se los queda**; si no, **De vuelta a su ubicación**. Los que vuelven se registran como devolución del cliente de la rectificativa, nunca más de lo que sigue en manos del cliente: cuentan los bienes ya devueltos por el stock.
+- Qué se imprime. El cliente lee la factura corregida, las líneas abonadas con su IVA y el motivo.
+- Rectificativas desactivadas. **Más** muestra entonces **Emitir una rectificativa (desactivado)**. Púlselo y elija **Activar y continuar**. Para ello necesita el derecho **Editar la configuración del espacio**; sin él, lee quién puede hacerlo.
+- Dar por perdido toma el importe que queda pendiente después de las rectificativas.
 - La factura electrónica cita la factura. La factura electrónica de una rectificativa (UBL, o el CII dentro del Factur-X) indica el número y la fecha de la factura que abona. Si esa factura no se puede leer, la factura electrónica no se genera y se le avisa.
-- Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, las líneas quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
+- Si la respuesta a **Emitir la rectificativa** no llega, búsquela primero. Hasta conocerla, los datos quedan como se enviaron, y enviarlas de nuevo nunca abona dos veces.
 
-**Véase también:** [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Bienes en una factura](#bienes-en-una-factura)
+**Véase también:** [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) · [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Bienes en una factura](#bienes-en-una-factura)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Devolver el importe de una rectificativa
+
+**Público:** Administrador/a · Propietario
+
+La empresa debe dinero a un cliente por una rectificativa. Usted registra cuánto se devuelve, qué día y de qué forma, de una vez o en partes.
+
+**Pasos**
+
+1. Abra la rectificativa y pulse **Devolver**. También la encuentra en **Pendiente**, en **Pagar reembolsos**.
+2. Compruebe el **Importe**. Se propone todo lo que se debe; indique menos para devolver una parte.
+3. Elija el **Día**: desde el día de la rectificativa hasta hoy.
+4. Elija la **Forma de devolución**: **Efectivo**, **Transferencia**, **Tarjeta** u **Otro**. Para no pagar dinero, [guarde el importe como crédito](#guardar-el-importe-como-crédito).
+5. Lea la línea de abajo: dice cuánto queda por devolver después. Pulse **Devolver**.
+
+**Conviene saber**
+
+- El resto sigue abierto. La rectificativa permanece en **Pagar reembolsos** hasta que se haya devuelto todo. Su página muestra cada parte con su importe, su día y su forma.
+- DesKilo registra la devolución, pero no envía el dinero. Haga la transferencia en su banco.
+- Puede que una segunda persona deba aprobar, según la regla para **Reembolso** en las [Reglas de validación](#reglas-de-validación-dominio-por-dominio). La devolución cuenta cuando se aprueba; hasta entonces no se puede indicar otra para esta rectificativa.
+- El límite **Solo por encima de este importe** cuenta juntas todas las partes de una rectificativa. Por eso también una parte pequeña necesita la aprobación en cuanto las partes alcanzan el límite.
+
+**Véase también:** [Facturas rectificativas](#facturas-rectificativas) · [Guardar el importe como crédito](#guardar-el-importe-como-crédito)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Guardar el importe como crédito
+
+**Público:** Administrador/a · Propietario
+
+El cliente volverá a comprar y acepta usar el importe de una rectificativa para la próxima factura.
+
+**Pasos**
+
+1. Abra la rectificativa y pulse **Devolver**.
+2. Indique el **Importe**: todo o una parte.
+3. En **Forma de devolución**, elija **Guardar como crédito para la próxima factura** y pulse **Guardar como crédito**.
+4. Cuando la próxima factura esté emitida, ábrala, elija **Más** → **Conciliar un pago** y después el crédito.
+
+**Conviene saber**
+
+- No sale dinero. El importe no cuenta como pagado ni, cuando paga la próxima factura, como cobrado.
+- Usted elige la factura. El crédito no se descuenta por sí solo de ninguna factura.
+- Para la segunda persona rigen las mismas reglas que para una devolución.
+
+**Véase también:** [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) · [Conciliar un pago recibido](#conciliar-un-pago-recibido)
 
 <!-- anchor: user.money.quotes -->
 ### Presupuestos
@@ -6923,7 +6977,7 @@ Quiere saber, antes de confiar en ella, qué facturas emite DesKilo por sí mism
 
 | Situación | En la aplicación | Fuera de la aplicación |
 |---|---|---|
-| Un espacio en Francia o Alemania, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
+| Un espacio en la Unión Europea, el Reino Unido, Suiza o Canadá, sujeto al IVA o fuera del ámbito del IVA | Facturas emitidas, numeradas, enviadas y seguidas | — |
 | Un puesto, una oficina o una sala, sea quien sea el cliente, también en el extranjero | Emitidas con su IVA: el lugar de la prestación es el edificio | — |
 | Un espacio en otro país | Reservas, extractos y pagos | Las facturas, con su gestor |
 | El régimen exento de IVA | — | Las facturas, con su gestor |
@@ -7207,7 +7261,7 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 - Fuera del ámbito del IVA: no se imprime ningún número de IVA; le identifica el número de registro.
 - Por debajo del límite de las pequeñas empresas: su número de IVA si lo tiene; si no, su número de registro. Si cobra IVA, se le pide su número de IVA.
 - Elegir el régimen es una decisión fiscal, no un ajuste del programa. Confírmela con su gestor antes de emitir facturas.
-- En esta versión la aplicación emite facturas por sí misma para espacios en Francia o Alemania, a clientes nacionales, sea cual sea la respuesta que elija de las tres.
+- En esta versión la aplicación emite facturas por sí misma para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, a clientes nacionales, sea cual sea la respuesta que elija de las tres. En España, Italia, Polonia y Rumanía, la plataforma nacional de facturación debe estar antes abierta para su empresa. En otros países, conserve aquí los extractos y emita las facturas fuera de la aplicación.
 
 **Véase también:** [Número de IVA](#número-de-iva) · [Número de registro](#número-de-registro)
 
@@ -7918,8 +7972,8 @@ Factura un mes a un miembro.
 
 - Las facturas se derivan de datos registrados y no se pueden componer a mano. La línea final es el **Saldo**.
 - Un mes solo se puede facturar una vez por miembro, y un mes aún en curso le avisa de que las partidas pueden cambiar.
-- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser Francia o Alemania).
-- En esta versión, la emisión en la aplicación está disponible para espacios en Francia o Alemania, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
+- Si falta un dato obligatorio, **Complete estos datos antes de emitir** lo enumera (dirección, número de IVA, fundamento de la exención, tipo de IVA; también el país del espacio, que debe ser un Estado miembro de la Unión Europea, el Reino Unido, Suiza o Canadá).
+- En esta versión, la emisión en la aplicación está disponible para espacios en los Estados miembros de la Unión Europea, el Reino Unido, Suiza y Canadá, también para clientes en el extranjero: un puesto, una oficina o una sala lleva su IVA viva donde viva el cliente. Las facturas de exportación o a un comprador exento, y una inversión del sujeto pasivo sin comprobación VIES válida, se emiten fuera de la aplicación con su gestor, y un servicio general a un cliente en el extranjero requiere antes su condición (empresa o consumidor).
 - Una factura emitida está firmada y es inmutable.
 
 **Véase también:** [Asistente de cierre mensual](#el-asistente-de-cierre-mensual)
@@ -7973,7 +8027,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse un cliente y después la factura (o púlsela en la lista por **Facturas**).
 2. Lea arriba lo que queda pendiente del total y cuándo vence, o **Pagada por completo**.
 3. Lea **Lo que pasó**: la emisión, el vencimiento, cada recordatorio, un pago que el cliente declaró, el pago.
-4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Registrar el reembolso**.
+4. Use la acción de abajo: compartir el recordatorio con su nivel, **Confirmar el pago**, **Conciliar el pago** o **Devolver**.
 5. Pulse **Más** para el PDF (**Ver el PDF**, **Descargar el PDF**, **Compartir el PDF**), **Pausar los recordatorios**, **Conciliar un pago** y las **Correcciones**: **Corregir con una factura sustitutiva**, **Anular esta factura, emitida por error**, **Dar por perdido el resto**.
 
 **Conviene saber**
@@ -8080,12 +8134,12 @@ La empresa debe dinero a un cliente por una nota de crédito, y usted registra q
 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), busque **Pagar reembolsos** en **Pendiente** y pulse **Ver**.
 2. Pulse el cliente y después la nota de crédito: indica **Reembolso pendiente** y **La empresa debe este reembolso**.
-3. Devuelva el dinero al cliente, pulse **Registrar el reembolso** y confirme.
+3. Pulse **Devolver**, compruebe el importe, el día y la forma, y pulse **Devolver**. [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa) explica el formulario.
 
 **Conviene saber**
 
 - Una nota de crédito nunca cuenta en **Por cobrar**.
-- Una vez registrada, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
+- Una vez devuelto todo, la nota de crédito indica **Reembolsada** y sale de **Pendiente**.
 
 **Véase también:** [Facturar el mes](#facturar-el-mes)
 
