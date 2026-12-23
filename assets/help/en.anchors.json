@@ -146,6 +146,8 @@
   "user.money.invoices.standalone": "A customer invoice without a month",
   "user.money.invoices.goods": "Goods on an invoice",
   "user.money.invoices.credit-note": "Credit notes",
+  "user.money.invoices.pay-back": "Pay back a credit note",
+  "user.money.invoices.keep-credit": "Keep the amount as credit",
   "user.money.quotes": "Quotes",
   "user.money.orders": "Sales orders",
   "user.money.lines.service": "Picking a line from your services",

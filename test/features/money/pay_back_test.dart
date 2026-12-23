@@ -6,6 +6,8 @@
 import 'dart:async';
 
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/domain/invoice_action_commands.dart';
@@ -195,6 +197,7 @@ void main() {
     await pump(tester);
     await open(tester);
     expect(find.text('The business owes the customer €177.60 on this credit note.'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is HelpDot && w.anchor == MoneyHelpAnchor.moneyPayBack), findsOneWidget);
     expect(find.text('After this, nothing is left to pay back.'), findsOneWidget);
     await _submit(tester);
     final sent = commands.sent.single;

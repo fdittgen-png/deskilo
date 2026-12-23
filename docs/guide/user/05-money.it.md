@@ -977,7 +977,10 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 
 1. Apra la fattura e scelga **Altro** → **Correzioni** → **Emetta una nota di credito**.
 2. Indichi, riga per riga, quanto accreditare. Ogni riga dice quanto resta da accreditare; **Accrediti tutto il residuo** le compila tutte.
-3. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
+3. Scelga il **Motivo**: **Danneggiato**, **Articolo sbagliato**, **Prezzo concordato in seguito** o **Altro motivo** per scriverlo con parole Sue.
+4. Se la fattura contiene merce, scelga in **Dove va la merce?**: **Di nuovo alla sua ubicazione**, **Un’altra ubicazione** o **Il cliente la tiene**.
+5. Tocchi **Controllare gli importi** e legga **Netto**, **IVA** e **Totale**. Sotto sta **Ancora da pagare dopo** o **Da rimborsare**. **Modificare i dati** riporta indietro, e quanto ha indicato resta.
+6. Scelga **Emetta la nota di credito**. Prende il numero dalla serie delle note di credito e compare nell'elenco delle fatture.
 
 **Da sapere**
 
@@ -986,11 +989,60 @@ Una nota di credito corregge una fattura senza mese emessa a ragione: il cliente
 - Riduce la fattura una sola volta. Quanto la nota di credito detrae non è più chiesto: né sulla fattura, né in un sollecito, né abbinando un pagamento. Una fattura saldata da entrambi riporta per esempio **Saldata: 3.559,20 € pagati, 177,60 € accreditati**, e la sua nota di credito **Detratta dalla fattura**.
 - Si rimborsa solo quanto il cliente ha pagato in più. **Pagare i rimborsi** in **Da fare** cita una nota di credito solo finché resta qualcosa da rimborsare, e il cliente riporta allora **Lei deve** con l'importo.
 - Dove trovarla. Il filtro **Note di credito** sopra l'elenco delle fatture le mostra tutte, ciascuna con il suo nome e un importo sotto zero; riducono la cifra **Fatturato** del loro mese. In **Cosa è successo** la fattura nomina le sue note di credito e la nota di credito la sua fattura: ne tocchi una per aprirla. Sotto stanno il motivo, se è stato registrato, e quanto è stato rimborsato e quando.
-- I beni tornano. I beni che una nota di credito accredita tornano al luogo da cui sono partiti, registrati come reso del cliente della nota di credito, e mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- La merce va dove sceglie Lei. Per la merce danneggiata è proposto **Il cliente la tiene**, altrimenti **Di nuovo alla sua ubicazione**. La merce che torna è registrata come reso del cliente della nota di credito, mai più di quanto è ancora presso il cliente: contano i beni già resi tramite il magazzino.
+- Che cosa è stampato. Il cliente legge la fattura corretta, le righe accreditate con la loro IVA e il motivo.
+- Note di credito disattivate. **Altro** mostra allora **Emettere una nota di credito (disattivato)**. La tocchi e scelga **Attivare e continuare**. Serve il diritto **Modificare le impostazioni dello spazio**; senza, legge chi può farlo.
+- Uno stralcio prende l'importo ancora dovuto dopo le note di credito.
 - La fattura elettronica cita la fattura. La fattura elettronica di una nota di credito (UBL, o il CII contenuto nel Factur-X) indica numero e data della fattura che accredita. Se quella fattura non può essere letta, la fattura elettronica non viene prodotta e Le viene detto.
-- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, le righe restano come inviate, e inviarle di nuovo non accredita mai due volte.
+- Se la risposta a **Emetta la nota di credito** non arriva, la cerchi prima. Finché non è nota, i dati restano come inviati, e inviarli di nuovo non accredita mai due volte.
 
-**Vedi anche:** [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
+**Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Una fattura cliente senza mese](help:user.money.invoices.standalone) · [Beni su una fattura](help:user.money.invoices.goods)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Rimborsare una nota di credito
+
+**Destinatari:** Amministratore · Proprietario
+
+L'azienda deve del denaro a un cliente per una nota di credito. Lei registra quanto è rimborsato, in quale giorno e in quale modo, tutto insieme o in parti.
+
+**Passaggi**
+
+1. Apra la nota di credito e tocchi **Rimborsa**. La trova anche in **Da fare**, sotto **Pagare i rimborsi**.
+2. Controlli l'**Importo**. È proposto tutto il dovuto; indichi meno per rimborsare una parte.
+3. Scelga il **Giorno**: dal giorno della nota di credito a oggi.
+4. Scelga la **Modalità di rimborso**: **Contanti**, **Bonifico**, **Carta** o **Altro**. Per non versare denaro, [tenga l'importo come credito](help:user.money.invoices.keep-credit).
+5. Legga la riga in basso: dice quanto resta poi da rimborsare. Tocchi **Rimborsa**.
+
+**Da sapere**
+
+- Il resto rimane aperto. La nota di credito resta in **Pagare i rimborsi** finché tutto è rimborsato. La sua pagina elenca ogni parte con importo, giorno e modalità.
+- DesKilo registra il rimborso, ma non invia il denaro. Faccia il bonifico presso la Sua banca.
+- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito.
+- Il limite **Solo oltre questo importo** conta insieme tutte le parti di una nota di credito. Anche una parte piccola richiede quindi l'approvazione appena le parti raggiungono il limite.
+
+**Vedi anche:** [Note di credito](help:user.money.invoices.credit-note) · [Tenere l'importo come credito](help:user.money.invoices.keep-credit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Tenere l'importo come credito
+
+**Destinatari:** Amministratore · Proprietario
+
+Il cliente comprerà di nuovo e accetta di usare l'importo di una nota di credito per la prossima fattura.
+
+**Passaggi**
+
+1. Apra la nota di credito e tocchi **Rimborsa**.
+2. Indichi l'**Importo**: tutto o una parte.
+3. In **Modalità di rimborso** scelga **Tieni come credito per la prossima fattura**, poi tocchi **Tieni come credito**.
+4. Quando la prossima fattura è emessa, la apra, scelga **Altro** → **Abbina un pagamento** e poi il credito.
+
+**Da sapere**
+
+- Non esce denaro. L'importo non conta né come versato né, quando paga la prossima fattura, come incassato.
+- È Lei a scegliere la fattura. Il credito non è detratto da solo da una fattura.
+- Per la seconda persona valgono le stesse regole di un rimborso.
+
+**Vedi anche:** [Rimborsare una nota di credito](help:user.money.invoices.pay-back) · [Abbinare un pagamento ricevuto](help:user.invoicing.payments)
 
 <!-- anchor: user.money.quotes -->
 ### Preventivi

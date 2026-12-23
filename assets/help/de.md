@@ -3311,7 +3311,10 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 
 1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Gutschrift ausstellen**.
 2. Geben Sie Position für Position an, wie viel gutgeschrieben wird. Jede Position nennt, wie viel noch gutgeschrieben werden kann; **Alles Verbleibende gutschreiben** füllt alle aus.
-3. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
+3. Wählen Sie den **Grund**: **Beschädigt**, **Falscher Artikel**, **Preis nachträglich vereinbart** oder **Anderer Grund**, um ihn in eigenen Worten zu schreiben.
+4. Enthält die Rechnung Waren, wählen Sie unter **Wohin geht die Ware?**: **Zurück an ihren Lagerort**, **Anderer Lagerort** oder **Der Kunde behält sie**.
+5. Tippen Sie auf **Beträge prüfen** und lesen Sie **Netto**, **MwSt.** und **Gesamt**. Darunter steht **Danach noch zu zahlen** oder **Zurückzuzahlen**. **Angaben ändern** führt zurück, und Ihre Eingaben bleiben erhalten.
+6. Wählen Sie **Gutschrift ausstellen**. Sie erhält ihre Nummer aus der Gutschriftenserie und erscheint in der Rechnungsliste.
 
 **Gut zu wissen**
 
@@ -3320,11 +3323,58 @@ Eine Gutschrift korrigiert eine zu Recht ausgestellte Rechnung ohne Monat: Der K
 - Sie senkt die Rechnung einmal. Was die Gutschrift abzieht, wird nicht mehr verlangt: nicht auf der Rechnung, nicht in einer Mahnung, nicht beim Zuordnen einer Zahlung. Eine durch beides beglichene Rechnung lautet zum Beispiel **Ausgeglichen: 3.559,20 € bezahlt, 177,60 € gutgeschrieben**, ihre Gutschrift **Von der Rechnung abgezogen**.
 - Zurückgezahlt wird nur, was der Kunde zu viel bezahlt hat. **Erstattungen auszahlen** unter **Zu tun** nennt eine Gutschrift nur, solange auf sie etwas zurückzuzahlen ist, und beim Kunden steht dann **Sie schulden** mit dem Betrag.
 - Wo Sie sie finden. Der Filter **Gutschriften** über der Rechnungsliste zeigt alle, jede benannt und mit einem Betrag unter null; sie senken die Zahl **Berechnet** ihres Monats. Unter **Was geschah** nennt die Rechnung ihre Gutschriften und die Gutschrift ihre Rechnung: Tippen Sie darauf, um sie zu öffnen. Darunter stehen der Grund, wenn einer erfasst wurde, und was wann zurückgezahlt wurde.
-- Waren kommen zurück. Waren, die eine Gutschrift gutschreibt, kehren an den Ort zurück, von dem sie kamen, als Kundenrücknahme der Gutschrift verbucht, und nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Die Ware geht dorthin, wo Sie es wählen. Bei beschädigter Ware ist **Der Kunde behält sie** vorgeschlagen, sonst **Zurück an ihren Lagerort**. Ware, die zurückkommt, wird als Kundenrücknahme der Gutschrift verbucht, nie mehr, als noch beim Kunden ist: Bereits über das Lager zurückgegebene Waren zählen.
+- Was gedruckt wird. Der Kunde liest die korrigierte Rechnung, die gutgeschriebenen Positionen mit ihrer Umsatzsteuer und den Grund.
+- Gutschriften sind ausgeschaltet. **Mehr** zeigt dann **Gutschrift ausstellen (ausgeschaltet)**. Tippen Sie darauf und wählen Sie **Einschalten und fortfahren**. Dafür brauchen Sie das Recht **Workspace-Einstellungen bearbeiten**; ohne dieses Recht lesen Sie, wer es kann.
+- Eine Abschreibung nimmt den Betrag, der nach den Gutschriften noch offen ist.
 - Die E-Rechnung nennt die Rechnung. Die E-Rechnung einer Gutschrift (UBL oder das CII im Factur-X) nennt Nummer und Datum der Rechnung, die sie gutschreibt. Kann diese Rechnung nicht gelesen werden, wird die E-Rechnung nicht erstellt, und Sie erfahren es.
-- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Positionen wie gesendet, und erneutes Senden schreibt nie doppelt gut.
+- Kommt die Antwort auf **Gutschrift ausstellen** nicht an, suchen Sie die Gutschrift zuerst. Bis die Antwort bekannt ist, bleiben die Angaben wie gesendet, und erneutes Senden schreibt nie doppelt gut.
 
-**Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
+**Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Waren auf einer Rechnung](help:user.money.invoices.goods)
+
+### Eine Gutschrift zurückzahlen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Das Unternehmen schuldet einem Kunden Geld aus einer Gutschrift. Sie erfassen, wie viel an welchem Tag und auf welche Art zurückgezahlt wird, auf einmal oder in Teilen.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**. Sie finden sie auch unter **Zu tun** in **Erstattungen auszahlen**.
+2. Prüfen Sie den **Betrag**. Vorgeschlagen ist alles, was offen ist; geben Sie weniger ein, um einen Teil zurückzuzahlen.
+3. Wählen Sie den **Tag**: vom Tag der Gutschrift bis heute.
+4. Wählen Sie die **Art der Rückzahlung**: **Bar**, **Überweisung**, **Karte** oder **Sonstiges**. Soll kein Geld hinausgehen, [behalten Sie den Betrag als Guthaben](help:user.money.invoices.keep-credit).
+5. Lesen Sie die Zeile unten: Sie sagt, was danach noch zurückzuzahlen ist. Tippen Sie auf **Zurückzahlen**.
+
+**Gut zu wissen**
+
+- Der Rest bleibt offen. Die Gutschrift bleibt in **Erstattungen auszahlen**, bis alles zurückgezahlt ist. Ihre Seite nennt jeden Teil mit Betrag, Tag und Art.
+- DesKilo erfasst die Rückzahlung, überweist aber kein Geld. Führen Sie die Überweisung bei Ihrer Bank aus.
+- Vielleicht muss eine zweite Person zustimmen, wie für **Erstattung** in den [Validierungsregeln](help:user.validation.overview) festgelegt. Die Rückzahlung zählt, sobald sie freigegeben ist; bis dahin kann für diese Gutschrift keine weitere erfasst werden.
+- Die Grenze **Nur über diesem Betrag** zählt alle Teile einer Gutschrift zusammen. Auch ein kleiner Teil braucht daher die Freigabe, sobald die Teile zusammen die Grenze erreichen.
+
+**Siehe auch:** [Gutschriften](help:user.money.invoices.credit-note) · [Den Betrag als Guthaben behalten](help:user.money.invoices.keep-credit)
+
+### Den Betrag als Guthaben behalten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Der Kunde kauft wieder ein und ist einverstanden, den Betrag einer Gutschrift für die nächste Rechnung zu verwenden.
+
+**Schritte**
+
+1. Öffnen Sie die Gutschrift und tippen Sie auf **Zurückzahlen**.
+2. Geben Sie den **Betrag** ein: alles oder einen Teil.
+3. Wählen Sie unter **Art der Rückzahlung** **Als Guthaben für die nächste Rechnung behalten** und tippen Sie auf **Als Guthaben behalten**.
+4. Ist die nächste Rechnung ausgestellt, öffnen Sie sie, wählen Sie **Mehr** → **Eine Zahlung zuordnen** und dann das Guthaben.
+
+**Gut zu wissen**
+
+- Es geht kein Geld hinaus. Der Betrag zählt weder als ausgezahlt noch, wenn er die nächste Rechnung bezahlt, als eingegangen.
+- Sie wählen die Rechnung. Das Guthaben wird nicht von selbst von einer Rechnung abgezogen.
+- Für die zweite Person gelten dieselben Regeln wie bei einer Rückzahlung.
+
+**Siehe auch:** [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) · [Eine erhaltene Zahlung zuordnen](help:user.invoicing.payments)
 
 ### Angebote
 
@@ -7538,7 +7588,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf einen Kunden und dann auf die Rechnung (oder tippen Sie in der Liste nach **Rechnungen** darauf).
 2. Lesen Sie oben, was vom Gesamtbetrag offen ist und wann es fällig ist, oder **Vollständig bezahlt**.
 3. Lesen Sie **Was geschah**: die Ausstellung, das Fälligkeitsdatum, jede Mahnung, eine vom Kunden gemeldete Zahlung, die Zahlung.
-4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Erstattung erfassen**.
+4. Nutzen Sie die Aktion unten: die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
 **Gut zu wissen**
@@ -7621,12 +7671,12 @@ Der Betrieb schuldet einem Kunden Geld aus einer Gutschrift, und Sie erfassen, d
 
 1. Suchen Sie in der [Rechnungsstellung](app:/invoices) unter **Zu tun** **Erstattungen auszahlen** und tippen Sie auf **Ansehen**.
 2. Tippen Sie auf den Kunden und dann auf die Gutschrift: Dort steht **Erstattung offen** und **Der Betrieb schuldet diese Erstattung**.
-3. Zahlen Sie dem Kunden den Betrag aus, tippen Sie dann auf **Erstattung erfassen** und bestätigen Sie.
+3. Tippen Sie auf **Zurückzahlen**, prüfen Sie Betrag, Tag und Art, und tippen Sie dann auf **Zurückzahlen**. [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back) erklärt das Formular.
 
 **Gut zu wissen**
 
 - Eine Gutschrift zählt nie zu **Offen an Sie**.
-- Einmal erfasst, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
+- Ist alles zurückgezahlt, steht bei der Gutschrift **Erstattet**, und sie verlässt **Zu tun**.
 
 **Siehe auch:** [Den Monat abrechnen](help:user.invoicing.month)
 

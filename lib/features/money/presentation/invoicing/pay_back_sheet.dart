@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -172,14 +174,17 @@ class _PayBackSheet {
   /// The refund due now, or as last read while it is read again.
   int get _due => _knownDue = _dueOf(_form, note) ?? _knownDue;
 
+  /// Whether the amount is kept as credit.
   bool get _keeps => _way == RefundWay.credit;
 
+  /// The amount as typed, read.
   AmountRead get _amount => _format.readAmount(
     _fields[amountField].text,
     currency: note.currency,
     allowNegative: false,
   );
 
+  /// [cents] in the currency of the credit note.
   String _amountText(int cents) => _format.moneyIn(note.currency).formatMinor(cents);
 
   /// Whether something was paid back or kept as credit.
@@ -227,6 +232,7 @@ class _PayBackSheet {
     null => false,
   };
 
+  /// [day] as the app writes dates.
   String _dayText(DateTime day) => _format.dates(DateShape.date).format(day);
 
   /// Sends what stands in the form, or what was sent before while its answer is
@@ -394,9 +400,17 @@ class _PayBackSheet {
 
   /// The entries, under what the business owes and above what is left of it.
   List<Widget> _entries(VoidCallback refresh) => [
-    _live(
-      (due) => _unknown ? l10n.payBackUnknown : l10n.payBackIntro(_amountText(due)),
-      'pay-back-intro',
+    Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _live(
+            (due) => _unknown ? l10n.payBackUnknown : l10n.payBackIntro(_amountText(due)),
+            'pay-back-intro',
+          ),
+        ),
+        HelpDot(l10n.payBackAction, anchor: MoneyHelpAnchor.moneyPayBack),
+      ],
     ),
     const FormGap(),
     AppAmountField(
