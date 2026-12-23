@@ -40347,7 +40347,7 @@ abstract class AppLocalizations {
   /// **'{name} still owes {amount} after a partial payment'**
   String journeyIssuerMemberPaysRemainder(String name, String amount);
 
-  /// Journey line for the business on the invoice's due day: whom it waits for and how much.
+  /// Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Waiting for {name}\'s payment of {amount} — due today'**
@@ -40395,7 +40395,7 @@ abstract class AppLocalizations {
   /// **'Your move: pay the remaining {amount}'**
   String journeyMemberPaysRemainder(String amount);
 
-  /// Journey line for the customer on the invoice's due day: what to pay today.
+  /// Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.
   ///
   /// In en, this message translates to:
   /// **'Your move: pay {amount} — due today'**

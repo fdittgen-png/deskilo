@@ -1576,7 +1576,7 @@
   },
   "journeyIssuerMemberPaysToday": "Waiting for {name}'s payment of {amount} — due today",
   "@journeyIssuerMemberPaysToday": {
-    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much.",
+    "description": "Journey line for the business on the invoice's due day: whom it waits for and how much; the amount arrives formatted.",
     "placeholders": {
       "name": {"type": "String"},
       "amount": {"type": "String"}
@@ -1689,7 +1689,7 @@
   },
   "journeyMemberPaysToday": "Your move: pay {amount} — due today",
   "@journeyMemberPaysToday": {
-    "description": "Journey line for the customer on the invoice's due day: what to pay today.",
+    "description": "Journey line for the customer on the invoice's due day: what to pay today; the amount arrives formatted.",
     "placeholders": {
       "amount": {"type": "String"}
     }

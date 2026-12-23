@@ -54,7 +54,8 @@ class DunningRules {
   /// Zahlungserinnerung; higher levels read firmer).
   final int levels;
 
-  /// Days after ISSUE before level 1 is suggested.
+  /// Days from issue to the due day, where the invoice froze none; level 1 is
+  /// due the day after.
   final int firstAfterDays;
 
   /// Days after the previous reminder before the next level is
