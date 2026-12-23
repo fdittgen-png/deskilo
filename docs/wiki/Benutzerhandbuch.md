@@ -4474,7 +4474,7 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 4. Wählen Sie den **Kunden**, oder tippen Sie auf **Neuer Kunde**, um einen anzulegen, und das **Mietobjekt**: einen Platz, eine ganze Etage oder einen ganzen Standort. Die Liste zeigt, was einen Preis hat; **Mietobjekte ohne Preis anzeigen** zeigt den Rest.
 5. Wählen Sie den **Tag**, **Von** und **Bis**; oder unter **Dauer** eine Einheit und ihre Anzahl, zum Beispiel 1 Monat. Das Formular zeigt die Zeit und den Preis mit seiner Mehrwertsteuer, zum Beispiel „2 × Stunde · 24,00 € = 48,00 € inkl. MwSt. 20 % (netto 40,00 €)“.
 6. Um den Platz jede Woche oder jeden Monat wieder zu vermieten, wählen Sie unter **Wiederholt sich** **Wöchentlich** oder **Monatlich** und als **Letzter Tag** das Ende. Das Formular nennt die belegten Termine, zum Beispiel „3 von 24 Terminen sind belegt: …“, und zeigt den Preis der übrigen zusammen.
-7. Tippen Sie auf **Vermieten**.
+7. Tippen Sie auf **Vermieten**. Mit **Vermieten und abrechnen** wird der Platz genauso vermietet, und es öffnet sich eine neue Rechnung für diesen Kunden mit der Vermietung.
 
 **Gut zu wissen**
 
@@ -4486,6 +4486,7 @@ Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unterneh
 - Ein Platz auf einer Etage, die Sie von jemand anderem mieten, ist nur für Mitglieder und kann nicht an einen Kunden vermietet werden. Ist kein aktiver Mietvertrag erfasst, sagt es die Aufgabe; wer die gemieteten Räume verwalten darf, fährt mit **Mietvertrag erfassen** fort oder mit **Es ist unsere eigene Etage**, um die Etage als Ihre zu kennzeichnen; dann ist der Platz vermietbar.
 - Eine wiederholte Vermietung hat höchstens 60 Termine. Jeder behält seine Uhrzeit und ist eine Buchung mit eigener Belastung: Wird einer storniert, bleiben die anderen. Ein Monat ohne diesen Tag nimmt seinen letzten Tag.
 - Nur belegte Termine werden ausgelassen. Wird ein Termin aus einem anderen Grund abgelehnt, zum Beispiel weil ein Preis fehlt, wird kein Termin gebucht und das Formular nennt ihn. Ein ganzer Standort wiederholt sich nicht.
+- Mit **Vermieten und abrechnen** kommen bei einer wiederholten Vermietung die Termine im Monat des ersten Termins auf die Rechnung. Spätere Termine warten: Sobald ihr Tag gekommen ist, steht der Kunde in der [Rechnungsstellung](https://fdittgen-png.github.io/deskilo/#/invoices) unter **Zu tun**.
 - **Kommende Vermietungen** zeigt die ab jetzt vermieteten Plätze; tippen Sie auf eine, um sie zu stornieren. Für eine andere Zeit oder einen anderen Platz stornieren Sie sie und vermieten den Platz neu. **Wir mieten** auf derselben Seite enthält, was Sie von anderen mieten: den Mietvertrag der Räumlichkeiten und die gemieteten Etagen.
 
 <!-- anchor: user.space.editor.seat -->
@@ -7914,6 +7915,7 @@ Sie öffnen die Rechnungsstellung und sehen, was Ihnen geschuldet wird, was als 
 
 **Gut zu wissen**
 
+- Ein Kunde mit Vermietungen bis heute, die auf keiner Rechnung stehen, hat unter **Zu tun** einen eigenen Eintrag: Name, Anzahl der Vermietungen, Betrag und **Abrechnen**. Die Schaltfläche öffnet eine neue Rechnung mit diesen Vermietungen; die Seite des Kunden zeigt dieselbe Zeile. Spätere Termine einer wiederholten Vermietung warten, bis ihr Tag gekommen ist.
 - Eine Gutschrift, die der Betrieb schuldet, zählt nie zu dem, was Ihnen geschuldet wird: Sie wartet in **Erstattungen auszahlen**.
 - Jeder Status ist ein Wort und eine Farbe: **Heute fällig**, **Zahlung eingegangen · zuzuordnen**, **Wartet auf die Bestätigung des Kunden**, **Angehalten**. Eine Rechnung ist ab dem Tag nach ihrer Fälligkeit überfällig: Erst dann zählt sie die Tage, und erst dann wird eine Mahnung angeboten.
 - Ihre eigenen Rechnungen finden Sie in Ihren Finanzen unter **Meine eigenen Rechnungen**.

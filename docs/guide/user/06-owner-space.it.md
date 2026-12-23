@@ -131,7 +131,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 4. Scelga il **Cliente**, o tocchi **Nuovo cliente** per aggiungerne uno, e lo **Spazio da affittare**: uno spazio, un piano o un’intera sede. L’elenco mostra ciò che ha una tariffa; **Mostrare gli spazi senza tariffa** mostra il resto.
 5. Scelga il **Giorno**, **Dalle** e **Fino alle**; oppure in **Durata** un’unità e quante, per esempio 1 mese. Il modulo mostra l’orario e il prezzo con la sua IVA, per esempio «2 × ora · 24,00 € = 48,00 € IVA 20% inclusa (netto 40,00 €)».
 6. Per affittare di nuovo lo spazio ogni settimana o ogni mese, scelga **Ogni settimana** o **Ogni mese** in **Si ripete**, e l’**Ultimo giorno**. Il modulo nomina le date occupate, per esempio «3 date su 24 sono occupate: …», e mostra il prezzo delle altre insieme.
-7. Tocchi **Affitta**.
+7. Tocchi **Affitta**. Con **Affitta e fattura** lo spazio è affittato allo stesso modo e si apre una nuova fattura per questo cliente con l’affitto.
 
 **Da sapere**
 
@@ -143,6 +143,7 @@ Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una soc
 - Uno spazio su un piano che Lei prende in affitto da altri è solo per i membri e non può essere affittato a un cliente. Quando non è registrato alcun contratto attivo, l’attività lo dice; chi può gestire i locali affittati prosegue con **Registrare il contratto**, o con **Il piano è nostro** per indicare che il piano è Suo, il che rende lo spazio affittabile.
 - Un affitto ripetuto ha al massimo 60 date. Ognuna mantiene il suo orario ed è una prenotazione con il proprio addebito: annullarne una lascia le altre. Un mese senza quel giorno prende il suo ultimo giorno.
 - Sono escluse solo le date occupate. Se una data è rifiutata per un altro motivo, per esempio una tariffa mancante, non viene prenotata alcuna data e il modulo la nomina. Una sede intera non si ripete.
+- Con **Affitta e fattura**, la fattura di un affitto ripetuto prende le date del mese della prima. Le date successive aspettano: quando arriva il loro giorno, il cliente è sotto **Da fare** in [Fatturazione](app:/invoices).
 - **Affitti in arrivo** mostra gli spazi affittati da ora in poi; ne tocchi uno per annullarlo. Per un altro orario o un altro spazio, lo annulli e affitti di nuovo lo spazio. **Prendiamo in affitto**, nella stessa pagina, riunisce ciò che Lei affitta da altri: il contratto dei locali e i piani in affitto.
 
 <!-- anchor: user.space.editor.seat -->

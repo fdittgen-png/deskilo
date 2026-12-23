@@ -200,6 +200,13 @@ abstract final class Routes {
   static String conversation(String id) => '/conversation/$id';
   static String editorLevel(String levelId) => '/editor/level/$levelId';
   static String invoice(String id) => '/invoices/$id';
+
+  /// A new invoice of [customerId] with their rentals that no invoice has taken: those of [reservationIds], or without any
+  /// named every one up to today.
+  static String invoicingRentalsOf(String customerId, {List<String> reservationIds = const []}) => Uri(
+    path: invoicingStandaloneNew,
+    queryParameters: {'customer': customerId, 'rental': reservationIds.isEmpty ? 'due' : reservationIds},
+  ).toString();
   static String mcpConfirm(String id) =>
       '/mcp/confirm/${Uri.encodeComponent(id)}';
   static String member(String memberId) => '/member/$memberId';

@@ -40,6 +40,7 @@ final Map<String, _Row> _inventory = {
   'reversals': _in('reversals'),
   // Money.
   'M1': _in('invoicing'),
+  'M1-rentals': _in('rentals'),
   'M2': _in('purchaseApprovals'),
   'M3': _out(
     'the To pay sheet is not a registered route, and paying and releasing '

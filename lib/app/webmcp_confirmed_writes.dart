@@ -19,6 +19,7 @@ import '../features/money/application/issue_invoice.dart';
 import '../features/money/domain/billing_rules.dart';
 import '../features/money/domain/invoice_commands.dart';
 import '../features/money/providers/money_providers.dart';
+import '../features/money/providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
 import '../features/workspace/application/set_member_subscription.dart';
 import '../features/workspace/domain/member.dart';
 import '../features/workspace/domain/workspace_permission.dart';
@@ -155,7 +156,10 @@ Future<Map<String, Object?>> _onInvoice(
     );
     eventId = pending.eventId;
   }
-  ref.invalidate(invoicesProvider);
+  // a voided invoice frees the rentals it billed
+  ref
+    ..invalidate(invoicesProvider)
+    ..invalidate(rentalsToInvoiceProvider);
   final after = (await ref.read(invoicesProvider.future))
       .where((i) => i.id == before.id)
       .firstOrNull;
