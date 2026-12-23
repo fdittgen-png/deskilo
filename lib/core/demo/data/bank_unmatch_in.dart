@@ -311,34 +311,40 @@ mixin DemoBankLineLinks implements BankStatementRepository {
 
   /// The confirmed refunds of [line]'s amount (money out) that no line paid back yet: each recorded part of a credit
   /// note that moved money, and what a credit note paid back before parts were recorded.
-  List<RefundCandidate> refundCandidatesOf(StoredBankLine line) {
-    final heldParts = {for (final l in allLines) if (l.isRefund) ?l.refund?.refundId};
-    final heldWhole = {for (final l in allLines) if (l.isRefund && l.refund?.refundId == null) ?l.invoiceId};
-    final offers = <RefundCandidate>[];
-    for (final i in money.invoices) {
-      final m = money.invoiceMatchesStore[i.id];
-      if (i.totalCents >= 0 || i.isVoided || i.currency != line.currency) continue;
-      if (m == null || m.pending || m.settles != MatchResolution.refunded) continue;
-      final parts = [for (final r in money.creditNoteRefundsStore[i.id] ?? const <CreditNoteRefund>[]) if (!r.pending) r];
-      final unrecorded = m.paidCents - parts.fold(0, (sum, r) => sum + r.amountCents);
-      void offer(DateTime on, [String? refundId]) => offers.add(RefundCandidate(
-        invoiceId: i.id,
-        number: i.number,
-        customer: i.memberName,
-        amountCents: -line.amountCents,
-        refundedOn: DateTime.utc(on.year, on.month, on.day),
-        refundId: refundId,
-        leftCents: refundId == null ? null : demoRefundDue(money, i),
-      ));
-      // a line that names no part of fully recorded parts paid them together
-      if (!heldWhole.contains(i.id) || unrecorded > 0) {
-        for (final r in parts) {
-          if (!r.keptAsCredit && r.amountCents == -line.amountCents && !heldParts.contains(r.id)) offer(r.paidAt, r.id);
-        }
-      }
-      if (unrecorded > 0 && unrecorded == -line.amountCents && !heldWhole.contains(i.id)) offer(m.matchedAt);
-    }
-    return offers;
+  List<RefundCandidate> refundCandidatesOf(StoredBankLine line) => [
+    for (final note in money.invoices)
+      if (note.totalCents < 0 && !note.isVoided && note.currency == line.currency)
+        if (money.invoiceMatchesStore[note.id] case final m?
+            when m.settles == MatchResolution.refunded && !m.pending)
+          ..._freeRefunds(note, m, -line.amountCents),
+  ];
+
+  /// What [note], paid back by [match], offers to a movement of [cents].
+  List<RefundCandidate> _freeRefunds(Invoice note, InvoiceMatch match, int cents) {
+    final refunds = [for (final l in allLines) if (l.isRefund) l];
+    final held = {for (final l in refunds) ?l.refund?.refundId};
+    final whole = refunds.any((l) => l.invoiceId == note.id && l.refund?.refundId == null);
+    final parts = [
+      for (final r in money.creditNoteRefundsStore[note.id] ?? const <CreditNoteRefund>[])
+        if (!r.pending) r,
+    ];
+    final unrecorded = match.paidCents - parts.fold<int>(0, (sum, r) => sum + r.amountCents);
+    RefundCandidate offer(DateTime on, {String? refundId}) => RefundCandidate(
+      invoiceId: note.id,
+      number: note.number,
+      customer: note.memberName,
+      amountCents: cents,
+      refundedOn: DateTime.utc(on.year, on.month, on.day),
+      refundId: refundId,
+      leftCents: refundId == null ? null : demoRefundDue(money, note),
+    );
+    // a line that names no part of fully recorded parts paid them together
+    if (whole && unrecorded == 0) return const [];
+    return [
+      for (final r in parts)
+        if (!r.keptAsCredit && r.amountCents == cents && !held.contains(r.id)) offer(r.paidAt, refundId: r.id),
+      if (!whole && unrecorded == cents) offer(match.matchedAt),
+    ];
   }
 
   /// [line] with what stays to pay back now on the credit note it names; every other line as it is.
