@@ -9,7 +9,7 @@ import '../domain/session_booking.dart';
 import '../domain/session_resources.dart';
 import 'recorded_sessions.dart';
 import 'session_booking_providers.dart' show sessionBookingPortProvider;
-import 'session_providers.dart' show sessionPractitionersProvider, sessionResourceRepositoryProvider;
+import 'session_resource_providers.dart';
 
 /// What the invented name of each practitioner of a business is made from, for every record that names one. It never
 /// fails: somebody who may not read the list, or no list at all, leaves each record the key it carries itself.

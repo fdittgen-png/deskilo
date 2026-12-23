@@ -128,8 +128,10 @@ Future<void> _pump(
       overrides: [
         ...standardTestOverrides(sessionRoster: studio.roster),
         placeSettlementPortProvider.overrideWithValue(studio.settlement),
+        // every feature but the filming, which shows invented people
         enabledFeaturesSyncProvider.overrideWithValue({
-          ...WorkspaceFeature.values,
+          for (final f in WorkspaceFeature.values)
+            if (f != WorkspaceFeature.recordingPrivacy) f,
         }),
       ],
       child: const DeskiloApp(),

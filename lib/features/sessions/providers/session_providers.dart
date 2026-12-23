@@ -15,8 +15,6 @@ import '../data/supabase_practitioner_engagements.dart';
 import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_engagements.dart';
-import '../data/supabase_session_resources.dart';
-import '../data/supabase_session_timetable.dart';
 import '../domain/practitioner_engagements.dart';
 import '../domain/room_booked_span.dart';
 import '../domain/session_engagement_choice.dart';
@@ -25,6 +23,7 @@ import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
 import 'recorded_session_providers.dart';
 import 'recorded_sessions.dart';
+import 'session_resource_providers.dart';
 
 export '../data/in_memory_class_directory.dart' show InMemoryClassDirectory; // #4993
 export '../data/in_memory_client_booking.dart' show InMemoryClientBooking; // the desk books a client into a class
@@ -89,15 +88,11 @@ export 'session_note_providers.dart' show sessionNoteSeedProvider; // #5253
 export 'session_notice_providers.dart' show InMemorySessionNoticeChoices, sessionNoticeChoicesPortProvider;
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
+export 'session_resource_providers.dart';
 // the rooms reserved: the Demo's reservations answer the same port
 export 'session_room_hire_providers.dart' show roomsHiredOutProvider, sessionRoomHirePortProvider;
 export 'session_room_reservation_providers.dart' show sessionRoomReservationPortProvider;
 export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
-
-/// The repository of rooms and practitioners. The Demo overrides it.
-final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(
-  (ref) => SupabaseSessionResources(ref.watch(selectedWorkspaceClientProvider)),
-);
 
 /// #4690 -- the places a class room may be (each level, then its rooms, desks and seats, named by their path); none
 /// until the app wires the business's floor plan (app/session_wiring.dart), and then the room's sheet offers them.
@@ -117,15 +112,6 @@ final sessionRoomClashesProvider =
       .then((_) => repository.roomPlaceClashes(key.workspaceId, key.roomId));
   return shownWithClients(ref, read, (clashes) => [for (final c in clashes) recordingRoomClash(c)]);
 });
-
-/// The practitioners of [workspaceId], retired ones included, by name; invented people while the app is being filmed.
-final sessionPractitionersProvider = FutureProvider.autoDispose.family<List<SessionPractitioner>, String>(
-  (ref, workspaceId) => shownWithClients(
-    ref,
-    ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),
-    (all) => [for (final p in all) recordingPractitioner(p)],
-  ),
-);
 
 /// #4352 -- where a practitioner's engagements are read. The Demo overrides it.
 final practitionerEngagementReaderProvider = Provider<PractitionerEngagementReader>(
@@ -176,19 +162,9 @@ final sessionResourceCommandsProvider = Provider<SessionResourceCommands>(
   (ref) => SessionResourceCommands(ref.watch(sessionResourceRepositoryProvider), ref.watch(clockProvider)),
 );
 
-/// #3631 -- the repository of the timetable. The Demo overrides it.
-final sessionTimetableRepositoryProvider = Provider<SessionTimetableRepository>(
-  (ref) => SupabaseSessionTimetable(ref.watch(selectedWorkspaceClientProvider)),
-);
-
 /// The timetable's entries of [workspaceId], retired ones included, by weekday and time.
 final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).entries(workspaceId),
-);
-
-/// How many weeks ahead [workspaceId]'s sessions are made.
-final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
-  (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
 );
 
 /// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.

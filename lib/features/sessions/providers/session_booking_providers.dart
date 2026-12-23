@@ -18,7 +18,7 @@ import '../domain/session_booking.dart';
 import '../domain/session_clients.dart';
 import 'recorded_session_providers.dart';
 import 'recorded_sessions.dart';
-import 'session_providers.dart' show sessionWeeksAheadProvider;
+import 'session_resource_providers.dart' show sessionWeeksAheadProvider;
 
 /// Where bookings are read and made. The Demo overrides it.
 final sessionBookingPortProvider = Provider<SessionBookingPort>(
