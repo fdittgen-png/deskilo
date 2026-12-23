@@ -237,7 +237,7 @@ class InMemorySessionRoomHire implements SessionRoomReservationPort, SessionRoom
   Future<List<RoomHold>> holds(String workspaceId, {required DateTime from, required DateTime to}) async {
     final held = await reservations.holds(workspaceId, from: from, to: to);
     if (!(_bills?.call(workspaceId) ?? false) || _rules(workspaceId) == null) return held;
-    return [for (final hold in held) hold.details == null ? _toInvoice(workspaceId, hold) : hold];
+    return [for (final hold in held) if (hold.details == null) _toInvoice(workspaceId, hold) else hold];
   }
 
   /// [hold] with what whoever invoices its hire reads; as it is when it is not hired, or still waits for an approval.

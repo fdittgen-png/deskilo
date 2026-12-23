@@ -13,6 +13,7 @@
 --     not approved yet is not counted. With the feature switched off nothing is named, as nothing can be invoiced.
 -- Refusals: DKN01 without any of the rights, as before.
 
+-- restates 1286
 CREATE OR REPLACE FUNCTION public.session_room_reservations_v1(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone)
  RETURNS jsonb
  LANGUAGE plpgsql

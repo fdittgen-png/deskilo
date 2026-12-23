@@ -8,6 +8,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
@@ -176,6 +177,8 @@ Future<void> _start(WidgetTester tester, _Business business, Size size, Set<Work
         ..seed('ws-1', const BillingParty(subjectId: 'c-yoga', revision: 1, draft: BillingPartyDraft(company: 'Brandt Yoga')))),
       enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
       myPermissionsProvider.overrideWithValue(permissions),
+      // a phone's browser: the menu is the drawer
+      webShellProvider.overrideWithValue(true),
     ],
     child: const DeskiloApp(),
   ));

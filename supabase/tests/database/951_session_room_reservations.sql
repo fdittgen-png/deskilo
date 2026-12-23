@@ -490,8 +490,8 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
 values (pg_temp.u(801), pg_temp.u(101), pg_temp.u(202), pg_temp.u(201), 'R-1', 'Room hire', '[]', 2400, 'EUR', 'Emil', 'Studio Rooms', 'Owner', 'sig');
 insert into public.session_room_hire_charges (workspace_id, reservation_id, kind, service_date, description, unit, units, unit_price_minor,
                                               amount_minor, currency, invoice_id)
-values (pg_temp.u(101), pg_temp.rid(9402), 'hire', current_date, 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', null),
-       (pg_temp.u(101), pg_temp.rid(9403), 'hire', current_date, 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', pg_temp.u(801));
+values (pg_temp.u(101), pg_temp.rid(9402), 'hire', public.workspace_today(pg_temp.u(101)), 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', null),
+       (pg_temp.u(101), pg_temp.rid(9403), 'hire', public.workspace_today(pg_temp.u(101)), 'Treatment room', 'hour', 1, 2400, 2400, 'EUR', pg_temp.u(801));
 -- another business, where the stranger issues the invoices
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags, role_permissions)
 select pg_temp.u(102), 'Studio Next Door', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(6), 'dev', f.flags, '{"member": ["issueInvoices"]}'
