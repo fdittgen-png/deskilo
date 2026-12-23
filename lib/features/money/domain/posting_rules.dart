@@ -383,36 +383,36 @@ List<Posting> _settled(
   bool deferred = false,
 }) {
   if (m == null || m.pending) return const [];
-  // A refunded credit note's match holds the amount paid OUT, positive
-  // (0436): it is money leaving the bank, signed as such.
-  final paid = refundedCents(i, m) > 0 ? -m.paidCents : m.paidCents;
+  final rest = refundedCents(i, m) > 0 ? 0 : writtenOffCents(i, m);
   return [
-    if (paid != 0)
+    // Money paid back on a credit note leaves the bank: it is signed as such.
+    for (final (:cents, :on, :out) in moneyMovesOf(i, m))
+      if (cents != 0)
       Posting(
         journal: PostingJournal.bank,
-        date: m.matchedAt,
-        kind: paid < 0 ? PostingKind.refund : PostingKind.receipt,
+        date: on,
+        kind: out ? PostingKind.refund : PostingKind.receipt,
         documentId: i.id,
         documentNumber: i.number,
         lines: [
           ?postingLine(
             BookRole.bank,
-            book.code(BookRole.bank, m.matchedAt),
-            _amount(i, paid),
+            book.code(BookRole.bank, on),
+            _amount(i, out ? -cents : cents),
             debitSide: true,
           ),
           ?postingLine(
             BookRole.customers,
-            book.code(BookRole.customers, m.matchedAt),
-            _amount(i, paid),
+            book.code(BookRole.customers, on),
+            _amount(i, out ? -cents : cents),
             debitSide: false,
           ),
         ],
       ),
-    if (m.writeoffAt case final day? when i.totalCents - paid > 0)
+    if (m.writeoffAt case final day? when rest > 0)
       _writeOff(
         i,
-        i.totalCents - paid,
+        rest,
         day,
         book,
         groupOf,

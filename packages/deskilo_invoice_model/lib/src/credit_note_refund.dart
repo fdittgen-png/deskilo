@@ -60,6 +60,17 @@ class CreditNoteRefund {
   /// Who recorded it.
   final String byName;
 
+  /// This part with its day told as [day].
+  CreditNoteRefund copyOn(DateTime day) => CreditNoteRefund(
+    invoiceId: invoiceId,
+    amountCents: amountCents,
+    paidAt: day,
+    way: way,
+    note: note,
+    pending: pending,
+    byName: byName,
+  );
+
   /// Whether the part stayed with the business as credit: no money moved.
   bool get keptAsCredit => way == RefundWay.credit;
 

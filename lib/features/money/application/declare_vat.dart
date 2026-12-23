@@ -126,7 +126,9 @@ class VatDeclarations {
         start: start,
         end: end,
         zeroCategory: zeroCategory,
-        matches: matches,
+        matches: workspaceId.isEmpty
+            ? matches
+            : matchesWithRefunds(matches, await _invoices.fetchCreditNoteRefunds(workspaceId)),
         instalments: workspaceId.isEmpty
             ? const {}
             : await _invoices.fetchInvoiceInstalments(workspaceId),

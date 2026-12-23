@@ -23,6 +23,9 @@ InvoiceMatch invoiceMatchOf(JsonReader row) => InvoiceMatch(
   // accounting source's rows (0641); a calendar day, not an instant.
   valueDate: _day(row.stringOrNull('value_date')),
   bankReference: row.stringOrNull('bank_reference'),
+  // What came from a kept credit is told on the accounting source's rows only.
+  keptCreditCents: row.intOrNull('kept_credit_cents') ?? 0,
+  writeoffCents: row.intOrNull('writeoff_cents'),
 );
 
 /// One `credit_note_refunds` row: a part of a credit note that was given back.

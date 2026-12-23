@@ -145,6 +145,17 @@ List<GobdTable> _invoiceTables(List<Invoice> invoices) => [
   ),
 ];
 
+/// The single payments of the document [id]: its instalments, and the parts of a credit note that was paid back in
+/// several. One payout alone is in `zahlungen` already.
+List<TaxPointPayment> _partsOf(GobdRequest r, String id) {
+  final back = r.matches[id]?.refunds ?? const <CreditNoteRefund>[];
+  return [
+    ...?r.instalments[id],
+    if (back.length > 1)
+      for (final p in back) TaxPointPayment(p.paidAt, p.amountCents),
+  ];
+}
+
 /// What was paid on each document, in parts, and written off.
 List<GobdTable> _paymentTables(
   GobdRequest r,
@@ -182,8 +193,7 @@ List<GobdTable> _paymentTables(
     ],
     rows: [
       for (final i in invoices)
-        for (final (n, p)
-            in (r.instalments[i.id] ?? const <TaxPointPayment>[]).indexed)
+        for (final (n, p) in _partsOf(r, i.id).indexed)
           [i.id, n + 1, p.on, p.cents],
     ],
     foreignKeys: const [
@@ -202,7 +212,7 @@ List<GobdTable> _paymentTables(
     rows: [
       for (final (i, m) in matches)
         if (m.writeoffAt case final day?)
-          [i.id, day, i.totalCents - m.paidCents],
+          [i.id, day, writtenOffCents(i, m)],
     ],
     foreignKeys: const [
       (['rechnung_id'], _invoices),

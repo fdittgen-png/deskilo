@@ -97,7 +97,7 @@ final vatTaxPointsTodayProvider =
           .fetchInvoiceInstalments(workspace.id);
       return vatTaxPointLedger(
         view.invoices,
-        matches: view.matches,
+        matches: matchesWithRefunds(view.matches, await ref.watch(creditNoteRefundsProvider.future)),
         instalments: instalments,
         basis: taxPointBasisOf(
           InvoiceLegal.fromJson(workspace.invoiceLegal),

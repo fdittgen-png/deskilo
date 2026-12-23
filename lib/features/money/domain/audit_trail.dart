@@ -158,24 +158,31 @@ List<AuditEvent> buildAuditEvents({
     }
 
     if (matches[invoice.id] case final match?) {
-      events.add(AuditEvent(
-        at: match.matchedAt,
-        kind: 'payment',
-        reference: invoice.number,
-        relatesTo: invoice.number,
-        description: match.note.isEmpty ? 'Payment' : match.note,
-        amountCents: match.paidCents,
-        actor: match.byName,
-        counterparty: invoice.memberName,
-        // Pending settlements are IN the trail — see the header. A
-        // mapped journal must exclude them; a trail that hid them would
-        // show an invoice as unpaid while someone is mid-validation.
-        status: match.status,
-      ));
+      final text = match.note.isEmpty ? 'Payment' : match.note;
+      // a credit note paid back in parts, or kept as credit, is told part by part
+      final told = match.refunds.length > 1 || match.refunds.any((r) => r.keptAsCredit);
+      for (final part in told
+          ? [for (final r in match.refunds) (at: r.paidAt, cents: r.amountCents, text: r.keptAsCredit ? 'Kept as credit' : text)]
+          : [(at: match.matchedAt, cents: match.paidCents, text: text)]) {
+        events.add(AuditEvent(
+          at: part.at,
+          kind: 'payment',
+          reference: invoice.number,
+          relatesTo: invoice.number,
+          description: part.text,
+          amountCents: part.cents,
+          actor: match.byName,
+          counterparty: invoice.memberName,
+          // Pending settlements are IN the trail — see the header. A
+          // mapped journal must exclude them; a trail that hid them would
+          // show an invoice as unpaid while someone is mid-validation.
+          status: match.status,
+        ));
+      }
       // #2365 — the write-off is its own event, on its own date: what was
       // still owed when the owner gave it up. Negative, like a credit.
       if (match.writeoffAt case final writtenOffAt?) {
-        final owed = invoice.totalCents - match.paidCents;
+        final owed = writtenOffCents(invoice, match);
         events.add(AuditEvent(
           at: writtenOffAt,
           kind: 'writeoff',
