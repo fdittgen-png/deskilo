@@ -80,6 +80,14 @@ class _GuideHostLayerState extends ConsumerState<GuideHostLayer> {
     widget.router?.routerDelegate.addListener(_onPage);
   }
 
+  @override
+  void didUpdateWidget(GuideHostLayer old) {
+    super.didUpdateWidget(old);
+    if (identical(old.router, widget.router)) return;
+    old.router?.routerDelegate.removeListener(_onPage);
+    widget.router?.routerDelegate.addListener(_onPage);
+  }
+
   /// Another page is open: whether the step's record is open is said anew.
   void _onPage() {
     if (ref.read(guideSessionProvider).run == null) return;
