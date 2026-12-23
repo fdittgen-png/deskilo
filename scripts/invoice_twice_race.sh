@@ -9,6 +9,8 @@
 #       refused: one refund paid out, one settlement, one refund event;
 #   (S) two sessions regroup the same two invoices into a settlement: the contender WAITS on the business's lock,
 #       then is refused: one settlement invoice, and both sources name it.
+#   (D) two sessions issue two drafts with the same rental on them: the contender WAITS, then is refused: one invoice,
+#       and the rental is on it.
 # Each winner replayed under its request id answers without a second effect, and another text under that id is
 # refused. A holder that never took its lock, or a contender that never waited, fails the script: nothing here can
 # pass empty. A single pgTAP transaction cannot show a race, so each contender is its own psql process on CI's
@@ -152,4 +154,33 @@ expect "one receipt, the holder's, and none for the loser" "$(receipts "$sa" "$s
 replay "$(settle "$sa" race)" "$made"
 expect "the replay regrouped nothing again" "$(settled)" "1/2"
 conflict "$(settle "$sa" 'another note')"
-echo "invoice twice race: one void, one refund and one settlement, each asked by two sessions under two request ids"
+
+# (D) one rental on two drafts, both issued at once
+tenant=$(uid); level=$(uid); office=$(uid); da=$(uid); db=$(uid)
+psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
+update public.workspaces set legal_id = '30326504500014',
+       feature_flags = feature_flags || '{"standaloneInvoicing": true, "placeBooking": true, "billingCustomers": true, "spaceRental": true}' where id = '$ws';
+insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy, customer_capacity)
+values ('$tenant', '$ws', null, 'customer', 'delegated', 0, 'blocked', 'consumer');
+insert into public.billing_parties (member_id, workspace_id, company, street, city, postal_code, country_code)
+values ('$tenant', '$ws', 'Synthetic Tenant', '2 rue du Test', 'Pézenas', '34120', 'FR');
+insert into public.levels (id, workspace_id, name) values ('$level', '$ws', 'Rez');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values ('$office', '$ws', '$level', 'Bureau 1', 0, 0, 10, 10);
+begin;
+$as_owner
+select public.set_space_rental_fees_v1('$ws', '$office', null, '[{"unit": "hour", "fee_cents": 2400}]');
+commit;
+insert into public.reservations (workspace_id, member_id, office_id, starts_at, ends_at, status, rented)
+values ('$ws', '$tenant', '$office', '2027-06-01 10:00+02', '2027-06-01 12:00+02', 'reserved', true);
+SQL
+charge=$(q "select id from public.reservation_charges where member_id = '$tenant'")
+draft() { q "$as_owner select public.save_standalone_invoice_draft_v1('$ws', null, null, '$tenant', public.workspace_today('$ws'), public.workspace_today('$ws') + 30, '', '', '[{\"reservation_charge_id\": \"$charge\"}]') ->> 'draft_id';" | tail -1; }
+first=$(draft); second=$(draft)
+race rental "select public.issue_standalone_invoice_v1('$ws', '$first', 1, '$da');" "select public.issue_standalone_invoice_v1('$ws', '$second', 1, '$db');"
+grep -q 'the rental is on an invoice' "$scratch/rental.b" || { echo "::error::the second invoice was refused for another reason" >&2; cat "$scratch/rental.b" >&2; exit 1; }
+rented() { q "select (select count(*) from public.invoices where member_id = '$tenant') || '/' || (select count(*) from public.reservation_charges c join public.invoices i on i.id = c.invoice_id where c.id = '$charge' and i.member_id = '$tenant')"; }
+expect "one invoice, and the rental is on it" "$(rented)" "1/1"
+expect "one receipt, the holder's, and none for the loser" "$(receipts "$da" "$db")" "1/0"
+replay "select public.issue_standalone_invoice_v1('$ws', '$first', 1, '$da');" '"replayed": true'
+expect "the replay issued nothing again" "$(rented)" "1/1"
+echo "invoice twice race: one void, one refund, one settlement and one rental invoice, each asked by two sessions under two request ids"
