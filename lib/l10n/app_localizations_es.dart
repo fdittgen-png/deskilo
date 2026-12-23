@@ -39473,6 +39473,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sin conexión. Revise su red e inténtelo de nuevo.';
 
   @override
+  String get readStateTooLong => 'Esta parte ha tardado demasiado';
+
+  @override
   String readinessActor(String who) {
     return 'Quién: $who';
   }

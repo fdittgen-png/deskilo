@@ -61464,6 +61464,12 @@ abstract class AppLocalizations {
   /// **'No connection. Check your network and try again.'**
   String get readStateOffline;
 
+  /// A part of a page whose read was stopped at the time limit; the button Try again stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'This part took too long'**
+  String get readStateTooLong;
+
   /// #1636 workspace_readiness
   ///
   /// In en, this message translates to:

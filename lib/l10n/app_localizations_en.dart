@@ -39204,6 +39204,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection. Check your network and try again.';
 
   @override
+  String get readStateTooLong => 'This part took too long';
+
+  @override
   String readinessActor(String who) {
     return 'Who: $who';
   }

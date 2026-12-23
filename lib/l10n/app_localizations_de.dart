@@ -39606,6 +39606,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.';
 
   @override
+  String get readStateTooLong => 'Dieser Teil hat zu lange gedauert';
+
+  @override
   String readinessActor(String who) {
     return 'Wer: $who';
   }
