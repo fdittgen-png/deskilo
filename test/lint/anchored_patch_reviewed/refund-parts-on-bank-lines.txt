@@ -1,6 +1,8 @@
-# Restates bank_line_facts and reconcile_bank_line_refund_v1 whole: a movement out names the part of a refund it paid.
-# Patches bank_line_unlink, bank_statement_lines_v1 and compute_postings at one asserted anchor per change. pgTAP 977 runs
-# the undo of a part, the offer and the name of a part, and the bank entry of each part; 858 runs the refund without parts.
+# Restates bank_line_facts, reconcile_bank_line_refund_v1 and compute_postings whole: a movement out names the part of a
+# refund it paid, and the bank entry of that part has the facts of this movement. compute_postings is its function snapshot
+# of supabase/schema/functions with two lines changed, in the refunds. Patches bank_line_unlink and bank_statement_lines_v1
+# at one asserted anchor each. pgTAP 977 runs the undo of a part, the offer and the name of a part, and the entry of each
+# part; 858 runs the refund without parts.
 bank_line_facts@1329
 bank_line_unlink@1329
 bank_statement_lines_v1@1329

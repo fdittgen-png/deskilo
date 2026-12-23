@@ -20,6 +20,8 @@ const Map<String, String> _allowed = {
   // #5210 (held for the owner): the one condition an exact reference match
   // is, named so a later caller reads it here and never states a second one.
   'lib/features/money/domain/bank/bank_match.dart::exactReferenceMatch': '#5210',
+  // #5386: the review of a bank movement writes the words of these marks; the entry goes with its page.
+  'lib/features/money/domain/bank/bank_split_proposal.dart::BankCandidateMark': '#5386',
 };
 
 void main() {
