@@ -9,15 +9,12 @@
 #       refused: one refund paid out, one settlement, one refund event;
 #   (S) two sessions regroup the same two invoices into a settlement: the contender WAITS on the business's lock,
 #       then is refused: one settlement invoice, and both sources name it.
-<<<<<<< HEAD
-#   (D) two sessions issue two drafts with the same rental on them: the contender WAITS, then is refused: one invoice,
-#       and the rental is on it.
-=======
 #   (P) two people each pay back a part of one credit note, together more than its amount: the second WAITS, then is
 #       refused: one part paid back;
 #   (D) the same by settle_credit_invoice, under a rule with a limit: together never above the limit without a second
 #       person, and never more than is due.
->>>>>>> origin/int/v3-r248
+#   (I) two sessions issue two drafts with the same rental on them: the contender WAITS, then is refused: one invoice,
+#       and the rental is on it.
 # Each winner replayed under its request id answers without a second effect, and another text under that id is
 # refused. A holder that never took its lock, or a contender that never waited, fails the script: nothing here can
 # pass empty. A single pgTAP transaction cannot show a race, so each contender is its own psql process on CI's
@@ -208,7 +205,7 @@ replay "$(settle "$sa" race)" "$made"
 expect "the replay regrouped nothing again" "$(settled)" "1/2"
 conflict "$(settle "$sa" 'another note')"
 
-# (D) one rental on two drafts, both issued at once
+# (I) one rental on two drafts, both issued at once
 tenant=$(uid); level=$(uid); office=$(uid); da=$(uid); db=$(uid)
 psql "$url" -X -q -v ON_ERROR_STOP=1 <<SQL
 update public.workspaces set legal_id = '30326504500014',
