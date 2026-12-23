@@ -114,6 +114,10 @@ void main() {
       'request is filed (#504)', (tester) async {
     final money = await seededMoney(matched: false);
     final invoice = money.invoices.single;
+    // A credit note takes 15.00 off what the part payment left.
+    money.invoices.add(
+      invoice.copyWith(id: 'cn-1', number: 'CN-1', totalCents: -1500, lines: const [], creditOfInvoiceId: invoice.id),
+    );
     money.invoiceMatchesStore[invoice.id] = partialMatch(invoice.id);
     await pumpInvoices(tester, money: money);
 
@@ -121,6 +125,12 @@ void main() {
     await openInvoice(tester, invoice.id);
     await invoicePageMore(tester, 'invoice-more-writeoff');
     expect(find.textContaining('validators confirm'), findsOneWidget);
+    // What payments and credit notes left of the invoice, as its page says it.
+    final due = invoiceBalanceOf(invoice, partialMatch(invoice.id), all: money.invoices).remainingCents;
+    final amount = tester.widget<Text>(find.byKey(const ValueKey('invoice-writeoff-amount'))).data!;
+    expect(amount, startsWith('Still to pay, to be written off: '));
+    expect(amount.replaceAll(RegExp('[^0-9]'), ''), '$due');
+    expect(due, invoice.totalCents - 10000 - 1500);
     await tester.enterText(
       find.byKey(const ValueKey('invoice-writeoff-reason')),
       'member left the association',

@@ -3471,7 +3471,10 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 
 1. Open the invoice and choose **More** → **Corrections** → **Issue a credit note**.
 2. Enter, line by line, how much to credit. Each line says how much is still left to credit; **Credit everything left** fills them all.
-3. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
+3. Choose the **Reason**: **Damaged**, **Wrong item**, **Price agreed later**, or **Other reason** to write it in your own words.
+4. If the invoice has goods, choose under **Where do the goods go?**: **Back to their place**, **Another place** or **The customer keeps them**.
+5. Tap **Check the amounts** and read **Net**, **VAT** and **Total**. Below them stands **Still to pay after it** or **To pay back**. **Change the entries** leads back, and what you entered is kept.
+6. Choose **Issue the credit note**. It takes its number from the credit note series and opens in the invoice list.
 
 **Good to know**
 
@@ -3480,11 +3483,60 @@ A credit note corrects an invoice without a month that was rightly issued: the c
 - It lowers the invoice once. What the credit note takes off is no longer asked for: not on the invoice, not in a reminder, not when a payment is matched. An invoice settled by both reads, for example, **Settled: €3,559.20 paid, €177.60 credited**, and its credit note reads **Taken off the invoice**.
 - Only what the customer paid too much is paid back. **Pay out refunds** under **To do** lists a credit note only while something is to be paid back on it, and the customer then reads **You owe** with the amount.
 - Where to find it. The filter **Credit notes** above the invoice list shows them all, each named and with an amount below zero; they lower the figure **Invoiced** of their month. Under **What happened**, the invoice names its credit notes and the credit note its invoice: tap one to open it. The reason, where one was recorded, and what was paid back and when stand below it.
-- Goods come back. Goods a credit note credits return to the place they left, recorded as a customer return of the credit note, and never more than is still at the customer: goods already returned through the stock count.
+- Goods go where you choose. For damaged goods **The customer keeps them** is proposed, otherwise **Back to their place**. Goods that come back are recorded as a customer return of the credit note, never more than is still at the customer: goods already returned through the stock count.
+- What is printed. The customer reads the invoice that is corrected, the credited lines with their VAT, and the reason.
+- Credit notes switched off. **More** then shows **Issue a credit note (switched off)**. Tap it and choose **Switch on and go on**. This takes the right **Edit workspace settings**; without it you read who can do it.
+- A write-off takes the amount that is still due after the credit notes.
 - The e-invoice cites the invoice. A credit note's electronic invoice (UBL, or the CII inside Factur-X) names the number and date of the invoice it credits. If that invoice cannot be read, the e-invoice is not made and you are told so.
-- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the lines stay as they were sent, and sending them again never credits twice.
+- If the answer to **Issue the credit note** does not arrive, look it up first. Until it is known, the entries stay as they were sent, and sending them again never credits twice.
 
-**See also:** [A customer invoice without a month](#a-customer-invoice-without-a-month) · [Goods on an invoice](#goods-on-an-invoice)
+**See also:** [Pay back a credit note](#pay-back-a-credit-note) · [A customer invoice without a month](#a-customer-invoice-without-a-month) · [Goods on an invoice](#goods-on-an-invoice)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Pay back a credit note
+
+**Audience:** Administrator · Owner
+
+The business owes a customer money on a credit note. You record how much is paid back, on which day and in which way, all at once or in parts.
+
+**Steps**
+
+1. Open the credit note and tap **Pay back**. You also find it under **To do**, in **Pay out refunds**.
+2. Check the **Amount**. All that is due is proposed; enter less to pay back a part.
+3. Choose the **Day**: from the day of the credit note to today.
+4. Choose **How it is paid back**: **Cash**, **Bank transfer**, **Card** or **Other**. To pay no money out, [keep it as credit](#keep-the-amount-as-credit).
+5. Read the line at the bottom: it says what is still to be paid back afterwards. Tap **Pay back**.
+
+**Good to know**
+
+- The rest stays open. The credit note stays in **Pay out refunds** until everything is paid back. Its page lists each part with its amount, its day and its way.
+- DesKilo records the payout; it does not send the money. Make the transfer at your bank.
+- A second person may have to approve, as set for **Refund** in [Validation rules](#validation-rules-domain-by-domain). The payout counts once it is approved, and until then no other one can be entered for this credit note.
+- The limit **Only above this amount** counts all parts of a credit note together. A small part therefore also needs the approval once the parts reach the limit.
+
+**See also:** [Credit notes](#credit-notes) · [Keep the amount as credit](#keep-the-amount-as-credit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Keep the amount as credit
+
+**Audience:** Administrator · Owner
+
+The customer will buy again and agrees to use the amount of a credit note for the next invoice.
+
+**Steps**
+
+1. Open the credit note and tap **Pay back**.
+2. Enter the **Amount**: all of it or a part.
+3. Under **How it is paid back**, choose **Keep as credit for the next invoice**, then tap **Keep as credit**.
+4. When the next invoice is issued, open it, choose **More** → **Match a payment** and pick the credit.
+
+**Good to know**
+
+- No money goes out. The amount is counted neither as paid out nor, when it pays the next invoice, as received.
+- You choose the invoice. The credit is not taken off an invoice by itself.
+- The rules for a second person are the same as for a payout.
+
+**See also:** [Pay back a credit note](#pay-back-a-credit-note) · [Match a payment received](#match-a-payment-received)
 
 <!-- anchor: user.money.quotes -->
 ### Quotes
@@ -7975,7 +8027,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), tap a customer, then the invoice (or tap it in the list by **Invoices**).
 2. Read the top: what is open of the total and when it is due, or **Paid in full**.
 3. Read **What happened**: issued, the due date, each reminder, a payment the customer declared, the payment.
-4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Record the refund**.
+4. Use the action at the bottom: **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
 **Good to know**
@@ -8082,12 +8134,12 @@ The business owes a customer money back on a credit note, and you record that it
 
 1. In [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices), find **Pay out refunds** in **To do** and tap **Review**.
 2. Tap the customer, then the credit note: it reads **Refund owed** and **The business owes this refund**.
-3. Pay the customer back, then tap **Record the refund** and confirm.
+3. Tap **Pay back**, check the amount, the day and the way, then tap **Pay back**. [Pay back a credit note](#pay-back-a-credit-note) explains the form.
 
 **Good to know**
 
 - A credit note is never counted in **Owed to you**.
-- Once recorded, the credit note reads **Refunded** and leaves **To do**.
+- Once everything is paid back, the credit note reads **Refunded** and leaves **To do**.
 
 **See also:** [Invoice the month](#invoice-the-month)
 

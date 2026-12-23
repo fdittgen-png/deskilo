@@ -61,19 +61,25 @@ Future<void> _pump(
   String id, {
   double width = 390,
   Map<String, InvoiceMatch> refund = const {},
+  Invoice? taken,
+  List<CreditNoteRefund> parts = const [],
+  bool partsFail = false,
 }) async {
   await pumpApp(
     tester,
     InvoicePage(invoiceId: id),
     overrides: [
       clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 22, 12))),
-      invoicesProvider.overrideWith((ref) async => [_sold, _taken, _paidSold, _owed]),
+      invoicesProvider.overrideWith((ref) async => [_sold, taken ?? _taken, _paidSold, _owed]),
       invoiceMatchesProvider.overrideWith(
         (ref) async => {
           '1': _match('1', 355920, 'under_accepted', DateTime(2026, 12, 15)),
           '3': _match('3', 10000, 'exact', DateTime(2026, 12, 15)),
           ...refund,
         },
+      ),
+      creditNoteRefundsProvider.overrideWith(
+        (ref) async => partsFail ? throw StateError('parts') : creditNoteRefundsByNote(parts),
       ),
       invoiceRemindersProvider.overrideWith((ref) async => const {}),
       dunningRulesProvider.overrideWith((ref) async => const DunningRules()),
@@ -115,6 +121,15 @@ void main() {
     });
   }
 
+  testWidgets('a reason from the list is told in words on both pages', (tester) async {
+    for (final id in ['1', '2']) {
+      await _pump(tester, id, taken: _taken.copyWith(correctionReason: 'price_agreed_later'));
+      expect(find.textContaining('Reason: Price agreed later'), findsWidgets);
+      expect(find.textContaining('price_agreed_later'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a refund that is due, one that waits and one paid back are told '
       'on both pages', (tester) async {
     await _pump(tester, '4');
@@ -140,5 +155,47 @@ void main() {
       '4': _match('4', -9759, 'refunded', DateTime(2026, 12, 18)),
     });
     expect(_in('invoice-page-story', '€97.59 paid back · Dec 18'), findsOneWidget);
+  });
+
+  testWidgets('every part is told with its amount, its day and its way, on both pages', (tester) async {
+    CreditNoteRefund part(int cents, int day, {RefundWay? way, bool pending = false}) => CreditNoteRefund(
+      invoiceId: '4',
+      amountCents: cents,
+      paidAt: DateTime(2026, 12, day, 12),
+      way: way,
+      pending: pending,
+    );
+    for (final id in ['4', '3']) {
+      await _pump(
+        tester,
+        id,
+        refund: {'4': _match('4', 6000, 'refunded', DateTime(2026, 12, 20))},
+        parts: [
+          part(1000, 17), // recorded without a way
+          part(2000, 18, way: RefundWay.cash),
+          part(3000, 19, way: RefundWay.credit),
+          part(1000, 20, way: RefundWay.transfer, pending: true),
+        ],
+      );
+      for (final words in [
+        '€10.00 paid back · Dec 17',
+        '€20.00 paid back · Dec 18 · Cash',
+        '€30.00 kept as credit · Dec 19',
+        '€10.00 to pay back, waiting for a second approval · Dec 20 · Bank transfer',
+        '€37.59 to pay back',
+      ]) {
+        expect(find.descendant(of: _k('invoice-page-story'), matching: find.text(words)), findsOneWidget, reason: '$id: $words');
+      }
+      expect(_k('invoice-page-refund'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('parts that could not be read are said beside what is known', (tester) async {
+    await _pump(tester, '4', partsFail: true);
+    expect(_in('invoice-page-story', '€97.59 to pay back'), findsOneWidget);
+    expect(_in('invoice-page-story', 'could not be read'), findsOneWidget);
+    expect(_k('invoice-story-refunds-retry-4'), findsOneWidget);
+    expect(_k('invoice-page-refund'), findsNothing);
   });
 }

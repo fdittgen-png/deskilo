@@ -13,7 +13,7 @@ import '../../helpers/screens/invoices.dart' show closeInvoicePage, invoicingRow
 
 void main() {
   testWidgets(
-      'a NEGATIVE open invoice offers Record-the-refund — no reminder, '
+      'a NEGATIVE open invoice offers Pay back — no reminder, '
       'no member-payment match — and closes as Refunded with the payout '
       'booked (#508)', (tester) async {
     final money = await seededMoney(matched: false);
@@ -40,15 +40,16 @@ void main() {
     await openInvoice(tester, invoice.id);
     await tester.tap(find.byKey(const ValueKey('invoice-page-refund')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('WORKSPACE owes the member'),
+    expect(find.textContaining('The business owes the customer'),
         findsOneWidget);
     await tester.enterText(
-      find.byKey(const ValueKey('invoice-refund-note')),
+      find.byKey(const ValueKey('pay-back-note')),
       'bank transfer 05/08',
     );
-    await tester.tap(find.byKey(const ValueKey('invoice-refund-submit')));
+    await tester.ensureVisible(find.byKey(const ValueKey('pay-back-submit')));
+    await tester.tap(find.byKey(const ValueKey('pay-back-submit')));
     await tester.pumpAndSettle();
-    expect(find.text('Refund recorded.'), findsOneWidget);
+    expect(find.textContaining('Paid back: '), findsOneWidget);
 
     // The payout charge offsets the member's credit…
     final payout = money.ledger.last;

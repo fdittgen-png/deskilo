@@ -148,7 +148,7 @@ void bookDatevWriteOff(
   String lossAccount,
   String customersAccount,
 ) {
-  final owed = invoice.totalCents - match.paidCents;
+  final owed = writtenOffCents(invoice, match);
   final day = match.writeoffAt;
   if (day == null || owed <= 0) return;
   book(DatevBooking(

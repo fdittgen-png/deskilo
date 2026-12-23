@@ -178,7 +178,57 @@ class _Source implements AccountingSourceQueries {
   }
 }
 
+/// [_answer] with a credit note over 50.00 paid back in two parts, the second one kept as credit, and with what of A's
+/// payment came from such a credit; [told] false is a server that does not say either.
+Map<String, Object?> _answerWithParts({bool told = true}) {
+  final a = _answer();
+  final matches = a['matches']! as List<Object?>;
+  return {
+    ...a,
+    'invoices': [
+      ...a['invoices']! as List<Object?>,
+      {'id': 'i-n', 'number': 'N', 'total_cents': -5000},
+    ],
+    'matches': [
+      {...matches.single! as Map<String, Object?>, if (told) 'kept_credit_cents': 3000},
+      {
+        'id': 'm-n',
+        'invoice_id': 'i-n',
+        'paid_cents': 5000,
+        'resolution': 'refunded',
+        'status': 'confirmed',
+        'matched_at': '2026-04-05T09:00:00+00:00',
+      },
+    ],
+    if (told)
+      'credit_note_refunds': [
+        {'id': 'r-1', 'invoice_id': 'i-n', 'amount_cents': 3000, 'paid_at': '2026-04-05T10:00:00+00:00', 'way': 'credit', 'created_datetime': '2026-04-05T10:00:01+00:00'},
+        {'id': 'r-2', 'invoice_id': 'i-n', 'amount_cents': 2000, 'paid_at': '2026-04-02T22:30:00+00:00', 'way': 'cash', 'created_datetime': '2026-04-06T08:00:00+00:00'},
+      ],
+    'totals': {
+      ...a['totals']! as Map<String, Object?>,
+      'invoices': {'count': 3, 'total_cents': 14000},
+      'matches': {'count': 2, 'paid_cents': 17000},
+    },
+  };
+}
+
 void main() {
+  test('the parts of a credit note and a kept credit reach the matches', () {
+    final s = _parse(_answerWithParts(), timezone: 'Europe/Paris');
+    final parts = s.matches['i-n']!.refunds;
+    // the day is the business's: 22:30 UTC is the next day in Paris
+    expect([for (final p in parts) (p.paidAt.day, p.amountCents, p.keptAsCredit)], [(3, 2000, false), (5, 3000, true)]);
+    expect([for (final p in refundsAsRecorded(parts)) p.id], ['r-1', 'r-2'], reason: 'the order of the recording');
+    expect(s.matches['i-a']!.keptCreditCents, 3000);
+  });
+
+  test('a server that tells no parts leaves one payout on its match', () {
+    final s = _parse(_answerWithParts(told: false));
+    expect(s.matches['i-a']!.keptCreditCents, 0);
+    expect((s.matches['i-n']!.paidCents, s.matches['i-n']!.refunds.length), (5000, 0));
+  });
+
   test('the answer to the question asked is accepted and is a snapshot', () {
     final s = _parse(_answer());
     expect(s.provenance.completeness, ReadCompleteness.snapshot);

@@ -105,7 +105,7 @@ jobs:
     env:
       SOURCE_SHA: ${{ needs.gate.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.gate.outputs.sha }}
           persist-credentials: false
@@ -114,7 +114,7 @@ jobs:
           sha: ${{ needs.gate.outputs.sha }}
           leg: till-release
       - name: Take the images the build kept
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: till-firmware-*
           merge-multiple: true
@@ -154,7 +154,7 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/release-key.pem"
       - name: Keep the release packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: till-release-${{ needs.gate.outputs.sha }}
           if-no-files-found: error

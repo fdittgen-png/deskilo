@@ -3471,7 +3471,10 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 
 1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Émettre un avoir**.
 2. Indiquez, ligne par ligne, la quantité à créditer. Chaque ligne dit ce qui reste à créditer ; **Tout créditer** les remplit toutes.
-3. Choisissez **Émettre l'avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
+3. Choisissez le **Motif** : **Endommagé**, **Mauvais article**, **Prix convenu après coup**, ou **Autre motif** pour l'écrire avec vos propres mots.
+4. Si la facture contient des marchandises, choisissez sous **Où vont les marchandises ?** : **Retour à leur emplacement**, **Un autre emplacement** ou **Le client les garde**.
+5. Touchez **Vérifier les montants** et lisez **HT**, **TVA** et **Total**. En dessous figure **Reste à payer ensuite** ou **À rembourser**. **Modifier la saisie** ramène en arrière, et ce que vous avez saisi est gardé.
+6. Choisissez **Émettre l’avoir**. Il prend son numéro dans la série des avoirs et apparaît dans la liste des factures.
 
 **Bon à savoir**
 
@@ -3480,11 +3483,60 @@ Un avoir corrige une facture sans mois émise à bon droit : le client rend deux
 - Il réduit la facture une seule fois. Ce que l'avoir déduit n'est plus demandé : ni sur la facture, ni dans une relance, ni au rapprochement d'un paiement. Une facture soldée par les deux indique par exemple **Soldée : 3 559,20 € payés, 177,60 € crédités**, et son avoir **Déduit de la facture**.
 - Seul ce que le client a payé en trop est remboursé. **Rembourser les avoirs** sous **À faire** ne cite un avoir que tant qu'il reste quelque chose à rembourser, et le client porte alors **Vous devez** avec le montant.
 - Où le trouver. Le filtre **Avoirs** au-dessus de la liste des factures les montre tous, chacun nommé et avec un montant négatif ; ils réduisent le chiffre **Facturé** de leur mois. Sous **Ce qui s’est passé**, la facture nomme ses avoirs et l'avoir sa facture : touchez l'un pour l'ouvrir. Dessous figurent le motif, s'il a été enregistré, et ce qui a été remboursé et quand.
-- Les biens reviennent. Les biens qu'un avoir crédite reviennent au lieu d'où ils sont partis, enregistrés comme un retour client de l'avoir, et jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Les marchandises vont où vous le choisissez. Pour des marchandises endommagées, **Le client les garde** est proposé, sinon **Retour à leur emplacement**. Celles qui reviennent sont enregistrées comme un retour client de l'avoir, jamais plus que ce qui est encore chez le client : les biens déjà rendus par le stock comptent.
+- Ce qui est imprimé. Le client lit la facture corrigée, les lignes créditées avec leur TVA et le motif.
+- Avoirs désactivés. **Plus** montre alors **Émettre un avoir (désactivé)**. Touchez-le et choisissez **Activer et continuer**. Il faut pour cela le droit **Modifier les réglages de l'espace** ; sans lui, vous lisez qui peut le faire.
+- Un passage en perte prend le montant qui reste dû après les avoirs.
 - La facture électronique cite la facture. La facture électronique d'un avoir (UBL, ou le CII contenu dans le Factur-X) indique le numéro et la date de la facture qu'il crédite. Si cette facture ne peut pas être lue, la facture électronique n'est pas produite et vous en êtes averti.
-- Si la réponse à **Émettre l'avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les lignes restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
+- Si la réponse à **Émettre l’avoir** n'arrive pas, cherchez-le d'abord. Tant qu'elle n'est pas connue, les données restent telles qu'envoyées, et les renvoyer ne crédite jamais deux fois.
 
-**Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Des biens sur une facture](#des-biens-sur-une-facture)
+**Voir aussi:** [Rembourser un avoir au client](#rembourser-un-avoir-au-client) · [Une facture client sans mois](#une-facture-client-sans-mois) · [Des biens sur une facture](#des-biens-sur-une-facture)
+
+<!-- anchor: user.money.invoices.pay-back -->
+### Rembourser un avoir au client
+
+**Public:** Administrateur·rice · Propriétaire
+
+L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combien est remboursé, quel jour et de quelle façon, en une fois ou en plusieurs parties.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**. Vous le trouvez aussi sous **À faire**, dans **Rembourser les avoirs**.
+2. Vérifiez le **Montant**. Tout ce qui est dû est proposé ; saisissez moins pour rembourser une partie.
+3. Choisissez le **Jour** : du jour de l'avoir à aujourd'hui.
+4. Choisissez le **Mode de remboursement** : **Espèces**, **Virement**, **Carte** ou **Autre**. Pour ne pas verser d'argent, [gardez le montant en crédit](#garder-le-montant-en-crédit).
+5. Lisez la ligne du bas : elle dit ce qui restera à rembourser. Touchez **Rembourser**.
+
+**Bon à savoir**
+
+- Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
+- DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](#règles-de-validation-domaine-par-domaine). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
+
+**Voir aussi:** [Avoirs](#avoirs) · [Garder le montant en crédit](#garder-le-montant-en-crédit)
+
+<!-- anchor: user.money.invoices.keep-credit -->
+### Garder le montant en crédit
+
+**Public:** Administrateur·rice · Propriétaire
+
+Le client achètera de nouveau et accepte d'utiliser le montant d'un avoir pour la prochaine facture.
+
+**Étapes**
+
+1. Ouvrez l'avoir et touchez **Rembourser**.
+2. Saisissez le **Montant** : la totalité ou une partie.
+3. Sous **Mode de remboursement**, choisissez **Garder en crédit pour la prochaine facture**, puis touchez **Garder en crédit**.
+4. Une fois la prochaine facture émise, ouvrez-la, choisissez **Plus** → **Rapprocher un paiement**, puis le crédit.
+
+**Bon à savoir**
+
+- Aucun argent ne sort. Le montant ne compte ni comme versé ni, quand il paie la prochaine facture, comme encaissé.
+- Vous choisissez la facture. Le crédit n'est pas déduit d'une facture de lui-même.
+- Pour la seconde personne, les règles sont les mêmes que pour un remboursement.
+
+**Voir aussi:** [Rembourser un avoir au client](#rembourser-un-avoir-au-client) · [Rapprocher un paiement reçu](#rapprocher-un-paiement-reçu)
 
 <!-- anchor: user.money.quotes -->
 ### Devis
@@ -7975,7 +8027,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), touchez un client, puis la facture (ou touchez-la dans la liste par **Factures**).
 2. Lisez le haut : ce qui reste dû sur le total et l'échéance, ou **Payée en totalité**.
 3. Lisez **Ce qui s’est passé** : l'émission, l'échéance, chaque relance, un paiement déclaré par le client, le paiement.
-4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Enregistrer le remboursement**.
+4. Utilisez l'action du bas : **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
 **Bon à savoir**
@@ -8082,12 +8134,12 @@ L'entreprise doit de l'argent à un client sur un avoir, et vous enregistrez qu'
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), trouvez **Rembourser les avoirs** dans **À faire** et touchez **Voir**.
 2. Touchez le client, puis l'avoir : il indique **Remboursement dû** et **L’entreprise doit ce remboursement**.
-3. Remboursez le client, puis touchez **Enregistrer le remboursement** et confirmez.
+3. Touchez **Rembourser**, vérifiez le montant, le jour et le mode, puis touchez **Rembourser**. [Rembourser un avoir au client](#rembourser-un-avoir-au-client) explique le formulaire.
 
 **Bon à savoir**
 
 - Un avoir n'est jamais compté dans **À recevoir**.
-- Une fois enregistré, l'avoir indique **Remboursée** et quitte **À faire**.
+- Une fois tout remboursé, l'avoir indique **Remboursée** et quitte **À faire**.
 
 **Voir aussi:** [Facturer le mois](#facturer-le-mois)
 

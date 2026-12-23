@@ -63,10 +63,11 @@ const List<ExportSource> workspaceMoneyExportSources = [
   ),
 ];
 
-/// The sales orders' sources written after the others: the days the seller promised to ship each order and line, and the
-/// payments recorded from an order before its invoice.
+/// The sales orders' sources written after the others: the days the seller promised to ship each order and line, the
+/// payments recorded from an order before its invoice, and the parts in which credit notes were paid back.
 /// [workspaceExportSources] spreads them at its end, so no earlier sheet moves.
 const List<ExportSource> workspaceOrderExportSources = [
   ExportSource.everyColumn('customer_order_ship_dates'),
   ExportSource.everyColumn('customer_order_payments'),
+  ExportSource.everyColumn('credit_note_refunds'),
 ];

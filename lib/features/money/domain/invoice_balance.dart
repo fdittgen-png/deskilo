@@ -67,7 +67,10 @@ InvoiceLifecycle invoiceLifecycleOf(
   if (match != null) {
     switch (match.settles) {
       case MatchResolution.refunded:
-        return InvoiceLifecycle.refunded;
+        // Paid back in part: the rest stays open until all of it is given back.
+        return creditNoteRefundDueCents(invoice, all: all, matches: {...matches, invoice.id: match}) > 0
+            ? InvoiceLifecycle.open
+            : InvoiceLifecycle.refunded;
       case MatchResolution.unknown:
         // #4959 -- a resolution this app does not know is not read as paid: awaiting verification.
         return InvoiceLifecycle.unverified;
@@ -237,7 +240,12 @@ InvoiceBalance invoiceBalanceOf(
   final owed = switch (lifecycle) {
     // A payout that awaits its approval keeps the amount in sight until it is decided.
     InvoiceLifecycle.awaitingValidation when isCredit => -match!.paidCents.abs(),
-    InvoiceLifecycle.open when isCredit => -creditNoteRefundDueCents(invoice, all: all, matches: matches),
+    // The match handed in counts, whether or not [matches] holds it too.
+    InvoiceLifecycle.open when isCredit => -creditNoteRefundDueCents(
+      invoice,
+      all: all,
+      matches: {...matches, invoice.id: ?match},
+    ),
     InvoiceLifecycle.open ||
     InvoiceLifecycle.awaitingValidation ||
     InvoiceLifecycle.partiallyPaid => math.max(0, invoice.totalCents - _settledCents(invoice, match, all, matches)),

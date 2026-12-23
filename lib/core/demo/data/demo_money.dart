@@ -295,6 +295,18 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// #2355 — the instalments recorded one by one; tests seed them here.
   final invoiceInstalmentsStore = <String, List<TaxPointPayment>>{};
 
+  /// The parts in which each credit note was given back, as credit_note_refunds keeps them.
+  final creditNoteRefundsStore = <String, List<CreditNoteRefund>>{};
+
+  /// The account credits made by keeping a part of a credit note for the next invoice.
+  final keptRefundCredits = <String>{};
+
+  /// When true, a payout of a credit note waits for a second person.
+  bool refundPolicyConfigured = false;
+
+  /// The requests that wait for a second person: workspace and request id, and the event that decides.
+  final pendingReceipts = <String, String>{};
+
   /// When true, matches land PENDING (a validation policy exists).
   bool matchPolicyConfigured = false;
 
