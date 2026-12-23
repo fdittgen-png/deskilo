@@ -191,6 +191,7 @@ async function refund(owner, t) {
     await app.tap(t('invoiceRefundButton')); // the question's own button says the same
     await app.see(t('invoiceRefunded'));
   });
+  await startOver(owner, t); // the credit note lies over the whole page, the menu too
   await readStatement(owner, t, [{ amount: plain(-REFUND), text: 'Refund ' + CREDIT_NOTE }]);
   await owner.step('finds the refund on the bank account', async (app) => {
     await openMovement(app, REFUND);
