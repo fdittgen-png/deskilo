@@ -50,7 +50,7 @@ enum DemoSpaceKey {
   const DemoSpaceKey(this.id, this.label, this.currency);
 
   /// #4005 — the spaces a Demo session lists from its start: every one but
-  /// the house abroad, which is dormant until the visitor adds it, and the
+  /// the house abroad, which is dormant until the visitor adds it, and
   /// the freelancer's business (#4168), which only its owner, Bruno, belongs to.
   /// The studio and the business of its tenant wait for their link.
   static List<DemoSpaceKey> get listedAtStart => [
